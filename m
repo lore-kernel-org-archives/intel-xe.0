@@ -2,161 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82C4606A329
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B44A606A327
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=mqkdCmOj
+	dkim=pass (1024-bit key, unprotected) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=mpuSNqdR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77D7F10F090;
-	Mon, 30 Nov 2026 13:59:54 +0000 (UTC)
-Received: from LO2P265CU024.outbound.protection.outlook.com
- (mail-uksouthazon11021110.outbound.protection.outlook.com [52.101.95.110])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58AB710E939
- for <intel-xe@lists.freedesktop.org>; Thu, 26 Nov 2026 02:13:33 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uWMk9HwoOb5/uKfhwWFo9V26Uz2ItM+pNe5HJW7ZqsQz0DTbpjE8wrtAGKNsW48Evuf0c/nfBMtxRVxhb05JKukmUyhBubfDkzJxwIeT6BIzW0sdsVR0GzZPvSi7U8kSUl/TpN7s0wFymKZS7w48D0oCqmk/uifz6iDNm0D7Zvsa4ipx7fXilio4GKVMvUp0TM4zGQ+pQuhDEwCs1Fa9Aq7rNS480+IVO0bCknFBD/IChaser8R5XTHzMJsUHt5hZ/6i7PrjNlQ7OBKrZS74uGPWqf84Y8TXl1iG3UKnsTd4iP+yIWeBpSt8o9y9SecIyCIXpoknYWjqxG82YvgyjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wQAgwCFtaZYw/5H0dfCkFCzjH+zjuUeaUjo67Lp/viA=;
- b=pdEDSExfGWlBhhk2/+hC5Zvzdc9yqzPxzF84F2vIXeIzSVio1MaGCuON2diZ6iUdPTjXj895kYahtgfTGmF9+F102FKsMXQHZ+tpCB3gajnpo4OMIPOVkfW++DQOuCvIwZCwaQsDJYP+x5eJFQFnwkWWJVg+agEkcUDqjdwotdh9Am4diPBRDti0tcWAnf5xb6AqJfpPugWfxeZgfI44U1fUx4/qP8cPgJw/FPRFVk8+PpcpSpsFIDqeFzBRpGLUXYBZnoYmB3caO+NSEqgkblAY2jopPZVkKCK9napnSpXgzELiqKCoDjEmGh1qsSOl9DKEfSmLwh+QMMwupT1cOA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wQAgwCFtaZYw/5H0dfCkFCzjH+zjuUeaUjo67Lp/viA=;
- b=mqkdCmOjHBor1/5HAlm4bhLFtGhhOGfsQNyS5qOdF4g019zEFMax1sAbqUBJF8OklxX+qFTj6LvV4Yz5BR9ITOew6kXh9epwIVx5hS1DeluAUFMbdaqTugjroqSxQwHMUuJFtXcWILThZPzyQZk73JMeUGica3zeGVIvfTNI990=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO2P265MB5887.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:26c::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.13; Thu, 26 Nov
- 2026 02:13:29 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.004; Thu, 26 Nov 2026
- 02:13:29 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 26 Nov 2026 02:13:27 +0000
-Message-Id: <DN4S2C127FMU.1GA3O72TFAC0Q@garyguo.net>
-Cc: "Jonathan Corbet" <corbet@lwn.net>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Bradley
- Morgan" <bradley.morgan@linux.dev>, "Armin Wolf" <W_Armin@gmx.de>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, <linux-doc@vger.kernel.org>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Alex
- Williamson" <alex@shazbot.org>, "Mostafa Saleh" <smostafa@google.com>,
- <kvm@vger.kernel.org>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter Oberparleiter"
- <oberpar@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>,
- <linux-s390@vger.kernel.org>, <linux-hyperv@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer"
- <s.hauer@pengutronix.de>, <linux-clk@vger.kernel.org>,
- <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-remoteproc@vger.kernel.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Takashi Iwai" <tiwai@suse.com>
-Subject: Re: [PATCH v2 00/10] driver core: Disable driver overriding by default
-From: "Gary Guo" <gary@garyguo.net>
-To: "Gary Guo" <gary@garyguo.net>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <u.kleine-koenig@baylibre.com>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Danilo Krummrich" <dakr@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Bjorn Helgaas" <bhelgaas@google.com>, "Nipun
- Gupta" <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>,
- "Ioana Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu"
- <liulongfang@huawei.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Tony Krowiak"
- <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>, "Harald
- Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei
- Liu" <wei.liu@kernel.org>, "Dexuan Cui" <decui@microsoft.com>, "Michael S.
- Tsirkin" <mst@redhat.com>, "Mark Brown" <broonie@kernel.org>, "Abel Vesa"
- <abelvesa@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney"
- <bmasney+clk@redhat.com>, "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Bjorn Andersson" <andersson@kernel.org>, "Mathieu Poirier"
- <mathieu.poirier@linaro.org>, "Srinivas Kandagatla" <srini@kernel.org>,
- "Sylwester Nawrocki" <s.nawrocki@samsung.com>, "Liam Girdwood"
- <lgirdwood@gmail.com>, "Jaroslav Kysela" <perex@perex.cz>
-X-Mailer: aerc 0.22.0
-References: <cover.1795171088.git.u.kleine-koenig@baylibre.com>
- <DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net>
-In-Reply-To: <DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net>
-X-ClientProxiedBy: LO4P123CA0119.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:192::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE00610F0A8;
+	Mon, 30 Nov 2026 13:59:56 +0000 (UTC)
+Received: from bg1.exmail.qq.com (bg1.exmail.qq.com [114.132.58.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF43510E02E;
+ Thu, 26 Nov 2026 02:03:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
+ s=pkvm2402; t=1795658551;
+ bh=B6OUgow/KIB9PEtIV4VzEgJ3v/rvczyz08jWT2HoqmI=;
+ h=From:To:Subject:Date:Message-Id:MIME-Version;
+ b=mpuSNqdRjw9XGICV0bnqt/Tal4C/XU7cRaxrbiabkp5IwxvKhxXrws+2i2DcOTIaM
+ EtkS/9MQJx4Hlsmkc3f2og6eL50Kzy8/99Ndx21ouLj+DW4OaJKixyXqo2SCh/n730
+ xX8pifNQNEKVx2lZPlaxExQolcThoIpV5wLnfIPc=
+X-QQ-mid: esmtpsz20t1795658541tf1bd9397
+X-QQ-Originating-IP: JSb5GDPXRkflXD9z2ysNC2qeVKxFb/jLFlwMZpY6Oig=
+Received: from exmail.qq.com ( [14.153.244.37])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Thu, 26 Nov 2026 10:02:16 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3984067700861124271
+EX-QQ-RecipientCnt: 9
+From: Hanson Wang <hanson.wang@ugreen.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: jani.nikula@linux.intel.com, rodrigo.vivi@intel.com,
+ joonas.lahtinen@linux.intel.com, tursulin@ursulin.net,
+ ville.syrjala@linux.intel.com, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, hanson.wang@ugreen.com
+Subject: [PATCH v2 RESEND] drm/i915/display: Refresh global state after
+ non-atomic sanitization
+Date: Thu, 26 Nov 2026 10:02:13 +0800
+Message-Id: <20261126020213.3412946-1-hanson.wang@ugreen.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB5887:EE_
-X-MS-Office365-Filtering-Correlation-Id: f4548ec8-c010-42c3-51c9-08df4b62dcb1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|10070799003|7416014|376014|1800799024|921020|10067099003|261021135927099003|4143699003|261021123027099003|261026140227099003|261022113327099003|261022115727099003|261022075727099003|261021121427099003|261022105027099003|261021130227099003|261026135527099003|261009223027099003|261102123227099003|261028144727099003|261026130827099003|261021133027099003|56012099006|261026121527099003|22082099003|18002099003|3023799007;
-X-Microsoft-Antispam-Message-Info: 4Tjadm5PXUwyJcL8Cx8YB2j8p66sON8XUAfyloexpoM+Nw4Z4KJ7/E8U7sL753DXkU3dJLy9+p/FEW8KnDn2vukcZFxmnbjkrUQoJInkZxg6BPT4xEbV8DcuLYDFO8V8b1BfcFOLgjswi/TPyuGX8dh9gbPsEQU4Hd9ZThcLlcFgjONzxV4Zk//Y+wPhXN/j8hOeV3HB6gCJ1b2BGUXin/8wvP3b8hEOKe/OU0q6KHErMxlmJ6GH1y/qUQ+d4uGoet07wafrSJ9BW1Tx0bd67C38ouKL7PeFZ56FpzrrhRo9VHSKQ02ISAH9IQYHfdnJ4ABiCwGsBVZFhhEtLh8hSqBvmypTXxpix6rhITqGeajCk5CACXFBTz7FCpCLenTi2oIXfC6gu325plwAVdQdOUpX9E/FV8jW3DrWsFLX94dxQTpoirKXuFTMRoN2tHLTuGgKLDrvpDka7gpcUjuutRdEue13T6MG0PAFUdn++DOqJhfJJp0NaqsFsA7X5fBCnwm1ldQgoibaldpAyr495oRN/EFRTSxqjHj7PuNhaV+UIxY0FBQoOPZvvvPd1z0DJ4YF5mtjrRkFoAR47Xk6ULLTrMmgl9LiHWRTrtwMjiBbwtnVZK0zbVDHhV/QFkC5Ee+yAAzKSza5w7r8AVNplSWkVz/Eg9U2q54LWK63XK8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(10070799003)(7416014)(376014)(1800799024)(921020)(10067099003)(261021135927099003)(4143699003)(261021123027099003)(261026140227099003)(261022113327099003)(261022115727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021130227099003)(261026135527099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026130827099003)(261021133027099003)(56012099006)(261026121527099003)(22082099003)(18002099003)(3023799007);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bVdxY0FSYi80NVlIN3ZCWlpWMlhITjNSMzRpV1VaTmw5ZG9Od29RVnNFWHlq?=
- =?utf-8?B?S0J5blpaVUFvU1RmaW1YVHp6V3ZYUC94VlZXMW1COVhuazRZK2dITjliTUsw?=
- =?utf-8?B?c1RHM3RSYVMzL2NITkViVVQ4aTZZTlkvQmVHZVFyVHRwN1c0T2NXM2VNbmdC?=
- =?utf-8?B?cVBEWmFKV1czSGZYMGJjbkM1eVZaMFR5R0diVWkxS0ExU3BwV3djSTlUTzMx?=
- =?utf-8?B?TzA4M1dMQndYbENLRGFQbEpHYlhWaWJOakVqZmhNQXVtekVxYnVPdHlkNFQ4?=
- =?utf-8?B?S1ViRm01dmQrUUZZOGNrMUtRUXVXMjJTMFRDUW8wWk1rdi9qWkROL2F6Zm5v?=
- =?utf-8?B?MnFhZzE5TDdxWmt3U0xaNmpFSWVEUEJLZ3RPR0ZGdGt2QTdKKzQrK3A5am5t?=
- =?utf-8?B?cnBLRWFQWGhtYnFpTjJiVzA1bHhVY2ZnaHBwZzVUNGhnd0dyTXJBakVxR2lZ?=
- =?utf-8?B?RWxydWNUZFE1TnppMFk5bzVrOGtaVGJsRkc1Mm1iM3hESmVIemRVV3F0bDdi?=
- =?utf-8?B?M2Q0UWZxZDJmaTdtdGMxLzVjdHdubFpkbnBqTE13MENQa1Q2bG5YSmVkbWdM?=
- =?utf-8?B?NDJhQW54d2kxaWJpTnJReE4rTC9TbmVZOXoxK1pzNFd4UlUrM3BLRHRWUnJX?=
- =?utf-8?B?MzFTMzZkcExhQ25KUnVaeit5U1lJeGtUSVZzOVpiOE9GWmtDYktUdGpITXVK?=
- =?utf-8?B?SVY2ZW5RdWlFQTlJRmdHZ1NXT0FIMFBsZGlGNHFoeENqZ0ZOUlJNSDBxaERv?=
- =?utf-8?B?N1dpdHBVOUNIdmlTTXFValY4RHM1blZYVzVRM1QyWGh5aktuM0xhT3ZId2tJ?=
- =?utf-8?B?WnZtaDBmcFJ4QnY0Uyt6aHM0emduUCtIZmE2c3pzdEVtZVl4TldrV3E0eWZR?=
- =?utf-8?B?RDUwRUZqM1JxZk9uTnZpWGo1WFFhQ3pxOW1DL0k2amwzU2ZxYWQxM05zdCsv?=
- =?utf-8?B?enpUWC94eVZsRHR3NldCSytpcVFPNkZOVXNoMmRPY0cvSkRKMDJMZmNLZHY4?=
- =?utf-8?B?T21MN0U4T2ExWXlIWndmSlF4OE9LZU9DeTJteGE4OUs2THBYOFZSekM1Y1J5?=
- =?utf-8?B?NzB1MnkwOFBNZ2pMZnFPanFBM0Q5OXJVSk9Gd09xa3Zkcm5HemIzNVVjOUVR?=
- =?utf-8?B?NTJieW45UzBrMTRLeFBjcmZSWWtZS0tnQXZYNncyd3BVMEJBQys1NFVDdE5O?=
- =?utf-8?B?eEFhZjRYK0plTjNZZUZuUEZFTC9KbG1vNlk5UTEzaEJ0b09jdks1S3Y5OHFq?=
- =?utf-8?B?TVR6TWtXTk9WQnZuOE1pTDkxczJtRDdiRDZuZTZOalg5YUdXWGlCVktzbklv?=
- =?utf-8?B?RjJFMlpzczZkLzMyRlc4dHZaQXA5SnJSeFowZHRPZENMQTRsVjkxNHF5STc2?=
- =?utf-8?B?d09DUDZXYVJQYWNRanBrM1dYd05BeXpGV1E2eVdNVmR1dVUxTGRCeFVJMG1u?=
- =?utf-8?B?eTJsWG40bUthTy96S1BEMkl6VHg0WFNaYkNyL2tnSlUxYk9jcTJSWEtPSHJO?=
- =?utf-8?B?YWZCUVlXc1grdDgyS2hhd3RjR3hoL1pyQTFiMVRtSXpaTEhmdzRIQ3hObFRR?=
- =?utf-8?B?RXVEZmRkRm95Y0JzRzBsWDRoZFJ5eTBrdkFIRXYyQTg2VGZFa0RZcHJ2Mm5p?=
- =?utf-8?B?REYrald6aWdocVI2MXhwZDJPTDRrcDVpUnhvb21XbVROaXFWZzgyLy9Ec3ZC?=
- =?utf-8?B?aUFLTXRucC9PRXljZnF1amJyamxvOFRjMnAvQ25xZnpORmQ5YnFRY2dkN1J1?=
- =?utf-8?B?VEhmMVFKYmhoRFRSY2ljR28yTTVNcWFkektVc2RRM2FGeUtsRzlQcjZENHBs?=
- =?utf-8?B?eU9TOHk4WHE5bjA3OFZ3Y3Fvd2kxRzNuS2cyNTNMYld4SStDU1Vaay9zSnBq?=
- =?utf-8?B?dFJhMDM1UXNYWWhXN3FNSXNQMnJnNEt3WWdGcHM2M2FXVlVVZU53NGwrSEEr?=
- =?utf-8?B?UVpmbVBGRjZacWtZVjZ4MnRzT0xnek5LbzJjNmpxeUNHYTlVZ1FGdStZZ2xH?=
- =?utf-8?B?WXNFbkRuZGNFVndYVmFSR1VCeHJYYk5IRFBLOFhXWWxkY3FSWWNpb3AwcmJ1?=
- =?utf-8?B?MmdpOFZUQlJNRmJvRlNEWDJqZ2RRbHJOTTlKWnBjT1NmRWNnYWR3NWpyZHZ4?=
- =?utf-8?B?ZFFwT2RCdXhkNlR2VElzUFFRSCtvQ05kMVByRDFMWXFhRytua2tVb000bzNX?=
- =?utf-8?B?bVBWTjZPemxaMVd4ZUUySmdqSjhOU0FhQVFqenhkMmIyT29BeVZLbEpZM3Fn?=
- =?utf-8?B?MjZZa3dtbUtkeUtoa2E2WC96TnFwZkxOSWdRYmFKdUlnYVVoODF1eGNNRkIv?=
- =?utf-8?B?YklDNmlVa1pvODFsMU1uTWhXOHNZSXdiOWZnVXpHaitXUkswdTZ6Zz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: f4548ec8-c010-42c3-51c9-08df4b62dcb1
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Nov 2026 02:13:29.2939 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: c/guHY35yw70xzV0EMM2yxQMcKR6hXFiEvyhxI6qIHgbL3qi7yNU8zQND/P14Sr1VzKIJPxjBW7GJEQZW/hDnQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB5887
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MMKcwIwa79XOfHiQ9WZNicME22AQzpDEn3cLHr8dw2frl53V5nZ+gTcc
+ cDzJn4P3zbQh7kV+1dnWCuRkLXhwb+mzgot2LVzzLd209OA0NKXf1Ad3O7fInKVfP4cKERl
+ 6Q5JwynRE9OCll9M6cgfWkhQOsoZIU+ZF3LFxY5mdzJ2TGpHL4Gn/jQ3b2HTtuRzJ1i4Lkd
+ Tv8JcrBt0ejQqW5Rw7ErfaxnmwQOkLzueGUKwaRAhQ3vYnjlMV24fzZY3/NZI5g+H8KPgyf
+ a59T0oN4kx1dwxI8A7QGEez33c9WTNkNG8VVu9/lyk3rHgC8oYaI8hw0VKvVtx8eG69MzSu
+ HhmEYqKrWGDw83pBolOma81WF0rHMGpyX+hGx7oKdFBPIsBUaSQZLFXm2coY4fQv1IXXmo0
+ sGzoMvIxcD6TtU6Qw3rAddms6bhRAg73CuGkR6oznvuBLQDSA2OY8/fyhk48cShumJJVNpo
+ XdfuiYHXDpHV0//hnRWe1Lwu6igPXcAXkYKhvx+M1EQqX43bVvXirJC44nc6eu5QbSctBh1
+ /t+vToMmJ23w1p/NHEp22clKMf83QqD/W9Thsoa6/G4rPFhsSxdurf+RQhoLwK+lO9QhgGc
+ wqOxOoFvRbuVA6S1j0WBEk0AlJWCW1GyqBPapmnu0XZcsIDAxGF0RQENSJNNa8vFH0aSJLC
+ 27DJfr6TsEiKmfrcoWLLvZQp2gOOVce5PvQnMHEFHWKV0YhhxkUg/jpY6hAviep3kzB/UUN
+ fLWp4ebNd0czMBmdLWXIgkn3HJvPnATr9rn+SBsEWDQoMimcQvI6OSjvda2awvqpfxzCuPX
+ iOWf2kB6QszbGQLOl9OHxziIndtY54uD9iFO9GPbaFQoOV5+hAKnhrD1017cHRo0W4kxsdX
+ KLFfLHLst71DHLv+bzvYvhg2gZ/vWyoqihZuStoIk3roWekwizCfdcAB9IxjMF+4lbNRj7H
+ 9NNwB/LYTW2xvRMhfH+XgLPrdn0XlfsA4tgL38ES7vTi33y+cx8WFfDmieN2iptNHPXeQzk
+ cL8cI/XDWKi7q2AOS9uptR7h2h7V1GjirPltJFuZafW5YvLVGf
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:59:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -168,93 +74,172 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Nov 26, 2026 at 1:57 AM GMT, Gary Guo wrote:
-> On Fri Nov 20, 2026 at 11:11 AM GMT, Uwe Kleine-K=C3=B6nig wrote:
->> Hello,
->>
->> here comes v2 which addresses the review feedback I got for (implicit)
->> v1. See https://lore.kernel.org/linux-kernel/20261116110853.3418077-2-u.=
-kleine-koenig@baylibre.com
->> for the discussion about that previous submission.
->> =20
->> The objective is to deny force binding a device to a driver that isn't
->> prepared for that. There are many drivers that run in a null pointer
->> exception when this happens and only very few drivers are supposed to be
->> used like that. So the first patch implements an explicit opt-in for
->> drivers and denies other matches; the remaining patches implement the
->> opt-in for drivers that rely on it. This makes it unnecessary to fix
->> individual drivers to explicitly refuse such bindings. See commit
->> 1e50a0349012 ("iio: adc: mcp3564: reject devices without match data")
->> for an example of such a driver-specific fix.
->
-> For PCI, there is actually already a mechanism for it -- override_only. V=
-FIO
-> devices already have that annotation. I think it's a better mechanism. In
-> addition to providing a useful id_info, you can also say what IDs you wan=
-t the
-> override match to become possible.
->
-> We can do something like this?
->
-> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-> index 2398f03a77c1..2cf4659b36a4 100644
-> --- a/drivers/pci/pci-driver.c
-> +++ b/drivers/pci/pci-driver.c
-> @@ -218,8 +218,8 @@ static const struct pci_device_id *pci_match_device(s=
-truct pci_driver *drv,
->  	if (found_id)
->  		return found_id;
-> =20
-> -	/* driver_override will always match, send a dummy id */
-> -	if (ret > 0)
-> +	/* For a forced driver override, send a dummy id */
-> +	if (ret > 0 && device_forced_driver_override(dev))
->  		return &pci_device_id_any;
->  	return NULL;
->  }
->
-> Where device_forced_driver_override your added logic about parameter and
-> tainting/warning logic.
->
-> I suppose the issue is that only CDX and PCI have this mechanism via ID t=
-able.
-> That said, other buses can gain a bus-specific allow_override field and y=
-ou just
-> do
->
-> diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-> index 720a72ecd174..7539b43961e6 100644
-> --- a/drivers/spi/spi.c
-> +++ b/drivers/spi/spi.c
-> @@ -563,7 +563,8 @@ static int spi_match_device(struct device *dev, const=
- struct device_driver *drv)
-> =20
->  	/* Check override first, and if set, only use the named driver */
->  	ret =3D device_match_driver_override(dev, drv);
-> -	if (ret >=3D 0)
-> +	if (ret >=3D 0 && (sdrv->support_driver_override ||
-> +			 device_force_driver_override(dev, drv)))
->  		return ret;
+Hardware state readout accounts firmware planes in the global bandwidth
+state before sanitization. skl_dbuf_sanitize() may subsequently disable
+those planes through intel_plane_disable_noatomic(), which clears the
+CRTC-local plane data but leaves the global bandwidth entries unchanged.
+A later atomic check can see identical, already cleared old and new
+CRTC-local inputs and skip the global update. The stale data rate and
+plane count then remain part of the QGV bandwidth check.
 
-To add on this, from
-https://lore.kernel.org/all/7008c5ea-58fd-4452-a70a-2162cc3d562b@linux.ibm.=
-com/
-tt looks like that for some buses, the "driver_override" is a mere preferen=
-ce
-mechanism and not forced override, as ID/filter must still match.
+The issue was reproduced on an N5105 system running mainline.
+After DBUF sanitization had cleared pipe B's local plane state,
+the global bandwidth state still accounted for 196000 kB/s and
+one plane.
 
-I took another look at this direction, and it seems that s390/css, s390/ap,=
- cdx
-and vdpa all have this property where forced override wouldn't occur, which=
- is
-probably a hint that this direction is worth exploring.
+Add intel_display_update_hw_state() to group the existing bandwidth,
+DBUF bandwidth and CDCLK state updates. Keep the initial update after
+hardware readout, and repeat it after intel_wm_sanitize(), once the
+non-atomic CRTC and plane sanitization is complete. Update DBUF bandwidth
+before CDCLK, which derives a minimum clock requirement from that state.
 
-Best,
-Gary
+Also refresh the global state after intel_initial_plane_config(): failure
+to reconstruct a BIOS framebuffer can disable a primary plane after the
+main sanitization sequence has finished.
+
+Reuse the existing accounting helpers so logically enabled but inactive
+CRTCs retain their memory bandwidth reservations.
+
+Fixes: 15512021eb39 ("drm/i915: Workaround broken BIOS DBUF configuration on TGL/RKL")
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Link: https://lore.kernel.org/intel-gfx/20261118033312.902366-1-hanson.wang@ugreen.com
+Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
+---
+Resend v2 as a new thread at Ville's request so Patchwork can
+pick it up correctly and CI can run. No changes from v2.
+
+Changes in v2:
+- Add intel_display_update_hw_state() as suggested by Ville, reusing
+  the existing BW, DBUF bandwidth and CDCLK update helpers.
+- Refresh global accounting after the complete modeset sanitization
+  sequence, including intel_wm_sanitize(), instead of adding per-CRTC
+  update helpers to intel_plane_disable_noatomic().
+- Also cover non-atomic plane disable on BIOS framebuffer takeover
+  failure in intel_initial_plane_config().
+- Preserve the initial readout update and the existing intermediate
+  CRTC-disable bookkeeping used during sanitization.
+- Add a Fixes tag for the DBUF sanitization path.
+
+Testing:
+- W=1 compilation of both changed C files for i915 and Xe display.
+- Strict checkpatch passed.
+- Boot-tested v2 on an affected N5105 system with HDMI connected,
+  based on 666539eecdf4 (7.4.0-rc3+). The original DBUF sanitization
+  path was reproduced, and pipe B's global accounting changed from
+  196000 kB/s and one plane to 0 kB/s and zero planes after
+  intel_wm_sanitize().
+- Post-boot inspection confirmed that pipe B contributed no bandwidth
+  or planes to the global BW and DBUF bandwidth states. Subsequent
+  QGV checks no longer included the stale contribution.
+- This was a v1-to-v2 boot test, not an unpatched-versus-patched
+  comparison.
+- The original high-bandwidth workload, HDMI hotplug, suspend/resume,
+  cold boot, enabled-but-inactive transitions and BIOS framebuffer
+  reconstruction failure were not tested with v2.
+
+ .../drm/i915/display/intel_initial_plane.c    |  4 ++++
+ .../drm/i915/display/intel_modeset_setup.c    | 24 ++++++++++++++++---
+ .../drm/i915/display/intel_modeset_setup.h    |  1 +
+ 3 files changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_initial_plane.c b/drivers/gpu/drm/i915/display/intel_initial_plane.c
+index 7427f41e4d7e..022798baf7e0 100644
+--- a/drivers/gpu/drm/i915/display/intel_initial_plane.c
++++ b/drivers/gpu/drm/i915/display/intel_initial_plane.c
+@@ -15,6 +15,7 @@
+ #include "intel_fb.h"
+ #include "intel_frontbuffer.h"
+ #include "intel_initial_plane.h"
++#include "intel_modeset_setup.h"
+ #include "intel_parent.h"
+ #include "intel_plane.h"
+ 
+@@ -237,4 +238,7 @@ void intel_initial_plane_config(struct intel_display *display)
+ 
+ 		plane_config_fini(display, plane_config);
+ 	}
++
++	/* Failure to reconstruct the BIOS framebuffer may disable a plane. */
++	intel_display_update_hw_state(display);
+ }
+diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.c b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
+index 6aed88173770..bb8f3acd3595 100644
+--- a/drivers/gpu/drm/i915/display/intel_modeset_setup.c
++++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
+@@ -14,6 +14,7 @@
+ #include "i9xx_wm.h"
+ #include "intel_atomic.h"
+ #include "intel_bw.h"
++#include "intel_cdclk.h"
+ #include "intel_cmtg.h"
+ #include "intel_color.h"
+ #include "intel_crtc.h"
+@@ -37,6 +38,22 @@
+ #include "intel_wm.h"
+ #include "skl_watermark.h"
+ 
++/**
++ * intel_display_update_hw_state - synchronize global display accounting
++ * @display: display instance
++ *
++ * Update the global state from the current CRTC and plane state during
++ * hardware state setup, with atomic commits excluded. Call this again
++ * after non-atomic sanitization has changed the local state.
++ */
++void intel_display_update_hw_state(struct intel_display *display)
++{
++	intel_bw_update_hw_state(display);
++	/* CDCLK requirements depend on the DBUF bandwidth state. */
++	intel_dbuf_bw_update_hw_state(display);
++	intel_cdclk_update_hw_state(display);
++}
++
+ static void intel_crtc_disable_noatomic_begin(struct intel_crtc *crtc,
+ 					      struct drm_modeset_acquire_ctx *ctx)
+ {
+@@ -877,9 +894,7 @@ static void intel_modeset_readout_hw_state(struct intel_display *display)
+ 	if (DISPLAY_VER(display) >= 9)
+ 		intel_wm_get_hw_state(display);
+ 
+-	intel_bw_update_hw_state(display);
+-	intel_dbuf_bw_update_hw_state(display);
+-	intel_cdclk_update_hw_state(display);
++	intel_display_update_hw_state(display);
+ 
+ 	intel_pmdemand_init_pmdemand_params(display, pmdemand_state);
+ }
+@@ -995,6 +1010,9 @@ void intel_modeset_setup_hw_state(struct intel_display *display,
+ 		intel_wm_get_hw_state(display);
+ 	intel_wm_sanitize(display);
+ 
++	/* Sanitization may have disabled planes without an atomic commit. */
++	intel_display_update_hw_state(display);
++
+ 	for_each_intel_crtc(display, crtc) {
+ 		struct intel_crtc_state *crtc_state =
+ 			to_intel_crtc_state(crtc->base.state);
+diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.h b/drivers/gpu/drm/i915/display/intel_modeset_setup.h
+index f5e6f3ae9572..28a9165f7fca 100644
+--- a/drivers/gpu/drm/i915/display/intel_modeset_setup.h
++++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.h
+@@ -9,6 +9,7 @@
+ struct drm_modeset_acquire_ctx;
+ struct intel_display;
+ 
++void intel_display_update_hw_state(struct intel_display *display);
+ void intel_modeset_setup_hw_state(struct intel_display *display,
+ 				  struct drm_modeset_acquire_ctx *ctx);
+ 
+
+base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+-- 
+2.34.1
+
