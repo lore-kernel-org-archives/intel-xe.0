@@ -2,85 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9FA606A33A
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8880A606A6A4
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhPY3cau
+	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=R1lbtR9h
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BA7510F0AE;
-	Mon, 30 Nov 2026 14:00:10 +0000 (UTC)
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
- [209.85.216.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 48C9F10E5DD
- for <intel-xe@lists.freedesktop.org>; Sat, 28 Nov 2026 10:04:41 +0000 (UTC)
-Received: by mail-pj1-f49.google.com with SMTP id
- 98e67ed59e1d1-3b41188c8b9so5991422a91.0
- for <intel-xe@lists.freedesktop.org>; Sat, 28 Nov 2026 02:04:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795860281; x=1796465081; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=wJHu2Cmp5m4NLvlBcGUsPCjvAUhFeSDFqDBREkjtkr8=;
- b=MhPY3cauQPm6btNXWA1H8GWjeOjj1HG8dEtiEwGpOp6Vq/32aN0pIMSXv+gb5Fbrtd
- 9eXxWBUBBn6/RGDYCYL43SbKKST/zq6zEj0mip+1aCFoE7p2L6C/PBE0Q1iLEu2G4eqB
- wpZjPgv1otDm7YwZnbKmShXj37rErkU6+cfMlpHQMcI5jaKF5j+zdkLBwlo7c4/De77V
- R7ZgdYc+ViEg3HjI6U6I3qz5FpJUbGqZKt2yvbeDmx7xiSCx4sZlMmAYyolEUsNz9rUL
- c5o8M7WParfJksqZz62rToBsVung1gVTkSePpwZbkBBkHykWvLcrqdoiUQzOjR71/X+E
- UgWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795860281; x=1796465081;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=wJHu2Cmp5m4NLvlBcGUsPCjvAUhFeSDFqDBREkjtkr8=;
- b=WLqk7yVYn8FL2ruPiTvAss8KxvDP1gL5bTe+UjKLSQpvKqPRzhVFN1voE/YxC3Kc4m
- l6CyZkdCRCsuEyvbGv1FX2UOwt/n+X+C0aZZlQPMEX6toMr946IiaoxfNv0WKYM/TJkC
- vzpJ13rrEYCYCf2xf7+cN2AMpHTl4W47Z9fyjYvJeEul1SGvNZuAwpWYCuKqCwIGJJGx
- s+QokDwoVWKdL9u+jEjZcM53f25NXC9lCNdPqOKFgurpcB7OcBHmvLePEz9NeAEK27rr
- dcytmaizzUWRhjyUBFUmmT7kT0M7zU3+Uh7EzKTJAr0BZ9Qr8UR1CGLJABjIjDYDXKO/
- FVhQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGuyVPTEdriyJ6ZK5JmGg/UIPB6/uoezD7/RARI/JtBaamF12CQVUg+OdnjXAd8WTpaheXTIW+/yg==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z86EtSoXztQ4ZofAddchNe0YGUsSh7HdZmt+eE316SXB5LJrn2L
- V/VvbESuqWsUZYhfPBV9JpW6Qo1QfNtEztbAfFR3vTlkfNREpsfg5btC
-X-Gm-Gg: AZFdTZfuIB5VwHQJibl81urA+IpG/Row84GRa+yZdQcKFpjzs4g5sIRzgqEBxvewOeJ
- Z2MjGjA+Rl+9cOJxPDRQPTdvkFvuAHbcOaPwa7gzhjg/cDL4+4mXPqy6y/O57VZ9zWDFxMHHDk2
- lN3F9oIDFDlacRzXiMTsk2EgvWLJOJ4DSp5/MFU5qn5alw6hOBPonLWJ1Q1k+IGnTr9B7QCqu2n
- auW0pOPCWU7Qhi/nCuliZs258YXCc9niMo7tzCTH7HXEVvhb+oy+ndTLrnVZS0Yc6olGhPv4d32
- bnNR1wo/g2MtNkwdXIVaXZO/dmKAWr+W2XtE3azLZ+JXshRTqBuqMjBgAFQwyH71fMZHCjZmNkl
- cLrq/AWVpKbQhmfR2SNUjWIYNY+OyFjQDnpjr6jOJgiLJGsaFA2AAgJJlogfxdl6CqgRUdxZqZI
- 0H9nJLQmlC0WritI1wj0WIVogP3poZoe7L6uTrk+qm96p0Z+F89wOo08Xgy2KCU0YQ9Cu2sXYor
- RPQW9mXfGAPQX61mheMoe2pHdL8K8Af8O8QTSx+aOLQpHh2wofixghMK8J86jcRjYLyp8AI2Tg/
- TmOYMtYur1kxHCu0ehLXWNYgB+hT2elC9pO7TbHZWTkrUNDKyp5BgftFBL3NQzth4de8rxpYYLb
- 6NoveRh7GGsOToHx1844qx7ONkV075dKkdvowTarGx4pYiWj2lp5icfF+6q5aZvYYL+eaEVnxJB
- x/Z9TwEx0psqbI1R3NDArNgJYPm1BuddSuwtoRy5Y=
-X-Received: by 2002:a17:90b:3891:b0:3b4:127a:2bc2 with SMTP id
- 98e67ed59e1d1-3b41c8d9bfamr26559585a91.14.1795860280740; 
- Sat, 28 Nov 2026 02:04:40 -0800 (PST)
-Received: from LAPTOP-3B99V33A
- (ec2-18-138-229-8.ap-southeast-1.compute.amazonaws.com. [18.138.229.8])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b73b2b3sm20556526a91.2.2026.11.28.02.04.36
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 02:04:39 -0800 (PST)
-From: "Bin Luo (University of Electronic Science and Technology of China)"
- <luob87709@gmail.com>
-To: jani.nikula@linux.intel.com
-Cc: rodrigo.vivi@intel.com, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/i915/display: hold frontbuffer ref across dirtyfb
- fence callback
-Date: Sat, 28 Nov 2026 18:04:29 +0800
-Message-ID: <20261128100429.689-1-luob87709@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <8247d106ca535db291d2f85a3b8bea7956c6ccd8@intel.com>
-References: <20261127133935.1461-1-luob87709@gmail.com>
- <8247d106ca535db291d2f85a3b8bea7956c6ccd8@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4A94110F0B7;
+	Mon, 30 Nov 2026 14:00:15 +0000 (UTC)
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B43210E16B
+ for <intel-xe@lists.freedesktop.org>; Sun, 29 Nov 2026 17:36:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+ s=protonmail3; t=1795973765; x=1796232965;
+ bh=K0C76z2a7mYpFKf3D3Rsm/PVm7N7FCJxoFeoEyX1s/s=;
+ h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=R1lbtR9hzuTg7qKR5fwsAwcOXSWdyT2rLfz68r+lb+yJMtxFBZt96gL+DWkc0iDHU
+ 1KdxiuO0lsOvk4vNnc2NQjKlBMlWyod4joZkIm2GE9siU534VLnd5fTbM+XkB3930q
+ NAIlYno3H7ZEMME1jnRN5jHBLMPWfdLnXP3jg3fE1CibObHBx0PwviCk/yXvCOUMU0
+ 95yZeN7kThD4g0sQ3x4bhr/y4wYzHaPaj8BrIQCs4h7stXXnXk3gNvVIKyZl6OtWTb
+ +P/l8fMj3LPAVcPF1LP411sINx3O1p9RW4bJUxMJmaXH2At0B36//tO1lDLpIojsRw
+ +LsCsgWgcbhjQ==
+Date: Sun, 29 Nov 2026 17:36:01 +0000
+To: talesam@gmail.com, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+From: "Alex C." <cyber.papers@pm.me>
+Subject: [PATCH v1 0/4] drm/xe: MCR semaphore and TLB invalidation timeout
+ fixes for ARL
+Message-ID: <3166c8fe-aacc-4264-a88f-8888a3c3b75c@pm.me>
+Feedback-ID: 100591959:user:proton
+X-Pm-Message-ID: f2ddc4e35cb65a647f5f0294684237d785c888cf
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/alternative;
+ boundary="b1=_BERn80r4BxYY7ieOGyuyG5VZ3U13V1QOTIKQ6NGeww"
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:59:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -92,69 +47,154 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jani,
+--b1=_BERn80r4BxYY7ieOGyuyG5VZ3U13V1QOTIKQ6NGeww
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
 
-On Fri, Nov 27, 2026 at 04:17:21PM +0200, Jani Nikula wrote:
-> On Fri, 27 Nov 2026, "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com> wrote:
-> > intel_user_framebuffer_dirty() stores the raw intel_frontbuffer pointer
-> > in frontbuffer_fence_cb without taking a frontbuffer reference. If the
-> > framebuffer is destroyed and its owner frontbuffer reference is dropped
-> > before the reservation dma_fence signals,
-> > intel_user_framebuffer_fence_wake() passes a freed intel_frontbuffer
-> > pointer to intel_frontbuffer_queue_flush(), causing a use-after-free.
-> 
-> Please describe a real world scenario where this "if" can happen.
+UmU6IFtQQVRDSCB2MSAyLzRdIGRybS94ZS9tY3I6IFNhbml0aXplIHN0ZWVyaW5nIHNlbWFwaG9y
+ZSBvbiBHVCByZXN1bWUKCkhpIFRhbGVzLCBNYXR0IGFuZCBYZSBkZXZlbG9wZXJzLAoKSSB3YW50
+ZWQgdG8gZm9sbG93IHVwIG9uIHRoaXMgcGF0Y2ggc2VyaWVzIGJlY2F1c2UgSSBhbSBleHBlcmll
+bmNpbmcgdGhlIHNhbWUgTUNSIHNlbWFwaG9yZSB0aW1lb3V0IG9uIGFub3RoZXIgQXJyb3cgTGFr
+ZSBzeXN0ZW0uCgpNeSBoYXJkd2FyZSBhbmQgc29mdHdhcmU6CgotCgpMZW5vdm8gVGhpbmtCb29r
+IDE0IEc3KyBJQUgKCi0KCkludGVsIENvcmUgVWx0cmEgNyAyNTVICgotCgpJbnRlbCBpbnRlZ3Jh
+dGVkIEdQVSwgUENJIElEIDgwODY6N2Q1MSAoQXJyb3cgTGFrZSkKCi0KClhlIGRyaXZlciwgc2Vs
+ZWN0ZWQgdXNpbmcgeGUuZm9yY2VfcHJvYmU9N2Q1MQoKLQoKQXJjaCBMaW51eCwga2VybmVsIDcu
+My42LWFyY2gxLTEKCi0KCkdOT01FIG9uIFdheWxhbmQKCi0KClMyaWRsZSBzdXNwZW5kL3Jlc3Vt
+ZQoKQWZ0ZXIgYSBsaWQtY2xvc2UgUzJpZGxlIGN5Y2xlLCB0aGUgZm9sbG93aW5nIHdhcm5pbmcg
+b2NjdXJzIG9uIHJlc3VtZToKCnhlIDAwMDA6MDA6MDIuMDogW2RybV0gVGlsZTA6IEdUMTogV0FS
+Tl9PTl9PTkNFKHJldCA9PSAtMTEwKQoKV0FSTklORzogZHJpdmVycy9ncHUvZHJtL3hlL3hlX2d0
+X21jci5jOjcxNwphdCBtY3JfbG9jaysweGFiLzB4ZDAgW3hlXQoKUklQOiBtY3JfbG9jaysweGM0
+LzB4ZDAgW3hlXQoKeGVfZ3RfbWNyX211bHRpY2FzdF93cml0ZQpwcm9ncmFtX3BhdF9tY3IKZG9f
+Z3RfcmVzdGFydAp4ZV9ndF9yZXN1bWUKeGVfcG1fcmVzdW1lCgpUaGlzIHdhcyByZWNvcmRlZCBv
+biBOb3ZlbWJlciAyOSwgMjAyNiwgaW1tZWRpYXRlbHkgYWZ0ZXIgcmVzdW1pbmcgZnJvbSBTMmlk
+bGUuCgpUaGUgaGFyZHdhcmUsIFBDSSBJRCwgcmVzdW1lIHBhdGggYW5kIHdhcm5pbmcgYXBwZWFy
+IHRvIG1hdGNoIHRoZSBwcm9ibGVtIGRlc2NyaWJlZCBpbiB0aGlzIHBhdGNoIHNlcmllcy4KCkkg
+YWxzbyBub3RpY2VkIE5hdm9uIEpvaG4gTHVrb3NlJ3MgT2N0b2JlciA0IHRlc3RpbmcgcmVwb3J0
+IG9uIGEgTGVub3ZvIFlvZ2EgUHJvIDcgd2l0aCB0aGUgc2FtZSA3ZDUxIEdQVS4gUGFydGljdWxh
+cmx5IGVuY291cmFnaW5nIHdhcyB0aGUgcmVzdWx0IHRoYXQgcGF0Y2ggMiBhbG9uZSBlbGltaW5h
+dGVkIHRoZSB3YXJuaW5nLCB3aXRoIGluc3RydW1lbnRhdGlvbiBjb25maXJtaW5nIHRoYXQgR1Qx
+J3Mgc3RlZXJpbmcgc2VtYXBob3JlIHJlbWFpbmVkIGhlbGQgYmVmb3JlIHRoZSBmaXguCgpJIGFt
+IGludGVyZXN0ZWQgaW4gdGhpcyBiZWNhdXNlIEkgaGF2ZSBhbHNvIGV4cGVyaWVuY2VkIGludGVy
+bWl0dGVudCBwZXJmb3JtYW5jZSBkZWdyYWRhdGlvbiBhZnRlciBleHRlbmRlZCBvcGVyYXRpb24g
+YW5kIHN1c3BlbmQvcmVzdW1lIGN5Y2xlcywgaW5jbHVkaW5nIHN0dXR0ZXJpbmcgZHVyaW5nIFN0
+ZWFtIHZpZGVvIHBsYXliYWNrIGFuZCBvY2Nhc2lvbmFsIGRlc2t0b3AgcmVzcG9uc2l2ZW5lc3Mg
+cHJvYmxlbXMuIEkgaGF2ZW4ndCB5ZXQgZXN0YWJsaXNoZWQgY29uY2x1c2l2ZWx5IHRoYXQgdGhl
+IE1DUiB3YXJuaW5nIGNhdXNlcyB0aG9zZSBzeW1wdG9tcywgYnV0IHRoZSByZXByb2R1Y2libGUg
+a2VybmVsIHdhcm5pbmcgbWFrZXMgdGhpcyBhIHBhcnRpY3VsYXJseSByZWxldmFudCBpc3N1ZSB0
+byBpbnZlc3RpZ2F0ZS4KCkNvdWxkIHlvdSBwbGVhc2UgcHJvdmlkZSBhbiB1cGRhdGUgb24gdGhl
+IHN0YXR1cyBvZiB0aGlzIGZpeD8KCkluIHBhcnRpY3VsYXI6CgotCgpJcyBwYXRjaCAyLzQsIGRy
+bS94ZS9tY3I6IFNhbml0aXplIHN0ZWVyaW5nIHNlbWFwaG9yZSBvbiBHVCByZXN1bWUsIHN0aWxs
+IGJlaW5nIGNvbnNpZGVyZWQgZm9yIHVwc3RyZWFtIGludGVncmF0aW9uPwoKLQoKV291bGQgaXQg
+bWFrZSBzZW5zZSB0byBzdWJtaXQgdGhpcyBwYXRjaCBpbmRlcGVuZGVudGx5IG9mIHRoZSByZXN0
+IG9mIHRoZSBvcmlnaW5hbCBzZXJpZXMsIGdpdmVuIHRoZSBzdWJzZXF1ZW50IHRlc3RpbmcgcmVz
+dWx0cz8KCi0KCklzIHRoZXJlIGFueSByZW1haW5pbmcgdGVjaG5pY2FsIG9yIHBsYXRmb3JtLXN1
+cHBvcnQgY29uY2VybiBwcmV2ZW50aW5nIGl0cyBhY2NlcHRhbmNlPwoKLQoKR2l2ZW4gdGhhdCB0
+aGUgTGludXggNy40IG1lcmdlIHdpbmRvdyBoYXMgY2xvc2VkLCBpcyB0aGVyZSBhIHBvc3NpYmls
+aXR5IG9mIGluY2x1ZGluZyB0aGlzIGFzIGEgYnVnIGZpeCBkdXJpbmcgdGhlIDcuNCByZWxlYXNl
+LWNhbmRpZGF0ZSBjeWNsZSwgb3Igd291bGQgYSBsYXRlciBrZXJuZWwgZGV2ZWxvcG1lbnQgY3lj
+bGUgYmUgdGhlIG1vcmUgcmVhbGlzdGljIHRhcmdldD8KCkkgdW5kZXJzdGFuZCB0aGF0IGludGVn
+cmF0aW9uIGRlcGVuZHMgb24gcmV2aWV3LCB0ZXN0aW5nIGFuZCBtYWludGFpbmVyIGF2YWlsYWJp
+bGl0eSwgYW5kIEkgYW0gbm90IGV4cGVjdGluZyBhIGd1YXJhbnRlZWQgcmVsZWFzZSBkYXRlLiBF
+dmVuIGFuIGluZGljYXRpb24gb2YgdGhlIGN1cnJlbnQgc3RhdHVzIGFuZCB0aGUgbGlrZWx5IG5l
+eHQgc3RlcHMgd291bGQgYmUgZ3JlYXRseSBhcHByZWNpYXRlZC4KCkkgd291bGQgYWxzbyBiZSBo
+YXBweSB0byBwcm92aWRlIGFkZGl0aW9uYWwgbG9ncyBvciBkaWFnbm9zdGljIGluZm9ybWF0aW9u
+LgoKVGhhbmsgeW91IGZvciB5b3VyIHdvcmsgb24gdGhlIFhlIGRyaXZlciBhbmQgZm9yIGludmVz
+dGlnYXRpbmcgdGhpcyBpc3N1ZS4KCkJlc3QgcmVnYXJkcwoKQWxleA==
 
-1. Framebuffer fb1 is currently scanned out on a plane (so
-   atomic_read(&front->bits) != 0), and its BO has an unsignaled write
-   dma_fence in obj->resv:
-   - On xe, any normal in-flight GPU render job to fb1's BO suffices,
-     because xe_frontbuffer has no i915_active front->write tracker
-     holding a reference to front.
-   - On i915 (as well as xe), an imported DMA-BUF / PRIME fence from
-     another GPU or a sync_file imported via DMA_BUF_IOCTL_IMPORT_SYNC_FILE
-     likewise does not take a frontbuffer reference via front->write.
+--b1=_BERn80r4BxYY7ieOGyuyG5VZ3U13V1QOTIKQ6NGeww
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
 
-2. Userspace issues DRM_IOCTL_MODE_DIRTYFB on fb1:
-   - intel_user_framebuffer_dirty() fetches the unsignaled singleton
-     fence from obj->resv, attaches intel_user_framebuffer_fence_wake()
-     with the raw cb->front pointer, and returns 0.
-   - drm_mode_dirtyfb_ioctl() immediately drops its temporary fb1
-     reference via drm_framebuffer_put(fb1).
+PCFET0NUWVBFIGh0bWw+DQo8aHRtbD4NCiAgPGhlYWQ+DQoNCiAgICA8bWV0YSBodHRwLWVxdWl2
+PSJjb250ZW50LXR5cGUiIGNvbnRlbnQ9InRleHQvaHRtbDsgY2hhcnNldD1VVEYtOCI+DQogIDwv
+aGVhZD4NCiAgPGJvZHk+DQogICAgPHA+UmU6IFtQQVRDSCB2MSAyLzRdIGRybS94ZS9tY3I6IFNh
+bml0aXplIHN0ZWVyaW5nIHNlbWFwaG9yZSBvbiBHVA0KICAgICAgcmVzdW1lPGJyPg0KICAgICAg
+PGJyPg0KICAgIDwvcD4NCiAgICA8cCBkYXRhLXBtLXNsaWNlPSIxIDEgW10iPjxzcGFuPkhpIFRh
+bGVzLCBNYXR0IGFuZCBYZSBkZXZlbG9wZXJzLDwvc3Bhbj48L3A+DQogICAgPHA+PHNwYW4+SSB3
+YW50ZWQgdG8gZm9sbG93IHVwIG9uIHRoaXMgcGF0Y2ggc2VyaWVzIGJlY2F1c2UgSSBhbQ0KICAg
+ICAgICBleHBlcmllbmNpbmcgdGhlIHNhbWUgTUNSIHNlbWFwaG9yZSB0aW1lb3V0IG9uIGFub3Ro
+ZXIgQXJyb3cNCiAgICAgICAgTGFrZSBzeXN0ZW0uPC9zcGFuPjwvcD4NCiAgICA8cD48c3Ryb25n
+PjxzcGFuPk15IGhhcmR3YXJlIGFuZCBzb2Z0d2FyZTo8L3NwYW4+PC9zdHJvbmc+PC9wPg0KICAg
+IDx1bCBkYXRhLXNwcmVhZD0iZmFsc2UiPg0KICAgICAgPGxpPg0KICAgICAgICA8cD48c3Bhbj5M
+ZW5vdm8gVGhpbmtCb29rIDE0IEc3KyBJQUg8L3NwYW4+PC9wPg0KICAgICAgPC9saT4NCiAgICAg
+IDxsaT4NCiAgICAgICAgPHA+PHNwYW4+SW50ZWwgQ29yZSBVbHRyYSA3IDI1NUg8L3NwYW4+PC9w
+Pg0KICAgICAgPC9saT4NCiAgICAgIDxsaT4NCiAgICAgICAgPHA+PHNwYW4+SW50ZWwgaW50ZWdy
+YXRlZCBHUFUsIFBDSSBJRCA8L3NwYW4+PGNvZGUgZGlyPSJsdHIiPjxzcGFuPjgwODY6N2Q1MTwv
+c3Bhbj48L2NvZGU+PHNwYW4+DQogICAgICAgICAgICAoQXJyb3cgTGFrZSk8L3NwYW4+PC9wPg0K
+ICAgICAgPC9saT4NCiAgICAgIDxsaT4NCiAgICAgICAgPHA+PHNwYW4+WGUgZHJpdmVyLCBzZWxl
+Y3RlZCB1c2luZyA8L3NwYW4+PGNvZGUgZGlyPSJsdHIiPjxzcGFuPnhlLmZvcmNlX3Byb2JlPTdk
+NTE8L3NwYW4+PC9jb2RlPjwvcD4NCiAgICAgIDwvbGk+DQogICAgICA8bGk+DQogICAgICAgIDxw
+PjxzcGFuPkFyY2ggTGludXgsIGtlcm5lbCA8L3NwYW4+PGNvZGUgZGlyPSJsdHIiPjxzcGFuPjcu
+My42LWFyY2gxLTE8L3NwYW4+PC9jb2RlPjwvcD4NCiAgICAgIDwvbGk+DQogICAgICA8bGk+DQog
+ICAgICAgIDxwPjxzcGFuPkdOT01FIG9uIFdheWxhbmQ8L3NwYW4+PC9wPg0KICAgICAgPC9saT4N
+CiAgICAgIDxsaT4NCiAgICAgICAgPHA+PHNwYW4+UzJpZGxlIHN1c3BlbmQvcmVzdW1lPC9zcGFu
+PjwvcD4NCiAgICAgIDwvbGk+DQogICAgPC91bD4NCiAgICA8cD48c3Bhbj5BZnRlciBhIGxpZC1j
+bG9zZSBTMmlkbGUgY3ljbGUsIHRoZSBmb2xsb3dpbmcgd2FybmluZw0KICAgICAgICBvY2N1cnMg
+b24gcmVzdW1lOjwvc3Bhbj48L3A+DQogICAgPHByZT48Y29kZSBjbGFzcz0ibGFuZ3VhZ2UtdGV4
+dCI+PHNwYW4+eGUgMDAwMDowMDowMi4wOiBbZHJtXSBUaWxlMDogR1QxOiBXQVJOX09OX09OQ0Uo
+cmV0ID09IC0xMTApDQoNCldBUk5JTkc6IGRyaXZlcnMvZ3B1L2RybS94ZS94ZV9ndF9tY3IuYzo3
+MTcNCmF0IG1jcl9sb2NrKzB4YWIvMHhkMCBbeGVdDQoNClJJUDogbWNyX2xvY2srMHhjNC8weGQw
+IFt4ZV0NCg0KeGVfZ3RfbWNyX211bHRpY2FzdF93cml0ZQ0KcHJvZ3JhbV9wYXRfbWNyDQpkb19n
+dF9yZXN0YXJ0DQp4ZV9ndF9yZXN1bWUNCnhlX3BtX3Jlc3VtZTwvc3Bhbj48L2NvZGU+PC9wcmU+
+DQogICAgPHA+PHNwYW4+VGhpcyB3YXMgcmVjb3JkZWQgb24gTm92ZW1iZXIgMjksIDIwMjYsIGlt
+bWVkaWF0ZWx5IGFmdGVyDQogICAgICAgIHJlc3VtaW5nIGZyb20gUzJpZGxlLjwvc3Bhbj48L3A+
+DQogICAgPHA+PHNwYW4+VGhlIGhhcmR3YXJlLCBQQ0kgSUQsIHJlc3VtZSBwYXRoIGFuZCB3YXJu
+aW5nIGFwcGVhciB0bw0KICAgICAgICBtYXRjaCB0aGUgcHJvYmxlbSBkZXNjcmliZWQgaW4gdGhp
+cyBwYXRjaCBzZXJpZXMuPC9zcGFuPjwvcD4NCiAgICA8cD48c3Bhbj5JIGFsc28gbm90aWNlZCBO
+YXZvbiBKb2huIEx1a29zZSdzIE9jdG9iZXIgNCB0ZXN0aW5nIHJlcG9ydA0KICAgICAgICBvbiBh
+IExlbm92byBZb2dhIFBybyA3IHdpdGggdGhlIHNhbWUgN2Q1MSBHUFUuIFBhcnRpY3VsYXJseQ0K
+ICAgICAgICBlbmNvdXJhZ2luZyB3YXMgdGhlIHJlc3VsdCB0aGF0IHBhdGNoIDIgYWxvbmUgZWxp
+bWluYXRlZCB0aGUNCiAgICAgICAgd2FybmluZywgd2l0aCBpbnN0cnVtZW50YXRpb24gY29uZmly
+bWluZyB0aGF0IEdUMSdzIHN0ZWVyaW5nDQogICAgICAgIHNlbWFwaG9yZSByZW1haW5lZCBoZWxk
+IGJlZm9yZSB0aGUgZml4Ljwvc3Bhbj48L3A+DQogICAgPHA+PHNwYW4+SSBhbSBpbnRlcmVzdGVk
+IGluIHRoaXMgYmVjYXVzZSBJIGhhdmUgYWxzbyBleHBlcmllbmNlZA0KICAgICAgICBpbnRlcm1p
+dHRlbnQgcGVyZm9ybWFuY2UgZGVncmFkYXRpb24gYWZ0ZXIgZXh0ZW5kZWQgb3BlcmF0aW9uDQog
+ICAgICAgIGFuZCBzdXNwZW5kL3Jlc3VtZSBjeWNsZXMsIGluY2x1ZGluZyBzdHV0dGVyaW5nIGR1
+cmluZyBTdGVhbQ0KICAgICAgICB2aWRlbyBwbGF5YmFjayBhbmQgb2NjYXNpb25hbCBkZXNrdG9w
+IHJlc3BvbnNpdmVuZXNzIHByb2JsZW1zLiBJDQogICAgICAgIGhhdmVuJ3QgeWV0IGVzdGFibGlz
+aGVkIGNvbmNsdXNpdmVseSB0aGF0IHRoZSBNQ1Igd2FybmluZyBjYXVzZXMNCiAgICAgICAgdGhv
+c2Ugc3ltcHRvbXMsIGJ1dCB0aGUgcmVwcm9kdWNpYmxlIGtlcm5lbCB3YXJuaW5nIG1ha2VzIHRo
+aXMgYQ0KICAgICAgICBwYXJ0aWN1bGFybHkgcmVsZXZhbnQgaXNzdWUgdG8gaW52ZXN0aWdhdGUu
+PC9zcGFuPjwvcD4NCiAgICA8cD48c3Bhbj48Yj5Db3VsZCB5b3UgcGxlYXNlIHByb3ZpZGUgYW4g
+dXBkYXRlIG9uIHRoZSBzdGF0dXMgb2YgdGhpcw0KICAgICAgICAgIGZpeD88L2I+PC9zcGFuPjwv
+cD4NCiAgICA8cD48c3Bhbj5JbiBwYXJ0aWN1bGFyOjwvc3Bhbj48L3A+DQogICAgPG9sIGRhdGEt
+c3ByZWFkPSJmYWxzZSIgc3RhcnQ9IjEiPg0KICAgICAgPGxpPg0KICAgICAgICA8cD48c3Bhbj5J
+cyBwYXRjaCAyLzQsIDwvc3Bhbj48Y29kZSBkaXI9Imx0ciI+PHNwYW4+ZHJtL3hlL21jcjoNCiAg
+ICAgICAgICAgICAgU2FuaXRpemUgc3RlZXJpbmcgc2VtYXBob3JlIG9uIEdUIHJlc3VtZTwvc3Bh
+bj48L2NvZGU+PHNwYW4+LA0KICAgICAgICAgICAgPGI+c3RpbGwgYmVpbmcgY29uc2lkZXJlZCBm
+b3IgdXBzdHJlYW0gaW50ZWdyYXRpb24/PC9iPjwvc3Bhbj48L3A+DQogICAgICA8L2xpPg0KICAg
+ICAgPGxpPg0KICAgICAgICA8cD48c3Bhbj48Yj5Xb3VsZCBpdCBtYWtlIHNlbnNlIHRvIHN1Ym1p
+dCB0aGlzIHBhdGNoDQogICAgICAgICAgICAgIGluZGVwZW5kZW50bHkgb2YgdGhlIHJlc3Qgb2Yg
+dGhlIG9yaWdpbmFsIHNlcmllcywgZ2l2ZW4NCiAgICAgICAgICAgICAgdGhlIHN1YnNlcXVlbnQg
+dGVzdGluZyByZXN1bHRzPzwvYj48L3NwYW4+PC9wPg0KICAgICAgPC9saT4NCiAgICAgIDxsaT4N
+CiAgICAgICAgPHA+PHNwYW4+SXMgdGhlcmUgYW55IHJlbWFpbmluZyB0ZWNobmljYWwgb3IgcGxh
+dGZvcm0tc3VwcG9ydA0KICAgICAgICAgICAgY29uY2VybiBwcmV2ZW50aW5nIGl0cyBhY2NlcHRh
+bmNlPzwvc3Bhbj48L3A+DQogICAgICA8L2xpPg0KICAgICAgPGxpPg0KICAgICAgICA8cD48c3Bh
+bj48Yj5HaXZlbiB0aGF0IHRoZSBMaW51eCA3LjQgbWVyZ2Ugd2luZG93IGhhcyBjbG9zZWQsIGlz
+DQogICAgICAgICAgICAgIHRoZXJlIGEgcG9zc2liaWxpdHkgb2YgaW5jbHVkaW5nIHRoaXMgYXMg
+YSBidWcgZml4IGR1cmluZw0KICAgICAgICAgICAgICB0aGUgNy40IHJlbGVhc2UtY2FuZGlkYXRl
+IGN5Y2xlLCBvciB3b3VsZCBhIGxhdGVyIGtlcm5lbA0KICAgICAgICAgICAgICBkZXZlbG9wbWVu
+dCBjeWNsZSBiZSB0aGUgbW9yZSByZWFsaXN0aWMgdGFyZ2V0PzwvYj48L3NwYW4+PC9wPg0KICAg
+ICAgPC9saT4NCiAgICA8L29sPg0KICAgIDxwPjxzcGFuPkkgdW5kZXJzdGFuZCB0aGF0IGludGVn
+cmF0aW9uIGRlcGVuZHMgb24gcmV2aWV3LCB0ZXN0aW5nDQogICAgICAgIGFuZCBtYWludGFpbmVy
+IGF2YWlsYWJpbGl0eSwgYW5kIEkgYW0gbm90IGV4cGVjdGluZyBhIGd1YXJhbnRlZWQNCiAgICAg
+ICAgcmVsZWFzZSBkYXRlLiBFdmVuIGFuIGluZGljYXRpb24gb2YgdGhlIGN1cnJlbnQgc3RhdHVz
+IGFuZCB0aGUNCiAgICAgICAgbGlrZWx5IG5leHQgc3RlcHMgd291bGQgYmUgZ3JlYXRseSBhcHBy
+ZWNpYXRlZC48L3NwYW4+PC9wPg0KICAgIDxwPjxzcGFuPkkgd291bGQgYWxzbyBiZSBoYXBweSB0
+byBwcm92aWRlIGFkZGl0aW9uYWwgbG9ncyBvcg0KICAgICAgICBkaWFnbm9zdGljIGluZm9ybWF0
+aW9uLjwvc3Bhbj48L3A+DQogICAgPHA+PHNwYW4+VGhhbmsgeW91IGZvciB5b3VyIHdvcmsgb24g
+dGhlIFhlIGRyaXZlciBhbmQgZm9yDQogICAgICAgIGludmVzdGlnYXRpbmcgdGhpcyBpc3N1ZS48
+L3NwYW4+PC9wPg0KICAgIDxwPjxzcGFuPkJlc3QgcmVnYXJkczwvc3Bhbj48L3A+DQogICAgPHA+
+PHNwYW4+QWxleDwvc3Bhbj48L3A+DQogICAgPHA+PGJyPg0KICAgIDwvcD4NCiAgPC9ib2R5Pg0K
+PC9odG1sPg0K
 
-3. Before that fence signals (e.g., a render job taking >1 vblank or a
-   slow/stalled external DMA-BUF fence), userspace flips the plane to
-   another framebuffer fb2 (or disables the CRTC / closes the DRM fd)
-   and removes fb1 via DRM_IOCTL_MODE_RMFB (or drm_fb_release()).
-   - The atomic commit only waits on fb2's fence (if any) and the
-     vblank, not on the old fb1's obj->resv fences.
 
-4. Once vblank completes, intel_cleanup_plane_fb() drops the plane's
-   reference to fb1, fb1's refcount hits zero, and
-   intel_user_framebuffer_destroy() calls
-   intel_parent_frontbuffer_put(display, intel_fb->frontbuffer).
-   - Because nothing else holds a reference to front (on xe,
-     intel_fb->frontbuffer is the sole reference until
-     intel_frontbuffer_queue_flush() runs; on i915, foreign DMA-BUF
-     fences do not hold front->write), frontbuffer_release() frees
-     front (kfree() on xe, kfree_rcu() on i915) while cb->base is still
-     attached to the unsignaled fence.
+--b1=_BERn80r4BxYY7ieOGyuyG5VZ3U13V1QOTIKQ6NGeww--
 
-5. When the fence later signals (normal completion or GPU reset),
-   intel_user_framebuffer_fence_wake() passes the freed cb->front to
-   intel_frontbuffer_queue_flush().
-
-If you agree this scenario is worth fixing, I can also send a v3 that
-includes this scenario in the commit message and removes the now-unused
-intel_frontbuffer_queue_flush() / intel_frontbuffer_flush_work() /
-flush_work dead code noted by Sashiko.
-
-Best regards,
-Bin Luo
