@@ -2,159 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A066D606A325
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 09:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA397606A320
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 09:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FPXeyPhS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iVgsoaCk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6339F10EDD5;
-	Mon, 30 Nov 2026 09:23:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B721710EDD5
- for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 09:23:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6B5D010EDE7;
+	Mon, 30 Nov 2026 09:25:01 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0054E10EDE7
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 09:24:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796030586; x=1827566586;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=rioA8HuIzwMNV4gwZXfnsaYx689U34dSrB+5rTcvsYI=;
- b=FPXeyPhS1W/fOWG2rKKTnkL0qfeZO3cK2LxMC0hlfSMtRc3vQKMsxslx
- XSYrrC0WfFu1kVUl95kuAowPSH8eStVj+u9Pwks0qygxvcm/NtSOxkOfS
- Bp04o9pvo43jFPsHi5mZ8zZgjqB8hqp2Nn2/wPza8iJO4JrzuZ7VeLxfy
- K+dPBGhyAB/15ancEmc4Zu2NpJ/LH53zO+ke4XTgCoxZamixGSJuVEEzH
- jJ3igwC9LtHdPYcz1mMiKSwlIahvmALuQU6EB6HLwG70YwsMdtq2LBf96
- zuErRMIPhLq9ZVjUEvsMNhEe6uRIg2fBxEVr/NjB6LqeOmOld1vexYJNf Q==;
-X-CSE-ConnectionGUID: 9ESV+fjMRHKJVa1TMuKG7Q==
-X-CSE-MsgGUID: qF3wkMzRQO6OpOwhA8jyDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4767592"
+ t=1796030696; x=1827566696;
+ h=message-id:date:subject:from:to:cc:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=jkiTfGws8qCIXR24aKh7/MEUjSKQ2TOFDFzSNp0na3g=;
+ b=iVgsoaCkUVZUrCHYhVZOqvGhUl43twUNM6exQKJlAnJEaL7hW1cnAAhs
+ 0FnWb+YXiPrx/tvcahAYXLf01doIjX9iz0iI7acMtiyAvBnb+LqLTH0hw
+ 3bV6lhXqDtl/AKUpaV6/b6JQlvwQ+1CY9gQMNbjq3wN8sjtMKTfdLoUWG
+ XX4rZGqIIaHzyEIi+HzmoeSK5eeyKa8ravvOAzkNiHG/3dOPqAcQsdtfD
+ xEPzT2fSlQ2zJcndWzbHB7merSvyIIlnNQFJoj1ozc56ngZ5TuQhnrtgP
+ D13aBF/XS5jturMDRAkZXUWDs92kYUxb//+6iX0515h7XuLbnE3o3Xoj5 g==;
+X-CSE-ConnectionGUID: FQjrBpU/TDizX1NUQG3pzA==
+X-CSE-MsgGUID: tO+t4Sp5RACZC79OoF1Y7A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4914657"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4767592"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 01:23:06 -0800
-X-CSE-ConnectionGUID: S6r5bhfVRGmGrBtzwZGZjw==
-X-CSE-MsgGUID: rk5hf3iMQESGq12Cw8WscQ==
+   d="scan'208";a="4914657"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 01:24:55 -0800
+X-CSE-ConnectionGUID: 5I9tnGvATxSZbFRV8xs6KA==
+X-CSE-MsgGUID: e2ilKEUvQfOXrFa4zR+SRw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="13058159"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 01:23:05 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12876367"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 01:24:53 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 01:23:04 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 30 Nov 2026 01:24:52 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 01:23:04 -0800
-Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.26) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 01:24:52 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.65) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 01:23:04 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 01:24:52 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=e0kA51noRj2rXKNuZfKgKZmFcQRPL7RNe+oZKWTQn0nb0/WcEOMwp0MH7ZIvQgzI30kfWcCK0RBk9oYxOO3RRSuI+/1gUBmdALI7LMbHwV6XAsp+oa3jPlZp6UfHvaifHPPmm1DpCkEDVK6gTHxur85snPxQJRBbfkeLm5iRa1aotB5Jn/o4wy3Je1q+2nrFPnz/1EzeQEzfnqzm3eB4rwAo/mR8Y4hFrd11OA2Lt4jvApstTYGStDB4zDF9xRHHf2RsvDMqp2Si6EAvDGv3fV2ZnosRqXIeHygtqynFs6Lp5awpaxgfB1QnIv1TWC6jFHZSJcMB8k9jz7mUIYkW/A==
+ b=uqotl+icO9kjJXNidBj4oBPb/NCxJWyOsTGkkI51CTa0LodpfNt/iLdOjz8d7Pq/WPPdL4KPp83vS0x8ycSYEhYv2BCjonzYFwldgedBrR+pHSUHB+A0692Rhwt8dODZMZ/FV/rfqkohHIQloqORfiJEsiAj+wj6JGS57X4D0XZmhCicPdJHO6Ra42rcxqPzzyiheA4AAuvSNBW9WaMecX7RN++VWpabORKpg08rp92zZ9TGm9DWTDcLzlWX1A6wMMcLEysBKTsbPQgZd6E1NnV/Olq1jby06qA6JxoSzmCygHe9Z+pmn94Rx/ygGKaLnLpkhvg/ZgqioGlpkl1hNQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rioA8HuIzwMNV4gwZXfnsaYx689U34dSrB+5rTcvsYI=;
- b=dL1gK3ERQkV76sOziDb1jFHoeAiDwcDDOhkglBXixKTM1aWI/ZrIssAEon3zH8BS5q/Wvs5LwyXEd0iziNzn6J/k+Z632SCkk0V5fR+tJOvBfzLPHtWWlewfvvhRdgzJgEHccpZHTBNhwRqQagA4ep1Y/gApJUwAP0VRlbZ+Tb+DZjhbNqe6Inlst0+DZ5EqiNriBAZN9AVqMW+7m1BLRmWUBKN6S+fGBDupY9b5YeJKOnAUFGK2SrBH3n4xDn0YieIByWQa+H5fMQ3wW6v3wZGqakx5oUlPSb2ZVHsNyGYGA33L6tbvgtvZzgxg9/HeCxgnHOy3zMvgfh8McC1Deg==
+ bh=jkiTfGws8qCIXR24aKh7/MEUjSKQ2TOFDFzSNp0na3g=;
+ b=uvTArk9WJ1lDH8oWkJRTPuVnhaWceEQfklnrEDpxD3h17n8OcgDShaS0RgQHRn35KEA2iI2tY5Xi9sOLxBrO4U3lpdP29dYME+9VHGzfp1rVXhfmQK1ZGSDKX1moT1XW9a439xaYDBha60hWVYLgCDlzpw2wq+tetF2WI3CzXSyVW10ZVBtk3UgmHFv04AJYkyP3SJA4U08V60jsZ/4TOMQKBEpBB2+p5nF+WV4aMOrxU6SuM1owYSnDloZsGKzHkh15aAfkkg39dMKLXfraKK5I6yiJRVlfEfc2Ndx+ZNp8q4TsKVnt92Py7T5U8ff1yR+OFuUMkFOoxNWkn+1dxw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by PH0PR11MB5143.namprd11.prod.outlook.com (2603:10b6:510:3f::15)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 09:23:02 +0000
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0662.001; Mon, 30 Nov 2026
- 09:23:02 +0000
-Date: Mon, 30 Nov 2026 10:22:57 +0100
-From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
-To: Gustavo Sousa <gustavo.sousa@intel.com>
-CC: Varun Gupta <varun.gupta@intel.com>, <intel-xe@lists.freedesktop.org>,
- <matthew.d.roper@intel.com>, <tilak.tirumalesh.tangudu@intel.com>,
- <tejas.upadhyay@intel.com>
-Subject: Re: [PATCH 1/2] drm/xe/xe3p_lpg: Implement Wa_14028597154
-Message-ID: <20261130092257.2j7wmoqsdkpyl2na@intel.com>
-References: <20261124130657.800225-4-varun.gupta@intel.com>
- <20261124130657.800225-5-varun.gupta@intel.com>
- <878q2ga9sq.fsf@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Received: from BN0PR11MB5709.namprd11.prod.outlook.com (2603:10b6:408:148::6)
+ by SJ5PPF8AFAE74CF.namprd11.prod.outlook.com
+ (2603:10b6:a0f:fc02::841) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 09:24:50 +0000
+Received: from BN0PR11MB5709.namprd11.prod.outlook.com
+ ([fe80::ad31:3f30:20b8:26c]) by BN0PR11MB5709.namprd11.prod.outlook.com
+ ([fe80::ad31:3f30:20b8:26c%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 09:24:49 +0000
+Message-ID: <764028c2-d0f3-4d56-9a85-a2ee440f5b7a@intel.com>
+Date: Mon, 30 Nov 2026 14:54:39 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V3 1/3] drm/xe/vram: add decay-based reinstatement of
+ soft-offlined VRAM pages
+From: "Yadav, Arvind" <arvind.yadav@intel.com>
+To: Tejas Upadhyay <tejas.upadhyay@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: <himal.prasad.ghimiray@intel.com>, <matthew.brost@intel.com>
+References: <20261126104552.3890797-5-tejas.upadhyay@intel.com>
+ <20261126104552.3890797-6-tejas.upadhyay@intel.com>
+ <158dae12-29ea-4b74-be54-48bbe4d35aff@intel.com>
+Content-Language: en-US
+In-Reply-To: <158dae12-29ea-4b74-be54-48bbe4d35aff@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <878q2ga9sq.fsf@intel.com>
-X-ClientProxiedBy: TL0P290CA0011.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::13) To PH8PR11MB8039.namprd11.prod.outlook.com
- (2603:10b6:510:25f::18)
+X-ClientProxiedBy: MA5P287CA0034.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:17a::11) To BN0PR11MB5709.namprd11.prod.outlook.com
+ (2603:10b6:408:148::6)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|PH0PR11MB5143:EE_
-X-MS-Office365-Filtering-Correlation-Id: dff15fd4-e64e-44f9-65c5-08df4ec3883d
+X-MS-TrafficTypeDiagnostic: BN0PR11MB5709:EE_|SJ5PPF8AFAE74CF:EE_
+X-MS-Office365-Filtering-Correlation-Id: 645fa1b8-5106-4dcf-3789-08df4ec3c7fb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|23010399003|366016|4143699003|6133799003|18002099003|22082099003|3023799007|10067099003|260925022911599003|260925021911599003|260925021311599003|11063799006|56012099006|261028144727099003|261102123227099003|261022113327099003|261022105027099003|261022075727099003|261022115727099003|261026121527099003|261026140227099003|261021130227099003|261021123027099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: xnDKbEIfbQ+Sbq2+6NJR5ZZ6nKVP6hTkvnFaq9tWPm2/Z8TaJkftOFE6/9cL5ol0v7IGLqjUgiGO/SZ668QdIiF0DRwmVEEhFW6U9oIuTPJGqvgg2VbpP3lElh/7iXpgVJ7LCAG5x1sgh4IzSwToKSV4mSO2eek/vBjgLUkdjqtvaIRFFw62WxBjYBN/oZRiw1ZFqWaN2tZHRSr7yfUDYLUGptJKZbf2vJNvmsuFxsOxBdUNOVfebsZQck/C+VF7WLiv+ZpthMNR9hFPDxM6nz7EgcreSOdeNxh5QCVG+aoLdkB0JjnWnJp/7prNQBE/TNdbdOJk5Q1CX3VlESEKVmsy8pDdPcwcyPfmHdOY5BDqBCnGnNG03cVCXoo9tpHMSIdD+NBQGF1S1L+6SWiiQ2CkNHgo9gVwum8vcI/VyhnPMHllK9rFGncaXTLeUHesM8nU56LMDGkyWRBkkf8MuFI/vCk+QPV2SN42a3OqGfaZDgaNkqUDMZLECy+vJssoe1vs95K2BEQ7aZHdCuWIFOrIhn1/QGrpbA+y0YnKHFpGnM8RR7PyAkYWmPDHe2lziWx1UufHm499+Q7OWHGO+SBZVMJF8bBwdC70mQGQAZJYxl1h6YT/weQr/a6Eh6fD8fYfrhYKC5Xj0sQ5XK3+Da2BIKNHWNeKAApNthrkrIQ=
+ ARA:13230040|23010399003|1800799024|366016|376014|4143699003|6133799003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|22082099003|18002099003|10067099003|56012099006|11063799006|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: xp18KRSl3ncNrtpaRl9udU4oJRn+bU3JKMxIwWS7ja/rP2b89ftZ5LcEHKGB3UgoHdMRGtp6N0br6O0BFB2hTAiQQgzJQM/omiMH2HnRiGLUtE44o8Pe3K2dzd8SntNGjhso0rEsgokATGowjXwtAufsUBn5qqnlItB/WpxAxyr+ImJFA5encZtBCKgF+Xm9JIYb0VyCrCN9PAwTZVAmcgTzLVb+TKPKi5t80HApo6nWrklbFTaWDP5QJvGvm0E2ffaBvJ7VCPpYe+f6MT7PYtw+ZayICNcYuiZSm0xEA/YJ8ln2iU5CYD0vAckmSJl9R7VZI8X7g6EiqIWPBNT5PwetnIVmGd0T3+DCRCO1YB6X7Uy5Kh7+IGuUiNbBRvDT2JbC0bViBIhuXNMLD1kF+lf3R92d3B5cx0Xe0L2dvlHs+Kjko1J2dxBfTm+gPvigdXueWjPrCWjyXoE9sqHCGKWG/qnklCRokgVMk/gkxhKbdQw3JEW0s/0BxLPetv4XCmGSBwLGIaf9FMIQ/qs0objbhTLsCq/XIo8jhQizkTLXUoGBLpVdH3VtX42tTPu9OG63xynWKvMBQnwhckyqxIgfrvHRAWJyhExdLrpHPS5GxEKUBj2KFFffYl4l5pVU
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261022115727099003)(261026121527099003)(261026140227099003)(261021130227099003)(261021123027099003)(261021121427099003)(261009223027099003);
+ IPV:NLI; SFV:NSPM; H:BN0PR11MB5709.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(6133799003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UW12SjI0Tkc5SnVpNURJM3Z1aGU2Tnp4R0xTeWl2eWZBN0lQQitSSVlkb0w3?=
- =?utf-8?B?YlM5OUo2NytKbUZRSmFqQTllMDd2QlRQVTdzNitxaGZ2TVppdC81N1RjWSt0?=
- =?utf-8?B?ajlxZUhCMVpqRWxlZCtuZmFzOXA3QUJmdkNyM0dmeTl6ZlN6QXBnVUpXdG1q?=
- =?utf-8?B?VHFpWXhFelVnZmQrN2FQYXdCTXpYZHQ2MGRRZ1lsR3l4MWxvSDdQMnBaTXlB?=
- =?utf-8?B?VVB4VWRQTW5JUVRYdHBCTWl5Y05MYnVNdUVvN2p2Vjk1ZzFCaVg2VlE0QkVC?=
- =?utf-8?B?NVJVTnA5eE9hRjlYZVgybGpDWlpSWUMvamZoUUovNSswTTRRTUx6cEZzK21P?=
- =?utf-8?B?YW9XNmVQMGw2Tit3YkRTdTlPR1hudkhQaHpxS2RvRHFCR3plamlVaTVGTmhO?=
- =?utf-8?B?WW8yRG9yMHBFVnVWSDQrNDI5M0lBR0RGM21BOTFZeWp4MXo0RGlHTVRUQWFn?=
- =?utf-8?B?UytxejlCZVBhNWVXZFExd0tRNWlOblo1TkQ4TWp5Ti9rQjhpdEVDK1ZHRURm?=
- =?utf-8?B?WFdUUnpCYk92emN6ckxxQ01HSFdqeVZaUUNJTDh2UGFqZUg5TVNWNnAwQjIw?=
- =?utf-8?B?K1JpOC9NKzliL0djMjM0VHJ3d1dWSStra0I5ZUZ3cEhOWncxSzVESUtkNUlZ?=
- =?utf-8?B?ejdORDhRdUVZaGVaR3FNSllWZ2ZyWnV5Znhyemh0eEFBcnN6TmJwVVpSaWYw?=
- =?utf-8?B?NkRCbGxMTXVya0FhVEIwTlB2SnZWVVZJV2VSR3BnWGhUVjloSDl4NTZzdm1R?=
- =?utf-8?B?Wkp6MTRDbjk0N2FjN2RBYWgyZ1ZKeUVhZzNYNk9xWTZZNXMwVS9hTDF4Wnpv?=
- =?utf-8?B?V2VKZ2gzTmp6V3JlRGtRaUh6RG5pbHZsTE9MaDJaTDJuUzZUTWV2aTBHOG9F?=
- =?utf-8?B?cFpyaEx4RlRzeDNnYnlLWW1jUzRrUTRsSVErSFcxSjFNRGtPL21BdUdQUy80?=
- =?utf-8?B?cU5oYXpzb0VTYXFsTXZFM0hSSUVrN0VWcmFId3JvbndDb3hPMzZmVTVUSElT?=
- =?utf-8?B?dmFtb3JnbEcvRnJwcDEvd2V5cFlUOEl1Yk9wZVpTTUxKcmtmMkV6RkdJbFN6?=
- =?utf-8?B?elRJbjI2Q0Uvb1g2U2FpbEpEUnNCcTVQcDA2OVcwWVR6bzVPVGJ0bitDcHVh?=
- =?utf-8?B?aGRseEhldkNWZ0pEMmRGUmsrREpvRzZqdjZ1ZHFIbDVwRUZnMnNhTFdpbmdk?=
- =?utf-8?B?T1BQYzJQSUd0Wk82UFFuL2RpaXI5NHlUSXl6S0JZWGNjVEtPNzlRTHdZTml2?=
- =?utf-8?B?Q1pJbHk2ZExQNDJmVE9oYm1VdHFqMVVXL1ljUGY1UmNManVEbmR2Y0Nwd1di?=
- =?utf-8?B?ZUR2ODJvSk9aWHpJT0FWeHpsOTFVREVSV3BDRzdCbXZ6QURpTFdCUnloMTMr?=
- =?utf-8?B?ZUJ0bUlHc2t3cmk3S1Q0TjdOWmlOUThPbnI5T0xVMzg1K0FKanZyTFhiOE41?=
- =?utf-8?B?bXAwRThDTnBWVHFBUGZiOXBaNWFjdDFiYTB4aS8xYkpDRHJKNjYxeHFIMUpv?=
- =?utf-8?B?UjVFZzQ0QXd2NUUrWkRpNU9Qblo0VEQ1azdaTVI2OVF4bUI1NTRkVXd6MU1y?=
- =?utf-8?B?WjQvQ2pxb2ZWK1JndDBIQTZORXdlVCt2dUNnNWROb3lnY2dqK1o0MXVMMS9D?=
- =?utf-8?B?eHU0ZDZHbWFkaUZ2UlB4RDdiVDhjRlRzSUNYZEZjaE10S0ZvQ3BMTWRuV0p0?=
- =?utf-8?B?bFFsTVk1ek9lNXpUbVdjVlZVSElwNitEOW5LSWhhQlVMUnF3RUg4R2tDbE93?=
- =?utf-8?B?K20za3lIbG9vbnYwUFRVMXhTY2twNWRPaWtpa05aelh3UDIvZ0g0cWcvWU5y?=
- =?utf-8?B?NWJtS2I3N280OXdNdWM4UCs5NURpQktQYjNzVk5UV0Y2STgrVzFEZEhLZ3E0?=
- =?utf-8?B?RDdQMHFOWXFkcjlpZ2cwU2NOcDNsRkVrN05ncHRJeGgyRXdoK0FNZjRlV3Rs?=
- =?utf-8?B?WTRVVjliNEtUSy9CTmJkb0RsRmhNWHJUN1ZtQWhESW5memV2bVdPRndOUEhq?=
- =?utf-8?B?WUtvN0JGcEJvZitvVDloVG9zR0JoK09HRmFrZ2pLazdSYzB1MjlrejNBYUdu?=
- =?utf-8?B?NUMvLzFKeXJDVzdUWmZ6Ykw0Y0RrTmFhbS9adlpFWWdVbFRycytFR3dsaVRU?=
- =?utf-8?B?bUJFY1ovMkdRbmFxWDJHb2JONWlBaitqTEJVZ2NlU2dzNzhnZDBOSEdrZ1o4?=
- =?utf-8?B?WDc5dEY0cnhrV1RpNDVXWWUwWVZuNnorbTZxcmtiNXh1RkIyYmd5NnhEUU1X?=
- =?utf-8?B?SWdUSWFmbm0zMTlyUmFBa2FPb2g1aG15ZGpDVEhPZlJpdExJTFprYlUvbWQ1?=
- =?utf-8?B?aGVDTlZCaG04UThkU3JWb0E4RWxrQTBLbm5ZcG0yelhMY0h4YW1SZTdKTFlh?=
- =?utf-8?Q?KyNTYsopX5T1YgnU=3D?=
-X-Exchange-RoutingPolicyChecked: C3xQ/wt2sjNbBEnWjCGHGc2XneXHaV/fm5tIp6nindbgNFU8KxUvZhl747glARSEOB97aRy3qVtmpB1itAwq8U9nojiO0iADDEs6eyYUgvk6c8uOSvYWy4Yd32KDPMz3oshpYezE3e8+GTbaMVpe0ZTVqPcS3DPx1+VgT9SJ1I6N3t/HEQicM+IKrRq6VUEfoEqbyh0YW819TrWA61mvnrrvwin5S39wYrpl/VKCUxsyDUbVff8IFT8v+WlJfmkMQsDle4tO/+LTVXKpGr7dAtK4akzOhMNBh3WsJ92fTQYbKoN4MFODaK8Gf80zmQzCGr/IcMav0B0CB/j50FM/Mg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: dff15fd4-e64e-44f9-65c5-08df4ec3883d
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QlRONVhsZ25Zc1pOV1lqT3FLTkNJc1lEU3RQdWZaUUVJSW14Zm1HLzdBTmpi?=
+ =?utf-8?B?V2hIM0pRcGMwLzBFMTh2QVh0VStVUlJEeFArdmo4NTI2K1lYZk50dnViS1JH?=
+ =?utf-8?B?NFB5T0RpRytlS0ZvRzNlNndVWDJkN1NGMEhYZ0lxNldiQXNYN24xVTNDQTk0?=
+ =?utf-8?B?UVNkQ2svd2VZdEhlbklaRStyMTlPZXA5amF4Q29adkI3MzlFOEhMd2twS01t?=
+ =?utf-8?B?VEFSWTQ3dE83bFpuRFY1Rm5vbGE1OEFyenBUVis2anZhdWxLZ1JOL1RTOEQ5?=
+ =?utf-8?B?dkErMTVOc2hGM0dCYVZGcXBTek40T3NxWXg4b2hlMnYwdUZTazcrekljTzR6?=
+ =?utf-8?B?bkZDSFhCaHh2YVd0MXpaVlZvWXZSYUhEbk5ndDFjRk9EczFUWmc2ZFdXNGVN?=
+ =?utf-8?B?U2dMTlFwUG1iTVM1VXN4cldDcFRwUmdVUXBITEIwejNiQTFGeHRIdGt0UmxJ?=
+ =?utf-8?B?WGFKM2MvMWsyemh2UExVQUtHVVl4K0lMWlFWclFxaXFFUmNQS2w4QWFBVHNZ?=
+ =?utf-8?B?Zm8vVWFXcFJTWGtvSkhLNTNkeUlrWW9sVVMrdFFNN2tUMm9yZkNSRWlEZDQy?=
+ =?utf-8?B?TEptZWxtU25CK1VDb3NvUFcrdXVidlVaRk12TCtvbyt2cXhXYmo5QS9Mek1R?=
+ =?utf-8?B?bzNEaUt0anppRnhyTVNhblpra1gxa1Z6bUNOUTRWbWJ5VEdmR3Z1eHN5OFYv?=
+ =?utf-8?B?ZWpISU4wSW45SEE4MHY2aTFpOVNFTm5ydDgzZFR0S3oyR0ovQWZMZFRoVkZ0?=
+ =?utf-8?B?VWduVkFhRmdzdHh3ek5TTXR0U09iWjBkTVNvSFRjWFpJRDRxRGVlMUp6VGdL?=
+ =?utf-8?B?MnJmd01iSldabzRjVGlpOXdXYmhRVkxkWW4xb3hqRFFzUlUrQnA2V3MyRXlV?=
+ =?utf-8?B?bzl1Rk8xdkJSYUIrTVdWd2VDK0t2UGhibXVENFUxc0o1UTByQVRKNUN1UVlJ?=
+ =?utf-8?B?Z0YrTFRyQ1Myd1lhL09UclRnUWd1RlBYRnZQOGtCVXFEV0tSZW1UbVRrZ0Vw?=
+ =?utf-8?B?bGhKY2ZLYTV4MkVoOW5hT3NXR2FaUDNZQlZPMTJ2aFByQStaRnN4NU83NlRZ?=
+ =?utf-8?B?RDFqRXZCOTdwbnozbmtTZFJkVVQ4WEtEa2hIanMvNE5FcTI4RldhM1dpNnF0?=
+ =?utf-8?B?dHpCaHpwSGZkT3pzb3hHeHRoSkVNeFd1dkpGbi9FVGdGbkZHcmdaSGc5aWl5?=
+ =?utf-8?B?Tk9Pa2hscFo0T25JOXhBZ0EvbEIvencxU0xvQXJhQk9KNDRKcGFWeFhnRjNB?=
+ =?utf-8?B?eThrNVlWV1FHbE5hMUxaemxTRUxURGJoclhEV1BGVUhwcUY2VWs2VnRlaVd0?=
+ =?utf-8?B?QkhtOGg1c1dRODRKMTNXdzhFc0N3aTM4RjhXNDBtZnNhUkttaWllZmd6cjRn?=
+ =?utf-8?B?cDZXY3NsZTNSNERpYlAybGhob2trUWtFTmFkWXU5dXdYaW9xcTJWS2pCOGRH?=
+ =?utf-8?B?V1JueGpoYUhwTmJOWTJodHREY1Arc3h1U0ZrMGVlRmRMbGJ0ZzdpR0N3Wlha?=
+ =?utf-8?B?REhQMFMyVk5tT24yZEd1RS9lREh3Z3NzWHpjZVZhaXlGbGpwaHE5OGl6M29F?=
+ =?utf-8?B?YVZudTVvVHpyazRxMEppZmdMa25FM3JxVXVQL1ZnZzN5eGEwOHhDUzJKQlMr?=
+ =?utf-8?B?QU9EbkhxN1VHQlJjbUU2SzhmRUpYTWZiWjkvaWU3aHhtaUFKc1dCck9HRVJ4?=
+ =?utf-8?B?RmVHWjk5Q0IrSHVRVkRnTUtLVVMwWTJXY2huakRVZjVZNzRmaEtJVzJJdUtX?=
+ =?utf-8?B?YkhVTUc5ZjRhVFF6Z3dCWGtqQ2JvcjIwV1k2UnZHYW94VmxsMVRucnNzZHpC?=
+ =?utf-8?B?a2hseGQ5Z3ROOUcvMERYZ2drTWh1eG5iYU5ZNzJrZmdVNVpaRmlGSGV1M1Ur?=
+ =?utf-8?B?Mko5MTVDbk9wUWJqRnBSRm5JWFNXMnJSaDVVTmNQSTk4eDJJNU1qUkRxcGVo?=
+ =?utf-8?B?YWFjOXlRZUVzWW9KWi96czhrWU5LZjlYVjBXU3NNZFBjWm1meFBEZ1U4OWM1?=
+ =?utf-8?B?aFYwQlV5V3JEbkxUWDRNcFZtcW5uYjI1djNjMlJDdWVnNUxkSzZiclBQSHVE?=
+ =?utf-8?B?UU1XeDVINHlRVjJtVWMxc0N1TWxEN25sVGY2SEpGb2tqeHNuS29SS0V3Qzdl?=
+ =?utf-8?B?RFpmdXhsbkRRa2s4ZEszWkNvalZOajNuRG1ieFk1OVAyU1FoZ1hacDBuWUNX?=
+ =?utf-8?B?YzFiZnJvcm85dWhDNlJISFhVRGhQZmJRQXN6ek5UWk9JdC9SRlUvS3g4dVpD?=
+ =?utf-8?B?OWtldFNkcGF1Y1RFK1lTbHdyY2w2MFloZ3dnTXJWTmIzWDRPOHZDTC9KWEVB?=
+ =?utf-8?B?eFJmOWs4Y3FBNXZUVy9RNmp4Z1laZVVvUmZ4aUVPL0JwT1lRcnJJZz09?=
+X-Exchange-RoutingPolicyChecked: QI9fqaq94dkrm0oCfdtgBVApbM36ERuje24yP02ZVjEDH8JjSYvdLqH+RJDxRDaajr3+6PlkgNUoBtegcw6vUY7rrm9ugiihact6qpPERvv6VKx7ulQaIj/Zur6F2MAS3ODQDR/TjWn+hIjHqyzA/GJ7VUkNSif/GIfH9k5e4Eoa01M0mBf9Qx8nV6lMbYkydin66xDsNi/58okjxUZg+lWfhCTmg3lV2jJqUWkZGDaEDfhZXTU9qT5k6x+FYIRGuJHhNAFA47LqRn+Cq1kglupn7XMQ3mS/0idWRxRH06Zy7uQEESKKWBc1UOGyplvGqIq32tJJi2AFZd2N7XwZtQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 645fa1b8-5106-4dcf-3789-08df4ec3c7fb
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR11MB5709.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:23:02.4272 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:24:49.5186 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: t5QX+AZE2B9414Zmvpu+yHjmT7RYSkfMNUdmWOzC+J9lFrjqhYvJDsXZHW3uJpfOvUOHdBA+/nuUykR6VnwkMslKDhkrfz1XwMS3o3ulezM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5143
+X-MS-Exchange-CrossTenant-UserPrincipalName: UrMG2ZrPfS7bLgP6lrGecwXzQrfxTGid+htTNesvzp65E6FruJZr4JQydjCo8SCDknBbgZNWRSsNg9CvP0TEyQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF8AFAE74CF
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -166,273 +165,404 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gustavo Sousa <gustavo.sousa@intel.com> wrote on śro [2026-lis-25 18:19:33 -0300]:
-> Varun Gupta <varun.gupta@intel.com> writes:
-> 
-> > On graphics version 35.10, when multi-queue is enabled, CS can compute a
-> > wrong address for the semaphore token it writes on a queue switch: the
-> > intended GGTT address shifted right by 10 bits. Those writes land in the
-> > low 4MB of GGTT, below the WOPCM-sized range the driver allocates from
-> > and never maps, causing GGTT faults and CAT errors.
-> >
-> > Since the tokens are also lost/overwritten by other aspects of the bug,
-> > there is no need to preserve these writes, only to make them harmless.
-> > Back the low-4MB PTEs reachable from [ggtt->start, ggtt->start +
-> > ggtt->size) plus one trailing spill page with a dedicated device-managed
-> > dummy page on native and PF, and restore these low-4MB PTEs on suspend,
-> > FLR, and D3cold resume since they are not covered by pinned BO restore.
-> > The existing GGTT scratch page is left untouched (it is not allocated on
-> > multi-queue GTs), so stale translations in the allocatable range keep
-> > faulting.
-> >
-> > SR-IOV VF support is deferred to a follow-up once PF/VF ABI negotiation
-> > is in place.
-> >
-> > Signed-off-by: Varun Gupta <varun.gupta@intel.com>
-> > ---
-> >  drivers/gpu/drm/xe/xe_device.c     |  3 +
-> >  drivers/gpu/drm/xe/xe_ggtt.c       | 90 +++++++++++++++++++++++++++++-
-> >  drivers/gpu/drm/xe/xe_ggtt.h       |  1 +
-> >  drivers/gpu/drm/xe/xe_pm.c         |  3 +
-> >  drivers/gpu/drm/xe/xe_wa_oob.rules |  1 +
-> >  5 files changed, 96 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-> > index eafc66d686e2..b02610d2cfe1 100644
-> > --- a/drivers/gpu/drm/xe/xe_device.c
-> > +++ b/drivers/gpu/drm/xe/xe_device.c
-> > @@ -1510,6 +1510,9 @@ int xe_device_resume(struct xe_device *xe, bool flr)
-> >  			return err;
-> >  	}
-> >  
-> > +	for_each_tile(tile, xe, id)
-> > +		xe_ggtt_resume(tile->mem.ggtt);
-> > +
-> >  	xe_i2c_pm_resume(xe, true);
-> >  
-> >  	xe_sysctrl_pm_resume(xe);
-> > diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-> > index 86fc3d186fc8..eca9c085ddb9 100644
-> > --- a/drivers/gpu/drm/xe/xe_ggtt.c
-> > +++ b/drivers/gpu/drm/xe/xe_ggtt.c
-> > @@ -130,6 +130,8 @@ struct xe_ggtt {
-> >  	unsigned int flags;
-> >  	/** @scratch: Internal object allocation used as a scratch page */
-> >  	struct xe_bo *scratch;
-> > +	/** @low_4m_pte: PTE backing GGTT [4K, 4M), 0 if unused */
-> > +	u64 low_4m_pte;
-> >  	/** @lock: Mutex lock to protect GGTT data */
-> >  	struct mutex lock;
-> >  	/**
-> > @@ -250,13 +252,27 @@ u64 xe_ggtt_size(struct xe_ggtt *ggtt)
-> >  	return ggtt->size;
-> >  }
-> >  
-> > -static void xe_ggtt_set_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-> > +static void __xe_ggtt_set_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-> >  {
-> >  	xe_tile_assert(ggtt->tile, !(addr & XE_PTE_MASK));
-> > +
-> > +	writeq(pte, &ggtt->gsm[addr >> XE_PTE_SHIFT]);
-> > +}
-> > +
-> > +static void xe_ggtt_set_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-> > +{
-> >  	xe_tile_assert(ggtt->tile, addr >= ggtt->start);
-> >  	xe_tile_assert(ggtt->tile, addr < ggtt->start + ggtt->full_size);
-> >  
-> > -	writeq(pte, &ggtt->gsm[addr >> XE_PTE_SHIFT]);
-> > +	__xe_ggtt_set_pte(ggtt, addr, pte);
-> > +}
-> > +
-> > +static void ggtt_set_low_4m_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-> > +{
-> > +	xe_tile_assert(ggtt->tile, addr >= XE_PAGE_SIZE && addr < SZ_4M);
-> > +	xe_tile_assert(ggtt->tile, addr < ggtt->start);
-> > +
-> > +	__xe_ggtt_set_pte(ggtt, addr, pte);
-> >  }
-> >  
-> >  static void xe_ggtt_set_pte_and_flush(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-> > @@ -552,6 +568,71 @@ ALLOW_ERROR_INJECTION(xe_ggtt_init_early, ERRNO); /* See xe_pci_probe() */
-> >  static void xe_ggtt_invalidate(struct xe_ggtt *ggtt);
-> >  static void xe_ggtt_invalidate_engine(struct xe_ggtt *ggtt);
-> >  
-> > +static void ggtt_restore_low_4m_locked(struct xe_ggtt *ggtt)
-> > +{
-> > +	u64 low_start = max_t(u64, ALIGN_DOWN(ggtt->start, SZ_4M) >> 10,
-> > +			      XE_PAGE_SIZE);
-> > +	u64 low_end = min_t(u64, (ALIGN(ggtt->start + ggtt->size, SZ_4M) >> 10) +
-> > +			    XE_PAGE_SIZE, SZ_4M);
-> > +	u64 addr;
-> > +
-> > +	lockdep_assert_held(&ggtt->lock);
-> > +
-> > +	if (!ggtt->low_4m_pte)
-> > +		return;
-> > +
-> > +	for (addr = low_start; addr < low_end; addr += XE_PAGE_SIZE)
-> > +		ggtt_set_low_4m_pte(ggtt, addr, ggtt->low_4m_pte);
-> > +}
-> > +
-> > +/*
-> > + * Wa_14028597154: multi-queue CS may write semaphore tokens to (addr >> 10),
-> > + * i.e. into the low 4MB of GGTT, below the range we allocate from.
-> > + */
-> > +static int ggtt_map_low_4m_wa(struct xe_ggtt *ggtt)
-> > +{
-> > +	struct xe_tile *tile = ggtt->tile;
-> > +	struct xe_device *xe = tile_to_xe(tile);
-> > +	u16 pat_index = xe_cache_pat_idx(xe, XE_CACHE_WB);
-> > +	struct xe_bo *bo;
-> > +	u64 pte;
-> > +
-> > +	/*
-> > +	 * TODO: SR-IOV VF support for Wa_14028597154 requires PF/VF ABI
-> > +	 * negotiation so PF can assign the VF's low-4MB PTEs and VF can map
-> > +	 * its own dummy page.
-> 
-> Do we really need this negotiation? I would assume that the SRIOV
-> implementation for this would be making sure that pf_provision_vf_ggtt()
-> does what is instructed by the workaround:
-> 
->   (1) Ensure the start and size of the PF GGTT node allocated for the VF
->       is 4MiB aligned.
-> 
->   (2) Ensure that xe_ggtt_assign() also assign the respective PTEs in
->       the low 4MiB range to the VF.
-> 
-> In addition to that, we would also need to ensure that LRC allocation
-> follows the recommendations from the workaround.
-> 
-> Thoughts?
-> 
-> Cc: Piotr
 
-The problem is that, in the case of SR-IOV, three things must be ensured for this WA: the PF must
-prepare the GGTT for the VFs in the lower 4 MB; the PF must ensure that the GGTT provisioning is
-aligned to 4MB; and the VF must create dummy pages for those lower 4 MB of the GGTT
+On 30-11-2026 14:44, Yadav, Arvind wrote:
+>
+> On 26-11-2026 16:15, Tejas Upadhyay wrote:
+>> The existing bad-page flow soft-offlines a VRAM page on the first HW
+>> report and promotes it to a permanent (hard) retirement on the second
+>> report at the same address. Once soft-offlined a page stays offline
+>> forever, which over-punishes transient DBE errors: a single hit caused
+>> by a one-off environmental disturbance keeps the page reserved until
+>> the next reboot / probe.
+>>
+>> This change adds a per VRAM-manager decay timer so that a SOFT-offlined
+>> page is automatically reinstated after the configured decay window
+>> (default 24 hours) of no further reports at that address. HARD-offlined
+>> pages continue to be permanent.
+>>
+>> Also adds the xe_page_offline_mode enum (SOFT/HARD) and per-entry mode
+>> tracking with SOFT->HARD promotion on second hit at the same address.
+>>
+>> Configuration via configfs bad_page_decay_secs (default 86400, 0 
+>> disables).
+>>
+>> IGT coverage:
+>> https://patchwork.freedesktop.org/patch/765064/
+>>
+>> v3:
+>> - Arm decay_gc_work when a queued (previously busy) page is promoted
+>>    to offlined in xe_ttm_vram_retry_queued_pages(), not just on the
+>>    immediate-offline path (review comment).
+>> - Also promote queued_pages entries SOFT->HARD on a repeat fault,
+>>    mirroring the offlined_pages promotion (review comment).
+>> - Fix xe_ttm_vram_decay_gc_period() so the 60s floor clamp can never
+>>    push the poll period above the configured decay interval itself
+>>    (review comment).
+>
+>
+> LGTM.
+> Reviewed-by: Arvind Yadav <arvind.yadav@intel.com>
+>
+>>
+>> Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+>> ---
+>>   drivers/gpu/drm/xe/xe_configfs.c           | 55 +++++++++++++++
+>>   drivers/gpu/drm/xe/xe_configfs.h           |  1 +
+>>   drivers/gpu/drm/xe/xe_ttm_vram_mgr.c       | 80 +++++++++++++++++++++-
+>>   drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h | 16 +++++
+>>   4 files changed, 150 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/xe/xe_configfs.c 
+>> b/drivers/gpu/drm/xe/xe_configfs.c
+>> index 801b22fe3c36..7133e69d790e 100644
+>> --- a/drivers/gpu/drm/xe/xe_configfs.c
+>> +++ b/drivers/gpu/drm/xe/xe_configfs.c
+>> @@ -313,6 +313,7 @@ struct xe_config_group_device {
+>>           bool enable_psmi;
+>>           bool enable_multi_queue;
+>>           bool disable_vram_page_offline;
+>> +        u32 bad_page_decay_secs;
+>>           struct {
+>>               unsigned int max_vfs;
+>>               bool admin_only_pf;
+>> @@ -336,6 +337,7 @@ static const struct xe_config_device 
+>> device_defaults = {
+>>       .enable_psmi = false,
+>>       .enable_multi_queue = true,
+>>       .disable_vram_page_offline = false,
+>> +    .bad_page_decay_secs = 24 * 60 * 60,
+>>       .sriov = {
+>>           .max_vfs = XE_DEFAULT_MAX_VFS,
+>>           .admin_only_pf = XE_DEFAULT_ADMIN_ONLY_PF,
+>> @@ -737,6 +739,36 @@ static ssize_t 
+>> disable_vram_page_offline_store(struct config_item *item,
+>>       return len;
+>>   }
+>>   +static ssize_t bad_page_decay_secs_show(struct config_item *item, 
+>> char *page)
+>> +{
+>> +    struct xe_config_group_device *dev = 
+>> to_xe_config_group_device(item);
+>> +
+>> +    return sprintf(page, "%u\n", dev->config.bad_page_decay_secs);
+>> +}
+>> +
+>> +static ssize_t bad_page_decay_secs_store(struct config_item *item,
+>> +                     const char *page, size_t len)
+>> +{
+>> +    struct xe_config_group_device *dev = 
+>> to_xe_config_group_device(item);
+>> +    u32 val;
+>> +    int ret;
+>> +
+>> +    ret = kstrtou32(page, 0, &val);
+>> +    if (ret)
+>> +        return ret;
+>> +
+>> +    if (val > jiffies_to_msecs(MAX_JIFFY_OFFSET) / 1000)
 
-In other words, two conditions must be met on PF and one on VF for WA to work correctly on VF.
 
-The problem is that, theoretically, we cannot guarantee that WA is implemented on both PF and VF
-simultaneously in the case of a VM, because we have no mechanism for negotiating WA between
-the functions. Everything is fine when PF and VF are running the same kernel, but if PF and VF
-have different kernels (or if VF is running on Windows), we have two additional scenarios:
-- PF does not have WA, but VF does
-- PF has WA, but VF does not
-
-We can easily handle the first case: VF can check whether the GGTT assigned to VF is 4MB alligned
-and whether it has access to the lower 4MB of the GGTT—if not, we can block the driver’s probe
-or at least issue a warning about the problem and the possibility of a fault occurring.
-
-Unfortunately, without some kind of negotiation protocol, we are unable to handle the second case
-where PF has WA but VF does not—nor are we able to warn the user about the potential lack of support
-for WA and that certain operations may result in a fault.
-
-Does this bother us? Sort of, sort of not — WA was implemented at an early stage,
-so these scenarios are unlikely — but the problem exists.
+val is already in seconds. Can we compare it directly with 
+MAX_JIFFY_OFFSET / HZ?  Converting the limit to milliseconds first can 
+make it too small and it could reject valid timeouts. When converting 
+val to jiffies, We can use (unsigned long)val * HZ to avoid 32-bit overflow.
 
 Thanks,
-Piotr
+Arvind.
 
-> 
-> > +	 */
-> > +	if (IS_SRIOV_VF(xe))
-> > +		return 0;
-> > +
-> > +	if (!tile->primary_gt || !XE_GT_WA(tile->primary_gt, 14028597154) ||
-> > +	    !xe_gt_has_multi_queue(tile->primary_gt))
-> > +		return 0;
-> > +
-> > +	bo = xe_managed_bo_create_pin_map(xe, tile, XE_PAGE_SIZE, XE_BO_FLAG_SYSTEM);
-> > +	if (IS_ERR(bo))
-> > +		return PTR_ERR(bo);
-> > +
-> > +	pte = xe_bo_addr(bo, 0, XE_PAGE_SIZE) |
-> > +	      ggtt->pt_ops->pte_encode_flags(bo, pat_index);
-> > +
-> > +	guard(mutex)(&ggtt->lock);
-> > +	ggtt->low_4m_pte = pte;
-> > +	ggtt_restore_low_4m_locked(ggtt);
-> 
-> I think it is better to use scoped_guard() here.
-> 
-> --
-> Gustavo Sousa
-> 
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +/**
-> > + * xe_ggtt_resume - Restore GGTT entries not covered by pinned BO restore
-> > + * @ggtt: the &xe_ggtt to restore
-> > + */
-> > +void xe_ggtt_resume(struct xe_ggtt *ggtt)
-> > +{
-> > +	guard(mutex)(&ggtt->lock);
-> > +	ggtt_restore_low_4m_locked(ggtt);
-> > +}
-> > +
-> >  static void xe_ggtt_initial_clear(struct xe_ggtt *ggtt)
-> >  {
-> >  	struct drm_mm_node *hole;
-> > @@ -668,6 +749,11 @@ int xe_ggtt_init(struct xe_ggtt *ggtt)
-> >  			      xe_bo_size(ggtt->scratch));
-> >  	}
-> >  
-> > +	err = ggtt_map_low_4m_wa(ggtt);
-> > +	if (err)
-> > +		goto err;
-> > +
-> > +	/* Also invalidates GGTT TLBs for the low 4MB entries above */
-> >  	xe_ggtt_initial_clear(ggtt);
-> >  
-> >  	return devm_add_action_or_reset(xe->drm.dev, ggtt_fini, ggtt);
-> > diff --git a/drivers/gpu/drm/xe/xe_ggtt.h b/drivers/gpu/drm/xe/xe_ggtt.h
-> > index 59b2f0287019..78e68c2ca3ad 100644
-> > --- a/drivers/gpu/drm/xe/xe_ggtt.h
-> > +++ b/drivers/gpu/drm/xe/xe_ggtt.h
-> > @@ -17,6 +17,7 @@ struct xe_ggtt *xe_ggtt_alloc(struct xe_tile *tile);
-> >  int xe_ggtt_init_early(struct xe_ggtt *ggtt);
-> >  int xe_ggtt_init_kunit(struct xe_ggtt *ggtt, u32 reserved, u32 size);
-> >  int xe_ggtt_init(struct xe_ggtt *ggtt);
-> > +void xe_ggtt_resume(struct xe_ggtt *ggtt);
-> >  
-> >  void xe_ggtt_shift_nodes(struct xe_ggtt *ggtt, u64 new_base);
-> >  u64 xe_ggtt_start(struct xe_ggtt *ggtt);
-> > diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-> > index f73f68bd449b..6a20a6648253 100644
-> > --- a/drivers/gpu/drm/xe/xe_pm.c
-> > +++ b/drivers/gpu/drm/xe/xe_pm.c
-> > @@ -650,6 +650,9 @@ int xe_pm_runtime_resume(struct xe_device *xe)
-> >  		err = xe_bo_restore_early(xe);
-> >  		if (err)
-> >  			goto out;
-> > +
-> > +		for_each_tile(tile, xe, id)
-> > +			xe_ggtt_resume(tile->mem.ggtt);
-> >  	}
-> >  
-> >  	xe_i2c_pm_resume(xe, xe->d3cold.allowed);
-> > diff --git a/drivers/gpu/drm/xe/xe_wa_oob.rules b/drivers/gpu/drm/xe/xe_wa_oob.rules
-> > index 03b713f55dfb..6bae09c0b3ff 100644
-> > --- a/drivers/gpu/drm/xe/xe_wa_oob.rules
-> > +++ b/drivers/gpu/drm/xe/xe_wa_oob.rules
-> > @@ -81,3 +81,4 @@
-> >  14028709524	GRAPHICS_VERSION(3510)
-> >  14028250015	GRAPHICS_VERSION(3510)
-> >  16031259911	GRAPHICS_VERSION_RANGE(3510, 3511)
-> > +14028597154	GRAPHICS_VERSION(3510), GRAPHICS_STEP(B0, FOREVER)
-> > -- 
-> > 2.43.0
-
--- 
+>> +        return -EINVAL;
+>> +
+>> +    guard(mutex)(&dev->lock);
+>> +    if (is_bound(dev))
+>> +        return -EBUSY;
+>> +
+>> +    dev->config.bad_page_decay_secs = val;
+>> +
+>> +    return len;
+>> +}
+>> +
+>>   static bool wa_bb_read_advance(bool dereference, char **p,
+>>                      const char *append, size_t len,
+>>                      size_t *max_size)
+>> @@ -978,6 +1010,7 @@ CONFIGFS_ATTR(, enable_multi_queue);
+>>   CONFIGFS_ATTR(, migrate_ulls_period_ms);
+>>   CONFIGFS_ATTR(, enable_psmi);
+>>   CONFIGFS_ATTR(, disable_vram_page_offline);
+>> +CONFIGFS_ATTR(, bad_page_decay_secs);
+>>   CONFIGFS_ATTR(, engines_allowed);
+>>   CONFIGFS_ATTR(, gt_types_allowed);
+>>   CONFIGFS_ATTR(, survivability_mode);
+>> @@ -990,6 +1023,7 @@ static struct configfs_attribute 
+>> *xe_config_device_attrs[] = {
+>>       &attr_migrate_ulls_period_ms,
+>>       &attr_enable_psmi,
+>>       &attr_disable_vram_page_offline,
+>> +    &attr_bad_page_decay_secs,
+>>       &attr_engines_allowed,
+>>       &attr_gt_types_allowed,
+>>       &attr_survivability_mode,
+>> @@ -1279,6 +1313,7 @@ static void dump_custom_dev_config(struct 
+>> pci_dev *pdev,
+>>       PRI_CUSTOM_ATTR("%d", enable_multi_queue);
+>>       PRI_CUSTOM_ATTR("%d", enable_psmi);
+>>       PRI_CUSTOM_ATTR("%d", disable_vram_page_offline);
+>> +    PRI_CUSTOM_ATTR("%u", bad_page_decay_secs);
+>>       PRI_CUSTOM_ATTR("%d", survivability_mode);
+>>       PRI_CUSTOM_ATTR("%d", force_ocode_load);
+>>       PRI_CUSTOM_ATTR("%u", sriov.admin_only_pf);
+>> @@ -1485,6 +1520,26 @@ bool 
+>> xe_configfs_get_disable_vram_page_offline(struct pci_dev *pdev)
+>>       return ret;
+>>   }
+>>   +/**
+>> + * xe_configfs_get_bad_page_decay_secs - get configfs 
+>> bad_page_decay_secs setting
+>> + * @pdev: pci device
+>> + *
+>> + * Return: bad_page_decay_secs setting in configfs
+>> + */
+>> +u32 xe_configfs_get_bad_page_decay_secs(struct pci_dev *pdev)
+>> +{
+>> +    struct xe_config_group_device *dev = 
+>> find_xe_config_group_device(pdev);
+>> +    u32 ret;
+>> +
+>> +    if (!dev)
+>> +        return device_defaults.bad_page_decay_secs;
+>> +
+>> +    ret = dev->config.bad_page_decay_secs;
+>> +    config_group_put(&dev->group);
+>> +
+>> +    return ret;
+>> +}
+>> +
+>>   /**
+>>    * xe_configfs_get_ctx_restore_mid_bb - get configfs 
+>> ctx_restore_mid_bb setting
+>>    * @pdev: pci device
+>> diff --git a/drivers/gpu/drm/xe/xe_configfs.h 
+>> b/drivers/gpu/drm/xe/xe_configfs.h
+>> index 3f0d68bfb9c9..5dd0d1d71fd6 100644
+>> --- a/drivers/gpu/drm/xe/xe_configfs.h
+>> +++ b/drivers/gpu/drm/xe/xe_configfs.h
+>> @@ -26,6 +26,7 @@ bool xe_configfs_get_psmi_enabled(struct pci_dev 
+>> *pdev);
+>>   bool xe_configfs_get_enable_multi_queue(struct pci_dev *pdev);
+>>   u32 xe_configfs_get_migrate_ulls_period_ms(struct pci_dev *pdev);
+>>   bool xe_configfs_get_disable_vram_page_offline(struct pci_dev *pdev);
+>> +u32 xe_configfs_get_bad_page_decay_secs(struct pci_dev *pdev);
+>>   u32 xe_configfs_get_ctx_restore_mid_bb(struct pci_dev *pdev,
+>>                          enum xe_engine_class class,
+>>                          const u32 **cs);
+>> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c 
+>> b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+>> index 36d47de8b11b..30c3fe00c0f3 100644
+>> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+>> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+>> @@ -229,6 +229,8 @@ static void xe_ttm_vram_buddy_free(struct 
+>> xe_ttm_vram_mgr *mgr,
+>>    *
+>>    * Called with @mgr->lock held.
+>>    */
+>> +static unsigned long xe_ttm_vram_decay_gc_period(struct 
+>> xe_ttm_vram_mgr *mgr);
+>> +
+>>   static void xe_ttm_vram_retry_queued_pages(struct xe_ttm_vram_mgr 
+>> *mgr)
+>>   {
+>>       struct xe_ttm_vram_offline_resource *pos, *n;
+>> @@ -247,6 +249,11 @@ static void 
+>> xe_ttm_vram_retry_queued_pages(struct xe_ttm_vram_mgr *mgr)
+>>           list_del(&pos->queued_link);
+>>           ++mgr->n_offlined_pages;
+>>           list_add(&pos->offlined_link, &mgr->offlined_pages);
+>> +
+>> +        if (pos->mode == XE_PAGE_OFFLINE_SOFT && 
+>> mgr->decay_interval_jiffies &&
+>> +            !delayed_work_pending(&mgr->decay_gc_work))
+>> +            schedule_delayed_work(&mgr->decay_gc_work,
+>> +                          xe_ttm_vram_decay_gc_period(mgr));
+>>       }
+>>   }
+>>   @@ -355,6 +362,54 @@ static const struct ttm_resource_manager_func 
+>> xe_ttm_vram_mgr_func = {
+>>       .debug    = xe_ttm_vram_mgr_debug
+>>   };
+>>   +static unsigned long xe_ttm_vram_decay_gc_period(struct 
+>> xe_ttm_vram_mgr *mgr)
+>> +{
+>> +    unsigned long decay = mgr->decay_interval_jiffies;
+>> +    unsigned long period = decay / 8;
+>> +    unsigned long floor = msecs_to_jiffies(60 * 1000);
+>> +
+>> +    /* Never poll less often than the configured decay itself. */
+>> +    if (period < floor)
+>> +        period = min(floor, decay);
+>> +    return period;
+>> +}
+>> +
+>> +static void xe_ttm_vram_decay_gc_worker(struct work_struct *work)
+>> +{
+>> +    struct xe_ttm_vram_mgr *mgr = container_of(to_delayed_work(work),
+>> +                           struct xe_ttm_vram_mgr,
+>> +                           decay_gc_work);
+>> +    struct xe_ttm_vram_offline_resource *pos, *n;
+>> +    struct xe_device *xe = ttm_to_xe_device(mgr->manager.bdev);
+>> +    unsigned long now = jiffies;
+>> +    unsigned long decay;
+>> +
+>> +    mutex_lock(&mgr->lock);
+>> +    decay = mgr->decay_interval_jiffies;
+>> +    if (!decay)
+>> +        goto reschedule;
+>> +
+>> +    list_for_each_entry_safe(pos, n, &mgr->offlined_pages, 
+>> offlined_link) {
+>> +        if (pos->mode != XE_PAGE_OFFLINE_SOFT)
+>> +            continue;
+>> +        if (!time_after(now, pos->last_seen + decay))
+>> +            continue;
+>> +
+>> +        list_del(&pos->offlined_link);
+>> +        xe_ttm_vram_buddy_free(mgr, &pos->blocks, 
+>> pos->used_visible_size);
+>> +        --mgr->n_offlined_pages;
+>> +        drm_info(&xe->drm,
+>> +             "decay: reinstated soft-offlined page 0x%llx\n",
+>> +             pos->addr);
+>> +        kfree(pos);
+>> +    }
+>> +
+>> +reschedule:
+>> +    schedule_delayed_work(&mgr->decay_gc_work,
+>> +                  xe_ttm_vram_decay_gc_period(mgr));
+>> +    mutex_unlock(&mgr->lock);
+>> +}
+>> +
+>>   static const struct dmem_cgroup_ops xe_ttm_vram_mgr_dmem_ops;
+>>     static int xe_ttm_vram_mgr_dmem_reclaim(struct 
+>> dmem_cgroup_pool_state *pool,
+>> @@ -415,6 +470,8 @@ static void xe_ttm_vram_mgr_fini(struct 
+>> drm_device *dev, void *arg)
+>>       struct xe_ttm_vram_mgr *mgr = arg;
+>>       struct ttm_resource_manager *man = &mgr->manager;
+>>   +    cancel_delayed_work_sync(&mgr->decay_gc_work);
+>> +
+>>       mutex_lock(&mgr->lock);
+>>       xe_ttm_vram_free_bad_pages(mgr);
+>>       mutex_unlock(&mgr->lock);
+>> @@ -438,6 +495,7 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, 
+>> struct xe_ttm_vram_mgr *mgr,
+>>       struct ttm_resource_manager *man = &mgr->manager;
+>>       struct dmem_cgroup_region *cg;
+>>       const char *name;
+>> +    u32 decay_secs;
+>>       int err;
+>>         man->func = &xe_ttm_vram_mgr_func;
+>> @@ -447,6 +505,9 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, 
+>> struct xe_ttm_vram_mgr *mgr,
+>>           return err;
+>>       INIT_LIST_HEAD(&mgr->offlined_pages);
+>>       INIT_LIST_HEAD(&mgr->queued_pages);
+>> +    INIT_DELAYED_WORK(&mgr->decay_gc_work, 
+>> xe_ttm_vram_decay_gc_worker);
+>> +    decay_secs = 
+>> xe_configfs_get_bad_page_decay_secs(to_pci_dev(xe->drm.dev));
+>> +    mgr->decay_interval_jiffies = secs_to_jiffies(decay_secs);
+>>       mgr->default_page_size = default_page_size;
+>>       mgr->visible_size = io_size;
+>>       mgr->visible_avail = io_size;
+>> @@ -725,13 +786,21 @@ static bool 
+>> xe_ttm_vram_page_already_processed(struct xe_ttm_vram_mgr *mgr,
+>>       lockdep_assert_held(&mgr->lock);
+>>         list_for_each_entry(pos, &mgr->offlined_pages, offlined_link) {
+>> -        if (pos->addr == addr)
+>> +        if (pos->addr == addr) {
+>> +            if (pos->mode == XE_PAGE_OFFLINE_SOFT)
+>> +                pos->mode = XE_PAGE_OFFLINE_HARD;
+>> +            pos->last_seen = jiffies;
+>>               return true;
+>> +        }
+>>       }
+>>         list_for_each_entry(pos, &mgr->queued_pages, queued_link) {
+>> -        if (pos->addr == addr)
+>> +        if (pos->addr == addr) {
+>> +            if (pos->mode == XE_PAGE_OFFLINE_SOFT)
+>> +                pos->mode = XE_PAGE_OFFLINE_HARD;
+>> +            pos->last_seen = jiffies;
+>>               return true;
+>> +        }
+>>       }
+>>         return false;
+>> @@ -804,6 +873,8 @@ static int 
+>> xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+>>           INIT_LIST_HEAD(&nentry->blocks);
+>>           nentry->status = XE_PAGE_RESERVE_PENDING;
+>>           nentry->addr = addr;
+>> +        nentry->mode = XE_PAGE_OFFLINE_SOFT;
+>> +        nentry->last_seen = jiffies;
+>>             if (block) {
+>>               pbo = xe_ttm_vram_block_owner_get(xe, block);
+>> @@ -843,6 +914,11 @@ static int 
+>> xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+>>               }
+>>               ++vram_mgr->n_offlined_pages;
+>>               list_add(&nentry->offlined_link, 
+>> &vram_mgr->offlined_pages);
+>> +            if (vram_mgr->decay_interval_jiffies &&
+>> + !delayed_work_pending(&vram_mgr->decay_gc_work)) {
+>> + schedule_delayed_work(&vram_mgr->decay_gc_work,
+>> + xe_ttm_vram_decay_gc_period(vram_mgr));
+>> +            }
+>>               return ret;
+>>           }
+>>       }
+>> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h 
+>> b/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
+>> index 4a2cd27a5b61..0a6d8f8c2aa8 100644
+>> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
+>> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
+>> @@ -7,8 +7,16 @@
+>>   #define _XE_TTM_VRAM_MGR_TYPES_H_
+>>     #include <linux/gpu_buddy.h>
+>> +#include <linux/workqueue.h>
+>>   #include <drm/ttm/ttm_device.h>
+>>   +#define XE_BAD_PAGE_DECAY_SECS_DEFAULT    (24 * 60 * 60)
+>> +
+>> +enum xe_page_offline_mode {
+>> +    XE_PAGE_OFFLINE_SOFT = 0,
+>> +    XE_PAGE_OFFLINE_HARD,
+>> +};
+>> +
+>>   /**
+>>    * struct xe_ttm_vram_mgr - Xe TTM VRAM manager
+>>    *
+>> @@ -37,6 +45,10 @@ struct xe_ttm_vram_mgr {
+>>       struct mutex lock;
+>>       /** @mem_type: The TTM memory type */
+>>       u32 mem_type;
+>> +    /** @decay_gc_work: reinstates expired soft-offlined pages */
+>> +    struct delayed_work decay_gc_work;
+>> +    /** @decay_interval_jiffies: soft-offline decay interval */
+>> +    unsigned long decay_interval_jiffies;
+>>   };
+>>     /**
+>> @@ -79,6 +91,10 @@ struct xe_ttm_vram_offline_resource {
+>>       u64 addr;
+>>       /** @status: buddy reservation status */
+>>       enum xe_page_reserve_status status;
+>> +    /** @mode: soft or hard offline mode */
+>> +    enum xe_page_offline_mode mode;
+>> +    /** @last_seen: most recent hardware report time */
+>> +    unsigned long last_seen;
+>>   };
+>>     #endif
