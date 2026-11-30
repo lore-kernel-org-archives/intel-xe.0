@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3916D606A327
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 10:17:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B06F606A320
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 10:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mpxYMzba
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U81HOIe4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 01B3910EE5D;
-	Mon, 30 Nov 2026 10:17:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BF06510EE5E;
+	Mon, 30 Nov 2026 10:17:40 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 70B6010EE5D;
- Mon, 30 Nov 2026 10:17:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B58A10EE54;
+ Mon, 30 Nov 2026 10:17:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796033852; x=1827569852;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=1sL7lH7g+Z0Wkm/EwebVhSVTVX1Y5wOAIlUUVFCEqZA=;
- b=mpxYMzbaD/sW1VMGGJlKwoY/v3ZhofUWL6fBJuG/CQ0rPSyx+/NIH3oX
- foNwuvF+pNQjX5xOhEnKrZSbiB5jjyUCsgb4h7EYxsGP5lZynPYQlkoNL
- GkkFphSYXi7zcajL3MpXV0oHdd1EgoqGvDYVUyvFCWzHHCfUgt4OpMsV+
- xvDgRl5acLsTBvLhjdE2IqHj93Y9aFdzA8m32whSKOtHi7OaUGuy2IDCL
- qLyEhGSRpnEp04jUIt6mqv3hF3SIvhYKYXC6FU1PUC+2rglcREh8dv/Yo
- QS6xDfl/XI5gPIw8248L/G9Lo8M/trkgdjiuPBIdyWkw/tHR26cjYosDs g==;
-X-CSE-ConnectionGUID: SWA5fsZbRR6mcRA3hCqiRQ==
-X-CSE-MsgGUID: 3syhEI/PQimSAjwL/ILmvg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4789719"
+ t=1796033855; x=1827569855;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=rrCrw+5gGm10JYRmeQkRIUyxG1X1byPLE2IcqeSngEw=;
+ b=U81HOIe4jFYqe9qyE9PCmQ6GrxWqiUhGVqvqvzskL7uYPrUPzEeiOeM/
+ HoH6dAziiTpP+pbqw/0bVWrrwOBO2dHQufC11mVArAhvo8ho7fTeEdllH
+ dCgS+hk5vrc0SSVvUxUxpe773zgq/MiLNgUCZHFigvEq+S9F6Eaot1nkn
+ lPrF5RlZ+gqpXIklD8tI6SMi9Q9DP++cis/Bzd0U46z+6CRr6vS1aSDyC
+ O1fBr0L3Rn+zBSJTtNA8VPiL6/n5BczR2R3sZ8CJzk8tgcbJvlncxO1Lv
+ iw9+RlldwbdobHe/NeEQTmD6W1wISyddTcTts8NM8GnzXN0RR8B+F6LLJ A==;
+X-CSE-ConnectionGUID: RQoeFa3SSpSaGgPW5d6h0w==
+X-CSE-MsgGUID: oMcNkoA+RjO21XlxyqYOfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4789722"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4789719"
+   d="scan'208";a="4789722"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 02:17:32 -0800
-X-CSE-ConnectionGUID: sonl0bsVRUaC3xUo50Pzbg==
-X-CSE-MsgGUID: ibBBDbRZSl6Kv5Cgzw6LTw==
+ 30 Nov 2026 02:17:34 -0800
+X-CSE-ConnectionGUID: xztroq49RyqQZBOdcpRmjQ==
+X-CSE-MsgGUID: 9xzyn+sWTH6dwV3WLK+tPw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="13307572"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="13307575"
 Received: from varungup-desk.iind.intel.com ([10.190.238.71])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 02:17:30 -0800
+ 30 Nov 2026 02:17:33 -0800
 From: Arvind Yadav <arvind.yadav@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -46,12 +46,16 @@ Cc: rodrigo.vivi@intel.com, matthew.brost@intel.com,
  himal.prasad.ghimiray@intel.com, thomas.hellstrom@linux.intel.com,
  sanjay.kumar.yadav@intel.com, tejas.upadhyay@intel.com,
  daniel.charles@intel.com
-Subject: [PATCH v4 0/3] drm/xe: Fix VM teardown and migration queue recovery
-Date: Mon, 30 Nov 2026 15:47:17 +0530
-Message-ID: <20261130101720.2734555-1-arvind.yadav@intel.com>
+Subject: [PATCH v4 1/3] drm/xe: Hold a device reference across deferred VM
+ destruction
+Date: Mon, 30 Nov 2026 15:47:18 +0530
+Message-ID: <20261130101720.2734555-2-arvind.yadav@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130101720.2734555-1-arvind.yadav@intel.com>
+References: <20261130101720.2734555-1-arvind.yadav@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -63,85 +67,79 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Exec queue destruction is asynchronous, and user queues can outlive
-the VM handle. Closing the VM before those queues finish cleanup can
-remove mappings that are still in use.
+xe_vm_free() queues vm_destroy_work_func() and returns.
+drm_gpuvm_free() then drops its device reference, but the worker
+still accesses device state while finishing VM destruction.
 
-This series marks the VM as closing to reject new work, then keeps
-its mappings until the tracked queues are freed. It also holds a
-device reference across final VM destruction.
+Take a device reference before queueing the work and release it
+after the worker has finished using the device.
 
-File close keeps the existing synchronous scheduling-disable wait.
-There is no additional wait for the queue count to reach zero.
-If tracked queues remain, VM close is deferred until their cleanup
-completes.
+Run the worker on the module-lifetime destroy workqueue. Releasing
+the last device reference can call xe_device_destroy(), which drains
+xe->destroy_wq. Running on that per-device workqueue would make the
+worker wait for itself.
 
-User bind jobs are allowed to drain during file close and queue
-destroy. The VM-owned bind queue is not counted and remains alive
-until xe_vm_close() has waited for pending BOOKKEEP fences.
+v3:
+- Move final VM destruction to the module-lifetime destroy workqueue
+  in this patch to avoid self-deadlock on the last device put. (Sashiko)
 
-This series is based on the FD close cleanup changes in [1].
+Fixes: 61e18525023a ("drm/xe: Route deferred xe_vma/xe_vm teardown off system_dfl_wq")
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Daniel Charles <daniel.charles@intel.com>
+Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Tested-by: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
+---
+ drivers/gpu/drm/xe/xe_vm.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-[1] https://patchwork.freedesktop.org/series/175996/
-
-Changes in v2:
-- Reduce the series to four patches following review.
-- Run deferred VM close and final VM destruction on the
-  module-lifetime destroy workqueue.
-- Use a shared queue-wait budget during file close and defer teardown
-  when queues remain.
-
-Changes in v3:
-- Rebase on the "FD close cleanup for XE" series and reduce this series
-  to three patches.
-- Move the module-lifetime workqueue change into patch 1 to avoid
-  self-deadlock when the worker drops the last device reference.
-- Check VM state before acknowledging cached faults and hold vm->lock
-  through successful reply submission.
-- Preserve the original fault details for errors detected before
-  acknowledgment and report failed prefetches.
-- Reject exec requests on closing VMs before userptr pinning,
-  out-sync signaling and rebind.
-- Use zero wait on file close and document that internal bind queue
-  cleanup can also defer VM teardown.
-- Let user bind jobs drain in the exec queue destroy ioctl.
-- Count user bind queues under vm->lock before VM close can proceed.
-- Track whether a user bind queue owns a close count and balance it
-  during final queue destruction.
-- Make xe_vm_kill_bind_queues() static and remove the unused wait header.
-
-Changes in v4:
-- Rebase on the latest "FD close cleanup for XE" series.
-- Drop all the changes from xe_pagefault.c. (Matt)
-- Wait for VM BOOKKEEP fences before deferring close, so a pending
-  input fence cannot hold a closed VM after close returns. (Sashiko)
-- Skip runtime PM and HW access in deferred VM close. (Sashiko)
-- Use atomic_dec_and_lock() when dropping the last close count. (Sashiko)
-
-Arvind Yadav (3):
-  drm/xe: Hold a device reference across deferred VM destruction
-  drm/xe: Mark VMs as closing before queue cleanup
-  drm/xe: Defer VM teardown until exec queue cleanup completes
-
- drivers/gpu/drm/xe/xe_device.c           |  26 ++-
- drivers/gpu/drm/xe/xe_exec.c             |   9 +
- drivers/gpu/drm/xe/xe_exec_queue.c       |  39 +++-
- drivers/gpu/drm/xe/xe_exec_queue_types.h |  11 ++
- drivers/gpu/drm/xe/xe_guc_submit.c       |  20 +-
- drivers/gpu/drm/xe/xe_svm.c              |   3 +-
- drivers/gpu/drm/xe/xe_vm.c               | 222 ++++++++++++++++++++---
- drivers/gpu/drm/xe/xe_vm.h               |  13 +-
- drivers/gpu/drm/xe/xe_vm_types.h         |  17 ++
- drivers/gpu/drm/xe/xe_wait_user_fence.c  |   5 +
- 10 files changed, 322 insertions(+), 43 deletions(-)
-
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index dd855876f571..12afb3363e79 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -2109,6 +2109,8 @@ static void vm_destroy_work_func(struct work_struct *w)
+ 		xe_file_put(vm->xef);
+ 
+ 	kfree(vm);
++
++	drm_dev_put(&xe->drm);
+ }
+ 
+ static void xe_vm_free(struct drm_gpuvm *gpuvm)
+@@ -2116,11 +2118,18 @@ static void xe_vm_free(struct drm_gpuvm *gpuvm)
+ 	struct xe_vm *vm = container_of(gpuvm, struct xe_vm, gpuvm);
+ 
+ 	/*
+-	 * To destroy the VM we need to be able to sleep.
+-	 * drm_gpuvm keeps at least one device reference at this
+-	 * point so xe->destroy_wq must still be alive.
++	 * drm_gpuvm drops its device reference as soon as this callback
++	 * returns, but vm_destroy_work_func() still uses device state. Hold a
++	 * reference across the deferred work.
++	 */
++	drm_dev_get(&vm->xe->drm);
++
++	/*
++	 * The worker may release the last device reference. Use the
++	 * module-lifetime workqueue so device destruction cannot drain
++	 * the workqueue running this worker.
+ 	 */
+-	queue_work(vm->xe->destroy_wq, &vm->destroy_work);
++	xe_destroy_wq_queue(&vm->destroy_work);
+ }
+ 
+ struct xe_vm *xe_vm_lookup(struct xe_file *xef, u32 id)
 -- 
 2.43.0
 
