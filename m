@@ -2,147 +2,150 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A48606A31C
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 17:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF84606A31C
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 18:02:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KO0VJofq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hiIcXKeR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B4C8710F326;
-	Mon, 30 Nov 2026 17:53:43 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6E83F10F30B;
- Mon, 30 Nov 2026 17:53:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DECD10E934;
+	Mon, 30 Nov 2026 18:02:48 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 94BF710E03B;
+ Mon, 30 Nov 2026 18:02:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796061208; x=1827597208;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:content-transfer-encoding:mime-version;
- bh=CEWlw4WQGHeNAVqls8uzo+b078WXSabBzBraLEWQcWI=;
- b=KO0VJofqLtY7PhDbanb1ObUyYN+TMfk190qS1fFe9PtvWM58CqynB4Ak
- GbFSWjCf6I+73vFoDY8D5WSBSjyc6pGqIneBGFXcf0ME+FOX77JsE9EV7
- Erg6hSY8/V9WfNQuS2TX+F2iIS8jxRKtB7Y+Mf+aAN11gD4d77B4O0ULk
- V2Ar8nixSGagtMgb4WJoKnph6KngeHZ7GsOl3lTPP/fQqio5YNB+njUnx
- nnB01xKtUXHZXprA4KwDYruc/Apl1nfDLKNezs+xPGwNtiHXnSUsgSov1
- 2bHJxIxf+6SnlJ+L2slUn7jT7crd4duClUasGbGZQpkZ4SwIPF3EGxXvY g==;
-X-CSE-ConnectionGUID: f5yfNP+aQTiFCwANmn4stg==
-X-CSE-MsgGUID: w54b+/dYTLOktILmnfoYDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4968185"
+ t=1796061762; x=1827597762;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=z0IKeidkzot3BL9nryODvqcdks80xOhITp4sUkv9e+w=;
+ b=hiIcXKeRSkV6mSsCVv2QrXY4xtdNuOpTRZDOjv6T9v5oIn7xTHQWrtNo
+ cJDcJmIgqu9m5ENAWTW8r8TpQbZxdzIHrZcRT0pEI3+yFxzSYL2sjpFqJ
+ OBzwrX8Ceg7zHKeLTeTh1GeX5NsyDaTTwXu18fBvJmaFlVfTVe35uKt1/
+ ZurwDwNP6AI70D47XNF9YL6+X0nIIWNsNUKv4m9vz3bgHEfx926wmPadz
+ LaNqM5BMfq1u/f4wFtt3j8Oje7JKAcQC/GY8s71Py7NUBtwQq6rlAs18T
+ +omtZMlrU7CdWZC/7UmT77NPwsxLWbml4a82+Ue7zP3kGRQjqd2Dj9QYP w==;
+X-CSE-ConnectionGUID: z+oqVBxZQYKyO+3uUQ5SjQ==
+X-CSE-MsgGUID: I4NI/rnHTvCWH+ZyVcaPIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4911997"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4968185"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 09:53:15 -0800
-X-CSE-ConnectionGUID: ErIgAYznTgKHrzfklJtK9Q==
-X-CSE-MsgGUID: WMvJNGTmSI+Ed0S/PX7a0w==
+   d="scan'208";a="4911997"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 10:02:41 -0800
+X-CSE-ConnectionGUID: jW+YWvYZRiGQr9Y0iTJqLQ==
+X-CSE-MsgGUID: BfrDWNycRpGqzvF3WHZqjw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="12838414"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 09:53:14 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="12986193"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 10:02:41 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 09:53:13 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 30 Nov 2026 10:02:40 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 09:53:13 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.10) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 10:02:40 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.28) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 09:53:13 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 10:02:39 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nEGWV5Xs9awRJZFDFsNVdpIG/czxukQNrhYkiSLEV5YZ46knXZbAmbQL9rnUt4YM/ZqLJ5ZlVkLU8ihlvy7n6X2EXCUq89OJ5QB/tuHtYDuLk6mAVIbBrSL48YmaMQTCJJHepYbmXy2remlaSepORLLGCRi5lihaiioUASuJZRu7nlnl2MnPnK2DR2zxKoXjBihvsY9flP+s0rdxAHNhnVlVRBOL1+MBIOfRCEpLpcKu00fjaXb5HFOviINA2cHPA0uqvm53cMJWOX+vYIlqVHwhaKqQek0MkK5z2/fLm2XMZ2yIiZg9FQIYohr0je+tSoWMZleZCJOla+kQzSsUDw==
+ b=xN3GYZn8B7Z0fjpyR3y4YkmibqflAKDqb/Bc1pV+PlkTUnwLoJC1yvpOvWt1r4nHuRsZ9VokCn9kNF8Sz1FAvnyfA7D9Gjaun6lqAI8ueJO78wN78b61IBvLvOBWAh1NvINp3HPOw3Iwl/ZQdhgpzMHzYNIUsARkUu71rireXgskZ6Pw5rBhhlVzHHMeM5vCvDyeJ1OMPtV7JaXBrYnwoN6+S85ox1TwwXuwejPLHAmBOmwQHcATYvFLbhT3T2zt13ViFHxWBkbg8izhc9w70WZ2vWfIDP5ZNrr+WWBb6o9TkoemUPbm95rC34pVcK8bupNw05whANmvZUcOQETCjQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CEWlw4WQGHeNAVqls8uzo+b078WXSabBzBraLEWQcWI=;
- b=TYQjOuDHS3FepVKHUVFDV1yCXhPhb0emzoVFIdk20RrcSVL6zlmuiOH19PI51HGYKf2EeR6k599P3f5KL+A9uz9XHI9rZKapRrJ824oVp2O1yZbMb/p1o00AEXG81JFBpZnDg+QBMRd/jg9Wqmv7M2z21xLukxRXmG9zEQJ9j5jlc38TYI5CywlF9/GlY/FhBiPCTTA+cGUh/jW5liflf51s8AWBbLrPwv3Zu3Wwe5NrMrVJE9nn+KroRiULkpvLOjpgyGGNafWQmThnUFBZwzFx8JrfamLirW2rbDc0hDXDn8IcerlBSAeZcmTm4arSEqIagUQnWnX1Mmm1egOQzA==
+ bh=z0IKeidkzot3BL9nryODvqcdks80xOhITp4sUkv9e+w=;
+ b=w69fZ6Wz+2fKFW5zGr/t4HRolqG6I6vN/LDWUqYYnVYkyG0ow0YMDA/+f89M1lO/CXW5ZPjqrUi1Vz5iNoRQHqbalT3OwpO21ybkwxOgFZcHqpvT0LvCC4HiuYLGwN6WBOqvIsNPXuiiEw2dadovoGIdI098YE9JGB+pHVBa2Rzpkzf8dc04NGS9G+ZTU4E0AYqK7A8rWlb/2TyZ4A2LPMB30iKvWNGE8Mpn2qIxPDHOk4pfGs80Mtzp4ENAXz6YFICkoBQiWI4g0lDV6k6Np3C4XICkwWeOB7SrHy7hJpFaLXnnzhYeAdkjZ5bK9UlqPdCx6dvZJC3SqBeRnXHFLA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- SJ1PR11MB6082.namprd11.prod.outlook.com (2603:10b6:a03:48b::6) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Mon, 30 Nov 2026 17:53:10 +0000
+ LY0PR11MB977861.namprd11.prod.outlook.com (2603:10b6:404:234::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 18:02:36 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 17:53:10 +0000
+ 18:02:36 +0000
+Date: Mon, 30 Nov 2026 13:02:32 -0500
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: <dri-devel@lists.freedesktop.org>
-CC: <intel-xe@lists.freedesktop.org>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Riana Tauro <riana.tauro@intel.com>, Zack McKevitt
- <zachary.mckevitt@oss.qualcomm.com>
-Subject: [PATCH v7 1/3] drm/ras: Check the node type in node lookups
-Date: Mon, 30 Nov 2026 12:53:04 -0500
-Message-ID: <c46880a370b80e290534c0b3bc7b54f9adc705c5.1796060999.git.rodrigo.vivi@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796060999.git.rodrigo.vivi@intel.com>
-References: <cover.1796060999.git.rodrigo.vivi@intel.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR05CA0176.namprd05.prod.outlook.com
- (2603:10b6:a03:339::31) To DS7PR11MB5990.namprd11.prod.outlook.com
+To: "Tauro, Riana" <riana.tauro@intel.com>
+CC: <dri-devel@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>, Jakub Kicinski
+ <kuba@kernel.org>, Raag Jadav <raag.jadav@intel.com>, Zack McKevitt
+ <zachary.mckevitt@oss.qualcomm.com>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Subject: Re: [PATCH v6 2/3] drm/ras: Add retired-pages node type
+Message-ID: <aw26ODrmhvnQCFvh@intel.com>
+References: <20261127181750.806528-5-rodrigo.vivi@intel.com>
+ <20261127181750.806528-7-rodrigo.vivi@intel.com>
+ <1e8c579a-f07a-49e5-b8b0-9c5106d8f5c6@intel.com>
+ <aw17jA57B1rGrGPX@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw17jA57B1rGrGPX@intel.com>
+X-ClientProxiedBy: SJ0PR13CA0147.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c6::32) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|SJ1PR11MB6082:EE_
-X-MS-Office365-Filtering-Correlation-Id: 62144609-d2db-46b9-e474-08df4f0acc1e
+X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|LY0PR11MB977861:EE_
+X-MS-Office365-Filtering-Correlation-Id: e6a56efb-d713-4a60-b5da-08df4f0c1d2b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022075727099003|261021123027099003|261022105027099003|261102123227099003|261021121427099003|261009223027099003|261009223327099003|261009220027099003|261009221727099003|261009221227099003|18002099003|22082099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: Z+wjA8SgxYV+rX2uK2FinBhMVCOHh/pN0XpuhaHWU7Q/4yQRYGbH48/juDB3ROaw9ySqV5t0thHPcROfanqHsjy1+g/ErFrGSMLiaaJiK54HbPdun27J6PFz7SwoB95BAPghbQZsXjM3vAh3ixhrU1xsT7CT4LxFacS9vP1qRiJQ0bM5ikhaHGjmx8e/9gt8doDI7dgUuPXGzS0Dkk3NNJxL/KbWW0rC1FvqlBN3Hw5HPJYyrTVikJ3yRAs0hqmISWI6p1GCL2kwzNcMSAHHmA/NP18Qaw2JcaZpsI8EANRwiY4Kif2QAXGAcxQ9pyX51Cssn9HOjHJzW8jZb/o18f/2T96wlu0kMPG49sVQ0Xggx9E696ZynVRGCdnwBB5xH/9fpQEznO0lqylU9dOeyOWP+kj8L3Qrrw1zoTLKvZ9F//RhK328vTnOZ8P+BQloFJxFerzPPWuODkbazRWk6mIujJIWK15Azf3atkEzBwXQ/oqV4mh2JK182Lch4MEsr/1W9zUC9uTlp8qPUF3tLyQ40VLKLWc+QIEdQ1WBSCjlSIYdRHE+2g2+3Qi4FBIn4xm4gw3HY6HxJW1kaZiYmlFKkPA7VJzT4z801OG7vrEiKZEspIeAs0zNJ1tOjjen80wuVQL5fkRSun3ORDn+UVJwwBTnkEhs+Re2bSaDQ6M=
+ ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026140227099003|261026121527099003|261022075727099003|261102123227099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261102130727099003|261009220027099003|261009223027099003|261009221227099003|261009221727099003|261009223327099003|22082099003|18002099003|5023799004|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: d1l9Uu/yNg5k0rhqT73tcObJXf/2HaFpiGYUySCmNFtorxnP3sGO2JOg4yZpJSLyqqeZq4ZvAGTGAU7w3MwbfrMQPsSB7adNslAmeaMevzsb0ehPiws4X2jOjSwOJSQDFJH2wpixsE3bNXenayfiKR02L6oMPRUgZ3VimQAosJfAIUNAHPAm3X07wW6j55FGzDOmsGYSzjePkiFJyac3xYhJpK04B/57recJL0SYUFmifhnxlfWSxAPybgiSbxNp1Intd935Bkqfk3Pmi7i/eslZrkLlziLf9tsaMjGndQJ7HReszU/NPzTo/CYlmu1/0SuOuO1zwrY0xD+Kn2Rlp4muDqY65s30aMzfdFFZx9cWtfvEWrr+nmQ8Yfo8UK9+hZE5t9wYLzI/4yqSHvEM8Vf0D2lp1PuCGVR8T293bKcexnl/p1uzg2PdYP+iTMcaOoCzWpZRd/hX0L7CXwTnChJtSJ/UuGOuFwx6czaHqi5Ft8Euw9iwLCY87Sj6BgZANtbbcCYGdKRdP4A/nMm94EiR8HLPAWhYgHBlhAk9kUf6BmqS+twE97A8VBUCk/xVwd40N9jMeU+AzkXwNFg7UEReyhfVFSo+QUhJP1+d3ABNtaaA2kzcODfbdfZftKLx
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(261021123027099003)(261022105027099003)(261102123227099003)(261021121427099003)(261009223027099003)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(18002099003)(22082099003)(11063799006)(6133799003);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026140227099003)(261026121527099003)(261022075727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102130727099003)(261009220027099003)(261009223027099003)(261009221227099003)(261009221727099003)(261009223327099003)(22082099003)(18002099003)(5023799004)(11063799006)(4143699003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?aMitVhRQcdQxrgtze17trfcdFfaBHYH52QraIjPyXYcW/EVSJHbhAgDV3JWR?=
- =?us-ascii?Q?V0RfJN5ssTqClLNqWBmNqDns/O5wodXL62ldlissRP7W+YY2bWAKjLCT2Y0U?=
- =?us-ascii?Q?14qRbTdR28F66EsOXI6/ufQ15fea05JAsx6eufIfa0IWzLZIoneiRLGX5dBb?=
- =?us-ascii?Q?ApT7FYR6SgNLaqMF4IWigM1eRhOm6b8JEbjs9ol4ryhFXxpcxCvpLd1txp25?=
- =?us-ascii?Q?Asyx46IMZKykWGh76IxSWN9XwZLteBW5zw470xJEDzcqAb1Y60Qo0/9S0fDx?=
- =?us-ascii?Q?ESYRrc8dvx7fNL4F9i1Giu/tMtgUBc9jXRsIjsSXoQkRod/x05iD08PjTDn6?=
- =?us-ascii?Q?1FfHdwYcYrf9Jc3JQ3tmmEKEG0oeSVlFlffsVELNx0PQg4RXAdoCfq+1kTNa?=
- =?us-ascii?Q?vqrggosQ8yJnBqDEbKyt4vRH8BvpkEUbEoZ5h0TxV1hMRYFxvCVHKXJR3rPu?=
- =?us-ascii?Q?hEDc/SLeF14kd2V/7GsO8cVG7YEakkbAJhfjT8nFRcKkPkp8q8Gbf5yE28jq?=
- =?us-ascii?Q?F821E2PE8B7KIXjYJNeFDF7C0sTC8P+CSwrI2gdRPfZPvRyVZUSxSqUhQ88a?=
- =?us-ascii?Q?0/qb3oYbMAhcePyHLdCAeoGNkLMLu24RDsHO3qlcBA92EsaoQLYM8W+iL1B9?=
- =?us-ascii?Q?gMb6tFACmkVKzmbUsHkWWXqcxeFXXu+8E4OW00q+jMKF8+CJcm0Q2VEJutQa?=
- =?us-ascii?Q?AxB9e1MFOxqtm8kMNAGkYPsGwPA/rG7sUzdfrL8nhHhaE+NvPagUxJQqe942?=
- =?us-ascii?Q?RCFU39DxuG57VxrjBI/+S20irFdD5OhaL2PD/fAISNDhe01fQpI2umyCBnnI?=
- =?us-ascii?Q?Kt/7JPqM4toywCoGtdB8ae9TYWO6lhCvMOQs6BCamnNyHlOaxx823MdpTm/F?=
- =?us-ascii?Q?/hwziVn8QWZbqpy8wme2J3AywUUzUmEeKhnyc9E8RcJ1/9d+0rDm0kAsC1Uy?=
- =?us-ascii?Q?KSb63JdcSLCzFoGGg9m+lz0DVLYws/qisXWiV9CND31GbrpO/PnkrAT62jEy?=
- =?us-ascii?Q?u45dw9XHbz0GduUNyfdjVO+j++bDOHpWlBndaw7jRhV1TM3zdlA5OSqbfXAW?=
- =?us-ascii?Q?oTJsyeU/QkRDe93lKxDk8rtpZ0fHh2kZqqZBlOlmjfRlElKlQF0Os+Yd1Ilm?=
- =?us-ascii?Q?ePvYu8lJYs/9Z5i6Aqb/ca3UYngEhuAHImKE2MNXYx2SgBnF84xHgHEUKj1D?=
- =?us-ascii?Q?96jv3JXmvYteO6tQypfrkxAs0DnapKXuI64jnowbcEK8+Q+Rjh5Np+AdHGE3?=
- =?us-ascii?Q?pfs0QYmAqlQ89gaXNue00ZfkLvj3IoQZpFZgH/mqmATXlO29UTyXZ8VNEQOw?=
- =?us-ascii?Q?mfTwXAHtAgtHE9TtHqFDMRK9ExIi3VajNP9gbVHPoq8mDX5myTFfXK0C6PSG?=
- =?us-ascii?Q?QgcTr7foV/FWx04oOPwCgz0/JuNPt6GJOy2QvlCEeiLH2RbTrNZYs5oCdsu3?=
- =?us-ascii?Q?71N+6tjdVLV4BgUtw7n1rrY0rHYTaToTbN/5IFsQj+vGKcvd08afr2ee/JSx?=
- =?us-ascii?Q?k8oxEkOLnIhgoSqKkZJR7GI1ZEvY1myu8pDmpP3+ZU5fTkOHZ9pIwmM1pAPv?=
- =?us-ascii?Q?faX6TWW3jsNcNKMfuXZAaumNAqK0TI5jLyekOzl0S1Pzy1kewtfJIPwGF1Mx?=
- =?us-ascii?Q?54Jqsh+Ak+2QKDE00PYGwZs6b7WedPNUel7aH7lizfML6yNI1yBSyOtLfMff?=
- =?us-ascii?Q?TGdRGFCwz0YlRzyj+BvNQ63LeriKSsS91yveZb0j8Iux2uySwRXkOO24XA9r?=
- =?us-ascii?Q?2otGc1a5ew=3D=3D?=
-X-Exchange-RoutingPolicyChecked: GIQqydQ/0BEkxFwqfRy5/C5mwzdluPwv5T9C6IsOtyK1jTqjjpTGLM+Y5K44Yqr6A/uB+jvwqtAWRcIHffukxQ1o8Hzz8bE/1jj5VEXHIy+b+yn7Rzu0bLZycL3kc06JgFPwe5F3qveZDy0m1cacfcYAcYGdWbMVmKdQ/MjYBravQ7NXHkaV8YcwqS80VkPV28UmZd0LUqdlNkm4RXZ/HiOAbsvqcThmCTDVGmVBwD+y2+KLeyq4OwNYvG3kua34maiIEEMEXudTZJ7YM8kMUny92ilt80T6a2PUGH7VF1hcPdk0LHGMpFtU/zp8sI7D2V3mxWhMhdCvMS3yD3muyQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 62144609-d2db-46b9-e474-08df4f0acc1e
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?O0HOpEkvcIP+ceF4cZZEkWcaYVMHTp8CizkFC8Y3dq8i7ic/5PrpX5JPy1Jl?=
+ =?us-ascii?Q?TwJnogv+5hqsTVALJXn53w1HoK2AVXGDQGoAZyw2qApA7p4nDLrbe/ZGoaBz?=
+ =?us-ascii?Q?hEz534dmbqyGSAVkxZiquTXGknRbSL4lvcYUvBTjqu0eNQKFYSlFZ5zM91CN?=
+ =?us-ascii?Q?PNL+IMkyBzRsNCepmw8z6NKnhzkG20XZ5U8Ntsn6YrOYBpRJtzWcz6/VmO8m?=
+ =?us-ascii?Q?QX5mDUJZzp+5SdqrAl4xFlxdTUb5BLy+c4eYHXu0YbQH8UOEFtqDsDC6ZHwE?=
+ =?us-ascii?Q?1c+MUttDplcebR2DTNYxA3Dv6FzZEWyubIWsflmAIEW20hA/fK71GVkTpOnX?=
+ =?us-ascii?Q?JaozDHNWa3Mme1gUsCsf6Pazl9Y2DlUZyeByA7Q+4ha0PSw6+fv0c20/UOiG?=
+ =?us-ascii?Q?i2a9Yyw9R+s7iSrmbbuJwfMKiv6WFq5WOv83JvmOcxxM4Qy+h7jh35qGSNPq?=
+ =?us-ascii?Q?AgL8Zw7Q6bkRAsMhjLzXHyhiWyp3kMvHHfPfzfq1GdsV5yQwsl0/IvgcgRKM?=
+ =?us-ascii?Q?7EPro96LvLDXBqNVMC3v7Uzfz8u6RfzHbEIM5/ouBTc9cvGF6AP8PLSJicue?=
+ =?us-ascii?Q?8P3Z/KXnetpSEtGevGZ6An7pdVUKV20zcI7BET4BhT3VfimquNlLeqELP+r0?=
+ =?us-ascii?Q?pnDDH42hNunst+vJjrSvrBZB2JENdnZk51PJdjungdt+Pvh83XKQ+/W8DEO4?=
+ =?us-ascii?Q?QGqKNSgFZJZpX2nx/KcnXfxJlGI4Gh1OWvaJhNBwtScL9VlP+hsppgcccQfs?=
+ =?us-ascii?Q?Kk6Ai4QFvgdJjApke9+by/87XbpMVTS+EvvGiBH+Jcj6tcDH6VAGi4i1nqiy?=
+ =?us-ascii?Q?UlK2PsRe09EuX2q5t9tOdv+jrrBqIECFxGvP482uIOA0zGtcoT9PBKUi9YAN?=
+ =?us-ascii?Q?B09YLHIQneXLBEvTP5TzBBkiWbzDHURfDBCEmLjIGhQ3K7mh1q2HSa1ddAKz?=
+ =?us-ascii?Q?JwLnvRGjXFQk8WkmOe45dNxNpldzzWMrVhozwz8MVAPNZSE2W8oyfrB+cYWi?=
+ =?us-ascii?Q?kPdva7xSe28kWJx3a3iUA3Y05RbmwNpBuV6kl0oe14n+BBchPQNqIAcrDxLc?=
+ =?us-ascii?Q?FsXQGMDwvVz0KIAfWwUK/O3Bjg7cjwhSAEr+Ng8Rx23XhDS80JqLds9r2Q1/?=
+ =?us-ascii?Q?4UFYHEGbrtJfxM/NgcftnnfTaf91VfhJI57eBYuDivzoqST09je2pIbt6mSI?=
+ =?us-ascii?Q?tdI4jKJ+4CcFbrhIGosc52F7O3Fg0a2peMToH6J6kPJ2pZ3I3JbB1XLrebqd?=
+ =?us-ascii?Q?U0Cee9WXFrT1MZ1fifx6V1O1wOU5rk/wI/vye6ZIWzlwQT4N3yapWvdFnCp/?=
+ =?us-ascii?Q?tg2CSXhaBm3KNd14ufV+guLGm+O6hh99xj0dvlOGrmYW9xbeWCD1uEpI/8ns?=
+ =?us-ascii?Q?xhz7xrBQhCG0DW4OAWIVpEsCivOKucSnPnrDOeOdpdqje2nrxIvWDuNM1W7P?=
+ =?us-ascii?Q?H28hEOmr02g3aE7r8l9LhXBC4WPdrff6Eh0arZK4oF5UQ+UnA1KP0Euy/RtI?=
+ =?us-ascii?Q?sonWBOjFxsBt15JNjoVkcc2E5p4S3MgWwXzeAS7YKAh6W9ENlkD3DvvFN6dh?=
+ =?us-ascii?Q?6F1LxGwFqYwi3HNpf4OhJ1G6Xp0Z7499N1c+ZW1QVG616Cy8KYyBqfZKvHiJ?=
+ =?us-ascii?Q?ccekPfj80JKmodAHgLhrTm+3qc1b0tMYLqY/lXsU8nmFSYfIjwtFEI8jfRmq?=
+ =?us-ascii?Q?OGgCriJti92Y5RV7YG4vQEVnfVcQRLuC6bCTFmYraEY1Cp5NvtlN4HZGzkz9?=
+ =?us-ascii?Q?IVVAKVmEng=3D=3D?=
+X-Exchange-RoutingPolicyChecked: l/5OXHEqTZ5j6nmTEiAIBiw+A/xbTQGOyQMCutJQvrrtESnTAQvXlYYA630pkqjdtJycAEXb2JM5Qh3k+SBHpp8Mt4cIaARPgeWbAeWbud6DzJhh8wWCkLpL0Qi4Gs0QbYKJL2QnJ7/PE9DC6qESKXBD8I6ZpmbCc8IECBOcyBalRcGb5cOah70V8kEWwUtYA1DZM8mryQv6IxDdGFux99lyKdmWN4XgKr6yMZCKXvK4/hWU2zcSFaD54MNt0q5NNiMaJAfpefwnVlkIyykFR1r5dz+t5U6oBdvgqjHZVux7a/zHYHqF2EeesNbfS8pozXLBjgi91aBfz2tfx39TCQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6a56efb-d713-4a60-b5da-08df4f0c1d2b
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:53:10.4508 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 18:02:36.0467 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NpLUAcRfWutgnamg8MNeRifORqDzNTSQcONfmFtY1Xf9gCPG7fhfHG7HWiEAYS5IQKJlroQbG1XJcysUouBBfw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR11MB6082
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5EWX8CwES+v8eYNaDV/Kau8lPX9qyuT67P/QKOT2G5PYYVjvzIIKZOFp3T2vyWL2VQMIFOZVD7o+LBwiDo/l1w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR11MB977861
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -154,160 +157,759 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_ras_node_get() returns a node of any type. The telemetry handlers
-check the type themselves, but the error-counter ones do not, so an
-error-counter operation on a telemetry node fails with -EOPNOTSUPP or
-walks its empty counter range, instead of reporting -ENOENT.
+On Mon, Nov 30, 2026 at 08:35:08AM -0500, Rodrigo Vivi wrote:
+> On Mon, Nov 30, 2026 at 10:39:33AM +0530, Tauro, Riana wrote:
+> > 
+> > On 27-11-2026 23:47, Rodrigo Vivi wrote:
+> > > From: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
+> > > 
+> > > Add a retired-pages node type to drm-ras so drivers can report the
+> > > memory pages they have taken out of service, with two operations:
+> > > 
+> > >   - get-retired-pages: dump one entry per page with its address, size
+> > >     and status (retired, pending or failed). The list is read once, when
+> > >     the dump starts.
+> > >   - get-retired-pages-info: return the maximum number of pages that can
+> > >     be retired.
+> > > 
+> > > v3 (Rodrigo+LLM):
+> > >   - Split the drm-ras core from the xe user.
+> > >   - Flatten the page attributes and name the node type retired-pages
+> > >     instead of retired-resources, avoiding the over-wrapping
+> > >     anti-pattern pointed out by Jakub: the type-specific nest and the
+> > >     resource-type enum are gone.
+> > >   - Use uint for address, size and max-pages, no pad (Jakub).
+> > >   - Start the status enum at 1.
+> > >   - Move max-pages to its own do operation instead of a leading dump
+> > >     entry.
+> > >   - Set NLM_F_DUMP_INTR from a driver generation counter.
+> > >   - Report unknown node IDs with NL_SET_BAD_ATTR.
+> > >   - Removed deprecated Assisted-by tag.
+> > > 
+> > > v4 (Rodrigo+LLM):
+> > >   - Check the dump consistency once a page message is filled (Sashiko),
+> > >     and on the final NLMSG_DONE (local Sashiko), so NLM_F_DUMP_INTR is
+> > >     not lost.
+> > >   - Make the error-counter operations reject other node types (Sashiko).
+> > >   - Hold a node reference in the new handlers (local Sashiko).
+> > >   - Rebase on the telemetry node type, moving the type check of its
+> > >     handlers into drm_ras_node_get().
+> > > 
+> > > v5 (Rodrigo+LLM):
+> > >   - Split the node and callback checks in the clear-error-counter doit,
+> > >     and write the new handlers like the error-counter ones, with
+> > >     put_node labels and an inline dump loop, for consistency (Riana).
+> > >   - Drop node-id from the dump entries (Riana).
+> > > 
+> > > v6 (Rodrigo+LLM):
+> > >   - Take a snapshot of the retired pages when the dump starts, instead of
+> > >     asking the driver for each page, so large lists are dumped in linear
+> > >     time. The snapshot is consistent, so NLM_F_DUMP_INTR and the
+> > >     generation counter are gone (Riana).
+> > >   - Move the type check of drm_ras_node_get() to its own patch (Riana).
+> > >   - Let drm-ras own the snapshot array, which drivers fill with
+> > >     drm_ras_retired_pages_add(), and do not sort it (Riana).
+> > >   - Pass the info to the driver in a struct, so it can grow, and drop
+> > >     node-id from the get-retired-pages-info reply (Riana).
+> > >   - Document each retired-page-status value, which also documents them
+> > >     in the uAPI header, and reword the max-pages and info docs (Riana).
+> > >   - Name the dump hooks pre/post like the other drm-ras ones, and use
+> > >     struct nlattr for the message headers (Riana).
+> > 
+> > Can you please also add the userspace consumer link in the cover letter?
+> 
+> The IGT test and tools are already in the cover letter. But also, as we had
+> agreed when we put the drm-ras in, ynl tool is already there without any
+> modification needed.
 
-Pass the expected type to drm_ras_node_get(), so a node of another
-type is not found, and drop the type checks of the telemetry handlers.
-While at it, split the node and callback checks in the
-clear-error-counter doit, with a put_node label (Riana).
+Okay, you are right. Sysman and XPU Manager are not considered proper
+userspace consumers by the community rules yet, but since we promised to
+do better there and move them towards that, besides IGT I also put
+together PRs for both and linked them in the v7 cover letter:
 
-Fixes: c95c93b6e26c ("drm/drm_ras: Extend DRM RAS interface to include telemetry nodes")
-Suggested-by: Riana Tauro <riana.tauro@intel.com>
-Acked-by: Zack McKevitt <zachary.mckevitt@oss.qualcomm.com>
-Reviewed-by: Riana Tauro <riana.tauro@intel.com>
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
----
- drivers/gpu/drm/drm_ras.c | 42 ++++++++++++++++++++++-----------------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+https://lore.kernel.org/dri-devel/cover.1796060999.git.rodrigo.vivi@intel.com/T/#t
 
-diff --git a/drivers/gpu/drm/drm_ras.c b/drivers/gpu/drm/drm_ras.c
-index 82fcc766b84b..c9707d69611d 100644
---- a/drivers/gpu/drm/drm_ras.c
-+++ b/drivers/gpu/drm/drm_ras.c
-@@ -169,6 +169,7 @@ static_assert(sizeof(struct drm_ras_ctx) <= NETLINK_CTX_SIZE);
- /**
-  * drm_ras_node_get() - Look up a RAS node by ID and take a reference
-  * @node_id: ID of the node to look up
-+ * @type: Expected type of the node
-  *
-  * Looks the node up in the global xarray and, if found, takes a reference to
-  * it so that it cannot be freed while the caller is using it. The lookup and
-@@ -179,16 +180,19 @@ static_assert(sizeof(struct drm_ras_ctx) <= NETLINK_CTX_SIZE);
-  *
-  * The caller must drop the returned reference with drm_ras_node_put().
-  *
-- * Return: the referenced node, or NULL if no node with @node_id is registered.
-+ * Return: the referenced node, or NULL if no node of @type with @node_id is
-+ * registered.
-  */
--static struct drm_ras_node *drm_ras_node_get(u32 node_id)
-+static struct drm_ras_node *drm_ras_node_get(u32 node_id, enum drm_ras_node_type type)
- {
- 	struct drm_ras_node *node;
- 
- 	xa_lock(&drm_ras_xa);
- 	node = xa_load(&drm_ras_xa, node_id);
--	if (node)
-+	if (node && node->type == type)
- 		refcount_inc(&node->ref);
-+	else
-+		node = NULL;
- 	xa_unlock(&drm_ras_xa);
- 
- 	return node;
-@@ -412,7 +416,7 @@ static int doit_reply_value(struct genl_info *info, u32 node_id,
- 	u32 value;
- 	int ret;
- 
--	node = drm_ras_node_get(node_id);
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_ERROR_COUNTER);
- 	if (!node)
- 		return -ENOENT;
- 
-@@ -461,7 +465,7 @@ static int doit_reply_threshold(struct genl_info *info, u32 node_id, u32 error_i
- 	u32 threshold;
- 	int ret;
- 
--	node = drm_ras_node_get(node_id);
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_ERROR_COUNTER);
- 	if (!node)
- 		return -ENOENT;
- 
-@@ -603,7 +607,7 @@ int drm_ras_nl_get_error_counter_dumpit(struct sk_buff *skb,
- 
- 	node_id = nla_get_u32(info->attrs[DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID]);
- 
--	node = drm_ras_node_get(node_id);
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_ERROR_COUNTER);
- 	if (!node)
- 		return -ENOENT;
- 
-@@ -699,20 +703,24 @@ int drm_ras_nl_clear_error_counter_doit(struct sk_buff *skb,
- 	node_id = nla_get_u32(info->attrs[DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID]);
- 	error_id = nla_get_u32(info->attrs[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID]);
- 
--	node = drm_ras_node_get(node_id);
--	if (!node || !node->clear_error_counter) {
--		drm_ras_node_put(node);
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_ERROR_COUNTER);
-+	if (!node)
- 		return -ENOENT;
-+
-+	if (!node->clear_error_counter) {
-+		ret = -ENOENT;
-+		goto put_node;
- 	}
- 
- 	if (error_id < node->error_counter_range.first ||
- 	    error_id > node->error_counter_range.last) {
--		drm_ras_node_put(node);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto put_node;
- 	}
- 
- 	ret = node->clear_error_counter(node, error_id);
- 
-+put_node:
- 	drm_ras_node_put(node);
- 
- 	return ret;
-@@ -770,7 +778,7 @@ int drm_ras_nl_set_error_threshold_doit(struct sk_buff *skb, struct genl_info *i
- 	error_id = nla_get_u32(info->attrs[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID]);
- 	threshold = nla_get_u32(info->attrs[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_THRESHOLD]);
- 
--	node = drm_ras_node_get(node_id);
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_ERROR_COUNTER);
- 	if (!node)
- 		return -ENOENT;
- 
-@@ -808,10 +816,9 @@ int drm_ras_nl_pre_telemetry(const struct genl_split_ops *ops, struct sk_buff *s
- 		return -EINVAL;
- 
- 	node_id = nla_get_u32(info->attrs[DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID]);
--	node = drm_ras_node_get(node_id);
--	if (!node || node->type != DRM_RAS_NODE_TYPE_TELEMETRY) {
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_TELEMETRY);
-+	if (!node) {
- 		NL_SET_BAD_ATTR(info->extack, info->attrs[DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID]);
--		drm_ras_node_put(node);
- 		return -ENOENT;
- 	}
- 
-@@ -892,10 +899,9 @@ int drm_ras_nl_telemetry_list_fields_dumpit(struct sk_buff *skb, struct netlink_
- 
- 	node_id = nla_get_u32(info->attrs[DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID]);
- 
--	node = drm_ras_node_get(node_id);
--	if (!node || node->type != DRM_RAS_NODE_TYPE_TELEMETRY) {
-+	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_TELEMETRY);
-+	if (!node) {
- 		NL_SET_BAD_ATTR(info->extack, info->attrs[DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID]);
--		drm_ras_node_put(node);
- 		return -ENOENT;
- 	}
- 
--- 
-2.56.0
+- Level Zero sysman:
+  https://github.com/intel/compute-runtime/pull/1071
+- XPU Manager:
+  https://github.com/intel/xpumanager/pull/200
 
+Thanks,
+Rodrigo.
+
+> 
+> > 
+> > Thanks
+> > Riana
+> > 
+> > > 
+> > > Cc: Jakub Kicinski <kuba@kernel.org>
+> > > Cc: Riana Tauro <riana.tauro@intel.com>
+> > > Cc: Raag Jadav <raag.jadav@intel.com>
+> > > Cc: Zack McKevitt <zachary.mckevitt@oss.qualcomm.com>
+> > > Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+> > > Signed-off-by: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
+> > > Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> > > ---
+> > >   Documentation/netlink/specs/drm_ras.yaml |  78 ++++++-
+> > >   drivers/gpu/drm/drm_ras.c                | 252 ++++++++++++++++++++++-
+> > >   drivers/gpu/drm/drm_ras_nl.c             |  26 +++
+> > >   drivers/gpu/drm/drm_ras_nl.h             |   6 +
+> > >   include/drm/drm_ras.h                    |  68 ++++++
+> > >   include/uapi/drm/drm_ras.h               |  34 ++-
+> > >   6 files changed, 454 insertions(+), 10 deletions(-)
+> > > 
+> > > diff --git a/Documentation/netlink/specs/drm_ras.yaml b/Documentation/netlink/specs/drm_ras.yaml
+> > > index 0f1ceb705d3d..7cab42685568 100644
+> > > --- a/Documentation/netlink/specs/drm_ras.yaml
+> > > +++ b/Documentation/netlink/specs/drm_ras.yaml
+> > > @@ -16,16 +16,33 @@ definitions:
+> > >       type: enum
+> > >       name: node-type
+> > >       value-start: 1
+> > > -    entries: [error-counter, telemetry]
+> > > +    entries: [error-counter, telemetry, retired-pages]
+> > >       doc: >-
+> > >            Type of the node. The error-counter nodes expose reliability counters
+> > > -         for a hardware/software component, and telemetry nodes expose an
+> > > -         interface for reading and writing telemetry values to a device.
+> > > +         for a hardware/software component, telemetry nodes expose an
+> > > +         interface for reading and writing telemetry values to a device, and
+> > > +         retired-pages nodes list the memory pages that have been taken out
+> > > +         of service.
+> > >     -
+> > >       type: flags
+> > >       name: telemetry-field-mode
+> > >       entries: [read, write]
+> > >       doc: Bitmask of access modes supported by a telemetry field.
+> > > +  -
+> > > +    type: enum
+> > > +    name: retired-page-status
+> > > +    value-start: 1
+> > > +    doc: Status of a retired page.
+> > > +    entries:
+> > > +      -
+> > > +        name: retired
+> > > +        doc: The page is reserved and out of service.
+> > > +      -
+> > > +        name: pending
+> > > +        doc: The retirement is queued, but the reservation is not complete yet.
+> > > +      -
+> > > +        name: failed
+> > > +        doc: The reservation failed, and the page may still be in use.
+> > >   attribute-sets:
+> > >     -
+> > > @@ -140,6 +157,30 @@ attribute-sets:
+> > >           doc: >-
+> > >                Bitmask of access modes (read/write) supported by the
+> > >                telemetry field.
+> > > +  -
+> > > +    name: retired-page-attrs
+> > > +    attributes:
+> > > +      -
+> > > +        name: node-id
+> > > +        type: u32
+> > > +        doc: Node ID targeted by this retired pages operation.
+> > > +      -
+> > > +        name: address
+> > > +        type: uint
+> > > +        doc: Device address of the retired page.
+> > > +      -
+> > > +        name: size
+> > > +        type: uint
+> > > +        doc: Size of the retired page in bytes.
+> > > +      -
+> > > +        name: status
+> > > +        type: u32
+> > > +        doc: Retirement status of the page.
+> > > +        enum: retired-page-status
+> > > +      -
+> > > +        name: max-pages
+> > > +        type: uint
+> > > +        doc: Maximum number of pages that can be retired.
+> > >   operations:
+> > >     list:
+> > > @@ -287,6 +328,37 @@ operations:
+> > >               - field
+> > >               - field-name
+> > >               - mode
+> > > +    -
+> > > +      name: get-retired-pages
+> > > +      doc: >-
+> > > +           Retrieve the pages retired on a retired-pages node, one entry per
+> > > +           page. The list is read once, when the dump starts.
+> > > +      attribute-set: retired-page-attrs
+> > > +      flags: [admin-perm]
+> > > +      dump:
+> > > +        pre: drm-ras-nl-pre-retired-pages
+> > > +        post: drm-ras-nl-post-retired-pages
+> > > +        request:
+> > > +          attributes:
+> > > +            - node-id
+> > > +        reply:
+> > > +          attributes:
+> > > +            - address
+> > > +            - size
+> > > +            - status
+> > > +    -
+> > > +      name: get-retired-pages-info
+> > > +      doc: >-
+> > > +           Retrieve the retired pages info of a retired-pages node.
+> > > +      attribute-set: retired-page-attrs
+> > > +      flags: [admin-perm]
+> > > +      do:
+> > > +        request:
+> > > +          attributes:
+> > > +            - node-id
+> > > +        reply:
+> > > +          attributes:
+> > > +            - max-pages
+> > >   mcast-groups:
+> > >     list:
+> > > diff --git a/drivers/gpu/drm/drm_ras.c b/drivers/gpu/drm/drm_ras.c
+> > > index 5ae6d0a3b751..618b6a44c95b 100644
+> > > --- a/drivers/gpu/drm/drm_ras.c
+> > > +++ b/drivers/gpu/drm/drm_ras.c
+> > > @@ -69,6 +69,14 @@
+> > >    *     Each field contains the uAPI defined enum string, its numerical value,
+> > >    *     and its mode bitmask, which encodes read/write capabilities.
+> > >    *
+> > > + * 11. GET_RETIRED_PAGES: Dump the retired pages of a given node.
+> > > + *     Userspace must provide Node ID.
+> > > + *     Returns one entry per page with its address, size and status.
+> > > + *
+> > > + * 12. GET_RETIRED_PAGES_INFO: Get the retired pages info of a given node.
+> > > + *     Userspace must provide Node ID.
+> > > + *     Returns the maximum number of pages that can be retired.
+> > > + *
+> > >    * Node registration:
+> > >    *
+> > >    * - drm_ras_node_register(): Registers a new node and assigns
+> > > @@ -121,6 +129,13 @@
+> > >    *     + The driver can optionally provide a pre_doit callback, telemetry_pre(),
+> > >    *       to enforce permissions checks on telemetry operations.
+> > >    *
+> > > + * - RETIRED_PAGES:
+> > > + *     + The driver must implement the query_retired_pages() callback, adding
+> > > + *       each retired page of the node to the snapshot of the dump with
+> > > + *       drm_ras_retired_pages_add().
+> > > + *     + The driver can implement query_retired_pages_info() to report the
+> > > + *       maximum number of pages that can be retired.
+> > > + *
+> > >    * Netlink handlers:
+> > >    *
+> > >    * - drm_ras_nl_list_nodes_dumpit(): Implements the LIST_NODES
+> > > @@ -147,10 +162,26 @@
+> > >    * - drm_ras_nl_telemetry_list_fields_dumpit(): Implements the TELEMETRY_LIST_FIELDS
+> > >    *   dumpit operation, enumerating all telemetry fields and their supported
+> > >    *   access modes for a telemetry node.
+> > > + * - drm_ras_nl_pre_retired_pages(): GET_RETIRED_PAGES dump start operation,
+> > > + *   taking a snapshot of the retired pages of a specific node.
+> > > + * - drm_ras_nl_get_retired_pages_dumpit(): Implements the GET_RETIRED_PAGES dumpit
+> > > + *   operation, listing the retired pages of the snapshot.
+> > > + * - drm_ras_nl_post_retired_pages(): GET_RETIRED_PAGES dump done operation,
+> > > + *   freeing the snapshot.
+> > > + * - drm_ras_nl_get_retired_pages_info_doit(): Implements the GET_RETIRED_PAGES_INFO
+> > > + *   doit operation, fetching the retired pages info of a specific node.
+> > >    */
+> > >   static DEFINE_XARRAY_ALLOC(drm_ras_xa);
+> > > +/* State of a GET_RETIRED_PAGES dump */
+> > > +struct drm_ras_retired_pages_ctx {
+> > > +	/* Snapshot of the retired pages, taken when the dump starts */
+> > > +	struct drm_ras_retired_pages snapshot;
+> > > +	/* Index of the next page of @snapshot to dump */
+> > > +	u32 next;
+> > > +};
+> > > +
+> > >   /*
+> > >    * Per-command netlink context. Overlaid on the callback storage (cb->ctx) for
+> > >    * dumps and on genl_info (info->ctx) for doits. @node pins the node targeted by
+> > > @@ -162,6 +193,8 @@ struct drm_ras_ctx {
+> > >   	unsigned long restart;
+> > >   	/* Node targeted by a telemetry get/set doit */
+> > >   	struct drm_ras_node *node;
+> > > +	/* State of a retired pages dump */
+> > > +	struct drm_ras_retired_pages_ctx retired;
+> > >   };
+> > >   static_assert(sizeof(struct drm_ras_ctx) <= NETLINK_CTX_SIZE);
+> > > @@ -704,19 +737,23 @@ int drm_ras_nl_clear_error_counter_doit(struct sk_buff *skb,
+> > >   	error_id = nla_get_u32(info->attrs[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID]);
+> > >   	node = drm_ras_node_get(node_id, DRM_RAS_NODE_TYPE_ERROR_COUNTER);
+> > > -	if (!node || !node->clear_error_counter) {
+> > > -		drm_ras_node_put(node);
+> > > +	if (!node)
+> > >   		return -ENOENT;
+> > > +
+> > > +	if (!node->clear_error_counter) {
+> > > +		ret = -ENOENT;
+> > > +		goto put_node;
+> > >   	}
+> > >   	if (error_id < node->error_counter_range.first ||
+> > >   	    error_id > node->error_counter_range.last) {
+> > > -		drm_ras_node_put(node);
+> > > -		return -EINVAL;
+> > > +		ret = -EINVAL;
+> > > +		goto put_node;
+> > >   	}
+> > >   	ret = node->clear_error_counter(node, error_id);
+> > > +put_node:
+> > >   	drm_ras_node_put(node);
+> > >   	return ret;
+> > > @@ -785,6 +822,208 @@ int drm_ras_nl_set_error_threshold_doit(struct sk_buff *skb, struct genl_info *i
+> > >   	return ret;
+> > >   }
+> > > +static struct drm_ras_node *get_retired_pages_node(const struct genl_info *info)
+> > > +{
+> > > +	struct nlattr *attr = info->attrs[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID];
+> > > +	struct drm_ras_node *node;
+> > > +
+> > > +	node = drm_ras_node_get(nla_get_u32(attr), DRM_RAS_NODE_TYPE_RETIRED_PAGES);
+> > > +	if (!node)
+> > > +		NL_SET_BAD_ATTR(info->extack, attr);
+> > > +
+> > > +	return node;
+> > > +}
+> > > +
+> > > +static int msg_put_retired_page(struct sk_buff *msg,
+> > > +				const struct drm_ras_retired_page *page)
+> > > +{
+> > > +	int ret;
+> > > +
+> > > +	ret = nla_put_uint(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_ADDRESS, page->address);
+> > > +	if (ret)
+> > > +		return ret;
+> > > +
+> > > +	ret = nla_put_uint(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_SIZE, page->size);
+> > > +	if (ret)
+> > > +		return ret;
+> > > +
+> > > +	return nla_put_u32(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_STATUS, page->status);
+> > > +}
+> > > +
+> > > +/**
+> > > + * drm_ras_retired_pages_add() - Add a page to a retired pages snapshot
+> > > + * @list: Snapshot passed to the query_retired_pages() callback
+> > > + * @page: Retired page to add
+> > > + *
+> > > + * Return: 0 on success, or -ENOMEM if @list cannot grow.
+> > > + */
+> > > +int drm_ras_retired_pages_add(struct drm_ras_retired_pages *list,
+> > > +			      const struct drm_ras_retired_page *page)
+> > > +{
+> > > +	struct drm_ras_retired_page *pages;
+> > > +	u32 capacity;
+> > > +
+> > > +	if (list->count == list->capacity) {
+> > > +		capacity = max(16U, 2 * list->capacity);
+> > > +		pages = kvrealloc(list->pages, array_size(capacity, sizeof(*pages)), GFP_KERNEL);
+> > > +		if (!pages)
+> > > +			return -ENOMEM;
+> > > +
+> > > +		list->pages = pages;
+> > > +		list->capacity = capacity;
+> > > +	}
+> > > +
+> > > +	list->pages[list->count++] = *page;
+> > > +
+> > > +	return 0;
+> > > +}
+> > > +EXPORT_SYMBOL(drm_ras_retired_pages_add);
+> > > +
+> > > +/**
+> > > + * drm_ras_nl_pre_retired_pages() - Take a snapshot of the retired pages
+> > > + * @cb: Callback context for multi-part dumps
+> > > + *
+> > > + * Return: 0 on success, or a negative error code on failure.
+> > > + */
+> > > +int drm_ras_nl_pre_retired_pages(struct netlink_callback *cb)
+> > > +{
+> > > +	const struct genl_info *info = genl_info_dump(cb);
+> > > +	struct drm_ras_ctx *ctx = (void *)cb->ctx;
+> > > +	struct drm_ras_node *node;
+> > > +	int ret;
+> > > +
+> > > +	if (!info->attrs || GENL_REQ_ATTR_CHECK(info, DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID))
+> > > +		return -EINVAL;
+> > > +
+> > > +	node = get_retired_pages_node(info);
+> > > +	if (!node)
+> > > +		return -ENOENT;
+> > > +
+> > > +	ret = node->query_retired_pages(node, &ctx->retired.snapshot);
+> > > +	drm_ras_node_put(node);
+> > > +	if (ret)
+> > > +		kvfree(ctx->retired.snapshot.pages);
+> > > +
+> > > +	return ret;
+> > > +}
+> > > +
+> > > +/**
+> > > + * drm_ras_nl_get_retired_pages_dumpit() - Dump the retired pages of a node
+> > > + * @skb: Netlink message buffer
+> > > + * @cb: Callback context for multi-part dumps
+> > > + *
+> > > + * Appends one message per retired page of the snapshot. The dump resumes from
+> > > + * the next page after a buffer overflow.
+> > > + *
+> > > + * Return: 0 if all pages fit in @skb, -EMSGSIZE if the buffer filled up
+> > > + *         (requires multi-part continuation), or a negative error code on
+> > > + *         failure.
+> > > + */
+> > > +int drm_ras_nl_get_retired_pages_dumpit(struct sk_buff *skb,
+> > > +					struct netlink_callback *cb)
+> > > +{
+> > > +	const struct genl_info *info = genl_info_dump(cb);
+> > > +	struct drm_ras_ctx *ctx = (void *)cb->ctx;
+> > > +	struct nlattr *hdr;
+> > > +	int ret = 0;
+> > > +
+> > > +	for (; ctx->retired.next < ctx->retired.snapshot.count; ctx->retired.next++) {
+> > > +		hdr = genlmsg_iput(skb, info);
+> > > +		if (!hdr) {
+> > > +			ret = -EMSGSIZE;
+> > > +			break;
+> > > +		}
+> > > +
+> > > +		ret = msg_put_retired_page(skb, &ctx->retired.snapshot.pages[ctx->retired.next]);
+> > > +		if (ret) {
+> > > +			genlmsg_cancel(skb, hdr);
+> > > +			break;
+> > > +		}
+> > > +
+> > > +		genlmsg_end(skb, hdr);
+> > > +	}
+> > > +
+> > > +	return ret;
+> > > +}
+> > > +
+> > > +/**
+> > > + * drm_ras_nl_post_retired_pages() - Free the retired pages snapshot
+> > > + * @cb: Callback context for multi-part dumps
+> > > + *
+> > > + * Return: 0.
+> > > + */
+> > > +int drm_ras_nl_post_retired_pages(struct netlink_callback *cb)
+> > > +{
+> > > +	struct drm_ras_ctx *ctx = (void *)cb->ctx;
+> > > +
+> > > +	kvfree(ctx->retired.snapshot.pages);
+> > > +
+> > > +	return 0;
+> > > +}
+> > > +
+> > > +/**
+> > > + * drm_ras_nl_get_retired_pages_info_doit() - Query the retired pages info of a node
+> > > + * @skb: Netlink message buffer
+> > > + * @info: Generic Netlink info containing attributes of the request
+> > > + *
+> > > + * Return: 0 on success, or negative errno on failure.
+> > > + */
+> > > +int drm_ras_nl_get_retired_pages_info_doit(struct sk_buff *skb,
+> > > +					   struct genl_info *info)
+> > > +{
+> > > +	struct drm_ras_retired_pages_info pages_info = {};
+> > > +	struct drm_ras_node *node;
+> > > +	struct sk_buff *msg;
+> > > +	struct nlattr *hdr;
+> > > +	int ret;
+> > > +
+> > > +	if (!info->attrs || GENL_REQ_ATTR_CHECK(info, DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID))
+> > > +		return -EINVAL;
+> > > +
+> > > +	node = get_retired_pages_node(info);
+> > > +	if (!node)
+> > > +		return -ENOENT;
+> > > +
+> > > +	if (!node->query_retired_pages_info) {
+> > > +		ret = -EOPNOTSUPP;
+> > > +		goto put_node;
+> > > +	}
+> > > +
+> > > +	ret = node->query_retired_pages_info(node, &pages_info);
+> > > +	if (ret)
+> > > +		goto put_node;
+> > > +
+> > > +	msg = genlmsg_new(NLMSG_GOODSIZE, GFP_KERNEL);
+> > > +	if (!msg) {
+> > > +		ret = -ENOMEM;
+> > > +		goto put_node;
+> > > +	}
+> > > +
+> > > +	hdr = genlmsg_iput(msg, info);
+> > > +	if (!hdr) {
+> > > +		ret = -EMSGSIZE;
+> > > +		goto free_msg;
+> > > +	}
+> > > +
+> > > +	ret = nla_put_uint(msg, DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX_PAGES, pages_info.max_pages);
+> > > +	if (ret)
+> > > +		goto cancel_msg;
+> > > +
+> > > +	genlmsg_end(msg, hdr);
+> > > +
+> > > +	drm_ras_node_put(node);
+> > > +
+> > > +	return genlmsg_reply(msg, info);
+> > > +
+> > > +cancel_msg:
+> > > +	genlmsg_cancel(msg, hdr);
+> > > +free_msg:
+> > > +	nlmsg_free(msg);
+> > > +put_node:
+> > > +	drm_ras_node_put(node);
+> > > +	return ret;
+> > > +}
+> > > +
+> > >   /**
+> > >    * drm_ras_nl_pre_telemetry - Look up the telemetry node and enforce permissions
+> > >    * @ops: Generic netlink operations
+> > > @@ -1102,7 +1341,6 @@ int drm_ras_node_register(struct drm_ras_node *node)
+> > >   	if (!node->device_name || !node->node_name)
+> > >   		return -EINVAL;
+> > > -	/* Currently, only Error Counter and Telemetry endpoints are supported */
+> > >   	switch (node->type) {
+> > >   	case DRM_RAS_NODE_TYPE_ERROR_COUNTER:
+> > >   		/* Mandatory entries for Error Counter Node */
+> > > @@ -1114,6 +1352,10 @@ int drm_ras_node_register(struct drm_ras_node *node)
+> > >   		if (!node->telemetry_get || !node->telemetry_fields)
+> > >   			return -EINVAL;
+> > >   		break;
+> > > +	case DRM_RAS_NODE_TYPE_RETIRED_PAGES:
+> > > +		if (!node->query_retired_pages)
+> > > +			return -EINVAL;
+> > > +		break;
+> > >   	default:
+> > >   		return -EINVAL;
+> > >   	}
+> > > diff --git a/drivers/gpu/drm/drm_ras_nl.c b/drivers/gpu/drm/drm_ras_nl.c
+> > > index 589c6445eff7..3fadd8742760 100644
+> > > --- a/drivers/gpu/drm/drm_ras_nl.c
+> > > +++ b/drivers/gpu/drm/drm_ras_nl.c
+> > > @@ -59,6 +59,16 @@ static const struct nla_policy drm_ras_telemetry_list_fields_nl_policy[DRM_RAS_A
+> > >   	[DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID] = { .type = NLA_U32, },
+> > >   };
+> > > +/* DRM_RAS_CMD_GET_RETIRED_PAGES - dump */
+> > > +static const struct nla_policy drm_ras_get_retired_pages_nl_policy[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID + 1] = {
+> > > +	[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID] = { .type = NLA_U32, },
+> > > +};
+> > > +
+> > > +/* DRM_RAS_CMD_GET_RETIRED_PAGES_INFO - do */
+> > > +static const struct nla_policy drm_ras_get_retired_pages_info_nl_policy[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID + 1] = {
+> > > +	[DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID] = { .type = NLA_U32, },
+> > > +};
+> > > +
+> > >   /* Ops table for drm_ras */
+> > >   static const struct genl_split_ops drm_ras_nl_ops[] = {
+> > >   	{
+> > > @@ -126,6 +136,22 @@ static const struct genl_split_ops drm_ras_nl_ops[] = {
+> > >   		.maxattr	= DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID,
+> > >   		.flags		= GENL_CMD_CAP_DUMP,
+> > >   	},
+> > > +	{
+> > > +		.cmd		= DRM_RAS_CMD_GET_RETIRED_PAGES,
+> > > +		.start		= drm_ras_nl_pre_retired_pages,
+> > > +		.dumpit		= drm_ras_nl_get_retired_pages_dumpit,
+> > > +		.done		= drm_ras_nl_post_retired_pages,
+> > > +		.policy		= drm_ras_get_retired_pages_nl_policy,
+> > > +		.maxattr	= DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID,
+> > > +		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DUMP,
+> > > +	},
+> > > +	{
+> > > +		.cmd		= DRM_RAS_CMD_GET_RETIRED_PAGES_INFO,
+> > > +		.doit		= drm_ras_nl_get_retired_pages_info_doit,
+> > > +		.policy		= drm_ras_get_retired_pages_info_nl_policy,
+> > > +		.maxattr	= DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID,
+> > > +		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
+> > > +	},
+> > >   };
+> > >   static const struct genl_multicast_group drm_ras_nl_mcgrps[] = {
+> > > diff --git a/drivers/gpu/drm/drm_ras_nl.h b/drivers/gpu/drm/drm_ras_nl.h
+> > > index 7a1cba70fd50..9d6c43279eb1 100644
+> > > --- a/drivers/gpu/drm/drm_ras_nl.h
+> > > +++ b/drivers/gpu/drm/drm_ras_nl.h
+> > > @@ -17,6 +17,8 @@ int drm_ras_nl_pre_telemetry(const struct genl_split_ops *ops,
+> > >   void
+> > >   drm_ras_nl_post_telemetry(const struct genl_split_ops *ops,
+> > >   			  struct sk_buff *skb, struct genl_info *info);
+> > > +int drm_ras_nl_pre_retired_pages(struct netlink_callback *cb);
+> > > +int drm_ras_nl_post_retired_pages(struct netlink_callback *cb);
+> > >   int drm_ras_nl_list_nodes_dumpit(struct sk_buff *skb,
+> > >   				 struct netlink_callback *cb);
+> > > @@ -34,6 +36,10 @@ int drm_ras_nl_telemetry_get_doit(struct sk_buff *skb, struct genl_info *info);
+> > >   int drm_ras_nl_telemetry_set_doit(struct sk_buff *skb, struct genl_info *info);
+> > >   int drm_ras_nl_telemetry_list_fields_dumpit(struct sk_buff *skb,
+> > >   					    struct netlink_callback *cb);
+> > > +int drm_ras_nl_get_retired_pages_dumpit(struct sk_buff *skb,
+> > > +					struct netlink_callback *cb);
+> > > +int drm_ras_nl_get_retired_pages_info_doit(struct sk_buff *skb,
+> > > +					   struct genl_info *info);
+> > >   enum {
+> > >   	DRM_RAS_NLGRP_ERROR_REPORT,
+> > > diff --git a/include/drm/drm_ras.h b/include/drm/drm_ras.h
+> > > index 76bdcc6f96a5..26bc9006f0d7 100644
+> > > --- a/include/drm/drm_ras.h
+> > > +++ b/include/drm/drm_ras.h
+> > > @@ -28,6 +28,41 @@ struct drm_ras_telemetry_field {
+> > >   	u32 mode;
+> > >   };
+> > > +/**
+> > > + * struct drm_ras_retired_page - A retired page reported by a driver
+> > > + */
+> > > +struct drm_ras_retired_page {
+> > > +	/** @address: Device address of the page. */
+> > > +	u64 address;
+> > > +	/** @size: Size of the page in bytes. */
+> > > +	u64 size;
+> > > +	/** @status: Retirement status (enum drm_ras_retired_page_status). */
+> > > +	enum drm_ras_retired_page_status status;
+> > > +};
+> > > +
+> > > +/**
+> > > + * struct drm_ras_retired_pages - A snapshot of the retired pages of a node
+> > > + *
+> > > + * Owned by drm-ras. Drivers only add pages to it with
+> > > + * drm_ras_retired_pages_add().
+> > > + */
+> > > +struct drm_ras_retired_pages {
+> > > +	/** @pages: Array of the retired pages. */
+> > > +	struct drm_ras_retired_page *pages;
+> > > +	/** @count: Number of pages in @pages. */
+> > > +	u32 count;
+> > > +	/** @capacity: Number of pages @pages can hold. */
+> > > +	u32 capacity;
+> > > +};
+> > > +
+> > > +/**
+> > > + * struct drm_ras_retired_pages_info - Retired pages info of a node
+> > > + */
+> > > +struct drm_ras_retired_pages_info {
+> > > +	/** @max_pages: Maximum number of pages that can be retired. */
+> > > +	u64 max_pages;
+> > > +};
+> > > +
+> > >   /**
+> > >    * struct drm_ras_node - A DRM RAS Node
+> > >    */
+> > > @@ -184,6 +219,34 @@ struct drm_ras_node {
+> > >   	int (*telemetry_set)(struct drm_ras_node *ep, u64 *field, s64 *value,
+> > >   			     s64 *status);
+> > > +	/* Retired-Pages Related Callbacks */
+> > > +
+> > > +	/**
+> > > +	 * @query_retired_pages:
+> > > +	 *
+> > > +	 * This callback is used by drm-ras to take a snapshot of the retired
+> > > +	 * pages of a node. It must add each retired page of the node to @list
+> > > +	 * with drm_ras_retired_pages_add().
+> > > +	 *
+> > > +	 * The @query_retired_pages is a mandatory callback for
+> > > +	 * retired_pages_node.
+> > > +	 *
+> > > +	 * Returns: 0 on success, negative error code on failure.
+> > > +	 */
+> > > +	int (*query_retired_pages)(struct drm_ras_node *node,
+> > > +				   struct drm_ras_retired_pages *list);
+> > > +
+> > > +	/**
+> > > +	 * @query_retired_pages_info:
+> > > +	 *
+> > > +	 * This callback is used by drm-ras to query the retired pages info of a
+> > > +	 * node.
+> > > +	 *
+> > > +	 * Returns: 0 on success, negative error code on failure.
+> > > +	 */
+> > > +	int (*query_retired_pages_info)(struct drm_ras_node *node,
+> > > +					struct drm_ras_retired_pages_info *info);
+> > > +
+> > >   	/** @priv: Driver private data */
+> > >   	void *priv;
+> > > @@ -209,12 +272,17 @@ int drm_ras_node_register(struct drm_ras_node *node);
+> > >   void drm_ras_node_unregister(struct drm_ras_node *node);
+> > >   int drm_ras_nl_error_event(struct drm_ras_node *node, u32 error_id, const char *error_name,
+> > >   			   u32 value);
+> > > +int drm_ras_retired_pages_add(struct drm_ras_retired_pages *list,
+> > > +			      const struct drm_ras_retired_page *page);
+> > >   #else
+> > >   static inline int drm_ras_node_register(struct drm_ras_node *node) { return 0; }
+> > >   static inline void drm_ras_node_unregister(struct drm_ras_node *node) { }
+> > >   static inline int drm_ras_nl_error_event(struct drm_ras_node *node, u32 error_id,
+> > >   					 const char *error_name, u32 value)
+> > >   { return 0; }
+> > > +static inline int drm_ras_retired_pages_add(struct drm_ras_retired_pages *list,
+> > > +					    const struct drm_ras_retired_page *page)
+> > > +{ return 0; }
+> > >   #endif
+> > >   #endif
+> > > diff --git a/include/uapi/drm/drm_ras.h b/include/uapi/drm/drm_ras.h
+> > > index 56e0588af5d5..834741da2459 100644
+> > > --- a/include/uapi/drm/drm_ras.h
+> > > +++ b/include/uapi/drm/drm_ras.h
+> > > @@ -12,12 +12,14 @@
+> > >   /*
+> > >    * Type of the node. The error-counter nodes expose reliability counters for a
+> > > - * hardware/software component, and telemetry nodes expose an interface for
+> > > - * reading and writing telemetry values to a device.
+> > > + * hardware/software component, telemetry nodes expose an interface for reading
+> > > + * and writing telemetry values to a device, and retired-pages nodes list the
+> > > + * memory pages that have been taken out of service.
+> > >    */
+> > >   enum drm_ras_node_type {
+> > >   	DRM_RAS_NODE_TYPE_ERROR_COUNTER = 1,
+> > >   	DRM_RAS_NODE_TYPE_TELEMETRY,
+> > > +	DRM_RAS_NODE_TYPE_RETIRED_PAGES,
+> > >   };
+> > >   /*
+> > > @@ -28,6 +30,21 @@ enum drm_ras_telemetry_field_mode {
+> > >   	DRM_RAS_TELEMETRY_FIELD_MODE_WRITE = 2,
+> > >   };
+> > > +/**
+> > > + * enum drm_ras_retired_page_status - Status of a retired page.
+> > > + * @DRM_RAS_RETIRED_PAGE_STATUS_RETIRED: The page is reserved and out of
+> > > + *   service.
+> > > + * @DRM_RAS_RETIRED_PAGE_STATUS_PENDING: The retirement is queued, but the
+> > > + *   reservation is not complete yet.
+> > > + * @DRM_RAS_RETIRED_PAGE_STATUS_FAILED: The reservation failed, and the page
+> > > + *   may still be in use.
+> > > + */
+> > > +enum drm_ras_retired_page_status {
+> > > +	DRM_RAS_RETIRED_PAGE_STATUS_RETIRED = 1,
+> > > +	DRM_RAS_RETIRED_PAGE_STATUS_PENDING,
+> > > +	DRM_RAS_RETIRED_PAGE_STATUS_FAILED,
+> > > +};
+> > > +
+> > >   enum {
+> > >   	DRM_RAS_A_NODE_ATTRS_NODE_ID = 1,
+> > >   	DRM_RAS_A_NODE_ATTRS_DEVICE_NAME,
+> > > @@ -73,6 +90,17 @@ enum {
+> > >   	DRM_RAS_A_TELEMETRY_ATTRS_MAX = (__DRM_RAS_A_TELEMETRY_ATTRS_MAX - 1)
+> > >   };
+> > > +enum {
+> > > +	DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID = 1,
+> > > +	DRM_RAS_A_RETIRED_PAGE_ATTRS_ADDRESS,
+> > > +	DRM_RAS_A_RETIRED_PAGE_ATTRS_SIZE,
+> > > +	DRM_RAS_A_RETIRED_PAGE_ATTRS_STATUS,
+> > > +	DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX_PAGES,
+> > > +
+> > > +	__DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX,
+> > > +	DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX = (__DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX - 1)
+> > > +};
+> > > +
+> > >   enum {
+> > >   	DRM_RAS_CMD_LIST_NODES = 1,
+> > >   	DRM_RAS_CMD_GET_ERROR_COUNTER,
+> > > @@ -83,6 +111,8 @@ enum {
+> > >   	DRM_RAS_CMD_TELEMETRY_GET,
+> > >   	DRM_RAS_CMD_TELEMETRY_SET,
+> > >   	DRM_RAS_CMD_TELEMETRY_LIST_FIELDS,
+> > > +	DRM_RAS_CMD_GET_RETIRED_PAGES,
+> > > +	DRM_RAS_CMD_GET_RETIRED_PAGES_INFO,
+> > >   	__DRM_RAS_CMD_MAX,
+> > >   	DRM_RAS_CMD_MAX = (__DRM_RAS_CMD_MAX - 1)
