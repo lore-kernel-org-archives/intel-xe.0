@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3984F606A339
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DCDF606A33B
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:40:57 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EFFA710F0EC;
-	Mon, 30 Nov 2026 14:39:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3897810F0B0;
+	Mon, 30 Nov 2026 14:40:57 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2549B10F12C;
- Mon, 30 Nov 2026 14:39:21 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============9013611188539117118=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2DBAE10F0AF;
+ Mon, 30 Nov 2026 14:40:56 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_mm/hmm=3A_fix_premature_-EB?=
- =?utf-8?q?USY_in_hmm=5Frange=5Ffault=5Funlocked=5Ftimeout=28=29?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/psr=3A_Add_quirk?=
+ =?utf-8?q?_to_ignore_PSR_setup_time_on_Dell_XPS_15_9520?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Nitin Gote" <nitin.r.gote@intel.com>
+To: "Ani Aggarwal via B4 Relay" <devnull+antiani100.gmail.com@kernel.org>
 Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 30 Nov 2026 14:39:21 -0000
-Message-ID: <179604956114.11305.8210978750065785520@8b00d9f022d5>
+Date: Mon, 30 Nov 2026 14:40:56 -0000
+Message-ID: <179604965618.11305.12166072017482221988@8b00d9f022d5>
 X-Patchwork-Hint: ignore
-References: <20261130143148.2164561-2-nitin.r.gote@intel.com>
-In-Reply-To: <20261130143148.2164561-2-nitin.r.gote@intel.com>
+References: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
+In-Reply-To: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,112 +35,63 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============9013611188539117118==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
-URL   : https://patchwork.freedesktop.org/series/180014/
-State : success
+Series: drm/i915/psr: Add quirk to ignore PSR setup time on Dell XPS 15 9520
+URL   : https://patchwork.freedesktop.org/series/180023/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6260-0b5346358f32a8db281b9cb68e953dda79c9c1b0_BAT -> xe-pw-180014v1_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+3009867cd31863246e4afc138520a7a8bd37bb11
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 9741a0e076837ce9798d3a1916d55da4254c38c3
+Author: Ani Aggarwal <antiani100@gmail.com>
+Date:   Fri Nov 27 10:21:52 2026 -0800
 
-Summary
--------
+    drm/i915/psr: Add quirk to ignore PSR setup time on Dell XPS 15 9520
+    
+    The Samsung OLED panel (EDID SDC 0x414d, sink OUI ba:41:59) in the
+    Dell XPS 15 9520 reports a PSR setup time of 330 us: DPCD 0x071 bits
+    3:1 are 000b, the default encoding. Its only mode, 3456x2160@60 with a
+    528.19 MHz pixel clock, htotal 4016 and vtotal 2192, has a 32 line
+    vertical blank of about 243 us. intel_psr_entry_setup_frames()
+    therefore rejects PSR on this display version 13 (ADL-P) platform:
+    
+      PSR condition failed: PSR setup time (330 us) too long
+    
+    so the panel never gets PSR, DC5/DC6 are never entered and the package
+    does not go below PC3 with the panel on.
+    
+    Forcing the check to pass (a 220 us setup time, which fits the vblank)
+    lets PSR1 enable. The sink enters self refresh on a static screen, no
+    PSR aux or sink errors were seen, and idle package C-state residency
+    moves from PC2/PC3 to PC6 and PC8.
+    
+    Before display version 20 the setup time is only compared with the
+    vblank length and is not programmed into the hardware, so add a DPCD
+    quirk for this machine and panel that skips the check.
+    
+    Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17943
+    Cc: stable@vger.kernel.org
+    Signed-off-by: Ani Aggarwal <antiani100@gmail.com>
++ /mt/dim checkpatch 2f6b228ab2d588b04a942ea8e113b60291ea895b drm-intel
+9741a0e07683 drm/i915/psr: Add quirk to ignore PSR setup time on Dell XPS 15 9520
+-:97: WARNING:MISSING_FIXES_TAG: The commit message has 'stable@', perhaps it also needs a 'Fixes:' tag?
 
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * IGT: IGT_9213 -> IGT_9216
-  * Linux: xe-6260-0b5346358f32a8db281b9cb68e953dda79c9c1b0 -> xe-pw-180014v1
-
-  IGT_9213: 9213
-  IGT_9216: 9216
-  xe-6260-0b5346358f32a8db281b9cb68e953dda79c9c1b0: 0b5346358f32a8db281b9cb68e953dda79c9c1b0
-  xe-pw-180014v1: 180014v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180014v1/index.html
-
---===============9013611188539117118==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+total: 0 errors, 1 warnings, 0 checks, 50 lines checked
 
 
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180014/">https://patchwork.freedesktop.org/series/180014/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180014v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180014v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6260-0b5346358f32a8db281b9cb68e953dda79c9c1b0_BAT -&gt; xe-pw-180014v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9213 -&gt; IGT_9216</li>
-<li>Linux: xe-6260-0b5346358f32a8db281b9cb68e953dda79c9c1b0 -&gt; xe-pw-180014v1</li>
-</ul>
-<p>IGT_9213: 9213<br />
-  IGT_9216: 9216<br />
-  xe-6260-0b5346358f32a8db281b9cb68e953dda79c9c1b0: 0b5346358f32a8db281b9cb68e953dda79c9c1b0<br />
-  xe-pw-180014v1: 180014v1</p>
-
-</body>
-</html>
-
---===============9013611188539117118==--
