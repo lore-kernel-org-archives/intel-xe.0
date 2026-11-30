@@ -2,148 +2,147 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA820606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 21:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BFF606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 21:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VJJ0J7DH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JD0uZgCo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9719310E48E;
-	Mon, 30 Nov 2026 21:44:55 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2CF910F4F2
- for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 21:44:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5CB0710E4FA;
+	Mon, 30 Nov 2026 21:50:58 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 319C910E4FA
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 21:50:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796075090; x=1827611090;
+ t=1796075452; x=1827611452;
  h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=rsV0uPu9Vo2qF7wtjNnd2xyuDcQJ3KreJSITQrFU7Mo=;
- b=VJJ0J7DHPUd7Jt//MS86PoRe0F8sjaE/y0vMGzj5SJYL87ABrXIjA02W
- 8M8n+xCrR/kl/AYBL+/2F1y4ZGsvGkcpThbtRIOfki0odoNBtxvyjQRcT
- TkYLERYoNcD6qBOgyZ1DloN8E/LXjbymLo7Vt14kO9FomSe4Wj7hIWD7g
- MakMvH/BVpCHJiy4zZC2B5sFDi/IG5wu24RGENJTHloMtorZtxrjcdESe
- VzgJw2zKXw18N93TzRVSnmmHzN/sdd5OuNNQkxOFCxE6Dq8c2Li0EnrLq
- etXlp4qqoWD1tuuosVWos0UbizJggByh3FM6dLExNSjuWloZLWsmr7cB6 Q==;
-X-CSE-ConnectionGUID: b/EMQQ+LQ3qOL1zlaGOUHQ==
-X-CSE-MsgGUID: 1WGnw6BxQzuQpPZQiwOmRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4833560"
+ in-reply-to:mime-version;
+ bh=R6RwkqJY1/5jiBDTT+r1unEGekSdB6902t+CPBEoPvI=;
+ b=JD0uZgCoNgfc1sxxoyfm4fSmsWmf3ecRmtH/GMNXiSKzbH2odT8N5GFt
+ Y38Na5BK/TM7MyLVbWWvAHYJeW+QDWzz5OYBoLzcw4f7UzbmFcD3On6T1
+ MaUPhx5Ff16MMjTR/wwUm50dwtyPuwPIC8HhyRUjFfTO3GVWpWpXo0Ap7
+ xiM6crFjIaiL3c4zQkkWcyBxu0OP5vR5x3bpoyXgk3R3E8NU52fc8Ny/f
+ Z0YhZWI1sUCUWRGeZ47XA+il2bPuux8s8AcP1B6wiB0xjJeHq/Z0xY7QS
+ HM3vw+a48oRy2UIxTkXnazlaewzrYGo1b6pgvyltTpkMSoYiOYTA1+4Fp Q==;
+X-CSE-ConnectionGUID: 6H71WBcpRb6ksOt+yHiByg==
+X-CSE-MsgGUID: Md/KHPBMRc2E9bJpItV9vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4945235"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4833560"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 13:44:49 -0800
-X-CSE-ConnectionGUID: nGbf1Rs8RxeTv5GfDQijKg==
-X-CSE-MsgGUID: ZkHXtaQuQ1CgtQ1r0/5BTw==
+   d="scan'208";a="4945235"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 13:50:52 -0800
+X-CSE-ConnectionGUID: TAEz5bH0SYaAq2xNXOjvRQ==
+X-CSE-MsgGUID: IgbtDcBXQBqV2y0Af8WOMw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13287000"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 13:44:49 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13347204"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 13:50:52 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 13:44:48 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 30 Nov 2026 13:50:51 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 13:44:48 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.8) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 13:50:51 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.8) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 13:44:48 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 13:50:51 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=npYJahCx8W/32UmFX0webPDn10sYQLvj7rXrBm3Y48DZjApcZVFdqmunq30tdhEXtAW79g6Kgt2R+70peFbcwxeIL9W6Z3qRbyszczKngvI5buk17NQVrdvJgmTo119bUZb9Z4BhI7przu/hgUyvV56Avpl6/c6guLwiaTKHa6PRDCr5hy8jCjBfu2hpTr3jlD1d01J4DRKqJtJmTeC746t1Vuy0F2ZwsTibUfFWeD5kIDBGB/niQQtAWjieaAlvaCoUXEGI0cRGCx0EH3WSBw4pHOZF6I007iJbd8f70yA8GGj4DM7AFeCgFt6qV8gx/Zwmq8KhpPuSI7tV0YIdvg==
+ b=GeS2mSK2NXWsNcWL+sV8FlogQaOt2X/kY3BIk7ZAEtESAnNSJ4X+gMl/0OQFIbTMJTLlK50d6rgSVOgpm21QTqXjxqTwVLnxLg2FnbD0nYohOLndV1aew6bMd/PTEDR2YX9/DkLl036UxOgwi3Q68FigZRFczkLR/keyCOYAGsNvOWbQxp3vq4GXOgWVmiZ3SmWmpWDAkxlyLZGMK2r7mTlCMAqQf/oy4I5QvCWjmI4VyZewWnVcNm3AfMXxy75/3y3plx7WQwP3q0oZcJxpedvxucu4ycLWlXjtNaxnm99Y3dpbo6NlCNlaSFrtkvGwB1Ll+nOs6Bodh3+RLCtTSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IWRFt479LE6OGkJ7BlaoS01hCQqMLj0Ee9Np6UUoQ2Y=;
- b=CgzSPKyyVYgbbOz9gMXHt9a8HfIPJ7KGK1WMiNVCpttfS/U3m/dn40UeUmKh3dfDtu5zzaBYU8H/bcYWdIh0ZQLqO4yipr0gek7ZT58dRsOZ1Smlbir5wr9eHx7rF2z9FQ2Zt5HXt4hQN4nqkdSgMXfW4dIge5OET6p66G2D1XQxHVCDGp8U0U5o7Sgzv5JSVjCEOqkonm7oRdaolKumZv7++fE9T4zALwhtr+6xrB4zw0xk3bm2VoI6vJGzbIEj5+/F2f3vqT8hBh19K6HtIIcCtficH4KIEkKyeBJHBFazDFJUaYPTDt04mCSf4iHR5VWZQ5fTJ2IrIw2t6GJ9dw==
+ bh=R6RwkqJY1/5jiBDTT+r1unEGekSdB6902t+CPBEoPvI=;
+ b=DFTJlFVQXjuOo2Ui2fDlG5H6SzmP+cYol+G5RGOHdF252OqfQvnzx119aNadWd+NrTqFBpTx9f739mPjG8I6FRHOoUSsibOTVsr5adCfMgEOzfOF/sZlXcUvUD7eNMz/tsgjCXd5xbBmPpeUDa2N3teKaXgwU6xpBbLjTs1wvuZu80qnkeCJrme/H794w0aQaC7UOpXd2rvySdCKEPVukP66ZQMXEvIkwSsR8Vx1lMRQm7xqvHtmlxbRvxhSk9YYvwG40e0VIkhQk3gRLacwxqKGFwHJpAhSN2VeJ9bc9jsi6ftdBC0+px6C3hkxbOVGfWEjl9kuiUqXob6DgUD5mg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- MW4PR11MB6812.namprd11.prod.outlook.com (2603:10b6:303:1ee::7) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.4; Mon, 30 Nov 2026 21:44:39 +0000
+ LV8PR11MB8533.namprd11.prod.outlook.com (2603:10b6:408:1e5::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 21:50:40 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 21:44:33 +0000
-Date: Mon, 30 Nov 2026 16:44:30 -0500
+ 21:50:31 +0000
+Date: Mon, 30 Nov 2026 16:50:28 -0500
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: "Summers, Stuart" <stuart.summers@intel.com>
-CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-Subject: Re: Xe.CI.FULL: failure for Set up for debug configfs group
-Message-ID: <aw3uPi8vDq8dBxLI@intel.com>
-References: <20261112213508.457213-10-stuart.summers@intel.com>
- <179456666824.19426.5790965030738236310@9ac1b63fe3ea>
- <57fdadb0ee23502791c76080f9a54fe8ea3ca8e9.camel@intel.com>
-Content-Type: text/plain; charset=iso-8859-1
+To: Zongyao Bai <zongyao.bai@intel.com>
+CC: <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH v3 2/3] drm/xe/forcewake: flush delayed release at power
+ and teardown boundaries
+Message-ID: <aw3vpMnsONPcn_pf@intel.com>
+References: <20261017031856.2723986-1-zongyao.bai@intel.com>
+ <20261117002819.535438-1-zongyao.bai@intel.com>
+ <20261117002819.535438-3-zongyao.bai@intel.com>
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <57fdadb0ee23502791c76080f9a54fe8ea3ca8e9.camel@intel.com>
-X-ClientProxiedBy: SJ0PR03CA0203.namprd03.prod.outlook.com
- (2603:10b6:a03:2ef::28) To DS7PR11MB5990.namprd11.prod.outlook.com
+In-Reply-To: <20261117002819.535438-3-zongyao.bai@intel.com>
+X-ClientProxiedBy: SJ0PR13CA0222.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c1::17) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|MW4PR11MB6812:EE_
-X-MS-Office365-Filtering-Correlation-Id: d60442a2-c030-4a12-0ebe-08df4f2b1ed7
+X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|LV8PR11MB8533:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6ff689ba-fa56-420e-937a-08df4f2bf481
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|23010399003|366016|22082099003|6133799003|18002099003|4143699003|261009220027099003|261009221227099003|261009221727099003|261009223327099003|261009223027099003|5023799004|261022113327099003|261021135927099003|10067099003|11063799006|261022075727099003|261102123227099003|261021130227099003|261026135527099003|261021121427099003|261026130827099003|261026121527099003|261021123027099003|261022105027099003|261022115727099003|261021133027099003|261026140227099003|56012099006|261028144727099003;
-X-Microsoft-Antispam-Message-Info: iQvWf5qJF40QgK3JZ0LKIT8MbMworn6MSiyU2v2xb1ZrPJGf/ixPGEgRF4FRQ5g15evbajJGSljXWzd0athFkYmh8t+LgZNzmMAC/gSvlYfOKSVsSqXzrzlLl48aQYerX/KrndXZVfkLQIfeSTHK8k/ymZW7+Hj0hBllXOEUYdH6Ap7YPBTZ8XlLQq3NQ7gFKHtuGOPB8KLTqQ7nNS7ENES2h4oNHkaNwJ3ezb5IrLKFC8sn8CmLEJK5/65CixED0q11WNt54Fah7qo2w6jSioUxKx2/33EEma19WmgOgu+xd/tdV62G1K4+ALk0rZfaBeFj3nesrY7koRxGodv/ipF75rl20UfGgL6UuJmrVU+c3hyxWQPyLWybXDitSyajyqSYEwowL+rjqJlbMhoAvEtZk+IUV/mQICh1vO35tQuFMW/KsM4+2RVOT6f7aNAn0SzGFibxf+5ZF/qT7v3P79a4MPEi2h0SHdpv9VogaC93+DuYmXgfHASk1EACBRoseur1YpdQaVcA/oq0BYhHf8o9f5DNKZ9cLm3LURmLW/fNdVjpU39NK4rqEGd+gQ4gNvDJIqyBhein3E5D5kEuxllRRK3Q50tJmnTlC8DLlLY=
+ ARA:13230040|366016|1800799024|376014|23010399003|10067099003|56012099006|11063799006|5023799004|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261009221727099003|261009220027099003|261009221227099003|22082099003|18002099003|4143699003|261009223327099003;
+X-Microsoft-Antispam-Message-Info: HKB9/1Fx6Ckr2kRbZPPB8MHqAknEz6n27+84/10Tsl1zpNy6kpbnji4d46x7eKZgnq1eombk6tFVyPm3hdNcm1Y/8Gnh8XvdHhKgY6SsH8P3qB93FHqvlwCZ0ChOmlvVQ4vfUmydX+dNpiouYcR3jIj6qFr5q5PqZVbmD8ajbzHDRiCKypGwh4B2szMs95tedQzFwDcmVD4VIofpUoOJ6ETtPFUOtWybINlv+4LdlsxFLXqJZ9AM6Y1uY3ZXzcga4k1qREpQC/PSGuYfYerhygj0E+zpzFCYoXR0iPOYy0Ouo88+L18N/3wmhqAyiG2JDSvtiX0QPj43drYYocGZDThYUvrQF8D8/CIUDDPzde+kdKaWrDvT+FPFIT1eQrs3orsFR9ou9Uw/dZR9iOfJhU7u82kCFanJhthZbiIB2YbLPgRN6m8FNQxCCwFEO04PSQllq42c0xOiXoRVfpI+vQ5NimKa7w3duZmZ8H+Xi7CoedSEcc2zySwAMc1eUHzjtdz5XsPbzLxso6oeqp8qnXkjc5HXsPJc0XvOZ4fi/MQnmB9khX45ToP8cCH9FDnZW0Qx5wJ3lZmXsfrQmfuT3THw+xS2w/cP7Aj7c76h2CI2CAdjJeAMYMjC/gKwLABSkxnALGQd0OaE4SJ+rIgrh3QhsZqcdwuMr7CC56lWsjw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(6133799003)(18002099003)(4143699003)(261009220027099003)(261009221227099003)(261009221727099003)(261009223327099003)(261009223027099003)(5023799004)(261022113327099003)(261021135927099003)(10067099003)(11063799006)(261022075727099003)(261102123227099003)(261021130227099003)(261026135527099003)(261021121427099003)(261026130827099003)(261026121527099003)(261021123027099003)(261022105027099003)(261022115727099003)(261021133027099003)(261026140227099003)(56012099006)(261028144727099003);
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(11063799006)(5023799004)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261009221727099003)(261009220027099003)(261009221227099003)(22082099003)(18002099003)(4143699003)(261009223327099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?gNbkT1SSKxeOPVEh1uPlmcqV5JZW4W+vCAfXFyuWW1IkNui1uEmAz1xnph?=
- =?iso-8859-1?Q?TQMiBdrcGvCZQT8LKvfNIvXk4OaoRy0GEr3O2xJO0aBroCe24KPdkrgkHy?=
- =?iso-8859-1?Q?I42/ctr9aega+ky1IAMExpagNOcqN3yiTIrc+bMrp7ZSYIZ93QP1jn0C7J?=
- =?iso-8859-1?Q?tgx3YtoeVLi8UpqLdRK3V7Ql0r026TA38vhNQ+bfwbdn5Aj0h2TQP7y+NA?=
- =?iso-8859-1?Q?iBf50qsp8LchlkAl7NQTY16OIdINlnZUa+UH6PxoXFBq/A88RDl4rdqqKd?=
- =?iso-8859-1?Q?KzTUTRZPZyE0T1Qd1owwBo/1vs64DPtoqJB2VcppIPIAknbBEnjDSM95Gm?=
- =?iso-8859-1?Q?zqaFZwyLwx9sdACaDE+oUYUmKE+IhihWBIdWuVIngKRIRSmqgX/eXHunni?=
- =?iso-8859-1?Q?LyFh+cp5TWn0yl4d2A8AW41I/KD3Q8UqqGkui8yWu1hsnPV/7ibOfLboom?=
- =?iso-8859-1?Q?02saKXkoDJmEmZhW64kF5AjEke8I83A8qCfeI88OA+O0D8vqy2sO3u+4e8?=
- =?iso-8859-1?Q?IY5bQO6vRKjYlggH7nb5pyDBvnhh3rnp01CGHdiQkq/lazCg6p52PLFcSn?=
- =?iso-8859-1?Q?n4idhWvTWLyGI5DyVfWliDjMQKQJlsaLOL5GOzB9vuhaWQXlR3LLoytTx7?=
- =?iso-8859-1?Q?+zUSh5NNG08XBxwXVOmurvmwYxw9BQ5WAPqttVB2FOhPgKA4pek8JupA06?=
- =?iso-8859-1?Q?/csLRf1ll5U1ASLBcaQj0OmaVIRCdhOzecp7RH/yCJB45YIvzv8XnrkLXL?=
- =?iso-8859-1?Q?LCLuz3PvEv7Lx85RvbjvhwXlzsfilvUz387jW0ETMJRvTGxDIgbHqsWJPk?=
- =?iso-8859-1?Q?tBtqwmBr9lQ7cxtWXnrvXQy/RqJyqm9xJQq6CUd0YoJW2MtG8+jbgPTHTf?=
- =?iso-8859-1?Q?4N+iyi3iMFXkJLbYthQGdvumc7prCHLeJtP6D5AJtvm40OdxSIp7RiPYrG?=
- =?iso-8859-1?Q?BiW/hugXdjo5WoP3wKfC5sS/bVLVgNvDtKpztQ1kqyH0uiIIDqaSwVCycT?=
- =?iso-8859-1?Q?E8Hi4B3v8LzFDdZ3+OdLBSHxHMzAVMKrx0ThcybMzM9x/sDMIVAg0NifEi?=
- =?iso-8859-1?Q?3nIptt7m5lILOm0jju0mgB8RB5WhgkZCIvgRgejUzEiGfjtHuoX4XwbSkB?=
- =?iso-8859-1?Q?YQDwMM5eykfJIVJhZlc+l18Qbj0M+U2+yymrgqm1OrgbpScsQYTpA+7j1b?=
- =?iso-8859-1?Q?xVX4O3eHdXDDg+XqswuLXTEBwFdENeoCmitZUGLVSvT2XpO8xOnl0dxr9o?=
- =?iso-8859-1?Q?zoYmtlPu10UALZrqrb7AHCY60oAim/TZevOjltDfCnEMyoFp4Oew2xSqeP?=
- =?iso-8859-1?Q?k+HOhBeRnoXDw/wkblWrb5IOBAVaXOEtki3/Sdac6qtaO9nrqInLMQ3qc8?=
- =?iso-8859-1?Q?jOkh4uGITW49O8j5YZhRfNyEVu/DTue5JGwKU1WYgFql0fv68rlbYN69+W?=
- =?iso-8859-1?Q?yfH4jEeod8AoKokZolqxLTvJTQlLPgXH0VAwC/C/G1U0GkXhm+rQeXwoRC?=
- =?iso-8859-1?Q?B/AjmoNE3F1g8L2yT5bkUs2vcHW5zwh3F+7h3q7gh3Xhp4kxfVsyiUsDhM?=
- =?iso-8859-1?Q?TPcRrE2omc/ffqKbDx2T7m+XLsGZio0G21UCy0ceB+7hk5SUW+gm/+EXdX?=
- =?iso-8859-1?Q?PgGzACuWV53lu9ULvqpgQP8miKj9GIHRGk4wTgiNQF7HxTm6zUYRM49Uaz?=
- =?iso-8859-1?Q?frPS/Tma3uiOqbd/nI4aS7wF1MF2cqMAyH4ltGNFS/xPZQkFuiMxVml+Xh?=
- =?iso-8859-1?Q?W7RJBoZgigikNz66vekHFOWrgUzjLxwWnE5D+ilDz12JvEewBcXObhuFv0?=
- =?iso-8859-1?Q?3Sl/g0//Mw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: W95z/soAZHOz6nssMIKwMk31wbtgEO2gz/l6kynE1mPDV0SkHee+TEUIpQNQsbJ6cLdk9f3VvnRTN57zRW38/YjMNJy8eTcVllcfD2uNvTFXSJw2rMGVnkmad4W9tDpuTY6cM4S2wTkojO6+2LoHoPmyEfYSKX8wJ3frQ0F6JIM+HlUJZRrfCPW2aNn8HU97CX0palR+/y9n7qX8cS09o5OlJ+SAU60k5II0TiIXybyOrbnT7Tz4dIii3AZY5w2h2kJ0d1zsV6tXWT1Clmd/QmIjeqSDo1NZ2qEzHctCUyPiFrRMb6TtF2q1GZfF+KNMkhUYpODB7BxBTWH0kvRttw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: d60442a2-c030-4a12-0ebe-08df4f2b1ed7
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4HjxDDEAr66UrMDpvjEcYw3sJS1/Y1uUiKAzhNBQW8S0QmZNV3cUhnWPrH9t?=
+ =?us-ascii?Q?n6k5o9yD4F/x14fYVianE6awMFiM1afYPfSCWtARbdR9jUnUseIb1V5hZhAZ?=
+ =?us-ascii?Q?3vZFpTxO2Zn0LQKPRVzrAABCXgk0MSNkr5u8hy78ND0kxemkIwsqKrz74qZn?=
+ =?us-ascii?Q?81+IG9hAwiaRgfaCDpHslrdZVsiuiPvCLZBq/65klSYU01WNU+1MA3s5LQIE?=
+ =?us-ascii?Q?tRscTM5vO800Ckyxp2QHAyxoFdr+s4hVntyHTkA1tX/GzB3f3kSUzwfPsLD6?=
+ =?us-ascii?Q?s3FwC87x8erhTOL4ho2Nx+H0a0s8eRILrpTgfi7IhUYxTCqhiWlugSv/9mMk?=
+ =?us-ascii?Q?on+YaO6flBt+6yYiP4r3JihxhJjLClVsQfLR06VQkTHy4V9dba3rw2LSGOx2?=
+ =?us-ascii?Q?T8GfomP9metnAj70Ieawt7HSyj8RRhjZAboxoy5dLa1vjdlI7TGhkgF9MDyT?=
+ =?us-ascii?Q?auoSLkA2Y24BUKhyhb0vsUKHDEmuVqCZHlPAlX6J6TqM/G9E1SYftCdUt3jq?=
+ =?us-ascii?Q?Wh4QM7FBai45OJJ1Wfqp9o3qbhXVknap+k5Q8NDJo5PxbJH7achep+c3GL9v?=
+ =?us-ascii?Q?S8JCb+56Uyc4YIjeL9sFxG88D8ZSYQ77JKHiOUsd1EZlLGJV3iPfZ0H2QkRm?=
+ =?us-ascii?Q?a38JzpE523vK0+2dfCHyJL2vDi8gksGjp4YGJrkYa87kmW0bfXLVZ2/6Rc9B?=
+ =?us-ascii?Q?yKm/dFz3p9GefClW7GgjTYnl+t/bxreW0VQm/7v5Lu2MnOc/xR0qHMb3wSlc?=
+ =?us-ascii?Q?HiJENsTQ2HIKAxH2ufC9jj5WrMsWAurfiseAVMclcHydTFn3tMc0DAUoYp35?=
+ =?us-ascii?Q?lzb0SE+tX4QPENpRNixHMxCW+F6jaYPuy41ioqk/M+g/C9ehtLvnfsj1T+OI?=
+ =?us-ascii?Q?Au0O8SInD8trfnVZu5WMBGsl9U9ndt5tUFtyjMieQ9h7V/suW3RkIL97NI8G?=
+ =?us-ascii?Q?vHe43mpgzp5qE78jSxW+GOQZUB9KwOrw2uRsBtv4Ct7LigJ9n8WIiDEKcpCZ?=
+ =?us-ascii?Q?evmufuueECTWvtfLgrKhL4Dv4+Rmz1elxBOeKW48il4wGFm1jBVuYizCb3yH?=
+ =?us-ascii?Q?FjBj56RPgO0K3T6YrbuUpnfghSSILKw8/6MDlZjP9I/sQuxSO7HJl2GL9TTv?=
+ =?us-ascii?Q?EMLNIgKwAiPVj65Itk34+upo1+1mPf2ln0WA9WkSS2bvVhLpnhfjgt9jqRfX?=
+ =?us-ascii?Q?sX9WlPdvyRdtIlNFOKdLI9qvh0N0bnJQWjFG+gXJaws5NJp79p6cJ9R4u5cz?=
+ =?us-ascii?Q?Qi7Z6B6oPhe06JcQaoH5vwFHyOPnquRXGnw25goQ5x2biCzdycO5rTgA3FSw?=
+ =?us-ascii?Q?sIidnqLmFlQ8zZT3hefuVtceULdV9tBochZ7xKrJf/0WY6nhqgCtn6UkSPXJ?=
+ =?us-ascii?Q?QlI8FwtjNBl56517eMawqaoAzFZcM8m2mosZQAkJOuTb9tYGhg5WYDvAENft?=
+ =?us-ascii?Q?jQN/Im8cubUaFf7ZgRcNQBQwGaRhjI3PoLdtTgLSkjXKrh0xeY7GLDBMK26E?=
+ =?us-ascii?Q?rui4RwGd5vvXZNoWR6volUjBsSmPzkyPJdTUubAS9zOHlW5wEas3mruYSHNB?=
+ =?us-ascii?Q?4QTeHsBYMBFAu+milxozZDq7VIkpO47bgPP8xCB45wW9dlF6HR1dhu/ZfXEr?=
+ =?us-ascii?Q?AwKDBro4cBJGAy6VkilqikPbBfBwyoEPZuh77mkMu4odlOcy7icymXbjkxqx?=
+ =?us-ascii?Q?1yc5cswE5VEuuPjuPL9aFaMrKvRximaWaBvEfWxe9XHzrP6d3kLoeBNd3DcF?=
+ =?us-ascii?Q?2J62gK0IZQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: IG8fmlrEGqdHSS+/bqwrhXj8B2TmoqPr8gI1Hpl4NrjHIKBuOp3yPZD6iARbZkURSYbBp93NqAb2clZNA2oBGtn3KkwZcVhjK9Pkf+PH4jm6Y2TAY0RTYUwmAN0e4GgGIIg68FLlrZp9RlFTAFPqN/Pz7zMwMc74fIg94OInzgdyoCq42RR+vWnqqsZ0FUY78NmBn30vaBPqvGBAt7A90XVH90eS6hLvCaDjvjG4ur4ibd8hkHO1sOn1VdqIV5ZgTupR232RPv/kXPpLvkHG1Bfw9AfHmVpbEJG81FD0byC7OWioaO3za48KPKj2rigy5U0Rywuib3wqVDB4ERSF/g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6ff689ba-fa56-420e-937a-08df4f2bf481
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:44:33.2098 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:50:31.6961 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y0JG/HgHka1JC8hpWL5jh0g3WtyNF6fPv3qxA2Rgdo7fR7tl7j8vvyg5ZedUEtitULpMwRjEyxV33mhwo87Baw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6812
+X-MS-Exchange-CrossTenant-UserPrincipalName: Dpatfwsmf+GGMCzk1115ejrXQz6v2odCz26yIG6JQg1tX27iIlF68g+pNxh9AsLelJJB8uhRQjyaCxeqq/Xfqw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8533
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,249 +154,248 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 18, 2026 at 09:11:31PM +0000, Summers, Stuart wrote:
-> On Fri, 2026-11-13 at 10:44 +0000, Patchwork wrote:
-> > Patch Details
-> > Series: Set up for debug configfs group URL:
-> > https://patchwork.freedesktop.org/series/178440/ State: failure
-> > Details:
-> > https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178440v1/index.html 
-> > CI Bug Log - changes from xe-6129-
-> > ff450c62bc560177d72d0520f53ed445bbf704f6_FULL -> xe-pw-
-> > 178440v1_FULLSummaryFAILURE
-> > Serious unknown changes coming with xe-pw-178440v1_FULL absolutely
-> > need to be
-> >  verified manually.
-> > If you think the reported changes have nothing to do with the changes
-> >  introduced in xe-pw-178440v1_FULL, please notify your bug team
-> > (I915-ci-infra@lists.freedesktop.org) to allow them
-> >  to document this new failure mode, which will reduce false positives
-> > in CI.
-> > Participating hosts (3 -> 3)No changes in participating hosts
-> > Possible new issuesHere are the unknown changes that may have been
-> > introduced in xe-pw-178440v1_FULL:
-> > IGT changesPossible regressions *
-> > igt@xe_fault_injection@exec-queue-create-fail-xe_exec_queue_create:sh
-> > ard-bmg: PASS -> ABORT
+On Tue, Nov 17, 2026 at 12:28:18AM +0000, Zongyao Bai wrote:
+> Add xe_force_wake_flush(), which cancels the delayed release work and
+> puts the domains it was holding to sleep. Use it, through a scoped class
+> that flushes after the final put, in system suspend and runtime suspend,
+> before the device is powered off. Delayed release stays enabled for use
+> after resume.
 > 
-> I looked here and it seems like we have an unrelated memory corruption
-> on teardown right now :(
+> Add xe_force_wake_stop(), which also disables the work for good. Use it
+> in GT shutdown, after the reset, and on device removal and
+> post-registration probe failure. A put_delay() after the stop puts the
+> domain to sleep right away, so nothing is left awake after the stop.
 > 
-> Here's another one with a kind of similar signature on the fault
-> injection test (this one is known per CI-buglog...)
-> https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178440v1/shard-bmg-4/dmesg11.txt
-> 
-> I don't think this should block here. I see a new series here we'll
-> probably want: https://patchwork.freedesktop.org/series/176848/
-> 
-> But otherwise IMO we should be ok to merge these.
 
-I agree, but sorry for the delay... it now conflicts.
-Could you please rebase and resend it?
+Please add what changed from v2 to v3 somewhere in the patch, then
+resend as a new series, not a reply... CI didn't run on this final revision.
 
+But everything looks good to me... I just want to double check on the
+changes and ensure CI and sashiko both runs cleanly on that. Then I put
+my rv-b and we get this merged.
+
+Sorry for the delay.
+Thanks,
+Rodrigo.
+
+> Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
+> ---
+>  drivers/gpu/drm/xe/xe_device.c           | 11 ++++++
+>  drivers/gpu/drm/xe/xe_force_wake.c       | 44 ++++++++++++++++++++++++
+>  drivers/gpu/drm/xe/xe_force_wake.h       | 18 ++++++++++
+>  drivers/gpu/drm/xe/xe_force_wake_types.h | 29 ++++++++++++++++
+>  drivers/gpu/drm/xe/xe_gt.c               | 10 +++---
+>  5 files changed, 108 insertions(+), 4 deletions(-)
 > 
-> Thanks,
-> Stuart
-> 
-> > Known issuesHere are the changes found in xe-pw-178440v1_FULL that
-> > come from known issues:
-> > IGT changesIssues hit * igt@kms_big_fb@linear-64bpp-rotate-270:shard-
-> > bmg: NOTRUN -> SKIP (Intel XE#2327)
-> >  * igt@kms_big_fb@x-tiled-8bpp-rotate-90:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#1407)
-> >  *
-> > igt@kms_big_fb@x-tiled-max-hw-stride-32bpp-rotate-0-async-flip:shard-
-> > lnl: PASS -> FAIL (Intel XE#1231)
-> >  * igt@kms_big_fb@y-tiled-16bpp-rotate-90:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#1124) +2 other tests skip
-> >  * igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-0-hflip:shard-
-> > bmg: NOTRUN -> SKIP (Intel XE#1124)
-> >  *
-> > igt@kms_bw@connected-linear-tiling-2-displays-target-2160x1440p:shard
-> > -lnl: NOTRUN -> SKIP (Intel XE#7679)
-> >  * igt@kms_bw@linear-tiling-3-displays-target-3840x2160p:shard-bmg:
-> > NOTRUN -> SKIP (Intel XE#367)
-> >  * igt@kms_bw@linear-tiling-4-displays-target-3840x2160p:shard-lnl:
-> > NOTRUN -> SKIP (Intel XE#8365)
-> >  * igt@kms_ccs@bad-pixel-format-4-tiled-mtl-mc-ccs:shard-bmg: NOTRUN
-> > -> SKIP (Intel XE#2887)
-> >  * igt@kms_ccs@bad-rotation-90-y-tiled-gen12-mc-ccs:shard-lnl: NOTRUN
-> > -> SKIP (Intel XE#2887) +3 other tests skip
-> >  * igt@kms_ccs@crc-primary-suspend-4-tiled-bmg-ccs:shard-bmg: NOTRUN
-> > -> INCOMPLETE (Intel XE#7084 / Intel XE#8150) +1 other test
-> > incomplete
-> >  * igt@kms_chamelium_color_pipeline@plane-ctm3x4:shard-lnl: NOTRUN ->
-> > SKIP (Intel XE#7358)
-> >  * igt@kms_chamelium_color_pipeline@plane-lut1d-ctm3x4:shard-bmg:
-> > NOTRUN -> SKIP (Intel XE#7358)
-> >  * igt@kms_chamelium_hpd@hdmi-hpd-for-each-pipe:shard-lnl: NOTRUN ->
-> > SKIP (Intel XE#373) +2 other tests skip
-> >  * igt@kms_color_pipeline@plane-ctm3x4@pipe-a-plane-3:shard-lnl:
-> > NOTRUN -> SKIP (Intel XE#6969) +5 other tests skip
-> >  * igt@kms_content_protection@atomic-hdcp14:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#7642)
-> >  * igt@kms_content_protection@lic-type-0@pipe-a-dp-1:shard-bmg:
-> > NOTRUN -> FAIL (Intel XE#3304 / Intel XE#7374)
-> >  * igt@kms_content_protection@srm@pipe-a-dp-1:shard-bmg: NOTRUN ->
-> > FAIL (Intel XE#3304)
-> >  * igt@kms_content_protection@suspend-resume@pipe-a-dp-2:shard-bmg:
-> > NOTRUN -> FAIL (Intel XE#1178 / Intel XE#3304 / Intel XE#7374)
-> >  * igt@kms_cursor_crc@cursor-offscreen-512x170:shard-lnl: NOTRUN ->
-> > SKIP (Intel XE#2321 / Intel XE#7355)
-> >  * igt@kms_cursor_crc@cursor-rapid-movement-128x42:shard-lnl: NOTRUN
-> > -> SKIP (Intel XE#1424)
-> >  * igt@kms_cursor_crc@cursor-rapid-movement-32x10:shard-bmg: NOTRUN -
-> > > SKIP (Intel XE#2320)
-> >  * igt@kms_cursor_legacy@short-busy-flip-before-cursor-toggle:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#323 / Intel XE#6035)
-> >  * igt@kms_dirtyfb@fbc-dirtyfb-ioctl:shard-bmg: NOTRUN -> SKIP (Intel
-> > XE#4210 / Intel XE#7467)
-> >  * igt@kms_dsc@dsc-with-formats-bigjoiner:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#8265) +1 other test skip
-> >  * igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible:shard-lnl:
-> > NOTRUN -> SKIP (Intel XE#1421) +3 other tests skip
-> >  * igt@kms_flip@flip-vs-expired-vblank@a-edp1:shard-lnl: PASS -> FAIL
-> > (Intel XE#301) +1 other test fail
-> >  *
-> > igt@kms_flip_scaled_crc@flip-32bpp-ytile-to-32bpp-ytilegen12rcccs-upscaling
-> > :shard-lnl: NOTRUN -> SKIP (Intel XE#7178 / Intel XE#7351)
-> >  *
-> > igt@kms_flip_scaled_crc@flip-64bpp-yftile-to-16bpp-yftile-upscaling:s
-> > hard-bmg: NOTRUN -> SKIP (Intel XE#7178 / Intel XE#7351) +1 other
-> > test skip
-> >  *
-> > igt@kms_frontbuffer_tracking@drrs-1p-primscrn-cur-indfb-draw-render:s
-> > hard-lnl: NOTRUN -> SKIP (Intel XE#6312 / Intel XE#651) +3 other
-> > tests skip
-> >  * igt@kms_frontbuffer_tracking@drrs-modesetfrombusy:shard-bmg:
-> > NOTRUN -> SKIP (Intel XE#2311) +4 other tests skip
-> >  *
-> > igt@kms_frontbuffer_tracking@drrshdr-2p-primscrn-cur-indfb-move:shard
-> > -lnl: NOTRUN -> SKIP (Intel XE#7905) +9 other tests skip
-> >  *
-> > igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-shrfb-plflip-blt:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#656 / Intel XE#7905) +6 other tests
-> > skip
-> >  * igt@kms_frontbuffer_tracking@fbc-rgb565-draw-mmap-wc:shard-bmg:
-> > NOTRUN -> SKIP (Intel XE#4141) +1 other test skip
-> >  * igt@kms_frontbuffer_tracking@fbc-tiling-y:shard-lnl: NOTRUN ->
-> > SKIP (Intel XE#1469 / Intel XE#7399)
-> >  * igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-blt:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#7061 / Intel XE#7356) +1 other test
-> > skip
-> >  *
-> > igt@kms_frontbuffer_tracking@fbcdrrshdr-1p-primscrn-spr-indfb-draw-blt
-> > :shard-lnl: NOTRUN -> SKIP (Intel XE#6312) +4 other tests skip
-> >  *
-> > igt@kms_frontbuffer_tracking@fbcdrrshdr-abgr161616f-draw-mmap-wc:shar
-> > d-lnl: NOTRUN -> SKIP (Intel XE#7061) +2 other tests skip
-> >  *
-> > igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-spr-indfb-fullscreen:
-> > shard-bmg: NOTRUN -> SKIP (Intel XE#2313) +6 other tests skip
-> >  * igt@kms_frontbuffer_tracking@fbcpsrhdr-rgb565-draw-blt:shard-lnl:
-> > NOTRUN -> SKIP (Intel XE#7865) +4 other tests skip
-> >  *
-> > igt@kms_plane@pixel-format-4-tiled-mtl-mc-ccs-modifier-source-clamping
-> > :shard-lnl: NOTRUN -> SKIP (Intel XE#7283)
-> >  * igt@kms_pm_dc@dc5-retention-flops:shard-lnl: NOTRUN -> SKIP (Intel
-> > XE#3309 / Intel XE#7368)
-> >  * igt@kms_psr2_sf@fbc-pr-overlay-primary-update-sf-dmg-area:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#2893 / Intel XE#7304)
-> >  * igt@kms_psr2_sf@fbc-psr2-overlay-primary-update-sf-dmg-area:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#2893 / Intel XE#4608 / Intel XE#7304)
-> >  * igt@kms_psr2_sf@fbc-psr2-overlay-primary-update-sf-dmg-area@pipe-
-> > a-edp-1:shard-lnl: NOTRUN -> SKIP (Intel XE#4608)
-> >  * igt@kms_psr2_sf@fbc-psr2-overlay-primary-update-sf-dmg-area@pipe-
-> > b-edp-1:shard-lnl: NOTRUN -> SKIP (Intel XE#4608 / Intel XE#7304)
-> >  *
-> > igt@kms_psr2_sf@pr-overlay-plane-move-continuous-exceed-fully-sf:shar
-> > d-bmg: NOTRUN -> SKIP (Intel XE#1489)
-> >  * igt@kms_psr@pr-dpms:shard-lnl: NOTRUN -> SKIP (Intel XE#1406)
-> >  * igt@kms_psr@psr2-primary-page-flip:shard-bmg: NOTRUN -> SKIP
-> > (Intel XE#2234 / Intel XE#2850) +3 other tests skip
-> >  * igt@kms_rotation_crc@bad-tiling:shard-lnl: NOTRUN -> SKIP (Intel
-> > XE#3904 / Intel XE#7342)
-> >  * igt@kms_vrr@seamless-rr-switch-vrr:shard-bmg: NOTRUN -> SKIP
-> > (Intel XE#1499 / Intel XE#9271)
-> >  * igt@xe_evict@evict-beng-cm-threads-small:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#6540 / Intel XE#688) +2 other tests skip
-> >  * igt@xe_exec_balancer@once-virtual-rebind:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#7482) +4 other tests skip
-> >  *
-> > igt@xe_exec_basic@multigpu-no-exec-bindexecqueue-userptr-invalidate:s
-> > hard-lnl: NOTRUN -> SKIP (Intel XE#1392)
-> >  * igt@xe_exec_fault_mode@many-execqueues-multi-queue-prefetch:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#8374) +1 other test skip
-> >  *
-> > igt@xe_exec_multi_queue@one-queue-preempt-mode-fault-priority-smem:sh
-> > ard-lnl: NOTRUN -> SKIP (Intel XE#8364) +6 other tests skip
-> >  *
-> > igt@xe_exec_multi_queue@two-queues-preempt-mode-fault-close-fd-smem:s
-> > hard-bmg: NOTRUN -> SKIP (Intel XE#8364) +4 other tests skip
-> >  *
-> > igt@xe_exec_threads@threads-multi-queue-mixed-shared-vm-userptr-rebind
-> > :shard-bmg: NOTRUN -> SKIP (Intel XE#8378) +1 other test skip
-> >  * igt@xe_exec_threads@threads-multi-queue-rebind:shard-lnl: NOTRUN -
-> > > SKIP (Intel XE#8378) +1 other test skip
-> >  * igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv:shard-
-> > bmg: PASS -> ABORT (Intel XE#9463)
-> >  * igt@xe_gpgpu_fill@offset-4x4:shard-lnl: NOTRUN -> SKIP (Intel
-> > XE#7954)
-> >  * igt@xe_mmap@small-bar:shard-lnl: NOTRUN -> SKIP (Intel XE#512 /
-> > Intel XE#7323 / Intel XE#7384)
-> >  * igt@xe_multigpu_svm@mgpu-latency-copy-prefetch:shard-bmg: NOTRUN -
-> > > SKIP (Intel XE#6964)
-> >  * igt@xe_page_reclaim@boundary-split:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#7793)
-> >  * igt@xe_pat@pat-sw-hw-suspend:shard-bmg: NOTRUN -> FAIL (Intel
-> > XE#7695)
-> >  * igt@xe_pm@d3cold-mocs:shard-lnl: NOTRUN -> SKIP (Intel XE#2284 /
-> > Intel XE#7370)
-> >  * igt@xe_pm@s2idle-basic:shard-lnl: PASS -> ABORT (Intel XE#9362) +1
-> > other test abort
-> >  * igt@xe_pm@s3-vm-bind-prefetch:shard-lnl: NOTRUN -> SKIP (Intel
-> > XE#584 / Intel XE#7369)
-> >  * igt@xe_query@multigpu-query-mem-usage:shard-lnl: NOTRUN -> SKIP
-> > (Intel XE#944)
-> >  * igt@xe_sriov_admin@exec-quantum-write-readback-vfs-disabled:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#7174)
-> >  * igt@xe_sriov_scheduling@equal-throughput-normal-priority:shard-
-> > lnl: NOTRUN -> SKIP (Intel XE#8339)
-> >  * igt@xe_wedged@wedged-at-any-timeout:shard-lnl: NOTRUN -> DMESG-
-> > WARN (Intel XE#8963)
-> > Possible fixes * igt@kms_rotation_crc@multiplane-rotation:shard-bmg:
-> > DMESG-WARN (Intel XE#7774) -> PASS
-> >  * igt@kms_vrr@flip-suspend@pipe-a-edp-1:shard-ptl: FAIL (Intel
-> > XE#4227 / Intel XE#7397) -> PASS +1 other test pass
-> >  * igt@xe_exec_fault_mode@atomic-many:shard-bmg: FAIL (Intel XE#8578)
-> > -> PASS
-> >  * igt@xe_fault_injection@vm-bind-fail-xe_vma_ops_alloc:shard-bmg:
-> > ABORT (Intel XE#9463) -> PASS
-> >  * igt@xe_pm@s4-mocs:shard-lnl: DMESG-WARN (Intel XE#7727) -> PASS
-> >  * igt@xe_pm@s4-multiple-execs:shard-ptl: DMESG-WARN (Intel XE#9391)
-> > -> PASS
-> > Warnings * igt@kms_hdr@brightness-with-hdr:shard-bmg: SKIP (Intel
-> > XE#3544) -> SKIP (Intel XE#3374 / Intel XE#3544)
-> >  * igt@kms_tiled_display@basic-test-pattern-with-chamelium:shard-bmg:
-> > SKIP (Intel XE#2509 / Intel XE#7437) -> SKIP (Intel XE#2426 / Intel
-> > XE#5848)
-> >  * igt@xe_survivability@runtime-survivability:shard-bmg: DMESG-WARN
-> > (Intel XE#9365) -> DMESG-WARN (Intel XE#9762)
-> >  * igt@xe_wedged@basic-wedged:shard-bmg: ABORT (Intel XE#8963 / Intel
-> > XE#9463) -> DMESG-WARN (Intel XE#8963)
-> >  * igt@xe_wedged@cold-reset-wedged:shard-bmg: SKIP (Intel XE#9747) ->
-> > ABORT (Intel XE#9463)
-> > Build changes * Linux: xe-6129-
-> > ff450c62bc560177d72d0520f53ed445bbf704f6 -> xe-pw-178440v1
-> > IGT_9189: 9189
-> >  xe-6129-ff450c62bc560177d72d0520f53ed445bbf704f6:
-> > ff450c62bc560177d72d0520f53ed445bbf704f6
-> >  xe-pw-178440v1: 178440v1
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+> index 273e2c45fea9..f6d769900e43 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+> @@ -897,6 +897,15 @@ static void xe_uid_probe(struct xe_device *xe)
+>  		xe->device_uid = xe_mmio_read64_2x32(xe_root_tile_mmio(xe), CRI_DEVICE_UID);
+>  }
+>  
+> +static void xe_device_force_wake_stop(struct xe_device *xe)
+> +{
+> +	struct xe_gt *gt;
+> +	u8 id;
+> +
+> +	for_each_gt(gt, xe, id)
+> +		xe_force_wake_stop(gt_to_fw(gt));
+> +}
+> +
+>  int xe_device_probe(struct xe_device *xe)
+>  {
+>  	struct xe_tile *tile;
+> @@ -1112,6 +1121,7 @@ int xe_device_probe(struct xe_device *xe)
+>  err_unregister_display:
+>  	xe_display_unregister(xe);
+>  	drm_dev_unregister(&xe->drm);
+> +	xe_device_force_wake_stop(xe);
+>  
+>  	return err;
+>  }
+> @@ -1121,6 +1131,7 @@ void xe_device_remove(struct xe_device *xe)
+>  	xe_display_unregister(xe);
+>  
+>  	drm_dev_unplug(&xe->drm);
+> +	xe_device_force_wake_stop(xe);
+>  
+>  	xe_bo_pci_dev_remove_all(xe);
+>  }
+> diff --git a/drivers/gpu/drm/xe/xe_force_wake.c b/drivers/gpu/drm/xe/xe_force_wake.c
+> index 1b69e8e1e8eb..e5dcfcdf6605 100644
+> --- a/drivers/gpu/drm/xe/xe_force_wake.c
+> +++ b/drivers/gpu/drm/xe/xe_force_wake.c
+> @@ -414,6 +414,50 @@ static void xe_force_wake_delayed_release_work(struct work_struct *work)
+>  		xe_pm_runtime_put(xe);
+>  }
+>  
+> +static void xe_force_wake_settle_delayed(struct xe_force_wake *fw)
+> +{
+> +	unsigned int ack_fail;
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&fw->lock, flags);
+> +	ack_fail = xe_force_wake_sleep_locked(fw, fw->delayed_domains);
+> +	fw->delayed_domains = 0;
+> +	spin_unlock_irqrestore(&fw->lock, flags);
+> +
+> +	xe_force_wake_warn_sleep_fail(fw->gt, ack_fail);
+> +}
+> +
+> +/**
+> + * xe_force_wake_flush - Put all delayed domains to sleep now
+> + * @fw: Pointer to the force wake structure
+> + *
+> + * Cancel the pending delayed release and put the domains it was holding awake
+> + * to sleep right away. Delayed release stays enabled, so it can be used again
+> + * after resume.
+> + *
+> + * Used before powering the device off, once no forcewake reference is held
+> + * and no new delayed release can start.
+> + */
+> +void xe_force_wake_flush(struct xe_force_wake *fw)
+> +{
+> +	cancel_delayed_work_sync(&fw->delayed_release_work);
+> +	xe_force_wake_settle_delayed(fw);
+> +}
+> +
+> +/**
+> + * xe_force_wake_stop - Stop delayed release for good
+> + * @fw: Pointer to the force wake structure
+> + *
+> + * Like xe_force_wake_flush(), but also disable delayed release, so it cannot
+> + * start again. Used on device removal and shutdown, once no forcewake
+> + * user that may release with xe_force_wake_put_delay() is left.
+> + */
+> +void xe_force_wake_stop(struct xe_force_wake *fw)
+> +{
+> +	xe_force_wake_disable_delayed(fw);
+> +	xe_force_wake_settle_delayed(fw);
+> +}
+> +
+>  const char *xe_force_wake_domain_to_str(enum xe_force_wake_domain_id id)
+>  {
+>  	switch (id) {
+> diff --git a/drivers/gpu/drm/xe/xe_force_wake.h b/drivers/gpu/drm/xe/xe_force_wake.h
+> index fc504af9d219..481416bd6c60 100644
+> --- a/drivers/gpu/drm/xe/xe_force_wake.h
+> +++ b/drivers/gpu/drm/xe/xe_force_wake.h
+> @@ -19,6 +19,8 @@ unsigned int __must_check xe_force_wake_get(struct xe_force_wake *fw,
+>  					    enum xe_force_wake_domains domains);
+>  void xe_force_wake_put(struct xe_force_wake *fw, unsigned int fw_ref);
+>  void xe_force_wake_put_delay(struct xe_force_wake *fw, unsigned int fw_ref);
+> +void xe_force_wake_flush(struct xe_force_wake *fw);
+> +void xe_force_wake_stop(struct xe_force_wake *fw);
+>  
+>  const char *xe_force_wake_domain_to_str(enum xe_force_wake_domain_id id);
+>  
+> @@ -105,6 +107,22 @@ DEFINE_CLASS(xe_force_wake, struct xe_force_wake_ref,
+>  #define xe_with_force_wake(ref, fw, domains) \
+>  	__xe_with_force_wake(ref, fw, domains, __UNIQUE_ID(done))
+>  
+> +/*
+> + * Same as the xe_force_wake class, but flush the delayed release after the
+> + * domains are put. For paths that power the device off.
+> + */
+> +static inline void xe_force_wake_put_and_flush(struct xe_force_wake *fw,
+> +					       unsigned int fw_ref)
+> +{
+> +	xe_force_wake_put(fw, fw_ref);
+> +	xe_force_wake_flush(fw);
+> +}
+> +
+> +DEFINE_CLASS(xe_force_wake_flush, struct xe_force_wake_ref,
+> +	     xe_force_wake_put_and_flush(_T.fw, _T.domains),
+> +	     xe_force_wake_constructor(fw, domains),
+> +	     struct xe_force_wake *fw, unsigned int domains);
+> +
+>  /*
+>   * Same as the xe_force_wake class, but the domains are released with
+>   * xe_force_wake_put_delay().
+> diff --git a/drivers/gpu/drm/xe/xe_force_wake_types.h b/drivers/gpu/drm/xe/xe_force_wake_types.h
+> index 95bcc9ec2d74..5ad289670319 100644
+> --- a/drivers/gpu/drm/xe/xe_force_wake_types.h
+> +++ b/drivers/gpu/drm/xe/xe_force_wake_types.h
+> @@ -99,6 +99,35 @@ struct xe_force_wake_domain {
+>   * Currently only used for GT power domains (where the term "forcewake" is used
+>   * in the hardware documentation), although the interface could be extended to
+>   * power wells in other parts of the hardware in the future.
+> + *
+> + * Delayed-release state flow of a domain, protected by @lock:
+> + *
+> + *  +------------+                                  +--------------+
+> + *  |   ASLEEP   | ------- get: wake -------------> |  REFERENCED  |
+> + *  |  ref == 0  | <------ final put: sleep ------- |   ref > 0    |
+> + *  +------------+                                  +--------------+
+> + *        ^                                           |         ^
+> + *        |                         final put_delay   |         |
+> + *        |                                           |         | get: reuse
+> + *        |                                           |         | no MMIO
+> + *        |                                           v         |
+> + *        |                                         +--------------+
+> + *        |                                         | DELAYED HOLD |
+> + *        +---- worker after @hold_until, --------- |   ref == 0   |
+> + *              or flush/stop: sleep                +--------------+
+> + *                                                    |          ^
+> + *                                                    |          |
+> + *                                                    +----------+
+> + *                                         worker before @hold_until: requeue
+> + *
+> + * Once @delayed_enabled is cleared, a final put_delay behaves like a final
+> + * put and DELAYED HOLD becomes unreachable.
+> + *
+> + * ASLEEP:       neither @awake_domains nor @delayed_domains has the domain.
+> + * REFERENCED:   @awake_domains has the domain, @delayed_domains does not.
+> + * DELAYED HOLD: both masks have the domain; @delayed_release_work is
+> + *               pending or running. Each final put_delay moves
+> + *               @hold_until forward.
+>   */
+>  struct xe_force_wake {
+>  	/** @gt: back pointers to GT */
+> diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
+> index 98c4464d9cd0..2be58bb09180 100644
+> --- a/drivers/gpu/drm/xe/xe_gt.c
+> +++ b/drivers/gpu/drm/xe/xe_gt.c
+> @@ -1008,7 +1008,7 @@ int xe_gt_suspend(struct xe_gt *gt)
+>  	xe_gt_dbg(gt, "suspending\n");
+>  	xe_gt_sanitize(gt);
+>  
+> -	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
+> +	CLASS(xe_force_wake_flush, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
+>  	if (!xe_force_wake_ref_has_domain(fw_ref.domains, XE_FORCEWAKE_ALL)) {
+>  		xe_gt_err(gt, "suspend failed (%pe)\n", ERR_PTR(-ETIMEDOUT));
+>  		return -ETIMEDOUT;
+> @@ -1031,8 +1031,10 @@ int xe_gt_suspend(struct xe_gt *gt)
+>  
+>  void xe_gt_shutdown(struct xe_gt *gt)
+>  {
+> -	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
+> -	do_gt_reset(gt);
+> +	xe_with_force_wake(fw_ref, gt_to_fw(gt), XE_FORCEWAKE_ALL)
+> +		do_gt_reset(gt);
+> +
+> +	xe_force_wake_stop(gt_to_fw(gt));
+>  }
+>  
+>  /**
+> @@ -1100,7 +1102,7 @@ int xe_gt_runtime_suspend(struct xe_gt *gt)
+>  {
+>  	xe_gt_dbg(gt, "runtime suspending\n");
+>  
+> -	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
+> +	CLASS(xe_force_wake_flush, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
+>  	if (!xe_force_wake_ref_has_domain(fw_ref.domains, XE_FORCEWAKE_ALL)) {
+>  		xe_gt_err(gt, "runtime suspend failed (%pe)\n", ERR_PTR(-ETIMEDOUT));
+>  		return -ETIMEDOUT;
+> -- 
+> 2.43.0
 > 
