@@ -2,88 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDC8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7073D606A31C
 	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Au1x/Qfi
+	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=i5jgDU8O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E329210F0A1;
-	Mon, 30 Nov 2026 13:59:49 +0000 (UTC)
-X-Greylist: delayed 1073 seconds by postgrey-1.36 at gabe;
- Wed, 25 Nov 2026 16:38:43 UTC
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D9E010FA1E;
- Wed, 25 Nov 2026 16:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
- In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
- Content-Transfer-Encoding:Content-ID:Content-Description;
- bh=MFjp1Epxvbzt1A9g4t7Y/jDE3CxQAavGU4RMdlNgNPA=; b=Au1x/Qfixdt8Oeg5ELWQmTzZ7d
- wr1MiZso849kQQI90RjKYgtWlHvOsL4sUODQa+yJU/QJtei3+nwrCl8XPzyxSYVWxD0jEkv9ZHfHG
- OmNUZEcDaNBk4Nn1E9cP7BuRGcZNEM6J6xtS4Ket7/m79g97o7hU8kn2wKyFBLeu8gwPpXcQdviQ+
- Hln2JCas14QUSmhfJsWIjqhstDco/PUWJlhmY/+248fQXkeCIGO5O9nEwcb7Q1W2v+0HrcyzdyrIT
- XwITUgiGSX5J7ehQY0B1lclNs46kSXv1DsiPlzDA2AP0RSCXykcJrKqmOyVKoOLO8j21CyIPiZYaT
- T4+/q8fw==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
- id 1xWFjN-00000000vNZ-3XTu; Wed, 25 Nov 2026 13:20:25 -0300
-Message-ID: <9afd33b0951849b9a48c5a0783d76fde@manguebit.org>
-From: Paulo Alcantara <pc@manguebit.org>
-To: Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, David
- Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>,
- linux-mm@kvack.org, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
- <tiwai@suse.com>, linux-sound@vger.kernel.org, Jens Axboe
- <axboe@kernel.dk>, linux-block@vger.kernel.org, Marcel Holtmann
- <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- linux-bluetooth@vger.kernel.org, Willem de Bruijn
- <willemdebruijn.kernel@gmail.com>, Jason Wang <jasowangio@gmail.com>,
- David Heidelberg <david@ixit.cz>, oe-linux-nfc@lists.linux.dev, Chas
- Williams <3chas3@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, Helge Deller
- <deller@gmx.de>, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, MPT-FusionLinux.pdl@broadcom.com, "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K.
- Petersen" <mkp@kernel.org>, linux-scsi@vger.kernel.org, Miquel Raynal
- <miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, Vignesh
- Raghavendra <vigneshr@ti.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
- linux-mtd@lists.infradead.org, Neill Kapron <nkapron@google.com>, Andrey
- Konovalov <andreyknvl@gmail.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, Juergen Gross
- <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>,
- xen-devel@lists.xenproject.org, Hans de Goede <hansg@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>, "Michael S. Tsirkin" <mst@redhat.com>, Eugenio
- =?utf-8?Q?P=C3=A9rez?= <eperezma@redhat.com>, Sean Christopherson
- <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, Jan Kara <jack@suse.cz>,
- linux-fsdevel@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
- linux-ext4@vger.kernel.org, Mike Marshall <hubcap@omnibond.com>,
- devel@lists.orangefs.org, Namjae Jeon <linkinjeon@kernel.org>,
- linux-cifs@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu
- <chao@kernel.org>, linux-f2fs-devel@lists.sourceforge.net, Florian
- Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, Tzung-Bi Shih
- <tzungbi@kernel.org>, Benson Leung <bleung@chromium.org>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
- <alexander.deucher@amd.com>, Christian =?utf-8?Q?K=C3=B6nig?=
- <christian.koenig@amd.com>,
- amd-gfx@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
- <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>,
- intel-gfx@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>,
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 10/12] docs: ioctl-number: update FS entries
-In-Reply-To: <20261119053514.255348-11-rdunlap@infradead.org>
-References: <20261119053514.255348-1-rdunlap@infradead.org>
- <20261119053514.255348-11-rdunlap@infradead.org>
-Date: Wed, 25 Nov 2026 13:20:25 -0300
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2A31F10F0A6;
+	Mon, 30 Nov 2026 13:59:50 +0000 (UTC)
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
+ [74.125.82.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7BC3710E64E
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 05:59:41 +0000 (UTC)
+Received: by mail-dy1-f178.google.com with SMTP id
+ 5a478bee46e88-385c497bf94so12876501eec.1
+ for <intel-xe@lists.freedesktop.org>; Sun, 29 Nov 2026 21:59:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=archive.org; s=google; t=1796018381; x=1796623181; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=wfuq1+MkUjni4WiwB55lFT85mbNDmNSgRDesqnPLnCg=;
+ b=i5jgDU8Oun39ZIBj8WX07tQT6apjdXYRsWq9FmkJRwVqAVuFxuVGgyPO9RIOcVrVlu
+ GwEHwt97RIpgTcesCAaXC+rNHMEBKNmy5qcgTPqbs3xlCZ3YrbTS5V592PpH+x6i86YT
+ TVNGQ5J3dRv7nhGNKEZ+B8MDSa93DDdJ0OmxRC58qlNLx630Gm26u4ltnu8BcYXSUTHW
+ HvEyVgtxfuXi/MMlcuZoXEt8dHAbCztmSdrM03SkYGDEnc73T2AdnBzMGLuXyFY/aCNT
+ /GscRzaeT6v4mFw9Pw1OR72JHHHBdcgid/HbgdBX7pPrZmUaaDglqJtUp7n33oqBaQJA
+ 2Zrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796018381; x=1796623181;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=wfuq1+MkUjni4WiwB55lFT85mbNDmNSgRDesqnPLnCg=;
+ b=knpYOxWMXJOQ+N//33FDd4K9PETk+D03d26m0iGoHMtud6BBeTt0lySYloaQHRD0B+
+ uSJS5ED1ZYzzEN5WyQiYSoF3dEYz2DweHu/nqVYYVP2201oTiuG69crK/QXsxpKuuFM5
+ EBIHP75M8BSo7uUReegZ9tO+X0NsVIrA3r/VBk9o6pxCiBAVBSaQjn48eh7aoVTfPxhI
+ m6wxhOJxf+g9bShE8dP9Rr0Fsh+6AhFuCEy/oV8ucw7pn7KB3n6Bv8ZKc1Lt00i4WQJF
+ DDlA/zFGqXXNaYsyG0gsRUeslqEmt+Fvg/DnatzcWeJyq5B/Ef1ShGlIadSKdR1xuBm0
+ e39A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF4wk14BPj3R5Cwl0gth4YCaNuDVWHSGb3PiymHtxvhKQSVKftPJKlhbnLSp24jS6wK5yTVUSh3lg==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+08+jxs9KHqMWgSkY6iERhjOCCTyketqBd9eNgRxn6xti8+RPH
+ uPoUUvLtpJLBBi7NjsgSPs+B2Uwe8hlXd8aflrGJfq8eVIyP1gvmnkOntSwGQPxgt/Y=
+X-Gm-Gg: AZFdTZdCh2gYdBbOhVcov/qbRKhuQjZO90PMkHUCT37H/4KRqk6CxoyCMtJVrV/+1Hm
+ pNq+XR1qhLTKiMTR/A7UR9ESmuTgqKcJu5TXUGrue9XMsOhVrn6HkU4ghF2b1DlxPNTqnQQ4fP7
+ WC/baAtHKQccYXX26WqW9ijaxpTnOlY2kmqyWhghV+ZTBqZ73PsMyamF/bQU56Iq9IUsZIB5Tmt
+ HKQSkPOIOzUMPBYcijcD1RpL10E3vyU/N73hD3EoGQa7h4hgpKAsS6ojnNqIVlp0l4nXiyzwF9P
+ y6OCeqWG4JzU9XVmk6lMX/5+OCphiGmbuFkuAX3grHa8BucJFbA0JXBM7e1jhmrWaab/P/oRdCP
+ ZfJyeeZ5n35Z0B9Ekki6h0i2q/RsMuWvxAQnG/QFvvkiy8EokAovfPG2GI79J/VprbBv+G2YwlP
+ M0s2Iru1J24xZm9mEPttFRZeU1SV8+ctURgix1i+pLKWyqQwZX26ADmMEK3qtil1P0bA58aMWiE
+ X0cWuc119QRAdozGVUL9ZqQkSORHSr7BOAtcDEJG5iCrZT0LkicfsMR25HwcEc4dB2u8fd8v26y
+ q6T837XKSfwwSpckKyLcvlqCaQ==
+X-Received: by 2002:a05:693c:87cc:20b0:358:3426:d601 with SMTP id
+ 5a478bee46e88-3856c0d0961mr31903512eec.2.1796018380591; 
+ Sun, 29 Nov 2026 21:59:40 -0800 (PST)
+Received: from omarchy ([98.47.114.6]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385c6830815sm87498891eec.20.2026.11.29.21.59.39
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 21:59:40 -0800 (PST)
+From: Raymond Berger <ray.berger@archive.org>
+To: aditya.garg@linux.dev
+Cc: Lukas Wunner <lukas@wunner.de>, Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Jose Roberto de Souza <jose.souza@intel.com>,
+ Ville Syrjala <ville.syrjala@linux.intel.com>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Andre Eikmeyer <dev@deq.rocks>, Yossef Osman <yossef.osman@proton.me>,
+ Alexander Fischer <alexander.fischer@kait2en.org>
+Subject: Re: [PATCH RESEND] drm/i915/psr: enable PSR on Apple T2 eDP panels
+Date: Sun, 29 Nov 2026 21:59:24 -0800
+Message-ID: <20261130055924.17083-1-ray.berger@archive.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261112165956.61633-1-aditya.garg@linux.dev>
+References: <20261112165956.61633-1-aditya.garg@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:59:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -95,21 +93,29 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_ADSP_ALL,
-	DKIM_INVALID,DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Randy Dunlap <rdunlap@infradead.org> writes:
+Tested on a MacBookAir9,1 with 7.2.15 plus the t2linux patches. v4
+doesn't apply to 7.2.15, so I tested v3, which differs from v4 only
+in using drm_dp_dpcd_writeb() instead of drm_dp_dpcd_write_byte().
 
-> Update the list of files where filesystem ioctls are defined and update
-> the ranges of function numbers that are used.
->
-> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-> ---
-> v2: address sashiko review comment (ext4 00-2F range referred to
->     the wrong file name)
+The panel enters PSR1, with no visible problems while typing,
+scrolling or playing video. Idle on battery, screen on at fixed
+brightness, toggling PSR via i915_edp_psr_debug in one boot (60 s
+each):
 
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+  PSR off: package 1.37 W, PC6 32%, battery draw 5.38 W
+  PSR on:  package 1.10 W, PC6 46%, battery draw 5.17 W
+
+On Ville's question about matching on the GPU subsystem IDs instead
+of the T2 bridge: here the iGPU is 8086:8a5c, subsystem 106b:020d.
+
+Tested-by: Raymond Berger <ray.berger@archive.org>
+
+I used Claude Opus 5.5 to help run these tests and go through the
+logs.
