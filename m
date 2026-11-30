@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5232606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 23:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2679606A33A
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 23:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=honSTMVK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BhIu/ZQ9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A59910F54B;
-	Mon, 30 Nov 2026 23:24:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 778FC10E6B0;
+	Mon, 30 Nov 2026 23:24:56 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 081FF10F54B
- for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 23:24:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4651F10E6B0
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 23:24:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796081081; x=1827617081;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=INRxKqV1T1sjdnTGoUq6EltCktMKlF30kBns8FsqFqU=;
- b=honSTMVK0H/dZQkvhAF9QGXsssdy0xgAYyAb5QSeimCSfkMJJO3g1WAT
- NiqUCgJIR6TEPwV2DJXGEEmMAz6XU4BpnRt/d55bh1eJVU2iCFvtXQdKs
- QtNL/4ZGNt98C2yv3wNEgGVRTw1aMiSIvXW25q8JILGT9oS1LFJQ+G+Yw
- OmD+Bz81G2oKUxewB/mrXIbpCp2pPgYqIsjMP8+TUdehhLF9QvXH2V/y9
- sp0ZmQvUTilnd++5SxFRyybDmViztb0UqmsbdrcSoaYM1HfSt58LvpLPL
- DibTVQhf8J6aBc7XZHn9C57/E53Y4LI05Dzd2vwOIKLErpv613Hgmymua A==;
-X-CSE-ConnectionGUID: KQmwMAM2TvyJopEh5DR3QQ==
-X-CSE-MsgGUID: 6o4mfJsRQtCLSiAVOWUYOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4935704"
+ t=1796081086; x=1827617086;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=XDqLZKCqXgIZWrxmWXIb45tFhmFfgu6Qt4Y8AWKeIpQ=;
+ b=BhIu/ZQ9QFhlfN9X2VcCzbADOjDez1DkesThUxnRPx12QP/YUTaFCk4M
+ i542rA5IpYuPuHIFST/LM5+GHEzc95jSYxGVGKhNJ+HrrD5Vi17grKHan
+ Oq2LYnQMHqCL/KboIm9k/661z7U52T0NNT8zqOQYYQ5EHvxb3QJFf/F4D
+ BYPe4ewj0ztMZryKHrHS8QPz5dr0G+9DPz2KpdaY41KGYWwyqZ1MmpEsy
+ VweoGS0fSdnbex9foAOqzNsqodwe2SFx0K7RYBBX/5+W+4eK7zqBoyzVb
+ BvNPcZA8L+nwKMTpDS97jzGsDR5D2r57SS1pNre+ef/XkME+IrteBIAMX Q==;
+X-CSE-ConnectionGUID: R6XCU7L1R1mhaNcGZvfADw==
+X-CSE-MsgGUID: nk7nCycoRfK2acgpzfmQqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4935705"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4935704"
+   d="scan'208";a="4935705"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  30 Nov 2026 15:24:41 -0800
-X-CSE-ConnectionGUID: iou7KumtTsy9jgFDvirTzw==
-X-CSE-MsgGUID: K5PgjmUOS1Gi6Y7igvVuyg==
+X-CSE-ConnectionGUID: ecdOE9rKROilThEqxo7D+A==
+X-CSE-MsgGUID: ZzNhA1FST9qu7OJpRPLdgQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13562116"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13562119"
 Received: from dut4599nvls.fm.intel.com ([10.80.95.137])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  30 Nov 2026 15:24:40 -0800
@@ -44,10 +44,12 @@ To:
 Cc: intel-xe@lists.freedesktop.org, rodrigo.vivi@intel.com,
  matthew.d.roper@intel.com, gustavo.sousa@intel.com,
  Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 0/8] Set up for debug configfs group
-Date: Mon, 30 Nov 2026 23:24:38 +0000
-Message-ID: <20261130232438.584409-10-stuart.summers@intel.com>
+Subject: [PATCH 1/8] drm/xe: Guard configfs attribute reads in getters
+Date: Mon, 30 Nov 2026 23:24:39 +0000
+Message-ID: <20261130232438.584409-11-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130232438.584409-10-stuart.summers@intel.com>
+References: <20261130232438.584409-10-stuart.summers@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -61,61 +63,128 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Splitting out patches from [1] which have already been
-reviewed to get CI results and get these merged. I'll
-send out an updated series with the rest of the patches
-after.
+The configfs getters read dev->config members without holding dev->lock,
+so a concurrent store can tear the value being returned. The store paths
+and a few of the getters already take the lock; make it consistent by
+wrapping every read of dev->config in the getters with a scoped_guard(),
+covering the surrounding checks that consume those values as well.
 
-Note that I removed the "Assisted-by: LLM" attribution
-per latest requirements. I also made some minor changes
-around the rebase - mostly dropping the fallback functions
-since those were removed. There was also a new function
-added for the disable vram page offline configfs, so that
-function was rebased in to this series as well.
+Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+Reviewed-by: Matt Roper <matthew.d.roper@intel.com>
+---
+ drivers/gpu/drm/xe/xe_configfs.c | 35 +++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
 
-Everything here has an R-B already.
-
-v2: Rebase and add the new force_ocode_load entry to the
-    various refactors
-v3: Don't check CONFIGFS_FS since this is now always
-    selected for xe
-
-[1]: https://patchwork.freedesktop.org/series/165879/#rev10
-
-Stuart Summers (8):
-  drm/xe: Guard configfs attribute reads in getters
-  drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()
-  drm/xe/configfs: Copy wa_bb out under the configfs lock
-  drm/xe: Invert vram_page_offline configfs attribute
-  drm/xe: Make survivability_mode configfs attribute a bitmap
-  drm/xe: Sort xe_config_device fields
-  drm/xe: Split out configfs data structures
-  drm/xe: Add a new debug focused configfs group
-
- drivers/gpu/drm/xe/Makefile                |    1 +
- drivers/gpu/drm/xe/xe_configfs.c           | 1364 ++++++++++----------
- drivers/gpu/drm/xe/xe_configfs.h           |   37 +-
- drivers/gpu/drm/xe/xe_configfs_debug.c     |   14 +
- drivers/gpu/drm/xe/xe_configfs_debug.h     |   13 +
- drivers/gpu/drm/xe/xe_configfs_types.h     |   59 +
- drivers/gpu/drm/xe/xe_lrc.c                |   38 +-
- drivers/gpu/drm/xe/xe_ras.c                |   18 +-
- drivers/gpu/drm/xe/xe_ras.h                |    2 +-
- drivers/gpu/drm/xe/xe_ras_types.h          |    4 +-
- drivers/gpu/drm/xe/xe_survivability_mode.c |    7 +-
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c       |    2 +-
- 12 files changed, 831 insertions(+), 728 deletions(-)
- create mode 100644 drivers/gpu/drm/xe/xe_configfs_debug.c
- create mode 100644 drivers/gpu/drm/xe/xe_configfs_debug.h
- create mode 100644 drivers/gpu/drm/xe/xe_configfs_types.h
-
+diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
+index 801b22fe3c36..43bef8740474 100644
+--- a/drivers/gpu/drm/xe/xe_configfs.c
++++ b/drivers/gpu/drm/xe/xe_configfs.c
+@@ -1323,7 +1323,8 @@ bool xe_configfs_get_survivability_mode(struct pci_dev *pdev)
+ 	if (!dev)
+ 		return device_defaults.survivability_mode;
+ 
+-	mode = dev->config.survivability_mode;
++	scoped_guard(mutex, &dev->lock)
++		mode = dev->config.survivability_mode;
+ 	config_group_put(&dev->group);
+ 
+ 	return mode;
+@@ -1340,7 +1341,8 @@ bool xe_configfs_get_force_ocode_load(struct pci_dev *pdev)
+ 		return false;
+ 	}
+ 
+-	force_load = dev->config.force_ocode_load;
++	scoped_guard(mutex, &dev->lock)
++		force_load = dev->config.force_ocode_load;
+ 	config_group_put(&dev->group);
+ 
+ 	return force_load;
+@@ -1354,7 +1356,8 @@ static u64 get_gt_types_allowed(struct pci_dev *pdev)
+ 	if (!dev)
+ 		return device_defaults.gt_types_allowed;
+ 
+-	mask = dev->config.gt_types_allowed;
++	scoped_guard(mutex, &dev->lock)
++		mask = dev->config.gt_types_allowed;
+ 	config_group_put(&dev->group);
+ 
+ 	return mask;
+@@ -1398,7 +1401,8 @@ u64 xe_configfs_get_engines_allowed(struct pci_dev *pdev)
+ 	if (!dev)
+ 		return device_defaults.engines_allowed;
+ 
+-	engines_allowed = dev->config.engines_allowed;
++	scoped_guard(mutex, &dev->lock)
++		engines_allowed = dev->config.engines_allowed;
+ 	config_group_put(&dev->group);
+ 
+ 	return engines_allowed;
+@@ -1418,7 +1422,8 @@ bool xe_configfs_get_psmi_enabled(struct pci_dev *pdev)
+ 	if (!dev)
+ 		return false;
+ 
+-	ret = dev->config.enable_psmi;
++	scoped_guard(mutex, &dev->lock)
++		ret = dev->config.enable_psmi;
+ 	config_group_put(&dev->group);
+ 
+ 	return ret;
+@@ -1439,7 +1444,8 @@ bool xe_configfs_get_enable_multi_queue(struct pci_dev *pdev)
+ 	if (!dev)
+ 		return true;
+ 
+-	ret = dev->config.enable_multi_queue;
++	scoped_guard(mutex, &dev->lock)
++		ret = dev->config.enable_multi_queue;
+ 	config_group_put(&dev->group);
+ 
+ 	return ret;
+@@ -1479,7 +1485,8 @@ bool xe_configfs_get_disable_vram_page_offline(struct pci_dev *pdev)
+ 	if (!dev)
+ 		return device_defaults.disable_vram_page_offline;
+ 
+-	ret = dev->config.disable_vram_page_offline;
++	scoped_guard(mutex, &dev->lock)
++		ret = dev->config.disable_vram_page_offline;
+ 	config_group_put(&dev->group);
+ 
+ 	return ret;
+@@ -1503,10 +1510,12 @@ u32 xe_configfs_get_ctx_restore_mid_bb(struct pci_dev *pdev,
+ 	if (!dev)
+ 		return 0;
+ 
+-	if (cs)
+-		*cs = dev->config.ctx_restore_mid_bb[class].cs;
++	scoped_guard(mutex, &dev->lock) {
++		if (cs)
++			*cs = dev->config.ctx_restore_mid_bb[class].cs;
+ 
+-	len = dev->config.ctx_restore_mid_bb[class].len;
++		len = dev->config.ctx_restore_mid_bb[class].len;
++	}
+ 	config_group_put(&dev->group);
+ 
+ 	return len;
+@@ -1530,8 +1539,10 @@ u32 xe_configfs_get_ctx_restore_post_bb(struct pci_dev *pdev,
+ 	if (!dev)
+ 		return 0;
+ 
+-	*cs = dev->config.ctx_restore_post_bb[class].cs;
+-	len = dev->config.ctx_restore_post_bb[class].len;
++	scoped_guard(mutex, &dev->lock) {
++		*cs = dev->config.ctx_restore_post_bb[class].cs;
++		len = dev->config.ctx_restore_post_bb[class].len;
++	}
+ 	config_group_put(&dev->group);
+ 
+ 	return len;
 -- 
 2.43.0
 
