@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8CB606A320
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 22:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A264606A320
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 22:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=En039rT3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GM25xCx0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3DE8810F529;
-	Mon, 30 Nov 2026 22:57:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E6EB10F531;
+	Mon, 30 Nov 2026 22:57:39 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D497910F531
- for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 22:57:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B588810E2F9
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 22:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796079434; x=1827615434;
+ t=1796079429; x=1827615429;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=pXYhkw+IUoO+OTCoHwJ3bziG/cxrguz//ddRphGirIs=;
- b=En039rT3hWZCzUCamHyAu9G5X1f8lOcmywoJ3hKKWjjtryaycOJNm4Wi
- Jwlgx8vUMktBrnjXRuMQHRbEjP+keswz1yixEXwgnyjh3IZz2R/CfoUKD
- 8E6wZllBn14JoBwRQB2gmPCyou8tJ+3g6VHReqQuIaEdojoUPzICjWMSD
- UTuzJhpD4h6lncS9kwXbdYCFkNBC3HoNf4FhgV+b74ddMFOJ+qM+QQ1/8
- M61cKPEAI+3MXpzScW9hChGeiwZa8pz7HcYlJFySFa4d4gclph7DZ9qga
- WCfgP22wrjEPIuCYtQCt1kIiZFD0c5QJqVYnUF0NY2DIErkd61wJ6zXNM Q==;
-X-CSE-ConnectionGUID: YHJIqBkiRxWKwRy0Gjyd5w==
-X-CSE-MsgGUID: HnNDOlAZR3WWTV53PbPFtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4837317"
+ bh=agiu/hkMN+G3E8JhDIc7rII+LxeffrIJSyNbMdd44U8=;
+ b=GM25xCx0H+tnFo8XC+xOzbna4rs1981sPMUIDTiuo7xpDIhxpUFBCPuT
+ 1hFLYJo6bzbhEvVmeVtmfStA2exKeDIpT3sgUH8IrdC6LF7DOVQitn7dV
+ RZHQZeqOU+9NRPEAVi4cSx6kpSmSTdrdAccnWh5OH5qelRUhlfm8+RNhB
+ ivr+77X0ticohrXrV6e/x2Qzu6xVGsglqRYgy+iamBLj3o4qlcXaC3igp
+ +Uro2Gc3964wyd0EWWjs4ra1PLMtQ4F1Ep8xnxkjzvAtVrLpW0ts7d39o
+ NN+Ru936YuYGlubKqSqDLdLInsqKpJuJwdttpSsZGzph1+KBoTv4mgLjS Q==;
+X-CSE-ConnectionGUID: V2FXbFcWSOaBlQZwypsmrA==
+X-CSE-MsgGUID: 8+xtA8k7QJK9Rf1R5CZiJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4837313"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4837317"
+   d="scan'208";a="4837313"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  30 Nov 2026 14:56:58 -0800
-X-CSE-ConnectionGUID: vcKAqvl9SySsPf01mwaMCw==
-X-CSE-MsgGUID: gy41kO26RMu8wdPaQyR4+A==
+X-CSE-ConnectionGUID: mNtqnUeNStGKTImfcs+pgw==
+X-CSE-MsgGUID: KN7wMAexRW+x9fPy3cuBfg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13296630"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13296622"
 Received: from dut4599nvls.fm.intel.com ([10.80.95.137])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  30 Nov 2026 14:56:58 -0800
@@ -44,9 +44,9 @@ To:
 Cc: intel-xe@lists.freedesktop.org, rodrigo.vivi@intel.com,
  matthew.d.roper@intel.com, gustavo.sousa@intel.com,
  Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 7/8] drm/xe: Split out configfs data structures
-Date: Mon, 30 Nov 2026 22:57:02 +0000
-Message-ID: <20261130225655.402159-17-stuart.summers@intel.com>
+Subject: [PATCH 4/8] drm/xe: Invert vram_page_offline configfs attribute
+Date: Mon, 30 Nov 2026 22:56:59 +0000
+Message-ID: <20261130225655.402159-14-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130225655.402159-10-stuart.summers@intel.com>
 References: <20261130225655.402159-10-stuart.summers@intel.com>
@@ -71,168 +71,279 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Planning on moving debug specific configfs parameters
-to their own file in a future patch. In preparation for
-that change, move the structures in xe_configfs.c to a
-new _types.h file so we can easily access them in the
-different configfs files.
+Rename disable_vram_page_offline to enable_vram_page_offline The default
+is now true, matching the previous default of offlining being active.
 
-Doing that separately here instead of combining with
-the patch that adds the debug file for ease of review.
+Negative-logic flags are error prone once they get combined with other
+conditions, so carry the positive sense all the way down to the RAS
+consumer rather than inverting at the configfs boundary. The internal
+xe->ras field is explicitly initialized for every platform since a
+zeroed struct no longer means "offlining enabled".
 
 Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-Reviewed-by: Matt Roper <matthew.d.roper@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 ---
- drivers/gpu/drm/xe/xe_configfs.c       | 44 --------------------
- drivers/gpu/drm/xe/xe_configfs.h       |  1 +
- drivers/gpu/drm/xe/xe_configfs_types.h | 56 ++++++++++++++++++++++++++
- 3 files changed, 57 insertions(+), 44 deletions(-)
- create mode 100644 drivers/gpu/drm/xe/xe_configfs_types.h
+ drivers/gpu/drm/xe/xe_configfs.c     | 44 ++++++++++++++--------------
+ drivers/gpu/drm/xe/xe_configfs.h     |  2 +-
+ drivers/gpu/drm/xe/xe_ras.c          | 18 +++++++-----
+ drivers/gpu/drm/xe/xe_ras.h          |  2 +-
+ drivers/gpu/drm/xe/xe_ras_types.h    |  4 +--
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c |  2 +-
+ 6 files changed, 37 insertions(+), 35 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-index a5ccd207bc6e..8f919ab3cf7f 100644
+index e18b8280e8e8..3752ffa85242 100644
 --- a/drivers/gpu/drm/xe/xe_configfs.c
 +++ b/drivers/gpu/drm/xe/xe_configfs.c
-@@ -4,7 +4,6 @@
-  */
+@@ -63,7 +63,7 @@
+  *	    ├── engines_allowed
+  *	    ├── migrate_ulls_period_ms
+  *	    ├── enable_psmi
+- *	    └── disable_vram_page_offline
++ *	    └── enable_vram_page_offline
+  *
+  * After configuring the attributes as per next section, the device can be
+  * probed with::
+@@ -168,15 +168,15 @@
+  *
+  * This attribute can only be set before binding to the device.
+  *
+- * Disable VRAM page offline:
+- * ----------------------------
++ * Enable VRAM page offline:
++ * -------------------------
+  *
+- *  0, n, N, false - Do not disable (Offlining is active - default)
+- *  1, y, Y, true  - Disable vram page offline (Logging only)
++ *  0, n, N, false - Disable vram page offline (Logging only)
++ *  1, y, Y, true  - Enable vram page offline (Offlining is active - default)
+  *
+  *  Example to disable VRAM offline::
+  *
+- *      # echo 1 > /sys/kernel/config/xe/0000:03:00.0/disable_vram_page_offline
++ *      # echo 0 > /sys/kernel/config/xe/0000:03:00.0/enable_vram_page_offline
+  *
+  * This attribute can only be set on CRI before binding to the device.
+  *
+@@ -312,7 +312,7 @@ struct xe_config_group_device {
+ 		bool force_ocode_load;
+ 		bool enable_psmi;
+ 		bool enable_multi_queue;
+-		bool disable_vram_page_offline;
++		bool enable_vram_page_offline;
+ 		struct {
+ 			unsigned int max_vfs;
+ 			bool admin_only_pf;
+@@ -335,7 +335,7 @@ static const struct xe_config_device device_defaults = {
+ 	.force_ocode_load = false,
+ 	.enable_psmi = false,
+ 	.enable_multi_queue = true,
+-	.disable_vram_page_offline = false,
++	.enable_vram_page_offline = true,
+ 	.sriov = {
+ 		.max_vfs = XE_DEFAULT_MAX_VFS,
+ 		.admin_only_pf = XE_DEFAULT_ADMIN_ONLY_PF,
+@@ -710,15 +710,15 @@ static ssize_t migrate_ulls_period_ms_store(struct config_item *item,
+ 	return len;
+ }
  
- #include <linux/bitops.h>
--#include <linux/ctype.h>
- #include <linux/configfs.h>
- #include <linux/cleanup.h>
- #include <linux/find.h>
-@@ -17,10 +16,7 @@
- #include "xe_configfs.h"
- #include "xe_defaults.h"
- #include "xe_gt_types.h"
--#include "xe_hw_engine_types.h"
- #include "xe_module.h"
--#include "xe_pci_types.h"
--#include "xe_sriov_types.h"
+-static ssize_t disable_vram_page_offline_show(struct config_item *item, char *page)
++static ssize_t enable_vram_page_offline_show(struct config_item *item, char *page)
+ {
+ 	struct xe_config_device *dev = to_xe_config_device(item);
+ 
+-	return sprintf(page, "%s\n", str_yes_no(dev->disable_vram_page_offline));
++	return sprintf(page, "%s\n", str_yes_no(dev->enable_vram_page_offline));
+ }
+ 
+-static ssize_t disable_vram_page_offline_store(struct config_item *item,
+-					       const char *page, size_t len)
++static ssize_t enable_vram_page_offline_store(struct config_item *item,
++					      const char *page, size_t len)
+ {
+ 	struct xe_config_group_device *dev = to_xe_config_group_device(item);
+ 	bool val;
+@@ -732,7 +732,7 @@ static ssize_t disable_vram_page_offline_store(struct config_item *item,
+ 	if (is_bound(dev))
+ 		return -EBUSY;
+ 
+-	dev->config.disable_vram_page_offline = val;
++	dev->config.enable_vram_page_offline = val;
+ 
+ 	return len;
+ }
+@@ -981,7 +981,7 @@ CONFIGFS_ATTR(, ctx_restore_post_bb);
+ CONFIGFS_ATTR(, enable_multi_queue);
+ CONFIGFS_ATTR(, migrate_ulls_period_ms);
+ CONFIGFS_ATTR(, enable_psmi);
+-CONFIGFS_ATTR(, disable_vram_page_offline);
++CONFIGFS_ATTR(, enable_vram_page_offline);
+ CONFIGFS_ATTR(, engines_allowed);
+ CONFIGFS_ATTR(, gt_types_allowed);
+ CONFIGFS_ATTR(, survivability_mode);
+@@ -993,7 +993,7 @@ static struct configfs_attribute *xe_config_device_attrs[] = {
+ 	&attr_enable_multi_queue,
+ 	&attr_migrate_ulls_period_ms,
+ 	&attr_enable_psmi,
+-	&attr_disable_vram_page_offline,
++	&attr_enable_vram_page_offline,
+ 	&attr_engines_allowed,
+ 	&attr_gt_types_allowed,
+ 	&attr_survivability_mode,
+@@ -1029,7 +1029,7 @@ static bool xe_config_device_is_visible(struct config_item *item,
+ 			return false;
+ 	}
+ 
+-	if (attr == &attr_disable_vram_page_offline) {
++	if (attr == &attr_enable_vram_page_offline) {
+ 		if (!dev->desc->is_dgfx || dev->desc->platform != XE_CRESCENTISLAND)
+ 			return false;
+ 	}
+@@ -1282,7 +1282,7 @@ static void dump_custom_dev_config(struct pci_dev *pdev,
+ 	PRI_CUSTOM_ATTR("%u", migrate_ulls_period_ms);
+ 	PRI_CUSTOM_ATTR("%d", enable_multi_queue);
+ 	PRI_CUSTOM_ATTR("%d", enable_psmi);
+-	PRI_CUSTOM_ATTR("%d", disable_vram_page_offline);
++	PRI_CUSTOM_ATTR("%d", enable_vram_page_offline);
+ 	PRI_CUSTOM_ATTR("%d", survivability_mode);
+ 	PRI_CUSTOM_ATTR("%d", force_ocode_load);
+ 	PRI_CUSTOM_ATTR("%u", sriov.admin_only_pf);
+@@ -1476,21 +1476,21 @@ u32 xe_configfs_get_migrate_ulls_period_ms(struct pci_dev *pdev)
+ }
  
  /**
-  * DOC: Xe Configfs
-@@ -298,46 +294,6 @@
-  *	# rmdir /sys/kernel/config/xe/0000:03:00.0/
+- * xe_configfs_get_disable_vram_page_offline - get configfs disable_vram_page_offline setting
++ * xe_configfs_get_enable_vram_page_offline - get configfs enable_vram_page_offline setting
+  * @pdev: pci device
+  *
+- * Return: disable_vram_page_offline setting in configfs
++ * Return: enable_vram_page_offline setting in configfs
   */
+-bool xe_configfs_get_disable_vram_page_offline(struct pci_dev *pdev)
++bool xe_configfs_get_enable_vram_page_offline(struct pci_dev *pdev)
+ {
+ 	struct xe_config_group_device *dev = find_xe_config_group_device(pdev);
+ 	bool ret;
  
--/* Similar to struct xe_bb, but not tied to HW (yet) */
--struct wa_bb {
--	u32 *cs;
--	u32 len; /* in dwords */
--};
--
--struct xe_config_group_device {
--	struct config_group group;
--	struct config_group sriov;
--
--	/*
--	 * Fields sorted by type (largest first) then name: struct arrays,
--	 * u64, u32/unsigned int, u8, bool, sub-structs last. Within each
--	 * type, entries are sorted alphabetically.
--	 */
--	struct xe_config_device {
--		struct wa_bb ctx_restore_mid_bb[XE_ENGINE_CLASS_MAX];
--		struct wa_bb ctx_restore_post_bb[XE_ENGINE_CLASS_MAX];
--		u64 engines_allowed;
--		u64 gt_types_allowed;
--		u32 migrate_ulls_period_ms;
--		u8 survivability_mode;
--		bool enable_multi_queue;
--		bool enable_psmi;
--		bool enable_vram_page_offline;
--		bool force_ocode_load;
--		struct {
--			unsigned int max_vfs;
--			bool admin_only_pf;
--		} sriov;
--	} config;
--
--	/* protects attributes */
--	struct mutex lock;
--	/* matching descriptor */
--	const struct xe_device_desc *desc;
--	/* tentative SR-IOV mode */
--	enum xe_sriov_mode mode;
--};
--
- static const struct xe_config_device device_defaults = {
- 	.engines_allowed = U64_MAX,
- 	.gt_types_allowed = U64_MAX,
+ 	if (!dev)
+-		return device_defaults.disable_vram_page_offline;
++		return device_defaults.enable_vram_page_offline;
+ 
+ 	scoped_guard(mutex, &dev->lock)
+-		ret = dev->config.disable_vram_page_offline;
++		ret = dev->config.enable_vram_page_offline;
+ 	config_group_put(&dev->group);
+ 
+ 	return ret;
 diff --git a/drivers/gpu/drm/xe/xe_configfs.h b/drivers/gpu/drm/xe/xe_configfs.h
-index fa0ea55c98ec..9606df417bf8 100644
+index 4c81b653c846..bda7883dce46 100644
 --- a/drivers/gpu/drm/xe/xe_configfs.h
 +++ b/drivers/gpu/drm/xe/xe_configfs.h
-@@ -9,6 +9,7 @@
- #include <linux/limits.h>
- #include <linux/types.h>
+@@ -25,7 +25,7 @@ u64 xe_configfs_get_engines_allowed(struct pci_dev *pdev);
+ bool xe_configfs_get_psmi_enabled(struct pci_dev *pdev);
+ bool xe_configfs_get_enable_multi_queue(struct pci_dev *pdev);
+ u32 xe_configfs_get_migrate_ulls_period_ms(struct pci_dev *pdev);
+-bool xe_configfs_get_disable_vram_page_offline(struct pci_dev *pdev);
++bool xe_configfs_get_enable_vram_page_offline(struct pci_dev *pdev);
+ ssize_t xe_configfs_get_ctx_restore_mid_bb(struct pci_dev *pdev,
+ 					   enum xe_engine_class class,
+ 					   u32 *cs, size_t max_len);
+diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+index f8113530068d..57d3f4b92fad 100644
+--- a/drivers/gpu/drm/xe/xe_ras.c
++++ b/drivers/gpu/drm/xe/xe_ras.c
+@@ -322,7 +322,7 @@ static int handle_page_offline(struct xe_device *xe, u64 page_address, bool noti
+ 	}
  
-+#include "xe_configfs_types.h"
- #include "xe_defaults.h"
- #include "xe_hw_engine_types.h"
- #include "xe_module.h"
-diff --git a/drivers/gpu/drm/xe/xe_configfs_types.h b/drivers/gpu/drm/xe/xe_configfs_types.h
-new file mode 100644
-index 000000000000..5a4785c1f4f8
---- /dev/null
-+++ b/drivers/gpu/drm/xe/xe_configfs_types.h
-@@ -0,0 +1,56 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+#ifndef _XE_CONFIGFS_TYPES_H_
-+#define _XE_CONFIGFS_TYPES_H_
+ 	/* User policy set to disable page offlining */
+-	if (xe_ras_get_disable_vram_page_offline(xe)) {
++	if (!xe_ras_get_enable_vram_page_offline(xe)) {
+ 		action = XE_RAS_PAGE_ACTION_REMOVE;
+ 		xe_dbg(xe, "[RAS]: User policy set to disable page offlining\n");
+ 		goto notify;
+@@ -1444,14 +1444,14 @@ static void ras_fini(void *arg)
+ }
+ 
+ /**
+- * xe_ras_get_disable_vram_page_offline - Get the vram page offline user policy
++ * xe_ras_get_enable_vram_page_offline - Get the vram page offline user policy
+  * @xe: xe device instance
+  *
+- * Return: true if the vram page offline policy is disabled, false otherwise.
++ * Return: true if the vram page offline policy is enabled, false otherwise.
+  */
+-bool xe_ras_get_disable_vram_page_offline(struct xe_device *xe)
++bool xe_ras_get_enable_vram_page_offline(struct xe_device *xe)
+ {
+-	return xe->ras.state.disable_vram_page_offline;
++	return xe->ras.state.enable_vram_page_offline;
+ }
+ 
+ /**
+@@ -1498,17 +1498,19 @@ int xe_ras_init(struct xe_device *xe)
+ 	struct xe_ras_state *state = &xe->ras.state;
+ 	int ret;
+ 
++	state->enable_vram_page_offline = true;
 +
-+#include <linux/configfs.h>
-+#include <linux/mutex.h>
-+#include <linux/types.h>
-+
-+#include "xe_hw_engine_types.h"
-+#include "xe_pci_types.h"
-+#include "xe_sriov_types.h"
-+
-+/* Similar to struct xe_bb, but not tied to HW (yet) */
-+struct wa_bb {
-+	u32 *cs;
-+	u32 len; /* in dwords */
-+};
-+
-+struct xe_config_group_device {
-+	struct config_group group;
-+	struct config_group sriov;
-+
-+	/*
-+	 * Fields sorted by type (largest first) then name: struct arrays,
-+	 * u64, u32/unsigned int, u8, bool, sub-structs last. Within each
-+	 * type, entries are sorted alphabetically.
-+	 */
-+	struct xe_config_device {
-+		struct wa_bb ctx_restore_mid_bb[XE_ENGINE_CLASS_MAX];
-+		struct wa_bb ctx_restore_post_bb[XE_ENGINE_CLASS_MAX];
-+		u64 engines_allowed;
-+		u64 gt_types_allowed;
-+		u32 migrate_ulls_period_ms;
-+		u8 survivability_mode;
-+		bool enable_multi_queue;
-+		bool enable_psmi;
-+		bool enable_vram_page_offline;
-+		bool force_ocode_load;
-+		struct {
-+			unsigned int max_vfs;
-+			bool admin_only_pf;
-+		} sriov;
-+	} config;
-+
-+	/* protects attributes */
-+	struct mutex lock;
-+	/* matching descriptor */
-+	const struct xe_device_desc *desc;
-+	/* tentative SR-IOV mode */
-+	enum xe_sriov_mode mode;
-+};
-+
-+#endif /* _XE_CONFIGFS_TYPES_H_ */
+ 	xe_drm_ras_init(xe);
+ 
+ 	if (!xe->info.has_sysctrl)
+ 		return 0;
+ 
+ 	/*
+-	 * TODO: Replace with xe->info.has_disable_vram_page_offline once the feature flag is
++	 * TODO: Replace with xe->info.has_vram_page_offline once the feature flag is
+ 	 * plumbed through device info.
+ 	 */
+-	xe->ras.state.disable_vram_page_offline =
+-		xe_configfs_get_disable_vram_page_offline(to_pci_dev(xe->drm.dev));
++	xe->ras.state.enable_vram_page_offline =
++		xe_configfs_get_enable_vram_page_offline(to_pci_dev(xe->drm.dev));
+ 
+ 	if (IS_ENABLED(CONFIG_PCIEAER))
+ 		ras_usp_aer_init(xe);
+diff --git a/drivers/gpu/drm/xe/xe_ras.h b/drivers/gpu/drm/xe/xe_ras.h
+index 5d41c4543c55..a0cb122623eb 100644
+--- a/drivers/gpu/drm/xe/xe_ras.h
++++ b/drivers/gpu/drm/xe/xe_ras.h
+@@ -21,7 +21,7 @@ int xe_ras_get_threshold(struct xe_device *xe, u8 severity, u8 component, u32 *t
+ int xe_ras_set_threshold(struct xe_device *xe, u8 severity, u8 component, u32 threshold);
+ int xe_ras_init(struct xe_device *xe);
+ enum xe_ras_recovery_action xe_ras_process_errors(struct xe_device *xe);
+-bool xe_ras_get_disable_vram_page_offline(struct xe_device *xe);
++bool xe_ras_get_enable_vram_page_offline(struct xe_device *xe);
+ u32 xe_ras_get_max_pages(struct xe_device *xe);
+ int xe_ras_get_counter_response(struct xe_device *xe, const struct xe_ras_error_class *counter,
+ 				struct xe_ras_get_counter_response *response);
+diff --git a/drivers/gpu/drm/xe/xe_ras_types.h b/drivers/gpu/drm/xe/xe_ras_types.h
+index 80f5d46d2dc2..63c8ed3aaf17 100644
+--- a/drivers/gpu/drm/xe/xe_ras_types.h
++++ b/drivers/gpu/drm/xe/xe_ras_types.h
+@@ -530,8 +530,8 @@ struct xe_ras_set_health_response {
+ struct xe_ras_state {
+ 	/** @aer_internal_error: true if an uncorrectable internal error was reported via AER */
+ 	bool aer_internal_error;
+-	/** @disable_vram_page_offline: cached configfs policy, immutable after init */
+-	bool disable_vram_page_offline;
++	/** @enable_vram_page_offline: cached configfs policy, immutable after init */
++	bool enable_vram_page_offline;
+ 	/** @max_pages: Total number of pages that can be stored by firmware */
+ 	u32 max_pages;
+ 	/** @offlined_pages: XArray of pages offlined by firmware */
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+index 36d47de8b11b..58e9612e5486 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+@@ -954,7 +954,7 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr)
+ 	vram_mgr = &vr->ttm;
+ 	mm = &vram_mgr->mm;
+ 
+-	if (xe_ras_get_disable_vram_page_offline(xe)) {
++	if (!xe_ras_get_enable_vram_page_offline(xe)) {
+ 		xe_err(xe, "0x%llx is reported as corrupted address by HW\n",
+ 		       addr);
+ 		return -EOPNOTSUPP;
 -- 
 2.43.0
 
