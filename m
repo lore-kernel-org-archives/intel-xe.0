@@ -2,49 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71A2606A325
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 04:56:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FB1606A327
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 04:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwUP2txw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GVJOsh9E
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8DD6B10E6AF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C07CC10E892;
 	Mon, 30 Nov 2026 04:56:40 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CAF9D10E51D;
- Mon, 30 Nov 2026 04:56:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5A16910E45E;
+ Mon, 30 Nov 2026 04:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796014578; x=1827550578;
+ t=1796014570; x=1827550570;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=teLR+iOuGY7uos+gHZMayxFCA4AsD6c3yky+NaRonk0=;
- b=JwUP2txwKq6y/EoJkaZOpDceri/RpaJt/DO93yRjXbwi//FPcycCK3uF
- zv9HcYti11O/+keKVj+No5AGnUBKpgcX/BLbdPBvhEYXoV4oNDEN0CVPv
- /aHugYh1zXvfdGzdPkhiBMrl3cXBjOgdxW+RjeIH/PycmLPB8Lauh+SG1
- 4gCn6SW/zGT/xe+r3pgO40+JHCuNqSIQo5SerWyL+Pez77eSnFf+hBxci
- DTeLe+ttapYQS9cDiYL2NZtGIHrYuX/VCZGU1NO8UI6vD9mZQ7Y5Vco6V
- dg6NtPrfYNOFaMQsTwl2JKbBmqGD/pX3OR/9BtAeCl6Pmq9KrODl5AFQt g==;
-X-CSE-ConnectionGUID: SGjJRH9WRHy+qF5G3AuZog==
-X-CSE-MsgGUID: AWuM6BVYQ2uR9s6ZqwFfeQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4829622"
+ bh=PmrcQe/bofdGVAZUTcsj/zHtGXJorXaH9wGCixgaQ2g=;
+ b=GVJOsh9EmG1JitXrEKlOVzoASjDGVsfGfHXH+4J0OCh0dql7kjCaAExH
+ d3i4knoh3hA07RZlbsZybVkj/xIu5lgk30QxN0vJNywPpt6X71mwRSCtc
+ 5Dr7lPboW5GfgZ0U96Vu/IV8O5VVWYJ3gnIa6Ea6xz63p+kkj3IUntSzh
+ vtmlHBZFKKhlg4b24AF5jgW0uP9BV4fCaGeOBX/d6D9LramRMlEN5+1nY
+ fjpIVZz/Pbv4lCrEkPSsebEuayWl1XgIkpZgqcmDlYoEzfV+amCmoQobi
+ BxWtoBoFmD514z837DPQs+zMw1sYT5IVfTXYVG3M603/80nJbZJ1EQ6jo A==;
+X-CSE-ConnectionGUID: qkhmIGwCRwOe0ueX6n+eog==
+X-CSE-MsgGUID: Q1yINRdhQYqSQl7LW1hw8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4829610"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4829622"
+   d="scan'208";a="4829610"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Nov 2026 20:56:16 -0800
-X-CSE-ConnectionGUID: oOgcqHVVSHW09umqJ2WNCQ==
-X-CSE-MsgGUID: J6eie+jHS56BDmSKbt9f3A==
+ 29 Nov 2026 20:56:08 -0800
+X-CSE-ConnectionGUID: yRVOEdSXT9q/lF1xZrUD5g==
+X-CSE-MsgGUID: VjUGJSGwTAayg0WEIoMjRw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12839564"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12839547"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa004.fm.intel.com with ESMTP; 29 Nov 2026 20:56:15 -0800
+ by fmviesa004.fm.intel.com with ESMTP; 29 Nov 2026 20:56:08 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH 12/14] drm/i915/dp: Apply the MSA WA to the Data M/N
-Date: Mon, 30 Nov 2026 10:02:45 +0530
-Message-ID: <20261130043253.2165877-13-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH 07/14] drm/i915/dp: Move intel_dp_has_audio() and
+ intel_dp_port_has_audio() up
+Date: Mon, 30 Nov 2026 10:02:40 +0530
+Message-ID: <20261130043253.2165877-8-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261130043253.2165877-1-chaitanya.kumar.borah@intel.com>
 References: <20261130043253.2165877-1-chaitanya.kumar.borah@intel.com>
@@ -69,85 +70,98 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adjust the Data M/N for the MSA placement WA after computing the link
-M/N values, tracking whether the end of line got shifted left, which
-requires the Audio Hblank Early adjustment.
+Move intel_dp_has_audio() and intel_dp_port_has_audio() before the MSA
+placement WA helpers, so that the follow-up changes can use them while
+selecting the link configuration and validating modes.
 
-The link configuration selection skips the configurations failing the
-WA, so it is expected to pass here. The WA also requires that the Audio
-SDPs are not split, which is the case as SDP splitting is enabled only
-for 128b/132b, not affected by the WA.
+No functional changes.
 
-No functional changes, since the MSA placement WA isn't enabled yet.
-
-Bspec: 68922
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c | 44 +++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ drivers/gpu/drm/i915/display/intel_dp.c | 56 ++++++++++++-------------
+ 1 file changed, 28 insertions(+), 28 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 75ddfa30a3c3..0f7be0608644 100644
+index 396518ea8d66..4d871343b902 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1858,6 +1858,46 @@ static bool intel_dp_msa_wa_link_config_valid(struct intel_dp *intel_dp,
- 					   link_bpp_x16, dsc, &m_n) == 0;
+@@ -1357,6 +1357,34 @@ void intel_dp_check_m_n_ratio(const struct intel_crtc_state *crtc_state,
+ 		    m_n_ratio, max_m_n_ratio);
  }
  
-+static int intel_dp_msa_wa_compute_config(struct intel_dp *intel_dp,
-+					  struct intel_crtc_state *crtc_state,
-+					  int link_bpp_x16)
++static bool intel_dp_port_has_audio(struct intel_display *display, enum port port)
 +{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
-+	struct intel_link_m_n *m_n = &crtc_state->dp_m_n;
-+	u32 data_m = m_n->data_m, data_n = m_n->data_n;
-+	int ret;
++	if (display->platform.g4x)
++		return false;
++	if (DISPLAY_VER(display) < 12 && port == PORT_A)
++		return false;
 +
-+	if (!intel_dp_msa_wa_needed(intel_dp,
-+				    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST),
-+				    crtc_state->port_clock) ||
-+	    !crtc_state->has_audio)
-+		return 0;
-+
-+	/*
-+	 * The WA requires the Audio SDPs not to be split, as the HW always
-+	 * finishes a split SDP right before transmitting the MSA. SDP
-+	 * splitting is enabled only with 128b/132b, which the WA doesn't
-+	 * apply to.
-+	 */
-+	drm_WARN_ON(display->drm, crtc_state->sdp_split_enable);
-+
-+	ret = intel_dp_msa_wa_compute_m_n(crtc_state, crtc_state->port_clock,
-+					  crtc_state->lane_count, link_bpp_x16,
-+					  crtc_state->dsc.compression_enable, m_n);
-+	/* The link configuration selection must have rejected such a config. */
-+	if (drm_WARN_ON(display->drm, ret))
-+		return ret;
-+
-+	drm_dbg_kms(display->drm,
-+		    "[ENCODER:%d:%s] MSA placement WA: Data M/N %u/%u -> %u/%u, end of line shifted %s\n",
-+		    encoder->base.base.id, encoder->base.name,
-+		    data_m, data_n, m_n->data_m, m_n->data_n,
-+		    m_n->msa_wa_shift_left ? "left" : "right");
-+
-+	return 0;
++	return true;
 +}
 +
- /* Without an atomic state use the sink's audio capability */
- static bool intel_dp_msa_wa_mode_needed(struct intel_dp *intel_dp,
- 					const struct intel_connector *connector,
-@@ -4428,6 +4468,10 @@ intel_dp_compute_config(struct intel_atomic_state *state,
- 				       &pipe_config->dp_m_n);
- 
- 		intel_dp_check_m_n_ratio(pipe_config, &pipe_config->dp_m_n);
++static bool intel_dp_has_audio(struct intel_encoder *encoder,
++			       const struct drm_connector_state *conn_state)
++{
++	struct intel_display *display = to_intel_display(encoder);
++	const struct intel_digital_connector_state *intel_conn_state =
++		to_intel_digital_connector_state(conn_state);
++	struct intel_connector *connector =
++		to_intel_connector(conn_state->connector);
 +
-+		ret = intel_dp_msa_wa_compute_config(intel_dp, pipe_config, link_bpp_x16);
-+		if (ret)
-+			return ret;
++	if (!intel_dp_port_has_audio(display, encoder->port))
++		return false;
++
++	if (intel_conn_state->force_audio == HDMI_AUDIO_AUTO)
++		return connector->base.display_info.has_audio;
++	else
++		return intel_conn_state->force_audio == HDMI_AUDIO_ON;
++}
++
+ /*
+  * Wa_14027342164: MSA placement Data M/N workaround
+  *
+@@ -3610,16 +3638,6 @@ bool intel_dp_limited_color_range(const struct intel_crtc_state *crtc_state,
  	}
+ }
  
- 	ret = intel_dp_compute_min_hblank(pipe_config, conn_state);
+-static bool intel_dp_port_has_audio(struct intel_display *display, enum port port)
+-{
+-	if (display->platform.g4x)
+-		return false;
+-	if (DISPLAY_VER(display) < 12 && port == PORT_A)
+-		return false;
+-
+-	return true;
+-}
+-
+ static void intel_dp_compute_vsc_colorimetry(const struct intel_crtc_state *crtc_state,
+ 					     const struct drm_connector_state *conn_state,
+ 					     struct drm_dp_vsc_sdp *vsc)
+@@ -3947,24 +3965,6 @@ intel_dp_drrs_compute_config(struct intel_connector *connector,
+ 		pipe_config->dp_m2_n2.data_m *= pipe_config->splitter.link_count;
+ }
+ 
+-static bool intel_dp_has_audio(struct intel_encoder *encoder,
+-			       const struct drm_connector_state *conn_state)
+-{
+-	struct intel_display *display = to_intel_display(encoder);
+-	const struct intel_digital_connector_state *intel_conn_state =
+-		to_intel_digital_connector_state(conn_state);
+-	struct intel_connector *connector =
+-		to_intel_connector(conn_state->connector);
+-
+-	if (!intel_dp_port_has_audio(display, encoder->port))
+-		return false;
+-
+-	if (intel_conn_state->force_audio == HDMI_AUDIO_AUTO)
+-		return connector->base.display_info.has_audio;
+-	else
+-		return intel_conn_state->force_audio == HDMI_AUDIO_ON;
+-}
+-
+ static int
+ intel_dp_compute_output_format(struct intel_encoder *encoder,
+ 			       struct intel_crtc_state *crtc_state,
 -- 
 2.50.1
 
