@@ -2,28 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963EB606A32C
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 23:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0365E606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 23:08:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL09nAsZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5995C10E34D;
-	Mon, 30 Nov 2026 23:07:55 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 049B310E34D;
- Mon, 30 Nov 2026 23:07:55 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Set_up_for_debug_configfs?=
- =?utf-8?q?_group_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B924D10E34D;
+	Mon, 30 Nov 2026 23:08:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C7EC10E34D
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 23:08:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 9157C60F4E;
+ Mon, 30 Nov 2026 23:08:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343F81F000C1;
+ Mon, 30 Nov 2026 23:08:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796080107;
+ bh=/Li5024bKZTWPfNVRAvt+OtzGlJ47KuqjdPzC5yvf88=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=lL09nAsZYlyq1VTROo/EZq06wtFeEhlvZxK6ptOM9wZ+s2C88e2KfP5ZWlyZYG2z1
+ b3qsFWX7H5p9CLVAlMdUzNK2ZcEIfkl2SEjuLN9g2vByPu1I6qTp28VYGim9ZM8PMV
+ YZQ1uBHhgmtsMzVmw0ioatstw+xQsw1gvE2D/wSx0kGE/m4TZAUi/9ssl0RKJrG1ub
+ YIHhhmijVt/bmZ4k1Ulh5NYusBIy6oIq00xnF8Y91CS4A/L6roFlCnLGYWknO+ThjG
+ uCmTZeZJubTecQktbksMF9/XfJGPyo2M919SpGL/JhL78ParsOslrKQq3iLuIR9P+Q
+ fV+Dq3/PuCegA==
+Message-ID: <sashiko-outbox-242199@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 8/8] drm/xe: Add a new debug focused configfs group
 To: "Stuart Summers" <stuart.summers@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 30 Nov 2026 23:07:55 -0000
-Message-ID: <179608007501.14101.9638123063608106528@8b00d9f022d5>
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261130225655.402159-18-stuart.summers@intel.com>
 References: <20261130225655.402159-10-stuart.summers@intel.com>
-In-Reply-To: <20261130225655.402159-10-stuart.summers@intel.com>
+ <20261130225655.402159-18-stuart.summers@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 23:08:26 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,83 +47,56 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: undefined xe_configfs_debug_type when
+  CONFIG_CONFIGFS_FS=3Dm
+--
 
-Series: Set up for debug configfs group (rev2)
-URL   : https://patchwork.freedesktop.org/series/178440/
-State : warning
-
-== Summary ==
-
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-3009867cd31863246e4afc138520a7a8bd37bb11
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit 492c5b187df5b8e29266e49e2698eb7a5dfcf12e
+commit 075dfcadaae9996f454153556f2e010e4382676a
 Author: Stuart Summers <stuart.summers@intel.com>
-Date:   Mon Nov 30 22:57:03 2026 +0000
 
-    drm/xe: Add a new debug focused configfs group
-    
-    Add the skeleton code for a new debug specific configfs group.
-    Just add the structure for now. Actual debug content will be
-    added in a subsequent patch.
-    
-    Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-    Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-+ /mt/dim checkpatch b1dba423f4b9cff12b57116be25b4fcf182943ec drm-intel
-afc7145df6e1 drm/xe: Guard configfs attribute reads in getters
-cf665bb9ca69 drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()
-9650de509c28 drm/xe/configfs: Copy wa_bb out under the configfs lock
-2a3eb23601b7 drm/xe: Invert vram_page_offline configfs attribute
-f821a8b9ab09 drm/xe: Make survivability_mode configfs attribute a bitmap
-7ac5f1f43521 drm/xe: Sort xe_config_device fields
--:1325: WARNING:LINE_SPACING: Missing a blank line after declarations
-#1325: FILE: drivers/gpu/drm/xe/xe_configfs.c:937:
-+	struct xe_config_group_device *dev = to_xe_config_group_device(item);
-+	char *buf __free(kfree) = kstrdup(page, GFP_KERNEL);
+drm/xe: Add a new debug focused configfs group
 
--:2112: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'attr_' - possible side-effects?
-#2112: FILE: drivers/gpu/drm/xe/xe_configfs.c:1553:
-+#define PRI_CUSTOM_ATTR(fmt_, attr_) do { \
-+		if (dev->config.attr_ != device_defaults.attr_) \
-+			pci_info(pdev, "configfs: " __stringify(attr_) " = " fmt_ "\n", \
-+				 dev->config.attr_); \
-+	} while (0)
+This commit adds a skeleton debug configfs default group under each Xe
+device configfs directory when CONFIG_DRM_XE_DEBUG is enabled.
 
--:2112: CHECK:MACRO_ARG_PRECEDENCE: Macro argument 'attr_' may be better as '(attr_)' to avoid precedence issues
-#2112: FILE: drivers/gpu/drm/xe/xe_configfs.c:1553:
-+#define PRI_CUSTOM_ATTR(fmt_, attr_) do { \
-+		if (dev->config.attr_ != device_defaults.attr_) \
-+			pci_info(pdev, "configfs: " __stringify(attr_) " = " fmt_ "\n", \
-+				 dev->config.attr_); \
-+	} while (0)
+> diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+> index 31955c9277b2b..41a91f48fe2f5 100644
+> --- a/drivers/gpu/drm/xe/Makefile
+> +++ b/drivers/gpu/drm/xe/Makefile
+> @@ -167,6 +167,9 @@ xe-$(CONFIG_HWMON) +=3D xe_hwmon.o
+> =20
+>  xe-$(CONFIG_PERF_EVENTS) +=3D xe_pmu.o
+>  xe-$(CONFIG_CONFIGFS_FS) +=3D xe_configfs.o
+> +ifeq ($(CONFIG_CONFIGFS_FS),y)
+> +xe-$(CONFIG_DRM_XE_DEBUG) +=3D xe_configfs_debug.o
+> +endif
+> =20
+>  xe-$(CONFIG_UEFI_CPER) +=3D xe_cper.o \
+>  			  xe_trace_cper.o
 
-total: 0 errors, 1 warnings, 2 checks, 2155 lines checked
-cd39f42a0399 drm/xe: Split out configfs data structures
--:101: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
-#101: 
-new file mode 100644
+[Severity: Medium]
+Does this fail to link with an undefined reference to
+xe_configfs_debug_type when CONFIG_DRM_XE=3Dm, CONFIG_CONFIGFS_FS=3Dm, and
+CONFIG_DRM_XE_DEBUG=3Dy?
 
-total: 0 errors, 1 warnings, 0 checks, 126 lines checked
-492c5b187df5 drm/xe: Add a new debug focused configfs group
--:51: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
-#51: 
-new file mode 100644
+When CONFIG_CONFIGFS_FS=3Dm, xe_configfs.o is built into xe.o and
+xe_config_make_device_group() references xe_configfs_debug_type, but the
+ifeq ($(CONFIG_CONFIGFS_FS),y) check skips building xe_configfs_debug.o.
+Checking ifdef CONFIG_CONFIGFS_FS instead would include xe_configfs_debug.o
+for both y and m.
 
-total: 0 errors, 1 warnings, 0 checks, 62 lines checked
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130225655.4021=
+59-10-stuart.summers@intel.com?part=3D8
