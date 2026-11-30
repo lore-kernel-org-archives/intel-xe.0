@@ -2,134 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A74606A329
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CFA606A329
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 14:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UcAXwCTd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j7kfwtGa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C610310F0E7;
-	Mon, 30 Nov 2026 14:27:12 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012051.outbound.protection.outlook.com [52.101.48.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A138B10E878;
- Mon, 30 Nov 2026 14:27:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EEDFF10E878;
+	Mon, 30 Nov 2026 14:27:37 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7BD1410E878
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 14:27:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796048851; x=1827584851;
+ h=message-id:date:subject:from:to:references:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=2TvMPIDspSRWkDc/geypMO599xJqutb8vs1hL8ip6GY=;
+ b=j7kfwtGa1kkuE76D/4fd+skmWasHYXFpdQ7o42feVooFApLmO2Gwyo8a
+ eYs+FJyJGb0sSVort1wQQisnIcw19FftqeF05SFACPmpoI+2CBogMHxbX
+ +5m7W8Wh2RJ6/7Ud9NeBHKQTnWMLUmk0lBl9c2a3CbJB3FNA3LdrGny/Q
+ kjPpZLaZOAH/q+wD+rhTWN3NbTC1oUd7vjcbp/LVV+SnYFVwy4Kjb2zBw
+ EcMFKRAGe6hu6FvIf6tC5cCMVEveYUw4zC06PYRn2xPNOEAK8UPrLdElm
+ sx2WtUFqMxtxn+6Jia5mho//HuLZTXArtq0ofbWnxf6UI3sHn1883DzKN A==;
+X-CSE-ConnectionGUID: GwvbojCvQ7Wp4Yl/Pz+Gxw==
+X-CSE-MsgGUID: g854RIK2RxKy5acSZQbGJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4844245"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4844245"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 06:27:31 -0800
+X-CSE-ConnectionGUID: fufQjNTNS0G1ttdeUrQH0A==
+X-CSE-MsgGUID: EvPQYOR2Rv2w+r6Il2lOWQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12940459"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 06:27:31 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 06:27:30 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 06:27:30 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.31)
+ by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 06:27:30 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nU5nuCAey9iv/K36PKXh4IpqWqF0Bmw3yfuj8CWQssOs0bGv4Zapt+A5//XOJoN0//zr42zgYtoXh2xr31QxihngrFut3XsbvSZ6WwUgAvoX4WExL2Mx7cinM6/3jHriA+fZbwGUy3QbS1G3IKxaZoZC7xHZi9Y4unskwX5hwh9HMbfiA67R9NRVRrSSTvEgr/aVCFGhaOU2exb39P+lXs5Ls1/hqbHyZ0uTNotJm8JRkpMu2CTX6RWVx7aG3jnmex2SQx7wyLCSwAudTGNHNgubPIMj8LIIEQaH3/yn6jcckra6A8Q21EXtfmxECdAs1sHZ506OvlecbhuEkiEi3w==
+ b=Nk2kJq/gbA/dFagZ4pRr71XLJSjKsB20SuHdnc0Ot5YDuiSw2E7d0GUDNZBolJ9UIzylCPFoAjLrCvP1iBwPMDjEfKUWj+JnrPDgLqsjyFZzSdRpG7hDPOh+OZ/XfytUCjoy1+yIKKMhgsVjgRkxEzN6Fek44AsfjOo5+Efp+P0lStsxdatijFHZpI75Ufa/ZftQOBgeE6KNMnTDeC3wC7iEY6o4vwteZdNMA61EgmnEqaEGvmcHqhn47+ZSGajIjYrxuRuiippO0krtf3IIu5YvydrKAizrC8tHOg7DWPMg/zvcKUOqJMbwpg3WOy5sVhnWfjzcs7CLvU0/1hPqPg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OmzcFgBik0kFl09CctWagN6540/d8kOF/ZEYzI6Q2mg=;
- b=GLVXDZ11lp87jTbm+s/wM11GRI60lviktBEfP3dM66eLNnNNIHhfx0sExHodxNPffcUg3wTd4BP2dTqVTwkLg6x4cI9R2I4NCrEPuRYlKdjYkRfpJLJZ/hGd9vYjAy0yinps54QmCGb4NpWejQgEYEIes1wA9sS0jaWg1m7qNJ9axpCKk6/RwX1lAqiE8nVMG6xf0R4PPtk+MIEJX++Eqv7K0xwLdebaAY1W7kJdkdv4RrKD72oFeEV6jOZ4KQGkaClTwYUeBHw/yDkbo1bJT2UFzFpTxgJCPcEEZd4F5UuglfYFX32jeFX7RL+UuiltXliwnFgp/SjGA3eF/WXqow==
+ bh=2TvMPIDspSRWkDc/geypMO599xJqutb8vs1hL8ip6GY=;
+ b=fBQZUMFCG6+VioZM+pIrdCd0SzocDnpC7oCMWX1BttND/T7NzpOY02s55+2O5iNGXYHAYxAciwrFba/lL+JrnR3bcM9K02dmo4NFtnwGwG/epLT7GM8Qoim+WuklUvSGnqJVRhrMhaZm8kAUgj375jDtl4FBbDw0yDw2/G/1m8X3d0cIzegm9Y+CS4btpK9B4zNtok995MFQ5zRDXiPfH6xA1Yx8ESGYMq1/tmVUxSIMsB5E+M4mhRvuZ/bKCeZj5hddBdOQ5DKO95Nd+b1ennzyCHOnzka6xbgsV+7SaWUUktX2lsIKYfPTAJpFKko9uiT2xuRXnAAP1umus77vVg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OmzcFgBik0kFl09CctWagN6540/d8kOF/ZEYzI6Q2mg=;
- b=UcAXwCTd/dUHA3HIBEUCmB8IVo0aGe335oHR3uGaglxJnoI/2SPdOsidN7p9ZWqZDoknx/8N6KFgmnOkoOXA83etzF2Nf2S1MYBF9fe9KxuYdKnvPZi8xtDjMSAegBi3xlk5/6n5GRd21FGv6wnGPObbadOrYeeiRwwVaUakvUs=
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SN7PR12MB7370.namprd12.prod.outlook.com (2603:10b6:806:299::11)
- with Microsoft SMTP Server (version=TLS1_2,
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by SA3PR11MB7485.namprd11.prod.outlook.com
+ (2603:10b6:806:31c::9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 14:27:02 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 14:27:02 +0000
-Message-ID: <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
-Date: Mon, 30 Nov 2026 15:26:53 +0100
+ 2026 14:27:25 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 14:27:25 +0000
+Message-ID: <2aaab6d3-0943-441c-a1e0-760ef9ad2a67@intel.com>
+Date: Mon, 30 Nov 2026 19:57:18 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
-To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- David Airlie <airlied@gmail.com>,
- Mika Kuoppala <mika.kuoppala@linux.intel.com>,
- intel-xe@lists.freedesktop.org, David Hildenbrand <david@kernel.org>
-Cc: simona.vetter@ffwll.ch, matthew.brost@intel.com,
- thomas.hellstrom@linux.intel.com, gustavo.sousa@intel.com,
- jan.maslak@intel.com, dominik.karol.piatkowski@intel.com,
- rodrigo.vivi@intel.com, andrzej.hajda@intel.com, matthew.auld@intel.com,
- maciej.patelczyk@intel.com, gwan-gyeong.mun@intel.com,
- michal.wajdeczko@intel.com, dri-devel@lists.freedesktop.org,
- Simona Vetter <simona@ffwll.ch>,
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
- <20261109135549.4128280-15-mika.kuoppala@linux.intel.com>
- <e97d0efc-a6de-4060-be48-c2ca128461b1@amd.com>
- <179490363459.14567.17741084775869143840@jlahtine-mobl>
+Subject: Re: [PATCH v5 05/10] drm/xe/hwmon: Expose pwm[1-3]_enable
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261128055923.3316956-1-karthik.poosa@intel.com>
+ <20261128055923.3316956-6-karthik.poosa@intel.com>
+ <sashiko-outbox-238488@kernel.org>
+ <c21666b8-b685-4e78-9208-3e4fee602b0f@intel.com>
 Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <179490363459.14567.17741084775869143840@jlahtine-mobl>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <c21666b8-b685-4e78-9208-3e4fee602b0f@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR0P281CA0212.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ac::11) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+X-ClientProxiedBy: MA5PR01CA0122.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1a7::12) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SN7PR12MB7370:EE_
-X-MS-Office365-Filtering-Correlation-Id: c218b2f1-d4ea-43e9-c85f-08df4eee0002
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|SA3PR11MB7485:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0cf82ae6-a28d-4158-a126-08df4eee0df6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|7416014|376014|4143699003|6133799003|18002099003|22082099003|3023799007|10067099003|5023799004|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: 60C3AZIqGRGnDFOduu72/+GRCPPsWvWkb0tLwMiaMa59CqfND5S339iBoRlhBg0h5kb+tBqpfetCC5cWD03mWexnl7Z5hH2sSIkHzYvpmFT3zp7yqJ/SCU2JGducylZnLrsdPIOogz/uPPfnaZlNN7tzt47ORlZjPv/MdnRxGC0d+1sLF5pKFR/8dXqsq1OSzKXugL6+rBK6gEx7PFVCZG1l2emGB8j8BY5wREZaeDx7mlSzGUe9q9INWQJuq39W69NX+7YCconQgLOHGdQvP+Xi7HWbfptlSbewofKfTAZYy1Aqduok7zFnEYpQSXMsOVkrfagSBUDVI83rlDpNuvI1J2MBvKTmdB/cN4fdlcHeJL0qho2ftxAnUkZuM5tmPSYkzmpDL9eaE61i1E+MLIeVpOw3Uxi6zTV6wbyANDb9kVW2m3f43Z1yb8W+WULoSQuyA6CvGwPCppzu3GH8bGh8sfIAb26Ly/tMnc9wRvT0XvNUyB6KME23zkKjDAV7jFG+u/lGt6+pG4MDq6/48/eEJ7GR/k/VkhWQBYQ1BUeGcZxX5Tpj5K3TCr7mvkWstVuCmi2VF71Zl74+mHPGvHMaatzMeVW3ZswIUYRc4f/nBzh8iq260PMLbUorpLqP
+ ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261022075727099003|261022115727099003|261009223027099003|18002099003|22082099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: VNPXpIWX1MaJMozd411JPIYuTPNfx78IvGEgLf51VvdzuMbwzqkc4E9AyN802ufUekfkwfe/wb6wEL+mZffC1QqetR1Ecp43XPcPDEVvLNkWxwWX+G/Yj5gVZt9JXWpiR89m8qpONseYEm6Y4Pr+lXN3WJEDGsbrEeb3Ef4eEY18HO6d/jc1l3TJK8YAm1D88YDaRVe6m459GA1JRt1JfaDuJV54WvHF9IJQm8I8wF4IOEaWdcvIpgKGHx3XfORHIXQX2iAVmOnzNEM/wpvXlprJi/JPMVNSRUgoXgQhV2Jwkdy7TDeLu1POyYhL/pDPuqBSmhV23wgZtoOkSfanqtTuXqIaglVu98KBOkm3MOtxw3zV2VRDxDJyQGk6POx+48pdOc9czx09LpIzIIw5TcEXT9pP+h0jUi3H5vQRsEumY+XNhLT54OslYPuT3zXAQjaOQQKTmWOqgDywii7CuZTZLD8pKcocFYDHoBL0ei7KymhRA+8h857z5A0ou1mSht65LcMbn3iHx2n4tvYX/0e3x9yesfR2KKJeTgnhobFJV0x+alOBa4vkVSjvn5WT1ZTpcGCEVZH5LRean/wtvSXmMFk07SPtAgyLWnaooL2+UYOJEU+Sdh2WTq6oT1fjeiLbQELkoBmtOcV4HPuUE6qxVIRlky2ILDi5ltbs9f8=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(5023799004)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003);
+ IPV:NLI; SFV:NSPM; H:FT1PR11MB960200.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261022075727099003)(261022115727099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?U2xiT2F0N2RWYm15b0RsWWwyQ2RQeXF4Y0p3T3ZDTmNFY3ZYWTYzSFFpbTkx?=
- =?utf-8?B?cWJ4cHFPQWhkWnlUQTVYZlRhaWRPWlBFcXV1elU3c05ibXVSTmFDMzJRT2lk?=
- =?utf-8?B?UzFKOHV5UFpDTW13UXNzangwaUxyVG1VdGg4MjJ3clhxZlVnN1JuQVNZMC9a?=
- =?utf-8?B?Y1FGWmgxYnl0V0dwWVJMV1p3VVQzTGF6RnMwLzdWbWdHT0dLMitlSElpb1h5?=
- =?utf-8?B?VkZsMWR6aGxXRmttd2lQZ3daSE9waHFKMUVsQi9OZmlnaTRwN05ldFJ0L0c4?=
- =?utf-8?B?SkhsUkZIU0RrNnJyM1FVVzdaQVJhdGQ2TU1MQmp3Tm11Z2diQm1MY1IvR0h2?=
- =?utf-8?B?RjRuM0pTQ0tLYm94Z3BJaDZDUVFBdnJxNnQ4RGpQbXpGcUZNcHBwZTJBcU5I?=
- =?utf-8?B?YzB1aHNvbHpEK1N5NTlPY3pJU2NBK3VmR0hLWWJuSmNidkdrSEppTjdwNlUz?=
- =?utf-8?B?Y0tHUW1rUGxTYURvSWZaakZEQmJFSFpra1F3Q3pUdGlpUEJwVk1MYnhlZzZE?=
- =?utf-8?B?TXFDV0Q0S29FSFRpZHkwbFNaMWNhcXBFQk1LaXV0V3dWYkZTYkNsWlA4ODZN?=
- =?utf-8?B?K2xxK1BhdlBxYVh3L3NrU2lZUW1OMTU3TEwyMS9RM2VlYXphTlNLN0VMZGRD?=
- =?utf-8?B?aFJTRmR3eGw4d0Y0WkJsMm8xZUhBRUZmQ0N3SkwzZFNiTEZkWUlHYVpUcmVw?=
- =?utf-8?B?TllacDRmbHVETG9Ub0ZmcVphTlI4Q245eW1WWmRyT1l0R0kyUTVEYlRMTHg0?=
- =?utf-8?B?NjVNZlNBT0tNcCtxSTlINnpKdDdtVVJiOGt4V0p1RzQ2RzgyVi9KY2tHV1Mz?=
- =?utf-8?B?Z0tySW1MamEycXZMMkVkZU9LNHd3ek1WNmxua2k4NWNFLzk1dlhJUjg0YU9N?=
- =?utf-8?B?bU91Vy9mZ0p3akZhaHJwenR1RUNML1M1U3RDN041bGpxUDJKTHdReXc4NXEx?=
- =?utf-8?B?TTlQaXhOYmdGR25HalpZWVlJZ0tsMnNOb2k5WTl2KzdhTUd0QnpKWTMwSnNC?=
- =?utf-8?B?MHVvSkFQTTdQUlJ4OERCUUdYUlh0N2tZWjV2a21JcEZ6Q0QyQUJhZ0drQngz?=
- =?utf-8?B?RHNYYWhJVXpiK2k0RmgwRzZFVHJtek9aZjVMWGt5WEdPUWpMVlJibnZYQ3dW?=
- =?utf-8?B?YS9vdkVrcGoxZEJYbWhlNHFmOTNGUzZaZUFPVjlCVzVWZVFNZzZkWVluYnkw?=
- =?utf-8?B?cXg3ZjFsaFA3dEtxUHIyc04xbms0YUFtdTRhalg3NmVLZmt3eEJUUmtlVGVl?=
- =?utf-8?B?Um9aR0hia3hkUEhkU2V1MHZ2ZGxURWttdEtpWUpCNE9uT2wyc0R6V25LK2pI?=
- =?utf-8?B?bEU0M3Q4dkpSODFQT0lEMUxyNnROL203TytTRC93MnBuY2h1Q1V3dEY2OUJw?=
- =?utf-8?B?Skx1M3o4a2l4a2MraG5NYVAyQ0dTbkxkbHRwbzV1dzZOZGhiQS9mMXlmMUcw?=
- =?utf-8?B?SUc1N0VaOEhoY1ozUWZScStibmxvQlVKd201OEZuWXVYSWZlTDBCNUZ1UzVQ?=
- =?utf-8?B?TnczbldYaTBpV1d6T2wrMEI5YXdEVzJweFNmU2FodXdNNVFBMTFHL1FkS3hE?=
- =?utf-8?B?b0ZCQ3JEbWpVS05id3hQcTZUSnFyM3htckNpNlFhK09Za0t2cmZZSU5GV2FV?=
- =?utf-8?B?clZ2cy9vMm5vOFZCVGtORDZBLzFNQWFXRkJDWTZERjY5SG05bzVmTGNtaUE1?=
- =?utf-8?B?STZFbGFsMEp1TlpKK2FHL0dKS2ZQVnVpT3lWQ2VKUnZVbER5aWFucVFyNU1I?=
- =?utf-8?B?SXBpN3ZDTkpzRUpxK2IwZWVyZWhHYlMvdVlwUGdDR29XQ09GM2VqUkV5NkhS?=
- =?utf-8?B?bmdSK3kxTUZzRUdTQkZsYmZPU1NoV0NlS0JnMEJHT0RGcDNvVVhSZFZ5bjdZ?=
- =?utf-8?B?NEgrZzZ2OFBXZlZVNzJlYlpaTlBqd3NSdmNkMmZFL2RvOFdPcVYyVitFK3Nj?=
- =?utf-8?B?eDRyNE0wQjhnRTE4cE5nM1k3YktLS2VnVVV2SStmc3lOckh2bU4zYUwxRXFE?=
- =?utf-8?B?dkdoT2V6ZXR1QmcrMWdZN09GT09PUXlpV05BMUZhYWh2TEtxUVBrS2E4M2l2?=
- =?utf-8?B?U0ljd2kvdEVhMmhCNURsM0RyWVN3bG9BWFI1NkFvckUrQnlGSlNzT2dxZWlq?=
- =?utf-8?B?VHhYVkNQa29USUJvVE82cElUVnVmSTF4ZkltdkVna3oyVmFhalFYV1FyaVgy?=
- =?utf-8?B?djZYSlk1dlU5Q1ViVWRvTTkwdFVHa0drM2RSLzFxbGV1YjdYTk9xNXhxUjhQ?=
- =?utf-8?B?aEtUbGRLaVE3dHFlQTczSHBzV0RWVDhOMHJFYWtLamZOb1gvNVFzS1FxNWhZ?=
- =?utf-8?Q?YQpo3a4vQVI9s3ilLW?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c218b2f1-d4ea-43e9-c85f-08df4eee0002
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N05QREc3UlZpdWNpZlRMdlNNYU9zVDFDT01mMThKQ3krTXR1bjlMWUExZ3RB?=
+ =?utf-8?B?czRwb2RFdEdpM0tlSTh4d1dDZEtJSDE4bHNUU3ExTjRmYWxuRThoT0JKNm4y?=
+ =?utf-8?B?Y1N0RE01UFVwRkpCVlplUEd0R0RpVGp2eFM2L0V3OThyZW5VK1l2TEhyM0ds?=
+ =?utf-8?B?WSt1WW5RdHJpRlZxeE5QQWJzd1JlOE5QTGE0Qk9WcnZLdGg1Z2FHUGF6THMx?=
+ =?utf-8?B?bG5wSzZ4VUxSSTUzejRKelYrZ2oycHJST1JHMTI5MTdwVTV2VE5LQnZGM1Y2?=
+ =?utf-8?B?ajhyWUhCeU1iMm9jQW1jV0t6VHBnREgrSlNsOVRnNVpFL2lBZkZQUWRqS1FT?=
+ =?utf-8?B?bTBNeFlTSUMrVTRzNlhCUkxjbVAvYzZWU0Q2Ukc1K0w0VDlhWXhhMjJhaVhs?=
+ =?utf-8?B?OUlGVXc5RDRNdjlIcmJUWGlhNDJuTlNwaXg0UndSdmdJaXYxTkNTMW1CR0lV?=
+ =?utf-8?B?SjdwRW94UGZLTmduNjM0ZWQyc2NGVWVJSnorK1R2ZlExL1lSZStNRzJBdmFC?=
+ =?utf-8?B?ZHVlWWgxejRlckpPVDk2S2hBVGM3WEtsN0dWSkZCZ3JKand0d2tOOU8wYlFh?=
+ =?utf-8?B?TWhQVVY2eE1mNVVobTB5QnFxYVlPNW9FTW1oaStXMmtNZHBxZG1heC9CNUIw?=
+ =?utf-8?B?ZkpBTzdsQ245ZXNWZ0szeEJxbkhvRjl3UDdWTUFlRGJpS1JMWXRpSHVWM2h3?=
+ =?utf-8?B?Y2VBUzNSeE9HTVNENGNvbzdUaFhLeTRkdDV0eGJGbHlIaXJaMWNCejhzSzQy?=
+ =?utf-8?B?bFhGd1g3cVlvbkwweFpsdGErQ3pVd2ZFaHpXTEZ0VG55ZDdReEsvZFRLaDJ0?=
+ =?utf-8?B?aGMwUkhudjd4MzN3ZHRURXFGS2piMCtoK3JTdnIzRkR3US9xcFNGU24wYjRV?=
+ =?utf-8?B?RHhvd2I1TVNBcjh6ODhyUFhPbllpbHpsWkNXOGFQZDR1WXhCZlhIMGdyaUtR?=
+ =?utf-8?B?RjRPQ0p5VzRDeW1xbVlVZkp6bUU3VGFhQUlrdWQydGpTcWo1eEdpVy9xZlZr?=
+ =?utf-8?B?YVJNZ3FxZzJHYVNMQ0hRS25GYUpUUS9aQ3d0dWV0ejRaV3hlTFArTW01V200?=
+ =?utf-8?B?WDNEY0dkQkhoVEhxbG4yZE90Nll3THBvMEtlM1RBSEEvRE1sV0kzOGQzNC9I?=
+ =?utf-8?B?ZXhuc1poYXN0WU1ESGQ4VUtIaHBlZDRJMEYrWnE4bnZsa1huN205UUhZSTRE?=
+ =?utf-8?B?RlFXamZaK3k1MjFWNCtNZ3NyYUcwQjhEaU5uRGVaUHFVcFJLVFlEVGtqQzdr?=
+ =?utf-8?B?WWpabEo1SjFrMUhhNXZtaGhkUGdkenMzeW5zWU5jLzhsVCs0Z2NvUmVQTUND?=
+ =?utf-8?B?NzREd0JtTE5GMzVKQlFmZHBUZFVEbFFYWk9xWTg4cTJ4Vk5EeVdKVm1pWW05?=
+ =?utf-8?B?MlYyTXNzQ1QyVWluRlo0ODIzVlJ0cnF0b2wwbW80QmttcHlQMHhRM3ZTVzht?=
+ =?utf-8?B?dURkT3grN2lGdkp6NGF1VkI4NUhFY3ppZ3NLMWhWL1lTbFUxdWNuV3RrY0FB?=
+ =?utf-8?B?VWhzYUxBSzZnOEtrT1cvVnpIQUdPeXpuVGFtaWhFdW1MRlFJdFpzRkx2V0Iy?=
+ =?utf-8?B?Q01JUlhVYkFGV0VXQTU4MFpjQXVYdE9TdFd3aEZCWE5Pekhka09DNTBpSGNi?=
+ =?utf-8?B?d0NZcHVKQnNWRDUwU0hRdjJkQy9DK0xVNkt4VExaNVJ6enhhSVZuWkZDZ29Q?=
+ =?utf-8?B?aGFHSVlrdXQ4Z1pPMzNwVGdJOEhscll2MUg3MWdvWXB1a3BEMkVEaWpXS3JC?=
+ =?utf-8?B?OWU2c3h0anVBSGRrcDF4KzFaRFNzU2ZpWGFkRi9FL0RKbGYzOTZzbk9JMlpl?=
+ =?utf-8?B?T2Y4aDM5ME52aW8ycUxWRDJaWldBQnFCVytiZ1lUd1ViT1F1dFVCZ1Y2NWFP?=
+ =?utf-8?B?U1RvV1kweDVmRDlKdUJmUkJxOTQ4bTlJMHJCZHRNNWVaa0FyZnM2dmVGRGtF?=
+ =?utf-8?B?S2ZSNzZiaUNCWThhc1R5Q2U1SGVIMWhUZWFESDRBZGVjbVJVcDRGN0RQcXZh?=
+ =?utf-8?B?QkM3bFl3cEhjZnNDNElpVkNQNjBhMmVlUmM3bUVDOU0yYzlETXhhNXUvTHpP?=
+ =?utf-8?B?bnk2d2ljSWdpdDdhb0czMGdMN0hvd1R3Q1pXcnA4aTRiS2U1cjduaW54OXQz?=
+ =?utf-8?B?K092WkZzRWVXN1V2R01nRUtWMFpSSi9NSkQ2dGNNR3IxR0RYNDExemdweGIz?=
+ =?utf-8?B?Z2FQVzcyblF2U0s3ZW51UmxJZzNvZ0J2TEI0dFJUb3Byb3dLZmpXdjFqSzla?=
+ =?utf-8?B?QmF5TmhMRnU3cDRZM3VyaG9jWldUZUYrVzJHeEF3UTdpSFdOUUM2WjV4OHB2?=
+ =?utf-8?B?T1FlWWdOYW9aUzUzcE1kY0pPdEJnV3BpMTNRSGY5cXpXYlgzUDdCZz09?=
+X-Exchange-RoutingPolicyChecked: eExz07CTDBSOT7GqCiMefSL1awLbj0OPGKzJDaHcrTdDuhUseoFZvHIJfgZ+Ne/sV9GDW7+GX2hbRE/kHshzgTeBfM3S2+bQRfgF454a7rv1ORqdAveVzzD9oXfMOEovyJHS3/xybeuAYOrJuaCuzTZ/v1Bm8fgiej65vtf0XdcaQU4b/643bP+qCQklQII6BS2N3+VaseuU3BneLsQWFtsL3LqDQpEnv77IEQCfulw+G6TDJuXGFhMS35Vo6bayuLdLdaGrpm1NrY8eEkaveLazKg291xe+eopjTf9XJEa1NRby9nD4QR6bthOalfBIh0wo4/3R4d3C9Pqsi/Tzgw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0cf82ae6-a28d-4158-a126-08df4eee0df6
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:27:02.2884 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:27:25.6446 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VMkEpD8vAo0mdN9aDkUrcUKXxNpwtBE/hcdZXU3thYEXvpzdlWDBtI/y7CCZ+QAa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7370
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ny75HoNf3hwIasF9oGdZB4J0Ope9ndTQ/umbeoWjjYzrwQLgo4aq6eaA1GimnfdAVPLUcsmkBMeFWediCYxodA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB7485
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,115 +164,220 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Joonas,
 
-On 11/17/26 09:20, Joonas Lahtinen wrote:
-> Quoting Christian König (2026-11-16 15:17:02)
->> On 11/9/26 14:55, Mika Kuoppala wrote:
->>> Implement debugger vm access for userptrs.
->>>
->>> When bind is done, take a ref to the current task so that
->>> we know from which vm the address was bound. Then during
->>> debugger pread/pwrite we use this target task as
->>> parameter to access the debuggee vm with access_process_vm().
->>>
->>> This is based on suggestions from Simona, Thomas and Joonas.
+On 30-11-2026 16:57, Poosa, Karthik wrote:
+>
+> On 28-11-2026 11:43, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 3 potential
+>> issues to consider:
+>> - [Medium] drm/xe/hwmon: wrong pwm readback in xe_hwmon_pwm_read() for
+>>    non-stock modes
+>> - [Medium] drm/xe/hwmon: xe_hwmon_set_user_fan_pwm() clobbers user table
+>>    in mode 0
+>> - [Low] drm/xe/hwmon: missing point count check in
+>>    xe_hwmon_fan_set_auto()
+>> -- 
 >>
->> At AMD we had a legthly discussion if such an interface would be necessary for AMDs debugger interface and came to the conclusion that it is *NOT* a good idea to have this.
-> 
-> I'd like to refer to our 2024 December discussion on review of v3 of
-> this series[1].
-> 
-> Quoting myself from the end:
-> 
-> 	"It seems like the peek/poke access to userptr is the big remaining open
-> 	where opinions differ, so maybe we should first focus on aligning on it.
-> 	It impacts both core dumping and interactive debugging."
-> 
-> Then from same series review, we took Sima's suggestions[2] to be
-> implemented. About one year later in 2025 December we got your
-> review comments[3] for series v6:
-> 
-> 	"But from a ten mile high view it looks sane to me now."
-> 
-> And quoting myself:
-> 
-> 	"Understandable and thanks for the high level check, we'll continue with the
-> 	current direction then."
-> 
-> So given v4 (which you gave above "looks sane to me" included pretty much
-> exactly this patch [4], I'm bit surprised to be starting to reiterate what
-> feels like our discussion from [1].
-> 
-> I'm hoping we can agree to a disagree here. ROCm maybe doesn't need
-> interface like this due to requirement of ptrace_attach(), GPU address
-> == CPU address and no kernel initiated core dumps. We want to avoid
-> those limitations in our architecture as discussed in [1].
-> 
-> After you very much seemed to agree in the direction on [3], we've
-> spent 2 years incrementally addressing all the other comments in 7 new
-> series versions. Thus I'm not really a big fan of reiterating the original
-> discussion, so excuse me for being bit irritated here.
-
-I'm mostly just explaining our AMD internal discussion results with our debugger people where we found after a lot of arguing that ptrace_attach() can be avoided even without adding complicated new interfaces.
-
->> process_vm_readv() and process_vm_writev() interfaces already allow a debugger to access userptr resources completely without the need of PTRACE_ATTACH.
-> 
-> That is correct. However as discussed earlier the access implemented
-> here is for reading memory from ppGTT, not the CPU address space. For
-> readv/writev userspace driver would have to maintain all ppGTT layouts
-> in CPU address space and that'll simply not fit as discussed in [1]
-> amongst the other reasons.
-
-Yes, that argument came up before as well. I kind of agree with that, but I think that this is not the point. See below for more explanation.
-
-> This exact same access will be needed when doing core dumps and capturing
-> the ppGTT contents during crash by kernel, when there is no GDB involved.
-> I don't see any value in diverging the memory access path for interactive
-> debug and core dumps.
-> 
-> I don't know if ROCm has plans for supporting core dumps without GDB
-> involved, but we definitely want to have that ability. And in [1] we
-> seemed to agree on the usefulness.
-> 
->> Especially since this interface here allows to bypass all the extra security checks otherwise applied to such an action it should probably not be something allowed upstream.
-> 
-> To recap. No security is bypassed, access happens as if GPU did the
-> access. If the address is not in ppGTT, there's no access to it. So
-> access given here is equal to access gained submitting a blitter copy
-> command to copy the data using a context with the same ppGTT. Code
-> comments were added to explain to eliminate Sashiko false positives.
-> 
-> Unfortunately, we can't actually rely on the RCS/CCS/BCS engines
-> making forward progress on current gen hardware as hardware may be
-> stalled due to numerous pending page-faults. Especially when doing
-> core dumps.
-
-Yes, I agree as well.
-
-The core point is that David Hildebrand just recently restricted the vm_ops->access() rules which also results in more ttm_bo_access() restrictions.
-
-The problem is now when you access the buffers from the GPU point of view and using the HW/driver specific security rules instead then you are bypassing all those SW checks again.
-
-I clearly see the use case as well why you want to do that, I'm just not sure if core memory management people will also agree.
-
-Adding David Hildebrand to comment.
-
-Regards,
-Christian.
-
-> 
-> Regards, Joonas
-> 
-> [1] https://lore.kernel.org/intel-xe/173392197322.40386.12252741494998606453@jlahtine-mobl.ger.corp.intel.com/
-> [2] https://lore.kernel.org/intel-xe/Z1q3F81k2TkUzKW7@phenom.ffwll.local/
-> [3] https://lore.kernel.org/intel-xe/176520185138.24350.8954844301177099832@jlahtine-mobl/
-> [4] https://lore.kernel.org/intel-xe/20250808104356.3294210-11-mika.kuoppala@linux.intel.com/
-
+>> commit 562936f0b505f7da573995f262799f779e7aab25
+>> Author: Karthik Poosa <karthik.poosa@intel.com>
+>>
+>> drm/xe/hwmon: Expose pwm[1-3]_enable
+>>
+>> This commit exposes the pwm[1-3]_enable hwmon sysfs attributes to select
+>> between full-speed, manual user-table, and automatic firmware fan 
+>> control
+>> modes, and documents them in the Xe hwmon ABI.
+>>
+>>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c 
+>>> b/drivers/gpu/drm/xe/xe_hwmon.c
+>>> index 78ef926feffcb..b6214ef933165 100644
+>>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+>> [ ... ]
+>>
+>>> @@ -1209,9 +1230,88 @@ static int xe_hwmon_fan_set_auto(struct 
+>>> xe_hwmon *hwmon, u8 fan)
+>>>                    PCODE_MBOX(FAN_SPEED_CONTROL, 
+>>> FSC_WRITE_NUM_FAN_CONTROL_POINTS, fan),
+>>>                    0);
+>>>       if (ret)
+>>> -        return ret;
+>>> +        goto fail;
+>>>         fi->fan_table[USER_FAN_TABLE].point_count = 0;
+>>> +    fi->pwm_enable_mode = XE_FAN_PWM_AUTO_STOCK_TABLE;
+>>> +    fi->is_full_speed = false;
+>>> +    return 0;
+>> [Severity: Low]
+>> Should xe_hwmon_fan_set_auto() call xe_hwmon_get_fan_point_count() to 
+>> verify
+>> that firmware cleared the user point count to 0 before marking
+>> XE_FAN_PWM_AUTO_STOCK_TABLE active?  The v5 changelog notes that user 
+>> point
+>> counts are verified after auto-mode writes as well as table 
+>> activation, and
+>> both xe_hwmon_activate_user_fan_table() and 
+>> xe_hwmon_set_user_fan_pwm() do
+>> this check.
+>>
+>> [ ... ]
+>
+> Changed will be updated, I've initally added then removed as
+>
+> it was not necessary, A successful return of setting user point to 0 
+> is enough.
+>
+>>
+>>> @@ -2054,12 +2168,20 @@ static int xe_hwmon_get_pwm_from_pmt(struct 
+>>> xe_hwmon *hwmon, int channel, long *
+>>>           return -EOPNOTSUPP;
+>>>       }
+>>>   -    xe_dbg(hwmon->xe, "fan %d PMT active PWM value: %u\n", 
+>>> channel, pwm);
+>>> +    xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, 
+>>> pwm);
+>>>         *val = pwm;
+>>>       return 0;
+>>>   }
+>>>   +static enum fan_table_type xe_hwmon_get_active_fan_table(struct 
+>>> xe_hwmon *hwmon, u8 fan)
+>>> +{
+>>> +    if (hwmon->fi[fan].pwm_enable_mode == XE_FAN_PWM_AUTO_STOCK_TABLE)
+>>> +        return STOCK_FAN_TABLE;
+>>> +    else
+>>> +        return USER_FAN_TABLE;
+>>> +}
+>>> +
+>>>   static int
+>>>   xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, 
+>>> long *val)
+>>>   {
+>>> @@ -2074,8 +2196,9 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 
+>>> attr, int channel, long *val)
+>>>       switch (attr) {
+>>>       case hwmon_pwm_input:
+>>>           /* If the user fan table is not populated, get active 
+>>> stock pwm */
+>>> -        if (!fi->fan_table[USER_FAN_TABLE].point_count) {
+>>> -            xe_dbg(hwmon->xe, "user fan table not active for fan 
+>>> %d\n", channel);
+>>> +        if (xe_hwmon_get_active_fan_table(hwmon, channel) == 
+>>> STOCK_FAN_TABLE) {
+>>> +            xe_dbg(hwmon->xe, "getting active pwm for fan %d from 
+>>> stock table\n",
+>>> +                   channel);
+>>>               switch (hwmon->xe->info.platform) {
+>>>               case XE_BATTLEMAGE:
+>>>                   ret = xe_hwmon_get_pwm_from_pmt(hwmon, channel, 
+>>> &pwm);
+>>> @@ -2084,13 +2207,18 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, 
+>>> u32 attr, int channel, long *val)
+>>>                   ret = xe_hwmon_get_stock_table_pwm(hwmon, channel, 
+>>> &pwm);
+>>>                   break;
+>>>               }
+>>> -            if (ret)
+>>> +            if (ret) {
+>>> +                xe_err(hwmon->xe, "failed to get active pwm for fan 
+>>> %d, ret=%d\n",
+>>> +                       channel, ret);
+>>>                   goto unlock;
+>>> +            }
+>>>           } else {
+>>>               /*
+>>>                * pwmN writes set every user-table point to the same 
+>>> speed,
+>>>                * so the first point gives the cached manual PWM 
+>>> percentage.
+>>>                */
+>>> +            xe_dbg(hwmon->xe, "getting active pwm for fan %d from 
+>>> user table cache\n",
+>>> +                   channel);
+>>>               pwm = fi->fan_table[USER_FAN_TABLE].fcp[0].speed;
+>>>           }
+>> [Severity: Medium]
+>> Can reading hwmon_pwm_input return the wrong PWM duty value when
+>> pwm_enable_mode is not XE_FAN_PWM_AUTO_STOCK_TABLE?
+>>
+>> When pwm[1-3]_enable is switched from 2 to 1 before any flat write to
+>> pwm[1-3], xe_hwmon_activate_user_fan_table() populates USER_FAN_TABLE 
+>> from
+>> STOCK_FAN_TABLE with a multi-point temperature curve.  In that state the
+>> points in USER_FAN_TABLE do not share a single speed, so reading
+>> fi->fan_table[USER_FAN_TABLE].fcp[0].speed always reports the lowest
+>> temperature breakpoint speed instead of reading PMT on Battlemage or
+>> interpolating the active table against package temperature.
+> okay, we can return active pwm, that fan curve is not flat.
+>>
+>> In addition, xe_hwmon_get_active_fan_table() returns USER_FAN_TABLE when
+>> fi->pwm_enable_mode is XE_FAN_PWM_UNINITIALIZED.  If a mode 
+>> transition and
+>> its xe_hwmon_fan_set_auto() fallback fail after clearing
+>> fi->fan_table[USER_FAN_TABLE].point_count to 0, reading pwm[1-3] returns
+>> stale or zero fcp[0].speed instead of -ENODATA.
+>>
+>> [ ... ]
+> okay, XE_FAN_PWM_UNINITIALIZED state shall be added.
+>>> @@ -2125,7 +2263,48 @@ xe_hwmon_pwm_write(struct xe_hwmon *hwmon, 
+>>> u32 attr, int channel, long val)
+>>>               ret = -EINVAL;
+>>>               break;
+>>>           }
+>>> -        ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, (u8)val);
+>>> +        ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, (u8)val, 
+>>> false);
+>>> +        break;
+>>> +    case hwmon_pwm_enable:
+>>> +        if (val == XE_FAN_PWM_FULL_SPEED) {
+>>> +            ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, U8_MAX, 
+>>> true);
+>>> +            if (ret) {
+>>> +                xe_warn(hwmon->xe,
+>>> +                    "full speed enable for fan %d failed, ret=%d\n",
+>>> +                    channel, ret);
+>>> +                break;
+>>> +            }
+>>> +        } else if (val == XE_FAN_PWM_MANUAL_USER_TABLE) {
+>>> +            enum fan_table_type source = 
+>>> fi->fan_table[USER_FAN_TABLE].point_count ?
+>>> +                USER_FAN_TABLE : STOCK_FAN_TABLE;
+>>> +
+>>> +            /*
+>>> +             * Manual fan speed control using user fan table.
+>>> +             * If user fan table is not programmed, it would be 
+>>> initialized with
+>>> +             * clamped stock points which allows manual control 
+>>> with some
+>>> +             * default points.
+>>> +             */
+>>> +            ret = xe_hwmon_activate_user_fan_table(hwmon, channel, 
+>>> false, source);
+>> [Severity: Medium]
+>> Does setting pwm[1-3]_enable to 0 (XE_FAN_PWM_FULL_SPEED) overwrite
+>> fi->fan_table[USER_FAN_TABLE] and leave the fan pinned at 100% when
+>> subsequently switching to mode 1 (XE_FAN_PWM_MANUAL_USER_TABLE)?
+> yes, after switching to mode 1, user is expected to set the fan curve 
+> through fixed pwm ie. using pwmF or through fan curve points ie. 
+> pwmF_auto_pointX_temp or pwmF_auto_pointX_pwm
+>> Calling xe_hwmon_set_user_fan_pwm(hwmon, channel, U8_MAX, true) replaces
+>> fi->fan_table[USER_FAN_TABLE].fcp[0..1] with 100% speed points and sets
+>> fi->fan_table[USER_FAN_TABLE].point_count to MIN_FAN_CONTROL_POINTS.  
+>> When
+>> userspace later writes 1 to pwm[1-3]_enable, point_count is non-zero, so
+>> source becomes USER_FAN_TABLE instead of STOCK_FAN_TABLE (or any 
+>> previously
+>> configured user table) and xe_hwmon_activate_user_fan_table() 
+>> re-applies the
+>> 100% full-speed table.
+> yes. Xe is not storing the table between the pwm1_enable mode switches.
+> It shall be done by the UMD above it.
+on a second look, I think we could use 
+xe_hwmon_activate_user_fan_table() to avoid overwriting the user table 
+cache.
