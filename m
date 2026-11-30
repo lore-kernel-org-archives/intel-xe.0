@@ -2,28 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9297E606A31C
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 05:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EFF606A31C
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 05:07:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU7DW0bs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5835310E5D4;
-	Mon, 30 Nov 2026 05:04:36 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8647610E5D4;
- Mon, 30 Nov 2026 05:04:35 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2EKUnit=3A_failure_for_drm/i915/dp=3A_Add_the_MSA_pla?=
- =?utf-8?q?cement_Data_M/N_WA_=28Wa=5F14027342164=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 30 Nov 2026 05:04:35 -0000
-Message-ID: <179601507554.8156.3202182447648557008@8b00d9f022d5>
-X-Patchwork-Hint: ignore
+	by gabe.freedesktop.org (Postfix) with ESMTP id 175AE10E590;
+	Mon, 30 Nov 2026 05:07:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98DDA10E2CF;
+ Mon, 30 Nov 2026 05:06:54 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 9031960A6F;
+ Mon, 30 Nov 2026 05:06:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BE51F000C1;
+ Mon, 30 Nov 2026 05:06:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796015213;
+ bh=BJQl2kJkcoaErLmWNA4cgcHyWJN9rpRjVNLK5I1p0tE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=WU7DW0bshvIY7BlI4RdLz0MgQEmKb+47xu8k5vu8jOAH7pSw/g8ipo00MFItlx/nE
+ tpRQwVt/dd6U6UfCZ7T+9lspyFR+vqgSSEJmZ/k4zN06NqMlLtsvFM83QinjQjkypL
+ wTHwMNLuPjH9hA6ZiFPcjESiSRi2HHVtm7ww7kahCN9B43OPLMDQM7h5cAOQY5/M7d
+ fgACDQCoRmeg6H1aNpY7qLddghTfzXVu124XcGzBA3y89Raib+ZrKxT1S8svrSS352
+ BMDNGYC3vHfTm1tXLbr3F7+qTUHs7Rf150/Ww4a0Qhv1TYpb1urCDugn3/QDNGJDCr
+ T2+nxp3tRRg1A==
+Message-ID: <sashiko-outbox-240384@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 08/14] drm/i915/dp: Account for the MSA WA in SST link
+ config selection
+To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
+ intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261130043253.2165877-9-chaitanya.kumar.borah@intel.com>
 References: <20261130043253.2165877-1-chaitanya.kumar.borah@intel.com>
-In-Reply-To: <20261130043253.2165877-1-chaitanya.kumar.borah@intel.com>
+ <20261130043253.2165877-9-chaitanya.kumar.borah@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 05:06:52 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,91 +48,90 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/i915/dp: unpopulated dsc.slice_config in
+  dsc_compute_link_config()
+--
 
-Series: drm/i915/dp: Add the MSA placement Data M/N WA (Wa_14027342164)
-URL   : https://patchwork.freedesktop.org/series/179977/
-State : failure
+commit 176a3332a1936ecf21e99d8e8823baf30a8ec05e
+Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 
-== Summary ==
+drm/i915/dp: Account for the MSA WA in SST link config selection
 
-+ trap cleanup EXIT
-+ kunitconfigs=('/kernel/drivers/gpu/tests/.kunitconfig' '/kernel/drivers/gpu/drm/xe/.kunitconfig' '/kernel/drivers/gpu/drm/tests/.kunitconfig' '/kernel/drivers/gpu/drm/ttm/tests/.kunitconfig' '/kernel/drivers/dma-buf/.kunitconfig')
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/tests/.kunitconfig
-[05:03:22] Configuring KUnit Kernel ...
-Generating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:03:28] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[05:03:48] Starting KUnit Kernel (1/1)...
-[05:03:48] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[05:03:49] ================= gpu_buddy (15 subtests) ==================
-[05:03:49] [PASSED] gpu_test_buddy_alloc_limit
-[05:03:49] [PASSED] gpu_test_buddy_alloc_optimistic
-[05:03:49] [PASSED] gpu_test_buddy_alloc_pessimistic
-[05:03:49] [PASSED] gpu_test_buddy_alloc_pathological
-[05:03:49] [PASSED] gpu_test_buddy_alloc_contiguous
-[05:03:49] [PASSED] gpu_test_buddy_alloc_clear
-[05:03:49] [PASSED] gpu_test_buddy_alloc_range
-[05:03:49] [PASSED] gpu_test_buddy_alloc_range_bias
-[05:03:49] [PASSED] gpu_test_buddy_alloc_range_clear_guard
-[05:03:50] [PASSED] gpu_test_buddy_fragmentation_performance
-[05:03:50] [PASSED] gpu_test_buddy_dirty_tracker_performance
-[05:03:50] [PASSED] gpu_test_buddy_alloc_exceeds_max_order
-[05:03:50] [PASSED] gpu_test_buddy_offset_aligned_allocation
-[05:03:50] [PASSED] gpu_test_buddy_subtree_offset_alignment_stress
-[05:03:50] [PASSED] gpu_test_buddy_addr_to_block
-[05:03:50] ==================== [PASSED] gpu_buddy ====================
-[05:03:50] ============================================================
-[05:03:50] Testing complete. Ran 15 tests: passed: 15
-[05:03:50] Elapsed time: 28.063s total, 5.206s configuring, 20.740s building, 2.042s running
+This commit skips SST link configurations where the MSA placement
+workaround causes Data M/N to exceed 1.0, for both uncompressed and DSC
+link configuration selection.
 
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/xe/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/xe/.kunitconfig
-ERROR:root:../drivers/gpu/drm/xe/xe_hwmon.c:1959:6: error: redefinition of ‘xe_hwmon_unregister’
- 1959 | void xe_hwmon_unregister(struct xe_device *xe)
-      |      ^~~~~~~~~~~~~~~~~~~
-../drivers/gpu/drm/xe/xe_hwmon.c:1943:6: note: previous definition of ‘xe_hwmon_unregister’ with type ‘void(struct xe_device *)’
- 1943 | void xe_hwmon_unregister(struct xe_device *xe)
-      |      ^~~~~~~~~~~~~~~~~~~
-make[7]: *** [../scripts/Makefile.build:290: drivers/gpu/drm/xe/xe_hwmon.o] Error 1
-make[7]: *** Waiting for unfinished jobs....
-make[6]: *** [../scripts/Makefile.build:572: drivers/gpu/drm/xe] Error 2
-make[5]: *** [../scripts/Makefile.build:572: drivers/gpu/drm] Error 2
-make[4]: *** [../scripts/Makefile.build:572: drivers/gpu] Error 2
-make[3]: *** [../scripts/Makefile.build:572: drivers] Error 2
-make[3]: *** Waiting for unfinished jobs....
-make[2]: *** [/kernel/Makefile:2244: .] Error 2
-make[1]: *** [/kernel/Makefile:248: __sub-make] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index 4d871343b902f..4d286fef7748e 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
 
-[05:03:51] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:03:53] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-+ cleanup
-++ stat -c %u:%g /kernel
-+ chown -R 1003:1003 /kernel
+[ ... ]
 
+> @@ -2590,6 +2625,13 @@ static int dsc_compute_link_config(struct intel_dp=
+ *intel_dp,
+>  							     dsc_bpp_x16,
+>  							     bw_overhead_flags))
+>  				continue;
+> +
+> +			if (!intel_dp_msa_wa_link_config_valid(intel_dp, pipe_config,
+> +							       conn_state,
+> +							       link_config.rate,
+> +							       link_config.lane_count,
+> +							       dsc_bpp_x16, true))
+> +				continue;
+>  		}
+> =20
+>  		err =3D 0;
 
+[Severity: High]
+Is pipe_config->dsc.slice_config populated when dsc_compute_link_config()
+calls intel_dp_msa_wa_link_config_valid()?
+
+intel_dp_dsc_compute_config() runs intel_dp_dsc_compute_pipe_bpp() ->
+dsc_compute_compressed_bpp() -> dsc_compute_link_config() before calling
+intel_dp_dsc_get_slice_config() to fill pipe_config->dsc.slice_config:
+
+drivers/gpu/drm/i915/display/intel_dp.c:intel_dp_dsc_compute_config() {
+    ...
+	if (!is_mst) {
+		ret =3D intel_dp_dsc_compute_pipe_bpp(intel_dp, pipe_config,
+						    conn_state, limits);
+		if (ret) {
+			drm_dbg_kms(display->drm,
+				    "No Valid pipe bpp for given mode ret =3D %d\n", ret);
+			return ret;
+		}
+	}
+
+	if (!intel_dp_dsc_get_slice_config(connector, adjusted_mode->crtc_clock,
+					   adjusted_mode->crtc_hdisplay, num_joined_pipes,
+					   &pipe_config->dsc.slice_config))
+		return -EINVAL;
+    ...
+}
+
+Because pipe_config->dsc.slice_config is still zeroed here,
+intel_dp_msa_wa_compute_m_n() computes dsc_slice_count =3D=3D 0 and
+intel_dp_msa_wa_active_bits() takes the uncompressed (!dsc_slice_count)
+branch, omitting DSC symbol cycle padding and MSA_WA_DSC_OVRHD_BITS.
+dsc_compute_link_config() can then accept a compressed bpp or link
+configuration whose actual DSC Data M/N exceeds 1.0 once slice_config is
+populated.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130043253.2165=
+877-1-chaitanya.kumar.borah@intel.com?part=3D8
