@@ -2,56 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5150606A31C
-	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 15:05:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPTcWBYr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD7D606A31C
+	for <intel-xe@archiver.kernel.org>; Mon, 30 Nov 2026 15:27:21 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B78110E1DC;
-	Mon, 30 Nov 2026 15:04:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81C0910E1DC
- for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 15:04:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796051091; x=1827587091;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=LYVwnfs8egcOodw+vZzWv25yuJ2L28bcf6zfhpb6R7o=;
- b=JPTcWBYrsv10Ni8GqIZf7bq6d4pMKyThgHpTnRUv7qZIq1FWxs+hToqj
- A41p0IYtfRdg/tIkmKK6vvcIh/NoBqg7pmOszKzz99FsNUAL61e6n7U3i
- RWchgnEicj4FH2rDDYT/StHg5szg85n0PJ1aPL1Q1wL+15mTlFYBG6gY5
- kxOmSZ2wFoaHefNkFP7cKKmFrxcBYWqyhChnbjjj7nqvtV+IoC0EE4013
- Sz8SnGfG3la6F43mfLlNNYLLyz5yNeVEkbeeGiKxnp0f0xOsVAyvr2xhe
- RPA46kg+ADYmbfg3n+J9BmbZ4pGoeot07N2ptuWnHVu6ERnkILjLf2AyL A==;
-X-CSE-ConnectionGUID: qr45qsWSQbGer+/+dfyhMQ==
-X-CSE-MsgGUID: HShYIyrLS8Cb5FL48/avdw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4773468"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4773468"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 07:04:51 -0800
-X-CSE-ConnectionGUID: XYX+nvi1Tla9nSov5onpGg==
-X-CSE-MsgGUID: q8MqUR79S/adVyuUFsBigg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12949028"
-Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 07:04:50 -0800
-From: Lukasz Laguna <lukasz.laguna@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: piotr.piorkowski@intel.com, satyanarayana.k.v.p@intel.com,
- tomasz.lis@intel.com, raag.jadav@intel.com, lukasz.laguna@intel.com
-Subject: [PATCH 5/5] drm/xe/pf: Support PCIe FLR when VFs are enabled
-Date: Mon, 30 Nov 2026 16:03:15 +0100
-Message-ID: <20261130150315.1954064-6-lukasz.laguna@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130150315.1954064-1-lukasz.laguna@intel.com>
-References: <20261130150315.1954064-1-lukasz.laguna@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1659A10F1EB;
+	Mon, 30 Nov 2026 15:27:21 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B273610E92A;
+ Mon, 30 Nov 2026 15:27:19 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0959641368670341730=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/psr=3A_Add_quirk_t?=
+ =?utf-8?q?o_ignore_PSR_setup_time_on_Dell_XPS_15_9520?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ani Aggarwal via B4 Relay" <devnull+antiani100.gmail.com@kernel.org>
+Cc: intel-xe@lists.freedesktop.org
+Date: Mon, 30 Nov 2026 15:27:19 -0000
+Message-ID: <179605243972.11620.3083321701941554368@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
+In-Reply-To: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,128 +33,133 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow PCIe FLR handling on PF when VFs are enabled.
+--===============0959641368670341730==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-The VF configurations are pushed to GuC by the PF restart workers.
-Wait for these workers before unwedging the PF, so that the VFs can be
-used once the reset completes.
+== Series Details ==
 
-Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
----
- drivers/gpu/drm/xe/xe_device.c    |  3 +++
- drivers/gpu/drm/xe/xe_pci_error.c |  2 +-
- drivers/gpu/drm/xe/xe_sriov_pf.c  | 27 +++++++++++++++++++--------
- drivers/gpu/drm/xe/xe_sriov_pf.h  |  2 ++
- 4 files changed, 25 insertions(+), 9 deletions(-)
+Series: drm/i915/psr: Add quirk to ignore PSR setup time on Dell XPS 15 9520
+URL   : https://patchwork.freedesktop.org/series/180023/
+State : success
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index a9e1b8782551..1cf4e1471ce2 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1543,6 +1543,9 @@ int xe_device_resume(struct xe_device *xe, bool flr)
- 	if (flr) {
- 		if (err)
- 			return err;
-+
-+		if (IS_SRIOV_PF(xe))
-+			xe_sriov_pf_wait_restart(xe);
- 	} else {
- 		/*
- 		 * Try to bring up display before bailing from GT resume failure,
-diff --git a/drivers/gpu/drm/xe/xe_pci_error.c b/drivers/gpu/drm/xe/xe_pci_error.c
-index ed3060071708..57e6685281ae 100644
---- a/drivers/gpu/drm/xe/xe_pci_error.c
-+++ b/drivers/gpu/drm/xe/xe_pci_error.c
-@@ -235,7 +235,7 @@ static void xe_pci_error_resume(struct pci_dev *pdev)
- 
- static inline bool xe_pci_reset_skip(struct xe_device *xe)
- {
--	return !IS_DGFX(xe) || xe_sriov_pf_num_vfs(xe) || xe->info.probe_display;
-+	return !IS_DGFX(xe) || xe->info.probe_display;
- }
- 
- static void xe_pci_reset_prepare(struct pci_dev *pdev)
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf.c b/drivers/gpu/drm/xe/xe_sriov_pf.c
-index a6c70fe4ae03..8bbca88beee0 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf.c
-@@ -146,22 +146,17 @@ int xe_sriov_pf_init_late(struct xe_device *xe)
- }
- 
- /**
-- * xe_sriov_pf_wait_ready() - Wait until PF is ready to operate.
-- * @xe: the &xe_device to test
-- *
-- * This function can only be called on PF.
-+ * xe_sriov_pf_wait_restart() - Wait for PF restart workers.
-+ * @xe: the PF &xe_device
-  *
-  * Return: 0 on success or a negative error code on failure.
-  */
--int xe_sriov_pf_wait_ready(struct xe_device *xe)
-+int xe_sriov_pf_wait_restart(struct xe_device *xe)
- {
- 	struct xe_gt *gt;
- 	unsigned int id;
- 	int err;
- 
--	if (xe_wedged(xe))
--		return -ECANCELED;
--
- 	for_each_gt(gt, xe, id) {
- 		err = xe_gt_sriov_pf_wait_ready(gt);
- 		if (err)
-@@ -171,6 +166,22 @@ int xe_sriov_pf_wait_ready(struct xe_device *xe)
- 	return 0;
- }
- 
-+/**
-+ * xe_sriov_pf_wait_ready() - Wait until PF is ready to operate.
-+ * @xe: the &xe_device to test
-+ *
-+ * This function can only be called on PF.
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int xe_sriov_pf_wait_ready(struct xe_device *xe)
-+{
-+	if (xe_wedged(xe))
-+		return -ECANCELED;
-+
-+	return xe_sriov_pf_wait_restart(xe);
-+}
-+
- /**
-  * xe_sriov_pf_recover_vfs() - Recover provisioned VFs after PF FLR.
-  * @xe: the PF &xe_device
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf.h b/drivers/gpu/drm/xe/xe_sriov_pf.h
-index 0c6a404878c2..93a4a73d2bf1 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf.h
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf.h
-@@ -16,6 +16,7 @@ struct xe_device;
- bool xe_sriov_pf_readiness(struct xe_device *xe);
- int xe_sriov_pf_init_early(struct xe_device *xe);
- int xe_sriov_pf_init_late(struct xe_device *xe);
-+int xe_sriov_pf_wait_restart(struct xe_device *xe);
- int xe_sriov_pf_wait_ready(struct xe_device *xe);
- int xe_sriov_pf_recover_vfs(struct xe_device *xe);
- int xe_sriov_pf_lockdown(struct xe_device *xe);
-@@ -25,6 +26,7 @@ void xe_sriov_pf_print_vfs_summary(struct xe_device *xe, struct drm_printer *p);
- static inline bool xe_sriov_pf_readiness(struct xe_device *xe) { return false; }
- static inline int xe_sriov_pf_init_early(struct xe_device *xe) { return 0; }
- static inline int xe_sriov_pf_init_late(struct xe_device *xe) { return 0; }
-+static inline int xe_sriov_pf_wait_restart(struct xe_device *xe) { return 0; }
- static inline int xe_sriov_pf_recover_vfs(struct xe_device *xe) { return 0; }
- static inline int xe_sriov_pf_lockdown(struct xe_device *xe) { return 0; }
- static inline void xe_sriov_pf_end_lockdown(struct xe_device *xe) { }
--- 
-2.43.0
+== Summary ==
 
+CI Bug Log - changes from xe-6261-95435a9353b61ba8ad7e45c9a813766364042100_BAT -> xe-pw-180023v1_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 14)
+------------------------------
+
+  Missing    (1): bat-bmg-vm 
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-180023v1_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-2:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6261-95435a9353b61ba8ad7e45c9a813766364042100/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180023v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9216 -> IGT_9217
+  * Linux: xe-6261-95435a9353b61ba8ad7e45c9a813766364042100 -> xe-pw-180023v1
+
+  IGT_9216: 9216
+  IGT_9217: 9217
+  xe-6261-95435a9353b61ba8ad7e45c9a813766364042100: 95435a9353b61ba8ad7e45c9a813766364042100
+  xe-pw-180023v1: 180023v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180023v1/index.html
+
+--===============0959641368670341730==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/psr: Add quirk to ignore PSR setup time on Dell XPS 15 9520</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180023/">https://patchwork.freedesktop.org/series/180023/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180023v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180023v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6261-95435a9353b61ba8ad7e45c9a813766364042100_BAT -&gt; xe-pw-180023v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 14)</h2>
+<p>Missing    (1): bat-bmg-vm </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180023v1_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6261-95435a9353b61ba8ad7e45c9a813766364042100/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180023v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9216 -&gt; IGT_9217</li>
+<li>Linux: xe-6261-95435a9353b61ba8ad7e45c9a813766364042100 -&gt; xe-pw-180023v1</li>
+</ul>
+<p>IGT_9216: 9216<br />
+  IGT_9217: 9217<br />
+  xe-6261-95435a9353b61ba8ad7e45c9a813766364042100: 95435a9353b61ba8ad7e45c9a813766364042100<br />
+  xe-pw-180023v1: 180023v1</p>
+
+</body>
+</html>
+
+--===============0959641368670341730==--
