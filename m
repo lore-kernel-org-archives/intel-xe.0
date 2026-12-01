@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA54606A327
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F09606A32A
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hCdduY9y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FR+444FL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C6A4E10E90E;
-	Tue,  1 Dec 2026 09:11:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57F7610F699;
+	Tue,  1 Dec 2026 09:11:33 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4BB9D10E90E
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:11:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA34210F699
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:11:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796116284; x=1827652284;
+ t=1796116287; x=1827652287;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=mcD6y+yL7k0z5aqpR0M3e/2WHTxzfl0WpmgcfI2HUBU=;
- b=hCdduY9y59zn6t/pXepir09POdRWQu+e0wmpkASuKdxkNYb0+uqWezpX
- dTwtCkiUVkGO2UpXQaowhvgvtPWe5sXDXXKpzDoClB6vfKBFs//TG3lQw
- zyB0zTaYYRP55kHRHx828yd/3Oimn9ClKfzfM3qT9VOOK3lsn/AkHkecl
- WU0tNzKMiernMGDS2MxjnVzPNJn7UleTi4BjKJUO+7gCO+Arp43cS5+8v
- +3qwE+5KHFjglY+ZzbzmdwcE2IZP9uYepVNxtk8PKuMHuey53Ys15mvSs
- 5Ib6+QLZrSyhN5/Ost+YjZTYvlI3fwQDR4hlGYAjZIP1hGFsiqEVlqseG Q==;
-X-CSE-ConnectionGUID: k5dnofb4QD2gwehqTsMIdw==
-X-CSE-MsgGUID: i5Tk6CeCRAOGxRn1SyjZVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4889134"
+ bh=XlYlYFrvw2549J9qO3AAZW/rWAvVTyDCAgsx39WnTqM=;
+ b=FR+444FL1ufTZGeGaqaT7+qDKPCqUGt0vTIBc2kaXXtYVHT9IR2FzV5d
+ Vt5akw2xYHiVLXOcfsyAHkujX2NMFiiHIaiPSI8xMpWW7RP8Sg2Iw6Xk8
+ WNj2mG0pe4dYCxQ74JZ78bn7F8yPPrCOKuwocxyxcfyRgr1h3g4BGuNm6
+ ZynC4XHsbUiP1J4H2OE77kDAyLggQjOnQ0b+nr1qygSctn6ZFweb67FKZ
+ 07RWhJ80mlN/YkFdmKLOL3SK+kBPpplM/GKTEyFnSMgA5FbgpmV/MQRg8
+ FHXKgbTE0ezxI8KN+HDTxhKVk+w54CWogDnGaDPtNvuD+0NJayme9JlHG Q==;
+X-CSE-ConnectionGUID: P8MCA2tPSbqOeEwtcHMnEg==
+X-CSE-MsgGUID: CMRGCr2BSAS+PIIhYfTqTg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4889142"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4889134"
+   d="scan'208";a="4889142"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 01:11:24 -0800
-X-CSE-ConnectionGUID: DRgMmwaPRGaseOGR3DOZ/g==
-X-CSE-MsgGUID: AoItEtijTiK5+WLOoelrxw==
+ 01 Dec 2026 01:11:26 -0800
+X-CSE-ConnectionGUID: OpADd+1nTVeffwHqQyx71w==
+X-CSE-MsgGUID: EnJUhOaLT9uJMTo1j79KNw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="14924064"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="14924083"
 Received: from bnilawar-desk2.iind.intel.com ([10.190.239.41])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 01:11:22 -0800
+ 01 Dec 2026 01:11:24 -0800
 From: Badal Nilawar <badal.nilawar@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: anshuman.gupta@intel.com, rodrigo.vivi@intel.com, raag.jadav@intel.com,
  riana.tauro@intel.com, mallesh.koujalagi@intel.com,
  aravind.iddamsetty@intel.com, heikki.krogerus@linux.intel.com,
  himal.prasad.ghimiray@intel.com
-Subject: [PATCH v2 3/5] drm/xe: Request cold-reset recovery on AMC CATERR alert
-Date: Tue,  1 Dec 2026 14:41:13 +0530
-Message-ID: <20261201091109.1343470-10-badal.nilawar@intel.com>
+Subject: [PATCH v2 4/5] drm/xe/i2c: Expose AMC alert reason through sysfs
+Date: Tue,  1 Dec 2026 14:41:14 +0530
+Message-ID: <20261201091109.1343470-11-badal.nilawar@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201091109.1343470-7-badal.nilawar@intel.com>
 References: <20261201091109.1343470-7-badal.nilawar@intel.com>
@@ -71,35 +71,185 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AMC reports a CATERR when the device encounters a catastrophic error
-requiring cold-reset recovery. Notify userspace through a uevent with
-the requested recovery action so that it can perform the cold reset and
-recover the device.
+AMC raises an SMBus alert before a power-removal or power-cycle
+operation. The xe driver uses the alert reason to select a recovery
+method.
+
+Expose the reason in a read-only sysfs attribute so userspace can
+identify the appropriate recovery action.
 
 Signed-off-by: Badal Nilawar <badal.nilawar@intel.com>
 ---
 v2:
-  - Expand commit message (Anshuman)
+  - Correct the documented sysfs attribute name (Sashiko)
+  - Ensure the alert reason is visible before publishing the
+    alert-seen state (Sashiko)
 ---
- drivers/gpu/drm/xe/xe_amc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ABI/testing/sysfs-driver-intel-xe-amc     | 24 +++++++
+ drivers/gpu/drm/xe/xe_amc.c                   | 67 ++++++++++++++++++-
+ 2 files changed, 89 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-intel-xe-amc
 
+diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-amc b/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
+new file mode 100644
+index 000000000000..385b6519a1ca
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
+@@ -0,0 +1,24 @@
++What:		/sys/bus/pci/drivers/xe/.../amc_alert_reason
++Date:		November 2026
++KernelVersion:	7.5
++Contact:	intel-xe@lists.freedesktop.org
++Description:
++		This file exposes the reason for the most recent Add-In
++		Management Controller (AMC) alert on supported Intel Xe platforms.
++
++		An AMC alert is delivered via an SMBus interrupt. The device may
++		be wedged; the required recovery method depends on the alert.
++		The attribute is read-only and available to all users.
++
++		Read returns a single line containing one of the following
++		alert reasons:
++
++			"none"
++				No AMC alert has been received
++			"unknown"
++				AMC alert received but with unknown reason
++			"Firmware Download"
++			"Thermal Trip"
++			"OOB Request"
++			"OOB Reset"
++			"Catastrophic"
 diff --git a/drivers/gpu/drm/xe/xe_amc.c b/drivers/gpu/drm/xe/xe_amc.c
-index 2b53c5ff0d2b..613f5434d7d8 100644
+index 613f5434d7d8..f23abee5eb5c 100644
 --- a/drivers/gpu/drm/xe/xe_amc.c
 +++ b/drivers/gpu/drm/xe/xe_amc.c
-@@ -165,10 +165,10 @@ static void xe_amc_work(struct work_struct *work)
+@@ -50,6 +50,7 @@ enum xe_amc_alert {
+ };
+ 
+ static const char * const amc_alert[] = {
++	[AMC_ALERT_UNKNOWN]		= "unknown",
+ 	[AMC_ALERT_FW_DOWNLOAD]		= "Firmware Download",
+ 	[AMC_ALERT_THERMAL_TRIP]	= "Thermal Trip",
+ 	[AMC_ALERT_OOB_REQUEST]		= "OOB Request",
+@@ -60,6 +61,8 @@ static const char * const amc_alert[] = {
+ struct xe_amc {
+ 	struct xe_i2c *i2c;
+ 	struct work_struct work;
++	enum xe_amc_alert alert_reason;
++	bool alert_seen;
+ };
+ 
+ struct amc_header {
+@@ -108,6 +111,51 @@ static const struct amc_request amc_get_alert_reason = {
+ 	},
+ };
+ 
++/**
++ * DOC: AMC Alert Reason
++ *
++ * Expose the most recent AMC alert reason through device sysfs.
++ *
++ * See Documentation/ABI/testing/sysfs-driver-intel-xe-amc for the ABI
++ * specification.
++ */
++
++static enum xe_amc_alert amc_alert_reason(struct xe_amc *amc)
++{
++	return READ_ONCE(amc->alert_reason);
++}
++
++static ssize_t amc_alert_reason_show(struct device *dev,
++				     struct device_attribute *attr, char *buf)
++{
++	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
++	struct xe_amc *amc = xe->i2c->amc;
++	enum xe_amc_alert alert_reason;
++
++	/* Pairs with smp_store_release() to make alert_reason visible. */
++	if (!smp_load_acquire(&amc->alert_seen))
++		return sysfs_emit(buf, "none\n");
++
++	alert_reason = amc_alert_reason(amc);
++
++	return sysfs_emit(buf, "%s\n", amc_alert[alert_reason]);
++}
++static DEVICE_ATTR_RO(amc_alert_reason);
++
++static void amc_remove_alert_sysfs(struct xe_i2c *i2c)
++{
++	struct device *dev = i2c->drm_dev;
++
++	device_remove_file(dev, &dev_attr_amc_alert_reason);
++}
++
++static int amc_create_alert_sysfs(struct xe_i2c *i2c)
++{
++	struct device *dev = i2c->drm_dev;
++
++	return device_create_file(dev, &dev_attr_amc_alert_reason);
++}
++
+ static void xe_amc_work(struct work_struct *work)
+ {
+ 	const struct amc_request *request = &amc_get_alert_reason;
+@@ -162,6 +210,11 @@ static void xe_amc_work(struct work_struct *work)
+ out_reassert_interrupt:
+ 	xe_mmio_rmw32(amc->i2c->mmio, I2C_CONFIG_CMD, PCI_COMMAND_INTX_DISABLE, 0);
+ 
++	WRITE_ONCE(amc->alert_reason, alert_reason < ARRAY_SIZE(amc_alert) ?
++		   alert_reason : AMC_ALERT_UNKNOWN);
++	/* Publish alert_reason to readers using smp_load_acquire(). */
++	smp_store_release(&amc->alert_seen, true);
++
  	switch (alert_reason) {
  	case AMC_ALERT_FW_DOWNLOAD:
  	case AMC_ALERT_OOB_RESET:
--	case AMC_ALERT_CATERR:
- 		alert_str = amc_alert[alert_reason];
- 		recovery = DRM_WEDGE_RECOVERY_REBIND | DRM_WEDGE_RECOVERY_BUS_RESET;
+@@ -175,11 +228,12 @@ static void xe_amc_work(struct work_struct *work)
+ 		recovery = DRM_WEDGE_RECOVERY_COLD_RESET;
  		break;
-+	case AMC_ALERT_CATERR:
- 	case AMC_ALERT_OOB_REQUEST:
- 	case AMC_ALERT_THERMAL_TRIP:
- 		alert_str = amc_alert[alert_reason];
+ 	default:
+-		alert_str = "unknown";
++		alert_str = amc_alert[AMC_ALERT_UNKNOWN];
+ 		break;
+ 	}
+ 
+ 	drm_warn(&xe->drm, "AMC Alert: %s (%u)\n", alert_str, alert_reason);
++
+ 	if (recovery)
+ 		xe_wedge_declare(xe, recovery);
+ 
+@@ -194,6 +248,7 @@ void xe_amc_handle_alert(struct xe_i2c *i2c)
+ int xe_amc_init(struct xe_i2c *i2c)
+ {
+ 	struct xe_amc *amc;
++	int ret;
+ 
+ 	amc = kzalloc_obj(*amc);
+ 	if (!amc)
+@@ -203,13 +258,21 @@ int xe_amc_init(struct xe_i2c *i2c)
+ 	i2c->amc = amc;
+ 	amc->i2c = i2c;
+ 
+-	return 0;
++	ret = amc_create_alert_sysfs(i2c);
++	if (ret) {
++		kfree(i2c->amc);
++		i2c->amc = NULL;
++	}
++
++	return ret;
+ }
+ 
+ void xe_amc_exit(struct xe_i2c *i2c)
+ {
+ 	if (i2c->amc) {
++		amc_remove_alert_sysfs(i2c);
+ 		cancel_work_sync(&i2c->amc->work);
+ 		kfree(i2c->amc);
++		i2c->amc = NULL;
+ 	}
+ }
 -- 
 2.56.0
 
