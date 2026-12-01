@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF2B606A329
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 04:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F16606A32E
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 04:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eWFOTlMG
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HJ39fVZN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0EC3910E8A6;
-	Tue,  1 Dec 2026 04:56:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4C2B10E8BC;
+	Tue,  1 Dec 2026 04:56:19 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5AD010E56A
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 04:56:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF57510E56A
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 04:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796100966;
+ s=mimecast20190719; t=1796100972;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=l/pn9gwyF0LqDL7hbHtPxVtYabrMpnjNWZKnqJ9qcdY=;
- b=eWFOTlMGDJn/dPyWGw4zurTiNu0DkOqIYLqN64Lu7844Mz3koyzheXB+YhDs+jIIzWGgYE
- 7aT6fZdB7Q2ClwgUXEVRX3jYheReq93UiGhm6ZYChRdVq2zMx/IyJFrhkA/+yOn8ltrNOR
- lROT2sesyUOG1h+2JUrejW26i4GG4zQ=
+ bh=laVt10sHTs21yBsMBCBmjRgixgW90dfnDOcOM0SYK5o=;
+ b=HJ39fVZNGgR9cJ1Wo8ncCUApJuqmKElMlp7C56BE11SzpSzagDF26qLQuh0q3MTFzbRZhs
+ klSy45lw0pB/Gyq1E/7NRvWYf98jU1Gr4tAlstTcGxfYog9zwEU3uy9AkBjbkZapOl9sbx
+ eV94ufMX2wVayoL/enL5EN2OjnXTWIg=
 X-MC-Rep: binary re single
-Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
- [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
+ [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-138-acm953ShNfKKdD_jFHms-g-1; Tue, 1 Dec 2026 04:56:03 +0000
-X-MC-Unique: acm953ShNfKKdD_jFHms-g-1
-X-Mimecast-MFC-AGG-ID: acm953ShNfKKdD_jFHms-g_1796100962
-Received: by mail-lf1-f70.google.com with SMTP id
- 2adb3069b0e04-5be4be15430so4335168e87.0
- for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 20:56:03 -0800 (PST)
+ us-mta-204-sVqC2oU9NcWMAGvJhjw9zw-1; Tue, 1 Dec 2026 04:56:10 +0000
+X-MC-Unique: sVqC2oU9NcWMAGvJhjw9zw-1
+X-Mimecast-MFC-AGG-ID: sVqC2oU9NcWMAGvJhjw9zw_1796100969
+Received: by mail-lf1-f71.google.com with SMTP id
+ 2adb3069b0e04-5c34cc38174so1165393e87.1
+ for <intel-xe@lists.freedesktop.org>; Mon, 30 Nov 2026 20:56:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796100962; x=1796705762;
+ d=1e100.net; s=20260707; t=1796100969; x=1796705769;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=l/pn9gwyF0LqDL7hbHtPxVtYabrMpnjNWZKnqJ9qcdY=;
- b=yTTAWqH3llJ1Nm13ZJ6nBELS9m8QQkNLTVBswl6JzV680C2atVySTOjKXlHoHRdihp
- 0PQWuIaIiaDstCWPtiFAMY/4wVbi4VDX4X1I47S8hVqLOkr5UJoBpbx16Ec9WblDfkZr
- sESbDZBBfIE2kjdapA6iGiCnfhRjvV6i6bKUEv+nuFYKan4yk3MXxC7zUx+zZNJpqF5s
- Sv80H630ACUJKjGiNVHbxkn5VQK2eoM1bwUtk6CS4CzrNc+VpdJSgQgA+8QxjCf26K2v
- aGJFz1ifxUkZNBqCDxi1zw8giNckHsdbgOIm5J+83pDfgWNiCrmkv1c8+XTrAazEw00H
- UHtQ==
+ bh=laVt10sHTs21yBsMBCBmjRgixgW90dfnDOcOM0SYK5o=;
+ b=OYW3zRBJp7WjuH4PL2atTz1n1xb5HboHnKLa/EWYGIi2JgOiSNUDK1EkeMx41zaWax
+ WAPAUUu0RQBlJsPwpWhC9XDB0nrR+vmtkpypCE5azEngyFv9fApfPHUPEtCgVoOXHCBW
+ z/jOJsEbXT6ZrYKY9pGmdB4QNLz1xxFagBjlWLc+GwzsYe8vcFFqF0kS9bojJJWq5Asp
+ UJ3CDyB37jvIrEOOcUrCGhb/bHDimJmftc+l343JTZ6PkbYL2KgtOmwC8u8cHZVMEI85
+ 5BejGFi6nju6m7DAJTrA7XjYUvtQJrzRmmd2AqjT3NkeSwKRLXbBfY9qOdTjdyNhmNkh
+ x+LQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErH567cPuPP0Fs6JTJaz1dUEshnTAdrgQSXKDmAkf4OcPXgHo0rzMRAuT+YVR9+bq+oWvsCvtGcjvA==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+KZZQeG1k+yUUdPfw8ehHb376TqszGCnekr6Dc8aOf4OgGNQKE
- msMihRklEi2+I5A3q20HV3nb1duLIZZbup7AA8mSm5p6jq8R7YVQ8f5b3sR40I1Ws/1PomW5/kX
- aRFulEdNsq9BGly1HpfzmAQj/yHeM6X/JzfNnJtVkoII9stWVi48WKO+57P6nz3Dc7ow=
-X-Gm-Gg: AZFdTZe9v3Ex+CFbnTJW7AaSRMqDhg+SlVOaVcLqUoDk3aGK/t95Iw4pfvu5P5nSuG6
- IW493/o0kFVyV/TQiJwHJtQm/NODtgqQ2JJzHwO9FX+Uehtw+qjQfc2VbRDB36t5Z73uN5Y4L8U
- FsBcj2tiNRfJ0W8sCnlFLGF6hGzxmMCa3mCfZDDAZnYsJJOaGAo3zHlqIb6ft5KNLHgEbwWTh+K
- n/Rr1Zi+73losFNijUKgyz2I1KmbAOPi28eTZyNtlPBrSP0SJzEmaHeZd0445/Cc/jGijBfTEu6
- jgxCJ5GkD4+VVA6clI16wUhuZRu2otwM28FFYqKYz12x289xpeEVRW4jN+JLK7pyWxh0r4kjbWm
- jqLMxfIXtY4Hpgb3SOH9kog9VSXywntoTAWpxBIbzJ08BbKvYE7fjEQrgq5Rs8pys9IuM/Q==
-X-Received: by 2002:a05:6512:1111:b0:5bf:a172:db47 with SMTP id
- 2adb3069b0e04-5c1bc7fbf6emr10415701e87.16.1796100962046; 
- Mon, 30 Nov 2026 20:56:02 -0800 (PST)
-X-Received: by 2002:a05:6512:1111:b0:5bf:a172:db47 with SMTP id
- 2adb3069b0e04-5c1bc7fbf6emr10415689e87.16.1796100961543; 
- Mon, 30 Nov 2026 20:56:01 -0800 (PST)
+ AL+hErH6lwiOfUGM5gJE3Gmk72x/YyUzt/HAOCG4Lxf48aTBf/XBgG1WFGRZ5OtCVq1KdaZhQgCdcg5k+Q==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+S7NhoZrBQPD+FFkdrOTXfKTAlQJnnUl1WFzRdunrRYFEMrk/Y
+ KRduF+JV9JD5rj6k3JW0zpCTgNYcY/xtZ01V9EM98bv8P3/Nhqwdprh3ZIAt9gK5+oWoPpkijy+
+ h+AcU7H/Vu6dI+xjy3eRgOd50o6jWQMyA5jT94w/ctpXbR9Z2SoKBH65jgspilCW+i+8=
+X-Gm-Gg: AZFdTZdnkuFqvGDzaaCyKkmxHV1kPbjng1+FFkVqP3lyCiHZtxywkdXqIly6QIyz1oX
+ 99duEl568qNfqiEKE45ogiU3+7/SZyI3dgl/4gesYus+ogI39bwlJFCt+E87EQmh0aC6AxE9cIA
+ AGbY//HgPQMImMkAJ4HBRpUp1wxlh1ZAXCruXboY6NwFn7YLJBjn0frLtcJrgpiTMxOA7A91AHj
+ B/QR5z1tJu/XU9IsDwYMrpMJZRsUU0LKSbptq0qlDGDfYNsLjnc4qwdN/EkEh+4wg/J/zN8iil1
+ xlwuWQ6NZPvgPwYKuJlnMsrbNTqdqZqc42WkN2qHOBHhJRQd3yGUcF7wGd6FSbIP/yxwnMpZAhC
+ rKl5rmzMFv9kcxfgHvOAOr2/azbLsqjDWlu9ttiNXwndkAwaNNYC5DV/MvlqTJi6KhmwVYg==
+X-Received: by 2002:a05:6512:1585:b0:5c0:4e3:a416 with SMTP id
+ 2adb3069b0e04-5c1bc68009emr9798890e87.1.1796100968756; 
+ Mon, 30 Nov 2026 20:56:08 -0800 (PST)
+X-Received: by 2002:a05:6512:1585:b0:5c0:4e3:a416 with SMTP id
+ 2adb3069b0e04-5c1bc68009emr9798864e87.1.1796100968253; 
+ Mon, 30 Nov 2026 20:56:08 -0800 (PST)
 Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c1bd0563casm8668638e87.67.2026.11.30.20.55.59
+ 2adb3069b0e04-5c1bd0563casm8668638e87.67.2026.11.30.20.56.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 20:56:00 -0800 (PST)
+ Mon, 30 Nov 2026 20:56:06 -0800 (PST)
 From: mpenttil@redhat.com
 To: linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
@@ -83,17 +83,17 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Michal Hocko <mhocko@suse.com>, Lyude Paul <lyude@redhat.com>,
  Danilo Krummrich <dakr@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v18 04/14] mm/hmm: do the plumbing for HMM to participate in
- migration
-Date: Tue,  1 Dec 2026 06:55:21 +0200
-Message-ID: <20261201045531.3622535-5-mpenttil@redhat.com>
+Subject: [PATCH v18 06/14] mm/hmm: migrate collection in HMM pagewalk - pte
+ level
+Date: Tue,  1 Dec 2026 06:55:23 +0200
+Message-ID: <20261201045531.3622535-7-mpenttil@redhat.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201045531.3622535-1-mpenttil@redhat.com>
 References: <20261201045531.3622535-1-mpenttil@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: h_wZUc1HQnZrMd9fpV-VzFWdRfQGh7mxF04TTuLbr6o_1796100962
+X-Mimecast-MFC-PROC-ID: IqRRTFlCDSgz9SCzrJKM6j5EcGOwaeWzbC9A4G0BFWs_1796100969
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -117,26 +117,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mika Penttilä <mpenttil@redhat.com>
 
-Do the preparations in hmm_range_fault() and pagewalk callbacks to
-do the "collecting" part of migration, needed for migration.
+Implement the needed hmm_vma_handle_migrate_prepare() function
+which is mostly carried over from migrate_device.c's
+migrate_vma_collect_pmd() function.
 
-These steps include locking for pmd/pte if migrating, and calling the
-still dummy hmm_vma_handle_migrate_prepare_pmd() and
-hmm_vma_handle_migrate_prepare()  functions in the pagewalk.
+Also implement hmm_migrate_split_folio(), for splitting pte mapped large
+folios. Compared with migrate_vma_split_folio() in migrate_device.c it
+takes the folio reference before dropping the page table lock, only
+trylocks the folio, and splits the fault folio at the fault page with
+split_huge_page(), so the caller's lock and reference stay on the folio
+holding the fault page. The old migrate_vma_collect*() code is removed
+once migration switches over to the HMM pagewalk, later in the series.
 
-When doing migration, have to have pmd/pte table locked for the
-duration of both hmm_vma_handle*() and hmm_vma_handle_migrate_prepare*()
-walks, and unlock when handling the faults.
+As in the pending "mm/migrate_device: do not migrate a uffd-protected
+zero page", a zero page whose uffd state would be lost is not collected.
+As in Chris Mason's pending fix for migrate_vma_collect_pmd(), a KSM
+folio is not collected: KSM maps a KSM folio before rmap walks can find
+the mapping, so rmap_walk_ksm() may miss the pte when restoring the
+migration entry, leaving a stale one behind.
 
-Besides the locking and the stub calls, when migrating hmm_pfns_fill()
-marks holes in anonymous vmas with HMM_PFN_MIGRATE (and
-HMM_PFN_COMPOUND for a pmd sized hole with MIGRATE_VMA_SELECT_COMPOUND),
-as migrate_vma_collect_hole() does, and a fault is recorded by the walk
-callback and handled outside the walk with the page table locks
-dropped. The HMM_FAULT_UNLOCKED path now leaves the loop instead of
-returning, so every exit goes through hmm_vma_post_range_fault(). It
-does nothing there: that path doesn't migrate, since migration refuses
-mmap lock drop.
+With HMM pagewalk based migration, the idea is that
+hmm_vma_handle_*() are responsible for faulting,
+and the pfn collecting part. hmm_vma_handle_migrate_prepare*()
+do the migration decisions (with HMM_PFN_MIGRATE), possibly split
+folios, and insert migration ptes/pmds.
+
+Collected folios stay locked while hmm_range_fault() may still fault
+other pages of the range. This cannot deadlock: only anonymous folios
+are collected, so no page cache or invalidate_lock ordering is involved,
+and when the walk faults it collects only folios mapped by this process
+alone (PageAnonExclusive), besides the fault folio. A folio shared with
+another process (e.g. after fork) could be reached through that mapping
+by another faulting walk, which would sleep on our folio lock while we
+may sleep on its, so it is left as reported. A write fault breaks the
+sharing first, so only read faults leave shared folios in place; that is
+the price of faulting in the same walk. An exclusive folio is reachable
+only through our migration entry, and walks waiting on each other's
+migration entries can't form a cycle: a walk stops when it records a
+fault, so it holds only what it collected before the check that led to
+the fault, and a walk that finds another walk's migration entry leaves
+it without waiting, so every wait goes to a walk that checked later (see
+hmm_migrate_collectable()). Only the faulting pte is faulted, never our
+own entries, and when faulting a swapcache folio still referenced by
+other swap entries is not collected. The walk itself only trylocks folio
+locks, also before splitting a folio. Reclaim and direct compaction
+under the fault only trylock folio locks too.
+
+When the pte lock has to be dropped to split a folio, the pmd may change
+under us, so the walk re-reads it and continues at the current address,
+as migrate_vma_setup() has always done: a changed pmd is handled for the
+whole range, and entries collected before that address stay collected
+and are released by finalize if their migration ptes are gone. When
+locking or splitting a folio fails, the rest of the pmd is not walked
+further, also as before.
+
+HMM pagewalk based migration is enabled in later commit, for
+now hmm_select_migrate() returns MIGRATE_VMA_SELECT_NONE.
 
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Jason Gunthorpe <jgg@nvidia.com>
@@ -148,485 +184,443 @@ Cc: Matthew Brost <matthew.brost@intel.com>
 Suggested-by: Alistair Popple <apopple@nvidia.com>
 Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
 ---
- mm/hmm.c | 302 ++++++++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 255 insertions(+), 47 deletions(-)
+ mm/hmm.c | 380 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 377 insertions(+), 3 deletions(-)
 
 diff --git a/mm/hmm.c b/mm/hmm.c
-index 35bbae71e19c..747319b4ae81 100644
+index 273d0e364fd7..359ed7c16f29 100644
 --- a/mm/hmm.c
 +++ b/mm/hmm.c
-@@ -29,6 +29,7 @@
- #include <linux/pci-p2pdma.h>
- #include <linux/mmu_notifier.h>
- #include <linux/memory_hotplug.h>
-+#include <asm/tlbflush.h>
- 
- #include "internal.h"
- 
-@@ -41,6 +42,16 @@ struct hmm_vma_walk {
- 	/* End of the range armed for migration, set when the vma is captured */
- 	unsigned long			end;
- 	unsigned long			last;
-+	/*
-+	 * For migration we need pte/pmd locked for the handle_* and
-+	 * prepare_* regions. While faulting we have to drop the locks
-+	 * and start again. ptelocked and pmdlocked hold the state
-+	 * and tell  if need to drop locks before faulting.
-+	 * ptl is the lock held for pte or pmd.
-+	 */
-+	bool				ptelocked;
-+	bool				pmdlocked;
-+	spinlock_t			*ptl;
- 	/* fault and lock drop related fields */
- 	bool				*mmlocked;
- 	unsigned long			fault_end;
-@@ -62,6 +73,10 @@ struct hmm_vma_walk {
+@@ -73,6 +73,19 @@ struct hmm_vma_walk {
   */
  #define HMM_FAULT_UNLOCKED	-ENOLCK
  
-+#define HMM_ASSERT_UNLOCKED(hmm_vma_walk)			\
-+	WARN_ON_ONCE((hmm_vma_walk)->ptelocked ||		\
-+		     (hmm_vma_walk)->pmdlocked)
++/*
++ * Internal results of hmm_vma_handle_migrate_prepare(), consumed by
++ * hmm_vma_walk_pmd() and never propagated. Both mean the pte lock was
++ * dropped: HMM_MIGRATE_REWALK after splitting a large folio, so the pmd
++ * range is walked again; HMM_MIGRATE_SKIP when a large folio can't be
++ * locked or split, so the rest of the pmd range is skipped (best effort).
++ */
++#define HMM_MIGRATE_REWALK	1
++#define HMM_MIGRATE_SKIP	2
 +
- enum {
- 	HMM_NEED_FAULT = 1 << 0,
- 	HMM_NEED_WRITE_FAULT = 1 << 1,
-@@ -75,14 +90,38 @@ enum {
- };
- 
- static int hmm_pfns_fill(unsigned long addr, unsigned long end,
--			 struct hmm_range *range, unsigned long cpu_flags)
-+			 struct hmm_vma_walk *hmm_vma_walk, unsigned long cpu_flags)
- {
-+	struct hmm_range *range = hmm_vma_walk->range;
- 	unsigned long i = (addr - range->start) >> PAGE_SHIFT;
-+	enum migrate_vma_info minfo;
-+	bool migrate = false;
++#define HMM_ASSERT_PTE_LOCKED(hmm_vma_walk, locked)		\
++	WARN_ON_ONCE((hmm_vma_walk)->ptelocked != (locked))
 +
-+	minfo = hmm_select_migrate(range);
-+	if (cpu_flags != HMM_PFN_ERROR) {
-+		if (minfo && (vma_is_anonymous(hmm_vma_walk->vma))) {
-+			cpu_flags |= HMM_PFN_MIGRATE;
-+			migrate = true;
-+		}
-+	}
-+
-+	if (migrate && thp_migration_supported() &&
-+	    (minfo & MIGRATE_VMA_SELECT_COMPOUND) &&
-+	    IS_ALIGNED(addr, HPAGE_PMD_SIZE) &&
-+	    IS_ALIGNED(end, HPAGE_PMD_SIZE) &&
-+		end-addr == HPAGE_PMD_SIZE) {
-+		range->hmm_pfns[i] &= HMM_PFN_INOUT_FLAGS;
-+		range->hmm_pfns[i] |= cpu_flags | HMM_PFN_COMPOUND;
-+		addr += PAGE_SIZE;
-+		i++;
-+		cpu_flags = 0;
-+	}
- 
- 	for (; addr < end; addr += PAGE_SIZE, i++) {
- 		range->hmm_pfns[i] &= HMM_PFN_INOUT_FLAGS;
- 		range->hmm_pfns[i] |= cpu_flags;
- 	}
-+
- 	return 0;
- }
- 
-@@ -102,6 +141,7 @@ static int hmm_record_fault(unsigned long addr, unsigned long end,
- 	struct hmm_vma_walk *hmm_vma_walk = walk->private;
- 
- 	WARN_ON_ONCE(!required_fault);
-+	HMM_ASSERT_UNLOCKED(hmm_vma_walk);
- 	hmm_vma_walk->last = addr;
- 	hmm_vma_walk->fault_end = end;
- 	hmm_vma_walk->required_fault = required_fault;
-@@ -186,11 +226,16 @@ static int hmm_vma_walk_hole(unsigned long addr, unsigned long end,
- 	if (!walk->vma) {
- 		if (required_fault || hmm_select_migrate(range))
- 			return -EFAULT;
--		return hmm_pfns_fill(addr, end, range, HMM_PFN_ERROR);
-+		return hmm_pfns_fill(addr, end, hmm_vma_walk, HMM_PFN_ERROR);
- 	}
--	if (required_fault)
-+	if (required_fault) {
-+		if (hmm_vma_walk->pmdlocked) {
-+			spin_unlock(hmm_vma_walk->ptl);
-+			hmm_vma_walk->pmdlocked = false;
-+		}
- 		return hmm_record_fault(addr, end, required_fault, walk);
--	return hmm_pfns_fill(addr, end, range, 0);
-+	}
-+	return hmm_pfns_fill(addr, end, hmm_vma_walk, 0);
- }
- 
- static inline unsigned long hmm_pfn_flags_order(unsigned long order)
-@@ -223,8 +268,13 @@ static int hmm_vma_handle_pmd(struct mm_walk *walk, unsigned long addr,
- 	cpu_flags = pmd_to_hmm_pfn_flags(range, pmd);
- 	required_fault =
- 		hmm_range_need_fault(hmm_vma_walk, hmm_pfns, npages, cpu_flags);
--	if (required_fault)
-+	if (required_fault) {
-+		if (hmm_vma_walk->pmdlocked) {
-+			spin_unlock(hmm_vma_walk->ptl);
-+			hmm_vma_walk->pmdlocked = false;
-+		}
- 		return hmm_record_fault(addr, end, required_fault, walk);
-+	}
- 
- 	pfn = pmd_pfn(pmd) + ((addr & ~PMD_MASK) >> PAGE_SHIFT);
- 	for (i = 0; addr < end; addr += PAGE_SIZE, i++, pfn++) {
-@@ -311,6 +361,7 @@ static int hmm_vma_handle_pte(struct mm_walk *walk, unsigned long addr,
- 			 */
- 			if (hmm_select_migrate(range))
- 				goto out;
-+			HMM_ASSERT_UNLOCKED(hmm_vma_walk);
- 			pte_unmap(ptep);
- 			hmm_vma_walk->last = addr;
- 			migration_entry_wait(walk->mm, pmdp, addr);
-@@ -318,7 +369,14 @@ static int hmm_vma_handle_pte(struct mm_walk *walk, unsigned long addr,
- 		}
- 
- 		/* Report error for everything else */
--		pte_unmap(ptep);
-+
-+		if (hmm_vma_walk->ptelocked) {
-+			pte_unmap_unlock(ptep, hmm_vma_walk->ptl);
-+			hmm_vma_walk->ptelocked = false;
-+		} else {
-+			pte_unmap(ptep);
-+		}
-+
- 		return -EFAULT;
- 	}
- 
-@@ -335,7 +393,13 @@ static int hmm_vma_handle_pte(struct mm_walk *walk, unsigned long addr,
- 	if (!vm_normal_page(walk->vma, addr, pte) &&
- 	    !is_zero_pfn(pte_pfn(pte))) {
- 		if (hmm_pte_need_fault(hmm_vma_walk, pfn_req_flags, 0)) {
--			pte_unmap(ptep);
-+			if (hmm_vma_walk->ptelocked) {
-+				pte_unmap_unlock(ptep, hmm_vma_walk->ptl);
-+				hmm_vma_walk->ptelocked = false;
-+			} else {
-+				pte_unmap(ptep);
-+			}
-+
- 			return -EFAULT;
- 		}
- 		new_pfn_flags = HMM_PFN_ERROR;
-@@ -348,7 +412,12 @@ static int hmm_vma_handle_pte(struct mm_walk *walk, unsigned long addr,
- 	return 0;
- 
- fault:
--	pte_unmap(ptep);
-+	if (hmm_vma_walk->ptelocked) {
-+		pte_unmap_unlock(ptep, hmm_vma_walk->ptl);
-+		hmm_vma_walk->ptelocked = false;
-+	} else {
-+		pte_unmap(ptep);
-+	}
- 	/* Fault any virtual address we were asked to fault */
- 	return hmm_record_fault(addr, end, required_fault, walk);
- }
-@@ -392,13 +461,18 @@ static int hmm_vma_handle_absent_pmd(struct mm_walk *walk, unsigned long start,
- 	required_fault = hmm_range_need_fault(hmm_vma_walk, hmm_pfns,
- 					      npages, 0);
- 	if (required_fault) {
--		if (softleaf_is_device_private(entry))
-+		if (softleaf_is_device_private(entry)) {
-+			if (hmm_vma_walk->pmdlocked) {
-+				spin_unlock(hmm_vma_walk->ptl);
-+				hmm_vma_walk->pmdlocked = false;
-+			}
- 			return hmm_record_fault(addr, end, required_fault, walk);
-+		}
- 		else
- 			return -EFAULT;
- 	}
- 
--	return hmm_pfns_fill(start, end, range, HMM_PFN_ERROR);
-+	return hmm_pfns_fill(start, end, hmm_vma_walk, HMM_PFN_ERROR);
- }
- #else
- static int hmm_vma_handle_absent_pmd(struct mm_walk *walk, unsigned long start,
-@@ -406,15 +480,58 @@ static int hmm_vma_handle_absent_pmd(struct mm_walk *walk, unsigned long start,
- 				     pmd_t pmd)
- {
- 	struct hmm_vma_walk *hmm_vma_walk = walk->private;
--	struct hmm_range *range = hmm_vma_walk->range;
- 	unsigned long npages = (end - start) >> PAGE_SHIFT;
- 
- 	if (hmm_range_need_fault(hmm_vma_walk, hmm_pfns, npages, 0))
- 		return -EFAULT;
--	return hmm_pfns_fill(start, end, range, HMM_PFN_ERROR);
-+	return hmm_pfns_fill(start, end, hmm_vma_walk, HMM_PFN_ERROR);
- }
+ #define HMM_ASSERT_UNLOCKED(hmm_vma_walk)			\
+ 	WARN_ON_ONCE((hmm_vma_walk)->ptelocked ||		\
+ 		     (hmm_vma_walk)->pmdlocked)
+@@ -555,6 +568,75 @@ static int hmm_vma_handle_absent_pmd(struct mm_walk *walk, unsigned long start,
  #endif  /* CONFIG_ARCH_HAS_PMD_SOFTLEAVES */
  
-+#ifdef CONFIG_DEVICE_MIGRATION
-+static int hmm_vma_handle_migrate_prepare_pmd(const struct mm_walk *walk,
-+					      pmd_t *pmdp,
-+					      unsigned long start,
-+					      unsigned long end,
-+					      unsigned long *hmm_pfn)
+ #ifdef CONFIG_DEVICE_MIGRATION
++/**
++ * __hmm_migrate_split_folio() - split a locked folio for migration
++ * @folio: the folio to split, locked and referenced by the caller
++ * @fault_page: fault page if any
++ *
++ * The fault folio is split at @fault_page, so the caller's lock and reference
++ * stay on the folio containing @fault_page. For any other folio our lock and
++ * reference are dropped, whether or not the split succeeds.
++ *
++ * Return: 0 on success, or the split_huge_page() / split_folio() error.
++ */
++static int __hmm_migrate_split_folio(struct folio *folio,
++				     struct page *fault_page)
 +{
-+	/* Collection is implemented by later patches */
-+	return 0;
++	int ret;
++
++	if (fault_page && folio == page_folio(fault_page))
++		return split_huge_page(fault_page);
++
++	/* Found large under the page table lock and locked since: still large */
++	ret = folio_test_large(folio) ? split_folio(folio) : 0;
++	folio_unlock(folio);
++	folio_put(folio);
++	return ret;
 +}
 +
-+static int hmm_vma_handle_migrate_prepare(const struct mm_walk *walk,
-+					  pmd_t *pmdp,
-+					  pte_t *ptep,
-+					  unsigned long addr,
-+					  unsigned long *hmm_pfn,
-+					  bool *unmapped)
++/**
++ * hmm_migrate_split_folio() - drop the pte lock and split a THP folio
++ * @folio: the folio to split
++ * @fault_page: struct page associated with the fault if any
++ * @hmm_vma_walk: walk in progress
++ * @ptep: pte_t * for unmap and unlock ptl
++ *
++ * Always drops the pte lock associated with @ptep.
++ *
++ * Return: 0 on success, -EBUSY if the folio is locked by someone else, or the
++ * split_huge_page() / split_folio() error.
++ */
++static int hmm_migrate_split_folio(struct folio *folio,
++				   struct page *fault_page,
++				   struct hmm_vma_walk *hmm_vma_walk,
++				   pte_t *ptep)
 +{
-+	/* Collection is implemented by later patches */
-+	return 0;
-+}
++	struct folio *fault_folio = fault_page ? page_folio(fault_page) : NULL;
++	bool locked = true;
 +
-+#else
-+static int hmm_vma_handle_migrate_prepare_pmd(const struct mm_walk *walk,
-+					      pmd_t *pmdp,
-+					      unsigned long start,
-+					      unsigned long end,
-+					      unsigned long *hmm_pfn)
-+{
-+	return 0;
-+}
++	/*
++	 * Take the reference while still holding the PTE lock, so the folio
++	 * cannot be freed once the lock is dropped. As at collection, only
++	 * trylock: other collected folios may be held locked, so sleeping
++	 * here could deadlock. A busy folio is just not migrated. The fault
++	 * folio is already referenced and locked by do_swap_page().
++	 */
++	if (folio != fault_folio) {
++		folio_get(folio);
++		locked = folio_trylock(folio);
++	}
 +
-+static int hmm_vma_handle_migrate_prepare(const struct mm_walk *walk,
-+					  pmd_t *pmdp,
-+					  pte_t *ptep,
-+					  unsigned long addr,
-+					  unsigned long *hmm_pfn,
-+					  bool *unmapped)
-+{
-+	return 0;
-+}
-+
-+#endif
-+
- static int hmm_vma_capture_migrate_range(unsigned long start,
- 					 unsigned long end,
- 					 struct mm_walk *walk)
-@@ -495,48 +612,118 @@ static int hmm_vma_walk_pmd(pmd_t *pmdp,
- {
- 	struct hmm_vma_walk *hmm_vma_walk = walk->private;
- 	struct hmm_range *range = hmm_vma_walk->range;
--	unsigned long *hmm_pfns =
--		&range->hmm_pfns[(start - range->start) >> PAGE_SHIFT];
- 	unsigned long npages = (end - start) >> PAGE_SHIFT;
-+	struct mm_struct *mm = walk->vma->vm_mm;
-+	unsigned long *hmm_pfns, *hmm_pfns_start;
-+	enum migrate_vma_info minfo;
- 	unsigned long addr = start;
-+	bool unmapped = false;
-+	unsigned long i;
- 	pte_t *ptep;
- 	pmd_t pmd;
-+	int r = 0;
- 
-+	minfo = hmm_select_migrate(range);
-+	hmm_pfns_start = &range->hmm_pfns[(start - range->start) >> PAGE_SHIFT];
- again:
--	pmd = pmdp_get_lockless(pmdp);
--	if (pmd_none(pmd))
--		return hmm_vma_walk_hole(start, end, -1, walk);
-+	hmm_pfns = &range->hmm_pfns[(addr - range->start) >> PAGE_SHIFT];
++	pte_unmap_unlock(ptep, hmm_vma_walk->ptl);
 +	hmm_vma_walk->ptelocked = false;
-+	hmm_vma_walk->pmdlocked = false;
 +
-+	if (minfo) {
-+		hmm_vma_walk->ptl = pmd_lock(mm, pmdp);
-+		hmm_vma_walk->pmdlocked = true;
-+		pmd = pmdp_get(pmdp);
-+	} else
-+		pmd = pmdp_get_lockless(pmdp);
-+
-+	if (pmd_none(pmd)) {
-+		r = hmm_vma_walk_hole(start, end, -1, walk);
-+
-+		if (hmm_vma_walk->pmdlocked) {
-+			spin_unlock(hmm_vma_walk->ptl);
-+			hmm_vma_walk->pmdlocked = false;
-+		}
-+		return r;
-+	}
- 
- 	if (thp_migration_supported() && pmd_is_migration_entry(pmd)) {
-+		unsigned int required_fault =
-+			hmm_range_need_fault(hmm_vma_walk, hmm_pfns_start, npages, 0);
-+
-+		if (hmm_vma_walk->pmdlocked) {
-+			spin_unlock(hmm_vma_walk->ptl);
-+			hmm_vma_walk->pmdlocked = false;
-+		}
-+
- 		/* Someone else's migration: when migrating, don't wait (see pte level) */
--		if (!hmm_select_migrate(range) &&
--		    hmm_range_need_fault(hmm_vma_walk, hmm_pfns, npages, 0)) {
-+		if (required_fault && !minfo) {
- 			hmm_vma_walk->last = addr;
- 			pmd_migration_entry_wait(walk->mm, pmdp);
- 			return -EBUSY;
- 		}
--		return hmm_pfns_fill(start, end, range, 0);
-+		for (i = 0; start < end; start += PAGE_SIZE, i++)
-+			hmm_pfns_start[i] &= HMM_PFN_INOUT_FLAGS;
-+
-+		return 0;
- 	}
- 
--	if (!pmd_present(pmd))
--		return hmm_vma_handle_absent_pmd(walk, start, end, hmm_pfns,
--						 pmd);
-+	if (pmd_trans_huge(pmd) || !pmd_present(pmd)) {
-+		if (!pmd_present(pmd)) {
-+			r = hmm_vma_handle_absent_pmd(walk, start, end, hmm_pfns_start,
-+						      pmd);
-+			/* If not migrating we are done */
-+			if (r || !minfo) {
-+				if (hmm_vma_walk->pmdlocked) {
-+					spin_unlock(hmm_vma_walk->ptl);
-+					hmm_vma_walk->pmdlocked = false;
-+				}
-+				return r;
-+			}
-+		}
- 
--	if (pmd_trans_huge(pmd)) {
--		/*
--		 * No need to take pmd_lock here, even if some other thread
--		 * is splitting the huge pmd we will get that event through
--		 * mmu_notifier callback.
--		 *
--		 * So just read pmd value and check again it's a transparent
--		 * huge or device mapping one and compute corresponding pfn
--		 * values.
--		 */
--		pmd = pmdp_get_lockless(pmdp);
--		if (!pmd_trans_huge(pmd))
--			goto again;
-+		if (pmd_trans_huge(pmd)) {
-+			/*
-+			 * No need to take pmd_lock here if not migrating,
-+			 * even if some other thread is splitting the huge
-+			 * pmd we will get that event through mmu_notifier callback.
-+			 *
-+			 * So just read pmd value and check again it's a transparent
-+			 * huge or device mapping one and compute corresponding pfn
-+			 * values.
-+			 */
-+
-+			if (!minfo) {
-+				pmd = pmdp_get_lockless(pmdp);
-+				if (!pmd_trans_huge(pmd))
-+					goto again;
-+			}
-+
-+			r = hmm_vma_handle_pmd(walk, start, end, hmm_pfns_start, pmd);
-+
-+			/* If not migrating we are done */
-+			if (r || !minfo) {
-+				if (hmm_vma_walk->pmdlocked) {
-+					spin_unlock(hmm_vma_walk->ptl);
-+					hmm_vma_walk->pmdlocked = false;
-+				}
-+				return r;
-+			}
-+		}
-+
-+		r = hmm_vma_handle_migrate_prepare_pmd(walk, pmdp, start, end, hmm_pfns_start);
- 
--		return hmm_vma_handle_pmd(walk, addr, end, hmm_pfns, pmd);
-+		if (hmm_vma_walk->pmdlocked) {
-+			spin_unlock(hmm_vma_walk->ptl);
-+			hmm_vma_walk->pmdlocked = false;
-+		}
-+
-+		return r;
++	if (!locked) {
++		folio_put(folio);
++		return -EBUSY;
 +	}
 +
-+	if (hmm_vma_walk->pmdlocked) {
-+		spin_unlock(hmm_vma_walk->ptl);
-+		hmm_vma_walk->pmdlocked = false;
++	return __hmm_migrate_split_folio(folio, fault_page);
++}
++
+ /*
+  * Due to dropping ptl locks for splitting for instance, would we
+  * overwrite already collected pfns? This could happen when pmd
+@@ -603,6 +685,29 @@ static void hmm_vma_handle_migrate_prepare_rollback(const struct hmm_vma_walk *h
  	}
+ }
  
- 	/*
-@@ -546,24 +733,45 @@ static int hmm_vma_walk_pmd(pmd_t *pmdp,
- 	 * recover.
- 	 */
- 	if (pmd_bad(pmd)) {
--		if (hmm_range_need_fault(hmm_vma_walk, hmm_pfns, npages, 0))
-+		if (hmm_range_need_fault(hmm_vma_walk, hmm_pfns_start, npages, 0))
- 			return -EFAULT;
--		return hmm_pfns_fill(start, end, range, HMM_PFN_ERROR);
-+		return hmm_pfns_fill(start, end, hmm_vma_walk, HMM_PFN_ERROR);
- 	}
- 
--	ptep = pte_offset_map(pmdp, addr);
-+	if (minfo) {
-+		ptep = pte_offset_map_lock(mm, pmdp, addr, &hmm_vma_walk->ptl);
-+		if (ptep)
-+			hmm_vma_walk->ptelocked = true;
-+	} else {
-+		ptep = pte_offset_map(pmdp, addr);
-+	}
- 	if (!ptep)
- 		goto again;
++/*
++ * Collected folios stay locked while hmm_range_fault() faults other pages
++ * of the range. When faulting, collect only the fault folio and folios
++ * mapped by this process alone (PageAnonExclusive): a shared folio can be
++ * reached by another faulting walk, which would sleep on our lock while we
++ * sleep on its. A write fault breaks the sharing first, so only read faults
++ * on still shared pages (after fork, or KSM) leave them in place: a rare,
++ * deliberate trade-off.
++ *
++ * An exclusive folio is reachable only through our migration entry, and
++ * waits on those can't form a cycle: a walk stops when it records a fault
++ * and leaves other walks' entries alone, so every wait goes to a walk that
++ * checked later.
++ */
++static bool hmm_migrate_collectable(const struct hmm_range *range,
++				    struct page *page,
++				    struct folio *fault_folio)
++{
++	if (!(range->default_flags & HMM_PFN_REQ_FAULT))
++		return true;
++	return page_folio(page) == fault_folio || PageAnonExclusive(page);
++}
 +
- 	for (; addr < end; addr += PAGE_SIZE, ptep++, hmm_pfns++) {
--		int r;
- 
- 		r = hmm_vma_handle_pte(walk, addr, end, pmdp, ptep, hmm_pfns);
- 		if (r) {
--			/* hmm_vma_handle_pte() did pte_unmap() */
-+			/* hmm_vma_handle_pte() did pte_unmap() / pte_unmap_unlock */
-+			if (unmapped)
-+				flush_tlb_range(walk->vma, start, addr);
- 			return r;
- 		}
-+
-+		/* Collection is added by later patches: a no-op until then */
-+		hmm_vma_handle_migrate_prepare(walk, pmdp, ptep, addr, hmm_pfns, &unmapped);
- 	}
--	pte_unmap(ptep - 1);
-+
-+	if (unmapped)
-+		flush_tlb_range(walk->vma, start, addr);
-+
-+	if (hmm_vma_walk->ptelocked) {
-+		pte_unmap_unlock(ptep - 1, hmm_vma_walk->ptl);
-+		hmm_vma_walk->ptelocked = false;
-+	} else {
-+		pte_unmap(ptep - 1);
-+	}
-+
+ static int hmm_vma_handle_migrate_prepare_pmd(const struct mm_walk *walk,
+ 					      pmd_t *pmdp,
+ 					      unsigned long start,
+@@ -613,6 +718,10 @@ static int hmm_vma_handle_migrate_prepare_pmd(const struct mm_walk *walk,
  	return 0;
  }
  
-@@ -710,7 +918,7 @@ static int hmm_vma_walk_test(unsigned long start, unsigned long end,
- 				 (end - start) >> PAGE_SHIFT, 0))
- 		return -EFAULT;
++/*
++ * Install migration entries if migration requested, either from fault
++ * or migrate paths.
++ */
+ static int hmm_vma_handle_migrate_prepare(const struct mm_walk *walk,
+ 					  pmd_t *pmdp,
+ 					  pte_t *ptep,
+@@ -620,8 +729,240 @@ static int hmm_vma_handle_migrate_prepare(const struct mm_walk *walk,
+ 					  unsigned long *hmm_pfn,
+ 					  bool *unmapped)
+ {
+-	/* Collection is implemented by later patches */
++	struct hmm_vma_walk *hmm_vma_walk = walk->private;
++	struct hmm_range *range = hmm_vma_walk->range;
++	struct migrate_vma *migrate = range->migrate;
++	struct mm_struct *mm = walk->vma->vm_mm;
++	struct folio *fault_folio = NULL;
++	enum migrate_vma_info minfo;
++	struct dev_pagemap *pgmap;
++	bool anon_exclusive;
++	struct folio *folio;
++	unsigned long pfn;
++	struct page *page;
++	softleaf_t entry;
++	pte_t pte, swp_pte;
++	bool writable = false;
++
++	/* Do we want to migrate at all? */
++	minfo = hmm_select_migrate(range);
++	if (!minfo)
++		return 0;
++
++	HMM_ASSERT_PTE_LOCKED(hmm_vma_walk, true);
++
++	fault_folio = migrate->fault_page ?
++		page_folio(migrate->fault_page) : NULL;
++
++	pte = ptep_get(ptep);
++
++	if (pte_none(pte)) {
++		if (vma_is_anonymous(walk->vma)) {
++			*hmm_pfn &= HMM_PFN_INOUT_FLAGS;
++			*hmm_pfn |= HMM_PFN_MIGRATE;
++			goto out;
++		}
++	}
++
++	/*
++	 * NUMA hinting (protnone) entries are not reported valid, but the
++	 * page can still be migrated as is.
++	 */
++	if (!(hmm_pfn[0] & HMM_PFN_VALID) &&
++	    !(pte_present(pte) && pte_protnone(pte)))
++		goto out;
++
++	if (!pte_present(pte)) {
++		/*
++		 * Only care about unaddressable device page special
++		 * page table entry. Other special swap entries are not
++		 * migratable, and we ignore regular swapped page.
++		 */
++		entry = softleaf_from_pte(pte);
++		if (!softleaf_is_device_private(entry))
++			goto out;
++
++		if (!(minfo & MIGRATE_VMA_SELECT_DEVICE_PRIVATE))
++			goto out;
++
++		page = softleaf_to_page(entry);
++		folio = page_folio(page);
++		if (folio->pgmap->owner != migrate->pgmap_owner)
++			goto out;
++
++		pfn = page_to_pfn(page);
++		if (softleaf_is_device_private_write(entry))
++			writable = true;
++	} else {
++		pfn = pte_pfn(pte);
++		if (is_zero_pfn(pfn) &&
++		    (minfo & MIGRATE_VMA_SELECT_SYSTEM)) {
++			/* Like pte_none(): only anonymous memory can be populated */
++			if (!vma_is_anonymous(walk->vma))
++				goto out;
++			/* Nothing carries the uffd state of the zero page over */
++			if (userfaultfd_protected(walk->vma) && pte_uffd(pte))
++				goto out;
++			*hmm_pfn &= HMM_PFN_INOUT_FLAGS;
++			*hmm_pfn |= HMM_PFN_MIGRATE;
++			goto out;
++		}
++		page = vm_normal_page(walk->vma, addr, pte);
++		if (page && !is_zone_device_page(page) &&
++		    !(minfo & MIGRATE_VMA_SELECT_SYSTEM)) {
++			goto out;
++		} else if (page && is_device_coherent_page(page)) {
++			pgmap = page_pgmap(page);
++
++			if (!(minfo &
++			      MIGRATE_VMA_SELECT_DEVICE_COHERENT) ||
++			    pgmap->owner != migrate->pgmap_owner)
++				goto out;
++		}
++
++		folio = page ? page_folio(page) : NULL;
++		/*
++		 * Only anonymous memory can be migrated to device memory.
++		 * Check before splitting.
++		 */
++		if (!folio || !folio_test_anon(folio))
++			goto out;
++
++		writable = pte_write(pte);
++	}
++
++	if (!hmm_migrate_collectable(range, page, fault_folio))
++		goto out;
++	if (folio_test_large(folio)) {
++		int ret;
++
++		ret = hmm_migrate_split_folio(folio, migrate->fault_page,
++					      hmm_vma_walk, ptep);
++		if (ret)
++			goto out_skip;
++		return HMM_MIGRATE_REWALK;
++	}
++
++	/*
++	 * By getting a reference on the folio we pin it and that blocks
++	 * any kind of migration. Side effect is that it "freezes" the
++	 * pte.
++	 *
++	 * We drop this reference after isolating the folio from the lru
++	 * for non device folio (device folio are not on the lru and thus
++	 * can't be dropped from it).
++	 */
++	folio = page_folio(page);
++	folio_get(folio);
++
++	/*
++	 * We rely on folio_trylock() to avoid deadlock between
++	 * concurrent migrations where each is waiting on the others
++	 * folio lock. If we can't immediately lock the folio we fail this
++	 * migration as it is only best effort anyway.
++	 *
++	 * If we can lock the folio it's safe to set up a migration entry
++	 * now. In the common case where the folio is mapped once in a
++	 * single process setting up the migration entry now is an
++	 * optimisation to avoid walking the rmap later with
++	 * try_to_migrate().
++	 */
++
++	if (fault_folio == folio || folio_trylock(folio)) {
++		/*
++		 * When faulting, a swapcache folio still referenced by other
++		 * swap entries isn't collected: faulting one of those entries
++		 * later in the walk, with no retry allowed, would block on the
++		 * lock we hold. It couldn't be migrated anyway (see
++		 * __migrate_device_pages()). Without faulting the swap cache is
++		 * left alone here and freed only when the folio is migrated.
++		 */
++		if ((range->default_flags & HMM_PFN_REQ_FAULT) &&
++		    folio_test_swapcache(folio) && !folio_free_swap(folio)) {
++			if (fault_folio != folio)
++				folio_unlock(folio);
++			folio_put(folio);
++			goto out;
++		}
++
++		/*
++		 * rmap_walk_ksm() may not find this pte to restore the
++		 * migration entry later.
++		 */
++		if (folio_test_ksm(folio)) {
++			if (fault_folio != folio)
++				folio_unlock(folio);
++			folio_put(folio);
++			goto out;
++		}
++
++		anon_exclusive = folio_test_anon(folio) &&
++			PageAnonExclusive(page);
++
++		if (pte_present(pte))
++			flush_cache_page(walk->vma, addr, pfn);
++
++		if (anon_exclusive) {
++			pte = ptep_clear_flush(walk->vma, addr, ptep);
++
++			if (folio_try_share_anon_rmap_pte(folio, page)) {
++				set_pte_at(mm, addr, ptep, pte);
++				if (fault_folio != folio)
++					folio_unlock(folio);
++				folio_put(folio);
++				goto out;
++			}
++		} else {
++			pte = ptep_get_and_clear(mm, addr, ptep);
++		}
++
++		if (pte_present(pte) && pte_dirty(pte))
++			folio_mark_dirty(folio);
++
++		/* Setup special migration page table entry */
++		if (writable)
++			entry = make_writable_migration_entry(pfn);
++		else if (anon_exclusive)
++			entry = make_readable_exclusive_migration_entry(pfn);
++		else
++			entry = make_readable_migration_entry(pfn);
++
++		if (pte_present(pte)) {
++			if (pte_young(pte))
++				entry = make_migration_entry_young(entry);
++			if (pte_dirty(pte))
++				entry = make_migration_entry_dirty(entry);
++		}
++
++		swp_pte = swp_entry_to_pte(entry);
++		if (pte_present(pte)) {
++			if (pte_soft_dirty(pte))
++				swp_pte = pte_swp_mksoft_dirty(swp_pte);
++			if (pte_uffd(pte))
++				swp_pte = pte_swp_mkuffd(swp_pte);
++		} else {
++			if (pte_swp_soft_dirty(pte))
++				swp_pte = pte_swp_mksoft_dirty(swp_pte);
++			if (pte_swp_uffd(pte))
++				swp_pte = pte_swp_mkuffd(swp_pte);
++		}
++
++		set_pte_at(mm, addr, ptep, swp_pte);
++		folio_remove_rmap_pte(folio, page, walk->vma);
++		folio_put(folio);
++		*hmm_pfn |= HMM_PFN_VALID | HMM_PFN_MIGRATE;
++		if (writable)
++			*hmm_pfn |= HMM_PFN_WRITE;
++		if (pte_present(pte))
++			*unmapped = true;
++	} else {
++		folio_put(folio);
++	}
++out:
+ 	return 0;
++out_skip:
++	/* Lock or split failed: the caller skips the rest of the pmd (best effort) */
++	return HMM_MIGRATE_SKIP;
+ }
  
--	hmm_pfns_fill(start, end, range, HMM_PFN_ERROR);
-+	hmm_pfns_fill(start, end, hmm_vma_walk, HMM_PFN_ERROR);
+ #else
+@@ -880,6 +1221,7 @@ static int hmm_vma_walk_pmd(pmd_t *pmdp,
+ 	} else {
+ 		ptep = pte_offset_map(pmdp, addr);
+ 	}
++	/* The pte table is gone: re-read the pmd and continue at addr */
+ 	if (!ptep)
+ 		goto again;
  
- 	/* Skip this vma and continue processing the next vma. */
- 	return 1;
-@@ -862,9 +1070,9 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
- 			hmm_vma_migrate_disarm(&hmm_vma_walk);
- 			ret = hmm_do_fault(mm, &hmm_vma_walk);
- 			if (ret == HMM_FAULT_UNLOCKED) {
--				if (fatal_signal_pending(current))
--					return -EINTR;
--				return -EBUSY;
-+				ret = fatal_signal_pending(current) ? -EINTR :
-+					-EBUSY;
-+				break;
- 			}
- 			/*
- 			 * A fault can return without making the entry present
+@@ -893,8 +1235,40 @@ static int hmm_vma_walk_pmd(pmd_t *pmdp,
+ 			return r;
+ 		}
+ 
+-		/* Collection is added by later patches: a no-op until then */
+-		hmm_vma_handle_migrate_prepare(walk, pmdp, ptep, addr, hmm_pfns, &unmapped);
++		r = hmm_vma_handle_migrate_prepare(walk, pmdp, ptep, addr, hmm_pfns, &unmapped);
++		if (r == HMM_MIGRATE_REWALK) {
++			HMM_ASSERT_UNLOCKED(hmm_vma_walk);
++			if (unmapped) {
++				flush_tlb_range(walk->vma, start, addr);
++				unmapped = false;
++			}
++			/*
++			 * The pte lock was dropped and the pmd may have changed:
++			 * re-read it and continue at addr, as migrate_vma_setup()
++			 * has always done. A changed pmd is handled for the whole
++			 * range. Entries collected before addr are not revisited:
++			 * if their migration ptes are gone meanwhile, finalize
++			 * releases them (see
++			 * hmm_vma_handle_migrate_prepare_rollback()).
++			 */
++			goto again;
++		}
++		if (r == HMM_MIGRATE_SKIP) {
++			/*
++			 * Locking or splitting the folio failed, and the split
++			 * helper already dropped the PTE lock. addr keeps its
++			 * valid pfn. The rest of the pmd range is not walked
++			 * further, as migrate_vma_setup() has always done:
++			 * entries there keep what an earlier pass wrote, and
++			 * entries already collected stay collected. When
++			 * migrating, collection and faulting are best effort
++			 * (see hmm_range_fault()).
++			 */
++			HMM_ASSERT_UNLOCKED(hmm_vma_walk);
++			if (unmapped)
++				flush_tlb_range(walk->vma, start, addr);
++			return 0;
++		}
+ 	}
+ 
+ 	if (unmapped)
 -- 
 2.55.0
 
