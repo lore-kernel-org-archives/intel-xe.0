@@ -2,42 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F6B606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 23:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F26D60A6F7F
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 23:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKR/iyRp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b54AmjHP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 535D510EAA4;
-	Tue,  1 Dec 2026 23:30:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66DC310EAA4
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 23:30:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2261C452B0;
- Tue,  1 Dec 2026 23:30:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA89E1F000C1;
- Tue,  1 Dec 2026 23:30:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796167821;
- bh=WigymVCmpOxPAV6T6G1+bLyjFwTFk1x/WfLoWthG3KI=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cKR/iyRpRatyf5PUW7WnAdRXGML8M3gXov+8DM3rz2jbZLKgF9RUGmGzgXV8KT6cO
- QdRr4lEApyeL2YB7LQuB6EQI8aWx5urRXp9PdHUIhGzS+U+ZiaEGZrtmL/KubKR1jw
- 3nZrSGmcNBedjEFtU54ruxVXLoz3nK5Mi02L88oXcxGAVV/otcLNP4Anr7jo7n8oQY
- IHLjo6YbMvL++YWRr1eZd7ynGthL8jln2STw7fkeJTyPKnxy4PynBeJUQ0M6Jvc3DH
- aNVmHUEKYTlJ4Vr5bUcOMfwq0RmTrcsD3vDiiL0QZfongzPTnzwPxF7ExnY2sjbyvv
- 3KQf6pM1/dQ3Q==
-Message-ID: <sashiko-outbox-244390@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RESEND PATCH v3 1/3] drm/xe/forcewake: add delayed release
- with hysteresis
-To: "Zongyao Bai" <zongyao.bai@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261201230744.680448-2-zongyao.bai@intel.com>
-References: <20261201230744.680448-1-zongyao.bai@intel.com>
- <20261201230744.680448-2-zongyao.bai@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 23:30:20 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 331CC10EA88;
+	Tue,  1 Dec 2026 23:49:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EDD0E10E20C;
+ Tue,  1 Dec 2026 23:49:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796168962; x=1827704962;
+ h=from:to:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=GVlXIdgFchtTHS6cvvW3lr8k5ajv0tSf61gUrA15X38=;
+ b=b54AmjHPYyCsJvXX76+wZqw7cFeBUZc3KKbsxIBfnRATRLbHEkABju3L
+ Qd2xzGVN5m2mRmGsDVRwbbC9+muunBEvhB06RzuqZKXhpNLxLXofV5lEb
+ A2Tq4KexB6elfBSWm7JolpYZ6Llk8Hv8bosooj4nfQAwqnygEAGWmtkip
+ ZeySiPhnXpQLBcVZPSlJXHxysojB9yQV9cX5W4+L8vmh3gBNCYUTrIIXr
+ y25isqeFBAShthQ6ezE1eo6nGSfIYT54xKdNkz3KghKGEFDSGT+HxyyyU
+ Bx8K/sY3cX4XkPOm5QlmfN0KOViVLtyFU3UJA69NTWBC2E1TRPFqsAOFX A==;
+X-CSE-ConnectionGUID: NAHut/QpRvG8CImXMeVAUg==
+X-CSE-MsgGUID: jgwU9uedT2mXLsq2OmtDsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977333"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4977333"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 15:49:21 -0800
+X-CSE-ConnectionGUID: chcZE4JFTe2oanrXedWx2w==
+X-CSE-MsgGUID: GeM+6v0FTWWK+pKV+/lpKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919900"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 15:49:21 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH v4 00/33] drm/ttm,
+ drm/xe: Avoid foreground high-order reclaim and defragment
+ sub-optimally backed BOs
+Date: Tue,  1 Dec 2026 15:48:42 -0800
+Message-Id: <20261201234915.3305331-1-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,71 +61,140 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe/forcewake: unflushed delayed release across PCIe FLR
-  in xe_gt_flr_prepare()
---
+The overarching goal of this series is to never enter reclaim for
+higher-order allocations in the foreground - i.e., on any user-facing
+path (gem_create, BO moves / validation, exec, faults) where a stall
+could ultimately delay a page flip. Foreground allocations try the
+beneficial order opportunistically and fall back to lower orders rather
+than entering direct reclaim / compaction. The aggressive reclaim needed
+to obtain high-order pages is pushed into the background (defrag), and
+that work is likewise done outside the dma-resv lock, since holding the
+reservation while reclaiming could just as easily stall a page flip.
+Keeping the dma-resv hold time as short as possible remains desirable
+and falls out of the same design.
 
-commit 2e2963541af2cb3833279db65dd42d66d442d570
-Author: Zongyao Bai <zongyao.bai@intel.com>
+Two related mechanisms fall out of that goal:
 
-drm/xe/forcewake: add delayed release with hysteresis
+ - Out-of-lock backing. Page allocation and DMA mapping are the dominant
+   cost of gem_create and of BO moves, and doing them under the dma-resv
+   lock serializes otherwise-independent clients. This series preallocates
+   the backing pages (and, where applicable, builds the DMA/IOVA mapping)
+   outside the lock, then transfers the result into the BO under a brief
+   lock hold. Foreground preallocation backs off reclaim at the beneficial
+   order, so the user gets a fast IOCTL return even under memory pressure.
 
-This commit adds xe_force_wake_put_delay() and a delayed work item to
-keep forcewake domains awake for a short hysteresis window after their
-last reference is dropped.
+ - Page defragmentation. A BO allocated without high-order reclaim may
+   end up with scattered, sub-optimally-ordered backing, costing TLB
+   efficiency for its entire lifetime. TTM grows the plumbing to track
+   order-failure and to re-back a populated BO in place at the beneficial
+   order, and Xe wires up a background delayed worker that is allowed to
+   reclaim aggressively for high-order pages - outside the dma-resv lock -
+   and then promotes such BOs on the GPU under a brief lock hold, off the
+   hot path and without stalling the submitting thread or the display.
 
-> diff --git a/drivers/gpu/drm/xe/xe_force_wake.c b/drivers/gpu/drm/xe/xe_f=
-orce_wake.c
-> index 197e2197bd0a3..1b69e8e1e8eb1 100644
-> --- a/drivers/gpu/drm/xe/xe_force_wake.c
-> +++ b/drivers/gpu/drm/xe/xe_force_wake.c
-[ ... ]
-> @@ -187,8 +223,13 @@ unsigned int __must_check xe_force_wake_get(struct x=
-e_force_wake *fw,
->  	spin_lock_irqsave(&fw->lock, flags);
->  	for_each_fw_domain_masked(domain, ref_rqst, fw, tmp) {
->  		if (!domain->ref++) {
-> -			awake_rqst |=3D BIT(domain->id);
-> -			domain_wake(gt, domain);
-> +			if (fw->delayed_domains & BIT(domain->id)) {
-> +				/* Still awake from a delayed release: reuse it. */
-> +				fw->delayed_domains &=3D ~BIT(domain->id);
-> +			} else {
-> +				awake_rqst |=3D BIT(domain->id);
-> +				domain_wake(gt, domain);
-> +			}
->  		}
->  		ref_incr |=3D BIT(domain->id);
->  	}
+Testing
+=======
 
-[Severity: Medium]
-What happens to domains in fw->delayed_domains across a PCIe FLR?
+ - 3D benchmarks on Ubuntu and on Android, with memory intentionally
+   fragmented by a separate program at launch (plus beneficial-order
+   error injection). BOs are initially backed at a sub-optimal order and
+   scores start lower; the background defrag worker then promotes the
+   backing to the beneficial order and scores climb back in line with the
+   unfragmented baseline.
+ - IGT:
+   https://patchwork.freedesktop.org/patch/739052/?series=170046&rev=2
 
-Even with commit "drm/xe/forcewake: flush delayed release at power and
-teardown boundaries" flushing delayed domains in xe_gt_suspend() and
-xe_gt_runtime_suspend(), xe_pci_reset_prepare() calls
-xe_device_suspend(xe, false, true) with flr =3D true, which runs
-xe_gt_flr_prepare() and skips xe_gt_suspend().
+Matt
 
-If a domain is in fw->delayed_domains when an FLR starts,
-fw->delayed_release_work can fire during the reset and time out waiting
-for a sleep ACK on a resetting device, or BIT(domain->id) can remain set
-in fw->delayed_domains into xe_pci_reset_done() -> xe_gt_resume() so that
-xe_force_wake_get() skips domain_wake() on a domain that hardware reset
-to sleep.
+v3:
+ - Fix valid raised raised by Sashiko on v2
+v4:
+ - Rebase + address v3 feedback
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201230744.6804=
-48-1-zongyao.bai@intel.com?part=3D1
+Matthew Brost (31):
+  drm/ttm/pool: Allow backing off reclaim at the beneficial order
+  drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
+  drm/ttm: Record sub-optimal page order allocations in ttm_tt
+  drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
+  drm/ttm: Support defragmentation moves
+  drm/ttm: Add fault injection for beneficial-order allocation failures
+  drm/ttm: Harvest beneficial-order pages on defragmentation moves
+  drm/ttm: Bound page (re)allocation per defragmentation move
+  drm/ttm: Preallocate beneficial-order defrag pages outside the lock
+  drm/ttm: Add full out-of-lock preallocation for ttm_pool_alloc()
+  drm/xe: Flush L2 asynchronously in xe_bo_trigger_rebind()
+  drm/xe: Track BOs backed at a sub-optimal page order
+  drm/xe: Add xe_migrate_copy_defrag() for on-GPU defrag copies
+  drm/xe: Handle defrag moves in xe_bo_move()
+  drm/xe: Skip self-copies for borrowed pages on defrag moves
+  drm/xe: Add a page defragmentation worker
+  drm/xe: Add defrag GT stats
+  drm/xe: Add Kconfig.profile options for BO defrag configuration
+  drm/xe: Defrag using out-of-lock page preallocation
+  drm/xe: Add defrag profiling tracepoints
+  drm/xe: Preallocate system BO backing outside the dma-resv lock
+  drm/xe: Add tracepoint for xe_gem_create_ioctl
+  drm/xe: Add IOVA-based xe_res_cursor variant
+  drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
+  drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
+  drm/xe: Add packed copy-step IOVA mapping for defrag
+  drm/xe: Blit src-natural to dst-packed for defrag-IOVA copies
+  drm/xe: Finalize defrag-IOVA moves with post-copy job
+  drm/xe: Grow the USM batch pool to 2M and map it via a single PDE
+  drm/xe: Add bo_defrag debugfs entry
+  drm/xe: Make BO defrag tunables configurable via sysfs
+
+Thomas Hellström (2):
+  drm/gpusvm: Add a DMA-mapping accounting callback
+  drm/xe: Add debugfs stats for DMA-mapped pages per order
+
+ drivers/gpu/drm/drm_gpusvm.c           |   41 +-
+ drivers/gpu/drm/ttm/ttm_bo.c           |  108 +-
+ drivers/gpu/drm/ttm/ttm_bo_util.c      |   23 +-
+ drivers/gpu/drm/ttm/ttm_pool.c         |  954 +++++++-
+ drivers/gpu/drm/ttm/ttm_tt.c           |   67 +
+ drivers/gpu/drm/xe/Kconfig.profile     |   36 +
+ drivers/gpu/drm/xe/tests/xe_bo.c       |    8 +-
+ drivers/gpu/drm/xe/tests/xe_dma_buf.c  |    4 +-
+ drivers/gpu/drm/xe/tests/xe_migrate.c  |   15 +-
+ drivers/gpu/drm/xe/xe_bo.c             | 2991 +++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_bo.h             |   33 +-
+ drivers/gpu/drm/xe/xe_bo_types.h       |    6 +
+ drivers/gpu/drm/xe/xe_debugfs.c        |   35 +
+ drivers/gpu/drm/xe/xe_device.c         |   37 +
+ drivers/gpu/drm/xe/xe_device_sysfs.c   |  122 +
+ drivers/gpu/drm/xe/xe_device_types.h   |   72 +
+ drivers/gpu/drm/xe/xe_dma_buf.c        |    3 +-
+ drivers/gpu/drm/xe/xe_ggtt.c           |    2 +-
+ drivers/gpu/drm/xe/xe_gt.c             |    4 +-
+ drivers/gpu/drm/xe/xe_gt_stats.c       |    5 +
+ drivers/gpu/drm/xe/xe_gt_stats_types.h |   17 +
+ drivers/gpu/drm/xe/xe_migrate.c        |  545 ++++-
+ drivers/gpu/drm/xe/xe_migrate.h        |   17 +
+ drivers/gpu/drm/xe/xe_pm.c             |    8 +-
+ drivers/gpu/drm/xe/xe_pt.c             |    2 +-
+ drivers/gpu/drm/xe/xe_res_cursor.h     |   52 +-
+ drivers/gpu/drm/xe/xe_svm.c            |    8 +-
+ drivers/gpu/drm/xe/xe_svm.h            |    4 +-
+ drivers/gpu/drm/xe/xe_trace_bo.h       |   87 +
+ drivers/gpu/drm/xe/xe_userptr.c        |   63 +
+ drivers/gpu/drm/xe/xe_userptr.h        |    7 +
+ drivers/gpu/drm/xe/xe_vm.c             |  125 +
+ drivers/gpu/drm/xe/xe_vm.h             |    5 +
+ include/drm/drm_gpusvm.h               |   19 +
+ include/drm/ttm/ttm_bo.h               |   64 +
+ include/drm/ttm/ttm_pool.h             |   46 +
+ include/drm/ttm/ttm_tt.h               |   44 +-
+ 37 files changed, 5017 insertions(+), 662 deletions(-)
+
+-- 
+2.34.1
+
