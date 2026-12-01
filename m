@@ -2,59 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D603B606A330
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 23:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2DA606A327
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 23:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHHqYSpY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iNcgcfjd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D3B410FE10;
-	Tue,  1 Dec 2026 23:49:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7423D10FE14;
+	Tue,  1 Dec 2026 23:49:43 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9C06E10FDF5;
- Tue,  1 Dec 2026 23:49:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B47410FE0C;
+ Tue,  1 Dec 2026 23:49:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796168973; x=1827704973;
+ t=1796168977; x=1827704977;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=myxTD1g3DKhgwsZOtsHoRLptpt/IiMaO5y28wu/S9lo=;
- b=LHHqYSpYDxNsWsXjM5IZ9tJ6UmBchCkx4WZTRRm3B5srzk6jd39td5dZ
- f2DcCQRfyOt0W2sWkTQbw8DoAamOziY9QWe9UKKqbZrubU/rj/G+rbIWC
- 7VkW6yyuce9Ixgl83/dD1hJWX4y7g6jp8KaoDkLx7xxkVP71iDSq6E7hL
- fmJciVXyZrreYSJ2qXs+lEQOoBcnQpG+H4OtPgk6aaDDr0VJYRTauL2zQ
- 28dUJPIs0X4YgCyC9POysDZbYCKDx6YC3k+2WR+T2/8qCVMTul4YHlVLg
- gG3wAlziKLuS06WrLyG5ZlOJASieKtNCY3mXkr6JISN8DMlaJR/lkHbOs Q==;
-X-CSE-ConnectionGUID: uKHLGOYkTbq3ywVSqWJyyw==
-X-CSE-MsgGUID: nNFlRDjqTtOMOfOVeqgzyQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977403"
+ bh=7iXh8XX4Njm5AQK75lvG0TMYHxAauUNLrilYe7OEZSk=;
+ b=iNcgcfjdCDdRHcWWRzwJqBMpy3/ZUUrk43C4ZRraLHI5d+NamuVaqTfn
+ AwyYTLAkYrCR6dLYTrJdoENX7EustAZZoAAkqV79vsYS1BgAyqfccHIGF
+ DaC1uLk2vUFn3smLvc9X8pXSMlA9fpcvizA2q4aLlA2vAjUeEGmdlHJ0X
+ lSKC5yXVsUpu+tM7jjx+i1jsdfopIoEIUFbh+5iMn9DRzORy0B1aWKD7/
+ uDawWeDJfdMpvQ7e5ToeRPNgni6mXEkhxINs3CBlOyNQ0qDUWS/05Q/D+
+ QjOLZFl+Ml60gtKXrqRFbHV1IaXHRN/36PLBkBEYxgXoUA6ctEbtZ8+fH Q==;
+X-CSE-ConnectionGUID: eBps5Y81QiKo6iTTiTbZ5Q==
+X-CSE-MsgGUID: qX60quJcSL25P/z22trRuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977428"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4977403"
+   d="scan'208";a="4977428"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 15:49:24 -0800
-X-CSE-ConnectionGUID: r3YsDTylRcGVQ1DS26pyvA==
-X-CSE-MsgGUID: r4AFUgMATQioCv/AX/x+JA==
+ 01 Dec 2026 15:49:25 -0800
+X-CSE-ConnectionGUID: wOWAZ2sdQvioBxdhvHOvew==
+X-CSE-MsgGUID: ylgYhR6TSAml9I24835/fw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919925"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13919935"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 15:49:23 -0800
+ 01 Dec 2026 15:49:24 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v4 08/33] drm/ttm: Bound page (re)allocation per
- defragmentation move
-Date: Tue,  1 Dec 2026 15:48:50 -0800
-Message-Id: <20261201234915.3305331-9-matthew.brost@intel.com>
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v4 11/33] drm/gpusvm: Add a DMA-mapping accounting callback
+Date: Tue,  1 Dec 2026 15:48:53 -0800
+Message-Id: <20261201234915.3305331-12-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201234915.3305331-1-matthew.brost@intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
@@ -75,280 +69,161 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A defragmentation move reallocates an object's backing at the device's
-beneficial order and harvests whatever the allocator cannot upgrade from
-the old tt. For a very large object this can reallocate (and have the
-driver re-copy) the entire backing in one move, which is expensive and
-can stall concurrent work for an unbounded stretch.
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-Add an optional per-move byte budget so a large object can be upgraded in
-slices across successive moves. Plumb a new
-ttm_operation_ctx::defrag_bytes_remaining through to the pool allocator:
-only pages actually (re)allocated at the beneficial order are charged
-against it; pages harvested (borrowed) from defrag_old_tt are free and do
-not count. Once the budget is exhausted the allocator stops upgrading and
-completes the new tt by harvesting the remainder of the old tt as-is,
-marking the tt sub-optimal (TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED) so the
-driver re-queues it and a later move resumes the upgrade. The slices
-already upgraded come back as free already-beneficial harvests on the
-next pass, so each move spends budget only on new forward progress.
+Drivers that use the GPU SVM core to DMA-map system memory for GPU
+access may want to keep track of how many pages they have mapped, for
+example to expose statistics or to detect leaks. Doing this accounting
+in the driver around drm_gpusvm_get_pages() / drm_gpusvm_unmap_pages()
+is error prone: the number, order and kind of the dma_addr[] entries can
+change between map and unmap (migration, partial unmaps, the iova vs
+non-iova paths), which makes symmetric accounting hard to get right.
 
-The allocator decrements the budget as it allocates and writes the unused
-remainder back on success, letting the caller compute how many bytes were
-actually spent. A value of 0 means unlimited (upgrade the whole object in
-one move), preserving the previous behaviour. This is only consulted on a
-defragmentation move, i.e. when defrag_old_tt is set.
+Add an optional @dma_map_account callback to struct drm_gpusvm_ops and
+invoke it once per &drm_pagemap_addr entry at the exact points where the
+entry is DMA-mapped (sign == +1) in drm_gpusvm_get_pages() and unmapped
+(sign == -1) in __drm_gpusvm_unmap_pages(). Since the map error path and
+every unmap/free path funnel through __drm_gpusvm_unmap_pages() for the
+entries that were actually mapped, the accounting is symmetric by
+construction. The callback receives the full &drm_pagemap_addr so the
+driver can use the order and the proto field to distinguish system
+memory mappings from device interconnect mappings.
 
-v4:
- - Allow suboptimal to be NULL (Niranjana)
- - Reject defrag_bytes_remaining less than zero (Niranjana)
- - Move num_pages outside of loop (Niranjana)
+The callback must also be usable by the core drm_gpusvm_pages-only API
+(mm == NULL), as used e.g. for userptr-style mappings. Relax
+drm_gpusvm_init() to allow such users to pass a restricted @ops that
+only implements the page-level hooks; the full-SVM hooks (@invalidate)
+and the chunk configuration must still be unset in that mode.
 
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Assisted-by: LLM
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 103 +++++++++++++++++++++++++++++++--
- include/drm/ttm/ttm_bo.h       |  14 +++++
- 2 files changed, 113 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/drm_gpusvm.c | 41 ++++++++++++++++++++++++++++--------
+ include/drm/drm_gpusvm.h     | 19 +++++++++++++++++
+ 2 files changed, 51 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 111d83da5971..9e95e368ff82 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -92,6 +92,11 @@ struct ttm_pool_dma {
-  * @dma_addr: Pointer to the next tt dma_address entry to populate if any.
-  * @remaining_pages: Remaining pages to populate.
-  * @tt_caching: The requested cpu-caching for the pages allocated.
-+ * @defrag_bytes_remaining: Byte budget for newly (re)allocated pages on a
-+ * defragmentation move, seeded from ttm_operation_ctx::defrag_bytes_remaining.
-+ * Pages harvested (borrowed) from the old tt are free and do not count; once
-+ * this drops to zero the allocator stops upgrading and harvests the remainder.
-+ * On completion it holds the unused budget. 0 means unlimited (no defrag cap).
-  */
- struct ttm_pool_alloc_state {
- 	struct page **pages;
-@@ -99,6 +104,7 @@ struct ttm_pool_alloc_state {
- 	dma_addr_t *dma_addr;
- 	pgoff_t remaining_pages;
- 	enum ttm_caching tt_caching;
-+	s64 defrag_bytes_remaining;
+diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
+index de2fa2684e84..92f46aad71f3 100644
+--- a/drivers/gpu/drm/drm_gpusvm.c
++++ b/drivers/gpu/drm/drm_gpusvm.c
+@@ -503,8 +503,16 @@ int drm_gpusvm_init(struct drm_gpusvm *gpusvm,
+ 			return -EINVAL;
+ 		mmgrab(mm);
+ 	} else {
+-		/* No full SVM mode, only core drm_gpusvm_pages API. */
+-		if (ops || num_chunks || mm_range || notifier_size)
++		/*
++		 * No full SVM mode, only core drm_gpusvm_pages API. A
++		 * restricted @ops that only implements the page-level hooks
++		 * (e.g. @dma_map_account) is allowed; the full-SVM hooks must
++		 * not be set.
++		 */
++		if (num_chunks || mm_range || notifier_size)
++			return -EINVAL;
++		if (ops && (ops->invalidate || ops->range_alloc ||
++			    ops->range_free))
+ 			return -EINVAL;
+ 	}
+ 
+@@ -1240,9 +1248,12 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 		struct drm_gpusvm_pages_flags flags = {
+ 			.__flags = svm_pages->flags.__flags,
+ 		};
++		bool contiguous;
+ 		const struct drm_pagemap_addr *addrs =
+-			drm_gpusvm_pages_first_dma(svm_pages, NULL);
++			drm_gpusvm_pages_first_dma(svm_pages, &contiguous);
+ 		bool use_iova = dma_use_iova(&svm_pages->state);
++		bool needs_account = gpusvm->ops &&
++			gpusvm->ops->dma_map_account;
+ 
+ 		/*
+ 		 * IOVA is reserved for the whole range but only the linked
+@@ -1260,14 +1271,18 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 
+ 		/*
+ 		 * With IOVA and no device page the unlink above tore every
+-		 * entry down, and that is also when the range may be folded
+-		 * to one entry, which must not be walked per entry. dpagemap
+-		 * is set before the first device_map(), so it is also right
+-		 * on the error path, where the flags are not published yet.
++		 * entry down, but the per-entry walk is still needed when the
++		 * driver accounts the mappings. A folded (inline) mapping has
++		 * a single entry describing the whole range, so it must be
++		 * re-read for every iteration instead of indexed by @j.
++		 * dpagemap is set before the first device_map(), so it is also
++		 * right on the error path, where the flags are not published
++		 * yet.
+ 		 */
+ 		for (i = 0, j = 0;
+-		     (!use_iova || dpagemap) && i < npages; j++) {
+-			const struct drm_pagemap_addr *addr = &addrs[j];
++		     (!use_iova || dpagemap || needs_account) && i < npages; j++) {
++			const struct drm_pagemap_addr *addr =
++				contiguous ? &addrs[0] : &addrs[j];
+ 
+ 			if (addr->proto == DRM_INTERCONNECT_SYSTEM) {
+ 				/*
+@@ -1283,6 +1298,10 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 			} else if (dpagemap && dpagemap->ops->device_unmap)
+ 				dpagemap->ops->device_unmap(dpagemap,
+ 							    dev, addr);
++
++			if (needs_account)
++				gpusvm->ops->dma_map_account(gpusvm, addr, -1);
++
+ 			i += 1 << addr->order;
+ 		}
+ 
+@@ -1705,6 +1724,10 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 				(addr, DRM_INTERCONNECT_SYSTEM, order,
+ 				 dma_dir);
+ 		}
++		if (gpusvm->ops && gpusvm->ops->dma_map_account)
++			gpusvm->ops->dma_map_account(gpusvm,
++						     &svm_pages->dma_addr[j],
++						     1);
+ 		i += 1 << order;
+ 		num_dma_mapped = i;
+ 		flags.has_dma_mapping = true;
+diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
+index b43432af5637..fb6c1fa78e2d 100644
+--- a/include/drm/drm_gpusvm.h
++++ b/include/drm/drm_gpusvm.h
+@@ -75,6 +75,25 @@ struct drm_gpusvm_ops {
+ 	void (*invalidate)(struct drm_gpusvm *gpusvm,
+ 			   struct drm_gpusvm_notifier *notifier,
+ 			   const struct mmu_notifier_range *mmu_range);
++
++	/**
++	 * @dma_map_account: Account a DMA-mapping change (optional)
++	 * @gpusvm: Pointer to the GPU SVM
++	 * @addr: The address descriptor of the chunk being (un)mapped
++	 * @sign: +1 when @addr has just been DMA-mapped, -1 when it is being
++	 *        unmapped
++	 *
++	 * Called once per &drm_pagemap_addr entry, when the entry is
++	 * DMA-mapped by drm_gpusvm_get_pages() (@sign == +1) and when it is
++	 * unmapped (@sign == -1), so the driver can keep symmetric accounting
++	 * of the pages it has mapped for GPU access. The @addr->proto field
++	 * can be used to distinguish system-memory mappings from device
++	 * interconnect mappings. May be provided in both full SVM mode and the
++	 * core drm_gpusvm_pages-only mode.
++	 */
++	void (*dma_map_account)(struct drm_gpusvm *gpusvm,
++				const struct drm_pagemap_addr *addr,
++				int sign);
  };
  
  /**
-@@ -796,6 +802,7 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
- 	alloc->dma_addr = tt->dma_address;
- 	alloc->remaining_pages = tt->num_pages;
- 	alloc->tt_caching = tt->caching;
-+	alloc->defrag_bytes_remaining = 0;
- }
- 
- /*
-@@ -901,8 +908,13 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
- 
- static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
- 				      struct ttm_tt *old_tt, pgoff_t off,
--				      struct ttm_pool_alloc_state *alloc)
-+				      struct ttm_pool_alloc_state *alloc,
-+				      bool *suboptimal)
- {
-+	unsigned int beneficial = ttm_pool_beneficial_order(pool);
-+	pgoff_t bnr = 1UL << beneficial;
-+	pgoff_t num_pages = off + alloc->remaining_pages;
-+
- 	/*
- 	 * @off is always an old-tt chunk head here, never a tail page, so
- 	 * reading the per-chunk order below is safe. This holds because:
-@@ -925,6 +937,20 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
- 		pgoff_t nr = 1UL << order;
- 		int r;
- 
-+		/*
-+		 * Only report a sub-optimal backing when a chunk we cannot
-+		 * upgrade (out of budget/prealloc) sits in a beneficial-order
-+		 * aligned region that fully fits in the tt: that region could
-+		 * have been upgraded with more budget. A chunk below the
-+		 * beneficial order is expected for the unaligned tail (the last
-+		 * partial beneficial-order region) and for already beneficial-
-+		 * order harvests - neither leaves real defrag work, so they must
-+		 * not flag the tt for re-queue.
-+		 */
-+		if (suboptimal && beneficial && order < beneficial &&
-+		    round_down(off, bnr) + bnr <= num_pages)
-+			*suboptimal = true;
-+
- 		r = ttm_pool_harvest_page(old_tt, order, off, alloc);
- 		if (r)
- 			return r;
-@@ -967,6 +993,7 @@ struct ttm_pool_alloc_iter {
- 	struct ttm_tt *defrag_old_tt;
- 	unsigned int beneficial_order;
- 	gfp_t gfp_flags;
-+	bool defrag_capped;
- 
- 	/* Mutated as the loop walks the orders. */
- 	unsigned int order;
-@@ -978,6 +1005,44 @@ struct ttm_pool_alloc_iter {
- 	struct page *p;
- };
- 
-+/*
-+ * Defrag move budget exhausted: the upgrade can make no further progress this
-+ * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
-+ * entry.
-+ */
-+static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
-+{
-+	if (!it->defrag_old_tt)
-+		return false;
-+
-+	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
-+}
-+
-+/*
-+ * Complete the new tt by harvesting the rest of the old tt as-is (borrowing its
-+ * pages, including any still below beneficial order). Never fall back to in-lock
-+ * reclaim for the shortfall - that would reintroduce the stall we preallocated
-+ * to avoid. Only re-queue (flag) the tt when the harvested remainder is
-+ * genuinely sub-optimal; if every remaining old chunk was already at beneficial
-+ * order the move fully upgraded the object.
-+ */
-+static int ttm_pool_iter_harvest_rest(struct ttm_pool_alloc_iter *it)
-+{
-+	pgoff_t off = it->tt->num_pages - it->alloc->remaining_pages;
-+	bool suboptimal = false;
-+	int r;
-+
-+	r = ttm_pool_harvest_remaining(it->pool, it->defrag_old_tt, off,
-+				       it->alloc, &suboptimal);
-+	if (r)
-+		return r;
-+
-+	if (suboptimal)
-+		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-+
-+	return 0;
-+}
-+
- /*
-  * Defrag move: reuse an already beneficial-order chunk from the old tt at this
-  * offset rather than reallocating it. Harvest whatever order the old chunk has
-@@ -1082,7 +1147,7 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
- 
- 			r = ttm_pool_harvest_remaining(it->pool,
- 						       it->defrag_old_tt, off,
--						       it->alloc);
-+						       it->alloc, NULL);
- 			if (r)
- 				return r;
- 
-@@ -1141,10 +1206,23 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		gfp_flags |= GFP_HIGHUSER;
- 
- 	it.gfp_flags = gfp_flags;
-+	it.defrag_capped = it.defrag_old_tt && alloc->defrag_bytes_remaining > 0;
- 
- 	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
- 	     alloc->remaining_pages;
- 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
-+		/*
-+		 * Out of defrag budget: harvest the rest of the old tt as-is and
-+		 * stop (the tt is re-queued if the remainder is still
-+		 * sub-optimal).
-+		 */
-+		if (ttm_pool_iter_defrag_exhausted(&it)) {
-+			r = ttm_pool_iter_harvest_rest(&it);
-+			if (r)
-+				goto error_free_all;
-+			break;
-+		}
-+
- 		/* Reuse an already beneficial-order chunk from the old tt. */
- 		r = ttm_pool_iter_reuse_old(&it);
- 		if (r < 0)
-@@ -1175,6 +1253,15 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 				goto error_free_all;
- 		}
- 
-+		/*
-+		 * Charge a newly (re)allocated chunk against the defrag move
-+		 * budget. Harvested chunks borrow the old tt's pages for free
-+		 * and never reach here.
-+		 */
-+		if (it.defrag_capped)
-+			alloc->defrag_bytes_remaining -=
-+				(s64)(1UL << it.order) << PAGE_SHIFT;
-+
- 		it.alloc_count++;
- 	}
- 
-@@ -1224,14 +1311,22 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		   struct ttm_operation_ctx *ctx)
- {
- 	struct ttm_pool_alloc_state alloc;
-+	int ret;
- 
--	if (WARN_ON(ttm_tt_is_backed_up(tt)))
-+	if (WARN_ON(ttm_tt_is_backed_up(tt)) ||
-+	    WARN_ON(ctx->defrag_bytes_remaining < 0))
- 		return -EINVAL;
- 
- 	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
- 	ttm_pool_alloc_state_init(tt, &alloc);
-+	alloc.defrag_bytes_remaining = ctx->defrag_bytes_remaining;
-+
-+	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-+
-+	/* Report the unused defrag budget back to the caller. */
-+	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
- 
--	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-+	return ret;
- }
- EXPORT_SYMBOL(ttm_pool_alloc);
- 
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 22d12fea6f3c..4ab67d6a926e 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -223,6 +223,20 @@ struct ttm_operation_ctx {
- 	 * NULL for non-defrag operations.
- 	 */
- 	struct ttm_tt *defrag_old_tt;
-+	/**
-+	 * @defrag_bytes_remaining: Byte budget for newly allocated pages during
-+	 * a defragmentation move. Only pages that are actually (re)allocated at
-+	 * the beneficial order count against it; pages harvested (borrowed) from
-+	 * @defrag_old_tt are free and do not. When the budget is exhausted the
-+	 * pool allocator stops upgrading and completes the new tt by harvesting
-+	 * the remainder of @defrag_old_tt, marking the tt sub-optimal so the
-+	 * driver can resume on a later pass. The allocator decrements this as it
-+	 * allocates, so on return it holds the unused budget (which the caller
-+	 * can use to compute how many bytes were spent). A value of 0 means
-+	 * unlimited (upgrade the whole object). Only consulted when
-+	 * @defrag_old_tt is set.
-+	 */
-+	s64 defrag_bytes_remaining;
- 	/**
- 	 * @resv: Reservation object to be used together with
- 	 * @allow_res_evict.
 -- 
 2.34.1
 
