@@ -2,43 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA37606A692
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E719D606A325
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAtYXaJT
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NYRhztIj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA01410E4F5;
-	Tue,  1 Dec 2026 09:07:20 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C77510E376;
- Tue,  1 Dec 2026 09:07:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 40D1F61F87;
- Tue,  1 Dec 2026 09:07:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A631F000C1;
- Tue,  1 Dec 2026 09:07:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796116033;
- bh=HHkfQXpsJPEIynBkDIfoRkIYclOhp8MDy8e5yzh3g3A=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bAtYXaJTBUk0Eh9maVMwdjZ9mJEofqyP4Z7MUw5zD18nrdgbwxWDs9nJvo0GrPtvi
- M3Cxhm9tfQEiDaasdxO0DHXn+2Wk99ENWasf+Ow8sFX46hrUT7S7cyQUvTv4hjoutJ
- 2EXSI0zmqS9nUPQ0FroxV2hV9eLl6YoW9SWIpLAhR5jV8PmQlCqAWmPy/NZjTlCD0g
- jQM/Xe4NzNR7ZPVTJ2lUgfOGplKEwNJhmKNKA+bxZkzqsk321cMa/yByhz1NiUKJU6
- pXIUs5BAevX2DZED+N9XkYF3PPHjVxAg7U3ekdeLFUpU/SQ2pCMDeO+czPXL2DlGCU
- g+pD3CziG8e3g==
-Message-ID: <sashiko-outbox-242910@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/i915/hdcp: Call drm_connector_list_iter_end() on
- early return
-To: "Tzung-Bi Shih" <tzungbi@kernel.org>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261201085340.1471343-1-tzungbi@kernel.org>
-References: <20261201085340.1471343-1-tzungbi@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 09:07:12 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id B53F110F6A0;
+	Tue,  1 Dec 2026 09:11:22 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 721E110E90E
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:11:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796116276; x=1827652276;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=sOumEgfp9cLDuNAgPR9ttp9AojvmlxpC/U3RwyH6Fok=;
+ b=NYRhztIjZYHmzpQUTiatNB4twfd4v0gG21W4zFIcOgAiGXQypd+0qBZw
+ F/R4IDAj9weCp7l6E7b0a1jBQC91DjLV6gbAvHEGdFgzGHLcn/N9YC9XT
+ 4s9KSwSxTMfMVlfgfWFRkA2SJDLGBiDFrl6IvyyBwjQlo8Kcx2FydgMif
+ 5MI8vjoRKEHlrehcTIPDryF89hIS5+f8FG08ZzbVTaIrBQp8JFFSh8xva
+ o9lOls3FdSLN2nYTzTgIwbfohVQSz9wzn/WPFir4+DnbYQxcQN0qf54Ni
+ Usexf6pkN2hnWg9ZmRdmRNI5t52nGZ2Rgqe/PgoFU13joqzivl0LJeLCz A==;
+X-CSE-ConnectionGUID: ChzJf+6BTKKbGoMcxqT7qg==
+X-CSE-MsgGUID: i1cdUYL4RESWTXGiXYIJ6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4889107"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4889107"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 01:11:16 -0800
+X-CSE-ConnectionGUID: pKePJueWQqiqQQRoL0OIBg==
+X-CSE-MsgGUID: +c2p4vP4SU2GZRE05Whazg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="14924016"
+Received: from bnilawar-desk2.iind.intel.com ([10.190.239.41])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 01:11:14 -0800
+From: Badal Nilawar <badal.nilawar@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: anshuman.gupta@intel.com, rodrigo.vivi@intel.com, raag.jadav@intel.com,
+ riana.tauro@intel.com, mallesh.koujalagi@intel.com,
+ aravind.iddamsetty@intel.com, heikki.krogerus@linux.intel.com,
+ himal.prasad.ghimiray@intel.com
+Subject: [PATCH v2 0/5] Process AMC alert
+Date: Tue,  1 Dec 2026 14:41:10 +0530
+Message-ID: <20261201091109.1343470-7-badal.nilawar@intel.com>
+X-Mailer: git-send-email 2.56.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,75 +61,36 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] drm/i915/display: null pointer deref in
-  intel_hdcp_required_content_stream() [1]
---
+This series exposes appropriate recovery mechanism for AMC alert.
+Also creates the sysfs to expose AMC alert. 
 
-commit dc9e0e29bf2443e79a6b1bc4bcb651f3727d0798
-Author: Tzung-Bi Shih <tzungbi@kernel.org>
+Sysfs patch has fixes for review comments from https://patchwork.freedesktop.org/series/175359/
 
-drm/i915/hdcp: Call drm_connector_list_iter_end() on early return
+v2: 
+  - Fix Sashiko warnings
+  - Fix review comments
 
-This commit ensures drm_connector_list_iter_end() is called before
-returning -EINVAL when the streams[] bounds check triggers in
-intel_hdcp_required_content_stream().
+Badal Nilawar (5):
+  drm/xe: Request cold-reset recovery on AMC thermal trip alert
+  drm/xe: Request cold-reset recovery on AMC OOB request alert
+  drm/xe: Request cold-reset recovery on AMC CATERR alert
+  drm/xe/i2c: Expose AMC alert reason through sysfs
+  drm/xe: Request vendor recovery for AMC firmware download alert
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_hdcp.c b/drivers/gpu/drm/=
-i915/display/intel_hdcp.c
-> index dad0c854e4fa6..2c1ce65e7f9ad 100644
-> --- a/drivers/gpu/drm/i915/display/intel_hdcp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_hdcp.c
-> @@ -145,8 +145,10 @@ intel_hdcp_required_content_stream(struct intel_atom=
-ic_state *state,
->  		if (!new_conn_state || !new_conn_state->crtc)
->  			continue;
-> =20
-> -		if (drm_WARN_ON(display->drm, data->k >=3D INTEL_NUM_PIPES(display)))
-> +		if (drm_WARN_ON(display->drm, data->k >=3D INTEL_NUM_PIPES(display))) {
-> +			drm_connector_list_iter_end(&conn_iter);
->  			return -EINVAL;
-> +		}
-> =20
->  		data->streams[data->k].stream_id =3D
->  			intel_conn_to_vcpi(state, connector);
+ .../ABI/testing/sysfs-driver-intel-xe-amc     |  24 ++++
+ drivers/gpu/drm/xe/xe_amc.c                   | 103 +++++++++++++++---
+ drivers/gpu/drm/xe/xe_wedge.c                 |  19 ++++
+ 3 files changed, 132 insertions(+), 14 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-intel-xe-amc
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but earlier in this loop in
-intel_hdcp_required_content_stream(), can intel_encoder_is_mst() trigger a
-NULL pointer dereference [1] when evaluating a connected but inactive
-MST connector?
+-- 
+2.56.0
 
-drivers/gpu/drm/i915/display/intel_hdcp.c:intel_hdcp_required_content_strea=
-m() {
-	...
-	for_each_intel_connector_iter(connector, &conn_iter) {
-		if (connector->base.status =3D=3D connector_status_disconnected)
-			continue;
-
-		if (!intel_encoder_is_mst(intel_attached_encoder(connector)))
-			continue;
-	...
-}
-
-An inactive connector in an MST topology has no attached encoder, so
-intel_attached_encoder() returns NULL and intel_encoder_is_mst()
-unconditionally dereferences encoder->type.
-
-[1] https://sashiko.dev/#/bug/linux-e7eb43c9-05b7-4152-87a3-a523da195086
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201085340.1471=
-343-1-tzungbi@kernel.org?part=3D1
