@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FCA606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 05:54:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CE1606A332
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 06:07:02 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E18C810ED56;
-	Tue,  1 Dec 2026 05:54:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A57D110ED55;
+	Tue,  1 Dec 2026 06:07:02 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B3E6310ED56;
- Tue,  1 Dec 2026 05:54:30 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 48AD910E95C;
+ Tue,  1 Dec 2026 06:07:02 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6627496591538480615=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=93_CI=2EKUnit=3A_success_for_drm/xe/xe=5Fras=3A_Hint_at_app?=
- =?utf-8?q?lication_page_fault_for_local_compute_errors_=28rev3=29?=
+Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EFULL=3A_failure_for_drm/xe/pm=3A_update_the_pl?=
+ =?utf-8?q?atforms_supported_for_PM_PME?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Ravi Kishore Koppuravuri" <ravi.kishore.koppuravuri@intel.com>
+To: "Vinod Govindapillai" <vinod.govindapillai@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 01 Dec 2026 05:54:30 -0000
-Message-ID: <179610447072.15527.14923469904509294708@8b00d9f022d5>
+Date: Tue, 01 Dec 2026 06:07:02 -0000
+Message-ID: <179610522228.15644.4384461659445351216@8b00d9f022d5>
 X-Patchwork-Hint: ignore
-References: <20261123091356.1877750-1-ravi.kishore.koppuravuri@intel.com>
-In-Reply-To: <20261123091356.1877750-1-ravi.kishore.koppuravuri@intel.com>
+References: <20261130182502.208782-1-vinod.govindapillai@intel.com>
+In-Reply-To: <20261130182502.208782-1-vinod.govindapillai@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,2189 +35,1173 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--===============6627496591538480615==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
 == Series Details ==
 
-Series: drm/xe/xe_ras: Hint at application page fault for local compute errors (rev3)
-URL   : https://patchwork.freedesktop.org/series/179361/
-State : success
+Series: drm/xe/pm: update the platforms supported for PM PME
+URL   : https://patchwork.freedesktop.org/series/180096/
+State : failure
 
 == Summary ==
 
-+ trap cleanup EXIT
-+ kunitconfigs=('/kernel/drivers/gpu/tests/.kunitconfig' '/kernel/drivers/gpu/drm/xe/.kunitconfig' '/kernel/drivers/gpu/drm/tests/.kunitconfig' '/kernel/drivers/gpu/drm/ttm/tests/.kunitconfig' '/kernel/drivers/dma-buf/.kunitconfig')
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/tests/.kunitconfig
-[05:52:17] Configuring KUnit Kernel ...
-Generating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:52:22] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[05:52:43] Starting KUnit Kernel (1/1)...
-[05:52:43] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[05:52:43] ================= gpu_buddy (15 subtests) ==================
-[05:52:43] [PASSED] gpu_test_buddy_alloc_limit
-[05:52:43] [PASSED] gpu_test_buddy_alloc_optimistic
-[05:52:43] [PASSED] gpu_test_buddy_alloc_pessimistic
-[05:52:43] [PASSED] gpu_test_buddy_alloc_pathological
-[05:52:43] [PASSED] gpu_test_buddy_alloc_contiguous
-[05:52:43] [PASSED] gpu_test_buddy_alloc_clear
-[05:52:43] [PASSED] gpu_test_buddy_alloc_range
-[05:52:43] [PASSED] gpu_test_buddy_alloc_range_bias
-[05:52:43] [PASSED] gpu_test_buddy_alloc_range_clear_guard
-[05:52:44] [PASSED] gpu_test_buddy_fragmentation_performance
-[05:52:45] [PASSED] gpu_test_buddy_dirty_tracker_performance
-[05:52:45] [PASSED] gpu_test_buddy_alloc_exceeds_max_order
-[05:52:45] [PASSED] gpu_test_buddy_offset_aligned_allocation
-[05:52:45] [PASSED] gpu_test_buddy_subtree_offset_alignment_stress
-[05:52:45] [PASSED] gpu_test_buddy_addr_to_block
-[05:52:45] ==================== [PASSED] gpu_buddy ====================
-[05:52:45] ============================================================
-[05:52:45] Testing complete. Ran 15 tests: passed: 15
-[05:52:45] Elapsed time: 27.921s total, 5.072s configuring, 20.730s building, 2.045s running
+CI Bug Log - changes from xe-6265-ac99528a2783bcef4c73625221120d094b3507d7_FULL -> xe-pw-180096v1_FULL
+====================================================
 
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/xe/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/xe/.kunitconfig
-[05:52:45] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:52:47] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[05:53:26] Starting KUnit Kernel (1/1)...
-[05:53:26] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[05:53:27] ================= xe_ggtt_iov (9 subtests) =================
-[05:53:27] [PASSED] init_shared_pf
-[05:53:27] [PASSED] init_partial_overlap
-[05:53:27] [PASSED] alloc_usable_pool_low
-[05:53:27] [PASSED] alloc_shareable_pool_high
-[05:53:27] [PASSED] alloc_partial_overlap
-[05:53:27] [PASSED] alloc_partial_overlap_usable_full
-[05:53:27] [PASSED] alloc_partial_overlap_shareable_full
-[05:53:27] [PASSED] alloc_shareable_pool_unavailable
-[05:53:27] [PASSED] alloc_shareable_pool_oversized
-[05:53:27] =================== [PASSED] xe_ggtt_iov ===================
-[05:53:27] =================== xe_ggtt (3 subtests) ===================
-[05:53:27] [PASSED] init_native
-[05:53:27] [PASSED] alloc_usable_pool_native
-[05:53:27] [PASSED] alloc_usable_pool_oversized
-[05:53:27] ===================== [PASSED] xe_ggtt =====================
-[05:53:27] ================== guc_buf (11 subtests) ===================
-[05:53:27] [PASSED] test_smallest
-[05:53:27] [PASSED] test_largest
-[05:53:27] [PASSED] test_granular
-[05:53:27] [PASSED] test_unique
-[05:53:27] [PASSED] test_overlap
-[05:53:27] [PASSED] test_reusable
-[05:53:27] [PASSED] test_too_big
-[05:53:27] [PASSED] test_flush
-[05:53:27] [PASSED] test_lookup
-[05:53:27] [PASSED] test_data
-[05:53:27] [PASSED] test_class
-[05:53:27] ===================== [PASSED] guc_buf =====================
-[05:53:27] =================== guc_dbm (7 subtests) ===================
-[05:53:27] [PASSED] test_empty
-[05:53:27] [PASSED] test_default
-[05:53:27] ======================== test_size  ========================
-[05:53:27] [PASSED] 4
-[05:53:27] [PASSED] 8
-[05:53:27] [PASSED] 32
-[05:53:27] [PASSED] 256
-[05:53:27] ==================== [PASSED] test_size ====================
-[05:53:27] ======================= test_reuse  ========================
-[05:53:27] [PASSED] 4
-[05:53:27] [PASSED] 8
-[05:53:27] [PASSED] 32
-[05:53:27] [PASSED] 256
-[05:53:27] =================== [PASSED] test_reuse ====================
-[05:53:27] =================== test_range_overlap  ====================
-[05:53:27] [PASSED] 4
-[05:53:27] [PASSED] 8
-[05:53:27] [PASSED] 32
-[05:53:27] [PASSED] 256
-[05:53:27] =============== [PASSED] test_range_overlap ================
-[05:53:27] =================== test_range_compact  ====================
-[05:53:27] [PASSED] 4
-[05:53:27] [PASSED] 8
-[05:53:27] [PASSED] 32
-[05:53:27] [PASSED] 256
-[05:53:27] =============== [PASSED] test_range_compact ================
-[05:53:27] ==================== test_range_spare  =====================
-[05:53:27] [PASSED] 4
-[05:53:27] [PASSED] 8
-[05:53:27] [PASSED] 32
-[05:53:27] [PASSED] 256
-[05:53:27] ================ [PASSED] test_range_spare =================
-[05:53:27] ===================== [PASSED] guc_dbm =====================
-[05:53:27] ================== guc_idm (22 subtests) ===================
-[05:53:27] [PASSED] bad_init
-[05:53:27] [PASSED] no_init
-[05:53:27] [PASSED] init_fini
-[05:53:27] [PASSED] check_init_small
-[05:53:27] [PASSED] check_init_shared
-[05:53:27] [PASSED] check_used
-[05:53:27] [PASSED] check_quota
-[05:53:27] [PASSED] check_all
-[05:53:27] [PASSED] check_limits
-[05:53:27] [PASSED] check_overlap
-[05:53:27] [PASSED] check_overlap_alloc
-[05:53:27] [PASSED] check_overlap_release
-[05:53:27] [PASSED] check_overlap_partial_init
-[05:53:27] [PASSED] check_overlap_partial_shared_range_blocking
-[05:53:27] [PASSED] check_used_usable
-[05:53:27] [PASSED] check_used_shareable
-[05:53:27] [PASSED] check_used_mixed
-[05:53:27] [PASSED] check_release_usable_range
-[05:53:27] [PASSED] check_release_shareable_range
-[05:53:27] [PASSED] check_split_boundaries
-[05:53:27] [PASSED] check_shareable_spare
-[05:53:27] [PASSED] check_shareable_spare_fragmented_tail
-[05:53:27] ===================== [PASSED] guc_idm =====================
-[05:53:27] ============== guc_klv_helpers (13 subtests) ===============
-[05:53:27] [PASSED] test_count
-[05:53:27] [PASSED] test_encode_u32
-[05:53:27] [PASSED] test_encode_u64
-[05:53:27] [PASSED] test_encode_string
-[05:53:27] [PASSED] test_encode_object_raw
-[05:53:27] [PASSED] test_encode_object_klv
-[05:53:27] [PASSED] test_encode_object_nested
-[05:53:27] [PASSED] test_encode_object_basic
-[05:53:27] ===================== test_decode_u16  =====================
-[05:53:27] [PASSED] empty
-[05:53:27] [PASSED] valid
-[05:53:27] [PASSED] max
-[05:53:27] [PASSED] big
-[05:53:27] [PASSED] long
-[05:53:27] ================= [PASSED] test_decode_u16 =================
-[05:53:27] ===================== test_decode_u32  =====================
-[05:53:27] [PASSED] empty
-[05:53:27] [PASSED] valid
-[05:53:27] [PASSED] max
-[05:53:27] [PASSED] long
-[05:53:27] ================= [PASSED] test_decode_u32 =================
-[05:53:27] ===================== test_decode_u64  =====================
-[05:53:27] [PASSED] empty
-[05:53:27] [PASSED] short
-[05:53:27] [PASSED] valid
-[05:53:27] [PASSED] max
-[05:53:27] [PASSED] long
-[05:53:27] ================= [PASSED] test_decode_u64 =================
-[05:53:27] ===================== test_decode_str  =====================
-[05:53:27] [PASSED] empty
-[05:53:27] [PASSED] one
-[05:53:27] [PASSED] one_trash
-[05:53:27] [PASSED] two
-[05:53:27] [PASSED] two_trash
-[05:53:27] [PASSED] three
-[05:53:27] [PASSED] dword
-[05:53:27] [PASSED] four
-[05:53:27] [PASSED] five
-[05:53:27] [PASSED] six
-[05:53:27] [PASSED] seven
-[05:53:27] [PASSED] qword
-[05:53:27] ================= [PASSED] test_decode_str =================
-[05:53:27] [PASSED] test_print
-[05:53:27] ================= [PASSED] guc_klv_helpers =================
-[05:53:27] =================== xe_log (6 subtests) ====================
-[05:53:27] [PASSED] demo_cper
-[05:53:27] [PASSED] demo_dmesg
-[05:53:27] [PASSED] test_cper_null_xe
-[05:53:27] ======================= test_dmesg  ========================
-[05:53:27] [PASSED] test_fatal
-[05:53:27] [PASSED] test_fatal_tile
-[05:53:27] [PASSED] test_fatal_gt
-[05:53:27] [PASSED] test_fatal_comp
-[05:53:27] [PASSED] test_fatal_comp_tile
-[05:53:27] [PASSED] test_fatal_comp_gt
-[05:53:27] [PASSED] test_fatal_all
-[05:53:27] [PASSED] test_recoverable
-[05:53:27] [PASSED] test_recoverable_tile
-[05:53:27] [PASSED] test_recoverable_gt
-[05:53:27] [PASSED] test_recoverable_comp
-[05:53:27] [PASSED] test_recoverable_comp_tile
-[05:53:27] [PASSED] test_recoverable_comp_gt
-[05:53:27] [PASSED] test_recoverable_all
-[05:53:27] [PASSED] test_info
-[05:53:27] [PASSED] test_info_tile
-[05:53:27] [PASSED] test_info_gt
-[05:53:27] [PASSED] test_info_err
-[05:53:27] [PASSED] test_info_comp
-[05:53:27] [PASSED] test_info_comp_tile
-[05:53:27] [PASSED] test_info_comp_gt
-[05:53:27] [PASSED] test_info_all
-[05:53:27] [PASSED] test_hw_fatal
-[05:53:27] [PASSED] test_hw_recoverable
-[05:53:27] [PASSED] test_hw_corrected
-[05:53:27] [PASSED] test_hw_informational
-[05:53:27] =================== [PASSED] test_dmesg ====================
-[05:53:27] ====================== test_sw_cper  =======================
-[05:53:27] [PASSED] sw-fatal-errno
-[05:53:27] [PASSED] sw-recoverable-errno
-[05:53:27] [PASSED] sw-corrected
-[05:53:27] [PASSED] sw-informational
-[05:53:27] [PASSED] sw-with-error-class
-[05:53:27] ================== [PASSED] test_sw_cper ===================
-[05:53:27] ====================== test_invalid  =======================
-[05:53:27] [SKIPPED] no-component no-location no-warn (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] reserved location (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] unknown location (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] nonzero-device-id location (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] invalid-tile-id location (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] invalid-gt-id location (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] unknown component class (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] unknown system component (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] unknown hardware component (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] [SKIPPED] unknown component and location (requires CONFIG_DRM_XE_DEBUG)
-[05:53:27] ================== [SKIPPED] test_invalid ==================
-[05:53:27] ===================== [PASSED] xe_log ======================
-[05:53:27] ================== no_relay (3 subtests) ===================
-[05:53:27] [PASSED] xe_drops_guc2pf_if_not_ready
-[05:53:27] [PASSED] xe_drops_guc2vf_if_not_ready
-[05:53:27] [PASSED] xe_rejects_send_if_not_ready
-[05:53:27] ==================== [PASSED] no_relay =====================
-[05:53:27] ================== pf_relay (14 subtests) ==================
-[05:53:27] [PASSED] pf_rejects_guc2pf_too_short
-[05:53:27] [PASSED] pf_rejects_guc2pf_too_long
-[05:53:27] [PASSED] pf_rejects_guc2pf_no_payload
-[05:53:27] [PASSED] pf_fails_no_payload
-[05:53:27] [PASSED] pf_fails_bad_origin
-[05:53:27] [PASSED] pf_fails_bad_type
-[05:53:27] [PASSED] pf_txn_reports_error
-[05:53:27] [PASSED] pf_txn_sends_pf2guc
-[05:53:27] [PASSED] pf_sends_pf2guc
-[05:53:27] [SKIPPED] pf_loopback_nop (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[05:53:27] [SKIPPED] pf_loopback_echo (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[05:53:27] [SKIPPED] pf_loopback_fail (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[05:53:27] [SKIPPED] pf_loopback_busy (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[05:53:27] [SKIPPED] pf_loopback_retry (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[05:53:27] ==================== [PASSED] pf_relay =====================
-[05:53:27] ================== vf_relay (3 subtests) ===================
-[05:53:27] [PASSED] vf_rejects_guc2vf_too_short
-[05:53:27] [PASSED] vf_rejects_guc2vf_too_long
-[05:53:27] [PASSED] vf_rejects_guc2vf_no_payload
-[05:53:27] ==================== [PASSED] vf_relay =====================
-[05:53:27] ================ pf_gt_config (9 subtests) =================
-[05:53:27] [PASSED] fair_contexts_1vf
-[05:53:27] [PASSED] fair_doorbells_1vf
-[05:53:27] [PASSED] fair_ggtt_1vf
-[05:53:27] ====================== fair_vram_1vf  ======================
-[05:53:27] [PASSED] 3.50 GiB
-[05:53:27] [PASSED] 11.5 GiB
-[05:53:27] [PASSED] 15.5 GiB
-[05:53:27] [PASSED] 31.5 GiB
-[05:53:27] [PASSED] 63.5 GiB
-[05:53:27] [PASSED] 1.91 GiB
-[05:53:27] ================== [PASSED] fair_vram_1vf ==================
-[05:53:27] ================ fair_vram_1vf_admin_only  =================
-[05:53:27] [PASSED] 3.50 GiB
-[05:53:27] [PASSED] 11.5 GiB
-[05:53:27] [PASSED] 15.5 GiB
-[05:53:27] [PASSED] 31.5 GiB
-[05:53:27] [PASSED] 63.5 GiB
-[05:53:27] [PASSED] 1.91 GiB
-[05:53:27] ============ [PASSED] fair_vram_1vf_admin_only =============
-[05:53:27] ====================== fair_contexts  ======================
-[05:53:27] [PASSED] 1 VF
-[05:53:27] [PASSED] 2 VFs
-[05:53:27] [PASSED] 3 VFs
-[05:53:27] [PASSED] 4 VFs
-[05:53:27] [PASSED] 5 VFs
-[05:53:27] [PASSED] 6 VFs
-[05:53:27] [PASSED] 7 VFs
-[05:53:27] [PASSED] 8 VFs
-[05:53:27] [PASSED] 9 VFs
-[05:53:27] [PASSED] 10 VFs
-[05:53:27] [PASSED] 11 VFs
-[05:53:27] [PASSED] 12 VFs
-[05:53:27] [PASSED] 13 VFs
-[05:53:27] [PASSED] 14 VFs
-[05:53:27] [PASSED] 15 VFs
-[05:53:27] [PASSED] 16 VFs
-[05:53:27] [PASSED] 17 VFs
-[05:53:27] [PASSED] 18 VFs
-[05:53:27] [PASSED] 19 VFs
-[05:53:27] [PASSED] 20 VFs
-[05:53:27] [PASSED] 21 VFs
-[05:53:27] [PASSED] 22 VFs
-[05:53:27] [PASSED] 23 VFs
-[05:53:27] [PASSED] 24 VFs
-[05:53:27] [PASSED] 25 VFs
-[05:53:27] [PASSED] 26 VFs
-[05:53:27] [PASSED] 27 VFs
-[05:53:27] [PASSED] 28 VFs
-[05:53:27] [PASSED] 29 VFs
-[05:53:27] [PASSED] 30 VFs
-[05:53:27] [PASSED] 31 VFs
-[05:53:27] [PASSED] 32 VFs
-[05:53:27] [PASSED] 33 VFs
-[05:53:27] [PASSED] 34 VFs
-[05:53:27] [PASSED] 35 VFs
-[05:53:27] [PASSED] 36 VFs
-[05:53:27] [PASSED] 37 VFs
-[05:53:27] [PASSED] 38 VFs
-[05:53:27] [PASSED] 39 VFs
-[05:53:27] [PASSED] 40 VFs
-[05:53:27] [PASSED] 41 VFs
-[05:53:27] [PASSED] 42 VFs
-[05:53:27] [PASSED] 43 VFs
-[05:53:27] [PASSED] 44 VFs
-[05:53:27] [PASSED] 45 VFs
-[05:53:27] [PASSED] 46 VFs
-[05:53:27] [PASSED] 47 VFs
-[05:53:27] [PASSED] 48 VFs
-[05:53:27] [PASSED] 49 VFs
-[05:53:27] [PASSED] 50 VFs
-[05:53:27] [PASSED] 51 VFs
-[05:53:27] [PASSED] 52 VFs
-[05:53:27] [PASSED] 53 VFs
-[05:53:27] [PASSED] 54 VFs
-[05:53:27] [PASSED] 55 VFs
-[05:53:27] [PASSED] 56 VFs
-[05:53:27] [PASSED] 57 VFs
-[05:53:27] [PASSED] 58 VFs
-[05:53:27] [PASSED] 59 VFs
-[05:53:27] [PASSED] 60 VFs
-[05:53:27] [PASSED] 61 VFs
-[05:53:27] [PASSED] 62 VFs
-[05:53:27] [PASSED] 63 VFs
-[05:53:27] ================== [PASSED] fair_contexts ==================
-[05:53:27] ===================== fair_doorbells  ======================
-[05:53:27] [PASSED] 1 VF
-[05:53:27] [PASSED] 2 VFs
-[05:53:27] [PASSED] 3 VFs
-[05:53:27] [PASSED] 4 VFs
-[05:53:27] [PASSED] 5 VFs
-[05:53:27] [PASSED] 6 VFs
-[05:53:27] [PASSED] 7 VFs
-[05:53:27] [PASSED] 8 VFs
-[05:53:27] [PASSED] 9 VFs
-[05:53:27] [PASSED] 10 VFs
-[05:53:27] [PASSED] 11 VFs
-[05:53:27] [PASSED] 12 VFs
-[05:53:27] [PASSED] 13 VFs
-[05:53:27] [PASSED] 14 VFs
-[05:53:27] [PASSED] 15 VFs
-[05:53:27] [PASSED] 16 VFs
-[05:53:27] [PASSED] 17 VFs
-[05:53:27] [PASSED] 18 VFs
-[05:53:27] [PASSED] 19 VFs
-[05:53:27] [PASSED] 20 VFs
-[05:53:27] [PASSED] 21 VFs
-[05:53:27] [PASSED] 22 VFs
-[05:53:27] [PASSED] 23 VFs
-[05:53:27] [PASSED] 24 VFs
-[05:53:27] [PASSED] 25 VFs
-[05:53:27] [PASSED] 26 VFs
-[05:53:27] [PASSED] 27 VFs
-[05:53:27] [PASSED] 28 VFs
-[05:53:27] [PASSED] 29 VFs
-[05:53:27] [PASSED] 30 VFs
-[05:53:27] [PASSED] 31 VFs
-[05:53:27] [PASSED] 32 VFs
-[05:53:27] [PASSED] 33 VFs
-[05:53:27] [PASSED] 34 VFs
-[05:53:27] [PASSED] 35 VFs
-[05:53:27] [PASSED] 36 VFs
-[05:53:27] [PASSED] 37 VFs
-[05:53:27] [PASSED] 38 VFs
-[05:53:27] [PASSED] 39 VFs
-[05:53:27] [PASSED] 40 VFs
-[05:53:27] [PASSED] 41 VFs
-[05:53:27] [PASSED] 42 VFs
-[05:53:27] [PASSED] 43 VFs
-[05:53:27] [PASSED] 44 VFs
-[05:53:27] [PASSED] 45 VFs
-[05:53:27] [PASSED] 46 VFs
-[05:53:27] [PASSED] 47 VFs
-[05:53:27] [PASSED] 48 VFs
-[05:53:27] [PASSED] 49 VFs
-[05:53:27] [PASSED] 50 VFs
-[05:53:27] [PASSED] 51 VFs
-[05:53:27] [PASSED] 52 VFs
-[05:53:27] [PASSED] 53 VFs
-[05:53:27] [PASSED] 54 VFs
-[05:53:27] [PASSED] 55 VFs
-[05:53:27] [PASSED] 56 VFs
-[05:53:27] [PASSED] 57 VFs
-[05:53:27] [PASSED] 58 VFs
-[05:53:27] [PASSED] 59 VFs
-[05:53:27] [PASSED] 60 VFs
-[05:53:27] [PASSED] 61 VFs
-[05:53:27] [PASSED] 62 VFs
-[05:53:27] [PASSED] 63 VFs
-[05:53:27] ================= [PASSED] fair_doorbells ==================
-[05:53:27] ======================== fair_ggtt  ========================
-[05:53:27] [PASSED] 1 VF
-[05:53:27] [PASSED] 2 VFs
-[05:53:27] [PASSED] 3 VFs
-[05:53:27] [PASSED] 4 VFs
-[05:53:27] [PASSED] 5 VFs
-[05:53:27] [PASSED] 6 VFs
-[05:53:27] [PASSED] 7 VFs
-[05:53:27] [PASSED] 8 VFs
-[05:53:27] [PASSED] 9 VFs
-[05:53:27] [PASSED] 10 VFs
-[05:53:27] [PASSED] 11 VFs
-[05:53:27] [PASSED] 12 VFs
-[05:53:27] [PASSED] 13 VFs
-[05:53:27] [PASSED] 14 VFs
-[05:53:27] [PASSED] 15 VFs
-[05:53:27] [PASSED] 16 VFs
-[05:53:27] [PASSED] 17 VFs
-[05:53:27] [PASSED] 18 VFs
-[05:53:27] [PASSED] 19 VFs
-[05:53:27] [PASSED] 20 VFs
-[05:53:27] [PASSED] 21 VFs
-[05:53:27] [PASSED] 22 VFs
-[05:53:27] [PASSED] 23 VFs
-[05:53:27] [PASSED] 24 VFs
-[05:53:27] [PASSED] 25 VFs
-[05:53:27] [PASSED] 26 VFs
-[05:53:27] [PASSED] 27 VFs
-[05:53:27] [PASSED] 28 VFs
-[05:53:27] [PASSED] 29 VFs
-[05:53:27] [PASSED] 30 VFs
-[05:53:27] [PASSED] 31 VFs
-[05:53:27] [PASSED] 32 VFs
-[05:53:27] [PASSED] 33 VFs
-[05:53:27] [PASSED] 34 VFs
-[05:53:27] [PASSED] 35 VFs
-[05:53:27] [PASSED] 36 VFs
-[05:53:27] [PASSED] 37 VFs
-[05:53:27] [PASSED] 38 VFs
-[05:53:27] [PASSED] 39 VFs
-[05:53:27] [PASSED] 40 VFs
-[05:53:27] [PASSED] 41 VFs
-[05:53:27] [PASSED] 42 VFs
-[05:53:27] [PASSED] 43 VFs
-[05:53:27] [PASSED] 44 VFs
-[05:53:27] [PASSED] 45 VFs
-[05:53:27] [PASSED] 46 VFs
-[05:53:27] [PASSED] 47 VFs
-[05:53:27] [PASSED] 48 VFs
-[05:53:27] [PASSED] 49 VFs
-[05:53:27] [PASSED] 50 VFs
-[05:53:27] [PASSED] 51 VFs
-[05:53:27] [PASSED] 52 VFs
-[05:53:27] [PASSED] 53 VFs
-[05:53:27] [PASSED] 54 VFs
-[05:53:27] [PASSED] 55 VFs
-[05:53:27] [PASSED] 56 VFs
-[05:53:27] [PASSED] 57 VFs
-[05:53:27] [PASSED] 58 VFs
-[05:53:27] [PASSED] 59 VFs
-[05:53:27] [PASSED] 60 VFs
-[05:53:27] [PASSED] 61 VFs
-[05:53:27] [PASSED] 62 VFs
-[05:53:27] [PASSED] 63 VFs
-[05:53:27] ==================== [PASSED] fair_ggtt ====================
-[05:53:27] ======================== fair_vram  ========================
-[05:53:27] [PASSED] 1 VF
-[05:53:27] [PASSED] 2 VFs
-[05:53:27] [PASSED] 3 VFs
-[05:53:27] [PASSED] 4 VFs
-[05:53:27] [PASSED] 5 VFs
-[05:53:27] [PASSED] 6 VFs
-[05:53:27] [PASSED] 7 VFs
-[05:53:27] [PASSED] 8 VFs
-[05:53:27] [PASSED] 9 VFs
-[05:53:27] [PASSED] 10 VFs
-[05:53:27] [PASSED] 11 VFs
-[05:53:27] [PASSED] 12 VFs
-[05:53:27] [PASSED] 13 VFs
-[05:53:27] [PASSED] 14 VFs
-[05:53:27] [PASSED] 15 VFs
-[05:53:27] [PASSED] 16 VFs
-[05:53:27] [PASSED] 17 VFs
-[05:53:27] [PASSED] 18 VFs
-[05:53:27] [PASSED] 19 VFs
-[05:53:27] [PASSED] 20 VFs
-[05:53:27] [PASSED] 21 VFs
-[05:53:27] [PASSED] 22 VFs
-[05:53:27] [PASSED] 23 VFs
-[05:53:27] [PASSED] 24 VFs
-[05:53:27] [PASSED] 25 VFs
-[05:53:27] [PASSED] 26 VFs
-[05:53:27] [PASSED] 27 VFs
-[05:53:27] [PASSED] 28 VFs
-[05:53:27] [PASSED] 29 VFs
-[05:53:27] [PASSED] 30 VFs
-[05:53:27] [PASSED] 31 VFs
-[05:53:27] [PASSED] 32 VFs
-[05:53:27] [PASSED] 33 VFs
-[05:53:27] [PASSED] 34 VFs
-[05:53:27] [PASSED] 35 VFs
-[05:53:27] [PASSED] 36 VFs
-[05:53:27] [PASSED] 37 VFs
-[05:53:27] [PASSED] 38 VFs
-[05:53:27] [PASSED] 39 VFs
-[05:53:27] [PASSED] 40 VFs
-[05:53:27] [PASSED] 41 VFs
-[05:53:27] [PASSED] 42 VFs
-[05:53:27] [PASSED] 43 VFs
-[05:53:27] [PASSED] 44 VFs
-[05:53:27] [PASSED] 45 VFs
-[05:53:27] [PASSED] 46 VFs
-[05:53:27] [PASSED] 47 VFs
-[05:53:27] [PASSED] 48 VFs
-[05:53:27] [PASSED] 49 VFs
-[05:53:27] [PASSED] 50 VFs
-[05:53:27] [PASSED] 51 VFs
-[05:53:27] [PASSED] 52 VFs
-[05:53:27] [PASSED] 53 VFs
-[05:53:27] [PASSED] 54 VFs
-[05:53:27] [PASSED] 55 VFs
-[05:53:27] [PASSED] 56 VFs
-[05:53:27] [PASSED] 57 VFs
-[05:53:27] [PASSED] 58 VFs
-[05:53:27] [PASSED] 59 VFs
-[05:53:27] [PASSED] 60 VFs
-[05:53:27] [PASSED] 61 VFs
-[05:53:27] [PASSED] 62 VFs
-[05:53:27] [PASSED] 63 VFs
-[05:53:27] ==================== [PASSED] fair_vram ====================
-[05:53:27] ================== [PASSED] pf_gt_config ===================
-[05:53:27] ===================== lmtt (1 subtest) =====================
-[05:53:27] ======================== test_ops  =========================
-[05:53:27] [PASSED] 2-level
-[05:53:27] [PASSED] multi-level
-[05:53:27] ==================== [PASSED] test_ops =====================
-[05:53:27] ====================== [PASSED] lmtt =======================
-[05:53:27] ================= sriov_packet (1 subtest) =================
-[05:53:27] [PASSED] test_descriptor_init
-[05:53:27] ================== [PASSED] sriov_packet ===================
-[05:53:27] ================= pf_service (11 subtests) =================
-[05:53:27] [PASSED] pf_negotiate_any
-[05:53:27] [PASSED] pf_negotiate_base_match
-[05:53:27] [PASSED] pf_negotiate_base_newer
-[05:53:27] [PASSED] pf_negotiate_base_next
-[05:53:27] [SKIPPED] pf_negotiate_base_older (no older minor)
-[05:53:27] [PASSED] pf_negotiate_base_prev
-[05:53:27] [PASSED] pf_negotiate_latest_match
-[05:53:27] [PASSED] pf_negotiate_latest_newer
-[05:53:27] [PASSED] pf_negotiate_latest_next
-[05:53:27] [SKIPPED] pf_negotiate_latest_older (no older minor)
-[05:53:27] [SKIPPED] pf_negotiate_latest_prev (no prev major)
-[05:53:27] =================== [PASSED] pf_service ====================
-[05:53:27] ================= xe_guc_g2g (2 subtests) ==================
-[05:53:27] ============== xe_live_guc_g2g_kunit_default  ==============
-[05:53:27] ========= [SKIPPED] xe_live_guc_g2g_kunit_default ==========
-[05:53:27] ============== xe_live_guc_g2g_kunit_allmem  ===============
-[05:53:27] ========== [SKIPPED] xe_live_guc_g2g_kunit_allmem ==========
-[05:53:27] =================== [SKIPPED] xe_guc_g2g ===================
-[05:53:27] =================== xe_mocs (2 subtests) ===================
-[05:53:27] ================ xe_live_mocs_kernel_kunit  ================
-[05:53:27] =========== [SKIPPED] xe_live_mocs_kernel_kunit ============
-[05:53:27] ================ xe_live_mocs_reset_kunit  =================
-[05:53:27] ============ [SKIPPED] xe_live_mocs_reset_kunit ============
-[05:53:27] ==================== [SKIPPED] xe_mocs =====================
-[05:53:27] ================= xe_migrate (3 subtests) ==================
-[05:53:27] ================= xe_migrate_sanity_kunit  =================
-[05:53:27] ============ [SKIPPED] xe_migrate_sanity_kunit =============
-[05:53:27] ================== xe_validate_ccs_kunit  ==================
-[05:53:27] ============= [SKIPPED] xe_validate_ccs_kunit ==============
-[05:53:27] ============= xe_migrate_access_memory_kunit  ==============
-[05:53:27] ========= [SKIPPED] xe_migrate_access_memory_kunit =========
-[05:53:27] =================== [SKIPPED] xe_migrate ===================
-[05:53:27] ================== xe_dma_buf (1 subtest) ==================
-[05:53:27] ==================== xe_dma_buf_kunit  =====================
-[05:53:27] ================ [SKIPPED] xe_dma_buf_kunit ================
-[05:53:27] =================== [SKIPPED] xe_dma_buf ===================
-[05:53:27] ================= xe_bo_shrink (1 subtest) =================
-[05:53:27] =================== xe_bo_shrink_kunit  ====================
-[05:53:27] =============== [SKIPPED] xe_bo_shrink_kunit ===============
-[05:53:27] ================== [SKIPPED] xe_bo_shrink ==================
-[05:53:27] ==================== xe_bo (2 subtests) ====================
-[05:53:27] ================== xe_ccs_migrate_kunit  ===================
-[05:53:27] ============== [SKIPPED] xe_ccs_migrate_kunit ==============
-[05:53:27] ==================== xe_bo_evict_kunit  ====================
-[05:53:27] =============== [SKIPPED] xe_bo_evict_kunit ================
-[05:53:27] ===================== [SKIPPED] xe_bo ======================
-[05:53:27] =================== xe_any (9 subtests) ====================
-[05:53:27] [PASSED] test_to_xe
-[05:53:27] [PASSED] test_to_dev
-[05:53:27] [PASSED] test_to_pdev
-[05:53:27] [PASSED] test_to_drm
-[05:53:27] [PASSED] test_if_pdev
-[05:53:27] [PASSED] test_if_xe
-[05:53:27] [PASSED] test_if_tile
-[05:53:27] [PASSED] test_if_gt
-[05:53:27] [PASSED] test_to_id
-[05:53:27] ===================== [PASSED] xe_any ======================
-[05:53:27] ==================== args (13 subtests) ====================
-[05:53:27] [PASSED] count_args_test
-[05:53:27] [PASSED] call_args_example
-[05:53:27] [PASSED] call_args_test
-[05:53:27] [PASSED] drop_first_arg_example
-[05:53:27] [PASSED] drop_first_arg_test
-[05:53:27] [PASSED] first_arg_example
-[05:53:27] [PASSED] first_arg_test
-[05:53:27] [PASSED] last_arg_example
-[05:53:27] [PASSED] last_arg_test
-[05:53:27] [PASSED] pick_arg_example
-[05:53:27] [PASSED] if_args_example
-[05:53:27] [PASSED] if_args_test
-[05:53:27] [PASSED] sep_comma_example
-[05:53:27] ====================== [PASSED] args =======================
-[05:53:27] =================== xe_pci (3 subtests) ====================
-[05:53:27] ==================== check_graphics_ip  ====================
-[05:53:27] [PASSED] 12.00 Xe_LP
-[05:53:27] [PASSED] 12.10 Xe_LP+
-[05:53:27] [PASSED] 12.55 Xe_HPG
-[05:53:27] [PASSED] 12.60 Xe_HPC
-[05:53:27] [PASSED] 12.70 Xe_LPG
-[05:53:27] [PASSED] 12.71 Xe_LPG
-[05:53:27] [PASSED] 12.74 Xe_LPG+
-[05:53:27] [PASSED] 20.01 Xe2_HPG
-[05:53:27] [PASSED] 20.02 Xe2_HPG
-[05:53:27] [PASSED] 20.04 Xe2_LPG
-[05:53:27] [PASSED] 30.00 Xe3_LPG
-[05:53:27] [PASSED] 30.01 Xe3_LPG
-[05:53:27] [PASSED] 30.03 Xe3_LPG
-[05:53:27] [PASSED] 30.04 Xe3_LPG
-[05:53:27] [PASSED] 30.05 Xe3_LPG
-[05:53:27] [PASSED] 35.10 Xe3p_LPG
-[05:53:27] [PASSED] 35.11 Xe3p_XPC
-[05:53:27] ================ [PASSED] check_graphics_ip ================
-[05:53:27] ===================== check_media_ip  ======================
-[05:53:27] [PASSED] 12.00 Xe_M
-[05:53:27] [PASSED] 12.55 Xe_HPM
-[05:53:27] [PASSED] 13.00 Xe_LPM+
-[05:53:27] [PASSED] 13.01 Xe2_HPM
-[05:53:27] [PASSED] 20.00 Xe2_LPM
-[05:53:27] [PASSED] 30.00 Xe3_LPM
-[05:53:27] [PASSED] 30.02 Xe3_LPM
-[05:53:27] [PASSED] 35.00 Xe3p_LPM
-[05:53:27] [PASSED] 35.03 Xe3p_HPM
-[05:53:27] ================= [PASSED] check_media_ip ==================
-[05:53:27] =================== check_platform_desc  ===================
-[05:53:27] [PASSED] 0x9A60 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9A68 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9A70 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9A40 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9A49 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9A59 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9A78 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9AC0 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9AC9 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9AD9 (TIGERLAKE)
-[05:53:27] [PASSED] 0x9AF8 (TIGERLAKE)
-[05:53:27] [PASSED] 0x4C80 (ROCKETLAKE)
-[05:53:27] [PASSED] 0x4C8A (ROCKETLAKE)
-[05:53:27] [PASSED] 0x4C8B (ROCKETLAKE)
-[05:53:27] [PASSED] 0x4C8C (ROCKETLAKE)
-[05:53:27] [PASSED] 0x4C90 (ROCKETLAKE)
-[05:53:27] [PASSED] 0x4C9A (ROCKETLAKE)
-[05:53:27] [PASSED] 0x4680 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x4682 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x4688 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x468A (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x468B (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x4690 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x4692 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x4693 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x46A0 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46A1 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46A2 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46A3 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46A6 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46A8 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46AA (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x462A (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x4626 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x4628 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46B0 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46B1 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46B2 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46B3 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46C0 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46C1 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46C2 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46C3 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0x46D0 (ALDERLAKE_N)
-[05:53:27] [PASSED] 0x46D1 (ALDERLAKE_N)
-[05:53:27] [PASSED] 0x46D2 (ALDERLAKE_N)
-[05:53:27] [PASSED] 0x46D3 (ALDERLAKE_N)
-[05:53:27] [PASSED] 0x46D4 (ALDERLAKE_N)
-[05:53:27] [PASSED] 0xA721 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7A1 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7A9 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7AC (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7AD (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA720 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7A0 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7A8 (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7AA (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA7AB (ALDERLAKE_P)
-[05:53:27] [PASSED] 0xA780 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA781 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA782 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA783 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA788 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA789 (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA78A (ALDERLAKE_S)
-[05:53:27] [PASSED] 0xA78B (ALDERLAKE_S)
-[05:53:27] [PASSED] 0x4905 (DG1)
-[05:53:27] [PASSED] 0x4906 (DG1)
-[05:53:27] [PASSED] 0x4907 (DG1)
-[05:53:27] [PASSED] 0x4908 (DG1)
-[05:53:27] [PASSED] 0x4909 (DG1)
-[05:53:27] [PASSED] 0x56C0 (DG2)
-[05:53:27] [PASSED] 0x56C2 (DG2)
-[05:53:27] [PASSED] 0x56C1 (DG2)
-[05:53:27] [PASSED] 0x7D51 (METEORLAKE)
-[05:53:27] [PASSED] 0x7DD1 (METEORLAKE)
-[05:53:27] [PASSED] 0x7D41 (METEORLAKE)
-[05:53:27] [PASSED] 0x7D67 (METEORLAKE)
-[05:53:27] [PASSED] 0xB640 (METEORLAKE)
-[05:53:27] [PASSED] 0x56A0 (DG2)
-[05:53:27] [PASSED] 0x56A1 (DG2)
-[05:53:27] [PASSED] 0x56A2 (DG2)
-[05:53:27] [PASSED] 0x56BE (DG2)
-[05:53:27] [PASSED] 0x56BF (DG2)
-[05:53:27] [PASSED] 0x5690 (DG2)
-[05:53:27] [PASSED] 0x5691 (DG2)
-[05:53:27] [PASSED] 0x5692 (DG2)
-[05:53:27] [PASSED] 0x56A5 (DG2)
-[05:53:27] [PASSED] 0x56A6 (DG2)
-[05:53:27] [PASSED] 0x56B0 (DG2)
-[05:53:27] [PASSED] 0x56B1 (DG2)
-[05:53:27] [PASSED] 0x56BA (DG2)
-[05:53:27] [PASSED] 0x56BB (DG2)
-[05:53:27] [PASSED] 0x56BC (DG2)
-[05:53:27] [PASSED] 0x56BD (DG2)
-[05:53:27] [PASSED] 0x5693 (DG2)
-[05:53:27] [PASSED] 0x5694 (DG2)
-[05:53:27] [PASSED] 0x5695 (DG2)
-[05:53:27] [PASSED] 0x56A3 (DG2)
-[05:53:27] [PASSED] 0x56A4 (DG2)
-[05:53:27] [PASSED] 0x56B2 (DG2)
-[05:53:27] [PASSED] 0x56B3 (DG2)
-[05:53:27] [PASSED] 0x5696 (DG2)
-[05:53:27] [PASSED] 0x5697 (DG2)
-[05:53:27] [PASSED] 0xB69 (PVC)
-[05:53:27] [PASSED] 0xB6E (PVC)
-[05:53:27] [PASSED] 0xBD4 (PVC)
-[05:53:27] [PASSED] 0xBD5 (PVC)
-[05:53:27] [PASSED] 0xBD6 (PVC)
-[05:53:27] [PASSED] 0xBD7 (PVC)
-[05:53:27] [PASSED] 0xBD8 (PVC)
-[05:53:27] [PASSED] 0xBD9 (PVC)
-[05:53:27] [PASSED] 0xBDA (PVC)
-[05:53:27] [PASSED] 0xBDB (PVC)
-[05:53:27] [PASSED] 0xBE0 (PVC)
-[05:53:27] [PASSED] 0xBE1 (PVC)
-[05:53:27] [PASSED] 0xBE5 (PVC)
-[05:53:27] [PASSED] 0x7D40 (METEORLAKE)
-[05:53:27] [PASSED] 0x7D45 (METEORLAKE)
-[05:53:27] [PASSED] 0x7D55 (METEORLAKE)
-[05:53:27] [PASSED] 0x7D60 (METEORLAKE)
-[05:53:27] [PASSED] 0x7DD5 (METEORLAKE)
-[05:53:27] [PASSED] 0x6420 (LUNARLAKE)
-[05:53:27] [PASSED] 0x64A0 (LUNARLAKE)
-[05:53:27] [PASSED] 0x64B0 (LUNARLAKE)
-[05:53:27] [PASSED] 0xE202 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE209 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE20B (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE20C (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE20D (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE210 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE211 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE212 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE216 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE220 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE221 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE222 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xE223 (BATTLEMAGE)
-[05:53:27] [PASSED] 0xB080 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB081 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB082 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB083 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB084 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB085 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB086 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB087 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB08F (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB090 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB0A0 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB0A1 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xB0B0 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xFD80 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xFD81 (PANTHERLAKE)
-[05:53:27] [PASSED] 0xD740 (NOVALAKE_S)
-[05:53:27] [PASSED] 0xD741 (NOVALAKE_S)
-[05:53:27] [PASSED] 0xD742 (NOVALAKE_S)
-[05:53:27] [PASSED] 0xD743 (NOVALAKE_S)
-[05:53:27] [PASSED] 0xD745 (NOVALAKE_S)
-[05:53:27] [PASSED] 0xD74A (NOVALAKE_S)
-[05:53:27] [PASSED] 0xD74B (NOVALAKE_S)
-[05:53:27] [PASSED] 0x674C (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x674D (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x674E (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x674F (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6750 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6751 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6752 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6753 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6754 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6755 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0x6756 (CRESCENTISLAND)
-[05:53:27] [PASSED] 0xD750 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD751 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD752 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD753 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD754 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD755 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD756 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD757 (NOVALAKE_P)
-[05:53:27] [PASSED] 0xD75F (NOVALAKE_P)
-[05:53:27] =============== [PASSED] check_platform_desc ===============
-[05:53:27] ===================== [PASSED] xe_pci ======================
-[05:53:27] ============= xe_rtp_tables_test (5 subtests) ==============
-[05:53:27] ================== xe_rtp_table_gt_test  ===================
-[05:53:27] [PASSED] gt_was/14011060649
-[05:53:27] [PASSED] gt_was/14011059788
-[05:53:27] [PASSED] gt_was/14015795083
-[05:53:27] [PASSED] gt_was/16021867713
-[05:53:27] [PASSED] gt_was/14019449301
-[05:53:27] [PASSED] gt_was/16028005424
-[05:53:27] [PASSED] gt_was/14026578760
-[05:53:27] [PASSED] gt_was/1409420604
-[05:53:27] [PASSED] gt_was/1408615072
-[05:53:27] [PASSED] gt_was/22010523718
-[05:53:27] [PASSED] gt_was/14011006942
-[05:53:27] [PASSED] gt_was/14014830051
-[05:53:27] [PASSED] gt_was/18018781329
-[05:53:27] [PASSED] gt_was/1509235366
-[05:53:27] [PASSED] gt_was/18018781329
-[05:53:27] [PASSED] gt_was/16016694945
-[05:53:27] [PASSED] gt_was/14018575942
-[05:53:27] [PASSED] gt_was/22016670082
-[05:53:27] [PASSED] gt_was/22016670082
-[05:53:27] [PASSED] gt_was/14017421178
-[05:53:27] [PASSED] gt_was/16025250150
-[05:53:27] [PASSED] gt_was/14021871409
-[05:53:27] [PASSED] gt_was/16021865536
-[05:53:27] [PASSED] gt_was/14021486841
-[05:53:27] [PASSED] gt_was/14025160223
-[05:53:27] [PASSED] gt_was/14026144927, 16029437861, 14026127056
-[05:53:27] [PASSED] gt_was/14025635424
-[05:53:27] [PASSED] gt_was/16028005424
-[05:53:27] ============== [PASSED] xe_rtp_table_gt_test ===============
-[05:53:27] ================== xe_rtp_table_gt_test  ===================
-[05:53:27] [PASSED] gt_tunings/Tuning: Blend Fill Caching Optimization Disable
-[05:53:27] [PASSED] gt_tunings/Tuning: 32B Access Enable
-[05:53:27] [PASSED] gt_tunings/Tuning: L3 cache
-[05:53:27] [PASSED] gt_tunings/Tuning: L3 cache - media
-[05:53:27] [PASSED] gt_tunings/Tuning: Compression Overfetch
-[05:53:27] [PASSED] gt_tunings/Tuning: Compression Overfetch - media
-[05:53:27] [PASSED] gt_tunings/Tuning: Enable compressible partial write overfetch in L3
-[05:53:27] [PASSED] gt_tunings/Tuning: Enable compressible partial write overfetch in L3 - media
-[05:53:27] [PASSED] gt_tunings/Tuning: L2 Overfetch Compressible Only
-[05:53:27] [PASSED] gt_tunings/Tuning: L2 Overfetch Compressible Only - media
-[05:53:27] [PASSED] gt_tunings/Tuning: Stateless compression control
-[05:53:27] [PASSED] gt_tunings/Tuning: Stateless compression control - media
-[05:53:27] [PASSED] gt_tunings/Tuning: L3 RW flush all Cache
-[05:53:27] [PASSED] gt_tunings/Tuning: L3 RW flush all cache - media
-[05:53:27] [PASSED] gt_tunings/Tuning: Set STLB Bank Hash Mode to 4KB
-[05:53:27] [PASSED] gt_tunings/Tuning: Force All Non-Compressible Memory Reads to be 256B Overfetches
-[05:53:27] ============== [PASSED] xe_rtp_table_gt_test ===============
-[05:53:27] ================== xe_rtp_table_oob_test  ==================
-[05:53:27] [PASSED] oob_was/1607983814
-[05:53:27] [PASSED] oob_was/16010904313
-[05:53:27] [PASSED] oob_was/18022495364
-[05:53:27] [PASSED] oob_was/22012773006
-[05:53:27] [PASSED] oob_was/14014475959
-[05:53:27] [PASSED] oob_was/22011391025
-[05:53:27] [PASSED] oob_was/22012727170
-[05:53:27] [PASSED] oob_was/22012727685
-[05:53:27] [PASSED] oob_was/22016596838
-[05:53:27] [PASSED] oob_was/18020744125
-[05:53:27] [PASSED] oob_was/1409600907
-[05:53:27] [PASSED] oob_was/22014953428
-[05:53:27] [PASSED] oob_was/16017236439
-[05:53:27] [PASSED] oob_was/14019821291
-[05:53:27] [PASSED] oob_was/14015076503
-[05:53:27] [PASSED] oob_was/22016122933
-[05:53:27] [PASSED] oob_was/14018913170
-[05:53:27] [PASSED] oob_was/14018094691
-[05:53:27] [PASSED] oob_was/18024947630
-[05:53:27] [PASSED] oob_was/16022287689
-[05:53:27] [PASSED] oob_was/13011645652
-[05:53:27] [PASSED] oob_was/14022293748
-[05:53:27] [PASSED] oob_was/22019794406
-[05:53:27] [PASSED] oob_was/22019338487
-[05:53:27] [PASSED] oob_was/16023588340
-[05:53:27] [PASSED] oob_was/14019789679
-[05:53:27] [PASSED] oob_was/14022866841
-[05:53:27] [PASSED] oob_was/16021333562
-[05:53:27] [PASSED] oob_was/14016712196
-[05:53:27] [PASSED] oob_was/14015568240
-[05:53:27] [PASSED] oob_was/18013179988
-[05:53:27] [PASSED] oob_was/1508761755
-[05:53:27] [PASSED] oob_was/16023105232
-[05:53:27] [PASSED] oob_was/16026508708
-[05:53:27] [PASSED] oob_was/14020001231
-[05:53:27] [PASSED] oob_was/16023683509
-[05:53:27] [PASSED] oob_was/14025515070
-[05:53:27] [PASSED] oob_was/15015404425_disable
-[05:53:27] [PASSED] oob_was/16026007364
-[05:53:27] [PASSED] oob_was/14020316580
-[05:53:27] [PASSED] oob_was/14025883347
-[05:53:27] [PASSED] oob_was/16029380221
-[05:53:27] [PASSED] oob_was/22022079272
-[05:53:27] [PASSED] oob_was/16029897822
-[05:53:27] [PASSED] oob_was/14026539277
-[05:53:27] [PASSED] oob_was/14027054324
-[05:53:27] [PASSED] oob_was/14025941587
-[05:53:27] [PASSED] oob_was/16030224309
-[05:53:27] [PASSED] oob_was/14028709524
-[05:53:27] [PASSED] oob_was/14028250015
-[05:53:27] [PASSED] oob_was/16031259911
-[05:53:27] ============== [PASSED] xe_rtp_table_oob_test ==============
-[05:53:27] ================ xe_rtp_table_dev_oob_test  ================
-[05:53:27] [PASSED] device_oob_was/22010954014
-[05:53:27] [PASSED] device_oob_was/15015404425
-[05:53:27] [PASSED] device_oob_was/22019338487_display
-[05:53:27] [PASSED] device_oob_was/14022085890
-[05:53:27] [PASSED] device_oob_was/14026633728
-[05:53:27] [PASSED] device_oob_was/14026746987
-[05:53:27] [PASSED] device_oob_was/14026779378
-[05:53:27] [PASSED] device_oob_was/14028586678
-[05:53:27] [PASSED] device_oob_was/14028434957
-[05:53:27] ============ [PASSED] xe_rtp_table_dev_oob_test ============
-[05:53:27] ========== xe_rtp_table_missing_upper_bound_test  ==========
-[05:53:27] [PASSED] register_whitelist/WaAllowPMDepthAndInvocationCountAccessFromUMD, 1408556865
-[05:53:27] [PASSED] register_whitelist/1508744258, 14012131227, 1808121037
-[05:53:27] [PASSED] register_whitelist/1806527549
-[05:53:27] [PASSED] register_whitelist/allow_read_ctx_timestamp
-[05:53:27] [PASSED] register_whitelist/allow_read_queue_timestamp
-[05:53:27] [PASSED] register_whitelist/16014440446
-[05:53:27] [PASSED] register_whitelist/16017236439
-[05:53:27] [PASSED] register_whitelist/16020183090
-[05:53:27] [PASSED] register_whitelist/14024997852
-[05:53:27] [PASSED] register_whitelist/14024997852
-[05:53:27] ====== [PASSED] xe_rtp_table_missing_upper_bound_test ======
-[05:53:27] =============== [PASSED] xe_rtp_tables_test ================
-[05:53:27] =================== xe_rtp (3 subtests) ====================
-[05:53:27] =================== xe_rtp_rules_tests  ====================
-[05:53:27] [PASSED] no
-[05:53:27] [PASSED] yes
-[05:53:27] [PASSED] no-and-no
-[05:53:27] [PASSED] no-and-yes
-[05:53:27] [PASSED] yes-and-no
-[05:53:27] [PASSED] yes-and-yes
-[05:53:27] [PASSED] no-or-no
-[05:53:27] [PASSED] no-or-yes
-[05:53:27] [PASSED] yes-or-no
-[05:53:27] [PASSED] yes-or-yes
-[05:53:27] [PASSED] no-yes-or-yes-no
-[05:53:27] [PASSED] no-yes-or-yes-yes
-[05:53:27] [PASSED] yes-yes-or-no-yes
-[05:53:27] [PASSED] yes-yes-or-yes-yes
-[05:53:27] [PASSED] no-no-or-yes-or-no
-[05:53:27] [PASSED] or
-[05:53:27] [PASSED] or-yes
-[05:53:27] [PASSED] or-no
-[05:53:27] [PASSED] yes-or
-[05:53:27] [PASSED] no-or
-[05:53:27] [PASSED] no-or-or-yes
-[05:53:27] [PASSED] yes-or-or-no
-[05:53:27] [PASSED] no-or-or-no
-[05:53:27] [PASSED] missing-context-engine-class
-[05:53:27] [PASSED] missing-context-engine-class-or-yes
-[05:53:27] [PASSED] missing-context-engine-class-or-or-yes
-[05:53:27] =============== [PASSED] xe_rtp_rules_tests ================
-[05:53:27] =============== xe_rtp_process_to_sr_tests  ================
-[05:53:27] [PASSED] coalesce-same-reg
-[05:53:27] [PASSED] coalesce-same-reg-literal-and-func
-[05:53:27] [PASSED] no-match-no-add
-[05:53:27] [PASSED] two-regs-two-entries
-[05:53:27] [PASSED] clr-one-set-other
-[05:53:27] [PASSED] set-field
-[05:53:27] [PASSED] conflict-duplicate
-[05:53:27] [PASSED] conflict-not-disjoint
-[05:53:27] [PASSED] conflict-not-disjoint-literal-and-func
-[05:53:27] [PASSED] conflict-reg-type
-[05:53:27] [PASSED] bad-mcr-reg-forced-to-regular
-[05:53:27] [PASSED] bad-regular-reg-forced-to-mcr
-[05:53:27] =========== [PASSED] xe_rtp_process_to_sr_tests ============
-[05:53:27] ================== xe_rtp_process_tests  ===================
-[05:53:27] [PASSED] active1
-[05:53:27] [PASSED] active2
-[05:53:27] [PASSED] active-inactive
-[05:53:27] [PASSED] inactive-active
-[05:53:27] [PASSED] inactive-active-inactive
-[05:53:27] [PASSED] inactive-inactive-inactive
-[05:53:27] ============== [PASSED] xe_rtp_process_tests ===============
-[05:53:27] ===================== [PASSED] xe_rtp ======================
-[05:53:27] ==================== xe_wa (1 subtest) =====================
-[05:53:27] ======================== xe_wa_gt  =========================
-[05:53:27] [PASSED] TIGERLAKE B0
-[05:53:27] [PASSED] DG1 A0
-[05:53:27] [PASSED] DG1 B0
-[05:53:27] [PASSED] ALDERLAKE_S A0
-[05:53:27] [PASSED] ALDERLAKE_S B0
-[05:53:27] [PASSED] ALDERLAKE_S C0
-[05:53:27] [PASSED] ALDERLAKE_S D0
-[05:53:27] [PASSED] ALDERLAKE_P A0
-[05:53:27] [PASSED] ALDERLAKE_P B0
-[05:53:27] [PASSED] ALDERLAKE_P C0
-[05:53:27] [PASSED] ALDERLAKE_S RPLS D0
-[05:53:27] [PASSED] ALDERLAKE_P RPLU E0
-[05:53:27] [PASSED] DG2 G10 C0
-[05:53:27] [PASSED] DG2 G11 B1
-[05:53:27] [PASSED] DG2 G12 A1
-[05:53:27] [PASSED] METEORLAKE 12.70(Xe_LPG) A0 13.00(Xe_LPM+) A0
-[05:53:27] [PASSED] METEORLAKE 12.71(Xe_LPG) A0 13.00(Xe_LPM+) A0
-[05:53:27] [PASSED] METEORLAKE 12.74(Xe_LPG+) A0 13.00(Xe_LPM+) A0
-[05:53:27] [PASSED] LUNARLAKE 20.04(Xe2_LPG) A0 20.00(Xe2_LPM) A0
-[05:53:27] [PASSED] LUNARLAKE 20.04(Xe2_LPG) B0 20.00(Xe2_LPM) A0
-[05:53:27] [PASSED] BATTLEMAGE 20.01(Xe2_HPG) A0 13.01(Xe2_HPM) A1
-[05:53:27] [PASSED] PANTHERLAKE 30.00(Xe3_LPG) A0 30.00(Xe3_LPM) A0
-[05:53:27] ==================== [PASSED] xe_wa_gt =====================
-[05:53:27] ====================== [PASSED] xe_wa ======================
-[05:53:27] ============================================================
-[05:53:27] Testing complete. Ran 866 tests: passed: 837, skipped: 29
-[05:53:27] Elapsed time: 42.275s total, 2.511s configuring, 38.998s building, 0.747s running
+Summary
+-------
 
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/tests/.kunitconfig
-[05:53:27] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:53:30] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[05:53:55] Starting KUnit Kernel (1/1)...
-[05:53:55] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[05:53:55] ============ drm_test_pick_cmdline (2 subtests) ============
-[05:53:55] [PASSED] drm_test_pick_cmdline_res_1920_1080_60
-[05:53:55] =============== drm_test_pick_cmdline_named  ===============
-[05:53:55] [PASSED] NTSC
-[05:53:55] [PASSED] NTSC-J
-[05:53:55] [PASSED] PAL
-[05:53:55] [PASSED] PAL-M
-[05:53:55] =========== [PASSED] drm_test_pick_cmdline_named ===========
-[05:53:55] ============== [PASSED] drm_test_pick_cmdline ==============
-[05:53:55] == drm_test_atomic_get_connector_for_encoder (1 subtest) ===
-[05:53:55] [PASSED] drm_test_drm_atomic_get_connector_for_encoder
-[05:53:55] ==== [PASSED] drm_test_atomic_get_connector_for_encoder ====
-[05:53:55] =========== drm_validate_clone_mode (2 subtests) ===========
-[05:53:55] ============== drm_test_check_in_clone_mode  ===============
-[05:53:55] [PASSED] in_clone_mode
-[05:53:55] [PASSED] not_in_clone_mode
-[05:53:55] ========== [PASSED] drm_test_check_in_clone_mode ===========
-[05:53:55] =============== drm_test_check_valid_clones  ===============
-[05:53:55] [PASSED] not_in_clone_mode
-[05:53:55] [PASSED] valid_clone
-[05:53:55] [PASSED] invalid_clone
-[05:53:55] =========== [PASSED] drm_test_check_valid_clones ===========
-[05:53:55] ============= [PASSED] drm_validate_clone_mode =============
-[05:53:55] ============= drm_validate_modeset (1 subtest) =============
-[05:53:55] [PASSED] drm_test_check_connector_changed_modeset
-[05:53:55] ============== [PASSED] drm_validate_modeset ===============
-[05:53:55] ====== drm_test_bridge_get_current_state (1 subtest) =======
-[05:53:55] [PASSED] drm_test_drm_bridge_get_current_state_atomic
-[05:53:55] ======== [PASSED] drm_test_bridge_get_current_state ========
-[05:53:55] ====== drm_test_bridge_helper_reset_crtc (3 subtests) ======
-[05:53:55] [PASSED] drm_test_drm_bridge_helper_reset_crtc_atomic
-[05:53:55] [PASSED] drm_test_drm_bridge_helper_reset_crtc_atomic_disabled
-[05:53:55] [PASSED] drm_test_drm_bridge_helper_hdmi_output_bus_fmts
-[05:53:55] ======== [PASSED] drm_test_bridge_helper_reset_crtc ========
-[05:53:55] ============== drm_bridge_alloc (2 subtests) ===============
-[05:53:55] [PASSED] drm_test_drm_bridge_alloc_basic
-[05:53:55] [PASSED] drm_test_drm_bridge_alloc_get_put
-[05:53:55] ================ [PASSED] drm_bridge_alloc =================
-[05:53:55] ============= drm_bridge_bus_fmt (5 subtests) ==============
-[05:53:55] [PASSED] drm_test_bridge_rgb_yuv_rgb
-[05:53:55] [PASSED] drm_test_bridge_must_convert_to_yuv444
-[05:53:55] [PASSED] drm_test_bridge_hdmi_auto_rgb
-[05:53:55] [PASSED] drm_test_bridge_auto_first
-[05:53:55] [PASSED] drm_test_bridge_rgb_yuv_no_path
-[05:53:55] =============== [PASSED] drm_bridge_bus_fmt ================
-[05:53:55] ============= drm_cmdline_parser (40 subtests) =============
-[05:53:55] [PASSED] drm_test_cmdline_force_d_only
-[05:53:55] [PASSED] drm_test_cmdline_force_D_only_dvi
-[05:53:55] [PASSED] drm_test_cmdline_force_D_only_hdmi
-[05:53:55] [PASSED] drm_test_cmdline_force_D_only_not_digital
-[05:53:55] [PASSED] drm_test_cmdline_force_e_only
-[05:53:55] [PASSED] drm_test_cmdline_res
-[05:53:55] [PASSED] drm_test_cmdline_res_vesa
-[05:53:55] [PASSED] drm_test_cmdline_res_vesa_rblank
-[05:53:55] [PASSED] drm_test_cmdline_res_rblank
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp
-[05:53:55] [PASSED] drm_test_cmdline_res_refresh
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_interlaced
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_margins
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_force_off
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_force_on
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_force_on_analog
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_force_on_digital
-[05:53:55] [PASSED] drm_test_cmdline_res_bpp_refresh_interlaced_margins_force_on
-[05:53:55] [PASSED] drm_test_cmdline_res_margins_force_on
-[05:53:55] [PASSED] drm_test_cmdline_res_vesa_margins
-[05:53:55] [PASSED] drm_test_cmdline_name
-[05:53:55] [PASSED] drm_test_cmdline_name_bpp
-[05:53:55] [PASSED] drm_test_cmdline_name_option
-[05:53:55] [PASSED] drm_test_cmdline_name_bpp_option
-[05:53:55] [PASSED] drm_test_cmdline_rotate_0
-[05:53:55] [PASSED] drm_test_cmdline_rotate_90
-[05:53:55] [PASSED] drm_test_cmdline_rotate_180
-[05:53:55] [PASSED] drm_test_cmdline_rotate_270
-[05:53:55] [PASSED] drm_test_cmdline_hmirror
-[05:53:55] [PASSED] drm_test_cmdline_vmirror
-[05:53:55] [PASSED] drm_test_cmdline_margin_options
-[05:53:55] [PASSED] drm_test_cmdline_multiple_options
-[05:53:55] [PASSED] drm_test_cmdline_bpp_extra_and_option
-[05:53:55] [PASSED] drm_test_cmdline_extra_and_option
-[05:53:55] [PASSED] drm_test_cmdline_freestanding_options
-[05:53:55] [PASSED] drm_test_cmdline_freestanding_force_e_and_options
-[05:53:55] [PASSED] drm_test_cmdline_panel_orientation
-[05:53:55] ================ drm_test_cmdline_invalid  =================
-[05:53:55] [PASSED] margin_only
-[05:53:55] [PASSED] interlace_only
-[05:53:55] [PASSED] res_missing_x
-[05:53:55] [PASSED] res_missing_y
-[05:53:55] [PASSED] res_bad_y
-[05:53:55] [PASSED] res_missing_y_bpp
-[05:53:55] [PASSED] res_bad_bpp
-[05:53:55] [PASSED] res_bad_refresh
-[05:53:55] [PASSED] res_bpp_refresh_force_on_off
-[05:53:55] [PASSED] res_invalid_mode
-[05:53:55] [PASSED] res_bpp_wrong_place_mode
-[05:53:55] [PASSED] name_bpp_refresh
-[05:53:55] [PASSED] name_refresh
-[05:53:55] [PASSED] name_refresh_wrong_mode
-[05:53:55] [PASSED] name_refresh_invalid_mode
-[05:53:55] [PASSED] rotate_multiple
-[05:53:55] [PASSED] rotate_invalid_val
-[05:53:55] [PASSED] rotate_truncated
-[05:53:55] [PASSED] invalid_option
-[05:53:55] [PASSED] invalid_tv_option
-[05:53:55] [PASSED] truncated_tv_option
-[05:53:55] ============ [PASSED] drm_test_cmdline_invalid =============
-[05:53:55] =============== drm_test_cmdline_tv_options  ===============
-[05:53:55] [PASSED] NTSC
-[05:53:55] [PASSED] NTSC_443
-[05:53:55] [PASSED] NTSC_J
-[05:53:55] [PASSED] PAL
-[05:53:55] [PASSED] PAL_M
-[05:53:55] [PASSED] PAL_N
-[05:53:55] [PASSED] SECAM
-[05:53:55] [PASSED] MONO_525
-[05:53:55] [PASSED] MONO_625
-[05:53:55] =========== [PASSED] drm_test_cmdline_tv_options ===========
-[05:53:55] =============== [PASSED] drm_cmdline_parser ================
-[05:53:55] ========== drmm_connector_hdmi_init (20 subtests) ==========
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_valid
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_bpc_8
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_bpc_10
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_bpc_12
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_bpc_invalid
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_bpc_null
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_formats_empty
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_formats_no_rgb
-[05:53:55] === drm_test_connector_hdmi_init_formats_yuv420_allowed  ===
-[05:53:55] [PASSED] supported_formats=0x9 yuv420_allowed=1
-[05:53:55] [PASSED] supported_formats=0x9 yuv420_allowed=0
-[05:53:55] [PASSED] supported_formats=0x5 yuv420_allowed=1
-[05:53:55] [PASSED] supported_formats=0x5 yuv420_allowed=0
-[05:53:55] === [PASSED] drm_test_connector_hdmi_init_formats_yuv420_allowed ===
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_null_ddc
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_null_product
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_null_vendor
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_product_length_exact
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_product_length_too_long
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_product_valid
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_vendor_length_exact
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_vendor_length_too_long
-[05:53:55] [PASSED] drm_test_connector_hdmi_init_vendor_valid
-[05:53:55] ========= drm_test_connector_hdmi_init_type_valid  =========
-[05:53:55] [PASSED] HDMI-A
-[05:53:55] [PASSED] HDMI-B
-[05:53:55] ===== [PASSED] drm_test_connector_hdmi_init_type_valid =====
-[05:53:55] ======== drm_test_connector_hdmi_init_type_invalid  ========
-[05:53:55] [PASSED] Unknown
-[05:53:55] [PASSED] VGA
-[05:53:55] [PASSED] DVI-I
-[05:53:55] [PASSED] DVI-D
-[05:53:55] [PASSED] DVI-A
-[05:53:55] [PASSED] Composite
-[05:53:55] [PASSED] SVIDEO
-[05:53:55] [PASSED] LVDS
-[05:53:55] [PASSED] Component
-[05:53:55] [PASSED] DIN
-[05:53:55] [PASSED] DP
-[05:53:55] [PASSED] TV
-[05:53:55] [PASSED] eDP
-[05:53:55] [PASSED] Virtual
-[05:53:55] [PASSED] DSI
-[05:53:55] [PASSED] DPI
-[05:53:55] [PASSED] Writeback
-[05:53:55] [PASSED] SPI
-[05:53:55] [PASSED] USB
-[05:53:55] ==== [PASSED] drm_test_connector_hdmi_init_type_invalid ====
-[05:53:55] ============ [PASSED] drmm_connector_hdmi_init =============
-[05:53:55] ============= drmm_connector_init (3 subtests) =============
-[05:53:55] [PASSED] drm_test_drmm_connector_init
-[05:53:55] [PASSED] drm_test_drmm_connector_init_null_ddc
-[05:53:55] ========= drm_test_drmm_connector_init_type_valid  =========
-[05:53:55] [PASSED] Unknown
-[05:53:55] [PASSED] VGA
-[05:53:55] [PASSED] DVI-I
-[05:53:55] [PASSED] DVI-D
-[05:53:55] [PASSED] DVI-A
-[05:53:55] [PASSED] Composite
-[05:53:55] [PASSED] SVIDEO
-[05:53:55] [PASSED] LVDS
-[05:53:55] [PASSED] Component
-[05:53:55] [PASSED] DIN
-[05:53:55] [PASSED] DP
-[05:53:55] [PASSED] HDMI-A
-[05:53:55] [PASSED] HDMI-B
-[05:53:55] [PASSED] TV
-[05:53:55] [PASSED] eDP
-[05:53:55] [PASSED] Virtual
-[05:53:55] [PASSED] DSI
-[05:53:55] [PASSED] DPI
-[05:53:55] [PASSED] Writeback
-[05:53:55] [PASSED] SPI
-[05:53:55] [PASSED] USB
-[05:53:55] ===== [PASSED] drm_test_drmm_connector_init_type_valid =====
-[05:53:55] =============== [PASSED] drmm_connector_init ===============
-[05:53:55] ========= drm_connector_dynamic_init (6 subtests) ==========
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_init
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_init_null_ddc
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_init_not_added
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_init_properties
-[05:53:55] ===== drm_test_drm_connector_dynamic_init_type_valid  ======
-[05:53:55] [PASSED] Unknown
-[05:53:55] [PASSED] VGA
-[05:53:55] [PASSED] DVI-I
-[05:53:55] [PASSED] DVI-D
-[05:53:55] [PASSED] DVI-A
-[05:53:55] [PASSED] Composite
-[05:53:55] [PASSED] SVIDEO
-[05:53:55] [PASSED] LVDS
-[05:53:55] [PASSED] Component
-[05:53:55] [PASSED] DIN
-[05:53:55] [PASSED] DP
-[05:53:55] [PASSED] HDMI-A
-[05:53:55] [PASSED] HDMI-B
-[05:53:55] [PASSED] TV
-[05:53:55] [PASSED] eDP
-[05:53:55] [PASSED] Virtual
-[05:53:55] [PASSED] DSI
-[05:53:55] [PASSED] DPI
-[05:53:55] [PASSED] Writeback
-[05:53:55] [PASSED] SPI
-[05:53:55] [PASSED] USB
-[05:53:55] = [PASSED] drm_test_drm_connector_dynamic_init_type_valid ==
-[05:53:55] ======== drm_test_drm_connector_dynamic_init_name  =========
-[05:53:55] [PASSED] Unknown
-[05:53:55] [PASSED] VGA
-[05:53:55] [PASSED] DVI-I
-[05:53:55] [PASSED] DVI-D
-[05:53:55] [PASSED] DVI-A
-[05:53:55] [PASSED] Composite
-[05:53:55] [PASSED] SVIDEO
-[05:53:55] [PASSED] LVDS
-[05:53:55] [PASSED] Component
-[05:53:55] [PASSED] DIN
-[05:53:55] [PASSED] DP
-[05:53:55] [PASSED] HDMI-A
-[05:53:55] [PASSED] HDMI-B
-[05:53:55] [PASSED] TV
-[05:53:55] [PASSED] eDP
-[05:53:55] [PASSED] Virtual
-[05:53:55] [PASSED] DSI
-[05:53:55] [PASSED] DPI
-[05:53:55] [PASSED] Writeback
-[05:53:55] [PASSED] SPI
-[05:53:55] [PASSED] USB
-[05:53:55] ==== [PASSED] drm_test_drm_connector_dynamic_init_name =====
-[05:53:55] =========== [PASSED] drm_connector_dynamic_init ============
-[05:53:55] ==== drm_connector_dynamic_register_early (4 subtests) =====
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_early_on_list
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_early_defer
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_early_no_init
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_early_no_mode_object
-[05:53:55] ====== [PASSED] drm_connector_dynamic_register_early =======
-[05:53:55] ======= drm_connector_dynamic_register (7 subtests) ========
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_on_list
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_no_defer
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_no_init
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_mode_object
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_sysfs
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_sysfs_name
-[05:53:55] [PASSED] drm_test_drm_connector_dynamic_register_debugfs
-[05:53:55] ========= [PASSED] drm_connector_dynamic_register ==========
-[05:53:55] = drm_connector_attach_broadcast_rgb_property (2 subtests) =
-[05:53:55] [PASSED] drm_test_drm_connector_attach_broadcast_rgb_property
-[05:53:55] [PASSED] drm_test_drm_connector_attach_broadcast_rgb_property_hdmi_connector
-[05:53:55] === [PASSED] drm_connector_attach_broadcast_rgb_property ===
-[05:53:55] ========== drm_get_tv_mode_from_name (2 subtests) ==========
-[05:53:55] ========== drm_test_get_tv_mode_from_name_valid  ===========
-[05:53:55] [PASSED] NTSC
-[05:53:55] [PASSED] NTSC-443
-[05:53:55] [PASSED] NTSC-J
-[05:53:55] [PASSED] PAL
-[05:53:55] [PASSED] PAL-M
-[05:53:55] [PASSED] PAL-N
-[05:53:55] [PASSED] SECAM
-[05:53:55] [PASSED] Mono
-[05:53:55] ====== [PASSED] drm_test_get_tv_mode_from_name_valid =======
-[05:53:55] [PASSED] drm_test_get_tv_mode_from_name_truncated
-[05:53:55] ============ [PASSED] drm_get_tv_mode_from_name ============
-[05:53:55] = drm_test_connector_hdmi_compute_mode_clock (12 subtests) =
-[05:53:55] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb
-[05:53:55] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_10bpc
-[05:53:55] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_10bpc_vic_1
-[05:53:55] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_12bpc
-[05:53:55] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_12bpc_vic_1
-[05:53:55] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_double
-[05:53:55] = drm_test_connector_hdmi_compute_mode_clock_yuv420_valid  =
-[05:53:55] [PASSED] VIC 96
-[05:53:55] [PASSED] VIC 97
-[05:53:55] [PASSED] VIC 101
-[05:53:55] [PASSED] VIC 102
-[05:53:55] [PASSED] VIC 106
-[05:53:55] [PASSED] VIC 107
-[05:53:55] === [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv420_valid ===
-[05:53:55] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv420_10_bpc
-[05:53:55] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv420_12_bpc
-[05:53:55] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv422_8_bpc
-[05:53:55] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv422_10_bpc
-[05:53:55] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv422_12_bpc
-[05:53:55] === [PASSED] drm_test_connector_hdmi_compute_mode_clock ====
-[05:53:55] == drm_hdmi_connector_get_broadcast_rgb_name (2 subtests) ==
-[05:53:55] === drm_test_drm_hdmi_connector_get_broadcast_rgb_name  ====
-[05:53:55] [PASSED] Automatic
-[05:53:55] [PASSED] Full
-[05:53:55] [PASSED] Limited 16:235
-[05:53:55] === [PASSED] drm_test_drm_hdmi_connector_get_broadcast_rgb_name ===
-[05:53:55] [PASSED] drm_test_drm_hdmi_connector_get_broadcast_rgb_name_invalid
-[05:53:55] ==== [PASSED] drm_hdmi_connector_get_broadcast_rgb_name ====
-[05:53:55] == drm_hdmi_connector_get_output_format_name (2 subtests) ==
-[05:53:55] === drm_test_drm_hdmi_connector_get_output_format_name  ====
-[05:53:55] [PASSED] RGB
-[05:53:55] [PASSED] YUV 4:2:0
-[05:53:55] [PASSED] YUV 4:2:2
-[05:53:55] [PASSED] YUV 4:4:4
-[05:53:55] === [PASSED] drm_test_drm_hdmi_connector_get_output_format_name ===
-[05:53:55] [PASSED] drm_test_drm_hdmi_connector_get_output_format_name_invalid
-[05:53:55] ==== [PASSED] drm_hdmi_connector_get_output_format_name ====
-[05:53:55] ============= drm_damage_helper (21 subtests) ==============
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage_fractional_src
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage_src_moved
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage_fractional_src_moved
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage_not_visible
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage_no_crtc
-[05:53:55] [PASSED] drm_test_damage_iter_no_damage_no_fb
-[05:53:55] [PASSED] drm_test_damage_iter_simple_damage
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_intersect_src
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_outside_src
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_fractional_src
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_intersect_fractional_src
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_outside_fractional_src
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_src_moved
-[05:53:55] [PASSED] drm_test_damage_iter_single_damage_fractional_src_moved
-[05:53:55] [PASSED] drm_test_damage_iter_damage
-[05:53:55] [PASSED] drm_test_damage_iter_damage_one_intersect
-[05:53:55] [PASSED] drm_test_damage_iter_damage_one_outside
-[05:53:55] [PASSED] drm_test_damage_iter_damage_src_moved
-[05:53:55] [PASSED] drm_test_damage_iter_damage_not_visible
-[05:53:55] ================ [PASSED] drm_damage_helper ================
-[05:53:55] ============== drm_dp_mst_helper (3 subtests) ==============
-[05:53:55] ============== drm_test_dp_mst_calc_pbn_mode  ==============
-[05:53:55] [PASSED] Clock 154000 BPP 30 DSC disabled
-[05:53:55] [PASSED] Clock 234000 BPP 30 DSC disabled
-[05:53:55] [PASSED] Clock 297000 BPP 24 DSC disabled
-[05:53:55] [PASSED] Clock 332880 BPP 24 DSC enabled
-[05:53:55] [PASSED] Clock 324540 BPP 24 DSC enabled
-[05:53:55] ========== [PASSED] drm_test_dp_mst_calc_pbn_mode ==========
-[05:53:55] ============== drm_test_dp_mst_calc_pbn_div  ===============
-[05:53:55] [PASSED] Link rate 2000000 lane count 4
-[05:53:55] [PASSED] Link rate 2000000 lane count 2
-[05:53:55] [PASSED] Link rate 2000000 lane count 1
-[05:53:55] [PASSED] Link rate 1350000 lane count 4
-[05:53:55] [PASSED] Link rate 1350000 lane count 2
-[05:53:55] [PASSED] Link rate 1350000 lane count 1
-[05:53:55] [PASSED] Link rate 1000000 lane count 4
-[05:53:55] [PASSED] Link rate 1000000 lane count 2
-[05:53:55] [PASSED] Link rate 1000000 lane count 1
-[05:53:55] [PASSED] Link rate 810000 lane count 4
-[05:53:55] [PASSED] Link rate 810000 lane count 2
-[05:53:55] [PASSED] Link rate 810000 lane count 1
-[05:53:55] [PASSED] Link rate 540000 lane count 4
-[05:53:55] [PASSED] Link rate 540000 lane count 2
-[05:53:55] [PASSED] Link rate 540000 lane count 1
-[05:53:55] [PASSED] Link rate 270000 lane count 4
-[05:53:55] [PASSED] Link rate 270000 lane count 2
-[05:53:55] [PASSED] Link rate 270000 lane count 1
-[05:53:55] [PASSED] Link rate 162000 lane count 4
-[05:53:55] [PASSED] Link rate 162000 lane count 2
-[05:53:55] [PASSED] Link rate 162000 lane count 1
-[05:53:55] ========== [PASSED] drm_test_dp_mst_calc_pbn_div ===========
-[05:53:55] ========= drm_test_dp_mst_sideband_msg_req_decode  =========
-[05:53:55] [PASSED] DP_ENUM_PATH_RESOURCES with port number
-[05:53:55] [PASSED] DP_POWER_UP_PHY with port number
-[05:53:55] [PASSED] DP_POWER_DOWN_PHY with port number
-[05:53:55] [PASSED] DP_ALLOCATE_PAYLOAD with SDP stream sinks
-[05:53:55] [PASSED] DP_ALLOCATE_PAYLOAD with port number
-[05:53:55] [PASSED] DP_ALLOCATE_PAYLOAD with VCPI
-[05:53:55] [PASSED] DP_ALLOCATE_PAYLOAD with PBN
-[05:53:55] [PASSED] DP_QUERY_PAYLOAD with port number
-[05:53:55] [PASSED] DP_QUERY_PAYLOAD with VCPI
-[05:53:55] [PASSED] DP_REMOTE_DPCD_READ with port number
-[05:53:55] [PASSED] DP_REMOTE_DPCD_READ with DPCD address
-[05:53:55] [PASSED] DP_REMOTE_DPCD_READ with max number of bytes
-[05:53:55] [PASSED] DP_REMOTE_DPCD_WRITE with port number
-[05:53:55] [PASSED] DP_REMOTE_DPCD_WRITE with DPCD address
-[05:53:55] [PASSED] DP_REMOTE_DPCD_WRITE with data array
-[05:53:55] [PASSED] DP_REMOTE_I2C_READ with port number
-[05:53:55] [PASSED] DP_REMOTE_I2C_READ with I2C device ID
-[05:53:55] [PASSED] DP_REMOTE_I2C_READ with transactions array
-[05:53:55] [PASSED] DP_REMOTE_I2C_WRITE with port number
-[05:53:55] [PASSED] DP_REMOTE_I2C_WRITE with I2C device ID
-[05:53:55] [PASSED] DP_REMOTE_I2C_WRITE with data array
-[05:53:55] [PASSED] DP_QUERY_STREAM_ENC_STATUS with stream ID
-[05:53:55] [PASSED] DP_QUERY_STREAM_ENC_STATUS with client ID
-[05:53:55] [PASSED] DP_QUERY_STREAM_ENC_STATUS with stream event
-[05:53:55] [PASSED] DP_QUERY_STREAM_ENC_STATUS with valid stream event
-[05:53:55] [PASSED] DP_QUERY_STREAM_ENC_STATUS with stream behavior
-[05:53:55] [PASSED] DP_QUERY_STREAM_ENC_STATUS with a valid stream behavior
-[05:53:55] ===== [PASSED] drm_test_dp_mst_sideband_msg_req_decode =====
-[05:53:55] ================ [PASSED] drm_dp_mst_helper ================
-[05:53:55] ================== drm_exec (7 subtests) ===================
-[05:53:55] [PASSED] sanitycheck
-[05:53:55] [PASSED] test_lock
-[05:53:55] [PASSED] test_lock_unlock
-[05:53:55] [PASSED] test_duplicates
-[05:53:55] [PASSED] test_prepare
-[05:53:55] [PASSED] test_prepare_array
-[05:53:55] [PASSED] test_multiple_loops
-[05:53:55] ==================== [PASSED] drm_exec =====================
-[05:53:55] =========== drm_format_helper_test (17 subtests) ===========
-[05:53:55] ============== drm_test_fb_xrgb8888_to_gray8  ==============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ========== [PASSED] drm_test_fb_xrgb8888_to_gray8 ==========
-[05:53:55] ============= drm_test_fb_xrgb8888_to_rgb332  ==============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ========= [PASSED] drm_test_fb_xrgb8888_to_rgb332 ==========
-[05:53:55] ============= drm_test_fb_xrgb8888_to_rgb565  ==============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ========= [PASSED] drm_test_fb_xrgb8888_to_rgb565 ==========
-[05:53:55] ============ drm_test_fb_xrgb8888_to_xrgb1555  =============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======== [PASSED] drm_test_fb_xrgb8888_to_xrgb1555 =========
-[05:53:55] ============ drm_test_fb_xrgb8888_to_argb1555  =============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======== [PASSED] drm_test_fb_xrgb8888_to_argb1555 =========
-[05:53:55] ============ drm_test_fb_xrgb8888_to_rgba5551  =============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======== [PASSED] drm_test_fb_xrgb8888_to_rgba5551 =========
-[05:53:55] ============= drm_test_fb_xrgb8888_to_rgb888  ==============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ========= [PASSED] drm_test_fb_xrgb8888_to_rgb888 ==========
-[05:53:55] ============= drm_test_fb_xrgb8888_to_bgr888  ==============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ========= [PASSED] drm_test_fb_xrgb8888_to_bgr888 ==========
-[05:53:55] ============ drm_test_fb_xrgb8888_to_argb8888  =============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======== [PASSED] drm_test_fb_xrgb8888_to_argb8888 =========
-[05:53:55] =========== drm_test_fb_xrgb8888_to_xrgb2101010  ===========
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======= [PASSED] drm_test_fb_xrgb8888_to_xrgb2101010 =======
-[05:53:55] =========== drm_test_fb_xrgb8888_to_argb2101010  ===========
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======= [PASSED] drm_test_fb_xrgb8888_to_argb2101010 =======
-[05:53:55] ============== drm_test_fb_xrgb8888_to_mono  ===============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ========== [PASSED] drm_test_fb_xrgb8888_to_mono ===========
-[05:53:55] ==================== drm_test_fb_swab  =====================
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ================ [PASSED] drm_test_fb_swab =================
-[05:53:55] ============ drm_test_fb_xrgb8888_to_xbgr8888  =============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======== [PASSED] drm_test_fb_xrgb8888_to_xbgr8888 =========
-[05:53:55] ============ drm_test_fb_xrgb8888_to_abgr8888  =============
-[05:53:55] [PASSED] single_pixel_source_buffer
-[05:53:55] [PASSED] single_pixel_clip_rectangle
-[05:53:55] [PASSED] well_known_colors
-[05:53:55] [PASSED] destination_pitch
-[05:53:55] ======== [PASSED] drm_test_fb_xrgb8888_to_abgr8888 =========
-[05:53:55] ================= drm_test_fb_clip_offset  =================
-[05:53:55] [PASSED] pass through
-[05:53:55] [PASSED] horizontal offset
-[05:53:55] [PASSED] vertical offset
-[05:53:55] [PASSED] horizontal and vertical offset
-[05:53:55] [PASSED] horizontal offset (custom pitch)
-[05:53:55] [PASSED] vertical offset (custom pitch)
-[05:53:55] [PASSED] horizontal and vertical offset (custom pitch)
-[05:53:55] ============= [PASSED] drm_test_fb_clip_offset =============
-[05:53:55] =================== drm_test_fb_memcpy  ====================
-[05:53:55] [PASSED] single_pixel_source_buffer: XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] single_pixel_source_buffer: XRA8 little-endian (0x38415258)
-[05:53:55] [PASSED] single_pixel_source_buffer: YU24 little-endian (0x34325559)
-[05:53:55] [PASSED] single_pixel_clip_rectangle: XB24 little-endian (0x34324258)
-[05:53:55] [PASSED] single_pixel_clip_rectangle: XRA8 little-endian (0x38415258)
-[05:53:55] [PASSED] single_pixel_clip_rectangle: YU24 little-endian (0x34325559)
-[05:53:55] [PASSED] well_known_colors: XB24 little-endian (0x34324258)
-[05:53:55] [PASSED] well_known_colors: XRA8 little-endian (0x38415258)
-[05:53:55] [PASSED] well_known_colors: YU24 little-endian (0x34325559)
-[05:53:55] [PASSED] destination_pitch: XB24 little-endian (0x34324258)
-[05:53:55] [PASSED] destination_pitch: XRA8 little-endian (0x38415258)
-[05:53:55] [PASSED] destination_pitch: YU24 little-endian (0x34325559)
-[05:53:55] =============== [PASSED] drm_test_fb_memcpy ================
-[05:53:55] ============= [PASSED] drm_format_helper_test ==============
-[05:53:55] ================= drm_format (18 subtests) =================
-[05:53:55] [PASSED] drm_test_format_block_width_invalid
-[05:53:55] [PASSED] drm_test_format_block_width_one_plane
-[05:53:55] [PASSED] drm_test_format_block_width_two_plane
-[05:53:55] [PASSED] drm_test_format_block_width_three_plane
-[05:53:55] [PASSED] drm_test_format_block_width_tiled
-[05:53:55] [PASSED] drm_test_format_block_height_invalid
-[05:53:55] [PASSED] drm_test_format_block_height_one_plane
-[05:53:55] [PASSED] drm_test_format_block_height_two_plane
-[05:53:55] [PASSED] drm_test_format_block_height_three_plane
-[05:53:55] [PASSED] drm_test_format_block_height_tiled
-[05:53:55] [PASSED] drm_test_format_min_pitch_invalid
-[05:53:55] [PASSED] drm_test_format_min_pitch_one_plane_8bpp
-[05:53:55] [PASSED] drm_test_format_min_pitch_one_plane_16bpp
-[05:53:55] [PASSED] drm_test_format_min_pitch_one_plane_24bpp
-[05:53:55] [PASSED] drm_test_format_min_pitch_one_plane_32bpp
-[05:53:55] [PASSED] drm_test_format_min_pitch_two_plane
-[05:53:55] [PASSED] drm_test_format_min_pitch_three_plane_8bpp
-[05:53:55] [PASSED] drm_test_format_min_pitch_tiled
-[05:53:55] =================== [PASSED] drm_format ====================
-[05:53:55] ============== drm_framebuffer (10 subtests) ===============
-[05:53:55] ========== drm_test_framebuffer_check_src_coords  ==========
-[05:53:55] [PASSED] Success: source fits into fb
-[05:53:55] [PASSED] Fail: overflowing fb with x-axis coordinate
-[05:53:55] [PASSED] Fail: overflowing fb with y-axis coordinate
-[05:53:55] [PASSED] Fail: overflowing fb with source width
-[05:53:55] [PASSED] Fail: overflowing fb with source height
-[05:53:55] ====== [PASSED] drm_test_framebuffer_check_src_coords ======
-[05:53:55] [PASSED] drm_test_framebuffer_cleanup
-[05:53:55] =============== drm_test_framebuffer_create  ===============
-[05:53:55] [PASSED] ABGR8888 normal sizes
-[05:53:55] [PASSED] ABGR8888 max sizes
-[05:53:55] [PASSED] ABGR8888 pitch greater than min required
-[05:53:55] [PASSED] ABGR8888 pitch less than min required
-[05:53:55] [PASSED] ABGR8888 Invalid width
-[05:53:55] [PASSED] ABGR8888 Invalid buffer handle
-[05:53:55] [PASSED] No pixel format
-[05:53:55] [PASSED] ABGR8888 Width 0
-[05:53:55] [PASSED] ABGR8888 Height 0
-[05:53:55] [PASSED] ABGR8888 Out of bound height * pitch combination
-[05:53:55] [PASSED] ABGR8888 Large buffer offset
-[05:53:55] [PASSED] ABGR8888 Buffer offset for inexistent plane
-[05:53:55] [PASSED] ABGR8888 Invalid flag
-[05:53:55] [PASSED] ABGR8888 Set DRM_MODE_FB_MODIFIERS without modifiers
-[05:53:55] [PASSED] ABGR8888 Valid buffer modifier
-[05:53:55] [PASSED] ABGR8888 Invalid buffer modifier(DRM_FORMAT_MOD_SAMSUNG_64_32_TILE)
-[05:53:55] [PASSED] ABGR8888 Extra pitches without DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] ABGR8888 Extra pitches with DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] NV12 Normal sizes
-[05:53:55] [PASSED] NV12 Max sizes
-[05:53:55] [PASSED] NV12 Invalid pitch
-[05:53:55] [PASSED] NV12 Invalid modifier/missing DRM_MODE_FB_MODIFIERS flag
-[05:53:55] [PASSED] NV12 different  modifier per-plane
-[05:53:55] [PASSED] NV12 with DRM_FORMAT_MOD_SAMSUNG_64_32_TILE
-[05:53:55] [PASSED] NV12 Valid modifiers without DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] NV12 Modifier for inexistent plane
-[05:53:55] [PASSED] NV12 Handle for inexistent plane
-[05:53:55] [PASSED] NV12 Handle for inexistent plane without DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] YVU420 DRM_MODE_FB_MODIFIERS set without modifier
-[05:53:55] [PASSED] YVU420 Normal sizes
-[05:53:55] [PASSED] YVU420 Max sizes
-[05:53:55] [PASSED] YVU420 Invalid pitch
-[05:53:55] [PASSED] YVU420 Different pitches
-[05:53:55] [PASSED] YVU420 Different buffer offsets/pitches
-[05:53:55] [PASSED] YVU420 Modifier set just for plane 0, without DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] YVU420 Modifier set just for planes 0, 1, without DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] YVU420 Modifier set just for plane 0, 1, with DRM_MODE_FB_MODIFIERS
-[05:53:55] [PASSED] YVU420 Valid modifier
-[05:53:55] [PASSED] YVU420 Different modifiers per plane
-[05:53:55] [PASSED] YVU420 Modifier for inexistent plane
-[05:53:55] [PASSED] YUV420_10BIT Invalid modifier(DRM_FORMAT_MOD_LINEAR)
-[05:53:55] [PASSED] X0L2 Normal sizes
-[05:53:55] [PASSED] X0L2 Max sizes
-[05:53:55] [PASSED] X0L2 Invalid pitch
-[05:53:55] [PASSED] X0L2 Pitch greater than minimum required
-[05:53:55] [PASSED] X0L2 Handle for inexistent plane
-[05:53:55] [PASSED] X0L2 Offset for inexistent plane, without DRM_MODE_FB_MODIFIERS set
-[05:53:55] [PASSED] X0L2 Modifier without DRM_MODE_FB_MODIFIERS set
-[05:53:55] [PASSED] X0L2 Valid modifier
-[05:53:55] [PASSED] X0L2 Modifier for inexistent plane
-[05:53:55] =========== [PASSED] drm_test_framebuffer_create ===========
-[05:53:55] [PASSED] drm_test_framebuffer_free
-[05:53:55] [PASSED] drm_test_framebuffer_init
-[05:53:55] [PASSED] drm_test_framebuffer_init_bad_format
-[05:53:55] [PASSED] drm_test_framebuffer_init_dev_mismatch
-[05:53:55] [PASSED] drm_test_framebuffer_lookup
-[05:53:55] [PASSED] drm_test_framebuffer_lookup_inexistent
-[05:53:55] [PASSED] drm_test_framebuffer_modifiers_not_supported
-[05:53:55] ================= [PASSED] drm_framebuffer =================
-[05:53:55] ================ drm_gem_shmem (8 subtests) ================
-[05:53:55] [PASSED] drm_gem_shmem_test_obj_create
-[05:53:55] [PASSED] drm_gem_shmem_test_obj_create_private
-[05:53:55] [PASSED] drm_gem_shmem_test_pin_pages
-[05:53:55] [PASSED] drm_gem_shmem_test_vmap
-[05:53:55] [PASSED] drm_gem_shmem_test_get_sg_table
-[05:53:55] [PASSED] drm_gem_shmem_test_get_pages_sgt
-[05:53:55] [PASSED] drm_gem_shmem_test_madvise
-[05:53:55] [PASSED] drm_gem_shmem_test_purge
-[05:53:55] ================== [PASSED] drm_gem_shmem ==================
-[05:53:55] === drm_atomic_helper_connector_hdmi_check (29 subtests) ===
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_auto_cea_mode
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_auto_cea_mode_vic_1
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_full_cea_mode
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_full_cea_mode_vic_1
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_limited_cea_mode
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_limited_cea_mode_vic_1
-[05:53:55] ====== drm_test_check_broadcast_rgb_cea_mode_yuv420  =======
-[05:53:55] [PASSED] Automatic
-[05:53:55] [PASSED] Full
-[05:53:55] [PASSED] Limited 16:235
-[05:53:55] == [PASSED] drm_test_check_broadcast_rgb_cea_mode_yuv420 ===
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_crtc_mode_changed
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_crtc_mode_not_changed
-[05:53:55] [PASSED] drm_test_check_disable_connector
-[05:53:55] [PASSED] drm_test_check_hdmi_funcs_reject_rate
-[05:53:55] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_rgb
-[05:53:55] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_yuv420
-[05:53:55] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422
-[05:53:55] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420
-[05:53:55] [PASSED] drm_test_check_driver_unsupported_fallback_yuv420
-[05:53:55] [PASSED] drm_test_check_output_bpc_crtc_mode_changed
-[05:53:55] [PASSED] drm_test_check_output_bpc_crtc_mode_not_changed
-[05:53:55] [PASSED] drm_test_check_output_bpc_dvi
-[05:53:55] [PASSED] drm_test_check_output_bpc_format_vic_1
-[05:53:55] [PASSED] drm_test_check_output_bpc_format_display_8bpc_only
-[05:53:55] [PASSED] drm_test_check_output_bpc_format_display_rgb_only
-[05:53:55] [PASSED] drm_test_check_output_bpc_format_driver_8bpc_only
-[05:53:55] [PASSED] drm_test_check_output_bpc_format_driver_rgb_only
-[05:53:55] [PASSED] drm_test_check_tmds_char_rate_rgb_8bpc
-[05:53:55] [PASSED] drm_test_check_tmds_char_rate_rgb_10bpc
-[05:53:55] [PASSED] drm_test_check_tmds_char_rate_rgb_12bpc
-[05:53:55] ============ drm_test_check_hdmi_color_format  =============
-[05:53:55] [PASSED] AUTO -> RGB
-[05:53:55] [PASSED] YCBCR422 -> YUV422
-[05:53:55] [PASSED] YCBCR420 -> YUV420
-[05:53:55] [PASSED] YCBCR444 -> YUV444
-[05:53:55] [PASSED] RGB -> RGB
-[05:53:55] ======== [PASSED] drm_test_check_hdmi_color_format =========
-[05:53:55] ======== drm_test_check_hdmi_color_format_420_only  ========
-[05:53:55] [PASSED] RGB should fail
-[05:53:55] [PASSED] YUV444 should fail
-[05:53:55] [PASSED] YUV422 should fail
-[05:53:55] [PASSED] YUV420 should work
-[05:53:55] ==== [PASSED] drm_test_check_hdmi_color_format_420_only ====
-[05:53:55] ===== [PASSED] drm_atomic_helper_connector_hdmi_check ======
-[05:53:55] === drm_atomic_helper_connector_hdmi_reset (6 subtests) ====
-[05:53:55] [PASSED] drm_test_check_broadcast_rgb_value
-[05:53:55] [PASSED] drm_test_check_bpc_8_value
-[05:53:55] [PASSED] drm_test_check_bpc_10_value
-[05:53:55] [PASSED] drm_test_check_bpc_12_value
-[05:53:55] [PASSED] drm_test_check_format_value
-[05:53:55] [PASSED] drm_test_check_tmds_char_value
-[05:53:55] ===== [PASSED] drm_atomic_helper_connector_hdmi_reset ======
-[05:53:55] = drm_atomic_helper_connector_hdmi_mode_valid (7 subtests) =
-[05:53:55] [PASSED] drm_test_check_mode_valid
-[05:53:55] [PASSED] drm_test_check_mode_valid_reject
-[05:53:55] [PASSED] drm_test_check_mode_valid_reject_rate
-[05:53:55] [PASSED] drm_test_check_mode_valid_reject_max_clock
-[05:53:55] [PASSED] drm_test_check_mode_valid_yuv420_only_max_clock
-[05:53:55] [PASSED] drm_test_check_mode_valid_reject_yuv420_only_connector
-[05:53:55] [PASSED] drm_test_check_mode_valid_accept_yuv420_also_connector_rgb
-[05:53:55] === [PASSED] drm_atomic_helper_connector_hdmi_mode_valid ===
-[05:53:55] = drm_atomic_helper_connector_hdmi_infoframes (5 subtests) =
-[05:53:55] [PASSED] drm_test_check_infoframes
-[05:53:55] [PASSED] drm_test_check_reject_avi_infoframe
-[05:53:55] [PASSED] drm_test_check_reject_hdr_infoframe_bpc_8
-[05:53:55] [PASSED] drm_test_check_reject_hdr_infoframe_bpc_10
-[05:53:55] [PASSED] drm_test_check_reject_audio_infoframe
-[05:53:55] === [PASSED] drm_atomic_helper_connector_hdmi_infoframes ===
-[05:53:55] ================= drm_managed (2 subtests) =================
-[05:53:55] [PASSED] drm_test_managed_release_action
-[05:53:55] [PASSED] drm_test_managed_run_action
-[05:53:55] =================== [PASSED] drm_managed ===================
-[05:53:55] =================== drm_mm (6 subtests) ====================
-[05:53:55] [PASSED] drm_test_mm_init
-[05:53:55] [PASSED] drm_test_mm_debug
-[05:53:55] [PASSED] drm_test_mm_align32
-[05:53:55] [PASSED] drm_test_mm_align64
-[05:53:55] [PASSED] drm_test_mm_lowest
-[05:53:55] [PASSED] drm_test_mm_highest
-[05:53:55] ===================== [PASSED] drm_mm ======================
-[05:53:55] ============= drm_modes_analog_tv (5 subtests) =============
-[05:53:55] [PASSED] drm_test_modes_analog_tv_mono_576i
-[05:53:55] [PASSED] drm_test_modes_analog_tv_ntsc_480i
-[05:53:55] [PASSED] drm_test_modes_analog_tv_ntsc_480i_inlined
-[05:53:55] [PASSED] drm_test_modes_analog_tv_pal_576i
-[05:53:55] [PASSED] drm_test_modes_analog_tv_pal_576i_inlined
-[05:53:55] =============== [PASSED] drm_modes_analog_tv ===============
-[05:53:55] ============== drm_panic_helper (3 subtests) ===============
-[05:53:55] ============= drm_test_panic_screen_user_map  ==============
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[05:53:55] ========= [PASSED] drm_test_panic_screen_user_map ==========
-[05:53:55] ============= drm_test_panic_screen_user_page  =============
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[05:53:55] ========= [PASSED] drm_test_panic_screen_user_page =========
-[05:53:55] ========== drm_test_panic_screen_user_set_pixel  ===========
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[05:53:55] [PASSED] Panic screen user, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[05:53:55] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[05:53:55] ====== [PASSED] drm_test_panic_screen_user_set_pixel =======
-[05:53:55] ================ [PASSED] drm_panic_helper =================
-[05:53:55] ============== drm_plane_helper (2 subtests) ===============
-[05:53:55] =============== drm_test_check_plane_state  ================
-[05:53:55] [PASSED] clipping_simple
-[05:53:55] [PASSED] clipping_rotate_reflect
-[05:53:55] [PASSED] positioning_simple
-[05:53:55] [PASSED] upscaling
-[05:53:55] [PASSED] downscaling
-[05:53:55] [PASSED] rounding1
-[05:53:55] [PASSED] rounding2
-[05:53:55] [PASSED] rounding3
-[05:53:55] [PASSED] rounding4
-[05:53:55] =========== [PASSED] drm_test_check_plane_state ============
-[05:53:55] =========== drm_test_check_invalid_plane_state  ============
-[05:53:55] [PASSED] positioning_invalid
-[05:53:55] [PASSED] upscaling_invalid
-[05:53:55] [PASSED] downscaling_invalid
-[05:53:55] ======= [PASSED] drm_test_check_invalid_plane_state ========
-[05:53:55] ================ [PASSED] drm_plane_helper =================
-[05:53:55] ====== drm_connector_helper_tv_get_modes (1 subtest) =======
-[05:53:55] ====== drm_test_connector_helper_tv_get_modes_check  =======
-[05:53:55] [PASSED] None
-[05:53:55] [PASSED] PAL
-[05:53:55] [PASSED] NTSC
-[05:53:55] [PASSED] Both, NTSC Default
-[05:53:55] [PASSED] Both, PAL Default
-[05:53:55] [PASSED] Both, NTSC Default, with PAL on command-line
-[05:53:55] [PASSED] Both, PAL Default, with NTSC on command-line
-[05:53:55] == [PASSED] drm_test_connector_helper_tv_get_modes_check ===
-[05:53:55] ======== [PASSED] drm_connector_helper_tv_get_modes ========
-[05:53:55] ================== drm_rect (9 subtests) ===================
-[05:53:55] [PASSED] drm_test_rect_clip_scaled_div_by_zero
-[05:53:55] [PASSED] drm_test_rect_clip_scaled_not_clipped
-[05:53:55] [PASSED] drm_test_rect_clip_scaled_clipped
-[05:53:55] [PASSED] drm_test_rect_clip_scaled_signed_vs_unsigned
-[05:53:55] ================= drm_test_rect_intersect  =================
-[05:53:55] [PASSED] top-left x bottom-right: 2x2+1+1 x 2x2+0+0
-[05:53:55] [PASSED] top-right x bottom-left: 2x2+0+0 x 2x2+1-1
-[05:53:55] [PASSED] bottom-left x top-right: 2x2+1-1 x 2x2+0+0
-[05:53:55] [PASSED] bottom-right x top-left: 2x2+0+0 x 2x2+1+1
-[05:53:55] [PASSED] right x left: 2x1+0+0 x 3x1+1+0
-[05:53:55] [PASSED] left x right: 3x1+1+0 x 2x1+0+0
-[05:53:55] [PASSED] up x bottom: 1x2+0+0 x 1x3+0-1
-[05:53:55] [PASSED] bottom x up: 1x3+0-1 x 1x2+0+0
-[05:53:55] [PASSED] touching corner: 1x1+0+0 x 2x2+1+1
-[05:53:55] [PASSED] touching side: 1x1+0+0 x 1x1+1+0
-[05:53:55] [PASSED] equal rects: 2x2+0+0 x 2x2+0+0
-[05:53:55] [PASSED] inside another: 2x2+0+0 x 1x1+1+1
-[05:53:55] [PASSED] far away: 1x1+0+0 x 1x1+3+6
-[05:53:55] [PASSED] points intersecting: 0x0+5+10 x 0x0+5+10
-[05:53:55] [PASSED] points not intersecting: 0x0+0+0 x 0x0+5+10
-[05:53:55] ============= [PASSED] drm_test_rect_intersect =============
-[05:53:55] ================ drm_test_rect_calc_hscale  ================
-[05:53:55] [PASSED] normal use
-[05:53:55] [PASSED] out of max range
-[05:53:55] [PASSED] out of min range
-[05:53:55] [PASSED] zero dst
-[05:53:55] [PASSED] negative src
-[05:53:55] [PASSED] negative dst
-[05:53:55] ============ [PASSED] drm_test_rect_calc_hscale ============
-[05:53:55] ================ drm_test_rect_calc_vscale  ================
-[05:53:55] [PASSED] normal use
-[05:53:55] [PASSED] out of max range
-[05:53:55] [PASSED] out of min range
-[05:53:55] [PASSED] zero dst
-[05:53:55] [PASSED] negative src
-[05:53:55] [PASSED] negative dst
-[05:53:55] ============ [PASSED] drm_test_rect_calc_vscale ============
-[05:53:55] ================== drm_test_rect_rotate  ===================
-[05:53:55] [PASSED] reflect-x
-[05:53:55] [PASSED] reflect-y
-[05:53:55] [PASSED] rotate-0
-[05:53:55] [PASSED] rotate-90
-[05:53:55] [PASSED] rotate-180
-[05:53:55] [PASSED] rotate-270
-[05:53:55] ============== [PASSED] drm_test_rect_rotate ===============
-[05:53:55] ================ drm_test_rect_rotate_inv  =================
-[05:53:55] [PASSED] reflect-x
-[05:53:55] [PASSED] reflect-y
-[05:53:55] [PASSED] rotate-0
-[05:53:55] [PASSED] rotate-90
-[05:53:55] [PASSED] rotate-180
-[05:53:55] [PASSED] rotate-270
-[05:53:55] ============ [PASSED] drm_test_rect_rotate_inv =============
-[05:53:55] ==================== [PASSED] drm_rect =====================
-[05:53:55] ============ drm_sysfb_modeset_test (1 subtest) ============
-[05:53:55] ============ drm_test_sysfb_build_fourcc_list  =============
-[05:53:55] [PASSED] no native formats
-[05:53:55] [PASSED] XRGB8888 as native format
-[05:53:55] [PASSED] remove duplicates
-[05:53:55] [PASSED] convert alpha formats
-[05:53:55] [PASSED] random formats
-[05:53:55] ======== [PASSED] drm_test_sysfb_build_fourcc_list =========
-[05:53:55] ============= [PASSED] drm_sysfb_modeset_test ==============
-[05:53:55] ================== drm_fixp (2 subtests) ===================
-[05:53:55] [PASSED] drm_test_int2fixp
-[05:53:55] [PASSED] drm_test_sm2fixp
-[05:53:55] ==================== [PASSED] drm_fixp =====================
-[05:53:55] ============================================================
-[05:53:55] Testing complete. Ran 667 tests: passed: 667
-[05:53:55] Elapsed time: 27.968s total, 2.538s configuring, 25.114s building, 0.290s running
+  **FAILURE**
 
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/ttm/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/ttm/tests/.kunitconfig
-[05:53:55] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:53:58] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[05:54:08] Starting KUnit Kernel (1/1)...
-[05:54:08] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[05:54:08] ================= ttm_device (5 subtests) ==================
-[05:54:08] [PASSED] ttm_device_init_basic
-[05:54:08] [PASSED] ttm_device_init_multiple
-[05:54:08] [PASSED] ttm_device_fini_basic
-[05:54:08] [PASSED] ttm_device_init_no_vma_man
-[05:54:08] ================== ttm_device_init_pools  ==================
-[05:54:08] [PASSED] No DMA allocations, no DMA32 required
-[05:54:08] [PASSED] DMA allocations, DMA32 required
-[05:54:08] [PASSED] No DMA allocations, DMA32 required
-[05:54:08] [PASSED] DMA allocations, no DMA32 required
-[05:54:08] ============== [PASSED] ttm_device_init_pools ==============
-[05:54:08] =================== [PASSED] ttm_device ====================
-[05:54:08] ================== ttm_pool (8 subtests) ===================
-[05:54:08] ================== ttm_pool_alloc_basic  ===================
-[05:54:08] [PASSED] One page
-[05:54:08] [PASSED] More than one page
-[05:54:08] [PASSED] Above the allocation limit
-[05:54:08] [PASSED] One page, with coherent DMA mappings enabled
-[05:54:08] [PASSED] Above the allocation limit, with coherent DMA mappings enabled
-[05:54:08] ============== [PASSED] ttm_pool_alloc_basic ===============
-[05:54:08] ============== ttm_pool_alloc_basic_dma_addr  ==============
-[05:54:08] [PASSED] One page
-[05:54:08] [PASSED] More than one page
-[05:54:08] [PASSED] Above the allocation limit
-[05:54:08] [PASSED] One page, with coherent DMA mappings enabled
-[05:54:08] [PASSED] Above the allocation limit, with coherent DMA mappings enabled
-[05:54:08] ========== [PASSED] ttm_pool_alloc_basic_dma_addr ==========
-[05:54:08] [PASSED] ttm_pool_alloc_order_caching_match
-[05:54:08] [PASSED] ttm_pool_alloc_caching_mismatch
-[05:54:08] [PASSED] ttm_pool_alloc_order_mismatch
-[05:54:08] [PASSED] ttm_pool_free_dma_alloc
-[05:54:08] [PASSED] ttm_pool_free_no_dma_alloc
-[05:54:08] [PASSED] ttm_pool_fini_basic
-[05:54:08] ==================== [PASSED] ttm_pool =====================
-[05:54:08] ================ ttm_resource (8 subtests) =================
-[05:54:08] ================= ttm_resource_init_basic  =================
-[05:54:08] [PASSED] Init resource in TTM_PL_SYSTEM
-[05:54:08] [PASSED] Init resource in TTM_PL_VRAM
-[05:54:08] [PASSED] Init resource in a private placement
-[05:54:08] [PASSED] Init resource in TTM_PL_SYSTEM, set placement flags
-[05:54:08] ============= [PASSED] ttm_resource_init_basic =============
-[05:54:08] [PASSED] ttm_resource_init_pinned
-[05:54:08] [PASSED] ttm_resource_fini_basic
-[05:54:08] [PASSED] ttm_resource_manager_init_basic
-[05:54:08] [PASSED] ttm_resource_manager_usage_basic
-[05:54:08] [PASSED] ttm_resource_manager_set_used_basic
-[05:54:08] [PASSED] ttm_sys_man_alloc_basic
-[05:54:08] [PASSED] ttm_sys_man_free_basic
-[05:54:08] ================== [PASSED] ttm_resource ===================
-[05:54:08] =================== ttm_tt (15 subtests) ===================
-[05:54:08] ==================== ttm_tt_init_basic  ====================
-[05:54:08] [PASSED] Page-aligned size
-[05:54:08] [PASSED] Extra pages requested
-[05:54:08] ================ [PASSED] ttm_tt_init_basic ================
-[05:54:08] [PASSED] ttm_tt_init_misaligned
-[05:54:08] [PASSED] ttm_tt_fini_basic
-[05:54:08] [PASSED] ttm_tt_fini_sg
-[05:54:08] [PASSED] ttm_tt_fini_shmem
-[05:54:08] [PASSED] ttm_tt_create_basic
-[05:54:08] [PASSED] ttm_tt_create_invalid_bo_type
-[05:54:08] [PASSED] ttm_tt_create_ttm_exists
-[05:54:08] [PASSED] ttm_tt_create_failed
-[05:54:08] [PASSED] ttm_tt_destroy_basic
-[05:54:08] [PASSED] ttm_tt_populate_null_ttm
-[05:54:08] [PASSED] ttm_tt_populate_populated_ttm
-[05:54:08] [PASSED] ttm_tt_unpopulate_basic
-[05:54:08] [PASSED] ttm_tt_unpopulate_empty_ttm
-[05:54:08] [PASSED] ttm_tt_swapin_basic
-[05:54:08] ===================== [PASSED] ttm_tt ======================
-[05:54:08] =================== ttm_bo (14 subtests) ===================
-[05:54:08] =========== ttm_bo_reserve_optimistic_no_ticket  ===========
-[05:54:08] [PASSED] Cannot be interrupted and sleeps
-[05:54:08] [PASSED] Cannot be interrupted, locks straight away
-[05:54:08] [PASSED] Can be interrupted, sleeps
-[05:54:08] ======= [PASSED] ttm_bo_reserve_optimistic_no_ticket =======
-[05:54:08] [PASSED] ttm_bo_reserve_locked_no_sleep
-[05:54:08] [PASSED] ttm_bo_reserve_no_wait_ticket
-[05:54:08] [PASSED] ttm_bo_reserve_double_resv
-[05:54:08] [PASSED] ttm_bo_reserve_interrupted
-[05:54:08] [PASSED] ttm_bo_reserve_deadlock
-[05:54:08] [PASSED] ttm_bo_unreserve_basic
-[05:54:08] [PASSED] ttm_bo_unreserve_pinned
-[05:54:08] [PASSED] ttm_bo_unreserve_bulk
-[05:54:08] [PASSED] ttm_bo_fini_basic
-[05:54:08] [PASSED] ttm_bo_fini_shared_resv
-[05:54:08] [PASSED] ttm_bo_pin_basic
-[05:54:08] [PASSED] ttm_bo_pin_unpin_resource
-[05:54:08] [PASSED] ttm_bo_multiple_pin_one_unpin
-[05:54:08] ===================== [PASSED] ttm_bo ======================
-[05:54:08] ============== ttm_bo_validate (22 subtests) ===============
-[05:54:08] ============== ttm_bo_init_reserved_sys_man  ===============
-[05:54:08] [PASSED] Buffer object for userspace
-[05:54:08] [PASSED] Kernel buffer object
-[05:54:08] [PASSED] Shared buffer object
-[05:54:08] ========== [PASSED] ttm_bo_init_reserved_sys_man ===========
-[05:54:08] ============== ttm_bo_init_reserved_mock_man  ==============
-[05:54:08] [PASSED] Buffer object for userspace
-[05:54:08] [PASSED] Kernel buffer object
-[05:54:08] [PASSED] Shared buffer object
-[05:54:08] ========== [PASSED] ttm_bo_init_reserved_mock_man ==========
-[05:54:08] [PASSED] ttm_bo_init_reserved_resv
-[05:54:08] ================== ttm_bo_validate_basic  ==================
-[05:54:08] [PASSED] Buffer object for userspace
-[05:54:08] [PASSED] Kernel buffer object
-[05:54:08] [PASSED] Shared buffer object
-[05:54:08] ============== [PASSED] ttm_bo_validate_basic ==============
-[05:54:08] [PASSED] ttm_bo_validate_invalid_placement
-[05:54:08] ============= ttm_bo_validate_same_placement  ==============
-[05:54:08] [PASSED] System manager
-[05:54:08] [PASSED] VRAM manager
-[05:54:08] ========= [PASSED] ttm_bo_validate_same_placement ==========
-[05:54:08] [PASSED] ttm_bo_validate_failed_alloc
-[05:54:08] [PASSED] ttm_bo_validate_pinned
-[05:54:08] [PASSED] ttm_bo_validate_busy_placement
-[05:54:08] ================ ttm_bo_validate_multihop  =================
-[05:54:08] [PASSED] Buffer object for userspace
-[05:54:08] [PASSED] Kernel buffer object
-[05:54:08] [PASSED] Shared buffer object
-[05:54:08] ============ [PASSED] ttm_bo_validate_multihop =============
-[05:54:08] ========== ttm_bo_validate_no_placement_signaled  ==========
-[05:54:08] [PASSED] Buffer object in system domain, no page vector
-[05:54:08] [PASSED] Buffer object in system domain with an existing page vector
-[05:54:08] ====== [PASSED] ttm_bo_validate_no_placement_signaled ======
-[05:54:08] ======== ttm_bo_validate_no_placement_not_signaled  ========
-[05:54:08] [PASSED] Buffer object for userspace
-[05:54:08] [PASSED] Kernel buffer object
-[05:54:08] [PASSED] Shared buffer object
-[05:54:08] ==== [PASSED] ttm_bo_validate_no_placement_not_signaled ====
-[05:54:08] [PASSED] ttm_bo_validate_move_fence_signaled
-[05:54:08] ========= ttm_bo_validate_move_fence_not_signaled  =========
-[05:54:08] [PASSED] Waits for GPU
-[05:54:08] [PASSED] Tries to lock straight away
-[05:54:08] ===== [PASSED] ttm_bo_validate_move_fence_not_signaled =====
-[05:54:08] [PASSED] ttm_bo_validate_swapout
-[05:54:08] [PASSED] ttm_bo_validate_happy_evict
-[05:54:08] [PASSED] ttm_bo_validate_all_pinned_evict
-[05:54:08] [PASSED] ttm_bo_validate_allowed_only_evict
-[05:54:08] [PASSED] ttm_bo_validate_deleted_evict
-[05:54:08] [PASSED] ttm_bo_validate_busy_domain_evict
-[05:54:08] [PASSED] ttm_bo_validate_evict_gutting
-[05:54:08] [PASSED] ttm_bo_validate_recursive_evict
-[05:54:08] ================= [PASSED] ttm_bo_validate =================
-[05:54:08] ============================================================
-[05:54:08] Testing complete. Ran 102 tests: passed: 102
-[05:54:08] Elapsed time: 12.828s total, 2.563s configuring, 10.050s building, 0.182s running
+  Serious unknown changes coming with xe-pw-180096v1_FULL absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in xe-pw-180096v1_FULL, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
 
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/dma-buf/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/dma-buf/.kunitconfig
-[05:54:08] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[05:54:11] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[05:54:20] Starting KUnit Kernel (1/1)...
-[05:54:20] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[05:54:20] =============== dma-buf-fence (12 subtests) ================
-[05:54:20] [PASSED] test_sanitycheck
-[05:54:20] [PASSED] test_signaling
-[05:54:20] [PASSED] test_add_callback
-[05:54:20] [PASSED] test_late_add_callback
-[05:54:20] [PASSED] test_rm_callback
-[05:54:20] [PASSED] test_late_rm_callback
-[05:54:20] [PASSED] test_status
-[05:54:20] [PASSED] test_error
-[05:54:20] [PASSED] test_wait
-[05:54:20] [PASSED] test_wait_timeout
-[05:54:20] [PASSED] test_stub
-[05:54:20] [SKIPPED] test_race_signal_callback (requires at least 2 CPUs)
-[05:54:20] ================== [PASSED] dma-buf-fence ==================
-[05:54:20] ============ dma-buf-fence-chain (11 subtests) =============
-[05:54:20] [PASSED] test_sanitycheck
-[05:54:20] [PASSED] test_find_seqno
-[05:54:20] [PASSED] test_find_signaled
-[05:54:20] [PASSED] test_find_out_of_order
-[05:54:25] [PASSED] test_find_gap
-[05:54:25] [PASSED] test_find_race
-[05:54:25] [PASSED] test_signal_forward
-[05:54:25] [PASSED] test_signal_backward
-[05:54:25] [PASSED] test_wait_forward
-[05:54:25] [PASSED] test_wait_backward
-[05:54:25] [PASSED] test_wait_random
-[05:54:25] =============== [PASSED] dma-buf-fence-chain ===============
-[05:54:25] ============ dma-buf-fence-unwrap (11 subtests) ============
-[05:54:25] [PASSED] test_sanitycheck
-[05:54:25] [PASSED] test_unwrap_array
-[05:54:25] [PASSED] test_unwrap_chain
-[05:54:25] [PASSED] test_unwrap_chain_array
-[05:54:25] [PASSED] test_unwrap_merge
-[05:54:25] [PASSED] test_unwrap_merge_duplicate
-[05:54:25] [PASSED] test_unwrap_merge_seqno
-[05:54:25] [PASSED] test_unwrap_merge_order
-[05:54:25] [PASSED] test_unwrap_merge_complex
-[05:54:25] [PASSED] test_unwrap_merge_complex_seqno
-[05:54:25] [PASSED] test_dedup_empty
-[05:54:25] ============== [PASSED] dma-buf-fence-unwrap ===============
-[05:54:25] ================ dma-buf-resv (5 subtests) =================
-[05:54:25] [PASSED] test_sanitycheck
-[05:54:25] ===================== test_signaling  ======================
-[05:54:25] [PASSED] kernel
-[05:54:25] [PASSED] write
-[05:54:25] [PASSED] read
-[05:54:25] [PASSED] bookkeep
-[05:54:25] ================= [PASSED] test_signaling ==================
-[05:54:25] ====================== test_for_each  ======================
-[05:54:25] [PASSED] kernel
-[05:54:25] [PASSED] write
-[05:54:25] [PASSED] read
-[05:54:25] [PASSED] bookkeep
-[05:54:25] ================== [PASSED] test_for_each ==================
-[05:54:25] ================= test_for_each_unlocked  ==================
-[05:54:25] [PASSED] kernel
-[05:54:25] [PASSED] write
-[05:54:25] [PASSED] read
-[05:54:25] [PASSED] bookkeep
-[05:54:25] ============= [PASSED] test_for_each_unlocked ==============
-[05:54:25] ===================== test_get_fences  =====================
-[05:54:25] [PASSED] kernel
-[05:54:25] [PASSED] write
-[05:54:25] [PASSED] read
-[05:54:25] [PASSED] bookkeep
-[05:54:25] ================= [PASSED] test_get_fences =================
-[05:54:25] ================== [PASSED] dma-buf-resv ===================
-[05:54:25] ============================================================
-[05:54:25] Testing complete. Ran 51 tests: passed: 50, skipped: 1
-[05:54:25] Elapsed time: 16.695s total, 2.501s configuring, 8.821s building, 5.341s running
+  
 
-+ cleanup
-++ stat -c %u:%g /kernel
-+ chown -R 1003:1003 /kernel
+Participating hosts (3 -> 3)
+------------------------------
+
+  No changes in participating hosts
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in xe-pw-180096v1_FULL:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_copy0:
+    - shard-bmg:          [PASS][1] -> [FAIL][2]
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_copy0.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-1/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_copy0.html
+
+  
+Known issues
+------------
+
+  Here are the changes found in xe-pw-180096v1_FULL that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@kms_big_fb@y-tiled-32bpp-rotate-0:
+    - shard-bmg:          NOTRUN -> [SKIP][3] ([Intel XE#1124]) +1 other test skip
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_big_fb@y-tiled-32bpp-rotate-0.html
+
+  * igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-180-hflip:
+    - shard-lnl:          NOTRUN -> [SKIP][4] ([Intel XE#1124]) +2 other tests skip
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-180-hflip.html
+
+  * igt@kms_bw@linear-tiling-2-displays-target-1920x1080p:
+    - shard-bmg:          NOTRUN -> [SKIP][5] ([Intel XE#367])
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_bw@linear-tiling-2-displays-target-1920x1080p.html
+
+  * igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc:
+    - shard-bmg:          NOTRUN -> [SKIP][6] ([Intel XE#2887]) +3 other tests skip
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc.html
+
+  * igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs:
+    - shard-lnl:          NOTRUN -> [SKIP][7] ([Intel XE#2887]) +3 other tests skip
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs.html
+
+  * igt@kms_ccs@crc-primary-suspend-y-tiled-ccs:
+    - shard-lnl:          NOTRUN -> [SKIP][8] ([Intel XE#3432])
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_ccs@crc-primary-suspend-y-tiled-ccs.html
+
+  * igt@kms_chamelium_frames@dp-crc-single:
+    - shard-lnl:          NOTRUN -> [SKIP][9] ([Intel XE#373]) +2 other tests skip
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_chamelium_frames@dp-crc-single.html
+
+  * igt@kms_chamelium_frames@hdmi-aspect-ratio:
+    - shard-bmg:          NOTRUN -> [SKIP][10] ([Intel XE#2252])
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_chamelium_frames@hdmi-aspect-ratio.html
+
+  * igt@kms_content_protection@dp-mst-type-0:
+    - shard-bmg:          NOTRUN -> [SKIP][11] ([Intel XE#2390] / [Intel XE#6974])
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_content_protection@dp-mst-type-0.html
+
+  * igt@kms_content_protection@legacy-hdcp14@pipe-a-dp-2:
+    - shard-bmg:          NOTRUN -> [FAIL][12] ([Intel XE#1178] / [Intel XE#3304] / [Intel XE#7374]) +1 other test fail
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@kms_content_protection@legacy-hdcp14@pipe-a-dp-2.html
+
+  * igt@kms_content_protection@srm@pipe-a-dp-1:
+    - shard-bmg:          NOTRUN -> [FAIL][13] ([Intel XE#3304])
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-7/igt@kms_content_protection@srm@pipe-a-dp-1.html
+
+  * igt@kms_content_protection@uevent-hdcp14:
+    - shard-lnl:          NOTRUN -> [SKIP][14] ([Intel XE#7642])
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_content_protection@uevent-hdcp14.html
+
+  * igt@kms_cursor_crc@cursor-offscreen-32x10:
+    - shard-bmg:          NOTRUN -> [SKIP][15] ([Intel XE#2320]) +1 other test skip
+   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_cursor_crc@cursor-offscreen-32x10.html
+
+  * igt@kms_cursor_crc@cursor-rapid-movement-64x21:
+    - shard-lnl:          NOTRUN -> [SKIP][16] ([Intel XE#1424]) +1 other test skip
+   [16]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_cursor_crc@cursor-rapid-movement-64x21.html
+
+  * igt@kms_cursor_legacy@cursora-vs-flipb-varying-size:
+    - shard-lnl:          NOTRUN -> [SKIP][17] ([Intel XE#309] / [Intel XE#7343])
+   [17]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_cursor_legacy@cursora-vs-flipb-varying-size.html
+
+  * igt@kms_dsc@dsc-with-bpc-bigjoiner:
+    - shard-lnl:          NOTRUN -> [SKIP][18] ([Intel XE#8265])
+   [18]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_dsc@dsc-with-bpc-bigjoiner.html
+
+  * igt@kms_feature_discovery@display-3x:
+    - shard-lnl:          NOTRUN -> [SKIP][19] ([Intel XE#703] / [Intel XE#7448])
+   [19]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_feature_discovery@display-3x.html
+
+  * igt@kms_flip@2x-flip-vs-rmfb-interruptible:
+    - shard-lnl:          NOTRUN -> [SKIP][20] ([Intel XE#1421]) +2 other tests skip
+   [20]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip@2x-flip-vs-rmfb-interruptible.html
+
+  * igt@kms_flip@2x-wf_vblank-ts-check:
+    - shard-bmg:          [PASS][21] -> [FAIL][22] ([Intel XE#5408] / [Intel XE#6266]) +1 other test fail
+   [21]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-1/igt@kms_flip@2x-wf_vblank-ts-check.html
+   [22]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-3/igt@kms_flip@2x-wf_vblank-ts-check.html
+
+  * igt@kms_flip@dpms-vs-vblank-race-interruptible:
+    - shard-bmg:          [PASS][23] -> [FAIL][24] ([Intel XE#3098]) +1 other test fail
+   [23]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-5/igt@kms_flip@dpms-vs-vblank-race-interruptible.html
+   [24]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-10/igt@kms_flip@dpms-vs-vblank-race-interruptible.html
+
+  * igt@kms_flip@flip-vs-expired-vblank-interruptible@c-edp1:
+    - shard-lnl:          [PASS][25] -> [FAIL][26] ([Intel XE#301] / [Intel XE#3149]) +1 other test fail
+   [25]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-2/igt@kms_flip@flip-vs-expired-vblank-interruptible@c-edp1.html
+   [26]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip@flip-vs-expired-vblank-interruptible@c-edp1.html
+
+  * igt@kms_flip@flip-vs-expired-vblank@b-edp1:
+    - shard-lnl:          [PASS][27] -> [FAIL][28] ([Intel XE#301]) +2 other tests fail
+   [27]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@kms_flip@flip-vs-expired-vblank@b-edp1.html
+   [28]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-6/igt@kms_flip@flip-vs-expired-vblank@b-edp1.html
+
+  * igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-32bpp-4tiledg2rcccs-downscaling:
+    - shard-lnl:          NOTRUN -> [SKIP][29] ([Intel XE#7178] / [Intel XE#7349])
+   [29]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-32bpp-4tiledg2rcccs-downscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling:
+    - shard-lnl:          NOTRUN -> [SKIP][30] ([Intel XE#1397] / [Intel XE#1745] / [Intel XE#7385] / [Intel XE#9144])
+   [30]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling@pipe-a-default-mode:
+    - shard-lnl:          NOTRUN -> [SKIP][31] ([Intel XE#1397] / [Intel XE#7385] / [Intel XE#9144])
+   [31]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling@pipe-a-default-mode.html
+
+  * igt@kms_frontbuffer_tracking@drrs-rgb101010-draw-mmap-wc:
+    - shard-lnl:          NOTRUN -> [SKIP][32] ([Intel XE#6312] / [Intel XE#651]) +3 other tests skip
+   [32]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@drrs-rgb101010-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-cur-indfb-draw-mmap-wc:
+    - shard-lnl:          NOTRUN -> [SKIP][33] ([Intel XE#6312]) +4 other tests skip
+   [33]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-cur-indfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@drrshdr-1p-rte:
+    - shard-bmg:          NOTRUN -> [SKIP][34] ([Intel XE#2311]) +8 other tests skip
+   [34]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@drrshdr-1p-rte.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt:
+    - shard-lnl:          NOTRUN -> [SKIP][35] ([Intel XE#656] / [Intel XE#7905]) +8 other tests skip
+   [35]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-spr-indfb-draw-render:
+    - shard-bmg:          NOTRUN -> [SKIP][36] ([Intel XE#4141]) +3 other tests skip
+   [36]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-spr-indfb-draw-render.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-mmap-wc:
+    - shard-lnl:          NOTRUN -> [SKIP][37] ([Intel XE#7061] / [Intel XE#7356])
+   [37]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrshdr-2p-primscrn-pri-indfb-draw-blt:
+    - shard-lnl:          NOTRUN -> [SKIP][38] ([Intel XE#7905]) +7 other tests skip
+   [38]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbcdrrshdr-2p-primscrn-pri-indfb-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrshdr-argb161616f-draw-blt:
+    - shard-bmg:          NOTRUN -> [SKIP][39] ([Intel XE#7061])
+   [39]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@fbcdrrshdr-argb161616f-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary:
+    - shard-lnl:          NOTRUN -> [SKIP][40] ([Intel XE#7865]) +7 other tests skip
+   [40]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary.html
+
+  * igt@kms_frontbuffer_tracking@psrhdr-2p-scndscrn-cur-indfb-draw-render:
+    - shard-bmg:          NOTRUN -> [SKIP][41] ([Intel XE#2313]) +9 other tests skip
+   [41]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@psrhdr-2p-scndscrn-cur-indfb-draw-render.html
+
+  * igt@kms_frontbuffer_tracking@psrhdr-abgr161616f-draw-render:
+    - shard-lnl:          NOTRUN -> [SKIP][42] ([Intel XE#7061])
+   [42]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@psrhdr-abgr161616f-draw-render.html
+
+  * igt@kms_plane@pixel-format-4-tiled-bmg-ccs-modifier@pipe-a-plane-5:
+    - shard-bmg:          NOTRUN -> [SKIP][43] ([Intel XE#8303]) +1 other test skip
+   [43]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_plane@pixel-format-4-tiled-bmg-ccs-modifier@pipe-a-plane-5.html
+
+  * igt@kms_plane@pixel-format-4-tiled-lnl-ccs-modifier:
+    - shard-bmg:          NOTRUN -> [SKIP][44] ([Intel XE#7283])
+   [44]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_plane@pixel-format-4-tiled-lnl-ccs-modifier.html
+
+  * igt@kms_plane@pixel-format-y-tiled-ccs-modifier:
+    - shard-lnl:          NOTRUN -> [SKIP][45] ([Intel XE#7283]) +1 other test skip
+   [45]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_plane@pixel-format-y-tiled-ccs-modifier.html
+
+  * igt@kms_plane_lowres@tiling-4:
+    - shard-lnl:          NOTRUN -> [SKIP][46] ([Intel XE#599] / [Intel XE#7382]) +3 other tests skip
+   [46]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_plane_lowres@tiling-4.html
+
+  * igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-x-tiled@pipe-a-dp-2-p010:
+    - shard-bmg:          NOTRUN -> [FAIL][47] ([Intel XE#9780]) +3 other tests fail
+   [47]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-x-tiled@pipe-a-dp-2-p010.html
+
+  * igt@kms_pm_dc@dc3co-after-dc6@pr-xrgb8888:
+    - shard-lnl:          NOTRUN -> [SKIP][48] ([Intel XE#8395] / [Intel XE#8396]) +1 other test skip
+   [48]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_pm_dc@dc3co-after-dc6@pr-xrgb8888.html
+
+  * igt@kms_pm_dc@dc3co-after-dc6@psr2-yuv420:
+    - shard-lnl:          NOTRUN -> [SKIP][49] ([Intel XE#8396]) +1 other test skip
+   [49]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_pm_dc@dc3co-after-dc6@psr2-yuv420.html
+
+  * igt@kms_pm_rpm@dpms-mode-unset-lpsp:
+    - shard-bmg:          NOTRUN -> [SKIP][50] ([Intel XE#1439] / [Intel XE#7402] / [Intel XE#836])
+   [50]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_pm_rpm@dpms-mode-unset-lpsp.html
+
+  * igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf:
+    - shard-lnl:          NOTRUN -> [SKIP][51] ([Intel XE#2893] / [Intel XE#4608] / [Intel XE#7304])
+   [51]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf.html
+
+  * igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-a-edp-1:
+    - shard-lnl:          NOTRUN -> [SKIP][52] ([Intel XE#4608])
+   [52]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-a-edp-1.html
+
+  * igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-b-edp-1:
+    - shard-lnl:          NOTRUN -> [SKIP][53] ([Intel XE#4608] / [Intel XE#7304])
+   [53]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-b-edp-1.html
+
+  * igt@kms_psr@fbc-psr2-cursor-plane-move:
+    - shard-lnl:          NOTRUN -> [SKIP][54] ([Intel XE#1406] / [Intel XE#7345])
+   [54]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr@fbc-psr2-cursor-plane-move.html
+
+  * igt@kms_psr@fbc-psr2-cursor-plane-move@edp-1:
+    - shard-lnl:          NOTRUN -> [SKIP][55] ([Intel XE#1406] / [Intel XE#4609] / [Intel XE#7345])
+   [55]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr@fbc-psr2-cursor-plane-move@edp-1.html
+
+  * igt@kms_psr@pr-no-drrs:
+    - shard-lnl:          NOTRUN -> [SKIP][56] ([Intel XE#1406])
+   [56]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr@pr-no-drrs.html
+
+  * igt@kms_psr@psr-primary-blt:
+    - shard-bmg:          NOTRUN -> [SKIP][57] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [57]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_psr@psr-primary-blt.html
+
+  * igt@kms_sharpness_filter@filter-strength:
+    - shard-bmg:          NOTRUN -> [SKIP][58] ([Intel XE#6503])
+   [58]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_sharpness_filter@filter-strength.html
+
+  * igt@kms_tiled_display@basic-test-pattern:
+    - shard-lnl:          NOTRUN -> [SKIP][59] ([Intel XE#362] / [Intel XE#5848])
+   [59]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_tiled_display@basic-test-pattern.html
+
+  * igt@kms_tv_load_detect@load-detect:
+    - shard-lnl:          NOTRUN -> [SKIP][60] ([Intel XE#330] / [Intel XE#5857])
+   [60]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_tv_load_detect@load-detect.html
+
+  * igt@kms_vrr@flip-basic:
+    - shard-ptl:          [PASS][61] -> [FAIL][62] ([Intel XE#4227] / [Intel XE#7397]) +1 other test fail
+   [61]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-ptl-1/igt@kms_vrr@flip-basic.html
+   [62]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-ptl-3/igt@kms_vrr@flip-basic.html
+
+  * igt@xe_ccs@vm-bind-fault-mode-decompress:
+    - shard-lnl:          NOTRUN -> [SKIP][63] ([Intel XE#7644])
+   [63]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_ccs@vm-bind-fault-mode-decompress.html
+
+  * igt@xe_evict@evict-mixed-threads-small-multi-queue:
+    - shard-bmg:          NOTRUN -> [SKIP][64] ([Intel XE#8370])
+   [64]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_evict@evict-mixed-threads-small-multi-queue.html
+
+  * igt@xe_evict@evict-threads-large:
+    - shard-lnl:          NOTRUN -> [SKIP][65] ([Intel XE#6540] / [Intel XE#688]) +2 other tests skip
+   [65]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_evict@evict-threads-large.html
+
+  * igt@xe_exec_balancer@no-exec-parallel-rebind:
+    - shard-lnl:          NOTRUN -> [SKIP][66] ([Intel XE#7482]) +3 other tests skip
+   [66]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_balancer@no-exec-parallel-rebind.html
+
+  * igt@xe_exec_basic@multigpu-no-exec-bindexecqueue-userptr-invalidate:
+    - shard-lnl:          NOTRUN -> [SKIP][67] ([Intel XE#1392]) +1 other test skip
+   [67]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_basic@multigpu-no-exec-bindexecqueue-userptr-invalidate.html
+
+  * igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate-race:
+    - shard-bmg:          NOTRUN -> [SKIP][68] ([Intel XE#2322] / [Intel XE#7372])
+   [68]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate-race.html
+
+  * igt@xe_exec_fault_mode@many-multi-queue:
+    - shard-bmg:          NOTRUN -> [SKIP][69] ([Intel XE#8374]) +1 other test skip
+   [69]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_fault_mode@many-multi-queue.html
+
+  * igt@xe_exec_fault_mode@twice-multi-queue-userptr-rebind-prefetch:
+    - shard-lnl:          NOTRUN -> [SKIP][70] ([Intel XE#8374]) +2 other tests skip
+   [70]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_fault_mode@twice-multi-queue-userptr-rebind-prefetch.html
+
+  * igt@xe_exec_multi_queue@one-queue-preempt-mode-fault-userptr-invalidate:
+    - shard-lnl:          NOTRUN -> [SKIP][71] ([Intel XE#8364]) +5 other tests skip
+   [71]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_multi_queue@one-queue-preempt-mode-fault-userptr-invalidate.html
+
+  * igt@xe_exec_multi_queue@two-queues-basic-smem:
+    - shard-bmg:          NOTRUN -> [SKIP][72] ([Intel XE#8364]) +4 other tests skip
+   [72]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_multi_queue@two-queues-basic-smem.html
+
+  * igt@xe_exec_reset@cm-multi-queue-cat-error:
+    - shard-bmg:          NOTRUN -> [SKIP][73] ([Intel XE#8369])
+   [73]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_reset@cm-multi-queue-cat-error.html
+
+  * igt@xe_exec_reset@cm-multi-queue-cat-error-on-secondary:
+    - shard-lnl:          NOTRUN -> [SKIP][74] ([Intel XE#8369])
+   [74]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_reset@cm-multi-queue-cat-error-on-secondary.html
+
+  * igt@xe_exec_threads@threads-multi-queue-mixed-many-groups:
+    - shard-lnl:          NOTRUN -> [SKIP][75] ([Intel XE#8780])
+   [75]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_threads@threads-multi-queue-mixed-many-groups.html
+
+  * igt@xe_fault_injection@vm-create-fail-xe_vm_create_scratch:
+    - shard-bmg:          [PASS][76] -> [ABORT][77] ([Intel XE#9841])
+   [76]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@xe_fault_injection@vm-create-fail-xe_vm_create_scratch.html
+   [77]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-4/igt@xe_fault_injection@vm-create-fail-xe_vm_create_scratch.html
+
+  * igt@xe_media_fill@media-fill:
+    - shard-lnl:          NOTRUN -> [SKIP][78] ([Intel XE#560] / [Intel XE#7321] / [Intel XE#7453])
+   [78]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_media_fill@media-fill.html
+
+  * igt@xe_multigpu_svm@mgpu-concurrent-access-prefetch:
+    - shard-bmg:          NOTRUN -> [SKIP][79] ([Intel XE#6964])
+   [79]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_multigpu_svm@mgpu-concurrent-access-prefetch.html
+
+  * igt@xe_page_reclaim@binds-full-pd:
+    - shard-lnl:          NOTRUN -> [SKIP][80] ([Intel XE#7793])
+   [80]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_page_reclaim@binds-full-pd.html
+
+  * igt@xe_pm@d3cold-multiple-execs:
+    - shard-bmg:          NOTRUN -> [SKIP][81] ([Intel XE#2284] / [Intel XE#7370])
+   [81]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_pm@d3cold-multiple-execs.html
+
+  * igt@xe_pm@s4-basic:
+    - shard-ptl:          [PASS][82] -> [ABORT][83] ([Intel XE#9362]) +3 other tests abort
+   [82]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-ptl-2/igt@xe_pm@s4-basic.html
+   [83]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-ptl-7/igt@xe_pm@s4-basic.html
+
+  * igt@xe_pm@s4-mocs:
+    - shard-lnl:          [PASS][84] -> [DMESG-WARN][85] ([Intel XE#7727])
+   [84]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@xe_pm@s4-mocs.html
+   [85]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-6/igt@xe_pm@s4-mocs.html
+
+  * igt@xe_pm_residency@gt-c6-freeze@gt0:
+    - shard-bmg:          [PASS][86] -> [FAIL][87] ([Intel XE#9254])
+   [86]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-7/igt@xe_pm_residency@gt-c6-freeze@gt0.html
+   [87]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@xe_pm_residency@gt-c6-freeze@gt0.html
+
+  * igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_render0:
+    - shard-bmg:          [PASS][88] -> [FAIL][89] ([Intel XE#9829]) +2 other tests fail
+   [88]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_render0.html
+   [89]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-1/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_render0.html
+
+  * igt@xe_pmu@engine-activity-accuracy-90:
+    - shard-ptl:          [PASS][90] -> [FAIL][91] ([Intel XE#9461]) +1 other test fail
+   [90]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-ptl-6/igt@xe_pmu@engine-activity-accuracy-90.html
+   [91]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-ptl-7/igt@xe_pmu@engine-activity-accuracy-90.html
+
+  * igt@xe_prefetch_fault@l2-prefetch-fault:
+    - shard-lnl:          NOTRUN -> [SKIP][92] ([Intel XE#8815])
+   [92]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_prefetch_fault@l2-prefetch-fault.html
+
+  * igt@xe_query@multigpu-query-cs-cycles:
+    - shard-lnl:          NOTRUN -> [SKIP][93] ([Intel XE#944]) +1 other test skip
+   [93]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_query@multigpu-query-cs-cycles.html
+
+  * igt@xe_query@multigpu-query-topology-l3-bank-mask:
+    - shard-bmg:          NOTRUN -> [SKIP][94] ([Intel XE#944])
+   [94]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_query@multigpu-query-topology-l3-bank-mask.html
+
+  * igt@xe_sriov_flr@flr-each-isolation:
+    - shard-lnl:          NOTRUN -> [SKIP][95] ([Intel XE#3342])
+   [95]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_sriov_flr@flr-each-isolation.html
+
+  
+#### Possible fixes ####
+
+  * igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-dp-2:
+    - shard-bmg:          [FAIL][96] ([Intel XE#3718] / [Intel XE#6078]) -> [PASS][97] +1 other test pass
+   [96]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-1/igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-dp-2.html
+   [97]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-dp-2.html
+
+  * igt@kms_flip@dpms-vs-vblank-race-interruptible@c-edp1:
+    - shard-lnl:          [FAIL][98] ([Intel XE#3098] / [Intel XE#3149]) -> [PASS][99] +1 other test pass
+   [98]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@kms_flip@dpms-vs-vblank-race-interruptible@c-edp1.html
+   [99]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-6/igt@kms_flip@dpms-vs-vblank-race-interruptible@c-edp1.html
+
+  * igt@xe_pm@s4-vm-bind-unbind-all:
+    - shard-lnl:          [ABORT][100] ([Intel XE#9362]) -> [PASS][101]
+   [100]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@xe_pm@s4-vm-bind-unbind-all.html
+   [101]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_pm@s4-vm-bind-unbind-all.html
+
+  * igt@xe_pm_residency@gt-c6-freeze@gt1:
+    - shard-bmg:          [FAIL][102] ([Intel XE#9254]) -> [PASS][103]
+   [102]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-7/igt@xe_pm_residency@gt-c6-freeze@gt1.html
+   [103]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@xe_pm_residency@gt-c6-freeze@gt1.html
+
+  
+#### Warnings ####
+
+  * igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions:
+    - shard-lnl:          [SKIP][104] ([Intel XE#309] / [Intel XE#7343] / [Intel XE#7935]) -> [SKIP][105] ([Intel XE#309] / [Intel XE#7343])
+   [104]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-8/igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions.html
+   [105]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-2/igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions.html
+
+  * igt@kms_tiled_display@basic-test-pattern:
+    - shard-bmg:          [FAIL][106] ([Intel XE#1729] / [Intel XE#7424]) -> [SKIP][107] ([Intel XE#2426] / [Intel XE#5848])
+   [106]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-1/igt@kms_tiled_display@basic-test-pattern.html
+   [107]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_tiled_display@basic-test-pattern.html
+
+  * igt@kms_tiled_display@basic-test-pattern-with-chamelium:
+    - shard-bmg:          [SKIP][108] ([Intel XE#2426] / [Intel XE#5848]) -> [SKIP][109] ([Intel XE#2509] / [Intel XE#7437])
+   [108]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html
+   [109]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-1/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html
+
+  
+  [Intel XE#1124]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1124
+  [Intel XE#1178]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1178
+  [Intel XE#1392]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1392
+  [Intel XE#1397]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1397
+  [Intel XE#1406]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406
+  [Intel XE#1421]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1421
+  [Intel XE#1424]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1424
+  [Intel XE#1439]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1439
+  [Intel XE#1729]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1729
+  [Intel XE#1745]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1745
+  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
+  [Intel XE#2252]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2252
+  [Intel XE#2284]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2284
+  [Intel XE#2311]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2311
+  [Intel XE#2313]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2313
+  [Intel XE#2320]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2320
+  [Intel XE#2322]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2322
+  [Intel XE#2390]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2390
+  [Intel XE#2426]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2426
+  [Intel XE#2509]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2509
+  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
+  [Intel XE#2887]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887
+  [Intel XE#2893]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2893
+  [Intel XE#301]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/301
+  [Intel XE#309]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/309
+  [Intel XE#3098]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3098
+  [Intel XE#3149]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149
+  [Intel XE#330]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/330
+  [Intel XE#3304]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3304
+  [Intel XE#3342]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3342
+  [Intel XE#3432]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3432
+  [Intel XE#362]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/362
+  [Intel XE#367]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/367
+  [Intel XE#3718]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3718
+  [Intel XE#373]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/373
+  [Intel XE#4141]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4141
+  [Intel XE#4227]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4227
+  [Intel XE#4608]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4608
+  [Intel XE#4609]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4609
+  [Intel XE#5408]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5408
+  [Intel XE#560]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/560
+  [Intel XE#5848]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5848
+  [Intel XE#5857]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5857
+  [Intel XE#599]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/599
+  [Intel XE#6078]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6078
+  [Intel XE#6266]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6266
+  [Intel XE#6312]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312
+  [Intel XE#6503]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6503
+  [Intel XE#651]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/651
+  [Intel XE#6540]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540
+  [Intel XE#656]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/656
+  [Intel XE#688]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/688
+  [Intel XE#6964]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6964
+  [Intel XE#6974]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6974
+  [Intel XE#703]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/703
+  [Intel XE#7061]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061
+  [Intel XE#7178]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7178
+  [Intel XE#7283]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7283
+  [Intel XE#7304]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7304
+  [Intel XE#7321]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7321
+  [Intel XE#7343]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7343
+  [Intel XE#7345]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7345
+  [Intel XE#7349]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7349
+  [Intel XE#7356]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7356
+  [Intel XE#7370]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7370
+  [Intel XE#7372]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7372
+  [Intel XE#7374]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7374
+  [Intel XE#7382]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7382
+  [Intel XE#7385]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7385
+  [Intel XE#7397]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7397
+  [Intel XE#7402]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7402
+  [Intel XE#7424]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7424
+  [Intel XE#7437]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7437
+  [Intel XE#7448]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7448
+  [Intel XE#7453]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7453
+  [Intel XE#7482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482
+  [Intel XE#7642]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7642
+  [Intel XE#7644]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7644
+  [Intel XE#7727]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7727
+  [Intel XE#7793]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7793
+  [Intel XE#7865]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7865
+  [Intel XE#7905]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7905
+  [Intel XE#7935]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7935
+  [Intel XE#8265]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265
+  [Intel XE#8303]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8303
+  [Intel XE#836]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/836
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+  [Intel XE#8369]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8369
+  [Intel XE#8370]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8370
+  [Intel XE#8374]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374
+  [Intel XE#8395]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8395
+  [Intel XE#8396]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8396
+  [Intel XE#8780]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8780
+  [Intel XE#8815]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8815
+  [Intel XE#9144]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9144
+  [Intel XE#9254]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9254
+  [Intel XE#9362]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362
+  [Intel XE#944]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/944
+  [Intel XE#9461]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9461
+  [Intel XE#9780]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9780
+  [Intel XE#9829]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9829
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
 
 
+Build changes
+-------------
+
+  * Linux: xe-6265-ac99528a2783bcef4c73625221120d094b3507d7 -> xe-pw-180096v1
+
+  IGT_9219: 9219
+  xe-6265-ac99528a2783bcef4c73625221120d094b3507d7: ac99528a2783bcef4c73625221120d094b3507d7
+  xe-pw-180096v1: 180096v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/index.html
+
+--===============6627496591538480615==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/pm: update the platforms supported for PM PME</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180096/">https://patchwork.freedesktop.org/series/180096/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6265-ac99528a2783bcef4c73625221120d094b3507d7_FULL -&gt; xe-pw-180096v1_FULL</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with xe-pw-180096v1_FULL absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in xe-pw-180096v1_FULL, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<h2>Participating hosts (3 -&gt; 3)</h2>
+<p>No changes in participating hosts</p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in xe-pw-180096v1_FULL:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_copy0:<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_copy0.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-1/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_copy0.html">FAIL</a></li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180096v1_FULL that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@kms_big_fb@y-tiled-32bpp-rotate-0:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_big_fb@y-tiled-32bpp-rotate-0.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1124">Intel XE#1124</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-180-hflip:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-180-hflip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1124">Intel XE#1124</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_bw@linear-tiling-2-displays-target-1920x1080p:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_bw@linear-tiling-2-displays-target-1920x1080p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/367">Intel XE#367</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887">Intel XE#2887</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887">Intel XE#2887</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-y-tiled-ccs:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_ccs@crc-primary-suspend-y-tiled-ccs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3432">Intel XE#3432</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_frames@dp-crc-single:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_chamelium_frames@dp-crc-single.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/373">Intel XE#373</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_frames@hdmi-aspect-ratio:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_chamelium_frames@hdmi-aspect-ratio.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2252">Intel XE#2252</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@dp-mst-type-0:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_content_protection@dp-mst-type-0.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2390">Intel XE#2390</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6974">Intel XE#6974</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@legacy-hdcp14@pipe-a-dp-2:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@kms_content_protection@legacy-hdcp14@pipe-a-dp-2.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1178">Intel XE#1178</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3304">Intel XE#3304</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7374">Intel XE#7374</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@srm@pipe-a-dp-1:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-7/igt@kms_content_protection@srm@pipe-a-dp-1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3304">Intel XE#3304</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@uevent-hdcp14:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_content_protection@uevent-hdcp14.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7642">Intel XE#7642</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-offscreen-32x10:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_cursor_crc@cursor-offscreen-32x10.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2320">Intel XE#2320</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-rapid-movement-64x21:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_cursor_crc@cursor-rapid-movement-64x21.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1424">Intel XE#1424</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@cursora-vs-flipb-varying-size:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_cursor_legacy@cursora-vs-flipb-varying-size.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/309">Intel XE#309</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7343">Intel XE#7343</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-with-bpc-bigjoiner:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_dsc@dsc-with-bpc-bigjoiner.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265">Intel XE#8265</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_feature_discovery@display-3x:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_feature_discovery@display-3x.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/703">Intel XE#703</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7448">Intel XE#7448</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-flip-vs-rmfb-interruptible:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip@2x-flip-vs-rmfb-interruptible.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1421">Intel XE#1421</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-wf_vblank-ts-check:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-1/igt@kms_flip@2x-wf_vblank-ts-check.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-3/igt@kms_flip@2x-wf_vblank-ts-check.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5408">Intel XE#5408</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6266">Intel XE#6266</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@dpms-vs-vblank-race-interruptible:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-5/igt@kms_flip@dpms-vs-vblank-race-interruptible.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-10/igt@kms_flip@dpms-vs-vblank-race-interruptible.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3098">Intel XE#3098</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-expired-vblank-interruptible@c-edp1:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-2/igt@kms_flip@flip-vs-expired-vblank-interruptible@c-edp1.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip@flip-vs-expired-vblank-interruptible@c-edp1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/301">Intel XE#301</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149">Intel XE#3149</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-expired-vblank@b-edp1:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@kms_flip@flip-vs-expired-vblank@b-edp1.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-6/igt@kms_flip@flip-vs-expired-vblank@b-edp1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/301">Intel XE#301</a>) +2 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-32bpp-4tiledg2rcccs-downscaling:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-32bpp-4tiledg2rcccs-downscaling.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7178">Intel XE#7178</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7349">Intel XE#7349</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1397">Intel XE#1397</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1745">Intel XE#1745</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7385">Intel XE#7385</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9144">Intel XE#9144</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling@pipe-a-default-mode:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling@pipe-a-default-mode.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1397">Intel XE#1397</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7385">Intel XE#7385</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9144">Intel XE#9144</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@drrs-rgb101010-draw-mmap-wc:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@drrs-rgb101010-draw-mmap-wc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312">Intel XE#6312</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/651">Intel XE#651</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-cur-indfb-draw-mmap-wc:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-cur-indfb-draw-mmap-wc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312">Intel XE#6312</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@drrshdr-1p-rte:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@drrshdr-1p-rte.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2311">Intel XE#2311</a>) +8 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/656">Intel XE#656</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7905">Intel XE#7905</a>) +8 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-spr-indfb-draw-render:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-spr-indfb-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4141">Intel XE#4141</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-mmap-wc:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-mmap-wc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061">Intel XE#7061</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7356">Intel XE#7356</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrshdr-2p-primscrn-pri-indfb-draw-blt:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbcdrrshdr-2p-primscrn-pri-indfb-draw-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7905">Intel XE#7905</a>) +7 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrshdr-argb161616f-draw-blt:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@fbcdrrshdr-argb161616f-draw-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061">Intel XE#7061</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7865">Intel XE#7865</a>) +7 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psrhdr-2p-scndscrn-cur-indfb-draw-render:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_frontbuffer_tracking@psrhdr-2p-scndscrn-cur-indfb-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2313">Intel XE#2313</a>) +9 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psrhdr-abgr161616f-draw-render:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_frontbuffer_tracking@psrhdr-abgr161616f-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061">Intel XE#7061</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-bmg-ccs-modifier@pipe-a-plane-5:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_plane@pixel-format-4-tiled-bmg-ccs-modifier@pipe-a-plane-5.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8303">Intel XE#8303</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-lnl-ccs-modifier:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_plane@pixel-format-4-tiled-lnl-ccs-modifier.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7283">Intel XE#7283</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-y-tiled-ccs-modifier:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_plane@pixel-format-y-tiled-ccs-modifier.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7283">Intel XE#7283</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_lowres@tiling-4:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_plane_lowres@tiling-4.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/599">Intel XE#599</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7382">Intel XE#7382</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-x-tiled@pipe-a-dp-2-p010:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-x-tiled@pipe-a-dp-2-p010.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9780">Intel XE#9780</a>) +3 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc3co-after-dc6@pr-xrgb8888:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_pm_dc@dc3co-after-dc6@pr-xrgb8888.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8395">Intel XE#8395</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8396">Intel XE#8396</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc3co-after-dc6@psr2-yuv420:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_pm_dc@dc3co-after-dc6@psr2-yuv420.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8396">Intel XE#8396</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@dpms-mode-unset-lpsp:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_pm_rpm@dpms-mode-unset-lpsp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1439">Intel XE#1439</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7402">Intel XE#7402</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/836">Intel XE#836</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2893">Intel XE#2893</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4608">Intel XE#4608</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7304">Intel XE#7304</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-a-edp-1:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-a-edp-1.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4608">Intel XE#4608</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-b-edp-1:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr2_sf@fbc-psr2-cursor-plane-move-continuous-exceed-fully-sf@pipe-b-edp-1.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4608">Intel XE#4608</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7304">Intel XE#7304</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-cursor-plane-move:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr@fbc-psr2-cursor-plane-move.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7345">Intel XE#7345</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-cursor-plane-move@edp-1:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr@fbc-psr2-cursor-plane-move@edp-1.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4609">Intel XE#4609</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7345">Intel XE#7345</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@pr-no-drrs:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_psr@pr-no-drrs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-blt:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_psr@psr-primary-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_sharpness_filter@filter-strength:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_sharpness_filter@filter-strength.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6503">Intel XE#6503</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tiled_display@basic-test-pattern:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_tiled_display@basic-test-pattern.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/362">Intel XE#362</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5848">Intel XE#5848</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tv_load_detect@load-detect:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@kms_tv_load_detect@load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/330">Intel XE#330</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5857">Intel XE#5857</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@flip-basic:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-ptl-1/igt@kms_vrr@flip-basic.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-ptl-3/igt@kms_vrr@flip-basic.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4227">Intel XE#4227</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7397">Intel XE#7397</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_ccs@vm-bind-fault-mode-decompress:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_ccs@vm-bind-fault-mode-decompress.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7644">Intel XE#7644</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-mixed-threads-small-multi-queue:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_evict@evict-mixed-threads-small-multi-queue.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8370">Intel XE#8370</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-threads-large:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_evict@evict-threads-large.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540">Intel XE#6540</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/688">Intel XE#688</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@no-exec-parallel-rebind:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_balancer@no-exec-parallel-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_basic@multigpu-no-exec-bindexecqueue-userptr-invalidate:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_basic@multigpu-no-exec-bindexecqueue-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1392">Intel XE#1392</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate-race:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate-race.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2322">Intel XE#2322</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7372">Intel XE#7372</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@many-multi-queue:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_fault_mode@many-multi-queue.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374">Intel XE#8374</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@twice-multi-queue-userptr-rebind-prefetch:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_fault_mode@twice-multi-queue-userptr-rebind-prefetch.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374">Intel XE#8374</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@one-queue-preempt-mode-fault-userptr-invalidate:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_multi_queue@one-queue-preempt-mode-fault-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +5 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@two-queues-basic-smem:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_multi_queue@two-queues-basic-smem.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_reset@cm-multi-queue-cat-error:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_exec_reset@cm-multi-queue-cat-error.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8369">Intel XE#8369</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_reset@cm-multi-queue-cat-error-on-secondary:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_reset@cm-multi-queue-cat-error-on-secondary.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8369">Intel XE#8369</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_threads@threads-multi-queue-mixed-many-groups:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_exec_threads@threads-multi-queue-mixed-many-groups.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8780">Intel XE#8780</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_fault_injection@vm-create-fail-xe_vm_create_scratch:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@xe_fault_injection@vm-create-fail-xe_vm_create_scratch.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-4/igt@xe_fault_injection@vm-create-fail-xe_vm_create_scratch.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_media_fill@media-fill:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_media_fill@media-fill.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/560">Intel XE#560</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7321">Intel XE#7321</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7453">Intel XE#7453</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_multigpu_svm@mgpu-concurrent-access-prefetch:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_multigpu_svm@mgpu-concurrent-access-prefetch.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6964">Intel XE#6964</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_page_reclaim@binds-full-pd:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_page_reclaim@binds-full-pd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7793">Intel XE#7793</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@d3cold-multiple-execs:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_pm@d3cold-multiple-execs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2284">Intel XE#2284</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7370">Intel XE#7370</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-basic:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-ptl-2/igt@xe_pm@s4-basic.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-ptl-7/igt@xe_pm@s4-basic.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362">Intel XE#9362</a>) +3 other tests abort</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-mocs:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@xe_pm@s4-mocs.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-6/igt@xe_pm@s4-mocs.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7727">Intel XE#7727</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm_residency@gt-c6-freeze@gt0:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-7/igt@xe_pm_residency@gt-c6-freeze@gt0.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@xe_pm_residency@gt-c6-freeze@gt0.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9254">Intel XE#9254</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_render0:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_render0.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-1/igt@xe_pmu@all-fn-engine-activity-load@engine-drm_xe_engine_class_render0.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9829">Intel XE#9829</a>) +2 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pmu@engine-activity-accuracy-90:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-ptl-6/igt@xe_pmu@engine-activity-accuracy-90.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-ptl-7/igt@xe_pmu@engine-activity-accuracy-90.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9461">Intel XE#9461</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_prefetch_fault@l2-prefetch-fault:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_prefetch_fault@l2-prefetch-fault.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8815">Intel XE#8815</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-cs-cycles:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_query@multigpu-query-cs-cycles.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/944">Intel XE#944</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-topology-l3-bank-mask:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@xe_query@multigpu-query-topology-l3-bank-mask.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/944">Intel XE#944</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_sriov_flr@flr-each-isolation:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_sriov_flr@flr-each-isolation.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3342">Intel XE#3342</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-dp-2:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-1/igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-dp-2.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3718">Intel XE#3718</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6078">Intel XE#6078</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-dp-2.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@dpms-vs-vblank-race-interruptible@c-edp1:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@kms_flip@dpms-vs-vblank-race-interruptible@c-edp1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3098">Intel XE#3098</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149">Intel XE#3149</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-6/igt@kms_flip@dpms-vs-vblank-race-interruptible@c-edp1.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-vm-bind-unbind-all:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-1/igt@xe_pm@s4-vm-bind-unbind-all.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362">Intel XE#9362</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-4/igt@xe_pm@s4-vm-bind-unbind-all.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm_residency@gt-c6-freeze@gt1:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-7/igt@xe_pm_residency@gt-c6-freeze@gt1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9254">Intel XE#9254</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-6/igt@xe_pm_residency@gt-c6-freeze@gt1.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h4>Warnings</h4>
+<ul>
+<li>
+<p>igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-lnl-8/igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/309">Intel XE#309</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7343">Intel XE#7343</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7935">Intel XE#7935</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-lnl-2/igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/309">Intel XE#309</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7343">Intel XE#7343</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tiled_display@basic-test-pattern:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-1/igt@kms_tiled_display@basic-test-pattern.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1729">Intel XE#1729</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7424">Intel XE#7424</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-8/igt@kms_tiled_display@basic-test-pattern.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2426">Intel XE#2426</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5848">Intel XE#5848</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tiled_display@basic-test-pattern-with-chamelium:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6265-ac99528a2783bcef4c73625221120d094b3507d7/shard-bmg-2/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2426">Intel XE#2426</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5848">Intel XE#5848</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180096v1/shard-bmg-1/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2509">Intel XE#2509</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7437">Intel XE#7437</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6265-ac99528a2783bcef4c73625221120d094b3507d7 -&gt; xe-pw-180096v1</li>
+</ul>
+<p>IGT_9219: 9219<br />
+  xe-6265-ac99528a2783bcef4c73625221120d094b3507d7: ac99528a2783bcef4c73625221120d094b3507d7<br />
+  xe-pw-180096v1: 180096v1</p>
+
+</body>
+</html>
+
+--===============6627496591538480615==--
