@@ -2,60 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E51606A325
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 17:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC73606A332
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 17:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AAZQsEvw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vx35Jz6c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD18210FB41;
-	Tue,  1 Dec 2026 17:23:38 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A734810FB3C
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 17:23:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84DD510FB47;
+	Tue,  1 Dec 2026 17:25:57 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DF1710FB42;
+ Tue,  1 Dec 2026 17:25:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796145812; x=1827681812;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=jviB3eKwgf9S+8ApIqN4TpWCAbCUoQrOBtY8ig6tTgk=;
- b=AAZQsEvwDIjqJL6beWTSCmWU3pdI+QvaoLwZq27nDqqcG4uUsM0HTQk8
- fQ20kdBB+drZztXDpLCqsyy48Lo8kPb/FX5DV92ajhEZlsGU353xI/UBg
- hVQXOkHvzaCUzVoRgETH4Xp0MpR8ScIZnqiXPN4STRLdEAcljVgBSkh9+
- u+YiRE4ZM2+vw+yf2BZJ7DrQbUZZGlPHw0sSp1JorULbmq8vWwrcxWAN+
- Q9HItwipPiu6d1XW9qMqQzhiilSa9ng6Uh4yqeshasUOMt+iectozf/3Y
- JY/DXkjk8tXA44V6tqhTIp2za0vP0vxevdkkPRjc0pkd4vgZJ1gcqwNPV Q==;
-X-CSE-ConnectionGUID: jOW+jE3xRduSyrrLbOg3SA==
-X-CSE-MsgGUID: +gw1BAdSSH6Vx4pWjJrmPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4951966"
+ t=1796145951; x=1827681951;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=uHZb5EvR+d4iAw5am/5GB9UqzTiYNccWtocA32NHdlo=;
+ b=Vx35Jz6cqKF3Rp67uYaTTVarfZV87b5eR5VlcsHvxintuVtmvDToIV45
+ qs9PCC9f0KVWVm6IgUlFwGPAZU85pByemxZ+lawLO1VxzxBGZc96WOBKp
+ 0Uya5wV2Xm5LiRsfkau8L3dI8t6wouCx/ewvvwjlVWR35plH309sJw+mf
+ EzquCwCEkeoPyoy71buaTqYTI5Hdrj8Del7GAEiqbzmM6dxpDBiogGSIi
+ lACKJmmRwzzmcz1MkgcMQwkXcnVsuloCFxSfQNyqhBAgyK0ODvKUgGbhJ
+ dnTLMwd8Dy3qLuRR9LrCCOaoaQ9P6m1TwHjRJrzQER8q+w0y6FTJ7dE6T g==;
+X-CSE-ConnectionGUID: aLHoxH3FQKqgjoF9BN6SGw==
+X-CSE-MsgGUID: PBc/lSAPRxu8O61DSsEu9g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4881618"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4951966"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 09:23:32 -0800
-X-CSE-ConnectionGUID: ND6Clj4SSxygDXQq4Rtlig==
-X-CSE-MsgGUID: 4h7aUYlRTbKNv1pdsQU0eA==
+   d="scan'208";a="4881618"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 09:25:50 -0800
+X-CSE-ConnectionGUID: tYWLONMKQXCz/vplKdQasg==
+X-CSE-MsgGUID: 5KQr6qBPQY2lZM3jz6+RRA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13073659"
-Received: from amilburn-desk.amilburn-desk (HELO [10.245.245.0])
- ([10.245.245.0])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 09:23:32 -0800
-Message-ID: <059e6f5e-9878-4685-adb0-68c672cb7151@intel.com>
-Date: Tue, 1 Dec 2026 17:23:29 +0000
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13411599"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 09:25:49 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 09:25:49 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 09:25:49 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.52) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 09:25:48 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jV36SOTR71w0N7FSvsxL+lXW1auIcr4EPB0oz0lX34fYyBqYbxM/PA0X0DoaQxxJGReCdOsXk1J2sQXCJ5MwQBpjDBZQmLGFpYcI7ivXQg20zXC+7HtkUaOvQQ2rcX9lEgbA0nPbXmTknEJ3ULkbqU6f1PR2f4+Ld3TqOd+8rmb0Z45zBx5NqzTYB3JvCWhjoNNxQcm15XzUJViaOu66P1HzmHCIemsHW6nzATYeGNZviNyTe6t0GGCqePEdndxMi2Sn7BJ7lD9rSvpug7xbFKBdCwZD5EzYo0ut+pMNLvAdl2uesQ28AaTWpwclqsMwsWDSz9HAoCG9TkuHn1n4LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9PPQLrH9ZR9CqNvOB3lGP6pSRR4htofQOY95ceYMKU8=;
+ b=ybdIx2eJ+CXpOTLg77jb2wglkbB9K22DbWklsmVEsMDHFPUmXCaNn9OSEf95/6xT38m7zIEhrVSxSUuA6Kuf8OTtOWqnVKSu8buV8hGecy7ZU2rydftrNMJ6T9Ek01nzKPURq90ofHZa9Ze7FOFLlVLTGJJxuHxSuSa5YKmgdlZtcMrCxO7EH6wdrAVgRfSbijgd36W95YeErOhEAO/ndk7UzcpT5FSPwCylkPfd6xF9eW2/1HDctqMoR4E/Gd5fRn4oPWfGBAHXPVfuP5/7iu+hpw8LENAulC7Jj6XBWtuxYl27SuKO7hJoOu9eHzI6p8iXx54uOqKt/q7q44gB7Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by SJ1PR11MB6081.namprd11.prod.outlook.com (2603:10b6:a03:48c::5)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 17:25:43 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 17:25:43 +0000
+Date: Tue, 1 Dec 2026 09:25:40 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v3 10/33] drm/ttm: Add full out-of-lock preallocation for
+ ttm_pool_alloc()
+Message-ID: <aw8DFH4lHGTAHz4x@gsse-cloud1.jf.intel.com>
+References: <20260711025619.2540575-1-matthew.brost@intel.com>
+ <20260711025619.2540575-11-matthew.brost@intel.com>
+ <avQZ6cCNt2H8vBtG@nvishwa1-desk>
+ <av/fJ28fT1/3FtD1@gsse-cloud1.jf.intel.com>
+ <awEmGqzlcitPQtIv@nvishwa1-desk>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <awEmGqzlcitPQtIv@nvishwa1-desk>
+X-ClientProxiedBy: SJ0PR03CA0344.namprd03.prod.outlook.com
+ (2603:10b6:a03:39c::19) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/4] drm/xe: Re-prioritize VM's private BOs when adding
- an exec queue
-To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>
-References: <20260715212854.3881683-1-matthew.brost@intel.com>
- <20260715212854.3881683-3-matthew.brost@intel.com>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20260715212854.3881683-3-matthew.brost@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ1PR11MB6081:EE_
+X-MS-Office365-Filtering-Correlation-Id: 39599124-d5e9-4fa7-d5f5-08df4fd020e6
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261026140227099003|261026121527099003|261021121427099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261102130727099003|261102123227099003|261009223327099003|261009223027099003|261009221227099003|261009220027099003|6133799003|22082099003|18002099003|5023799004|11063799006|4143699003|261009221727099003;
+X-Microsoft-Antispam-Message-Info: AaxMF01V6umrYS0EnNqhRHTNJEYfolYg9j9KHRQ+hTPaXElQ6OIy8hTodKXdN1Q8/B5iqMZLGkfhzd7HUUxRL0T4boqRNhT++Q6LmVkVMgXw5iN/EV3zNuvk5+pipJJFNFeksKYmCA6+tgXPkXLpHoA34qfYT/MaQOKllHJfFZaTXTYzNwphZ4mzpO/8LaQP09nU/QNxDaJi65o6hXhZ0xXYRcfDvgsS6g4tKaH4ltWP4idaC3JSvHng2TCIiZO9Pl+PN256K4pHoiFZK77czjnbl6OKrOTII7CVYjEEMXIjU+0fkxhXfNM0EoePCnlbuJE3uMPnGsufPiTJo6A2AOThJviZ0/7NCNuWVSzu68G6fReXvTjCz3Tl3APok7CVwimO85GQPZ08auPQ5553ZSUHKpKfNRUT0IVL60IfaFW+YNVWsYh3Bl1WvvC3KFXmA00IgvQanWEWZ5JmSPPNc48WYoVPddVpXNBgIsslunpbm7gA/gj5n1EvXO3Snn3IBBCBVBCm9u3Cdyv+SCuFWQEEUkY+DdaZU73e9y3AMAhJn9JWSSyFxQ4/5polB2X6rvkNzOtGeOarCvw29bBlNHBje9r0FkbAiifr1k7rQ5s+0/H3JwtCQVr3eEXGoafjARQ14VmE8VHmN4KW0J0k5ZODoj83hTVHbxJ7y/VZCq8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261102130727099003)(261102123227099003)(261009223327099003)(261009223027099003)(261009221227099003)(261009220027099003)(6133799003)(22082099003)(18002099003)(5023799004)(11063799006)(4143699003)(261009221727099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?fpCXgToKKAiXzChGuER3m0ac/L2Ca7JsrcUV84Z/CHITVpcXX7nT7TqBXB?=
+ =?iso-8859-1?Q?NpTD3kMvCKro4QB+9lm8ajATWeAIsAc2SiwfbqE7BhxhcQb/ThgWj1cUBs?=
+ =?iso-8859-1?Q?J0AwmNVhXL94modZ0wuzNpzH40egDWfUltanZLQS3cbMDRvYJ5SnkPZyiG?=
+ =?iso-8859-1?Q?gmEQLA8BRXOkQ3S4MdMOYE4IWxS5EHIBZM/LeZl/iyhO5Zd1Vygjwv8WVo?=
+ =?iso-8859-1?Q?4Eusj/3hHQWp52kHbauiJYcSLEhzMliAMLq6cV/AhzuEqRH8Z5PgQmKqm+?=
+ =?iso-8859-1?Q?ZPTQEBr9kCAEGmIW0aCJFUvmDyKn7axdSNyBE/7iyV0ZdVul30EPxP1E0s?=
+ =?iso-8859-1?Q?GaZYJvqeD1FsSUFpHfTASmxka9HamlZ7OxLi2ofgyog9VYHUS2uC/j3Rwk?=
+ =?iso-8859-1?Q?vCod0ntemKrI8A4Mz96X0EoKkRETccCmk6Tq2Myc1dQUUhj9jrWDgsCDRE?=
+ =?iso-8859-1?Q?qS7L0DiQj4CdKpFYumY0h81O/BoO6Ps4eXBqG1KJ/BzCtL2tA0JFCY36T/?=
+ =?iso-8859-1?Q?UwlhnnLxSOXEAZ1tAdk1PaJHHj05mCbYixBUUd08nt/lOYM6sa9/tMlECg?=
+ =?iso-8859-1?Q?Mc5wTFtueeIkst31q++PQCSQToNYjlOSDa05MoM7d+NmFq6/r/1VRo6dsp?=
+ =?iso-8859-1?Q?jEkl2ZbrnBMb9p/UkhGDsXisuuRtCKddHiEwkjg+AnTaFiWf0VJDj7iRz9?=
+ =?iso-8859-1?Q?eQKonoq7Wz9XAVXWPExT+viJXWv6DsjYysgWpHHJJN/nblCP5X2x1711TN?=
+ =?iso-8859-1?Q?9Mm1swd2QxRLz3lJPYDqEX32tGPmNsp2HKO+q8B9XuGoH8fnhAbLFhoJh4?=
+ =?iso-8859-1?Q?bJW/HKEL8uNB+EjT6nSoJehVYcgZUR3KVC7dYBEMh1aHy7V0Tk+XFYCIDO?=
+ =?iso-8859-1?Q?Ull7gQC9JZOqPW7AQhdXt4yVGszzMxQuQK2y2Aw9fR3R2EHLkooBSHY5Ir?=
+ =?iso-8859-1?Q?Lee+9gOUKLkNI1J+F4xJ9USyeLHbEiMfA+2hO+UjkqsvDM6fQrdpMjzoEI?=
+ =?iso-8859-1?Q?EDsSciheA2bpaIaFc1tH5c3qT6lJTHfEELN/G+DVvQ0mr5bmvRD3ZHUQxM?=
+ =?iso-8859-1?Q?UojziOKYSrwrd0Kap0cQwoGgeuvMmeO3CuBDHIvAmgmFRre0uoCXAgb9w/?=
+ =?iso-8859-1?Q?tylfzY5RtvEUsw2tSZefDKS9Rwz/GxeqFqQmtpSRW9woCfI2Pp6nnXMoah?=
+ =?iso-8859-1?Q?jeN3uueiHWA5VXSfQfDWcE0xPEiHcx0HHPEv6AZXyWULeaXO22a5UG4tTS?=
+ =?iso-8859-1?Q?Lv+j7ag7xrKEeEOfGZQJ6h00n4HRuHg9M1a4h3c3CZnEMke8Tdgcs4pqR9?=
+ =?iso-8859-1?Q?ktGE7X/JLiO/T4ODz/fhPUoycwC+/pZsH2P7TPTrr/udKcgjpMh8zlwtjt?=
+ =?iso-8859-1?Q?jx5f6UzTgDXAZJAqXJmklybfKvmmOrNgI9YkR+yapU8Gx+uybQ7VknrVBb?=
+ =?iso-8859-1?Q?HJl/G2k+PczAhP2OZrJ74qAug5TCFaM+DMxgWQOPlcgkg7BbXK/dAQgIwR?=
+ =?iso-8859-1?Q?yKz6obQ/+3ogx/dAYrd+4qOH0l26gGibU64+AI5vmvaSLqpkFu7Mk0c4+s?=
+ =?iso-8859-1?Q?xfs8BqM2Qmb/lE5sCcW/Ailyb4dHeVdLWdM2xWYPd/6NPEDPqtYPqilwvl?=
+ =?iso-8859-1?Q?mdoznu3JzSsaNbCpnuL8JpeDS3XN7i5QWD2JTJFrQE7A8pZ/HF+WSfDNO3?=
+ =?iso-8859-1?Q?TFALwcJSwssINL1p0j3jB+Q66RfKp6sLfGOs8BQGoIByR70OtY68uaPTHL?=
+ =?iso-8859-1?Q?YHhOtAyR0FEkizb/rJ9RY+MHon4S+HFY6p6czGS4YWIa7PT+XutI+AYH65?=
+ =?iso-8859-1?Q?37DFdin5tg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: k8pto3X1ZgkT4TY7XFO6nVeJQjb9PZ7hBQxJ0bvInCdlgxWhs3wDnRoA050MMm/9tg5ti45S19iWoAD7EDeFnOKB2VBDFGNzZvaNnGtAUC8FOp5IUh90EUbbAB1CKVeMYNiPrXCgcKzrnd+NXwaFLxJAa+AHMQJ4dHvjc/i4znbfBae6HjpB2kwWlBWOgHkTOovTh2gSwAA5eDu2owtssxoSbvmA64mmIiiQJwry0Zr1eWs/N4A+M8BGI86CoSkNstywLqLFjV5MFwLJXD/z7XY0daTfMPsBGcgKc5JL7MpIpQaZ7qn6xSCRmpK2WsXZK5ulgIPU4sD3t1btusjNsQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 39599124-d5e9-4fa7-d5f5-08df4fd020e6
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:25:43.5525 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: O8+knHbg5drgwARsrNc9RErxxaWQmAcrv32mKML3hDtdBBNLwgOVci64EwWXN3EUjzzgXaAH+iEFAEmPpNgk9A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR11MB6081
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,356 +166,559 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 15/07/2026 22:28, Matthew Brost wrote:
-> When a higher (or lower) priority exec queue is added to a VM, the VM's
-> existing private BOs were left at whatever TTM LRU priority they had
-> at creation time, even though the newly added queue changes what
-> xe_vm_bo_priority() would now compute for that VM. This means a VM's
-
-This is a bit confusing to read IMO. It makes it sound like 
-xe_vm_bo_priority() already existed?
-
-> buffers would not reflect the actual importance userspace has now
-> assigned to work on that VM until new BOs happen to be allocated,
-> leaving stale, and potentially too-low, eviction priority on
-> long-lived buffers.
+On Fri, Nov 20, 2026 at 09:03:22PM -0800, Niranjana Vishwanathapura wrote:
+> On Thu, Nov 19, 2026 at 09:48:23PM -0800, Matthew Brost wrote:
+> > On Tue, Nov 10, 2026 at 11:31:53PM -0800, Niranjana Vishwanathapura wrote:
+> > > On Fri, Jul 10, 2026 at 07:55:56PM -0700, Matthew Brost wrote:
+> > > > ttm_pool_prealloc_fill() lets a driver preallocate beneficial-order pages
+> > > > outside the dma-resv lock for a defragmentation move, so the high-order
+> > > > allocations that may stall in reclaim/compaction happen off the critical
+> > > > section.  That bag is deliberately partial: it holds only interchangeable
+> > > > beneficial-order chunks and the allocator consumes it opportunistically,
+> > > > falling back to in-line allocation for everything else.
+> > > >
+> > > > An ordinary populate of a system-memory buffer object has the same
+> > > > problem - the whole backing is allocated under the dma-resv lock - but no
+> > > > way to move it out of the critical section, because the existing bag does
+> > > > not cover sub-beneficial orders and does not describe a full tt.
+> > > >
+> > > > Add a "full" flavour of the same preallocation mechanism:
+> > > >
+> > > >  - struct ttm_pool_prealloc gains a @full flag.  In full mode the bag is
+> > > >    an ordered tiling of an entire tt at mixed orders (pool pages
+> > > >    included), rather than a set of interchangeable beneficial-order
+> > > >    chunks.  The per-chunk order is recorded on the page itself and read
+> > > >    back at consume time, so no parallel order array is needed.
+> > > >
+> > > >  - ttm_pool_prealloc_fill_full() allocates the whole backing for a tt of
+> > > >    @num_pages pages up front, mirroring the in-line allocator's order
+> > > >    walk (highest order first, capped by the remaining page count).  It
+> > > >    reuses the existing unlocked helpers (ttm_pool_prealloc_gfp(),
+> > > >    ttm_pool_set_caching()) via a new ttm_pool_take_page() helper that
+> > > >    tries a same-order pool page before a fresh system allocation.
+> > > >
+> > > >  - ttm_pool_prealloc_fini() frees any unconsumed tail at each chunk's own
+> > > >    order when @full.
+> > > >
+> > > >  - ttm_pool_prealloc_fill_full() takes a @beneficial_reclaim_backoff
+> > > >    argument, plumbed to ttm_pool_alloc_page(), that lets the caller
+> > > >    allocate higher-order chunks without aggressive reclaim/compaction.
+> > > >    This suits a driver that upgrades suboptimal pages to beneficial order
+> > > >    in place later (e.g. via a background defragmenter) and so has no need
+> > > >    to stall the user context reclaiming for contiguity up front.
+> > > >
+> > > >  - __ttm_pool_alloc() consumes a full bag with a single early branch in
+> > > >    ttm_pool_iter_acquire_page(): install the next chunk as-is (order
+> > > >    taken from the page) and return; once the best-effort bag is drained
+> > > >    the loop falls through to normal in-line allocation.  The defrag
+> > > >    harvest and reuse-old phases are inert here as there is no
+> > > >    defrag_old_tt.
+> > > >
+> > > > Like the defrag bag, this is best-effort: a short fill is fine (the pool
+> > > > allocates the shortfall in-line) and DMA-alloc pools are unsupported
+> > > > (caching is applied on the kernel mapping).  No functional change for
+> > > > existing users; the new fill routine has no in-tree caller yet.
+> > > >
+> > > > Cc: Carlos Santa <carlos.santa@intel.com>
+> > > > Cc: Ryan Neph <ryanneph@google.com>
+> > > > Cc: Christian Koenig <christian.koenig@amd.com>
+> > > > Cc: Huang Rui <ray.huang@amd.com>
+> > > > Cc: Matthew Auld <matthew.auld@intel.com>
+> > > > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > > > Cc: Maxime Ripard <mripard@kernel.org>
+> > > > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > > > Cc: David Airlie <airlied@gmail.com>
+> > > > Cc: Simona Vetter <simona@ffwll.ch>
+> > > > Cc: dri-devel@lists.freedesktop.org
+> > > > Cc: linux-kernel@vger.kernel.org
+> > > > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > > > Assisted-by: GitHub_Copilot:claude-opus-4.8
+> > > > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> > > > ---
+> > > > drivers/gpu/drm/ttm/ttm_pool.c | 232 ++++++++++++++++++++++++++++++++-
+> > > > include/drm/ttm/ttm_bo.h       |  19 +--
+> > > > include/drm/ttm/ttm_pool.h     |  27 +++-
+> > > > 3 files changed, 258 insertions(+), 20 deletions(-)
+> > > >
+> > > > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> > > > index da7d132c8297..4746f5d8cd7e 100644
+> > > > --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> > > > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> > > > @@ -1046,6 +1046,7 @@ int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
+> > > > 	pp->caching = tt_caching;
+> > > > 	pp->count = 0;
+> > > > 	pp->used = 0;
+> > > > +	pp->full = false;
+> > > >
+> > > > 	/* Nothing to gain without a beneficial order or for DMA-alloc pools. */
+> > > > 	if (!order || !count || ttm_pool_uses_dma_alloc(pool))
+> > > > @@ -1102,6 +1103,187 @@ int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
+> > > > }
+> > > > EXPORT_SYMBOL(ttm_pool_prealloc_fill);
+> > > >
+> > > > +/*
+> > > > + * Acquire a single *@order chunk, trying a same-order pool page first (already
+> > > > + * carries @caching) then a fresh system allocation (write-back). Runs unlocked.
+> > > > + * When @beneficial_reclaim_backoff is set, higher-order system allocations skip
+> > > > + * aggressive reclaim/compaction (see ttm_pool_alloc_page()).
+> > > > + *
+> > > > + * A fresh system page is write-back and needs the tt's caching applied later in
+> > > > + * bulk; *@need_caching is set true for it and false for a (pre-cached) pool
+> > > > + * page.
+> > > > + *
+> > > > + * On a genuine failure *@order is left untouched (the caller lowers it by one
+> > > > + * and retries). Fault injection instead pretends allocation at (or above) the
+> > > > + * beneficial order failed and lowers *@order to the beneficial order, so the
+> > > > + * caller's next attempt lands below it - mirroring the in-line acquire path's
+> > > > + * fail_beneficial jump and exercising the beneficial_order_failed tracking
+> > > > + * without driving the system into real fragmentation.
+> > > > + *
+> > > > + * Returns NULL if no page of *@order could be obtained.
+> > > > + */
+> > > > +static struct page *ttm_pool_take_page(struct ttm_pool *pool,
+> > > > +				       enum ttm_caching caching,
+> > > > +				       unsigned int *order, gfp_t gfp,
+> > > > +				       bool *need_caching,
+> > > > +				       bool beneficial_reclaim_backoff)
+> > > > +{
+> > > > +	unsigned int beneficial = ttm_pool_beneficial_order(pool);
+> > > > +	struct ttm_pool_type *pt;
+> > > > +	struct page *p;
+> > > > +
+> > > > +	*need_caching = false;
+> > > > +
+> > > > +	if (IS_ENABLED(CONFIG_FAULT_INJECTION) && beneficial &&
+> > > > +	    *order >= beneficial &&
+> > > > +	    should_fail(&beneficial_order_fault_inject, 1)) {
+> > > > +		*order = beneficial;
+> > > > +		return NULL;
+> > > > +	}
+> > > > +
+> > > > +	pt = ttm_pool_select_type(pool, caching, *order);
+> > > > +	if (pt) {
+> > > > +		p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
+> > > > +		if (p)
+> > > > +			return p;	/* pool page already carries @caching */
+> > > > +	}
+> > > > +
+> > > > +	p = ttm_pool_alloc_page(pool, gfp, *order, beneficial_reclaim_backoff);
+> > > > +	if (!p)
+> > > > +		return NULL;
+> > > > +
+> > > > +	/* Fresh system page is write-back; caller applies @caching in bulk. */
+> > > > +	*need_caching = true;
+> > > > +	return p;
+> > > > +}
+> > > > +
+> > > > +/**
+> > > > + * ttm_pool_prealloc_fill_full() - Preallocate a whole tt's backing outside any
+> > > > + * lock
+> > > > + * @pool: The pool to allocate from.
+> > > > + * @tt_caching: The requested cpu-caching for the pages allocated.
+> > > > + * @pp: Prealloc bag to fill; marked @full and tiled with mixed-order chunks.
+> > > > + * @num_pages: Number of 4K pages the tt needs backed.
+> > > > + *
+> > > > + * Unlike ttm_pool_prealloc_fill() (which parks a bag of interchangeable
+> > > > + * beneficial-order defrag chunks), this allocates the ENTIRE backing for a tt
+> > > > + * of @num_pages pages up front, at whatever mix of orders is available (pool
+> > > > + * pages included), so that the subsequent __ttm_pool_alloc() under the dma-resv
+> > > > + * lock merely installs the pages without stalling in reclaim/compaction. The
+> > > > + * chunk orders mirror the in-line allocator's order walk; each chunk's order is
+> > > > + * recorded on the page itself and read back at consume time.
+> > > > + *
+> > > > + * May sleep/reclaim freely as it runs unlocked. When
+> > > > + * @beneficial_reclaim_backoff is set, higher-order chunks are taken without
+> > > > + * aggressive reclaim/compaction: the caller relies on a background
+> > > > + * defragmenter to upgrade to beneficial-order pages in place later, so there
+> > > > + * is no need to stall the user context reclaiming for contiguity here. A short
+> > > > + * fill is fine: the pool falls back to in-line allocation for the shortfall.
+> > > > + * DMA-alloc pools are not supported (the bag stays empty). Returns 0 (release
+> > > > + * with ttm_pool_prealloc_fini()).
+> > > > + */
+> > > > +int ttm_pool_prealloc_fill_full(struct ttm_pool *pool,
+> > > > +				enum ttm_caching tt_caching,
+> > > > +				struct ttm_pool_prealloc *pp,
+> > > > +				unsigned int num_pages,
+> > > > +				bool beneficial_reclaim_backoff)
+> > > > +{
+> > > > +	gfp_t gfp = ttm_pool_prealloc_gfp(pool) | __GFP_ZERO |
+> > > > +		__GFP_RETRY_MAYFAIL | __GFP_NOWARN;
+> > > 
+> > > Assisted-by: LLM
+> > > 
+> > 
+> > Yes.
+> > 
+> > > __GFP_RETRY_MAYFAIL is bit confusing here as as ttm_pool_alloc_page()
+> > > is expected to suppy it (patch 1). I see that only applies to
+> > > beneficial order, but here we have mixed-order and hence it is set
+> > > here. May be add some documentation to clarify it?
+> > > 
+> > 
+> > Ye, this is a bit confusing. ttm_pool_alloc_page will change these flags
+> > based beneficial_reclaim_backoff / beneficial_order. In general I chose
+> > to set __GFP_RETRY_MAYFAIL here as a default to avoid the prealloc to
+> > avoid any chance of triggering OOM - i.e., if prealloc fails for
+> > whatever reason we fall back the traditional TTM alloc path which I
+> > think is correct.
+> > 
+> > So maybe '__GFP_RETRY_MAYFAIL is set to never trigger OOM on prealloc'.
+> > 
 > 
-> After dropping vm->exec_queues.lock in xe_vm_add_exec_queue(), take the
-> VM's dma-resv (xe_vm_lock()) and walk all of the VM's private BOs
-> (bo->vm == vm, skipping extobjs shared with other VMs), updating each
-> one's TTM priority to the newly computed level and moving it to the
-> tail of its new priority's LRU list.
+> Sounds good.
 > 
-> Updating BO priorities in xe_vm_remove_exec_queue() is intentionally
-> avoided because it introduces problematic locking interactions when the
-> final reference is dropped from dma-fence or reclaim paths. In
-> addition, exec queues within a VM typically share the same priority, or
-> the queues are destroyed immediately before the VM itself is destroyed,
-> making reprioritization of little to no practical value.
+> > > > +	unsigned int highest = MAX_PAGE_ORDER;
+> > > > +	unsigned int remaining = num_pages;
+> > > > +	struct page **cpages = NULL;
+> > > > +	unsigned int ncpages = 0;
+> > > > +	int r;
+> > > > +
+> > > > +	pp->pages = NULL;
+> > > > +	pp->order = 0;
+> > > > +	pp->caching = tt_caching;
+> > > > +	pp->count = 0;
+> > > > +	pp->used = 0;
+> > > > +	pp->full = true;
+> > > > +
+> > > > +	/* Caching is applied on the kernel mapping, so DMA-alloc is unsupported. */
+> > > > +	if (!num_pages || ttm_pool_uses_dma_alloc(pool))
+> > > > +		return 0;
+> > > > +
+> > > > +	/* Worst case is one order-0 chunk per page. */
+> > > > +	pp->pages = kvzalloc_objs(*pp->pages, num_pages);
+> > > > +	if (!pp->pages)
+> > > > +		return 0;
+> > > > +
+> > > > +	/*
+> > > > +	 * Fresh write-back chunks get their caching changed in a single
+> > > > +	 * set_pages_array_*() after the fill; collect their constituent pages
+> > > > +	 * into an unpacked scratch array (one entry per 4K page) since the
+> > > > +	 * packed bag holds mixed-order chunks. Cached tts and pool pages need
+> > > > +	 * no change (and non-x86 handles caching at map time).
+> > > > +	 */
+> > > > +	if (IS_ENABLED(CONFIG_X86) && tt_caching != ttm_cached) {
+> > > > +		cpages = kvzalloc_objs(*cpages, num_pages);
+> > > 
+> > > Same comment as in patch 9.
+> > > cpages is tansient memory and unlike patch 9, it is not bounded by 'budget' here.
+> > 
+> > It is not bounded by any budget rather by the number pages in the BO
+> > size.
+> > 
 > 
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Assisted-by: GitHub_Copilot:claude-sonnet-5
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> I mean in defragment case, it is bounded by XE_BO_DEFRAG_SIZE_LIMIT, but
+> in gem_create ioctl, it is not. So, for a 1GB BO, the required memory for
+> this array is 2MB.
 > 
-> ---
-> v4:
->   - Fix prioritize LOW over NORMAL (Sashiko)
->   - Fix dma-fence / reclaim deadlock (Sashiko)
-> ---
->   drivers/gpu/drm/xe/xe_bo.c       |  18 +++--
->   drivers/gpu/drm/xe/xe_bo.h       |   3 +-
->   drivers/gpu/drm/xe/xe_bo_types.h |   3 +
->   drivers/gpu/drm/xe/xe_dma_buf.c  |   2 +-
->   drivers/gpu/drm/xe/xe_vm.c       | 119 +++++++++++++++++++++++++++++++
->   drivers/gpu/drm/xe/xe_vm.h       |   1 +
->   6 files changed, 139 insertions(+), 7 deletions(-)
+
+This is true, but again the right trade is memory + one expensive call
+vs code complexity + many expensive calls.
+
+> > > may be it can be avoided altogether by using a one static 4k page in the
+> > > pool and flush it with set_pages_array*() as and when it fills up?
+> > > 
+> > 
+> > I think that is the wrong trade. set_pages_array on x86 does some
+> > hardware interaction which is rather expensive, thus the entire reason
+> > TTM pool exist to avoid calling set_pages_array on every alloc / free.
+> > i.e., more tansient memory vs 1 hardware interaction is the right trade.
+> > 
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index c266fa6bade1..0a400c918e2a 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -1358,7 +1358,8 @@ int xe_bo_notifier_prepare_pinned(struct xe_bo *bo)
->   		if (bo->flags & XE_BO_FLAG_PINNED_NORESTORE)
->   			break;
->   
-> -		backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL, xe_bo_size(bo),
-> +		backup = xe_bo_init_locked(xe, NULL, NULL, NULL, bo->ttm.base.resv, NULL,
-> +					   xe_bo_size(bo),
->   					   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
->   					   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
->   					   XE_BO_FLAG_PINNED, NULL, &exec);
-> @@ -1498,7 +1499,7 @@ int xe_bo_evict_pinned(struct xe_bo *bo)
->   			break;
->   
->   		if (!backup) {
-> -			backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL,
-> +			backup = xe_bo_init_locked(xe, NULL, NULL, NULL, bo->ttm.base.resv, NULL,
->   						   xe_bo_size(bo),
->   						   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
->   						   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
-> @@ -2290,6 +2291,9 @@ void xe_bo_free(struct xe_bo *bo)
->    * if the function should allocate a new one.
->    * @tile: The tile to select for migration of this bo, and the tile used for
->    * GGTT binding if any. Only to be non-NULL for ttm_bo_type_kernel bos.
-> + * @vm: The VM this bo will be associated with, used to determine the bo's
-> + * TTM LRU priority based on the priority band of the VM's exec queues, or
-> + * NULL if the bo is not associated with a user VM.
->    * @resv: Pointer to a locked shared reservation object to use for this bo,
->    * or NULL for the xe_bo to use its own.
->    * @bulk: The bulk move to use for LRU bumping, or NULL for external bos.
-> @@ -2307,7 +2311,8 @@ void xe_bo_free(struct xe_bo *bo)
->    * Return: The buffer object on success. Negative error pointer on failure.
->    */
->   struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
-> -				struct xe_tile *tile, struct dma_resv *resv,
-> +				struct xe_tile *tile, struct xe_vm *vm,
-> +				struct dma_resv *resv,
->   				struct ttm_lru_bulk_move *bulk, size_t size,
->   				u16 cpu_caching, enum ttm_bo_type type,
->   				u32 flags, struct dma_buf *dma_buf,
-> @@ -2370,7 +2375,10 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
->   	bo->flags = flags;
->   	bo->cpu_caching = cpu_caching;
->   	bo->ttm.base.funcs = &xe_gem_object_funcs;
-> -	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
-> +	if (type != ttm_bo_type_device || !vm)
-> +		bo->ttm.priority = XE_BO_PRIORITY_HIGHEST;
-> +	else
-> +		bo->ttm.priority = xe_vm_bo_priority(vm);
->   	INIT_LIST_HEAD(&bo->pinned_link);
->   #ifdef CONFIG_PROC_FS
->   	INIT_LIST_HEAD(&bo->client_link);
-> @@ -2524,7 +2532,7 @@ __xe_bo_create_locked(struct xe_device *xe,
->   		}
->   	}
->   
-> -	bo = xe_bo_init_locked(xe, bo, tile, vm ? xe_vm_resv(vm) : NULL,
-> +	bo = xe_bo_init_locked(xe, bo, tile, vm, vm ? xe_vm_resv(vm) : NULL,
->   			       vm && !xe_vm_in_fault_mode(vm) &&
->   			       flags & XE_BO_FLAG_USER ?
->   			       &vm->lru_bulk_move : NULL, size,
-> diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-> index 7ae1d9ac0574..d83464e614f1 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.h
-> +++ b/drivers/gpu/drm/xe/xe_bo.h
-> @@ -115,7 +115,8 @@ struct xe_bo *xe_bo_alloc(void);
->   void xe_bo_free(struct xe_bo *bo);
->   
->   struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
-> -				struct xe_tile *tile, struct dma_resv *resv,
-> +				struct xe_tile *tile, struct xe_vm *vm,
-> +				struct dma_resv *resv,
->   				struct ttm_lru_bulk_move *bulk, size_t size,
->   				u16 cpu_caching, enum ttm_bo_type type,
->   				u32 flags, struct dma_buf *dma_buf,
-> diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
-> index e45f24301050..7b02552652d3 100644
-> --- a/drivers/gpu/drm/xe/xe_bo_types.h
-> +++ b/drivers/gpu/drm/xe/xe_bo_types.h
-> @@ -24,7 +24,10 @@ struct xe_vm;
->   #define XE_BO_MAX_PLACEMENTS	3
->   
->   /* TODO: To be selected with VM_MADVISE */
-> +#define	XE_BO_PRIORITY_LOW	0
->   #define	XE_BO_PRIORITY_NORMAL	1
-> +#define	XE_BO_PRIORITY_HIGH	2
-> +#define	XE_BO_PRIORITY_HIGHEST	3
->   
->   /**
->    * struct xe_bo - Xe buffer object
-> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-> index bf0728838ead..4ab4a43adc67 100644
-> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
-> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-> @@ -300,7 +300,7 @@ xe_dma_buf_create_obj(struct drm_device *dev, struct dma_buf *dma_buf)
->   		if (ret)
->   			break;
->   
-> -		bo = xe_bo_init_locked(xe, NULL, NULL, resv, NULL, dma_buf->size,
-> +		bo = xe_bo_init_locked(xe, NULL, NULL, NULL, resv, NULL, dma_buf->size,
->   				       0, /* Will require 1way or 2way for vm_bind */
->   				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf, &exec);
->   		drm_exec_retry_on_contention(&exec);
-> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-> index 14c172fe9b90..a90f310b8fa2 100644
-> --- a/drivers/gpu/drm/xe/xe_vm.c
-> +++ b/drivers/gpu/drm/xe/xe_vm.c
-> @@ -11,6 +11,7 @@
->   #include <drm/drm_drv.h>
->   #include <drm/drm_exec.h>
->   #include <drm/drm_print.h>
-> +#include <drm/ttm/ttm_bo.h>
->   #include <drm/ttm/ttm_tt.h>
->   #include <uapi/drm/xe_drm.h>
->   #include <linux/ascii85.h>
-> @@ -1231,6 +1232,37 @@ static void vma_destroy_cb(struct dma_fence *fence,
->   	queue_work(system_dfl_wq, &vma->destroy_work);
->   }
->   
-> +/*
-> + * Change @bo's TTM LRU priority to @priority. @bo's dma-resv must be held.
-> + *
-> + * Private, user BOs of non-fault-mode VMs have bo->ttm.bulk_move set to
-> + * their VM's LRU bulk-move range (see xe_bo_init_locked()), which tracks a
-> + * per-(mem_type, priority) first/last position within that range. Simply
-> + * writing bo->ttm.priority and calling ttm_bo_move_to_lru_tail_unlocked()
-> + * would make ttm_resource_move_to_lru_tail() look up the bulk-move bucket
-> + * for the *new* priority while the resource is still physically linked in
-> + * the *old* priority's LRU list, corrupting the bulk-move range (and
-> + * potentially crashing on a NULL bucket). Temporarily detaching the BO from
-> + * its bulk-move range moves it with a plain, non-bulk LRU update instead,
-> + * and reattaching afterwards re-inserts it into the new priority's bucket.
-> + */
-> +static void xe_bo_update_ttm_priority(struct xe_bo *bo, int priority)
-> +{
-> +	struct ttm_lru_bulk_move *bulk = bo->ttm.bulk_move;
-> +
-> +	xe_bo_assert_held(bo);
-> +
-> +	if (bo->ttm.priority == priority)
-> +		return;
-> +
-> +	if (bulk)
-> +		ttm_bo_set_bulk_move(&bo->ttm, NULL);
-> +	bo->ttm.priority = priority;
-> +	ttm_bo_move_to_lru_tail_unlocked(&bo->ttm);
-> +	if (bulk)
-> +		ttm_bo_set_bulk_move(&bo->ttm, bulk);
-> +}
-> +
->   static void xe_vma_destroy(struct xe_vma *vma, struct dma_fence *fence)
->   {
->   	struct xe_vm *vm = xe_vma_vm(vma);
-> @@ -4943,6 +4975,89 @@ int xe_vm_alloc_cpu_addr_mirror_vma(struct xe_vm *vm, uint64_t start, uint64_t r
->   	return xe_vm_alloc_vma(vm, &map_req, false);
->   }
->   
-> +/*
-> + * Determine the TTM LRU priority to use for BOs private to @vm, based on the
-> + * highest priority band among exec queues currently attached to @vm.
-> + *
-> + * A VM with a HIGH priority exec queue gets XE_BO_PRIORITY_HIGHEST, same as
-> + * BOs that are never subject to this heuristic at all (kernel or shared
-> + * BOs) -- userspace has indicated its most important work lives here, so
-> + * treat these BOs as equally important. Every other band is then shifted up
-> + * one level from its "intuitive" mapping: a NORMAL priority exec queue (or no
-> + * exec queues at all yet) yields XE_BO_PRIORITY_HIGH, and a LOW priority exec
-> + * queue yields XE_BO_PRIORITY_NORMAL. XE_BO_PRIORITY_LOW is intentionally
-> + * never returned here -- it is reserved for xe_vma_destroy() to apply once a
-> + * BO has no VMAs left, letting userspace signal "drop this from my working
-> + * set" via unbind while still retaining the backing store, without this
-> + * heuristic immediately promoting it back up on the next bind.
+> I meant batched set_pages_array*() call with fixed batch size (not for
+> every page). But I agree, we shouldn't complicate it unless it is really
+> required. So, code is fine as is.
+> 
+> > > > +		if (!cpages) {
+> > > > +			kvfree(pp->pages);
+> > > > +			pp->pages = NULL;
+> > > > +			return 0;
+> > > > +		}
+> > > > +	}
+> > > > +
+> > > > +	while (remaining) {
+> > > > +		unsigned int order = min_t(unsigned int, highest,
+> > > > +					   __fls(remaining));
+> > > > +		bool need_caching;
+> > > > +		struct page *p;
+> > > > +
+> > > > +		for (;;) {
+> > > > +			p = ttm_pool_take_page(pool, tt_caching, &order, gfp,
+> > > > +					       &need_caching,
+> > > > +					       beneficial_reclaim_backoff);
+> > > > +			if (p)
+> > > > +				break;
+> > > > +			if (!order)
+> > > > +				goto apply_caching;	/* short fill */
+> > > > +			/*
+> > > > +			 * Genuine failure: retry one order down. A fault
+> > > > +			 * injection lowered @order to the beneficial order
+> > > > +			 * above, so this drops it below - landing on a
+> > > > +			 * sub-optimal (defrag-worthy) chunk.
+> > > > +			 */
+> > > > +			order--;
+> > > > +		}
+> > > > +
+> > > > +		pp->pages[pp->count++] = p;
+> > > > +		if (cpages && need_caching)
+> > > > +			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
+> > > > +							order);
+> > > > +		remaining -= 1u << order;
+> > > > +		highest = order;
+> > > > +	}
+> > > > +
+> > > > +apply_caching:
+> > > > +	/*
+> > > > +	 * Apply the requested caching to every collected page in one shot. On
+> > > > +	 * failure the pages' caching is indeterminate, so drop the whole bag
+> > > > +	 * (freeing restores write-back) and let the consumer allocate in-line.
+> > > > +	 */
+> > > > +	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
+> > > > +	kvfree(cpages);
+> > > > +	if (r) {
+> > > > +		unsigned int i;
+> > > > +
+> > > > +		for (i = 0; i < pp->count; i++) {
+> > > > +			struct page *p = pp->pages[i];
+> > > > +
+> > > > +			ttm_pool_free_page(pool, tt_caching,
+> > > > +					   ttm_pool_page_order_nodma(p), p,
+> > > > +					   false);
+> > > > +		}
+> > > > +		pp->count = 0;
+> > > > +	}
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +EXPORT_SYMBOL(ttm_pool_prealloc_fill_full);
+> > > 
+> > > It has lot of code common with ttm_pool_prealloc_fill(). May be extract common
+> > > code to separate function/s?
+> > 
+> > I see what you mean, but the algorithms are different. One tries to
+> > obtain N beneficially ordered pages, while the other fills an array with
+> > any set of pages regardless of order.
+> > 
+> > I'm hesitant to force the code into helpers or create a single unified
+> > function with conditionals just to save 70 lines of code. In my opinion,
+> > the abstraction is already at the right level.
+> > 
+> 
+> Ok
+> 
+> > > 
+> > > > +
+> > > > /**
+> > > >  * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
+> > > >  * @pool: The pool the pages came from.
+> > > > @@ -1111,9 +1293,13 @@ void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
+> > > > {
+> > > > 	unsigned int i;
+> > > >
+> > > > -	for (i = pp->used; i < pp->count; ++i)
+> > > > -		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
+> > > > -				   false);
+> > > > +	for (i = pp->used; i < pp->count; ++i) {
+> > > > +		struct page *p = pp->pages[i];
+> > > > +		unsigned int order = pp->full ?
+> > > > +			ttm_pool_page_order_nodma(p) : pp->order;
+> > > > +
+> > > > +		ttm_pool_free_page(pool, pp->caching, order, p, false);
+> > > > +	}
+> > > > 	kvfree(pp->pages);
+> > > > 	pp->pages = NULL;
+> > > > 	pp->count = 0;
+> > > > @@ -1251,9 +1437,10 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
+> > > >
+> > > > /*
+> > > >  * Acquire a single page for the current order, leaving it in @it->p (NULL on
+> > > > - * failure). Tries, in order: a beneficial-order page preallocated outside the
+> > > > - * dma-resv lock (defrag), a same-order pool page, then a fresh system
+> > > > - * allocation. Fault injection can force the beneficial-order paths to "fail".
+> > > > + * failure). Tries, in order: a chunk from a full out-of-lock prealloc (populate
+> > > > + * of the whole tt), a beneficial-order page preallocated outside the dma-resv
+> > > > + * lock (defrag), a same-order pool page, then a fresh system allocation. Fault
+> > > > + * injection can force the beneficial-order paths to "fail".
+> > > >  */
+> > > > static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+> > > > {
+> > > > @@ -1262,6 +1449,39 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+> > > >
+> > > > 	it->p = NULL;
+> > > >
+> > > > +	/*
+> > > > +	 * Full prealloc: the entire backing was allocated (pool + system, at
+> > > > +	 * mixed orders) outside the dma-resv lock. Install the next chunk as-is,
+> > > > +	 * taking its order from the page. Falls through to in-line allocation
+> > > > +	 * once the best-effort bag is drained.
+> > > > +	 */
+> > > > +	if (pp && pp->full && pp->used < pp->count) {
+> > > > +		it->fail_beneficial = false;
+> > > > +		it->p = pp->pages[pp->used++];
+> > > > +		it->order = ttm_pool_page_order_nodma(it->p);
+> > > > +		it->page_caching = it->tt->caching;
+> > > 
+> > > Same comment as in 23.
+> > > We should ensure caching has not changed here after prefill
+> > > (ie., pp->caching == it->tt->caching). Though it is not expected to change
+> > > in gem_create_ioctl call (unlike defragmentation case of patch 23),
+> > > probably it is still better to check to ensure TTM prealloc() and
+> > > pool_alloc_page() interfaces work correctly together?
+> > > 
+> > 
+> > We don't have formalized assert framework in TTM like we do in Xe but
+> > perhaps we should - I'd like add one in a follow up as there as so many
+> > undocumented invarients in TTM...
+> > 
+> > So...
+> > 
+> > /* TODO: formalize invarients in a common TTM assert framework */
+> > WARN_ON(it->tt->caching != pp->pp->caching)?
+> > 
+> 
+> In gem_create ioctl case (which is the case here), the tt->caching is not
+> expected to change between prefill and allocation (whereas in defragmentation
+> case of patch 23, it can). So, yes a WARN_ON should be good here.
 
-Nit: Could we trim/structure this a bit? Maybe something like:
+The caching should never change, so will add a warn_on.
 
-/*
-  * Map @vm's highest attached exec queue priority to a TTM LRU
-  * priority band for its private BOs:
-  *
-  *   HIGH          -> XE_BO_PRIORITY_HIGHEST (same as kernel / shared)
-  *   NORMAL / none -> XE_BO_PRIORITY_HIGH
-  *   LOW           -> XE_BO_PRIORITY_NORMAL
-  *
-  * Active VM bands are shifted up by one so XE_BO_PRIORITY_LOW
-  * stays reserved for DONTNEED/purged and fully unmapped BOs
-  * (see xe_vma_destroy()).
-  *
-  * Must be called with @vm->exec_queues.lock held (read or write).
-  */
+> But given it is ttm code, may be in both cases (gem_create ioctl and
+> defragmentation), we should probably fall back to regular allocation
+> and free the preallocated pages?
+> 
 
-Anyway,
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+For gem_create:
 
+If the prealloc fails mid allocation (non-fatal), we consume the
+prealloc and fall back to TTM alloc page flow - if the 2nd step falls
+this is fatal -ENOMEM. Or at least this was my intent.
 
-> + *
-> + * Must be called with @vm's exec_queues.lock held, in either read or write
-> + * mode.
-> + */
-> +static int xe_vm_bo_priority_locked(struct xe_vm *vm)
-> +{
-> +	lockdep_assert_held(&vm->exec_queues.lock);
-> +
-> +	if (vm->exec_queues.priority_count[XE_EXEC_QUEUE_PRIORITY_HIGH])
-> +		return XE_BO_PRIORITY_HIGHEST;
-> +	if (vm->exec_queues.priority_count[XE_EXEC_QUEUE_PRIORITY_NORMAL])
-> +		return XE_BO_PRIORITY_HIGH;
-> +	if (vm->exec_queues.priority_count[XE_EXEC_QUEUE_PRIORITY_LOW])
-> +		return XE_BO_PRIORITY_NORMAL;
-> +
-> +	return XE_BO_PRIORITY_HIGH;
-> +}
-> +
-> +/**
-> + * xe_vm_bo_priority() - Determine TTM LRU priority for a VM's private BOs
-> + * @vm: The VM.
-> + *
-> + * Determine the TTM LRU priority to use for BOs private to @vm, based on the
-> + * highest priority band among exec queues currently attached to @vm.
-> + *
-> + * Return: The TTM LRU priority to use for @vm's private BOs.
-> + */
-> +int xe_vm_bo_priority(struct xe_vm *vm)
-> +{
-> +	int priority;
-> +
-> +	down_read(&vm->exec_queues.lock);
-> +	priority = xe_vm_bo_priority_locked(vm);
-> +	up_read(&vm->exec_queues.lock);
-> +
-> +	return priority;
-> +}
-> +
-> +/*
-> + * Update the TTM LRU priority of all BOs private to @vm to @priority, moving
-> + * each to the tail of its new priority level's LRU list. BOs shared with
-> + * other VMs (extobjs) are left untouched.
-> + */
-> +static void xe_vm_update_bo_priority(struct xe_vm *vm, int priority)
-> +{
-> +	struct drm_gpuva *gpuva;
-> +
-> +	/*
-> +	 * vm->lock is the outer most lock and serializes against concurrent
-> +	 * VMA insertion/removal (bind/unbind), so it must be held to safely
-> +	 * walk vm->gpuvm here. xe_vm_lock() (the VM's dma-resv) is taken
-> +	 * inside it, as it protects each private BO's bo->ttm.priority.
-> +	 */
-> +	down_read(&vm->lock);
-> +	xe_vm_lock(vm, false);
-> +	drm_gpuvm_for_each_va(gpuva, &vm->gpuvm) {
-> +		struct xe_vma *vma = gpuva_to_vma(gpuva);
-> +		struct xe_bo *bo = xe_vma_bo(vma);
-> +
-> +		if (!bo || bo->vm != vm || bo->ttm.priority == priority)
-> +			continue;
-> +
-> +		xe_bo_update_ttm_priority(bo, priority);
-> +	}
-> +	xe_vm_unlock(vm);
-> +	up_read(&vm->lock);
-> +}
-> +
->   /**
->    * xe_vm_add_exec_queue() - Add exec queue to VM
->    * @vm: The VM.
-> @@ -4955,6 +5070,7 @@ int xe_vm_alloc_cpu_addr_mirror_vma(struct xe_vm *vm, uint64_t start, uint64_t r
->   void xe_vm_add_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q)
->   {
->   	struct xe_device *xe = vm->xe;
-> +	int priority;
->   
->   	/* User VMs and queues only */
->   	xe_assert(xe, !(q->flags & EXEC_QUEUE_FLAG_KERNEL));
-> @@ -4972,7 +5088,10 @@ void xe_vm_add_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q)
->   	if (q->sched_props.priority >= XE_EXEC_QUEUE_PRIORITY_LOW &&
->   	    q->sched_props.priority <= XE_EXEC_QUEUE_PRIORITY_HIGH)
->   		++vm->exec_queues.priority_count[q->sched_props.priority];
-> +	priority = xe_vm_bo_priority_locked(vm);
->   	up_write(&vm->exec_queues.lock);
-> +
-> +	xe_vm_update_bo_priority(vm, priority);
->   }
->   
->   /**
-> diff --git a/drivers/gpu/drm/xe/xe_vm.h b/drivers/gpu/drm/xe/xe_vm.h
-> index c5b900f38ded..64d3665bb05a 100644
-> --- a/drivers/gpu/drm/xe/xe_vm.h
-> +++ b/drivers/gpu/drm/xe/xe_vm.h
-> @@ -305,6 +305,7 @@ void xe_vm_kill(struct xe_vm *vm, bool unlocked);
->   
->   void xe_vm_add_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q);
->   void xe_vm_remove_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q);
-> +int xe_vm_bo_priority(struct xe_vm *vm);
->   
->   /**
->    * xe_vm_assert_held(vm) - Assert that the vm's reservation object is held.
+For defrag:
 
+We just prune in whatever amount of pages available in the pre-alloc.
+
+Matt
+
+> Niranjana
+> 
+> > Matt
+> > 
+> > > > +
+> > > > +		/*
+> > > > +		 * The full prealloc tiles at whatever orders were available
+> > > > +		 * without stalling in reclaim. A sub-beneficial chunk only
+> > > > +		 * means a sub-optimal backing (defrag-worthy) when it sits in a
+> > > > +		 * beneficial-order aligned region that fully fits in the tt -
+> > > > +		 * that region could have been a beneficial-order page. A low
+> > > > +		 * order in the unaligned trailing tail is expected and must not
+> > > > +		 * flag the tt (mirrors ttm_pool_harvest_remaining()).
+> > > > +		 */
+> > > > +		if (it->beneficial_order && it->order < it->beneficial_order) {
+> > > > +			pgoff_t bnr = 1UL << it->beneficial_order;
+> > > > +			pgoff_t off = it->tt->num_pages -
+> > > > +				      it->alloc->remaining_pages;
+> > > > +
+> > > > +			if (round_down(off, bnr) + bnr <= it->tt->num_pages)
+> > > > +				it->tt->page_flags |=
+> > > > +					TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+> > > > +		}
+> > > > +		return;
+> > > > +	}
+> > > > +
+> > > > 	/*
+> > > > 	 * Fault injection: pretend allocation at (or above) the device's
+> > > > 	 * beneficial order failed, forcing a sub-optimal backing. Exercises the
+> > > > diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+> > > > index a80304f179ba..52ec7e5c0d2d 100644
+> > > > --- a/include/drm/ttm/ttm_bo.h
+> > > > +++ b/include/drm/ttm/ttm_bo.h
+> > > > @@ -238,14 +238,17 @@ struct ttm_operation_ctx {
+> > > > 	 */
+> > > > 	s64 defrag_bytes_remaining;
+> > > > 	/**
+> > > > -	 * @prealloc: Pages preallocated outside the dma-resv lock for a defrag
+> > > > -	 * move. The pool allocator consumes these instead of allocating fresh
+> > > > -	 * beneficial-order pages under the lock, moving the (potentially
+> > > > -	 * reclaim/compaction stalling) high-order allocations out of the
+> > > > -	 * critical section. NULL means allocate in-line as usual. The pool
+> > > > -	 * silently falls back to in-line allocation for any shortfall. The
+> > > > -	 * allocator consumes it for beneficial-order chunks of any populate;
+> > > > -	 * drivers only set it for a defrag move.
+> > > > +	 * @prealloc: Pages preallocated outside the dma-resv lock. The pool
+> > > > +	 * allocator consumes these instead of allocating under the lock, moving
+> > > > +	 * the (potentially reclaim/compaction stalling) allocations out of the
+> > > > +	 * critical section. NULL means allocate in-line as usual. Two flavours,
+> > > > +	 * distinguished by ttm_pool_prealloc::full:
+> > > > +	 *   - defrag bag (full=false): a bag of interchangeable beneficial-order
+> > > > +	 *     chunks consumed only for beneficial-order chunks of a defrag move.
+> > > > +	 *   - full tiling (full=true): the entire backing of the tt, at mixed
+> > > > +	 *     orders, consumed for every chunk of an ordinary populate.
+> > > > +	 * The allocator silently falls back to in-line allocation for any
+> > > > +	 * shortfall.
+> > > > 	 */
+> > > > 	struct ttm_pool_prealloc *prealloc;
+> > > > 	/**
+> > > > diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+> > > > index 71670350eb15..777d5aa08f6a 100644
+> > > > --- a/include/drm/ttm/ttm_pool.h
+> > > > +++ b/include/drm/ttm/ttm_pool.h
+> > > > @@ -83,18 +83,27 @@ void ttm_pool_free(struct ttm_pool *pool, struct ttm_tt *tt);
+> > > >
+> > > > /**
+> > > >  * struct ttm_pool_prealloc - Pages preallocated outside the dma-resv lock
+> > > > - * @pages: Array of @count beneficial-order pages (or fewer if a fill fell
+> > > > - *         short); each entry is the head page of a 1 << @order chunk.
+> > > > - * @order: Page order of every preallocated chunk.
+> > > > + * @pages: Array of @count preallocated chunks; each entry is the head page of a
+> > > > + *         chunk. In defrag mode every chunk is @order pages; in @full mode the
+> > > > + *         chunks tile a whole tt at mixed orders and the per-chunk order is read
+> > > > + *         back from the page itself.
+> > > > + * @order: Page order of every preallocated chunk (defrag mode only; 0 in @full
+> > > > + *         mode where each chunk carries its own order).
+> > > >  * @caching: CPU caching applied to the pages, so leftovers can be restored
+> > > >  *           to write-back before being freed.
+> > > >  * @count: Number of valid entries in @pages.
+> > > >  * @used: Number of entries already consumed by the pool allocator.
+> > > > + * @full: When set the bag holds a full, mixed-order tiling of an entire tt
+> > > > + *        (produced by ttm_pool_prealloc_fill_full()) rather than a bag of
+> > > > + *        interchangeable beneficial-order defrag chunks. The pool allocator
+> > > > + *        then drains the bag in order for every populate, taking each chunk's
+> > > > + *        order from the page, and falls back to in-line allocation only for any
+> > > > + *        shortfall.
+> > > >  *
+> > > >  * Defrag pages are interchangeable, so only a count of beneficial-order chunks
+> > > > - * is needed. ttm_pool_prealloc_fill() populates this outside the lock and
+> > > > - * __ttm_pool_alloc() drains it; any unused tail is released by
+> > > > - * ttm_pool_prealloc_fini().
+> > > > + * is needed. ttm_pool_prealloc_fill() / ttm_pool_prealloc_fill_full() populate
+> > > > + * this outside the lock and __ttm_pool_alloc() drains it; any unused tail is
+> > > > + * released by ttm_pool_prealloc_fini().
+> > > >  */
+> > > > struct ttm_pool_prealloc {
+> > > > 	struct page **pages;
+> > > > @@ -102,10 +111,16 @@ struct ttm_pool_prealloc {
+> > > > 	enum ttm_caching caching;
+> > > > 	unsigned int count;
+> > > > 	unsigned int used;
+> > > > +	bool full;
+> > > > };
+> > > >
+> > > > int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
+> > > > 			   struct ttm_pool_prealloc *pp, unsigned int count);
+> > > > +int ttm_pool_prealloc_fill_full(struct ttm_pool *pool,
+> > > > +				enum ttm_caching tt_caching,
+> > > > +				struct ttm_pool_prealloc *pp,
+> > > > +				unsigned int num_pages,
+> > > > +				bool beneficial_reclaim_backoff);
+> > > > void ttm_pool_prealloc_fini(struct ttm_pool *pool,
+> > > > 			    struct ttm_pool_prealloc *pp);
+> > > > unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool);
+> > > > --
+> > > > 2.34.1
+> > > >
