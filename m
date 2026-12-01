@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707BA606A320
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 12:26:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EoXDoIGI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1636B606A31A
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 12:34:37 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37A2B10F878;
-	Tue,  1 Dec 2026 12:26:07 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABE3510E99F;
- Tue,  1 Dec 2026 12:26:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796127960; x=1827663960;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=jrLBx4DpMx4OCB/c62Td3LnmL7wZWDKpIJ7nyCwJOnI=;
- b=EoXDoIGIhmb2KMib/RN4z3RNq9O+yi+fA866rTFB4RNXKv9UsbkVUb8y
- dtcYmT/QJ2xUUXR8tj3rBB83GmtKE+WY/g0YpxfVaPP4TmLHHaRnPSchH
- VriH3AdxIuq2L3OXJRJu5PcO7pdllWwvceFQif5ZccEWkc+F0PKoWlT52
- 7EvvkrUFvVaGeABruFn8+EEX78p1zmPEBnCfA64FVS+blaWe1J7OZj1CN
- 7U5720EAGSaTATlSPkBYzEhL/f0Nu4ES2qz8qmXJJAryZ4MqVR2XwmmgX
- VrD5T+/ABzkP8bKrXqjtHL8gg8KvztYDYV1XbGqJSXGjv1fOQ0HvIRMbP Q==;
-X-CSE-ConnectionGUID: uHmhLjy1SLaXhDHPT0Rbzg==
-X-CSE-MsgGUID: 3/IBBuxEQ1usBBGfDrW13w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4911208"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4911208"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 04:26:00 -0800
-X-CSE-ConnectionGUID: dDLkGrmRRVGDUBHH9ksmuQ==
-X-CSE-MsgGUID: /j9Q4t9CRZKRedhsD87adg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="14856213"
-Received: from nitin-super-server.iind.intel.com ([10.190.238.72])
- by fmviesa012.fm.intel.com with ESMTP; 01 Dec 2026 04:25:57 -0800
-From: Nitin Gote <nitin.r.gote@intel.com>
-To: skinsburskii@gmail.com,
-	intel-xe@lists.freedesktop.org
-Cc: Nitin Gote <nitin.r.gote@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas Hellstrom <thomas.hellstrom@linux.intel.com>, linux-mm@kvack.org,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH] mm/hmm: fix premature -EBUSY in
- hmm_range_fault_unlocked_timeout()
-Date: Tue,  1 Dec 2026 18:36:28 +0530
-Message-ID: <20261201130627.3544416-2-nitin.r.gote@intel.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id D126E10E22D;
+	Tue,  1 Dec 2026 12:34:36 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 853D610E22D;
+ Tue,  1 Dec 2026 12:34:35 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5269770975419604378=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/vram=3A_decay-based_?=
+ =?utf-8?q?reinstatement_of_soft-offlined_VRAM_pages_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Tejas Upadhyay" <tejas.upadhyay@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 01 Dec 2026 12:34:35 -0000
+Message-ID: <179612847553.17854.15309675310464246073@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261201113518.146130-5-tejas.upadhyay@intel.com>
+In-Reply-To: <20261201113518.146130-5-tejas.upadhyay@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,94 +33,129 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hmm_range_fault_unlocked_timeout() starts its retry deadline before
-mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
-before calling hmm_range_fault_locked(). Both calls can sleep for a
-long time if another thread is invalidating or holds mmap_lock for
-write. Today, if that sleep is longer than the timeout, we return
--EBUSY without even trying the fault, although nothing invalidated
-our range.
+--===============5269770975419604378==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
-one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
-notifier waits for a hung job to time out. Another thread repinning
-its own userptr waits behind it for more than
-HMM_RANGE_DEFAULT_TIMEOUT, and DRM_IOCTL_XE_EXEC fails with -EBUSY:
+== Series Details ==
 
-  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
-  xe/xe_ioctl-CRITICAL: error: -16 != 0
+Series: drm/xe/vram: decay-based reinstatement of soft-offlined VRAM pages (rev3)
+URL   : https://patchwork.freedesktop.org/series/178398/
+State : success
 
-Time spent waiting in mmu_interval_read_begin() and
-mmap_read_lock_killable() still counts toward the deadline, but only
-check for expiry after hmm_range_fault_locked() returns -EBUSY with
-mmap_lock still held, i.e. after an actual invalidation collision.
-A long wait therefore no longer fails on its own; the fault is always
-attempted at least once. The deadline is still reset when a fault
-drops mmap_lock.
+== Summary ==
 
-For drm_gpusvm_get_pages() this restores the behaviour of the
-open-coded loop the helper replaced, which only checked the deadline
-after hmm_range_fault() returned -EBUSY.
+CI Bug Log - changes from xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6_BAT -> xe-pw-178398v3_BAT
+====================================================
 
-v2: (Stanislav)
-- Clarify that notifier/mmap_lock wait time still counts toward the
-  deadline and that expiry is only checked after an invalidation
-  collision
-- Scope the "restores previous behaviour" statement to
-  drm_gpusvm_get_pages(); the old drm_gpusvm_range_evict() loop could
-  time out before faulting (Stanislav)
+Summary
+-------
 
-Assisted-by: LLM
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
-Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
-Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Cc: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
-Cc: linux-mm@kvack.org
-Cc: dri-devel@lists.freedesktop.org
-Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
----
- mm/hmm.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+  **SUCCESS**
 
-diff --git a/mm/hmm.c b/mm/hmm.c
-index 9871d3c3cd07..dbaedd5e4c1b 100644
---- a/mm/hmm.c
-+++ b/mm/hmm.c
-@@ -815,15 +815,15 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
- 			return -EFAULT;
- 		}
- 
--		if (timeout && time_after(jiffies, deadline)) {
--			mmap_read_unlock(mm);
--			return -EBUSY;
--		}
--
- 		locked = true;
- 		ret = hmm_range_fault_locked(range, &locked);
--		if (locked)
-+		if (locked) {
- 			mmap_read_unlock(mm);
-+			/* Only act on an expired deadline after an invalidation collision */
-+			if (ret == -EBUSY && timeout &&
-+			    time_after(jiffies, deadline))
-+				return -EBUSY;
-+		}
- 	} while (ret == -EBUSY);
- 
- 	return ret;
--- 
-2.50.1
+  No regressions found.
 
+  
+
+Participating hosts (14 -> 14)
+------------------------------
+
+  No changes in participating hosts
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-178398v3_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-2:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178398v3/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6 -> xe-pw-178398v3
+
+  IGT_9220: 9220
+  xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6: 7211634a3cfd57441afab7ba24d9bf9ae5a281b6
+  xe-pw-178398v3: 178398v3
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178398v3/index.html
+
+--===============5269770975419604378==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/vram: decay-based reinstatement of soft-offlined VRAM pages (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/178398/">https://patchwork.freedesktop.org/series/178398/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178398v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178398v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6_BAT -&gt; xe-pw-178398v3_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 14)</h2>
+<p>No changes in participating hosts</p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-178398v3_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178398v3/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6 -&gt; xe-pw-178398v3</li>
+</ul>
+<p>IGT_9220: 9220<br />
+  xe-6271-7211634a3cfd57441afab7ba24d9bf9ae5a281b6: 7211634a3cfd57441afab7ba24d9bf9ae5a281b6<br />
+  xe-pw-178398v3: 178398v3</p>
+
+</body>
+</html>
+
+--===============5269770975419604378==--
