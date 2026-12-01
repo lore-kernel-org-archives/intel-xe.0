@@ -2,58 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3874D606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 05:41:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Er4pP+Nm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47852606A31A
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 05:50:00 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F0A6510E825;
-	Tue,  1 Dec 2026 05:40:56 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9B7710E825
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 05:40:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796103650; x=1827639650;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=3oGWPnn4YvTrxZgj/hHmvD3jgKTKcvrh7d1BR7iJHMM=;
- b=Er4pP+NmiFStRowdyyHrKHX93CBKOU+4OfZv+yGjo7CNsVt1q0VR5dns
- fK1GEyMf31cZvGFAoWiZYXnZnGqbWxRpY2YqQC5C6e9yvbzVOr7qZDlPC
- YuScOob3OXfJ0kf4onoEj3mfRXEGuJONTrqRp1hBnGjpUIoA/ulqLDYXD
- t8sCyYvSukDicahzK53MGIxCtuNfgj9LvbqFetQJ75sJNaHlIQb0BvdU+
- h4cfbeSUpnOs14UFxKma0+jCmOLK39Eb5dnLT48+tr5O/2VlySjEocI1l
- Ae4mnfjW9xaoMxCisQWFtDor7WZFcCgqrE6hyR0XggFd/8xOaZCNbZz6Q w==;
-X-CSE-ConnectionGUID: IlOroAv5ToGYMzLBmYDfgA==
-X-CSE-MsgGUID: ab3egt02TA64S0v/W7+wlQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4815063"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4815063"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 21:40:50 -0800
-X-CSE-ConnectionGUID: rsdQ/vIVRfuLNPinEes36Q==
-X-CSE-MsgGUID: u/NylzluQcmgKcFYOZKk4g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13427266"
-Received: from rkoppura-z790i-aorus-ultra.iind.intel.com ([10.190.239.17])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 21:40:48 -0800
-From: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: riana.tauro@intel.com, raag.jadav@intel.com, anshuman.gupta@intel.com,
- mallesh.koujalagi@intel.com,
- Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
-Subject: [PATCH v3] drm/xe/xe_ras: Downgrade software-caused core compute
- errors to info
-Date: Tue,  1 Dec 2026 11:10:38 +0530
-Message-Id: <20261201054038.2269189-1-ravi.kishore.koppuravuri@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130084522.2247884-1-ravi.kishore.koppuravuri@intel.com>
-References: <20261130084522.2247884-1-ravi.kishore.koppuravuri@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E35A10E049;
+	Tue,  1 Dec 2026 05:50:00 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D66010EC99;
+ Tue,  1 Dec 2026 05:49:59 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7782742872014278999=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Migrate_on_fault_for_device?=
+ =?utf-8?q?_pages_=28rev10=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: mpenttil@redhat.com
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 01 Dec 2026 05:49:59 -0000
+Message-ID: <179610419924.15527.3122740070155164849@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261201045531.3622535-1-mpenttil@redhat.com>
+In-Reply-To: <20261201045531.3622535-1-mpenttil@redhat.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,83 +33,129 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unhandled application page faults are reported by the hardware as local
-core compute uncorrectable errors. Users reading the resulting SIGID 203
-log treat it as a hardware failure, although it is a software error.
+--===============7782742872014278999==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-For CORE_COMPUTE errors with fault code address range or page fault,
-which are usually caused by software, log them with CPER_SEV_INFORMATIONAL.
+== Series Details ==
 
-Signed-off-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
----
- drivers/gpu/drm/xe/xe_hw_error.c  |  2 +-
- drivers/gpu/drm/xe/xe_ras.c       | 13 ++++++++++---
- drivers/gpu/drm/xe/xe_ras_types.h |  4 ++++
- 3 files changed, 15 insertions(+), 4 deletions(-)
+Series: Migrate on fault for device pages (rev10)
+URL   : https://patchwork.freedesktop.org/series/165953/
+State : success
 
-diff --git a/drivers/gpu/drm/xe/xe_hw_error.c b/drivers/gpu/drm/xe/xe_hw_error.c
-index 86b29f282837..713a7c7435e3 100644
---- a/drivers/gpu/drm/xe/xe_hw_error.c
-+++ b/drivers/gpu/drm/xe/xe_hw_error.c
-@@ -460,7 +460,7 @@ static void hw_error_source_handler(struct xe_tile *tile, const enum hardware_er
- 	 * system controller.
- 	 */
- 	if (xe->info.has_sysctrl) {
--		drm_err_ratelimited(&xe->drm, HW_ERR "Non-fatal %s reported\n", severity_str);
-+		drm_dbg(&xe->drm, HW_ERR "Non-fatal %s reported\n", severity_str);
- 		schedule_work(&tile->hw_error_work);
- 		return;
- 	}
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index d14ee40d0440..2fc9ab2d308d 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -560,12 +560,19 @@ static u8 handle_core_compute_errors(struct xe_device *xe, struct xe_ras_error_a
- {
- 	struct xe_ras_compute_error *error_info = (void *)arr->details;
- 	u8 cper_sev = ras_sev_to_cper_sev(arr->counter.common.severity);
--	u8 uncorr_type;
-+	u8 uncorr_type, fault_code;
- 
- 	uncorr_type = FIELD_GET(CORE_COMPUTE_UNCORR_TYPE, error_info->log_header);
-+	fault_code = FIELD_GET(XE_RAS_CORE_COMPUTE_FAULT_CODE, arr->counter.product.cause.cause);
- 
--	xe_log_comp(xe, cper_sev, CORE_COMPUTE, &arr->counter, sizeof(arr->counter),
--		    "Uncorrectable error detected, type %u\n", uncorr_type);
-+	if (fault_code == XE_RAS_CORE_COMPUTE_ADDRESS_RANGE ||
-+	    fault_code == XE_RAS_CORE_COMPUTE_PAGE_FAULT)
-+		xe_log_comp_info(xe, CORE_COMPUTE, &arr->counter, sizeof(arr->counter),
-+				 "Uncorrectable software error detected, fault code %u\n",
-+				 fault_code);
-+	else
-+		xe_log_comp(xe, cper_sev, CORE_COMPUTE, &arr->counter, sizeof(arr->counter),
-+			    "Uncorrectable error detected, type %u\n", uncorr_type);
- 
- 	/* Request a reset if error is global */
- 	if (uncorr_type == GLOBAL_UNCORR_ERROR)
-diff --git a/drivers/gpu/drm/xe/xe_ras_types.h b/drivers/gpu/drm/xe/xe_ras_types.h
-index 80f5d46d2dc2..a693b56334ea 100644
---- a/drivers/gpu/drm/xe/xe_ras_types.h
-+++ b/drivers/gpu/drm/xe/xe_ras_types.h
-@@ -20,6 +20,10 @@
- #define XE_RAS_MEMORY_DB_ECC			BIT(1)
- #define XE_RAS_MEMORY_POISON			BIT(2)
- #define XE_RAS_MEMORY_DATA_PARITY		BIT(5)
-+/* Core compute fault codes */
-+#define XE_RAS_CORE_COMPUTE_FAULT_CODE		GENMASK(11, 9)
-+#define  XE_RAS_CORE_COMPUTE_ADDRESS_RANGE	2
-+#define  XE_RAS_CORE_COMPUTE_PAGE_FAULT		3
- 
- #define XE_RAS_INFO_QUEUE_MAX_CHUNK_SIZE	200
- #define XE_RAS_INFO_QUEUE_MAX_TOTAL_SIZE	5120
--- 
-2.34.1
+== Summary ==
 
+CI Bug Log - changes from xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec_BAT -> xe-pw-165953v10_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-165953v10_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165953v10/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec -> xe-pw-165953v10
+
+  IGT_9220: 9220
+  xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec: b1dba423f4b9cff12b57116be25b4fcf182943ec
+  xe-pw-165953v10: 165953v10
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165953v10/index.html
+
+--===============7782742872014278999==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Migrate on fault for device pages (rev10)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/165953/">https://patchwork.freedesktop.org/series/165953/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165953v10/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165953v10/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec_BAT -&gt; xe-pw-165953v10_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-165953v10_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165953v10/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec -&gt; xe-pw-165953v10</li>
+</ul>
+<p>IGT_9220: 9220<br />
+  xe-6268-b1dba423f4b9cff12b57116be25b4fcf182943ec: b1dba423f4b9cff12b57116be25b4fcf182943ec<br />
+  xe-pw-165953v10: 165953v10</p>
+
+</body>
+</html>
+
+--===============7782742872014278999==--
