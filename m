@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364B7606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 19:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09E8606A31A
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 20:16:07 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E446210EA7C;
-	Tue,  1 Dec 2026 19:58:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B7F9510FCBE;
+	Tue,  1 Dec 2026 20:16:07 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F218E10E425;
- Tue,  1 Dec 2026 19:58:47 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5122518190998044952=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 720E010FCAF;
+ Tue,  1 Dec 2026 20:16:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Refresh?=
- =?utf-8?q?_global_state_after_non-atomic_sanitization_=28rev2=29?=
+Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/de=3A_Nuke_uncor?=
+ =?utf-8?q?e_=28rev2=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Hanson Wang" <hanson.wang@ugreen.com>
+To: "Ville Syrjala" <ville.syrjala@linux.intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 01 Dec 2026 19:58:47 -0000
-Message-ID: <179615512798.20669.4211066576968340252@8b00d9f022d5>
+Date: Tue, 01 Dec 2026 20:16:06 -0000
+Message-ID: <179615616646.20669.17661013037302192420@8b00d9f022d5>
 X-Patchwork-Hint: ignore
-References: <20261126020213.3412946-1-hanson.wang@ugreen.com>
-In-Reply-To: <20261126020213.3412946-1-hanson.wang@ugreen.com>
+References: <20261201192737.13451-1-ville.syrjala@linux.intel.com>
+In-Reply-To: <20261201192737.13451-1-ville.syrjala@linux.intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,131 +35,72 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5122518190998044952==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/i915/display: Refresh global state after non-atomic sanitization (rev2)
-URL   : https://patchwork.freedesktop.org/series/180025/
-State : success
+Series: drm/i915/de: Nuke uncore (rev2)
+URL   : https://patchwork.freedesktop.org/series/179800/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6273-84c2801ba68c91f613802f666010676d07847116_BAT -> xe-pw-180025v2_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+3009867cd31863246e4afc138520a7a8bd37bb11
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 63df4cd6d6e62ef65f3bed54834505c823de2afb
+Author: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Date:   Tue Dec 1 21:27:37 2026 +0200
 
-Summary
--------
+    drm/i915/de: Document intel_de_write8()'s usage restrictions
+    
+    intel_de_read8() has a comment explaining the WARN and why the
+    function doesn't need to do anything exotic beyond the raw
+    readb(). Add a similar comment to intel_de_write8().
+    
+    Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+    Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
++ /mt/dim checkpatch f41e77417fa4877273fbd673b967e0571e1421c6 drm-intel
+c60ece2acbbe drm/i915/de: Move the register tracepoint to display
+-:121: CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#121: FILE: drivers/gpu/drm/i915/display/intel_display_trace.h:963:
++TRACE_EVENT(intel_reg_rw,
++	TP_PROTO(bool write, intel_reg_t reg, u32 val, int len),
 
-  **SUCCESS**
+-:125: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#125: FILE: drivers/gpu/drm/i915/display/intel_display_trace.h:967:
++	TP_STRUCT__entry(
 
-  No regressions found.
+-:132: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#132: FILE: drivers/gpu/drm/i915/display/intel_display_trace.h:974:
++	TP_fast_assign(
 
-  
+-:140: CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#140: FILE: drivers/gpu/drm/i915/display/intel_display_trace.h:982:
++	TP_printk("%s reg=0x%x, len=%d, val=0x%x",
++		__entry->write ? "write" : "read",
 
-Participating hosts (14 -> 12)
-------------------------------
+total: 0 errors, 0 warnings, 4 checks, 93 lines checked
+08583913fbc9 drm/i915/de: Pimp the intel_reg_rw tracepoint printf format
+c5b3a4d7c289 drm/i915/de: Convert intel_de_read_fw() into a vfunc
+7aecbdebfdf8 drm/i915/de: Use raw readl()/writel()/etc for register access in display
+5a21d92c1622 drm/i915/de: Add intel_parent_mmio_regs() interface
+4e31ac4209a1 drm/xe: Nuke the compat uncore stuff
+-:20: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#20: 
+deleted file mode 100644
 
-  Missing    (2): bat-bmg-vm bat-ptl-vm 
-
-Known issues
-------------
-
-  Here are the changes found in xe-pw-180025v2_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6273-84c2801ba68c91f613802f666010676d07847116/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-
-  
-  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
-
-
-Build changes
--------------
-
-  * IGT: IGT_9220 -> IGT_9221
-  * Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -> xe-pw-180025v2
-
-  IGT_9220: 9220
-  IGT_9221: 9221
-  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116
-  xe-pw-180025v2: 180025v2
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/index.html
-
---===============5122518190998044952==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+total: 0 errors, 1 warnings, 0 checks, 20 lines checked
+63df4cd6d6e6 drm/i915/de: Document intel_de_write8()'s usage restrictions
 
 
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/display: Refresh global state after non-atomic sanitization (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180025/">https://patchwork.freedesktop.org/series/180025/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6273-84c2801ba68c91f613802f666010676d07847116_BAT -&gt; xe-pw-180025v2_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (14 -&gt; 12)</h2>
-<p>Missing    (2): bat-bmg-vm bat-ptl-vm </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in xe-pw-180025v2_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6273-84c2801ba68c91f613802f666010676d07847116/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9220 -&gt; IGT_9221</li>
-<li>Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -&gt; xe-pw-180025v2</li>
-</ul>
-<p>IGT_9220: 9220<br />
-  IGT_9221: 9221<br />
-  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116<br />
-  xe-pw-180025v2: 180025v2</p>
-
-</body>
-</html>
-
---===============5122518190998044952==--
