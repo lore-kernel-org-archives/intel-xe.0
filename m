@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C953F606A325
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C041606A33E
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:46:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Um7iOWBR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bBImfVJC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 986A310F6DC;
-	Tue,  1 Dec 2026 09:46:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EF80E10F6EF;
+	Tue,  1 Dec 2026 09:46:22 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 306D710F6EF
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:46:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DA88F10F6F8
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:46:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796118373; x=1827654373;
+ t=1796118377; x=1827654377;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=bg/l2Xc/pZ1FP5Pp/vBmDJiqqB9GQhZFoyl9jonpZfM=;
- b=Um7iOWBR89Iiu7TnUMUs/feriV6svc9VfUqk8+al16Rfi3deQgh0Kpzb
- TnmaY4Bk2ZNr80nin4b2ylluYS2okV/GBB+EGJXml+e4VwXRfCxkvT0oQ
- M5i5cpYOaTS6dSYfsJFYjm06r7Rs/3v/KsjV6ZqN6O6U4gka/mXiezLA2
- STKYCqjoAmfUoiaCr2enVdpZnQlAZRjHDjcGsbxtIQ5J03sSadvTIWHtJ
- FNhJs/6FtKvUkk6UvKLKccpfPRbMGLabkP4iB1UGHCvNSgtu/jyKgzAVr
- gJQmEMSmKlxKZ8H4Q8HKLlKLWhm6WoDoMlEvrw8XvhEQoR9yPL5Ue8tP3 A==;
-X-CSE-ConnectionGUID: VLASICbfS4mAK+HPqi/uuQ==
-X-CSE-MsgGUID: zVGt1N9BTTaJ5Bg2pZrwJw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4872306"
+ bh=kNZOuCvGiiVUmZkh3MCoeXnJFQOuMakmw5ubQkzelFc=;
+ b=bBImfVJC+xLn+hRkRgNtze3c6nNrrYQW555UM8PPaHO3xuRtEaztObD6
+ M3ICjS4zyzzQxuGR4c5GgYM3qu851RbDcXApAl81HfHwJpHBwVFfH6Yyf
+ Rsrv14/98oRWKnKl8qApwiyDyQ7zGhmqIt8/myHTTmW1CeEynoBw5+yXm
+ jzJoye2vatmUj2muvbCh7wJK44GoYjbppS6KObY67PB5JkLs/PUsMELZm
+ 5IBO8QlToKGs4dyFD4X3q3Vnx3JTpajKdYMzkBtnGRj3INgkXeVMbKNsp
+ 00+H14z37vcgF2oD8bpKqUVJMbb+BAYTPDF9qcbELzCW9jsHhKodqQWim w==;
+X-CSE-ConnectionGUID: VoyN5d9QTBqxC46ijpUmaQ==
+X-CSE-MsgGUID: 5QF2TF06SDKaPClkI9duiw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4872316"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4872306"
+   d="scan'208";a="4872316"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 01:46:13 -0800
-X-CSE-ConnectionGUID: EyN1UwbYTfu0dN0V1MAQ3A==
-X-CSE-MsgGUID: Ja1Ml+sfQ3OQ9m5PYWi8cA==
+ 01 Dec 2026 01:46:17 -0800
+X-CSE-ConnectionGUID: Y1FrR6h2T/GvTh6qT+kT7g==
+X-CSE-MsgGUID: H5eacOQJSzGupzhPSvN/1w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13487320"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13487327"
 Received: from rtauro-desk.iind.intel.com ([10.190.238.50])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 01:46:11 -0800
+ 01 Dec 2026 01:46:14 -0800
 From: Riana Tauro <riana.tauro@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
@@ -46,10 +46,10 @@ Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
  badal.nilawar@intel.com, ravi.kishore.koppuravuri@intel.com,
  mallesh.koujalagi@intel.com, soham.purkait@intel.com,
  tejas.upadhyay@intel.com
-Subject: [PATCH v5 3/4] drm/xe/sysctrl: Drain page offline queue on queue-full
- event
-Date: Tue,  1 Dec 2026 15:15:53 +0530
-Message-ID: <20261201094549.3158286-9-riana.tauro@intel.com>
+Subject: [PATCH v5 4/4] drm/xe/ras: Serialize RAS workers on an ordered
+ workqueue
+Date: Tue,  1 Dec 2026 15:15:54 +0530
+Message-ID: <20261201094549.3158286-10-riana.tauro@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261201094549.3158286-6-riana.tauro@intel.com>
 References: <20261201094549.3158286-6-riana.tauro@intel.com>
@@ -73,124 +73,179 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware raises a System Controller event when its page offline
-queue is full and cannot track further pages until the queue is read.
-Handle it by draining the queue and offlining the returned pages, so the
-firmware can resume queueing new pages.
+The sysctrl event worker and the per-tile hw error workers are scheduled
+on the system workqueue and can run concurrently.
 
-Reviewed-by: Raag Jadav <raag.jadav@intel.com> #event
-Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+The page offline flow is not atomic. The soft-offlining in
+xe_ttm_vram_handle_addr_fault() and firmware action are separate steps.
+Two workers handling the same address can both see the page as not yet
+offlined and send a duplicate or out-of-order firmware command.
+
+Teardown had a similar problem. devres runs ras_fini() before
+sysctrl_fini() disables the sysctrl worker, so a worker queued before
+the IRQ was uninstalled can store into offlined_pages after
+xa_destroy(), leaking XArray nodes.
+
+Add an ordered RAS workqueue and queue both workers on it, so that RAS
+workers do not run concurrently. Destroy the workqueue in ras_fini()
+before destroying offlined_pages. By then the IRQ is uninstalled,
+so draining the queue guarantees no worker touches RAS state afterwards.
+
+Also flush the RAS workqueue on suspend, after interrupts are disabled,
+so no RAS worker runs across suspend or FLR.
+
+Suggested-by: Raag Jadav <raag.jadav@intel.com>
 Signed-off-by: Riana Tauro <riana.tauro@intel.com>
 ---
-v2: rebase
+ drivers/gpu/drm/xe/xe_device.c    |  1 +
+ drivers/gpu/drm/xe/xe_hw_error.c  |  7 ++++---
+ drivers/gpu/drm/xe/xe_ras.c       | 28 +++++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_ras.h       |  1 +
+ drivers/gpu/drm/xe/xe_ras_types.h |  2 ++
+ drivers/gpu/drm/xe/xe_sysctrl.c   |  2 +-
+ 6 files changed, 32 insertions(+), 9 deletions(-)
 
-v3: add event number in debug log
-
-v4: add locking
-    modify log (Raag)
-
-v5: fix log (Sashiko)
----
- drivers/gpu/drm/xe/xe_ras.c                 | 14 +++++++++-----
- drivers/gpu/drm/xe/xe_ras.h                 |  1 +
- drivers/gpu/drm/xe/xe_sysctrl_event.c       | 13 ++++++++++---
- drivers/gpu/drm/xe/xe_sysctrl_event_types.h |  4 +++-
- 4 files changed, 23 insertions(+), 9 deletions(-)
-
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 36693df65594..b7e0d89e1b04 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -1452,6 +1452,7 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+ 	}
+ 
+ 	xe_irq_suspend(xe);
++	xe_ras_suspend(xe);
+ 
+ 	if (flr) {
+ 		unmap_mapping_range(xe->drm.anon_inode->i_mapping, 0, 0, 1);
+diff --git a/drivers/gpu/drm/xe/xe_hw_error.c b/drivers/gpu/drm/xe/xe_hw_error.c
+index 86b29f282837..7bf3f5688825 100644
+--- a/drivers/gpu/drm/xe/xe_hw_error.c
++++ b/drivers/gpu/drm/xe/xe_hw_error.c
+@@ -227,7 +227,7 @@ static void csc_hw_error_handler(struct xe_tile *tile, const enum hardware_error
+ 					     hec_uncorrected_fw_errors[err_bit], severity_str,
+ 					     err_bit);
+ 
+-			schedule_work(&tile->hw_error_work);
++			queue_work(xe->ras.state.ras_wq, &tile->hw_error_work);
+ 		}
+ 	}
+ 
+@@ -461,7 +461,7 @@ static void hw_error_source_handler(struct xe_tile *tile, const enum hardware_er
+ 	 */
+ 	if (xe->info.has_sysctrl) {
+ 		drm_err_ratelimited(&xe->drm, HW_ERR "Non-fatal %s reported\n", severity_str);
+-		schedule_work(&tile->hw_error_work);
++		queue_work(xe->ras.state.ras_wq, &tile->hw_error_work);
+ 		return;
+ 	}
+ 
+@@ -533,10 +533,11 @@ static void hw_error_source_handler(struct xe_tile *tile, const enum hardware_er
+  */
+ void xe_hw_error_irq_handler(struct xe_tile *tile, const u32 master_ctl)
+ {
++	struct xe_device *xe = tile_to_xe(tile);
+ 	enum hardware_error hw_err;
+ 
+ 	if (xe_fault_csc_hw_error())
+-		schedule_work(&tile->hw_error_work);
++		queue_work(xe->ras.state.ras_wq, &tile->hw_error_work);
+ 
+ 	for (hw_err = 0; hw_err < HARDWARE_ERROR_MAX; hw_err++) {
+ 		if (master_ctl & ERROR_IRQ(hw_err))
 diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index d77bf2f38e06..febd151c92f0 100644
+index febd151c92f0..4730b0abdbb9 100644
 --- a/drivers/gpu/drm/xe/xe_ras.c
 +++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -479,11 +479,15 @@ static int process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_
- 	return 0;
+@@ -1448,8 +1448,11 @@ static const struct attribute_group gpu_health_group = {
+ static void ras_fini(void *arg)
+ {
+ 	struct xe_device *xe = arg;
++	struct xe_ras_state *state = &xe->ras.state;
+ 
+-	xa_destroy(&xe->ras.state.offlined_pages);
++	destroy_workqueue(state->ras_wq);
++	if (xe->info.has_sysctrl)
++		xa_destroy(&state->offlined_pages);
  }
  
--/*
-- * Retrieve firmware queued pages from warm-retained SRAM during probe. Handle and soft-offline
-- * each page as required.
+ /**
+@@ -1494,6 +1497,17 @@ void xe_ras_set_aer_internal_error(struct xe_device *xe)
+ 	xe->ras.state.aer_internal_error = true;
+ }
+ 
 +/**
-+ * xe_ras_get_offline_queue() - Drain page offline queue
++ * xe_ras_suspend() - Flush workqueue
 + * @xe: xe device instance
 + *
-+ * Retrieve firmware queued pages from warm-retained SRAM and process each page as required.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-  */
--static int get_offline_queue(struct xe_device *xe)
-+int xe_ras_get_offline_queue(struct xe_device *xe)
- {
- 	struct xe_ras_offline_common response = {0};
++ * Flush the RAS workqueue.
++ */
++void xe_ras_suspend(struct xe_device *xe)
++{
++	flush_workqueue(xe->ras.state.ras_wq);
++}
++
+ /**
+  * xe_ras_init - Initialize Xe RAS
+  * @xe: xe device instance
+@@ -1509,6 +1523,14 @@ int xe_ras_init(struct xe_device *xe)
  
-@@ -1529,7 +1533,7 @@ int xe_ras_init(struct xe_device *xe)
+ 	xe_drm_ras_init(xe);
+ 
++	state->ras_wq = alloc_ordered_workqueue("xe-ras-wq", 0);
++	if (!state->ras_wq)
++		return -ENOMEM;
++
++	ret = devm_add_action_or_reset(xe->drm.dev, ras_fini, xe);
++	if (ret)
++		return ret;
++
+ 	if (!xe->info.has_sysctrl)
+ 		return 0;
+ 
+@@ -1524,10 +1546,6 @@ int xe_ras_init(struct xe_device *xe)
+ 
+ 	xa_init(&state->offlined_pages);
+ 
+-	ret = devm_add_action_or_reset(xe->drm.dev, ras_fini, xe);
+-	if (ret)
+-		return ret;
+-
+ 	/* Fetch the offline list before queue to avoid duplication */
+ 	ret = get_offline_list(xe);
  	if (ret == -ENOTRECOVERABLE)
- 		return ret;
- 
--	ret = get_offline_queue(xe);
-+	ret = xe_ras_get_offline_queue(xe);
- 	if (ret == -ENOTRECOVERABLE)
- 		return ret;
- 
 diff --git a/drivers/gpu/drm/xe/xe_ras.h b/drivers/gpu/drm/xe/xe_ras.h
-index 5d41c4543c55..18531f172695 100644
+index 18531f172695..5ec8eb692efe 100644
 --- a/drivers/gpu/drm/xe/xe_ras.h
 +++ b/drivers/gpu/drm/xe/xe_ras.h
-@@ -23,6 +23,7 @@ int xe_ras_init(struct xe_device *xe);
- enum xe_ras_recovery_action xe_ras_process_errors(struct xe_device *xe);
- bool xe_ras_get_disable_vram_page_offline(struct xe_device *xe);
- u32 xe_ras_get_max_pages(struct xe_device *xe);
-+int xe_ras_get_offline_queue(struct xe_device *xe);
- int xe_ras_get_counter_response(struct xe_device *xe, const struct xe_ras_error_class *counter,
- 				struct xe_ras_get_counter_response *response);
- u32 xe_ras_get_info_queue_size(struct xe_device *xe,
-diff --git a/drivers/gpu/drm/xe/xe_sysctrl_event.c b/drivers/gpu/drm/xe/xe_sysctrl_event.c
-index 3239c110a66a..c3a6fc3e8f71 100644
---- a/drivers/gpu/drm/xe/xe_sysctrl_event.c
-+++ b/drivers/gpu/drm/xe/xe_sysctrl_event.c
-@@ -37,11 +37,17 @@ static void get_pending_event(struct xe_sysctrl *sc, struct xe_sysctrl_mailbox_c
- 			return;
- 		}
- 
--		if (response->event == XE_SYSCTRL_EVENT_THRESHOLD_CROSSED)
-+		switch (response->event) {
-+		case XE_SYSCTRL_EVENT_THRESHOLD_CROSSED:
- 			xe_ras_counter_threshold_crossed(xe, response);
--		else
-+			break;
-+		case XE_SYSCTRL_EVENT_PAGE_OFFLINE_QUEUE_FULL:
-+			xe_ras_get_offline_queue(xe);
-+			break;
-+		default:
- 			xe_log_err_info(xe, SYSCTRL, -ENOPKG,
- 					"Unexpected event %#x\n", response->event);
-+		}
- 
- 		if (!--count) {
- 			xe_log_err(xe, SYSCTRL, -EXFULL,
-@@ -49,7 +55,8 @@ static void get_pending_event(struct xe_sysctrl *sc, struct xe_sysctrl_mailbox_c
- 			return;
- 		}
- 
--		xe_dbg(xe, "sysctrl: %u events pending\n", response->count);
-+		xe_dbg(xe, "sysctrl: event code %#x received, %u events pending\n", response->event,
-+		       response->count);
- 	} while (response->count);
- }
- 
-diff --git a/drivers/gpu/drm/xe/xe_sysctrl_event_types.h b/drivers/gpu/drm/xe/xe_sysctrl_event_types.h
-index 348768ca454a..03bb34e279f0 100644
---- a/drivers/gpu/drm/xe/xe_sysctrl_event_types.h
-+++ b/drivers/gpu/drm/xe/xe_sysctrl_event_types.h
-@@ -14,9 +14,11 @@
-  * enum xe_sysctrl_event - Events reported by System Controller
-  *
-  * @XE_SYSCTRL_EVENT_THRESHOLD_CROSSED: Error counter threshold crossed
-+ * @XE_SYSCTRL_EVENT_PAGE_OFFLINE_QUEUE_FULL: Page offline queue full
-  */
- enum xe_sysctrl_event {
--	XE_SYSCTRL_EVENT_THRESHOLD_CROSSED	= 0x01,
-+	XE_SYSCTRL_EVENT_THRESHOLD_CROSSED		= 0x01,
-+	XE_SYSCTRL_EVENT_PAGE_OFFLINE_QUEUE_FULL	= 0x02,
+@@ -33,4 +33,5 @@ u32 xe_ras_drain_info_queue(struct xe_device *xe,
+ 			    u8 *dest_buf, u32 dest_size);
+ bool xe_ras_is_aer_internal_error(struct xe_device *xe);
+ void xe_ras_set_aer_internal_error(struct xe_device *xe);
++void xe_ras_suspend(struct xe_device *xe);
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_ras_types.h b/drivers/gpu/drm/xe/xe_ras_types.h
+index 80f5d46d2dc2..1e327c9270f8 100644
+--- a/drivers/gpu/drm/xe/xe_ras_types.h
++++ b/drivers/gpu/drm/xe/xe_ras_types.h
+@@ -536,5 +536,7 @@ struct xe_ras_state {
+ 	u32 max_pages;
+ 	/** @offlined_pages: XArray of pages offlined by firmware */
+ 	struct xarray offlined_pages;
++	/** @ras_wq: Workqueue for serializing RAS workers */
++	struct workqueue_struct *ras_wq;
  };
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_sysctrl.c b/drivers/gpu/drm/xe/xe_sysctrl.c
+index d362e8156fca..e1c057a50e7d 100644
+--- a/drivers/gpu/drm/xe/xe_sysctrl.c
++++ b/drivers/gpu/drm/xe/xe_sysctrl.c
+@@ -122,7 +122,7 @@ void xe_sysctrl_irq_handler(struct xe_device *xe, u32 master_ctl)
+ 		return;
+ 
+ 	if (master_ctl & SYSCTRL_IRQ)
+-		schedule_work(&sc->work);
++		queue_work(xe->ras.state.ras_wq, &sc->work);
+ }
  
  /**
 -- 
