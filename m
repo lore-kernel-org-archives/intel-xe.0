@@ -2,61 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0C5606A339
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 19:47:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ijJl3gR8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364B7606A31A
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 19:58:49 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C97110EA95;
-	Tue,  1 Dec 2026 19:46:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A137610EA95;
- Tue,  1 Dec 2026 19:46:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796154412; x=1827690412;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version:content-transfer-encoding;
- bh=RfMNRfzP5rgPfCAELjaepW+IjmqPTX8FmB8snnV8psQ=;
- b=ijJl3gR8gx8Omp/33yUolx/SfgOXnVjvGCsmLWfgj1Ra9hDXw+RHfQ5/
- WmmwJGrxDkx6wIFwecFnqM5Q+Jkxx7HMbydtCGn/1/kSarWTjHDrZjVTH
- MAmhpZNhAicEtXL4lMeiabwYx9TJwtVDxdnJxD9wWLwkymPpuj/C96AP2
- +1JaqGCcYyLsrKpeKMxHP//dOGyk2EV8oj2wuAvnPlslzJ4tbZphBKSEw
- rr6nRLykga1LSFuvF8BHr8L4oZYjASXEVHTXEcpIkUNeBcrXFYszpG8qT
- 8Gz1QAGlT1V1uuBre5dZdXSREY+GYjEBGAdWHi/WLq0+41ZDrVQ8JTc9p g==;
-X-CSE-ConnectionGUID: 5vFdTkLeQniXl1BXk030Yw==
-X-CSE-MsgGUID: t2siAdVNRF6aoK59WEi2BA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4936897"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4936897"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 11:46:51 -0800
-X-CSE-ConnectionGUID: BqDSc30DTP294RfV0rsvxw==
-X-CSE-MsgGUID: 84Ks+UAWQ6qNA7E0A8TYEA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13302686"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.223])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 11:46:49 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>,
- dri-devel@lists.freedesktop.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 5/5] drm/i915/bios: Use is_panel_type_valid_or_pnp()
- for the sanity check
-In-Reply-To: <20261201181426.15395-6-ville.syrjala@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261201181426.15395-1-ville.syrjala@linux.intel.com>
- <20261201181426.15395-6-ville.syrjala@linux.intel.com>
-Date: Tue, 01 Dec 2026 21:46:46 +0200
-Message-ID: <963c8b291f1d8e246de88d752b888c18cff17f7a@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E446210EA7C;
+	Tue,  1 Dec 2026 19:58:48 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F218E10E425;
+ Tue,  1 Dec 2026 19:58:47 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5122518190998044952=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Refresh?=
+ =?utf-8?q?_global_state_after_non-atomic_sanitization_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Hanson Wang" <hanson.wang@ugreen.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 01 Dec 2026 19:58:47 -0000
+Message-ID: <179615512798.20669.4211066576968340252@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261126020213.3412946-1-hanson.wang@ugreen.com>
+In-Reply-To: <20261126020213.3412946-1-hanson.wang@ugreen.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,46 +33,133 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026, Ville Syrjala <ville.syrjala@linux.intel.com> wrote:
-> From: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
->
-> The sanity check WARN in get_panel_type() still hand rolls the
-> panel_type validity checks. Switch to is_panel_type_valid_or_pnp().
->
-> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+--===============5122518190998044952==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+== Series Details ==
 
-> ---
->  drivers/gpu/drm/i915/display/intel_bios.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_bios.c b/drivers/gpu/drm/=
-i915/display/intel_bios.c
-> index 9b8cc3821892..bcb379ec097a 100644
-> --- a/drivers/gpu/drm/i915/display/intel_bios.c
-> +++ b/drivers/gpu/drm/i915/display/intel_bios.c
-> @@ -825,8 +825,8 @@ static int get_panel_type(struct intel_display *displ=
-ay,
->  		panel_types[i].panel_type =3D panel_types[i].get_panel_type(display, d=
-evdata,
->  									  drm_edid, use_fallback);
->=20=20
-> -		drm_WARN_ON(display->drm, panel_types[i].panel_type > 0xf &&
-> -			    panel_types[i].panel_type !=3D 0xff);
-> +		drm_WARN_ON(display->drm, panel_types[i].panel_type >=3D 0 &&
-> +			    !is_panel_type_valid_or_pnp(panel_types[i].panel_type));
->=20=20
->  		if (panel_types[i].panel_type >=3D 0)
->  			drm_dbg_kms(display->drm, "Panel type (%s): %d\n",
+Series: drm/i915/display: Refresh global state after non-atomic sanitization (rev2)
+URL   : https://patchwork.freedesktop.org/series/180025/
+State : success
 
---=20
-Jani Nikula, Intel
+== Summary ==
+
+CI Bug Log - changes from xe-6273-84c2801ba68c91f613802f666010676d07847116_BAT -> xe-pw-180025v2_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (14 -> 12)
+------------------------------
+
+  Missing    (2): bat-bmg-vm bat-ptl-vm 
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-180025v2_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6273-84c2801ba68c91f613802f666010676d07847116/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9220 -> IGT_9221
+  * Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -> xe-pw-180025v2
+
+  IGT_9220: 9220
+  IGT_9221: 9221
+  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116
+  xe-pw-180025v2: 180025v2
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/index.html
+
+--===============5122518190998044952==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/display: Refresh global state after non-atomic sanitization (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180025/">https://patchwork.freedesktop.org/series/180025/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6273-84c2801ba68c91f613802f666010676d07847116_BAT -&gt; xe-pw-180025v2_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 12)</h2>
+<p>Missing    (2): bat-bmg-vm bat-ptl-vm </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180025v2_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6273-84c2801ba68c91f613802f666010676d07847116/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180025v2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9220 -&gt; IGT_9221</li>
+<li>Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -&gt; xe-pw-180025v2</li>
+</ul>
+<p>IGT_9220: 9220<br />
+  IGT_9221: 9221<br />
+  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116<br />
+  xe-pw-180025v2: 180025v2</p>
+
+</body>
+</html>
+
+--===============5122518190998044952==--
