@@ -2,150 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07954606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 17:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E51606A325
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 17:23:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lZa+P06l
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AAZQsEvw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C12B510FB15;
-	Tue,  1 Dec 2026 17:05:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5870F10FB15
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 17:05:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD18210FB41;
+	Tue,  1 Dec 2026 17:23:38 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A734810FB3C
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 17:23:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796144748; x=1827680748;
- h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=TFBsOiQpX1CeXRAD88AD2ty6LB3smnvBdtAyB22SEwA=;
- b=lZa+P06lL7ZP1He4Hu2vCN85EbDerCV6E7C+6VQreProeDRH5iVzkyrL
- xZImAsJJ8BCtv15W39IXzZ6nyYWP69Haq252+eShZ4EjnmJ4ilOf1b4fy
- FZTjdFUUz4urbYD+Zw7tiwkjKV3c9EX08lmixWO+0vYX9sTfBuokct6Rd
- BXB/D33NDi2jNogm8mxnBt1mFhFW12pERwD+UaZQO5oIANCrHtkgeolXm
- FCpcP3sKuow29s+jv6BIGr4wh0KoM13fMVr+qcnJLaOC62x6zcwNbOept
- yWeBxBVZHouGbrLOwWehtbqOHv0nKsGnH5DL3oehj+JwYgKUiwpUX4l4K g==;
-X-CSE-ConnectionGUID: 5cJi6TeqQlKT+rZz4BquzA==
-X-CSE-MsgGUID: Uo1KaHGiT6Sf8UymsSiVQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5039256"
+ t=1796145812; x=1827681812;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=jviB3eKwgf9S+8ApIqN4TpWCAbCUoQrOBtY8ig6tTgk=;
+ b=AAZQsEvwDIjqJL6beWTSCmWU3pdI+QvaoLwZq27nDqqcG4uUsM0HTQk8
+ fQ20kdBB+drZztXDpLCqsyy48Lo8kPb/FX5DV92ajhEZlsGU353xI/UBg
+ hVQXOkHvzaCUzVoRgETH4Xp0MpR8ScIZnqiXPN4STRLdEAcljVgBSkh9+
+ u+YiRE4ZM2+vw+yf2BZJ7DrQbUZZGlPHw0sSp1JorULbmq8vWwrcxWAN+
+ Q9HItwipPiu6d1XW9qMqQzhiilSa9ng6Uh4yqeshasUOMt+iectozf/3Y
+ JY/DXkjk8tXA44V6tqhTIp2za0vP0vxevdkkPRjc0pkd4vgZJ1gcqwNPV Q==;
+X-CSE-ConnectionGUID: jOW+jE3xRduSyrrLbOg3SA==
+X-CSE-MsgGUID: +gw1BAdSSH6Vx4pWjJrmPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4951966"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5039256"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 09:05:48 -0800
-X-CSE-ConnectionGUID: JWD9rituS1K+2ATXZJB7BQ==
-X-CSE-MsgGUID: Vch8A467RWyzHJKgQsDy0Q==
+   d="scan'208";a="4951966"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 09:23:32 -0800
+X-CSE-ConnectionGUID: ND6Clj4SSxygDXQq4Rtlig==
+X-CSE-MsgGUID: 4h7aUYlRTbKNv1pdsQU0eA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13531867"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 09:05:47 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 09:05:47 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 09:05:47 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.13) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 09:05:47 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BMFN1v7jUdo1+po0Czs1V/JKJ+WjLN2kZxqagbM+FlTEj6y77DCQqGxTqUm0nv6XFm77pVLwVabVkyxONKGUMcgmShEtKiszVTFqNotxiYZNUjAayPpaGfavwoaXyMn7Big6asIDp2ZYWSF8M/yHLdqfD9aLPM2K0Z3/zNbqVL2P30RU5Ao6YSfqmFGmr/waL0lQkz3jPjGBwHXfzSU7PKIlrs+trV55liG3qoZ0Co3otWluvWvGw8buF2F1LZmvGqa0BmB5mttW49UZKHOJNhEq6lG3yQLYL9rudOz9aVGJhEDR8hKDuJpKuFX9f/oXJxhXapO1n8ZP7UP62MNfZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TFBsOiQpX1CeXRAD88AD2ty6LB3smnvBdtAyB22SEwA=;
- b=TXpiFeWNJGLEVs+ROkifN9wzFoHGOB+96bpC1aqJES/fEivcs4+4RXLaAOHNXESQArxffypb7fVRSBqHF6/OVnQLidQn9ny71Hm38VIjSmrrOU1TwRM/pth4D/OCWQesPqPJRJZ9gGGHG0/JmTSklv4XrMGQWo9bTQGV8L7t3yuDrhjcWdx8IdohBptskf1V4dYHduhoYoMGALMyC2o6l5Ude9eaJeGcHW9QwA1fAnv5NeQ+RRccod+YZJ8X6mI8CByBrYt6Zfm86toLjv3v7/me/Tt9456SZZgnMBOu01ZFkuoqtZus3+g+VWgrkJD//2f1PNyMH5bEvX6+X9mGlQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by BY1PR11MB8126.namprd11.prod.outlook.com (2603:10b6:a03:52e::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:05:44 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 17:05:44 +0000
-Date: Tue, 1 Dec 2026 09:05:42 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Tomasz Lis <tomasz.lis@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, =?utf-8?Q?Micha=C5=82?= Winiarski
- <michal.winiarski@intel.com>, Piotr =?iso-8859-1?Q?Pi=F3rkowski?=
- <piotr.piorkowski@intel.com>, Satyanarayana K V P
- <satyanarayana.k.v.p@intel.com>, Adam Miszczak
- <adam.miszczak@linux.intel.com>
-Subject: Re: [PATCH v1] drm/xe: Delay preempt fence retries during VF
- migration recovery
-Message-ID: <aw7+Zl1kneUO8G2n@gsse-cloud1.jf.intel.com>
-References: <20261201163329.2766164-1-tomasz.lis@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201163329.2766164-1-tomasz.lis@intel.com>
-X-ClientProxiedBy: SJ0PR13CA0165.namprd13.prod.outlook.com
- (2603:10b6:a03:2c7::20) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13073659"
+Received: from amilburn-desk.amilburn-desk (HELO [10.245.245.0])
+ ([10.245.245.0])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 09:23:32 -0800
+Message-ID: <059e6f5e-9878-4685-adb0-68c672cb7151@intel.com>
+Date: Tue, 1 Dec 2026 17:23:29 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|BY1PR11MB8126:EE_
-X-MS-Office365-Filtering-Correlation-Id: 36c25f9f-f932-46c5-4357-08df4fcd564b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|11063799006|18002099003|261009223027099003|22082099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: /Pk1WfnfSVfYT69mwNrA2lSh5+v3dMiR9wNsh4iSf448Rx/1yPhwNweg8dXqKmd+g+n9laoIZZ/2otGHcQzMrpJk6UBvJAtJ6Q3z9s6Frga+pSNXqgWgEiDgA0DwutfqJlee6cDSNs/y5458pJY1URELN+5tgHGS7wRuKJ3Zb2XEhW5UL2SENFLL8Cl60lqtaL+ih2XWtf3vTlXr+1ZSZ1tpe1UKnc4Fn+sKPDVlBJZtCkdrW0/rxymt/DfNZIxrXeM6Zj6PNH86Pr3BD5jDZ7DqTER2bMy1RNi7J86nMg/SQ3NrJXe0wPVXuN1GyMrf3/31P+nO8xWQO924Ia5/7yt1AnY5vZky7xfID0iQs/zre6P/kY2NExeF9OnOX9peyF3HVhJFrHEwNRriH1vVqu8GUFhfqzvhP3MAluiSdXaFtszZoIPhk5A8lfW1aY5/x+kDAHFTqudSxV3jqXzJ6c4Ft6K8O0pG9pRSNq+HvptP804SBhLx4FtKgGWSaK7P5z/HN5AW+kgT9s/+qAkjZyQwuBLCHfatLoIPy7cHAqCD6aRHZhsWPi4v5GogB7JtNzn5zF0kOXBvXTxYDwyuC/ad34ROoqml0Af00sQxyPjbskJJUjvHblwgmZhP8H+jV4tUpP50YQzOa0D7g3rJ1R8fqzABXJbv9/KNFEOU6/Y=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cnlwp8RqOn2kZn30D2xUPMr+KwU4LZQ0+jzNhDed0/0aoHXGEcvN5abvN80v?=
- =?us-ascii?Q?3dC+XIzzELrf83Ya2PzZ93BBPifgGm8JPb6LFGo3oG/jFjkI/2otnnwOTVH/?=
- =?us-ascii?Q?Qu63AamsnfjfpHN8ZVi1rY7Y6vdrl5Eko/oLuqZuJ6T0zpdNnFKU54v0oAdG?=
- =?us-ascii?Q?zmXoXaURyRiUKRnbdXmY1WlvxZqT3ZMlYXa7fZuoM+Lyhrvz2cn3886lvaG4?=
- =?us-ascii?Q?v09KeBut/2QA/qaSDdjGJPHmBtEFipGjJorxfwza6JMEgkpnNi2Hz3FqH8ZT?=
- =?us-ascii?Q?huLct+c24zRmtrspIEhxrUgL0Wpn3Df+cIW0STRMi+/3QJYyPvh5vZCr1Zq8?=
- =?us-ascii?Q?779FmsWy4EBdx4X3nJQpkia7TonJb49QIzrcYgC33oD6FdHQKrek3Osbdw+V?=
- =?us-ascii?Q?f+xXwgvzblCoK+NBOg7ByFQI9SIoJJ2JMHBg0OjqQOpLiWxhKoK9/lm7z8jL?=
- =?us-ascii?Q?c3oEl/0rp2phIAkYVe3IT6VOWhjSNuJpF5P9YvrICg82dJxho/YkFPW5upSl?=
- =?us-ascii?Q?8/9T5Dy5DM0Yu9/8tHIgJ9puZKP2fz5/VHRkDzdNictMxx1vLFJxyz3XJnmJ?=
- =?us-ascii?Q?g3cGUJziRfYWaQjIlAAa+v1h6nDojeywXeSkIEvWaRzqUTrp5vmapp0VTGdR?=
- =?us-ascii?Q?T4Tne9BIP+mSCjLVQhl3mYDr0KykIwrHzZ51ZSCTLOSb7MIuw1KxlMyvKYOZ?=
- =?us-ascii?Q?6Z5IAskKDMYLZaV0p9B0Xm4u1N+utiOIAzkoajsWIGB74ZfmMV0VDXIA0vWl?=
- =?us-ascii?Q?E1FmY+R7mKmN7wg9XVd1KJhFcSaY9CXyap0CZy7j3+Rgue0ov6SYX07fRb0u?=
- =?us-ascii?Q?mndc/nVJz5B7rrbZHDZexKock8yzqURypjeCDGYVvQpUVGJirZh15NcimuJ8?=
- =?us-ascii?Q?J6HJuU5AgzhA5XY97pwDnfECcMaxERo475hWL2la1ME2pALpKMyGE+ChjmEu?=
- =?us-ascii?Q?H6nh9RX92viH5XtZ11EMfje2F2fEqBldx6m3TAkOjpQpahdAblZSeiNKpuS4?=
- =?us-ascii?Q?1jrX3HiFYBZpXeg5Rx4nYo4dr9jazLKzgYIctnGpxYTZA/DYvBbLGUKc8yuq?=
- =?us-ascii?Q?xL9NNXHxtWka5SoqTo50WjFDJk0jt0HQWu3H+HHkagdjvBlTFQPdcOzvwxna?=
- =?us-ascii?Q?vMg4OHzVGztHkmvu0RirnxOyBpW2J039Wsr1E0r2w9M3oCzOExzjy+SGQ2Az?=
- =?us-ascii?Q?7gdAUs2W9yIjXCesRr5yWfuDAZfyS4GkzZj2kWfl0xfGKuYzsUfFwKdKYBwO?=
- =?us-ascii?Q?18ngUXBUUBlnjNoGjg1Pi0Bmxl4cc+7qQTCpdmWXKtGT4iv/5TDuZzSnWJ10?=
- =?us-ascii?Q?w2i6Opf3P4aaeqQABwByeeP3DwW5xIdSw0NT3vzdk+pSQyVsLrf5nRthZA+2?=
- =?us-ascii?Q?AcKxHtnplxV2B+EdF6X8wXiENnUCAtRblkj9/2vpIBaw9GyvJlg4wmvD3m/5?=
- =?us-ascii?Q?sG3UaEDDoW1wQBUlvSX79oCaGKcLNfCIoL0CUcyBfL84HCSMV+OBaAuwjbKi?=
- =?us-ascii?Q?LunUG6SAJRzBpJxTN1JtPumjNFFMIBZgMuxnVoeJQEJTy6j5vvDbLbFfTuEi?=
- =?us-ascii?Q?tQlZSOmyhdGnbHdLoYJQxkOpfPCUGQYeII9qCpLoUdgE2Xru3aDryI7WlPGQ?=
- =?us-ascii?Q?Ofe6mw3cKo2WFK3JB/fw8xqaWkl5dkZovmAK1Obs1TOFEtrRsqo+xglfrc7o?=
- =?us-ascii?Q?msT0fqDhboakmtf6MtOF4k+99OhlBnm8di80R5OS+QozAoBGehaYvDdsvtNY?=
- =?us-ascii?Q?px0SVpffsA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: gm417/FWMzzxOkRMMfObiFTLct3+MQ0vKpXhrRr45TDgBsfzs24MdHEvF4UYVefw6AlQ/p7JJdX1QaXznSw8GDamHOwAEiU5SvWwgOhgVdhgCya3TRdt5KJaxyyR8FzmNToWVAOTgNDO/jp/75d5ewES+l+hgVQZHQqjKUh4QnPopHvqhOpqqCLwVGZn5VFHhBY8mh9uAcaI6wn1X98RXzRcFc6vYk9EaB4PF0+jIID9Tyd/X4HMBqlMjEuk8SFZ0/xbU+0nxToCEfm1j9rxtJruJ77sSGjDyrJVJ40HfTeDlQlYU+0li0Rc9B8+HOWe+2AlTSeoWYDV1Q5eUHwMaA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36c25f9f-f932-46c5-4357-08df4fcd564b
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:05:44.6205 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: f531IZnn/+UcKGwLkr6cgV/ME0TaF7X7xBznXaYtE2cLzQXtkkDZICcg4hHWr90c6H6/pSgkKQDfJh2BlNlE+A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR11MB8126
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/4] drm/xe: Re-prioritize VM's private BOs when adding
+ an exec queue
+To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>
+References: <20260715212854.3881683-1-matthew.brost@intel.com>
+ <20260715212854.3881683-3-matthew.brost@intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20260715212854.3881683-3-matthew.brost@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -156,113 +66,356 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 05:33:29PM +0100, Tomasz Lis wrote:
-> While VF post-migration recovery is pending, the queue suspend wait in
-> guc_exec_queue_wait_suspend_done() returns -EAGAIN immediately.
-> preempt_fence_work_func() then requeues itself on the ordered preempt
-> fence workqueue with no delay, so it spins for the whole recovery.
-> 
-> This keeps a worker busy at 100% for the duration of the recovery.
-> On a VM with few vCPUs, this competes with the recovery worker for
-> CPU and makes the recovery take several times longer than it should.
-> 
-> Make the preempt fence work a delayed work and requeue it with a 100 ms
-> delay on -EAGAIN. The first run is still queued with no delay, so the
-> normal preemption path is unchanged.
-> 
-> The 100 ms is enough to perform recovery in typical operation, that is
-> other than stress testing. During stress tests with many active exec
-> queues, the recovery can take longer - however, even then, repeating
-> the immediately exiting worker few times should not have measurable
-> influence on the migration recovery duration.
-> 
-> Signed-off-by: Tomasz Lis <tomasz.lis@intel.com>
-> Tested-by: Adam Miszczak <adam.miszczak@linux.intel.com>
+On 15/07/2026 22:28, Matthew Brost wrote:
+> When a higher (or lower) priority exec queue is added to a VM, the VM's
+> existing private BOs were left at whatever TTM LRU priority they had
+> at creation time, even though the newly added queue changes what
+> xe_vm_bo_priority() would now compute for that VM. This means a VM's
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+This is a bit confusing to read IMO. It makes it sound like 
+xe_vm_bo_priority() already existed?
 
+> buffers would not reflect the actual importance userspace has now
+> assigned to work on that VM until new BOs happen to be allocated,
+> leaving stale, and potentially too-low, eviction priority on
+> long-lived buffers.
+> 
+> After dropping vm->exec_queues.lock in xe_vm_add_exec_queue(), take the
+> VM's dma-resv (xe_vm_lock()) and walk all of the VM's private BOs
+> (bo->vm == vm, skipping extobjs shared with other VMs), updating each
+> one's TTM priority to the newly computed level and moving it to the
+> tail of its new priority's LRU list.
+> 
+> Updating BO priorities in xe_vm_remove_exec_queue() is intentionally
+> avoided because it introduces problematic locking interactions when the
+> final reference is dropped from dma-fence or reclaim paths. In
+> addition, exec queues within a VM typically share the same priority, or
+> the queues are destroyed immediately before the VM itself is destroyed,
+> making reprioritization of little to no practical value.
+> 
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Assisted-by: GitHub_Copilot:claude-sonnet-5
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> 
 > ---
->  drivers/gpu/drm/xe/xe_preempt_fence.c       | 19 ++++++++++++++-----
->  drivers/gpu/drm/xe/xe_preempt_fence_types.h |  4 ++--
->  2 files changed, 16 insertions(+), 7 deletions(-)
+> v4:
+>   - Fix prioritize LOW over NORMAL (Sashiko)
+>   - Fix dma-fence / reclaim deadlock (Sashiko)
+> ---
+>   drivers/gpu/drm/xe/xe_bo.c       |  18 +++--
+>   drivers/gpu/drm/xe/xe_bo.h       |   3 +-
+>   drivers/gpu/drm/xe/xe_bo_types.h |   3 +
+>   drivers/gpu/drm/xe/xe_dma_buf.c  |   2 +-
+>   drivers/gpu/drm/xe/xe_vm.c       | 119 +++++++++++++++++++++++++++++++
+>   drivers/gpu/drm/xe/xe_vm.h       |   1 +
+>   6 files changed, 139 insertions(+), 7 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_preempt_fence.c b/drivers/gpu/drm/xe/xe_preempt_fence.c
-> index 343f1ba1e1cd..16d5875e7a5b 100644
-> --- a/drivers/gpu/drm/xe/xe_preempt_fence.c
-> +++ b/drivers/gpu/drm/xe/xe_preempt_fence.c
-> @@ -12,11 +12,14 @@
->  #include "xe_guc_exec_queue_types.h"
->  #include "xe_vm.h"
->  
-> +/* Delay between retries while the suspend wait can't complete (VF recovery) */
-> +#define PREEMPT_FENCE_RETRY_DELAY_MS	100
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index c266fa6bade1..0a400c918e2a 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -1358,7 +1358,8 @@ int xe_bo_notifier_prepare_pinned(struct xe_bo *bo)
+>   		if (bo->flags & XE_BO_FLAG_PINNED_NORESTORE)
+>   			break;
+>   
+> -		backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL, xe_bo_size(bo),
+> +		backup = xe_bo_init_locked(xe, NULL, NULL, NULL, bo->ttm.base.resv, NULL,
+> +					   xe_bo_size(bo),
+>   					   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+>   					   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+>   					   XE_BO_FLAG_PINNED, NULL, &exec);
+> @@ -1498,7 +1499,7 @@ int xe_bo_evict_pinned(struct xe_bo *bo)
+>   			break;
+>   
+>   		if (!backup) {
+> -			backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL,
+> +			backup = xe_bo_init_locked(xe, NULL, NULL, NULL, bo->ttm.base.resv, NULL,
+>   						   xe_bo_size(bo),
+>   						   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+>   						   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+> @@ -2290,6 +2291,9 @@ void xe_bo_free(struct xe_bo *bo)
+>    * if the function should allocate a new one.
+>    * @tile: The tile to select for migration of this bo, and the tile used for
+>    * GGTT binding if any. Only to be non-NULL for ttm_bo_type_kernel bos.
+> + * @vm: The VM this bo will be associated with, used to determine the bo's
+> + * TTM LRU priority based on the priority band of the VM's exec queues, or
+> + * NULL if the bo is not associated with a user VM.
+>    * @resv: Pointer to a locked shared reservation object to use for this bo,
+>    * or NULL for the xe_bo to use its own.
+>    * @bulk: The bulk move to use for LRU bumping, or NULL for external bos.
+> @@ -2307,7 +2311,8 @@ void xe_bo_free(struct xe_bo *bo)
+>    * Return: The buffer object on success. Negative error pointer on failure.
+>    */
+>   struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+> -				struct xe_tile *tile, struct dma_resv *resv,
+> +				struct xe_tile *tile, struct xe_vm *vm,
+> +				struct dma_resv *resv,
+>   				struct ttm_lru_bulk_move *bulk, size_t size,
+>   				u16 cpu_caching, enum ttm_bo_type type,
+>   				u32 flags, struct dma_buf *dma_buf,
+> @@ -2370,7 +2375,10 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+>   	bo->flags = flags;
+>   	bo->cpu_caching = cpu_caching;
+>   	bo->ttm.base.funcs = &xe_gem_object_funcs;
+> -	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
+> +	if (type != ttm_bo_type_device || !vm)
+> +		bo->ttm.priority = XE_BO_PRIORITY_HIGHEST;
+> +	else
+> +		bo->ttm.priority = xe_vm_bo_priority(vm);
+>   	INIT_LIST_HEAD(&bo->pinned_link);
+>   #ifdef CONFIG_PROC_FS
+>   	INIT_LIST_HEAD(&bo->client_link);
+> @@ -2524,7 +2532,7 @@ __xe_bo_create_locked(struct xe_device *xe,
+>   		}
+>   	}
+>   
+> -	bo = xe_bo_init_locked(xe, bo, tile, vm ? xe_vm_resv(vm) : NULL,
+> +	bo = xe_bo_init_locked(xe, bo, tile, vm, vm ? xe_vm_resv(vm) : NULL,
+>   			       vm && !xe_vm_in_fault_mode(vm) &&
+>   			       flags & XE_BO_FLAG_USER ?
+>   			       &vm->lru_bulk_move : NULL, size,
+> diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+> index 7ae1d9ac0574..d83464e614f1 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.h
+> +++ b/drivers/gpu/drm/xe/xe_bo.h
+> @@ -115,7 +115,8 @@ struct xe_bo *xe_bo_alloc(void);
+>   void xe_bo_free(struct xe_bo *bo);
+>   
+>   struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+> -				struct xe_tile *tile, struct dma_resv *resv,
+> +				struct xe_tile *tile, struct xe_vm *vm,
+> +				struct dma_resv *resv,
+>   				struct ttm_lru_bulk_move *bulk, size_t size,
+>   				u16 cpu_caching, enum ttm_bo_type type,
+>   				u32 flags, struct dma_buf *dma_buf,
+> diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+> index e45f24301050..7b02552652d3 100644
+> --- a/drivers/gpu/drm/xe/xe_bo_types.h
+> +++ b/drivers/gpu/drm/xe/xe_bo_types.h
+> @@ -24,7 +24,10 @@ struct xe_vm;
+>   #define XE_BO_MAX_PLACEMENTS	3
+>   
+>   /* TODO: To be selected with VM_MADVISE */
+> +#define	XE_BO_PRIORITY_LOW	0
+>   #define	XE_BO_PRIORITY_NORMAL	1
+> +#define	XE_BO_PRIORITY_HIGH	2
+> +#define	XE_BO_PRIORITY_HIGHEST	3
+>   
+>   /**
+>    * struct xe_bo - Xe buffer object
+> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+> index bf0728838ead..4ab4a43adc67 100644
+> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
+> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+> @@ -300,7 +300,7 @@ xe_dma_buf_create_obj(struct drm_device *dev, struct dma_buf *dma_buf)
+>   		if (ret)
+>   			break;
+>   
+> -		bo = xe_bo_init_locked(xe, NULL, NULL, resv, NULL, dma_buf->size,
+> +		bo = xe_bo_init_locked(xe, NULL, NULL, NULL, resv, NULL, dma_buf->size,
+>   				       0, /* Will require 1way or 2way for vm_bind */
+>   				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf, &exec);
+>   		drm_exec_retry_on_contention(&exec);
+> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+> index 14c172fe9b90..a90f310b8fa2 100644
+> --- a/drivers/gpu/drm/xe/xe_vm.c
+> +++ b/drivers/gpu/drm/xe/xe_vm.c
+> @@ -11,6 +11,7 @@
+>   #include <drm/drm_drv.h>
+>   #include <drm/drm_exec.h>
+>   #include <drm/drm_print.h>
+> +#include <drm/ttm/ttm_bo.h>
+>   #include <drm/ttm/ttm_tt.h>
+>   #include <uapi/drm/xe_drm.h>
+>   #include <linux/ascii85.h>
+> @@ -1231,6 +1232,37 @@ static void vma_destroy_cb(struct dma_fence *fence,
+>   	queue_work(system_dfl_wq, &vma->destroy_work);
+>   }
+>   
+> +/*
+> + * Change @bo's TTM LRU priority to @priority. @bo's dma-resv must be held.
+> + *
+> + * Private, user BOs of non-fault-mode VMs have bo->ttm.bulk_move set to
+> + * their VM's LRU bulk-move range (see xe_bo_init_locked()), which tracks a
+> + * per-(mem_type, priority) first/last position within that range. Simply
+> + * writing bo->ttm.priority and calling ttm_bo_move_to_lru_tail_unlocked()
+> + * would make ttm_resource_move_to_lru_tail() look up the bulk-move bucket
+> + * for the *new* priority while the resource is still physically linked in
+> + * the *old* priority's LRU list, corrupting the bulk-move range (and
+> + * potentially crashing on a NULL bucket). Temporarily detaching the BO from
+> + * its bulk-move range moves it with a plain, non-bulk LRU update instead,
+> + * and reattaching afterwards re-inserts it into the new priority's bucket.
+> + */
+> +static void xe_bo_update_ttm_priority(struct xe_bo *bo, int priority)
+> +{
+> +	struct ttm_lru_bulk_move *bulk = bo->ttm.bulk_move;
 > +
->  static void preempt_fence_work_func(struct work_struct *w)
->  {
->  	bool cookie = dma_fence_begin_signalling();
->  	struct xe_preempt_fence *pfence =
-> -		container_of(w, typeof(*pfence), preempt_work);
-> +		container_of(to_delayed_work(w), typeof(*pfence), preempt_work);
->  	struct xe_exec_queue *q = pfence->q;
->  
->  	if (pfence->error) {
-> @@ -27,8 +30,14 @@ static void preempt_fence_work_func(struct work_struct *w)
->  		if (err == -EAGAIN) {
->  			xe_gt_dbg(q->gt, "PREEMPT FENCE RETRY guc_id=%d",
->  				  q->guc->id);
-> -			queue_work(q->vm->xe->preempt_fence_wq,
-> -				   &pfence->preempt_work);
-> +			/*
-> +			 * Don't retry back to back: we get EAGAIN immediately
-> +			 * while VF recovery is pending, so an immediate requeue
-> +			 * would spin the ordered wq and could starve the recovery.
-> +			 */
-> +			queue_delayed_work(q->vm->xe->preempt_fence_wq,
-> +					   &pfence->preempt_work,
-> +					   msecs_to_jiffies(PREEMPT_FENCE_RETRY_DELAY_MS));
->  			dma_fence_end_signalling(cookie);
->  			return;
->  		}
-> @@ -81,7 +90,7 @@ static bool preempt_fence_enable_signaling(struct dma_fence *fence)
->  	 */
->  	if (!pfence->error)
->  		WRITE_ONCE(q->lr.suspended, true);
-> -	queue_work(q->vm->xe->preempt_fence_wq, &pfence->preempt_work);
-> +	queue_delayed_work(q->vm->xe->preempt_fence_wq, &pfence->preempt_work, 0);
->  	return true;
->  }
->  
-> @@ -113,7 +122,7 @@ struct xe_preempt_fence *xe_preempt_fence_alloc(void)
->  		return ERR_PTR(-ENOMEM);
->  
->  	INIT_LIST_HEAD(&pfence->link);
-> -	INIT_WORK(&pfence->preempt_work, preempt_fence_work_func);
-> +	INIT_DELAYED_WORK(&pfence->preempt_work, preempt_fence_work_func);
->  
->  	return pfence;
->  }
-> diff --git a/drivers/gpu/drm/xe/xe_preempt_fence_types.h b/drivers/gpu/drm/xe/xe_preempt_fence_types.h
-> index ac125c697a41..fb24dc39720a 100644
-> --- a/drivers/gpu/drm/xe/xe_preempt_fence_types.h
-> +++ b/drivers/gpu/drm/xe/xe_preempt_fence_types.h
-> @@ -23,8 +23,8 @@ struct xe_preempt_fence {
->  	struct list_head link;
->  	/** @q: exec queue for this preempt fence */
->  	struct xe_exec_queue *q;
-> -	/** @preempt_work: work struct which issues preemption */
-> -	struct work_struct preempt_work;
-> +	/** @preempt_work: work which issues preemption, delayed on retry */
-> +	struct delayed_work preempt_work;
->  	/** @lock: dma-fence fence lock */
->  	spinlock_t lock;
->  	/** @error: preempt fence is in error state */
-> -- 
-> 2.43.0
-> 
+> +	xe_bo_assert_held(bo);
+> +
+> +	if (bo->ttm.priority == priority)
+> +		return;
+> +
+> +	if (bulk)
+> +		ttm_bo_set_bulk_move(&bo->ttm, NULL);
+> +	bo->ttm.priority = priority;
+> +	ttm_bo_move_to_lru_tail_unlocked(&bo->ttm);
+> +	if (bulk)
+> +		ttm_bo_set_bulk_move(&bo->ttm, bulk);
+> +}
+> +
+>   static void xe_vma_destroy(struct xe_vma *vma, struct dma_fence *fence)
+>   {
+>   	struct xe_vm *vm = xe_vma_vm(vma);
+> @@ -4943,6 +4975,89 @@ int xe_vm_alloc_cpu_addr_mirror_vma(struct xe_vm *vm, uint64_t start, uint64_t r
+>   	return xe_vm_alloc_vma(vm, &map_req, false);
+>   }
+>   
+> +/*
+> + * Determine the TTM LRU priority to use for BOs private to @vm, based on the
+> + * highest priority band among exec queues currently attached to @vm.
+> + *
+> + * A VM with a HIGH priority exec queue gets XE_BO_PRIORITY_HIGHEST, same as
+> + * BOs that are never subject to this heuristic at all (kernel or shared
+> + * BOs) -- userspace has indicated its most important work lives here, so
+> + * treat these BOs as equally important. Every other band is then shifted up
+> + * one level from its "intuitive" mapping: a NORMAL priority exec queue (or no
+> + * exec queues at all yet) yields XE_BO_PRIORITY_HIGH, and a LOW priority exec
+> + * queue yields XE_BO_PRIORITY_NORMAL. XE_BO_PRIORITY_LOW is intentionally
+> + * never returned here -- it is reserved for xe_vma_destroy() to apply once a
+> + * BO has no VMAs left, letting userspace signal "drop this from my working
+> + * set" via unbind while still retaining the backing store, without this
+> + * heuristic immediately promoting it back up on the next bind.
+
+Nit: Could we trim/structure this a bit? Maybe something like:
+
+/*
+  * Map @vm's highest attached exec queue priority to a TTM LRU
+  * priority band for its private BOs:
+  *
+  *   HIGH          -> XE_BO_PRIORITY_HIGHEST (same as kernel / shared)
+  *   NORMAL / none -> XE_BO_PRIORITY_HIGH
+  *   LOW           -> XE_BO_PRIORITY_NORMAL
+  *
+  * Active VM bands are shifted up by one so XE_BO_PRIORITY_LOW
+  * stays reserved for DONTNEED/purged and fully unmapped BOs
+  * (see xe_vma_destroy()).
+  *
+  * Must be called with @vm->exec_queues.lock held (read or write).
+  */
+
+Anyway,
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+
+
+> + *
+> + * Must be called with @vm's exec_queues.lock held, in either read or write
+> + * mode.
+> + */
+> +static int xe_vm_bo_priority_locked(struct xe_vm *vm)
+> +{
+> +	lockdep_assert_held(&vm->exec_queues.lock);
+> +
+> +	if (vm->exec_queues.priority_count[XE_EXEC_QUEUE_PRIORITY_HIGH])
+> +		return XE_BO_PRIORITY_HIGHEST;
+> +	if (vm->exec_queues.priority_count[XE_EXEC_QUEUE_PRIORITY_NORMAL])
+> +		return XE_BO_PRIORITY_HIGH;
+> +	if (vm->exec_queues.priority_count[XE_EXEC_QUEUE_PRIORITY_LOW])
+> +		return XE_BO_PRIORITY_NORMAL;
+> +
+> +	return XE_BO_PRIORITY_HIGH;
+> +}
+> +
+> +/**
+> + * xe_vm_bo_priority() - Determine TTM LRU priority for a VM's private BOs
+> + * @vm: The VM.
+> + *
+> + * Determine the TTM LRU priority to use for BOs private to @vm, based on the
+> + * highest priority band among exec queues currently attached to @vm.
+> + *
+> + * Return: The TTM LRU priority to use for @vm's private BOs.
+> + */
+> +int xe_vm_bo_priority(struct xe_vm *vm)
+> +{
+> +	int priority;
+> +
+> +	down_read(&vm->exec_queues.lock);
+> +	priority = xe_vm_bo_priority_locked(vm);
+> +	up_read(&vm->exec_queues.lock);
+> +
+> +	return priority;
+> +}
+> +
+> +/*
+> + * Update the TTM LRU priority of all BOs private to @vm to @priority, moving
+> + * each to the tail of its new priority level's LRU list. BOs shared with
+> + * other VMs (extobjs) are left untouched.
+> + */
+> +static void xe_vm_update_bo_priority(struct xe_vm *vm, int priority)
+> +{
+> +	struct drm_gpuva *gpuva;
+> +
+> +	/*
+> +	 * vm->lock is the outer most lock and serializes against concurrent
+> +	 * VMA insertion/removal (bind/unbind), so it must be held to safely
+> +	 * walk vm->gpuvm here. xe_vm_lock() (the VM's dma-resv) is taken
+> +	 * inside it, as it protects each private BO's bo->ttm.priority.
+> +	 */
+> +	down_read(&vm->lock);
+> +	xe_vm_lock(vm, false);
+> +	drm_gpuvm_for_each_va(gpuva, &vm->gpuvm) {
+> +		struct xe_vma *vma = gpuva_to_vma(gpuva);
+> +		struct xe_bo *bo = xe_vma_bo(vma);
+> +
+> +		if (!bo || bo->vm != vm || bo->ttm.priority == priority)
+> +			continue;
+> +
+> +		xe_bo_update_ttm_priority(bo, priority);
+> +	}
+> +	xe_vm_unlock(vm);
+> +	up_read(&vm->lock);
+> +}
+> +
+>   /**
+>    * xe_vm_add_exec_queue() - Add exec queue to VM
+>    * @vm: The VM.
+> @@ -4955,6 +5070,7 @@ int xe_vm_alloc_cpu_addr_mirror_vma(struct xe_vm *vm, uint64_t start, uint64_t r
+>   void xe_vm_add_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q)
+>   {
+>   	struct xe_device *xe = vm->xe;
+> +	int priority;
+>   
+>   	/* User VMs and queues only */
+>   	xe_assert(xe, !(q->flags & EXEC_QUEUE_FLAG_KERNEL));
+> @@ -4972,7 +5088,10 @@ void xe_vm_add_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q)
+>   	if (q->sched_props.priority >= XE_EXEC_QUEUE_PRIORITY_LOW &&
+>   	    q->sched_props.priority <= XE_EXEC_QUEUE_PRIORITY_HIGH)
+>   		++vm->exec_queues.priority_count[q->sched_props.priority];
+> +	priority = xe_vm_bo_priority_locked(vm);
+>   	up_write(&vm->exec_queues.lock);
+> +
+> +	xe_vm_update_bo_priority(vm, priority);
+>   }
+>   
+>   /**
+> diff --git a/drivers/gpu/drm/xe/xe_vm.h b/drivers/gpu/drm/xe/xe_vm.h
+> index c5b900f38ded..64d3665bb05a 100644
+> --- a/drivers/gpu/drm/xe/xe_vm.h
+> +++ b/drivers/gpu/drm/xe/xe_vm.h
+> @@ -305,6 +305,7 @@ void xe_vm_kill(struct xe_vm *vm, bool unlocked);
+>   
+>   void xe_vm_add_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q);
+>   void xe_vm_remove_exec_queue(struct xe_vm *vm, struct xe_exec_queue *q);
+> +int xe_vm_bo_priority(struct xe_vm *vm);
+>   
+>   /**
+>    * xe_vm_assert_held(vm) - Assert that the vm's reservation object is held.
+
