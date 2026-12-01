@@ -2,164 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C849606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 02:58:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lg5H+vLA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F9C606A31A
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 03:18:27 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F14C310E0D0;
-	Tue,  1 Dec 2026 02:58:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B938810E0D0;
- Tue,  1 Dec 2026 02:58:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796093905; x=1827629905;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=CsVo8igfvBLhmC7nl/+c0G1YxP+MJf1nNgFzUCTYxIk=;
- b=Lg5H+vLA9SPhfuy7jXAQHQKb4Gd6hTWRDqMD4VTorwAK3C7EIfVK//ja
- NhyrR/zyxXshMPRbf0uMReADSLxkuaLwgGHn5+XZEYSHKFUdQqGVzk78g
- fsWNYQ65R/z9kq1js+rCtFrPVm1AJSRdM0kHuwLp1shSS4tw4gy5GO2ol
- OvOw0u6BbkK9M88snrzrZgZz60/QSmO/JhRAuRRPSC0nFqAICpsIufS23
- Ux8/cONR72Ak/HGf/mvgyVniHpxSJ70AD5A4xQTcBA4gLvq0UsQjvvLss
- kyK04Ug1vC5zz/fhRMFxIRR2IDF6YcCJaZxZM9DY1X+NOVXKe0ZviOaqK Q==;
-X-CSE-ConnectionGUID: pU+LrRwiRIuo5J52MOd0yQ==
-X-CSE-MsgGUID: eynhs1WUSb2MwvDVs4uIsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4913654"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4913654"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 18:58:19 -0800
-X-CSE-ConnectionGUID: PXWP2wbYR/WabiO78InBfQ==
-X-CSE-MsgGUID: YqNhU7snQUeWnIPKKEApkw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="15096441"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 18:58:18 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 18:58:18 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 18:58:18 -0800
-Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.64) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 18:58:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jQLdCumbZdrFIsdWfuKroY4lK8jVIWaVuAU/FwwcJlLaX7eXMn5l+R0OTK9XOZ3XkdB0fMtlljm/xeGXxznBM+RxvFC1ywwQIwtqNWzgTKPsEP8dqn9bjjxMxtbSVyzrc5ywIpG3WVFwAuVUWEnvxzkC/CKULkotMkNC8WAqHvRh4GaKFT7clgkjpWLn0a8cU8T3PEXnFLqkpbEpKmsrbAZgk5NWSSIvQg3ImK9Qc6tkYdQ0giakAK5AqqdOAcNa0V5qrPxJVLQF1WX8wSeetd/mq2mCzsSoi2YuGiWKlQczpmsJeZmZ0ReoHDlpdDpxoxp/QCrW/tHazH/glqevkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CsVo8igfvBLhmC7nl/+c0G1YxP+MJf1nNgFzUCTYxIk=;
- b=EwI13F6K0odORMBNdSX3u3ijOYZdEKIhwqv1Bl1YBEY/P6HdHwtBHta4PY6DMeOCW3Bd7kuridtwT4+OBVK0wtw2y9d0qmNRIHzkYlhCwAlL0zfrFNkC5eBaSc97Vun0WicWDX0KO36MyGHgseNwpOuYHOPeBGOrdLZONS/2/rfsXsHAXnegWMOblS+RUJ15w4/t0qJpyel0zG4Aep2wh0id82catZJeHCJpBDHbIeQqdOsHqSp9TCvbYuYW5r6QKglDcZhgH7OEpAHVp/nSEXZU6SoLguOR3HAl8AYkq9nAhTlq7paLnTRCoMAPkdblgpsllKahrDANnVIeHbfHKg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::5b) by PH7PR11MB7569.namprd11.prod.outlook.com
- (2603:10b6:510:273::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
- 02:58:10 +0000
-Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
- ([fe80::19f5:13eb:df52:68ff]) by DS4PPFE901A304F.namprd11.prod.outlook.com
- ([fe80::19f5:13eb:df52:68ff%8]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 02:58:07 +0000
-From: "Kandpal, Suraj" <suraj.kandpal@intel.com>
-To: "Kahola, Mika" <mika.kahola@intel.com>, "intel-gfx@lists.freedesktop.org"
- <intel-gfx@lists.freedesktop.org>, "intel-xe@lists.freedesktop.org"
- <intel-xe@lists.freedesktop.org>
-CC: "Deak, Imre" <imre.deak@intel.com>, "Syrjala, Ville"
- <ville.syrjala@intel.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH v2] drm/i915/pps: Reject eDP ports whose PPS is already in
- use
-Thread-Topic: [PATCH v2] drm/i915/pps: Reject eDP ports whose PPS is already
- in use
-Thread-Index: AQHdfJTpo0SO8EpWYE2NcSf9OjWIX7dGXI2AgAEptPA=
-Date: Tue, 1 Dec 2026 02:58:07 +0000
-Message-ID: <DS4PPFE901A304F54B45AA4619946EBBDF7E34D2@DS4PPFE901A304F.namprd11.prod.outlook.com>
-References: <20261123050422.3130438-1-suraj.kandpal@intel.com>
- <20261125042428.13167-1-suraj.kandpal@intel.com>
- <MW4PR11MB6570099276B3419EB39DC81DEF4E2@MW4PR11MB6570.namprd11.prod.outlook.com>
-In-Reply-To: <MW4PR11MB6570099276B3419EB39DC81DEF4E2@MW4PR11MB6570.namprd11.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PPFE901A304F:EE_|PH7PR11MB7569:EE_
-x-ms-office365-filtering-correlation-id: b2527c83-eb79-42d1-8d96-08df4f56ed50
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|56012099006|38070700021|11063799006|261022075727099003|261022105027099003|261026140227099003|261021123027099003|261028144727099003|10067099003|261021121427099003|261026121527099003|261009223027099003|18002099003|22082099003|261102123227099003|4143699003|3023799007;
-x-microsoft-antispam-message-info: Hiabkhhs1OiSoYOeapgS6MW/l4wXoryqK9N5K3omMgCNeYI1Wl/WLdvJ8FcHd5pYaZv6f9Dq3VMY7FlWpjhnT71bv3DTZW7680mCmkLvtC3fbGDwRJqGr88IpsjD4So1eh2s9PTpHhh6RsbMW74vRuwIAro6A5oBD3GScv6WZvcu4VrXmGjNfxE0tiNk4ARZ4LOtnimcTdMpcc6uF02UbGs8Yl4qTrlY2kyojkVtUlFYegSjRiCs9HhdLv1qwhB6vA/9B1SScXlLhpQMARdi2k5iywO0X6KdMWkdgWJx9mtxs5YE0PAQdjIPVZ3M+VF0QxcVNs276XzUvahSHSzmowFmu+HtOFZIgK6QewgJFKYtBbpDUc5ma/rTLdNXq9f7GSxg+oSDwXYoSQbBThuY4YlMhbp2/+Re3Wp3Z64CZKJLF4WJI1Algp46SQluN+IUP05okyJnBBitprIhMjv38jLfcrOi65S2RKvcpJIAf5r7cN8wpCl4y9UowkmgPMbO3vCelodqzrvdg95kNCNuYz+a7vICiFTWDMyHOPnstEO6qX9xfUdWEzyo7Ot595FUsjhgjvGSOd/YdBmQhDfG5Cj8Dk+fBkMLRAhztrVb3ZJTof69k0cCbgTOyUDVxWNqiSGUM96W13zGDW9N+wn218jTNIs2PgYOgTOmlaBgqiA=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS4PPFE901A304F.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(56012099006)(38070700021)(11063799006)(261022075727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261028144727099003)(10067099003)(261021121427099003)(261026121527099003)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(4143699003)(3023799007);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UzB5SVZpanJRa0kyejJONFlZY0lIazFrZVFxenFkNzlSL1R5aFFxWk1QV2ts?=
- =?utf-8?B?NnQyMjd5c2twWjNFYmZkSC9mQ3lZMytSejlrSW1FSEhSTytXWktQQWhQem1L?=
- =?utf-8?B?QjVqT1RkTStGVTNSOXVoZDZCTm1pUlVjL1FBWjNqYmlaSnlUOTJPNFZjMFE2?=
- =?utf-8?B?eFBDc0ZBZ3MzVVlVSVlaV1M5VkZZUnRLMTBoR0k0NlpWemEyZXU4TEFML0pp?=
- =?utf-8?B?SnhkcDdJc04rYTlmSWFXbm0vUUswcEZQUU03cjVaWHI0cUlRbGFTK1l2dDJI?=
- =?utf-8?B?amdRd0dZRVFrTWExMEdFNzQvSE9xbkVmSHR6MG1vRno0ZFF2SUdMMHQyUlFj?=
- =?utf-8?B?czdLQ2NEL3lJRGVjdkNWdkpVdnYvMS9BL0pQdXFhZ1FPYnNhUjl3OVAwRGdW?=
- =?utf-8?B?QlJVQytkY1NSa1BxUVJZRGtCSHAxN1BqZGpIZG95SEFTMGZWQWVHbnFaYzFn?=
- =?utf-8?B?dEIzRVM2dzhVSmNRZG4zckw1d2htWExJb3o2OUlHNytKY3hyaFdmTmZUQ2tS?=
- =?utf-8?B?Tm1VNDJHcHM2UGhpVDRCVnJURld6MEswMGVrMUVRRVU2MGY0UW9mSDBkNlJ4?=
- =?utf-8?B?R1FKZXdZMjh4NysyZExPVWMwcGZvTFhPYjF6N2gxUUF6aThlcnhWMUhvMEVC?=
- =?utf-8?B?VG5uVVNtaFg4aXd6amQ5WWJPTk5yczFyeVRuTUZZdmdnVWppUHdwV3JkUURu?=
- =?utf-8?B?L0xDSE1JME1BSUVaa1RrMDhiMkh3amxBOEhESG5hNDVFR1hiazlKOGRVSDd5?=
- =?utf-8?B?bVU0SGNkdzVxQjE3VStuQlJIR3V6djAyQ1JnUFl1ODZJeHRoR0RXd2RwaU9y?=
- =?utf-8?B?VjJYRm8zYXphck9rUDllMDJpNEZwaVd4clRHalpHVzloamlPNUZpS3R1VXpr?=
- =?utf-8?B?WktRVGNJYUlqditTZGJPZk5FeWlFSG11c1hqNmt3YXNhNGsydjFuL2tiZEhN?=
- =?utf-8?B?d1FLWExuNEowaElSY25ZMTEvSERrcllUb0NQbWVqOVlHL1ZWdE02ZUZjOWNj?=
- =?utf-8?B?MDRWVGNPbzBtMnl0UjhiMTk3RlVaTWJkSXV5ZHRzVzRSSjFnTDBudmd1blMw?=
- =?utf-8?B?eEFqTTkxTUdmUnBnc21IVDlxbnpESWZ2aG55cFJUdmJDOUovU3Frd3ByNmMy?=
- =?utf-8?B?R0g4bGZyUktoNlVnNGhSY1o1WVMwU2JpVzlsVE1mcWhTS3ZKb2FOdDNvT05s?=
- =?utf-8?B?TTRlR1BrMEh5aHBYTUhZdmliOHg5VEpqVVRaZTBZci9BU0VUOXFFRkR0czQ1?=
- =?utf-8?B?UmU4NSs1M0pSZ051TlUzVGdkWldGa2pBQVJ4RURHeXRVeXJCQndhcERLMVVZ?=
- =?utf-8?B?azhqMFE3YkxpZTlUM1pZd1FKUEtHczRycU9RU3RLNFdBbjZpbUVZWTR6dWRv?=
- =?utf-8?B?V0VSaEMxekwveS9zaVdQYmxzU0JDU21TOHkrUnhPMHJRL043TjdvK3FVNFRa?=
- =?utf-8?B?YzA0LzNTc3pkZEExNThMcTNxUE04K1lPTWExMUtKYzVzd3lvSlliZHVNTWxt?=
- =?utf-8?B?a1NrSlZvajlzTUNJc3dhTktrcDlKZmFCZmtjVGpiK2VNZjJoQU9KbHBPYTFO?=
- =?utf-8?B?L2pBNDliYXBvaGhZRzA2M3l3YXJYWlRBWmJZbkZZS0o3a0x6b0VnUTg1N0NY?=
- =?utf-8?B?TEI2bzBzcXV1ZEZxMWZRTUN3UkVDNytIWmdGSzd3QXIxdG9ZemlPd3VKb1lH?=
- =?utf-8?B?REd4dVZBYlNReE5DMExtb1BZNEpOVTVRaXMzTGpPWFNGZEc0Y09zNTNtNkxL?=
- =?utf-8?B?Ylh2MThZa1hxS0llWEtNbE4xL3lJSW1IVUdlWHF5RVdBQVUreTQvOWhtQzBv?=
- =?utf-8?B?UmFKVjMzWGR4QmhCRFIxZkVkRDRzTlFoZDJSU2FsMk9sWmtaUCtlcjhvV0ZD?=
- =?utf-8?B?THF0bVRoN3VjSE0rVVN4ejRrbXBSYkFBVUI1SnhhTVh0VVVuWnB6c2xMSDhK?=
- =?utf-8?B?VVkvUyt2WjBGYzJHdjg2a0VCZWN5cHdvWmxWbHJ2bnRYZnZKWTNSWmJUVktN?=
- =?utf-8?B?bmxPRHlDdVdMVVp4M0hJNDNsa3hzV21GQkZiM1pRdDF2eU5Wc3hrc1hsYnI0?=
- =?utf-8?B?bG1MREFiMmtIeS9QSVZJZnA2UW8vSmZkL2JyZnE0QS9nSUw2V2VYMSsyZnJK?=
- =?utf-8?B?enc2YkFmbk1MbDFHaWh3TG1pbEY1YW5ZTWgrVy9veVZkUXdOdmVvY2l3WEhZ?=
- =?utf-8?B?OE1DWDJ5QkUxb3JkWXIvOVdRRFpBYm93b3FmclhKeSs3REttc1NkaTdiWm1N?=
- =?utf-8?B?L1Rmd21HTTliemsvMy9reG9Ldm5rNEdzWDVlZUhaYjhRVUJYRThrZXpueUpI?=
- =?utf-8?B?OVViOUNvVE5BOU9mTEJtTHBSOTR4bk9iS01jYkwxVW1OMWtRS1g2dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4B3D210E03E;
+	Tue,  1 Dec 2026 03:18:27 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC3F410E03E;
+ Tue,  1 Dec 2026 03:18:25 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============3891976999066649543=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: k5m0lTrUiF2cYcCIBwFIxenoI/AQRp0vM5hmK5JCZEJzsR7lOD/Z5IAJRtlAU6KJWJ/WnfCKkGtsNKGRkSQIZEjcTA6hWM9KgRR9505Q5U9tYmAxiUCOoORNBXVPLOS029xNy04Up3HhkZ1+M+sbw1fC2deKklyab1QiuEovE37TzmWTyZOWBhZk62b+8TwY5oYSeavsVIdJSQmmMC3Zsophx0vwMfKLSZZISh9F1ElOnp9x6M6Mab8YyUVK7a/EJMI9hcWcuuzLqUkhjWwzALBP9SZsE7A72e+2rGqSzp/XJGgpvv/Sx0tLOXUF+w8XQbu7gyxKLsS0gg/z+iHJcQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPFE901A304F.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b2527c83-eb79-42d1-8d96-08df4f56ed50
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:58:07.6467 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 9W16ZWgdoU80a4S6JkajX3p2r+hYm8DRRg+KyBSrz/DrLLxpvrr8qpQ00gajraKMhRbT5nxQjxbYSlRbDuIVoQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7569
-X-OriginatorOrg: intel.com
+Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EFULL=3A_failure_for_drm/xe=3A_Expose_retired_V?=
+ =?utf-8?q?RAM_pages_via_drm-ras_=28rev7=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Aravind Iddamsetty" <aravind.iddamsetty@linux.intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 01 Dec 2026 03:18:25 -0000
+Message-ID: <179609510575.14855.13768805824723999135@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <cover.1796060999.git.rodrigo.vivi@intel.com>
+In-Reply-To: <cover.1796060999.git.rodrigo.vivi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -169,160 +33,1578 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBTdWJqZWN0OiBSRTogW1BBVENIIHYyXSBkcm0vaTkxNS9wcHM6IFJlamVjdCBlRFAgcG9ydHMg
-d2hvc2UgUFBTIGlzIGFscmVhZHkgaW4NCj4gdXNlDQo+IA0KPiA+IC0tLS0tT3JpZ2luYWwgTWVz
-c2FnZS0tLS0tDQo+ID4gRnJvbTogS2FuZHBhbCwgU3VyYWogPHN1cmFqLmthbmRwYWxAaW50ZWwu
-Y29tPg0KPiA+IFNlbnQ6IFdlZG5lc2RheSwgMjUgTm92ZW1iZXIgMjAyNiA2LjI0DQo+ID4gVG86
-IGludGVsLWdmeEBsaXN0cy5mcmVlZGVza3RvcC5vcmc7IGludGVsLXhlQGxpc3RzLmZyZWVkZXNr
-dG9wLm9yZw0KPiA+IENjOiBEZWFrLCBJbXJlIDxpbXJlLmRlYWtAaW50ZWwuY29tPjsgU3lyamFs
-YSwgVmlsbGUNCj4gPiA8dmlsbGUuc3lyamFsYUBpbnRlbC5jb20+OyBLYWhvbGEsIE1pa2EgPG1p
-a2Eua2Fob2xhQGludGVsLmNvbT47DQo+ID4gS2FuZHBhbCwgU3VyYWogPHN1cmFqLmthbmRwYWxA
-aW50ZWwuY29tPjsgc3RhYmxlQHZnZXIua2VybmVsLm9yZw0KPiA+IFN1YmplY3Q6IFtQQVRDSCB2
-Ml0gZHJtL2k5MTUvcHBzOiBSZWplY3QgZURQIHBvcnRzIHdob3NlIFBQUyBpcw0KPiA+IGFscmVh
-ZHkgaW4gdXNlDQo+ID4NCj4gPiBTb21lIFZCVHMgZGVjbGFyZSBhbiB1bnBvcHVsYXRlZCBlRFAg
-cG9ydCBuZXh0IHRvIHRoZSByZWFsIHBhbmVsIGFuZA0KPiA+IGFzc2lnbiBib3RoIHRoZSBzYW1l
-IFBQUy4gVGhlIGdob3N0IHBvcnQgYWRvcHRzIHRoZSBWREQgYml0IHRoZSByZWFsDQo+ID4gcG9y
-dCB0dXJuZWQgb24sIGFuZCB3aGVuIGl0cyBEUENEIHJlYWQgZmFpbHMgaXQgY2xlYXJzIEVEUF9G
-T1JDRV9WREQNCj4gPiB1bmRlcm5lYXRoIHRoZSByZWFsIHBvcnQuIFRoZSByZWFsIHBvcnQncyBW
-REQgcmVmZXJlbmNlIGlzIHRoZW4gbmV2ZXINCj4gPiByZWxlYXNlZCwgbGVha2luZyBhbiBBVVgg
-cG93ZXIgZG9tYWluIHJlZmVyZW5jZSBhbmQgYSBydW50aW1lIFBNDQo+ID4gd2FrZWxvY2s6DQo+
-ID4NCj4gPiAgIGRybV9XQVJOX09OKGludGVsX2RwLT5wcHMudmRkX3dha2VyZWYpDQo+ID4gICBp
-OTE1IHJhdy13YWtlcmVmcz0xIHdha2Vsb2Nrcz0xIG9uIGNsZWFudXANCj4gPg0KPiA+IFJlamVj
-dCBhbiBlRFAgcG9ydCBpbiBwcHNfaW5pdGlhbF9zZXR1cCgpIGlmIGFub3RoZXIgZURQIHBvcnQg
-YWxyZWFkeQ0KPiA+IHVzZXMgaXRzIFBQUywgYmVmb3JlIHRvdWNoaW5nIHRoZSBQUFMsIGFuZCBk
-b24ndCBwaWNrIGEgUFBTIHRoYXQgaXMgaW4NCj4gPiB1c2Ugd2hlbiB0aGUgVkJUIGRvZXNuJ3Qg
-c2F5IHdoaWNoIG9uZSB0byB1c2UuDQo+ID4NCj4gPiBGaXhlczogYmEyMWJiMjQ4MTBmICgiZHJt
-L2k5MTU6IFJlamVjdCB1bnVzYWJsZSBwb3dlciBzZXF1ZW5jZXJzIikNCj4gPiBDbG9zZXM6DQo+
-ID4gaHR0cHM6Ly9naXRsYWIuZnJlZWRlc2t0b3Aub3JnL2RybS9pOTE1L2tlcm5lbC8tL3dvcmtf
-aXRlbXMvMTcyMzINCj4gPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZyAjIHY3LjArDQo+IA0K
-PiBSZXZpZXdlZC1ieTogTWlrYSBLYWhvbGEgPG1pa2Eua2Fob2xhQGludGVsLmNvbT4NCg0KVGhh
-bmtzIGZvciB0aGUgcmV2aWV3IG1lcmdlZCB0byBkcm0taW50ZWwtbmV4dA0KDQpSZWdhcmRzLA0K
-U3VyYWogS2FuZHBhbA0KPiANCj4gPiBTaWduZWQtb2ZmLWJ5OiBTdXJhaiBLYW5kcGFsIDxzdXJh
-ai5rYW5kcGFsQGludGVsLmNvbT4NCj4gPiAtLS0NCj4gPiB2MS0+djI6DQo+ID4gLVJlamVjdCB0
-aGUgcG9ydCBpbiBwcHNfaW5pdGlhbF9zZXR1cCgpIGJhc2VkIG9uIHBwc19pZHggaW5zdGVhZCBv
-Zg0KPiA+IHRyYWNraW5nIFZERCBvd25lcnNoaXAgKFZpbGxlKQ0KPiA+DQo+ID4gIGRyaXZlcnMv
-Z3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYyAgfCAxMiArKysrLQ0KPiA+IGRyaXZlcnMv
-Z3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfcHBzLmMgfCA1NyArKysrKysrKysrKysrKysrKyst
-LS0tLS0NCj4gPiBkcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX3Bwcy5oIHwgIDIg
-Ky0NCj4gPiAgMyBmaWxlcyBjaGFuZ2VkLCA1NiBpbnNlcnRpb25zKCspLCAxNSBkZWxldGlvbnMo
-LSkNCj4gPg0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2lu
-dGVsX2RwLmMNCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYw0K
-PiA+IGluZGV4IGVmMTY0YTc5NzYxOC4uMWJkNWU0YzZiZjVmIDEwMDY0NA0KPiA+IC0tLSBhL2Ry
-aXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYw0KPiA+ICsrKyBiL2RyaXZlcnMv
-Z3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHAuYw0KPiA+IEBAIC03MjM4LDYgKzcyMzgsNyBA
-QCBzdGF0aWMgYm9vbCBpbnRlbF9lZHBfaW5pdF9jb25uZWN0b3Ioc3RydWN0IGludGVsX2RwDQo+
-ICppbnRlbF9kcCwNCj4gPiAgCXN0cnVjdCBpbnRlbF9lbmNvZGVyICplbmNvZGVyID0gJmRwX3Rv
-X2RpZ19wb3J0KGludGVsX2RwKS0+YmFzZTsNCj4gPiAgCWJvb2wgaGFzX2RwY2Q7DQo+ID4gIAlj
-b25zdCBzdHJ1Y3QgZHJtX2VkaWQgKmRybV9lZGlkOw0KPiA+ICsJaW50IHJldDsNCj4gPg0KPiA+
-ICAJaWYgKCFpbnRlbF9kcF9pc19lZHAoaW50ZWxfZHApKQ0KPiA+ICAJCXJldHVybiB0cnVlOw0K
-PiA+IEBAIC03MjYwLDcgKzcyNjEsMTUgQEAgc3RhdGljIGJvb2wgaW50ZWxfZWRwX2luaXRfY29u
-bmVjdG9yKHN0cnVjdA0KPiBpbnRlbF9kcCAqaW50ZWxfZHAsDQo+ID4gIAlpbnRlbF9iaW9zX2lu
-aXRfcGFuZWxfZWFybHkoZGlzcGxheSwgJmNvbm5lY3Rvci0+cGFuZWwsDQo+ID4gIAkJCQkgICAg
-ZW5jb2Rlci0+ZGV2ZGF0YSk7DQo+ID4NCj4gPiAtCWlmICghaW50ZWxfcHBzX2luaXQoaW50ZWxf
-ZHApKSB7DQo+ID4gKwlyZXQgPSBpbnRlbF9wcHNfaW5pdChpbnRlbF9kcCk7DQo+ID4gKwlpZiAo
-cmV0ID09IC1FQlVTWSkgew0KPiA+ICsJCWRybV9pbmZvKGRpc3BsYXktPmRybSwNCj4gPiArCQkJ
-ICJbRU5DT0RFUjolZDolc10gUFBTIGFscmVhZHkgaW4gdXNlLCBkaXNhYmxpbmcNCj4gZURQXG4i
-LA0KPiA+ICsJCQkgZW5jb2Rlci0+YmFzZS5iYXNlLmlkLCBlbmNvZGVyLT5iYXNlLm5hbWUpOw0K
-PiA+ICsJCWdvdG8gb3V0X2ZpbmlfcGFuZWw7DQo+ID4gKwl9DQo+ID4gKw0KPiA+ICsJaWYgKHJl
-dCkgew0KPiA+ICAJCWRybV9pbmZvKGRpc3BsYXktPmRybSwNCj4gPiAgCQkJICJbRU5DT0RFUjol
-ZDolc10gdW51c2FibGUgUFBTLCBkaXNhYmxpbmcgZURQXG4iLA0KPiA+ICAJCQkgZW5jb2Rlci0+
-YmFzZS5iYXNlLmlkLCBlbmNvZGVyLT5iYXNlLm5hbWUpOyBAQCAtDQo+IDczOTEsNiArNzQwMCw3
-IEBADQo+ID4gc3RhdGljIGJvb2wgaW50ZWxfZWRwX2luaXRfY29ubmVjdG9yKHN0cnVjdCBpbnRl
-bF9kcCAqaW50ZWxfZHAsDQo+ID4NCj4gPiAgb3V0X3ZkZF9vZmY6DQo+ID4gIAlpbnRlbF9wcHNf
-dmRkX29mZl9zeW5jKGludGVsX2RwKTsNCj4gPiArb3V0X2ZpbmlfcGFuZWw6DQo+ID4gIAlpbnRl
-bF9iaW9zX2ZpbmlfcGFuZWwoJmNvbm5lY3Rvci0+cGFuZWwpOw0KPiA+DQo+ID4gIAlyZXR1cm4g
-ZmFsc2U7DQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50
-ZWxfcHBzLmMNCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfcHBzLmMN
-Cj4gPiBpbmRleCA0NDJiMDA0OTFhODguLmNiMjQwYjdkNGFjZiAxMDA2NDQNCj4gPiAtLS0gYS9k
-cml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX3Bwcy5jDQo+ID4gKysrIGIvZHJpdmVy
-cy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9wcHMuYw0KPiA+IEBAIC0zODQsMTIgKzM4NCwz
-NCBAQCBzdGF0aWMgYm9vbCBpbnRlbF9wcHNfaXNfdmFsaWQoc3RydWN0IGludGVsX2RwDQo+ICpp
-bnRlbF9kcCkNCj4gPiAgCXJldHVybiB0cnVlOw0KPiA+ICB9DQo+ID4NCj4gPiArc3RhdGljIGJv
-b2wgcHBzX2luX3VzZShzdHJ1Y3QgaW50ZWxfZHAgKmludGVsX2RwLCBpbnQgcHBzX2lkeCkgew0K
-PiA+ICsJc3RydWN0IGludGVsX2Rpc3BsYXkgKmRpc3BsYXkgPSB0b19pbnRlbF9kaXNwbGF5KGlu
-dGVsX2RwKTsNCj4gPiArCXN0cnVjdCBpbnRlbF9lbmNvZGVyICplbmNvZGVyOw0KPiA+ICsNCj4g
-PiArCWZvcl9lYWNoX2ludGVsX2RwKGRpc3BsYXktPmRybSwgZW5jb2Rlcikgew0KPiA+ICsJCXN0
-cnVjdCBpbnRlbF9kcCAqZHAgPSBlbmNfdG9faW50ZWxfZHAoZW5jb2Rlcik7DQo+ID4gKw0KPiA+
-ICsJCWlmIChkcCA9PSBpbnRlbF9kcCB8fCBlbmNvZGVyLT50eXBlICE9IElOVEVMX09VVFBVVF9F
-RFApDQo+ID4gKwkJCWNvbnRpbnVlOw0KPiA+ICsNCj4gPiArCQlpZiAoZHAtPnBwcy5wcHNfaWR4
-ID09IHBwc19pZHgpDQo+ID4gKwkJCXJldHVybiB0cnVlOw0KPiA+ICsJfQ0KPiA+ICsNCj4gPiAr
-CXJldHVybiBmYWxzZTsNCj4gPiArfQ0KPiA+ICsNCj4gPiAgc3RhdGljIGludA0KPiA+IC1ieHRf
-aW5pdGlhbF9wcHNfaWR4KHN0cnVjdCBpbnRlbF9kaXNwbGF5ICpkaXNwbGF5LCBwcHNfY2hlY2sg
-Y2hlY2spDQo+ID4gK2J4dF9pbml0aWFsX3Bwc19pZHgoc3RydWN0IGludGVsX2RwICppbnRlbF9k
-cCwgcHBzX2NoZWNrIGNoZWNrKQ0KPiA+ICB7DQo+ID4gKwlzdHJ1Y3QgaW50ZWxfZGlzcGxheSAq
-ZGlzcGxheSA9IHRvX2ludGVsX2Rpc3BsYXkoaW50ZWxfZHApOw0KPiA+ICAJaW50IHBwc19pZHgs
-IHBwc19udW0gPSBpbnRlbF9udW1fcHBzKGRpc3BsYXkpOw0KPiA+DQo+ID4gIAlmb3IgKHBwc19p
-ZHggPSAwOyBwcHNfaWR4IDwgcHBzX251bTsgcHBzX2lkeCsrKSB7DQo+ID4gKwkJaWYgKHBwc19p
-bl91c2UoaW50ZWxfZHAsIHBwc19pZHgpKQ0KPiA+ICsJCQljb250aW51ZTsNCj4gPiArDQo+ID4g
-IAkJaWYgKGNoZWNrKGRpc3BsYXksIHBwc19pZHgpKQ0KPiA+ICAJCQlyZXR1cm4gcHBzX2lkeDsN
-Cj4gPiAgCX0NCj4gPiBAQCAtMzk3LDcgKzQxOSw3IEBAIGJ4dF9pbml0aWFsX3Bwc19pZHgoc3Ry
-dWN0IGludGVsX2Rpc3BsYXkgKmRpc3BsYXksDQo+IHBwc19jaGVjayBjaGVjaykNCj4gPiAgCXJl
-dHVybiAtMTsNCj4gPiAgfQ0KPiA+DQo+ID4gLXN0YXRpYyBib29sDQo+ID4gK3N0YXRpYyBpbnQN
-Cj4gPiAgcHBzX2luaXRpYWxfc2V0dXAoc3RydWN0IGludGVsX2RwICppbnRlbF9kcCkgIHsNCj4g
-PiAgCXN0cnVjdCBpbnRlbF9kaXNwbGF5ICpkaXNwbGF5ID0gdG9faW50ZWxfZGlzcGxheShpbnRl
-bF9kcCk7IEBADQo+ID4gLTQwOCw3ICs0MzAsNyBAQCBwcHNfaW5pdGlhbF9zZXR1cChzdHJ1Y3Qg
-aW50ZWxfZHAgKmludGVsX2RwKQ0KPiA+DQo+ID4gIAlpZiAoZGlzcGxheS0+cGxhdGZvcm0udmFs
-bGV5dmlldyB8fCBkaXNwbGF5LT5wbGF0Zm9ybS5jaGVycnl2aWV3KSB7DQo+ID4gIAkJdmx2X2lu
-aXRpYWxfcG93ZXJfc2VxdWVuY2VyX3NldHVwKGludGVsX2RwKTsNCj4gPiAtCQlyZXR1cm4gdHJ1
-ZTsNCj4gPiArCQlyZXR1cm4gMDsNCj4gPiAgCX0NCj4gPg0KPiA+ICAJLyogZmlyc3QgYXNrIHRo
-ZSBWQlQgKi8NCj4gPiBAQCAtNDIyLDEzICs0NDQsMTUgQEAgcHBzX2luaXRpYWxfc2V0dXAoc3Ry
-dWN0IGludGVsX2RwICppbnRlbF9kcCkNCj4gPg0KPiA+ICAJLyogVkJUIHdhc24ndCBwYXJzZWQg
-eWV0PyBwaWNrIG9uZSB3aGVyZSB0aGUgcGFuZWwgaXMgb24gKi8NCj4gPiAgCWlmIChpbnRlbF9k
-cC0+cHBzLnBwc19pZHggPCAwKQ0KPiA+IC0JCWludGVsX2RwLT5wcHMucHBzX2lkeCA9IGJ4dF9p
-bml0aWFsX3Bwc19pZHgoZGlzcGxheSwNCj4gcHBzX2hhc19wcF9vbik7DQo+ID4gKwkJaW50ZWxf
-ZHAtPnBwcy5wcHNfaWR4ID0gYnh0X2luaXRpYWxfcHBzX2lkeChpbnRlbF9kcCwNCj4gPiArcHBz
-X2hhc19wcF9vbik7DQo+ID4gIAkvKiBkaWRuJ3QgZmluZCBvbmU/IHBpY2sgb25lIHdoZXJlIHZk
-ZCBpcyBvbiAqLw0KPiA+ICAJaWYgKGludGVsX2RwLT5wcHMucHBzX2lkeCA8IDApDQo+ID4gLQkJ
-aW50ZWxfZHAtPnBwcy5wcHNfaWR4ID0gYnh0X2luaXRpYWxfcHBzX2lkeChkaXNwbGF5LA0KPiBw
-cHNfaGFzX3ZkZF9vbik7DQo+ID4gKwkJaW50ZWxfZHAtPnBwcy5wcHNfaWR4ID0gYnh0X2luaXRp
-YWxfcHBzX2lkeChpbnRlbF9kcCwNCj4gPiArcHBzX2hhc192ZGRfb24pOw0KPiA+ICAJLyogZGlk
-bid0IGZpbmQgb25lPyBwaWNrIGFueSAqLw0KPiA+ICAJaWYgKGludGVsX2RwLT5wcHMucHBzX2lk
-eCA8IDApIHsNCj4gPiAtCQlpbnRlbF9kcC0+cHBzLnBwc19pZHggPSBieHRfaW5pdGlhbF9wcHNf
-aWR4KGRpc3BsYXksIHBwc19hbnkpOw0KPiA+ICsJCWludGVsX2RwLT5wcHMucHBzX2lkeCA9IGJ4
-dF9pbml0aWFsX3Bwc19pZHgoaW50ZWxfZHAsIHBwc19hbnkpOw0KPiA+ICsJCWlmIChpbnRlbF9k
-cC0+cHBzLnBwc19pZHggPCAwKQ0KPiA+ICsJCQlyZXR1cm4gLUVCVVNZOw0KPiA+DQo+ID4gIAkJ
-ZHJtX2RiZ19rbXMoZGlzcGxheS0+ZHJtLA0KPiA+ICAJCQkgICAgIltFTkNPREVSOiVkOiVzXSBu
-byBpbml0aWFsIHBvd2VyIHNlcXVlbmNlciwNCj4gYXNzdW1pbmcgJXNcbiIsDQo+ID4gQEAgLTQ0
-MSw3ICs0NjUsMTMgQEAgcHBzX2luaXRpYWxfc2V0dXAoc3RydWN0IGludGVsX2RwICppbnRlbF9k
-cCkNCj4gPiAgCQkJICAgIHBwc19uYW1lKGludGVsX2RwKSk7DQo+ID4gIAl9DQo+ID4NCj4gPiAt
-CXJldHVybiBpbnRlbF9wcHNfaXNfdmFsaWQoaW50ZWxfZHApOw0KPiA+ICsJaWYgKHBwc19pbl91
-c2UoaW50ZWxfZHAsIGludGVsX2RwLT5wcHMucHBzX2lkeCkpDQo+ID4gKwkJcmV0dXJuIC1FQlVT
-WTsNCj4gPiArDQo+ID4gKwlpZiAoIWludGVsX3Bwc19pc192YWxpZChpbnRlbF9kcCkpDQo+ID4g
-KwkJcmV0dXJuIC1FTk9ERVY7DQo+ID4gKw0KPiA+ICsJcmV0dXJuIDA7DQo+ID4gIH0NCj4gPg0K
-PiA+ICB2b2lkIHZsdl9wcHNfcmVzZXRfYWxsKHN0cnVjdCBpbnRlbF9kaXNwbGF5ICpkaXNwbGF5
-KSBAQCAtMTcwNSw5DQo+ID4gKzE3MzUsOSBAQCB2b2lkIGludGVsX3Bwc19lbmNvZGVyX3Jlc2V0
-KHN0cnVjdCBpbnRlbF9kcCAqaW50ZWxfZHApDQo+ID4gIAl9DQo+ID4gIH0NCj4gPg0KPiA+IC1i
-b29sIGludGVsX3Bwc19pbml0KHN0cnVjdCBpbnRlbF9kcCAqaW50ZWxfZHApDQo+ID4gK2ludCBp
-bnRlbF9wcHNfaW5pdChzdHJ1Y3QgaW50ZWxfZHAgKmludGVsX2RwKQ0KPiA+ICB7DQo+ID4gLQli
-b29sIHJldDsNCj4gPiArCWludCByZXQ7DQo+ID4NCj4gPiAgCWludGVsX2RwLT5wcHMuaW5pdGlh
-bGl6aW5nID0gdHJ1ZTsNCj4gPiAgCUlOSVRfREVMQVlFRF9XT1JLKCZpbnRlbF9kcC0+cHBzLnBh
-bmVsX3ZkZF93b3JrLA0KPiA+IGVkcF9wYW5lbF92ZGRfd29yayk7IEBAIC0xNzE2LDEwICsxNzQ2
-LDExIEBAIGJvb2wNCj4gPiBpbnRlbF9wcHNfaW5pdChzdHJ1Y3QgaW50ZWxfZHAgKmludGVsX2Rw
-KQ0KPiA+DQo+ID4gIAl3aXRoX2ludGVsX3Bwc19sb2NrKGludGVsX2RwKSB7DQo+ID4gIAkJcmV0
-ID0gcHBzX2luaXRpYWxfc2V0dXAoaW50ZWxfZHApOw0KPiA+IC0NCj4gPiAtCQlwcHNfaW5pdF9k
-ZWxheXMoaW50ZWxfZHApOw0KPiA+IC0JCXBwc19pbml0X3JlZ2lzdGVycyhpbnRlbF9kcCwgZmFs
-c2UpOw0KPiA+IC0JCXBwc192ZGRfaW5pdChpbnRlbF9kcCk7DQo+ID4gKwkJaWYgKHJldCAhPSAt
-RUJVU1kpIHsNCj4gPiArCQkJcHBzX2luaXRfZGVsYXlzKGludGVsX2RwKTsNCj4gPiArCQkJcHBz
-X2luaXRfcmVnaXN0ZXJzKGludGVsX2RwLCBmYWxzZSk7DQo+ID4gKwkJCXBwc192ZGRfaW5pdChp
-bnRlbF9kcCk7DQo+ID4gKwkJfQ0KPiA+ICAJfQ0KPiA+DQo+ID4gIAlyZXR1cm4gcmV0Ow0KPiA+
-IGRpZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX3Bwcy5oDQo+
-ID4gYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX3Bwcy5oDQo+ID4gaW5kZXgg
-ZjdjOTZkNzViZTQ1Li5iMWUwNGZjNzQ0YmIgMTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVycy9ncHUv
-ZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9wcHMuaA0KPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9p
-OTE1L2Rpc3BsYXkvaW50ZWxfcHBzLmgNCj4gPiBAQCAtNDMsNyArNDMsNyBAQCB2b2lkIGludGVs
-X3Bwc192ZGRfb2ZmX3N5bmMoc3RydWN0IGludGVsX2RwDQo+ID4gKmludGVsX2RwKTsgIGJvb2wg
-aW50ZWxfcHBzX2hhdmVfcGFuZWxfcG93ZXJfb3JfdmRkKHN0cnVjdCBpbnRlbF9kcA0KPiA+ICpp
-bnRlbF9kcCk7ICB2b2lkIGludGVsX3Bwc193YWl0X3Bvd2VyX2N5Y2xlKHN0cnVjdCBpbnRlbF9k
-cA0KPiA+ICppbnRlbF9kcCk7DQo+ID4NCj4gPiAtYm9vbCBpbnRlbF9wcHNfaW5pdChzdHJ1Y3Qg
-aW50ZWxfZHAgKmludGVsX2RwKTsNCj4gPiAraW50IGludGVsX3Bwc19pbml0KHN0cnVjdCBpbnRl
-bF9kcCAqaW50ZWxfZHApOw0KPiA+ICB2b2lkIGludGVsX3Bwc19pbml0X2xhdGUoc3RydWN0IGlu
-dGVsX2RwICppbnRlbF9kcCk7ICB2b2lkDQo+ID4gaW50ZWxfcHBzX2VuY29kZXJfcmVzZXQoc3Ry
-dWN0IGludGVsX2RwICppbnRlbF9kcCk7DQo+ID4NCj4gPiAtLQ0KPiA+IDIuMzQuMQ0KDQo=
+--===============3891976999066649543==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+== Series Details ==
+
+Series: drm/xe: Expose retired VRAM pages via drm-ras (rev7)
+URL   : https://patchwork.freedesktop.org/series/173066/
+State : failure
+
+== Summary ==
+
+CI Bug Log - changes from xe-6264-41979fe1393c47d339db5827da3d69da47145b42_FULL -> xe-pw-173066v7_FULL
+====================================================
+
+Summary
+-------
+
+  **FAILURE**
+
+  Serious unknown changes coming with xe-pw-173066v7_FULL absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in xe-pw-173066v7_FULL, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
+
+  
+
+Participating hosts (3 -> 3)
+------------------------------
+
+  No changes in participating hosts
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in xe-pw-173066v7_FULL:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-c-dp-2-xv30:
+    - shard-bmg:          [PASS][1] -> [FAIL][2] +9 other tests fail
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-c-dp-2-xv30.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-c-dp-2-xv30.html
+
+  
+Known issues
+------------
+
+  Here are the changes found in xe-pw-173066v7_FULL that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@kms_async_flips@async-flip-dpms:
+    - shard-ptl:          NOTRUN -> [DMESG-FAIL][3] ([Intel XE#1727]) +1 other test dmesg-fail
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_async_flips@async-flip-dpms.html
+
+  * igt@kms_big_fb@linear-64bpp-rotate-270:
+    - shard-lnl:          NOTRUN -> [SKIP][4] ([Intel XE#1407])
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_big_fb@linear-64bpp-rotate-270.html
+
+  * igt@kms_big_fb@y-tiled-addfb:
+    - shard-bmg:          NOTRUN -> [SKIP][5] ([Intel XE#2328] / [Intel XE#7367])
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_big_fb@y-tiled-addfb.html
+
+  * igt@kms_big_fb@yf-tiled-32bpp-rotate-0:
+    - shard-lnl:          NOTRUN -> [SKIP][6] ([Intel XE#1124])
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_big_fb@yf-tiled-32bpp-rotate-0.html
+
+  * igt@kms_big_fb@yf-tiled-max-hw-stride-64bpp-rotate-0-async-flip:
+    - shard-ptl:          NOTRUN -> [SKIP][7] ([Intel XE#5808]) +1 other test skip
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_big_fb@yf-tiled-max-hw-stride-64bpp-rotate-0-async-flip.html
+
+  * igt@kms_bw@linear-tiling-3-displays-target-2560x1440p:
+    - shard-bmg:          NOTRUN -> [SKIP][8] ([Intel XE#367])
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_bw@linear-tiling-3-displays-target-2560x1440p.html
+
+  * igt@kms_ccs@bad-pixel-format-4-tiled-mtl-rc-ccs-cc:
+    - shard-lnl:          NOTRUN -> [SKIP][9] ([Intel XE#2887])
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_ccs@bad-pixel-format-4-tiled-mtl-rc-ccs-cc.html
+
+  * igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs-cc:
+    - shard-bmg:          NOTRUN -> [SKIP][10] ([Intel XE#2887])
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs-cc.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-lnl-ccs@pipe-a-edp-1:
+    - shard-ptl:          [PASS][11] -> [ABORT][12] ([Intel XE#7084] / [Intel XE#9362]) +1 other test abort
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-lnl-ccs@pipe-a-edp-1.html
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-3/igt@kms_ccs@crc-primary-suspend-4-tiled-lnl-ccs@pipe-a-edp-1.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs:
+    - shard-bmg:          NOTRUN -> [SKIP][13] ([Intel XE#3432])
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs.html
+
+  * igt@kms_ccs@random-ccs-data-4-tiled-mtl-rc-ccs:
+    - shard-ptl:          NOTRUN -> [SKIP][14] ([Intel XE#5822]) +3 other tests skip
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_ccs@random-ccs-data-4-tiled-mtl-rc-ccs.html
+
+  * igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim-lut1d:
+    - shard-ptl:          NOTRUN -> [SKIP][15] ([Intel XE#8391])
+   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim-lut1d.html
+
+  * igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt601-lim-lut1d:
+    - shard-bmg:          NOTRUN -> [SKIP][16] ([Intel XE#7358])
+   [16]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt601-lim-lut1d.html
+
+  * igt@kms_chamelium_edid@dp-edid-change-during-suspend:
+    - shard-lnl:          NOTRUN -> [SKIP][17] ([Intel XE#373]) +1 other test skip
+   [17]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_chamelium_edid@dp-edid-change-during-suspend.html
+
+  * igt@kms_chamelium_hpd@common-hpd-after-suspend:
+    - shard-ptl:          NOTRUN -> [SKIP][18] ([Intel XE#2252]) +1 other test skip
+   [18]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_chamelium_hpd@common-hpd-after-suspend.html
+
+  * igt@kms_color_pipeline@plane-lut1d-pre-ctm3x4@pipe-d-plane-4:
+    - shard-bmg:          NOTRUN -> [SKIP][19] ([Intel XE#6969]) +7 other tests skip
+   [19]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_color_pipeline@plane-lut1d-pre-ctm3x4@pipe-d-plane-4.html
+
+  * igt@kms_content_protection@atomic-dpms-hdcp14:
+    - shard-lnl:          NOTRUN -> [SKIP][20] ([Intel XE#7642])
+   [20]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_content_protection@atomic-dpms-hdcp14.html
+
+  * igt@kms_content_protection@lic-type-0-hdcp14:
+    - shard-ptl:          NOTRUN -> [SKIP][21] ([Intel XE#7642])
+   [21]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_content_protection@lic-type-0-hdcp14.html
+
+  * igt@kms_cursor_crc@cursor-rapid-movement-256x85:
+    - shard-ptl:          NOTRUN -> [SKIP][22] ([Intel XE#5900])
+   [22]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_cursor_crc@cursor-rapid-movement-256x85.html
+
+  * igt@kms_cursor_legacy@cursorb-vs-flipa-atomic:
+    - shard-ptl:          NOTRUN -> [SKIP][23] ([Intel XE#5962])
+   [23]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_cursor_legacy@cursorb-vs-flipa-atomic.html
+
+  * igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions:
+    - shard-ptl:          NOTRUN -> [SKIP][24] ([Intel XE#6035])
+   [24]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions.html
+
+  * igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train:
+    - shard-ptl:          NOTRUN -> [SKIP][25] ([Intel XE#9539])
+   [25]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train.html
+
+  * igt@kms_dsc@dsc-basic-ultrajoiner:
+    - shard-bmg:          NOTRUN -> [SKIP][26] ([Intel XE#8265]) +1 other test skip
+   [26]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_dsc@dsc-basic-ultrajoiner.html
+
+  * igt@kms_flip@2x-flip-vs-suspend-interruptible:
+    - shard-lnl:          NOTRUN -> [SKIP][27] ([Intel XE#1421])
+   [27]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_flip@2x-flip-vs-suspend-interruptible.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling:
+    - shard-ptl:          NOTRUN -> [SKIP][28] ([Intel XE#7178])
+   [28]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling.html
+
+  * igt@kms_frontbuffer_tracking@drrs-1p-primscrn-spr-indfb-onoff:
+    - shard-ptl:          NOTRUN -> [SKIP][29] ([Intel XE#5800] / [Intel XE#6312]) +1 other test skip
+   [29]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@drrs-1p-primscrn-spr-indfb-onoff.html
+
+  * igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-spr-indfb-draw-mmap-wc:
+    - shard-bmg:          NOTRUN -> [SKIP][30] ([Intel XE#2311]) +10 other tests skip
+   [30]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-spr-indfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-primscrn-shrfb-plflip-blt:
+    - shard-bmg:          NOTRUN -> [SKIP][31] ([Intel XE#4141])
+   [31]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-shrfb-plflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt:
+    - shard-lnl:          NOTRUN -> [SKIP][32] ([Intel XE#656] / [Intel XE#7905])
+   [32]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbc-argb161616f-draw-render:
+    - shard-bmg:          NOTRUN -> [SKIP][33] ([Intel XE#7061] / [Intel XE#7356])
+   [33]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_frontbuffer_tracking@fbc-argb161616f-draw-render.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrs-1p-primscrn-cur-indfb-draw-render:
+    - shard-lnl:          NOTRUN -> [SKIP][34] ([Intel XE#6312] / [Intel XE#651]) +2 other tests skip
+   [34]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@fbcdrrs-1p-primscrn-cur-indfb-draw-render.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrshdr-modesetfrombusy:
+    - shard-ptl:          NOTRUN -> [SKIP][35] ([Intel XE#6312]) +4 other tests skip
+   [35]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@fbcdrrshdr-modesetfrombusy.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-suspend:
+    - shard-ptl:          NOTRUN -> [SKIP][36] ([Intel XE#7865]) +7 other tests skip
+   [36]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@fbchdr-suspend.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-spr-indfb-draw-blt:
+    - shard-bmg:          NOTRUN -> [SKIP][37] ([Intel XE#2313]) +10 other tests skip
+   [37]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-spr-indfb-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-draw-render:
+    - shard-lnl:          NOTRUN -> [SKIP][38] ([Intel XE#7865])
+   [38]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-draw-render.html
+
+  * igt@kms_frontbuffer_tracking@hdr-2p-primscrn-spr-indfb-move:
+    - shard-lnl:          NOTRUN -> [SKIP][39] ([Intel XE#7905]) +1 other test skip
+   [39]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@hdr-2p-primscrn-spr-indfb-move.html
+
+  * igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-indfb-draw-blt:
+    - shard-ptl:          NOTRUN -> [SKIP][40] ([Intel XE#5812]) +14 other tests skip
+   [40]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-indfb-draw-blt.html
+
+  * igt@kms_joiner@basic-big-joiner:
+    - shard-lnl:          NOTRUN -> [SKIP][41] ([Intel XE#6901])
+   [41]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_joiner@basic-big-joiner.html
+
+  * igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-cc-modifier-source-clamping:
+    - shard-bmg:          NOTRUN -> [SKIP][42] ([Intel XE#7283])
+   [42]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-cc-modifier-source-clamping.html
+
+  * igt@kms_plane@pixel-format-y-tiled-ccs-modifier:
+    - shard-ptl:          NOTRUN -> [SKIP][43] ([Intel XE#7283])
+   [43]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_plane@pixel-format-y-tiled-ccs-modifier.html
+
+  * igt@kms_plane_lowres@tiling-x:
+    - shard-ptl:          NOTRUN -> [SKIP][44] ([Intel XE#5946])
+   [44]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_plane_lowres@tiling-x.html
+
+  * igt@kms_plane_lowres@tiling-y:
+    - shard-lnl:          NOTRUN -> [SKIP][45] ([Intel XE#599])
+   [45]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_plane_lowres@tiling-y.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled:
+    - shard-bmg:          [PASS][46] -> [DMESG-FAIL][47] ([Intel XE#7774]) +1 other test dmesg-fail
+   [46]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled.html
+   [47]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-b-dp-2-xv36:
+    - shard-bmg:          [PASS][48] -> [DMESG-WARN][49] ([Intel XE#7774])
+   [48]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-b-dp-2-xv36.html
+   [49]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-b-dp-2-xv36.html
+
+  * igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-pixel-formats@pipe-b:
+    - shard-lnl:          NOTRUN -> [SKIP][50] ([Intel XE#2763] / [Intel XE#6886]) +1 other test skip
+   [50]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-pixel-formats@pipe-b.html
+
+  * igt@kms_plane_scaling@plane-upscale-max-crc-yf-tiled:
+    - shard-bmg:          NOTRUN -> [SKIP][51] ([Intel XE#9779])
+   [51]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-upscale-max-crc-yf-tiled.html
+
+  * igt@kms_pm_backlight@brightness-with-dpms:
+    - shard-bmg:          NOTRUN -> [SKIP][52] ([Intel XE#2938] / [Intel XE#7376] / [Intel XE#7760])
+   [52]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_pm_backlight@brightness-with-dpms.html
+
+  * igt@kms_psr@fbc-pr-no-drrs:
+    - shard-bmg:          NOTRUN -> [SKIP][53] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [53]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_psr@fbc-pr-no-drrs.html
+
+  * igt@kms_psr@fbc-psr2-basic:
+    - shard-lnl:          NOTRUN -> [SKIP][54] ([Intel XE#1406] / [Intel XE#7345])
+   [54]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_psr@fbc-psr2-basic.html
+
+  * igt@kms_psr@fbc-psr2-basic@edp-1:
+    - shard-lnl:          NOTRUN -> [SKIP][55] ([Intel XE#1406] / [Intel XE#4609] / [Intel XE#7345])
+   [55]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_psr@fbc-psr2-basic@edp-1.html
+
+  * igt@kms_psr@pr-basic:
+    - shard-ptl:          NOTRUN -> [SKIP][56] ([Intel XE#1406]) +2 other tests skip
+   [56]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_psr@pr-basic.html
+
+  * igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0:
+    - shard-bmg:          NOTRUN -> [SKIP][57] ([Intel XE#2330] / [Intel XE#5813])
+   [57]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0.html
+
+  * igt@kms_scaling_modes@scaling-mode-full-aspect:
+    - shard-bmg:          NOTRUN -> [SKIP][58] ([Intel XE#2413])
+   [58]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_scaling_modes@scaling-mode-full-aspect.html
+
+  * igt@kms_setmode@invalid-clone-exclusive-crtc:
+    - shard-bmg:          NOTRUN -> [SKIP][59] ([Intel XE#1435] / [Intel XE#8695])
+   [59]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_setmode@invalid-clone-exclusive-crtc.html
+
+  * igt@kms_sharpness_filter@filter-strength:
+    - shard-bmg:          NOTRUN -> [SKIP][60] ([Intel XE#6503])
+   [60]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_sharpness_filter@filter-strength.html
+
+  * igt@kms_vrr@lobf:
+    - shard-ptl:          NOTRUN -> [SKIP][61] ([Intel XE#5950] / [Intel XE#9277])
+   [61]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_vrr@lobf.html
+
+  * igt@kms_vrr@lobf@pipe-a-edp-1:
+    - shard-ptl:          NOTRUN -> [SKIP][62] ([Intel XE#7638] / [Intel XE#9277])
+   [62]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_vrr@lobf@pipe-a-edp-1.html
+
+  * igt@kms_vrr@seamless-rr-switch-virtual:
+    - shard-bmg:          NOTRUN -> [SKIP][63] ([Intel XE#1499] / [Intel XE#9271])
+   [63]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_vrr@seamless-rr-switch-virtual.html
+
+  * igt@xe_evict@evict-beng-mixed-threads-large-multi-vm:
+    - shard-ptl:          NOTRUN -> [SKIP][64] ([Intel XE#5764])
+   [64]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_evict@evict-beng-mixed-threads-large-multi-vm.html
+
+  * igt@xe_evict_ccs@evict-overcommit-standalone-instantfree-samefd:
+    - shard-ptl:          NOTRUN -> [SKIP][65] ([Intel XE#6144])
+   [65]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_evict_ccs@evict-overcommit-standalone-instantfree-samefd.html
+
+  * igt@xe_evict_ccs@evict-overcommit-standalone-nofree-samefd:
+    - shard-lnl:          NOTRUN -> [SKIP][66] ([Intel XE#6540] / [Intel XE#688])
+   [66]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_evict_ccs@evict-overcommit-standalone-nofree-samefd.html
+
+  * igt@xe_exec_balancer@twice-cm-parallel-userptr-rebind:
+    - shard-ptl:          NOTRUN -> [SKIP][67] ([Intel XE#7482]) +2 other tests skip
+   [67]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_balancer@twice-cm-parallel-userptr-rebind.html
+
+  * igt@xe_exec_basic@multigpu-many-execqueues-many-vm-null-rebind:
+    - shard-bmg:          NOTRUN -> [SKIP][68] ([Intel XE#2322] / [Intel XE#7372]) +1 other test skip
+   [68]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_basic@multigpu-many-execqueues-many-vm-null-rebind.html
+
+  * igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate:
+    - shard-ptl:          NOTRUN -> [SKIP][69] ([Intel XE#5575] / [Intel XE#7484]) +1 other test skip
+   [69]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate.html
+
+  * igt@xe_exec_fault_mode@many-bindexecqueue-imm:
+    - shard-bmg:          [PASS][70] -> [SKIP][71] ([Intel XE#8589]) +109 other tests skip
+   [70]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_fault_mode@many-bindexecqueue-imm.html
+   [71]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_fault_mode@many-bindexecqueue-imm.html
+
+  * igt@xe_exec_fault_mode@many-execqueues-multi-queue-rebind-imm:
+    - shard-bmg:          NOTRUN -> [SKIP][72] ([Intel XE#8374])
+   [72]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_exec_fault_mode@many-execqueues-multi-queue-rebind-imm.html
+
+  * igt@xe_exec_fault_mode@many-multi-queue-rebind-imm:
+    - shard-ptl:          NOTRUN -> [SKIP][73] ([Intel XE#8374]) +1 other test skip
+   [73]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_fault_mode@many-multi-queue-rebind-imm.html
+
+  * igt@xe_exec_multi_queue@few-execs-preempt-mode-basic-smem:
+    - shard-lnl:          NOTRUN -> [SKIP][74] ([Intel XE#8364])
+   [74]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_exec_multi_queue@few-execs-preempt-mode-basic-smem.html
+
+  * igt@xe_exec_multi_queue@many-queues-preempt-mode-fault-dyn-priority-smem:
+    - shard-bmg:          NOTRUN -> [SKIP][75] ([Intel XE#8364]) +6 other tests skip
+   [75]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_exec_multi_queue@many-queues-preempt-mode-fault-dyn-priority-smem.html
+
+  * igt@xe_exec_multi_queue@two-queues-preempt-mode-basic-smem:
+    - shard-ptl:          NOTRUN -> [SKIP][76] ([Intel XE#8364]) +3 other tests skip
+   [76]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_multi_queue@two-queues-preempt-mode-basic-smem.html
+
+  * igt@xe_exec_reset@multi-queue-cancel-on-secondary:
+    - shard-ptl:          NOTRUN -> [SKIP][77] ([Intel XE#8369])
+   [77]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_reset@multi-queue-cancel-on-secondary.html
+
+  * igt@xe_exec_threads@threads-multi-queue-cm-shared-vm-rebind:
+    - shard-bmg:          NOTRUN -> [SKIP][78] ([Intel XE#8378])
+   [78]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_exec_threads@threads-multi-queue-cm-shared-vm-rebind.html
+
+  * igt@xe_exec_threads@threads-multi-queue-fd-userptr-rebind:
+    - shard-lnl:          NOTRUN -> [SKIP][79] ([Intel XE#8378])
+   [79]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_exec_threads@threads-multi-queue-fd-userptr-rebind.html
+
+  * igt@xe_exec_threads@threads-multi-queue-mixed-many-groups:
+    - shard-ptl:          NOTRUN -> [SKIP][80] ([Intel XE#8780])
+   [80]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_threads@threads-multi-queue-mixed-many-groups.html
+
+  * igt@xe_exec_threads@threads-multi-queue-userptr-invalidate-race:
+    - shard-ptl:          NOTRUN -> [SKIP][81] ([Intel XE#8378])
+   [81]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_threads@threads-multi-queue-userptr-invalidate-race.html
+
+  * igt@xe_gt_freq@freq_suspend:
+    - shard-lnl:          NOTRUN -> [SKIP][82] ([Intel XE#584] / [Intel XE#7369])
+   [82]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_gt_freq@freq_suspend.html
+
+  * igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit:
+    - shard-ptl:          NOTRUN -> [SKIP][83] ([Intel XE#5775])
+   [83]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+
+  * igt@xe_madvise@atomic-device:
+    - shard-ptl:          NOTRUN -> [SKIP][84] ([Intel XE#7980])
+   [84]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_madvise@atomic-device.html
+
+  * igt@xe_multigpu_svm@mgpu-latency-basic:
+    - shard-ptl:          NOTRUN -> [SKIP][85] ([Intel XE#6964])
+   [85]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_multigpu_svm@mgpu-latency-basic.html
+
+  * igt@xe_multigpu_svm@mgpu-migration-basic:
+    - shard-lnl:          NOTRUN -> [SKIP][86] ([Intel XE#6964])
+   [86]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_multigpu_svm@mgpu-migration-basic.html
+
+  * igt@xe_multigpu_svm@mgpu-pagefault-conflict:
+    - shard-bmg:          NOTRUN -> [SKIP][87] ([Intel XE#6964])
+   [87]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_multigpu_svm@mgpu-pagefault-conflict.html
+
+  * igt@xe_page_reclaim@binds-full-pd:
+    - shard-ptl:          NOTRUN -> [SKIP][88] ([Intel XE#7793])
+   [88]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_page_reclaim@binds-full-pd.html
+
+  * igt@xe_page_reclaim@binds-large-split:
+    - shard-bmg:          NOTRUN -> [SKIP][89] ([Intel XE#7793])
+   [89]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_page_reclaim@binds-large-split.html
+
+  * igt@xe_pm@s4-basic-exec:
+    - shard-ptl:          [PASS][90] -> [ABORT][91] ([Intel XE#9362])
+   [90]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-5/igt@xe_pm@s4-basic-exec.html
+   [91]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-1/igt@xe_pm@s4-basic-exec.html
+
+  * igt@xe_query@multigpu-query-config:
+    - shard-bmg:          NOTRUN -> [SKIP][92] ([Intel XE#944]) +1 other test skip
+   [92]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_query@multigpu-query-config.html
+
+  * igt@xe_query@multigpu-query-invalid-size:
+    - shard-lnl:          NOTRUN -> [SKIP][93] ([Intel XE#944])
+   [93]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_query@multigpu-query-invalid-size.html
+
+  * igt@xe_query@multigpu-query-topology-l3-bank-mask:
+    - shard-ptl:          NOTRUN -> [SKIP][94] ([Intel XE#6019])
+   [94]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_query@multigpu-query-topology-l3-bank-mask.html
+
+  
+#### Possible fixes ####
+
+  * igt@kms_bw@linear-tiling-1-displays-target-2560x1440p:
+    - shard-bmg:          [SKIP][95] ([Intel XE#367]) -> [PASS][96]
+   [95]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-6/igt@kms_bw@linear-tiling-1-displays-target-2560x1440p.html
+   [96]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-7/igt@kms_bw@linear-tiling-1-displays-target-2560x1440p.html
+
+  * igt@kms_flip@flip-vs-expired-vblank@c-edp1:
+    - shard-lnl:          [FAIL][97] ([Intel XE#301] / [Intel XE#3149]) -> [PASS][98]
+   [97]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-1/igt@kms_flip@flip-vs-expired-vblank@c-edp1.html
+   [98]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-8/igt@kms_flip@flip-vs-expired-vblank@c-edp1.html
+
+  * igt@kms_flip@flip-vs-expired-vblank@d-edp1:
+    - shard-ptl:          [FAIL][99] ([Intel XE#3149] / [Intel XE#3321]) -> [PASS][100] +1 other test pass
+   [99]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-4/igt@kms_flip@flip-vs-expired-vblank@d-edp1.html
+   [100]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-6/igt@kms_flip@flip-vs-expired-vblank@d-edp1.html
+
+  * igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv:
+    - shard-bmg:          [ABORT][101] ([Intel XE#9841]) -> [PASS][102]
+   [101]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-9/igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv.html
+   [102]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv.html
+
+  * igt@xe_pm@s4-exec-after:
+    - shard-lnl:          [DMESG-WARN][103] ([Intel XE#7727]) -> [PASS][104]
+   [103]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-2/igt@xe_pm@s4-exec-after.html
+   [104]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-6/igt@xe_pm@s4-exec-after.html
+
+  * igt@xe_pm@s4-mocs:
+    - shard-ptl:          [DMESG-WARN][105] ([Intel XE#7727]) -> [PASS][106]
+   [105]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-7/igt@xe_pm@s4-mocs.html
+   [106]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-8/igt@xe_pm@s4-mocs.html
+
+  * igt@xe_pm@s4-vm-bind-prefetch:
+    - shard-lnl:          [ABORT][107] ([Intel XE#9362]) -> [PASS][108]
+   [107]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-4/igt@xe_pm@s4-vm-bind-prefetch.html
+   [108]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_pm@s4-vm-bind-prefetch.html
+
+  * igt@xe_pm@s4-vm-bind-unbind-all:
+    - shard-ptl:          [ABORT][109] ([Intel XE#9362]) -> [PASS][110]
+   [109]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-2/igt@xe_pm@s4-vm-bind-unbind-all.html
+   [110]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_pm@s4-vm-bind-unbind-all.html
+
+  * igt@xe_pm_residency@gt-c6-freeze@gt0:
+    - shard-bmg:          [FAIL][111] ([Intel XE#9254]) -> [PASS][112] +1 other test pass
+   [111]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-1/igt@xe_pm_residency@gt-c6-freeze@gt0.html
+   [112]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_pm_residency@gt-c6-freeze@gt0.html
+
+  
+#### Warnings ####
+
+  * igt@kms_big_fb@x-tiled-8bpp-rotate-270:
+    - shard-bmg:          [SKIP][113] ([Intel XE#2327]) -> [SKIP][114] ([Intel XE#8589])
+   [113]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_big_fb@x-tiled-8bpp-rotate-270.html
+   [114]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_big_fb@x-tiled-8bpp-rotate-270.html
+
+  * igt@kms_big_fb@yf-tiled-8bpp-rotate-270:
+    - shard-bmg:          [SKIP][115] ([Intel XE#1124]) -> [SKIP][116] ([Intel XE#8589])
+   [115]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_big_fb@yf-tiled-8bpp-rotate-270.html
+   [116]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_big_fb@yf-tiled-8bpp-rotate-270.html
+
+  * igt@kms_bw@linear-tiling-1-displays-target-1920x1080p:
+    - shard-bmg:          [SKIP][117] ([Intel XE#367]) -> [SKIP][118] ([Intel XE#8589])
+   [117]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_bw@linear-tiling-1-displays-target-1920x1080p.html
+   [118]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_bw@linear-tiling-1-displays-target-1920x1080p.html
+
+  * igt@kms_ccs@ccs-on-another-bo-y-tiled-gen12-mc-ccs:
+    - shard-bmg:          [SKIP][119] ([Intel XE#2887]) -> [SKIP][120] ([Intel XE#8589]) +1 other test skip
+   [119]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_ccs@ccs-on-another-bo-y-tiled-gen12-mc-ccs.html
+   [120]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_ccs@ccs-on-another-bo-y-tiled-gen12-mc-ccs.html
+
+  * igt@kms_cdclk@plane-scaling:
+    - shard-bmg:          [SKIP][121] ([Intel XE#2724] / [Intel XE#7449]) -> [SKIP][122] ([Intel XE#8589])
+   [121]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_cdclk@plane-scaling.html
+   [122]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_cdclk@plane-scaling.html
+
+  * igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709:
+    - shard-bmg:          [SKIP][123] ([Intel XE#7358]) -> [SKIP][124] ([Intel XE#8589])
+   [123]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709.html
+   [124]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709.html
+
+  * igt@kms_chamelium_hpd@dp-hpd-for-each-pipe:
+    - shard-bmg:          [SKIP][125] ([Intel XE#2252]) -> [SKIP][126] ([Intel XE#8589])
+   [125]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_chamelium_hpd@dp-hpd-for-each-pipe.html
+   [126]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_chamelium_hpd@dp-hpd-for-each-pipe.html
+
+  * igt@kms_content_protection@mei-interface:
+    - shard-bmg:          [SKIP][127] ([Intel XE#7642]) -> [SKIP][128] ([Intel XE#8589])
+   [127]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_content_protection@mei-interface.html
+   [128]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_content_protection@mei-interface.html
+
+  * igt@kms_cursor_crc@cursor-random-512x512:
+    - shard-bmg:          [SKIP][129] ([Intel XE#2321] / [Intel XE#7355]) -> [SKIP][130] ([Intel XE#8589])
+   [129]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_cursor_crc@cursor-random-512x512.html
+   [130]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_cursor_crc@cursor-random-512x512.html
+
+  * igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions-varying-size:
+    - shard-bmg:          [SKIP][131] ([Intel XE#2286] / [Intel XE#6035]) -> [SKIP][132] ([Intel XE#8589])
+   [131]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions-varying-size.html
+   [132]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions-varying-size.html
+
+  * igt@kms_fbcon_fbt@psr:
+    - shard-bmg:          [SKIP][133] ([Intel XE#8680]) -> [SKIP][134] ([Intel XE#8589])
+   [133]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_fbcon_fbt@psr.html
+   [134]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_fbcon_fbt@psr.html
+
+  * igt@kms_flip@flip-vs-expired-vblank:
+    - shard-lnl:          [FAIL][135] ([Intel XE#301] / [Intel XE#3149]) -> [FAIL][136] ([Intel XE#301])
+   [135]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-1/igt@kms_flip@flip-vs-expired-vblank.html
+   [136]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-8/igt@kms_flip@flip-vs-expired-vblank.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt:
+    - shard-bmg:          [SKIP][137] ([Intel XE#4141]) -> [SKIP][138] ([Intel XE#8589]) +1 other test skip
+   [137]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt.html
+   [138]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrs-2p-primscrn-indfb-plflip-blt:
+    - shard-bmg:          [SKIP][139] ([Intel XE#2311]) -> [SKIP][140] ([Intel XE#8589]) +9 other tests skip
+   [139]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcdrrs-2p-primscrn-indfb-plflip-blt.html
+   [140]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcdrrs-2p-primscrn-indfb-plflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-render:
+    - shard-bmg:          [SKIP][141] ([Intel XE#7061] / [Intel XE#7356]) -> [SKIP][142] ([Intel XE#8589])
+   [141]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-render.html
+   [142]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-render.html
+
+  * igt@kms_frontbuffer_tracking@fbcdrrs-tiling-y:
+    - shard-bmg:          [SKIP][143] ([Intel XE#2352] / [Intel XE#7399]) -> [SKIP][144] ([Intel XE#8589])
+   [143]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcdrrs-tiling-y.html
+   [144]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcdrrs-tiling-y.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-move:
+    - shard-bmg:          [SKIP][145] ([Intel XE#2313]) -> [SKIP][146] ([Intel XE#8589]) +12 other tests skip
+   [145]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-move.html
+   [146]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-move.html
+
+  * igt@kms_plane_lowres@tiling-yf:
+    - shard-bmg:          [SKIP][147] ([Intel XE#2393]) -> [SKIP][148] ([Intel XE#8589])
+   [147]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_lowres@tiling-yf.html
+   [148]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_lowres@tiling-yf.html
+
+  * igt@kms_psr2_sf@pr-overlay-plane-move-continuous-sf:
+    - shard-bmg:          [SKIP][149] ([Intel XE#1489]) -> [SKIP][150] ([Intel XE#8589])
+   [149]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_psr2_sf@pr-overlay-plane-move-continuous-sf.html
+   [150]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_psr2_sf@pr-overlay-plane-move-continuous-sf.html
+
+  * igt@kms_psr@fbc-pr-sprite-plane-onoff:
+    - shard-bmg:          [SKIP][151] ([Intel XE#2234] / [Intel XE#2850]) -> [SKIP][152] ([Intel XE#8589]) +2 other tests skip
+   [151]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_psr@fbc-pr-sprite-plane-onoff.html
+   [152]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_psr@fbc-pr-sprite-plane-onoff.html
+
+  * igt@kms_rotation_crc@primary-yf-tiled-reflect-x-90:
+    - shard-bmg:          [SKIP][153] ([Intel XE#3904] / [Intel XE#7342]) -> [SKIP][154] ([Intel XE#8589])
+   [153]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-90.html
+   [154]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-90.html
+
+  * igt@kms_vrr@max-min:
+    - shard-bmg:          [SKIP][155] ([Intel XE#1499] / [Intel XE#9271]) -> [SKIP][156] ([Intel XE#8589])
+   [155]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_vrr@max-min.html
+   [156]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_vrr@max-min.html
+
+  * igt@xe_cw_post_sync@walker-post-sync:
+    - shard-bmg:          [SKIP][157] ([Intel XE#8608]) -> [SKIP][158] ([Intel XE#8589])
+   [157]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_cw_post_sync@walker-post-sync.html
+   [158]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_cw_post_sync@walker-post-sync.html
+
+  * igt@xe_evict@evict-small-external-multi-queue:
+    - shard-bmg:          [SKIP][159] ([Intel XE#8370]) -> [SKIP][160] ([Intel XE#8589])
+   [159]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_evict@evict-small-external-multi-queue.html
+   [160]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_evict@evict-small-external-multi-queue.html
+
+  * igt@xe_exec_basic@multigpu-many-execqueues-many-vm-userptr:
+    - shard-bmg:          [SKIP][161] ([Intel XE#2322] / [Intel XE#7372]) -> [SKIP][162] ([Intel XE#8589])
+   [161]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_basic@multigpu-many-execqueues-many-vm-userptr.html
+   [162]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_basic@multigpu-many-execqueues-many-vm-userptr.html
+
+  * igt@xe_exec_fault_mode@many-execqueues-multi-queue-imm:
+    - shard-bmg:          [SKIP][163] ([Intel XE#8374]) -> [SKIP][164] ([Intel XE#8589]) +3 other tests skip
+   [163]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_fault_mode@many-execqueues-multi-queue-imm.html
+   [164]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_fault_mode@many-execqueues-multi-queue-imm.html
+
+  * igt@xe_exec_multi_queue@few-execs-close-fd:
+    - shard-bmg:          [SKIP][165] ([Intel XE#8364]) -> [SKIP][166] ([Intel XE#8589]) +4 other tests skip
+   [165]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_multi_queue@few-execs-close-fd.html
+   [166]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_multi_queue@few-execs-close-fd.html
+
+  * igt@xe_page_reclaim@boundary-split:
+    - shard-bmg:          [SKIP][167] ([Intel XE#7793]) -> [SKIP][168] ([Intel XE#8589])
+   [167]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_page_reclaim@boundary-split.html
+   [168]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_page_reclaim@boundary-split.html
+
+  * igt@xe_pat@pat-sw-hw-reset-compare:
+    - shard-bmg:          [FAIL][169] ([Intel XE#7695]) -> [SKIP][170] ([Intel XE#8589])
+   [169]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_pat@pat-sw-hw-reset-compare.html
+   [170]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_pat@pat-sw-hw-reset-compare.html
+
+  * igt@xe_query@multigpu-query-invalid-uc-fw-version-mbz:
+    - shard-bmg:          [SKIP][171] ([Intel XE#944]) -> [SKIP][172] ([Intel XE#8589])
+   [171]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_query@multigpu-query-invalid-uc-fw-version-mbz.html
+   [172]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_query@multigpu-query-invalid-uc-fw-version-mbz.html
+
+  
+  [Intel XE#1124]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1124
+  [Intel XE#1406]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406
+  [Intel XE#1407]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1407
+  [Intel XE#1421]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1421
+  [Intel XE#1435]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1435
+  [Intel XE#1489]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1489
+  [Intel XE#1499]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1499
+  [Intel XE#1727]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1727
+  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
+  [Intel XE#2252]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2252
+  [Intel XE#2286]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2286
+  [Intel XE#2311]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2311
+  [Intel XE#2313]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2313
+  [Intel XE#2321]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2321
+  [Intel XE#2322]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2322
+  [Intel XE#2327]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2327
+  [Intel XE#2328]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2328
+  [Intel XE#2330]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2330
+  [Intel XE#2352]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2352
+  [Intel XE#2393]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2393
+  [Intel XE#2413]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2413
+  [Intel XE#2724]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2724
+  [Intel XE#2763]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2763
+  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
+  [Intel XE#2887]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887
+  [Intel XE#2938]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2938
+  [Intel XE#301]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/301
+  [Intel XE#3149]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149
+  [Intel XE#3321]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3321
+  [Intel XE#3432]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3432
+  [Intel XE#367]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/367
+  [Intel XE#373]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/373
+  [Intel XE#3904]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3904
+  [Intel XE#4141]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4141
+  [Intel XE#4609]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4609
+  [Intel XE#5575]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5575
+  [Intel XE#5764]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5764
+  [Intel XE#5775]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5775
+  [Intel XE#5800]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5800
+  [Intel XE#5808]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5808
+  [Intel XE#5812]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5812
+  [Intel XE#5813]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5813
+  [Intel XE#5822]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5822
+  [Intel XE#584]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/584
+  [Intel XE#5900]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5900
+  [Intel XE#5946]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5946
+  [Intel XE#5950]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5950
+  [Intel XE#5962]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5962
+  [Intel XE#599]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/599
+  [Intel XE#6019]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6019
+  [Intel XE#6035]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6035
+  [Intel XE#6144]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6144
+  [Intel XE#6312]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312
+  [Intel XE#6503]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6503
+  [Intel XE#651]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/651
+  [Intel XE#6540]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540
+  [Intel XE#656]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/656
+  [Intel XE#688]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/688
+  [Intel XE#6886]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6886
+  [Intel XE#6901]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6901
+  [Intel XE#6964]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6964
+  [Intel XE#6969]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6969
+  [Intel XE#7061]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061
+  [Intel XE#7084]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7084
+  [Intel XE#7178]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7178
+  [Intel XE#7283]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7283
+  [Intel XE#7342]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7342
+  [Intel XE#7345]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7345
+  [Intel XE#7355]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7355
+  [Intel XE#7356]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7356
+  [Intel XE#7358]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7358
+  [Intel XE#7367]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7367
+  [Intel XE#7369]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7369
+  [Intel XE#7372]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7372
+  [Intel XE#7376]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7376
+  [Intel XE#7399]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7399
+  [Intel XE#7449]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7449
+  [Intel XE#7482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482
+  [Intel XE#7484]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7484
+  [Intel XE#7638]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7638
+  [Intel XE#7642]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7642
+  [Intel XE#7695]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7695
+  [Intel XE#7727]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7727
+  [Intel XE#7760]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7760
+  [Intel XE#7774]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7774
+  [Intel XE#7793]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7793
+  [Intel XE#7865]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7865
+  [Intel XE#7905]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7905
+  [Intel XE#7980]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7980
+  [Intel XE#8265]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+  [Intel XE#8369]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8369
+  [Intel XE#8370]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8370
+  [Intel XE#8374]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374
+  [Intel XE#8378]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8378
+  [Intel XE#8391]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8391
+  [Intel XE#8589]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589
+  [Intel XE#8608]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8608
+  [Intel XE#8680]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8680
+  [Intel XE#8695]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8695
+  [Intel XE#8780]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8780
+  [Intel XE#9254]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9254
+  [Intel XE#9271]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9271
+  [Intel XE#9277]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9277
+  [Intel XE#9362]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362
+  [Intel XE#944]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/944
+  [Intel XE#9539]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9539
+  [Intel XE#9779]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9779
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6264-41979fe1393c47d339db5827da3d69da47145b42 -> xe-pw-173066v7
+
+  IGT_9218: 9218
+  xe-6264-41979fe1393c47d339db5827da3d69da47145b42: 41979fe1393c47d339db5827da3d69da47145b42
+  xe-pw-173066v7: 173066v7
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/index.html
+
+--===============3891976999066649543==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Expose retired VRAM pages via drm-ras (rev7)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/173066/">https://patchwork.freedesktop.org/series/173066/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6264-41979fe1393c47d339db5827da3d69da47145b42_FULL -&gt; xe-pw-173066v7_FULL</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with xe-pw-173066v7_FULL absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in xe-pw-173066v7_FULL, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<h2>Participating hosts (3 -&gt; 3)</h2>
+<p>No changes in participating hosts</p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in xe-pw-173066v7_FULL:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-c-dp-2-xv30:<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-c-dp-2-xv30.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-c-dp-2-xv30.html">FAIL</a> +9 other tests fail</li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-173066v7_FULL that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@kms_async_flips@async-flip-dpms:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_async_flips@async-flip-dpms.html">DMESG-FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1727">Intel XE#1727</a>) +1 other test dmesg-fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@linear-64bpp-rotate-270:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_big_fb@linear-64bpp-rotate-270.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1407">Intel XE#1407</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@y-tiled-addfb:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_big_fb@y-tiled-addfb.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2328">Intel XE#2328</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7367">Intel XE#7367</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-32bpp-rotate-0:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_big_fb@yf-tiled-32bpp-rotate-0.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1124">Intel XE#1124</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-max-hw-stride-64bpp-rotate-0-async-flip:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_big_fb@yf-tiled-max-hw-stride-64bpp-rotate-0-async-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5808">Intel XE#5808</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_bw@linear-tiling-3-displays-target-2560x1440p:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_bw@linear-tiling-3-displays-target-2560x1440p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/367">Intel XE#367</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@bad-pixel-format-4-tiled-mtl-rc-ccs-cc:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_ccs@bad-pixel-format-4-tiled-mtl-rc-ccs-cc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887">Intel XE#2887</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs-cc:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_ccs@crc-primary-basic-y-tiled-gen12-rc-ccs-cc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887">Intel XE#2887</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-lnl-ccs@pipe-a-edp-1:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-lnl-ccs@pipe-a-edp-1.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-3/igt@kms_ccs@crc-primary-suspend-4-tiled-lnl-ccs@pipe-a-edp-1.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7084">Intel XE#7084</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362">Intel XE#9362</a>) +1 other test abort</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3432">Intel XE#3432</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@random-ccs-data-4-tiled-mtl-rc-ccs:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_ccs@random-ccs-data-4-tiled-mtl-rc-ccs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5822">Intel XE#5822</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim-lut1d:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim-lut1d.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8391">Intel XE#8391</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt601-lim-lut1d:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt601-lim-lut1d.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7358">Intel XE#7358</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_edid@dp-edid-change-during-suspend:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_chamelium_edid@dp-edid-change-during-suspend.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/373">Intel XE#373</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_hpd@common-hpd-after-suspend:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_chamelium_hpd@common-hpd-after-suspend.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2252">Intel XE#2252</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_color_pipeline@plane-lut1d-pre-ctm3x4@pipe-d-plane-4:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_color_pipeline@plane-lut1d-pre-ctm3x4@pipe-d-plane-4.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6969">Intel XE#6969</a>) +7 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@atomic-dpms-hdcp14:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_content_protection@atomic-dpms-hdcp14.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7642">Intel XE#7642</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@lic-type-0-hdcp14:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_content_protection@lic-type-0-hdcp14.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7642">Intel XE#7642</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-rapid-movement-256x85:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_cursor_crc@cursor-rapid-movement-256x85.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5900">Intel XE#5900</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@cursorb-vs-flipa-atomic:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_cursor_legacy@cursorb-vs-flipa-atomic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5962">Intel XE#5962</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6035">Intel XE#6035</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9539">Intel XE#9539</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic-ultrajoiner:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_dsc@dsc-basic-ultrajoiner.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265">Intel XE#8265</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-flip-vs-suspend-interruptible:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_flip@2x-flip-vs-suspend-interruptible.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1421">Intel XE#1421</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_flip_scaled_crc@flip-64bpp-xtile-to-16bpp-xtile-downscaling.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7178">Intel XE#7178</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@drrs-1p-primscrn-spr-indfb-onoff:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@drrs-1p-primscrn-spr-indfb-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5800">Intel XE#5800</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312">Intel XE#6312</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-spr-indfb-draw-mmap-wc:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_frontbuffer_tracking@drrshdr-1p-primscrn-spr-indfb-draw-mmap-wc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2311">Intel XE#2311</a>) +10 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-primscrn-shrfb-plflip-blt:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-shrfb-plflip-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4141">Intel XE#4141</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@fbc-2p-scndscrn-indfb-pgflip-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/656">Intel XE#656</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7905">Intel XE#7905</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-argb161616f-draw-render:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_frontbuffer_tracking@fbc-argb161616f-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061">Intel XE#7061</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7356">Intel XE#7356</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrs-1p-primscrn-cur-indfb-draw-render:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@fbcdrrs-1p-primscrn-cur-indfb-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312">Intel XE#6312</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/651">Intel XE#651</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrshdr-modesetfrombusy:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@fbcdrrshdr-modesetfrombusy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6312">Intel XE#6312</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-suspend:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@fbchdr-suspend.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7865">Intel XE#7865</a>) +7 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-spr-indfb-draw-blt:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-spr-indfb-draw-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2313">Intel XE#2313</a>) +10 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-draw-render:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7865">Intel XE#7865</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-2p-primscrn-spr-indfb-move:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_frontbuffer_tracking@hdr-2p-primscrn-spr-indfb-move.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7905">Intel XE#7905</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-indfb-draw-blt:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-indfb-draw-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5812">Intel XE#5812</a>) +14 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@basic-big-joiner:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_joiner@basic-big-joiner.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6901">Intel XE#6901</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-cc-modifier-source-clamping:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-cc-modifier-source-clamping.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7283">Intel XE#7283</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-y-tiled-ccs-modifier:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_plane@pixel-format-y-tiled-ccs-modifier.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7283">Intel XE#7283</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_lowres@tiling-x:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_plane_lowres@tiling-x.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5946">Intel XE#5946</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_lowres@tiling-y:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_plane_lowres@tiling-y.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/599">Intel XE#599</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled.html">DMESG-FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7774">Intel XE#7774</a>) +1 other test dmesg-fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-b-dp-2-xv36:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-b-dp-2-xv36.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-b-dp-2-xv36.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7774">Intel XE#7774</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-pixel-formats@pipe-b:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-pixel-formats@pipe-b.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2763">Intel XE#2763</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6886">Intel XE#6886</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-upscale-max-crc-yf-tiled:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_scaling@plane-upscale-max-crc-yf-tiled.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9779">Intel XE#9779</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@brightness-with-dpms:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_pm_backlight@brightness-with-dpms.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2938">Intel XE#2938</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7376">Intel XE#7376</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7760">Intel XE#7760</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-pr-no-drrs:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_psr@fbc-pr-no-drrs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-basic:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_psr@fbc-psr2-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7345">Intel XE#7345</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-basic@edp-1:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@kms_psr@fbc-psr2-basic@edp-1.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4609">Intel XE#4609</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7345">Intel XE#7345</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@pr-basic:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_psr@pr-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2330">Intel XE#2330</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5813">Intel XE#5813</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_scaling_modes@scaling-mode-full-aspect:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_scaling_modes@scaling-mode-full-aspect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2413">Intel XE#2413</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@invalid-clone-exclusive-crtc:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_setmode@invalid-clone-exclusive-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1435">Intel XE#1435</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8695">Intel XE#8695</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_sharpness_filter@filter-strength:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_sharpness_filter@filter-strength.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6503">Intel XE#6503</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@lobf:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_vrr@lobf.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5950">Intel XE#5950</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9277">Intel XE#9277</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@lobf@pipe-a-edp-1:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@kms_vrr@lobf@pipe-a-edp-1.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7638">Intel XE#7638</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9277">Intel XE#9277</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@seamless-rr-switch-virtual:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@kms_vrr@seamless-rr-switch-virtual.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1499">Intel XE#1499</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9271">Intel XE#9271</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-beng-mixed-threads-large-multi-vm:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_evict@evict-beng-mixed-threads-large-multi-vm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5764">Intel XE#5764</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict_ccs@evict-overcommit-standalone-instantfree-samefd:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_evict_ccs@evict-overcommit-standalone-instantfree-samefd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6144">Intel XE#6144</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict_ccs@evict-overcommit-standalone-nofree-samefd:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_evict_ccs@evict-overcommit-standalone-nofree-samefd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540">Intel XE#6540</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/688">Intel XE#688</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-cm-parallel-userptr-rebind:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_balancer@twice-cm-parallel-userptr-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_basic@multigpu-many-execqueues-many-vm-null-rebind:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_basic@multigpu-many-execqueues-many-vm-null-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2322">Intel XE#2322</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7372">Intel XE#7372</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_basic@multigpu-once-bindexecqueue-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5575">Intel XE#5575</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7484">Intel XE#7484</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@many-bindexecqueue-imm:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_fault_mode@many-bindexecqueue-imm.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_fault_mode@many-bindexecqueue-imm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +109 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@many-execqueues-multi-queue-rebind-imm:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_exec_fault_mode@many-execqueues-multi-queue-rebind-imm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374">Intel XE#8374</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@many-multi-queue-rebind-imm:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_fault_mode@many-multi-queue-rebind-imm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374">Intel XE#8374</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@few-execs-preempt-mode-basic-smem:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_exec_multi_queue@few-execs-preempt-mode-basic-smem.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-preempt-mode-fault-dyn-priority-smem:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_exec_multi_queue@many-queues-preempt-mode-fault-dyn-priority-smem.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@two-queues-preempt-mode-basic-smem:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_multi_queue@two-queues-preempt-mode-basic-smem.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_reset@multi-queue-cancel-on-secondary:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_reset@multi-queue-cancel-on-secondary.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8369">Intel XE#8369</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_threads@threads-multi-queue-cm-shared-vm-rebind:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_exec_threads@threads-multi-queue-cm-shared-vm-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8378">Intel XE#8378</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_threads@threads-multi-queue-fd-userptr-rebind:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_exec_threads@threads-multi-queue-fd-userptr-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8378">Intel XE#8378</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_threads@threads-multi-queue-mixed-many-groups:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_threads@threads-multi-queue-mixed-many-groups.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8780">Intel XE#8780</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_threads@threads-multi-queue-userptr-invalidate-race:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_exec_threads@threads-multi-queue-userptr-invalidate-race.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8378">Intel XE#8378</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_gt_freq@freq_suspend:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_gt_freq@freq_suspend.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/584">Intel XE#584</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7369">Intel XE#7369</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5775">Intel XE#5775</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_madvise@atomic-device:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_madvise@atomic-device.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7980">Intel XE#7980</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_multigpu_svm@mgpu-latency-basic:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_multigpu_svm@mgpu-latency-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6964">Intel XE#6964</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_multigpu_svm@mgpu-migration-basic:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_multigpu_svm@mgpu-migration-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6964">Intel XE#6964</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_multigpu_svm@mgpu-pagefault-conflict:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_multigpu_svm@mgpu-pagefault-conflict.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6964">Intel XE#6964</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_page_reclaim@binds-full-pd:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_page_reclaim@binds-full-pd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7793">Intel XE#7793</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_page_reclaim@binds-large-split:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_page_reclaim@binds-large-split.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7793">Intel XE#7793</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-basic-exec:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-5/igt@xe_pm@s4-basic-exec.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-1/igt@xe_pm@s4-basic-exec.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362">Intel XE#9362</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-config:</p>
+<ul>
+<li>shard-bmg:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_query@multigpu-query-config.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/944">Intel XE#944</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-invalid-size:</p>
+<ul>
+<li>shard-lnl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_query@multigpu-query-invalid-size.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/944">Intel XE#944</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-topology-l3-bank-mask:</p>
+<ul>
+<li>shard-ptl:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_query@multigpu-query-topology-l3-bank-mask.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6019">Intel XE#6019</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@kms_bw@linear-tiling-1-displays-target-2560x1440p:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-6/igt@kms_bw@linear-tiling-1-displays-target-2560x1440p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/367">Intel XE#367</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-7/igt@kms_bw@linear-tiling-1-displays-target-2560x1440p.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-expired-vblank@c-edp1:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-1/igt@kms_flip@flip-vs-expired-vblank@c-edp1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/301">Intel XE#301</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149">Intel XE#3149</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-8/igt@kms_flip@flip-vs-expired-vblank@c-edp1.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-expired-vblank@d-edp1:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-4/igt@kms_flip@flip-vs-expired-vblank@d-edp1.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149">Intel XE#3149</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3321">Intel XE#3321</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-6/igt@kms_flip@flip-vs-expired-vblank@d-edp1.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-9/igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_fault_injection@probe-fail-guc-xe_guc_ct_send_recv.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-exec-after:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-2/igt@xe_pm@s4-exec-after.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7727">Intel XE#7727</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-6/igt@xe_pm@s4-exec-after.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-mocs:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-7/igt@xe_pm@s4-mocs.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7727">Intel XE#7727</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-8/igt@xe_pm@s4-mocs.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-vm-bind-prefetch:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-4/igt@xe_pm@s4-vm-bind-prefetch.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362">Intel XE#9362</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-3/igt@xe_pm@s4-vm-bind-prefetch.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm@s4-vm-bind-unbind-all:</p>
+<ul>
+<li>shard-ptl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-ptl-2/igt@xe_pm@s4-vm-bind-unbind-all.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9362">Intel XE#9362</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-ptl-2/igt@xe_pm@s4-vm-bind-unbind-all.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pm_residency@gt-c6-freeze@gt0:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-1/igt@xe_pm_residency@gt-c6-freeze@gt0.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9254">Intel XE#9254</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-3/igt@xe_pm_residency@gt-c6-freeze@gt0.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+</ul>
+<h4>Warnings</h4>
+<ul>
+<li>
+<p>igt@kms_big_fb@x-tiled-8bpp-rotate-270:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_big_fb@x-tiled-8bpp-rotate-270.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2327">Intel XE#2327</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_big_fb@x-tiled-8bpp-rotate-270.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-8bpp-rotate-270:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_big_fb@yf-tiled-8bpp-rotate-270.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1124">Intel XE#1124</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_big_fb@yf-tiled-8bpp-rotate-270.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_bw@linear-tiling-1-displays-target-1920x1080p:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_bw@linear-tiling-1-displays-target-1920x1080p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/367">Intel XE#367</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_bw@linear-tiling-1-displays-target-1920x1080p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@ccs-on-another-bo-y-tiled-gen12-mc-ccs:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_ccs@ccs-on-another-bo-y-tiled-gen12-mc-ccs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2887">Intel XE#2887</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_ccs@ccs-on-another-bo-y-tiled-gen12-mc-ccs.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cdclk@plane-scaling:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_cdclk@plane-scaling.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2724">Intel XE#2724</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7449">Intel XE#7449</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_cdclk@plane-scaling.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7358">Intel XE#7358</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_hpd@dp-hpd-for-each-pipe:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_chamelium_hpd@dp-hpd-for-each-pipe.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2252">Intel XE#2252</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_chamelium_hpd@dp-hpd-for-each-pipe.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@mei-interface:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_content_protection@mei-interface.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7642">Intel XE#7642</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_content_protection@mei-interface.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-512x512:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_cursor_crc@cursor-random-512x512.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2321">Intel XE#2321</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7355">Intel XE#7355</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_cursor_crc@cursor-random-512x512.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions-varying-size:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions-varying-size.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2286">Intel XE#2286</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6035">Intel XE#6035</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_cursor_legacy@short-busy-flip-before-cursor-atomic-transitions-varying-size.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_fbcon_fbt@psr:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_fbcon_fbt@psr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8680">Intel XE#8680</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_fbcon_fbt@psr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-expired-vblank:</p>
+<ul>
+<li>shard-lnl:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-lnl-1/igt@kms_flip@flip-vs-expired-vblank.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/301">Intel XE#301</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3149">Intel XE#3149</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-lnl-8/igt@kms_flip@flip-vs-expired-vblank.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/301">Intel XE#301</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4141">Intel XE#4141</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrs-2p-primscrn-indfb-plflip-blt:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcdrrs-2p-primscrn-indfb-plflip-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2311">Intel XE#2311</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcdrrs-2p-primscrn-indfb-plflip-blt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +9 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-render:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7061">Intel XE#7061</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7356">Intel XE#7356</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcdrrs-abgr161616f-draw-render.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcdrrs-tiling-y:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcdrrs-tiling-y.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2352">Intel XE#2352</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7399">Intel XE#7399</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcdrrs-tiling-y.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-move:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-move.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2313">Intel XE#2313</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-move.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +12 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_lowres@tiling-yf:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_plane_lowres@tiling-yf.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2393">Intel XE#2393</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_plane_lowres@tiling-yf.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@pr-overlay-plane-move-continuous-sf:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_psr2_sf@pr-overlay-plane-move-continuous-sf.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1489">Intel XE#1489</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_psr2_sf@pr-overlay-plane-move-continuous-sf.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-pr-sprite-plane-onoff:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_psr@fbc-pr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_psr@fbc-pr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-yf-tiled-reflect-x-90:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-90.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3904">Intel XE#3904</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7342">Intel XE#7342</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-90.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@max-min:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@kms_vrr@max-min.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1499">Intel XE#1499</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9271">Intel XE#9271</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@kms_vrr@max-min.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_cw_post_sync@walker-post-sync:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_cw_post_sync@walker-post-sync.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8608">Intel XE#8608</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_cw_post_sync@walker-post-sync.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-small-external-multi-queue:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_evict@evict-small-external-multi-queue.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8370">Intel XE#8370</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_evict@evict-small-external-multi-queue.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_basic@multigpu-many-execqueues-many-vm-userptr:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_basic@multigpu-many-execqueues-many-vm-userptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2322">Intel XE#2322</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7372">Intel XE#7372</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_basic@multigpu-many-execqueues-many-vm-userptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@many-execqueues-multi-queue-imm:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_fault_mode@many-execqueues-multi-queue-imm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8374">Intel XE#8374</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_fault_mode@many-execqueues-multi-queue-imm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@few-execs-close-fd:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_exec_multi_queue@few-execs-close-fd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_exec_multi_queue@few-execs-close-fd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_page_reclaim@boundary-split:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_page_reclaim@boundary-split.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7793">Intel XE#7793</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_page_reclaim@boundary-split.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-sw-hw-reset-compare:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_pat@pat-sw-hw-reset-compare.html">FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7695">Intel XE#7695</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_pat@pat-sw-hw-reset-compare.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-invalid-uc-fw-version-mbz:</p>
+<ul>
+<li>shard-bmg:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6264-41979fe1393c47d339db5827da3d69da47145b42/shard-bmg-3/igt@xe_query@multigpu-query-invalid-uc-fw-version-mbz.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/944">Intel XE#944</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-173066v7/shard-bmg-5/igt@xe_query@multigpu-query-invalid-uc-fw-version-mbz.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8589">Intel XE#8589</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6264-41979fe1393c47d339db5827da3d69da47145b42 -&gt; xe-pw-173066v7</li>
+</ul>
+<p>IGT_9218: 9218<br />
+  xe-6264-41979fe1393c47d339db5827da3d69da47145b42: 41979fe1393c47d339db5827da3d69da47145b42<br />
+  xe-pw-173066v7: 173066v7</p>
+
+</body>
+</html>
+
+--===============3891976999066649543==--
