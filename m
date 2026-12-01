@@ -2,161 +2,155 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4711E606A31A
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 16:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2337F606A33D
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 16:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VlEHkCxH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DOthAiTb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0DAA310FA76;
-	Tue,  1 Dec 2026 16:17:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 00B5010FA76
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 16:17:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFBC810FA96;
+	Tue,  1 Dec 2026 16:22:49 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B7E6610FA97
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 16:22:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796141867; x=1827677867;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=gtHFr/grStUXkClmHGYgCnv5bG6qDCIw6LcgMAfQkww=;
- b=VlEHkCxH+QeBcKnqClNrYjonJBeMFpnORn/Ga/0Ryd4Tp9Ak+kgGTZuy
- Bned9XSMuNjoh98WVzUuPNDkT8kMBAcC+GNiidAuDaAFJ58rro/gFUgAK
- +TRFMMippkyMweORF9Ojxy00InqblIrrkgn5O796j0Jnct4QmtPBMTxKd
- LiHqMyBDWY7C0VFIIXXbPQ8JTyEy/P+C4p+23nKHdb2am7Uoz4L5hkT2b
- yLV+r9tNCMQYKb2d71Q8o0N03S8v5UWBn2ddKf1MaGJwXUS14OFbhQ+m/
- j7m9iw7gOit4LsCXgmhki5i9g/N4wsJeWOKifAnrHGVVlt20oqN2w9TgN g==;
-X-CSE-ConnectionGUID: p/2JsPJdQ5WF+RXlosQQqw==
-X-CSE-MsgGUID: BLHC4X7fQWyjtJd+yHnVtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4969968"
+ t=1796142163; x=1827678163;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:content-transfer-encoding:mime-version;
+ bh=cIORwdmz7drW/OyQuW/bJpiBJKxILM/VrNZf+NMOgM0=;
+ b=DOthAiTbVelvd/Hj5zTBxKb8b9WV8vxRV7Kx8Yn0fNdssBDMVp6K0bkY
+ 5cf4gq/wVs4Ii9e9ViLdSbP+EwO8FWJ9IyiOkyokNXlRhY/6gmYcDJfz/
+ crXSMQDWsIG1rOLyqQE3HF/LRW5g2+MKYnCvEQFE21wbdOF4EVkVr6vAk
+ lUQpXkdideAtHCT7LNlGuy3KvYkQ7sDJGDP+CxcOLDnlJGuIie01WMDEE
+ xWWgKv6LLJl4+G8PfyRQMbWmzmVw3c1Q3hzrhBlBGwNqIFSczFtfdRLrs
+ fAVW4rR8grslXVURVoXI8xKcPPsuL3WtQqlQJQWUWLTd0eKtmxWRMA5RN Q==;
+X-CSE-ConnectionGUID: +4Sy6lE/QdGSAXTvKFIDkA==
+X-CSE-MsgGUID: SfaMOTCtScuLK8lhtpv6yA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5128525"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4969968"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:14:38 -0800
-X-CSE-ConnectionGUID: KQNig4raR3aWqXRr1Qhs1w==
-X-CSE-MsgGUID: S9DUcJqPQcuGD/KHLsswUw==
+   d="scan'208";a="5128525"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 08:22:43 -0800
+X-CSE-ConnectionGUID: 2JtKceCXRoGd34eChOf/9Q==
+X-CSE-MsgGUID: BxdOLubCT5W2HF1Sj1MWlg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13253590"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:14:39 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13402465"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 08:22:42 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 08:14:38 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.57; Tue, 1 Dec 2026 08:22:41 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 08:14:38 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.49) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 08:22:41 -0800
+Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.36) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 08:14:37 -0800
+ 15.2.2562.57; Tue, 1 Dec 2026 08:22:41 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UEX6IQJBFxBidb2bsxTOXFK+PJ8ZAG7cQfSXlpeD3HxjIS3UWSwLII53dd1KvvArUYETb8MVMsjxxrwbWLVJbjEqTHjGHxs6JrqfMptXoVBvGuxl0/k8OeTs7RpA80m33AjGphBdJAf0X7ndxVVbmysqsNSOWKcEcYPzjB006VBHMAiSnEHYrUrfJKJc0nFNBcqIw/9aSVYMdacleLqjFmE7fAQ7Tk6cix7JpuhSiZwDeGy0Bb3mCt4mm/MvpjU9ciUYWG6Zop1XkrB9lagAW614SvStPaIO14sOWurF7XVIq5YJu0hQWRuYyw0ul1Iww9dWjg8Xml0YXw/E0w1OEg==
+ b=rb5PnbKX6vImiu3Le4BVps1y0MZ0jZK5E4lI08ME/cu85DDX21qKvgMzxHR9NmlETs91g0Neq6sUtevlmLK78PG9UTfGccEzVSlwRQyx7sWgLYViV12NBQB1IPDcTVdNl42aLt41DqaTbHW+pI+y2GxN5DuUbWdvr0DKGuGVC/QkEQnl3vwXGXPX3vtTt14JG4ZQxHG/Sb9b5B2yU9g3JLP/4Tx3SrApopYajPohsX/oEzutWbvmqRNPqjUG44Vrk+H0vW6uv7AU3IGHA/bEZWTggZeQ0qyspCzLgWAsvSpNlzRwcFUQ4ImM7azsAFELyVC0Vt/yjO/fBo3TmYTbOg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gtHFr/grStUXkClmHGYgCnv5bG6qDCIw6LcgMAfQkww=;
- b=DdK0XeXPdenjyNQP1Uq7We68dVgQVyAiDgbns/kofqy/S0u9jSvBRKn7owLtev8buIlnN6b15bZtAUcz3EzvbGGKdAk0Lj7z+75YnVYE8bCvDnus42KuJsT7mGaq+aqlK/hc7gqsM4XHN616cGdjnJs2vmZx28LoyNPcn8kqLhBhr+N/R4prpf1grsuCLZESk8RHtr9jbXlxrgPHbTwhZrW5C/LRJi/TsKyojiEKNLFvIsxncIm0TF4xIqUFpajmy8ILBLnNArhfKrxftzy/rgdoQHZFxaaKxeQcdOippy7lgJEt01Qh/uOqR722S9NfEaNrJD/HH2q0XqAoePX0Kw==
+ bh=cIORwdmz7drW/OyQuW/bJpiBJKxILM/VrNZf+NMOgM0=;
+ b=QSE+xB7OELoSu7SlCFw73xMsf6iJjnSq2LyCQDFZIFfGpiPf63y2p4GduWXx45PO8mV3E3vPFgGJgnU4UK11czzMzVltXIJd0HqTtyYRp8PzxCnC886ebVXIVrU2+cJhEgO/5MCCf1UM9ZVjUazYqM/ff7kBJ7d441eCKvjT2XY4wOf3KnUCx0mpkgNhzMgEyzXanEmsUNtpqS3+ktW9xro5x16OFH/AnU3Bg1Z9w/cdah0gqdBrQ+3pJTPhgLwukot3o4CieG1C2CpycK8ffQaRs4jewFhBGXLg4qaJlGcGL8PeJbGG/SRbsHeWLbOzxMwHPzwZulT7p4in09SmfQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB155101.namprd11.prod.outlook.com
- (2603:10b6:408:417::6) by SJ0PR11MB4816.namprd11.prod.outlook.com
- (2603:10b6:a03:2ad::13) with Microsoft SMTP Server (version=TLS1_2,
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
+ by CO1PR11MB5041.namprd11.prod.outlook.com (2603:10b6:303:90::16)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 16:14:35 +0000
-Received: from LV2PR11MB155101.namprd11.prod.outlook.com
- ([fe80::4f5c:66d9:5ed2:d263]) by LV2PR11MB155101.namprd11.prod.outlook.com
- ([fe80::4f5c:66d9:5ed2:d263%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 16:14:35 +0000
-Message-ID: <ca95ab3b-c945-4379-b603-133b822bc68e@intel.com>
-Date: Tue, 1 Dec 2026 21:44:26 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 09/10] drm/xe: Expose tjmax_fan_control_enable device
- sysfs
-To: Karthik Poosa <karthik.poosa@intel.com>, <intel-xe@lists.freedesktop.org>
-CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
- <badal.nilawar@intel.com>, <raag.jadav@intel.com>, <riana.tauro@intel.com>,
- <sk.anirban@intel.com>, <mallesh.koujalagi@intel.com>,
- <ravi.kishore.koppuravuri@intel.com>
-References: <20261130185050.36979-1-karthik.poosa@intel.com>
- <20261130185050.36979-10-karthik.poosa@intel.com>
-Content-Language: en-US
-From: "Purkait, Soham" <soham.purkait@intel.com>
-In-Reply-To: <20261130185050.36979-10-karthik.poosa@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0256.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1f1::19) To LV2PR11MB155101.namprd11.prod.outlook.com
- (2603:10b6:408:417::6)
+ 2026 16:22:32 +0000
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 16:22:30 +0000
+From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
+To: <intel-xe@lists.freedesktop.org>
+CC: =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
+Subject: [PATCH v1 1/4] drm/xe/pf: Share SR-IOV config unit helpers
+Date: Tue,  1 Dec 2026 17:22:16 +0100
+Message-Id: <20261201162219.22723-2-piotr.piorkowski@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201162219.22723-1-piotr.piorkowski@intel.com>
+References: <20261201162219.22723-1-piotr.piorkowski@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: VI1PR0202CA0035.eurprd02.prod.outlook.com
+ (2603:10a6:803:14::48) To PH8PR11MB8039.namprd11.prod.outlook.com
+ (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB155101:EE_|SJ0PR11MB4816:EE_
-X-MS-Office365-Filtering-Correlation-Id: 976bd6df-b06b-4d38-d31c-08df4fc6310c
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|CO1PR11MB5041:EE_
+X-MS-Office365-Filtering-Correlation-Id: 97b7eefc-a674-4778-1045-08df4fc74c20
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|11063799006|4143699003|18002099003|6133799003|261009223027099003|3023799007|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: uwGf4co124vcf1pJKuA3d+u9y6EB8hMmDfa/SpQGMjOqIQLkGIMWRgN5otI6xKlKx/KXz7omR60cSH0raSjJH+DtWThpxf9Ecvd5kxss98YBgTwRt/SjXsxU3i6d6O4JHVpUxPfS1tanbgiJ4dAQSruzdEKJpsNhIDj/wJXq/TlgrPaCq09Ig8bZ8wDebZFU2s9FhAYxdt0S1YLfOeAGKR3PuTaC9eUrF6a+EuDaI7rGdsC3w7bkvqGoeb63GT/cLLu3LN3xDA5g31eVmmjuice2Ts1aTq3jbz2QxyRQVXQxeo54Ot799RdNNIYlHsbG5HyHq4FFDm/VLqMuJ1qsHz6FpTqA5kWJMGOPwfjCV3iIlrvK2oaSRGwxu+sXcoJkMz09ZopfSXGpZ5tjtZeRb8xeRXg4raB1wEESuTY2BJzhFCu10OrTosLoghR1gV3Ak5pu51IeHZWCV5xDUfivEJDFcTrvwMEqmwCgY4TgQE1E6S1FZuG42VCQbATVHL1zfkTJ1h1N/72LwEvLXQKtdPTI59vL4wM9gR5ztKR3+fCrqjTz+FNDy2D4MMbCqJ0/GBfOmaB7UE+/sBPbUKelfzGHoxWWe0BH4kk+SmOxWT2nTjR0iKJ/E1KiwY69lpJ293/ucqmZHBsdk3TsAd3bolHOREWyJTLXxJ3lHrOeauQ=
+ ARA:13230040|376014|1800799024|366016|23010399003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|11063799006|18002099003;
+X-Microsoft-Antispam-Message-Info: RXdCnw4RAdzz+B4hlZIpp+Ndv+wHj/Y6Qfo/O1PS8B4BgfleUR8sHAjwZ9+4hv7meSWAxvSHa/hl6OD/1mMYKK4uIKes4zDCxIPaaLU4aSPsrulyHb0xQOlnPfXQP2fWIN3i7Dog5yisqhdvNFv2Se1glEmPyrT2YITgKkicJIhx2fcis9kNbRf3JdLQ1kqmJDPk4RXTt5wSDzoqViit5d4YvomLpoMVGytD2Sa0MROTk1Hmo2QO0YRWg6xTEnIF4yTs38XlyBGDtp1hbCUxs+ZeQ1nj+QywTNXxqWcQsgRaPx4N5QzCB5bG5Alg8QVr+sDVpwN24G3b28zBe1Vztd+Y0tgC0CKIAi0SrlFjyr8XzRRsLfOr6TErql0s+HuBhKDqNhLhqKS91wewOFMF8I1hEPAPyYozEhCKx2F9msg6BypOggSohJCO8ED/SV+T5v4RCdRWoA35VP3FqGM0MVm9OHzTGZ7vIuaCJ2gVXB7Nf5ii98gXI6iM5jB7ZmiFdckUMb5GSZo2CefIcsC9wON/dEAzKTirnlLUqU1ekU4K5IbHv3M2IZJq5mGc5bouUUEPPdr5d9TRNdt5pmZFROzyF96mScSnHavSLXuZqnh5MgKesQeHkK1AvL9Zx4l7lMbEielUcY/Zk5ReMEat9Y6wSBQ5WbXwe2WBn1hl8JQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR11MB155101.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003);
+ IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(18002099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b1FpT3M2NVZpbXFEdzIyME9Ub3VmM2ZIZlE4ZGtsa2NxU3VwY1RGM0JMeHJO?=
- =?utf-8?B?RzVQc2JhQmEwZnNLdGJuZE1pNDBOTUdrT1I5d1FKUDlUbm91TU96b3FzZy9w?=
- =?utf-8?B?NXdSamhRakdHQTFuN1VQUFF6bDBZNjlDVzVZQ2ZWdW1QVk9IOUx4UFNpckFi?=
- =?utf-8?B?ZUUxWDZTUG4xQTlWZW5lNmkzVk82N2xBWFRzdEtubmp1a0kxazF4WDRwa0E2?=
- =?utf-8?B?Q0N3VnZhL2FVRTllT25MSXJtS004cDE0NVZ6anhkOTFHRklKUkFVaHAzQjMr?=
- =?utf-8?B?WlEvUjdjUUVxdi9ZVnpTdTFYdEVoRS9PY3hrdmVteU9QQlRFSnlJTm1mVFZ1?=
- =?utf-8?B?QnlQcEozVExOWTlWQkRSWGI0NDhUc05UdkxUd1pDUDd5WlJhVGdEWDRnL2d5?=
- =?utf-8?B?aDlkY3FaVDY4MjlzNjZ6MTBuN251UEhzbTF5ZHZZaWtSenhCWGxQVlZXdity?=
- =?utf-8?B?OVI4NEtDQ1VYT2RZcGdqZTVhWmVxaHcrMjhmNlJCb3BmZTd5S1g4MmRxenYz?=
- =?utf-8?B?QnJER3luenowOEZpWGtRNVlwTmVEMW5ZTVQrNVFndXl6aWl4WnlzdXA4WC9y?=
- =?utf-8?B?Tm1PMnMxQUs0eEdDZGJNWUxscThpQThXM2dhaElNVkxGaVVoR3JPajluejND?=
- =?utf-8?B?cXQ2NVA0R2hOVlJDZHlacjVrRVh6U3kwTGp2YkJZRE1qNHFzVFREQ2JMV1dw?=
- =?utf-8?B?elZsSkM0Y0pqYTFGcGUyb2pKRENmd1ZtYWF6L1BZTlZZVWU2ME43bmtwUjho?=
- =?utf-8?B?WFQ5emE1ZHdBd2wzNFIwcU5QdGVNYVBLNEVmRDFkcHpyQkpqc2lZaEoyQWli?=
- =?utf-8?B?bWRnbElDWDdkMnV0c1RGUTNEUlNyTFlOdTJENEtBLzV2RmNUSlFxSkRieWpD?=
- =?utf-8?B?MjlHU21GYmFaYjJtM0JMcGVpSzRycnBmdEJRZDJsVWhGQXZ2UlJ4Y2VwdHQx?=
- =?utf-8?B?ZCtCaXFjQmNnaEsvaGJ2WlErQWhUSld3VU5NMW05akVxZUZJODA4UXcwM0pr?=
- =?utf-8?B?ZEhvczFpUjhvUjcyUS9yK1pMT3dxQURLdUYyRXdVU2ZKemVWT0NVWllpRXVu?=
- =?utf-8?B?REFOVTczaTk1dFI1MkJqYm1WQUc5NGpvSnNPa2xOZ0xBM3FsajRUVGNsakJT?=
- =?utf-8?B?V2VBNXk0Vlg3WmZIYjJoeHBTWE1DTjhkMUJtMDE3VG9qR0Vac3dseSs5U2Vm?=
- =?utf-8?B?NTBzeXhQUjVXR0wwZHdoT3JDem1jMEVZeUc0cUJ4NllCR01sbGJJV0M0dmJH?=
- =?utf-8?B?Tzk5S0JVcDhoTFArUEFKRE1mS1FvQ3RMNmtMQjEzeVFPVkdDOHJoSUwydDA4?=
- =?utf-8?B?b2tSRDBvUDJEYi8weHdTSVZJM29RRjRySWI5ajRFSjNKY2ZXVTI5ek1NdG16?=
- =?utf-8?B?RE5YQjltRG1uRVE4TnIyRStXdytrOUNEc2t1c2h5SllvZFFUZGUwakZMYnN5?=
- =?utf-8?B?eVp5NGRuNnV2b2hFeUhaNDRoNWZnczVZQW1mcmhhemUvWDhoUGV5SVVhczdB?=
- =?utf-8?B?MW1tZndsdjNqbHc4Qndaenk4cEkxMW16MkhEL0t6SHFlcFBqYTFIdS94YURW?=
- =?utf-8?B?U1dNeTBSWWlyNUNqZUdPd1lSUmNNZmlENzFneUpzYTQ3bUp3ZWZ0ZklQRjNK?=
- =?utf-8?B?LzNic1VjRTI1SFQxZFFqaU5qUGwxYkF2bjJrc0pPNHczbkJVWUxvYndVdXFt?=
- =?utf-8?B?MExTMExya0dJVnI1cGV4YXlESFBlb0c3Q2JrRjhSdjlIbDFaaE9EanZ5dmdu?=
- =?utf-8?B?REEvZXhBbENmVXhkRm5xc1Q3UkFEMzBSanZvWWR2aWpnWk9xTzdYcnllRmd3?=
- =?utf-8?B?RUttNFZRSm9vQ3ljTCtaNGpSdThONU1XNEk2N3JQeURoWUFsZy9JVk9oYVFn?=
- =?utf-8?B?YWJIWFlYVm14d0lpK284cGhrUHFKSkhxQmYwMGZiK2JMQVQ4THVKdzNtaW8v?=
- =?utf-8?B?Y09UUS9COTRZOHoxNUJzUUFYMUc3YWNlb1h5NUErdDZEb21yU1VqSTZXeFVD?=
- =?utf-8?B?YkFIbUQ3bmJvSEZoeDcvVGVrOGk1RGVCNFVlS210QlAyUXZ1REZlVVc3U0cy?=
- =?utf-8?B?cTBrY1ZNQ1Q5OFdOTXRrQVZvdG95TkhkckE5dFlvUWt4SkdlLzlvUmI3aFhh?=
- =?utf-8?B?clQ3RGZ1bVhHQTBicnBaRVBWZ1gwSzZGaHRMRDdQb09sRk5IUkpBYjFnTGU4?=
- =?utf-8?B?NUQyQ3d5N28zQ3djZFMyclFxYWw5N0llWjhqV3BSN3U0Q3M4Y1hoY1Q3cCtP?=
- =?utf-8?B?c0RDYkwvL0UvaXdyR1ZzRXRQQkdkZVIvazJjd2tKOUQycytvRGEyUkdrdm9i?=
- =?utf-8?B?R1Exb0VXN2dWeVVZRTQwVDJKWTEwMCs3d1pvK3VUb3JzWDd6WktSOWpFRTc2?=
- =?utf-8?Q?unPdocwp16+tkeSY=3D?=
-X-Exchange-RoutingPolicyChecked: C+6OROqKkKDI1/Ok2DMobVzwctCeNY+ZEgiKkurKKAtngtGe2tDVHAhYwAUVxoeD+HqnjtR8qxMVYSuXdafwUAj4yhP77Nwy/+XX0fegDrEkkWgq7kCCuFDBls/9efWEyLU9ND6uquxzBueK/ztdGdwjSAmk17PRKAvArUUGO5eIk6KfhQJ8u87qKOfwapcRUG4jRNFXfgRnJeoMnO2ErPUPXz4zVI5D47Iqk84bpfsMTr7W/qusTC4tn56siXQiMslBP2ywDJwoNHjE1ZoTPDg+9GaTmPnVYi8/Qu55njITQ7jLOjihPej2OrM586MIvZRs5VGslGuMmGHuA9pbKg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 976bd6df-b06b-4d38-d31c-08df4fc6310c
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB155101.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VXc4YUJNS1doOFVURUNxMkM5U0NhWVh5NTl6d0tlZ21DRmhuaExMOGpQbU1D?=
+ =?utf-8?B?ZS9SVVpxdC9uenJOWiswT3oycTdFSFJMLytUWnJndnBra0FUNDIwRXljWVlp?=
+ =?utf-8?B?Mzk5eE1GcnIxOHZzMmpCeFVFdXNyL0tSV0NuMU84dVVtYlZnNHNRMk5tVXJF?=
+ =?utf-8?B?OWIzSHJEWTk3cGpFTHFEQWpQTGVwSEJ1NC9wSU5Ja1BLcGpCVGNTcCt2OHNy?=
+ =?utf-8?B?THBFYTVjK21Xc1BidWtNejk2Um9hckRUUEprWStkdkRDMGNlZWpDeGdILzV4?=
+ =?utf-8?B?QXVIZllneTkycVBJRmxaZWF3VEE4V3kvVE9SSml1N0dzNndVc0x4NUxQRU9o?=
+ =?utf-8?B?SjdZaUxkU1JEck8xclQ4Smx5dzlXV094WjZEQXpCMU1DQUQzSnNGOEFxaWZl?=
+ =?utf-8?B?VGtaUVk4QnFoZHBBdjlsNGhzNzhvM2lmcDVKeHNnblNOVlJnY28xbHltMSt2?=
+ =?utf-8?B?SWVmeW5TN2FxRlBIZzdtaVFuem9KWjNNd3pXeklUMG1WazMxMUVMR2pMYk0y?=
+ =?utf-8?B?TmgrcXpNdFg1Z1dzRmtxK2crNFczTThhcys5OWpzRytveUZzM2tzZkdoNzM1?=
+ =?utf-8?B?YW1XZ2NvaUhsanRXUjAzU3diSGczS1Brc1lzRU0yeHpCejc4NUZLV3R1MUZC?=
+ =?utf-8?B?TkVoU0hnUk9GUDhiYVJYcW4rTGRtNGtmUHNvZ2U3M1c0cThzdjdMZnRKTkpF?=
+ =?utf-8?B?MmlhU2ZXRG1YaU8wc013WTM1aDBiZGFWWENoNld0OU9nNXB2MEpsTzVkMys0?=
+ =?utf-8?B?alhZKzcxQUF1L3NYWXkzMUdPTk9zTmJlbEhPTC9ORzVLdEluRDU1L0RrSy9X?=
+ =?utf-8?B?emY2QUNoZHZjb1k1bkhDeklVbGZyL05kZnNjM1hzSUxpTU03djBCMTNzY3gr?=
+ =?utf-8?B?SSs3bHp4MExMSWUvcFlWZThVZG9BUjQxWm03cjY0Zi9raHpGWWRmV2dYaVdG?=
+ =?utf-8?B?bUJKNGJCMVZZRjNZZWcwWGtKMHcwOHVFYkRzVjNIQUdTTDVHQzN6a0ZmdFR3?=
+ =?utf-8?B?V1hydkI4U1pZelZpOEtPVzZBV012T1NSaHZQeWhzN1JNaXlCRGlWZ21wZko5?=
+ =?utf-8?B?ckpBU0Z2ZzZHMDhzcXkyczEzdnpZWDVqUzdLTGNDa2JkSGVxcVZnY1VQYmV2?=
+ =?utf-8?B?QTRQbjBDR2JuajNSSkdHeXpCb0dZZ1c5WmVUOGY4bUYzU0Y0bmdQa3ZhemJE?=
+ =?utf-8?B?SVhpMHVENUxOUGpGR0NMUzVZSktjRmhNY01WVnJFOFBMS0pnRTQzUFE2LytH?=
+ =?utf-8?B?c0tKTXlTdlZ2b1M2ZFNWVEx2Q2V6Mm5ibTRTb3RWRHRpNndNcHFyTnZrR2xs?=
+ =?utf-8?B?RmlkOE5MQ3lROWZLYUNnTCswdHh4MFNmUDFjdXFGa2NXUXZndUNNY0E2bEdI?=
+ =?utf-8?B?VGpNL0ZPbTBhQ2l0QXlFR0pUSHhiZmVLaFdSd2ppL2N0OUpjc01QM2xmSjd2?=
+ =?utf-8?B?Y1Q4N2grN2tnUXdUbWd0MXVzaW5BangrTlFxd3FwNVJ6c1JPdm5aQUplOGIw?=
+ =?utf-8?B?dk80UTFmam1WSHNXNk9hdnhJbHBvQk9vMVQrdEhuUnp0UHlmQWEwdGlEZXZS?=
+ =?utf-8?B?SkRqcWFSU00zKzgzZWlMVmFGMnhpdlExVXFoV21Gb1BWa3BrVWtjQ0hRV1hV?=
+ =?utf-8?B?am9pWTh3bWJzRi80N3Q4VkcwdmU3aUpNK2dLNnZPNTI1WXViTVkzRG40L3Iz?=
+ =?utf-8?B?NmFEeHV3aHhtaHE3M2wzSEhhMTBUK3U5Q0REWENHU0tsT1BEWXRlZmlrNXZV?=
+ =?utf-8?B?TzFjaDJqamNidi8xNTY2bEFDWDBGL0J4WHNLU1FJbXNnMXdQSENtekpsd2tX?=
+ =?utf-8?B?NmhxZjBJTTFKVFkrQUl2ajc1MGxhcUtqb3ZMOHkyRnNleWVRbU1xUmFHcXN1?=
+ =?utf-8?B?cDVzNXZQelFralpLVkpnTkdTUmxjR1Nvem0vQVdUdjVyNjJGTHBmckl5cGhj?=
+ =?utf-8?B?d2gvWFlROUlsbFJWQXUxclZuS2ozV09QVUlmUitFUlZNSTNTYndZRkU2a0p0?=
+ =?utf-8?B?SjRBZ1dLTWhVZU9pYWlCRjBEWk4zQlU4a3VnbUxmR2k1Y2N4d3YxVUVSZHNv?=
+ =?utf-8?B?MWNDVVJuUkZHaG9WQ25iSGdNQVlBQWY4aHNoaGVidmkxNFVOd0ZRdVVBY2l2?=
+ =?utf-8?B?K01WNW9DQ1FPM1lHcmNBdCtJaWRmTUQ1ZXM1U0lJOWR5QitXRjVaS3NrNVFC?=
+ =?utf-8?B?TCt2eE96Q0dJRy9Vcm9lRU5DbVdTd1d4MG90RWJVR1I3azZPSTB5bzFVUG9G?=
+ =?utf-8?B?aW5NdHFkQmxTYzBxd0dhS09xQnFCaEpEQnpwcis1bno0d3BNVDlKV0VzS25x?=
+ =?utf-8?B?RjZBSkhLUHYxMFVlVVAzMlFMOVBQMkJYRjZCSXV2bDdMaEN3Z01teHV2MXdk?=
+ =?utf-8?Q?uqs0Ju9fJmBMgg7U=3D?=
+X-Exchange-RoutingPolicyChecked: csz1lFi7xkWQhyP+iF9sOQiVGv59T0bWXxv4Z0XATGBxiK+bf1LjRZo0cZhEndkiSQb1vNWooCQorirC2RRzmQzGYPRgEE0uIJNS+FFlgfmUQcyNgjuFm6OjeDFUWXixs8Oe2MgxznVFXgUcEDCf309tvez8kOLEsSIjBGUhBIw6gIL7EpQ6oljv9172p17yJsHe8A66dXLg2ygBmzgXp71rI1f3rxaIe4uMx/DGWshxYrqXTrPgPNrDUhYhvpJvd4PJMmoEPRcyibnquDSnR6jdRhlyXodZakuCnt8blDynY7wSVbDyxTqWLjvehlB4vKBynPSmJsaAueSfIm77MQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 97b7eefc-a674-4778-1045-08df4fc74c20
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:14:35.5906 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:22:30.5337 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rLzYybv7WFQMLFm41Hz9pDj4RQq5/pEeygkP6nmRHLAlKJ3oGK2h1PliUUU29/sRX1Vuv541hbBFo4COaCOsAA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB4816
+X-MS-Exchange-CrossTenant-UserPrincipalName: dmY/7TkA4yYweznpbIaH3xBk1gglA5FE7ZJUhtlZY1kmouAJrAoXN0EXk78uPbj0+MiIu8NayCG71QAIXo7TLMtzQjt5uv9BnxfLSk39vp0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB5041
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -168,172 +162,205 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-On 01-12-2026 00:20, Karthik Poosa wrote:
-> Add a device attribute to read and configure firmware TjMax fan control,
-> which forces maximum fan PWM as SoC temperature approaches TjMax or
-> GDDR/VR temperature approaches its thermal maximum.
->
-> Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
-> ---
->
-> v2:
->   - Use one wording for TjMax fan control in the commit message, ABI and
->     DOC comment. (Soham)
->   - Report only the enable bit. (Soham)
->   - Do not expose the attribute on SR-IOV VFs, where pcode access is
->     skipped. (sashiko)
->   - Drop the probe-time read used for visibility; the command may only
->     be supported after fan-control late binding. This also removes the
->     uninitialized value passed to xe_pcode_read(). (sashiko)
->
->   .../ABI/testing/sysfs-driver-intel-xe-gpu     | 20 ++++++
->   drivers/gpu/drm/xe/xe_device_sysfs.c          | 62 +++++++++++++++++++
->   drivers/gpu/drm/xe/xe_pcode_api.h             |  3 +
->   3 files changed, 85 insertions(+)
->
-> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu b/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu
-> index b563b7e8a9d9..85091d44df9b 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu
-> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu
-> @@ -21,6 +21,26 @@ Description:
->   		This sysfs file is present only on Crescent Island devices.
->   		It is readable by all users.
->   
-> +What:		/sys/bus/pci/drivers/xe/.../tjmax_fan_control_enable
-> +Date:		November 2026
-> +KernelVersion:	7.5
-> +Contact:	intel-xe@lists.freedesktop.org
-> +Description:
-> +		RW. Firmware TjMax fan control.
-> +
-> +		Write 1 to enable or 0 to disable firmware TjMax fan control,
-> +		which forces maximum fan PWM as SoC temperature approaches
-> +		TjMax or GDDR/VR temperature approaches its thermal maximum.
-> +		Reads return 1 if enabled and 0 otherwise.
-> +
-> +		This mode is applied by firmware on top of the hwmon
-> +		pwm[1-3]_enable selection; hwmon pwm[1-3] and
-> +		pwm[1-3]_enable do not reflect the override.
-> +
-> +		This sysfs file is present only on devices with fan control
-> +		support, except SR-IOV VFs. Accesses fail with the firmware
-> +		error if the command is not supported.
-> +
->   What:		/sys/bus/pci/drivers/xe/.../tile<N>/memory/max_freq
->   Date:		October 2026
->   KernelVersion:	7.5
-> diff --git a/drivers/gpu/drm/xe/xe_device_sysfs.c b/drivers/gpu/drm/xe/xe_device_sysfs.c
-> index 9b734aeefd33..87ee91f51977 100644
-> --- a/drivers/gpu/drm/xe/xe_device_sysfs.c
-> +++ b/drivers/gpu/drm/xe/xe_device_sysfs.c
-> @@ -35,6 +35,11 @@
->    * lb_voltage_regulator_version - Voltage regulator version provisioned by late
->    * binding. Exposed only if supported by the device.
->    *
-> + * tjmax_fan_control_enable - Report/change firmware TjMax fan control, which
-> + * forces maximum fan PWM as SoC temperature approaches TjMax or GDDR/VR
-> + * temperature approaches its thermal maximum. Exposed on devices with fan
-> + * control support, except SR-IOV VFs.
-> + *
->    * shrinker_non_purgeable_seeks - Report/change the cost, relative to
->    * purgeable buffer objects, of recreating non-purgeable buffer objects
->    * reclaimed by the shrinker. Higher values reduce reclaim pressure on
-> @@ -209,6 +214,57 @@ static const struct attribute_group late_bind_attr_group = {
->   	.is_visible = late_bind_attr_is_visible,
->   };
->   
-> +static ssize_t
-> +tjmax_fan_control_enable_show(struct device *dev, struct device_attribute *attr, char *buf)
-> +{
-> +	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-> +	u32 val = 0;
-> +	int ret;
-> +
-> +	guard(xe_pm_runtime)(xe);
-> +	ret = xe_pcode_read(xe_device_get_root_tile(xe),
-> +			    PCODE_MBOX(FAN_SPEED_CONTROL, FSC_READ_TJMAX_FAN_CONTROL_MODE, 0),
-> +			    &val, NULL);
-> +	drm_dbg(&xe->drm, "pcode READ_TJMAX_FAN_CONTROL_MODE: val %#x, ret %d\n",
-> +		ret ? 0 : val, ret);
-> +
-> +	return ret ?: sysfs_emit(buf, "%u\n", !!(val & TJMAX_FAN_CONTROL_ENABLE));
-> +}
-> +
-> +static ssize_t
-> +tjmax_fan_control_enable_store(struct device *dev, struct device_attribute *attr,
-> +			       const char *buf, size_t count)
-> +{
-> +	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-> +	u32 val;
-> +	int ret;
-> +
-> +	ret = kstrtou32(buf, 0, &val);
-> +	if (ret)
-> +		return ret;
-> +	if (val > 1)
-> +		return -EINVAL;
-> +
-> +	guard(xe_pm_runtime)(xe);
-> +	ret = xe_pcode_write(xe_device_get_root_tile(xe),
-> +			     PCODE_MBOX(FAN_SPEED_CONTROL, FSC_WRITE_TJMAX_FAN_CONTROL_MODE, 0),
-> +			     val);
-Is the TjMax fan control mode retained by firmware across D3cold and 
-reset? If not, should the setting be cached and restored on resume,
-as is done for the user fan table?
+The helpers that return the unit or description printed next to the
+execution quantum, preemption timeout and scheduling priority values
+are private to the GT config code. We will need them also to print
+the VGPU profiles, so move them to the PF helpers header instead of
+duplicating them.
 
-Regards,
-Soham
-> +	drm_dbg(&xe->drm, "pcode WRITE_TJMAX_FAN_CONTROL_MODE: val %u, ret %d\n", val, ret);
-> +
-> +	return ret ?: count;
-> +}
-> +static DEVICE_ATTR_RW(tjmax_fan_control_enable);
-> +
-> +static struct attribute *fan_control_attrs[] = {
-> +	&dev_attr_tjmax_fan_control_enable.attr,
-> +	NULL
-> +};
-> +
-> +/* Not probed: the command may only be supported after fan-control late binding. */
-> +static const struct attribute_group fan_control_attr_group = {
-> +	.attrs = fan_control_attrs,
-> +};
-> +
->   /**
->    * DOC: PCIe Gen5 Limitations
->    *
-> @@ -463,5 +519,11 @@ int xe_device_sysfs_init(struct xe_device *xe)
->   			return ret;
->   	}
->   
-> +	if (xe->info.has_fan_control && !IS_SRIOV_VF(xe)) {
-> +		ret = devm_device_add_group(dev, &fan_control_attr_group);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->   	return 0;
->   }
-> diff --git a/drivers/gpu/drm/xe/xe_pcode_api.h b/drivers/gpu/drm/xe/xe_pcode_api.h
-> index bf321ed19251..a217256f9e9d 100644
-> --- a/drivers/gpu/drm/xe/xe_pcode_api.h
-> +++ b/drivers/gpu/drm/xe/xe_pcode_api.h
-> @@ -95,6 +95,9 @@
->   #define     FSC_READ_FAN_TABLE			0x7
->   #define     FAN_CONTROL_POINT_TEMP_MASK		REG_GENMASK(7, 0)
->   #define     FAN_CONTROL_POINT_SPEED_MASK	REG_GENMASK(15, 8)
-> +#define     FSC_WRITE_TJMAX_FAN_CONTROL_MODE	0x8
-> +#define     FSC_READ_TJMAX_FAN_CONTROL_MODE	0x9
-> +#define       TJMAX_FAN_CONTROL_ENABLE		REG_BIT(0)
->   
->   #define PCODE_SCRATCH(x)		XE_REG(0x138320 + ((x) * 4))
->   /* PCODE_SCRATCH0 */
+Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+---
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c | 35 ++++++--------------
+ drivers/gpu/drm/xe/xe_sriov_pf_helpers.h   | 37 ++++++++++++++++++++++
+ 2 files changed, 46 insertions(+), 26 deletions(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+index ee8054cca1839..4935936fff946 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+@@ -31,6 +31,7 @@
+ #include "xe_lmtt.h"
+ #include "xe_migrate.h"
+ #include "xe_sriov.h"
++#include "xe_sriov_pf_helpers.h"
+ #include "xe_ttm_vram_mgr.h"
+ #include "xe_vram_types.h"
+ 
+@@ -2141,11 +2142,6 @@ int xe_gt_sriov_pf_config_set_fair_locked(struct xe_gt *gt, unsigned int vfid,
+ 	return result;
+ }
+ 
+-static const char *exec_quantum_unit(u32 exec_quantum)
+-{
+-	return exec_quantum ? "ms" : "(infinity)";
+-}
+-
+ static int pf_provision_exec_quantum(struct xe_gt *gt, unsigned int vfid,
+ 				     u32 exec_quantum)
+ {
+@@ -2203,7 +2199,7 @@ int xe_gt_sriov_pf_config_set_exec_quantum_locked(struct xe_gt *gt, unsigned int
+ 
+ 	return pf_config_set_u32_done(gt, vfid, exec_quantum,
+ 				      pf_get_exec_quantum(gt, vfid),
+-				      "execution quantum", exec_quantum_unit, err);
++				      "execution quantum", xe_sriov_pf_exec_quantum_unit, err);
+ }
+ 
+ /**
+@@ -2273,7 +2269,7 @@ static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
+ 
+ 	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
+ 					   pf_get_exec_quantum, "execution quantum",
+-					   exec_quantum_unit, n, err);
++					   xe_sriov_pf_exec_quantum_unit, n, err);
+ }
+ 
+ /**
+@@ -2352,7 +2348,7 @@ int xe_gt_sriov_pf_config_set_groups_exec_quantums(struct xe_gt *gt, unsigned in
+ 	return pf_groups_cfg_set_u32_done(gt, vfid, exec_quantums, count,
+ 					  pf_get_groups_exec_quantums,
+ 					  "execution quantum",
+-					  exec_quantum_unit, err);
++					  xe_sriov_pf_exec_quantum_unit, err);
+ }
+ 
+ /**
+@@ -2374,11 +2370,6 @@ void xe_gt_sriov_pf_config_get_groups_exec_quantums(struct xe_gt *gt, unsigned i
+ 	pf_get_groups_exec_quantums(gt, vfid, exec_quantums, count);
+ }
+ 
+-static const char *preempt_timeout_unit(u32 preempt_timeout)
+-{
+-	return preempt_timeout ? "us" : "(infinity)";
+-}
+-
+ static int pf_provision_preempt_timeout(struct xe_gt *gt, unsigned int vfid,
+ 					u32 preempt_timeout)
+ {
+@@ -2436,7 +2427,7 @@ int xe_gt_sriov_pf_config_set_preempt_timeout_locked(struct xe_gt *gt, unsigned
+ 
+ 	return pf_config_set_u32_done(gt, vfid, preempt_timeout,
+ 				      pf_get_preempt_timeout(gt, vfid),
+-				      "preemption timeout", preempt_timeout_unit, err);
++				      "preemption timeout", xe_sriov_pf_preempt_timeout_unit, err);
+ }
+ 
+ /**
+@@ -2505,7 +2496,7 @@ static int pf_bulk_set_preempt_timeout(struct xe_gt *gt, u32 preempt_timeout,
+ 
+ 	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, preempt_timeout,
+ 					   pf_get_preempt_timeout, "preemption timeout",
+-					   preempt_timeout_unit, n, err);
++					   xe_sriov_pf_preempt_timeout_unit, n, err);
+ }
+ 
+ /**
+@@ -2585,7 +2576,7 @@ int xe_gt_sriov_pf_config_set_groups_preempt_timeouts(struct xe_gt *gt, unsigned
+ 	return pf_groups_cfg_set_u32_done(gt, vfid, preempt_timeouts, count,
+ 					  pf_get_groups_preempt_timeouts,
+ 					  "preempt_timeout",
+-					  preempt_timeout_unit, err);
++					  xe_sriov_pf_preempt_timeout_unit, err);
+ }
+ 
+ /**
+@@ -2607,14 +2598,6 @@ void xe_gt_sriov_pf_config_get_groups_preempt_timeouts(struct xe_gt *gt, unsigne
+ 	pf_get_groups_preempt_timeouts(gt, vfid, preempt_timeouts, count);
+ }
+ 
+-static const char *sched_priority_unit(u32 priority)
+-{
+-	return priority == GUC_SCHED_PRIORITY_LOW ? "(low)" :
+-		priority == GUC_SCHED_PRIORITY_NORMAL ? "(normal)" :
+-		priority == GUC_SCHED_PRIORITY_HIGH ? "(high)" :
+-		"(?)";
+-}
+-
+ static int pf_provision_sched_priority(struct xe_gt *gt, unsigned int vfid, u32 priority)
+ {
+ 	struct xe_gt_sriov_config *config = pf_pick_vf_config(gt, vfid);
+@@ -2656,7 +2639,7 @@ int xe_gt_sriov_pf_config_set_sched_priority_locked(struct xe_gt *gt, unsigned i
+ 
+ 	return pf_config_set_u32_done(gt, vfid, priority,
+ 				      pf_get_sched_priority(gt, vfid),
+-				      "scheduling priority", sched_priority_unit, err);
++				      "scheduling priority", xe_sriov_pf_sched_priority_unit, err);
+ }
+ 
+ /**
+@@ -2722,7 +2705,7 @@ void xe_gt_sriov_pf_config_force_sched_priority_locked(struct xe_gt *gt, u32 pri
+ 
+ 	pf_config_bulk_set_u32_done(gt, PFID, 1 + total_vfs, priority,
+ 				    pf_get_sched_priority, "scheduling priority",
+-				    sched_priority_unit, n, 0);
++				    xe_sriov_pf_sched_priority_unit, n, 0);
+ }
+ 
+ static void pf_reset_config_sched(struct xe_gt *gt, struct xe_gt_sriov_config *config)
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+index 19f6f8331c8df..edee89cd823fa 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+@@ -6,6 +6,7 @@
+ #ifndef _XE_SRIOV_PF_HELPERS_H_
+ #define _XE_SRIOV_PF_HELPERS_H_
+ 
++#include "abi/guc_klvs_abi.h"
+ #include "xe_assert.h"
+ #include "xe_device.h"
+ #include "xe_device_types.h"
+@@ -61,6 +62,42 @@ static inline bool xe_sriov_pf_admin_only(const struct xe_device *xe)
+ 	return xe_device_is_admin_only(xe);
+ }
+ 
++/**
++ * xe_sriov_pf_exec_quantum_unit() - Get the unit of the execution quantum.
++ * @exec_quantum: the execution quantum value
++ *
++ * Return: the unit to be printed after the execution quantum value.
++ */
++static inline const char *xe_sriov_pf_exec_quantum_unit(u32 exec_quantum)
++{
++	return exec_quantum ? "ms" : "(infinity)";
++}
++
++/**
++ * xe_sriov_pf_preempt_timeout_unit() - Get the unit of the preemption timeout.
++ * @preempt_timeout: the preemption timeout value
++ *
++ * Return: the unit to be printed after the preemption timeout value.
++ */
++static inline const char *xe_sriov_pf_preempt_timeout_unit(u32 preempt_timeout)
++{
++	return preempt_timeout ? "us" : "(infinity)";
++}
++
++/**
++ * xe_sriov_pf_sched_priority_unit() - Get the description of the scheduling priority.
++ * @priority: the scheduling priority value
++ *
++ * Return: the description to be printed after the scheduling priority value.
++ */
++static inline const char *xe_sriov_pf_sched_priority_unit(u32 priority)
++{
++	return priority == GUC_SCHED_PRIORITY_LOW ? "(low)" :
++		priority == GUC_SCHED_PRIORITY_NORMAL ? "(normal)" :
++		priority == GUC_SCHED_PRIORITY_HIGH ? "(high)" :
++		"(?)";
++}
++
+ static inline struct mutex *xe_sriov_pf_master_mutex(struct xe_device *xe)
+ {
+ 	xe_assert(xe, IS_SRIOV_PF(xe));
+-- 
+2.34.1
+
