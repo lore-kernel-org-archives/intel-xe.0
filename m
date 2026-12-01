@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C094606A331
-	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EF6606A32E
+	for <intel-xe@archiver.kernel.org>; Tue,  1 Dec 2026 09:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dBv7y7Ho
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0vPd82a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1770210E19F;
-	Tue,  1 Dec 2026 09:46:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE76610E5AE;
+	Tue,  1 Dec 2026 09:46:12 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 01A9D10E19F
- for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:46:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 26EFF10E5AE
+ for <intel-xe@lists.freedesktop.org>; Tue,  1 Dec 2026 09:46:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796118363; x=1827654363;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=OtwA3DuLx+Px0ZhaPsbPtxZgs/nXWzarm8C3b2m0jn8=;
- b=dBv7y7HoNeOTnCRNUXEKsjDTi3kxS5LHSmq3jLXV1PWCptJhzBDGnc3b
- aYDfohiU0+Da+OjjpjhgOpwjyqPGFn9+JXMiYewf/YX1lYLjRxnFC7mOx
- EPrFJg7FpJ0WL3oocvizmhBTGELR01UdhkGP1NNecijS/7auDU9Sb282t
- kYRh+23s+FVFbmZ0Vl+iFYBpV+vtjLUKbrnHEsN2qTC/BGbbYdEyTFdoy
- l43f7qSfRTYzun/DeSQQY2aN0xtLeTQtUe9Oi7T44Rb/pXevVRzQVIDqH
- sHCHIUjsUXfF1n5R6WqPUE8vQUnAgr0+l0ebyg+IYj2VXkqv5Yk/ZE9Q6 Q==;
-X-CSE-ConnectionGUID: Yf5+bijLRs6c4PfDGOLECQ==
-X-CSE-MsgGUID: V+uOS4m6T+Ca1yumxb5OtQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4872279"
+ t=1796118366; x=1827654366;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=t6SbTITuQeRacP3Zmy9JKWnabYrChuwglKf3yPgA3hs=;
+ b=d0vPd82ac/DvIBzhJpIjkDRCfXeCvJoOGdlPrQrE86pmSIdip09dTo4G
+ QkXT6SVc23qnNz0hwsTSZmODQRSeURpibTyFgs5oU6BXJxwTFB7u9XTez
+ dBB4Dk8ZHKVLQ7s06kXTSza2I4jvQGB4qmBwj6aAIbCaGke0mnrwBR2lp
+ G2sgSyYQoyPQy85wPhYZD1Q9nxqHmNDHt0Ob3uiW38mPHgRM/7OiWfal9
+ oDjz94UAUSB6FCZcujVNgnkVAv/xLetTbOjI70uRoh1Hdg0ZYkjQ0gXmD
+ Lf50tCauFdln18GhupEP7jWwWnNm863Feww3oG8rk+XD1qMHqA14owvq6 w==;
+X-CSE-ConnectionGUID: 1EQxSH1qTw2bY0d8Db3uAg==
+X-CSE-MsgGUID: r1o86xtTTsSezZ+IdnEh0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4872287"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4872279"
+   d="scan'208";a="4872287"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 01:46:02 -0800
-X-CSE-ConnectionGUID: F+c9759MT0Sc/0IJ1zx1Xg==
-X-CSE-MsgGUID: 2vExA8vUS4OGt4T+ETC3jQ==
+ 01 Dec 2026 01:46:06 -0800
+X-CSE-ConnectionGUID: ogr+ezhbQsCI1v841uQHzA==
+X-CSE-MsgGUID: 8j4Fud4FSMud8a+Sf7QNKA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13487294"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13487301"
 Received: from rtauro-desk.iind.intel.com ([10.190.238.50])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 01:45:59 -0800
+ 01 Dec 2026 01:46:03 -0800
 From: Riana Tauro <riana.tauro@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
@@ -46,10 +46,12 @@ Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
  badal.nilawar@intel.com, ravi.kishore.koppuravuri@intel.com,
  mallesh.koujalagi@intel.com, soham.purkait@intel.com,
  tejas.upadhyay@intel.com
-Subject: [PATCH v5 0/4] Handle sysctrl event for page offline full
-Date: Tue,  1 Dec 2026 15:15:50 +0530
-Message-ID: <20261201094549.3158286-6-riana.tauro@intel.com>
+Subject: [PATCH v5 1/4] drm/xe/ras: Fail probe if the device is wedged
+Date: Tue,  1 Dec 2026 15:15:51 +0530
+Message-ID: <20261201094549.3158286-7-riana.tauro@intel.com>
 X-Mailer: git-send-email 2.47.1
+In-Reply-To: <20261201094549.3158286-6-riana.tauro@intel.com>
+References: <20261201094549.3158286-6-riana.tauro@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -63,40 +65,38 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware raises a System Controller event when its page offline
-queue is full and cannot track further pages until the queue is read.
-Handle it by draining the queue and offlining the returned pages, so the
-firmware can resume queueing new pages.
+RAS error processing during probe may wedge the device when errors like
+Punit, CSC and Memory errors are reported.
+Stop initialization and fail probe for such errors.
 
-Also serialize the RAS workers using a ordered wq
+Fixes: 573f9e7ed1a9 ("drm/xe/xe_ras: Handle uncorrectable SoC Internal errors")
+Signed-off-by: Riana Tauro <riana.tauro@intel.com>
+---
+ drivers/gpu/drm/xe/xe_ras.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Rev4: Wedge device for critical Bos for all callers
-Rev5: Add serialization using ordered wq
-      fail probe if device is already wedged
-
-Riana Tauro (4):
-  drm/xe/ras: Fail probe if the device is wedged
-  drm/xe/ras: Wedge the device on page offline failure in all callers
-  drm/xe/sysctrl: Drain page offline queue on queue-full event
-  drm/xe/ras: Serialize RAS workers on an ordered workqueue
-
- drivers/gpu/drm/xe/xe_device.c              |   1 +
- drivers/gpu/drm/xe/xe_hw_error.c            |   7 +-
- drivers/gpu/drm/xe/xe_ras.c                 | 110 +++++++++++++-------
- drivers/gpu/drm/xe/xe_ras.h                 |   2 +
- drivers/gpu/drm/xe/xe_ras_types.h           |   2 +
- drivers/gpu/drm/xe/xe_sysctrl.c             |   2 +-
- drivers/gpu/drm/xe/xe_sysctrl_event.c       |  13 ++-
- drivers/gpu/drm/xe/xe_sysctrl_event_types.h |   4 +-
- 8 files changed, 98 insertions(+), 43 deletions(-)
-
+diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+index d14ee40d0440..b75294401af8 100644
+--- a/drivers/gpu/drm/xe/xe_ras.c
++++ b/drivers/gpu/drm/xe/xe_ras.c
+@@ -1526,6 +1526,10 @@ int xe_ras_init(struct xe_device *xe)
+ 	 */
+ 	xe_ras_process_errors(xe);
+ 
++	/* Fail probe if the device is already wedged due to errors */
++	if (xe_wedged(xe))
++		return -ENOTRECOVERABLE;
++
+ 	ret = devm_device_add_group(xe->drm.dev, &gpu_health_group);
+ 	if (ret)
+ 		return ret;
 -- 
 2.47.1
 
