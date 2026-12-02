@@ -2,159 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F0B606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 09:41:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 531DF606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 09:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EAelW7c8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HAbJvrHr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E98AB10E528;
-	Wed,  2 Dec 2026 09:41:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1913F10E929;
+	Wed,  2 Dec 2026 09:48:32 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EE71110E528
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 09:41:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B27C810E4CA;
+ Wed,  2 Dec 2026 09:48:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796204462; x=1827740462;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=S0cslUsv2fU0Yef3vCXiPeE4cCxAHp9er4HV5H8jN7o=;
- b=EAelW7c8CRQV3J8NX4S2dNJgA+uENf3qv6e4tYpXek6mNDWtpbGtYmSZ
- Hf6S9S69A50abF7Ixu/EiDxzn46riWrdDrultM59poQKyep1ThSlNz4ov
- xwq6PeOXIkkN/AhRaAJVBXM/PqT3V9aRHKPcTIBZkFwwo7kcwpS0m1dLv
- IHOe/w3UhKOJ89Zx32Dvs8KIlTfhq42E3ZR0h72ikAIVjJ/1a2JmNOAu+
- R47UX5giElV6chvOT9Cly7fu1qCleyrA31/AODUh6T+7KmX8SrL9uhMyY
- ZuUmx6/BFDDp/E04MpI4iuIK+7+v1SUK2H3ciZXHzfS27ONCo/CRZxnXx w==;
-X-CSE-ConnectionGUID: F9f/tz7ySMGg43AFLXs4WQ==
-X-CSE-MsgGUID: S/4WH711QY2x2ldMmtU7fg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4976148"
+ t=1796204906; x=1827740906;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version:content-transfer-encoding;
+ bh=yeGLqyFxhbokAEN6LCzjZxQKb1aeAiFp3tr3aSDaHrs=;
+ b=HAbJvrHrds3qiodSEwo84AwJiqrKJ0e0la49gKEkaQ9soO+JlWAi6AfS
+ 0xQ8FljfrXDVtCU+ri6xEmuutCEwckBcgQLsxxC/sYX03M3w02OMu58s0
+ QEQ2ep9GAhqlHuXogyi0tOqY7jP/nNjMFJvc2/j7cq72N1JMOKfzADEVj
+ kTg+MZJSfJP1YfacBv6gtRosJ9MN3T4wTnOPMKiHX+yrzW8WJZtC4ZuWA
+ oZeOXfhxbqPrd9DnBoNTTBcOdoWY6NU9HzY6ABjEFHWrZxkQjxwTvheH8
+ 5X6BDTsbiAh8kEZzb32k96k/WyPASMEZ1Pn0wPkuWK33xT4srWqZvSPMn Q==;
+X-CSE-ConnectionGUID: l8XO4MA6Tw6VKant77kLxA==
+X-CSE-MsgGUID: VOREAbA1QwOJPvn4zcX2/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977209"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4976148"
+   d="scan'208";a="4977209"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 01:40:59 -0800
-X-CSE-ConnectionGUID: HByF47bGQvW0cacS+5l40Q==
-X-CSE-MsgGUID: QOHy54+ER/6XkBcG50CCSw==
+ 02 Dec 2026 01:48:26 -0800
+X-CSE-ConnectionGUID: L59TLNjET/q8F92cUe/FqA==
+X-CSE-MsgGUID: Ki1SCxQtSVOPo+8EMtRB5g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15455021"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 01:40:57 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 01:40:57 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 01:40:57 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.32) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 01:40:51 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=amXZX19J/27Q5yjF9lj2kO9joLdw15prlgmzMCgwQ3KKckExXAWqUgxYUAokD4ZHX2s22/sQggyw3Qhwu6+KTPgkgdRo2YRf+xWIGw8nfK8wga2BZgPmYlfnyyYTnj+kha01KlmdGGE3FGuzczlVHEswn40vUH49HVmJylgYc+zjZaWgDM2SZS59ggMmOfQFcxbbADSOTpi6P5WjPnnf4mXhRvrUfOO0PpS7DulHHp9tg7NlSpqlwZZgqOeBVzlC075l1giQ8ewpemwzs3VbvbsVRYfHK2o1fcyVZpAkGlRLfJqfCq3mVAVvktvFH/AlPTs7JZB1NyhyA0HkmntPyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=S0cslUsv2fU0Yef3vCXiPeE4cCxAHp9er4HV5H8jN7o=;
- b=r3oLqVOtyRiAC6mtG/cJZw9QxUWBveBH9ijv2dcf8l0DItLFSM5sTiJOd7QfbodQ+Q2bsUJvzY41P54dHX361vbVMIFnA5gvasYi42OBtWg3vVeSUP32IRx6KFVRjYosUWiP8KbOTASYTlkXoVRBbMrgliiOjLikYjpAwiGVQ1Bb31L66hKWmfIlEvI+iDtLMm9sdc2X8imlYbC2F2/ga+OgChNg8fZ8rRilL+IKDbOPS7sWKGKvKrX7Rwvd2vAuOa7iGp6UrVY9iduo0G6+lOhkKV9sgoRnYruqhZ+gkLID2WPR+klji5lQu7+f2NSW2eW9aKrBL9dvYT3UrZnv+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by CH3PR11MB901483.namprd11.prod.outlook.com (2603:10b6:610:348::17)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 09:40:47 +0000
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 09:40:47 +0000
-Date: Wed, 2 Dec 2026 10:40:44 +0100
-From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
-To: Lukasz Laguna <lukasz.laguna@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <satyanarayana.k.v.p@intel.com>,
- <tomasz.lis@intel.com>, <raag.jadav@intel.com>
-Subject: Re: [PATCH 2/5] drm/xe/pf: Extract VF LMTT pages population into
- helper
-Message-ID: <20261202094044.xk4sorz6bywf2q5t@intel.com>
-References: <20261130150315.1954064-1-lukasz.laguna@intel.com>
- <20261130150315.1954064-3-lukasz.laguna@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130150315.1954064-3-lukasz.laguna@intel.com>
-X-ClientProxiedBy: WA2P291CA0037.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d0:1f::17) To PH8PR11MB8039.namprd11.prod.outlook.com
- (2603:10b6:510:25f::18)
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15456724"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.105])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 01:48:23 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>,
+ dri-devel@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 1/5] drm/edid: Introduce
+ drm_edid_get_displayid_product_id()
+In-Reply-To: <20261201181426.15395-2-ville.syrjala@linux.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20261201181426.15395-1-ville.syrjala@linux.intel.com>
+ <20261201181426.15395-2-ville.syrjala@linux.intel.com>
+Date: Wed, 02 Dec 2026 11:48:21 +0200
+Message-ID: <bf6d910c32898f8c721e41a780328274bbf06e16@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|CH3PR11MB901483:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9943789b-a484-4825-bcf0-08df50585828
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: T4qrG/wfN3U8MTbx4oncAiJNM7dE4UBl88PKDUKRuHUmDnF9Gbh5TjU9HHmreLJXoxLa7dClQnhxRNjGRCy2gmfAxZSq6DlTYaNjJMdEzdBMQg5QUGVeaZzO9hlsrnw0ZVFkM+mpoQrqvJgmv98PPOS8la9AxmrgIFtRb8FjhRgiOvbt5zwAA3a4vRn1LR5I/nk2SS1MEtiBqDhNmexsa5uNwog2FCEV9ijjLgNEMl/N4gVczMgRYscg+Vqtj3M8z2AcYOYjeRgyshO315D+WszZlc8lT2cegptk0C001Y8nfa5z3KNbpEy1H9GVmSlndtfkyuy4h2dWDfoQsT6ntUMek9ZYBiE8QSnezn07Hi+qhz2eFJ9+TOFtcSwhemGo8FKL9k+uZmrr5sWGvhPNpOPLEXZt3xE8MPBN2i9HB3IGMVb453VECiQtYPUnWUCtGd8HfyYKzM3NXS+UTTIUqLA5B9YH5RjlvZHno0Cav5A0AxfkyRGpmoCwqe15gLUjHGWN49N4oRlBAS/l0776upy3M8zSkDBZ8ddHKSSmW9z0ZqX0MGPiU00KgRNdhs26lZlImZ+qI2Oe826ci7diROXD1/LKNK6Ngz3PlK+WJK+IGmXrE6QiC2SczRmIKm9i3my0cY5FNqjrnvoIwyQxWDwZ1nhb3YNJrFZZlM/+CK4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TVNGd2lGVm5odzVXUGhReU9wSXN5NDl3eTFrNkpoZUx3bGN5VUh4eGR6Mmwz?=
- =?utf-8?B?Mm5oUGRhWHEwYkY2T0RieXoyS3lZanJ0SU4vU1lXSGNnaFF1WFIwV1M0cFhQ?=
- =?utf-8?B?YmF4REJma3ZZc3dXdjdiRFRxc0xHMytVZll3QXNxVk9JVXFvNkVaaFNRNDRL?=
- =?utf-8?B?aEJ3dGI2MlRIbjY1OENxT2l0ckcxMmhrMlpkUUVjWVBKZmNyUDBjakMrUXpl?=
- =?utf-8?B?WEdwcTVRL1NoWktzeDg2M3M0QVpoQzhtRy92clp6V3NjT1pBYkJJYndtSnhK?=
- =?utf-8?B?NTF5bENvLzdHWTJndnNNS2hDSVEwSDE5dW5aRko5WFFUZ2dHb0NFSHZkTXBn?=
- =?utf-8?B?K2lEWGVPejFxTDZRWmEwd3JMaFkwak5BYkczWm1vN284MVlFNzFwMEFuQTJ0?=
- =?utf-8?B?eTBVSEZlWmVRcE95UGJUYTFGRHA4djdmNStYM2ZwTzQ2LzNhd2ttK2cwMmox?=
- =?utf-8?B?Smh3VXIvRGY4MFFhZ0I1V1UzY1V3elREaXkxVHh6d1U5anVrbEhBZXdvZnNl?=
- =?utf-8?B?UHRNbFRLb0FseXY0REdMdFd2dUoxQUJUV0gzWVA3R0lqTkpyS2dhZUNSdERu?=
- =?utf-8?B?VUtPdkZFUENJbmFyd3N1TkZaVkdhSVk2UktaMjhVcVM0WkFnNXNhV2xPU3hI?=
- =?utf-8?B?cHNEd2pCbmNYMHk3TGwwYzFESk1idG4zYXlwcHU4Q09mY0g4QWhDZ1psSFp6?=
- =?utf-8?B?cGZYUTJFUForSDZlQWtLSm5qNW5tT3ZxUW1mVHVOKzI1UTB6LzB4STZXWFda?=
- =?utf-8?B?Ty94SW1nZ05LQXk4VzhTTHRyUUYzcCtEVHkvam9CNHE2RStpK2QzVmR3STR5?=
- =?utf-8?B?azNwcW5zcHZuTTc1WXk5VDlOZ3Y4RFpXbExwdmFNUGU1eUw5aG1oZDBXZzBi?=
- =?utf-8?B?a2I0NFQvUTFBOGgwZHZDRWJvc0ZtMEdncGFWNm13OXVlYUNuZDZpQmRZMXJu?=
- =?utf-8?B?VVhFWkxTZDFRd1MwQTdtRER6eDJLQjlxVVNPaWIzekdkczdkOFN6L3c2cC9U?=
- =?utf-8?B?OHNLVUZSNnNlRmduODVjQ0lIK0x1QjhQdEZNYlZJQ0NVL0QrQzREZ2NrUVRo?=
- =?utf-8?B?RXRtaE04MTgyOEhQSVpQNS9kaXhpeUtnWEFQMzN2QWovZUZUY2RMUmNEb2xq?=
- =?utf-8?B?d1lhaWVDVmRXNGtzdVVxL3R3VEhHdk42MWR3amYxU2hrSzV4OE56ZnhWQ0VL?=
- =?utf-8?B?Rnh2QTVrb2dvaE1ybHNPUDZYVWVoeTNMb1ZFK29oL082dXN1cmJIVVhjU01Z?=
- =?utf-8?B?aWthcXowVVd1bENVT2lUK2hIVUxrL2orcTJaM08zVDBqN1l5RVZDOTJMUVdB?=
- =?utf-8?B?cXlGU3ltQzJzUGZlcnRYNndoZmNINU12RTlRRFlrb2gvUlBDUmRKdWJLUU52?=
- =?utf-8?B?em9Nano0bUcydjVqekJJOTNqUk1RZmEzckNpVTlvR0Q1cXpHZHpVWWU4eEdZ?=
- =?utf-8?B?L0doZ04rcXM5SmxzY1h5ZUhXZGNKMDZ0bUEwVy9MT1BXRXFIWUJjN3ZmVXZs?=
- =?utf-8?B?RUlFT3FOZU5WMCttem5pcUtXejdhZFRQWGs0UjJyYzErUk9pR3F0alU3Sm1s?=
- =?utf-8?B?SHhzdVBaVSs0bklaRDM3UUdTbW9kS2dLZXFkWkNYN3FOQ0F0cDRQbDk0bmJE?=
- =?utf-8?B?SCt1MTR6OVEwMXIrOHhrR1hEWEdBRjZ0czA1eVFuNHVSMG15cS9RRkh4N0pE?=
- =?utf-8?B?dkNqYk5KNWZ0dGN2bkhQNk1iVHF3MjVoKyttRnhJa0hsc3hsaWhTeEZ0ak5n?=
- =?utf-8?B?OEM2ck1DQ1RuUXptbjZLYm50eCtuMGRQdkN1TWVWTWVUaVpjWXgxMlh5dlk1?=
- =?utf-8?B?L1lvR0lvd0tVeEw3Mk1VZEI4eGxzdzlOYjRLNHltcDEydVBVZW1jRmhXQ1F4?=
- =?utf-8?B?ZkZLdkhYNFp0M1ErUGROSlZCNU9ETDVLSEZRNTAyU3JzVTI0KzV1MnJmSXNZ?=
- =?utf-8?B?VlF5S1M0KzV0dUo1Z1dUeUU2aXVvMTRuNGhOL205NnlKd1hPdXMvL3ZaRHFR?=
- =?utf-8?B?SUdJTS9TMUNtTXVyRzZ2aTl4YWxKWUdNNnBXV0FXWG1HNVdoQ0dGcXlYWTFB?=
- =?utf-8?B?YURseVhFVnlVaFBNdE5ycnVwN2F3OEJIM1k1VFhCUW92MXRSMCsrdVJLRWVG?=
- =?utf-8?B?QTBhZ0dSbUdjWlNBVHl5ZGVra2JDcG5pUEdIaVBkYkRwdW8rWWdjRVFYdFdY?=
- =?utf-8?B?dUsvZGhIN043VGNtSFFMYUhMZTVoNGNZZnczdmFFdXRBNXF6ZStubzEyR2pv?=
- =?utf-8?B?YlphTGEwZ1NjQWV3eFVHc2NlRXlSbk5mR3F2Qk4wL1VFT2FiaWVpaUxqMSs3?=
- =?utf-8?B?OVIyeTB2bndEUDJ5UFBLSlVNV2RrRnVjYnlJbGVkeEUxVHU4cDhETFNGa0dt?=
- =?utf-8?Q?V2bpCGoA5J2Gkjek=3D?=
-X-Exchange-RoutingPolicyChecked: grC2hdgkwrYG+sjG4yp1rHzHHnlPtMzUXJn4ykZ/7W88b74c34SZikiRxsj6NBynfPBWYq7+1OkSLkv7aj8NvpRsxTlUaGyMKXaN71lPIclnxT45RN1lABzbI8ovKWppWfXARGP4EGV/lRtzpUFdKWzIhBYLfQ0s3Ak8iFhbeUIrQzJE4Ua/ipO513tfEL3m4YqZeDSSGP4XUVKzOStKP5VidXd5J40FGMPNd0nrbTTVb+6S/o5rimRua97ty+cFiCe/ESGZpuIVwxtGFfZ3Co5OERcbkhZiRj8Rvil0B9QHGPjvW7GBNJ12dzVECTz/qRhIPcE9qbZvZmuDWaS+xg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9943789b-a484-4825-bcf0-08df50585828
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:40:47.7448 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: b2Y/YCWKKuGwCAijknUa5dKU2DgxxghD48pwy2pWBYXsdEwcV27MllG3o7w/cf8/moIMlNNyISUCHolRvYNNRdvwTvRsjLCcC2kYyJa71D0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB901483
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -172,97 +74,172 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Lukasz Laguna <lukasz.laguna@intel.com> wrote on pon [2026-lis-30 16:03:12 +0100]:
-> Move the LMTT pages population from pf_update_vf_lmtt() into a separate
-> pf_populate_lmtt_pages() helper, so it can be reused by VF LMTT
-> recovery.
-> 
-> No functional change.
-
-NIT: You added lockdep_assert, so it's kind of a functional change ;D
-> 
-> Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+On Tue, 01 Dec 2026, Ville Syrjala <ville.syrjala@linux.intel.com> wrote:
+> From: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+>
+> Add drm_edid_get_displayid_product_id() as the DisplayID based
+> counterpart to the already existing EDID base block based
+> drm_edid_get_product_id().
+>
+> In DisplayID the information is stored in the "Product ID"
+> block (0x00 or 0x20). The layout is slightly different to the
+> EDID one as the vendor ID is a three byte OUI isntead of
+> the compressed ASCII EISA/PNPID of EDID. The "year of
+> manufacture" is now relative to the year 2000, as opposed
+> to 1990 for EDID.
+>
+> There is also a product ID string, but I decided to leave that
+> out from the user visible struct because the variable length
+> would just complicate things.
+>
+> v2: Call it drm_edid_get_displayid_product_id() (Jani)
+>     Return an error to indicate what happened (Jani)
+>
+> Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 > ---
->  drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c | 51 ++++++++++++++--------
->  1 file changed, 34 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> index ee8054cca183..c848dd9e0a0d 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> @@ -1620,16 +1620,42 @@ static void pf_reset_vf_lmtt(struct xe_device *xe, unsigned int vfid)
->  	}
+>  drivers/gpu/drm/drm_displayid_internal.h | 11 +++++
+>  drivers/gpu/drm/drm_edid.c               | 56 ++++++++++++++++++++++++
+>  include/drm/drm_edid.h                   | 10 +++++
+>  3 files changed, 77 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/drm_displayid_internal.h b/drivers/gpu/drm/d=
+rm_displayid_internal.h
+> index ef7e6c9bd4db..2177c19cae4c 100644
+> --- a/drivers/gpu/drm/drm_displayid_internal.h
+> +++ b/drivers/gpu/drm/drm_displayid_internal.h
+> @@ -103,6 +103,17 @@ struct displayid_block {
+>  	u8 num_bytes;
+>  } __packed;
+>=20=20
+> +struct displayid_product_id_block {
+> +	struct displayid_block base;
+> +	u8 vendor_id[3];
+> +	__le16 product_code;
+> +	__le32 serial_number;
+> +	u8 week_of_manufacture;
+> +	u8 year_of_manufacture;
+> +	u8 size_of_product_id_string;
+> +	u8 product_id_string[];
+> +} __packed;
+> +
+>  struct displayid_tiled_block {
+>  	struct displayid_block base;
+>  	u8 tile_cap;
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b8f882a17c8f..8faec57f70d1 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+> @@ -2791,6 +2791,62 @@ void drm_edid_get_product_id(const struct drm_edid=
+ *drm_edid,
 >  }
->  
-> +static int pf_populate_lmtt_pages(struct xe_tile *tile, unsigned int vfid)
+>  EXPORT_SYMBOL(drm_edid_get_product_id);
+>=20=20
+> +static bool displayid_is_product_id_block(const struct displayid_iter *i=
+ter,
+> +					  const struct displayid_block *block)
 > +{
-> +	struct xe_lmtt *lmtt = &tile->sriov.pf.lmtt;
-> +	struct xe_device *xe = tile_to_xe(tile);
-> +	struct xe_gt *gt;
-> +	unsigned int gtid;
-> +	u64 offset;
+> +	return (displayid_version(iter) < DISPLAY_ID_STRUCTURE_VER_20 &&
+> +		block->tag =3D=3D DATA_BLOCK_PRODUCT_ID) ||
+> +		(displayid_version(iter) =3D=3D DISPLAY_ID_STRUCTURE_VER_20 &&
+> +		 block->tag =3D=3D DATA_BLOCK_2_PRODUCT_ID);
+> +}
+
+The r-b still stands, and let's not block this series as they're
+fixes. But I think this will be cleaner with [1]. I can rebase later.
+
+[1] https://lore.kernel.org/r/2a6f7a494a37cbdc3f438c71435224ff5e978df8.1796=
+136101.git.jani.nikula@intel.com
+
 > +
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> +/**
+> + * drm_edid_get_displayid_product_id - Get the vendor and product identi=
+fication from DisplayID
+> + * @drm_edid: EDID
+> + * @id: Where to place the product id
+> + *
+> + * Return: Zero on success, or a negative errno code otherwise.
+> + */
+> +int drm_edid_get_displayid_product_id(const struct drm_edid *drm_edid,
+> +				      struct drm_displayid_product_id *id)
+> +{
+> +	const struct displayid_block *block;
+> +	struct displayid_iter iter;
+> +	int ret =3D -ENOENT;
 > +
-> +	offset = 0;
-> +	for_each_gt_with_type(gt, xe, gtid, BIT(XE_GT_TYPE_MAIN)) {
-> +		struct xe_gt_sriov_config *config;
-> +		struct xe_bo *bo;
-> +		int err;
+> +	memset(id, 0, sizeof(*id));
 > +
-> +		config = pf_pick_vf_config(gt, vfid);
-> +		bo = config->lmem_obj;
-> +		if (!bo)
+> +	if (!drm_edid)
+> +		return -EINVAL;
+> +
+> +	displayid_iter_edid_begin(drm_edid, &iter);
+> +	displayid_iter_for_each(block, &iter) {
+> +		const struct displayid_product_id_block *prod_id =3D
+> +			(struct displayid_product_id_block *)block;
+
+Ditto [2].
+
+[2] https://lore.kernel.org/r/83a63743366ac41a2ed947b9d72f884b439a40be.1796=
+136101.git.jani.nikula@intel.com
+
+
+> +
+> +		if (!displayid_is_product_id_block(&iter, block))
 > +			continue;
 > +
-> +		err = xe_lmtt_populate_pages(lmtt, vfid, bo, offset);
-> +		if (err)
-> +			return err;
-> +		offset += xe_bo_size(bo);
+> +		if (block->num_bytes < sizeof(*prod_id) - sizeof(prod_id->base))
+> +			continue;
+> +
+> +		id->vendor_id[0] =3D prod_id->vendor_id[0];
+> +		id->vendor_id[1] =3D prod_id->vendor_id[1];
+> +		id->vendor_id[2] =3D prod_id->vendor_id[2];
+> +		id->product_code =3D prod_id->product_code;
+> +		id->serial_number =3D prod_id->serial_number;
+> +		id->week_of_manufacture =3D prod_id->week_of_manufacture;
+> +		id->year_of_manufacture =3D prod_id->year_of_manufacture;
+> +
+> +		ret =3D 0;
+> +		break;
 > +	}
+> +	displayid_iter_end(&iter);
 > +
-> +	return 0;
+> +	return ret;
 > +}
+> +EXPORT_SYMBOL(drm_edid_get_displayid_product_id);
 > +
->  static int pf_update_vf_lmtt(struct xe_device *xe, unsigned int vfid)
+>  static void decode_date(struct seq_buf *s, const struct drm_edid_product=
+_id *id)
 >  {
-> -	struct xe_gt_sriov_config *config;
->  	struct xe_tile *tile;
->  	struct xe_lmtt *lmtt;
-> -	struct xe_bo *bo;
-> -	struct xe_gt *gt;
-> -	u64 total, offset;
-> -	unsigned int gtid;
->  	unsigned int tid;
-> +	u64 total;
->  	int err;
->  
->  	xe_assert(xe, xe_device_has_lmtt(xe));
-> @@ -1650,18 +1676,9 @@ static int pf_update_vf_lmtt(struct xe_device *xe, unsigned int vfid)
->  		if (err)
->  			goto fail;
->  
-> -		offset = 0;
-> -		for_each_gt_with_type(gt, xe, gtid, BIT(XE_GT_TYPE_MAIN)) {
-> -			config = pf_pick_vf_config(gt, vfid);
-> -			bo = config->lmem_obj;
-> -			if (!bo)
-> -				continue;
-> -
-> -			err = xe_lmtt_populate_pages(lmtt, vfid, bo, offset);
-> -			if (err)
-> -				goto fail;
-> -			offset += xe_bo_size(bo);
-> -		}
-> +		err = pf_populate_lmtt_pages(tile, vfid);
-> +		if (err)
-> +			goto fail;
->  	}
->  
->  	pf_force_lmtt_invalidate(xe);
-> -- 
-> 2.43.0
-> 
+>  	int week =3D id->week_of_manufacture;
+> diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
+> index a2617aa34edf..a4e5366b53ad 100644
+> --- a/include/drm/drm_edid.h
+> +++ b/include/drm/drm_edid.h
+> @@ -288,6 +288,14 @@ struct drm_edid_product_id {
+>  	u8 year_of_manufacture;
+>  } __packed;
+>=20=20
+> +struct drm_displayid_product_id {
+> +	u8 vendor_id[3];
+> +	__le16 product_code;
+> +	__le32 serial_number;
+> +	u8 week_of_manufacture;
+> +	u8 year_of_manufacture;
+> +} __packed;
+> +
+>  struct edid {
+>  	u8 header[8];
+>  	/* Vendor & product info */
+> @@ -484,6 +492,8 @@ int drm_edid_connector_add_modes(struct drm_connector=
+ *connector);
+>  bool drm_edid_is_digital(const struct drm_edid *drm_edid);
+>  void drm_edid_get_product_id(const struct drm_edid *drm_edid,
+>  			     struct drm_edid_product_id *id);
+> +int drm_edid_get_displayid_product_id(const struct drm_edid *drm_edid,
+> +				      struct drm_displayid_product_id *id);
+>  void drm_edid_print_product_id(struct drm_printer *p,
+>  			       const struct drm_edid_product_id *id, bool raw);
+>  u32 drm_edid_get_panel_id(const struct drm_edid *drm_edid);
 
--- 
+--=20
+Jani Nikula, Intel
