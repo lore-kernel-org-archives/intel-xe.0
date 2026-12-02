@@ -2,158 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7299606A32C
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8D5606A32C
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9mCxv8W
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NsHsMMxh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA0AD10E011;
-	Wed,  2 Dec 2026 19:50:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE39D10E011;
- Wed,  2 Dec 2026 19:50:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C5987112487;
+	Wed,  2 Dec 2026 19:50:43 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 319C0112487
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 19:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796241025; x=1827777025;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=3sEC5mZoSm9xmtMfd62IiwRKc54oBbfGJPNxdznPXlE=;
- b=T9mCxv8WEkON/DaXZvltGdIU42jTNhfRpcod2/9DTs8UdnGyMr5MFdrH
- lnJBQEQ3gzaKD3eas1YJQ3fLUZ89dM3KjQa2RcWtGkfr2VUiPrhAas+IM
- XCkZjSKw/NlvjRXeNYdi+EYydocmxMhyPX9wD03x7PlbIEz8h5opKWp/J
- L513L+MGD9M7paqFJoLnW/NCpf9qgkvnuMU1mxW2fRAV+VAWXVRj9OlcF
- Co5T8b/M5byxfkjM2hgdG2TQpjR6I13dAPwhPOVEiwYozflCU6qwSXvzc
- aTYctvyhejhw3taD42N1SWU9brpBUuQUP74jjkHJLadaSv+P156ms5wja g==;
-X-CSE-ConnectionGUID: ICf1zZZ0Sk6OCcTk+i1EUg==
-X-CSE-MsgGUID: 6VKAmsGjQM2CNuW+5jgEbw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5063278"
+ t=1796241038; x=1827777038;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=bMRdhEWrSYkxprSBGElFEvroknXjO/pq8/oWBehKPxA=;
+ b=NsHsMMxhfOsI42jlhEjKRFjDUIQZBlQcfBCVE6AAEbdNGPxGmevXwtcn
+ itgpnJXeoBBX0iLGJx4iSsGq/UhY0YrnE2MA8kwSVMwWdnojNJyy4Lr2A
+ c8jQGR6BllGybr57S5k+yfrT4jDlim5U4FztmQwWQLXECKgbs4no8k0Ej
+ zWY2NFtTjfyTagwgx5sqTUeWOy2ibm69fQjjuplqgaoCKqGGaggoeeixC
+ 8KODoGGA1ifmnmPOLy9y3XpRcQ1GNzoYbrPnPa9sXnHErM4D5QLy06I+Q
+ /qCdVVsrGoD2lleRVGdbw9eIiCpL835SIpyIuSZpxPcG6s+levRv61Nvv w==;
+X-CSE-ConnectionGUID: m9L0f9DoTQW67kIHSc/TqA==
+X-CSE-MsgGUID: lZSHjVmxSMaTJOgrEigp1A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5144860"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5063278"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 11:29:54 -0800
-X-CSE-ConnectionGUID: 5YzWDsBfQvCoDqL0ekZhKw==
-X-CSE-MsgGUID: pv5ZiNcAQP+u+D9/UDRkWg==
+   d="scan'208";a="5144860"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 11:50:37 -0800
+X-CSE-ConnectionGUID: GIzJ9ltvR8SzEJj+QFzK1g==
+X-CSE-MsgGUID: SY9b4VsHRZeE1hci9hzCGA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13539369"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 11:29:54 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:29:53 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:29:53 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.26) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:29:53 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VShxKLpR4yxQiDemP+F4PAQNfxpNGtDQmBLnr7znnNMlrVmawrE31cNaydwrh7EdpbEkwwNvCPzmLhicn6+BRHf2fdZKhskyTOCXgitT/hrahzAZp5NS9tktzbUEK7g8UR0VxXQQB7gNBcQkxvii2FLffT/ZRrgSRQ2vXt3bFH8Fcp/smWZyKnYypB+EnNvACWhmX9OiuPjCDMLrrzJ1cFlfkWv006ZgVLUP5UXPf+K3hHqYxTAQJfc3ZSAjV6VVrye1OE0ADAemSPzPS1VyRqc5Aw28hQOrsg/nNWRA2UXvwvQeLt38Kl3Be1bN9BFifnHg/ATZhoX+ypNP1ll1WA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pQNN53DCXgwQ87znJxmTowDjsU5R4smJ3kLPVHegxEY=;
- b=wirYTRveX2yrDB43Ul5oHC75Y15BKPAAHjdhzWzQ3C9OH28tgKjhaqv+FZ6fjSPTCRfHETgzOeHsONAFO1EcPPuQLxQgPpxKlSDBwWs4cbkRfZAX35rSpSsPw1thwtHvIVwL1QuiFMDYGPU4yebHDdvROni0xdkzUlr93ZI62qWAd5SgSODYBSv5SCPQ02ks3qWvb/ztZIdAtL65hk2cJKhvuZOyCTCZtlfv+7TEp3ldEh/716q6fnUYAeaexp236V2vNiHSm0+GifCX7e7uazdOpaAAgP0KuHkeEJ5m2bOMiskG8jgcD456OFMeveqMJN0tmt4QdiudBoyaiQ4N1Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
- by IA6PR11MB284697.namprd11.prod.outlook.com (2603:10b6:208:5eb::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 19:29:50 +0000
-Received: from MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
- ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 19:29:50 +0000
-Date: Wed, 2 Dec 2026 11:29:47 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 27/33] drm/xe: Add per-device dependency scheduler for
- IOVA defrag finalize
-Message-ID: <axBxq5EvPZ-DQNZk@nvishwa1-desk>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-28-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201234915.3305331-28-matthew.brost@intel.com>
-X-ClientProxiedBy: PH8PR02CA0011.namprd02.prod.outlook.com
- (2603:10b6:510:2d0::10) To MW3PR11MB4684.namprd11.prod.outlook.com
- (2603:10b6:303:5d::14)
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="14181438"
+Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 11:50:35 -0800
+From: Karthik Poosa <karthik.poosa@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
+ raag.jadav@intel.com, soham.purkait@intel.com,
+ Karthik Poosa <karthik.poosa@intel.com>
+Subject: [PATCH v9 00/11] drm/xe/hwmon: Add fan control support
+Date: Thu,  3 Dec 2026 01:22:10 +0530
+Message-Id: <20261202195221.1862825-1-karthik.poosa@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|IA6PR11MB284697:EE_
-X-MS-Office365-Filtering-Correlation-Id: 57108684-6c57-4a24-7f82-08df50aaa206
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261022105027099003|261021123027099003|261022075727099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: V+covq12rFDfqiLK210tbsup7i0+IaMjy/XoXCMR8CGnGZU13/hY2TbA6IDqH4HdQZmhe/XJXTm97hBLd1csS/ulXIA81MXm9oGrTRG+ClknpvPfvzDgV/yw7TOZAtnXHAm8M/FiXsfvLNTZwCX/Szr/qC+3ZiPZHihnD4CfiiND1GuuLlwl/4v9P1crsS+tDkmsSc1PqwYUf8QxT5yuozqUcXhK2kIjepfwOBIQ8+Zv0K+0Vtk0OfAJWjJ7q+9BqR2OE5WpZF4QyrCkHFOWRPIht/P/gGTilAdlMrA210P1pezXJEhxc1SGyGvYQJC5lJIaHNTB6AAsgGyZ5r1/bJ2Pwf6bUxtv+T0QcEBM/mX+EjcpunN37/ZzRM8Szoq7/HD6MpMLydS1lKhkz+5OUlSwdHKpBL/Q8QjLfd0cJgLgrouPZsiQR/nvEYVQDrsBT0DilP4ywdz9aQFVHx9VGBgIFPy92xIsPbCGVprGZM6qqcKKqX4mGlCBDuBQGaApEnLTI3QdZ6I1hJI7g9GuBuxWREjsXoaOazid1RkTSNkoMB5+w2Hr0clddkG/73Xgjj41pOwJAZIBQBzjp5tuS/UEkIa2UgNzObQ2+omPfS2LZlPUXe6HT+6Pkoh9Xqgz3ciDp6g27gYLwPfo73d52KyHnxqEyPmlgImwfDpQ7Wc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261021123027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?OQ91DRZ8ThEP1zilbOzkjw1EcNqfPfXliQEq90RCpTRpR8PYEirKD09JjA?=
- =?iso-8859-1?Q?L1vqRlU8k6g2rzrGeo7MBL+b1iDyhB3ngDylpcNGUFLqqri90pKKAKZBGj?=
- =?iso-8859-1?Q?X8ELofncX0BAjYixJKf7QH27gYJZ1Qn1T8r6+x0w7lf6fScxm/1QxDGcH0?=
- =?iso-8859-1?Q?0+1ridtk7IcpBFq/KyNQN6sUMWf0WKlnm71vQZj1DdLvivx9v/Ffxe4ZFP?=
- =?iso-8859-1?Q?S1XdP8B22c4ZYd3xI6YEbA3TVmNp1eCwFlANOHizZwLDl8KvF7ZHvYFnJt?=
- =?iso-8859-1?Q?KI7CtnwqEZ0I30f8cOUbeTjb0hQRLKN3U/DKwTWtguhyR84nEkZIePLQST?=
- =?iso-8859-1?Q?8nELP2DNCYJ9lIHP+lmMHLRKdR8ZiAv1BibiYwgmy0IipsonO+F1RIb4k3?=
- =?iso-8859-1?Q?84u+na99gVKmLy8iupwxlfWhxbk7DFrgLVz55vcD0RdqenGG5DVGK0BF9s?=
- =?iso-8859-1?Q?6UQbk5AYxF1ONJ/XNes9VW+EHXH4CarSOTdKGVJAJAFvzQ/SeeLr/zB5rm?=
- =?iso-8859-1?Q?ylzfvXbxX8KcH3osxYvK5oh3+PBl55AUINfxI8YWEhaTy9c3kmLBedjPfZ?=
- =?iso-8859-1?Q?wTgLrttkrZOv5/xAnIdujEe0ira4Ms1UfvAeS78+E/wSYOK4zj1L0ot5VM?=
- =?iso-8859-1?Q?MUOv+YUKdFvygK3JmEUYfu2ZBt5etMWyUZevCWk5R2Wj72wQhMr0JiNYG2?=
- =?iso-8859-1?Q?gd1liHWnHjHpLt8dpb4AvxZcbLMmmGLWIxKW5PkD4SUiD6tsHyrGLfbPQJ?=
- =?iso-8859-1?Q?vtkxetmTd+zurq2HmzqBdYzw978OBdQZRDHL4TXDvYpxkZr4kxptpvVmKL?=
- =?iso-8859-1?Q?RkWSUdcZITz/gNtSMn6pCiPz+HzZlquKBr4IRerdB9D4a28UkIyn5+Ws2o?=
- =?iso-8859-1?Q?diEUtqNbWuyxJudTBU7DcrUc8jEPrBT7q4TthXNsGb9Q8INNjNd6H4n5CZ?=
- =?iso-8859-1?Q?Tak/smGYknfBTyDdN3DlL+HCJfDgJXLoiMAGE3anN0ENxhkHf6tqgit+CN?=
- =?iso-8859-1?Q?3eYZNg4gMjV+YcvhKmW8HzbdGA+OlK+u8zRic02gph9DEeD4Gp8T9LQlxf?=
- =?iso-8859-1?Q?UQ0RDs6uD7bIyd8UqHq4N+39yItX+mftgwjipvpAUlPITWszAfBGyaL4NQ?=
- =?iso-8859-1?Q?aMXuNbtDy/BwCzsd7sN0zYHuf3aId9yLjRqbohrXp5DpCSfVPqJebLw0Tm?=
- =?iso-8859-1?Q?lKlm1MpWxcMgnv2wSEpvOFyV5hA+10J0V0pYBWfa87hmwnJMWahZ/DXVRX?=
- =?iso-8859-1?Q?bB8N/1/S0DWxuXgpYlUJOijzerIZB97THFY3luM9iLEjrNusouStIk/PLh?=
- =?iso-8859-1?Q?QHYwN72qkTpeWWjiyjvg9rH+2O1X2ofa+V1NwM3WFffWzk7eJcWRX8L2kW?=
- =?iso-8859-1?Q?iSmkbk90wBfNSTefVROO2gcJdgsiVsXAUHgQU20jHZwTDoUIw3iUhdoYJc?=
- =?iso-8859-1?Q?oh1ZNiBznJfAsi902cE49VrQREyTa6L/TjNFx/NWcerhEYKnhbp1AMqCcI?=
- =?iso-8859-1?Q?YPTx56jPmTuqR5p3ZhEoMhCcKK3+nhL9JzxWWdhUNo5YcyHpKUJVL2Nbl0?=
- =?iso-8859-1?Q?lyy46P1UP6BwnBbTI+xfI2hhmGBNfJM8ke22SphttUBlYrUcVF7NZu+6ff?=
- =?iso-8859-1?Q?EDi1xHugEdyOyAGwIAdVsCE3h4KRkIB80L21t5E35r1edUZS5W394Y53yJ?=
- =?iso-8859-1?Q?KkhovW5g9wegp+hPNc09l3bRPl2dUtrK3QZ3alZ9JwsGTuPHrjaXvHtqsM?=
- =?iso-8859-1?Q?v6ZvM1JY3RwKzKqRwgJce3D55kpvAeCfUYrkJxMPK8cn3E0NZGgLQ4w+H5?=
- =?iso-8859-1?Q?sFHl6iG/e58+thZw685vHhLSwmn/rSg3zEKxEEfNG71+JXF0O803?=
-X-Exchange-RoutingPolicyChecked: kLxOo+b6ELcdE68g6S13WysruUqcsyxXQd0o4IWc+dkMl8bqsvtoKa6N8T6MXXi8Qh73Ju9qtwcNf6wS6W77GNeuuDI8Z6iNkJvUMvs8l4MVReK8vrf6VI+Iq/OYv1b4GHF/q45NHq4ATOwj5R/LVDIR7WdFHjgzwTUfBtSFEnKgfMJ5pyuvrnxJEarWQzSTp8jxCLjPBQgRDAJXaWxoNL+TT4CYlBnhp9ERjsDYUtp+7SyGVDqU+gtmWZfDv1agSJn/syAtj0aCNqRYeB1wsurs9yr2JqWjyFbG+Ak5KwpJiK1Ygu6P3JjtlgqcjCAwhav83HVRfiHw5zf+jT5bsQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 57108684-6c57-4a24-7f82-08df50aaa206
-X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:29:50.5394 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vC5gV2jrTMFZQyV858sgvZ/ERGV+TumUB+H8Z+upD10z3DdIKGNjALYGdk3F9r33Xd1iy37EEocCIcPKk6dPouN1OccWvY+sZ3dkrW4ZrkvWzmS/QX6JfMNZa5JOKohc
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA6PR11MB284697
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -164,125 +61,209 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:49:09PM -0800, Matthew Brost wrote:
->A future patch performs the destination DMA mapping of a defrag move in
->two stages when the BO is IOVA mapped: a temporary contiguous mapping of
->just that changed pages used for the GPU copy, followed by a post-copy
->finalize step that tears that mapping down and links the new backing
->into the (transferred) IOVA reservation. The finalize step must run only
->after the GPU copy it depends on has completed, so it is dispatched as
->an xe_dep_job.
->
->Add a per-device xe_dep_scheduler dedicated to these finalize jobs,
->created in xe_bo_defrag_init() (after the migrate contexts are up) and
->torn down in xe_bo_defrag_fini(). No users yet; the job itself is added
->in a later patch.
->
->v4:
-> -Gate dep scheduler creation on use_dma_iommu (Niranjana)
->
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->Assisted-by: LLM
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+This series adds Intel Xe fan control through the hwmon sysfs ABI: fan
+maximum speed, direct PWM control, mode selection and programmable fan
+curves. Supported platforms are BMG in this series.
 
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Each fan has a stock table read from firmware and a user table cached in
+the driver and written back through PCODE.
 
->---
-> drivers/gpu/drm/xe/xe_bo.c           | 19 +++++++++++++++++++
-> drivers/gpu/drm/xe/xe_device_types.h | 10 ++++++++++
-> 2 files changed, 29 insertions(+)
->
->diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
->index f1cacef7064d..993c26b6e809 100644
->--- a/drivers/gpu/drm/xe/xe_bo.c
->+++ b/drivers/gpu/drm/xe/xe_bo.c
->@@ -28,6 +28,7 @@
-> #include <trace/events/gpu_mem.h>
->
-> #include "xe_device.h"
->+#include "xe_dep_scheduler.h"
-> #include "xe_dma_buf.h"
-> #include "xe_drm_client.h"
-> #include "xe_ggtt.h"
->@@ -1554,6 +1555,10 @@ static void xe_bo_defrag_fini(void *arg)
-> 	struct xe_device *xe = arg;
->
-> 	disable_delayed_work_sync(&xe->mem.defrag.worker);
->+	if (xe->mem.defrag.iova_sched) {
->+		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
->+		xe->mem.defrag.iova_sched = NULL;
->+	}
-> }
->
-> /**
->@@ -1593,6 +1598,20 @@ int xe_bo_defrag_init_early(struct xe_device *xe)
->  */
-> int xe_bo_defrag_init(struct xe_device *xe)
-> {
->+
->+	if (use_dma_iommu(xe->drm.dev)) {
->+		struct xe_dep_scheduler *iova_sched;
->+
->+#define XE_BO_MAX_IOVA_DEFRAG_JOBS	16	/* Picking a reasonable value */
->+		iova_sched = xe_dep_scheduler_create(xe, NULL, "xe_iova_defrag",
->+						     XE_BO_MAX_IOVA_DEFRAG_JOBS);
->+#undef XE_BO_MAX_IOVA_DEFRAG_JOBS
->+		if (IS_ERR(iova_sched))
->+			return PTR_ERR(iova_sched);
->+
->+		xe->mem.defrag.iova_sched = iova_sched;
->+	}
->+
-> 	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
-> }
->
->diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
->index f9fd40197a96..07aa84888d4a 100644
->--- a/drivers/gpu/drm/xe/xe_device_types.h
->+++ b/drivers/gpu/drm/xe/xe_device_types.h
->@@ -42,6 +42,7 @@
->
-> struct drm_pagemap_shrinker;
-> struct intel_display;
->+struct xe_dep_scheduler;
-> struct intel_dg_nvm_dev;
-> struct xe_cpu_bind;
-> struct xe_ggtt;
->@@ -348,6 +349,15 @@ struct xe_device {
-> 			 * @mem.defrag.worker, in milliseconds.
-> 			 */
-> 			unsigned int interval_ms;
->+			/**
->+			 * @mem.defrag.iova_sched: Dependency scheduler used to
->+			 * run the post-copy IOVA finalize job for defrag moves
->+			 * of IOVA-mapped BOs. The job tears down the temporary
->+			 * copy-step IOVA mapping and links the new backing into
->+			 * the (transferred) reservation once the GPU copy that
->+			 * its dependencies gate has completed.
->+			 */
->+			struct xe_dep_scheduler *iova_sched;
-> 		} defrag;
-> 	} mem;
->
->-- 
->2.34.1
->
+Fan control flows across system and runtime suspend-resume and late-binding
+flows also handled.
+
+Series overview
+
+ 01 Rename has_fan_control to has_fan.
+ 02 Initialize fan-control backend and table cache
+    Read the fan enable mask and stock fan tables.
+ 03 Expose fanN_max
+    Maximum fan speed in RPM.
+ 04 Add ordered write batch helper
+    PCODE helper that writes a fan table without interleaved mailbox
+    commands.
+ 05 Expose pwm[1-3]
+    Constant duty cycle in the hwmon 0..255 range.
+ 06 Expose pwm[1-3]_enable
+    0 = full speed, 1 = manual user table, 2 = firmware automatic.
+ 07 Enable fan curve control support
+    pwm[1-3]_auto_point[1-10]_{temp,pwm}.
+ 08 Expose tjmax_fan_control_enable device sysfs
+ 09 Restore fan user tables after resume
+ 10 Refresh fan data after late binding
+ 11 Add kernel-doc for fan control
+
+The ABI is documented in
+Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon and
+Documentation/ABI/testing/sysfs-driver-intel-xe-gpu.
+
+Usage
+
+Read fan speed and max RPM:
+  cat /sys/class/hwmon/hwmonX/fan1_input
+  cat /sys/class/hwmon/hwmonX/fan1_max
+
+Manual mode with a fixed PWM:
+  echo 1 > /sys/class/hwmon/hwmonX/pwm1_enable
+  echo 120 > /sys/class/hwmon/hwmonX/pwm1
+
+Back to firmware automatic control:
+  echo 2 > /sys/class/hwmon/hwmonX/pwm1_enable
+
+Program a 3-point fan curve:
+  echo 1 > /sys/class/hwmon/hwmonX/pwm1_enable
+  echo 30000 > /sys/class/hwmon/hwmonX/pwm1_auto_point1_temp
+  echo 50 > /sys/class/hwmon/hwmonX/pwm1_auto_point1_pwm
+  echo 60000 > /sys/class/hwmon/hwmonX/pwm1_auto_point2_temp
+  echo 120 > /sys/class/hwmon/hwmonX/pwm1_auto_point2_pwm
+  echo 85000 > /sys/class/hwmon/hwmonX/pwm1_auto_point3_temp
+  echo 200 > /sys/class/hwmon/hwmonX/pwm1_auto_point3_pwm
+  echo 0 > /sys/class/hwmon/hwmonX/pwm1_auto_point4_temp
+  echo 0 > /sys/class/hwmon/hwmonX/pwm1_auto_point4_pwm
+
+Notes
+ - Package temperature (temp2_input) is the fan table temperature
+   reference.
+ - Fans start in pwmN_enable = 2 after probe. pwmN and curve point
+   writes need pwmN_enable = 1.
+ - A curve has 2 to 10 points. Temperature must increase and PWM must
+   not decrease from one point to the next.
+ - Curve writes are staged and committed once point K+1 is (0, 0) or
+   all 10 points are set. A completing write that fails drops all
+   staged points.
+ - The user curve is kept across pwmN_enable 0 and 2 and re-applied
+   when switching back to 1.
+ - If firmware does not accept a user table, the fan falls back to
+   pwmN_enable = 2.
+
+v2:
+ - Add kernel-doc for fan control.
+ - Save/restore the user fan table across suspend/resume.
+ - Refresh fan info after late binding; keep the user's PWM mode.
+ - Show stock table points in the curve attributes when pwmN_enable = 2.
+
+v3:
+ - Address v2 review comments.
+ - Add an ordered PCODE write batch helper.
+ - Support a variable number of fan curve points.
+ - Add missing failure checks.
+ - Use only 2 fan curve points when setting pwmN.
+
+v4:
+ - Address v3 https://patchwork.freedesktop.org/series/176241/ review
+   comments. (Soham)
+ - Clamp oversized fan masks and stock tables; continue when one fan's
+   stock table fails to read.
+ - Clear cached values on failed pcode reads.
+ - Use percent for fan speed and clamp min PWM to 100%.
+ - Fail pwmN writes if pcode reports the wrong user point count.
+ - Create fan curve attributes at probe time; add the (0, 0) end
+   marker; points must not decrease.
+ - Document pwmN_enable values and the curve rules.
+ - Call the system PM hooks from xe_device_suspend()/xe_device_resume(),
+   which also covers FLR; check d3cold only for runtime PM.
+ - Fix the late binding firmware ID check; start fans enabled after
+   late binding in automatic mode.
+ - Rebase on drm-xe-next; update the ABI Date and KernelVersion.
+
+v5:
+ - Address review comments on v4 patch
+   https://patchwork.freedesktop.org/series/179435/ from sashiko.
+ - Add new sysfs tjmax_fan_control_enable for enable/disable of
+   tjmax fan control.
+ - Move CRI fan control support out of this patch series.
+ - Add kgdoc patch at the end of the patch series.
+
+v6:
+ - Address v5 https://patchwork.freedesktop.org/series/179435/ review
+   comments. (Soham, sashiko)
+ - Report the active PWM from pwmN: PMT on BMG, otherwise interpolated
+   from the active fan table; 100 in full speed mode; -ENODATA while
+   the fan control mode is not established.
+ - Keep the cached user curve across pwmN_enable 0 and 2; full speed
+   no longer overwrites it. Remove the redundant is_full_speed flag.
+ - Write and verify all user tables through one helper that falls back
+   to stock control on failure. Reject tables with fewer than two
+   points or non-increasing temperatures before writing to firmware.
+ - Hide pwmN_auto_point* without a stock table, return -ENODATA from
+   them while the mode is not established, and document them in the
+   ABI. Keep staged curve points when the user table is re-applied.
+ - Explain why fan table writes must not be interleaved with other
+   mailbox commands, and the pcode lock hold time.
+ - Do not flush the late binding work from resume, which could deadlock
+   against the MEI device resume.
+ - Keep the previous stock table and max RPM if the refresh after late
+   binding fails; re-program user tables of fans in manual or full
+   speed mode after late binding.
+ - Unregister the hwmon device outside registration_lock to avoid a
+   deadlock with late binding work.
+ - tjmax_fan_control_enable: do not expose on SR-IOV VFs, report only
+   the enable bit, drop the probe-time visibility read and use one
+   wording in the commit message, ABI and DOC comment.
+ - Align enum kernel-doc with the ABI, add debug logs before -EINVAL
+   returns and use "late binding" consistently.
+ - Update the fan ABI Date to December 2026.
+
+v7:
+ - Rebase.
+ - Reorder the TjMax sysfs, suspend/resume, late-binding, and documentation
+   patches.
+ - 01: Return an error only if no fan has a readable stock table; skip
+   unsupported fan-control reads on DG2 and remove the stale min-PWM note.
+ - 04: Move fan-table batch construction and verification into the shared
+   commit helper; reduce invalid PWM read logging to debug and require a
+   usable stock table for pwm visibility. (Badal)
+ - 05: Reuse the commit helper for mode changes; return -ENODATA for
+   uninitialized BMG PWM reads; simplify user-table cache updates. (Badal)
+ - 06: Refactor curve control to use the table helpers moved into earlier
+   patches. (Badal)
+ - 08: Preserve fan TjMax control across suspend and resume. (Soham)
+ - 09: Decouple xe_hwmon and xe_late_bind_fw using a worker. (Badal)
+ - 10: Update documentation as per the above changes.
+ 
+v8:
+ - Address review comments from sashiko.
+ - Add new patch at the start to rename .has_fan_control to .has_fan.
+   .has_fan_control will be now used only for fan control only.
+ 
+v9:
+ - Rebase on drm-xe-next. Resolve sashiko patch apply error.
+
+Karthik Poosa (11):
+  drm/xe/hwmon: Rename has_fan_control to has_fan
+  drm/xe/hwmon: Initialize fan-control backend and table cache
+  drm/xe/hwmon: Expose fanN_max
+  drm/xe/pcode: Add ordered write batch helper
+  drm/xe/hwmon: Expose pwm[1-3]
+  drm/xe/hwmon: Expose pwm[1-3]_enable
+  drm/xe/hwmon: Enable fan curve control support
+  drm/xe: Expose tjmax_fan_control_enable device sysfs
+  drm/xe/hwmon: Restore fan user tables after resume
+  drm/xe/hwmon: Refresh fan data after late binding
+  drm/xe/hwmon: Add kernel-doc for fan control
+
+ .../ABI/testing/sysfs-driver-intel-xe-gpu     |   20 +
+ .../ABI/testing/sysfs-driver-intel-xe-hwmon   |   82 +
+ drivers/gpu/drm/xe/regs/xe_pmt.h              |    5 +
+ drivers/gpu/drm/xe/xe_device.c                |    6 +
+ drivers/gpu/drm/xe/xe_device_sysfs.c          |   63 +
+ drivers/gpu/drm/xe/xe_device_types.h          |    2 +
+ drivers/gpu/drm/xe/xe_hwmon.c                 | 1746 +++++++++++++++--
+ drivers/gpu/drm/xe/xe_hwmon.h                 |    6 +
+ drivers/gpu/drm/xe/xe_pci.c                   |    4 +-
+ drivers/gpu/drm/xe/xe_pci_types.h             |    1 +
+ drivers/gpu/drm/xe/xe_pcode.c                 |   49 +
+ drivers/gpu/drm/xe/xe_pcode.h                 |   12 +
+ drivers/gpu/drm/xe/xe_pcode_api.h             |   11 +
+ drivers/gpu/drm/xe/xe_pm.c                    |   12 +-
+ 14 files changed, 1838 insertions(+), 181 deletions(-)
+
+-- 
+2.34.1
+
