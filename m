@@ -2,53 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780E060A2601
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:07:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7981A606A682
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:07:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M38Tylww
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nh6Y0snG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 39F6610E607;
-	Wed,  2 Dec 2026 18:07:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B6C510E618;
+	Wed,  2 Dec 2026 18:07:16 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97A9E10E608
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:07:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B9E4510E618
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:07:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796234833; x=1827770833;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=+YPVAN9Sfjxi33YG2qYEo+J/l2jv+fGC7xDMqIPt7SU=;
- b=M38TylwwClYUTdY+uCo40ynx21913rPB8X99d5ZmH6KJnPYN4QdPVZzQ
- X1ukReIrb4o2VGfCm9Fags6JW3I9nM783c24hcQ8f/upkZ4+jAYuMu0kX
- kBYdqnpAEKx0VEhIF/dHIB62UXZ6QHoQsCLMn75XB2R624sReIWy0pwB8
- xxrTkUZDScrFFcN9K5+tmvf5YGTnBFBDx9Ulk+Fy09bG+RS9EdKUklbOC
- PH+yJE5R241UFHWoXr3xU4NnS8xA8hHL/tRCZ7wptamrXliN7++/QTQkl
- 4r9gveDql+uYIllCy3uK02KGG4Fq6IefwdfXJ1HtKEGXmJEWYuST9FIy0 A==;
-X-CSE-ConnectionGUID: np4sUrQsR3iuBWHEIybrdw==
-X-CSE-MsgGUID: xWHhSsikTRiKL5fKA/mHkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5079174"
+ t=1796234831; x=1827770831;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=8cAxnWMFrk2f3l8jjKmxFYe0/+MX6vV4xJhejh+kytE=;
+ b=Nh6Y0snGrMADiWQO2Kp4cfzjDyCcY0ztvWLMTr6wMlBV/uJrX4CnQDvr
+ b/MooiOwnfDbf7+puDcf/kIf2+8lvmyh1e5rMkR6ABzs7NUtNC99OttV0
+ LYMKwoHtvQdSDstx3zMtv6qGmLlSH5rFmNjImWJnmGrgNts4igs4cbk11
+ 2CYbEopk7rIkCwixclN/n9MGlCsad/XNZMBkOCQ236VPVHsLEJXuumt9L
+ fVc1I1S9MLEQqMdoXARlFbMiShOokWbW9gYZ7AfJ9y1tDuJpHRXxzWhcA
+ SsGIzlrwjtfsQ5aLobklDabtbUTd12gwiMUNGBh/pGvwnpo3d1L7UfRH+ Q==;
+X-CSE-ConnectionGUID: akhQ//bIRiyJApvtlu5CRg==
+X-CSE-MsgGUID: Dp2s/PsWRI6YV0QfM90Q/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5079169"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5079174"
+   d="scan'208";a="5079169"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:07:13 -0800
-X-CSE-ConnectionGUID: 3VBumisoTZqQiUUz5a1Vog==
-X-CSE-MsgGUID: 7tzz8wiNQvWVovUnflIeLQ==
+ 02 Dec 2026 10:07:11 -0800
+X-CSE-ConnectionGUID: cxmbS7ehSEyONQa3HlMwNA==
+X-CSE-MsgGUID: GtEt0qgRSOKDBpGDizgZ3Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5065074"
+   d="scan'208";a="5065060"
 Received: from vbelgaum-desk1.fm.intel.com ([10.121.64.203])
- by orviesa010.jf.intel.com with ESMTP; 02 Dec 2026 10:07:12 -0800
+ by orviesa010.jf.intel.com with ESMTP; 02 Dec 2026 10:07:11 -0800
 From: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
 To: intel-xe@lists.freedesktop.org
-Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
- Sk Anirban <sk.anirban@intel.com>
-Subject: [PATCH v7 2/2] drm/xe: Add sysfs to disable RPe
-Date: Wed,  2 Dec 2026 10:06:57 -0800
-Message-ID: <20261202180655.2231347-4-vinay.belgaumkar@intel.com>
+Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+Subject: [PATCH v7 1/2] drm/xe: Disallow freq changes while mert cap is active
+Date: Wed,  2 Dec 2026 10:06:56 -0800
+Message-ID: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
-References: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -65,285 +62,247 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When SLPC is initialized, GuC sets the GT min freq to RPe(efficient) by
-default. This frequency is desgined for optimal perf/power ratio. However,
-certain use cases may want to run at lower frequencies. This sysfs allows
-user to disable use of default RPe behavior.
+When Wa_22019338487 is applied, GT freq is capped until GSC load is done.
+During this time, it is possible that users can access sysfs to set min/max
+GT frequencies. Modifying the frequencies between save/restore could cause
+inconsistency. Prevent this by introducing a flag which tracks if the cap
+is active and defer user min/max requests until the cap is lifted.
 
-Efficient frequency will now be controlled by this interface alone. Setting
-min_freq < efficient will not disable RPe. When RPe is enabled, GuC raises
-min to RPe and lowers it back when disabled.
+While we are here, fix the minor issue where mert cap is removed only on a
+successful GSC load. Also, don't restore mert cap if GT is already in a
+reset.
 
-Update pc_set_mert_freq_cap() to now disable RPe before stashing min freq.
-This ensures we are saving the real min freq instead of the elevated one.
+v2: Restore mert cap even after GSC load fails (Sashiko)
+v5: Return stashed value for min/max during cap (Sashiko)
+v6: Fix bug and set mert cap to false in xe_guc_pc_stop() (Sashiko)
+v7: Don't restore mert cap if freq_ready is false (Sashiko) and other
+comments (Anirban)
 
-$ cat /sys/class/drm/card0/device/tile0/gt1/freq0/use_rpe
-1
-
-v2: Address Sashiko comments.
-v3: Disable RPe before stashing freq before mert cap (Sashiko)
-v4: Disable RPe inside pc_adjust_freq_bounds (Sashiko), make use_rpe a
-bool (Anirban)
-v5: Restore use_rpe while under pc->freq_lock(Sashiko)
-v6: Fix bug in pc_init_freqs (Sashiko)
-v7: During mert_cap return the correct min (Sashiko)
-
-Cc: Sk Anirban <sk.anirban@intel.com>
+Fixes: 3b1592fb7835 ("drm/xe/lnl: Apply Wa_22019338487")
 Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
 ---
- drivers/gpu/drm/xe/xe_gt_freq.c      | 35 +++++++++++
- drivers/gpu/drm/xe/xe_guc_pc.c       | 86 ++++++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_guc_pc.h       |  1 +
+ drivers/gpu/drm/xe/xe_gsc.c          |  6 +-
+ drivers/gpu/drm/xe/xe_guc_pc.c       | 89 +++++++++++++++++++++-------
  drivers/gpu/drm/xe/xe_guc_pc_types.h |  2 +
- 4 files changed, 114 insertions(+), 10 deletions(-)
+ 3 files changed, 73 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_gt_freq.c b/drivers/gpu/drm/xe/xe_gt_freq.c
-index a40dd074106f..38c4f17ba99c 100644
---- a/drivers/gpu/drm/xe/xe_gt_freq.c
-+++ b/drivers/gpu/drm/xe/xe_gt_freq.c
-@@ -242,6 +242,40 @@ static ssize_t power_profile_store(struct kobject *kobj,
- }
- static struct kobj_attribute attr_power_profile = __ATTR_RW(power_profile);
+diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
+index 8edb8cee3cbd..c818a4e7863e 100644
+--- a/drivers/gpu/drm/xe/xe_gsc.c
++++ b/drivers/gpu/drm/xe/xe_gsc.c
+@@ -290,9 +290,6 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
  
-+static ssize_t use_rpe_show(struct kobject *kobj,
-+			    struct kobj_attribute *attr,
-+			    char *buff)
-+{
-+	struct device *dev = kobj_to_dev(kobj);
-+	struct xe_guc_pc *pc = dev_to_pc(dev);
-+
-+	return sysfs_emit(buff, "%u\n", pc->use_rpe);
-+}
-+
-+static ssize_t use_rpe_store(struct kobject *kobj,
-+			     struct kobj_attribute *attr,
-+			     const char *buff, size_t count)
-+{
-+	struct device *dev = kobj_to_dev(kobj);
-+	struct xe_guc_pc *pc = dev_to_pc(dev);
-+	int err;
-+	u32 val;
-+
-+	err = kstrtou32(buff, 0, &val);
-+	if (err)
-+		return err;
-+
-+	if (val > 1)
-+		return -EINVAL;
-+
-+	guard(xe_pm_runtime)(dev_to_xe(dev));
-+	err = xe_guc_pc_set_use_rpe(pc, val);
-+
-+	return err ?: count;
-+}
-+
-+static struct kobj_attribute attr_use_rpe = __ATTR_RW(use_rpe);
-+
- static const struct attribute *freq_attrs[] = {
- 	&attr_act_freq.attr,
- 	&attr_cur_freq.attr,
-@@ -252,6 +286,7 @@ static const struct attribute *freq_attrs[] = {
- 	&attr_min_freq.attr,
- 	&attr_max_freq.attr,
- 	&attr_power_profile.attr,
-+	&attr_use_rpe.attr,
- 	NULL
- };
+ 	xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_TRANSFERRED);
  
+-	/* GSC load is done, restore expected GT frequencies */
+-	xe_gt_sanitize_freq(gt);
+-
+ 	xe_gt_dbg(gt, "GSC FW async load completed\n");
+ 
+ 	/* HuC auth failure is not fatal */
+@@ -376,6 +373,9 @@ static void gsc_work(struct work_struct *work)
+ 			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
+ 		else
+ 			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_RUNNING);
++
++		/* Undo the mert cap now that GSC load was attempted */
++		xe_gt_sanitize_freq(gt);
+ 	}
+ 
+ 	if (actions & GSC_ACTION_SW_PROXY)
 diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_pc.c
-index cc1869e6bcbe..86062630d6b6 100644
+index 9558d7196a51..cc1869e6bcbe 100644
 --- a/drivers/gpu/drm/xe/xe_guc_pc.c
 +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-@@ -344,6 +344,21 @@ static void pc_set_cur_freq(struct xe_guc_pc *pc, u32 freq)
+@@ -344,13 +344,18 @@ static void pc_set_cur_freq(struct xe_guc_pc *pc, u32 freq)
  	pc_set_manual_rp_ctrl(pc, false);
  }
  
-+static int pc_set_ignore_eff_freq(struct xe_guc_pc *pc, u32 val)
-+{
-+	struct xe_gt *gt = pc_to_gt(pc);
-+	int ret;
-+
-+	xe_device_assert_mem_access(pc_to_xe(pc));
-+
-+	ret = pc_action_set_param(pc, SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY, val);
-+	if (ret)
-+		xe_gt_err_once(gt, "Failed to set ignore_eff_freq to %u, %pe\n",
-+			       val, ERR_PTR(ret));
-+
-+	return ret;
-+}
-+
- static bool pc_freq_in_range(struct xe_guc_pc *pc, u32 freq)
+-static int pc_set_min_freq(struct xe_guc_pc *pc, u32 freq)
++static bool pc_freq_in_range(struct xe_guc_pc *pc, u32 freq)
  {
  	/*
-@@ -358,13 +373,6 @@ static int pc_set_min_freq(struct xe_guc_pc *pc, u32 freq)
- 	if (!pc_freq_in_range(pc, freq))
+ 	 * Let's only check for the rpn-rp0 range. If max < min,
+ 	 * min becomes a fixed request.
+ 	 */
+-	if (freq < pc->rpn_freq || freq > pc->rp0_freq)
++	return freq >= pc->rpn_freq && freq <= pc->rp0_freq;
++}
++
++static int pc_set_min_freq(struct xe_guc_pc *pc, u32 freq)
++{
++	if (!pc_freq_in_range(pc, freq))
  		return -EINVAL;
  
+ 	/*
+@@ -377,12 +382,8 @@ static int pc_get_max_freq(struct xe_guc_pc *pc)
+ 
+ static int pc_set_max_freq(struct xe_guc_pc *pc, u32 freq)
+ {
 -	/*
--	 * GuC policy is to elevate minimum frequency to the efficient levels
--	 * Our goal is to have the admin choices respected.
+-	 * Let's only check for the rpn-rp0 range. If max < min,
+-	 * min becomes a fixed request.
+-	 * Also, overclocking is not supported.
 -	 */
--	pc_action_set_param(pc, SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY,
--			    freq < xe_guc_pc_get_rpe_freq(pc));
--
+-	if (freq < pc->rpn_freq || freq > pc->rp0_freq)
++	/* Overclocking is not supported. */
++	if (!pc_freq_in_range(pc, freq))
+ 		return -EINVAL;
+ 
  	return pc_action_set_param(pc,
- 				   SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ,
- 				   freq);
-@@ -615,7 +623,10 @@ static int xe_guc_pc_get_min_freq_locked(struct xe_guc_pc *pc, u32 *freq)
+@@ -612,6 +613,12 @@ static int xe_guc_pc_get_min_freq_locked(struct xe_guc_pc *pc, u32 *freq)
+ 	if (!pc->freq_ready)
+ 		return -EAGAIN;
  
- 	/* In the middle of a temporary freq cap, return stashed or min freq */
- 	if (pc->mert_freq_cap_active) {
--		*freq = pc->user_requested_min ?: pc->stashed_min_freq;
-+		u32 min = pc->user_requested_min ?: pc->stashed_min_freq;
-+
-+		/* Return what GuC would report based on use_rpe */
-+		*freq = pc->use_rpe ? max(min, xe_guc_pc_get_rpe_freq(pc)) : min;
- 		return 0;
- 	}
- 
-@@ -947,6 +958,15 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
- 
- 	lockdep_assert_held(&pc->freq_lock);
- 
-+	/*
-+	 * GuC enables RPe by default during SLPC reset, regardless of
-+	 * use_rpe. Disable it so min_freq below reflects the true GT min
-+	 * freq.
-+	 */
-+	ret = pc_set_ignore_eff_freq(pc, 1);
-+	if (ret)
-+		goto out;
++	/* In the middle of a temporary freq cap, return stashed or min freq */
++	if (pc->mert_freq_cap_active) {
++		*freq = pc->user_requested_min ?: pc->stashed_min_freq;
++		return 0;
++	}
 +
  	ret = pc_action_query_task_state(pc);
  	if (ret)
- 		goto out;
-@@ -1103,12 +1123,23 @@ void xe_guc_pc_remove_flush_freq_limit(struct xe_guc_pc *pc)
- static int pc_set_mert_freq_cap(struct xe_guc_pc *pc)
+ 		return ret;
+@@ -638,17 +645,26 @@ int xe_guc_pc_get_min_freq(struct xe_guc_pc *pc, u32 *freq)
+ 
+ static int xe_guc_pc_set_min_freq_locked(struct xe_guc_pc *pc, u32 freq)
  {
- 	int ret;
-+	u32 mert_freq_cap;
+-	int ret;
+-
+ 	lockdep_assert_held(&pc->freq_lock);
  
- 	if (!XE_GT_WA(pc_to_gt(pc), 22019338487))
- 		return 0;
+ 	/* Might be in the middle of a gt reset */
+ 	if (!pc->freq_ready)
+ 		return -EAGAIN;
  
- 	guard(mutex)(&pc->freq_lock);
- 
+-	ret = pc_set_min_freq(pc, freq);
+-	if (ret)
+-		return ret;
 +	/*
-+	 * Disable the RPe floor so the min queried below reflects the real
-+	 * underlying minimum (RPn or user_requested_min) instead of a value
-+	 * GuC may have elevated to RPe. This stays disabled until
-+	 * xe_guc_pc_restore_stashed_freq() reinstates it.
++	 * While the Wa_22019338487 cap is active, defer applying the new min
++	 * to GuC; xe_guc_pc_restore_stashed_freq() will apply it once the
++	 * cap is removed.
 +	 */
-+	ret = pc_set_ignore_eff_freq(pc, 1);
-+	if (ret)
-+		return ret;
++	if (pc->mert_freq_cap_active) {
++		if (!pc_freq_in_range(pc, freq))
++			return -EINVAL;
++	} else {
++		int ret = pc_set_min_freq(pc, freq);
 +
- 	/*
- 	 * Get updated min/max and stash them.
- 	 */
-@@ -1121,7 +1152,9 @@ static int pc_set_mert_freq_cap(struct xe_guc_pc *pc)
- 	/*
- 	 * Ensure min and max are bound by MERT_FREQ_CAP until driver loads.
- 	 */
--	ret = pc_set_min_freq(pc, min(xe_guc_pc_get_rpe_freq(pc), pc_max_freq_cap(pc)));
-+	mert_freq_cap = min(xe_guc_pc_get_rpe_freq(pc), pc_max_freq_cap(pc));
++		if (ret)
++			return ret;
++	}
+ 
+ 	pc->user_requested_min = freq;
+ 
+@@ -681,6 +697,12 @@ static int xe_guc_pc_get_max_freq_locked(struct xe_guc_pc *pc, u32 *freq)
+ 	if (!pc->freq_ready)
+ 		return -EAGAIN;
+ 
++	/* In the middle of a temporary freq cap, return stashed value */
++	if (pc->mert_freq_cap_active) {
++		*freq = pc->user_requested_max ?: pc->stashed_max_freq;
++		return 0;
++	}
 +
-+	ret = pc_set_min_freq(pc, mert_freq_cap);
+ 	ret = pc_action_query_task_state(pc);
+ 	if (ret)
+ 		return ret;
+@@ -707,17 +729,26 @@ int xe_guc_pc_get_max_freq(struct xe_guc_pc *pc, u32 *freq)
+ 
+ static int xe_guc_pc_set_max_freq_locked(struct xe_guc_pc *pc, u32 freq)
+ {
+-	int ret;
+-
+ 	lockdep_assert_held(&pc->freq_lock);
+ 
+ 	/* Might be in the middle of a gt reset */
+ 	if (!pc->freq_ready)
+ 		return -EAGAIN;
+ 
+-	ret = pc_set_max_freq(pc, freq);
+-	if (ret)
+-		return ret;
++	/*
++	 * While the Wa_22019338487 cap is active, defer applying the new max
++	 * to GuC; xe_guc_pc_restore_stashed_freq() will apply it once the
++	 * cap is lifted.
++	 */
++	if (pc->mert_freq_cap_active) {
++		if (!pc_freq_in_range(pc, freq))
++			return -EINVAL;
++	} else {
++		int ret = pc_set_max_freq(pc, freq);
++
++		if (ret)
++			return ret;
++	}
+ 
+ 	pc->user_requested_max = freq;
+ 
+@@ -1094,11 +1125,14 @@ static int pc_set_mert_freq_cap(struct xe_guc_pc *pc)
  	if (!ret)
  		ret = pc_set_max_freq(pc, min(pc->rp0_freq, pc_max_freq_cap(pc)));
  
-@@ -1153,9 +1186,11 @@ int xe_guc_pc_restore_stashed_freq(struct xe_guc_pc *pc)
- 
- 	/* Apply any user min/max request made while the cap was active, else the stash. */
- 	ret = pc_set_max_freq(pc, pc->user_requested_max ?: pc->stashed_max_freq);
--
- 	if (!ret)
- 		ret = pc_set_min_freq(pc, pc->user_requested_min ?: pc->stashed_min_freq);
-+	/* Restore ignore_eff_freq override from pc_set_mert_freq_cap(). */
 +	if (!ret)
-+		ret = pc_set_ignore_eff_freq(pc, !pc->use_rpe);
- 	if (!ret)
- 		pc->mert_freq_cap_active = false;
- 
-@@ -1189,6 +1224,11 @@ static int pc_init_freqs(struct xe_guc_pc *pc)
- 
- 	pc_init_pcode_freq(pc);
- 
-+	/* Restore use_rpe */
-+	ret = pc_set_ignore_eff_freq(pc, !pc->use_rpe);
-+	if (ret)
-+		goto out;
++		pc->mert_freq_cap_active = true;
 +
- 	/*
- 	 * The frequencies are really ready for use only after the user
- 	 * requested ones got restored.
-@@ -1211,6 +1251,31 @@ static int pc_action_set_strategy(struct xe_guc_pc *pc, u32 val)
  	return ret;
  }
  
-+int xe_guc_pc_set_use_rpe(struct xe_guc_pc *pc, u32 val)
-+{
-+	int ret = 0;
+ /**
+- * xe_guc_pc_restore_stashed_freq - Set min/max back to stashed values
++ * xe_guc_pc_restore_stashed_freq - Set min/max back to stashed/user requested values
+  * @pc: The GuC PC
+  *
+  * Returns: 0 on success,
+@@ -1112,9 +1146,20 @@ int xe_guc_pc_restore_stashed_freq(struct xe_guc_pc *pc)
+ 		return 0;
+ 
+ 	mutex_lock(&pc->freq_lock);
+-	ret = pc_set_max_freq(pc, pc->stashed_max_freq);
 +
-+	guard(mutex)(&pc->freq_lock);
++	/* Restore not needed any more */
++	if (!pc->freq_ready || !pc->mert_freq_cap_active)
++		goto done;
 +
-+	/* Might be in the middle of a gt reset */
-+	if (!pc->freq_ready)
-+		return -EAGAIN;
++	/* Apply any user min/max request made while the cap was active, else the stash. */
++	ret = pc_set_max_freq(pc, pc->user_requested_max ?: pc->stashed_max_freq);
 +
-+	if (!pc->mert_freq_cap_active) {
-+		/*
-+		 * If use_rpe == 1, ignore_eff_freq = false. GuC elevates min_freq to
-+		 * RPe when enabled, and resets it back to the previously set min
-+		 * when disabled, so no explicit set_min_freq request is needed here.
-+		 */
-+		ret = pc_set_ignore_eff_freq(pc, !val);
-+	}
-+
+ 	if (!ret)
+-		ret = pc_set_min_freq(pc, pc->stashed_min_freq);
++		ret = pc_set_min_freq(pc, pc->user_requested_min ?: pc->stashed_min_freq);
 +	if (!ret)
-+		pc->use_rpe = val;
++		pc->mert_freq_cap_active = false;
 +
-+	return ret;
-+}
-+
- static const char *power_profile_to_string(struct xe_guc_pc *pc)
- {
- 	switch (pc->power_profile) {
-@@ -1447,6 +1512,7 @@ int xe_guc_pc_init(struct xe_guc_pc *pc)
- 	pc->bo = bo;
++done:
+ 	mutex_unlock(&pc->freq_lock);
  
- 	pc->power_profile = SLPC_POWER_PROFILE_BASE;
-+	pc->use_rpe = true;
+ 	return ret;
+@@ -1345,6 +1390,8 @@ void xe_guc_pc_stop(struct xe_guc_pc *pc)
+ 		return;
  
- 	return devm_add_action_or_reset(xe->drm.dev, xe_guc_pc_fini_hw, pc);
+ 	mutex_lock(&pc->freq_lock);
++	/* GT reset could occur while mert cap is active */
++	pc->mert_freq_cap_active = false;
+ 	pc->freq_ready = false;
+ 	mutex_unlock(&pc->freq_lock);
  }
-diff --git a/drivers/gpu/drm/xe/xe_guc_pc.h b/drivers/gpu/drm/xe/xe_guc_pc.h
-index 1025a2b15f5f..dc52f349a6a2 100644
---- a/drivers/gpu/drm/xe/xe_guc_pc.h
-+++ b/drivers/gpu/drm/xe/xe_guc_pc.h
-@@ -31,6 +31,7 @@ int xe_guc_pc_get_max_freq(struct xe_guc_pc *pc, u32 *freq);
- int xe_guc_pc_set_max_freq(struct xe_guc_pc *pc, u32 freq);
- int xe_guc_pc_set_power_profile(struct xe_guc_pc *pc, const char *buf);
- void xe_guc_pc_get_power_profile(struct xe_guc_pc *pc, char *profile);
-+int xe_guc_pc_set_use_rpe(struct xe_guc_pc *pc, u32 val);
- 
- enum xe_gt_idle_state xe_guc_pc_c_status(struct xe_guc_pc *pc);
- u64 xe_guc_pc_rc6_residency(struct xe_guc_pc *pc);
 diff --git a/drivers/gpu/drm/xe/xe_guc_pc_types.h b/drivers/gpu/drm/xe/xe_guc_pc_types.h
-index 9a6ea2904e33..d59e7c935738 100644
+index 711bbcdcb0d3..9a6ea2904e33 100644
 --- a/drivers/gpu/drm/xe/xe_guc_pc_types.h
 +++ b/drivers/gpu/drm/xe/xe_guc_pc_types.h
-@@ -37,6 +37,8 @@ struct xe_guc_pc {
+@@ -35,6 +35,8 @@ struct xe_guc_pc {
+ 	bool freq_ready;
+ 	/** @power_profile: Base or power_saving profile */
  	u32 power_profile;
- 	/** @mert_freq_cap_active: Wa_22019338487 min/max cap is currently in force */
- 	bool mert_freq_cap_active;
-+	/** @use_rpe: Toggle use of efficient frequency */
-+	bool use_rpe;
++	/** @mert_freq_cap_active: Wa_22019338487 min/max cap is currently in force */
++	bool mert_freq_cap_active;
  };
  
  #endif	/* _XE_GUC_PC_TYPES_H_ */
