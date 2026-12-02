@@ -2,67 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4C4606A333
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 13:28:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UeblBzUh
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B4C606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 13:32:31 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6E401121E3;
-	Wed,  2 Dec 2026 13:28:23 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 13C071121E9;
- Wed,  2 Dec 2026 13:28:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796218098; x=1827754098;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=0jXJSzPBtKhPWNIXUJaAzguRdyOSr3DLOn+VjPdrRmo=;
- b=UeblBzUhHfM7879kzc22HO4aeli3SQIy94s7VZYzfsj/c7GOtM2+3MYf
- sWkNUvaVzQX7bN7a/v6y/e1tZYfOLyI/k/4PzFuGpoar7qKZcFs9z8M6n
- X2oAl7DhtfmWZQRbXTUW/Nd98WrZTV/LG7+ytx28qiWAiUj8bfof5YuGn
- mq0Wy/K1mhzvhZzv6OSvCcdd9jbdXVYYmC6Yv+8SsOG1nwHqoPhofxlw5
- W/SX2etEuKbU/IOz6BjTuonabumLQCp27JY5lxfAEXOcZkvQcz3YYrUXb
- TaHUlSW1LOb0inGqn84UgOy53MZjoUJNl6NqkJwQMQ2iVp/KojcfjSI0k Q==;
-X-CSE-ConnectionGUID: gGZVqTkcRtWikUnwHHm1Fw==
-X-CSE-MsgGUID: 0V34qI9jQpCqxO+LRAAx8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5023244"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5023244"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:28:17 -0800
-X-CSE-ConnectionGUID: WuHqnl2jQF2z1vnU3ysQZA==
-X-CSE-MsgGUID: 1RUvsauiRFauQ/Go+CSwgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13340593"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO [10.245.245.166])
- ([10.245.245.166])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:28:13 -0800
-Message-ID: <75ad7b35-f2d6-49cb-9f17-fc98cf8f54f8@intel.com>
-Date: Wed, 2 Dec 2026 13:28:10 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 194BB10FF60;
+	Wed,  2 Dec 2026 13:32:31 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B01710E59E;
+ Wed,  2 Dec 2026 13:32:30 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7506597171573645513=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/20] drm/xe: Add EUDEBUG_ENABLE exec queue property
-To: Mika Kuoppala <mika.kuoppala@linux.intel.com>,
- intel-xe@lists.freedesktop.org
-Cc: simona.vetter@ffwll.ch, matthew.brost@intel.com,
- christian.koenig@amd.com, thomas.hellstrom@linux.intel.com,
- joonas.lahtinen@linux.intel.com, gustavo.sousa@intel.com,
- jan.maslak@intel.com, dominik.karol.piatkowski@intel.com,
- rodrigo.vivi@intel.com, andrzej.hajda@intel.com, maciej.patelczyk@intel.com,
- gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
- dri-devel@lists.freedesktop.org,
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
- <20261109135549.4128280-8-mika.kuoppala@linux.intel.com>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261109135549.4128280-8-mika.kuoppala@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Select_?=
+ =?utf-8?q?AUX_path_before_power-up?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Mika Kahola" <mika.kahola@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 02 Dec 2026 13:32:30 -0000
+Message-ID: <179621835062.26052.16039155710057897489@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261202114932.3985646-1-mika.kahola@intel.com>
+In-Reply-To: <20261202114932.3985646-1-mika.kahola@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,276 +33,129 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 09/11/2026 13:55, Mika Kuoppala wrote:
-> From: Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-> 
-> Introduce an immutable eudebug property for exec_queues,
-> using a flags value to enable eudebug-specific features. For now, the
-> engine LRC uses this flag to enable the runalone hardware feature.
-> Runalone ensures that only one hardware engine in a group
-> [rcs0, ccs0-3] is active on a tile.
-> 
-> v2: - check CONFIG_DRM_XE_EUDEBUG and LR mode (Matthew)
->      - disable preempt (Dominik)
->      - lrc_create remove from engine init
-> v3: - remove redundant runalone setup (Sashiko)
-> v4: - deny if pxp is on (Sashiko)
->      - deny if secondary mq (Sashiko)
->      - deny if parallel (Sashiko)
->      - really deny if pxp (Claude)
-> v5: - fix the multiqueue (Sashiko)
-> 
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Signed-off-by: Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-> Signed-off-by: Mika Kuoppala <mika.kuoppala@linux.intel.com>
-> ---
->   .../ABI/testing/sysfs-driver-intel-xe-eudebug | 10 +++
->   drivers/gpu/drm/xe/xe_exec_queue.c            | 81 ++++++++++++++++++-
->   drivers/gpu/drm/xe/xe_exec_queue.h            |  2 +
->   drivers/gpu/drm/xe/xe_exec_queue_types.h      |  7 ++
->   drivers/gpu/drm/xe/xe_hw_engine.h             |  9 +++
->   include/uapi/drm/xe_drm.h                     | 12 +++
->   6 files changed, 120 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug b/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug
-> index 884a791789ad..50ab7db1f811 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug
-> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-eudebug
-> @@ -24,6 +24,16 @@ Description:	RW. Controls whether the EU debugger interface is armed for
->   		have to close them or be terminated. A connection shows up as
->   		an "anon_inode:[xe_eudebug]" entry under /proc/<pid>/fd.
->   
-> +		Once enabled, any client with access to the render node can
-> +		also create debuggable exec queues
-> +		(DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG), whether or not a
-> +		debugger is attached. While such a queue executes, the other
-> +		render and compute engines of its tile are kept idle
-> +		(runalone), and as its preemption timeout is infinite it is
-> +		not reset if it does not yield the engine when preempted.
-> +		Work from other clients on those engines can therefore be
-> +		held off for as long as such a queue keeps running.
+--===============7506597171573645513==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Is this true with xe_hw_engine_group_suspend_faulting_lr_jobs()? IIUC 
-normal dma-fence based exec() can still come along and globber it even 
-with infinite preempt timeout. GuC won't trip, but there is still 5s 
-timeout in KMD if we don't get a response from GuC before doing a GT 
-reset? Is it worth documenting that?
+== Series Details ==
 
-> +
->   		Each connection allocates about 4 MiB of kernel memory for
->   		its event queue, held until the connection is closed. The
->   		number of connections is not limited beyond the file
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
-> index 7ade915c59a8..e65bda492e58 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-> @@ -31,6 +31,7 @@
->   #include "xe_trace.h"
->   #include "xe_vm.h"
->   #include "xe_pxp.h"
-> +#include "xe_eudebug.h"
->   
->   /**
->    * DOC: Execution Queue
-> @@ -416,6 +417,9 @@ static int __xe_exec_queue_init(struct xe_exec_queue *q, u32 exec_queue_flags)
->   	if (q->flags & EXEC_QUEUE_FLAG_DISABLE_STATE_CACHE_PERF_FIX)
->   		flags |= XE_LRC_DISABLE_STATE_CACHE_PERF_FIX;
->   
-> +	if (q->eudebug_flags & EXEC_QUEUE_EUDEBUG_FLAG_ENABLE)
-> +		flags |= XE_LRC_CREATE_RUNALONE;
-> +
->   	err = q->ops->init(q);
->   	if (err)
->   		return err;
-> @@ -1050,6 +1054,57 @@ static int exec_queue_set_state_cache_perf_fix(struct xe_device *xe, struct xe_e
->   	return 0;
->   }
->   
-> +static int exec_queue_set_eudebug(struct xe_device *xe, struct xe_exec_queue *q,
-> +				  u64 value)
-> +{
-> +	const u64 known_flags = DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE;
-> +
-> +	if (XE_IOCTL_DBG(xe, !xe_engine_supports_eudebug(q->class)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, (value & ~known_flags)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, !IS_ENABLED(CONFIG_DRM_XE_EUDEBUG)))
-> +		return -EOPNOTSUPP;
-> +
-> +	/*
-> +	 * The preemption timeout below is infinite, which is only safe where
-> +	 * no dma-fence waits for the queue to be preempted: a fault mode vm
-> +	 * has no preempt fences.
-> +	 */
-> +	if (XE_IOCTL_DBG(xe, !xe_exec_queue_is_lr(q) ||
-> +			 !xe_vm_in_fault_mode(q->vm)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, xe_exec_queue_is_parallel(q)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe,
-> +			 !(value & DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE)))
-> +		return -EINVAL;
-> +
-> +	if (XE_IOCTL_DBG(xe, !xe_eudebug_is_enabled(xe)))
-> +		return -EPERM;
-> +
-> +	q->eudebug_flags = EXEC_QUEUE_EUDEBUG_FLAG_ENABLE;
-> +	q->sched_props.preempt_timeout_us = 0;
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * xe_exec_queue_is_debuggable() - Whether an exec_queue is debuggable
-> + * @q: The exec_queue
-> + *
-> + * Return: True if @q was created with %DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG,
-> + * false otherwise.
-> + */
-> +bool xe_exec_queue_is_debuggable(struct xe_exec_queue *q)
-> +{
-> +	return q->eudebug_flags & EXEC_QUEUE_EUDEBUG_FLAG_ENABLE;
-> +}
-> +
->   typedef int (*xe_exec_queue_set_property_fn)(struct xe_device *xe,
->   					     struct xe_exec_queue *q,
->   					     u64 value);
-> @@ -1064,6 +1119,7 @@ static const xe_exec_queue_set_property_fn exec_queue_set_property_funcs[] = {
->   							exec_queue_set_multi_queue_priority,
->   	[DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX] =
->   							exec_queue_set_state_cache_perf_fix,
-> +	[DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG] = exec_queue_set_eudebug,
->   };
->   
->   /**
-> @@ -1136,6 +1192,28 @@ static int exec_queue_user_ext_check(struct xe_exec_queue *q, u64 properties)
->   			 (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_PXP_TYPE))))
->   		return -EINVAL;
->   
-> +	/*
-> +	 * A debugger can inspect and modify the EU state and memory of a
-> +	 * debuggable queue, so it must not be combined with protected content.
-> +	 * Test the property mask rather than the queue state, as the extensions
-> +	 * are applied in the order userspace chained them and either one may be
-> +	 * processed first.
-> +	 */
-> +	if (XE_IOCTL_DBG(xe, (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG)) &&
-> +			 (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_PXP_TYPE))))
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * EUDEBUG turns on runalone, which lets a single engine of the group
-> +	 * execute at a time, while a multi-queue group is there to run several
-> +	 * in parallel. Reject the combination. Testing the property mask
-> +	 * covers the primary as well, and does not depend on the order in
-> +	 * which userspace chained the extensions.
-> +	 */
-> +	if (XE_IOCTL_DBG(xe, (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG)) &&
-> +			 (properties & BIT_ULL(DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_GROUP))))
-> +		return -EINVAL;
-> +
->   	return 0;
->   }
->   
-> @@ -1171,7 +1249,8 @@ static int exec_queue_user_ext_set_property(struct xe_device *xe,
->   			 ext.property != DRM_XE_EXEC_QUEUE_SET_HANG_REPLAY_STATE &&
->   			 ext.property != DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_GROUP &&
->   			 ext.property != DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_QUEUE_PRIORITY &&
-> -			 ext.property != DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX))
-> +			 ext.property != DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX &&
-> +			 ext.property != DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG))
->   		return -EINVAL;
->   
->   	idx = array_index_nospec(ext.property, ARRAY_SIZE(exec_queue_set_property_funcs));
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.h b/drivers/gpu/drm/xe/xe_exec_queue.h
-> index e8963f85cabd..95a0d84b9590 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.h
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.h
-> @@ -162,4 +162,6 @@ int xe_exec_queue_contexts_hwsp_rebase(struct xe_exec_queue *q, void *scratch);
->   struct xe_lrc *xe_exec_queue_lrc(struct xe_exec_queue *q);
->   struct xe_lrc *xe_exec_queue_get_lrc(struct xe_exec_queue *q, u16 idx);
->   
-> +bool xe_exec_queue_is_debuggable(struct xe_exec_queue *q);
-> +
->   #endif
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue_types.h b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> index 48c05398b016..32893341287d 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> @@ -155,6 +155,13 @@ struct xe_exec_queue {
->   	/** @ban_reason: Bitmask of ban reasons (DRM_XE_EXEC_QUEUE_BAN_REASON_*) */
->   	atomic_t ban_reason;
->   
-> +	/**
-> +	 * @eudebug_flags: immutable eudebug flags for this exec queue.
-> +	 * Set up with DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG.
-> +	 */
-> +#define EXEC_QUEUE_EUDEBUG_FLAG_ENABLE		BIT(0)
-> +	unsigned long eudebug_flags;
-> +
->   	union {
->   		/** @execlist: execlist backend specific state for exec queue */
->   		struct xe_execlist_exec_queue *execlist;
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.h b/drivers/gpu/drm/xe/xe_hw_engine.h
-> index c3ee37f8cfc0..532d69677981 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine.h
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine.h
-> @@ -78,4 +78,13 @@ enum xe_force_wake_domains xe_hw_engine_to_fw_domain(struct xe_hw_engine *hwe);
->   
->   u32 xe_hw_engine_mmio_read32(struct xe_hw_engine *hwe, struct xe_reg reg);
->   
-> +static inline bool xe_engine_supports_eudebug(const enum xe_engine_class ec)
-> +{
-> +	if (ec == XE_ENGINE_CLASS_COMPUTE ||
-> +	    ec == XE_ENGINE_CLASS_RENDER)
-> +		return true;
-> +
-> +	return false;
-> +}
-> +
->   #endif
-> diff --git a/include/uapi/drm/xe_drm.h b/include/uapi/drm/xe_drm.h
-> index e84b11324f08..1a157bf1589c 100644
-> --- a/include/uapi/drm/xe_drm.h
-> +++ b/include/uapi/drm/xe_drm.h
-> @@ -1396,6 +1396,16 @@ struct drm_xe_vm_get_property {
->    *  - %DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX - Set the queue to
->    *    enable render color cache keying on BTP+BTI instead of just BTI
->    *    (only valid for render queues).
-> + *  - %DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG - Make the queue debuggable
-> + *    by an EU debugger. The queue runs in runalone mode, one engine at
-> + *    a time, with a preemption timeout of 0. Fails with -EINVAL unless
-> + *    the value is exactly %DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE and the
-> + *    queue is a width 1 render or compute queue on a VM created with
-> + *    %DRM_XE_VM_CREATE_FLAG_FAULT_MODE,
-> + *    not combined with %DRM_XE_EXEC_QUEUE_SET_PROPERTY_PXP_TYPE or
-> + *    %DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_GROUP. Fails with
-> + *    -EOPNOTSUPP if the kernel is built without CONFIG_DRM_XE_EUDEBUG,
-> + *    and with -EPERM if eudebug is not enabled through sysfs.
->    *
->    * The example below shows how to use &struct drm_xe_exec_queue_create to create
->    * a simple exec_queue (no parallel submission) of class
-> @@ -1443,6 +1453,8 @@ struct drm_xe_exec_queue_create {
->   #define     DRM_XE_MULTI_GROUP_CREATE				(1ull << 63)
->   #define   DRM_XE_EXEC_QUEUE_SET_PROPERTY_MULTI_QUEUE_PRIORITY	5
->   #define   DRM_XE_EXEC_QUEUE_SET_DISABLE_STATE_CACHE_PERF_FIX	6
-> +#define   DRM_XE_EXEC_QUEUE_SET_PROPERTY_EUDEBUG		7
-> +#define     DRM_XE_EXEC_QUEUE_EUDEBUG_FLAG_ENABLE		(1 << 0)
->   	/** @extensions: Pointer to the first extension struct, if any */
->   	__u64 extensions;
->   
+Series: drm/i915/display: Select AUX path before power-up
+URL   : https://patchwork.freedesktop.org/series/180293/
+State : success
 
+== Summary ==
+
+CI Bug Log - changes from xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af_BAT -> xe-pw-180293v1_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (12 -> 12)
+------------------------------
+
+  No changes in participating hosts
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-180293v1_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180293v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af -> xe-pw-180293v1
+
+  IGT_9221: 9221
+  xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af
+  xe-pw-180293v1: 180293v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180293v1/index.html
+
+--===============7506597171573645513==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/display: Select AUX path before power-up</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180293/">https://patchwork.freedesktop.org/series/180293/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180293v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180293v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af_BAT -&gt; xe-pw-180293v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (12 -&gt; 12)</h2>
+<p>No changes in participating hosts</p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180293v1_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180293v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af -&gt; xe-pw-180293v1</li>
+</ul>
+<p>IGT_9221: 9221<br />
+  xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af<br />
+  xe-pw-180293v1: 180293v1</p>
+
+</body>
+</html>
+
+--===============7506597171573645513==--
