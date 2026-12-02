@@ -2,28 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70502606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3543E606A685
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:30:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ExKj+ZN9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 38CE210E607;
-	Wed,  2 Dec 2026 18:24:18 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3AD9810E0A1;
- Wed,  2 Dec 2026 18:24:17 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============2760908380929354920=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id EF825112435;
+	Wed,  2 Dec 2026 18:30:29 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7315D10E33D;
+ Wed,  2 Dec 2026 18:30:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=0G/pRCJuM1bZP2UFrEoipnTO41yJOCFBE3nOqpsbjgY=; t=1796236218; x=2111596218; 
+ b=ExKj+ZN9PnkF0oMZq5uVYnc846paxNqxdZngEJ9XMu8ml66lGyIj3MiinVs2Hp7iDhUIQiHMUfw
+ JdcrEQ0HxSj/ZZoxt1t87aBbHzdNh+pbbYmj0LPcVpAceDdxsxNrAwOK9eIoq+FFsZrritnBYLLb+
+ DhwFINBKJUX9DbVgG+CCzs2rsnUqZHoxSYCjhRP5zkl2FD3Akd8/pvmmXE/eDjMl3tWYI0sRbe8PA
+ fhKbxLfTULJ9W7Qpg7kzEzazqaZoZaUVk5wd1t2M9XQYiE5ie/Sg6/YswaMBFVkc2oI6zrlSdn7aW
+ lj0Oa2sruhPuKREalng88nPHZ2SBuGiK8Hyg==;
+Received: from c-73-157-168-91.hsd1.or.comcast.net ([73.157.168.91]
+ helo=[192.168.1.133]) by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <John.Harrison@Igalia.com>)
+ id 1xYp5r-00000001IEh-3IF4; Wed, 02 Dec 2026 19:30:15 +0100
+Message-ID: <bdb8b103-55ff-43df-adc7-4f035ea7e8c5@Igalia.com>
+Date: Wed, 2 Dec 2026 10:30:10 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Remove_the_256G_V?=
- =?utf-8?q?RAM_limit_in_the_identity_map?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Matthew Brost" <matthew.brost@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Wed, 02 Dec 2026 18:24:17 -0000
-Message-ID: <179623585723.27979.17221008608968243856@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261202174137.3331767-1-matthew.brost@intel.com>
-In-Reply-To: <20261202174137.3331767-1-matthew.brost@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/7] drm: writeback: Refactor drm_writeback_connector
+ structure
+To: sashiko-reviews@lists.linux.dev, Suraj Kandpal <suraj.kandpal@intel.com>, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: wsa+renesas@sang-engineering.com
+References: <20261126042835.436307-1-suraj.kandpal@intel.com>
+ <20261126042835.436307-2-suraj.kandpal@intel.com>
+ <sashiko-outbox-234745@kernel.org>
+Content-Language: en-GB
+From: John Harrison <John.Harrison@Igalia.com>
+In-Reply-To: <sashiko-outbox-234745@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,144 +55,89 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2760908380929354920==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 11/25/26 20:47, sashiko-bot@kernel.org wrote:
+> [ ... ]
+>
+>> @@ -2691,19 +2746,24 @@ struct drm_connector {
+>>   	/**
+>>   	 * @wb_initialized:
+>>   	 *
+>> -	 * Set when the connector is embedded in a &struct
+>> -	 * drm_writeback_connector that has been initialized through
+>> +	 * Set when @writeback has been initialized through
+>>   	 * __drm_writeback_connector_init(). A plain &struct drm_connector may
+>>   	 * be created with DRM_MODE_CONNECTOR_WRITEBACK without being a
+>>   	 * writeback connector, so drm_connector_cleanup() keys the writeback
+>>   	 * teardown off this flag rather than the connector type.
+>>   	 */
+>>   	bool wb_initialized;
+>>   
+>> -	/**
+>> -	 * @hdmi: HDMI-related variable and properties.
+>> -	 */
+>> -	struct drm_connector_hdmi hdmi;
+>> +	union {
+>> +		/**
+>> +		 * @hdmi: HDMI-related variable and properties.
+>> +		 */
+>> +		struct drm_connector_hdmi hdmi;
+>> +		/**
+>> +		 * @writeback: Writeback related valriables.
+>> +		 */
+>> +		struct drm_writeback_connector writeback;
+>> +	};
+> [Severity: High]
+> Can placing connector->hdmi and connector->writeback in a union corrupt
+> memory during writeback connector teardown in drm_connector_cleanup()?
+>
+> drm_connector_init_only() unconditionally initializes
+> connector->hdmi.infoframes.lock for all connectors, after which
+> __drm_writeback_connector_init() initializes connector->writeback in the
+> same union storage. When the writeback connector is later cleaned up,
+> drm_connector_cleanup() unconditionally touches connector->hdmi fields
+> before and after drm_writeback_connector_cleanup():
+>
+> drivers/gpu/drm/drm_connector.c:drm_connector_cleanup() {
+>      ...
+> 	if (connector->hdmi.scdc_work_initialized)
+> 		cancel_delayed_work_sync(&connector->hdmi.scdc_work);
+>
+> 	if (connector->wb_initialized)
+> 		drm_writeback_connector_cleanup(connector);
+>      ...
+> 	mutex_destroy(&connector->hdmi_audio.lock);
+> 	mutex_destroy(&connector->hdmi.infoframes.lock);
+> 	mutex_destroy(&connector->mutex);
+>      ...
+> }
+>
+> When spinlock_t is enlarged (for example with CONFIG_DEBUG_SPINLOCK or
+> CONFIG_PREEMPT_RT), the fields of struct drm_writeback_connector
+> (including job_lock, job_queue, fence_lock, and timeline_name) overlap
+> connector->hdmi.scdc_work, connector->hdmi.scdc_work_initialized, and
+> connector->hdmi.infoframes.lock. Populating connector->writeback can set
+> connector->hdmi.scdc_work_initialized to a non-zero byte and overwrite the
+> work and mutex structures, causing drm_connector_cleanup() to pass
+> writeback fields to cancel_delayed_work_sync() and mutex_destroy().
+>
+This seems like a valid concern.
 
-== Series Details ==
+Simple option is obviously to just drop the union. More complicated 
+option would be to gate all accesses to each branch of the union with 
+test against the connector type.
 
-Series: drm/xe: Remove the 256G VRAM limit in the identity map
-URL   : https://patchwork.freedesktop.org/series/180337/
-State : success
+Does the union really save a significant amount of memory? I get 
+sizeof(hdmi) to be 432 and sizeof(writeback) to be 200. So saving 200 
+bytes. Is that really worth the extra code complication and associated 
+risk of future bugs?
 
-== Summary ==
+John.
 
-CI Bug Log - changes from xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4_BAT -> xe-pw-180337v1_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (12 -> 12)
-------------------------------
-
-  No changes in participating hosts
-
-Known issues
-------------
-
-  Here are the changes found in xe-pw-180337v1_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-2:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
-
-  
-#### Possible fixes ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-1:          [ABORT][3] ([Intel XE#9841]) -> [PASS][4]
-   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-
-  
-  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
-
-
-Build changes
--------------
-
-  * Linux: xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4 -> xe-pw-180337v1
-
-  IGT_9222: 9222
-  xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4: a334437751e824069fca9dde813b6d0014f9a7a4
-  xe-pw-180337v1: 180337v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/index.html
-
---===============2760908380929354920==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Remove the 256G VRAM limit in the identity map</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180337/">https://patchwork.freedesktop.org/series/180337/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4_BAT -&gt; xe-pw-180337v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (12 -&gt; 12)</h2>
-<p>No changes in participating hosts</p>
-<h2>Known issues</h2>
-<p>Here are the changes found in xe-pw-180337v1_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180337v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4 -&gt; xe-pw-180337v1</li>
-</ul>
-<p>IGT_9222: 9222<br />
-  xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4: a334437751e824069fca9dde813b6d0014f9a7a4<br />
-  xe-pw-180337v1: 180337v1</p>
-
-</body>
-</html>
-
---===============2760908380929354920==--
