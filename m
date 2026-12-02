@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC38C606A33D
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 12:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE141606A32C
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 12:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AZzkSc4p
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nUPr5ctB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0D9410EA5A;
-	Wed,  2 Dec 2026 12:55:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 920441121D1;
+	Wed,  2 Dec 2026 12:55:28 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90CE010EA5A
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 12:55:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7EA9810EA4F
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 12:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796216119; x=1827752119;
+ t=1796216122; x=1827752122;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Ro8iofLSJtVTW9jzrMRtjOU/XvcWFGG4HpFCZGvD1/8=;
- b=AZzkSc4p227IJZJ5EA6VUF/zFzEAQMFTZAzET2lDNIInM+LOzr6KMcOm
- SyAFRMSxljre5xKQ5Y3EEL58iq/8oTZjIfr0Jm3IXjmvNiGT0CDMx7wvL
- BNaW1bjMi1giQMtrjBEHTj978ZOydUshmULjKrBs3i2gDmqJNxOuqEI1X
- fqat+uqN58ycDB+D96NDXu03j7umfsK2QvlJs19CWCqBLeRlHp6mL0Z6j
- aE9RjVF+7mSYd9Pp7fAanw6OX4wowcHlg08j677imKz5HEH7il3+8RziS
- pTB0i4xTuma2kzCJN73ZnFF2Ak/xl2FL4zZ3J7Q/DG9Rs+OzJnQuiwiww A==;
-X-CSE-ConnectionGUID: XTtB8G5OQMGnpYtYtTAKzw==
-X-CSE-MsgGUID: MPQ2qhNeRR2sgLMt+oqkFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5141345"
+ bh=zeTZiKZFS0aDeH4gCi/dU3Ri7KQVzQrGQkUKX2BonfY=;
+ b=nUPr5ctBVlnJ1x+z07KdPz4Nu6LXHAddKNAXuEY9BNJclf9ahHZ1gk4Q
+ RFA9ZQeh62gsYMFpShtxA6DXOzC8h2zzn35GjSKn1PtBPzCoVILIYLzoq
+ Mv6nOV3lS6vol2hU7rF72mBujm7sNztNnIAzoEDG9rC2xd3UVbpu/LmDX
+ rkARhEuQvo14bCarAFEguJEOZRZpVSGquQ3E3frQkHvroc719epBeTJqm
+ CSoxah6tMYXPSx5h4JbQNyN0OXBZe59/XrQ9bDI436fKryk9W6g0tIcly
+ ZU+Civ8d0XGLkwk5uNIUqW/wypd7eNzT/i0AxIVU1N65ztcP7wXQIx6U/ g==;
+X-CSE-ConnectionGUID: n6Sem6X9TUWton2UBfn4RQ==
+X-CSE-MsgGUID: xKqHNRdAQa2hLRDUUDP4HA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5141350"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5141345"
+   d="scan'208";a="5141350"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 04:55:19 -0800
-X-CSE-ConnectionGUID: /LV4T35JRX+8FElL46gtNw==
-X-CSE-MsgGUID: nRu1U46dTZ+bOSYcvoSexQ==
+ 02 Dec 2026 04:55:22 -0800
+X-CSE-ConnectionGUID: 0Ku2s/fbSOGx0j8THFLb0A==
+X-CSE-MsgGUID: Bw3n34rYTuS5dzaIwtaWAQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13334267"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13334270"
 Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 04:55:17 -0800
+ 02 Dec 2026 04:55:20 -0800
 From: Karthik Poosa <karthik.poosa@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
  raag.jadav@intel.com, riana.tauro@intel.com, sk.anirban@intel.com,
  mallesh.koujalagi@intel.com, soham.purkait@intel.com,
  ravi.kishore.koppuravuri@intel.com, Karthik Poosa <karthik.poosa@intel.com>
-Subject: [PATCH v7 09/10] drm/xe/hwmon: Refresh fan data after late binding
-Date: Wed,  2 Dec 2026 18:26:36 +0530
-Message-Id: <20261202125637.1581881-10-karthik.poosa@intel.com>
+Subject: [PATCH v7 10/10] drm/xe/hwmon: Add kernel-doc for fan control
+Date: Wed,  2 Dec 2026 18:26:37 +0530
+Message-Id: <20261202125637.1581881-11-karthik.poosa@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202125637.1581881-1-karthik.poosa@intel.com>
 References: <20261202125637.1581881-1-karthik.poosa@intel.com>
@@ -71,326 +71,119 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Refresh cached stock fan tables and maximum RPM for registered fans after
-fan-control firmware loads. Keep the previous stock table if a complete
-table cannot be read, and keep the previous maximum RPM if its read fails.
-Re-program user tables for fans in manual or full-speed mode.
+Add kernel-doc for xe hwmon fan control and describe the fan control
+model built around firmware stock tables and driver-managed user tables.
 
-Serialize refresh with hwmon registration and teardown. Protect cached
-fan data reads against concurrent late-binding updates. Unregister hwmon
-outside registration_lock to avoid deadlocking sysfs callbacks with
-late-binding work. Use drmm for hwmon state shared with the late-binding
-worker so it remains valid until DRM device release.
+Document the exposed sysfs files for fan speed, maximum speed, pwm
+control, pwm mode selection, and per-point fan curve temperature/PWM
+programming.
 
-Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
----
+This makes the hwmon fan control userspace interface easier to discover
+and understand.
 
 v2:
- - Compare lbfw->id with XE_LB_FW_FAN_CONTROL. (Soham)
- - Use xe already in scope. (Soham)
- - Spell out "late binding" in warnings. (Soham)
- - Start fans enabled after late binding in automatic mode.
+ -Update the fan-control documentation to describe late-binding visibility
+  refresh, staged point-prefix curves, suspended and restored user tables,
+  and TjMax fan-control preservation across suspend and resume.
 
-v3:
- - Serialize the refresh with hwmon registration and teardown. Flush
-   late binding work before releasing hwmon state, and protect
-   fanN_max reads against concurrent max_rps updates.
-
-v4:
- - Keep the previous stock table if the refresh does not read a
-   complete one.
- - Re-program user tables of fans in manual or full-speed mode after
-   late binding.
- - Unregister the hwmon device outside registration_lock, so sysfs
-   callbacks resuming the device cannot deadlock with late binding work.
- - Keep the previous max RPM if the refresh read fails.
-
-v5:
- - Fix xe_hwmon_fan_late_binding_update() kernel-doc; it does not read
-   the number of fans. (sashiko)
- - Drop a v2 note that does not belong to this patch. (sashiko)
- - Use "late binding" consistently and rename
-   xe_hwmon_fan_update_post_lb() to xe_hwmon_fan_late_binding_update().
-   (Soham)
- - Use guards for hwmon_lock. (Soham)
-
-v6:
- - Move late-binding status polling and fan-data refresh into hwmon-owned
-   delayed work. (Badal)
- - Poll V1_FAN_PROVISIONED after hwmon registration and resume; avoid
-   waking a runtime-suspended GPU and cancel the work during
-   unregister. (Badal)
- - Remove the direct dependency from xe_late_bind_fw.c to xe_hwmon.c.
- - Read maximum RPM into a temporary value and publish it only after
-   success, preserving the previous cache on mailbox read failure.
- - Allocate shared hwmon state and locks with drmm so they remain valid
-   until DRM device release.
- - Protect fan cache visibility checks with hwmon_lock.
-
- drivers/gpu/drm/xe/xe_hwmon.c | 140 ++++++++++++++++++++++++++++++++--
- 1 file changed, 132 insertions(+), 8 deletions(-)
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
+---
+ drivers/gpu/drm/xe/xe_hwmon.c | 81 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
 
 diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index 1e118498769d..552e6edea02f 100644
+index 552e6edea02f..ecfc0fc567ea 100644
 --- a/drivers/gpu/drm/xe/xe_hwmon.c
 +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -9,6 +9,7 @@
- #include <linux/overflow.h>
- #include <linux/types.h>
- #include <linux/units.h>
-+#include <linux/workqueue.h>
+@@ -140,6 +140,87 @@ struct xe_hwmon_energy_info {
+ 	long accum_energy;
+ };
  
- #include <drm/drm_managed.h>
- #include "regs/xe_gt_regs.h"
-@@ -183,6 +184,9 @@ enum fan_table_type {
- /* Maximum number of fan control points supported by each fan. */
- #define MAX_FAN_CONTROL_POINTS	10
- 
-+#define XE_FAN_LATE_BIND_POLL_INTERVAL	msecs_to_jiffies(1000)
-+#define XE_FAN_LATE_BIND_POLL_RETRIES	30
++/**
++ * DOC: Xe fan control
++ *
++ * Xe fan control is exposed through the hwmon pwm and fan interfaces when the
++ * platform advertises PCODE-backed fan management support.
++ *
++ * Attribute visibility is determined during hwmon registration. ``fanN_max``
++ * requires maximum fan speed data, while ``pwmN``, ``pwmN_enable`` and the
++ * ``pwmN_auto_pointM_*`` curve files require a readable stock fan table with at
++ * least two points. Late binding refreshes cached data for existing fans but
++ * does not create attributes that were hidden at registration. The stock table
++ * can change with the late bound firmware; if a complete table cannot be read,
++ * the previous one is kept.
++ *
++ * The implementation tracks two fan tables per fan:
++ *
++ * - A stock table read from firmware through PCODE.
++ * - A user table cached in the driver and programmed back through PCODE.
++ *
++ * Late-bound fan firmware refreshes the stock table and maximum fan speed.
++ * Active manual and full-speed user tables are re-programmed after the refresh,
++ * while the cached user curve is preserved. Active manual and full-speed fan
++ * state is also restored across system suspend, runtime D3cold, and FLR. TjMax
++ * fan control is independently saved and restored across those state-loss
++ * transitions. D3hot runtime suspend does not lose firmware state and does not
++ * require TjMax or fan-table restoration.
++ *
++ * The pwmN_enable sysfs value selects how those tables are used:
++ *
++ * - 0 (``XE_FAN_PWM_FULL_SPEED``) programs the user table at 100 percent duty
++ *   cycle as a full-speed override. The cached user curve is kept.
++ * - 1 (``XE_FAN_PWM_MANUAL_USER_TABLE``) enables the user table for manual
++ *   control. Without a cached user curve, it starts from the stock table.
++ * - 2 (``XE_FAN_PWM_AUTO_STOCK_TABLE``) restores automatic control using the
++ *   stock firmware table. The cached user curve is kept for a later switch to
++ *   mode 1.
++ *
++ * Any table programmed by modes 0 and 1 must meet the curve rules below;
++ * otherwise the mode switch fails with -EINVAL.
++ *
++ * The fan-control sysfs files are:
++ *
++ * - ``fanN_input`` reports the measured fan speed in RPM.
++ * - ``fanN_max`` reports the maximum supported fan speed in RPM.
++ * - ``pwmN`` reads or sets the manual PWM duty cycle in the hwmon 0..255
++ *   range.
++ * - ``pwmN_enable`` selects the mode described above.
++ * - ``pwmN_auto_pointM_temp`` reports the temperature of point ``M`` of the
++ *   stock table in mode 2 or of the user table otherwise, in millidegrees
++ *   Celsius. Writes stage the user-table point.
++ * - ``pwmN_auto_pointM_pwm`` reports the PWM value of point ``M`` of the same
++ *   table in the hwmon 0..255 range. Writes stage the user-table point.
++ *
++ * Writes to ``pwmN``, ``pwmN_auto_pointM_temp`` and ``pwmN_auto_pointM_pwm``
++ * are accepted only while ``pwmN_enable`` is 1; otherwise they fail with
++ * -EINVAL. Firmware stores duty cycle in percent, so PWM values read back
++ * rounded to the nearest percent step. Nonzero curve PWM writes are kept at
++ * least 1 percent so rounding cannot turn them into an end marker.
++ *
++ * Writes to ``pwmN_auto_pointM_temp`` and ``pwmN_auto_pointM_pwm`` are staged
++ * in the driver, so intermediate writes never reach firmware as a partial
++ * curve. Each write fills the selected point, and the staged curve is committed
++ * once a complete point prefix ends with (0, 0) or reaches the last supported
++ * point. The (0, 0) end marker is not included in the committed curve.
++ * A curve must have at least two points, temperature must increase and PWM
++ * must not decrease from one point to the next; otherwise the completing write
++ * fails with -EINVAL. Staged temperature and PWM values are cleared after the
++ * completing write, whether firmware accepts or rejects the curve.
++ * Firmware acceptance publishes the staged curve in the cached user table;
++ * rejection keeps the previously cached user curve.
++ *
++ * Writes to ``pwmN`` replace the user table with a two-point table at a
++ * constant duty cycle.
++ *
++ * If a user-table write is not accepted by firmware, the fan falls back to
++ * mode 2 and the previously cached user curve is kept. If that fallback also
++ * fails, the fan control mode is not established and reads of ``pwmN``,
++ * ``pwmN_enable`` and ``pwmN_auto_pointM_*`` fail with -ENODATA until a mode
++ * is written again.
++ */
 +
- /* Minimum number of points required for a user fan table. */
- #define MIN_FAN_CONTROL_POINTS	2
- 
-@@ -269,6 +273,8 @@ struct xe_hwmon {
- 	struct device *hwmon_dev;
- 	/** @xe: Xe device */
- 	struct xe_device *xe;
-+	/** @registration_lock: serialize registration with late binding updates */
-+	struct mutex registration_lock;
- 	/** @hwmon_lock: lock for rw attributes*/
- 	struct mutex hwmon_lock;
- 	/** @scl_shift_power: pkg power unit */
-@@ -293,6 +299,10 @@ struct xe_hwmon {
- 	struct xe_hwmon_thermal_info temp;
- 	/** @tjmax_fan_control_state: saved TjMax fan-control state */
- 	enum xe_tjmax_fan_control_state tjmax_fan_control_state;
-+	/** @fan_late_bind_work: polls for fan firmware provisioning */
-+	struct delayed_work fan_late_bind_work;
-+	/** @fan_late_bind_poll_count: polls since the fan firmware check was queued */
-+	u8 fan_late_bind_poll_count;
- 	/** @curve_sda: fan curve sensor attributes */
- 	struct sensor_device_attribute curve_sda[XE_CURVE_ATTRS];
- 	/** @curve_names: names of the fan curve sensor attributes */
-@@ -1703,6 +1713,8 @@ static umode_t xe_hwmon_curve_attributes_visible(struct kobject *kobj,
- 	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
- 	u32 fan = index / XE_CURVE_ATTRS_PER_FAN;
- 
-+	guard(mutex)(&hwmon->hwmon_lock);
-+
- 	/* Manual mode, and thus curve writes, need a stock table, as for pwmN_enable. */
- 	if (!hwmon->xe->info.has_fan_control || !IS_FAN_ENABLED(hwmon, fan) ||
- 	    hwmon->fi[fan].fan_table[STOCK_FAN_TABLE].point_count < MIN_FAN_CONTROL_POINTS)
-@@ -2372,7 +2384,10 @@ xe_hwmon_fan_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- 	case hwmon_fan_input:
- 		return IS_FAN_ENABLED(hwmon, channel) ? 0444 : 0;
- 	case hwmon_fan_max:
-+	{
-+		guard(mutex)(&hwmon->hwmon_lock);
- 		return IS_FAN_ENABLED(hwmon, channel) && hwmon->fi[channel].max_rps ? 0444 : 0;
-+	}
- 	default:
- 		return 0;
- 	}
-@@ -2381,6 +2396,8 @@ xe_hwmon_fan_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- static umode_t
- xe_hwmon_pwm_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- {
-+	guard(mutex)(&hwmon->hwmon_lock);
-+
- 	/* Manual control starts from the stock table, so it needs a usable curve. */
- 	if (!hwmon->xe->info.has_fan_control || !IS_FAN_ENABLED(hwmon, channel) ||
- 	    hwmon->fi[channel].fan_table[STOCK_FAN_TABLE].point_count < MIN_FAN_CONTROL_POINTS)
-@@ -2441,7 +2458,9 @@ xe_hwmon_fan_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
- 	case hwmon_fan_input:
- 		return xe_hwmon_fan_input_read(hwmon, channel, val);
- 	case hwmon_fan_max:
--		*val = mul_u32_u32(hwmon->fi[channel].max_rps, 60);
-+		scoped_guard(mutex, &hwmon->hwmon_lock) {
-+			*val = mul_u32_u32(hwmon->fi[channel].max_rps, 60);
-+		}
- 		return 0;
- 	default:
- 		return -EOPNOTSUPP;
-@@ -2883,6 +2902,8 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
- 	return xe_hwmon_init_temp_info(hwmon);
- }
- 
-+static void xe_hwmon_fan_late_bind_work(struct work_struct *work);
-+
- int xe_hwmon_register(struct xe_device *xe)
- {
- 	struct device *dev = xe->drm.dev;
-@@ -2898,9 +2919,11 @@ int xe_hwmon_register(struct xe_device *xe)
- 	if (IS_SRIOV_VF(xe))
- 		return 0;
- 
--	hwmon = devm_kzalloc_obj(dev, *hwmon);
-+	/* drmm keeps this state alive until late binding work is gone at device release. */
-+	hwmon = drmm_kzalloc(&xe->drm, sizeof(*hwmon), GFP_KERNEL);
- 	if (!hwmon)
- 		return -ENOMEM;
-+	INIT_DELAYED_WORK(&hwmon->fan_late_bind_work, xe_hwmon_fan_late_bind_work);
- 
- 	hwmon->tjmax_fan_control_state = XE_TJMAX_FAN_CONTROL_UNKNOWN;
- 
-@@ -2908,13 +2931,20 @@ int xe_hwmon_register(struct xe_device *xe)
- 	for (fan = 0; fan < FAN_MAX; fan++)
- 		hwmon->fi[fan].pwm_enable_mode = XE_FAN_PWM_UNINITIALIZED;
- 
--	ret = devm_mutex_init(dev, &hwmon->hwmon_lock);
-+	ret = drmm_mutex_init(&xe->drm, &hwmon->hwmon_lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = drmm_mutex_init(&xe->drm, &hwmon->registration_lock);
- 	if (ret)
- 		return ret;
- 
-+	guard(mutex)(&hwmon->registration_lock);
-+
- 	/* There's only one instance of hwmon per device */
- 	hwmon->xe = xe;
--	xe->hwmon = hwmon;
-+	/* Pair with the acquire load in xe_hwmon_fan_late_binding_update(). */
-+	smp_store_release(&xe->hwmon, hwmon);
- 
- 	ret = xe_hwmon_get_preregistration_info(hwmon);
- 	if (ret)
-@@ -2937,11 +2967,15 @@ int xe_hwmon_register(struct xe_device *xe)
- 		xe_log_err(xe, HWMON, ret, "Failed to register xe hwmon\n");
- 		goto err_null_hwmon;
- 	}
-+	if (xe->info.has_fan_control) {
-+		hwmon->fan_late_bind_poll_count = 0;
-+		mod_delayed_work(system_wq, &hwmon->fan_late_bind_work, 0);
-+	}
- 
- 	return 0;
- 
- err_null_hwmon:
--	xe->hwmon = NULL;
-+	WRITE_ONCE(xe->hwmon, NULL);
- 	return ret;
- }
- 
-@@ -2954,11 +2988,27 @@ int xe_hwmon_register(struct xe_device *xe)
-  */
- void xe_hwmon_unregister(struct xe_device *xe)
- {
--	if (!xe->hwmon)
-+	struct xe_hwmon *hwmon;
-+
-+	hwmon = READ_ONCE(xe->hwmon);
-+	if (!hwmon)
- 		return;
- 
--	hwmon_device_unregister(xe->hwmon->hwmon_dev);
--	xe->hwmon = NULL;
-+	/* An in-flight late binding update finishes before xe->hwmon is cleared. */
-+	mutex_lock(&hwmon->registration_lock);
-+	if (READ_ONCE(xe->hwmon) != hwmon) {
-+		mutex_unlock(&hwmon->registration_lock);
-+		return;
-+	}
-+	WRITE_ONCE(xe->hwmon, NULL);
-+	mutex_unlock(&hwmon->registration_lock);
-+	cancel_delayed_work_sync(&hwmon->fan_late_bind_work);
-+
-+	/*
-+	 * Sysfs callbacks may wait on hwmon_lock held by a late-bind update
-+	 * that needs registration_lock.
-+	 */
-+	hwmon_device_unregister(hwmon->hwmon_dev);
- }
- 
  /**
-@@ -3046,6 +3096,13 @@ void xe_hwmon_resume(struct xe_device *xe, bool runtime)
- 		return;
- 	}
- 
-+	mutex_lock(&hwmon->registration_lock);
-+	if (READ_ONCE(xe->hwmon) == hwmon) {
-+		hwmon->fan_late_bind_poll_count = 0;
-+		mod_delayed_work(system_wq, &hwmon->fan_late_bind_work, 0);
-+	}
-+	mutex_unlock(&hwmon->registration_lock);
-+
- 	guard(mutex)(&hwmon->hwmon_lock);
- 
- 	if (hwmon->tjmax_fan_control_state != XE_TJMAX_FAN_CONTROL_UNKNOWN) {
-@@ -3087,4 +3144,71 @@ void xe_hwmon_resume(struct xe_device *xe, bool runtime)
- 	}
- }
- 
-+static void xe_hwmon_refresh_fan_data(struct xe_hwmon *hwmon)
-+{
-+	struct xe_device *xe = hwmon->xe;
-+	int fan;
-+
-+	guard(mutex)(&hwmon->registration_lock);
-+	if (READ_ONCE(xe->hwmon) != hwmon)
-+		return;
-+
-+	guard(mutex)(&hwmon->hwmon_lock);
-+
-+	if (xe_hwmon_read_fan_control_info(hwmon))
-+		xe_warn(hwmon->xe, "failed to read stock fan tables after late binding\n");
-+
-+	for (fan = 0; fan < FAN_MAX; fan++) {
-+		struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
-+		int ret;
-+
-+		if (!IS_FAN_ENABLED(hwmon, fan) ||
-+		    (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE &&
-+		     fi->pwm_enable_mode != XE_FAN_PWM_FULL_SPEED))
-+			continue;
-+
-+		ret = xe_hwmon_activate_user_fan_table(hwmon, fan,
-+						       fi->pwm_enable_mode == XE_FAN_PWM_FULL_SPEED,
-+						       USER_FAN_TABLE);
-+		if (ret)
-+			xe_warn(hwmon->xe,
-+				"failed to restore fan %d user table after late binding, ret=%d\n",
-+				fan, ret);
-+	}
-+}
-+
-+static void xe_hwmon_fan_late_bind_work(struct work_struct *work)
-+{
-+	struct xe_hwmon *hwmon = container_of(to_delayed_work(work),
-+						      struct xe_hwmon, fan_late_bind_work);
-+	struct xe_device *xe = hwmon->xe;
-+	u32 status = 0;
-+	int ret;
-+
-+	if (!xe_pm_runtime_get_if_active(xe))
-+		return;
-+
-+	ret = xe_pcode_read(xe_device_get_root_tile(xe),
-+			    PCODE_MBOX(PCODE_LATE_BINDING, GET_CAPABILITY_STATUS, 0),
-+			    &status, NULL);
-+	if (!ret && !(status & V1_FAN_SUPPORTED))
-+		goto out;
-+
-+	if (!ret && (status & V1_FAN_PROVISIONED)) {
-+		xe_hwmon_refresh_fan_data(hwmon);
-+		goto out;
-+	}
-+
-+	mutex_lock(&hwmon->registration_lock);
-+	if (READ_ONCE(xe->hwmon) == hwmon &&
-+	    ++hwmon->fan_late_bind_poll_count < XE_FAN_LATE_BIND_POLL_RETRIES)
-+		mod_delayed_work(system_wq, &hwmon->fan_late_bind_work,
-+				 XE_FAN_LATE_BIND_POLL_INTERVAL);
-+	else if (READ_ONCE(xe->hwmon) == hwmon)
-+		xe_dbg(xe, "timed out waiting for fan firmware provisioning\n");
-+	mutex_unlock(&hwmon->registration_lock);
-+out:
-+	xe_pm_runtime_put(xe);
-+}
-+
- MODULE_IMPORT_NS("INTEL_PMT_TELEMETRY");
+  * enum xe_fan_pwm_enable_mode - fan PWM enable modes
+  */
 -- 
 2.34.1
 
