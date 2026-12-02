@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12E6606A32E
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 11:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A22606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 11:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d36m0KLR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BiX1Jk+5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B364B10E526;
-	Wed,  2 Dec 2026 11:25:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8B275112078;
+	Wed,  2 Dec 2026 11:25:08 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C7916112078
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 91B2410E526
  for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 11:25:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796210702; x=1827746702;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=6jMZZasnOz9I8P42WFw0IiKdiKnayTON43tRCmOfpXU=;
- b=d36m0KLRKYcFGuYtKttVV9RKdQbUedm8dhk/fxq+Ia9JL1aL5hHJJB1m
- 0qlbkTqRkqnvDtVTSnvUhPnUH7uztA26LxF6Zwh/M/r14cqte9rbX0k8T
- NthLTPiWuuloh562U2Mu3Owi2RLMFfTxv4PbVaXLl2YKG+HBTJ0X3rFL0
- jiJOwAk2UsNTS6u+5DxYQEtoN38zybKQ23C9oizgMFYNdlKVsoNhEsKkx
- +UfDHY1l5nyNE8ab+SLSmXTY+8rSnw3APMzqlhmaq+ke5n63whhNA+S5j
- iiNzMFAXfCfQKsW43t73XAGsCFlSEIk+KRDTQZ5m9hUI8r2NP7XydPIZa g==;
-X-CSE-ConnectionGUID: 8yad2V9wQw6Cn17Mero9gw==
-X-CSE-MsgGUID: 5QymtFdtQvKY9vJROSJauQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5032276"
+ bh=Nsn40ztuu74WjR69GTuN3ck+T1lJP4n5cXb4XObVAlo=;
+ b=BiX1Jk+5SfmprVQNUX9pax1bARyJYCPSXvJkt//w50E5OLHLzgah2mkw
+ 5K5mSjXWLLoRqDENbJt7qKx6YHOlqSvzRCRYHu/ml3jp7zkilA1JBc4p4
+ zxo4dXTmqFpQuX7oc7gqqppyuDBLddFoN6q9tOcJzlNfcMUDpoBf6HWcN
+ dGRS2SMRD58GXrJoIkdDcqQA66aC3E57wO3ALyNE8PZrQsHaawH9i8Xg/
+ ia1HM0PfqueaG9MOxSAQofjvpdgH21x4yEQd3zhTl+vpQt6Yo4i8pdALA
+ lwPYy7TXqqDHLXGseEEYTG9xxU5mzYxXQMMsUre8+YlPcm7HOSWpAP+Qv A==;
+X-CSE-ConnectionGUID: ZPLmSnGuS+iuViS+/5orow==
+X-CSE-MsgGUID: HCQGpVoFSQKIQ6VMQYsMvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5032275"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5032276"
+   d="scan'208";a="5032275"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 03:24:57 -0800
-X-CSE-ConnectionGUID: o7vxScNMRj2lemdEDqJTzQ==
-X-CSE-MsgGUID: VIJ5D3wwQFu7c40C8ixaDA==
+ 02 Dec 2026 03:24:56 -0800
+X-CSE-ConnectionGUID: lQ+sNjylS9ibHkrViBUPbQ==
+X-CSE-MsgGUID: B5bjjPmOSG22RYYyxtCLbg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13885077"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13885075"
 Received: from bnilawar-desk2.iind.intel.com ([10.190.239.41])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 03:18:30 -0800
+ 02 Dec 2026 03:18:28 -0800
 From: Badal Nilawar <badal.nilawar@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: anshuman.gupta@intel.com, rodrigo.vivi@intel.com, raag.jadav@intel.com,
  riana.tauro@intel.com, mallesh.koujalagi@intel.com,
  aravind.iddamsetty@intel.com, heikki.krogerus@linux.intel.com,
  himal.prasad.ghimiray@intel.com
-Subject: [PATCH v3 2/5] drm/xe: Request cold-reset recovery on AMC OOB request
- alert
-Date: Wed,  2 Dec 2026 16:48:23 +0530
-Message-ID: <20261202111820.1404257-9-badal.nilawar@intel.com>
+Subject: [PATCH v3 1/5] drm/xe: Request cold-reset recovery on AMC thermal
+ trip alert
+Date: Wed,  2 Dec 2026 16:48:22 +0530
+Message-ID: <20261202111820.1404257-8-badal.nilawar@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261202111820.1404257-7-badal.nilawar@intel.com>
 References: <20261202111820.1404257-7-badal.nilawar@intel.com>
@@ -72,33 +72,81 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AMC sends an OOB power-down request alert to KMD before powering down the
-SoC. Notify userspace through a uevent to request cold-reset recovery.
+AMC powers down the SoC after reporting a thermal trip. Notify userspace
+through a uevent to attempt cold-reset recovery after the SoC cools down.
+
+v2: Use DRM style logging (Anshuman)
 
 Signed-off-by: Badal Nilawar <badal.nilawar@intel.com>
 Reviewed-by: Anshuman Gupta <anshuman.gupta@intel.com>
 ---
- drivers/gpu/drm/xe/xe_amc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v3:
+  - Drop unrelated diff (Anshuman)
+---
+ drivers/gpu/drm/xe/xe_amc.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_amc.c b/drivers/gpu/drm/xe/xe_amc.c
-index 1069ec365cda..3ae55461b9c6 100644
+index 37694e34271a..1069ec365cda 100644
 --- a/drivers/gpu/drm/xe/xe_amc.c
 +++ b/drivers/gpu/drm/xe/xe_amc.c
-@@ -164,12 +164,12 @@ static void xe_amc_work(struct work_struct *work)
+@@ -4,7 +4,6 @@
+  */
+ 
+ #include <linux/delay.h>
+-#include <linux/dev_printk.h>
+ #include <linux/err.h>
+ #include <linux/i2c.h>
+ #include <linux/pci_ids.h>
+@@ -12,6 +11,8 @@
+ #include <linux/string.h>
+ #include <linux/workqueue.h>
+ 
++#include <drm/drm_print.h>
++
+ #include "regs/xe_i2c_regs.h"
+ 
+ #include "xe_amc.h"
+@@ -115,6 +116,8 @@ static void xe_amc_work(struct work_struct *work)
+ 	u8 alert_reason = AMC_ALERT_UNKNOWN;
+ 	struct amc_response response;
+ 	struct i2c_client *client;
++	const char *alert_str;
++	unsigned long recovery = 0;
+ 	int ret;
+ 
+ 	xe_pm_runtime_get(xe);
+@@ -161,19 +164,25 @@ static void xe_amc_work(struct work_struct *work)
  
  	switch (alert_reason) {
  	case AMC_ALERT_FW_DOWNLOAD:
--	case AMC_ALERT_OOB_REQUEST:
+-	case AMC_ALERT_THERMAL_TRIP:
+ 	case AMC_ALERT_OOB_REQUEST:
  	case AMC_ALERT_OOB_RESET:
  	case AMC_ALERT_CATERR:
- 		alert_str = amc_alert[alert_reason];
- 		recovery = DRM_WEDGE_RECOVERY_REBIND | DRM_WEDGE_RECOVERY_BUS_RESET;
+-		dev_warn(amc->i2c->drm_dev, "AMC Alert: %s\n", amc_alert[alert_reason]);
+-		xe_wedge_declare(i2c_client_to_xe_device(client),
+-				 DRM_WEDGE_RECOVERY_REBIND | DRM_WEDGE_RECOVERY_BUS_RESET);
++		alert_str = amc_alert[alert_reason];
++		recovery = DRM_WEDGE_RECOVERY_REBIND | DRM_WEDGE_RECOVERY_BUS_RESET;
++		break;
++	case AMC_ALERT_THERMAL_TRIP:
++		alert_str = amc_alert[alert_reason];
++		recovery = DRM_WEDGE_RECOVERY_COLD_RESET;
  		break;
-+	case AMC_ALERT_OOB_REQUEST:
- 	case AMC_ALERT_THERMAL_TRIP:
- 		alert_str = amc_alert[alert_reason];
- 		recovery = DRM_WEDGE_RECOVERY_COLD_RESET;
+ 	default:
+-		dev_warn(amc->i2c->drm_dev, "unknown AMC alert: %d\n", alert_reason);
++		alert_str = "unknown";
+ 		break;
+ 	}
+ 
++	drm_warn(&xe->drm, "AMC Alert: %s (%u)\n", alert_str, alert_reason);
++	if (recovery)
++		xe_wedge_declare(xe, recovery);
++
+ 	xe_pm_runtime_put(xe);
+ }
+ 
 -- 
 2.56.0
 
