@@ -2,43 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC1A606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 01:03:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlUm7E5I
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55864606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 01:13:42 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2748A10FE21;
-	Wed,  2 Dec 2026 01:03:45 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F18C610FE21;
- Wed,  2 Dec 2026 01:03:38 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 183A0609EC;
- Wed,  2 Dec 2026 01:03:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A62861F000C1;
- Wed,  2 Dec 2026 01:03:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796173417;
- bh=gT3mMSCJ2aTUAfUFWouGAXsTlTF6EU0s33ioUmz272E=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=RlUm7E5I+19dFs0uFQSaVRlmUdZ8gLU5JqzOQ47LvN0PBrLpR0FC+SaoPLGATIKqW
- yuwprYltKpJOJNJRqFdKsYZKEXp4hNB+hy7IouRagAMJb1OVnXeaRnZDrRSl2qyIzu
- ujwoWs+7Ad4vRVvowWP2QPY+ykdPbX9WHhY0OSP0b8938bX6+HunUlcjDQQCBsRbSY
- bOARkfqZE7Tomseywx796nRTlLc9UB/GQUwa8YKitaigtPOLy51fwSqotmE8ETQoPg
- fofqwwGxChKFraKT7B5zQDIB5qDi5G87fvLNxsApWBiADOG5hzBBky6ek69i8wofc3
- n+6dXcB6m1SlA==
-Message-ID: <sashiko-outbox-244563@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 26/33] drm/xe: Use IOVA-based DMA mapping for
- eligible tt BOs
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261201234915.3305331-27-matthew.brost@intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-27-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 01:03:36 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A98610E416;
+	Wed,  2 Dec 2026 01:13:42 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE77610E416;
+ Wed,  2 Dec 2026 01:13:40 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8071469838784284777=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_series_starting_with_=5Bv4?=
+ =?utf-8?q?=2C1/1=5D_platform/x86/intel/pmt=3A_Notify_userspace_when_crashlo?=
+ =?utf-8?q?gs_complete?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "David E. Box" <david.e.box@linux.intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 02 Dec 2026 01:13:40 -0000
+Message-ID: <179617402090.22304.5329545303888963305@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <cover.1796164100.git.david.e.box@linux.intel.com>
+In-Reply-To: <cover.1796164100.git.david.e.box@linux.intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,257 +34,271 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: missing unplug check in xe_tt_iova_reserve() strands
-  IOVA mappings
-- [High] drm/xe: unlocked xe_tt_unmap_iova() call in
-  xe_bo_dma_unmap_pinned()
-- [High] drm/xe: NULL iommu_group deref on unplug for scanout BOs using
-  IOVA mapping
-- [Low] drm/xe: stale IOVA lifecycle and GGTT sg description in commit
-  message
---
+--===============8071469838784284777==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 15b77bea89609de9937bc608810c99df9047f5f4
-Author: Matthew Brost <matthew.brost@intel.com>
+== Series Details ==
 
-drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
+Series: series starting with [v4,1/1] platform/x86/intel/pmt: Notify userspace when crashlogs complete
+URL   : https://patchwork.freedesktop.org/series/180219/
+State : success
 
-This commit adds support for mapping eligible ttm_tt pages into a single
-contiguous IOVA range using the IOVA-based DMA API instead of a
-scatter-gather list.
+== Summary ==
 
->     Whether the IOVA API can be used depends on the IOMMU mode, so the
->     decision is made once per tt at xe_ttm_tt_create() time and recorded =
-in
->     struct xe_ttm_tt::use_iova. To keep the scope limited, only device BOs
->     that are not GGTT-mapped are eligible: dma-buf imports manage their o=
-wn
->     mapping and GGTT bindings are programmed directly from the sg list.
->     dma_iova_try_alloc() may still fail, in which case the tt transparent=
-ly
->     falls back to the sg list, which remains the default.
->    =20
->     The IOVA reservation is allocated at tt creation and freed at tt
->     destroy. xe_tt_map_iova() links the tt pages (coalescing physically
->     contiguous runs) and syncs the IOTLB; xe_tt_unmap_iova() unlinks them
->     but keeps the reservation so the tt can be remapped without
->     re-allocating IOVA space. xe_tt_map()/xe_tt_unmap() dispatch between =
-the
->     IOVA and sg backends, and xe_bo_dma_unmap_pinned() learns about the I=
-OVA
->     case.
+CI Bug Log - changes from xe-6275-0d10a311349e0383a0abf441c749733f26a17041_BAT -> xe-pw-180219v1_BAT
+====================================================
 
-[Severity: Low]
-Does the commit message still describe the pre-v4 IOVA reservation
-lifecycle?
+Summary
+-------
 
-In the v4 code, eligibility is recorded in xe_ttm_tt::iova_eligible (and
-excludes XE_BO_FLAG_PINNED), xe_tt_iova_reserve() allocates the
-reservation at map time and sets use_iova, and xe_tt_unmap_iova() frees
-both the mapping and the reservation.  Also, both here and in the
-xe_ttm_tt_create() comment, it says GGTT bindings are programmed directly
-from the sg list, whereas this patch converts xe_ggtt_map_bo() to use
-xe_res_first_tt().
+  **SUCCESS**
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index a3f5d204cd9de..f1cacef7064d2 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
+  No regressions found.
 
-[ ... ]
+  
 
-> @@ -533,28 +616,197 @@ static void xe_tt_unmap_sg(struct xe_device *xe, s=
-truct ttm_tt *tt)
->  	}
->  }
-> =20
-> -struct sg_table *xe_bo_sg(struct xe_bo *bo)
-> +/*
-> + * xe_tt_iova_reserve - Reserve the IOVA range backing a tt's DMA mappin=
-g.
-> + *
-> + * The reservation is taken when the tt is DMA mapped rather than when i=
-t is
-> + * created, so that it is always released by xe_tt_unmap_iova() while the
-> + * device's IOMMU domain is still alive. A tt whose reservation outlived
-> + * pci device removal would hit a NULL iommu group in dma_iova_free().
-> + *
-> + * Return: true if @xe_tt holds a reservation on return, false if the ca=
-ller
-> + * should fall back to the scatter-gather path.
-> + */
-> +static bool xe_tt_iova_reserve(struct xe_device *xe, struct ttm_tt *tt)
->  {
-> -	struct ttm_tt *tt =3D bo->ttm.ttm;
->  	struct xe_ttm_tt *xe_tt =3D container_of(tt, struct xe_ttm_tt, ttm);
-> =20
-> -	return xe_tt->sg;
-> +	if (xe_tt->use_iova)
-> +		return true;
-> +
-> +	if (!xe_tt->iova_eligible)
-> +		return false;
-> +
-> +	if (!dma_iova_try_alloc(xe->drm.dev, &xe_tt->iova, 0,
-> +				(size_t)tt->num_pages << PAGE_SHIFT))
-> +		return false;
-> +
-> +	xe_tt->use_iova =3D true;
-> +	return true;
-> +}
+Participating hosts (11 -> 12)
+------------------------------
 
-[Severity: High]
-Can xe_tt_iova_reserve() take a new IOVA reservation after
-xe_bo_pci_dev_remove_all() has already run, stranding the mapping until
-after the PCI device is detached from its IOMMU group?
+  Additional (1): bat-bmg-2 
 
-During xe_device_remove(), drm_dev_unplug() runs followed by
-xe_bo_pci_dev_remove_all().  For exported dma-buf BOs, xe_evict_flags()
-moves them to XE_PL_SYSTEM rather than purging them, which unmaps their
-initial IOVA reservation while keeping ttm_bo->ttm alive with
-iova_eligible set:
+Known issues
+------------
 
-drivers/gpu/drm/xe/xe_bo.c:xe_evict_flags() {
-    ...
-	if (device_unplugged && !tbo->base.dma_buf) {
-		*placement =3D purge_placement;
-		return;
-	}
-    ...
-}
+  Here are the changes found in xe-pw-180219v1_BAT that come from known issues:
 
-After xe_bo_pci_dev_remove_all() returns, dev->iommu_group remains valid
-until PCI bus removal completes (or indefinitely after a sysfs driver
-unbind).  If an importer or userspace triggers DMA_BUF_IOCTL_SYNC
-(xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT, ...)),
-neither xe_dma_buf_begin_cpu_access() nor xe_tt_iova_reserve() checks
-drm_dev_is_unplugged().  Moving from XE_PL_SYSTEM to XE_PL_TT performs a
-CPU-only null move that calls xe_tt_map() -> xe_tt_iova_reserve(),
-allocating a fresh IOVA reservation after xe_bo_pci_dev_remove_all() has
-finished.
+### IGT changes ###
 
-Once PCI removal sets dev->iommu_group to NULL, closing the dma-buf calls
-xe_ttm_tt_unpopulate() -> xe_tt_unmap_iova() -> dma_iova_destroy(), which
-unconditionally dereferences iommu_get_dma_domain(dev) and causes a NULL
-pointer dereference.
+#### Issues hit ####
 
-[ ... ]
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-2:          NOTRUN -> [ABORT][1] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
 
-> @@ -764,6 +1016,30 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_b=
-uffer_object *ttm_bo,
->  		}
->  	}
-> =20
-> +	/*
-> +	 * Eligible BOs are DMA mapped using the IOVA-based DMA API, which
-> +	 * yields a single contiguous IOVA range instead of a scatter-gather
-> +	 * list. Only evictable device BOs that are not GGTT-mapped qualify:
-> +	 * dma-buf imports manage their own mapping and GGTT bindings are
-> +	 * programmed directly from the sg list.
-> +	 *
-> +	 * Pinned BOs are excluded because they are invisible to the eviction
-> +	 * done by xe_bo_pci_dev_remove_all(): a BO pinned in XE_PL_TT (e.g. a
-> +	 * page table on integrated) keeps its mapping until the BO is
-> +	 * destroyed, which may happen long after the pci device was removed
-> +	 * (an open drm file outliving a hot-unplug). Releasing IOVA state at
-> +	 * that point would dereference a NULL iommu group.
-> +	 *
-> +	 * The IOVA range itself is reserved when the tt is DMA mapped and
-> +	 * released when it is unmapped, so it never outlives the device;
-> +	 * dma_iova_try_alloc() may still fail there, in which case we
-> +	 * transparently fall back to the sg list.
-> +	 */
-> +	xe_tt->iova_eligible =3D ttm_bo->type !=3D ttm_bo_type_sg &&
-> +		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-> +			       XE_BO_FLAG_PINNED)) &&
-> +		use_dma_iommu(xe->drm.dev);
-> +
->  	return tt;
->  }
+  * igt@fbdev@write:
+    - bat-bmg-2:          NOTRUN -> [SKIP][2] ([Intel XE#2134]) +4 other tests skip
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@fbdev@write.html
 
-[Severity: High]
-Can a user scanout BO on an integrated GPU bypass
-xe_bo_pci_dev_remove_all() with an active IOVA reservation and cause a
-NULL pointer dereference in dma_iova_destroy() after hot-unplug?
+  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][3] ([Intel XE#2233])
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
 
-User scanout BOs created via xe_gem_create_ioctl() or xe_bo_dumb_create()
-do not have XE_BO_FLAG_GGTT, XE_BO_FLAG_GGTT_ALL or XE_BO_FLAG_PINNED at
-creation time, so iova_eligible is true and they are mapped in XE_PL_TT
-with use_iova set.  When pinned to a display plane, __xe_pin_fb_vma()
-calls xe_bo_pin_account() -> ttm_bo_pin(), which moves the BO to
-xe->ttm.unevictable without adding it to xe->pinned.late.external.
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][4] ([Intel XE#2489] / [Intel XE#3419]) +13 other tests skip
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html
 
-During xe_device_remove(), xe_display_unregister() calls
-drm_atomic_helper_shutdown(), which queues plane unpinning
-(intel_atomic_cleanup_work -> __xe_unpin_fb_vma()) asynchronously on
-display->wq.cleanup.  Because display->wq.cleanup is not flushed until
-the devm callback xe_display_fini() -> intel_display_driver_remove() runs
-after xe_device_remove(), xe_bo_pci_dev_remove_all() can run while the
-scanout BO is still pinned on xe->ttm.unevictable (skipped by
-ttm_resource_manager_evict_all()) and absent from
-xe->pinned.late.external (skipped by xe_bo_pci_dev_remove_pinned()).
+  * igt@kms_flip@basic-flip-vs-modeset:
+    - bat-bmg-2:          NOTRUN -> [SKIP][5] ([Intel XE#2482]) +3 other tests skip
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html
 
-When cleanup_work later unpins the BO and userspace closes the DRM fd
-after PCI removal has cleared dev->iommu_group, xe_ttm_tt_unpopulate() ->
-xe_tt_unmap_iova() -> dma_iova_destroy() dereferences a NULL
-dev->iommu_group.
+  * igt@kms_frontbuffer_tracking@basic:
+    - bat-bmg-2:          NOTRUN -> [SKIP][6] ([Intel XE#2434] / [Intel XE#2548] / [Intel XE#6314])
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html
 
-[ ... ]
+  * igt@kms_psr@psr-sprite-plane-onoff:
+    - bat-bmg-2:          NOTRUN -> [SKIP][7] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html
 
-> @@ -2524,6 +2813,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
->  					  DMA_BIDIRECTIONAL);
->  			ttm_bo->sg =3D NULL;
->  			xe_tt->sg =3D NULL;
-> +		} else if (xe_tt->use_iova) {
-> +			xe_tt_unmap_iova(ttm_to_xe_device(ttm_bo->bdev), tt);
->  		} else if (xe_tt->sg) {
->  			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
->  				       &xe_tt->ttm);
+  * igt@xe_exec_multi_queue@priority:
+    - bat-bmg-2:          NOTRUN -> [SKIP][8] ([Intel XE#8364]) +13 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_exec_multi_queue@priority.html
 
-[Severity: High]
-Can calling xe_tt_unmap_iova() here without holding the BO reservation
-lock race with a concurrent unpin and eviction or destruction of an
-exported dma-buf BO?
+  * igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:
+    - bat-bmg-2:          NOTRUN -> [SKIP][9] ([Intel XE#2229])
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
 
-Exported user BOs pinned via xe_dma_buf_pin() -> xe_bo_pin_external() are
-iova_eligible and sit on xe->pinned.late.external.
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking
-xe_bo_dma_unmap_pinned(bo) with only a GEM reference held, and unlike the
-other xe_pinned_fn callbacks in xe_bo.c, xe_bo_dma_unmap_pinned() does
-not call xe_bo_lock(bo):
+  * igt@xe_pat@pat-index-xehpc:
+    - bat-bmg-2:          NOTRUN -> [SKIP][10] ([Intel XE#1420] / [Intel XE#7590])
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html
 
-CPU0                                  CPU1
-xe_bo_pci_dev_remove_pinned()
-  xe_bo_apply_to_pinned()
-    spin_unlock(&xe->pinned.lock)
-    xe_bo_dma_unmap_pinned(bo)
-                                      dma_buf_unpin()
-                                        xe_bo_unpin_external(bo)
-                                      ...
-                                      xe_ttm_tt_unpopulate()
-                                        xe_tt_unmap_iova()
-      xe_tt_unmap_iova()
-        dma_iova_destroy(...)             dma_iova_destroy(...)
-                                        ...
-                                        kfree(tt)  <-- use-after-free
+  * igt@xe_pat@pat-index-xelp:
+    - bat-bmg-2:          NOTRUN -> [SKIP][11] ([Intel XE#2245] / [Intel XE#7590])
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelp.html
 
-Because xe_tt_unmap_iova() clears iova_linked and use_iova only after
-dma_iova_destroy() and xe_tt_unaccount_iova(), concurrent execution can
-call dma_iova_destroy() twice on the same IOVA state, underflow
-xe->mem.dma_mapped_pages[], or access tt after it is freed.
+  * igt@xe_pat@pat-index-xelpg:
+    - bat-bmg-2:          NOTRUN -> [SKIP][12] ([Intel XE#2236] / [Intel XE#7590])
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201234915.3305=
-331-1-matthew.brost@intel.com?part=3D26
+  
+#### Possible fixes ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [ABORT][13] ([Intel XE#9841]) -> [PASS][14]
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6275-0d10a311349e0383a0abf441c749733f26a17041/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#1420]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420
+  [Intel XE#2134]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134
+  [Intel XE#2229]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229
+  [Intel XE#2233]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233
+  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
+  [Intel XE#2236]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236
+  [Intel XE#2245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245
+  [Intel XE#2434]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434
+  [Intel XE#2482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482
+  [Intel XE#2489]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489
+  [Intel XE#2548]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548
+  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
+  [Intel XE#3419]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419
+  [Intel XE#6314]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314
+  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6275-0d10a311349e0383a0abf441c749733f26a17041 -> xe-pw-180219v1
+
+  IGT_9221: 9221
+  xe-6275-0d10a311349e0383a0abf441c749733f26a17041: 0d10a311349e0383a0abf441c749733f26a17041
+  xe-pw-180219v1: 180219v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/index.html
+
+--===============8071469838784284777==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>series starting with [v4,1/1] platform/x86/intel/pmt: Notify userspace when crashlogs complete</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180219/">https://patchwork.freedesktop.org/series/180219/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6275-0d10a311349e0383a0abf441c749733f26a17041_BAT -&gt; xe-pw-180219v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (11 -&gt; 12)</h2>
+<p>Additional (1): bat-bmg-2 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180219v1_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@core_hotunplug@unbind-rebind:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@write:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@fbdev@write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233">Intel XE#2233</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489">Intel XE#2489</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419">Intel XE#3419</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@basic-flip-vs-modeset:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482">Intel XE#2482</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@basic:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434">Intel XE#2434</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548">Intel XE#2548</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314">Intel XE#6314</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@priority:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xehpc:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelp:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelpg:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6275-0d10a311349e0383a0abf441c749733f26a17041/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6275-0d10a311349e0383a0abf441c749733f26a17041 -&gt; xe-pw-180219v1</li>
+</ul>
+<p>IGT_9221: 9221<br />
+  xe-6275-0d10a311349e0383a0abf441c749733f26a17041: 0d10a311349e0383a0abf441c749733f26a17041<br />
+  xe-pw-180219v1: 180219v1</p>
+
+</body>
+</html>
+
+--===============8071469838784284777==--
