@@ -2,157 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A3A606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B69606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S7R3GccC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PVeiKlnn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 74EEF11249E;
-	Wed,  2 Dec 2026 19:53:35 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3BEC81124AD
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 19:53:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E0F1F112499;
+	Wed,  2 Dec 2026 19:54:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C893B112499;
+ Wed,  2 Dec 2026 19:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796241210; x=1827777210;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=92h7RRohudTppZY0BUZJcYaaFYuldOuI22mBuRPdGrM=;
- b=S7R3GccCG5XzujjHVjWvvfMv50VpAX5efCiHbNKHvvsEU1olXXLVoUBf
- pznmqZYvvbJ052W5BaY2TYL1RTkChMn1mGrkz6O1YQK6XGQ43Cz+gKrcm
- dSVDervbAos1nyVfARo56/wHjycT5lnoo49ZqdFyH0F7JkfkLBzNM9NUU
- v+aGWfDzVVE241vC8anEEVzfIYJVkcZ8iqIfx3bLhq8CCPEQMh1zQD1fa
- Bjb/TAvySS1Q1dyOXkSqaIjD+RgCXm8ep4Sg02+I+WJLBTFzjyUwYvwv3
- At5eyWRUFNt1sr7rAf4eI1zrFOMl//5rN3RCIEJeKEzhYZd3NlKZJ9kDX w==;
-X-CSE-ConnectionGUID: BmNFnYLKT3GXAbY9eJlMVw==
-X-CSE-MsgGUID: 8+flydirQ3Kaa2z6LCMCDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5076053"
+ t=1796241238; x=1827777238;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=3wM4daGZROKqc04LIwyZCh8YE33rSW0o/BQhTwj8VM8=;
+ b=PVeiKlnnUatJc4O5hLho92XLCeNoo5pTDVUg3bHXMolsaZAJST6JqkIA
+ 9MxSiXDDrxwzupqlCXMkP1oBWSsEnnL1d86gchsdH1zifQTVNsxCQGJhV
+ FS3QUVWTtDWh/LA5HqDKYW6YwtCVHkv46zWC/CcGj3faBZEJmp1LbncUV
+ Z5APmnMjaG3BflKHVRtRNxu5wtYDQejEfUp6sI9JbiTgJRhMQNyWpEuxb
+ q+JTiutMHfjhQWY1tHI0fSIheDV0RyXAmL6u4N4ladE+9/4mq1YPt9qO7
+ B7yVIbKauRIczdVG5PYR2apxMXiqnOevgo5usRIUv1q8OJOpfCPA1VxUi g==;
+X-CSE-ConnectionGUID: ABIQyMOwT7ilTQDeYp/fGw==
+X-CSE-MsgGUID: 7RQDsFYRQw28eF4hklE8vA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5086007"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5076053"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 11:53:27 -0800
-X-CSE-ConnectionGUID: p24Vcqo9Q/uWWbqzhZNTBw==
-X-CSE-MsgGUID: oNyAjpBhTbCA/7dk3R6PEA==
+   d="scan'208";a="5086007"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 11:27:04 -0800
+X-CSE-ConnectionGUID: e6shN2haSTCywb562vqIRQ==
+X-CSE-MsgGUID: WYOqkNu6TrKQUipn2LUaHw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13713260"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 11:53:25 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13805236"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 11:27:03 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:53:23 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 11:27:02 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:53:23 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.64) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:27:02 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.21) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:53:23 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 11:27:02 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a+5iOgsTByLkP+ChizK0H3maAhmP9kQyZXqWXqM08+rBk8ENPm0iqk8s2jbQBdURnDk/JpfM+ZijqF66mgaCysv7F9hn2LbFPtXPiIKFrGYlKoQ7GPufDx24pPrCmJFd1bQvRMRqy9oGZOQDnbZClZUb6p/D1DVG4a+QeMj4EWjFbkzxGe5ARja67kdnYkugbhbCJvsvpbTsXNnTF1BrhF4OmhBuTFmRy3U4VzvJtFDlis5L74FJmXiV9fdRI1NQU2UhDGVh1TQY48Llcsh/Ps8hGZJgvkPuvrLABdaTTlq5qTehgRTjxAE4ANQtrySmrU9QO3pb/QhzNgcMNp0cig==
+ b=LRXmPLCva9D+1PHorKPR+xvFlSt5aJh+dN6m8n9L1oWsjfYQ2MKoA7bbjF/FWx6uJk+7rvfGbPHgRwkF03/EBIrj+4jQYuZmWgDzvSFX9ZUvQrBZBDhEFtpdbyISmGrRnQ5gMxI/DvhS7HP04fZehj1/NSDYH10DBU6pYVSP4dbX85wcONQMKOsOtG7M4OJdFREjudh1zTp62D2p8kcDaEw3alp3Mcnk7DY6dpOzVoJLcfXnjZ0bBiUTxhKvvL/mnXdkCIpx95N+Qu4QqXjoygGHSwarG3UBC6ZrUnqoXW4QYe50q71YpBlH92MeK8iJ0eU+qUcdwZzXpVHXf9tOrQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=92h7RRohudTppZY0BUZJcYaaFYuldOuI22mBuRPdGrM=;
- b=LIPVMphwTJw+2122xAJKklakTLvPRW0HapMBBxSVGY6mcYCKGgXUxvxO4zX08xnQSuOgeuRx70Hf8ZFeq/jZPXLHdDRAUwW2UTpj87BLRP27m7p77hRB4bTMQnKcorysOCr6oBwdp2hr2i3b6LXYbZrKW52wuCoR1M6ZCgRLJJ9+BVg+87FBEBdaCbff7lox4xk204FUooHR2A5+2mXrvbBtv59bb1/3Vu2Om5EEqxA5qZFhD8ludW2TulSSfcFQiRagL+kkBOux+Wb/N9gKV/IVHfmsRUbqfVf2VyHVaahM0g5JNzoCU1c8cT2A0LeXFQAVmnYmFPgSg2IvjhaPbQ==
+ bh=fdopMzpkn9bE/HtCZGmG9IFxBt5jLbAQiapvrbTiEP8=;
+ b=hMg98MYmmOuZa/gQtoClXZU4Vj3A3MIvsoACtJp2VzcGQT7M+QOf+feNdN/Gn23tQLb+1PH4gwZybqx3H0skQ7g6zCXZ+4YvA+PeHbUiYuarh1c2M26uzSRpvDDA8a+TUAiM+NhesbSYOXOaFXY5kECdarZhIWVHvK2EUUtO40wWpyarvMqw35/xj3DNsJef6P4a3BF8McpjFPfP0yMSJ/o6DEwVo6k4h9vXKW37D2Z8Eq/RZjkxHt6lII1pvJwxE5P2Lu+QZLZz1dYLDmmxmqHRrHwVi2N5JZGXPFTqxuYKHbV7ULiu0CLM/kgHR/kHKPlBWgU7MVxVx272LQdaHg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS6PR11MB087165.namprd11.prod.outlook.com (2603:10b6:8:4c4::7)
- by SJ2PR11MB8587.namprd11.prod.outlook.com (2603:10b6:a03:568::21)
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by MN6PR11MB8243.namprd11.prod.outlook.com (2603:10b6:208:46e::15)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Wed, 2 Dec
- 2026 19:53:17 +0000
-Received: from DS6PR11MB087165.namprd11.prod.outlook.com
- ([fe80::4223:7b03:1329:265f]) by DS6PR11MB087165.namprd11.prod.outlook.com
- ([fe80::4223:7b03:1329:265f%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 19:53:17 +0000
-Message-ID: <6ce477cc-06af-4b27-85e2-564adb441eff@intel.com>
-Date: Thu, 3 Dec 2026 01:23:08 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 05/11] drm/xe/hwmon: Expose pwm[1-3]
-To: Karthik Poosa <karthik.poosa@intel.com>, <intel-xe@lists.freedesktop.org>
-CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
- <badal.nilawar@intel.com>, <raag.jadav@intel.com>
-References: <20261202195221.1862825-1-karthik.poosa@intel.com>
- <20261202195221.1862825-6-karthik.poosa@intel.com>
-Content-Language: en-US
-From: "Purkait, Soham" <soham.purkait@intel.com>
-In-Reply-To: <20261202195221.1862825-6-karthik.poosa@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0211.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1b0::12) To DS6PR11MB087165.namprd11.prod.outlook.com
- (2603:10b6:8:4c4::7)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 19:26:53 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:26:53 +0000
+Date: Wed, 2 Dec 2026 11:26:51 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v4 07/33] drm/ttm: Harvest beneficial-order pages on
+ defragmentation moves
+Message-ID: <axBw+z9odq2y7y6r@gsse-cloud1.jf.intel.com>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-8-matthew.brost@intel.com>
+ <sashiko-outbox-244506@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-244506@kernel.org>
+X-ClientProxiedBy: PH0PR07CA0099.namprd07.prod.outlook.com
+ (2603:10b6:510:4::14) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS6PR11MB087165:EE_|SJ2PR11MB8587:EE_
-X-MS-Office365-Filtering-Correlation-Id: bd192084-6096-4bcf-44b1-08df50ade892
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|MN6PR11MB8243:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6a749e1a-6ba7-4858-606f-08df50aa38b6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|23010399003|366016|4143699003|6133799003|18002099003|22082099003|56012099006|11063799006|10067099003|261021135927099003|261021130227099003|261021123027099003|261021133027099003|261021121427099003|261022105027099003|261026121527099003|261022115727099003|261102123227099003|261022113327099003|261026130827099003|261022075727099003|261026135527099003|261026140227099003|261009223027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: IEoKVFqFRTE8j2Olb0bZgeYAjMDB3Vaw0dNKEr01pONAL7yhUlYxOBo0q6Xwn6SUKu/cB715NN4TUFHNvhG2vLUNp7bh2LaR33K7bGfIEyNjVD1u9TronVE5TgbufSAj/KqjYhhFgxyGHsIGeId+BoVNaZ2zCVL2M3hdAJ798xkpc1bBB4oMG9/VUuksy9SrN3VHYAT8PCw0ocA3YUmmuPctqoYSFaGEQakLTQPXPohUFZuAAPfdSJEhJ6oPSs8q2GYytw7wVWwKz4ma9yrzSuZHdFh2FnqzxzasNQQeBwbU9NmFRvmBvhOAdUrTQNQCxs3wsRaL/xlToImgLK64Q9HThe1vpZU8Bwju1uOLxLsZcH+/WSKoA8viiI3hTt5MOI/CBtEyt0bFeqRKb6S9fU2DkHeMp+aCFior6IBqjPVjj7dt//3GzYnX0wm94c2MGq3qXYWvFGQQAi3FN5/86PnzUmHSYFqyWTv6pAbcJdP0HsmnWovkySnALoe5eDDwAKVyXp4CH08gfWrggFH8Z722YMoru80D9syE4X/YvmxvQ+Q+iOdn+R1SStPN8hJih+ekuYezwEH/fFfRs/u0aD9yCtM1lDiS7iOA7+0R8UVLMvk3L46c50SrUpVMqURdVU2J3Ta+YD0uojE+YtcY1DW0TrEDjf+vS68lg2aI0x8=
+ ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261102123227099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: eYWtz+dwb/yYIao0T0+tzea17+ysJVyVI7T0f/MEi333COHPuRjCo1QwheH8EiZdReBveqfpBOgxo916tYmq/K8rudh8T7+YqgvuX2zhBQyFD0gqiMs8vqRLID1WhQz2hAL6Z1ATTHd0V7Wl3qgdKNDebvn+43EDjdKzJbrlNaXtQlvjz8UY0QgnbQ0iXq76fTI/0G0Blr9XGPKmYFlqrDFvDcl7R6uRreh6gD69Dvpas5ETVjLTJzedsWHcrwH+d787pMMqKTag30kOy0+8d6GEDKMK2ezB08/pwfDbWAFr5iNGLhQ888pHju5Z9MQ5bpDe/GoQQew5hJsLadE14H/5BUxQuxvJ8GkXNcJGiPsTnrd5Ck+aS12BHYB0cNP989jrAstTNwVBJK8yOoWsxgbDiPuP1Rqj+EtrGWapiRNKnn4vTm/USUwJl9VijbZT/wiLXNVK6NkMXnomhoX9DdNSswn5n5WDTBbYR6FZ2FlBagvCbY2/SAZab2irQ8EOtFvu8MNq+ojBgwD6LGvcELKeLBe8OgmQXeK9bfIjwK/iyBBmysJhLZRILH5qXpklfQb/K242U7QD++qR18/mM+B9bUk9xgJ7X3MjdloLyA0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS6PR11MB087165.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(6133799003)(18002099003)(22082099003)(56012099006)(11063799006)(10067099003)(261021135927099003)(261021130227099003)(261021123027099003)(261021133027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022115727099003)(261102123227099003)(261022113327099003)(261026130827099003)(261022075727099003)(261026135527099003)(261026140227099003)(261009223027099003)(261028144727099003);
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261102123227099003)(261022075727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WFZzb0M4MGxvT3NzT2IvL0hjUjJSN0k0TGtHY0Q4TlBpdUVyME5ETWxWNWJs?=
- =?utf-8?B?L215YVRXNjQ0NlF0WWhPVy9mNFI3bXp6ZndzOVk0cGxBR242WWM4Q214a3V2?=
- =?utf-8?B?TGdld0NCb3I5eEsxVENoK0NIQmh1YWRxNU1YZHJXNW4yMGFQSjJoamcvaTZw?=
- =?utf-8?B?RHIrSFlqS1RLSXhOdFNYZHA3UkFUMHdTRUZqM2ZWWFBhWk5uV2Z1ZzEvY29a?=
- =?utf-8?B?aFdCQ0gwMWQ5VEg2OFMzMHJxcFlKNzNpSktYNWRpUGJoaWlpVzZCTW5JSVV2?=
- =?utf-8?B?R0NJUEMzVldzbXd1WVpqaENnTjVsUDc2VExPeXJ0bUVURE92SjBmQStHK2lJ?=
- =?utf-8?B?cThPNFBJdStLeStIRUJSWFd6K2wrL2pVQ2pONWpLeXJrTjQrakZoN3BiV2hC?=
- =?utf-8?B?TWpWSy9MekhuUXRnOU55aXFYNEprRkUyMVVKK2tuZm9lajduRDJjaGgrRkV0?=
- =?utf-8?B?UkVBQStvcVpOczZBaWM5b1BSek5uWTR0N1NpUXhuRW5VNWdMeEdnWVVHMGpa?=
- =?utf-8?B?MHJxL3Rya3ZDTGxEZHRsSk9ZNzRxRXJxV0RtZHJmVkFQWkdMcVN4WS9PYkZz?=
- =?utf-8?B?ZnJHVkRmRDBmVzBkMTlUeXVzOVNnc2NqL0VxVlNCQk94TkZPZUIweUVCVGJD?=
- =?utf-8?B?U0RaRkFrUjdsTUZzdkhubndTeWcyMnE2S25mOVFiOHM3Y1pmeE1IaElvSWxS?=
- =?utf-8?B?WE5md3h2eXdYd0dOUXVxY29GUUVlRXdIZDlna1RkZU9lZ1ovQnpQM2REK0dT?=
- =?utf-8?B?QjJjY21RRWpyN3lZVmx1dVA1VGd3UmhSaDNyNGgrNjJJYWg1VHBtRGxZU1ha?=
- =?utf-8?B?dzIyakVMWXhCR0ZOaTVFZnhnSi9IdFE1MmI4NEp4ejIzc2JEdEpUNGo5dWhE?=
- =?utf-8?B?YXJiRzR6Z1lJVkR2dmJJSDVrRTAwNUJ4S1l0NkJlcGFKUzRER1JwK1pEeTBo?=
- =?utf-8?B?c09oRG5vdEVVdFA0L1oybDBhMWpuUnZkTGl3R3JmRnpjc1JYTGdidElhTmRq?=
- =?utf-8?B?R2tVTFhVejdTNE1OMk9ibzBWMUhxdG1zbVBDQmM3K1J0d0pZSWxyUUI1WU0r?=
- =?utf-8?B?b3hMN3dWUDV5VUVQdUNDMUo4ZW5sNmZEWVJmWDVTSi92L2ZXdncrKzdNS3R0?=
- =?utf-8?B?VDNwWDJIOTVvNzBCMTNvNU0rcTM5elYwbGFweGptQVk5cGtYZnV6ajNVOWx0?=
- =?utf-8?B?YkN5b2RiV3E1QXBJako0NWxNeUMzZmtzczB4czNjMEdURFFYb3FUOWhqVjM0?=
- =?utf-8?B?UFdsK0Rjb1lXSGVnOVBHeWMveGoydkhjUDVTOTArUWZIVkdBd2kzMU15RzhM?=
- =?utf-8?B?Y0xCblozbFc2QUVvZExrUzdvaDVXN3BMUkF2ZFVBdlhaN21RWnNzbDVYL0ZB?=
- =?utf-8?B?YVlQZUpjS0J1THZrWm9kd3ZZTldTMGZQNW1rUVlqaFUwelVkeEp6ZzV5clBu?=
- =?utf-8?B?R1dIenIyaytXV3RwRkpCQ3NKejJDM1Q0dm1EMGhpWXhHL1hvcnQyMVJueVlO?=
- =?utf-8?B?VDM5c2hSeW1xRmcrWTZmNGRMQkxldGZ4azRzVzY2c0c2T0hhZ3BIRjRDa1dV?=
- =?utf-8?B?dURGV1pRTjBFL0hUN1dZbGN0S2pEVENDUElWeGc2dkJ0dUNWWHBQNmJwNUVu?=
- =?utf-8?B?NHREOE8xMDV1NDBZTTBtYlJVNVhhbDNxRWRzdUhZeFJHdmxxQnJsU2taSzBK?=
- =?utf-8?B?bndoeG1KRlA4dkVhMVNNZS9UYVQ3aXcyOVlrVjdUOUFrcnU5eG9nSjhCc040?=
- =?utf-8?B?RENJZWswWlc0Witzc3FmV0JaTHkzZ0J3SEdNeHFsK1kyeUdHR1o4SXFra1pT?=
- =?utf-8?B?ZDEydG1wWFV0Qzc3b25pT3doZHFNN1dCTXNVQ1ZoY0g3ZWJ0VVJYNjFJeU4x?=
- =?utf-8?B?RXBFQjVUejNOSDRTNXZSZTZMVUtZRCtyVyszckdUMkZLZ3FJZVovUm1iTVdq?=
- =?utf-8?B?ZWk0d2kwT1NObmtUL2NmeGxlTFhNNzBhbWI1ck10UDNlamtTWWtlVWpaZkxZ?=
- =?utf-8?B?S05pMUh0Y0VBU2FvMTJ5c3lkRXhnQTJSakZ1VzV3eTNKV0dBNnFRWXQ5bStJ?=
- =?utf-8?B?cHphSUNuak5samZoeE9MMkxoWmZ4M0dQQ3lVeEx3ZGJqUkZ1bFA4UGQ3Q2Jn?=
- =?utf-8?B?Smp3MUdUVlFVZGJoU082Wlk1L1JYbDhleFRRb1lmM1dpU3FjWU41bk1sZTYw?=
- =?utf-8?B?dGtmYzBrK2pJZTVDWm1uL3lyWTRXcWliU3JhelRYZnRBTmV2eHNnRG9TQVJv?=
- =?utf-8?B?dXJaRW5pVXBYMXJvcy94dW9rNnc4Y0p1K2s3aDB5R0NaOVIwL2dNdGN0VCt5?=
- =?utf-8?B?RklkTlA3eUkyODRWZFhQOGg0ZmUydmhOZnE3NlRya1MvNFVLeENYUT09?=
-X-Exchange-RoutingPolicyChecked: F1TWady9r6CUiP2cP3cA8RGX61jkPTgngWAP4hjRTHEkUSImZY/EGNytokZsHaxaUTrxLXqcxrmD2+FERDaDyMUERm4G2czLXjK/JcXPej/HNU4AkENgvRYKSKidCvGu/P+MqpXuET5u7l6g/9Z4fVqqgjeHLDFEvEMI2Gm/ewd+38yTOebTcbkxtG5uJaf2W7tSp/XktjJMZ/mPEKicz8qkG8Ty5RnrnBxLEEfDFoFkfXSGq22Wz71kROr9uOZSyhqDq91s1hj1ZERWZjm/jLiAr3duVsw114PLapmMCkdd3QkZTyWCoHSURAI39+R2FE/2nm7FDIvmWGeqRJT0yw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: bd192084-6096-4bcf-44b1-08df50ade892
-X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB087165.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?VDFyNcqsQbu3ra8b89yTG5I1Ypv0o8WjJUDPbKlO9XyU16MB+E/B4lHhS9?=
+ =?iso-8859-1?Q?RR3gC9DuwD/mEdW8suGap9uOm242l6qpM+ltf69ZylF/S/u9EfcgNu+FF3?=
+ =?iso-8859-1?Q?pnj4wibKIJeFGk8OtyHwCYy86QqMRV9qydRiYhMw+KoCamgszlo5uiEerW?=
+ =?iso-8859-1?Q?di0UeUbwo48q1xjufQIdhfgwzHNIxfxqDUiCt3j3Vff+SH0YIE0Wbycikq?=
+ =?iso-8859-1?Q?tuHr5iCORX4Ly67z3s/J9hgSeuVPRpCw/Bgz6uIkTMddaZP1kKXV0GQA2A?=
+ =?iso-8859-1?Q?vJbi8v8HtPAqwB1ulpf1FoV30i72Wn+qbaC+JlmiJzElQnHSXWaMQ5aedJ?=
+ =?iso-8859-1?Q?FpAcRQjn3v7z07/geiihXM/V9TG1RIMZN55jukWVebUF1Lsa+oJ5sQYCQ9?=
+ =?iso-8859-1?Q?0XuwsWvDeZY3pqJyNZZWCQTzLv+9uIYGjrr6eFpUGptoqq/4+Y2p0Zj1Ka?=
+ =?iso-8859-1?Q?51fQb0IGZayJawP86w41caqzkASMUxW3SgzvybUB2q0op4nAWIc+/ppQVF?=
+ =?iso-8859-1?Q?WtAaSZawLru667sYBk+z0tOEhXInZHT6sm1jN2eIGjYU8LCgBRb5pwjjkv?=
+ =?iso-8859-1?Q?T62UVqZgju7Lm+TFZSIukfSYGCrfDEQ/0HzWjPVB2RUch+B6oogXHv3yGk?=
+ =?iso-8859-1?Q?PXmlhDzNaKQKzVeLRylGoqPd6DVK6TC9mhhO92xW8uUeji+8n4D4JwSr02?=
+ =?iso-8859-1?Q?v5Lp003+xGAVjPGvUVXS9KaE8ke8lLEQNW542QQpije7xpDFYSvmz9AteN?=
+ =?iso-8859-1?Q?FUP8GRcgWtlsXItCpDcGZ+xi99csQqYkpmDzyOrgAxozkzvLz4XmPvM8Sy?=
+ =?iso-8859-1?Q?/mVPvKK91Ats5+9WjB/OfdL4dKZV8mTPB2lZb16fRrhouexYWyHipUbrZq?=
+ =?iso-8859-1?Q?A+IaFxkb+Tj/0JjjsluKvdKOrfdYVc14KmPy1U7hSQfLqgCHApFEEuoVkp?=
+ =?iso-8859-1?Q?GgfvqBcefWEs7VwTvtlCRidU4CWNCc79UIq/x9E9Cq60AUT0nx7aMWNQxR?=
+ =?iso-8859-1?Q?OtcfmujpwqwxrZu3HFs2dHBNRBmG/c7/QLaLO/W4qf7jBlzliDR1nOBRme?=
+ =?iso-8859-1?Q?9ao0kZVUSrsDDWMd9p+lckHgyUefkLrA4OtywCiM1ARQ7vjShQ1w4/cA7Q?=
+ =?iso-8859-1?Q?uMQmyyt7+IRHPN7JSH8UXbc15ZVr0GjWi7z9KOGL0sqES85qhgCFdV90Pn?=
+ =?iso-8859-1?Q?oyC2UBoD7dDhe6LzL0yt6gJXtOiy6JD2MtzXJNdsd/Lh5iNisoyw5yCcSY?=
+ =?iso-8859-1?Q?giJEmHEGZYanZumHZjFCLt08o0B3euVCNvYuVBR0PLCj7h9V0jyFB84yrH?=
+ =?iso-8859-1?Q?N88jSyhrQw4HNxvqhUH+IA8yUnlnJAMVucUuRNHpZqMp4umJ7rIemNceDK?=
+ =?iso-8859-1?Q?GPaGZpRVZ70lb6i/eOnRZB4Klkd9MHUjIDUNjkdv53fuqSj3KxYCD+q5iN?=
+ =?iso-8859-1?Q?cabPVzxRKrhk5OURSa7l9MsSHhh4hgvvjxo2w1TCwjvki1d48fD5FLL0iB?=
+ =?iso-8859-1?Q?5TGi+cEaofQghflXDw4T4ebaVitIidtnNnkquYzJx2i6oMtk/YSMWUqyv/?=
+ =?iso-8859-1?Q?qftPNySBim7VQMzLC1LNyt/SlKrsRp8QHnUSdSl/MUGDUim7JULUgljwJB?=
+ =?iso-8859-1?Q?FzafxXjE1WlrmE5w2fsJf3z8KinlAVNv4A0dQFfd2ijiQyF5TbSp8MFZap?=
+ =?iso-8859-1?Q?DHVJVGHvEDnxK2DWOetCEpmoXIFiC/hju/7TNZK4ODp+XNyhFgPW2HW8c+?=
+ =?iso-8859-1?Q?F74B1EcdhCAROeX3YIPkkh7QFxyZtofHIw17sc5OgiryLq+JDREXeSy3q+?=
+ =?iso-8859-1?Q?YMMh5Uzfgg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: ixxNoaRV5uAzfG7OBTQkojbC+WPtgdAxQy+NW2YXjIBgKtev7JJUxxithxAVfRzKd0aVITr/PLr1tdWkLNtiABg/Xgu9Iaf9guGM9jnR19DjoPWVHjYoNvkzoXM5fSfQBwV75Rq5MH2G/1FgMXR3JwwmrD4Ib+tta471cSTTFH67qzemDKsWSYO1l8wgyjYMikmeYZvzqb82TgKuJTZytGWSTPEam6N0wwUqf4znDhuiEsm45ob/kGzh3DMGerCuweHhhGlK6fvBuf/b9z6D+XeaapyIx4Vs6+GwroOEN02M0npOe0nBq0qeEuX8jHt8rkpfcXh6NzQsOaqOfbJvwg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a749e1a-6ba7-4858-606f-08df50aa38b6
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:53:17.2686 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:26:53.7879 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9bPwrYlQpLprub3jiS+KF/tt441GLw1FO8OcIXQzIT8qzstmZPbNSNy8GTrHBoitfNH/G+Lh2gAkg3Du1bsXXw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB8587
+X-MS-Exchange-CrossTenant-UserPrincipalName: csyLqjk/0cEAa6vtQZxyXXDydORx6kuAaFJGUj1DD5ndCgVlxL1KPYVZ/OnLql+rxrtVw4NwGfX1fvp+INMx8w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR11MB8243
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -164,567 +156,166 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, Dec 02, 2026 at 12:27:32AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] drm/ttm: tail-page harvesting on unaligned chunks in
+>   __ttm_pool_alloc()
+> - [Low] drm/ttm: missing kernel-doc member descriptions in struct
+>   ttm_pool_alloc_iter
+> --
+> 
+> commit b5d32192ac0036b39c488e2913939a83996181d5
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/ttm: Harvest beneficial-order pages on defragmentation moves
+> 
+> This commit reuses already beneficial-order chunks from the old tt during
+> defragmentation moves and harvests the remaining old pages if allocation
+> falls back below the beneficial order after making partial progress.
+> 
+> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> > index a117bd9089af6..111d83da5971b 100644
+> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> > @@ -808,6 +808,149 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
+> [ ... ]
+> > +static unsigned int ttm_pool_defrag_old_order(struct ttm_pool *pool,
+> > +					      struct ttm_tt *old_tt,
+> > +					      pgoff_t off, pgoff_t *cursor)
+> > +{
+> > +	struct page *p;
+> > +
+> > +	while (*cursor < off) {
+> > +		p = old_tt->pages[*cursor];
+> > +		if (!p || ttm_backup_page_ptr_is_handle(p))
+> > +			return 0;
+> > +		*cursor += 1UL << ttm_pool_page_order(pool, p);
+> > +	}
+> > +
+> > +	if (*cursor != off)
+> > +		return 0;
+> > +
+> > +	p = old_tt->pages[off];
+> > +	if (!p || ttm_backup_page_ptr_is_handle(p))
+> > +		return 0;
+> > +
+> > +	return ttm_pool_page_order(pool, p);
+> > +}
+> [ ... ]
+> > +static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
+> > +				      struct ttm_tt *old_tt, pgoff_t off,
+> > +				      struct ttm_pool_alloc_state *alloc)
+> > +{
+> > +	/*
+> > +	 * @off is always an old-tt chunk head here, never a tail page, so
+> > +	 * reading the per-chunk order below is safe. This holds because:
+> > +	 *  - Old chunks are self-aligned: greedy largest-power-of-two fill
+> > +	 *    places an order-k chunk at a 2^k-aligned offset, so any
+> > +	 *    beneficial-order-aligned offset is a chunk boundary.
+> > +	 *  - Fresh defrag allocations are capped at the beneficial order (see
+> > +	 *    ttm_pool_iter_acquire_page()), so they advance @off in beneficial
+> > +	 *    steps and never overshoot into the middle of a larger old chunk;
+> > +	 *    super-beneficial old chunks are always harvested whole by
+> > +	 *    ttm_pool_iter_reuse_old().
+> > +	 *  - We are only reached once the defrag budget/prealloc is exhausted,
+> > +	 *    which in the capped/prealloc config leaves @off beneficial-aligned
+> > +	 *    (or, in the sub-beneficial tail, already walking old boundaries).
+> > +	 */
+> > +	while (alloc->remaining_pages) {
+> > +		struct page *p = old_tt->pages[off];
+> > +		unsigned int order = ttm_backup_page_ptr_is_handle(p) ? 0 :
+> > +			ttm_pool_page_order(pool, p);
+> > +		pgoff_t nr = 1UL << order;
+> > +		int r;
+> > +
+> > +		r = ttm_pool_harvest_page(old_tt, order, off, alloc);
+> > +		if (r)
+> > +			return r;
+> > +
+> > +		off += nr;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> 
+> [Severity: High]
+> Can ttm_pool_harvest_remaining() and ttm_pool_iter_reuse_old() harvest tail
+> subpages of a multi-order chunk in old_tt as order-0 pages when old_tt has
+> unaligned chunks?
+> 
+> If ttm_pool_restore_and_alloc() falls back below beneficial_order (setting
+> TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, e.g. allocating order 8 at off = 0..255)
+> and is interrupted (-EINTR in ttm_pool_restore_commit()), resuming it
+> re-enters __ttm_pool_alloc() at off = 256 and resets it.order from
+> ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc) based only on
+> alloc->remaining_pages, which can place an order-9 (512-page) chunk at
+> unaligned offset 256..767.  In addition, __ttm_pool_alloc() starts defrag
+> allocations at MAX_PAGE_ORDER rather than capping at beneficial_order.
+> 
+> When that tt is later defragmented and new_tt allocates a fresh order-9
+> chunk at off = 0..511, off = 512 lands on a tail page inside old_tt's
+> chunk at 256..767:
+> - In ttm_pool_harvest_remaining(), ttm_pool_page_order(pool, p) reads
+>   p->private == 0 on the tail page (or dereferences NULL on dma_alloc
+>   pools) and harvests pages 512..767 as order-0 pages.
+> - In a sub-beneficial tail where it->order < it->beneficial_order (e.g. a
+>   768-page BO), ttm_pool_defrag_old_order() sees *cursor != off and returns
+>   0, which ttm_pool_iter_reuse_old() treats as a valid order-0 chunk head.
+> 
+> When the move commits, ttm_tt_defrag_disown_borrowed(old_tt, new_tt)
+> strides by new_tt's chunk orders (0 -> 512) and clears old_tt->pages[512..767]
+> while leaving the order-9 head at old_tt->pages[256] intact.  Unpopulating
+> old_tt then frees pages 256..767 as an order-9 allocation while new_tt
+> still uses pages 512..767 (use-after-free), and unpopulating new_tt later
+> double frees those tail pages as order-0 pages.  On the failure unwind path,
+> ttm_tt_defrag_disown_borrowed(new_tt, old_tt) strides by old_tt's chunk
+> orders (0 -> 256 -> 768), sees new_tt->pages[256] != old_tt->pages[256], and
+> skips clearing new_tt->pages[512..767], freeing tail pages still owned by
+> old_tt.
+> 
 
-On 03-12-2026 01:22, Karthik Poosa wrote:
-> Expose pwm[1-3] hwmon attributes for each available fan. Userspace can
-> read PWM values in the range 0..255 and set a manual fan speed
-> independently of the fan curve. Switching back to the stock curve is
-> added by a later patch.
->
-> Read active PWM from PMT on BMG. On other platforms, derive PWM from the
-> stock curve when no user table is active.
->
-> After writing the user table, read back its point count to verify
-> firmware accepted it. If verification fails, restore stock fan control.
->
-> Document pwm[1-3] in the Xe hwmon ABI.
->
-> Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
-> ---
->
-> v2:
->   - Use xe helpers for dmesg logs.
->   - Avoid using hwmon->num_fans to get fan count in
->     xe_hwmon_pwm_is_visible().
->
-> v3:
->   - Set PWM directly through the user table; avoid initializing it from the
->     stock table. (Soham)
->   - Move the unused xe_hwmon_activate_user_fan_table() to the subsequent
->     patch.
->   - Fail pwmN reads when no value has been written, rather than activating
->     the user table from the stock table.
->   - Define MIN_FAN_CONTROL_POINTS as 2.
->   - Use MIN_FAN_CONTROL_POINTS for PWM configuration. (Soham)
->   - Use batched writes for configuring fan control points when setting pwmN.
->   - Add and rephrase couple debug logs.
->   - Update the hwmon documentation.
->
-> v4:
->   - Use tab indentation in ABI doc and MIN_FAN_CONTROL_POINTS. (Soham)
->   - Drop unused linux/delay.h include. (Soham)
->   - Clamp min PWM to 100% since fan table speed is in percent. (Soham)
->   - Log both the requested pwm and the applied percentage. (Soham)
->   - Fail the pwm write if pcode reports a user point count other than
->     MIN_FAN_CONTROL_POINTS after the write. (Soham)
->   - Drop redundant channel range checks in pwm read/write. (Soham)
->   - Fix misleading comments and debug log alignment. (Soham)
->   - Note that the 0..255 to percent round trip is lossy. (Soham)
->   - Update ABI Date and KernelVersion to November 2026 and 7.5.
->   - Document that pwm values below the fan minimum are raised to it.
->   - Return -ENODATA and log at debug level when pwm has not been set.
->   - Invalidate the cached user table when the pwm write or verify fails.
->   - Clear point count on pcode read failure.
->   - Drop unneeded parentheses in MIN_FAN_CONTROL_POINTS and FIXED_PWM_TEMP.
->   - Document pcode user table write ordering.
->
-> v5:
->   - Expose pwm[1-3] node only if stock table is valid.
->   - Read current pwm from PMT for BMG and from stock table for other
->     platforms when user table is not active.
->   - Read back the user point count after every PWM table write and fall
->     back to stock table when the count is not accepted.
->
-> v6:
->   - Add couple of warnings. (Soham)
->
-> v7:
->   - Move user fan-table batch construction and verification into
->     new function xe_hwmon_commit_user_fan_table(). (Badal)
->   - Keep xe_hwmon_set_user_fan_pwm() responsible for preparing the
->     fixed two-point curve and updating the cached user table. (Badal)
->   - Log an out-of-range PWM read at debug level, as pollers reading pwmN
->     after resume flood dmesg. (Rodrigo)
->   - Drop Soham Reviewed-by as refactor occurred.
->   - Make pwm node visible only if stock points > MIN_FAN_CONTROL_POINTS.
->
->   .../ABI/testing/sysfs-driver-intel-xe-hwmon   |   9 +
->   drivers/gpu/drm/xe/regs/xe_pmt.h              |   5 +
->   drivers/gpu/drm/xe/xe_hwmon.c                 | 362 ++++++++++++++++++
->   drivers/gpu/drm/xe/xe_pcode_api.h             |   3 +
->   4 files changed, 379 insertions(+)
->
-> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-> index ac9ccfd47eab..34c50f13f0b4 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-> @@ -346,3 +346,12 @@ Description:	RW. Package burst power limit interval (Tau in PL2/Tau) in
->   		milliseconds over which sustained power is averaged.
->   
->   		Only supported for particular Intel Xe graphics platforms.
-> +
-> +What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/pwm[1-3]
-> +Date:		December 2026
-> +KernelVersion:	7.5
-> +Contact:	intel-xe@lists.freedesktop.org
-> +Description:	RW. Target fan PWM duty value in the range 0..255, where 255
-> +		is 100% fan speed.
-> +
-> +		Only supported for particular Intel Xe graphics platforms.
-> diff --git a/drivers/gpu/drm/xe/regs/xe_pmt.h b/drivers/gpu/drm/xe/regs/xe_pmt.h
-> index fb5b5a8648ba..4fec057b2dd6 100644
-> --- a/drivers/gpu/drm/xe/regs/xe_pmt.h
-> +++ b/drivers/gpu/drm/xe/regs/xe_pmt.h
-> @@ -15,6 +15,11 @@
->   #define	ENERGY_PKG			REG_GENMASK64(31, 0)
->   #define	ENERGY_CARD			REG_GENMASK64(63, 32)
->   
-> +#define BMG_FAN_PWM_PMT_OFFSET		(0x58)
-> +#define BMG_FAN1_PWM			REG_GENMASK64(15, 0)
-> +#define BMG_FAN2_PWM			REG_GENMASK64(31, 16)
-> +#define BMG_FAN3_PWM			REG_GENMASK64(47, 32)
-> +
->   #define PUNIT_VERSION_OFFSET		0xA0
->   
->   #define XE_PMT_BASE_OFFSET		0xE0000
-> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-> index 1d7ba1149917..e77ab0685bb7 100644
-> --- a/drivers/gpu/drm/xe/xe_hwmon.c
-> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-> @@ -157,6 +157,9 @@ enum fan_table_type {
->   /* Maximum number of fan control points supported by each fan. */
->   #define MAX_FAN_CONTROL_POINTS	10
->   
-> +/* Minimum number of points required for a user fan table. */
-> +#define MIN_FAN_CONTROL_POINTS	2
-> +
->   /* Fan control point index: bit31 selects fan table type; bits30:0 control point index. */
->   #define FCP_INDEX(table_type, point_num) (((u32)(table_type) << 31) | \
->   						((u32)(point_num) & GENMASK(30, 0)))
-> @@ -923,6 +926,7 @@ static const struct hwmon_channel_info * const hwmon_info[] = {
->   	HWMON_CHANNEL_INFO(energy, HWMON_E_INPUT | HWMON_E_LABEL, HWMON_E_INPUT | HWMON_E_LABEL),
->   	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MAX, HWMON_F_INPUT | HWMON_F_MAX,
->   			   HWMON_F_INPUT | HWMON_F_MAX),
-> +	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT, HWMON_PWM_INPUT, HWMON_PWM_INPUT),
->   	NULL
->   };
->   
-> @@ -1166,6 +1170,162 @@ static int xe_hwmon_get_fan_enable_mask(struct xe_hwmon *hwmon)
->   	return 0;
->   }
->   
-> +static int xe_hwmon_get_fan_point_count(struct xe_hwmon *hwmon, u8 fan, u32 *point_count,
-> +					enum fan_table_type table_type)
-> +{
-> +	int ret;
-> +
-> +	*point_count = 0;
-> +	ret = xe_hwmon_pcode_read_fan_control(hwmon,
-> +					      (table_type == USER_FAN_TABLE) ?
-> +					      FSC_READ_USER_FAN_CONTROL_POINTS :
-> +					      FSC_READ_STOCK_FAN_CONTROL_POINTS,
-> +					      fan, point_count);
-> +	if (ret) {
-> +		*point_count = 0;
-> +		xe_err(hwmon->xe, "failed to read fan %d %s point count, ret=%d\n", fan,
-> +		       (table_type == USER_FAN_TABLE) ? "user" : "stock", ret);
-> +		return ret;
-> +	}
-> +
-> +	if (*point_count > MAX_FAN_CONTROL_POINTS) {
-> +		xe_err(hwmon->xe, "fan %d %s point count %u exceeds max %u\n", fan,
-> +		       (table_type == USER_FAN_TABLE) ? "user" : "stock", *point_count,
-> +		       MAX_FAN_CONTROL_POINTS);
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Set the fan to automatic mode by clearing the user fan table.
-> + * This will make the firmware run the stock fan table.
-> + */
-> +static int xe_hwmon_fan_set_auto(struct xe_hwmon *hwmon, u8 fan)
-> +{
-> +	struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
-> +	int ret;
-> +
-> +	ret = xe_pcode_write(xe_device_get_root_tile(hwmon->xe),
-> +			     PCODE_MBOX(FAN_SPEED_CONTROL, FSC_WRITE_NUM_FAN_CONTROL_POINTS, fan),
-> +			     0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	fi->fan_table[USER_FAN_TABLE].point_count = 0;
-> +
-> +	return 0;
-> +}
-> +
-> +static int xe_hwmon_commit_user_fan_table(struct xe_hwmon *hwmon, u8 fan,
-> +					  const struct fan_control_point *points, u32 point_count)
-> +{
-> +	/* The extra write is for the final write that sets the number of fan control points */
-> +	struct xe_pcode_write writes[MAX_FAN_CONTROL_POINTS + 1];
-> +	u32 accepted_count = 0;
-> +	u32 point;
-> +	int ret, write_ret, verify_ret;
-> +
-> +	if (point_count < MIN_FAN_CONTROL_POINTS ||
-> +	    point_count > MAX_FAN_CONTROL_POINTS) {
-> +		xe_err(hwmon->xe, "fan %d table needs %d-%d points, got %u\n", fan,
-> +		       MIN_FAN_CONTROL_POINTS, MAX_FAN_CONTROL_POINTS, point_count);
-> +		return -EINVAL;
-> +	}
-> +
-> +	for (point = 0; point < point_count; point++) {
-> +		u8 temp = points[point].temp;
-> +		u8 speed = points[point].speed;
-> +
-> +		/* Firmware requires increasing temperature and non-decreasing speed. */
-> +		if (point > 0) {
-> +			u8 prev_temp = points[point - 1].temp;
-> +			u8 prev_speed = points[point - 1].speed;
-> +
-> +			if (temp <= prev_temp || speed < prev_speed) {
-> +				xe_dbg(hwmon->xe,
-> +				       "fan %d point %u not monotonic: %u/%u%% after %u/%u%%\n",
-> +				       fan, point, temp, speed, prev_temp, prev_speed);
-> +				return -EINVAL;
-> +			}
-> +		}
-> +
-> +		/* Prepare the write for this fan control point */
-> +		writes[point].mbox = PCODE_MBOX(FAN_SPEED_CONTROL, FSC_WRITE_FAN_TABLE,
-> +						fan);
-> +		writes[point].data = FIELD_PREP(FAN_CONTROL_POINT_TEMP_MASK, temp) |
-> +				FIELD_PREP(FAN_CONTROL_POINT_SPEED_MASK, speed);
-> +	}
-> +
-> +	xe_dbg(hwmon->xe, "committing fan %d user table with %u points\n", fan, point_count);
-> +
-> +	/* pcode fills the user table from point 0 in write order; the count write commits it. */
-> +	writes[point_count].mbox = PCODE_MBOX(FAN_SPEED_CONTROL, FSC_WRITE_NUM_FAN_CONTROL_POINTS,
-> +					      fan);
-> +	writes[point_count].data = point_count;
-> +
-> +	write_ret = xe_pcode_write_batch(xe_device_get_root_tile(hwmon->xe), writes,
-> +					 point_count + 1);
-> +	if (write_ret)
-> +		xe_err(hwmon->xe, "failed to write fan %d user table, ret=%d\n", fan, write_ret);
-> +
-> +	verify_ret = xe_hwmon_get_fan_point_count(hwmon, fan, &accepted_count, USER_FAN_TABLE);
-> +	if (write_ret || verify_ret || accepted_count != point_count) {
-> +		int failure_ret = write_ret ?: verify_ret ?: -EIO;
-> +
-> +		if (verify_ret || accepted_count != point_count)
-> +			xe_err(hwmon->xe,
-> +			       "fan %d table count verification failed: ret=%d, expected=%u, got=%u\n",
-> +			       fan, verify_ret, point_count, accepted_count);
-> +		/* Firmware may have accepted only part of the table; fall back to stock. */
-> +		ret = xe_hwmon_fan_set_auto(hwmon, fan);
-> +		if (ret)
-> +			xe_err(hwmon->xe, "failed to restore fan %d to stock mode, ret=%d\n", fan,
-> +			       ret);
-> +		return failure_ret;
-> +	}
-> +
-> +	xe_dbg(hwmon->xe, "fan %d user table committed successfully with %u points\n", fan,
-> +	       point_count);
-> +	return 0;
-> +}
-> +
-> +/* Temperature to set when setting the fan PWM with pwm[1-3]. */
-> +#define FIXED_PWM_TEMP	1
-> +
-> +static int xe_hwmon_set_user_fan_pwm(struct xe_hwmon *hwmon, u8 fan, u8 pwm)
-> +{
-> +	struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
-> +	struct fan_table *user_table = &fi->fan_table[USER_FAN_TABLE];
-> +	struct fan_control_point points[MIN_FAN_CONTROL_POINTS];
-> +	int ret, i;
-> +	u8 speed;
-> +
-> +	/* Fan table speed are in percent. */
-> +	speed = min_t(u32, DIV_ROUND_CLOSEST(pwm * 100, U8_MAX), 100);
-> +
-> +	/* Fan control needs at least two points; program them all at the same speed. */
-> +	for (i = 0; i < MIN_FAN_CONTROL_POINTS; i++) {
-> +		points[i].temp = FIXED_PWM_TEMP + i;
-> +		points[i].speed = speed;
-> +	}
-> +
-> +	ret = xe_hwmon_commit_user_fan_table(hwmon, fan, points, MIN_FAN_CONTROL_POINTS);
-> +	if (ret) {
-> +		xe_err(hwmon->xe, "failed to set pwm %u (%u%%) for fan %d, ret=%d\n",
-> +		       pwm, speed, fan, ret);
-> +		return ret;
-> +	}
-> +
-> +	/* Update the user fan table cache. */
-> +	memcpy(user_table->fcp, points, sizeof(points));
-> +	user_table->point_count = MIN_FAN_CONTROL_POINTS;
-> +	xe_dbg(hwmon->xe, "applied pwm %u (%u%%) for fan %d\n", pwm, speed, fan);
-> +
-> +	return 0;
-> +}
-> +
->   static int xe_hwmon_read_fan_control_info(struct xe_hwmon *hwmon)
->   {
->   	bool found = false;
-> @@ -1795,6 +1955,22 @@ xe_hwmon_fan_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
->   	}
->   }
->   
-> +static umode_t
-> +xe_hwmon_pwm_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
-> +{
-> +	/* Manual control starts from the stock table, so it needs a usable curve. */
-> +	if (!hwmon->xe->info.has_fan_control || !IS_FAN_ENABLED(hwmon, channel) ||
-> +	    hwmon->fi[channel].fan_table[STOCK_FAN_TABLE].point_count < MIN_FAN_CONTROL_POINTS)
-> +		return 0;
-> +
-> +	switch (attr) {
-> +	case hwmon_pwm_input:
-> +		return 0644;
-> +	default:
-> +		return 0;
-> +	}
-> +}
-> +
->   static int
->   xe_hwmon_fan_input_read(struct xe_hwmon *hwmon, int channel, long *val)
->   {
-> @@ -1848,6 +2024,185 @@ xe_hwmon_fan_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
->   	}
->   }
->   
-> +/**
-> + * xe_hwmon_get_stock_table_pwm - Calculate PWM from the stock fan curve
-> + * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
-> + * @channel: fan channel
-> + * @val: calculated PWM percentage
-> + *
-> + * Read package temperature and linearly interpolate the stock table. Temperatures
-> + * outside the table range use the speed at the nearest endpoint.
-> + *
-> + * Return: 0 on success, or a negative error code.
-> + */
-> +static int xe_hwmon_get_stock_table_pwm(struct xe_hwmon *hwmon, int channel, long *val)
-> +{
-> +	const struct fan_table *table = &hwmon->fi[channel].fan_table[STOCK_FAN_TABLE];
-> +	long temperature, pwm;
-> +	int point, ret;
-> +
-> +	lockdep_assert_held(&hwmon->hwmon_lock);
-> +
-> +	if (!table->point_count)
-> +		return -ENODATA;
-> +
-> +	ret = xe_hwmon_temp_read(hwmon, hwmon_temp_input, CHANNEL_PKG, &temperature);
-> +	if (ret)
-> +		return ret;
-> +
-> +	pwm = table->fcp[0].speed;
-> +	for (point = 1; point < table->point_count; point++) {
-> +		const struct fan_control_point *lower = &table->fcp[point - 1];
-> +		const struct fan_control_point *upper = &table->fcp[point];
-> +		long lower_temp = lower->temp * MILLIDEGREE_PER_DEGREE;
-> +		long upper_temp = upper->temp * MILLIDEGREE_PER_DEGREE;
-> +		long pwm_delta = upper->speed - lower->speed;
-> +
-> +		/* Find the bracketing points; temperatures outside the curve use endpoints. */
-> +		if (temperature <= lower_temp)
-> +			break;
-> +		if (temperature < upper_temp) {
-> +			pwm += DIV_ROUND_CLOSEST(pwm_delta * (temperature - lower_temp),
-> +						upper_temp - lower_temp);
-> +			break;
-> +		}
-> +		pwm = upper->speed;
-> +	}
-> +
-> +	*val = pwm;
-> +	xe_dbg(hwmon->xe, "fan %d stock table active PWM value: %ld\n", channel, pwm);
-> +	return 0;
-> +}
-> +
-> +/**
-> + * xe_hwmon_get_pwm_from_pmt - Read active fan PWM from PMT telemetry
-> + * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
-> + * @channel: fan channel
-> + * @val: raw PWM percentage returned by PMT
-> + *
-> + * Return: 0 on success, or a negative error code.
-> + */
-> +static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *val)
-> +{
-> +	u64 pmt_val;
-> +	u32 guid, pwm;
-> +	int ret;
-> +
-> +	lockdep_assert_held(&hwmon->hwmon_lock);
-> +
-> +	if (hwmon->xe->info.platform != XE_BATTLEMAGE)
-> +		return -EOPNOTSUPP;
-> +
-> +	ret = xe_vsec_get_guid(hwmon->xe, &guid);
-> +	if (ret) {
-> +		xe_warn(hwmon->xe, "failed to read pwm, PMT unavailable: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = xe_pmt_telem_read(hwmon->xe->drm.dev, guid, &pmt_val,
-> +				BMG_FAN_PWM_PMT_OFFSET, sizeof(pmt_val));
-> +	if (ret != sizeof(pmt_val)) {
-> +		xe_warn(hwmon->xe, "pwm read from PMT failed: %d\n", ret);
-> +		return ret < 0 ? ret : -EIO;
-> +	}
-> +
-> +	switch (channel) {
-> +	case FAN_1:
-> +		pwm = REG_FIELD_GET64(BMG_FAN1_PWM, pmt_val);
-> +		break;
-> +	case FAN_2:
-> +		pwm = REG_FIELD_GET64(BMG_FAN2_PWM, pmt_val);
-> +		break;
-> +	case FAN_3:
-> +		pwm = REG_FIELD_GET64(BMG_FAN3_PWM, pmt_val);
-> +		break;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
-> +
-> +	*val = pwm;
-> +	return 0;
-> +}
-> +
-> +static int
-> +xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
-> +{
-> +	struct xe_hwmon_fan_info *fi;
-> +	long pwm;
-> +	int ret = 0;
-> +
-> +	mutex_lock(&hwmon->hwmon_lock);
-> +
-> +	fi = &hwmon->fi[channel];
-> +
-> +	switch (attr) {
-> +	case hwmon_pwm_input:
-> +		/* If the user fan table is not populated, get active stock pwm */
-> +		if (!fi->fan_table[USER_FAN_TABLE].point_count) {
-> +			xe_dbg(hwmon->xe, "user fan table not active for fan %d\n", channel);
-> +			switch (hwmon->xe->info.platform) {
-> +			case XE_BATTLEMAGE:
-> +				ret = xe_hwmon_get_pwm_from_pmt(hwmon, channel, &pwm);
-> +				break;
-> +			default:
-> +				ret = xe_hwmon_get_stock_table_pwm(hwmon, channel, &pwm);
-> +				break;
-> +			}
-> +			if (ret)
-> +				goto unlock;
-> +		} else {
-> +			/*
-> +			 * pwmN writes set every user-table point to the same speed,
-> +			 * so the first point gives the cached manual PWM percentage.
-> +			 */
-> +			pwm = fi->fan_table[USER_FAN_TABLE].fcp[0].speed;
-> +		}
-> +		if (pwm < 0 || pwm > 100) {
-> +			xe_dbg(hwmon->xe, "invalid PWM value %ld read for fan %d\n", pwm, channel);
-> +			ret = -ERANGE;
-> +			goto unlock;
-> +		}
-> +		/* Speed is cached in percent, so the 0..255 round trip may be off by a step. */
-> +		*val = DIV_ROUND_CLOSEST(pwm * U8_MAX, 100);
-> +		xe_dbg(hwmon->xe, "pwm read for fan %d: %ld\n", channel, *val);
-> +		break;
-> +	default:
-> +		ret = -EOPNOTSUPP;
-> +		break;
-> +	}
-> +
-> +unlock:
-> +	mutex_unlock(&hwmon->hwmon_lock);
-> +	return ret;
-> +}
-> +
-> +static int
-> +xe_hwmon_pwm_write(struct xe_hwmon *hwmon, u32 attr, int channel, long val)
-> +{
-> +	int ret = 0;
-> +
-> +	mutex_lock(&hwmon->hwmon_lock);
-> +
-> +	switch (attr) {
-> +	case hwmon_pwm_input:
-> +		if (val < 0 || val > U8_MAX) {
-> +			xe_dbg(hwmon->xe, "pwm %ld out of range for fan %d\n", val, channel);
-> +			ret = -EINVAL;
-> +			break;
-> +		}
-> +		ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, (u8)val);
-> +		break;
-> +	default:
-> +		ret = -EOPNOTSUPP;
-> +		break;
-> +	}
-> +	mutex_unlock(&hwmon->hwmon_lock);
-> +
-> +	return ret;
-> +}
-> +
->   static umode_t
->   xe_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
->   		    u32 attr, int channel)
-> @@ -1874,6 +2229,9 @@ xe_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
->   	case hwmon_fan:
->   		ret = xe_hwmon_fan_is_visible(hwmon, attr, channel);
->   		break;
-> +	case hwmon_pwm:
-> +		ret = xe_hwmon_pwm_is_visible(hwmon, attr, channel);
-> +		break;
->   	default:
->   		ret = 0;
->   		break;
-> @@ -1903,6 +2261,8 @@ xe_hwmon_read(struct device *dev, enum hwmon_sensor_types type, u32 attr,
->   		return xe_hwmon_energy_read(hwmon, attr, channel, val);
->   	case hwmon_fan:
->   		return xe_hwmon_fan_read(hwmon, attr, channel, val);
-> +	case hwmon_pwm:
-> +		return xe_hwmon_pwm_read(hwmon, attr, channel, val);
->   	default:
->   		return -EOPNOTSUPP;
->   	}
-> @@ -1921,6 +2281,8 @@ xe_hwmon_write(struct device *dev, enum hwmon_sensor_types type, u32 attr,
->   		return xe_hwmon_power_write(hwmon, attr, channel, val);
->   	case hwmon_curr:
->   		return xe_hwmon_curr_write(hwmon, attr, channel, val);
-> +	case hwmon_pwm:
-> +		return xe_hwmon_pwm_write(hwmon, attr, channel, val);
->   	default:
->   		return -EOPNOTSUPP;
->   	}
-> diff --git a/drivers/gpu/drm/xe/xe_pcode_api.h b/drivers/gpu/drm/xe/xe_pcode_api.h
-> index 2308e5464082..bf321ed19251 100644
-> --- a/drivers/gpu/drm/xe/xe_pcode_api.h
-> +++ b/drivers/gpu/drm/xe/xe_pcode_api.h
-> @@ -86,9 +86,12 @@
->   #define     MEMORY_CONFIG_SUBCOMMAND_READ_MAX_FREQUENCY 0x1
->   
->   #define   FAN_SPEED_CONTROL			0x7D
-> +#define     FSC_WRITE_NUM_FAN_CONTROL_POINTS	0x0
-> +#define     FSC_WRITE_FAN_TABLE			0x1
->   #define     FSC_READ_MAX_FAN_RPS		0x3
->   #define     FSC_READ_NUM_FANS			0x4
->   #define     FSC_READ_STOCK_FAN_CONTROL_POINTS	0x5
-> +#define     FSC_READ_USER_FAN_CONTROL_POINTS	0x6
->   #define     FSC_READ_FAN_TABLE			0x7
->   #define     FAN_CONTROL_POINT_TEMP_MASK		REG_GENMASK(7, 0)
->   #define     FAN_CONTROL_POINT_SPEED_MASK	REG_GENMASK(15, 8)
-LGTM:
+This looks real. TTM/Xe assumes that each page index is order-aligned.
 
-Reviewed-by: Soham Purkait <soham.purkait@intel.com>
+The __ttm_pool_alloc algorithm enforces this, and preallocation,
+defragmentation, and harvesting all follow the same paradigm.
+
+An interrupted restore can break this assumption. My plan is to reduce
+the maximum order during restore based on the starting offset (for
+example, a restore beginning at index 256 would have a maximum order of
+8), so that restores continue to follow the existing index/order
+alignment paradigm.
+
+Matt
+
+> > @@ -821,6 +964,7 @@ struct ttm_pool_alloc_iter {
+> >  	struct ttm_tt *tt;
+> >  	const struct ttm_operation_ctx *ctx;
+> >  	struct ttm_pool_alloc_state *alloc;
+> > +	struct ttm_tt *defrag_old_tt;
+> >  	unsigned int beneficial_order;
+> >  	gfp_t gfp_flags;
+> >  
+> > @@ -829,9 +973,50 @@ struct ttm_pool_alloc_iter {
+> >  	enum ttm_caching page_caching;
+> >  	bool allow_pools;
+> >  	bool fail_beneficial;
+> > +	unsigned int alloc_count;
+> > +	pgoff_t old_cursor;
+> >  	struct page *p;
+> >  };
+> 
+> [Severity: Low]
+> struct ttm_pool_alloc_iter has a kernel-doc comment block above it, so
+> adding defrag_old_tt, alloc_count, and old_cursor without @member
+> descriptions triggers scripts/kernel-doc warnings under W=1.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=7
