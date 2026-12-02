@@ -2,53 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11049606A32C
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40B3606A32C
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EYL0ATq5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mvKR+Xyv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C784710E048;
-	Wed,  2 Dec 2026 18:58:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B9E0D112450;
+	Wed,  2 Dec 2026 18:58:09 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E730A10E048
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C4E2611243F
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796237882; x=1827773882;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=sA5zKLp6HiX1/XwOUGFXoRRqLUSZXVfwGvLB7n0dMLM=;
- b=EYL0ATq5GmuMyY4Y49f9rDuXT2FlwMV0Byop1dHZMgschLSYG4NVFXA8
- IyqoUlXhtvMRESDJ05NG5s21utM2B0ospwbGCuWWMKOn9GbZ/TN5l9ioZ
- 1Oi/u8UJ7wLEmLMCXR9WKAjZyUBQtiKB972qwzxqr6w5qDUSBq/mIZlDt
- KsB4BODakPrLuL6e4NllU3lf5l5E5+rzwkQrvePS4GbUQ3XReyVpaawRQ
- CEBIH51DGxDti+c/zfy0kP7+hOVYb+BPFO+mEZRwUZqw1Ci4tAevPTWuf
- 3gJFc0bKM4rzwDiS7dGx7gdHloQ+KlzstDdqHR6eFqc7hC8/R/gfQPyEl g==;
-X-CSE-ConnectionGUID: NBsOmU8BTuOJwZE4U5scVg==
-X-CSE-MsgGUID: duPzb+l0Q32R5pJX4KFkQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071146"
+ t=1796237883; x=1827773883;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=GMbeXTxR6K5KASUJ0TEkPIw+9ldonKFW97pfps8hyyw=;
+ b=mvKR+Xyvl+nbf0T8Q3mBlxZHCsaRJ8vPfNoCLh+9/92GT7GNaKWA9+RD
+ mwOecZgodlQj29IPvUvpLNzqSStRtQT6x4RedL5dbL50QlP8Ry9UCpDX5
+ xA2zXgS3T0bIoAVVH6irBg5QJK+qERSTi8BcNsxZ9+DyrqRItmqt8Njvc
+ 8w5pVD7rWxHPc63XjRsUexx32vksFD995+9ntdAxYM1/tqb92wHZHxI1g
+ /1ta8x3z58VhAByHQxg6HuKB9AFDy3601vTdwbkd53b0elr/nsAFSNqch
+ sRYfI1XMVSYqewJOze3r0LmdFqLNmPpGga/I3s3PuuERzTY7Jk4rva/fd A==;
+X-CSE-ConnectionGUID: KGOOI/XRRAOO3gsp2t60sA==
+X-CSE-MsgGUID: /SGP48kyTBuMJJxetvdnhA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071150"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5071146"
+   d="scan'208";a="5071150"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:01 -0800
-X-CSE-ConnectionGUID: TRpCcILOTWewXS+J+/bFMQ==
-X-CSE-MsgGUID: TQ9L4Xc8RTyONoHDwMb2Mg==
+ 02 Dec 2026 10:58:03 -0800
+X-CSE-ConnectionGUID: L6wCE5CKRaq34lgOvt13ow==
+X-CSE-MsgGUID: +26TdsGwSzu8q9FpR8oP5w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615229"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615263"
 Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:57:57 -0800
+ 02 Dec 2026 10:58:00 -0800
 From: Karthik Poosa <karthik.poosa@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
  raag.jadav@intel.com, riana.tauro@intel.com, sk.anirban@intel.com,
  mallesh.koujalagi@intel.com, soham.purkait@intel.com,
  ravi.kishore.koppuravuri@intel.com, Karthik Poosa <karthik.poosa@intel.com>
-Subject: [PATCH v8 00/11] drm/xe/hwmon: Add fan control support
-Date: Thu,  3 Dec 2026 00:29:30 +0530
-Message-Id: <20261202185941.1774272-1-karthik.poosa@intel.com>
+Subject: [PATCH v8 01/11] drm/xe/hwmon: Rename has_fan_control to has_fan
+Date: Thu,  3 Dec 2026 00:29:31 +0530
+Message-Id: <20261202185941.1774272-2-karthik.poosa@intel.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202185941.1774272-1-karthik.poosa@intel.com>
+References: <20261202185941.1774272-1-karthik.poosa@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -62,206 +64,105 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds Intel Xe fan control through the hwmon sysfs ABI: fan
-maximum speed, direct PWM control, mode selection and programmable fan
-curves. Supported platforms are BMG in this series.
+The existing has_fan_control flag currently indicates that the device has
+a fan and is used to expose the corresponding hwmon fanX_input attribute.
+It does not specifically indicate support for controlling the fan.
 
-Each fan has a stock table read from firmware and a user table cached in
-the driver and written back through PCODE.
+Rename has_fan_control to has_fan to reflect its actual purpose and avoid
+conflating fan presence with fan control capability.
 
-Fan control flows across system and runtime suspend-resume and late-binding
-flows also handled.
+The has_fan_control flag will be added in later patches where fan
+control support is introduced.
 
-Series overview
+No functional change.
 
- 01 Rename has_fan_control to has_fan.
- 02 Initialize fan-control backend and table cache
-    Read the fan enable mask and stock fan tables.
- 03 Expose fanN_max
-    Maximum fan speed in RPM.
- 04 Add ordered write batch helper
-    PCODE helper that writes a fan table without interleaved mailbox
-    commands.
- 05 Expose pwm[1-3]
-    Constant duty cycle in the hwmon 0..255 range.
- 06 Expose pwm[1-3]_enable
-    0 = full speed, 1 = manual user table, 2 = firmware automatic.
- 07 Enable fan curve control support
-    pwm[1-3]_auto_point[1-10]_{temp,pwm}.
- 08 Expose tjmax_fan_control_enable device sysfs
- 09 Restore fan user tables after resume
- 10 Refresh fan data after late binding
- 11 Add kernel-doc for fan control
+Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
+---
+ drivers/gpu/drm/xe/xe_device_types.h | 4 ++--
+ drivers/gpu/drm/xe/xe_hwmon.c        | 2 +-
+ drivers/gpu/drm/xe/xe_pci.c          | 6 +++---
+ drivers/gpu/drm/xe/xe_pci_types.h    | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
 
-The ABI is documented in
-Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon and
-Documentation/ABI/testing/sysfs-driver-intel-xe-gpu.
-
-Usage
-
-Read fan speed and max RPM:
-  cat /sys/class/hwmon/hwmonX/fan1_input
-  cat /sys/class/hwmon/hwmonX/fan1_max
-
-Manual mode with a fixed PWM:
-  echo 1 > /sys/class/hwmon/hwmonX/pwm1_enable
-  echo 120 > /sys/class/hwmon/hwmonX/pwm1
-
-Back to firmware automatic control:
-  echo 2 > /sys/class/hwmon/hwmonX/pwm1_enable
-
-Program a 3-point fan curve:
-  echo 1 > /sys/class/hwmon/hwmonX/pwm1_enable
-  echo 30000 > /sys/class/hwmon/hwmonX/pwm1_auto_point1_temp
-  echo 50 > /sys/class/hwmon/hwmonX/pwm1_auto_point1_pwm
-  echo 60000 > /sys/class/hwmon/hwmonX/pwm1_auto_point2_temp
-  echo 120 > /sys/class/hwmon/hwmonX/pwm1_auto_point2_pwm
-  echo 85000 > /sys/class/hwmon/hwmonX/pwm1_auto_point3_temp
-  echo 200 > /sys/class/hwmon/hwmonX/pwm1_auto_point3_pwm
-  echo 0 > /sys/class/hwmon/hwmonX/pwm1_auto_point4_temp
-  echo 0 > /sys/class/hwmon/hwmonX/pwm1_auto_point4_pwm
-
-Notes
- - Package temperature (temp2_input) is the fan table temperature
-   reference.
- - Fans start in pwmN_enable = 2 after probe. pwmN and curve point
-   writes need pwmN_enable = 1.
- - A curve has 2 to 10 points. Temperature must increase and PWM must
-   not decrease from one point to the next.
- - Curve writes are staged and committed once point K+1 is (0, 0) or
-   all 10 points are set. A completing write that fails drops all
-   staged points.
- - The user curve is kept across pwmN_enable 0 and 2 and re-applied
-   when switching back to 1.
- - If firmware does not accept a user table, the fan falls back to
-   pwmN_enable = 2.
-
-v2:
- - Add kernel-doc for fan control.
- - Save/restore the user fan table across suspend/resume.
- - Refresh fan info after late binding; keep the user's PWM mode.
- - Show stock table points in the curve attributes when pwmN_enable = 2.
-
-v3:
- - Address v2 review comments.
- - Add an ordered PCODE write batch helper.
- - Support a variable number of fan curve points.
- - Add missing failure checks.
- - Use only 2 fan curve points when setting pwmN.
-
-v4:
- - Address v3 https://patchwork.freedesktop.org/series/176241/ review
-   comments. (Soham)
- - Clamp oversized fan masks and stock tables; continue when one fan's
-   stock table fails to read.
- - Clear cached values on failed pcode reads.
- - Use percent for fan speed and clamp min PWM to 100%.
- - Fail pwmN writes if pcode reports the wrong user point count.
- - Create fan curve attributes at probe time; add the (0, 0) end
-   marker; points must not decrease.
- - Document pwmN_enable values and the curve rules.
- - Call the system PM hooks from xe_device_suspend()/xe_device_resume(),
-   which also covers FLR; check d3cold only for runtime PM.
- - Fix the late binding firmware ID check; start fans enabled after
-   late binding in automatic mode.
- - Rebase on drm-xe-next; update the ABI Date and KernelVersion.
-
-v5:
- - Address review comments on v4 patch
-   https://patchwork.freedesktop.org/series/179435/ from sashiko.
- - Add new sysfs tjmax_fan_control_enable for enable/disable of
-   tjmax fan control.
- - Move CRI fan control support out of this patch series.
- - Add kgdoc patch at the end of the patch series.
-
-v6:
- - Address v5 https://patchwork.freedesktop.org/series/179435/ review
-   comments. (Soham, sashiko)
- - Report the active PWM from pwmN: PMT on BMG, otherwise interpolated
-   from the active fan table; 100 in full speed mode; -ENODATA while
-   the fan control mode is not established.
- - Keep the cached user curve across pwmN_enable 0 and 2; full speed
-   no longer overwrites it. Remove the redundant is_full_speed flag.
- - Write and verify all user tables through one helper that falls back
-   to stock control on failure. Reject tables with fewer than two
-   points or non-increasing temperatures before writing to firmware.
- - Hide pwmN_auto_point* without a stock table, return -ENODATA from
-   them while the mode is not established, and document them in the
-   ABI. Keep staged curve points when the user table is re-applied.
- - Explain why fan table writes must not be interleaved with other
-   mailbox commands, and the pcode lock hold time.
- - Do not flush the late binding work from resume, which could deadlock
-   against the MEI device resume.
- - Keep the previous stock table and max RPM if the refresh after late
-   binding fails; re-program user tables of fans in manual or full
-   speed mode after late binding.
- - Unregister the hwmon device outside registration_lock to avoid a
-   deadlock with late binding work.
- - tjmax_fan_control_enable: do not expose on SR-IOV VFs, report only
-   the enable bit, drop the probe-time visibility read and use one
-   wording in the commit message, ABI and DOC comment.
- - Align enum kernel-doc with the ABI, add debug logs before -EINVAL
-   returns and use "late binding" consistently.
- - Update the fan ABI Date to December 2026.
-
-v7:
- - Rebase.
- - Reorder the TjMax sysfs, suspend/resume, late-binding, and documentation
-   patches.
- - 01: Return an error only if no fan has a readable stock table; skip
-   unsupported fan-control reads on DG2 and remove the stale min-PWM note.
- - 04: Move fan-table batch construction and verification into the shared
-   commit helper; reduce invalid PWM read logging to debug and require a
-   usable stock table for pwm visibility. (Badal)
- - 05: Reuse the commit helper for mode changes; return -ENODATA for
-   uninitialized BMG PWM reads; simplify user-table cache updates. (Badal)
- - 06: Refactor curve control to use the table helpers moved into earlier
-   patches. (Badal)
- - 08: Preserve fan TjMax control across suspend and resume. (Soham)
- - 09: Decouple xe_hwmon and xe_late_bind_fw using a worker. (Badal)
- - 10: Update documentation as per the above changes.
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index e4e2fba44c8e..3df4b7e83566 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -175,8 +175,8 @@ struct xe_device {
+ 		u8 has_driver_cper:1;
+ 		/** @info.has_drm_ras: Device supports drm_ras (Reliability, Availability, Serviceability) */
+ 		u8 has_drm_ras:1;
+-		/** @info.has_fan_control: Device supports fan control */
+-		u8 has_fan_control:1;
++		/** @info.has_fan: Device supports fan */
++		u8 has_fan:1;
+ 		/** @info.has_fixed_vram_channels: Device has fixed VRAM temperature channels */
+ 		u8 has_fixed_vram_channels:1;
+ 		/** @info.has_flat_ccs: Whether flat CCS metadata is used */
+diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+index cb2387dd0325..46cf58ff1b5b 100644
+--- a/drivers/gpu/drm/xe/xe_hwmon.c
++++ b/drivers/gpu/drm/xe/xe_hwmon.c
+@@ -1634,7 +1634,7 @@ xe_hwmon_fan_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
+ {
+ 	u32 uval = 0;
  
-v8:
- - Address review comments from sashiko.
- - Add new patch at the start to rename .has_fan_control to .has_fan.
-   .has_fan_control will be now used only for fan control only.
+-	if (!hwmon->xe->info.has_fan_control)
++	if (!hwmon->xe->info.has_fan)
+ 		return 0;
  
-Karthik Poosa (11):
-  drm/xe/hwmon: Rename has_fan_control to has_fan
-  drm/xe/hwmon: Initialize fan-control backend and table cache
-  drm/xe/hwmon: Expose fanN_max
-  drm/xe/pcode: Add ordered write batch helper
-  drm/xe/hwmon: Expose pwm[1-3]
-  drm/xe/hwmon: Expose pwm[1-3]_enable
-  drm/xe/hwmon: Enable fan curve control support
-  drm/xe: Expose tjmax_fan_control_enable device sysfs
-  drm/xe/hwmon: Restore fan user tables after resume
-  drm/xe/hwmon: Refresh fan data after late binding
-  drm/xe/hwmon: Add kernel-doc for fan control
-
- .../ABI/testing/sysfs-driver-intel-xe-gpu     |   20 +
- .../ABI/testing/sysfs-driver-intel-xe-hwmon   |   82 +
- drivers/gpu/drm/xe/regs/xe_pmt.h              |    5 +
- drivers/gpu/drm/xe/xe_device.c                |    6 +
- drivers/gpu/drm/xe/xe_device_sysfs.c          |   63 +
- drivers/gpu/drm/xe/xe_device_types.h          |    2 +
- drivers/gpu/drm/xe/xe_hwmon.c                 | 1746 +++++++++++++++--
- drivers/gpu/drm/xe/xe_hwmon.h                 |    6 +
- drivers/gpu/drm/xe/xe_pci.c                   |    4 +-
- drivers/gpu/drm/xe/xe_pci_types.h             |    1 +
- drivers/gpu/drm/xe/xe_pcode.c                 |   49 +
- drivers/gpu/drm/xe/xe_pcode.h                 |   12 +
- drivers/gpu/drm/xe/xe_pcode_api.h             |   11 +
- drivers/gpu/drm/xe/xe_pm.c                    |   12 +-
- 14 files changed, 1838 insertions(+), 181 deletions(-)
-
+ 	switch (attr) {
+diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+index 0c6bc82d917b..f439e7a71090 100644
+--- a/drivers/gpu/drm/xe/xe_pci.c
++++ b/drivers/gpu/drm/xe/xe_pci.c
+@@ -373,7 +373,7 @@ static const struct xe_device_desc dg2_desc = {
+ 
+ 	DG2_FEATURES,
+ 	.has_display = true,
+-	.has_fan_control = true,
++	.has_fan = true,
+ 	.has_mbx_power_limits = false,
+ };
+ 
+@@ -430,7 +430,7 @@ static const struct xe_device_desc bmg_desc = {
+ 	PLATFORM(BATTLEMAGE),
+ 	.dma_mask_size = 46,
+ 	.has_display = true,
+-	.has_fan_control = true,
++	.has_fan = true,
+ 	.has_fixed_vram_channels = true,
+ 	.has_flat_ccs = 1,
+ 	.has_mbx_power_limits = true,
+@@ -826,7 +826,7 @@ static int xe_info_init_early(struct xe_device *xe,
+ 	xe->info.has_device_uid = desc->has_device_uid;
+ 	xe->info.has_driver_cper = desc->has_driver_cper;
+ 	xe->info.has_drm_ras = desc->has_drm_ras;
+-	xe->info.has_fan_control = desc->has_fan_control;
++	xe->info.has_fan = desc->has_fan;
+ 	xe->info.has_fixed_vram_channels = desc->has_fixed_vram_channels;
+ 	/* runtime fusing may force flat_ccs to disabled later */
+ 	xe->info.has_flat_ccs = desc->has_flat_ccs;
+diff --git a/drivers/gpu/drm/xe/xe_pci_types.h b/drivers/gpu/drm/xe/xe_pci_types.h
+index 177b963bfc5a..aab3812db1ae 100644
+--- a/drivers/gpu/drm/xe/xe_pci_types.h
++++ b/drivers/gpu/drm/xe/xe_pci_types.h
+@@ -44,7 +44,7 @@ struct xe_device_desc {
+ 	u8 has_device_uid:1;
+ 	u8 has_driver_cper:1;
+ 	u8 has_drm_ras:1;
+-	u8 has_fan_control:1;
++	u8 has_fan:1;
+ 	u8 has_fixed_vram_channels:1;
+ 	u8 has_flat_ccs:1;
+ 	u8 has_gsc_nvm:1;
 -- 
 2.34.1
 
