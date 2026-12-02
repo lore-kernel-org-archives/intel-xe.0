@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8EE606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3128B606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QMWk7AGl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Inr+QBpr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E7D6010E048;
-	Wed,  2 Dec 2026 18:58:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC9A5112450;
+	Wed,  2 Dec 2026 18:58:27 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A09311244F
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 488FE11243F
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796237899; x=1827773899;
+ t=1796237902; x=1827773902;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=+minNcURdd1fWE7KDetN+m/2c6cXmQK7M+efWy4jfLc=;
- b=QMWk7AGle4byqy2ZPDP8Vg4A+s5x4jz/xTBNXGglCsqJAd7ZijriCDJX
- 3V1abUAIOnytRZ6u6R6ysn34MMi2ulYQxaHcLq+DKjvbnmSrsRP0aUiXq
- tMBCnvsmSJVf+64PLxOhwY2rw1LLPLIUwlmfs8N9Cn+v31lOnvEQ7C8MR
- Dc6RfbyLdA/2P4Pqm3Q5GJQ0IJn022Tq1hz/jhWmBHW8l/fch2yqzSN+w
- TZoqljSG7/+BKUzbGXHbSXX/GCmaHpnQVgRbIXzDsHZMxtjJ2S8Ygrp5w
- PlvsPeCNBfBqr0tKk128QRrjWV2TxD2VatkPxRxXMDb+cPlKMYYzqLdcO w==;
-X-CSE-ConnectionGUID: TcngSLStS82w4whZXipqgA==
-X-CSE-MsgGUID: 5clLPsvvTAen5Ie5dY+4RA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071171"
+ bh=xP/JeAEeAA9fQshOhVk4UDXvMXt5QIpRpUBtaA83LzY=;
+ b=Inr+QBprgIVWUzaq8HWqC9MMgj+v1CL0V4ad5q9b18+8Gjhp34dIWzh3
+ sBx/2QcjtkYW5sQZKwojawv4DBKgs1MC5dQrj7pXa+uZnRe+R+MzghmS4
+ MpOr9QlzAFiGAlUunMp+2/U7lf9ltGIVhQHdK0KR8o9dkxM3ZMstzdojx
+ uQe/IWxDr22BGX429qzgF9I8R0Zmz1mmJZBRzJEs9fuX9K/+lz8FGI/+k
+ zH14tUcg06lXGFW90L5jY5n2tDreGNGRW+dr9Z9l+5BojgxP2WRYgYeYL
+ yN7LoDKadkjXzr7YcJpMZHshLHqrQvA9Tuo1Be4tuDiCVmQqK2Gabpt5x g==;
+X-CSE-ConnectionGUID: Q6pCVTCsRYGFjgY5wA+/nw==
+X-CSE-MsgGUID: ovWVZXxRSxmTXOvxnUNDNw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071174"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5071171"
+   d="scan'208";a="5071174"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:19 -0800
-X-CSE-ConnectionGUID: 8c9Pd48TTba9z2trNt9WHw==
-X-CSE-MsgGUID: Gd3N1n4uS02vcRYmHozFSQ==
+ 02 Dec 2026 10:58:22 -0800
+X-CSE-ConnectionGUID: pnaVbAqUS4OBa0Ei9SQoCA==
+X-CSE-MsgGUID: sZcnY4tfTZK9/90PzEDS7Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615324"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615332"
 Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:16 -0800
+ 02 Dec 2026 10:58:19 -0800
 From: Karthik Poosa <karthik.poosa@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
  raag.jadav@intel.com, riana.tauro@intel.com, sk.anirban@intel.com,
  mallesh.koujalagi@intel.com, soham.purkait@intel.com,
  ravi.kishore.koppuravuri@intel.com, Karthik Poosa <karthik.poosa@intel.com>
-Subject: [PATCH v8 06/11] drm/xe/hwmon: Expose pwm[1-3]_enable
-Date: Thu,  3 Dec 2026 00:29:36 +0530
-Message-Id: <20261202185941.1774272-7-karthik.poosa@intel.com>
+Subject: [PATCH v8 07/11] drm/xe/hwmon: Enable fan curve control support
+Date: Thu,  3 Dec 2026 00:29:37 +0530
+Message-Id: <20261202185941.1774272-8-karthik.poosa@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202185941.1774272-1-karthik.poosa@intel.com>
 References: <20261202185941.1774272-1-karthik.poosa@intel.com>
@@ -71,18 +71,17 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose pwm[1-3]_enable to control the fan operating mode through
-the hwmon interface.
+Expose curve-point temperature and pwm controls via
+pwmF_auto_point[P]_temp and pwmF_auto_point[P]_pwm, where
+F is the fan number and P is the fan curve point number.
+Each fan curve point has a temperature and a pwm attribute.
 
-Mode 0 forces the fan to run at full speed.
-Mode 1 enables user fan-table control.
-Mode 2 restores firmware-controlled fan management.
+Stage writes until the curve ends with a (0, 0) marker or all points are
+supplied. Validate the curve before programming it; on firmware rejection,
+attempt to restore stock mode and return an error.
 
-pwm[1-3] writes now require pwm[1-3]_enable to be 1 first. Since fans
-start in mode 2 after probe, a pwm[1-3] write without selecting manual
-mode is rejected with -EINVAL.
-
-Document pwm[1-3]_enable in the Xe hwmon ABI.
+Update Xe hwmon ABI documentation for pwm auto point temperature
+attributes.
 
 Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
@@ -91,418 +90,562 @@ Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
 v2:
  - Use xe helpers for dmesg logs.
  - Update kernel version in Xe hwmon documentation.
- - Correct level of some dmesg logs.
+ - Correct debug level of some dmesg logs.
 
 v3:
- - Each pwm_enable mode now sets its own state; drop the redundant
-   post-switch pwm_enable_mode/is_full_speed update. (Badal)
- - Fix misindented dead assignment in the stock-table branch.
- - Make error handling consistent across pwm_enable modes. (Badal)
- - Document the pwm[1-3] manual-mode write precondition in the ABI. (Badal)
- - Use xe_pcode_write() instead of the timeout variant api as it is not
-   needed.
+ - Allow variable fan curve points from >=2 to MAX_FAN_CONTROL_POINTS.
+ - Expose all MAX_FAN_CONTROL_POINTS fan-curve slots so users can extend
+   a short fan table.
+ - Stage temp/PWM pairs without changing the active curve. Commit at a
+   (0, 0) end marker or after all MAX_FAN_CONTROL_POINTS pairs.
+ - Write the points together, verify the firmware count, then update the
+   active cache.
 
 v4:
- - Rebase on reworked pwm[1-3] patch.
- - Clamp min PWM to 100% when activating the user table, since fan
-   table speed is in percent.
- - Drop redundant channel range check in pwm write.
- - Use tab indentation and update Date and KernelVersion to November
-   2026 and 7.5 in the pwm[1-3]_enable ABI entry.
+ - Use the two-argument IS_FAN_ENABLED() after rebase.
+ - Fix kernel-doc for nested staged fan_table members.
+ - Use "speed" for percent values and "pwm" only for the 0..255 sysfs
+   value. (Soham)
+ - Use u32 for the point index in xe_hwmon_commit_user_fan_table(). (Soham)
+ - Fix comment to say curve points must not decrease. (Soham)
+ - Add debug logs before -EINVAL returns. (Soham)
+ - Drop inline from xe_hwmon_get_active_fan_table(). (Soham)
+ - Use reverse xmas tree ordering for local variables. (Soham)
+ - Rename xe_hwmon_get_u8_from_sysfs() to xe_hwmon_sysfs_to_hw_val().
+   (Soham)
+ - Use if/else if/else for value selection in pwm auto point show. (Soham)
+ - Create the fan curve sensor attributes at probe time instead of 60
+   static definitions. (Soham)
+ - Clamp min PWM to 100% and reject pwm values above 100% speed.
+ - Use xe helpers for logs in the auto point store functions.
 
 v5:
- - Address review comments from sashiko.
- - Avoid returning pwm[1-3]_enable as XE_FAN_PWM_MANUAL_USER_TABLE, when
-   setting to full speed mode. (sashiko)
- - Set default pwm[1-3]_enable to XE_FAN_PWM_AUTO_STOCK_TABLE after
-   probe. (sashiko)
- - Make pwm[1-3]_enable visible only if stock fan table has valid point
-   count.
- - Add flag XE_FAN_PWM_UNINITIALIZED.
- - Fall back to the stock table if firmware does not accept a table.
+ - Address review comments from Sashiko.
+ - Remove min_pwm as it is not available.
+ - Read back the user point count after curve programming and fall back
+   to stock control when firmware does not accept it.
 
 v6:
-- Remove is_full_speed as it is redundant with pwm_enable_mode now.
-- Rename xe_hwmon_get_stock_table_pwm() to xe_hwmon_get_active_table_pwm().
-- Avoid overwriting user table cache for full speed.
-- Align pwm_enable mode kernel-doc with the ABI wording. (Soham)
-- Add debug logs before -EINVAL returns. (Soham)
-- Note the pwm[1-3] write precondition in the commit message. (Soham)
+ - Require strictly increasing temperatures across curve points, as
+   firmware rejects equal temperatures.
+ - Reject tables with fewer than MIN_FAN_CONTROL_POINTS before writing
+   to firmware.
+ - Expose pwmN_auto_point* only when the fan has a stock table, like
+   pwmN_enable.
+ - Return -ENODATA from pwmN_auto_point* reads while the fan control
+   mode is not established, like pwmN and pwmN_enable.
+ - Add the missing ABI documentation for pwm[1-3]_auto_point[1-10]_temp
+   and pwm[1-3]_auto_point[1-10]_pwm.
+ - Use reverse xmas tree ordering in xe_hwmon_activate_user_fan_table().
+   (Soham)
+ - Drop the else after return in xe_hwmon_get_active_fan_table().
+   (Soham)
+ - Keep staged curve points when the user table is re-applied on
+   resume or after late binding; clear them only on pwm_enable writes.
+   (sashiko)
+ - Document that a failed completing curve write drops all staged
+   points. (Soham)
 
 v7:
- - Use xe_hwmon_commit_user_fan_table() helper in
-   xe_hwmon_activate_user_fan_table() for table update. (Badal)
- - Return -ENODATA from pwm[1-3] reads on BMG too while the fan control
-   mode is not established. (sashiko)
- - Add debug log if fan control mode is uninitialized. (Rodrigo)
- - Made source_table const in xe_hwmon_commit_user_fan_table().
- - Added a user_table pointer for stock-table cache updates.
- - Avoided redundant cache updates when the source is already
-   USER_FAN_TABLE.
+ - xe_hwmon_commit_user_fan_table() and xe_hwmon_activate_user_fan_table()
+   are moved to previous patches. Refactor this patch accordingly.
 
- .../ABI/testing/sysfs-driver-intel-xe-hwmon   |  19 ++
- drivers/gpu/drm/xe/xe_hwmon.c                 | 196 +++++++++++++++---
- 2 files changed, 187 insertions(+), 28 deletions(-)
+ .../ABI/testing/sysfs-driver-intel-xe-hwmon   |  46 +++
+ drivers/gpu/drm/xe/xe_hwmon.c                 | 361 +++++++++++++++++-
+ 2 files changed, 394 insertions(+), 13 deletions(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-index 34c50f13f0b4..dbf2c6d01376 100644
+index dbf2c6d01376..81c0c8217d4a 100644
 --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
 +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-@@ -354,4 +354,23 @@ Contact:	intel-xe@lists.freedesktop.org
- Description:	RW. Target fan PWM duty value in the range 0..255, where 255
- 		is 100% fan speed.
+@@ -374,3 +374,49 @@ Description:	RW. Fan control mode selector.
+ 		from the firmware stock curve.
  
-+		Writing requires the corresponding pwm[1-3]_enable to be set to
-+		1 (manual user-table mode) first; otherwise the write is
-+		rejected with -EINVAL.
+ 		Only supported for particular Intel Xe graphics platforms.
 +
-+		Only supported for particular Intel Xe graphics platforms.
-+
-+What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/pwm[1-3]_enable
++What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/pwm[1-3]_auto_point[1-10]_temp
 +Date:		December 2026
 +KernelVersion:	7.5
 +Contact:	intel-xe@lists.freedesktop.org
-+Description:	RW. Fan control mode selector.
++Description:	RW. Temperature of fan curve point in millidegree Celsius.
 +
-+		Use value 0 to run fans at full speed. Use value 1 to enable
-+		user table control and value 2 to use firmware default behavior.
++		Reads return the point of the stock fan curve when
++		pwm[1-3]_enable is 2 and of the user fan curve otherwise. Unused
++		points read 0. Reads fail with -ENODATA while the fan control
++		mode is not established.
 +
-+		The user fan curve is kept across modes 0 and 2, and re-applied
-+		when switching back to 1. Without a user curve, mode 1 starts
-+		from the firmware stock curve.
++		Writes stage the user curve point and require pwm[1-3]_enable
++		to be 1; otherwise they are rejected with -EINVAL. See
++		pwm[1-3]_auto_point[1-10]_pwm for how the curve is committed.
 +
- 		Only supported for particular Intel Xe graphics platforms.
++		Only supported for particular Intel Xe graphics platforms.
++
++What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/pwm[1-3]_auto_point[1-10]_pwm
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	intel-xe@lists.freedesktop.org
++Description:	RW. Fan PWM duty of fan curve point in the range 0..255, where
++		255 is 100% fan speed. Firmware stores the duty in percent, so
++		reads return the value rounded to the nearest percent step.
++
++		Reads return the point of the stock fan curve when
++		pwm[1-3]_enable is 2 and of the user fan curve otherwise. Unused
++		points read 0. Reads fail with -ENODATA while the fan control
++		mode is not established.
++
++		Writes stage the user curve point and require pwm[1-3]_enable
++		to be 1; otherwise they are rejected with -EINVAL. Nonzero
++		values are kept at least 1%.
++
++		The staged curve is programmed once points 1..K all have both a
++		temperature and a PWM value and either point K+1 is set to
++		temperature 0 and PWM 0, or K is 10. The end marker is not part
++		of the curve. The curve needs at least two points, temperature
++		must increase and PWM must not decrease from one point to the
++		next; otherwise the completing write fails with -EINVAL. A
++		completing write that fails drops all staged points. If
++		firmware does not accept the curve, the fan falls back to
++		pwm[1-3]_enable 2 and the write fails.
++
++		Only supported for particular Intel Xe graphics platforms.
 diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index 411bd8542f7d..651b9e2827ae 100644
+index 651b9e2827ae..d91b92fb741f 100644
 --- a/drivers/gpu/drm/xe/xe_hwmon.c
 +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -139,6 +139,20 @@ struct xe_hwmon_energy_info {
- 	long accum_energy;
- };
+@@ -174,6 +174,11 @@ enum fan_table_type {
+ /* Minimum number of points required for a user fan table. */
+ #define MIN_FAN_CONTROL_POINTS	2
  
-+/**
-+ * enum xe_fan_pwm_enable_mode - fan PWM enable modes
-+ */
-+enum xe_fan_pwm_enable_mode {
-+	/** @XE_FAN_PWM_FULL_SPEED: run the fan at full speed */
-+	XE_FAN_PWM_FULL_SPEED = 0,
-+	/** @XE_FAN_PWM_MANUAL_USER_TABLE: user table control */
-+	XE_FAN_PWM_MANUAL_USER_TABLE = 1,
-+	/** @XE_FAN_PWM_AUTO_STOCK_TABLE: firmware default behavior using the stock table */
-+	XE_FAN_PWM_AUTO_STOCK_TABLE = 2,
-+	/** @XE_FAN_PWM_UNINITIALIZED: fan control mode is not established */
-+	XE_FAN_PWM_UNINITIALIZED = 0xff,
-+};
++/* pwmN_auto_pointM_temp and pwmN_auto_pointM_pwm for every curve point of a fan. */
++#define XE_CURVE_ATTRS_PER_FAN	(2 * MAX_FAN_CONTROL_POINTS)
++#define XE_CURVE_ATTRS		(FAN_MAX * XE_CURVE_ATTRS_PER_FAN)
++#define XE_CURVE_ATTR_NAME_LEN	sizeof("pwmN_auto_pointNN_temp")
 +
- /**
-  * enum fan_table_type - fan table types tracked per fan
-  */
-@@ -190,6 +204,8 @@ struct xe_hwmon_fan_info {
+ /* Fan control point index: bit31 selects fan table type; bits30:0 control point index. */
+ #define FCP_INDEX(table_type, point_num) (((u32)(table_type) << 31) | \
+ 						((u32)(point_num) & GENMASK(30, 0)))
+@@ -201,6 +206,12 @@ struct xe_hwmon_fan_info {
+ 			/** @fan_table.fcp.speed: fan speed in percentage */
+ 			u8 speed;
+ 		} fcp[MAX_FAN_CONTROL_POINTS];
++		/** @fan_table.staged_fcp: curve supplied via sysfs but not yet committed */
++		struct fan_control_point staged_fcp[MAX_FAN_CONTROL_POINTS];
++		/** @fan_table.temp_staged: bitmask of temperature fields supplied via sysfs */
++		u16 temp_staged;
++		/** @fan_table.speed_staged: bitmask of speed fields supplied via sysfs */
++		u16 speed_staged;
  	} fan_table[FAN_TABLE_MAX];
  	/** @max_rps: maximum fan RPS */
  	u32 max_rps;
-+	/** @pwm_enable_mode: current xe_fan_pwm_enable_mode */
-+	u8 pwm_enable_mode;
+@@ -266,6 +277,16 @@ struct xe_hwmon {
+ 	u32 pl2_on_boot[CHANNEL_MAX];
+ 	/** @temp: Temperature info */
+ 	struct xe_hwmon_thermal_info temp;
++	/** @curve_sda: fan curve sensor attributes */
++	struct sensor_device_attribute curve_sda[XE_CURVE_ATTRS];
++	/** @curve_names: names of the fan curve sensor attributes */
++	char curve_names[XE_CURVE_ATTRS][XE_CURVE_ATTR_NAME_LEN];
++	/** @curve_attrs: NULL-terminated list of fan curve attributes */
++	struct attribute *curve_attrs[XE_CURVE_ATTRS + 1];
++	/** @curve_group: fan curve attribute group */
++	struct attribute_group curve_group;
++	/** @groups: NULL-terminated list of extra attribute groups */
++	const struct attribute_group *groups[3];
  };
  
- /**
-@@ -926,7 +942,9 @@ static const struct hwmon_channel_info * const hwmon_info[] = {
- 	HWMON_CHANNEL_INFO(energy, HWMON_E_INPUT | HWMON_E_LABEL, HWMON_E_INPUT | HWMON_E_LABEL),
- 	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MAX, HWMON_F_INPUT | HWMON_F_MAX,
- 			   HWMON_F_INPUT | HWMON_F_MAX),
--	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT, HWMON_PWM_INPUT, HWMON_PWM_INPUT),
-+	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
- 	NULL
+ static inline int prepare_power_limit_param2(const struct xe_hwmon *hwmon, int channel)
+@@ -910,11 +931,6 @@ static const struct attribute_group hwmon_attrgroup = {
+ 	.is_visible = xe_hwmon_attributes_visible,
  };
  
-@@ -1211,11 +1229,14 @@ static int xe_hwmon_fan_set_auto(struct xe_hwmon *hwmon, u8 fan)
- 			     PCODE_MBOX(FAN_SPEED_CONTROL, FSC_WRITE_NUM_FAN_CONTROL_POINTS, fan),
- 			     0);
- 	if (ret)
--		return ret;
+-static const struct attribute_group *hwmon_groups[] = {
+-	&hwmon_attrgroup,
+-	NULL
+-};
 -
--	fi->fan_table[USER_FAN_TABLE].point_count = 0;
-+		goto fail;
+ static const u32 hwmon_temp_config[CHANNEL_MAX + 1] = {
+ 	[CHANNEL_CARD] = HWMON_T_LABEL,
+ 	[CHANNEL_PKG] = HWMON_T_CRIT | HWMON_T_EMERGENCY | HWMON_T_INPUT |
+@@ -1397,11 +1413,324 @@ static int xe_hwmon_set_user_fan_pwm(struct xe_hwmon *hwmon, u8 fan, u8 pwm)
+ 	/* Update the user fan table cache. */
+ 	memcpy(user_table->fcp, points, sizeof(points));
+ 	user_table->point_count = MIN_FAN_CONTROL_POINTS;
++	user_table->temp_staged = 0;
++	user_table->speed_staged = 0;
+ 	xe_dbg(hwmon->xe, "applied pwm %u (%u%%) for fan %d\n", pwm, speed, fan);
  
-+	fi->pwm_enable_mode = XE_FAN_PWM_AUTO_STOCK_TABLE;
  	return 0;
+ }
+ 
++#define XE_CURVE_IDX(fan, point)	(((fan) << 8) | (point))
++#define XE_CURVE_FAN(idx)		((u8)(((idx) >> 8) & 0xff))
++#define XE_CURVE_POINT(idx)		((u8)((idx) & 0xff))
 +
-+fail:
-+	fi->pwm_enable_mode = XE_FAN_PWM_UNINITIALIZED;
-+	return ret;
- }
- 
- static int xe_hwmon_commit_user_fan_table(struct xe_hwmon *hwmon, u8 fan,
-@@ -1291,6 +1312,56 @@ static int xe_hwmon_commit_user_fan_table(struct xe_hwmon *hwmon, u8 fan,
- 	return 0;
- }
- 
-+static int xe_hwmon_activate_user_fan_table(struct xe_hwmon *hwmon, u8 fan,
-+					    bool is_full_speed, enum fan_table_type table_source)
++static int
++xe_hwmon_decode_curve_index(struct xe_hwmon *hwmon, u32 index, u8 *fan, u8 *point)
 +{
-+	struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
-+	struct fan_control_point points[MAX_FAN_CONTROL_POINTS];
-+	const struct fan_table *source_table;
-+	u32 point_count, point;
-+	int ret;
++	u8 local_fan = XE_CURVE_FAN(index);
++	u8 local_point = XE_CURVE_POINT(index);
 +
-+	source_table = &fi->fan_table[table_source];
-+
-+	xe_dbg(hwmon->xe, "activating fan %d user table from %s table\n", fan,
-+	       (table_source == USER_FAN_TABLE) ? "user" : "stock");
-+
-+	point_count = source_table->point_count;
-+	if (!point_count || point_count > MAX_FAN_CONTROL_POINTS) {
-+		xe_err(hwmon->xe,
-+		       "fan %d %s table point count %u is invalid, cannot activate user table\n",
-+		       fan, (table_source == USER_FAN_TABLE) ? "user" : "stock", point_count);
++	if (local_fan >= FAN_MAX || local_point >= MAX_FAN_CONTROL_POINTS) {
++		xe_dbg(hwmon->xe, "invalid fan curve index 0x%x: fan %u point %u\n",
++		       index, local_fan, local_point);
 +		return -EINVAL;
 +	}
 +
-+	for (point = 0; point < point_count; point++) {
-+		points[point].temp = source_table->fcp[point].temp;
-+		points[point].speed = is_full_speed ? 100 :
-+				      min_t(u8, source_table->fcp[point].speed, 100);
-+	}
-+
-+	ret = xe_hwmon_commit_user_fan_table(hwmon, fan, points, point_count);
-+	if (ret)
-+		return ret;
-+
-+	/* Full speed only overrides firmware; the cache keeps the manual curve. */
-+	if (table_source == STOCK_FAN_TABLE) {
-+		struct fan_table *user_table = &fi->fan_table[USER_FAN_TABLE];
-+
-+		for (point = 0; point < point_count; point++) {
-+			user_table->fcp[point].temp = source_table->fcp[point].temp;
-+			user_table->fcp[point].speed =
-+				min_t(u8, source_table->fcp[point].speed, 100);
-+		}
-+		user_table->point_count = point_count;
-+	}
-+
-+	fi->pwm_enable_mode = is_full_speed ? XE_FAN_PWM_FULL_SPEED :
-+					    XE_FAN_PWM_MANUAL_USER_TABLE;
++	*fan = local_fan;
++	*point = local_point;
 +
 +	return 0;
 +}
 +
- /* Temperature to set when setting the fan PWM with pwm[1-3]. */
- #define FIXED_PWM_TEMP	1
- 
-@@ -1302,6 +1373,11 @@ static int xe_hwmon_set_user_fan_pwm(struct xe_hwmon *hwmon, u8 fan, u8 pwm)
- 	int ret, i;
- 	u8 speed;
- 
-+	if (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE) {
-+		xe_dbg(hwmon->xe, "fan %d manual mode is not active, cannot set pwm\n", fan);
-+		return -EINVAL;
-+	}
-+
- 	/* Fan table speed are in percent. */
- 	speed = min_t(u32, DIV_ROUND_CLOSEST(pwm * 100, U8_MAX), 100);
- 
-@@ -1401,6 +1477,8 @@ static int xe_hwmon_read_fan_control_info(struct xe_hwmon *hwmon)
- 		       stock_fcp_count * sizeof(stock_fcp[0]));
- 		fi->fan_table[STOCK_FAN_TABLE].point_count = stock_fcp_count;
- 		found = true;
-+		if (fi->pwm_enable_mode == XE_FAN_PWM_UNINITIALIZED)
-+			fi->pwm_enable_mode = XE_FAN_PWM_AUTO_STOCK_TABLE;
- 	}
- 
- 	/* Succeed if any enabled fan's stock table was read. */
-@@ -1965,6 +2043,7 @@ xe_hwmon_pwm_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- 
- 	switch (attr) {
- 	case hwmon_pwm_input:
-+	case hwmon_pwm_enable:
- 		return 0644;
- 	default:
- 		return 0;
-@@ -2024,25 +2103,43 @@ xe_hwmon_fan_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
- 	}
- }
- 
 +static enum fan_table_type xe_hwmon_get_active_fan_table(struct xe_hwmon *hwmon, u8 fan)
 +{
 +	return (hwmon->fi[fan].pwm_enable_mode == XE_FAN_PWM_AUTO_STOCK_TABLE) ? STOCK_FAN_TABLE :
 +			USER_FAN_TABLE;
 +}
 +
- /**
-- * xe_hwmon_get_stock_table_pwm - Calculate PWM from the stock fan curve
-+ * xe_hwmon_get_active_table_pwm - Calculate PWM from the active fan curve
-  * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
-  * @channel: fan channel
-  * @val: calculated PWM percentage
-  *
-- * Read package temperature and linearly interpolate the stock table. Temperatures
-- * outside the table range use the speed at the nearest endpoint.
-+ * Read package temperature and linearly interpolate the fan table selected by
-+ * pwm_enable. Temperatures outside the table range use the nearest endpoint.
-  *
-  * Return: 0 on success, or a negative error code.
-  */
--static int xe_hwmon_get_stock_table_pwm(struct xe_hwmon *hwmon, int channel, long *val)
-+static int xe_hwmon_get_active_table_pwm(struct xe_hwmon *hwmon, int channel, long *val)
- {
--	const struct fan_table *table = &hwmon->fi[channel].fan_table[STOCK_FAN_TABLE];
-+	const struct fan_table *table;
- 	long temperature, pwm;
- 	int point, ret;
- 
- 	lockdep_assert_held(&hwmon->hwmon_lock);
- 
-+	switch (hwmon->fi[channel].pwm_enable_mode) {
-+	case XE_FAN_PWM_UNINITIALIZED:
++static ssize_t
++xe_hwmon_pwm_auto_point_temp_show(struct device *dev,
++				  struct device_attribute *attr, char *buf)
++{
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
++	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
++	enum fan_table_type active_table;
++	struct xe_hwmon_fan_info *fi;
++	u32 point_count;
++	u8 point;
++	u8 temp;
++	int ret;
++	u8 fan;
++
++	ret = xe_hwmon_decode_curve_index(hwmon, sattr->index, &fan, &point);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&hwmon->hwmon_lock);
++
++	fi = &hwmon->fi[fan];
++	if (fi->pwm_enable_mode == XE_FAN_PWM_UNINITIALIZED)
 +		return -ENODATA;
-+	case XE_FAN_PWM_FULL_SPEED:
-+		*val = 100;
-+		return 0;
-+	default:
-+		break;
++
++	active_table = xe_hwmon_get_active_fan_table(hwmon, fan);
++
++	point_count = fi->fan_table[active_table].point_count;
++
++	if (point >= point_count)
++		temp = 0;
++	else
++		temp = fi->fan_table[active_table].fcp[point].temp;
++	return sysfs_emit(buf, "%u\n", temp * MILLIDEGREE_PER_DEGREE);
++}
++
++static int xe_hwmon_update_user_fan_point(struct xe_hwmon *hwmon, u8 fan, u32 point,
++					  bool is_temp, u8 value)
++{
++	struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
++	struct fan_table *table;
++	u32 point_count;
++	int ret;
++
++	table = &fi->fan_table[USER_FAN_TABLE];
++
++	if (is_temp) {
++		table->staged_fcp[point].temp = value;
++		table->temp_staged |= BIT(point);
++	} else {
++		table->staged_fcp[point].speed = value;
++		table->speed_staged |= BIT(point);
 +	}
 +
-+	table = &hwmon->fi[channel].fan_table[xe_hwmon_get_active_fan_table(hwmon, channel)];
++	/* Wait for a complete prefix; (0, 0) ends the curve without becoming a point. */
++	for (point_count = 0; point_count < MAX_FAN_CONTROL_POINTS; point_count++) {
++		if (!(table->temp_staged & BIT(point_count)) ||
++		    !(table->speed_staged & BIT(point_count)))
++			return 0;
++		if (!table->staged_fcp[point_count].temp &&
++		    !table->staged_fcp[point_count].speed)
++			break;
++	}
 +
- 	if (!table->point_count)
- 		return -ENODATA;
- 
-@@ -2070,7 +2167,7 @@ static int xe_hwmon_get_stock_table_pwm(struct xe_hwmon *hwmon, int channel, lon
++	if (point_count < MIN_FAN_CONTROL_POINTS) {
++		xe_dbg(hwmon->xe, "fan %d curve needs at least %d points, got %u\n",
++		       fan, MIN_FAN_CONTROL_POINTS, point_count);
++		ret = -EINVAL;
++		goto clear_staged;
++	}
++
++	ret = xe_hwmon_commit_user_fan_table(hwmon, fan, table->staged_fcp, point_count);
++	if (ret)
++		goto clear_staged;
++
++	/* Publish the new curve only after firmware accepts its point count. */
++	memcpy(table->fcp, table->staged_fcp, point_count * sizeof(table->fcp[0]));
++	table->point_count = point_count;
++	fi->pwm_enable_mode = XE_FAN_PWM_MANUAL_USER_TABLE;
++
++clear_staged:
++	table->temp_staged = 0;
++	table->speed_staged = 0;
++	return ret;
++}
++
++static int xe_hwmon_sysfs_to_hw_val(struct xe_hwmon *hwmon, long val, bool is_temp, u8 *out)
++{
++	long max = is_temp ? U8_MAX * MILLIDEGREE_PER_DEGREE : U8_MAX;
++	long hw_val;
++
++	if (val < 0 || val > max) {
++		xe_dbg(hwmon->xe, "%s value %ld out of range\n", is_temp ? "temp" : "pwm", val);
++		return -EINVAL;
++	}
++
++	/* Temperature is in degrees Celsius, speed in percent. */
++	if (is_temp)
++		hw_val = DIV_ROUND_CLOSEST(val, MILLIDEGREE_PER_DEGREE);
++	else
++		hw_val = DIV_ROUND_CLOSEST(val * 100, U8_MAX);
++
++	if (!is_temp && val && !hw_val)
++		hw_val = 1;
++
++	*out = hw_val;
++
++	return 0;
++}
++
++static ssize_t
++xe_hwmon_pwm_auto_point_temp_store(struct device *dev,
++				   struct device_attribute *attr,
++				   const char *buf, size_t count)
++{
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
++	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
++	struct xe_hwmon_fan_info *fi;
++	long val;
++	u8 point;
++	u8 temp;
++	int ret;
++	u8 fan;
++
++	ret = xe_hwmon_decode_curve_index(hwmon, sattr->index, &fan, &point);
++	if (ret)
++		return ret;
++
++	ret = kstrtol(buf, 10, &val);
++	if (ret)
++		return ret;
++
++	ret = xe_hwmon_sysfs_to_hw_val(hwmon, val, true, &temp);
++	if (ret)
++		return ret;
++
++	guard(xe_pm_runtime)(hwmon->xe);
++
++	guard(mutex)(&hwmon->hwmon_lock);
++	fi = &hwmon->fi[fan];
++
++	if (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE) {
++		xe_dbg(hwmon->xe, "pwm%d_enable not in manual mode; cannot update temp point %d\n",
++		       fan + 1, point + 1);
++		return -EINVAL;
++	}
++
++	xe_dbg(hwmon->xe, "staging fan %d point %d temp to %u\n", fan, point, temp);
++	ret = xe_hwmon_update_user_fan_point(hwmon, fan, point, true, temp);
++
++	return ret ? ret : count;
++}
++
++static ssize_t
++xe_hwmon_pwm_auto_point_pwm_show(struct device *dev,
++				 struct device_attribute *attr,
++				 char *buf)
++{
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
++	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
++	enum fan_table_type active_table;
++	struct xe_hwmon_fan_info *fi;
++	u32 point_count;
++	u8 point;
++	u8 speed;
++	int ret;
++	u8 fan;
++
++	ret = xe_hwmon_decode_curve_index(hwmon, sattr->index, &fan, &point);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&hwmon->hwmon_lock);
++
++	fi = &hwmon->fi[fan];
++	if (fi->pwm_enable_mode == XE_FAN_PWM_UNINITIALIZED)
++		return -ENODATA;
++
++	active_table = xe_hwmon_get_active_fan_table(hwmon, fan);
++
++	point_count = fi->fan_table[active_table].point_count;
++
++	if (point >= point_count)
++		speed = 0;
++	else
++		speed = fi->fan_table[active_table].fcp[point].speed;
++	return sysfs_emit(buf, "%u\n", DIV_ROUND_CLOSEST(speed * U8_MAX, 100));
++}
++
++static ssize_t
++xe_hwmon_pwm_auto_point_pwm_store(struct device *dev,
++				  struct device_attribute *attr,
++				  const char *buf, size_t count)
++{
++	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
++	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
++	struct xe_hwmon_fan_info *fi;
++	long val;
++	u8 point;
++	u8 speed;
++	int ret;
++	u8 fan;
++
++	ret = xe_hwmon_decode_curve_index(hwmon, sattr->index, &fan, &point);
++	if (ret)
++		return ret;
++
++	ret = kstrtol(buf, 10, &val);
++	if (ret)
++		return ret;
++
++	ret = xe_hwmon_sysfs_to_hw_val(hwmon, val, false, &speed);
++	if (ret)
++		return ret;
++
++	guard(xe_pm_runtime)(hwmon->xe);
++
++	guard(mutex)(&hwmon->hwmon_lock);
++	fi = &hwmon->fi[fan];
++
++	if (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE) {
++		xe_dbg(hwmon->xe,
++		       "pwm%d_enable is not in manual user mode, cannot update pwm point %d\n",
++		       fan + 1, point + 1);
++		return -EINVAL;
++	}
++
++	xe_dbg(hwmon->xe, "staging fan %d point %d speed to %u%%\n", fan, point, speed);
++	ret = xe_hwmon_update_user_fan_point(hwmon, fan, point, false, speed);
++
++	return ret ? ret : count;
++}
++
++static umode_t xe_hwmon_curve_attributes_visible(struct kobject *kobj,
++						 struct attribute *attr, int index)
++{
++	struct device *dev = kobj_to_dev(kobj);
++	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
++	u32 fan = index / XE_CURVE_ATTRS_PER_FAN;
++
++	/* Manual mode, and thus curve writes, need a stock table, as for pwmN_enable. */
++	if (!hwmon->xe->info.has_fan_control || !IS_FAN_ENABLED(hwmon, fan) ||
++	    hwmon->fi[fan].fan_table[STOCK_FAN_TABLE].point_count < MIN_FAN_CONTROL_POINTS)
++		return 0;
++
++	/* All slots must exist at registration, before the user curve has been staged. */
++	return attr->mode;
++}
++
++static void xe_hwmon_init_curve_attrs(struct xe_hwmon *hwmon)
++{
++	int fan, kind, point, i = 0;
++
++	/* Per fan: all temp points then all pwm points; is_visible relies on this layout. */
++	for (fan = 0; fan < FAN_MAX; fan++) {
++		for (kind = 0; kind < 2; kind++) {
++			bool is_temp = !kind;
++
++			for (point = 0; point < MAX_FAN_CONTROL_POINTS; point++, i++) {
++				struct sensor_device_attribute *sda = &hwmon->curve_sda[i];
++
++				snprintf(hwmon->curve_names[i], XE_CURVE_ATTR_NAME_LEN,
++					 "pwm%d_auto_point%d_%s", fan + 1, point + 1,
++					 is_temp ? "temp" : "pwm");
++				sysfs_attr_init(&sda->dev_attr.attr);
++				sda->dev_attr.attr.name = hwmon->curve_names[i];
++				sda->dev_attr.attr.mode = 0644;
++				if (is_temp) {
++					sda->dev_attr.show = xe_hwmon_pwm_auto_point_temp_show;
++					sda->dev_attr.store = xe_hwmon_pwm_auto_point_temp_store;
++				} else {
++					sda->dev_attr.show = xe_hwmon_pwm_auto_point_pwm_show;
++					sda->dev_attr.store = xe_hwmon_pwm_auto_point_pwm_store;
++				}
++				sda->index = XE_CURVE_IDX(fan, point);
++				hwmon->curve_attrs[i] = &sda->dev_attr.attr;
++			}
++		}
++	}
++
++	hwmon->curve_group.attrs = hwmon->curve_attrs;
++	hwmon->curve_group.is_visible = xe_hwmon_curve_attributes_visible;
++}
++
+ static int xe_hwmon_read_fan_control_info(struct xe_hwmon *hwmon)
+ {
+ 	bool found = false;
+@@ -2103,12 +2432,6 @@ xe_hwmon_fan_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
  	}
- 
- 	*val = pwm;
--	xe_dbg(hwmon->xe, "fan %d stock table active PWM value: %ld\n", channel, pwm);
-+	xe_dbg(hwmon->xe, "fan %d: pwm value from active table cache: %ld\n", channel, pwm);
- 	return 0;
  }
  
-@@ -2139,25 +2236,25 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+-static enum fan_table_type xe_hwmon_get_active_fan_table(struct xe_hwmon *hwmon, u8 fan)
+-{
+-	return (hwmon->fi[fan].pwm_enable_mode == XE_FAN_PWM_AUTO_STOCK_TABLE) ? STOCK_FAN_TABLE :
+-			USER_FAN_TABLE;
+-}
+-
+ /**
+  * xe_hwmon_get_active_table_pwm - Calculate PWM from the active fan curve
+  * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
+@@ -2310,9 +2633,13 @@ xe_hwmon_pwm_write(struct xe_hwmon *hwmon, u32 attr, int channel, long val)
+ 				USER_FAN_TABLE : STOCK_FAN_TABLE;
  
- 	switch (attr) {
- 	case hwmon_pwm_input:
--		/* If the user fan table is not populated, get active stock pwm */
--		if (!fi->fan_table[USER_FAN_TABLE].point_count) {
--			xe_dbg(hwmon->xe, "user fan table not active for fan %d\n", channel);
--			switch (hwmon->xe->info.platform) {
--			case XE_BATTLEMAGE:
-+		switch (hwmon->xe->info.platform) {
-+		case XE_BATTLEMAGE:
-+			if (fi->pwm_enable_mode == XE_FAN_PWM_UNINITIALIZED)
-+				ret = -ENODATA;
-+			else
- 				ret = xe_hwmon_get_pwm_from_pmt(hwmon, channel, &pwm);
--				break;
--			default:
--				ret = xe_hwmon_get_stock_table_pwm(hwmon, channel, &pwm);
--				break;
--			}
+ 			ret = xe_hwmon_activate_user_fan_table(hwmon, channel, full_speed, source);
 -			if (ret)
--				goto unlock;
--		} else {
--			/*
--			 * pwmN writes set every user-table point to the same speed,
--			 * so the first point gives the cached manual PWM percentage.
--			 */
--			pwm = fi->fan_table[USER_FAN_TABLE].fcp[0].speed;
-+			break;
-+		default:
-+			ret = xe_hwmon_get_active_table_pwm(hwmon, channel, &pwm);
-+			break;
-+		}
-+		if (ret == -ENODATA) {
-+			xe_dbg(hwmon->xe, "fan %d control mode not established\n", channel);
-+			goto unlock;
-+		}
-+		if (ret) {
-+			xe_err(hwmon->xe, "failed to get active pwm for fan %d, ret=%d\n",
-+			       channel, ret);
-+			goto unlock;
- 		}
- 		if (pwm < 0 || pwm > 100) {
- 			xe_dbg(hwmon->xe, "invalid PWM value %ld read for fan %d\n", pwm, channel);
-@@ -2168,6 +2265,14 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
- 		*val = DIV_ROUND_CLOSEST(pwm * U8_MAX, 100);
- 		xe_dbg(hwmon->xe, "pwm read for fan %d: %ld\n", channel, *val);
- 		break;
-+	case hwmon_pwm_enable:
-+		if (fi->pwm_enable_mode == XE_FAN_PWM_UNINITIALIZED) {
-+			xe_dbg(hwmon->xe, "fan %d control mode is not initialized\n", channel);
-+			ret = -ENODATA;
-+			goto unlock;
-+		}
-+		*val = fi->pwm_enable_mode;
-+		break;
- 	default:
- 		ret = -EOPNOTSUPP;
- 		break;
-@@ -2181,8 +2286,11 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
- static int
- xe_hwmon_pwm_write(struct xe_hwmon *hwmon, u32 attr, int channel, long val)
- {
-+	struct xe_hwmon_fan_info *fi;
- 	int ret = 0;
- 
-+	fi = &hwmon->fi[channel];
-+
- 	mutex_lock(&hwmon->hwmon_lock);
- 
- 	switch (attr) {
-@@ -2194,6 +2302,33 @@ xe_hwmon_pwm_write(struct xe_hwmon *hwmon, u32 attr, int channel, long val)
- 		}
- 		ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, (u8)val);
- 		break;
-+	case hwmon_pwm_enable:
-+		if (val == XE_FAN_PWM_FULL_SPEED || val == XE_FAN_PWM_MANUAL_USER_TABLE) {
-+			bool full_speed = val == XE_FAN_PWM_FULL_SPEED;
-+			/* Without a user curve, start from the clamped stock table. */
-+			enum fan_table_type source = fi->fan_table[USER_FAN_TABLE].point_count ?
-+				USER_FAN_TABLE : STOCK_FAN_TABLE;
-+
-+			ret = xe_hwmon_activate_user_fan_table(hwmon, channel, full_speed, source);
-+			if (ret)
-+				xe_warn(hwmon->xe, "failed to set fan %d pwm_enable %ld, ret=%d\n",
-+					channel, val, ret);
-+		} else if (val == XE_FAN_PWM_AUTO_STOCK_TABLE) {
-+			ret = xe_hwmon_fan_set_auto(hwmon, channel);
 +			if (ret) {
-+				xe_warn(hwmon->xe,
-+					"failed to switch fan %d to automatic stock control, ret=%d\n",
-+					channel, ret);
+ 				xe_warn(hwmon->xe, "failed to set fan %d pwm_enable %ld, ret=%d\n",
+ 					channel, val, ret);
 +				break;
 +			}
-+			xe_dbg(hwmon->xe,
-+			       "automatic control enabled for fan %d using stock table\n",
-+			       channel);
-+		} else {
-+			xe_dbg(hwmon->xe, "invalid pwm%d_enable value %ld\n", channel + 1, val);
-+			ret = -EINVAL;
-+		}
-+		break;
- 	default:
- 		ret = -EOPNOTSUPP;
- 		break;
-@@ -2407,6 +2542,7 @@ int xe_hwmon_register(struct xe_device *xe)
- {
- 	struct device *dev = xe->drm.dev;
- 	struct xe_hwmon *hwmon;
-+	int fan;
- 	int ret;
++			fi->fan_table[USER_FAN_TABLE].temp_staged = 0;
++			fi->fan_table[USER_FAN_TABLE].speed_staged = 0;
+ 		} else if (val == XE_FAN_PWM_AUTO_STOCK_TABLE) {
+ 			ret = xe_hwmon_fan_set_auto(hwmon, channel);
+ 			if (ret) {
+@@ -2324,6 +2651,8 @@ xe_hwmon_pwm_write(struct xe_hwmon *hwmon, u32 attr, int channel, long val)
+ 			xe_dbg(hwmon->xe,
+ 			       "automatic control enabled for fan %d using stock table\n",
+ 			       channel);
++			fi->fan_table[USER_FAN_TABLE].temp_staged = 0;
++			fi->fan_table[USER_FAN_TABLE].speed_staged = 0;
+ 		} else {
+ 			xe_dbg(hwmon->xe, "invalid pwm%d_enable value %ld\n", channel + 1, val);
+ 			ret = -EINVAL;
+@@ -2575,10 +2904,16 @@ int xe_hwmon_register(struct xe_device *xe)
  
- 	/* hwmon is available only for dGfx */
-@@ -2421,6 +2557,10 @@ int xe_hwmon_register(struct xe_device *xe)
- 	if (!hwmon)
- 		return -ENOMEM;
+ 	drm_dbg(&xe->drm, "Register xe hwmon interface\n");
  
-+	/* Zero is XE_FAN_PWM_FULL_SPEED; stay unset until the stock table is read. */
-+	for (fan = 0; fan < FAN_MAX; fan++)
-+		hwmon->fi[fan].pwm_enable_mode = XE_FAN_PWM_UNINITIALIZED;
++	hwmon->groups[0] = &hwmon_attrgroup;
++	if (xe->info.has_fan_control) {
++		xe_hwmon_init_curve_attrs(hwmon);
++		hwmon->groups[1] = &hwmon->curve_group;
++	}
 +
- 	ret = devm_mutex_init(dev, &hwmon->hwmon_lock);
- 	if (ret)
- 		return ret;
+ 	/*  hwmon_dev points to device hwmon<i> */
+ 	hwmon->hwmon_dev = hwmon_device_register_with_info(dev, "xe", hwmon,
+ 							   &hwmon_chip_info,
+-							   hwmon_groups);
++							   hwmon->groups);
+ 	if (IS_ERR(hwmon->hwmon_dev)) {
+ 		ret = PTR_ERR(hwmon->hwmon_dev);
+ 		xe_log_err(xe, HWMON, ret, "Failed to register xe hwmon\n");
 -- 
 2.34.1
 
