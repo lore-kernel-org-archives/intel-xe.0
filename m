@@ -2,58 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05C2606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lom6ZTrv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93EC606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:08:17 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 76A0611243F;
-	Wed,  2 Dec 2026 18:58:39 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0652E11243F
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796237914; x=1827773914;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=a3B7op/T9V6cGwe9tEJ/JzfnWjpHdpEKvh0l2E6bjoc=;
- b=lom6ZTrvSCuX77LqO5SHw0bFc2Iz5svelTze7ttSjvoqyaaIhYY5O7N/
- KcYnhGQjVGajJ7fh7L/G9hzkv09GYMjoCLDljDOPYLAjhPHkWCH0L6BWU
- kb7ggq5eULhL0Wdps5ey19BV+EmmmrTFm4IAkZWwWxkCJ9/brDu1OqgRu
- 9mdlpHIocIH/FG4vzufAuOMaChaOWPzRdmt1/RMquHa+6orr3/4MRdx/6
- 8gWKWGNKaJ0Q4AHVLUIK8Fkkzq8b8n4gXmju5hV5Kq3N5zGbii2OSIfmT
- vZqdH48rtObfMT0932U3lWztEK8FKhs+RIav6XT66pVdwNz2VZ41XWKyv A==;
-X-CSE-ConnectionGUID: u98X/pFwSkCK0bxKbzoqsQ==
-X-CSE-MsgGUID: wvQL56u3TZa7eL8RLOAZ5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071190"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5071190"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:34 -0800
-X-CSE-ConnectionGUID: KNO64foWSa2fg9LrRx7HNg==
-X-CSE-MsgGUID: nN+eLHsWQ9WlQI4QGN5OHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615360"
-Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:31 -0800
-From: Karthik Poosa <karthik.poosa@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
- raag.jadav@intel.com, riana.tauro@intel.com, sk.anirban@intel.com,
- mallesh.koujalagi@intel.com, soham.purkait@intel.com,
- ravi.kishore.koppuravuri@intel.com, Karthik Poosa <karthik.poosa@intel.com>
-Subject: [PATCH v8 11/11] drm/xe/hwmon: Add kernel-doc for fan control
-Date: Thu,  3 Dec 2026 00:29:41 +0530
-Message-Id: <20261202185941.1774272-12-karthik.poosa@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202185941.1774272-1-karthik.poosa@intel.com>
-References: <20261202185941.1774272-1-karthik.poosa@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id AEC0810E048;
+	Wed,  2 Dec 2026 19:08:17 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B77AC10E048;
+ Wed,  2 Dec 2026 19:08:15 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4653423247608573797=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EBAT=3A_failure_for_series_starting_with_=5Bv7?=
+ =?utf-8?q?=2C1/2=5D_drm/xe=3A_Disallow_freq_changes_while_mert_cap_is_activ?=
+ =?utf-8?q?e?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Vinay Belgaumkar" <vinay.belgaumkar@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 02 Dec 2026 19:08:15 -0000
+Message-ID: <179623849574.28200.1455114511892600582@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
+In-Reply-To: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,133 +34,204 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add kernel-doc for xe hwmon fan control and describe the fan control
-model built around firmware stock tables and driver-managed user tables.
+--===============4653423247608573797==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Document the exposed sysfs files for fan speed, maximum speed, pwm
-control, pwm mode selection, and per-point fan curve temperature/PWM
-programming.
+== Series Details ==
 
-This makes the hwmon fan control userspace interface easier to discover
-and understand.
+Series: series starting with [v7,1/2] drm/xe: Disallow freq changes while mert cap is active
+URL   : https://patchwork.freedesktop.org/series/180339/
+State : failure
 
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
----
+== Summary ==
 
-v2:
- -Update the fan-control documentation to describe late-binding visibility
-  refresh, staged point-prefix curves, suspended and restored user tables,
-  and TjMax fan-control preservation across suspend and resume.
+CI Bug Log - changes from xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4_BAT -> xe-pw-180339v1_BAT
+====================================================
 
-v3:
-- Update pwmN that it reports active pwm duty cycle.
-- Update pwmN_enable that it return -ENODATA when control mode is
-  uninitialized.
+Summary
+-------
 
- drivers/gpu/drm/xe/xe_hwmon.c | 81 +++++++++++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
+  **FAILURE**
 
-diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index 0407f6f1ab45..3e9a5d2e47c9 100644
---- a/drivers/gpu/drm/xe/xe_hwmon.c
-+++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -141,6 +141,87 @@ struct xe_hwmon_energy_info {
- 	long accum_energy;
- };
- 
-+/**
-+ * DOC: Xe fan control
-+ *
-+ * Xe fan control is exposed through the hwmon pwm and fan interfaces when the
-+ * platform advertises PCODE-backed fan management support.
-+ *
-+ * Attribute visibility is determined during hwmon registration. ``fanN_max``
-+ * requires maximum fan speed data, while ``pwmN``, ``pwmN_enable`` and the
-+ * ``pwmN_auto_pointM_*`` curve files require a readable stock fan table with at
-+ * least two points. Late binding refreshes cached data for existing fans but
-+ * does not create attributes that were hidden at registration. The stock table
-+ * can change with the late bound firmware; if a complete table cannot be read,
-+ * the previous one is kept.
-+ *
-+ * The implementation tracks two fan tables per fan:
-+ *
-+ * - A stock table read from firmware through PCODE.
-+ * - A user table cached in the driver and programmed back through PCODE.
-+ *
-+ * Late-bound fan firmware refreshes the stock table and maximum fan speed.
-+ * Active manual and full-speed user tables are re-programmed after the refresh,
-+ * while the cached user curve is preserved. Active manual and full-speed fan
-+ * state is also restored across system suspend, runtime D3cold, and FLR. TjMax
-+ * fan control is independently saved and restored across those state-loss
-+ * transitions. D3hot runtime suspend does not lose firmware state and does not
-+ * require TjMax or fan-table restoration.
-+ *
-+ * The pwmN_enable sysfs value selects how those tables are used:
-+ *
-+ * - 0 (``XE_FAN_PWM_FULL_SPEED``) programs the user table at 100 percent duty
-+ *   cycle as a full-speed override. The cached user curve is kept.
-+ * - 1 (``XE_FAN_PWM_MANUAL_USER_TABLE``) enables the user table for manual
-+ *   control. Without a cached user curve, it starts from the stock table.
-+ * - 2 (``XE_FAN_PWM_AUTO_STOCK_TABLE``) restores automatic control using the
-+ *   stock firmware table. The cached user curve is kept for a later switch to
-+ *   mode 1.
-+ *
-+ * Any table programmed by modes 0 and 1 must meet the curve rules below;
-+ * otherwise the mode switch fails with -EINVAL.
-+ *
-+ * The fan-control sysfs files are:
-+ *
-+ * - ``fanN_input`` reports the measured fan speed in RPM.
-+ * - ``fanN_max`` reports the maximum supported fan speed in RPM.
-+ * - ``pwmN`` reports the active PWM duty cycle in the hwmon 0..255 range.
-+ *   Writes set a fixed duty cycle in manual mode.
-+ * - ``pwmN_enable`` selects the mode described above.
-+ * - ``pwmN_auto_pointM_temp`` reports the temperature of point ``M`` of the
-+ *   stock table in mode 2 or of the user table otherwise, in millidegrees
-+ *   Celsius. Writes stage the user-table point.
-+ * - ``pwmN_auto_pointM_pwm`` reports the PWM value of point ``M`` of the same
-+ *   table in the hwmon 0..255 range. Writes stage the user-table point.
-+ *
-+ * Writes to ``pwmN``, ``pwmN_auto_pointM_temp`` and ``pwmN_auto_pointM_pwm``
-+ * are accepted only while ``pwmN_enable`` is 1; otherwise they fail with
-+ * -EINVAL. Firmware stores duty cycle in percent, so PWM values read back
-+ * rounded to the nearest percent step. Nonzero curve PWM writes are kept at
-+ * least 1 percent so rounding cannot turn them into an end marker.
-+ *
-+ * Writes to ``pwmN_auto_pointM_temp`` and ``pwmN_auto_pointM_pwm`` are staged
-+ * in the driver, so intermediate writes never reach firmware as a partial
-+ * curve. Each write fills the selected point, and the staged curve is committed
-+ * once a complete point prefix ends with (0, 0) or reaches the last supported
-+ * point. The (0, 0) end marker is not included in the committed curve.
-+ * A curve must have at least two points, temperature must increase and PWM
-+ * must not decrease from one point to the next; otherwise the completing write
-+ * fails with -EINVAL. Staged temperature and PWM values are cleared after the
-+ * completing write, whether firmware accepts or rejects the curve.
-+ * Firmware acceptance publishes the staged curve in the cached user table;
-+ * rejection keeps the previously cached user curve.
-+ *
-+ * Writes to ``pwmN`` replace the user table with a two-point table at a
-+ * constant duty cycle.
-+ *
-+ * If a user-table write is not accepted by firmware, the fan falls back to
-+ * mode 2 and the previously cached user curve is kept. If that fallback also
-+ * fails, the fan control mode is not established and reads of ``pwmN``,
-+ * ``pwmN_enable`` and ``pwmN_auto_pointM_*`` fail with -ENODATA while the
-+ * control mode is uninitialized.
-+ */
-+
- /**
-  * enum xe_fan_pwm_enable_mode - fan PWM enable modes
-  */
--- 
-2.34.1
+  Serious unknown changes coming with xe-pw-180339v1_BAT absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in xe-pw-180339v1_BAT, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
 
+  
+
+Participating hosts (12 -> 12)
+------------------------------
+
+  No changes in participating hosts
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in xe-pw-180339v1_BAT:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@xe_gt_freq@freq_basic_api:
+    - bat-adlp-7:         [PASS][1] -> [FAIL][2] +2 other tests fail
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-adlp-7/igt@xe_gt_freq@freq_basic_api.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-adlp-7/igt@xe_gt_freq@freq_basic_api.html
+    - bat-atsm-2:         [PASS][3] -> [FAIL][4] +1 other test fail
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-atsm-2/igt@xe_gt_freq@freq_basic_api.html
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-atsm-2/igt@xe_gt_freq@freq_basic_api.html
+    - bat-wcl-2:          [PASS][5] -> [FAIL][6] +1 other test fail
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-wcl-2/igt@xe_gt_freq@freq_basic_api.html
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-wcl-2/igt@xe_gt_freq@freq_basic_api.html
+    - bat-nvls-1:         [PASS][7] -> [FAIL][8] +1 other test fail
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-nvls-1/igt@xe_gt_freq@freq_basic_api.html
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-nvls-1/igt@xe_gt_freq@freq_basic_api.html
+    - bat-lnl-2:          [PASS][9] -> [FAIL][10] +1 other test fail
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-lnl-2/igt@xe_gt_freq@freq_basic_api.html
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-lnl-2/igt@xe_gt_freq@freq_basic_api.html
+    - bat-ptl-2:          [PASS][11] -> [FAIL][12] +1 other test fail
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-ptl-2/igt@xe_gt_freq@freq_basic_api.html
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-ptl-2/igt@xe_gt_freq@freq_basic_api.html
+    - bat-wcl-1:          [PASS][13] -> [FAIL][14] +1 other test fail
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-wcl-1/igt@xe_gt_freq@freq_basic_api.html
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-wcl-1/igt@xe_gt_freq@freq_basic_api.html
+
+  * igt@xe_gt_freq@freq_fixed_idle:
+    - bat-ptl-1:          [PASS][15] -> [FAIL][16] +1 other test fail
+   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-ptl-1/igt@xe_gt_freq@freq_fixed_idle.html
+   [16]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-ptl-1/igt@xe_gt_freq@freq_fixed_idle.html
+    - bat-lnl-1:          [PASS][17] -> [FAIL][18] +1 other test fail
+   [17]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-lnl-1/igt@xe_gt_freq@freq_fixed_idle.html
+   [18]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-lnl-1/igt@xe_gt_freq@freq_fixed_idle.html
+
+  
+Known issues
+------------
+
+  Here are the changes found in xe-pw-180339v1_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [ABORT][19] ([Intel XE#9841]) -> [PASS][20]
+   [19]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [20]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4 -> xe-pw-180339v1
+
+  IGT_9222: 9222
+  xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4: a334437751e824069fca9dde813b6d0014f9a7a4
+  xe-pw-180339v1: 180339v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/index.html
+
+--===============4653423247608573797==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>series starting with [v7,1/2] drm/xe: Disallow freq changes while mert cap is active</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180339/">https://patchwork.freedesktop.org/series/180339/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4_BAT -&gt; xe-pw-180339v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with xe-pw-180339v1_BAT absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in xe-pw-180339v1_BAT, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<h2>Participating hosts (12 -&gt; 12)</h2>
+<p>No changes in participating hosts</p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in xe-pw-180339v1_BAT:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>
+<p>igt@xe_gt_freq@freq_basic_api:</p>
+<ul>
+<li>bat-adlp-7:         <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-adlp-7/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-adlp-7/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +2 other tests fail</li>
+<li>bat-atsm-2:         <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-atsm-2/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-atsm-2/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +1 other test fail</li>
+<li>bat-wcl-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-wcl-2/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-wcl-2/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +1 other test fail</li>
+<li>bat-nvls-1:         <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-nvls-1/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-nvls-1/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +1 other test fail</li>
+<li>bat-lnl-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-lnl-2/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-lnl-2/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +1 other test fail</li>
+<li>bat-ptl-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-ptl-2/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-ptl-2/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +1 other test fail</li>
+<li>bat-wcl-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-wcl-1/igt@xe_gt_freq@freq_basic_api.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-wcl-1/igt@xe_gt_freq@freq_basic_api.html">FAIL</a> +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_gt_freq@freq_fixed_idle:</p>
+<ul>
+<li>bat-ptl-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-ptl-1/igt@xe_gt_freq@freq_fixed_idle.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-ptl-1/igt@xe_gt_freq@freq_fixed_idle.html">FAIL</a> +1 other test fail</li>
+<li>bat-lnl-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-lnl-1/igt@xe_gt_freq@freq_fixed_idle.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-lnl-1/igt@xe_gt_freq@freq_fixed_idle.html">FAIL</a> +1 other test fail</li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180339v1_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4 -&gt; xe-pw-180339v1</li>
+</ul>
+<p>IGT_9222: 9222<br />
+  xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4: a334437751e824069fca9dde813b6d0014f9a7a4<br />
+  xe-pw-180339v1: 180339v1</p>
+
+</body>
+</html>
+
+--===============4653423247608573797==--
