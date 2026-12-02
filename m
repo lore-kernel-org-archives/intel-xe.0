@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A5A606A33E
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C384606A68F
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CBodkFuB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HcGzHyf3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2026C11263C;
-	Wed,  2 Dec 2026 23:33:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D272112625;
+	Wed,  2 Dec 2026 23:33:56 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 99C2C11262F;
- Wed,  2 Dec 2026 23:33:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F943112634;
+ Wed,  2 Dec 2026 23:33:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254421; x=1827790421;
+ t=1796254430; x=1827790430;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=6cjLROI1wcODg5a4tEq/sK2a923soSOZWJj9uw+xcZU=;
- b=CBodkFuB/gcC35mgdPxBIiOLOOrunzRKBnnjjpcxUm6h2WzzfGKTNWqn
- ab3xctChsqqdyLS5PYQCJGyg7jjCKh0NQGbhceH4POjKUxP3dGssZdExm
- xdbNlT1E4Rptqh1kQ144v2t5gqvJOzq66nIZm7nzWYAaMgRxchJNYIlSB
- x0Shidrsc04Ikd81flsYAGJoG7sBw7pHTG8tNtA2RXvo+W2osTCEYozEY
- uzXTgicnDLinb/D7lLRUB/xZ/NRkC9xeXRtViQ6ApRANIirsJNF18lWHm
- Cj2gLSJJr3Im9sYpEkMwKsytUajDMhgPSGncq2sWe43pd6MwtACkK3CII w==;
-X-CSE-ConnectionGUID: IimWMd7RRQWSE9K5BR4K3g==
-X-CSE-MsgGUID: RSTv0RszR8ajplN9B3oiPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203142"
+ bh=nNExZiDk5DDbpNacH2Ci2hNH9IAmqIoE9K4O1f8DRGE=;
+ b=HcGzHyf3o2wvkxgUaIAz4Z2Ltrf3lH9+URj7heoF41LkbwStZGslfyb/
+ CEzLIT1ECZv7+5px0P12Svev3Bi4udWVZCJf0Dh9EfmSmIIX/oUepgrud
+ btWR+tgh3KHkCFpjLD2QWywZZIPgICe09GOu90/QBjPaVm5M9NLtWoVFs
+ C1/+DTj/+fGNCiAYDRByQg35yoqU79vB8M9VPmW0Y96BZ4UAftNxMPRKu
+ oxVhucrg/7bKsarq48OpO806nbgmJcN5VDGKFgf3oAkkwvbDbgKIMNY18
+ 33yhnzY82kdu6v/b0cDhLmypy1TrxUdYoFwpoKuih3vfTwmyiiKOWGub9 w==;
+X-CSE-ConnectionGUID: J+Wyws+0THOHFGVrp3qAYQ==
+X-CSE-MsgGUID: 3lbFm+7FT62v5S3BOYa1fA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203214"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203142"
+   d="scan'208";a="5203214"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:29 -0800
-X-CSE-ConnectionGUID: CrOeH4JmT9i1WLtm2507tw==
-X-CSE-MsgGUID: XGwLQzgMQUiJ6WoqQKxQKw==
+ 02 Dec 2026 15:33:30 -0800
+X-CSE-ConnectionGUID: eRlODlAkTESoaVShkRmDCw==
+X-CSE-MsgGUID: ix5PaeWNRdmmsbNbw3eTuw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484042"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484065"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:28 -0800
+ 02 Dec 2026 15:33:29 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -50,11 +50,12 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 07/36] drm/ttm/pool: Keep chunks self-aligned when resuming
- an interrupted restore
-Date: Wed,  2 Dec 2026 15:32:54 -0800
-Message-Id: <20261202233323.3743190-8-matthew.brost@intel.com>
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v5 15/36] drm/xe: Add xe_migrate_copy_defrag() for on-GPU
+ defrag copies
+Date: Wed,  2 Dec 2026 15:33:02 -0800
+Message-Id: <20261202233323.3743190-16-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -80,20 +81,39 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__ttm_pool_alloc() fills a tt with a non-increasing order walk starting
-at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
-in the tt. ttm_pool_restore_and_alloc() however may be interrupted
-(e.g. -EINTR from ttm_pool_restore_commit()) and later resume
-__ttm_pool_alloc() at a non-zero offset. The walk then restarts at
-MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
-place a large chunk at an unaligned offset (e.g. an order-9 chunk at
-offset 256 after an order-8 fallback).
+Add xe_migrate_copy_defrag(), a copy helper for the upcoming page
+defragmentation path where a single BO has its backing reallocated at a
+more beneficial page order and its contents must be relocated from the
+old pages to the new ones entirely on the GPU.
 
-That is harmless today, but upcoming defragmentation support relies on
-chunks being self-aligned to borrow whole chunks from an old tt at the
-same offset. Cap the starting order by the alignment of the offset being
-resumed at, which keeps the invariant at negligible cost: at worst an
-interrupted restore misses a single larger order.
+The contents are relocated in up to two passes:
+
+ - Data pass (always): copy the data pages verbatim. The pages are
+   mapped without the compression PAT, so the (possibly compressed)
+   bytes are copied as-is rather than being decompressed and
+   recompressed, and no CCS aux copy is appended.
+
+ - CCS pass (need_ccs): copy the CCS aux (compression) state. Both the
+   old and new data pages are mapped with the compression PAT so the
+   copy engine accesses the aux state indirectly, issuing one
+   indirect -> indirect XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
+
+The two passes are issued separately because they require opposite
+compression PAT settings on the data page mappings (cleared for the
+verbatim data copy, set for the indirect CCS access), which a single
+mapping cannot satisfy. Both passes run in order on the same migrate
+queue and are captured by the returned fence.
+
+The source pages are passed explicitly via an sg_table argument (the
+old, still populated backing) since they no longer match the BO's
+current backing. The boolean arguments to __xe_migrate_copy() are replaced
+by a single enum xe_migrate_copy_mode, since the copy variants are
+mutually exclusive.
+
+v4:
+ - s/struct xe_migrate_copy_flags/enum xe_migrate_copy_mode (Niranjana)
+v5:
+ - non-interruptible comment (Niranjana)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -109,42 +129,268 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_migrate.c | 135 ++++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_migrate.h |   8 ++
+ 2 files changed, 129 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 4e146798848a..5c7fec62aa30 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -927,6 +927,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		.page_caching = tt->caching,
- 		.allow_pools = true,
- 	};
-+	pgoff_t off = tt->num_pages - alloc->remaining_pages;
-+	unsigned int start_order = MAX_PAGE_ORDER;
- 	gfp_t gfp_flags = GFP_USER;
- 	pgoff_t caching_divide;
- 	int r;
-@@ -947,7 +949,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
+index 23575f9dc651..71192fbd722d 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.c
++++ b/drivers/gpu/drm/xe/xe_migrate.c
+@@ -1292,16 +1292,50 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
  
- 	it.gfp_flags = gfp_flags;
+ 	return true;
+ }
++/**
++ * enum xe_migrate_copy_mode - Mode for __xe_migrate_copy()
++ * @XE_MIGRATE_COPY_NORMAL: Regular copy of data (and CCS aux state if needed).
++ * @XE_MIGRATE_COPY_CCS_ONLY: Only copy the CCS aux state, aliasing the
++ * destination data mapping to the source (used when the data pages are shared
++ * between src/dst).
++ * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
++ * always uses the compression PAT index for the data copy.
++ * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
++ * between two distinct page sets (old @src_sg pages -> new pages) without
++ * touching the CCS aux state. The data pages are mapped without the
++ * compression PAT so the (possibly compressed) bytes are copied verbatim
++ * rather than being decompressed and recompressed, and no CCS aux copy is
++ * appended; the aux state is migrated separately by the
++ * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
++ * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
++ * state between two distinct page sets (old @src_sg pages -> new pages). The
++ * data blit is skipped (the data was copied by the
++ * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
++ * pages are mapped with the compression PAT so the aux state is copied
++ * indirect -> indirect. The two defrag passes need opposite compression PAT
++ * settings, which is why they cannot be combined.
++ */
++enum xe_migrate_copy_mode {
++	XE_MIGRATE_COPY_NORMAL,
++	XE_MIGRATE_COPY_CCS_ONLY,
++	XE_MIGRATE_COPY_VRAM_RESOLVE,
++	XE_MIGRATE_COPY_DEFRAG_DATA,
++	XE_MIGRATE_COPY_DEFRAG_CCS,
++};
  
--	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
+ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 					   struct xe_bo *src_bo,
+ 					   struct xe_bo *dst_bo,
+ 					   struct ttm_resource *src,
+ 					   struct ttm_resource *dst,
+-					   bool copy_only_ccs,
+-					   bool is_vram_resolve,
++					   struct sg_table *src_sg,
++					   enum xe_migrate_copy_mode mode,
+ 					   bool intr)
+ {
++	bool copy_only_ccs = mode == XE_MIGRATE_COPY_CCS_ONLY;
++	bool is_vram_resolve = mode == XE_MIGRATE_COPY_VRAM_RESOLVE;
++	bool defrag_copy = mode == XE_MIGRATE_COPY_DEFRAG_DATA;
++	bool defrag_ccs = mode == XE_MIGRATE_COPY_DEFRAG_CCS;
+ 	struct xe_gt *gt = m->tile->primary_gt;
+ 	struct xe_device *xe = gt_to_xe(gt);
+ 	struct dma_fence *fence = NULL;
+@@ -1317,10 +1351,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 	bool src_is_vram = is_devmem(src_bo, src);
+ 	bool dst_is_vram = is_devmem(dst_bo, dst);
+ 	bool type_device = src_bo->ttm.type == ttm_bo_type_device;
+-	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe);
++	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe) &&
++		!defrag_copy;
+ 	bool copy_ccs = xe_device_has_flat_ccs(xe) &&
+-		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo);
+-	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram);
++		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo) &&
++		!defrag_copy;
++	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
++		!defrag_ccs && !defrag_copy;
+ 
+ 	/*
+ 	 * For decompression operation, always use the compression PAT index.
+@@ -1331,6 +1368,12 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 			    xe_device_has_flat_ccs(xe) &&
+ 			    GRAPHICS_VER(xe) >= 20 && src_is_vram && !dst_is_vram);
+ 
 +	/*
-+	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
-+	 * the order walk below is non-increasing, so that holds as long as it
-+	 * starts at an order @off is aligned to. @off is only non-zero when
-+	 * resuming an interrupted restore, which would otherwise restart at
-+	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
++	 * The defrag CCS pass migrates the aux state from the old pages
++	 * (@src_sg) to the new pages with both sides accessed indirectly, so
++	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
 +	 */
-+	if (off)
-+		start_order = min_t(unsigned int, start_order, __ffs(off));
 +
-+	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
- 	     alloc->remaining_pages;
- 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
- 		/* Acquire a page (pool / system) for this order. */
+ 	/* Copying CCS between two different BOs is not supported yet. */
+ 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
+ 		return ERR_PTR(-EINVAL);
+@@ -1339,7 +1382,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
+-		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
++		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
+ 	else
+ 		xe_res_first(src, 0, size, &src_it);
+ 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
+@@ -1348,7 +1391,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		xe_res_first(dst, 0, size, &dst_it);
+ 
+ 	if (copy_system_ccs)
+-		xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
++		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
++				xe_bo_ccs_pages_start(src_bo),
+ 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
+ 				&ccs_it);
+ 
+@@ -1399,7 +1443,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		}
+ 
+ 		/* Add copy commands size here */
+-		batch_size += ((copy_only_ccs) ? 0 : emit_copy_cmd_len(xe)) +
++		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
++			       emit_copy_cmd_len(xe)) +
+ 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
+ 
+ 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
+@@ -1411,13 +1456,15 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		if (src_is_vram && xe_migrate_allow_identity(src_L0, &src_it))
+ 			xe_res_next(&src_it, src_L0);
+ 		else
+-			emit_pte(m, bb, src_L0_pt, src_is_vram, copy_system_ccs || use_comp_pat,
++			emit_pte(m, bb, src_L0_pt, src_is_vram,
++				 copy_system_ccs || use_comp_pat || defrag_ccs,
+ 				 &src_it, src_L0, src);
+ 
+ 		if (dst_is_vram && xe_migrate_allow_identity(src_L0, &dst_it))
+ 			xe_res_next(&dst_it, src_L0);
+ 		else if (!copy_only_ccs)
+-			emit_pte(m, bb, dst_L0_pt, dst_is_vram, copy_system_ccs,
++			emit_pte(m, bb, dst_L0_pt, dst_is_vram,
++				 copy_system_ccs || defrag_ccs,
+ 				 &dst_it, src_L0, dst);
+ 
+ 		if (copy_system_ccs)
+@@ -1426,7 +1473,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
+ 		update_idx = bb->len;
+ 
+-		if (!copy_only_ccs)
++		if (!copy_only_ccs && !defrag_ccs)
+ 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
+ 
+ 		if (needs_ccs_emit)
+@@ -1513,7 +1560,66 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+ 				  bool copy_only_ccs,
+ 				  bool intr)
+ {
+-	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, copy_only_ccs, false, intr);
++	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL,
++				 copy_only_ccs ? XE_MIGRATE_COPY_CCS_ONLY :
++				 XE_MIGRATE_COPY_NORMAL, intr);
++}
++
++/**
++ * xe_migrate_copy_defrag() - Migrate a BO's backing to a reallocated page set.
++ * @m: The migration context.
++ * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
++ * @src: The source TTM resource (the old backing).
++ * @dst: The dst TTM resource (the freshly reallocated backing).
++ * @src_sg: Scatter-gather table of the source (old) backing pages.
++ * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
++ *
++ * Used by the defrag path where a single BO has its backing reallocated at a
++ * more beneficial page order. The contents are relocated from the old pages
++ * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
++ * in up to two passes:
++ *
++ *  - Data pass (always): copy the data pages verbatim. The pages are mapped
++ *    without the compression PAT, so the (possibly compressed) bytes are copied
++ *    as-is rather than being decompressed and recompressed, and no CCS aux copy
++ *    is appended.
++ *
++ *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
++ *    and new data pages are mapped with the compression PAT so the copy engine
++ *    accesses the aux state indirectly, issuing one indirect -> indirect
++ *    XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
++ *
++ * The two passes are issued separately because they require opposite
++ * compression PAT settings on the data page mappings (cleared for the verbatim
++ * data copy, set for the indirect CCS access), which a single mapping cannot
++ * satisfy. Both passes run in order on the same migrate queue.
++ *
++ * Always run non-interruptible as defrag are issued from a work queue.
++ *
++ * Return: Pointer to a dma_fence representing the last copy batch, or an error
++ * pointer on failure.
++ */
++struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
++					 struct xe_bo *bo,
++					 struct ttm_resource *src,
++					 struct ttm_resource *dst,
++					 struct sg_table *src_sg,
++					 bool need_ccs)
++{
++	struct dma_fence *fence2, *fence =
++		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
++
++	if (IS_ERR(fence) || !need_ccs)
++		return fence;
++
++	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
++	if (IS_ERR(fence2))
++		dma_fence_wait(fence, false);
++	dma_fence_put(fence);
++
++	return fence2;
+ }
+ 
+ /**
+@@ -1522,7 +1628,7 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+  * @bo: The buffer object to resolve
+  * @res: The reservation object
+  *
+- * Wrapper around __xe_migrate_copy() with is_vram_resolve set to true
++ * Wrapper around __xe_migrate_copy() with XE_MIGRATE_COPY_VRAM_RESOLVE
+  * to trigger decompression if needed.
+  *
+  * Return: A dma_fence that signals on completion, or an ERR_PTR on failure.
+@@ -1531,7 +1637,8 @@ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+ 				     struct xe_bo *bo,
+ 				     struct ttm_resource *res)
+ {
+-	return __xe_migrate_copy(m, bo, bo, res, res, false, true, true);
++	return __xe_migrate_copy(m, bo, bo, res, res, NULL,
++				 XE_MIGRATE_COPY_VRAM_RESOLVE, true);
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
+index 0bf94f5b388d..70451392e0a7 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.h
++++ b/drivers/gpu/drm/xe/xe_migrate.h
+@@ -11,6 +11,7 @@
+ struct dma_fence;
+ struct drm_pagemap_addr;
+ struct iosys_map;
++struct sg_table;
+ struct ttm_resource;
+ 
+ struct xe_bo;
+@@ -59,6 +60,13 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+ 				  bool copy_only_ccs,
+ 				  bool intr);
+ 
++struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
++					 struct xe_bo *bo,
++					 struct ttm_resource *src,
++					 struct ttm_resource *dst,
++					 struct sg_table *src_sg,
++					 bool need_ccs);
++
+ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+ 				     struct xe_bo *bo,
+ 				     struct ttm_resource *res);
 -- 
 2.34.1
 
