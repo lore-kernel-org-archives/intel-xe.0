@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB50606A33E
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC274606A330
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KmjfEoHn
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Po/AgIok
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A567112642;
-	Wed,  2 Dec 2026 23:34:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6300811264A;
+	Wed,  2 Dec 2026 23:34:02 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3929C112626;
- Wed,  2 Dec 2026 23:33:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 231B0112617;
+ Wed,  2 Dec 2026 23:33:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254435; x=1827790435;
+ t=1796254430; x=1827790430;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=lR3/h5Sqc/RFmgQ9khLS47Sx7YN6b/M/Qu3O1YI6esM=;
- b=KmjfEoHnPnM+mSdedmvUy7bDE1LOKi56dwvg8GETGmolvBnqHnjQMIaF
- rH5y6gH0s4PJGrr3/C9Y9PkILSPGbPiNRHeSV8tj5Io7mzhypZtg7Uq7h
- qtgXnPV059022iP2PRtGr1FtLVWAfjiMX0clflz5lMdUL5ecI0cGM1sB1
- e4pXlJ3ODUdEqllwfPgdhceD7IKLhLjrMj5Kpcg9cLJOU9KfUlT7vAE0I
- h2n9VPclBxI2teeDzQFcNYC6/ee2kUzkL1tGCiugsQ8f/1yNV2E/pnPj8
- 4HCzaZneDmJDgzt79Ln+AvU4yOzDH0khSYA02DnOsIZ+gL7KfOaOpR0QE A==;
-X-CSE-ConnectionGUID: PcnCE8AfSManLL5X+Gfu8A==
-X-CSE-MsgGUID: +IZuXaxqRqavODs0dh5WXg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203241"
+ bh=NkW3r5IueYFJSRvesEd5xpPdtpA7T5qTuyho9KH0tYk=;
+ b=Po/AgIokFMaf00npsRIT4YGXKcwhL1lP/2JcwpUIun+YiehCZz1QkvIv
+ rApDf2yutotHX7Dl+fPLl/OJsHAMHzo3jIzkcDm8xxy09yHCbmlvUF3sw
+ TuyIwDqNQrq40N7fZEgpGC8l4tXwPeiWZMZBYnulTsgJRAUzYID4RkCVl
+ sEFJxO393lhIppmOs5bqW+0HQgqNfhyJr9v61RpGmgiBzZDbtTuUhYFC1
+ KwH20um4eo7fFg1Y+mPTSH4UETe8T5yFUIol54ZbX52o6TpLpNUzEWq8r
+ 8YxgOyb541cH4w/gVgJ9S0TtRkInSfacda2L+lNtVRASzVkvqy1euCQC2 g==;
+X-CSE-ConnectionGUID: seWLIw/pRMuTA0AAzNPM4g==
+X-CSE-MsgGUID: RNvPRIUSQQyKVJj8NSuNDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203209"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203241"
+   d="scan'208";a="5203209"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:30 -0800
-X-CSE-ConnectionGUID: zEGXwYjWTeG0M7UfouEumA==
-X-CSE-MsgGUID: is4sgnygQrGckeguPaqnXw==
+X-CSE-ConnectionGUID: NrtwtrE3R4yTN52UsRva+g==
+X-CSE-MsgGUID: otpXQo8GSNWzKwMKE5otOQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484074"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484062"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:29 -0800
@@ -51,9 +51,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 18/36] drm/xe: Add a page defragmentation worker
-Date: Wed,  2 Dec 2026 15:33:05 -0800
-Message-Id: <20261202233323.3743190-19-matthew.brost@intel.com>
+Subject: [PATCH v5 14/36] drm/xe: Track BOs backed at a sub-optimal page order
+Date: Wed,  2 Dec 2026 15:33:01 -0800
+Message-Id: <20261202233323.3743190-15-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -79,49 +79,45 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BOs whose backing TT pages were allocated below the device's beneficial
-order (tracked via the TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag)
-are added to a per-device defrag list. Add a delayed worker that
-periodically walks this list and attempts to re-back each BO with
-beneficial-order pages, improving TLB efficiency for long-lived objects
-that were initially allocated under memory pressure.
+Add per-device tracking of BOs whose backing TT pages were allocated
+below the pool's beneficial order, as reported by the
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag (read via
+ttm_tt_is_beneficial_order_failed()). These BOs are future candidates for
+a defragmentation pass that reallocates their pages at the beneficial
+order.
 
-The worker is kicked when the list first transitions to non-empty and
-reschedules itself while work remains. On a failed pass it backs off
-exponentially (XE_BO_DEFRAG_INTERVAL_MS up to
-XE_BO_DEFRAG_INTERVAL_MAX_MS) and retries the whole list later; the
-interval is reset to the default on the next fresh enqueue. The worker
-stops scheduling once the list drains.
+Add a mem.defrag sub-struct (lock, list) to struct
+xe_device and a defrag_link to struct xe_bo, initialised at BO create
+and device init. Membership is updated from xe_bo_move() via
+xe_bo_defrag_update(): a BO is added when it is a populated, needed,
+non-pinned ttm_bo_type_device object flagged
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, and removed otherwise. BOs are also
+removed on pin, on purge, moved to dontneed, and at destroy.
 
-A defrag move synchronously reallocates and re-copies a BO's backing
-store, which is not free. To avoid stalling concurrent active work when
-many BOs (or one very large BO) become eligible at once (e.g. after a
-burst of memory pressure, which would otherwise manifest as a large FPS
-drop while the worker churns through the whole list), cap the number of
-newly (re)allocated bytes processed per run to XE_BO_DEFRAG_SIZE_LIMIT
-and reschedule. Only the pages a move actually reallocates are charged -
-pages harvested (borrowed) from the old backing are free and do not count
-- so the budget tracks real defrag work and an object larger than the
-budget is upgraded in budget-sized slices across runs. This spreads the
-defrag effort over time, keeping it in the background and yielding to
-userspace progress.
+Only ttm_bo_type_device BOs are tracked.
 
-Defragmenting a BO forces a TTM move (ctx.defrag) that reallocates the
-backing at the beneficial order and relocates the contents on the GPU
-(see xe_bo_move()). The per-BO move is bounded by the run's remaining
-byte budget via ctx.defrag_bytes_remaining; the pool allocator reports
-how much it spent so the worker can charge it accurately. When
-beneficial-order pages cannot be obtained the new allocation is
-discharged during populate and the BO keeps its original backing, staying
-on the list for a later retry.
+Defragmentation is disabled on VF platforms requiring CCS save/restore
+(IS_VF_CCS_NEEDED, a static platform check that, unlike IS_VF_CCS_READY,
+does not change during probe), where reallocating BO backing would
+interfere with CCS metadata migration (currently broken for VF
+migration);
+xe_bo_defrag_supported() gates such BOs out of the tracking list.
 
 v4:
- - Only enter reclaim from defrag worker
- - Disable worker with early cleanup handler too (Sashiko)
+ - Drop defrag count in favor of only defrag sets reclaim bits
+ - Call xe_bo_defrag_update on CPU fault (Niranjana)
+ - Add comment about dma-resv to __xe_bo_defrag_remove (Niranjana)
+ - Hook pin/unpin tracking into xe_bo_(un)pin_account() so display fb
+   pins are covered (Sashiko)
+ - Leave list membership untouched on a failed move (Sashiko)
+ - Only update on CPU fault when the fault populated the tt, and skip the
+   lock for already-linked BOs (Sashiko)
+ - Gate on static IS_VF_CCS_NEEDED rather than IS_VF_CCS_READY
 v5:
- - Fix suspend / resume by pausing defrag worker (Sashiko)
- - Clear TTM_PL_FLAG_TEMPORARY after defrag (Sashiko)
- - Use xe_pm_runtime_get_if_active in defrag worker (Sashiko)
+ - Drop mention of count in commit message (Sashiko)
+ - Try not to contend on defrag list lock on CPU faults (Sashiko)
+ - Make sure FB pin works with defrag (Sashiko)
+ - Only update defrag list on successful move (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -138,615 +134,367 @@ Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 387 ++++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_bo.h           |   6 +-
- drivers/gpu/drm/xe/xe_device.c       |  22 +-
- drivers/gpu/drm/xe/xe_device_types.h |  17 ++
- drivers/gpu/drm/xe/xe_pm.c           |  12 +
- 5 files changed, 435 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c           | 142 ++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_bo.h           |   1 +
+ drivers/gpu/drm/xe/xe_bo_types.h     |   6 ++
+ drivers/gpu/drm/xe/xe_device.c       |   2 +
+ drivers/gpu/drm/xe/xe_device_types.h |  14 +++
+ drivers/gpu/drm/xe/xe_sriov_vf_ccs.c |  17 +---
+ drivers/gpu/drm/xe/xe_sriov_vf_ccs.h |  23 +++++
+ 7 files changed, 188 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 85fb888d5db4..5944077ba997 100644
+index ff5610ba4b74..98c0b32e9543 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -34,6 +34,7 @@
- #include "xe_pat.h"
- #include "xe_pm.h"
- #include "xe_preempt_fence.h"
-+#include "xe_printk.h"
- #include "xe_pxp.h"
- #include "xe_res_cursor.h"
- #include "xe_shrinker.h"
-@@ -45,6 +46,35 @@
- #include "xe_vram_types.h"
- #include "xe_wedge.h"
- 
-+/*
-+ * Maximum number of bytes of newly (re)allocated backing the defrag worker will
-+ * produce in a single run before yielding and rescheduling itself.
-+ *
-+ * A defrag move synchronously reallocates and re-copies a BO's backing store,
-+ * which is not free. If a large number of BOs (or one very large BO) become
-+ * eligible at once (e.g. after a burst of memory pressure), processing them all
-+ * in one worker run would hold things up for a long, unbounded stretch and can
-+ * visibly starve concurrent active work (e.g. a large FPS drop). Instead, cap
-+ * the bytes actually upgraded per run and requeue, spreading the defrag effort
-+ * out over time so it stays in the background and yields to userspace progress.
-+ * Only pages a move truly reallocates are charged; pages harvested from the old
-+ * backing are free, so an object larger than the budget is upgraded in
-+ * budget-sized slices across runs.
-+ */
-+#define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
-+
-+/* Default delay before (re)running the defrag worker, in milliseconds. */
-+#define XE_BO_DEFRAG_INTERVAL_MS		25
-+
-+/*
-+ * Upper bound for the (exponentially backed off) defrag worker interval, in
-+ * milliseconds, so repeated failures don't push the retry arbitrarily far out.
-+ */
-+#define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
-+
-+static void xe_bo_defrag_worker(struct work_struct *w);
-+static void xe_place_from_ttm_type(u32 mem_type, struct ttm_place *place);
-+
- const char *const xe_mem_type_to_name[TTM_NUM_MEM_TYPES]  = {
- 	[XE_PL_SYSTEM] = "system",
- 	[XE_PL_TT] = "gtt",
-@@ -727,9 +757,12 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
- 	return tt;
+@@ -585,6 +585,9 @@ static void xe_bo_account_unpin(struct xe_bo *bo)
+ 		xe_ttm_tt_account_add(xe, bo->ttm.ttm);
  }
  
-+static bool xe_bo_defrag_supported(struct xe_device *xe);
++static void xe_bo_defrag_update(struct xe_bo *bo);
++static void xe_bo_defrag_remove(struct xe_bo *bo);
 +
- static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 			      struct ttm_operation_ctx *ctx)
+ /**
+  * xe_bo_pin_account() - Pin a bo and account its pages for the shrinker
+  * @bo: The buffer object to pin.
+@@ -598,6 +601,7 @@ void xe_bo_pin_account(struct xe_bo *bo)
  {
-+	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 	int err;
+ 	ttm_bo_pin(&bo->ttm);
+ 	xe_bo_account_pin(bo);
++	xe_bo_defrag_remove(bo);
+ }
  
-@@ -741,6 +774,10 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
- 		return 0;
+ /**
+@@ -612,6 +616,7 @@ void xe_bo_unpin_account(struct xe_bo *bo)
+ {
+ 	xe_bo_account_unpin(bo);
+ 	ttm_bo_unpin(&bo->ttm);
++	xe_bo_defrag_update(bo);
+ }
  
-+	/* Only defrag will enter reclaim at higher orders */
-+	ctx->beneficial_reclaim_backoff = !ctx->defrag &&
-+		xe_bo_defrag_supported(xe);
-+
- 	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
- 		err = ttm_tt_restore(ttm_dev, tt, ctx);
- 	} else {
-@@ -1183,17 +1220,140 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
+ static void update_global_total_pages(struct ttm_device *ttm_dev,
+@@ -1112,6 +1117,7 @@ void xe_bo_set_purgeable_state(struct xe_bo *bo,
+ 
+ 	bo->purgeable.state = new_state;
+ 	xe_bo_set_purgeable_shrinker(bo, new_state);
++	xe_bo_defrag_update(bo);
+ }
+ 
+ /**
+@@ -1161,6 +1167,115 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
  	return 0;
  }
  
-+static void xe_bo_defrag_fini_early(void *arg)
-+{
-+	struct xe_device *xe = arg;
-+
-+	disable_delayed_work_sync(&xe->mem.defrag.worker);
-+}
-+
-+static void xe_bo_defrag_fini(void *arg)
-+{
-+	struct xe_device *xe = arg;
-+
-+	disable_delayed_work_sync(&xe->mem.defrag.worker);
-+}
-+
- /**
-  * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
-  * @xe: The xe device
-  *
-- * Initialize the list and lock used to track BOs whose backing TT
-- * pages were allocated at a sub-optimal order.
-+ * Initialize the list, lock and delayed worker used to track and
-+ * defragment BOs whose backing TT pages were allocated at a sub-optimal order.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-  */
--void xe_bo_defrag_init_early(struct xe_device *xe)
-+int xe_bo_defrag_init_early(struct xe_device *xe)
- {
- 	spin_lock_init(&xe->mem.defrag.lock);
- 	INIT_LIST_HEAD(&xe->mem.defrag.list);
-+	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	INIT_DELAYED_WORK(&xe->mem.defrag.worker, xe_bo_defrag_worker);
-+
-+	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini_early, xe);
-+}
-+
 +/**
-+ * xe_bo_defrag_init() - Register defrag worker teardown
++ * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
 + * @xe: The xe device
 + *
-+ * Register the devm action that disables and drains the defrag worker on
-+ * device teardown. This must be called after xe_migrate_init() so that, with
-+ * devm's reverse-order cleanup, the worker is stopped before the migrate
-+ * contexts it relies on (via xe_bo_defrag_one() -> ttm_bo_validate() ->
-+ * xe_bo_move() -> xe_migrate_copy_defrag()) are torn down.
-+ *
-+ * Return: 0 on success, negative error code on failure.
++ * Initialize the list and lock used to track BOs whose backing TT
++ * pages were allocated at a sub-optimal order.
 + */
-+int xe_bo_defrag_init(struct xe_device *xe)
++void xe_bo_defrag_init_early(struct xe_device *xe)
 +{
-+	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
++	spin_lock_init(&xe->mem.defrag.lock);
++	INIT_LIST_HEAD(&xe->mem.defrag.list);
 +}
 +
 +/*
-+ * Queue the defrag worker at the current interval. Called under
-+ * @mem.defrag.lock so it cannot race xe_bo_defrag_suspend() setting
-+ * @mem.defrag.suspended and cancelling the worker. A @kick (list became
-+ * non-empty or the device resumed) uses mod_delayed_work() so that it pulls in
-+ * a pending, backed-off timer rather than leaving it in place.
-+ */
-+static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
-+{
-+	unsigned long delay;
-+
-+	lockdep_assert_held(&xe->mem.defrag.lock);
-+
-+	if (xe->mem.defrag.suspended)
-+		return;
-+
-+	delay = msecs_to_jiffies(xe->mem.defrag.interval_ms);
-+	if (kick)
-+		mod_delayed_work(system_percpu_wq, &xe->mem.defrag.worker,
-+				 delay);
-+	else
-+		queue_delayed_work(system_percpu_wq, &xe->mem.defrag.worker,
-+				   delay);
-+}
-+
-+static void xe_bo_defrag_kick_locked(struct xe_device *xe)
-+{
-+	lockdep_assert_held(&xe->mem.defrag.lock);
-+
-+	if (list_empty(&xe->mem.defrag.list))
-+		return;
-+
-+	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	xe_bo_defrag_schedule_locked(xe, true);
-+}
-+
-+/**
-+ * xe_bo_defrag_suspend() - Stop the defragmentation worker for suspend / FLR
++ * xe_bo_defrag_supported() - Whether background defragmentation is usable
 + * @xe: xe device instance
 + *
-+ * Block the defrag worker from being queued and wait for any running instance
-+ * to finish, so no defrag move (and its GPU copy) can run while the device is
-+ * being suspended or reset. Idempotent; undone by xe_bo_defrag_resume().
++ * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
++ * platform that requires CCS save/restore this interacts badly with CCS
++ * metadata migration (which is currently broken for VF migration), so disable
++ * it there: gate BOs out of the defrag list and skip the up-front reclaim
++ * backoff that assumes a later in-place upgrade. This is a static platform
++ * check so the answer can't change during probe, after BOs have been
++ * allocated or tracked.
 + */
-+void xe_bo_defrag_suspend(struct xe_device *xe)
++static bool xe_bo_defrag_supported(struct xe_device *xe)
 +{
-+	scoped_guard(spinlock, &xe->mem.defrag.lock)
-+		xe->mem.defrag.suspended = true;
-+
-+	cancel_delayed_work_sync(&xe->mem.defrag.worker);
++	return !IS_VF_CCS_NEEDED(xe);
 +}
 +
-+/**
-+ * xe_bo_defrag_resume() - Re-enable the defragmentation worker
-+ * @xe: xe device instance
-+ *
-+ * Undo xe_bo_defrag_suspend() after system resume or FLR (or an aborted
-+ * suspend) and re-arm the worker if BOs are still pending. Idempotent.
-+ */
-+void xe_bo_defrag_resume(struct xe_device *xe)
++static bool xe_bo_needs_defrag(struct xe_bo *bo)
 +{
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+
-+	xe->mem.defrag.suspended = false;
-+	xe_bo_defrag_kick_locked(xe);
-+}
-+
-+/**
-+ * xe_bo_defrag_kick() - Re-arm the defragmentation worker
-+ * @xe: xe device instance
-+ *
-+ * The defrag worker bails without rescheduling when it cannot take a runtime
-+ * PM reference (the device is runtime suspended/suspending). Call this when the
-+ * device becomes runtime active again (runtime resume, or a failed runtime
-+ * suspend) so the worker is re-armed if BOs are still pending, rather than
-+ * polling a wakeup timer while suspended. A no-op if the tracking list is empty
-+ * (the next xe_bo_defrag_add() will kick the worker) or while
-+ * xe_bo_defrag_suspend() is in effect.
-+ */
-+void xe_bo_defrag_kick(struct xe_device *xe)
-+{
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+
-+	xe_bo_defrag_kick_locked(xe);
- }
- 
- /*
-@@ -1243,9 +1403,14 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
- 	if (!list_empty(&bo->defrag_link))
- 		return;
- 
--	scoped_guard(spinlock, &xe->mem.defrag.lock) {
--		if (list_empty(&bo->defrag_link))
--			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+	if (list_empty(&bo->defrag_link)) {
-+		/* Kick the worker when the list transitions to non-empty. */
-+		bool kick = list_empty(&xe->mem.defrag.list);
-+
-+		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+		if (kick)
-+			xe_bo_defrag_kick_locked(xe);
- 	}
- }
- 
-@@ -1292,6 +1457,216 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
- 		xe_bo_defrag_remove(bo);
- }
- 
-+/*
-+ * Attempt to defragment a single BO by forcing a move that reallocates its
-+ * backing at the device's beneficial order. @budget bounds how many bytes of
-+ * new pages the move may (re)allocate; the remainder of the object is completed
-+ * by harvesting the old backing, and the BO stays flagged for a later pass. On
-+ * return *@consumed holds the bytes actually (re)allocated (0 on failure or
-+ * when nothing needed reallocating). *@needs_more is set to true when the move
-+ * succeeded but the BO still has sub-beneficial backing (partial upgrade) and
-+ * should be revisited; it is computed under the BO lock so the caller does not
-+ * need to re-inspect bo->ttm.ttm after the lock is dropped. Returns 0 if the BO
-+ * no longer needs to be tracked (either defragmented or no longer eligible), or
-+ * a negative error code if the attempt should be retried later.
-+ */
-+static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-+			    u64 budget, u64 *consumed, bool *needs_more)
-+{
-+	struct ttm_operation_ctx ctx = {
-+		.gfp_retry_mayfail = true,
-+		.defrag = true,
-+		.defrag_bytes_remaining = budget,
-+	};
 +	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-+	struct ttm_placement placement;
-+	struct ttm_place place;
-+	int ret = 0;
++	struct ttm_tt *tt = ttm_bo->ttm;
 +
-+	*consumed = 0;
-+	*needs_more = false;
++	xe_bo_assert_held(bo);
 +
-+	xe_bo_lock(bo, false);
-+
-+	/* Re-check eligibility under the BO lock. */
-+	if (!xe_bo_needs_defrag(bo)) {
-+		xe_bo_defrag_remove(bo);
-+		goto unlock;
-+	}
-+
-+	xe_place_from_ttm_type(ttm_bo->resource->mem_type, &place);
-+	place.flags |= TTM_PL_FLAG_TEMPORARY;
-+	placement.num_placement = 1;
-+	placement.placement = &place;
-+
-+	/*
-+	 * On success the move reallocates the backing at beneficial order and
-+	 * drops the BO from the defrag list. On failure the BO keeps its
-+	 * original backing and stays on the list for a later retry.
-+	 */
-+	ret = ttm_bo_validate(ttm_bo, &placement, &ctx);
-+
-+	/*
-+	 * TTM_PL_FLAG_TEMPORARY only lets the new XE_PL_TT resource bypass the
-+	 * sys manager's size check while the old and new resources are
-+	 * transiently both charged. ttm_resource_init() copied it into the new
-+	 * resource's placement, where it would make ttm_resource_compatible()
-+	 * reject the resource on the next validate and force a needless move.
-+	 */
-+	if (!ret)
-+		ttm_bo->resource->placement &= ~TTM_PL_FLAG_TEMPORARY;
-+
-+	/*
-+	 * The pool allocator decremented defrag_bytes_remaining as it
-+	 * (re)allocated pages, so the unused budget tells us how much was spent.
-+	 * Only meaningful when the move succeeded, in which case TTM has
-+	 * (re)allocated at least one chunk.
-+	 */
-+	if (!ret) {
-+		s64 spent = (s64)budget - ctx.defrag_bytes_remaining;
-+
-+		*consumed = spent > 0 ? spent : 0;
-+	}
-+
-+	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
-+	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
-+
-+	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
-+		*needs_more = true;
-+
-+unlock:
-+	xe_bo_unlock(bo);
-+	return ret;
++	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
++		ttm_bo->type == ttm_bo_type_device && tt &&
++		!xe_bo_madv_is_dontneed(bo) &&
++		ttm_tt_is_populated(tt) &&
++		ttm_tt_is_beneficial_order_failed(tt) &&
++		ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT &&
++		!xe_bo_is_pinned(bo);
 +}
 +
-+static void xe_bo_defrag_worker(struct work_struct *w)
++static void xe_bo_defrag_add(struct xe_bo *bo)
 +{
-+	struct delayed_work *dwork = to_delayed_work(w);
-+	struct xe_device *xe =
-+		container_of(dwork, struct xe_device, mem.defrag.worker);
-+	u64 defrag_bytes = 0;
-+	bool requeue = false;
-+	int idx;
++	struct xe_device *xe = xe_bo_device(bo);
 +
-+	if (!drm_dev_enter(&xe->drm, &idx))
-+		return;
-+
-+	if (!xe_pm_runtime_get_if_active(xe)) {
-+		/*
-+		 * The device is (runtime) suspending/suspended. Do not spin a
-+		 * wakeup timer here: the worker is re-armed via
-+		 * xe_bo_defrag_kick() once the device is runtime active again
-+		 * (runtime resume or a failed runtime suspend), so tracked BOs
-+		 * are picked up without polling while suspended.
-+		 */
-+		drm_dev_exit(idx);
-+		return;
-+	}
++	xe_bo_assert_held(bo);
++	xe_assert(xe, xe_bo_needs_defrag(bo));
 +
 +	/*
-+	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
-+	 * backing per run rather than draining the whole list in one go. Only
-+	 * the pages a move actually reallocates are charged - pages harvested
-+	 * (borrowed) from the old backing are free and do not count - so the
-+	 * budget tracks real defrag work. A single object larger than the
-+	 * budget is upgraded in slices across successive runs. Each defrag is
-+	 * synchronous and relatively expensive, so bounding the work per run
-+	 * keeps the worker from monopolising resources and lets concurrent
-+	 * active work make progress; any remaining work is handled by a
-+	 * follow-up run scheduled below.
++	 * Under the dma-resv lock only the dying-BO path in the worker can
++	 * unlink @bo without it, so an already-linked BO needs no locking.
 +	 */
-+	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
-+		struct xe_bo *first, *bo;
-+		u64 consumed = 0;
-+		bool needs_more = false;
-+		int ret;
++	if (!list_empty(&bo->defrag_link))
++		return;
 +
-+		scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+			bool again;
-+
-+			/* Progress, reset interval */
-+			if (defrag_bytes)
-+				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+
-+			do {
-+				first = list_first_entry_or_null(&xe->mem.defrag.list,
-+								 struct xe_bo,
-+								 defrag_link);
-+				bo = first ? xe_bo_get_unless_zero(first) : NULL;
-+				again = first && !bo;
-+				if (again)
-+					list_del_init(&first->defrag_link);
-+			} while (again);
-+		}
-+
-+		if (!bo)
-+			break;
-+
-+		/*
-+		 * Bound the per-BO move to the run's remaining byte budget. A
-+		 * large object is upgraded in budget-sized slices across runs;
-+		 * the slices already upgraded come back as free already-
-+		 * beneficial harvests, so each run only spends budget on new
-+		 * forward progress.
-+		 */
-+		ret = xe_bo_defrag_one(xe, bo, XE_BO_DEFRAG_SIZE_LIMIT - defrag_bytes,
-+				       &consumed, &needs_more);
-+		defrag_bytes += consumed;
-+
-+		if (ret || needs_more) {
-+			scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+				if (ret)
-+					/*
-+					 * Abort the pass and retry the whole
-+					 * list later, backing off exponentially
-+					 * on every failure.
-+					 */
-+					xe->mem.defrag.interval_ms =
-+						min(xe->mem.defrag.interval_ms * 2,
-+						    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+				else
-+					/* Progress, reset interval */
-+					xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+			}
-+
-+			xe_bo_put(bo);
-+			requeue = true;
-+			break;
-+		}
-+
-+		xe_bo_put(bo);
++	scoped_guard(spinlock, &xe->mem.defrag.lock) {
++		if (list_empty(&bo->defrag_link))
++			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
 +	}
++}
++
++static void __xe_bo_defrag_remove(struct xe_bo *bo)
++{
++	struct xe_device *xe = xe_bo_device(bo);
 +
 +	/*
-+	 * Decide whether to reschedule:
-+	 *
-+	 *  - The loop hit its per-run limit (defrag_bytes >=
-+	 *    XE_BO_DEFRAG_SIZE_LIMIT): we stopped early to spread the work out,
-+	 *    so requeue at the default interval (reset here since this run made
-+	 *    progress) whenever the list still has entries.
-+	 *
-+	 *  - The loop aborted on a failed defrag (requeue): retry later at the
-+	 *    backed-off interval computed above.
-+	 *
-+	 *  - The loop drained the list (broke on the empty list): nothing left to
-+	 *    do, so stop scheduling. A fresh enqueue will kick the worker again.
++	 * dma-resv optional version, should only be directly when BO being
++	 * destroyed
 +	 */
-+	if (defrag_bytes >= XE_BO_DEFRAG_SIZE_LIMIT) {
-+		guard(spinlock)(&xe->mem.defrag.lock);
 +
-+		xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+		if (!list_empty(&xe->mem.defrag.list))
-+			xe_bo_defrag_schedule_locked(xe, false);
-+	} else if (requeue) {
-+		guard(spinlock)(&xe->mem.defrag.lock);
++	guard(spinlock)(&xe->mem.defrag.lock);
++	if (!list_empty(&bo->defrag_link))
++		list_del_init(&bo->defrag_link);
++}
 +
-+		xe_bo_defrag_schedule_locked(xe, false);
-+	}
++static void xe_bo_defrag_remove(struct xe_bo *bo)
++{
++	xe_bo_assert_held(bo);
 +
-+	xe_pm_runtime_put(xe);
-+	drm_dev_exit(idx);
++	if (list_empty(&bo->defrag_link))
++		return;
++
++	__xe_bo_defrag_remove(bo);
++}
++
++/**
++ * xe_bo_defrag_update() - Update defrag list membership for a BO
++ * @bo: The buffer object
++ *
++ * Add @bo to the device defrag list when it is a ttm_bo_type_device BO resident
++ * in XE_PL_TT with a populated TT whose pages were allocated at a sub-optimal
++ * order (ttm_tt_is_beneficial_order_failed()) and it isn't pinned. Otherwise
++ * ensure it is removed from the list.
++ */
++static void xe_bo_defrag_update(struct xe_bo *bo)
++{
++	xe_bo_assert_held(bo);
++
++	if (xe_bo_needs_defrag(bo))
++		xe_bo_defrag_add(bo);
++	else
++		xe_bo_defrag_remove(bo);
 +}
 +
  static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
  		      struct ttm_operation_ctx *ctx,
  		      struct ttm_resource *new_mem,
+@@ -1413,6 +1528,14 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
+ 		bo->lru_stamp = jiffies;
+ 
++	/*
++	 * On failure TTM restores the BO's previous backing (for a defrag move
++	 * only after we return, while bo->ttm is still the new tt), so leave
++	 * the defrag list membership untouched.
++	 */
++	if (!ret)
++		xe_bo_defrag_update(bo);
++
+ 	return ret;
+ }
+ 
+@@ -1529,6 +1652,15 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
+ 	if (lret > 0) {
+ 		xe_ttm_tt_account_subtract(xe, bo->ttm);
+ 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
++
++		/*
++		 * The pages are gone, so a tracked BO no longer needs defrag.
++		 * This shrinker purge path frees pages without going through
++		 * xe_bo_move(), so drop any stale defrag list entry here. Ghost
++		 * bos are never tracked, so guard for real xe bos.
++		 */
++		if (xe_bo_is_xe_bo(bo))
++			xe_bo_defrag_remove(ttm_to_xe_bo(bo));
+ 	}
+ 
+ 	return lret;
+@@ -2171,6 +2303,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
+ 		list_del(&bo->vram_userfault_link);
+ 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
+ 
++	__xe_bo_defrag_remove(bo);
++
+ 	kfree(bo);
+ }
+ 
+@@ -2245,9 +2379,14 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
+ 	int err = 0;
+ 
+ 	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
++		bool populated = tbo->ttm && ttm_tt_is_populated(tbo->ttm);
++
+ 		err = xe_bo_wait_usage_kernel(bo, ctx);
+-		if (!err)
++		if (!err) {
+ 			err = ttm_bo_populate(&bo->ttm, ctx);
++			if (!err && !populated)
++				xe_bo_defrag_update(bo);
++		}
+ 	} else if (should_migrate_to_smem(bo)) {
+ 		xe_assert(xe_bo_device(bo), bo->flags & XE_BO_FLAG_SYSTEM);
+ 		err = xe_bo_migrate(bo, XE_PL_TT, ctx, exec);
+@@ -2689,6 +2828,7 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+ 	bo->ttm.base.funcs = &xe_gem_object_funcs;
+ 	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
+ 	INIT_LIST_HEAD(&bo->pinned_link);
++	INIT_LIST_HEAD(&bo->defrag_link);
+ #ifdef CONFIG_PROC_FS
+ 	INIT_LIST_HEAD(&bo->client_link);
+ #endif
 diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index f6b8b71228c6..ff99bed7089b 100644
+index 6a1ae07d2904..4ec3a2dbaf68 100644
 --- a/drivers/gpu/drm/xe/xe_bo.h
 +++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -232,7 +232,11 @@ void xe_bo_unpin_external(struct xe_bo *bo);
+@@ -231,6 +231,7 @@ void xe_bo_unpin_external(struct xe_bo *bo);
  void xe_bo_unpin(struct xe_bo *bo);
  void xe_bo_pin_account(struct xe_bo *bo);
  void xe_bo_unpin_account(struct xe_bo *bo);
--void xe_bo_defrag_init_early(struct xe_device *xe);
-+int xe_bo_defrag_init_early(struct xe_device *xe);
-+int xe_bo_defrag_init(struct xe_device *xe);
-+void xe_bo_defrag_suspend(struct xe_device *xe);
-+void xe_bo_defrag_resume(struct xe_device *xe);
-+void xe_bo_defrag_kick(struct xe_device *xe);
++void xe_bo_defrag_init_early(struct xe_device *xe);
  int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
  		   struct drm_exec *exec);
  
+diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+index beae25d3ad4b..dc5b12316bf0 100644
+--- a/drivers/gpu/drm/xe/xe_bo_types.h
++++ b/drivers/gpu/drm/xe/xe_bo_types.h
+@@ -78,6 +78,12 @@ struct xe_bo {
+ 	struct ttm_bo_kmap_obj kmap;
+ 	/** @pinned_link: link to present / evicted list of pinned BO */
+ 	struct list_head pinned_link;
++	/**
++	 * @defrag_link: link into @xe_device.mem.defrag.list for BOs whose
++	 * backing TT pages were allocated at a sub-optimal order. Protected by
++	 * @xe_device.mem.defrag.lock.
++	 */
++	struct list_head defrag_link;
+ #ifdef CONFIG_PROC_FS
+ 	/**
+ 	 * @client: @xe_drm_client which created the bo
 diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 67d648833030..637f9e71e78b 100644
+index 781324ef950d..67d648833030 100644
 --- a/drivers/gpu/drm/xe/xe_device.c
 +++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -549,7 +549,9 @@ int xe_device_init_early(struct xe_device *xe)
+@@ -549,6 +549,8 @@ int xe_device_init_early(struct xe_device *xe)
  	if (err)
  		return err;
  
--	xe_bo_defrag_init_early(xe);
-+	err = xe_bo_defrag_init_early(xe);
-+	if (err)
-+		return err;
- 
++	xe_bo_defrag_init_early(xe);
++
  	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
  						       WQ_MEM_RECLAIM);
-@@ -1062,6 +1064,15 @@ int xe_device_probe(struct xe_device *xe)
- 	if (err)
- 		return err;
- 
-+	/*
-+	 * Register the defrag worker teardown now that the migrate contexts it
-+	 * depends on are initialized, so devm's reverse-order cleanup stops the
-+	 * worker before those contexts are torn down.
-+	 */
-+	err = xe_bo_defrag_init(xe);
-+	if (err)
-+		return err;
-+
- 	err = xe_pagefault_init(xe);
- 	if (err)
- 		return err;
-@@ -1445,9 +1456,12 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
- 	u8 id;
- 	int err;
- 
-+	/* No defrag moves (GPU copies) while suspending or across FLR. */
-+	xe_bo_defrag_suspend(xe);
-+
- 	err = xe_pxp_pm_suspend(xe->pxp);
- 	if (err)
--		return err;
-+		goto err_defrag;
- 
- 	xe_late_bind_pm_suspend(&xe->late_bind);
- 
-@@ -1489,6 +1503,8 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
- err_display:
- 	xe_display_pm_resume(xe);
- 	xe_pxp_pm_resume(xe->pxp);
-+err_defrag:
-+	xe_bo_defrag_resume(xe);
- 	return err;
- }
- 
-@@ -1582,5 +1598,7 @@ int xe_device_resume(struct xe_device *xe, bool flr)
- 
- 	xe_late_bind_pm_resume(&xe->late_bind);
- 
-+	xe_bo_defrag_resume(xe);
-+
- 	return 0;
- }
+ 	xe->rebind_wq = alloc_workqueue("xe-rebind-wq", WQ_UNBOUND, 0);
 diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 0d09cb5bd2d5..f64f19c85c71 100644
+index f00fc544d21c..0d09cb5bd2d5 100644
 --- a/drivers/gpu/drm/xe/xe_device_types.h
 +++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -337,6 +337,23 @@ struct xe_device {
- 			spinlock_t lock;
- 			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
- 			struct list_head list;
-+			/**
-+			 * @mem.defrag.worker: Delayed worker that walks
-+			 * @mem.defrag.list trying to reallocate BO backing
-+			 * store at the device's beneficial order.
-+			 */
-+			struct delayed_work worker;
-+			/**
-+			 * @mem.defrag.interval_ms: Reschedule interval for
-+			 * @mem.defrag.worker, in milliseconds.
-+			 */
-+			unsigned int interval_ms;
-+			/**
-+			 * @mem.defrag.suspended: The device is suspending,
-+			 * suspended or undergoing FLR; @mem.defrag.worker must
-+			 * not be queued. Protected by @mem.defrag.lock.
-+			 */
-+			bool suspended;
- 		} defrag;
+@@ -324,6 +324,20 @@ struct xe_device {
+ 		 */
+ 		atomic_long_t dma_mapped_pages_svm[NR_PAGE_ORDERS];
+ #endif
++		/**
++		 * @mem.defrag: Tracking of BOs whose backing TT pages were
++		 * allocated at a sub-optimal (smaller than beneficial) order.
++		 *
++		 * Such BOs are candidates for a future defragmentation pass that
++		 * tries to reallocate their pages at the device's beneficial
++		 * order. Only ttm_bo_type_device BOs are tracked.
++		 */
++		struct {
++			/** @mem.defrag.lock: Protects @mem.defrag.list. */
++			spinlock_t lock;
++			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
++			struct list_head list;
++		} defrag;
  	} mem;
  
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index f73f68bd449b..a0c2ec7aa468 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -387,6 +387,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
- 		struct xe_validation_ctx ctx;
- 
- 		reinit_completion(&xe->pm_block);
-+		/* Don't defrag BOs we are about to evict or tear down under. */
-+		xe_bo_defrag_suspend(xe);
- 		if (!xe_pm_needs_bo_evict(xe, action == PM_HIBERNATION_PREPARE))
- 			break;
- 
-@@ -414,6 +416,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
- 	case PM_POST_SUSPEND:
- 		complete_all(&xe->pm_block);
- 		xe_pm_wake_rebind_workers(xe);
-+		/* Also covers a suspend aborted after PM_*_PREPARE. */
-+		xe_bo_defrag_resume(xe);
- 		if (!xe_pm_needs_bo_evict(xe, action == PM_POST_HIBERNATION))
- 			break;
- 
-@@ -606,6 +610,12 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
- 	xe_display_pm_runtime_resume(xe);
- 	xe_pxp_pm_resume(xe->pxp);
- out:
-+	/*
-+	 * The runtime PM core puts the device back to active without calling
-+	 * xe_pm_runtime_resume(), so re-arm a defrag worker that bailed while
-+	 * we were suspending.
-+	 */
-+	xe_bo_defrag_kick(xe);
- 	xe_rpm_lockmap_release(xe);
- 	xe_pm_write_callback_task(xe, NULL);
+ 	/** @sriov: device level virtualization data */
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+index a54138461f44..40ede31107dc 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
++++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+@@ -272,21 +272,6 @@ int xe_sriov_vf_ccs_register_context(struct xe_device *xe)
  	return err;
-@@ -689,6 +699,8 @@ int xe_pm_runtime_resume(struct xe_device *xe)
- 	if (xe->d3cold.allowed)
- 		xe_late_bind_pm_resume(&xe->late_bind);
+ }
  
-+	xe_bo_defrag_kick(xe);
+-/*
+- * Whether GuC requires CCS copy BBs for VF migration.
+- * @xe: the &xe_device instance.
+- *
+- * Only selected platforms require VF KMD to maintain CCS copy BBs and linked LRCAs.
+- *
+- * Return: true if VF driver must participate in the CCS migration, false otherwise.
+- */
+-static bool vf_migration_ccs_bb_needed(struct xe_device *xe)
+-{
+-	xe_assert(xe, IS_SRIOV_VF(xe));
+-
+-	return !IS_DGFX(xe) && xe_device_has_flat_ccs(xe);
+-}
+-
+ /*
+  * Check for disable migration due to no CCS BBs support in GuC FW.
+  * @xe: the &xe_device instance.
+@@ -345,7 +330,7 @@ int xe_sriov_vf_ccs_init(struct xe_device *xe)
+ 	xe_assert(xe, IS_SRIOV_VF(xe));
+ 
+ 	if (!xe_sriov_vf_migration_supported(xe) ||
+-	    !vf_migration_ccs_bb_needed(xe) ||
++	    !xe_sriov_vf_ccs_needed(xe) ||
+ 	    !vf_migration_ccs_bb_support_check(xe))
+ 		return 0;
+ 
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+index e1034d852104..572cd2c42702 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
++++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+@@ -34,4 +34,27 @@ static inline bool xe_sriov_vf_ccs_ready(struct xe_device *xe)
+ 	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_ready(xe__); \
+ 	})
+ 
++/**
++ * xe_sriov_vf_ccs_needed() - Whether GuC requires CCS copy BBs for VF migration
++ * @xe: the &xe_device instance.
++ *
++ * Only selected platforms require VF KMD to maintain CCS copy BBs and linked
++ * LRCAs. Unlike xe_sriov_vf_ccs_ready(), this is a static platform property,
++ * valid from probe onwards and independent of whether CCS save/restore was
++ * actually set up.
++ *
++ * Return: true if VF driver must participate in the CCS migration, false
++ * otherwise.
++ */
++static inline bool xe_sriov_vf_ccs_needed(struct xe_device *xe)
++{
++	xe_assert(xe, IS_SRIOV_VF(xe));
++	return !IS_DGFX(xe) && xe->info.has_flat_ccs;
++}
 +
- out:
- 	xe_rpm_lockmap_release(xe);
- 	xe_pm_write_callback_task(xe, NULL);
++#define IS_VF_CCS_NEEDED(xe) ({ \
++	struct xe_device *xe__ = (xe); \
++	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_needed(xe__); \
++	})
++
+ #endif
 -- 
 2.34.1
 
