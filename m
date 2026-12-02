@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764D4606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53542606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 18:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yzesht3C
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bbi03iog
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3A8B0112456;
-	Wed,  2 Dec 2026 18:58:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19563112451;
+	Wed,  2 Dec 2026 18:58:36 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 26B9C11243F
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16B9E112451
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 18:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796237908; x=1827773908;
+ t=1796237911; x=1827773911;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=z8A5vXgV7sAm98vDRvLwNM61+9vMVtGr6CRx+lqGsTs=;
- b=Yzesht3CQ3f7E7BfWwHu9UzZxVq6caO8j8h0SgAJh3mQC1wOJlKi3yjp
- sGn9+VSQ3htiYIOaY9AGoNM00focbaCPRjrsOrMBHXMNULv+xa8CTKBes
- 45xLs4bzPCykdiA5XqzGOCSf3Sz6S2hBQJ22lhkr6gqIu3KM3/j+SMb0/
- tJdOvfDlDayT1GAcVU/l+jcGBXTHh2RmOEepuY5HPJChsTU6PdKYvFdTU
- 2QQ0I2sgoTzpoiPel8JOMOcSmdzJHZGIjnPoIs7NTHUT34tKVIHAwEtRg
- o+qhH8miREznOEVbM/rQ8d9egyqWQ+SAtDzMGnfSDfxQgRORDbRbFP864 Q==;
-X-CSE-ConnectionGUID: 4JOB9l/YSkeFptLakdxjtA==
-X-CSE-MsgGUID: 4vVXl3dVTmqY+0KOTbDnFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071181"
+ bh=i7NnVKPpCCHB/JwSXv+1dXcM+zWNz1Wdf0TRkimaDr0=;
+ b=Bbi03iog4mnK5ry8jQ2Gh62PjQq2ar8NBFixR+EsN4yEmyLPNmXl8yUm
+ ZOSke2g29IFzLrWfzBwbN4ZIoFCLd8YpEIWRoQkdo9fAMmOMSD5h/o+5Z
+ XQGdt/1dZYKOv8hH8pqD7qqso2S2hXAg31GaR2s3T2L8+82C1He8f1+h6
+ i8bK+heACExRVGdO6lrfRcU83keT0jBmKPB9VO5/3MzfA7PEuCX++Zxw8
+ G8t/BUObV3dxSstdhyrRad+tHpVx/0OuGOdtXnCOOJIJ4x9cCRzTdKNvd
+ 8bgLMiQR8GVcYUmsZTFQUBHaybHJKIxcg4HyXEw52auTHUr+C2Rww965U Q==;
+X-CSE-ConnectionGUID: e/sQrDtsSXSLMd1z0tY8bQ==
+X-CSE-MsgGUID: FGRW3RpKRpOtu0SV/TzydQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5071188"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5071181"
+   d="scan'208";a="5071188"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:28 -0800
-X-CSE-ConnectionGUID: VMhWdSK7SSaNPUmP8EgvhA==
-X-CSE-MsgGUID: m4MUmT07R3Kx9QQDbgzHZg==
+ 02 Dec 2026 10:58:31 -0800
+X-CSE-ConnectionGUID: 0mo/piMaQee4xNgiQ2trBQ==
+X-CSE-MsgGUID: fmDa6cLkTWynjQxMBvPXDQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615349"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13615354"
 Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 10:58:25 -0800
+ 02 Dec 2026 10:58:28 -0800
 From: Karthik Poosa <karthik.poosa@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
  raag.jadav@intel.com, riana.tauro@intel.com, sk.anirban@intel.com,
  mallesh.koujalagi@intel.com, soham.purkait@intel.com,
  ravi.kishore.koppuravuri@intel.com, Karthik Poosa <karthik.poosa@intel.com>
-Subject: [PATCH v8 09/11] drm/xe/hwmon: Restore fan user tables after resume
-Date: Thu,  3 Dec 2026 00:29:39 +0530
-Message-Id: <20261202185941.1774272-10-karthik.poosa@intel.com>
+Subject: [PATCH v8 10/11] drm/xe/hwmon: Refresh fan data after late binding
+Date: Thu,  3 Dec 2026 00:29:40 +0530
+Message-Id: <20261202185941.1774272-11-karthik.poosa@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202185941.1774272-1-karthik.poosa@intel.com>
 References: <20261202185941.1774272-1-karthik.poosa@intel.com>
@@ -71,323 +71,457 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Preserve active manual and full-speed fan tables and
-tjmax_fan_control_enable across system suspend, runtime D3cold, and FLR.
+Refresh cached stock fan tables and maximum RPM for registered fans after
+fan-control firmware loads. Keep the previous stock table if a complete
+table cannot be read, and keep the previous maximum RPM if its read fails.
+Re-program user tables for fans in manual or full-speed mode.
 
-On resume, restore the cached table without waiting for the late-bound
-fan-control firmware, which reloads asynchronously. If restoration fails,
-fall back to stock fan control.
+Serialize refresh with hwmon registration and teardown. Protect cached
+fan data reads against concurrent late-binding updates. Unregister hwmon
+outside registration_lock to avoid deadlocking sysfs callbacks with
+late-binding work. Use drmm for hwmon state shared with the late-binding
+worker so it remains valid until DRM device release.
 
 Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
 ---
 
-v2: Use xe_pcode_read() instead of xe_pcode_read_timeout().
+v2:
+ - Compare lbfw->id with XE_LB_FW_FAN_CONTROL. (Soham)
+ - Use xe already in scope. (Soham)
+ - Spell out "late binding" in warnings. (Soham)
+ - Start fans enabled after late binding in automatic mode.
 
 v3:
- - Use u32 for the point index. (Soham)
- - Say "user table point" in suspend warnings. (Soham)
- - Sort the xe_hwmon.h include. (Soham)
- - Call the system PM hooks from xe_device_suspend() and
-   xe_device_resume() after the upstream refactor, so FLR also
-   restores the table.
- - Check d3cold.allowed only for runtime PM; system suspend always
-   loses the table.
- - Pass hwmon to IS_FAN_ENABLED().
+ - Serialize the refresh with hwmon registration and teardown. Flush
+   late binding work before releasing hwmon state, and protect
+   fanN_max reads against concurrent max_rps updates.
 
 v4:
- - Avoid fan-table reads during suspend.
- - Fall back to the stock fan table on user-table restore failure.
+ - Keep the previous stock table if the refresh does not read a
+   complete one.
+ - Re-program user tables of fans in manual or full-speed mode after
+   late binding.
+ - Unregister the hwmon device outside registration_lock, so sysfs
+   callbacks resuming the device cannot deadlock with late binding work.
+ - Keep the previous max RPM if the refresh read fails.
 
 v5:
- - Do not flush the late-binding work from xe_late_bind_pm_resume();
-   it can deadlock against the MEI device resume. (sashiko)
- - Drop the duplicate stock fallback in xe_hwmon_resume(). (sashiko)
+ - Fix xe_hwmon_fan_late_binding_update() kernel-doc; it does not read
+   the number of fans. (sashiko)
+ - Drop a v2 note that does not belong to this patch. (sashiko)
+ - Use "late binding" consistently and rename
+   xe_hwmon_fan_update_post_lb() to xe_hwmon_fan_late_binding_update().
+   (Soham)
+ - Use guards for hwmon_lock. (Soham)
 
-v6: Preserve fan TjMax control across suspend and resume. (Soham)
+v6:
+ - Move late-binding status polling and fan-data refresh into hwmon-owned
+   delayed work.
+ - Poll V1_FAN_PROVISIONED after hwmon registration and resume; avoid
+   waking a runtime-suspended GPU and cancel the work during unregister.
+ - Remove the direct dependency from xe_late_bind_fw.c to xe_hwmon.c.
+ - Read maximum RPM into a temporary value and publish it only after
+   success, preserving the previous cache on mailbox read failure.
+ - Allocate shared hwmon state and locks with drmm so they remain valid
+   until DRM device release.
+ - Protect fan cache visibility checks with hwmon_lock.
 
- drivers/gpu/drm/xe/xe_device.c    |   3 +
- drivers/gpu/drm/xe/xe_hwmon.c     | 145 ++++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_hwmon.h     |   4 +
- drivers/gpu/drm/xe/xe_pcode_api.h |   6 +-
- drivers/gpu/drm/xe/xe_pm.c        |  11 ++-
- 5 files changed, 163 insertions(+), 6 deletions(-)
+v7:
+ - Address review comments form sashiko.
+ - Gate fan provisioning polling on the fan late-binding capability.
+ - Cancel polling synchronously before suspend/FLR state snapshots.
+ - Restart polling before the D3hot resume early return.
+ - Delay the first resume check and retry inactive runtime-PM acquisitions
+   within the existing retry limit; release only acquired PM references.
+ - Replace deprecated system_wq with system_dfl_wq.
+ - Remove the stale acquire/release pairing comment and use WRITE_ONCE()
+   to publish xe->hwmon.
+ - Add few debug logs in fan late binding flow.
+
+ drivers/gpu/drm/xe/xe_device.c |   3 +
+ drivers/gpu/drm/xe/xe_hwmon.c  | 188 +++++++++++++++++++++++++++++++--
+ drivers/gpu/drm/xe/xe_hwmon.h  |   2 +
+ drivers/gpu/drm/xe/xe_pm.c     |   1 +
+ 4 files changed, 186 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 86de5f183c0a..d11e01ce50ca 100644
+index d11e01ce50ca..5decebc0361a 100644
 --- a/drivers/gpu/drm/xe/xe_device.c
 +++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1425,6 +1425,8 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+@@ -1152,6 +1152,8 @@ void xe_device_shutdown(struct xe_device *xe)
  
- 	xe_late_bind_pm_suspend(&xe->late_bind);
+ 	drm_dbg(&xe->drm, "Shutting down device\n");
  
-+	xe_hwmon_suspend(xe, false);
++	xe_hwmon_unregister(xe);
 +
- 	for_each_gt(gt, xe, id)
- 		xe_gt_suspend_prepare(gt);
+ 	xe_display_shutdown(xe);
  
-@@ -1555,6 +1557,7 @@ int xe_device_resume(struct xe_device *xe, bool flr)
+ 	xe_irq_suspend(xe);
+@@ -1465,6 +1467,7 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+ err_display:
+ 	xe_display_pm_resume(xe);
  	xe_pxp_pm_resume(xe->pxp);
- 
- 	xe_late_bind_pm_resume(&xe->late_bind);
-+	xe_hwmon_resume(xe, false);
- 
- 	return 0;
++	xe_hwmon_suspend_abort(xe);
+ 	return err;
  }
+ 
 diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index d91b92fb741f..2da938202d34 100644
+index 2da938202d34..0407f6f1ab45 100644
 --- a/drivers/gpu/drm/xe/xe_hwmon.c
 +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -153,6 +153,18 @@ enum xe_fan_pwm_enable_mode {
- 	XE_FAN_PWM_UNINITIALIZED = 0xff,
- };
+@@ -9,6 +9,7 @@
+ #include <linux/overflow.h>
+ #include <linux/types.h>
+ #include <linux/units.h>
++#include <linux/workqueue.h>
  
-+/**
-+ * enum xe_tjmax_fan_control_state - saved TjMax fan-control state
-+ */
-+enum xe_tjmax_fan_control_state {
-+	/** @XE_TJMAX_FAN_CONTROL_UNKNOWN: no state to restore */
-+	XE_TJMAX_FAN_CONTROL_UNKNOWN,
-+	/** @XE_TJMAX_FAN_CONTROL_DISABLED: state was disabled before suspend */
-+	XE_TJMAX_FAN_CONTROL_DISABLED,
-+	/** @XE_TJMAX_FAN_CONTROL_ENABLED: state was enabled before suspend */
-+	XE_TJMAX_FAN_CONTROL_ENABLED,
-+};
+ #include <drm/drm_managed.h>
+ #include "regs/xe_gt_regs.h"
+@@ -16,6 +17,7 @@
+ #include "regs/xe_pcode_regs.h"
+ #include "xe_device.h"
+ #include "xe_hwmon.h"
++#include "xe_late_bind_fw_types.h"
+ #include "xe_log.h"
+ #include "xe_mmio.h"
+ #include "xe_pcode.h"
+@@ -183,6 +185,9 @@ enum fan_table_type {
+ /* Maximum number of fan control points supported by each fan. */
+ #define MAX_FAN_CONTROL_POINTS	10
+ 
++#define XE_FAN_LATE_BIND_POLL_INTERVAL	msecs_to_jiffies(1000)
++#define XE_FAN_LATE_BIND_POLL_RETRIES	30
 +
- /**
-  * enum fan_table_type - fan table types tracked per fan
-  */
-@@ -217,6 +229,8 @@ struct xe_hwmon_fan_info {
- 	u32 max_rps;
- 	/** @pwm_enable_mode: current xe_fan_pwm_enable_mode */
- 	u8 pwm_enable_mode;
-+	/** @restore_user_table: restore user fan table on next resume */
-+	bool restore_user_table;
- };
+ /* Minimum number of points required for a user fan table. */
+ #define MIN_FAN_CONTROL_POINTS	2
  
- /**
-@@ -277,6 +291,8 @@ struct xe_hwmon {
- 	u32 pl2_on_boot[CHANNEL_MAX];
- 	/** @temp: Temperature info */
+@@ -269,6 +274,8 @@ struct xe_hwmon {
+ 	struct device *hwmon_dev;
+ 	/** @xe: Xe device */
+ 	struct xe_device *xe;
++	/** @registration_lock: serialize registration with late binding updates */
++	struct mutex registration_lock;
+ 	/** @hwmon_lock: lock for rw attributes*/
+ 	struct mutex hwmon_lock;
+ 	/** @scl_shift_power: pkg power unit */
+@@ -293,6 +300,10 @@ struct xe_hwmon {
  	struct xe_hwmon_thermal_info temp;
-+	/** @tjmax_fan_control_state: saved TjMax fan-control state */
-+	enum xe_tjmax_fan_control_state tjmax_fan_control_state;
+ 	/** @tjmax_fan_control_state: saved TjMax fan-control state */
+ 	enum xe_tjmax_fan_control_state tjmax_fan_control_state;
++	/** @fan_late_bind_work: polls for fan firmware provisioning */
++	struct delayed_work fan_late_bind_work;
++	/** @fan_late_bind_poll_count: polls since the fan firmware check was queued */
++	u8 fan_late_bind_poll_count;
  	/** @curve_sda: fan curve sensor attributes */
  	struct sensor_device_attribute curve_sda[XE_CURVE_ATTRS];
  	/** @curve_names: names of the fan curve sensor attributes */
-@@ -2886,6 +2902,8 @@ int xe_hwmon_register(struct xe_device *xe)
- 	if (!hwmon)
- 		return -ENOMEM;
+@@ -1703,6 +1714,8 @@ static umode_t xe_hwmon_curve_attributes_visible(struct kobject *kobj,
+ 	struct xe_hwmon *hwmon = dev_get_drvdata(dev);
+ 	u32 fan = index / XE_CURVE_ATTRS_PER_FAN;
  
-+	hwmon->tjmax_fan_control_state = XE_TJMAX_FAN_CONTROL_UNKNOWN;
-+
- 	/* Zero is XE_FAN_PWM_FULL_SPEED; stay unset until the stock table is read. */
- 	for (fan = 0; fan < FAN_MAX; fan++)
- 		hwmon->fi[fan].pwm_enable_mode = XE_FAN_PWM_UNINITIALIZED;
-@@ -2942,4 +2960,131 @@ void xe_hwmon_unregister(struct xe_device *xe)
- 	hwmon_device_unregister(xe->hwmon->hwmon_dev);
- 	xe->hwmon = NULL;
- }
-+
-+/**
-+ * xe_hwmon_suspend - Save hwmon state before suspend
-+ * @xe: xe device instance
-+ * @runtime: true for runtime suspend, false for system suspend or FLR prepare
-+ *
-+ * Save any hwmon runtime state that must survive PM suspend transitions.
-+ */
-+void xe_hwmon_suspend(struct xe_device *xe, bool runtime)
-+{
-+	struct xe_hwmon *hwmon = READ_ONCE(xe->hwmon);
-+	int fan;
-+
-+	if (!hwmon || !xe->info.has_fan_control)
-+		return;
-+
-+	/* Runtime suspend keeps the fan tables unless the device enters d3cold. */
-+	if (runtime && !xe->d3cold.allowed) {
-+		xe_dbg(xe, "d3cold not allowed, skipping fan state snapshot\n");
-+		return;
-+	}
-+
 +	guard(mutex)(&hwmon->hwmon_lock);
 +
-+	if (!runtime || xe->d3cold.allowed) {
-+		u32 val = 0;
-+		int ret;
+ 	/* Manual mode, and thus curve writes, need a stock table, as for pwmN_enable. */
+ 	if (!hwmon->xe->info.has_fan_control || !IS_FAN_ENABLED(hwmon, fan) ||
+ 	    hwmon->fi[fan].fan_table[STOCK_FAN_TABLE].point_count < MIN_FAN_CONTROL_POINTS)
+@@ -2372,7 +2385,10 @@ xe_hwmon_fan_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
+ 	case hwmon_fan_input:
+ 		return IS_FAN_ENABLED(hwmon, channel) ? 0444 : 0;
+ 	case hwmon_fan_max:
++	{
++		guard(mutex)(&hwmon->hwmon_lock);
+ 		return IS_FAN_ENABLED(hwmon, channel) && hwmon->fi[channel].max_rps ? 0444 : 0;
++	}
+ 	default:
+ 		return 0;
+ 	}
+@@ -2381,6 +2397,8 @@ xe_hwmon_fan_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
+ static umode_t
+ xe_hwmon_pwm_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
+ {
++	guard(mutex)(&hwmon->hwmon_lock);
 +
-+		hwmon->tjmax_fan_control_state = XE_TJMAX_FAN_CONTROL_UNKNOWN;
-+
-+		ret = xe_pcode_read(xe_device_get_root_tile(xe),
-+				    PCODE_MBOX(FAN_SPEED_CONTROL,
-+					       FSC_READ_TJMAX_FAN_CONTROL_MODE, 0),
-+				    &val, NULL);
-+		if (ret) {
-+			xe_warn(xe, "failed to save fan tjmax control, ret=%d\n", ret);
-+		} else {
-+			hwmon->tjmax_fan_control_state =
-+				(val & TJMAX_FAN_CONTROL_ENABLE) ?
-+				XE_TJMAX_FAN_CONTROL_ENABLED :
-+				XE_TJMAX_FAN_CONTROL_DISABLED;
+ 	/* Manual control starts from the stock table, so it needs a usable curve. */
+ 	if (!hwmon->xe->info.has_fan_control || !IS_FAN_ENABLED(hwmon, channel) ||
+ 	    hwmon->fi[channel].fan_table[STOCK_FAN_TABLE].point_count < MIN_FAN_CONTROL_POINTS)
+@@ -2441,7 +2459,9 @@ xe_hwmon_fan_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+ 	case hwmon_fan_input:
+ 		return xe_hwmon_fan_input_read(hwmon, channel, val);
+ 	case hwmon_fan_max:
+-		*val = mul_u32_u32(hwmon->fi[channel].max_rps, 60);
++		scoped_guard(mutex, &hwmon->hwmon_lock) {
++			*val = mul_u32_u32(hwmon->fi[channel].max_rps, 60);
 +		}
+ 		return 0;
+ 	default:
+ 		return -EOPNOTSUPP;
+@@ -2883,6 +2903,8 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
+ 	return xe_hwmon_init_temp_info(hwmon);
+ }
+ 
++static void xe_hwmon_fan_late_bind_work(struct work_struct *work);
++
+ int xe_hwmon_register(struct xe_device *xe)
+ {
+ 	struct device *dev = xe->drm.dev;
+@@ -2898,9 +2920,11 @@ int xe_hwmon_register(struct xe_device *xe)
+ 	if (IS_SRIOV_VF(xe))
+ 		return 0;
+ 
+-	hwmon = devm_kzalloc_obj(dev, *hwmon);
++	/* drmm keeps this state alive until late binding work is gone at device release. */
++	hwmon = drmm_kzalloc(&xe->drm, sizeof(*hwmon), GFP_KERNEL);
+ 	if (!hwmon)
+ 		return -ENOMEM;
++	INIT_DELAYED_WORK(&hwmon->fan_late_bind_work, xe_hwmon_fan_late_bind_work);
+ 
+ 	hwmon->tjmax_fan_control_state = XE_TJMAX_FAN_CONTROL_UNKNOWN;
+ 
+@@ -2908,13 +2932,19 @@ int xe_hwmon_register(struct xe_device *xe)
+ 	for (fan = 0; fan < FAN_MAX; fan++)
+ 		hwmon->fi[fan].pwm_enable_mode = XE_FAN_PWM_UNINITIALIZED;
+ 
+-	ret = devm_mutex_init(dev, &hwmon->hwmon_lock);
++	ret = drmm_mutex_init(&xe->drm, &hwmon->hwmon_lock);
+ 	if (ret)
+ 		return ret;
+ 
++	ret = drmm_mutex_init(&xe->drm, &hwmon->registration_lock);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&hwmon->registration_lock);
++
+ 	/* There's only one instance of hwmon per device */
+ 	hwmon->xe = xe;
+-	xe->hwmon = hwmon;
++	WRITE_ONCE(xe->hwmon, hwmon);
+ 
+ 	ret = xe_hwmon_get_preregistration_info(hwmon);
+ 	if (ret)
+@@ -2937,11 +2967,17 @@ int xe_hwmon_register(struct xe_device *xe)
+ 		xe_log_err(xe, HWMON, ret, "Failed to register xe hwmon\n");
+ 		goto err_null_hwmon;
+ 	}
++	if (xe->info.has_fan_control &&
++	    (xe->info.late_bind_mask & BIT(XE_LB_FW_FAN_CONTROL))) {
++		hwmon->fan_late_bind_poll_count = 0;
++		xe_dbg(xe, "queue fan firmware provisioning check\n");
++		mod_delayed_work(system_dfl_wq, &hwmon->fan_late_bind_work, 0);
 +	}
+ 
+ 	return 0;
+ 
+ err_null_hwmon:
+-	xe->hwmon = NULL;
++	WRITE_ONCE(xe->hwmon, NULL);
+ 	return ret;
+ }
+ 
+@@ -2954,11 +2990,27 @@ int xe_hwmon_register(struct xe_device *xe)
+  */
+ void xe_hwmon_unregister(struct xe_device *xe)
+ {
+-	if (!xe->hwmon)
++	struct xe_hwmon *hwmon;
 +
-+	for (fan = 0; fan < FAN_MAX; fan++) {
-+		struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
-+		u32 point_count = fi->fan_table[USER_FAN_TABLE].point_count;
++	hwmon = READ_ONCE(xe->hwmon);
++	if (!hwmon)
++		return;
 +
-+		if (!IS_FAN_ENABLED(hwmon, fan))
-+			continue;
-+
-+		fi->restore_user_table = false;
-+		if (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE &&
-+		    fi->pwm_enable_mode != XE_FAN_PWM_FULL_SPEED)
-+			continue;
-+
-+		if (point_count < MIN_FAN_CONTROL_POINTS ||
-+		    point_count > MAX_FAN_CONTROL_POINTS)
-+			continue;
-+		fi->restore_user_table = true;
-+		xe_dbg(hwmon->xe,
-+		       "fan %d cached user table marked for restore, point_count=%u\n", fan,
-+		       point_count);
++	/* An in-flight late binding update finishes before xe->hwmon is cleared. */
++	mutex_lock(&hwmon->registration_lock);
++	if (READ_ONCE(xe->hwmon) != hwmon) {
++		mutex_unlock(&hwmon->registration_lock);
+ 		return;
 +	}
++	WRITE_ONCE(xe->hwmon, NULL);
++	mutex_unlock(&hwmon->registration_lock);
++	cancel_delayed_work_sync(&hwmon->fan_late_bind_work);
+ 
+-	hwmon_device_unregister(xe->hwmon->hwmon_dev);
+-	xe->hwmon = NULL;
++	/*
++	 * Sysfs callbacks may wait on hwmon_lock held by a late-bind update
++	 * that needs registration_lock.
++	 */
++	hwmon_device_unregister(hwmon->hwmon_dev);
+ }
+ 
+ /**
+@@ -2976,6 +3028,8 @@ void xe_hwmon_suspend(struct xe_device *xe, bool runtime)
+ 	if (!hwmon || !xe->info.has_fan_control)
+ 		return;
+ 
++	cancel_delayed_work_sync(&hwmon->fan_late_bind_work);
++
+ 	/* Runtime suspend keeps the fan tables unless the device enters d3cold. */
+ 	if (runtime && !xe->d3cold.allowed) {
+ 		xe_dbg(xe, "d3cold not allowed, skipping fan state snapshot\n");
+@@ -3026,6 +3080,35 @@ void xe_hwmon_suspend(struct xe_device *xe, bool runtime)
+ 	}
+ }
+ 
++static void xe_hwmon_fan_late_bind_restart(struct xe_hwmon *hwmon)
++{
++	struct xe_device *xe = hwmon->xe;
++
++	mutex_lock(&hwmon->registration_lock);
++	if (READ_ONCE(xe->hwmon) == hwmon &&
++	    (xe->info.late_bind_mask & BIT(XE_LB_FW_FAN_CONTROL))) {
++		hwmon->fan_late_bind_poll_count = 0;
++		xe_dbg(xe, "restart fan firmware provisioning checks\n");
++		mod_delayed_work(system_dfl_wq, &hwmon->fan_late_bind_work,
++				 XE_FAN_LATE_BIND_POLL_INTERVAL);
++	}
++	mutex_unlock(&hwmon->registration_lock);
 +}
 +
 +/**
-+ * xe_hwmon_resume - Restore hwmon state after resume
++ * xe_hwmon_suspend_abort - Restart fan provisioning checks after failed suspend
 + * @xe: xe device instance
-+ * @runtime: true for runtime resume, false for system resume or FLR done
-+ *
-+ * Restore any hwmon runtime state that was saved across suspend.
 + */
-+void xe_hwmon_resume(struct xe_device *xe, bool runtime)
++void xe_hwmon_suspend_abort(struct xe_device *xe)
 +{
 +	struct xe_hwmon *hwmon = READ_ONCE(xe->hwmon);
-+	int fan;
 +
 +	if (!hwmon || !xe->info.has_fan_control)
 +		return;
 +
-+	if (runtime && !xe->d3cold.allowed) {
-+		xe_dbg(xe, "d3cold not allowed, skipping fan state restore\n");
++	xe_hwmon_fan_late_bind_restart(hwmon);
++}
++
+ /**
+  * xe_hwmon_resume - Restore hwmon state after resume
+  * @xe: xe device instance
+@@ -3041,6 +3124,8 @@ void xe_hwmon_resume(struct xe_device *xe, bool runtime)
+ 	if (!hwmon || !xe->info.has_fan_control)
+ 		return;
+ 
++	xe_hwmon_fan_late_bind_restart(hwmon);
++
+ 	if (runtime && !xe->d3cold.allowed) {
+ 		xe_dbg(xe, "d3cold not allowed, skipping fan state restore\n");
+ 		return;
+@@ -3087,4 +3172,91 @@ void xe_hwmon_resume(struct xe_device *xe, bool runtime)
+ 	}
+ }
+ 
++static void xe_hwmon_refresh_fan_data(struct xe_hwmon *hwmon)
++{
++	struct xe_device *xe = hwmon->xe;
++	int fan;
++
++	guard(mutex)(&hwmon->registration_lock);
++	if (READ_ONCE(xe->hwmon) != hwmon)
 +		return;
-+	}
 +
 +	guard(mutex)(&hwmon->hwmon_lock);
 +
-+	if (hwmon->tjmax_fan_control_state != XE_TJMAX_FAN_CONTROL_UNKNOWN) {
-+		bool enable = hwmon->tjmax_fan_control_state == XE_TJMAX_FAN_CONTROL_ENABLED;
-+		int ret = xe_pcode_write(xe_device_get_root_tile(xe),
-+					 PCODE_MBOX(FAN_SPEED_CONTROL,
-+						    FSC_WRITE_TJMAX_FAN_CONTROL_MODE, 0),
-+					 enable);
-+		if (ret)
-+			xe_warn(xe, "failed to restore fan tjmax control, ret=%d\n", ret);
-+		else
-+			hwmon->tjmax_fan_control_state = XE_TJMAX_FAN_CONTROL_UNKNOWN;
-+	}
++	if (xe_hwmon_read_fan_control_info(hwmon))
++		xe_warn(hwmon->xe, "failed to read stock fan tables after late binding\n");
 +
 +	for (fan = 0; fan < FAN_MAX; fan++) {
 +		struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
 +		int ret;
 +
-+		if (!IS_FAN_ENABLED(hwmon, fan))
++		if (!IS_FAN_ENABLED(hwmon, fan) ||
++		    (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE &&
++		     fi->pwm_enable_mode != XE_FAN_PWM_FULL_SPEED))
 +			continue;
 +
-+		if (!fi->restore_user_table) {
-+			xe_dbg(xe, "fan %d user table restore not required\n", fan);
-+			continue;
-+		}
-+
-+		/* Re-program cached user-table settings for fans active before suspend. */
 +		ret = xe_hwmon_activate_user_fan_table(hwmon, fan,
 +						       fi->pwm_enable_mode == XE_FAN_PWM_FULL_SPEED,
 +						       USER_FAN_TABLE);
-+		fi->restore_user_table = false;
-+		if (ret) {
-+			xe_warn(xe, "failed to restore fan %d user table after resume, ret=%d\n",
++		if (ret)
++			xe_warn(hwmon->xe,
++				"failed to restore fan %d user table after late binding, ret=%d\n",
 +				fan, ret);
-+			continue;
-+		}
-+
-+		xe_dbg(xe, "fan %d user table restored\n", fan);
 +	}
++}
++
++static void xe_hwmon_fan_late_bind_work(struct work_struct *work)
++{
++	struct xe_hwmon *hwmon = container_of(to_delayed_work(work),
++						      struct xe_hwmon, fan_late_bind_work);
++	struct xe_device *xe = hwmon->xe;
++	const char *retry_reason;
++	u32 status = 0;
++	bool active;
++	int ret = 0;
++
++	active = xe_pm_runtime_get_if_active(xe);
++	if (!active) {
++		retry_reason = "device is not runtime active";
++		goto retry;
++	}
++
++	ret = xe_pcode_read(xe_device_get_root_tile(xe),
++			    PCODE_MBOX(PCODE_LATE_BINDING, GET_CAPABILITY_STATUS, 0),
++			    &status, NULL);
++	if (ret) {
++		retry_reason = "failed to read fan firmware provisioning status";
++		goto retry;
++	}
++
++	if (!(status & V1_FAN_SUPPORTED)) {
++		xe_dbg(xe, "fan firmware does not support fan control (status=%#x)\n", status);
++		goto out;
++	}
++
++	if (status & V1_FAN_PROVISIONED) {
++		xe_dbg(xe, "fan firmware provisioned (status=%#x); refreshing fan data\n", status);
++		xe_hwmon_refresh_fan_data(hwmon);
++		goto out;
++	}
++
++	retry_reason = "fan firmware not provisioned yet";
++retry:
++	mutex_lock(&hwmon->registration_lock);
++	if (READ_ONCE(xe->hwmon) == hwmon &&
++	    ++hwmon->fan_late_bind_poll_count < XE_FAN_LATE_BIND_POLL_RETRIES) {
++		xe_dbg(xe, "retry fan firmware provisioning check: %s (ret=%d, status=%#x, poll %u/%u)\n",
++		       retry_reason, ret, status, hwmon->fan_late_bind_poll_count,
++		       XE_FAN_LATE_BIND_POLL_RETRIES);
++		mod_delayed_work(system_dfl_wq, &hwmon->fan_late_bind_work,
++				 XE_FAN_LATE_BIND_POLL_INTERVAL);
++	} else if (READ_ONCE(xe->hwmon) == hwmon) {
++		xe_dbg(xe, "timed out waiting for fan firmware provisioning\n");
++	}
++	mutex_unlock(&hwmon->registration_lock);
++out:
++	if (active)
++		xe_pm_runtime_put(xe);
 +}
 +
  MODULE_IMPORT_NS("INTEL_PMT_TELEMETRY");
 diff --git a/drivers/gpu/drm/xe/xe_hwmon.h b/drivers/gpu/drm/xe/xe_hwmon.h
-index e67e0134f02a..50874b6b6527 100644
+index 50874b6b6527..4eba2bbcc469 100644
 --- a/drivers/gpu/drm/xe/xe_hwmon.h
 +++ b/drivers/gpu/drm/xe/xe_hwmon.h
-@@ -13,9 +13,13 @@ struct xe_device;
- #if IS_REACHABLE(CONFIG_HWMON)
+@@ -14,11 +14,13 @@ struct xe_device;
  int xe_hwmon_register(struct xe_device *xe);
  void xe_hwmon_unregister(struct xe_device *xe);
-+void xe_hwmon_suspend(struct xe_device *xe, bool runtime);
-+void xe_hwmon_resume(struct xe_device *xe, bool runtime);
+ void xe_hwmon_suspend(struct xe_device *xe, bool runtime);
++void xe_hwmon_suspend_abort(struct xe_device *xe);
+ void xe_hwmon_resume(struct xe_device *xe, bool runtime);
  #else
  static inline int xe_hwmon_register(struct xe_device *xe) { return 0; };
  static inline void xe_hwmon_unregister(struct xe_device *xe) { }
-+static inline void xe_hwmon_suspend(struct xe_device *xe, bool runtime) {}
-+static inline void xe_hwmon_resume(struct xe_device *xe, bool runtime) {}
+ static inline void xe_hwmon_suspend(struct xe_device *xe, bool runtime) {}
++static inline void xe_hwmon_suspend_abort(struct xe_device *xe) {}
+ static inline void xe_hwmon_resume(struct xe_device *xe, bool runtime) {}
  #endif
  
- #endif /* _XE_HWMON_H_ */
-diff --git a/drivers/gpu/drm/xe/xe_pcode_api.h b/drivers/gpu/drm/xe/xe_pcode_api.h
-index a217256f9e9d..b950bb064b01 100644
---- a/drivers/gpu/drm/xe/xe_pcode_api.h
-+++ b/drivers/gpu/drm/xe/xe_pcode_api.h
-@@ -93,11 +93,11 @@
- #define     FSC_READ_STOCK_FAN_CONTROL_POINTS	0x5
- #define     FSC_READ_USER_FAN_CONTROL_POINTS	0x6
- #define     FSC_READ_FAN_TABLE			0x7
-+#define     FSC_WRITE_TJMAX_FAN_CONTROL_MODE	0x8
-+#define     FSC_READ_TJMAX_FAN_CONTROL_MODE		0x9
-+#define     TJMAX_FAN_CONTROL_ENABLE		REG_BIT(0)
- #define     FAN_CONTROL_POINT_TEMP_MASK		REG_GENMASK(7, 0)
- #define     FAN_CONTROL_POINT_SPEED_MASK	REG_GENMASK(15, 8)
--#define     FSC_WRITE_TJMAX_FAN_CONTROL_MODE	0x8
--#define     FSC_READ_TJMAX_FAN_CONTROL_MODE	0x9
--#define       TJMAX_FAN_CONTROL_ENABLE		REG_BIT(0)
- 
- #define PCODE_SCRATCH(x)		XE_REG(0x138320 + ((x) * 4))
- /* PCODE_SCRATCH0 */
 diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index f73f68bd449b..4d4b398cbeda 100644
+index 4d4b398cbeda..65728995cb81 100644
 --- a/drivers/gpu/drm/xe/xe_pm.c
 +++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -20,6 +20,7 @@
- #include "xe_ggtt.h"
- #include "xe_gt.h"
- #include "xe_gt_idle.h"
-+#include "xe_hwmon.h"
- #include "xe_i2c.h"
- #include "xe_irq.h"
- #include "xe_late_bind_fw.h"
-@@ -567,6 +568,8 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
- 	if (err)
- 		goto out;
- 
-+	xe_hwmon_suspend(xe, true);
-+
- 	/*
- 	 * Applying lock for entire list op as xe_ttm_bo_destroy and xe_bo_move_notify
- 	 * also checks and deletes bo entry from user fault list.
-@@ -683,12 +686,14 @@ int xe_pm_runtime_resume(struct xe_device *xe)
- 
+@@ -608,6 +608,7 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
+ 	xe_pm_update_pme_enabled(xe, false);
+ 	xe_display_pm_runtime_resume(xe);
  	xe_pxp_pm_resume(xe->pxp);
- 
--	if (IS_VF_CCS_READY(xe))
--		xe_sriov_vf_ccs_register_context(xe);
--
- 	if (xe->d3cold.allowed)
- 		xe_late_bind_pm_resume(&xe->late_bind);
- 
-+	xe_hwmon_resume(xe, true);
-+
-+	if (IS_VF_CCS_READY(xe))
-+		xe_sriov_vf_ccs_register_context(xe);
-+
++	xe_hwmon_suspend_abort(xe);
  out:
  	xe_rpm_lockmap_release(xe);
  	xe_pm_write_callback_task(xe, NULL);
