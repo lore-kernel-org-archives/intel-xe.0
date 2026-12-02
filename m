@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865EC606A33E
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBEA606A32D
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J6MPTXgx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TYsZUuzg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B45B11262F;
-	Wed,  2 Dec 2026 23:34:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0AE26112657;
+	Wed,  2 Dec 2026 23:34:10 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9AC8411262A;
- Wed,  2 Dec 2026 23:33:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B7A58112626;
+ Wed,  2 Dec 2026 23:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254425; x=1827790425;
+ t=1796254440; x=1827790440;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=pdckYbaXaaXpAcbBX3Q7mz7qMHP/erNvdpS1f8BKXJY=;
- b=J6MPTXgxHZnTulMQzHcIn9msR0B9CTY8Cn6oeROlVrQrHQ/abPUhoWZS
- cobxDMdFMCTUeEpaHQ3bsqmt4R6LggMh7mpRQ9btaPRaAzSSwSOtZIsJH
- XiRLcDt6nwXEU2DqxB14la7lMZyXEnEecUKZu3CnLDDrbk6ok36kOC7Px
- BK5aowOUiIt05SA/J9cM4TcnpUsccnZ9l4KbxDcEeYSUywjDFJ57jmRC3
- l/AKam1qk503OC+7cfoL5piIL4xHXp3+Dqgnag8ZXwtuzmWH7HRjYVYIR
- mqRADUjXgCnOB3aJJH2Cxg7ar+lDNutq8ZkdIZYtWKKP+nH4/gIGvb8fS Q==;
-X-CSE-ConnectionGUID: RNCcS+v3SO+1IKIgXHHMmQ==
-X-CSE-MsgGUID: laP27r3eTy6/tY5F/t8OuQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203170"
+ bh=10qblb8+1pN9qmPNGPS4aeHSYIBRIPY+HXLOG7fW/d8=;
+ b=TYsZUuzgmiM4x4gRFbuq4Gx5awwkDXWcF1QnWx8GqX4hsbwr/05akQlv
+ Zcydm2NOaa6/pkplOF9BxNUZuwfbj24ITtzHBDqvVOXjpBsYj3fgmN51J
+ e2sPoOy3+6Xa/JiEHzKMjHkoyl444QnotKs8geQ6VRXqEz9bO2OCoAHit
+ TWQhjQxZzdvd8qIc9h26QocJwmk+nFQdTOnfz7wMvCmR8VCgdWkvf/oea
+ MYWMl3Wy4UC+VgmYCCF1mqz+44pdDl4tU3zYLwOHNmVJbH/4ayzmq/1dZ
+ h9JaynJxSnNxU9XZo8I8K+ZFAOptLF2d9PxgxrwKt/hN8rOmBVNEDdLCP A==;
+X-CSE-ConnectionGUID: tmaq2LOITeOrX/WasfWevw==
+X-CSE-MsgGUID: sqdBph07Txu7jSUVBrGzYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203298"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203170"
+   d="scan'208";a="5203298"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:30 -0800
-X-CSE-ConnectionGUID: TOPfN2lpR1mkK01BmMqs1A==
-X-CSE-MsgGUID: U01JfmhSR2mPg/vun3MEVg==
+ 02 Dec 2026 15:33:31 -0800
+X-CSE-ConnectionGUID: OaBnvFuOTmWVkrHj+0th3w==
+X-CSE-MsgGUID: v9965K13RQmjPzaauzJPgg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484054"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484090"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:29 -0800
@@ -51,10 +51,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 11/36] drm/ttm: Add full out-of-lock preallocation for
- ttm_pool_alloc()
-Date: Wed,  2 Dec 2026 15:32:58 -0800
-Message-Id: <20261202233323.3743190-12-matthew.brost@intel.com>
+Subject: [PATCH v5 23/36] drm/xe: Preallocate system BO backing outside the
+ dma-resv lock
+Date: Wed,  2 Dec 2026 15:33:10 -0800
+Message-Id: <20261202233323.3743190-24-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -80,59 +80,50 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ttm_pool_prealloc_fill() lets a driver preallocate beneficial-order pages
-outside the dma-resv lock for a defragmentation move, so the high-order
-allocations that may stall in reclaim/compaction happen off the critical
-section.  That bag is deliberately partial: it holds only interchangeable
-beneficial-order chunks and the allocator consumes it opportunistically,
-falling back to in-line allocation for everything else.
+xe_gem_create_ioctl() populates a buffer object's backing store inside
+xe_validation_guard(), i.e. under the dma-resv lock.  For a system-memory
+buffer that means the whole page allocation - potentially stalling in
+reclaim or compaction - happens in the critical section, holding the
+reservation and blocking anything that contends on it.
 
-An ordinary populate of a system-memory buffer object has the same
-problem - the whole backing is allocated under the dma-resv lock - but no
-way to move it out of the critical section, because the existing bag does
-not cover sub-beneficial orders and does not describe a full tt.
+Use the TTM full-preallocation mechanism to move that work out of the
+lock.  For a system-only, non-deferred user BO, allocate the entire tt
+backing up front, before entering the validation guard, and hand the bag
+down to the populate so it merely installs the pages:
 
-Add a "full" flavour of the same preallocation mechanism:
+  - Thread an optional struct ttm_pool_prealloc through xe_bo_create_user()
+    -> __xe_bo_create_locked() -> xe_bo_init_locked(), which stashes it in
+    ttm_operation_ctx::prealloc.  All other callers pass NULL.
 
-  - struct ttm_pool_prealloc gains a @full flag.  In full mode the bag is
-    an ordered tiling of an entire tt at mixed orders (pool pages
-    included), rather than a set of interchangeable beneficial-order
-    chunks.  The per-chunk order is recorded on the page itself and read
-    back at consume time, so no parallel order array is needed.
+  - In xe_gem_create_ioctl(), for XE_BO_FLAG_SYSTEM BOs that are not VRAM,
+    stolen or deferred-backing, call ttm_pool_prealloc_fill_full() before
+    the guard and ttm_pool_prealloc_fini() after it.  The bag size covers
+    both the data pages and the appended CCS backup pages, matching the tt
+    layout in xe_ttm_tt_create(), and the caching mirrors the same path.
 
-  - ttm_pool_prealloc_fill_full() allocates the whole backing for a tt of
-    @num_pages pages up front, mirroring the in-line allocator's order
-    walk (highest order first, capped by the remaining page count).  It
-    reuses the existing unlocked helpers (ttm_pool_prealloc_gfp(),
-    ttm_pool_set_caching()) via a new ttm_pool_take_page() helper that
-    tries a same-order pool page before a fresh system allocation.
+The fill is best-effort: on a short fill (or if it is skipped) the pool
+allocates the remainder in-line as before, so this is purely an
+optimisation with no behavioural change to the created BO.  fini() only
+releases the unconsumed tail, so it is safe on every success, error and
+OOM-retry path (consumed pages are owned by the tt).
 
-  - ttm_pool_prealloc_fini() frees any unconsumed tail at each chunk's own
-    order when @full.
+The fill requests reclaim backoff for higher-order chunks
+(@beneficial_reclaim_backoff) when defragmentation is supported: Xe runs
+a background defragmenter that upgrades suboptimal pages to beneficial
+order in place, so there is no need to stall this user context
+reclaiming/compacting for contiguity.  When defrag is disabled (VF CCS)
+there is no later upgrade, so reclaim backoff is left off and
+beneficial-order pages are taken up front.
 
-  - ttm_pool_prealloc_fill_full() takes a @beneficial_reclaim_backoff
-    argument, plumbed to ttm_pool_alloc_page(), that lets the caller
-    allocate higher-order chunks without aggressive reclaim/compaction.
-    This suits a driver that upgrades suboptimal pages to beneficial order
-    in place later (e.g. via a background defragmenter) and so has no need
-    to stall the user context reclaiming for contiguity up front.
-
-  - __ttm_pool_alloc() consumes a full bag with a single early branch in
-    ttm_pool_iter_acquire_page(): install the next chunk as-is (order
-    taken from the page) and return; once the best-effort bag is drained
-    the loop falls through to normal in-line allocation.  The defrag
-    harvest and reuse-old phases are inert here as there is no
-    defrag_old_tt.
-
-Like the defrag bag, this is best-effort: a short fill is fine (the pool
-allocates the shortfall in-line) and DMA-alloc pools are unsupported
-(caching is applied on the kernel mapping).  No functional change for
-existing users; the new fill routine has no in-tree caller yet.
+To size the preallocation before the xe_bo exists, factor the CCS-pages
+decision in xe_bo_needs_ccs_pages() into a parameterised helper,
+__xe_bo_needs_ccs_pages(), and query it directly from the ioctl.
 
 v4:
- - Reject prealloc / TT caching mismatches (Niranjana)
+ - Use helper function in xe_gem_create_ioctl (Niranjana)
 v5:
- - Fix kernel doc (Sashiko)
+ - Fix build for certain Kconfig (Sashiko)
+ - Rework math to avoid overflow (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -149,383 +140,507 @@ Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 237 ++++++++++++++++++++++++++++++++-
- include/drm/ttm/ttm_bo.h       |  23 ++--
- include/drm/ttm/ttm_pool.h     |  27 +++-
- 3 files changed, 264 insertions(+), 23 deletions(-)
+ drivers/gpu/drm/xe/tests/xe_bo.c      |  12 +-
+ drivers/gpu/drm/xe/tests/xe_dma_buf.c |   4 +-
+ drivers/gpu/drm/xe/tests/xe_migrate.c |   9 +-
+ drivers/gpu/drm/xe/xe_bo.c            | 151 +++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_bo.h            |   6 +-
+ drivers/gpu/drm/xe/xe_dma_buf.c       |   3 +-
+ 6 files changed, 146 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index fa76f880d563..7b1736324f7e 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -1107,6 +1107,7 @@ int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
- 	pp->caching = tt_caching;
- 	pp->count = 0;
- 	pp->used = 0;
-+	pp->full = false;
+diff --git a/drivers/gpu/drm/xe/tests/xe_bo.c b/drivers/gpu/drm/xe/tests/xe_bo.c
+index 22a2e8f8143a..68a7d5eb74bb 100644
+--- a/drivers/gpu/drm/xe/tests/xe_bo.c
++++ b/drivers/gpu/drm/xe/tests/xe_bo.c
+@@ -89,7 +89,7 @@ static void run_only_leaf(struct kunit *test,
  
- 	/* Nothing to gain without a beneficial order or for DMA-alloc pools. */
- 	if (!order || !count || ttm_pool_uses_dma_alloc(pool))
-@@ -1163,6 +1164,189 @@ int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
- }
- EXPORT_SYMBOL(ttm_pool_prealloc_fill);
+ 	bo = xe_bo_create_user(xe, NULL, li->alloc_size,
+ 			       DRM_XE_GEM_CPU_CACHING_WC,
+-			       XE_BO_FLAG_VRAM0, NULL);
++			       XE_BO_FLAG_VRAM0, NULL, NULL);
+ 	if (IS_ERR(bo)) {
+ 		page_size_alloc_restore(xe, &saved);
+ 		if (PTR_ERR(bo) == -ENOSPC) {
+@@ -183,7 +183,7 @@ static void xe_bo_page_size_alloc_mixed_bos(struct kunit *test)
+ 		 */
+ 		bo = xe_bo_create_user(xe, NULL, SZ_1G,
+ 				       DRM_XE_GEM_CPU_CACHING_WC,
+-				       XE_BO_FLAG_VRAM0, NULL);
++				       XE_BO_FLAG_VRAM0, NULL, NULL);
+ 		if (IS_ERR(bo)) {
+ 			int err = PTR_ERR(bo);
  
-+/*
-+ * Acquire a single *@order chunk, trying a same-order pool page first (already
-+ * carries @caching) then a fresh system allocation (write-back). Runs unlocked.
-+ * When @beneficial_reclaim_backoff is set, higher-order system allocations skip
-+ * aggressive reclaim/compaction (see ttm_pool_alloc_page()).
-+ *
-+ * A fresh system page is write-back and needs the tt's caching applied later in
-+ * bulk; *@need_caching is set true for it and false for a (pre-cached) pool
-+ * page.
-+ *
-+ * On a genuine failure *@order is left untouched (the caller lowers it by one
-+ * and retries). Fault injection instead pretends allocation at (or above) the
-+ * beneficial order failed and lowers *@order to the beneficial order, so the
-+ * caller's next attempt lands below it - mirroring the in-line acquire path's
-+ * fail_beneficial jump and exercising the beneficial_order_failed tracking
-+ * without driving the system into real fragmentation.
-+ *
-+ * Returns NULL if no page of *@order could be obtained.
-+ */
-+static struct page *ttm_pool_take_page(struct ttm_pool *pool,
-+				       enum ttm_caching caching,
-+				       unsigned int *order, gfp_t gfp,
-+				       bool *need_caching,
-+				       bool beneficial_reclaim_backoff)
-+{
-+	unsigned int beneficial = ttm_pool_beneficial_order(pool);
-+	struct ttm_pool_type *pt;
-+	struct page *p;
-+
-+	*need_caching = false;
-+
-+	if (IS_ENABLED(CONFIG_FAULT_INJECTION) && beneficial &&
-+	    *order >= beneficial &&
-+	    should_fail(&beneficial_order_fault_inject, 1)) {
-+		*order = beneficial;
-+		return NULL;
-+	}
-+
-+	pt = ttm_pool_select_type(pool, caching, *order);
-+	if (pt) {
-+		p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
-+		if (p)
-+			return p;	/* pool page already carries @caching */
-+	}
-+
-+	p = ttm_pool_alloc_page(pool, gfp, *order, beneficial_reclaim_backoff);
-+	if (!p)
-+		return NULL;
-+
-+	/* Fresh system page is write-back; caller applies @caching in bulk. */
-+	*need_caching = true;
-+	return p;
-+}
-+
-+/**
-+ * ttm_pool_prealloc_fill_full() - Preallocate a whole tt's backing outside any
-+ * lock
-+ * @pool: The pool to allocate from.
-+ * @tt_caching: The requested cpu-caching for the pages allocated.
-+ * @pp: Prealloc bag to fill; marked @full and tiled with mixed-order chunks.
-+ * @num_pages: Number of 4K pages the tt needs backed.
-+ * @beneficial_reclaim_backoff: Do not perform aggressive reclaim at the
-+ * beneficial order.
-+ *
-+ * Unlike ttm_pool_prealloc_fill() (which parks a bag of interchangeable
-+ * beneficial-order defrag chunks), this allocates the ENTIRE backing for a tt
-+ * of @num_pages pages up front, at whatever mix of orders is available (pool
-+ * pages included), so that the subsequent __ttm_pool_alloc() under the dma-resv
-+ * lock merely installs the pages without stalling in reclaim/compaction. The
-+ * chunk orders mirror the in-line allocator's order walk; each chunk's order is
-+ * recorded on the page itself and read back at consume time.
-+ *
-+ * May sleep/reclaim freely as it runs unlocked. When
-+ * @beneficial_reclaim_backoff is set, higher-order chunks are taken without
-+ * aggressive reclaim/compaction: the caller relies on a background
-+ * defragmenter to upgrade to beneficial-order pages in place later, so there
-+ * is no need to stall the user context reclaiming for contiguity here. A short
-+ * fill is fine: the pool falls back to in-line allocation for the shortfall.
-+ * DMA-alloc pools are not supported (the bag stays empty). Returns 0 (release
-+ * with ttm_pool_prealloc_fini()).
-+ */
-+int ttm_pool_prealloc_fill_full(struct ttm_pool *pool,
-+				enum ttm_caching tt_caching,
-+				struct ttm_pool_prealloc *pp,
-+				unsigned int num_pages,
-+				bool beneficial_reclaim_backoff)
-+{
-+	gfp_t gfp = ttm_pool_prealloc_gfp(pool) | __GFP_ZERO |
-+		__GFP_RETRY_MAYFAIL | __GFP_NOWARN;
-+	unsigned int highest = MAX_PAGE_ORDER;
-+	unsigned int remaining = num_pages;
-+	struct page **cpages = NULL;
-+	unsigned int ncpages = 0;
-+	int r;
-+
-+	pp->pages = NULL;
-+	pp->order = 0;
-+	pp->caching = tt_caching;
-+	pp->count = 0;
-+	pp->used = 0;
-+	pp->full = true;
-+
-+	/* Caching is applied on the kernel mapping, so DMA-alloc is unsupported. */
-+	if (!num_pages || ttm_pool_uses_dma_alloc(pool))
-+		return 0;
-+
-+	/* Worst case is one order-0 chunk per page. */
-+	pp->pages = kvzalloc_objs(*pp->pages, num_pages);
-+	if (!pp->pages)
-+		return 0;
-+
-+	/*
-+	 * Fresh write-back chunks get their caching changed in a single
-+	 * set_pages_array_*() after the fill; collect their constituent pages
-+	 * into an unpacked scratch array (one entry per 4K page) since the
-+	 * packed bag holds mixed-order chunks. Cached tts and pool pages need
-+	 * no change (and non-x86 handles caching at map time).
-+	 */
-+	if (IS_ENABLED(CONFIG_X86) && tt_caching != ttm_cached) {
-+		cpages = kvzalloc_objs(*cpages, num_pages);
-+		if (!cpages) {
-+			kvfree(pp->pages);
-+			pp->pages = NULL;
-+			return 0;
-+		}
-+	}
-+
-+	while (remaining) {
-+		unsigned int order = min_t(unsigned int, highest,
-+					   __fls(remaining));
-+		bool need_caching;
-+		struct page *p;
-+
-+		for (;;) {
-+			p = ttm_pool_take_page(pool, tt_caching, &order, gfp,
-+					       &need_caching,
-+					       beneficial_reclaim_backoff);
-+			if (p)
-+				break;
-+			if (!order)
-+				goto apply_caching;	/* short fill */
-+			/*
-+			 * Genuine failure: retry one order down. A fault
-+			 * injection lowered @order to the beneficial order
-+			 * above, so this drops it below - landing on a
-+			 * sub-optimal (defrag-worthy) chunk.
-+			 */
-+			order--;
-+		}
-+
-+		pp->pages[pp->count++] = p;
-+		if (cpages && need_caching)
-+			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
-+							order);
-+		remaining -= 1u << order;
-+		highest = order;
-+	}
-+
-+apply_caching:
-+	/*
-+	 * Apply the requested caching to every collected page in one shot. On
-+	 * failure the pages' caching is indeterminate, so drop the whole bag
-+	 * (freeing restores write-back) and let the consumer allocate in-line.
-+	 */
-+	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
-+	kvfree(cpages);
-+	if (r) {
-+		unsigned int i;
-+
-+		for (i = 0; i < pp->count; i++) {
-+			struct page *p = pp->pages[i];
-+
-+			ttm_pool_free_page(pool, tt_caching,
-+					   ttm_pool_page_order_nodma(p), p,
-+					   false);
-+		}
-+		pp->count = 0;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL(ttm_pool_prealloc_fill_full);
-+
- /**
-  * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
-  * @pool: The pool the pages came from.
-@@ -1172,9 +1356,13 @@ void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
- {
- 	unsigned int i;
+@@ -366,7 +366,7 @@ static void ccs_test_run_tile(struct xe_device *xe, struct xe_tile *tile,
+ 		kunit_info(test, "Testing system memory\n");
  
--	for (i = pp->used; i < pp->count; ++i)
--		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
--				   false);
-+	for (i = pp->used; i < pp->count; ++i) {
-+		struct page *p = pp->pages[i];
-+		unsigned int order = pp->full ?
-+			ttm_pool_page_order_nodma(p) : pp->order;
-+
-+		ttm_pool_free_page(pool, pp->caching, order, p, false);
-+	}
- 	kvfree(pp->pages);
- 	pp->pages = NULL;
- 	pp->count = 0;
-@@ -1313,9 +1501,10 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
+ 	bo = xe_bo_create_user(xe, NULL, SZ_1M, DRM_XE_GEM_CPU_CACHING_WC,
+-			       bo_flags, exec);
++			       bo_flags, NULL, exec);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "Failed to create bo.\n");
+ 		return;
+@@ -445,7 +445,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
+ 		xe_vm_lock(vm, false);
+ 		bo = xe_bo_create_user(xe, vm, 0x10000,
+ 				       DRM_XE_GEM_CPU_CACHING_WC,
+-				       bo_flags, exec);
++				       bo_flags, NULL, exec);
+ 		xe_vm_unlock(vm);
+ 		if (IS_ERR(bo)) {
+ 			KUNIT_FAIL(test, "bo create err=%pe\n", bo);
+@@ -454,7 +454,7 @@ static int evict_test_run_tile(struct xe_device *xe, struct xe_tile *tile, struc
  
- /*
-  * Acquire a single page for the current order, leaving it in @it->p (NULL on
-- * failure). Tries, in order: a beneficial-order page preallocated outside the
-- * dma-resv lock (defrag), a same-order pool page, then a fresh system
-- * allocation. Fault injection can force the beneficial-order paths to "fail".
-+ * failure). Tries, in order: a chunk from a full out-of-lock prealloc (populate
-+ * of the whole tt), a beneficial-order page preallocated outside the dma-resv
-+ * lock (defrag), a same-order pool page, then a fresh system allocation. Fault
-+ * injection can force the beneficial-order paths to "fail".
-  */
- static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
- {
-@@ -1324,6 +1513,39 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+ 		external = xe_bo_create_user(xe, NULL, 0x10000,
+ 					     DRM_XE_GEM_CPU_CACHING_WC,
+-					     bo_flags, NULL);
++					     bo_flags, NULL, NULL);
+ 		if (IS_ERR(external)) {
+ 			KUNIT_FAIL(test, "external bo create err=%pe\n", external);
+ 			goto cleanup_bo;
+@@ -719,7 +719,7 @@ static int shrink_test_run_device(struct xe_device *xe)
+ 		/* We can create bos using WC caching here. But it is slower. */
+ 		bo = xe_bo_create_user(xe, NULL, XE_BO_SHRINK_SIZE,
+ 				       DRM_XE_GEM_CPU_CACHING_WB,
+-				       XE_BO_FLAG_SYSTEM, NULL);
++				       XE_BO_FLAG_SYSTEM, NULL, NULL);
+ 		if (IS_ERR(bo)) {
+ 			if (bo != ERR_PTR(-ENOMEM) && bo != ERR_PTR(-ENOSPC) &&
+ 			    bo != ERR_PTR(-EINTR) && bo != ERR_PTR(-ERESTARTSYS))
+diff --git a/drivers/gpu/drm/xe/tests/xe_dma_buf.c b/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+index 792376e965f1..dae03a4f6af1 100644
+--- a/drivers/gpu/drm/xe/tests/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/tests/xe_dma_buf.c
+@@ -127,7 +127,7 @@ static void xe_test_dmabuf_import_same_driver(struct xe_device *xe)
  
- 	it->p = NULL;
+ 	kunit_info(test, "running %s\n", __func__);
+ 	bo = xe_bo_create_user(xe, NULL, size, DRM_XE_GEM_CPU_CACHING_WC,
+-			       params->mem_mask, NULL);
++			       params->mem_mask, NULL, NULL);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+ 			   PTR_ERR(bo));
+@@ -215,7 +215,7 @@ static void xe_test_dmabuf_move_notify_no_resource(struct xe_device *xe)
  
-+	/*
-+	 * Full prealloc: the entire backing was allocated (pool + system, at
-+	 * mixed orders) outside the dma-resv lock. Install the next chunk as-is,
-+	 * taking its order from the page. Falls through to in-line allocation
-+	 * once the best-effort bag is drained.
-+	 */
-+	if (pp && pp->full && pp->used < pp->count) {
-+		it->fail_beneficial = false;
-+		it->p = pp->pages[pp->used++];
-+		it->order = ttm_pool_page_order_nodma(it->p);
-+		it->page_caching = it->tt->caching;
-+
-+		/*
-+		 * The full prealloc tiles at whatever orders were available
-+		 * without stalling in reclaim. A sub-beneficial chunk only
-+		 * means a sub-optimal backing (defrag-worthy) when it sits in a
-+		 * beneficial-order aligned region that fully fits in the tt -
-+		 * that region could have been a beneficial-order page. A low
-+		 * order in the unaligned trailing tail is expected and must not
-+		 * flag the tt (mirrors ttm_pool_harvest_remaining()).
-+		 */
-+		if (it->beneficial_order && it->order < it->beneficial_order) {
-+			pgoff_t bnr = 1UL << it->beneficial_order;
-+			pgoff_t off = it->tt->num_pages -
-+				      it->alloc->remaining_pages;
-+
-+			if (round_down(off, bnr) + bnr <= it->tt->num_pages)
-+				it->tt->page_flags |=
-+					TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-+		}
-+		return;
-+	}
-+
- 	/*
- 	 * Fault injection: pretend allocation at (or above) the device's
- 	 * beneficial order failed, forcing a sub-optimal backing. Exercises the
-@@ -1582,7 +1804,8 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	int ret;
+ 	kunit_info(test, "running %s\n", __func__);
+ 	bo = xe_bo_create_user(xe, NULL, PAGE_SIZE, DRM_XE_GEM_CPU_CACHING_WC,
+-			       params->mem_mask, NULL);
++			       params->mem_mask, NULL, NULL);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+ 			   PTR_ERR(bo));
+diff --git a/drivers/gpu/drm/xe/tests/xe_migrate.c b/drivers/gpu/drm/xe/tests/xe_migrate.c
+index 7feb704b0984..eba991e28af0 100644
+--- a/drivers/gpu/drm/xe/tests/xe_migrate.c
++++ b/drivers/gpu/drm/xe/tests/xe_migrate.c
+@@ -649,7 +649,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+ 				   DRM_XE_GEM_CPU_CACHING_WC,
+ 				   XE_BO_FLAG_SYSTEM |
+ 				   XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-				   XE_BO_FLAG_PINNED, NULL);
++				   XE_BO_FLAG_PINNED, NULL, NULL);
  
- 	if (WARN_ON(ttm_tt_is_backed_up(tt)) ||
--	    WARN_ON(ctx->defrag_bytes_remaining < 0))
-+	    WARN_ON(ctx->defrag_bytes_remaining < 0) ||
-+	    WARN_ON(ctx->prealloc && ctx->prealloc->caching != tt->caching))
- 		return -EINVAL;
+ 	if (IS_ERR(sys_bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+@@ -675,7 +675,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+ 	ccs_bo = xe_bo_create_user(xe, NULL, SZ_4M,
+ 				   DRM_XE_GEM_CPU_CACHING_WC,
+ 				   bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-				   XE_BO_FLAG_PINNED, NULL);
++				   XE_BO_FLAG_PINNED, NULL, NULL);
  
- 	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 3055cc411d73..51c4ebd477b3 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -238,16 +238,19 @@ struct ttm_operation_ctx {
- 	 */
- 	s64 defrag_bytes_remaining;
- 	/**
--	 * @prealloc: Pages preallocated outside the dma-resv lock for a defrag
--	 * move. The pool allocator consumes these instead of allocating fresh
--	 * beneficial-order pages under the lock, moving the (potentially
--	 * reclaim/compaction stalling) high-order allocations out of the
--	 * critical section. NULL means allocate in-line as usual. The pool
--	 * never allocates in-line once the bag is drained: the remainder is
--	 * harvested from the old tt as-is, and a defrag move that allocates no
--	 * chunk fails with -ENOMEM. The allocator consumes it for
--	 * beneficial-order chunks of any populate; drivers only set it for a
--	 * defrag move.
-+	 * @prealloc: Pages preallocated outside the dma-resv lock. The pool
-+	 * allocator consumes these instead of allocating under the lock, moving
-+	 * the (potentially reclaim/compaction stalling) allocations out of the
-+	 * critical section. NULL means allocate in-line as usual. Two flavours,
-+	 * distinguished by ttm_pool_prealloc::full:
-+	 *   - defrag bag (full=false): a bag of interchangeable beneficial-order
-+	 *     chunks consumed only for beneficial-order chunks of a defrag move.
-+	 *   - full tiling (full=true): the entire backing of the tt, at mixed
-+	 *     orders, consumed for every chunk of an ordinary populate.
-+	 * For a full tiling the allocator falls back to in-line allocation
-+	 * for any shortfall. For a defrag bag it never allocates in-line:
-+	 * once the bag is drained the remainder is harvested from the old tt
-+	 * as-is, and a defrag move that allocates no chunk fails with -ENOMEM.
- 	 */
- 	struct ttm_pool_prealloc *prealloc;
- 	/**
-diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-index 3f2e51151af9..dc2fc4e855b2 100644
---- a/include/drm/ttm/ttm_pool.h
-+++ b/include/drm/ttm/ttm_pool.h
-@@ -83,18 +83,27 @@ void ttm_pool_free(struct ttm_pool *pool, struct ttm_tt *tt);
+ 	if (IS_ERR(ccs_bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+@@ -700,7 +700,7 @@ static void validate_ccs_test_run_tile(struct xe_device *xe, struct xe_tile *til
+ 	vram_bo = xe_bo_create_user(xe, NULL, SZ_4M,
+ 				    DRM_XE_GEM_CPU_CACHING_WC,
+ 				    bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-				    XE_BO_FLAG_PINNED, NULL);
++				    XE_BO_FLAG_PINNED, NULL, NULL);
+ 	if (IS_ERR(vram_bo)) {
+ 		KUNIT_FAIL(test, "xe_bo_create() failed with err=%ld\n",
+ 			   PTR_ERR(vram_bo));
+@@ -979,7 +979,8 @@ static void access_memory_test_run_tile(struct xe_device *xe,
  
- /**
-  * struct ttm_pool_prealloc - Pages preallocated outside the dma-resv lock
-- * @pages: Array of @count beneficial-order pages (or fewer if a fill fell
-- *         short); each entry is the head page of a 1 << @order chunk.
-- * @order: Page order of every preallocated chunk.
-+ * @pages: Array of @count preallocated chunks; each entry is the head page of a
-+ *         chunk. In defrag mode every chunk is @order pages; in @full mode the
-+ *         chunks tile a whole tt at mixed orders and the per-chunk order is read
-+ *         back from the page itself.
-+ * @order: Page order of every preallocated chunk (defrag mode only; 0 in @full
-+ *         mode where each chunk carries its own order).
-  * @caching: CPU caching applied to the pages, so leftovers can be restored
-  *           to write-back before being freed.
-  * @count: Number of valid entries in @pages.
-  * @used: Number of entries already consumed by the pool allocator.
-+ * @full: When set the bag holds a full, mixed-order tiling of an entire tt
-+ *        (produced by ttm_pool_prealloc_fill_full()) rather than a bag of
-+ *        interchangeable beneficial-order defrag chunks. The pool allocator
-+ *        then drains the bag in order for every populate, taking each chunk's
-+ *        order from the page, and falls back to in-line allocation only for any
-+ *        shortfall.
+ 	bo = xe_bo_create_user(xe, NULL, ACCESS_MEM_BO_SIZE,
+ 			       DRM_XE_GEM_CPU_CACHING_WC,
+-			       bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL);
++			       bo_flags | XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL,
++			       NULL);
+ 	if (IS_ERR(bo)) {
+ 		KUNIT_FAIL(test, "Failed to create bo: %pe\n", bo);
+ 		goto free_buf;
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index bf8078635932..7b9017e9c758 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -2321,7 +2321,7 @@ int xe_bo_notifier_prepare_pinned(struct xe_bo *bo)
+ 		backup = xe_bo_init_locked(xe, NULL, NULL, bo->ttm.base.resv, NULL, xe_bo_size(bo),
+ 					   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+ 					   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-					   XE_BO_FLAG_PINNED, NULL, &exec);
++					   XE_BO_FLAG_PINNED, NULL, NULL, &exec);
+ 		if (IS_ERR(backup)) {
+ 			drm_exec_retry_on_contention(&exec);
+ 			ret = PTR_ERR(backup);
+@@ -2463,7 +2463,7 @@ int xe_bo_evict_pinned(struct xe_bo *bo)
+ 						   xe_bo_size(bo),
+ 						   DRM_XE_GEM_CPU_CACHING_WB, ttm_bo_type_kernel,
+ 						   XE_BO_FLAG_SYSTEM | XE_BO_FLAG_NEEDS_CPU_ACCESS |
+-						   XE_BO_FLAG_PINNED, NULL, &exec);
++						   XE_BO_FLAG_PINNED, NULL, NULL, &exec);
+ 			if (IS_ERR(backup)) {
+ 				drm_exec_retry_on_contention(&exec);
+ 				ret = PTR_ERR(backup);
+@@ -3266,6 +3266,8 @@ void xe_bo_free(struct xe_bo *bo)
+  * @flags: XE_BO_FLAG_ flags.
+  * @dma_buf: The dma-buf to reference for the BO lifetime (imported BOs),
+  * or NULL.
++ * @prealloc: Optional pages preallocated outside the dma-resv lock to back the
++ * bo (see ttm_operation_ctx::prealloc), or NULL.
+  * @exec: The drm_exec transaction to use for exhaustive eviction.
   *
-  * Defrag pages are interchangeable, so only a count of beneficial-order chunks
-- * is needed. ttm_pool_prealloc_fill() populates this outside the lock and
-- * __ttm_pool_alloc() drains it; any unused tail is released by
-- * ttm_pool_prealloc_fini().
-+ * is needed. ttm_pool_prealloc_fill() / ttm_pool_prealloc_fill_full() populate
-+ * this outside the lock and __ttm_pool_alloc() drains it; any unused tail is
-+ * released by ttm_pool_prealloc_fini().
-  */
- struct ttm_pool_prealloc {
- 	struct page **pages;
-@@ -102,10 +111,16 @@ struct ttm_pool_prealloc {
- 	enum ttm_caching caching;
- 	unsigned int count;
- 	unsigned int used;
-+	bool full;
- };
+  * Initialize or create an xe buffer object. On failure, any allocated buffer
+@@ -3278,12 +3280,14 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+ 				struct ttm_lru_bulk_move *bulk, size_t size,
+ 				u16 cpu_caching, enum ttm_bo_type type,
+ 				u32 flags, struct dma_buf *dma_buf,
++				struct ttm_pool_prealloc *prealloc,
+ 				struct drm_exec *exec)
+ {
+ 	struct ttm_operation_ctx ctx = {
+ 		.interruptible = true,
+ 		.no_wait_gpu = false,
+ 		.gfp_retry_mayfail = true,
++		.prealloc = prealloc,
+ 	};
+ 	struct ttm_placement *placement;
+ 	uint32_t alignment;
+@@ -3479,7 +3483,8 @@ __xe_bo_create_locked(struct xe_device *xe,
+ 		      struct xe_tile *tile, struct xe_vm *vm,
+ 		      size_t size, u64 start, u64 end,
+ 		      u16 cpu_caching, enum ttm_bo_type type, u32 flags,
+-		      u64 alignment, struct drm_exec *exec)
++		      u64 alignment, struct ttm_pool_prealloc *prealloc,
++		      struct drm_exec *exec)
+ {
+ 	struct xe_bo *bo = NULL;
+ 	int err;
+@@ -3504,7 +3509,7 @@ __xe_bo_create_locked(struct xe_device *xe,
+ 			       vm && !xe_vm_in_fault_mode(vm) &&
+ 			       flags & XE_BO_FLAG_USER ?
+ 			       &vm->lru_bulk_move : NULL, size,
+-			       cpu_caching, type, flags, NULL, exec);
++			       cpu_caching, type, flags, NULL, prealloc, exec);
+ 	if (IS_ERR(bo))
+ 		return bo;
  
- int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
- 			   struct ttm_pool_prealloc *pp, unsigned int count);
-+int ttm_pool_prealloc_fill_full(struct ttm_pool *pool,
-+				enum ttm_caching tt_caching,
-+				struct ttm_pool_prealloc *pp,
-+				unsigned int num_pages,
-+				bool beneficial_reclaim_backoff);
- void ttm_pool_prealloc_fini(struct ttm_pool *pool,
- 			    struct ttm_pool_prealloc *pp);
- unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool);
+@@ -3579,7 +3584,7 @@ struct xe_bo *xe_bo_create_locked(struct xe_device *xe, struct xe_tile *tile,
+ 				  struct drm_exec *exec)
+ {
+ 	return __xe_bo_create_locked(xe, tile, vm, size, 0, ~0ULL, 0, type,
+-				     flags, 0, exec);
++				     flags, 0, NULL, exec);
+ }
+ 
+ static struct xe_bo *xe_bo_create_novm(struct xe_device *xe, struct xe_tile *tile,
+@@ -3595,7 +3600,7 @@ static struct xe_bo *xe_bo_create_novm(struct xe_device *xe, struct xe_tile *til
+ 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {.interruptible = intr},
+ 			    ret) {
+ 		bo = __xe_bo_create_locked(xe, tile, NULL, size, 0, ~0ULL,
+-					   cpu_caching, type, flags, alignment, &exec);
++					   cpu_caching, type, flags, alignment, NULL, &exec);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (IS_ERR(bo)) {
+ 			ret = PTR_ERR(bo);
+@@ -3754,6 +3759,9 @@ static void xe_bo_debug_mixed_mode_cur_index_advance(struct xe_device *xe,
+  * @size: The storage size to use for the bo.
+  * @cpu_caching: The caching mode to be used for system backing store.
+  * @flags: XE_BO_FLAG_ flags.
++ * @prealloc: Optional pages preallocated outside the dma-resv lock to back the
++ * bo (see ttm_operation_ctx::prealloc), or NULL. Only consumed on the locked
++ * (@vm or @exec) path.
+  * @exec: The drm_exec transaction to use for exhaustive eviction, or NULL
+  * if such a transaction should be initiated by the call.
+  *
+@@ -3764,7 +3772,8 @@ static void xe_bo_debug_mixed_mode_cur_index_advance(struct xe_device *xe,
+ struct xe_bo *xe_bo_create_user(struct xe_device *xe,
+ 				struct xe_vm *vm, size_t size,
+ 				u16 cpu_caching,
+-				u32 flags, struct drm_exec *exec)
++				u32 flags, struct ttm_pool_prealloc *prealloc,
++				struct drm_exec *exec)
+ {
+ 	struct xe_bo *bo;
+ 	int err = 0;
+@@ -3781,7 +3790,7 @@ struct xe_bo *xe_bo_create_user(struct xe_device *xe,
+ 		xe_assert(xe, exec);
+ 		bo = __xe_bo_create_locked(xe, NULL, vm, size, 0, ~0ULL,
+ 					   cpu_caching, ttm_bo_type_device,
+-					   flags, 0, exec);
++					   flags, 0, prealloc, exec);
+ 		if (!IS_ERR(bo))
+ 			xe_bo_unlock_vm_held(bo);
+ 	} else {
+@@ -3820,7 +3829,7 @@ struct xe_bo *xe_bo_create_pin_range_novm(struct xe_device *xe, struct xe_tile *
+ 
+ 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {}, err) {
+ 		bo = __xe_bo_create_locked(xe, tile, NULL, size, start, end,
+-					   0, type, flags, 0, &exec);
++					   0, type, flags, 0, NULL, &exec);
+ 		if (IS_ERR(bo)) {
+ 			drm_exec_retry_on_contention(&exec);
+ 			err = PTR_ERR(bo);
+@@ -3859,7 +3868,7 @@ static struct xe_bo *xe_bo_create_pin_map_at_aligned(struct xe_device *xe,
+ 
+ 	bo = __xe_bo_create_locked(xe, tile, vm, size, start, end, 0, type,
+ 				   flags | XE_BO_FLAG_NEEDS_CPU_ACCESS | XE_BO_FLAG_PINNED,
+-				   alignment, exec);
++				   alignment, NULL, exec);
+ 	if (IS_ERR(bo))
+ 		return bo;
+ 
+@@ -4456,6 +4465,80 @@ static int gem_create_user_extensions(struct xe_device *xe, struct xe_bo *bo,
+ 	return 0;
+ }
+ 
++static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
++				    enum ttm_bo_type type, u32 flags,
++				    u16 cpu_caching);
++
++/*
++ * For system-only BOs, preallocate the whole backing outside the dma-resv lock
++ * so the populate under the validation guard does not stall in
++ * reclaim/compaction. The caching mirrors the system-BO path in
++ * xe_ttm_tt_create(); the pool falls back to in-line allocation for any
++ * shortfall, so a failed fill is harmless.
++ *
++ * Return: true if @prealloc was filled (possibly partially) and must be
++ * released with ttm_pool_prealloc_fini(), false if preallocation was skipped.
++ */
++static bool xe_gem_create_prealloc(struct xe_device *xe,
++				   const struct drm_xe_gem_create *args,
++				   u32 bo_flags,
++				   struct ttm_pool_prealloc *prealloc)
++{
++	struct ttm_resource_manager *tt_man =
++		ttm_manager_type(&xe->ttm, XE_PL_TT);
++	enum ttm_caching caching = ttm_cached;
++	u64 num_pages = args->size >> PAGE_SHIFT;
++	u64 used, shift_size, avail;
++
++	if (!(bo_flags & XE_BO_FLAG_SYSTEM) ||
++	    (bo_flags & (XE_BO_FLAG_DEFER_BACKING | XE_BO_FLAG_VRAM_MASK |
++			 XE_BO_FLAG_STOLEN)))
++		return false;
++
++	if (!tt_man)
++		return false;
++
++	if (!IS_DGFX(xe) && args->cpu_caching == DRM_XE_GEM_CPU_CACHING_WC)
++		caching = ttm_write_combined;
++
++	/*
++	 * Cover the CCS backup pages appended to the tt (see
++	 * xe_ttm_tt_create()) so the whole tt is preallocated.
++	 */
++	if (__xe_bo_needs_ccs_pages(xe, ttm_bo_type_device, bo_flags,
++				    args->cpu_caching))
++		num_pages += DIV_ROUND_UP(xe_device_ccs_bytes(xe, args->size),
++					  PAGE_SIZE);
++
++	/*
++	 * Only prealloc when the backing fits the currently-available TT space
++	 * (manager size minus current usage). This skips the up-front
++	 * reclaim/compaction both for over-large, user-controlled sizes and
++	 * when TT is already near full; the populate under the validation
++	 * guard handles those cases. Compare in pages: a user-controlled size
++	 * plus the CCS pages can overflow a byte count, and the fill takes an
++	 * unsigned int page count.
++	 */
++	used = ttm_resource_manager_usage(tt_man);
++	shift_size = tt_man->size << PAGE_SHIFT;
++	avail = shift_size > used ? shift_size - used : 0;
++	if (num_pages > (avail >> PAGE_SHIFT) || num_pages > UINT_MAX)
++		return false;
++
++	/*
++	 * Back off aggressive reclaim/compaction for higher-order chunks here:
++	 * Xe runs a background defragmenter that upgrades suboptimal pages to
++	 * beneficial order in place later, so there is no need to stall this
++	 * user context reclaiming for contiguity. When defrag is disabled there
++	 * is no such later upgrade, so do not back off reclaim here: take
++	 * beneficial-order pages up front.
++	 */
++	ttm_pool_prealloc_fill_full(&xe->ttm.pool, caching, prealloc,
++				    num_pages, xe_bo_defrag_supported(xe));
++
++	return true;
++}
++
+ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			struct drm_file *file)
+ {
+@@ -4466,6 +4549,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 	struct drm_exec exec;
+ 	struct xe_vm *vm = NULL;
+ 	struct xe_bo *bo;
++	struct ttm_pool_prealloc prealloc = {};
++	bool have_prealloc;
+ 	unsigned int bo_flags;
+ 	u32 handle;
+ 	int err;
+@@ -4548,6 +4633,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			return -ENOENT;
+ 	}
+ 
++	have_prealloc = xe_gem_create_prealloc(xe, args, bo_flags, &prealloc);
++
+ 	err = 0;
+ 	xe_validation_guard(&ctx, &xe->val, &exec, (struct xe_val_flags) {.interruptible = true},
+ 			    err) {
+@@ -4558,7 +4645,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 				break;
+ 		}
+ 		bo = xe_bo_create_user(xe, vm, args->size, args->cpu_caching,
+-				       bo_flags, &exec);
++				       bo_flags, have_prealloc ? &prealloc : NULL,
++				       &exec);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (IS_ERR(bo)) {
+ 			err = PTR_ERR(bo);
+@@ -4566,6 +4654,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			break;
+ 		}
+ 	}
++	if (have_prealloc)
++		ttm_pool_prealloc_fini(&xe->ttm.pool, &prealloc);
+ 	if (err)
+ 		goto out_vm;
+ 
+@@ -4883,21 +4973,19 @@ int xe_bo_evict(struct xe_bo *bo, struct drm_exec *exec)
+ 	return 0;
+ }
+ 
+-/**
+- * xe_bo_needs_ccs_pages - Whether a bo needs to back up CCS pages when
+- * placed in system memory.
+- * @bo: The xe_bo
+- *
+- * Return: true if extra pages need to be allocated, false otherwise.
++/*
++ * Whether a bo with the given attributes needs to back up CCS pages when placed
++ * in system memory. Split out so callers can query before the xe_bo exists (see
++ * xe_gem_create_ioctl() preallocation).
+  */
+-bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
++static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
++				    enum ttm_bo_type type, u32 flags,
++				    u16 cpu_caching)
+ {
+-	struct xe_device *xe = xe_bo_device(bo);
+-
+ 	if (GRAPHICS_VER(xe) >= 20 && IS_DGFX(xe))
+ 		return false;
+ 
+-	if (!xe_device_has_flat_ccs(xe) || bo->ttm.type != ttm_bo_type_device)
++	if (!xe_device_has_flat_ccs(xe) || type != ttm_bo_type_device)
+ 		return false;
+ 
+ 	/* On discrete GPUs, if the GPU can access this buffer from
+@@ -4905,24 +4993,37 @@ bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
+ 	 * can't be used since there's no CCS storage associated with
+ 	 * non-VRAM addresses.
+ 	 */
+-	if (IS_DGFX(xe) && (bo->flags & XE_BO_FLAG_SYSTEM))
++	if (IS_DGFX(xe) && (flags & XE_BO_FLAG_SYSTEM))
+ 		return false;
+ 
+ 	/* Check if userspace explicitly requested no compression */
+-	if (bo->flags & XE_BO_FLAG_NO_COMPRESSION)
++	if (flags & XE_BO_FLAG_NO_COMPRESSION)
+ 		return false;
+ 
+ 	/*
+ 	 * For WB (Write-Back) CPU caching mode, check if the device
+ 	 * supports WB compression with coherency.
+ 	 */
+-	if (bo->cpu_caching == DRM_XE_GEM_CPU_CACHING_WB &&
++	if (cpu_caching == DRM_XE_GEM_CPU_CACHING_WB &&
+ 	    xe->pat.idx[XE_CACHE_WB_COMPRESSION] == XE_PAT_INVALID_IDX)
+ 		return false;
+ 
+ 	return true;
+ }
+ 
++/**
++ * xe_bo_needs_ccs_pages - Whether a bo needs to back up CCS pages when
++ * placed in system memory.
++ * @bo: The xe_bo
++ *
++ * Return: true if extra pages need to be allocated, false otherwise.
++ */
++bool xe_bo_needs_ccs_pages(struct xe_bo *bo)
++{
++	return __xe_bo_needs_ccs_pages(xe_bo_device(bo), bo->ttm.type,
++				       bo->flags, bo->cpu_caching);
++}
++
+ /**
+  * __xe_bo_release_dummy() - Dummy kref release function
+  * @kref: The embedded struct kref.
+@@ -5029,7 +5130,7 @@ int xe_bo_dumb_create(struct drm_file *file_priv,
+ 			       DRM_XE_GEM_CPU_CACHING_WC,
+ 			       XE_BO_FLAG_VRAM_IF_DGFX(xe_device_get_root_tile(xe)) |
+ 			       XE_BO_FLAG_FORCE_WC |
+-			       XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL);
++			       XE_BO_FLAG_NEEDS_CPU_ACCESS, NULL, NULL);
+ 	if (IS_ERR(bo))
+ 		return PTR_ERR(bo);
+ 
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index ff99bed7089b..48298a372e70 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -115,6 +115,7 @@ enum xe_madv_purgeable_state {
+ struct drm_printer;
+ struct sg_table;
+ struct ttm_tt;
++struct ttm_pool_prealloc;
+ 
+ struct xe_bo *xe_bo_alloc(void);
+ void xe_bo_free(struct xe_bo *bo);
+@@ -124,13 +125,16 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+ 				struct ttm_lru_bulk_move *bulk, size_t size,
+ 				u16 cpu_caching, enum ttm_bo_type type,
+ 				u32 flags, struct dma_buf *dma_buf,
++				struct ttm_pool_prealloc *prealloc,
+ 				struct drm_exec *exec);
+ struct xe_bo *xe_bo_create_locked(struct xe_device *xe, struct xe_tile *tile,
+ 				  struct xe_vm *vm, size_t size,
+ 				  enum ttm_bo_type type, u32 flags,
+ 				  struct drm_exec *exec);
+ struct xe_bo *xe_bo_create_user(struct xe_device *xe, struct xe_vm *vm, size_t size,
+-				u16 cpu_caching, u32 flags, struct drm_exec *exec);
++				u16 cpu_caching, u32 flags,
++				struct ttm_pool_prealloc *prealloc,
++				struct drm_exec *exec);
+ struct xe_bo *xe_bo_create_pin_map(struct xe_device *xe, struct xe_tile *tile,
+ 				   struct xe_vm *vm, size_t size,
+ 				   enum ttm_bo_type type, u32 flags,
+diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+index 90c9b90de552..f860221c7e53 100644
+--- a/drivers/gpu/drm/xe/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+@@ -345,7 +345,8 @@ xe_dma_buf_create_obj(struct drm_device *dev, struct dma_buf *dma_buf)
+ 
+ 		bo = xe_bo_init_locked(xe, NULL, NULL, resv, NULL, dma_buf->size,
+ 				       0, /* Will require 1way or 2way for vm_bind */
+-				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf, &exec);
++				       ttm_bo_type_sg, XE_BO_FLAG_SYSTEM, dma_buf,
++				       NULL, &exec);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (IS_ERR(bo)) {
+ 			ret = PTR_ERR(bo);
 -- 
 2.34.1
 
