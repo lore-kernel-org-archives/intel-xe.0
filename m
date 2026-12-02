@@ -2,159 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A2E606A330
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 05:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99ABB606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 06:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ij8Oiz5T
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dsFxy65W
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7EE810E2CC;
-	Wed,  2 Dec 2026 05:37:52 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CB4310E2CB;
- Wed,  2 Dec 2026 05:37:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5651110E2AB;
+	Wed,  2 Dec 2026 06:02:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6D2A210E269;
+ Wed,  2 Dec 2026 06:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796189866; x=1827725866;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=Np7WAN9OBtnHXGFy4GC5YnxFshmGF+XeePJLnM+F0Z8=;
- b=Ij8Oiz5TmhqH8HFCnVgZbf7SaaYLAjTDr9xQGpCdjvsWuo93F+DvXHK5
- r1pYm2NiJy0MLIx4ytKE91gFYlHQioC8ENk7by8ue/4ro/01DT0tA2nYV
- tGjWboNOk4CzAUkLseHAWGRRi9WxuUkK5EOZhOBXC3LcZ12s0ZZwt7ZBv
- rX1lsbJbEalqqZWHgHqXzU1NB5dgpL8qqLy4mzySjoG3z2gw8scOO0gJU
- NBbJ5eocdTUENYbRF7GojbztDAfq9paPtSKgwEnChXT8dwZtRV3nZRbgo
- cbXiLjYkllZFRWHYTG+7KUgsHDWhOKU2/McQVFAD7szzbDjOQPcdFN6aj g==;
-X-CSE-ConnectionGUID: izfGbqQdQUaRnYZ54SChfA==
-X-CSE-MsgGUID: O7XDTG9bQTOvNccOmTYr9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5007080"
+ t=1796191349; x=1827727349;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=kPK9HJdxCivpUeBfnzkgeXx5BLamf/tokoHqSLPuCkg=;
+ b=dsFxy65WXaJlf5CXAGgEmNnM1Ws4w5nVwLUfwQkVna1rEiJJ7m69Tq5X
+ 29+bJyvn9cllq7jL/w4hzLyrtsiwPe/mZwjW0XKJrIE8yD0D9eNE5KzO2
+ YynPsOrUPT2lQJGYjto4XHdtb5Y0t/OhX4DHY734S7wFOv60c4KDRHawT
+ AwB1Otg0iBUPYN7EEjRMFzFh2CWSTAg/599BKVG3nB9BsCM1hAQAsdiOT
+ PUnL6vQR/uG5iDXYzHmcyq5NQ7W1Q4ckXztywUlcbN5ljwZicAPa4U7FG
+ WOAOUPwsKjoMIh4zDRdJrqFqjKe4loolpf8Qzjoqn+yp+XQKlKctn7yjn A==;
+X-CSE-ConnectionGUID: ANjeSoV0TFqAWKIcFGIIGw==
+X-CSE-MsgGUID: YCS0qqApR8SbD7sqEhXDYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5005924"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5007080"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 21:37:43 -0800
-X-CSE-ConnectionGUID: aEwE1pYZR3K3PL/5ZJWv2w==
-X-CSE-MsgGUID: MwxxoCrPRQO9pK/uIdZ6QA==
+   d="scan'208";a="5005924"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 22:02:28 -0800
+X-CSE-ConnectionGUID: ZxCGaLtZT+qM9T0lOqAnsQ==
+X-CSE-MsgGUID: 2OpI0rWcTleaKmJF8Tz1sw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13270106"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13728781"
 Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 21:37:40 -0800
+ by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 22:02:28 -0800
 Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 21:37:39 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ 15.2.2562.57; Tue, 1 Dec 2026 22:02:26 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
  ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 21:37:39 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.4) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:02:26 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.28)
+ by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 21:37:39 -0800
+ 15.2.2562.57; Tue, 1 Dec 2026 22:02:26 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uV6ldf4l19Sk+YJ//BQBjpcucbbsJveL4rKS5Mxxa7jtS5ecr+rC8Cky4ikO/oWkuh5uLxT7CaAL390VdI/mBq55fE4zGpk7ZX8ibRFivNwvRJ2Hh493tL3FlLhoI7RJSgqLTKwThu6t2nEaVJsRSF3HNWTGuhLUvWfO9KH8dTYvNhp1xbj+Da93XQfQY2eyX0yEi3qdIA7Q+ZRNVrRngqI08xuO04e0JPpZiCFogiXcW4JYwBBRA4kfDEX0W2pSGy5bb6oQDd3m/Zlv9SSAJFbhwN4SH3DcOnsCzhiguXOxZt7HUzQXbIOKPzfxVrOzDILY4r5+1+MLAanUr2beQA==
+ b=qZdrvB4ku17KdZXm+fyJiulIil5iTmpGe4vofXYxrkQIHq7pOydoGk8DyeSk04AZazwfQ60gVoqlHG277XIVV6pFBRQdbpyes/5tjzIgmw2dSlGnby+6GezvMC1UmpvFqYRl9l5adZpCBjiDWKENm3yj0ShMKTiQU++yNYlTt57KPmwU3w7Y0wPTDzlscfyx6LGbN/NUt6cozjxYxq+2u5kOX6h54KdQRJcmxp0SB+jQtwWJiXbu3pMlDEPFkBxK47DWheRSfNeiWKyP5/gk0CiQ3os45cIFFQGSBXKYNRQTxuXY5g3Ji16HarloZTu9lSdTgsZfkTffyGx/yqDwbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Np7WAN9OBtnHXGFy4GC5YnxFshmGF+XeePJLnM+F0Z8=;
- b=Tw5NFIYOBjjmmKWmy5PDTRJmMSYHeMatc/37Al8lL8ca3ULbMVX0x29CBb4SGOkQ4AofhVOYNLU+Lnp/3fppcdMgxpiMC7xIuX2+OtzqYohZ0ibiwvDX0fQq1f+v77cIvUf/8W2zYyYp5PbdG+buLKf+h71IkKLISQp3otqGcktYyy6U2EbPbe4aLvMEUbbhOsD0asMMC8rHM1Ot0TzYGw5+ag/dtDPDVb7o6dBv2OTyI0/lMZNwTHx0ksEQDlVevWoYy9Wk2252yZYQ4PJmLxxvurOkDcsplPNp9uF9W5AHVo8UZo7ysp+q7cOSpF/DwNGmQ8u1ZQ8u+QHRxrss+Q==
+ bh=7LCyHuUUPdP+/Jgb3pgfRnHLRjDQJOFGf14lIFeOgO4=;
+ b=QERzcX+O+wqCvRwkgjDmdvjw82+51AI6Qgva71VFCCrv/o9q1q3y4ezQOxIgQ/QGbsRN/PNmBVmTeSiTvNW5FoQd1tyv1PSB9Vj2xufiqgp9klz9Wjsmn4a4lYMS8dFT3cP/5UIrj6gU/CAZ9OK+og9ZqvZX1Ae0iP0Fg0NCLEPBu568a1WxwOYbIJjVOkynprYeolbimEZewrislPrA1pSLVsBpUdJcWjKAA9qyC/th+wiWi5Kw1FTJQYelQzeJRRSUbUZEa8u7albkFx0RUQoVHSN+8FXP2BR3Y5ubXQsMQrTPD5BkACbicit2Xvb/4g2PEu1ya8Cs/bzDbJ0EmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB7958.namprd11.prod.outlook.com (2603:10b6:8:f9::19) by
- CH0PR11MB8235.namprd11.prod.outlook.com (2603:10b6:610:187::12) with
+Received: from MN2PR11MB4677.namprd11.prod.outlook.com (2603:10b6:208:24e::23)
+ by DS0PR11MB7926.namprd11.prod.outlook.com (2603:10b6:8:f9::18) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 05:37:37 +0000
-Received: from DS0PR11MB7958.namprd11.prod.outlook.com
- ([fe80::8cb2:cffc:b684:9a99]) by DS0PR11MB7958.namprd11.prod.outlook.com
- ([fe80::8cb2:cffc:b684:9a99%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 05:37:37 +0000
-Message-ID: <32a0015f-aa9f-4b14-8156-14a770fcdc61@intel.com>
-Date: Wed, 2 Dec 2026 11:07:28 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/3] drm/xe: Expose retired VRAM pages via drm-ras
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>, <dri-devel@lists.freedesktop.org>
-CC: <intel-xe@lists.freedesktop.org>, Aravind Iddamsetty
- <aravind.iddamsetty@linux.intel.com>, Tejas Upadhyay
- <tejas.upadhyay@intel.com>, Himal Prasad Ghimiray
- <himal.prasad.ghimiray@intel.com>
-References: <cover.1796060999.git.rodrigo.vivi@intel.com>
- <21df333f4b1e83c0f5bad75c17dac68fee415155.1796060999.git.rodrigo.vivi@intel.com>
-Content-Language: en-US
-From: "Tauro, Riana" <riana.tauro@intel.com>
-In-Reply-To: <21df333f4b1e83c0f5bad75c17dac68fee415155.1796060999.git.rodrigo.vivi@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ 2026 06:02:22 +0000
+Received: from MN2PR11MB4677.namprd11.prod.outlook.com
+ ([fe80::5b69:f9a9:3a17:ceb9]) by MN2PR11MB4677.namprd11.prod.outlook.com
+ ([fe80::5b69:f9a9:3a17:ceb9%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 06:02:22 +0000
+Date: Tue, 1 Dec 2026 22:02:18 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 01/33] drm/ttm/pool: Allow backing off reclaim at the
+ beneficial order
+Message-ID: <aw-0ao3cJT3nZCF3@nvishwa1-desk>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-2-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0144.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1b9::11) To DS0PR11MB7958.namprd11.prod.outlook.com
- (2603:10b6:8:f9::19)
+In-Reply-To: <20261201234915.3305331-2-matthew.brost@intel.com>
+X-ClientProxiedBy: SJ0PR03CA0173.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::28) To MN2PR11MB4677.namprd11.prod.outlook.com
+ (2603:10b6:208:24e::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB7958:EE_|CH0PR11MB8235:EE_
-X-MS-Office365-Filtering-Correlation-Id: 614b45e3-58d2-49fd-702d-08df50365f8d
+X-MS-TrafficTypeDiagnostic: MN2PR11MB4677:EE_|DS0PR11MB7926:EE_
+X-MS-Office365-Filtering-Correlation-Id: d3091ad1-8453-4d57-2ed1-08df5039d4d5
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261026121527099003|261026140227099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: jViGiRMw1tn2qrGCj8+PG6s5WwFZPZ+EVEK1QA9nYgPUX+uO7NFvBzBKGQEuRkFzxPRmzy8hVbIOTVZEYt/4OCEyO9kTQHNCSP/AfyfT5K+MNGpGQ22kheW3ar+m/1xrDDuhf6zXNasRHE+mzaBFKPIU65S8AoftQq93afgB2gl50F4/yvN25YAtQT0Xkv7P07FXu9aevdHYfdTha9g/RZ1P7rxlqwTPQ4B8B9zHVelJ+Kz9Q6yG/Z3zi/KsmgqalUOf3ZR6Wqktt6Gr4iXBVoDQ0g6V+Yz3txsVCQltlerO78VSEtB49uRjYpHzwbvJdBHq2ylMvEvi5QTJxYTt1HMaN5gcd8xtGKYsGqFfw8BidTp6muAMK11RT/0uUuYTXqdXTkuNrMnsH4WWhp/vvzK9t9PG8iSpymE+ycmpdsaETIR5XsuyLbQ6aLGzv1vMjEtJepds0f+rUIcxNRlBhqEdJ3AXhGJFcFPJVLKG3UOFZ2Nv8tTzr3Gpdez7ZX+QDxzZwBCvQjn0bbA2396RmHU7AS2P5/LbW++1ISNAdteV7/DqBSLSYHV/ZEmCzcPe7tZsyOLmypXr/tIxoTCMNENPxx5UWG7yXmdj6Nahq3qYGq9rH3+pTsgx2yq+tGYY9ZLcQ1ROubAXvBQNokNc9UXh+7GnzZWfhy0Y6ff6R9I=
+ ARA:13230040|7416014|376014|1800799024|366016|23010399003|10067099003|11063799006|56012099006|261021121427099003|261009221727099003|261009223027099003|261021123027099003|261009221227099003|261009220027099003|261102123227099003|261009223327099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003|4143699003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: ahIgTy1BZ7OrxNrdWeGYGlhjpwmzn+gO52tV31QlUA92pvxnwwsuWjrLdR7CJDAeLMTGX6FwNyIWZDlNENVdj2Rc6HfwgGpZmWLxroWCssIqh42RBkQgQz4o0nMvF238ZU6It2yfVS15O7ds/2v27WwKwGYsQtomoaTWMVYYNPrHiGuqWL6QHgq87CMMMd44GjWqwth7Q6RGOOVQi5a/qfHeEiIlVpveaNs8Jv/XCdLZ9f6kvbr4TOJp5qzL5M6LPnlolbjVOMoDud8RhKwNUMoBV7eW8nQuCFbpemke1LfpiHV8oRpQDmP9vs6QhHS4WyVhobv4qNWhwjYp/LZAXy8PekMLsmN01kzVuuIN1jW6FZGvdoChTaLBsJSgYaekpbsvrfdUBIGhI4pnX4EZ18T7aU8xOA39d37QPBE1pyhSXl3bECsx+3k6FpSlDAq3Yq1GSnFnT/3qxrjJJmngylLyaG55wTt8XmLAYX6+Ucsx6IIwjeD3YF7DKJ5Fyn7pigaLs+bF4lT162O2blLXhZnsKii5fCkVKU6eP9md1TLI+N4HLpFMhIZwULVYgvP2L1R3xzW8LFb3gJ8OgZ+5clZ6j43/D8UMPxh0U8qGt0s0X8lPVB+SfOj2I5NNnA8vC0K8jD59SJXstsDfMSeBGErx6mlBx7wAsz2yIRLI36Y=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR11MB7958.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026121527099003)(261026140227099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(4143699003)(11063799006)(6133799003);
+ IPV:NLI; SFV:NSPM; H:MN2PR11MB4677.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009221727099003)(261009223027099003)(261021123027099003)(261009221227099003)(261009220027099003)(261102123227099003)(261009223327099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003)(4143699003)(22082099003)(18002099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cklkTzBVckF0dTNzRmhFYm4veXFnV1FOREkvdWRsN2VJN3BJc0d4VGZ3WWNM?=
- =?utf-8?B?eURZcUdwRXh6Y1NmeUIrMndRRmx6L09rd1hvMmVzQzdGYXVQcCtwQ2lITFQw?=
- =?utf-8?B?NEgzdTlqcytxWjNjWjJiT0YwYjhBWTVzNnZ3MzJUdHF1blJldFJLMG9zaTht?=
- =?utf-8?B?QS84MkFqTCtzQTAwR01RYkN2M01rUVd3WEN1ang3ZHMxOXRDV1lxVEIwRTBZ?=
- =?utf-8?B?eWpzand5aWllQnhKdG1ycE1Qd0xFUzFrN3BZZWU1ZjA2em40WWxFdzBxZWwx?=
- =?utf-8?B?NWQrOXM1Q21TZGttY0s5TEtONEZwRXl6NVpBNnQ5bUNwbk1oYjlMQjVXaVFR?=
- =?utf-8?B?SDZyMzZmcUc4YUZkZXNweFhIVXpEYUUvR2NhQkY3TklPV29jYTZxMGpzM3pz?=
- =?utf-8?B?RjV6MzRxNDFsVy9Vc2ZKdW5UUnovanRvTERzdEpOMURIcnBjZ2JjNjg0M1Rv?=
- =?utf-8?B?NHV0L3krZTJuT2s2YkpmZTF4WUtwZGdaVmtlNWdIWitLUFh5blYvTGQwY0tv?=
- =?utf-8?B?eEdJQXRnZzErSW9PMEVidWgwM3p2QzZqMDRpSDhrRllJZzc2cEMwRW9Ja0xO?=
- =?utf-8?B?R3RSRG83Nno2SVJ5eW1MSFRLUElWUW9hNzRyZ3hxMGNyNWV5Z0tSTUtXcndR?=
- =?utf-8?B?MXI5T2l3bGhaL0NjY0F6TFk1N0FsZ0RIZ1dVUE1ETDhGcDJ6bmNtRHdTSng0?=
- =?utf-8?B?OVk0VjRMNGNiNThURC95K3kza1Q4UDJkSnFRZkZtdzBrVWFmTzRhc1Azemg1?=
- =?utf-8?B?Z0ErQnJDS3lmcVppWkQwbklXaFRxdHowaE94dGQ3NFlVcWYreTdlOE5sVWZQ?=
- =?utf-8?B?cG41RnlGM28xVTFsOUFSUlhuQ3VzWmtjWURSWHpVcnAvOXRmQ0QzUkF1aHFz?=
- =?utf-8?B?OFQzdHJUUjVzeUdzcExiZzA0bExtdjl3RUZlSGVTVWhSSTA5YVo1dm5tcGRs?=
- =?utf-8?B?a3c5eFN4QTQwMVE1RXB4OSs2WWNjSG1IMHI1QVo1K2tmR0xpWTAyZm5qbm4z?=
- =?utf-8?B?RXJMZjFkdGhhbks1K2RRajFWQnpaWnp6Y1FqRUNmWFM5cUFITGs5OHhtTmda?=
- =?utf-8?B?R3g4dkxGUmNhRjdXUUd0U25iMVI2b0p1RXAzalRXUEEydVpXWHFjemdDRm90?=
- =?utf-8?B?T0s1ZmY3Q01pRE52TEpsVWUvRmVZVVA0aGFrcVNTWHhTbEpzZUpZZVpKeGQx?=
- =?utf-8?B?cjJPcFNONkgzeGdkU2ExSG1KTElrNUtYZ1lMWVB2Q0VWQW5SUm9Ub1NZRDlZ?=
- =?utf-8?B?NzJHejVMV2pIQXYrZ1NFQWtkekVDVHBLSk9oWDBkV2NJcEdwaVFMMnpKNyti?=
- =?utf-8?B?am9ic3VGUEg2dnl5VEpsblRNYS9NT1FPZnZTWDNVRjR6dDh0Q2ZoTk84Vk5q?=
- =?utf-8?B?TFllR1NhcmNlUDNBRkpaRmY3bHd1WHdSTlovZVVsRy9vWmF4UVVGOXdQcDlO?=
- =?utf-8?B?SHNTSlg0VjUxdFZ0bmg4QVVWa1REWThndmQwVU1scWZJZHdNK1ZHbVUrcjl2?=
- =?utf-8?B?QnBPSFpHSm9OdVNqekdIakxlT0VMMDdUSlFOdjREdWdnOVgzZUNYckgxdXhL?=
- =?utf-8?B?MVBDbzAra1JsbVVDcFNhakl4NkprTndraVRVemhpR2ZrTjdiNzhvaEdkWnJD?=
- =?utf-8?B?WFgrVW0wSGV2UmFsbVVtUURxSVRFYVpKdDhKaWhmTCtJZkkrQktzb1FtdEM1?=
- =?utf-8?B?R2t6MWxrcFlDZURZYmROUlRjNGxwaElsbzl2QjdoTk1sNjFZekV6Rkl0V2pB?=
- =?utf-8?B?cEI5WjMwV3ZHaEZjdHFZSGF0c1o2WVQ0WjZ4Vmo3N1FGdTFTVmUveWFsSzlh?=
- =?utf-8?B?V2psVjBRdmFyOWxDSXJsc0tUSmQyQXFtQjhoWkhwTWgvZ3M5dFQrUnZzcGM3?=
- =?utf-8?B?Zk13a09sWjRkcGR1bUQzWjdRWDRYVXVFNGFLWUxNYnYxYjAyOTBnMDNTaVZl?=
- =?utf-8?B?Z3V3QjNFN0k5UnNvb0FtSTFDaTUzUzJNNVBmbUUwTy9zbXR0V0ZlZFloWmJx?=
- =?utf-8?B?ZnBjY1JXMjkyMzF1bGoyM1N3R3FNK29MeE1ublF0b0pWV09mL2Y2dDFMc3lx?=
- =?utf-8?B?eU5IZTRVbjE2TWxmbGw4anlVb2lOWlFweDR1MmNPcSt2eVNRUlc2cHlqcTVi?=
- =?utf-8?B?NXFXd2xXblM0blphMGIzVzNSMlJuSUFac1Vvek5JTmxTdGZBNVg2Qyt2cG82?=
- =?utf-8?B?OTBOYjIvWHlmRGhlMUROSDdjeUtmM3FzY0pSMWpEbXpWSmMwZmJLejBxWlBm?=
- =?utf-8?B?Sm1KMUdjMlAzUllCTXpxWlZJUHNWMWJlcElMelFzN3ZRb3JGa0htOW5nT29i?=
- =?utf-8?B?TUZoUFEzT1JsRWFKak5xMFk1RURMZTdOV3lXa2ROdG9IUmF2ZnFGdz09?=
-X-Exchange-RoutingPolicyChecked: VGd5jvkxQMQo5goatGEmqYaSma47CWxM79YGDZLd9tFQ2IhOihwsjME/EykY8JXOYEtb9HXLIGMH29RY+gtQ64suxuyEF9VBy7gE7w2nbT6u1fYoiLJVcukm5jr9pzV8B+RLmHAlgCyXjrgjMAfaJWey6DKIa3cUuXmcC5PHMUZdMDCKPDXtEPsDMEVku20Pymx4kHuHMRkqYCyTtp6DfVvazXIVhamMsfSllFxNrOjTJhYnyLvqoKIgp267863s3cp61cBPFcqdXlsh08s8EAoRyj12ljT1XeHSwBRfupO19NYnjKgsxhJ+loS5tM0ntpTCdy1Hyoc4jSTW2fJZKA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 614b45e3-58d2-49fd-702d-08df50365f8d
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7958.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?7i9e4MQ9Qthdj0daT62iKfGWqLDvGb19vx6IEgGIPi7JUWHpHFFB/fGknD?=
+ =?iso-8859-1?Q?FgC+rL8WYJpRrcM0BDbdHIsmDdKwMiksyQf/Q9dZNyQm3ceTlCjnwHNOb3?=
+ =?iso-8859-1?Q?AiGONYJQwChmQk77sRiMuQtfvT8CCOzZeubvg9/DK9WV9xZqyksmemfvsV?=
+ =?iso-8859-1?Q?+90G/b072mfk6cc/qEnClek7vOMGt7/isbT+ZDFLqkziDY7mLKZZO0K377?=
+ =?iso-8859-1?Q?DeWMwlbGaMBcYXnMNdfpYObxBf/EB3ZatwDDUsnwkABGOg3DjlPb22HwkF?=
+ =?iso-8859-1?Q?bbqN3ZJ9bRNKQgxUjtwMxBmadL/7sr5Wa1VixyALcwBYuSHVbq6qpHLzB0?=
+ =?iso-8859-1?Q?BY1rYfX18GsO+JGsi9tv1nHBTs1V7Mg8qhhGAamaIESIY3TzVWDhh/J4GN?=
+ =?iso-8859-1?Q?KaM9+2Uow+GoNM1lBsbR002RIVPzGQKsAnodzuY0ekdAagpFcvYyz/Ksyg?=
+ =?iso-8859-1?Q?lgImsZUlYTSVDB0YkMRSOpNkPvnljAwAWaIGSyeldclBhi1fvz4LtcVCKA?=
+ =?iso-8859-1?Q?ZVY1CBGoJkMhjwt7q3vpbHRHvN4V6dy9Lv9PYTM2HUqLK8oCAQXscIsqAE?=
+ =?iso-8859-1?Q?NGOUfhkpvFvO9v5A/ubNyFyAk6hbtHxqHyRGfp2C1VkrDZ3cTITfNbiWsJ?=
+ =?iso-8859-1?Q?s6ypabFdoKHAqnsBLVfnVBrsBrVMOjDZdsGs8jQHp1hd1BZUp410IgQpQm?=
+ =?iso-8859-1?Q?/3M28wPxI/QxDktj94phw7qUWxeSA+mAct2ydthgfskm2M50Lvl5I6HI4y?=
+ =?iso-8859-1?Q?mCYPRXVXPA5W5hQm6Vwy1TN0Wl0OGeFzunW9u1wMLDnZU0TxFRzCKNQlJ7?=
+ =?iso-8859-1?Q?HaJEBwhlvObAf751Oh422PIgfH4cv62ccivSSh4fnqhGOjl1Z0zKT4jqcx?=
+ =?iso-8859-1?Q?BjA+AIXURZCVTENYSshr+NG5jjwA8+0Y+O2P1UAKqALFuwdpEkzYEP/fTY?=
+ =?iso-8859-1?Q?4Cior52fWEXnyDQ9WoZqAIuh51ALxzFfBcCJ1dUTjLY9oNlJP6yg8s7dZu?=
+ =?iso-8859-1?Q?SRDLqz9/O8V3TspCrvqH+Qpb7zlyAcbymgl7W33kWJy5vvkn6lRhdtP1FP?=
+ =?iso-8859-1?Q?a+y/XecLv84PFVkwNuDWV0PO4tOG2g6wscW64lWXOwdS2olH8LynA7H1QO?=
+ =?iso-8859-1?Q?Y09cAyQJu94XmhYrewWSoe5tZjAwy9DKn8hikGl2945HCEnQr/uzGnkyj/?=
+ =?iso-8859-1?Q?rTMJJvxbZdme/7Sho6oRpRsX8tAz2S55HAzHYJh8TDHlL/lQtOt1/4WdGm?=
+ =?iso-8859-1?Q?OLO/548KPnLisYUQGGA96XRT6axFHemSyPnW/LTX/j1hN5tUO3yiMoI2NF?=
+ =?iso-8859-1?Q?P0KUCLLPlf/Nq44rhLz4QSi+iLV/iYWZb9kL032aNpoHB6HrTB1LZ24E1L?=
+ =?iso-8859-1?Q?c6Srl0EN2uRzFJZmcwq4y2gWaMrhWOXYiwMvfLwXI9NqkJK5Imj1QhRVmR?=
+ =?iso-8859-1?Q?D/AEOZEYbeAmpCaijGP3AiI8sPjsXN19if7LEiMcpzyBtYUeWWU4cTOxvQ?=
+ =?iso-8859-1?Q?/FFhz7kOvkgmPWLdKujSavQAHIvegkZbF2VPWG1ITsfxAsVvm7iWB27vF6?=
+ =?iso-8859-1?Q?hKWFdb5aVjWBGWRJ+gkrSCx8/Ib2k1YQsLvRz3eqOT3w0wFUXd0W6k79BL?=
+ =?iso-8859-1?Q?FppaXA7+KEbYZyXDlrIsxWihyJBXtagLigGqdNmEoXV1iALOUIJs5YbGsq?=
+ =?iso-8859-1?Q?sexIgr0je77k54wi5IUl3moWlT8+QqerLahZnw7gOQO+eOki9MdFcNtMcd?=
+ =?iso-8859-1?Q?q+dKaoFdh+jxR0gXgg2hqrIC0VH1lKDYTvbqd9wbkKqPUccTsGps3r8xCR?=
+ =?iso-8859-1?Q?lIemqQucrhFIAZOxRxizRSXBt+zNRbocD0Axoa3e51XskmqW7mQu?=
+X-Exchange-RoutingPolicyChecked: KM+kuvAqfWDhZZk/hUNWHhoEWfu8jf3V4Co1CmW4MTeM2Agp6VejwSYh3vAM3S5kAg0CyECLQdt+Ix+R3vQPn8QGoKzFznSETaSZxpGRyPujskRfjvAY3ZH+dm33JEylwJKElr+d003FGpeS+omYb0N7c0LasG4Is+Pgq8pVxrY83mqFWASDQW5Ukcc8HbjEt6UdCTyz4ExxxkS5O0hIbr4/T9/CkqHFSJtVJQlVJnW8p1e20Rjy7J5OQC3RpZAlEtM8bPW9budOrsrWVJR5gKiNYPZS6Vf9BYBFbl44Tdy373sggOlMabdJsi7+XyrSnsXiw892JkjwrIw17X2Xrw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d3091ad1-8453-4d57-2ed1-08df5039d4d5
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4677.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:37:37.2896 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:02:22.6400 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vjGkpa2o1QnVfdK+sRtet7OvlaehCVQOFxFelTBODcedmG4Sk/XpnomkyTOukWbLbA3DvqystAamKkz09GZ7Og==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR11MB8235
+X-MS-Exchange-CrossTenant-UserPrincipalName: jkeAGiYgu9JiIZZeoeEpziO7JkJBot0M+blWUGL6nOCKMD8/OtUoh9xtFPILeYW1tvH8NLWdytKBjTpg63Cf0q0wwSCbp/criqRgXpd4fr0fBiDCmPmebX87iF1E4yuD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7926
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -166,287 +164,110 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, Dec 01, 2026 at 03:48:43PM -0800, Matthew Brost wrote:
+>Allocating at the pool's beneficial order normally uses
+>__GFP_RETRY_MAYFAIL to push hard for a contiguous high-order page. When
+>beneficial-order allocations have recently been failing, this retry just
+>burns CPU cycles in reclaim/compaction before falling back to a smaller
+>order anyway.
+>
+>Add a beneficial_reclaim_backoff flag to struct ttm_operation_ctx and
+>plumb it through to ttm_pool_alloc_page(). When set, the beneficial
+>order is treated like the orders we already consider not worth stalling
+>for: __GFP_RECLAIM is cleared so the allocation skips reclaim/compaction
+>entirely, and the __GFP_NORETRY clearing / __GFP_RETRY_MAYFAIL promotion
+>is skipped. Together this makes the allocator back off quickly to a
+>smaller order instead of stalling.
+>
+>This is a no-op until a caller opts in.
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Assisted-by: LLM
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-On 30-11-2026 23:23, Rodrigo Vivi wrote:
-> From: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
->
-> Retired VRAM pages are only visible through the vram_bad_pages debugfs
-> file today. Register a drm-ras retired-pages node so userspace gets
-> them, and the maximum number of pages that can be retired, through a
-> stable interface.
->
-> The snapshot of the dump is taken in one pass over the page lists of
-> each VRAM manager, under its lock.
->
-> v3 (Rodrigo+LLM):
->   - Use the drm-ras retired-pages node type, which replaces the nested
->     retired-resources layout (Jakub).
->   - Walk the lists under mgr->lock instead of RCU, which they are not
->     protected by, and stop reading the buddy blocks (Sashiko).
->   - Add a generation counter for interrupted dumps.
->   - Keep the vram_bad_pages debugfs file for now.
->   - Remove deprecated Assisted-by tag.
->
-> v4 (Rodrigo+LLM):
->   - Register the node at the end of xe_ras_init(), once the retired page
->     lists are fetched. That point is only reached with a system
->     controller, which replaces the XE_CRESCENTISLAND check and keeps the
->     node off VFs (local Sashiko).
->   - Report the list generation also when no page is left (local Sashiko).
->
-> v6 (Rodrigo+LLM):
->   - Add the pages to the drm-ras snapshot in one pass over the page
->     lists, instead of a walk per page, and drop the generation counter
->     (Riana).
->   - Do not read the pages of an unplugged device (Riana).
->   - Return -EINVAL when firmware reports no max pages (Riana).
->   - Do not register the node when page offlining is disabled, and do not
->     fail probe if the registration fails (Riana).
->
-> Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
-> Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-> Cc: Riana Tauro <riana.tauro@intel.com>
-> Signed-off-by: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
-> Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-> Reviewed-by: Riana Tauro <riana.tauro@intel.com> (#xe_drm_ras)
-> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> ---
->   drivers/gpu/drm/xe/xe_drm_ras.c      | 78 ++++++++++++++++++++++++++++
->   drivers/gpu/drm/xe/xe_drm_ras.h      |  1 +
->   drivers/gpu/drm/xe/xe_ras.c          |  2 +
->   drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 58 +++++++++++++++++++++
->   drivers/gpu/drm/xe/xe_ttm_vram_mgr.h |  2 +
->   5 files changed, 141 insertions(+)
->
-> diff --git a/drivers/gpu/drm/xe/xe_drm_ras.c b/drivers/gpu/drm/xe/xe_drm_ras.c
-> index 86c589437a9f..7490281095ae 100644
-> --- a/drivers/gpu/drm/xe/xe_drm_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_drm_ras.c
-> @@ -13,6 +13,7 @@
->   #include "xe_device_types.h"
->   #include "xe_drm_ras.h"
->   #include "xe_ras.h"
-> +#include "xe_ttm_vram_mgr.h"
->   #include "xe_wedge.h"
->   
->   static const char * const error_components[] = DRM_XE_RAS_ERROR_COMPONENT_NAMES;
-> @@ -272,6 +273,83 @@ static int register_nodes(struct xe_device *xe)
->   	return ret;
->   }
->   
-> +static int query_retired_pages(struct drm_ras_node *node, struct drm_ras_retired_pages *list)
-> +{
-> +	struct xe_device *xe = node->priv;
-> +	int idx, ret;
-> +
-> +	if (!drm_dev_enter(&xe->drm, &idx))
-> +		return -ENODEV;
-> +
-> +	ret = xe_ttm_vram_get_retired_pages(xe, list);
-> +
-> +	drm_dev_exit(idx);
-> +
-> +	return ret;
-> +}
-> +
-> +static int query_retired_pages_info(struct drm_ras_node *node,
-> +				    struct drm_ras_retired_pages_info *info)
-> +{
-> +	struct xe_device *xe = node->priv;
-> +	int idx, ret = 0;
-> +
-> +	if (!drm_dev_enter(&xe->drm, &idx))
-> +		return -ENODEV;
-> +
-> +	info->max_pages = xe_ras_get_max_pages(xe);
-> +	if (!info->max_pages)
-> +		ret = -EINVAL;
-> +
-> +	drm_dev_exit(idx);
-> +
-> +	return ret;
-> +}
-> +
-> +/**
-> + * xe_drm_ras_register_retired_pages() - Register the retired VRAM pages node
-> + * @xe: xe device instance
-> + *
-> + * Called once the retired page lists are populated.
-> + *
-> + * Return: 0 on success, negative error code otherwise.
-> + */
-> +int xe_drm_ras_register_retired_pages(struct xe_device *xe)
-> +{
-> +	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
-> +	struct drm_ras_node *node;
-> +	int ret;
-> +
-> +	if (!xe->info.has_drm_ras || xe_ras_get_disable_vram_page_offline(xe))
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-This is failing build now because of a recent change.
-commit a6276b686dd3607638d8d24049253ff62def784dÂ  drm/xe: Invert 
-vram_page_offline configfs attribute
-
-Riana
-
-> +		return 0;
-> +
-> +	node = drmm_kzalloc(&xe->drm, sizeof(*node), GFP_KERNEL);
-> +	if (!node)
-> +		return -ENOMEM;
-> +
-> +	node->device_name = kasprintf(GFP_KERNEL, "%04x:%02x:%02x.%d",
-> +				      pci_domain_nr(pdev->bus), pdev->bus->number,
-> +				      PCI_SLOT(pdev->devfn), PCI_FUNC(pdev->devfn));
-> +	if (!node->device_name)
-> +		return -ENOMEM;
-> +
-> +	node->node_name = "vram-retired-pages";
-> +	node->type = DRM_RAS_NODE_TYPE_RETIRED_PAGES;
-> +	node->query_retired_pages = query_retired_pages;
-> +	node->query_retired_pages_info = query_retired_pages_info;
-> +	node->priv = xe;
-> +
-> +	ret = drm_ras_node_register(node);
-> +	if (ret) {
-> +		drm_err(&xe->drm, "Failed to register DRM RAS retired pages node (%pe)\n",
-> +			ERR_PTR(ret));
-> +		cleanup_node_param(node);
-> +		return ret;
-> +	}
-> +
-> +	return drmm_add_action_or_reset(&xe->drm, cleanup_node, node);
-> +}
-> +
->   /**
->    * xe_drm_ras_event() - Report drm-ras error event to userspace
->    * @xe: xe device structure
-> diff --git a/drivers/gpu/drm/xe/xe_drm_ras.h b/drivers/gpu/drm/xe/xe_drm_ras.h
-> index 723229b2cffb..a6fc2255986d 100644
-> --- a/drivers/gpu/drm/xe/xe_drm_ras.h
-> +++ b/drivers/gpu/drm/xe/xe_drm_ras.h
-> @@ -13,6 +13,7 @@ struct xe_device;
->   	for (i = 0; i < DRM_XE_RAS_ERR_SEV_MAX; i++)
->   
->   int xe_drm_ras_init(struct xe_device *xe);
-> +int xe_drm_ras_register_retired_pages(struct xe_device *xe);
->   void xe_drm_ras_event(struct xe_device *xe, u32 component, u32 severity, u32 value);
->   
->   #endif
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index f8113530068d..2dd1391724c9 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
-> @@ -1523,6 +1523,8 @@ int xe_ras_init(struct xe_device *xe)
->   	get_offline_list(xe);
->   	get_offline_queue(xe);
->   
-> +	xe_drm_ras_register_retired_pages(xe);
-> +
->   	/*
->   	 * During probe, process and log any errors detected by firmware while the driver was not
->   	 * loaded. Critical errors such as Punit and CSC are reported through Pcode init failure,
-> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-> index 36d47de8b11b..7658ce9f1bd9 100644
-> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-> @@ -10,6 +10,7 @@
->   #include <drm/drm_managed.h>
->   #include <drm/drm_drv.h>
->   #include <drm/drm_buddy.h>
-> +#include <drm/drm_ras.h>
->   #include <uapi/drm/xe_drm.h>
->   
->   #include <drm/ttm/ttm_placement.h>
-> @@ -625,6 +626,63 @@ u64 xe_ttm_vram_get_avail(struct ttm_resource_manager *man)
->   	return avail;
->   }
->   
-> +/**
-> + * xe_ttm_vram_get_retired_pages - Get a snapshot of the retired VRAM pages
-> + * @xe: xe device instance
-> + * @list: drm-ras snapshot to add the retired pages to
-> + *
-> + * Return: 0 on success, negative error code otherwise.
-> + */
-> +int xe_ttm_vram_get_retired_pages(struct xe_device *xe, struct drm_ras_retired_pages *list)
-> +{
-> +	struct xe_ttm_vram_offline_resource *pos;
-> +	struct drm_ras_retired_page page;
-> +	struct xe_tile *tile;
-> +	u8 id;
-> +	int ret;
-> +
-> +	for_each_tile(tile, xe, id) {
-> +		struct xe_vram_region *vr = tile->mem.vram;
-> +		struct ttm_resource_manager *man;
-> +		struct xe_ttm_vram_mgr *mgr;
-> +
-> +		man = ttm_manager_type(&xe->ttm, XE_PL_VRAM0 + id);
-> +		if (!man || !vr)
-> +			continue;
-> +		mgr = to_xe_ttm_vram_mgr(man);
-> +
-> +		guard(mutex)(&mgr->lock);
-> +
-> +		list_for_each_entry(pos, &mgr->offlined_pages, offlined_link) {
-> +			page = (struct drm_ras_retired_page) {
-> +				.address = pos->addr + vr->dpa_base,
-> +				.size = PAGE_SIZE,
-> +				.status = DRM_RAS_RETIRED_PAGE_STATUS_RETIRED,
-> +			};
-> +
-> +			ret = drm_ras_retired_pages_add(list, &page);
-> +			if (ret)
-> +				return ret;
-> +		}
-> +
-> +		list_for_each_entry(pos, &mgr->queued_pages, queued_link) {
-> +			page = (struct drm_ras_retired_page) {
-> +				.address = pos->addr + vr->dpa_base,
-> +				.size = PAGE_SIZE,
-> +				.status = pos->status == XE_PAGE_RESERVE_FAIL ?
-> +					  DRM_RAS_RETIRED_PAGE_STATUS_FAILED :
-> +					  DRM_RAS_RETIRED_PAGE_STATUS_PENDING,
-> +			};
-> +
-> +			ret = drm_ras_retired_pages_add(list, &page);
-> +			if (ret)
-> +				return ret;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->   static int xe_ttm_vram_purge_page(struct xe_device *xe, struct xe_bo *bo)
->   {
->   	u32 q_flag = DRM_XE_EXEC_QUEUE_BAN_REASON_PAGE_OFFLINE;
-> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-> index d77f067d197b..7fdcd9836148 100644
-> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-> @@ -9,6 +9,7 @@
->   #include "xe_ttm_vram_mgr_types.h"
->   
->   enum dma_data_direction;
-> +struct drm_ras_retired_pages;
->   struct xe_device;
->   struct xe_tile;
->   struct xe_vram_region;
-> @@ -33,6 +34,7 @@ void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
->   			  u64 *used, u64 *used_visible);
->   int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr);
->   int xe_ttm_vram_inject_fault(struct xe_device *xe);
-> +int xe_ttm_vram_get_retired_pages(struct xe_device *xe, struct drm_ras_retired_pages *list);
->   
->   static inline struct xe_ttm_vram_mgr_resource *
->   to_xe_ttm_vram_mgr_resource(struct ttm_resource *res)
+>---
+> drivers/gpu/drm/ttm/ttm_pool.c | 12 ++++++++----
+> include/drm/ttm/ttm_bo.h       |  7 +++++++
+> 2 files changed, 15 insertions(+), 4 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+>index 6894536e85ce..16fd125d7375 100644
+>--- a/drivers/gpu/drm/ttm/ttm_pool.c
+>+++ b/drivers/gpu/drm/ttm/ttm_pool.c
+>@@ -160,7 +160,8 @@ static int ttm_pool_nid(struct ttm_pool *pool)
+>
+> /* Allocate pages of size 1 << order with the given gfp_flags */
+> static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+>-					unsigned int order)
+>+					unsigned int order,
+>+					bool beneficial_reclaim_backoff)
+> {
+> 	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
+> 	unsigned long attr = DMA_ATTR_FORCE_CONTIGUOUS;
+>@@ -180,10 +181,12 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+> 	 * Do not add latency to the allocation path for allocations orders
+> 	 * device tolds us do not bring them additional performance gains.
+> 	 */
+>-	if (order && beneficial_order && order != beneficial_order)
+>+	if (order && beneficial_order &&
+>+	    (beneficial_reclaim_backoff || order != beneficial_order))
+> 		gfp_flags &= ~__GFP_RECLAIM;
+>
+>-	if (beneficial_order && order == beneficial_order) {
+>+	if (!beneficial_reclaim_backoff &&
+>+	    beneficial_order && order == beneficial_order) {
+> 		gfp_flags &= ~__GFP_NORETRY;
+> 		gfp_flags |= __GFP_RETRY_MAYFAIL;
+> 	}
+>@@ -830,7 +833,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+> 		if (!p) {
+> 			page_caching = ttm_cached;
+> 			allow_pools = false;
+>-			p = ttm_pool_alloc_page(pool, gfp_flags, order);
+>+			p = ttm_pool_alloc_page(pool, gfp_flags, order,
+>+						ctx->beneficial_reclaim_backoff);
+> 		}
+> 		/* If that fails, lower the order if possible and retry. */
+> 		if (!p) {
+>diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+>index 53d130a02111..cd3d3980dbce 100644
+>--- a/include/drm/ttm/ttm_bo.h
+>+++ b/include/drm/ttm/ttm_bo.h
+>@@ -187,6 +187,13 @@ struct ttm_operation_ctx {
+> 	 * when multiple BOs share the same reservation object @resv.
+> 	 */
+> 	bool allow_res_evict;
+>+	/**
+>+	 * @beneficial_reclaim_backoff: Back off from direct reclaim at the
+>+	 * pool's beneficial order. Useful when beneficial-order allocation has
+>+	 * recently been failing, to avoid burning CPU cycles in
+>+	 * reclaim/compaction before falling back to a smaller order anyway.
+>+	 */
+>+	bool beneficial_reclaim_backoff;
+> 	/**
+> 	 * @resv: Reservation object to be used together with
+> 	 * @allow_res_evict.
+>-- 
+>2.34.1
+>
