@@ -2,149 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFFC606A32F
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 20:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9332A606A689
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 20:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YlWGBSf1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=REHtabeG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7061910E011;
-	Wed,  2 Dec 2026 20:04:45 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58A6410E011;
- Wed,  2 Dec 2026 20:04:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 56C301124F2;
+	Wed,  2 Dec 2026 20:16:41 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A6C80112501;
+ Wed,  2 Dec 2026 20:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796241879; x=1827777879;
+ t=1796242595; x=1827778595;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=WNGH6ilkQUC9ys4aYyIhWiGQkQ1GkyHAhFqm23pgaPU=;
- b=YlWGBSf1YQz+ukqcdPkD2mK57Tf/GvNFDb71hWRX9GPKO3Ch24jop9Ox
- TTLz/TjM7mnHEXTzGZbB5Bkuwrjur3q6U89fbN4gTMF7FokQ3Z5qCRy8G
- csI+kniBrCB3vjOfjGV8ZlVSZ/N7LovrbQ4HuFc9Cs1yfkB8j827DGnvH
- 2viu3/jd3u1BJ2g+QbJD4eCiP29gYoRxtU5C17ObUAdbY7W5wbmTOy1ZQ
- P+LZWCO7Zc8jGXTTcWXe+iHXsINHQSJPFChBEZ6PWLwDz9/E8PysadtnU
- U7UFCBp/8HsKzSVKj/K6ra8T1h8PL5AeGNY9XttzfJXYXfix1xrMh3A5l w==;
-X-CSE-ConnectionGUID: P1FuqsR7S4qccCkP/uHL/A==
-X-CSE-MsgGUID: aGnF3jWpQuuOLVjoh9bW2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5077275"
+ bh=CG+k9F7kuNecDI3ouO/ycdlaQWqikIWOMg8IKfCBJC8=;
+ b=REHtabeG96ECNO6h7LvyAjIM3WFqa2zx9bW1ajIXUL1VUHGCHJKvcR2h
+ 6zkdKipf2GLWW5hdAdu/Cj4zLlbj8Uik8OziQ/WY4GFTy4TlxdDIushj+
+ /KHaMibSI1bXUfwkEkfjCa/3Y1bg/kWKQs22DjIYDClRT5NswEGID6zkG
+ kuiNc96OKwr7vL921zZQ04KUUUlIJwoQLAw9CpC1FnVfyDW+LxSRnz3/h
+ TxCNvzL2N5GnciCHrbUDi4x6PQn9iO+fxZB5x1DfdCrzYdI8c2ncV6zTe
+ 9fSxi1vQdUes6KaiHOIvLiPElCUjAeq1ggGeB/48bb7eSsCALG5IjLyv5 Q==;
+X-CSE-ConnectionGUID: /HYbVWz9TbikO1NrrF0vEQ==
+X-CSE-MsgGUID: bDJO+C5ERFOQXmIV/LunHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5196595"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5077275"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 12:04:39 -0800
-X-CSE-ConnectionGUID: pbNSia9ITUakcLVAtIxiRg==
-X-CSE-MsgGUID: hrX0uyv7SMu95BqZcq5GFw==
+   d="scan'208";a="5196595"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 12:16:34 -0800
+X-CSE-ConnectionGUID: QG5nNB3FSf646Aur+suxZQ==
+X-CSE-MsgGUID: faj4rf9uQQG4Rz8EAF3keQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15359509"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 12:04:39 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="14001420"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 12:16:34 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:04:38 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 12:16:33 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:04:38 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.19) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:16:33 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.24) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:04:38 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 12:16:32 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=un28aVYeOt6/ohweSrV/Wya0Ly3JvmL+tI+dxPlvKtnr7b04HqxHcQMM0iemWnhxKWPj6VOQg9swt518piP6ClUFv0TEkT/aaPXRQbYco5NGlvvCVLcbqfDk5ehwD6ig8kCH9k8+jg+5SZtHD8EZ5CGO8onToVQB6AfxG8mmkjGPWbfNMpwBSjkSQVdRyhP9Kbwmy/AQlUAsJyhlz0rPIVCpsSMxrjJfASllsrc2y/O1raN9zz98ADcLeFnyQCNi19ssZKpDuZA3IrRzBOYbLbY9yYXVnfXTrIX2Uy5u1VI6hSB0Hlrv8sRnLpEB5kTm+Js2JokJ91Z5nRommD2qIQ==
+ b=bF6ywHNjIz8lDul9qwtYmiNCCBFjTF+BLgUr490qvz7xR5SOrbtLK4OMGt2h1SbmmMs1M2f1Qxqul/A2/ScsVgm3LRoGOVTTVSGBVmBJ0X5Xb5ax/MUYn9dH2x+mh6I5MfjqMUUL1iqc+IV98gtodAZSh3OqMf+oQ/CG2anRrT6fXiq/OIxmtlSFk2o4gnyhvstLY7LuGHAo3N2pSnsKnJoRMTQjYCQO4i9c2i/BNQ5jw5FUDxibCYWokDgSIjlsgOhP+MnPvBGsWC+I1amJd3DlCcUpW7akRx2ptQIcDzKCiVpkxzGjiBKXZMxCxooRkoOUuxm7alj0hGd3WRPUMw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=In8MZ4D54q2DW0GlKSjpX4H+utPgtDsR11rhX2lGWaE=;
- b=H3+eE1mPM7hzWKapTY1Mr4q+/JabiCydaMfHbuq2DjQtBX1UgCPvOfM+U6b6im9IO9NIA3muCj6j0k4FrmVm4tlvT3VjeclVfZba80ldHpdNT1L+RyeJqr4Vnk16tSj3yHR2/kFoe/9La6IKIFTpLbcRpFK1d8id+oYNIsKx0Yu25PKxEyQDL/ZhKA+HOjOuYM2yr+Wk6+1vKrceZH9fUr+bi9b3ePmziJ1+acMgHhxvek1HlCngaV+aS0/lsm6u0FjQVt9QBk/jMjWkSNSTqiFoqIUJznz4u2+Q/RWJwmUpWP8T0uEAn7rkGvhUWh1tmBC4d0DWaEbQ44ASeE7mJg==
+ bh=kHAUir0ngr6O8vUbJCQyR7JXHAlkMF4VELC+orr4N7s=;
+ b=TBh2fkw/0DpDNPblDkmnwTvkf8H74mZ/HlVECDiY4MFQl+bKxH/yHws0AFZ1pB5sdtLIntG9BQ/Stm8z6eHIRsiLbz5J8bQMWIRGCQjJQiOgg/PVRxCjXEEjeVdVx1Xa0TrLUfOBHc9rUXslvIPUB59zGf1mJxBCpkoD3z9VijN8Jccj/O9WFB9VTMGTFc4iNpTmUzbcUgkeGv8cQArnv9mMEz5mEe2eHfepfrCNBks50JyWEGDrcOK6yyk4HcMOJS6I5ZNRWKX8Lmz7MzgN+uqPFIhiOMl0yudlHh8Jgk/5YaocHLhvhcbgXLeDVfoQd3qjLrgqIibYrvsjtjnidg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by CH3PR11MB7723.namprd11.prod.outlook.com (2603:10b6:610:127::21)
- with Microsoft SMTP Server (version=TLS1_2,
+ by SJ5PPFF6F855567.namprd11.prod.outlook.com
+ (2603:10b6:a0f:fc02::861) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 20:04:29 +0000
+ 2026 20:16:30 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:04:29 +0000
-Date: Wed, 2 Dec 2026 12:04:27 -0800
+ 20:16:30 +0000
+Date: Wed, 2 Dec 2026 12:16:27 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: <sashiko-reviews@lists.linux.dev>
 CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 10/33] drm/ttm: Add full out-of-lock preallocation for
- ttm_pool_alloc()
-Message-ID: <axB5y6UPHNJRFuET@gsse-cloud1.jf.intel.com>
+Subject: Re: [PATCH v4 13/33] drm/xe: Flush L2 asynchronously in
+ xe_bo_trigger_rebind()
+Message-ID: <axB8m8WmdyHMgW3x@gsse-cloud1.jf.intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-11-matthew.brost@intel.com>
- <sashiko-outbox-244474@kernel.org>
+ <20261201234915.3305331-14-matthew.brost@intel.com>
+ <sashiko-outbox-244486@kernel.org>
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244474@kernel.org>
-X-ClientProxiedBy: SJ0PR03CA0105.namprd03.prod.outlook.com
- (2603:10b6:a03:333::20) To CO1PR11MB4787.namprd11.prod.outlook.com
+In-Reply-To: <sashiko-outbox-244486@kernel.org>
+X-ClientProxiedBy: PH8PR02CA0040.namprd02.prod.outlook.com
+ (2603:10b6:510:2da::17) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|CH3PR11MB7723:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ef57026-899a-4fbc-ee17-08df50af7930
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ5PPFF6F855567:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1432ff3c-6244-4c52-7399-08df50b12702
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|23010399003|366016|5023799004|56012099006|10067099003|11063799006|261026140227099003|261022075727099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261102123227099003|261009221227099003|261009223027099003|18002099003|22082099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: 8TspBnErh0SKDrLNB6XZKhIF0ioiioBxsjJfFpoWlun+DJrudWGRO54KvHSZmfqqO6lwHGhyNvCFvt9+rMSWBnfLJtmJFf3zQYEmRi82FiQYEdrsFtTEH5cirBz5e/0poJaXEL8CKKMSw1rujZdqaZ43fXz8zsvoT2yJ5B0vhdvaHgNj05S9ym8CJA+kSFGsDcQ1Ahdu1010Irt9NqT5OngTOEJJ9aN0gO8dZe6q1R3lVcFN0FfajHgtkqo8cEDhcGssOWsOOyphpeJm7Y9hxWEdZk5IzIcUyYXVy/U91M4dH+2FquOU7D4HNGfOtdxq6SMTeScA1ltbhaSVPFK85W7GJFTCBnfBumBXLamXzWzgX5BKHAGkJQZ6oWFheXaOkDstjq1YvlK4tb2uTOyErKpRIb34p7I02RGbhgBPOI+FrNOcBZltzqNl/5PkjPV8ADuSPwdPi9rxaXBIR8o2AM8QswzulDFDrV89tVxZjOZunj8avQEJ5nswzFmTSN46sQ8k1e8cRnBtbKuEdQNhN1mIpOR9ynT21eO+bBmT5pFsR0naREUmvkvT30rK2r/OG7a48V17moDsTjHJtOfkMt1ccBYf/CfqSsw2ilw3ue0=
+ ARA:13230040|366016|23010399003|1800799024|376014|261028144727099003|10067099003|56012099006|261021121427099003|261022105027099003|261026140227099003|261022075727099003|261026121527099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: /fU/8KNJEa8pmVdWnkOLtT3bOQv/z/o6/Yle29gm9GQms9MYgyDJ0FZwO68XJiCZBKqkA9IyBQXE6DwB4vx7Yp15Z97X3CoFTQN1wwcW6xOlybTk4HMqIpveeM9RFp+GSUr+J4R9fpntvhDo7SEhSYZ6jz7KY+wSSKSXLcq317N4j9FB8By/gr2sxx4YeqIxUSKawSpksHup918rCndnqi4OM/Ec1INDhhojQQvx9cAERrUPNgB/A9WxdjFmVAv11Iy+VELPz1DS4VtnWRGS46RipBOXX/fLPUU9y/6BgtNmGyCbfxQoOYdPqVqq70rkXnhcHBBPTSVlFdk7RzpLqqGc56oDUyZk0BEXneJZEc+CXSR4y2r6zga5htmd8janwZo7zBXb8f9k2fMmO1Nte/JBFpSEreKp2Y2Ou5dlVvu7pPCDNx/2UpOkzsPBIU6i8z26bFIC82xkm/6ojn2mXxH47BCw7/yq7YA2dcQDIrlGv7IeLYw3vW6OBzQ+qR8EFLmiPC3i20iXQyQ7/r78+ogwDiONQTcHk8FFKAHqqKZ7CQ0LpbDqSxWeaaf43AWCz33IOBNN8w+wXNTsgVVJJOdy/nhnBKGfRWbLcCNbA9c=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(5023799004)(56012099006)(10067099003)(11063799006)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261102123227099003)(261009221227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(6133799003);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(261028144727099003)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?J/e9cxn0VOqfGn546IKt1Ogko+egdSW/BFSyjy5nwUENX3XBxOCwv1RaU8?=
- =?iso-8859-1?Q?OTYodFAL8pmR5o6ks5cLUtqx8XaUdOBRNiVZSkC55y/cTOnM4ezkT16Gtu?=
- =?iso-8859-1?Q?heOlnelut/I+cIKSGhXbm3fycRi8cInAmb1ARDzvhvrpx5fcGiUBfP2hws?=
- =?iso-8859-1?Q?BoBuUpraP8/Dgnt+hjzyjuNIFHWG8oqbrwN85ZMWRlVOF0LcMIo+Qvw58m?=
- =?iso-8859-1?Q?Dv3xu8QP+bAr4DiIiyV9w5vE6lI2T0j+n1MntRJKnudldtPRTKA3AY1l7y?=
- =?iso-8859-1?Q?fFa8luffziX21cTC0+0ps6GgILoV+EfVYxY1vNcFhA5difCFogc8b3olkh?=
- =?iso-8859-1?Q?S2VRSNoIHK8Mt07bFC+ZMBHB73eds0frsWQI5A6IaPTgHlKsco04MStcKT?=
- =?iso-8859-1?Q?FOwtfHp5lqpYqYR5ruuY3ZJ8dr1E5RsVTQ9WK6+nZH6JzrPtP4bSW1uOYZ?=
- =?iso-8859-1?Q?EaELO0SWeI28dB3djBxA80D23CkbhjEfVyvH7WKEloqcUQMl2+2lGFZ0WT?=
- =?iso-8859-1?Q?V8fCau3PN8tpW7EhD2wTTe8nEX3I99PPRnuc3U3xXN7Ds1mI2sWtkiJKIG?=
- =?iso-8859-1?Q?4jZAU+g3LWvWe+zx56m/8kAsSebeLfWhtctb9Q3aPCSjPjMXlgUoQrTdl8?=
- =?iso-8859-1?Q?r4HFxqpUuBwEKwXpzhgrCwy3Qs7Ss9IZaDN2m/YAwIQSSSeGMxtx6dAjwC?=
- =?iso-8859-1?Q?POqjZpOE1XzxDk+KwRd92m5MUt47uhsXcjqfKx9k8Ru3RCYxNYNF0tXPEr?=
- =?iso-8859-1?Q?PpIGq7jtWn1f4PpiIMhAQ+zNIn6lCPuHbDgeL0AymYXuA4DiFhV9vhKWCC?=
- =?iso-8859-1?Q?6OQAHKhMG7kxp4UdSeGc+5sk9fujrQgY0S8h0msBxbFvqbXcMqh2D9KRMS?=
- =?iso-8859-1?Q?sVvfI8zkQU3nphuD1OhN2EXIIgqpdwEWjjvLwE86hkBltmuhrsHZS0v6WS?=
- =?iso-8859-1?Q?gW3J3/aQSAdcU54o0KywECKFAsOyWqLZiVmnrc9wluvG8Z7ntCJC3pXFYA?=
- =?iso-8859-1?Q?9OAlyamrmNbO7rMg1WwUu5S+MBwdXp0QyHHS8FgaXPQMTFpZeRaKcqG8Tp?=
- =?iso-8859-1?Q?sqNnaXH5+76A0W60SPSVvQavAyKH1cibNuwt34fiUVyz2R/qUoLriTMHIH?=
- =?iso-8859-1?Q?XLVCQS+kpoA5t9vRaxHdu9v/17zDdMZ13jA3JmVVD+5t3nM1OezZN3Rj00?=
- =?iso-8859-1?Q?0qPiWRk76LF+dCLB2EIbrCF7z7WQITxH3JcYhPmzqVCa4UpVnFptJE5cOy?=
- =?iso-8859-1?Q?H2wme72vekJj/hyZBDNDiBElKT1QDnIUVGC7dyxyLWQ5KCwuYvcE0oeIqn?=
- =?iso-8859-1?Q?59ZJ+t/Y822jSAZS3a5fIq9sunAvNSvgECFM+kCGSTTlYuAVd2bawUPOuj?=
- =?iso-8859-1?Q?kVUe6HedxaHb/4WjcRvoL43RKu3tYvRun0FZjPKCHMYUL/jvtYBYubP6yv?=
- =?iso-8859-1?Q?hqTXZTy9Ux+CGUKXlVsySNG0MZhMY0Vj5H2keskbTCYYpg9G/LpHTQq6El?=
- =?iso-8859-1?Q?dPZqb74gJV/w7B3pGSZOL9V1gN0tacbU4KK8vfjqyO/GZsQYjTAna6tS6M?=
- =?iso-8859-1?Q?ol5sc5ArfYOwDKqzCGgr0te5+pQ/Ampd7l1mDAFuOObQtpfJsvfZl7s/xo?=
- =?iso-8859-1?Q?AWsRhE/A+24g0hxEjOhJd77LkcASr55YDHR3gYzmw0UJ0Vob8wZ+yct4Z1?=
- =?iso-8859-1?Q?pZ/qxNRg8neRorVVVTJ+GJAhwbrYGxYTeLHbkxqQiBTM6DPcxa9ap63Kw5?=
- =?iso-8859-1?Q?e+40ak3ufszXGaVNlsek0CPLfmYysj4Q7ZZUMkNWkSGc6mB3egH+/ne7JZ?=
- =?iso-8859-1?Q?oDXFVPQLgg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: gg+F5dEKv8dgZksHXYmMJ7C/77dc0esEfacSUszubH5eBsy8gRKSo1jq9ybS127f+cllAfpF9zVfrsvdf0hOOcFvXFdk53tE7V8mPdyN+8B5VnJxd5FSjPocEV/5F6H+c50rOrfV+5F2siEt9IkiQpP/85q7bBph7BF/fzDPWUaUuohNP353KW5+JOhNi9kySoWPpo7fufQjrJFqJbUWSgj8AzF5HUoRCxKs4z4K8TdV7agxHbTtajMlM9nQGiDUvb7U2lz05vGFw0+suniqtaMfxCovyq4Jvvx1Am8JQJYLcQifU9HryNmoaJpTd9tr1hEscyzkbBhcy/7g/QWalw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ef57026-899a-4fbc-ee17-08df50af7930
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?zPimUxaGa6+2NB9n9fCb0GadB8mJHrn17Z4CaVI1WrolhmgSnOo7+E8CGx?=
+ =?iso-8859-1?Q?npzsmiilKy52T8DRh5MR+an9GsRAcFWtM4oW3QX4fCaDj5Gt/9jOHqQlK2?=
+ =?iso-8859-1?Q?6S8AArrhT9o6pUcJAEkq/rtrRmcPGzAdP/akHGcpMUPwpYTVhV1hasTCUK?=
+ =?iso-8859-1?Q?0BW9p76OGhNeA5T3rDGzBdelYw52uNmWqy2RacIFMye/BtSOGG1dF/9tcN?=
+ =?iso-8859-1?Q?i66tUOsOz+VotQcY62146K2Et2PY9uC250W8swjDBssZ7CZaTbPvFrAJDm?=
+ =?iso-8859-1?Q?TjlUAeWAhujkgj1X+bF9EwjVWPL6sIIPeizd9gwU43pX5lrrV0urK06oHS?=
+ =?iso-8859-1?Q?g8i2eZxdv2pjGvWeucD8DMs706bPBaaqBSeZ7fEjQy2VUpWa2Kg5ciGTrl?=
+ =?iso-8859-1?Q?UI7vnJxsQEW0E/ARieZthXg9Q4/UEt2LYeffKLNKA/i+W446RCW5PO9EDC?=
+ =?iso-8859-1?Q?5EurYXujk4m5aey/7YsNGzVkuPxU5aIplxpZhOcL6hcWnE4D8WRIhxPr+f?=
+ =?iso-8859-1?Q?xWmkF5CZ22gEz+csPNqt341vB2oEdYQei4osCy4M74qCJ5b3n4WoqZIZZt?=
+ =?iso-8859-1?Q?SbKuhmTJQqbZiqNmypGDV+aBs/ev1FWKx9iJk6/YwEd+uTi2gy5caqxr2G?=
+ =?iso-8859-1?Q?7pHPlhW31LTcsiXbo1lcR5tt7LqZ3aK/9+z5MGVLRqQDU5RbtKvIMgzbVx?=
+ =?iso-8859-1?Q?UKUOGt6oqB/3Q1S+VEBZOCJtLIGfT0YL2CSaV6sNsSvBJimQomzpWgF4Wm?=
+ =?iso-8859-1?Q?L29zuEvOI8z0Yc3vWbOCOAdNw6oqKoHVfgXl8Voy9dFcA423S3yvf83e7q?=
+ =?iso-8859-1?Q?O2jOPtbYsB71waSvRCbxD1cr9Gj1ugmQhGD0qez6TMlOoaC+Rug195Yyng?=
+ =?iso-8859-1?Q?0zWSX4aNgWhyqj1CnwcCAHUnWiqzv4bXpO+2y9ptO8OF3+L375kk/0Oq62?=
+ =?iso-8859-1?Q?lF34iH6N5sdeFd17CjLSN/+UGuR9SjGMDn/J8D5kw7k9vwQKvVCc5SBtUw?=
+ =?iso-8859-1?Q?eGR6R+EdEsexgLTm7Hd1Z8wCQRS0+eLQ0QI9AwzrxM9+1FrIXyPsinzgdB?=
+ =?iso-8859-1?Q?x0x9OSbkE40mrVL4PP8LrvetKqvIJYpKM5scVR/OgyqiRNusnnEKp5ucuT?=
+ =?iso-8859-1?Q?nfWo6XccjC5WZ04BOVW4kAkz29YX1fT1L2ERuxcl5vN7roltWkJf1X7Kn8?=
+ =?iso-8859-1?Q?CV4Fgnbynoqxr+ftri8Frm5MSAdfADRemK359JRQiCFGObc8A+NTf0Uzz7?=
+ =?iso-8859-1?Q?MPmqPz84bCzPvKmusjTaycB4NNpWfPYI5EAuKliN2ak53IYEVHWG5Nld6z?=
+ =?iso-8859-1?Q?VQRekCpj/OSm5ZrPUFTcfAQ7B4qivrQcWeiFsRLghDfcBCtnZgcfQEis/S?=
+ =?iso-8859-1?Q?626u2Zf3KNL5gLNaX7ktvn+DGZRtHUPe6jL5M45hvCl0OCpo7NeSVHXPEA?=
+ =?iso-8859-1?Q?6ZBAVvx2Zam2KR+fB9QAMSdOO/esdsI1HEADm2XXegDwZutLupT+XH7eAF?=
+ =?iso-8859-1?Q?cHJp6ga9MbGdl/EdKEfnBDmmKZqGDxXE6KWyC/fMIzKoHbEVIYk+UK5HvC?=
+ =?iso-8859-1?Q?UlQ/IN01uUsGRrwRKI/WF1sNNuD8yQ7rGfn+8zScaD9Bk2s7RZHQ4i9t3p?=
+ =?iso-8859-1?Q?qpAYIBO8PND37cVi7DoU++zyNyBpXTbnPGQDTKOvs9qGSmsaoKuNfkhLxL?=
+ =?iso-8859-1?Q?2fZ2EtAL4/OUFkLpZWnDcY4axxIkQodJNzdsr9YJ633Vn8y7C46bK2nCZa?=
+ =?iso-8859-1?Q?fmYUnQv5ntpvs+Z44Q3AC7IaC2tEbYI0oip+WYL641vuKSlVRzeSM9v598?=
+ =?iso-8859-1?Q?g6VvJR0Iiw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: IAghbGQ2qAM5f0u3Ocrqz7P/0u91mUdaFiO1RSaOhlrsQg0XsuZMikrOogTCzMdanSaFpYH+GAY9XVjo3X5Y9VC1gukusMe4xMXcEiSPO3tgXbSdpW1+RniwkGYb4xiyYLbzOiNsQO4+Dk6iqgKDbvDtCAlzLlIt8rSNogT/ELEn960wVN3C65yan3LEGYU02eLWbarmfXAMT937AwNEEw5XC1UmoXlCCGWdoy90uRRxUIk11IjtMbYu52VkoVL69GpT3zl1vwKzASELJ2Gn0wUrH3+wylKUiB8zEs4TUh5BGQNc6/IyvyMFRrgIRzr/3i9mrUrPJFZwfe5cs6cKFQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1432ff3c-6244-4c52-7399-08df50b12702
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:04:29.4213 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:16:30.4837 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XrP2aufx9Spkd0Qi8Opb7VpiQlPZsHgp6qcnDV2Sxa+NFmShqJm6YCdHv3VHdMboP47THdwJQoeYOdZDXmeBjQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7723
+X-MS-Exchange-CrossTenant-UserPrincipalName: r01989x8wZXElLgR/6L1LWcV6gbuwF1gCeWwz/jz3mxbFKmeQcyvyilF7VPRR1+mJHDJt61uxQqeRXRuDpjO2Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFF6F855567
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -163,107 +163,208 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 12:15:22AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Wed, Dec 02, 2026 at 12:19:37AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [Medium] drm/ttm: per-chunk set_pages_wb() and pool bypass in
->   ttm_pool_prealloc_fini()
-> - [Low] drm/ttm: missing beneficial_reclaim_backoff kernel-doc in
->   ttm_pool_prealloc_fill_full()
+> - [High] drm/xe: wrong exec queue in xe_vma_tlb_flush_client() causes
+>   crash and race
+> - [High] drm/xe: GFP_KERNEL allocation under fs_reclaim in
+>   xe_bo_trigger_rebind()
+> - [Medium] drm/xe: missing tile offset when indexing tlb_inval[] in
+>   async TLB flush
+> - [Medium] drm/xe: sync waits in xe_bo_move() defeat async flush and
+>   drop intr flag
 > --
-> 
-> commit ed8d0c466b7167730ef7fb44d5e145529097c69b
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/ttm: Add full out-of-lock preallocation for ttm_pool_alloc()
-> 
-> This commit adds ttm_pool_prealloc_fill_full() and a full mode on struct
-> ttm_pool_prealloc to preallocate an entire ttm_tt backing at mixed orders
-> outside the dma-resv lock.
-> 
-> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> > index 7dcc79458b5ee..2a53d80650899 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> 
-> [ ... ]
-> 
-> > +/**
-> > + * ttm_pool_prealloc_fill_full() - Preallocate a whole tt's backing outside any
-> > + * lock
-> > + * @pool: The pool to allocate from.
-> > + * @tt_caching: The requested cpu-caching for the pages allocated.
-> > + * @pp: Prealloc bag to fill; marked @full and tiled with mixed-order chunks.
-> > + * @num_pages: Number of 4K pages the tt needs backed.
-> > + *
-> > + * Unlike ttm_pool_prealloc_fill() (which parks a bag of interchangeable
-> > + * beneficial-order defrag chunks), this allocates the ENTIRE backing for a tt
-> > + * of @num_pages pages up front, at whatever mix of orders is available (pool
-> > + * pages included), so that the subsequent __ttm_pool_alloc() under the dma-resv
-> > + * lock merely installs the pages without stalling in reclaim/compaction. The
-> > + * chunk orders mirror the in-line allocator's order walk; each chunk's order is
-> > + * recorded on the page itself and read back at consume time.
-> > + *
-> > + * May sleep/reclaim freely as it runs unlocked. When
-> > + * @beneficial_reclaim_backoff is set, higher-order chunks are taken without
-> > + * aggressive reclaim/compaction: the caller relies on a background
-> > + * defragmenter to upgrade to beneficial-order pages in place later, so there
-> > + * is no need to stall the user context reclaiming for contiguity here. A short
-> > + * fill is fine: the pool falls back to in-line allocation for the shortfall.
-> > + * DMA-alloc pools are not supported (the bag stays empty). Returns 0 (release
-> > + * with ttm_pool_prealloc_fini()).
-> > + */
-> > +int ttm_pool_prealloc_fill_full(struct ttm_pool *pool,
-> > +				enum ttm_caching tt_caching,
-> > +				struct ttm_pool_prealloc *pp,
-> > +				unsigned int num_pages,
-> > +				bool beneficial_reclaim_backoff)
-> 
-> [Severity: Low]
-> The kernel-doc header for ttm_pool_prealloc_fill_full() is missing a
-> @beneficial_reclaim_backoff: parameter entry, which triggers a W=1
-> kernel-doc build warning.
-> 
 
-Yep, will fix.
-
-> [ ... ]
-> 
-> > @@ -1128,9 +1310,13 @@ void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
-> >  {
-> >  	unsigned int i;
-> >  
-> > -	for (i = pp->used; i < pp->count; ++i)
-> > -		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
-> > -				   false);
-> > +	for (i = pp->used; i < pp->count; ++i) {
-> > +		struct page *p = pp->pages[i];
-> > +		unsigned int order = pp->full ?
-> > +			ttm_pool_page_order_nodma(p) : pp->order;
-> > +
-> > +		ttm_pool_free_page(pool, pp->caching, order, p, false);
-> > +	}
-> 
-> [Severity: Medium]
-> Should ttm_pool_prealloc_fini() return unconsumed WC/UC chunks to the TTM
-> pool (or batch their write-back restoration) instead of calling
-> ttm_pool_free_page() per chunk?
-> 
-> When ttm_pool_prealloc_fill_full() runs with beneficial_reclaim_backoff
-> on a fragmented system, it can fill pp->pages with up to num_pages
-> order-0 chunks, including pre-cached WC/UC pages taken from the pool via
-> ttm_pool_take_page().  If the caller aborts before consuming the bag
-> (for example, on an interrupted lock wait), ttm_pool_free_page() invokes
-> set_pages_wb() on each chunk individually rather than returning the pages
-> to the pool via ttm_pool_type_give(), draining the pool and issuing up to
-> num_pages synchronous cross-CPU CPA TLB shootdown IPIs on x86.
-> 
-
-This is corner case code once over-alloc on unaligned BOs pointed out in
-patch #9 is fixed - i.e., it only executed on very rare failure paths,
-thus I'm not going to over-engineer this so a minor perf win.
+I'm going to drop this patch and this can landed independently and
+Sashiko is making question if this patch is correct. Also code path
+isn't execerised on any release HW yet, so I'll add this one to the
+backlog...
 
 Matt 
 
+> 
+> commit 84c2ac189fd19c72925ce925ba1b909c879cc4a2
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/xe: Flush L2 asynchronously in xe_bo_trigger_rebind()
+> 
+> This commit replaces the synchronous idle wait and TLB invalidation in
+> xe_bo_trigger_rebind() on L2-flush-optimized hardware with asynchronous TLB
+> invalidation jobs installed into the BO's dma-resv as kernel fences.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index ff5610ba4b740..920b7b6094582 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > @@ -857,6 +857,19 @@ static int xe_bo_trigger_rebind(struct xe_device *xe, struct xe_bo *bo,
+> >  			 */
+> >  			if (!xe_device_is_l2_flush_optimized(xe))
+> >  				continue;
+> > +
+> > +			/*
+> > +			 * Attempt to flush L2 async, fallback to sync flush on
+> > +			 * failure. Skip the async attempt under no_wait_gpu
+> > +			 * (e.g. the shrinker's reclaim pass): job creation
+> > +			 * allocates with GFP_KERNEL, which must not run while
+> > +			 * holding the dma-resv lock under fs_reclaim. The sync
+> > +			 * fallback below honors no_wait_gpu (returns -EBUSY if
+> > +			 * the BO is not idle).
+> > +			 */
+> > +			if (!ctx->no_wait_gpu &&
+> > +			    !xe_vm_flush_vm_bo_tlb_async(vm, bo, vm_bo))
+> > +				continue;
+> >  		}
+> 
+> [Severity: High]
+> Is checking !ctx->no_wait_gpu enough to prevent GFP_KERNEL allocations in
+> xe_vm_flush_vm_bo_tlb_async() under fs_reclaim while holding the BO dma-resv
+> lock?
+> 
+> When kswapd runs xe_shrinker_scan(), ttm_bo_shrink_avoid_wait() returns false
+> (!current_is_kswapd()), so passes 2 and 3 in xe_shrinker_walk() call
+> __xe_shrinker_walk() -> xe_bo_shrink() -> xe_bo_move_notify() ->
+> xe_bo_trigger_rebind() with ctx->no_wait_gpu == false inside fs_reclaim.
+> Similarly, xe_ttm_bo_swap_notify() calls xe_ttm_bo_purge() with
+> ctx.no_wait_gpu == false during swapout.  Both paths hit the GFP_KERNEL
+> allocations and might_alloc(GFP_KERNEL) in xe_tlb_inval_job_alloc_dep(),
+> inverting the fs_reclaim -> dma_resv lock order and risking reclaim deadlock.
+> 
+> [Severity: Medium]
+> Does xe_bo_move() still block synchronously on the new flush fence right
+> after xe_bo_move_notify() returns?
+> 
+> xe_device_is_l2_flush_optimized() is only true on !IS_DGFX(xe), where BO
+> eviction moves from XE_PL_TT to XE_PL_SYSTEM.  Immediately after
+> xe_bo_move_notify(), xe_bo_move() waits uninterruptibly on
+> DMA_RESV_USAGE_BOOKKEEP before reaching xe_migrate_copy():
+> 
+> drivers/gpu/drm/xe/xe_bo.c:xe_bo_move() {
+>     ...
+> 	if (old_mem_type == XE_PL_TT &&
+> 	    new_mem->mem_type == XE_PL_SYSTEM) {
+> 		long timeout = dma_resv_wait_timeout(ttm_bo->base.resv,
+> 						     DMA_RESV_USAGE_BOOKKEEP,
+> 						     false,
+> 						     MAX_SCHEDULE_TIMEOUT);
+>     ...
+> }
+> 
+> Because DMA_RESV_USAGE_BOOKKEEP includes the DMA_RESV_USAGE_KERNEL fence
+> installed by xe_vm_flush_vm_bo_tlb_async(), the calling thread still stalls
+> under the BO dma-resv lock for all in-flight GPU work plus the extra
+> dep_scheduler and job_wq hop, and the wait is no longer interruptible when
+> ctx->interruptible is true.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+> > index c774804ca5567..842d99a6ae1a3 100644
+> > --- a/drivers/gpu/drm/xe/xe_vm.c
+> > +++ b/drivers/gpu/drm/xe/xe_vm.c
+> [ ... ]
+> > @@ -4668,6 +4669,130 @@ int xe_vm_invalidate_vma(struct xe_vma *vma)
+> >  	return ret;
+> >  }
+> >  
+> > +/*
+> > + * xe_vma_tlb_flush_client - Queue an async TLB flush for one VMA on one client
+> > + *
+> > + * Create and push a TLB invalidation job on the tile migrate (kernel) exec
+> > + * queue covering @vma's range, depending on @dep (the BO's in-flight GPU work)
+> > + * so the flush only fires once the GPU is done with the current mapping. The
+> > + * job's completion fence is installed into @resv as a KERNEL fence so the
+> > + * subsequent migration waits on the flush. No PTEs are zapped; this only
+> > + * flushes L2 via the TLB invalidation.
+> > + */
+> > +static int xe_vma_tlb_flush_client(struct xe_vm *vm, struct xe_vma *vma,
+> > +				   struct xe_tile *tile, struct xe_gt *gt,
+> > +				   struct dma_resv *resv, struct dma_fence *dep,
+> > +				   int type)
+> > +{
+> > +	struct xe_exec_queue *q = xe_migrate_exec_queue(tile->migrate);
+> > +	struct xe_tlb_inval_job *job;
+> > +	struct dma_fence *fence;
+> > +	int err;
+> > +
+> > +	job = xe_tlb_inval_job_create(q, &gt->tlb_inval,
+> > +				      q->tlb_inval[type].dep_scheduler, vm,
+> > +				      xe_vma_start(vma), xe_vma_end(vma), type);
+> > +	if (IS_ERR(job))
+> > +		return PTR_ERR(job);
+> > +
+> > +	err = xe_tlb_inval_job_alloc_dep(job);
+> > +	if (err)
+> > +		goto out_put;
+> > +
+> > +	err = dma_resv_reserve_fences(resv, 1);
+> > +	if (err)
+> > +		goto out_put;
+> > +
+> > +	/* Cannot fail; takes its own ref on @dep and returns a referenced fence. */
+> > +	fence = xe_tlb_inval_job_push(job, dep);
+> 
+> [Severity: High]
+> Should xe_vma_tlb_flush_client() use xe_cpu_bind_queue(vm->xe->cpu_bind)
+> instead of xe_migrate_exec_queue(tile->migrate)?
+> 
+> Since commit f5708e761ed6 ("drm/xe: Add CPU bind layer"),
+> xe_tlb_inval_job_push() serializes kernel TLB invalidation jobs via
+> xe_cpu_bind_job_lock(cpu_bind, job->q):
+> 
+> drivers/gpu/drm/xe/xe_cpu_bind.c:xe_cpu_bind_job_lock() {
+> 	bool is_cpu_bind = is_cpu_bind_queue(cpu_bind, q);
+> 
+> 	if (is_cpu_bind)
+> 		mutex_lock(&cpu_bind->job_mutex);
+> 	else
+> 		xe_vm_assert_held(q->user_vm);	/* User queues VM's should be locked */
+> }
+> 
+> Because tile->migrate->q is not cpu_bind->q and has q->user_vm == NULL,
+> xe_cpu_bind_job_lock() skips cpu_bind->job_mutex and dereferences a NULL
+> q->user_vm in xe_vm_assert_held() when CONFIG_LOCKDEP is enabled, followed by
+> failing xe_assert(xe, q == cpu_bind->q) in xe_cpu_bind_job_lock_assert().
+> With lockdep and debug assertions disabled, no lock is taken at all, so
+> concurrent BO evictions race on the shared dep_scheduler entity and on
+> q->tlb_inval[idx].last_fence in xe_exec_queue_tlb_inval_last_fence_set().
+> 
+> > +	dma_resv_add_fence(resv, fence, DMA_RESV_USAGE_KERNEL);
+> > +	dma_fence_put(fence);
+> > +
+> > +out_put:
+> > +	/* Drop the creation reference (destroys the job if it was not pushed). */
+> > +	xe_tlb_inval_job_put(job);
+> > +	return err;
+> > +}
+> [ ... ]
+> > +		for_each_tile(tile, xe, id) {
+> > +			if (!(vma->tile_present & BIT(id)))
+> > +				continue;
+> > +
+> > +			err = xe_vma_tlb_flush_client(vm, vma, tile,
+> > +						      tile->primary_gt, resv, dep,
+> > +						      XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT);
+> > +			if (err)
+> > +				goto out;
+> > +
+> > +			if (tile->media_gt) {
+> > +				err = xe_vma_tlb_flush_client(vm, vma, tile,
+> > +							      tile->media_gt, resv, dep,
+> > +							      XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT);
+> > +				if (err)
+> > +					goto out;
+> > +			}
+> > +		}
+> 
+> [Severity: Medium]
+> Does indexing q->tlb_inval[type] without a tile offset use tile 0's slots for
+> every tile?
+> 
+> Since commit 366365b7489f ("drm/xe: Make bind queues operate cross-tile"),
+> alloc_dep_schedulers() populates q->tlb_inval[] across all tiles at
+> id * (XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1) + type.  Passing the unshifted
+> type (0 or 1) for tile->id > 0 selects tile 0's dep_scheduler and last_fence
+> slot, which gives fences from different tiles the same dma_fence context so
+> dma_resv_add_fence() overwrites tile 0's unsignaled flush fence in resv.
+> 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=10
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=13
