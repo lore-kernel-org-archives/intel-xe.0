@@ -2,148 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE71D606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 21:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33119606A336
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 21:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P9jtGuef
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EKspp2NJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7F0AE112576;
-	Wed,  2 Dec 2026 21:20:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7987611257A;
- Wed,  2 Dec 2026 21:19:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F9221125D2;
+	Wed,  2 Dec 2026 21:25:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B5641125CB;
+ Wed,  2 Dec 2026 21:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796246395; x=1827782395;
+ t=1796246701; x=1827782701;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=iTfSHp0Lr2vNzO/rQffVkX+aL6yfrL9WOGrYppd0R6k=;
- b=P9jtGuefoZkFvZ+nJTCnqNASAsXm0ECq6wBHOS2Ef+7II11T+aq9fcS5
- lnWtYul+1GKSq6eBkxyDbF+ICZwctZbfdvLTWBGbpKSOL7/+txra3kN1y
- iHVnJmiMqrCX6ukIFGo5EFz4oJRT1MlNRcRM1+nMtqMUZi7ThUv83o81z
- ryoF3IsOLEhTlsQT3xgIOFCuWZsHZ618XToKoNqeEQY76rwGRqVmhBjYI
- UdLjsBcYkg1NE1aK7QL+0w6f8sW7qHZBsjxJi6E2DpGbWEVXFrrgYG5Sg
- jQyeVtYETIpRve6AftLma+YPlbbTo201/rgcYrU5/1s1t7gw/2v+l14qX g==;
-X-CSE-ConnectionGUID: dOA1Ho4YSdOFMGdA4AHapg==
-X-CSE-MsgGUID: HMLEJXEzT+G9xdSHf8u8Sw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5186940"
+ bh=Xxc2OgDzg8J+zJOwiPoBK0VqdOt5mOs+fuyahcbf8A4=;
+ b=EKspp2NJNsPA/Qk/dD0pvmEFFu5JKXI4LrPybEAVaD5j/1WFSPIjF2Qg
+ FZzzyxEqo3LJIkM1Jo/jwtEsaH5o0vrPGEM/jB2vBGkppn7q3cq/snglY
+ 11s/8llvPtg+qN5Yr/RytsriqLoE01YdP1Ode/C0u4F8JgszkePJbns3I
+ hjH2wbaLMVOJ9+G0iuP5XMXPG8amyabSduAYijcHQ/X2MTyQHwJ/rhvKA
+ VHW9TpDHR5RxB5RHxcaj4V7jjNHtYYXYeVW5r6yGdRZbtzlJl5ul/5DGT
+ 5oDEvTjR9Ldw6pdFn/deLrxNDNR55VFyvwqe+5IoTNz3rSueLx/vpHxIH g==;
+X-CSE-ConnectionGUID: 4I7hKINzTZqUJvvLBkHI2A==
+X-CSE-MsgGUID: uNf3syt5TnCb3yKvpTYcew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5031784"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5186940"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 13:19:54 -0800
-X-CSE-ConnectionGUID: sz9YThJkQ8ybw5+sk+dv3w==
-X-CSE-MsgGUID: myT7jxIESZmVwW5FG+nMKA==
+   d="scan'208";a="5031784"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:25:00 -0800
+X-CSE-ConnectionGUID: CdAcEvvDQdO98hLP2dNeIA==
+X-CSE-MsgGUID: G1H1sehaRbCLH8nDsu6e2w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="14012434"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 13:19:54 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13649971"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 13:24:59 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 13:19:53 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 13:24:59 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:19:53 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.24) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:24:59 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.18) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 13:19:52 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 13:24:58 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tw+vfqE2szv9nJIxNxSYagU5QelgyBWzeDlU55SCxbQjB6gJ/J+1PEzYO8lU9WlnY8pjV4MlaqtgFQCOlRp7lHZ+Bn15U3nkPGZ6Dn+1iAYeW1OJMIo273qbEUWMbgT9HqyvV4LvP5Ckq8h1gpPVA0Dw0oxedFDoEIRGGutMQMGgb/wcBeGP2zB6o+Gh0YgvI86eju6aGDCUaz6cEUle1YgaOVey/k3G1mw/inOmNfsyvCXAXznNHXnUqMXtx+ekSWXqFe4aWWVwrATLuFRxTkvmlP667os2Ea8AyNKLPScbzDtVDDw+vntEDPRYn36BCJKpHMfHKr3HS7iECW120g==
+ b=PQJFWlk90UNLzBvGX6FVJuNhu+ChWWW0KP1Rk3oX7d2V836CQ41eCmDoaXdR0DmrZPIp0bkV0cyrGpr2Er2szm9VFZUEnSpzbs+p3K5T8AWjMbVv6JrKzwRt/5KEIA0kTEa19nSghg2J2jueC+p3QD5lboUpmP4IZj9pgTYZTd998ZgOufOPcV5Zsl/OLa3u2a42nKDIGp+tPx13qVCSNc1PqSwCZOrpYBNFf8Z2+sTTyN2Uor/IWiQavEBbBFYW2icZ8AxFm0iMVM/6NqGUTUYubS3F9pTrHWXvV1+ScBRIacmexAWOAwgBcyYD91T52DubUnCiPuBLyXIPDCZJfQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DuShhtIdYhT9dXOLwyKTXX6LPmn7oNNwza5t/VsUHeE=;
- b=klOgBBnea6NH9EVfNd3Zv5AO6XY3dp4d9VKRQWjT4AksRxohKyBRyeF4FzeNuBsymlE4/DTXQsl+Yv2/nMF8VfLRSt498dUcOkH5DYC55w6Y4Wt34GjRMiKvaDWvlUp8XwXRxLus4rsakclK2SG1/r5t9Ed/T4ABfi7zE4rhoNhahr7bZaFC7Z+jWloO5ZtuJnPSrPTmY+UYFZ/wYmv7GPmuFr5MJd+mc4KeU8lZEiv+Jag4A4XeebCCEovx6d+ZpAincprKGbY53PkGKmidoSj4v5du3aW+Jb8DHSNh7XG3zCQEUF8tiXkvl3WNKumv+wvhaJVchuvdLAgoMCDNRA==
+ bh=U7tkXXcBMzdr9/KRh+1gozWviGE+doDyaE46BRYTYrs=;
+ b=fxBBtQsr7jZzpS8XWTEOIt4iKG+nZB6VCWO7dF0FMwjq+XtYeG4SV1qci/7sveh5Mj7pDrGTyEPb7CuP4KwtN2m7XsU2VKHcCIzhzzCxhHsWoPhk80BMD2Qh8gNBo/GsQCYf79LRYnwRmOhLGU5MwbeIcVngbIK8lhzV5ZQG/M+yKFK4opH+lBUC+uaOhLSVRJm/jL1k1dcsPYtja0QeQCfI6ucUm6S2g89/usGVRwF/fqjJkN4AsOU0hOtYkDbXVfAFWjGJ9FyTtHs0gXpxlMH6NZTu7XzMayu8cvRTXNNc/5gQy+yNt2mbUDQ/tJQWPPjvbjkHWqsIzhZA8u4r2w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by DM4PR11MB5232.namprd11.prod.outlook.com (2603:10b6:5:38b::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 21:19:50 +0000
+ by SJ0PR11MB6816.namprd11.prod.outlook.com (2603:10b6:a03:485::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Wed, 2 Dec 2026
+ 21:24:54 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 21:19:50 +0000
-Date: Wed, 2 Dec 2026 13:19:48 -0800
+ 21:24:54 +0000
+Date: Wed, 2 Dec 2026 13:24:52 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 18/33] drm/xe: Add a page defragmentation worker
-Message-ID: <axCLdKYSvp67mTcB@gsse-cloud1.jf.intel.com>
+To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 19/33] drm/xe: Add defrag GT stats
+Message-ID: <axCMpLBp+Hi8HHp/@gsse-cloud1.jf.intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-19-matthew.brost@intel.com>
- <sashiko-outbox-244494@kernel.org>
+ <20261201234915.3305331-20-matthew.brost@intel.com>
+ <aw_Aj2OGRD0VVpmm@nvishwa1-desk>
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244494@kernel.org>
-X-ClientProxiedBy: MW4PR04CA0136.namprd04.prod.outlook.com
- (2603:10b6:303:84::21) To CO1PR11MB4787.namprd11.prod.outlook.com
+In-Reply-To: <aw_Aj2OGRD0VVpmm@nvishwa1-desk>
+X-ClientProxiedBy: MW4PR04CA0209.namprd04.prod.outlook.com
+ (2603:10b6:303:86::34) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DM4PR11MB5232:EE_
-X-MS-Office365-Filtering-Correlation-Id: ba889b16-273b-4e90-537c-08df50b9ffec
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ0PR11MB6816:EE_
+X-MS-Office365-Filtering-Correlation-Id: ed4eaf0b-b8fe-44fa-7551-08df50bab544
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|5023799004|11063799006|4143699003|18002099003|6133799003|261009221227099003|261009223027099003|3023799007|22082099003|56012099006|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|10067099003|261022075727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: R7F9L5h3EWMwCGbKjYiLxZ1mOJOS6iM1RS46rVls8TBnhvn+xuSo5oqguAI/qWMHQk580hmJhqWdivY3OUI3cDMGDlww8xFmskZ+SGQGwrvYPSrXgSHAxiat9qHan257hKZRkF9vfKBspppmmuODzzW8zeHycjfberN4mgSiyTsjIVrRF3kEK1uzX1Ep01gOhSoEjXxD9eK7IbUME1/AJ61mxDIoNW5bXUP7yxVE9JLz6IcVz9GWKaG/Ax06rhohDQrQRV5aZ433upQ2Qqme238OdfpLSWTQKWjZsZeo85+Tbgp7n8w44n68aJFkMvgqyV/HCCH4cB6WIfOA2Dlb2qqRDeAe9sqJRaPXhcLPQWoyxDTcmqdFWG34Wdin2wXs2GKtSPeSNQk3zh2QBRKYK0LHm8obbeSnCYaie1erR0Ahe5RA5Mwhh4BDALzZjbkujsb4r+4LqTF6tGA7EXi+7xcJdoi26xRjdWGFMBgGd4BodZX1bAWAEfbCpqf9Dko/vHG+EjdmMD2jkKTfEIiPe7KQTojRxmhp/9Va6M8OOldVIclBy5RBe+PMqGWb+Gg/Zz5bSSix4m92c/gqAQPmn1dhfShY+rhEKwgFBvPOnak=
+ ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|4143699003|261009223027099003|22082099003|18002099003|261021123027099003|10067099003|56012099006|261026121527099003|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: 4nOhhTh8Bk3+bqGwXmcZ2B7IckZlPnJtY43quScm9ozYJj6CnSvpp+t+ByD62ho2xWUKIIVS0J0XT8Y6eaJ4K1PuEZZwTjln0KQ9tt790vNE3bkx3sken7afxNYxKOGub2UpPFp61PjDJtInVkxM8yh03IyOuVddrs7iYVJPih6UbRhNWB99HGLtfqB3tEQ8wh5nRks+T8K4OMZ1g4Bcp4APggcOC6xmRh7WIxyfClCibVOinBSg+DsCdLZcZT1RGD82RzHrKJhFEbNq3pOJ60dL+PydEmDCIyx+69Ofy8ahdus2HQFSS0Tgu79w1JCyEvJ5/mzdCIqlSIGDcLCHlxQN43I8Q0hUryeEDd5CqWsI417/aTaXiP2fBXvCg/KzU2PlWtBb1NoAkIaeaAfLoJPEo9QE5x4yIofmBf9VXSS0RpiywKTU+fJGIUNtJSJg8gcKYJlq82lnxruRSMBRiwDaKtAUJppOODE8ZmOaQ+zB1qnvnL0IHlFT7gflyrlnQK+dxRTkRWMysF7q9wSpsEMRtyP83zX+U/0v1rYhJpjAm/8JWaL+25+gnA0bP/tiwjZiZVPjx2F7WmDDxYCiToBftosbTfHd0wzuB1dvbDJatTx61BCLi/R5WTNAU7jq1IlmrKjLccrnfgYKHjBoi17gUO8AYwDUHAC9fUI2e18=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(5023799004)(11063799006)(4143699003)(18002099003)(6133799003)(261009221227099003)(261009223027099003)(3023799007)(22082099003)(56012099006)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(10067099003)(261022075727099003)(261022105027099003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261021123027099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026140227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?pXBSx7z9OIgvrrcxbmEQkGfdIF17XY7QtHoWHoLY6HAM+nq6hgvrsqviAJ?=
- =?iso-8859-1?Q?/gGbkC3a+I6hO9jtxuweMO9UB0Hpr9y69CaccuyjKLq3iQf74mS0PePrhz?=
- =?iso-8859-1?Q?2/1xr5sLJjWcBnCZdEE4Mg9vsgWYlmsbr608l50aOEXZkt10HbCIXSTrsN?=
- =?iso-8859-1?Q?YlU6yoHzrrPogsghKE+4JmhMGC6zaVAiXDPKT43dMo/4fYNEHo/BBvtX+x?=
- =?iso-8859-1?Q?RZ0EIdtTFjj3CsWYre4Z9PaKTjaTdkXULMVvVxSeY0fzncHhvFXR2hiYk7?=
- =?iso-8859-1?Q?oo62vcACoueU+/GovUt65dUaUjuwFeDguJG5b7eJ0d3t1oSMiTvSUXUs5V?=
- =?iso-8859-1?Q?Jal1ENQL5tfaHz7UIoyuv95glJowbiwT3w7nNyv5OS7uwZFgwWprSdudXK?=
- =?iso-8859-1?Q?bqHLIrxPozfCvsGYaXp+u+VKb9mQhQEyWUK6EJDiHZaiy0oOeXD9//Xa/n?=
- =?iso-8859-1?Q?MWet2CPzsliYBRf/fHoMfjCQQhlxMoJ+88VAwBPswqlFZ9ZFHemTiyn4jX?=
- =?iso-8859-1?Q?TcjgNuJRPMgEQEOntk2zqT397SDlDKVY0B05Ss0/a1SiDdOHVaNykB3XKr?=
- =?iso-8859-1?Q?zn87SPF9bWsb0rCOOplOTfbion5V1q5zF7kkcpsNNDz1sQm21n+RmnvkNx?=
- =?iso-8859-1?Q?730cB/HJMy0KrdJm9WEnpjZCLghOCERJAVeAjgYZ94lXd9ZNU1wRVKtYne?=
- =?iso-8859-1?Q?V0sF160lKiNfVgAyHVoVoQ0qF0DLPXe9EraCpAxWGWwKheSuOeVozdg/cE?=
- =?iso-8859-1?Q?370CXcGbXPH8VBca9zfQJn26QojIPeS9537vXzfbXQktSz/JhK3Md8GuR0?=
- =?iso-8859-1?Q?vW/CXsRaPQQWV+c3y9lmnr1Bu+w9X4jFshFlHnEj2GT5kQ6hozYs72jBD8?=
- =?iso-8859-1?Q?R4YlgDSiE7hmEGp56XGDK6cHOghsY9yQi6oN5cpQP2JEeJOQbAOc31/on4?=
- =?iso-8859-1?Q?25Aeq7yzyHzsHkmtMyvYRL2j1gvgKsiwRpwH0QwyngTipULVhJyZCimw8s?=
- =?iso-8859-1?Q?6fSgQgqxY78X9QNWh8AKUh4S7a55/jQjgwmMKlrrtWdvjr5sUFXSLm1y+f?=
- =?iso-8859-1?Q?Z22Qj8Tddzntf8JLyLbvhsv8mIYKG5jRpM/y2ROxOD6qo3dLG1gtuhwTwA?=
- =?iso-8859-1?Q?B5uNVbX975VafHmtz1QcsZT7JPH05z1NrTN/Msc8vLJ5Ll3WvnvzzweeQ+?=
- =?iso-8859-1?Q?B6sL1aOKn7mQA3bPtdHdxTKuQyHxu9zvzlkT0J4BAwpKQ0mubNfuQlA3yU?=
- =?iso-8859-1?Q?vdKgoCHOYpfB9M4mb896YJ3dEXzgViMV4byoaq3ZJ9a/GEvsupC0phr1xf?=
- =?iso-8859-1?Q?KJoyuXO3akv3Gl0I2yqFusf68/isQsEU0edskFTq8GfweyLxHbeYkthvwQ?=
- =?iso-8859-1?Q?xPl8ibN+TQnBqnRJ4hl57drws+NDowGwNNCxNsZkW414f51E2Bi+YdvRzo?=
- =?iso-8859-1?Q?5OK/FoNXuVQ2KkP6aIj0DexFl0q5opElMLRfFVCBfJs8lviBoLUh2QGiNq?=
- =?iso-8859-1?Q?hLi5NUsI4D2SnUggLAtIcnlz3MMq0mRD64CVRyy+YeIirC3tiGB58RVjoV?=
- =?iso-8859-1?Q?Pdfq/+HyrwZ8GMr9ZcVafMCZh9vInWBLsbi2FubT04foaFZTllzrVdHqF4?=
- =?iso-8859-1?Q?53Nj2f3i8sHgiHHYZMRy8HTpG3irkMHb42eRmMWufmpq5nZi2jHHwcc5K9?=
- =?iso-8859-1?Q?3n2POttBKtU4+f9zQidIW07jnXsuH899HtYKbM/5iBD3JEz3CNPvk3FMCE?=
- =?iso-8859-1?Q?266mB3O+U+tuSrEH6BXLPyN9rIuYHEXoju4Ry0sHc8mcUNymKodoJkr57H?=
- =?iso-8859-1?Q?tY2Rw6l2hw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: a/qAyRhj+tsLiPFTgfVFGftqqC+SkgYU3/SlQFx+8szny9gV5Co2yFXuXiI6i4np0mXt515/R9kq36bOmKxDqtntjqme05xktO2UIQjev192oFJ6I8UhZ33yMKXvkimjjQDTezgwRbfUL9NqSjefojhu2uyIrZj8/rtV42BhcXCl++8i4bV6RI2EXJoAYpJKYjOIyAeQSmWecNMpl0fNwOOOpKU9aQcZL92p/Eb+gn1Z0y5mkaxtAdNR4muB569f3E8Ub49jFtkwb/DBAmEzBSwED93z6nOvB2D042TsNei3owHwn9TaE5p9AZ8NGK8bpaSQhdfvkf9EbCNhfLDC1w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba889b16-273b-4e90-537c-08df50b9ffec
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?HI2opuw81eWRwDGMI0oht3s3YND5Zfbk26l2RoGv/cW1dUHSGlx42uV8Pb?=
+ =?iso-8859-1?Q?C95lRYUszV6u/3RTdqw8q0706biAF/IL4WiOsTkT1vwwDuXJkSuBoCrGYt?=
+ =?iso-8859-1?Q?K/m8xfaVy4jrJa3bJpMckgnWoz2HBeqUmBpP7ASe8OIV11WC4cCfd2GkPv?=
+ =?iso-8859-1?Q?I3d8AagLKJoGsoQCZzC/18Z92sG6+DHftB5MuDTwcnQC1lqBQ3C6e+QQCI?=
+ =?iso-8859-1?Q?seu+Ajk/UhDm0eXHhycts6H3BK/SHFW7cAC1AyBXx2xEivXPrRIBya+OTZ?=
+ =?iso-8859-1?Q?9pDahKa1LV6E6SDk8gfqZFRH+yAxJrZBI/EmppI8miTgbHbFOTLI3ffwsk?=
+ =?iso-8859-1?Q?H7093u6pAfuNXMaunnEURP/9g3tIWFgycmrcfGsOY82d/Qf40uLk3mXqGp?=
+ =?iso-8859-1?Q?h38FTI37TRvOxocelGwHqvExm6yxS1SIJv6ZPMJaZkY6paiBPMnP/BzY1k?=
+ =?iso-8859-1?Q?HPoB/v78NzJrBknUWLwPIvn9s5UjUVo6yylVRVB/bLfxhfd1IOwv4/t///?=
+ =?iso-8859-1?Q?HktiWLWk5SD3t3R47wm+ChhlmanEPzKL3XvGwrVR0JfvzzUF+RTb0WFJo2?=
+ =?iso-8859-1?Q?2gfGXQb0N5rkSwMlYEt4IZRIrEdhiiYR7Z5WNnzS8+D2AZDHsG99aqQsz0?=
+ =?iso-8859-1?Q?yp8aKZNPHBiztZ18zneA1R/M5XZKcKws1HijwKXo2eF0hP6cumSDUEhsfh?=
+ =?iso-8859-1?Q?9CETkS9Vb7j8dVvtx2BERfOgRiEDVWUgvoQ/SQp/+KGwEomFl+3Srrq/SQ?=
+ =?iso-8859-1?Q?xqS69WCD4cfEMcF2aZV4WsbhVWJHVAdAE8zQVd0yfTSalshrqd4HYPXe6B?=
+ =?iso-8859-1?Q?AqlA+kgcJaGBNgXQPe3NkJpVEnIIk1w+QTj7mZTYshxNXSkUGaCgXU+/sl?=
+ =?iso-8859-1?Q?lzdNGXe7PMiR0MgR9Tp0P4OiHLPLKgJFGjXG+jrI4hgm/rK/3e1iPwGakC?=
+ =?iso-8859-1?Q?cxdS4S4I3ECtb1dfK4bTC+SXXL92530WLVODtPlwYgPGsDmh8mcvD2yv3y?=
+ =?iso-8859-1?Q?BHfnOHcYbnBprz2QrgZW/nSOQm/s2LJncMbX7nroZ88HAjVmxMa2gcnXdF?=
+ =?iso-8859-1?Q?+PH3mzDvWiFTcwEQ2fVZCrk97uqDyB4iAgSoiSbf3mUiIuTViU/qFExLi7?=
+ =?iso-8859-1?Q?yQF0JMLXSBevkdLudziha64mN85zVkSoJmAWTERoXg2B40npBruH1G1Bir?=
+ =?iso-8859-1?Q?mBHfj5PK+MLJn2Y0sDvF8eHJ4XLgpMu1pPYB51bV/tidgS9bGbjgCkvroO?=
+ =?iso-8859-1?Q?27lqbZ+rXyfY5LZqNh4TEsYyxPxKKfJKdhSG09wk764X/acpHZx3Iq9jMh?=
+ =?iso-8859-1?Q?AiAgHRJ/xfQniL3tJX4L6DVXOIVwHz0vfrycGmDwzvtFw9t/EHyWOtucxJ?=
+ =?iso-8859-1?Q?hR0S6FjgFQdo9i+DFs7+M4Rv8l4XA40oFp669YEsXdT4BYdFdD7U3ADijD?=
+ =?iso-8859-1?Q?rjHe/NVxy9uGPj1XaVXPA9Q/Tnbc86kRGLP8938Gdl9MVSBe4P6vGTZ0BO?=
+ =?iso-8859-1?Q?Tbja1ZboCARBvhg3gtSBwISGcUBEtrk52Nl5C6HUqxtjEo0cL9oMLM8Fty?=
+ =?iso-8859-1?Q?CsGNYhjYzDQ3z2rs+Cp7cmwa7BnN9TUtZ0RXs7HIy45eWguO9uUbRvhgVf?=
+ =?iso-8859-1?Q?XlEhStoA6A3M63EtfguFUJl76TXLcMPJL5Iu9NyYaRMQOq9DwKddwTuIwN?=
+ =?iso-8859-1?Q?wF2f2YWlvV+I/5Bfni5d2ILv40IO5AtsCQZbFWKdOTxIfkoTsuECadvRfS?=
+ =?iso-8859-1?Q?54EG8pUdO/c7v7gwAT0vfggfGUMAnjmJ+V5HW4XE8Q0+6HhIQFK+nduIpz?=
+ =?iso-8859-1?Q?awjp17vLTqq7XCgbJ0QNVsbxXS+TCnU=3D?=
+X-Exchange-RoutingPolicyChecked: bB3XK5hWp3IqdxgnnXPqqnMlMbwvZ9pMJyx9+t9tFxqBKX5ws750BkJ6q1y+jm37IIW5wIAuv7hYqEAtVEOf83dtM3e7eQu6dv0ilAhpTDypo706JFnjupiIHIRqhEcArZ50FYZz0TuYcA94c96mxaauIiuaxAIZtV9fBc4h84ttYn7+67qb1wORPbAo3hvWEcb/6N6VFt965ONZP0ngIRdJQIZzZEIEYlWtsF5NjIpMsrpTAIGTLKATnGMR0ymAfsVEAHnOaDMByi9r6Jf4Xg3qtIl0jEUEDv2ySMalvw1f2By60ayZZVvwRq9RK9EGCWT7XwFwl8lWXvMzWpyJOw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed4eaf0b-b8fe-44fa-7551-08df50bab544
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:19:50.4259 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:24:54.6772 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: z5966REJw5bpa+DKC2GAwvW8N+DWOi1HJWlm8YXTHNv5qVJgfMdoibW9HIUcofTSEU0xYZn80sWvPSKMM/DFPg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB5232
+X-MS-Exchange-CrossTenant-UserPrincipalName: rc4CovzKQ+M910kBbRJkAFSKkK/w6scUngHwaYm/JlohEN4w/Mu3gB0QxrVbicHmY0e8Zs+m/CrEH3LmXX39ww==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB6816
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,298 +164,159 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 12:23:05AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [High] drm/xe: missing suspend and FLR synchronization in
->   xe_bo_defrag_worker()
-> - [High] drm/xe: TTM_PL_FLAG_TEMPORARY left on resource in
->   xe_bo_defrag_one()
-> - [High] drm/xe: defrag worker stalls on active device in
->   xe_bo_defrag_worker()
-> - [Medium] drm/xe: BO lost from defrag list on move failure in
->   xe_bo_move()
-> - [Medium] drm/xe: defrag worker not re-armed on xe_pm_runtime_suspend()
->   failure
+On Tue, Dec 01, 2026 at 10:54:07PM -0800, Niranjana Vishwanathapura wrote:
+> On Tue, Dec 01, 2026 at 03:49:01PM -0800, Matthew Brost wrote:
+> > Add observability for the page defragmentation worker.
+> > 
+> > Introduce four primary-GT statistics counters: defrag_added_count
+> > (BOs queued onto the defrag list after being backed at a sub-optimal
+> > page order), defrag_success_count (BOs fully re-backed at the beneficial
+> > order), defrag_partial_success_count (BOs only partially re-backed at the
+> > beneficial order) defrag_failed_count (attempts that failed and left the
+> > BO on its original backing) and defrag_mb_moved. The
+> > ineligible/already-removed fast path is intentionally not counted as
+> > either success or failure.
+> > 
+> > Cc: Carlos Santa <carlos.santa@intel.com>
+> > Cc: Ryan Neph <ryanneph@google.com>
+> > Cc: Natalie Vock <nat@pixelcluster.dev>
+> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> > Cc: Matthew Auld <matthew.auld@intel.com>
+> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > Cc: Maxime Ripard <mripard@kernel.org>
+> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > Cc: David Airlie <airlied@gmail.com>
+> > Cc: Simona Vetter <simona@ffwll.ch>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: linux-kernel@vger.kernel.org
+> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > Assisted-by: LLM
+> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> > ---
+> > drivers/gpu/drm/xe/xe_bo.c             | 18 +++++++++++++++++-
+> > drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
+> > drivers/gpu/drm/xe/xe_gt_stats_types.h | 17 +++++++++++++++++
+> > 3 files changed, 39 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index 37d13c7a715c..417a94432458 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > @@ -28,6 +28,7 @@
+> > #include "xe_dma_buf.h"
+> > #include "xe_drm_client.h"
+> > #include "xe_ggtt.h"
+> > +#include "xe_gt_stats.h"
+> > #include "xe_map.h"
+> > #include "xe_migrate.h"
+> > #include "xe_mmio_gem.h"
+> > @@ -1365,6 +1366,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+> > 			if (kick)
+> > 				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+> > 			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
+> > +			xe_gt_stats_incr(xe_root_mmio_gt(xe),
+> > +					 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
+> > 		}
+> > 	}
+> > 
+> > @@ -1482,8 +1485,21 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+> > 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
+> > 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
+> > 
+> > -	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
+> > +	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm)) {
+> > 		*needs_more = true;
+> > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
+> > +				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
+> > +				 1);
+> > +	} else {
+> > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
+> > +				 ret ? XE_GT_STATS_ID_DEFRAG_FAILED_COUNT :
+> > +				       XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
+> > +	}
+> > +
+> > +	if (!ret)
+> > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
+> > +				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
+> > +				 *consumed >> 20);
+> > 
+> > unlock:
+> > 	xe_bo_unlock(bo);
+> > diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
+> > index 2a40924660ee..5ab0a9fa09dc 100644
+> > --- a/drivers/gpu/drm/xe/xe_gt_stats.c
+> > +++ b/drivers/gpu/drm/xe/xe_gt_stats.c
+> > @@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
+> > 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
+> > 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
+> > 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
+> > +	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
+> > +	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
+> > +	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
+> > +	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
+> > +	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
+> > };
+> > 
+> > /**
+> > diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
+> > index 24abeb9f2137..40f83a77ce31 100644
+> > --- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
+> > +++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
+> > @@ -137,6 +137,18 @@
+> >  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
+> >  *   aborted.
+> >  *
+> > + * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
+> > + *   page defragmentation list after being backed at a sub-optimal page order.
+> > + * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
+> > + *   re-backed a buffer object at the beneficial page order.
+> > + * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
+> > + *   partially re-backed a buffer object at the beneficial page order.
+> > + * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
+> > + *   re-back a buffer object at the beneficial page order.
+> > + * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
+> > + *   re-backing buffer objects at the beneficial page order. Chunks borrowed
+> > + *   from the old backing for free are not counted.
+> > + *
+> >  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
+> >  *
+> >  * See Documentation/gpu/xe/xe_gt_stats.rst.
+> > @@ -203,6 +215,11 @@ enum xe_gt_stats_id {
+> > 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
+> > 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
+> > 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
+> > +	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
+> > +	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
+> > +	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
+> > +	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
+> > +	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
+> 
+> NIT..I thought you were planning to update documentation that all stats
 
-Above here all real. Will fix.
+Let me just adjust kernel doc.
 
-> - [Low] drm/xe: unlocked interval_ms read and stale timer in
->   xe_bo_defrag_schedule()
+> will be applied to root GT. And also add new 'removed_without_defrag'
+> and 'total suboptimal bytes' stats.
+> 
 
-This one not real.
+I think with the debugfs entry these are less important - e.g.,
+removed_without_defrag can be infered from the state of the two.
 
 Matt
 
-> --
+> In anycase,
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 > 
-> commit 1c62d5735db470f5d28289297de300836bbb6ef4
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/xe: Add a page defragmentation worker
-> 
-> This commit adds a per-device delayed worker that walks the list of buffer
-> objects backed by sub-optimal TT page orders and forces a TTM move to
-> reallocate their backing pages at the device's beneficial order, bounded
-> by a per-run byte budget.
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index 689804916d6ba..37d13c7a715c7 100644
-> > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> 
-> [ ... ]
-> 
-> > @@ -1201,17 +1238,85 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
-> > +static void xe_bo_defrag_schedule(struct xe_device *xe)
-> > +{
-> > +	schedule_delayed_work(&xe->mem.defrag.worker,
-> > +			      msecs_to_jiffies(xe->mem.defrag.interval_ms));
-> > +}
-> 
-> [Severity: Low]
-> Should xe_bo_defrag_schedule() read xe->mem.defrag.interval_ms under
-> xe->mem.defrag.lock (or pass the interval in) and use mod_delayed_work()
-> instead of schedule_delayed_work()?
-> 
-> All writes to interval_ms hold xe->mem.defrag.lock, whereas
-> xe_bo_defrag_schedule() reads it after dropping the lock.  In addition, if
-> a failed pass backs off interval_ms (up to 15 seconds) and schedules the
-> delayed work, and all BOs are then removed before a new BO is added via
-> xe_bo_defrag_add() (or xe_bo_defrag_resume() runs), interval_ms is reset
-> to 25 ms under the lock, but schedule_delayed_work() is a no-op while the
-> backed-off timer is still pending.
-> 
-> [ ... ]
-> 
-> > @@ -1301,6 +1415,211 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
-> > +static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> > +			    u64 budget, u64 *consumed, bool *needs_more)
-> > +{
-> > +	struct ttm_operation_ctx ctx = {
-> > +		.gfp_retry_mayfail = true,
-> > +		.defrag = true,
-> > +		.defrag_bytes_remaining = budget,
-> > +	};
-> > +	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-> > +	struct ttm_placement placement;
-> > +	struct ttm_place place;
-> > +	int ret = 0;
-> > +
-> > +	*consumed = 0;
-> > +	*needs_more = false;
-> > +
-> > +	xe_bo_lock(bo, false);
-> > +
-> > +	/* Re-check eligibility under the BO lock. */
-> > +	if (!xe_bo_needs_defrag(bo)) {
-> > +		xe_bo_defrag_remove(bo);
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	xe_place_from_ttm_type(ttm_bo->resource->mem_type, &place);
-> > +	place.flags |= TTM_PL_FLAG_TEMPORARY;
-> > +	placement.num_placement = 1;
-> > +	placement.placement = &place;
-> > +
-> > +	/*
-> > +	 * On success the move reallocates the backing at beneficial order and
-> > +	 * drops the BO from the defrag list. On failure the BO keeps its
-> > +	 * original backing and stays on the list for a later retry.
-> > +	 */
-> > +	ret = ttm_bo_validate(ttm_bo, &placement, &ctx);
-> 
-> [Severity: High]
-> Does passing TTM_PL_FLAG_TEMPORARY in place.flags leave
-> TTM_PL_FLAG_TEMPORARY permanently set on ttm_bo->resource->placement after
-> ttm_bo_validate() succeeds?
-> 
-> When xe_ttm_sys_mgr_new() allocates the replacement XE_PL_TT resource,
-> ttm_resource_init() copies place->flags into res->placement.  Because the
-> defrag move calls xe_bo_move_notify() -> xe_bo_trigger_rebind(), the BO is
-> re-validated on the next submission or in preempt_rebind_work_func().
-> ttm_resource_compatible() unconditionally returns false whenever
-> res->placement & TTM_PL_FLAG_TEMPORARY is set, forcing ttm_bo_validate()
-> to reject the freshly defragmented resource, tear down CPU mappings a
-> second time, and temporarily double-charge the BO's size against
-> xe->mem.sys_mgr while the old resource is still allocated (which can fail
-> with -ENOSPC/-ENOMEM when usage exceeds man->size and kill an LR VM in
-> preempt_rebind_work_func()).
-> 
-> [Severity: Medium]
-> Can a BO be lost from xe->mem.defrag.list if ttm_bo_populate() succeeds
-> at the beneficial order during a defrag move, but xe_bo_move() subsequently
-> fails?
-> 
-> In ttm_bo_handle_move_mem(), TTM stashes the old sub-optimal ttm_tt in
-> bo->defrag_old_tt, populates the new bo->ttm (with
-> TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED clear), and calls xe_bo_move().  If
-> xe_bo_move() fails (for example in xe_tt_map_sg(), xe_bo_move_notify(), or
-> xe_migrate_copy_defrag()), its error exit runs xe_bo_defrag_update(bo)
-> while bo->ttm.ttm still points to the new ttm_tt:
-> 
-> drivers/gpu/drm/ttm/ttm_bo.c:ttm_bo_handle_move_mem() {
-> 	...
-> 	ret = bdev->funcs->move(bo, evict, ctx, mem, hop);
-> 	if (ret) {
-> 		if (ret == -EMULTIHOP)
-> 			return ret;
-> 		goto out_err;
-> 	}
-> 	...
-> out_err:
-> 	if (bo->defrag_old_tt) {
-> 		ttm_tt_defrag_disown_borrowed(bo->ttm, bo->defrag_old_tt);
-> 		ttm_bo_tt_destroy(bo);
-> 		bo->ttm = bo->defrag_old_tt;
-> 		bo->defrag_old_tt = NULL;
-> 	}
-> }
-> 
-> Because xe_bo_defrag_update(bo) sees the temporary new ttm_tt before
-> out_err restores bo->ttm = bo->defrag_old_tt, it removes the BO from
-> xe->mem.defrag.list, and xe_bo_defrag_one() does not re-run
-> xe_bo_defrag_update(bo) after ttm_bo_validate() returns the error.
-> 
-> > +
-> > +	/*
-> > +	 * The pool allocator decremented defrag_bytes_remaining as it
-> > +	 * (re)allocated pages, so the unused budget tells us how much was spent.
-> > +	 * Only meaningful when the move succeeded. A successful move may spend
-> > +	 * nothing - e.g. when the object was already fully upgraded and every
-> > +	 * chunk is harvested (borrowed) from the old backing for free - so a
-> > +	 * zero spend is legitimate and must be charged as zero, not the whole
-> > +	 * budget.
-> > +	 */
-> > +	if (!ret) {
-> > +		s64 spent = (s64)budget - ctx.defrag_bytes_remaining;
-> > +
-> > +		*consumed = spent > 0 ? spent : 0;
-> > +	}
-> > +
-> > +	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
-> > +	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
-> > +
-> > +	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
-> > +		*needs_more = true;
-> > +
-> > +unlock:
-> > +	xe_bo_unlock(bo);
-> > +	return ret;
-> > +}
-> > +
-> > +static void xe_bo_defrag_worker(struct work_struct *w)
-> > +{
-> > +	struct delayed_work *dwork = to_delayed_work(w);
-> > +	struct xe_device *xe =
-> > +		container_of(dwork, struct xe_device, mem.defrag.worker);
-> > +	u64 defrag_bytes = 0;
-> > +	bool requeue = false;
-> > +	int idx;
-> > +
-> > +	if (!drm_dev_enter(&xe->drm, &idx))
-> > +		return;
-> > +
-> > +	if (!xe_pm_runtime_get_if_in_use(xe)) {
-> > +		/*
-> > +		 * The device is (runtime) suspending/suspended. Do not spin a
-> > +		 * wakeup timer here: the worker is re-armed from the PM resume
-> > +		 * path (xe_bo_defrag_resume()) once the device is active again,
-> > +		 * so tracked BOs are picked up without polling while suspended.
-> > +		 */
-> > +		drm_dev_exit(idx);
-> > +		return;
-> > +	}
-> 
-> [Severity: High]
-> Can xe_bo_defrag_worker() run concurrently with or after
-> xe_device_suspend() during system suspend, hibernation, or PCI FLR?
-> 
-> xe_bo_defrag_schedule() queues xe->mem.defrag.worker on system_percpu_wq
-> (not WQ_FREEZABLE), and neither xe_pm_notifier_callback(),
-> xe_pm_suspend(), nor xe_device_suspend() cancels or disables the worker,
-> nor does xe_bo_defrag_worker() check try_wait_for_completion(&xe->pm_block).
-> During system suspend/hibernation, device_prepare() and
-> xe_pm_notifier_callback(PM_SUSPEND_PREPARE) hold runtime PM usage
-> references while runtime_status remains RPM_ACTIVE until
-> device_suspend_late(), and evicting user VRAM BOs to XE_PL_TT in
-> xe_bo_evict_all_user() / xe_bo_evict_all() can call xe_bo_defrag_add() and
-> arm the 25 ms timer:
-> 
-> CPU0 (system suspend / FLR)       CPU1 (system_percpu_wq)
-> xe_pm_notifier_callback()
->   xe_pm_runtime_get(xe)
->   xe_bo_evict_all_user(xe)
->     ...
->       xe_bo_defrag_add()
->         xe_bo_defrag_schedule()
-> xe_pm_suspend()
->   xe_device_suspend()
->     xe_bo_evict_all(xe)
->     xe_gt_suspend(gt)
->     xe_irq_suspend(xe)
->                                   xe_bo_defrag_worker()
->                                     xe_pm_runtime_get_if_in_use(xe) -> true
->                                     xe_bo_defrag_one()
->                                       ...
->                                         xe_migrate_copy_defrag()
->                                           <-- submits GPU job while GT
->                                               is suspended / kernel BOs
->                                               are evicted
-> 
-> In addition, xe_pci_reset_done() calls xe_device_resume(xe, true) directly
-> rather than xe_pm_resume(), so xe_bo_defrag_resume(xe) is not called after
-> an FLR.
-> 
-> [Severity: High]
-> Does using xe_pm_runtime_get_if_in_use(xe) here stall background
-> defragmentation while the device is active in its autosuspend window?
-> 
-> Normal DRM ioctls hold a runtime PM usage reference only for the duration
-> of the syscall, leaving dev->power.runtime_status == RPM_ACTIVE with
-> dev->power.usage_count == 0 during the 1000 ms autosuspend delay.  When
-> xe_bo_defrag_worker() fires 25 ms after an ioctl adds a BO,
-> xe_pm_runtime_get_if_in_use(xe) returns false whenever usage_count is 0
-> (unlike xe_pm_runtime_get_if_active(xe)), and the worker exits without
-> rescheduling.  Because the device is already RPM_ACTIVE, subsequent GPU
-> activity before autosuspend does not trigger xe_pm_runtime_resume() ->
-> xe_bo_defrag_resume(), and because xe->mem.defrag.list is already
-> non-empty, subsequent calls to xe_bo_defrag_add() see
-> list_empty(&xe->mem.defrag.list) == false and never re-kick the worker.
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-> > index f73f68bd449b8..f76ab97ca49e2 100644
-> > --- a/drivers/gpu/drm/xe/xe_pm.c
-> > +++ b/drivers/gpu/drm/xe/xe_pm.c
-> 
-> [ ... ]
-> 
-> > @@ -689,6 +691,8 @@ int xe_pm_runtime_resume(struct xe_device *xe)
-> >  	if (xe->d3cold.allowed)
-> >  		xe_late_bind_pm_resume(&xe->late_bind);
-> >  
-> > +	xe_bo_defrag_resume(xe);
-> > +
-> >  out:
-> >  	xe_rpm_lockmap_release(xe);
-> >  	xe_pm_write_callback_task(xe, NULL);
-> 
-> [Severity: Medium]
-> If xe_bo_defrag_worker() fires while runtime_status is RPM_SUSPENDING and
-> exits early, what re-arms it if xe_pm_runtime_suspend() subsequently fails?
-> 
-> When xe_pm_runtime_suspend() fails and unwinds through out_resume or out,
-> rpm_suspend() reverts dev->power.runtime_status back to RPM_ACTIVE without
-> calling xe_pm_runtime_resume(), leaving a non-empty xe->mem.defrag.list
-> without a scheduled worker until the next full runtime suspend/resume
-> cycle.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=18
+> > 	/* must be the last entry */
+> > 	__XE_GT_STATS_NUM_IDS,
+> > };
+> > -- 
+> > 2.34.1
+> > 
