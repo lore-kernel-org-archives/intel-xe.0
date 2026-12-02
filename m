@@ -2,57 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B82606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 17:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97805606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 17:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P8GcmESz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PccRkGBm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 398F510E633;
-	Wed,  2 Dec 2026 17:10:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5411610E696;
+	Wed,  2 Dec 2026 17:11:07 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C94210E633
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 17:10:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 25FC410E696
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 17:11:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796231451; x=1827767451;
+ t=1796231461; x=1827767461;
  h=message-id:date:mime-version:subject:to:references:from:
  in-reply-to:content-transfer-encoding;
- bh=LP/iVPaMUnj9OHyTxXlQVMEO6QnujcMvE/0EIJKLySc=;
- b=P8GcmESzRA6IhJ3OvDmBFjLK4CzDiSfHG180YdNTn6bBXQ1IoWU4vDo/
- jhJu9VCarb68CF8Er3ZRNmGxUdCIU8amB7tbp5N2jU1Xg+H8LhmHLHUzt
- 4oCXibiJ2VY6xs/Gvawv1lVvvIZTOMBDGl1nLd/N1gYhZSKiZ57bH+tle
- 8tuef6PwcL26gei7PtpFbhYEbCPOJ5Nt5y6LMdJZj+IyCPbAhmnTT2MNb
- bmUGMXStMhiURt70TDXn5tT30MxIftmYrC7qGjiUq6+BAsAgjNHUrHAVc
- XQgh/CJCbqWs3nMphjLb2YMVTGf2hFLyGKEgzfcSSuD3ezT4deCIxIfkz w==;
-X-CSE-ConnectionGUID: 885mwOOPSjiJ0/LaC1oiCg==
-X-CSE-MsgGUID: 5SpJhwjfQbKfibw1QeUceQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5050881"
+ bh=DTTlJG8GyatR34gwwEnFLijcbug81SP92RYEI2iRXRg=;
+ b=PccRkGBmEcLr8LpjyuQ6rWJ0QIXhw+/KfPSFLgEyisr7XnNSe8WP6Xbm
+ 4ryruUenkkQO/zaO0C/FUX+wrytKXd+kS+3LrM7yzKwg4l8J4HC4kfWOe
+ GrZ7sycU8VN/UUtQ8TH6GbAfvvnTksM5XV3Y+qEucBNaCY9fyb0fOEJ2+
+ nQM3EHsEiBi/vHrE2FGqz845JIGcWZJIF+wt3aKbmj7KK5uFxGv5fyY0D
+ SOWxmvM3DuF49fc/xiKbIM275D2fLpCy0HiT4l00sX7iwhF1PzWTVJ8ub
+ n+e9vxBFVjT4eBe26gEBL3Pd3fKb7JGZJC9AV8d67KY7JEint0js2IZ+d A==;
+X-CSE-ConnectionGUID: 1SUHktnzQ1CUOLWSu0wJNQ==
+X-CSE-MsgGUID: bYHDswnORom0Fxp+HDTX0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5050891"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5050881"
+   d="scan'208";a="5050891"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 09:10:50 -0800
-X-CSE-ConnectionGUID: p47EI3d8TAGoWyzsv8k7nQ==
-X-CSE-MsgGUID: teL52hyjSK60yT+VC0YqEQ==
+ 02 Dec 2026 09:11:01 -0800
+X-CSE-ConnectionGUID: cDbECEwTQSyJL5QhP4kT0Q==
+X-CSE-MsgGUID: seRBh67bQB6jb02Gj0GqRw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13792109"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13792144"
 Received: from soc-5cg43972f8.clients.intel.com (HELO [172.28.182.154])
  ([172.28.182.154])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 09:10:49 -0800
-Message-ID: <63b4382f-bb02-4b60-a501-92aca1d6ad5e@linux.intel.com>
-Date: Wed, 2 Dec 2026 18:10:47 +0100
+ 02 Dec 2026 09:11:00 -0800
+Message-ID: <b1bd5718-153e-4907-92fa-f1633825dfe1@linux.intel.com>
+Date: Wed, 2 Dec 2026 18:10:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/4] drm/xe/pf: Share SR-IOV config unit helpers
+Subject: Re: [PATCH v1 4/4] drm/xe/pf: Extract helper to reset VFs provisioning
 To: =?UTF-8?Q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
 References: <20261201162219.22723-1-piotr.piorkowski@intel.com>
- <20261201162219.22723-2-piotr.piorkowski@intel.com>
+ <20261201162219.22723-5-piotr.piorkowski@intel.com>
 Content-Language: en-US
 From: "Bernatowicz, Marcin" <marcin.bernatowicz@linux.intel.com>
-In-Reply-To: <20261201162219.22723-2-piotr.piorkowski@intel.com>
+In-Reply-To: <20261201162219.22723-5-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -77,198 +77,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/1/2026 5:22 PM, Piórkowski, Piotr wrote:
 > From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 >
-> The helpers that return the unit or description printed next to the
-> execution quantum, preemption timeout and scheduling priority values
-> are private to the GT config code. We will need them also to print
-> the VGPU profiles, so move them to the PF helpers header instead of
-> duplicating them.
+> Move the code that releases the VFs provisioning and restores the PF
+> default configuration, done when changing to the auto mode, into a
+> separate helper, as we will need it also to start VFs provisioning
+> using the VGPU profile from the same clean state.
 >
 > Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 > ---
->   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c | 35 ++++++--------------
->   drivers/gpu/drm/xe/xe_sriov_pf_helpers.h   | 37 ++++++++++++++++++++++
->   2 files changed, 46 insertions(+), 26 deletions(-)
+>   drivers/gpu/drm/xe/xe_sriov_pf_provision.c | 24 ++++++++++++++--------
+>   1 file changed, 15 insertions(+), 9 deletions(-)
 >
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> index ee8054cca1839..4935936fff946 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> @@ -31,6 +31,7 @@
->   #include "xe_lmtt.h"
->   #include "xe_migrate.h"
->   #include "xe_sriov.h"
-> +#include "xe_sriov_pf_helpers.h"
->   #include "xe_ttm_vram_mgr.h"
->   #include "xe_vram_types.h"
->   
-> @@ -2141,11 +2142,6 @@ int xe_gt_sriov_pf_config_set_fair_locked(struct xe_gt *gt, unsigned int vfid,
->   	return result;
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> index 598fd77c230f6..0ad1b51142f6b 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> @@ -154,6 +154,20 @@ int xe_sriov_pf_reprovision_default(struct xe_device *xe)
+>   	return pf_reprovision_default(xe);
 >   }
 >   
-> -static const char *exec_quantum_unit(u32 exec_quantum)
-> -{
-> -	return exec_quantum ? "ms" : "(infinity)";
-> -}
-> -
->   static int pf_provision_exec_quantum(struct xe_gt *gt, unsigned int vfid,
->   				     u32 exec_quantum)
->   {
-> @@ -2203,7 +2199,7 @@ int xe_gt_sriov_pf_config_set_exec_quantum_locked(struct xe_gt *gt, unsigned int
->   
->   	return pf_config_set_u32_done(gt, vfid, exec_quantum,
->   				      pf_get_exec_quantum(gt, vfid),
-> -				      "execution quantum", exec_quantum_unit, err);
-> +				      "execution quantum", xe_sriov_pf_exec_quantum_unit, err);
->   }
->   
->   /**
-> @@ -2273,7 +2269,7 @@ static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
->   
->   	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
->   					   pf_get_exec_quantum, "execution quantum",
-> -					   exec_quantum_unit, n, err);
-> +					   xe_sriov_pf_exec_quantum_unit, n, err);
->   }
->   
->   /**
-> @@ -2352,7 +2348,7 @@ int xe_gt_sriov_pf_config_set_groups_exec_quantums(struct xe_gt *gt, unsigned in
->   	return pf_groups_cfg_set_u32_done(gt, vfid, exec_quantums, count,
->   					  pf_get_groups_exec_quantums,
->   					  "execution quantum",
-> -					  exec_quantum_unit, err);
-> +					  xe_sriov_pf_exec_quantum_unit, err);
->   }
->   
->   /**
-> @@ -2374,11 +2370,6 @@ void xe_gt_sriov_pf_config_get_groups_exec_quantums(struct xe_gt *gt, unsigned i
->   	pf_get_groups_exec_quantums(gt, vfid, exec_quantums, count);
->   }
->   
-> -static const char *preempt_timeout_unit(u32 preempt_timeout)
-> -{
-> -	return preempt_timeout ? "us" : "(infinity)";
-> -}
-> -
->   static int pf_provision_preempt_timeout(struct xe_gt *gt, unsigned int vfid,
->   					u32 preempt_timeout)
->   {
-> @@ -2436,7 +2427,7 @@ int xe_gt_sriov_pf_config_set_preempt_timeout_locked(struct xe_gt *gt, unsigned
->   
->   	return pf_config_set_u32_done(gt, vfid, preempt_timeout,
->   				      pf_get_preempt_timeout(gt, vfid),
-> -				      "preemption timeout", preempt_timeout_unit, err);
-> +				      "preemption timeout", xe_sriov_pf_preempt_timeout_unit, err);
->   }
->   
->   /**
-> @@ -2505,7 +2496,7 @@ static int pf_bulk_set_preempt_timeout(struct xe_gt *gt, u32 preempt_timeout,
->   
->   	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, preempt_timeout,
->   					   pf_get_preempt_timeout, "preemption timeout",
-> -					   preempt_timeout_unit, n, err);
-> +					   xe_sriov_pf_preempt_timeout_unit, n, err);
->   }
->   
->   /**
-> @@ -2585,7 +2576,7 @@ int xe_gt_sriov_pf_config_set_groups_preempt_timeouts(struct xe_gt *gt, unsigned
->   	return pf_groups_cfg_set_u32_done(gt, vfid, preempt_timeouts, count,
->   					  pf_get_groups_preempt_timeouts,
->   					  "preempt_timeout",
-> -					  preempt_timeout_unit, err);
-> +					  xe_sriov_pf_preempt_timeout_unit, err);
->   }
->   
->   /**
-> @@ -2607,14 +2598,6 @@ void xe_gt_sriov_pf_config_get_groups_preempt_timeouts(struct xe_gt *gt, unsigne
->   	pf_get_groups_preempt_timeouts(gt, vfid, preempt_timeouts, count);
->   }
->   
-> -static const char *sched_priority_unit(u32 priority)
-> -{
-> -	return priority == GUC_SCHED_PRIORITY_LOW ? "(low)" :
-> -		priority == GUC_SCHED_PRIORITY_NORMAL ? "(normal)" :
-> -		priority == GUC_SCHED_PRIORITY_HIGH ? "(high)" :
-> -		"(?)";
-> -}
-> -
->   static int pf_provision_sched_priority(struct xe_gt *gt, unsigned int vfid, u32 priority)
->   {
->   	struct xe_gt_sriov_config *config = pf_pick_vf_config(gt, vfid);
-> @@ -2656,7 +2639,7 @@ int xe_gt_sriov_pf_config_set_sched_priority_locked(struct xe_gt *gt, unsigned i
->   
->   	return pf_config_set_u32_done(gt, vfid, priority,
->   				      pf_get_sched_priority(gt, vfid),
-> -				      "scheduling priority", sched_priority_unit, err);
-> +				      "scheduling priority", xe_sriov_pf_sched_priority_unit, err);
->   }
->   
->   /**
-> @@ -2722,7 +2705,7 @@ void xe_gt_sriov_pf_config_force_sched_priority_locked(struct xe_gt *gt, u32 pri
->   
->   	pf_config_bulk_set_u32_done(gt, PFID, 1 + total_vfs, priority,
->   				    pf_get_sched_priority, "scheduling priority",
-> -				    sched_priority_unit, n, 0);
-> +				    xe_sriov_pf_sched_priority_unit, n, 0);
->   }
->   
->   static void pf_reset_config_sched(struct xe_gt *gt, struct xe_gt_sriov_config *config)
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
-> index 19f6f8331c8df..edee89cd823fa 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
-> @@ -6,6 +6,7 @@
->   #ifndef _XE_SRIOV_PF_HELPERS_H_
->   #define _XE_SRIOV_PF_HELPERS_H_
->   
-> +#include "abi/guc_klvs_abi.h"
->   #include "xe_assert.h"
->   #include "xe_device.h"
->   #include "xe_device_types.h"
-> @@ -61,6 +62,42 @@ static inline bool xe_sriov_pf_admin_only(const struct xe_device *xe)
->   	return xe_device_is_admin_only(xe);
->   }
->   
-> +/**
-> + * xe_sriov_pf_exec_quantum_unit() - Get the unit of the execution quantum.
-> + * @exec_quantum: the execution quantum value
-> + *
-> + * Return: the unit to be printed after the execution quantum value.
-> + */
-> +static inline const char *xe_sriov_pf_exec_quantum_unit(u32 exec_quantum)
+> +static int pf_reset_provisioning(struct xe_device *xe)
 > +{
-> +	return exec_quantum ? "ms" : "(infinity)";
+> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> +
+> +	if (xe_sriov_pf_num_vfs(xe)) {
+> +		xe_sriov_dbg(xe, "can't reset provisioning: VFs must be disabled!\n");
+> +		return -EBUSY;
+> +	}
+> +	pf_unprovision_all_vfs(xe);
+> +
+> +	/* custom PF EQ/PT/sched_if_idle would block fair VF scheduling */
+> +	return pf_reprovision_default(xe);
 > +}
 > +
-> +/**
-> + * xe_sriov_pf_preempt_timeout_unit() - Get the unit of the preemption timeout.
-> + * @preempt_timeout: the preemption timeout value
-> + *
-> + * Return: the unit to be printed after the preemption timeout value.
-> + */
-> +static inline const char *xe_sriov_pf_preempt_timeout_unit(u32 preempt_timeout)
-> +{
-> +	return preempt_timeout ? "us" : "(infinity)";
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_sched_priority_unit() - Get the description of the scheduling priority.
-> + * @priority: the scheduling priority value
-> + *
-> + * Return: the description to be printed after the scheduling priority value.
-> + */
-> +static inline const char *xe_sriov_pf_sched_priority_unit(u32 priority)
-> +{
-> +	return priority == GUC_SCHED_PRIORITY_LOW ? "(low)" :
-> +		priority == GUC_SCHED_PRIORITY_NORMAL ? "(normal)" :
-> +		priority == GUC_SCHED_PRIORITY_HIGH ? "(high)" :
-> +		"(?)";
-> +}
-> +
->   static inline struct mutex *xe_sriov_pf_master_mutex(struct xe_device *xe)
+>   static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
 >   {
->   	xe_assert(xe, IS_SRIOV_PF(xe));
+>   	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> @@ -164,15 +178,7 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
+>   	if (mode == XE_SRIOV_PROVISIONING_MODE_AUTO) {
+>   		int err;
+>   
+> -		if (xe_sriov_pf_num_vfs(xe)) {
+> -			xe_sriov_dbg(xe, "can't restore %s: VFs must be disabled!\n",
+> -				     mode_to_string(mode));
+> -			return -EBUSY;
+> -		}
+> -		pf_unprovision_all_vfs(xe);
+> -
+> -		/* custom PF EQ/PT/sched_if_idle would block fair VF scheduling */
+> -		err = pf_reprovision_default(xe);
+> +		err = pf_reset_provisioning(xe);
+>   		if (err)
+>   			return err;
 
 LGTM,
 
 Reviewed-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 
+>   	}
