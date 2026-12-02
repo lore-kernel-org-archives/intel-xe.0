@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFB1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB50606A33E
 	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HB2n+BfR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KmjfEoHn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19C84112638;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A567112642;
 	Wed,  2 Dec 2026 23:34:00 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B5B72112617;
- Wed,  2 Dec 2026 23:33:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3929C112626;
+ Wed,  2 Dec 2026 23:33:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254425; x=1827790425;
+ t=1796254435; x=1827790435;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=gQjbnW91wU5Rdm/hMMFvygZ8/DRWYzL/swmN4ZhfAnc=;
- b=HB2n+BfRiDL/GkOvylYIuiGM1tH9C5m3N+XYC90sR88DmNTBGg/G5tPk
- SmOUwjxVOSNjCyZ8q3QcjhD3NzJb6VpMwtc+JGGJ1EDKUGXNycSqe3KWy
- cjVFmfofzbNXQ8a+5ZItzbcCov0YpOe65qe4DwNgRCW2SHK5lYbwt9WHD
- QSOgusA7Fyexv0p+DvUhigmF7TwO+wPjoZE7PE5KON5Wp2+CNPa3GC6tm
- H5ozC5sUYgqmuglJIrBB80GkC6tEdOPRcBXjM1Bzj8QZFNpbuvlCVeQjg
- 6Q1L37ZH4s9fyD460UXSLV+Ny1qpdVqMsTIjvqtZ2+/RXIv7P9Xvr7Qym g==;
-X-CSE-ConnectionGUID: +4j+lNTIRMCaN7eZXQ/4wQ==
-X-CSE-MsgGUID: 6298+b1oSsqTlGd9JjafCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203174"
+ bh=lR3/h5Sqc/RFmgQ9khLS47Sx7YN6b/M/Qu3O1YI6esM=;
+ b=KmjfEoHnPnM+mSdedmvUy7bDE1LOKi56dwvg8GETGmolvBnqHnjQMIaF
+ rH5y6gH0s4PJGrr3/C9Y9PkILSPGbPiNRHeSV8tj5Io7mzhypZtg7Uq7h
+ qtgXnPV059022iP2PRtGr1FtLVWAfjiMX0clflz5lMdUL5ecI0cGM1sB1
+ e4pXlJ3ODUdEqllwfPgdhceD7IKLhLjrMj5Kpcg9cLJOU9KfUlT7vAE0I
+ h2n9VPclBxI2teeDzQFcNYC6/ee2kUzkL1tGCiugsQ8f/1yNV2E/pnPj8
+ 4HCzaZneDmJDgzt79Ln+AvU4yOzDH0khSYA02DnOsIZ+gL7KfOaOpR0QE A==;
+X-CSE-ConnectionGUID: PcnCE8AfSManLL5X+Gfu8A==
+X-CSE-MsgGUID: +IZuXaxqRqavODs0dh5WXg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203241"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203174"
+   d="scan'208";a="5203241"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  02 Dec 2026 15:33:30 -0800
-X-CSE-ConnectionGUID: J/O2Hsy4TnyyjkE6kXvN0Q==
-X-CSE-MsgGUID: vKhlPLrrSH2dfV8uwNsHbA==
+X-CSE-ConnectionGUID: zEGXwYjWTeG0M7UfouEumA==
+X-CSE-MsgGUID: is4sgnygQrGckeguPaqnXw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484051"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484074"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:28 -0800
+ 02 Dec 2026 15:33:29 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -51,10 +51,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 10/36] drm/ttm: Preallocate beneficial-order defrag pages
- outside the lock
-Date: Wed,  2 Dec 2026 15:32:57 -0800
-Message-Id: <20261202233323.3743190-11-matthew.brost@intel.com>
+Subject: [PATCH v5 18/36] drm/xe: Add a page defragmentation worker
+Date: Wed,  2 Dec 2026 15:33:05 -0800
+Message-Id: <20261202233323.3743190-19-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -80,41 +79,49 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Defragmentation moves reallocate a BO's backing at the pool's beneficial
-order. On a fragmented system those high-order allocations frequently
-stall in direct reclaim/compaction, and they run under the BO dma-resv
-lock, holding up concurrent rendering. The defrag worker does not care
-how long the work takes; it only cares about minimizing locked time.
+BOs whose backing TT pages were allocated below the device's beneficial
+order (tracked via the TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag)
+are added to a per-device defrag list. Add a delayed worker that
+periodically walks this list and attempts to re-back each BO with
+beneficial-order pages, improving TLB efficiency for long-lived objects
+that were initially allocated under memory pressure.
 
-Add a preallocation bag so the expensive allocations can be hoisted out
-of the lock:
+The worker is kicked when the list first transitions to non-empty and
+reschedules itself while work remains. On a failed pass it backs off
+exponentially (XE_BO_DEFRAG_INTERVAL_MS up to
+XE_BO_DEFRAG_INTERVAL_MAX_MS) and retries the whole list later; the
+interval is reset to the default on the next fresh enqueue. The worker
+stops scheduling once the list drains.
 
- - struct ttm_pool_prealloc carries beneficial-order pages preallocated
-   outside the lock; ttm_pool_prealloc_fill()/_fini() allocate and
-   release them. __ttm_pool_alloc() consumes them via ctx->prealloc.
- - Apply the requested cpu-caching to the bag pages during fill, so the
-   set_memory_*() cost is paid outside the lock too; consumed pages are
-   already cache-consistent and leftovers are restored to write-back on
-   free. Bag pages are never highmem so the kernel mapping is always
-   valid for set_memory_*().
- - Record the exact number of sub-optimal pages on the tt
-   (nr_suboptimal_pages) at populate time so a defrag pass can size its
-   prealloc precisely instead of guessing.
- - Once a defrag move exhausts the prealloc bag, harvest the remainder
-   of the old tt rather than entering reclaim under the lock, and flag
-   the tt sub-optimal so the driver re-queues it for a later pass.
+A defrag move synchronously reallocates and re-copies a BO's backing
+store, which is not free. To avoid stalling concurrent active work when
+many BOs (or one very large BO) become eligible at once (e.g. after a
+burst of memory pressure, which would otherwise manifest as a large FPS
+drop while the worker churns through the whole list), cap the number of
+newly (re)allocated bytes processed per run to XE_BO_DEFRAG_SIZE_LIMIT
+and reschedule. Only the pages a move actually reallocates are charged -
+pages harvested (borrowed) from the old backing are free and do not count
+- so the budget tracks real defrag work and an object larger than the
+budget is upgraded in budget-sized slices across runs. This spreads the
+defrag effort over time, keeping it in the background and yielding to
+userspace progress.
 
-This keeps all reclaim/compaction stalls and cache mode changes out of
-the dma-resv critical section: lock-held time then tracks only the bytes
-actually copied.
+Defragmenting a BO forces a TTM move (ctx.defrag) that reallocates the
+backing at the beneficial order and relocates the contents on the GPU
+(see xe_bo_move()). The per-BO move is bounded by the run's remaining
+byte budget via ctx.defrag_bytes_remaining; the pool allocator reports
+how much it spent so the worker can charge it accurately. When
+beneficial-order pages cannot be obtained the new allocation is
+discharged during populate and the BO keeps its original backing, staying
+on the list for a later retry.
 
 v4:
- - skip p->count check in ttm_pool_iter_defrag_exhausted (Sashiko, Niranjana)
- - Adjust nr_suboptimal_pages kernel doc (Niranjana)
+ - Only enter reclaim from defrag worker
+ - Disable worker with early cleanup handler too (Sashiko)
 v5:
- - Do no include unaligned tail pages in nr_suboptimal_pages (Sashiko)
- - Fail with -ENOMEM if alloc_count == 0, i.e., no progress (Sashiko)
- - Count nr_suboptimal_pages when pages committed (Sashiko)
+ - Fix suspend / resume by pausing defrag worker (Sashiko)
+ - Clear TTM_PL_FLAG_TEMPORARY after defrag (Sashiko)
+ - Use xe_pm_runtime_get_if_active in defrag worker (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -131,555 +138,615 @@ Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 279 +++++++++++++++++++++++++++++++--
- include/drm/ttm/ttm_bo.h       |  13 ++
- include/drm/ttm/ttm_pool.h     |  29 ++++
- include/drm/ttm/ttm_tt.h       |  18 +++
- 4 files changed, 324 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c           | 387 ++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_bo.h           |   6 +-
+ drivers/gpu/drm/xe/xe_device.c       |  22 +-
+ drivers/gpu/drm/xe/xe_device_types.h |  17 ++
+ drivers/gpu/drm/xe/xe_pm.c           |  12 +
+ 5 files changed, 435 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 79538d776dde..fa76f880d563 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -97,6 +97,13 @@ struct ttm_pool_dma {
-  * Pages harvested (borrowed) from the old tt are free and do not count; once
-  * this drops to zero the allocator stops upgrading and harvests the remainder.
-  * On completion it holds the unused budget. 0 means unlimited (no defrag cap).
-+ * @nr_suboptimal_pages: Number of pages backed below the pool's beneficial
-+ * order that a defrag move could upgrade (see ttm_pool_account_chunk()).
-+ * Recorded by the pool allocator after populate; a defrag pass reads it to size
-+ * its out-of-lock preallocation exactly.
-+ * @first_page: The tt's first page pointer, to derive the current offset.
-+ * @num_pages: Number of pages in the tt.
-+ * @beneficial_order: The pool's beneficial order.
-  */
- struct ttm_pool_alloc_state {
- 	struct page **pages;
-@@ -105,6 +112,10 @@ struct ttm_pool_alloc_state {
- 	pgoff_t remaining_pages;
- 	enum ttm_caching tt_caching;
- 	s64 defrag_bytes_remaining;
-+	u32 nr_suboptimal_pages;
-+	struct page **first_page;
-+	pgoff_t num_pages;
-+	unsigned int beneficial_order;
- };
- 
- /**
-@@ -594,6 +605,27 @@ static pgoff_t ttm_pool_unmap_and_free(struct ttm_pool *pool, struct page *page,
- 	return nr;
- }
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 85fb888d5db4..5944077ba997 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -34,6 +34,7 @@
+ #include "xe_pat.h"
+ #include "xe_pm.h"
+ #include "xe_preempt_fence.h"
++#include "xe_printk.h"
+ #include "xe_pxp.h"
+ #include "xe_res_cursor.h"
+ #include "xe_shrinker.h"
+@@ -45,6 +46,35 @@
+ #include "xe_vram_types.h"
+ #include "xe_wedge.h"
  
 +/*
-+ * Account a chunk of @nr pages about to be committed at the current offset.
-+ * Only chunks below the beneficial order that sit in a beneficial-order aligned
-+ * region fully inside the tt count as sub-optimal: the unaligned trailing tail
-+ * can never be backed at the beneficial order, so counting it would make a
-+ * defrag pass preallocate a chunk it can never consume.
++ * Maximum number of bytes of newly (re)allocated backing the defrag worker will
++ * produce in a single run before yielding and rescheduling itself.
 + *
-+ * Called from the commit step itself (before any restore snapshot is taken), so
-+ * the count can never be lost when an interrupted restore is resumed.
++ * A defrag move synchronously reallocates and re-copies a BO's backing store,
++ * which is not free. If a large number of BOs (or one very large BO) become
++ * eligible at once (e.g. after a burst of memory pressure), processing them all
++ * in one worker run would hold things up for a long, unbounded stretch and can
++ * visibly starve concurrent active work (e.g. a large FPS drop). Instead, cap
++ * the bytes actually upgraded per run and requeue, spreading the defrag effort
++ * out over time so it stays in the background and yields to userspace progress.
++ * Only pages a move truly reallocates are charged; pages harvested from the old
++ * backing are free, so an object larger than the budget is upgraded in
++ * budget-sized slices across runs.
 + */
-+static void ttm_pool_account_chunk(struct ttm_pool_alloc_state *alloc,
-+				   pgoff_t nr)
-+{
-+	pgoff_t bnr = 1UL << alloc->beneficial_order;
-+	pgoff_t off = alloc->pages - alloc->first_page;
++#define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
 +
-+	if (alloc->beneficial_order && nr < bnr &&
-+	    round_down(off, bnr) + bnr <= alloc->num_pages)
-+		alloc->nr_suboptimal_pages += nr;
-+}
++/* Default delay before (re)running the defrag worker, in milliseconds. */
++#define XE_BO_DEFRAG_INTERVAL_MS		25
 +
- /* Populate the page-array using the most recent allocated multi-order page. */
- static void ttm_pool_allocated_page_commit(struct page *allocated,
- 					   dma_addr_t first_dma,
-@@ -602,6 +634,8 @@ static void ttm_pool_allocated_page_commit(struct page *allocated,
- {
- 	pgoff_t i;
- 
-+	ttm_pool_account_chunk(alloc, nr);
++/*
++ * Upper bound for the (exponentially backed off) defrag worker interval, in
++ * milliseconds, so repeated failures don't push the retry arbitrarily far out.
++ */
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
 +
- 	for (i = 0; i < nr; ++i)
- 		*alloc->pages++ = allocated++;
- 
-@@ -794,7 +828,8 @@ static void ttm_pool_free_range(struct ttm_pool *pool, struct ttm_tt *tt,
- 	}
++static void xe_bo_defrag_worker(struct work_struct *w);
++static void xe_place_from_ttm_type(u32 mem_type, struct ttm_place *place);
++
+ const char *const xe_mem_type_to_name[TTM_NUM_MEM_TYPES]  = {
+ 	[XE_PL_SYSTEM] = "system",
+ 	[XE_PL_TT] = "gtt",
+@@ -727,9 +757,12 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
+ 	return tt;
  }
  
--static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
-+static void ttm_pool_alloc_state_init(struct ttm_pool *pool,
-+				      const struct ttm_tt *tt,
- 				      struct ttm_pool_alloc_state *alloc)
++static bool xe_bo_defrag_supported(struct xe_device *xe);
++
+ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
+ 			      struct ttm_operation_ctx *ctx)
  {
- 	alloc->pages = tt->pages;
-@@ -803,6 +838,10 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
- 	alloc->remaining_pages = tt->num_pages;
- 	alloc->tt_caching = tt->caching;
- 	alloc->defrag_bytes_remaining = 0;
-+	alloc->nr_suboptimal_pages = 0;
-+	alloc->first_page = tt->pages;
-+	alloc->num_pages = tt->num_pages;
-+	alloc->beneficial_order = ttm_pool_beneficial_order(pool);
- }
++	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
+ 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
+ 	int err;
  
- /*
-@@ -899,6 +938,7 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
- 	 * the populate fill from O(num_pages) individual stores into a handful
- 	 * of bulk copies.
- 	 */
-+	ttm_pool_account_chunk(alloc, nr);
- 	memcpy(alloc->pages, &old_tt->pages[off], nr * sizeof(*alloc->pages));
- 	alloc->pages += nr;
- 	alloc->remaining_pages -= nr;
-@@ -972,6 +1012,176 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
+@@ -741,6 +774,10 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
+ 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
+ 		return 0;
+ 
++	/* Only defrag will enter reclaim at higher orders */
++	ctx->beneficial_reclaim_backoff = !ctx->defrag &&
++		xe_bo_defrag_supported(xe);
++
+ 	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
+ 		err = ttm_tt_restore(ttm_dev, tt, ctx);
+ 	} else {
+@@ -1183,17 +1220,140 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
  	return 0;
  }
  
-+unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool)
++static void xe_bo_defrag_fini_early(void *arg)
 +{
-+	return ttm_pool_beneficial_order(pool);
-+}
-+EXPORT_SYMBOL(ttm_pool_prealloc_order);
++	struct xe_device *xe = arg;
 +
-+/*
-+ * Build the gfp flags used for the high-order, possibly reclaiming, beneficial
-+ * order page allocations, matching the in-line defrag alloc path.
-+ */
-+static gfp_t ttm_pool_prealloc_gfp(struct ttm_pool *pool)
-+{
-+	gfp_t gfp = GFP_USER;
-+
-+	/*
-+	 * No highmem: prealloc applies caching in bulk via set_pages_array_*()
-+	 * on the kernel mapping, so the pages must be permanently mapped.
-+	 */
-+	if (ttm_pool_uses_dma32(pool))
-+		gfp |= GFP_DMA32;
-+
-+	return gfp;
++	disable_delayed_work_sync(&xe->mem.defrag.worker);
 +}
 +
-+/*
-+ * Apply a tt's cpu-caching to a batch of freshly system-allocated (write-back)
-+ * prealloc pages in one shot. @cpages is an unpacked array of @ncpages
-+ * individual 4K pages (the constituent pages of the mixed-order chunks, expanded
-+ * so set_pages_array_*() sees one entry per page), since the packed prealloc bag
-+ * holds multi-order chunks. Prealloc pages are never highmem (see
-+ * ttm_pool_prealloc_gfp), so their kernel mapping is valid. No-op for cached
-+ * pages and on non-x86. Returns non-zero if the caching change failed (the
-+ * caller drops the whole bag and falls back to in-line allocation).
-+ */
-+static int ttm_pool_prealloc_apply_caching(enum ttm_caching caching,
-+					   struct page **cpages,
-+					   unsigned int ncpages)
++static void xe_bo_defrag_fini(void *arg)
 +{
-+#ifdef CONFIG_X86
-+	if (!ncpages)
-+		return 0;
++	struct xe_device *xe = arg;
 +
-+	switch (caching) {
-+	case ttm_cached:
-+		break;
-+	case ttm_write_combined:
-+		return set_pages_array_wc(cpages, ncpages);
-+	case ttm_uncached:
-+		return set_pages_array_uc(cpages, ncpages);
-+	}
-+#endif
-+	return 0;
++	disable_delayed_work_sync(&xe->mem.defrag.worker);
 +}
 +
-+/* Expand an @order chunk into its constituent 4K pages for bulk caching. */
-+static void ttm_pool_prealloc_stage_caching(struct page **cpages,
-+					    unsigned int *ncpages,
-+					    struct page *p, unsigned int order)
-+{
-+	unsigned int i, nr = 1u << order;
+ /**
+  * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
+  * @xe: The xe device
+  *
+- * Initialize the list and lock used to track BOs whose backing TT
+- * pages were allocated at a sub-optimal order.
++ * Initialize the list, lock and delayed worker used to track and
++ * defragment BOs whose backing TT pages were allocated at a sub-optimal order.
++ *
++ * Return: 0 on success, negative error code on failure.
+  */
+-void xe_bo_defrag_init_early(struct xe_device *xe)
++int xe_bo_defrag_init_early(struct xe_device *xe)
+ {
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
++	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++	INIT_DELAYED_WORK(&xe->mem.defrag.worker, xe_bo_defrag_worker);
 +
-+	for (i = 0; i < nr; i++)
-+		cpages[(*ncpages)++] = p + i;
++	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini_early, xe);
 +}
 +
 +/**
-+ * ttm_pool_prealloc_fill() - Preallocate beneficial-order pages outside any lock
-+ * @pool: The pool to allocate from.
-+ * @tt_caching: The requested cpu-caching for the pages allocated.
-+ * @pp: Prealloc bag to fill; @pp->order is set to the beneficial order.
-+ * @count: Number of beneficial-order chunks to attempt.
++ * xe_bo_defrag_init() - Register defrag worker teardown
++ * @xe: The xe device
 + *
-+ * Allocate up to @count beneficial-order chunks, parking them in @pp for a
-+ * later __ttm_pool_alloc() defrag move to consume under the dma-resv lock. May
-+ * sleep/reclaim freely as it runs unlocked. A short fill is fine: once the bag
-+ * is drained the move harvests the remainder of the old tt as-is (never
-+ * allocating in-line under the lock) and leaves the tt flagged for a later
-+ * pass. A move that ends up allocating no chunk at all fails with -ENOMEM.
-+ * DMA-alloc pools are not supported (count stays 0). Returns 0 (release with
-+ * ttm_pool_prealloc_fini()).
++ * Register the devm action that disables and drains the defrag worker on
++ * device teardown. This must be called after xe_migrate_init() so that, with
++ * devm's reverse-order cleanup, the worker is stopped before the migrate
++ * contexts it relies on (via xe_bo_defrag_one() -> ttm_bo_validate() ->
++ * xe_bo_move() -> xe_migrate_copy_defrag()) are torn down.
++ *
++ * Return: 0 on success, negative error code on failure.
 + */
-+int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
-+			   struct ttm_pool_prealloc *pp, unsigned int count)
++int xe_bo_defrag_init(struct xe_device *xe)
 +{
-+	unsigned int order = ttm_pool_beneficial_order(pool);
-+	gfp_t gfp = ttm_pool_prealloc_gfp(pool);
-+	struct page **cpages = NULL;
-+	unsigned int ncpages = 0;
-+	int r;
++	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
++}
 +
-+	pp->pages = NULL;
-+	pp->order = order;
-+	pp->caching = tt_caching;
-+	pp->count = 0;
-+	pp->used = 0;
++/*
++ * Queue the defrag worker at the current interval. Called under
++ * @mem.defrag.lock so it cannot race xe_bo_defrag_suspend() setting
++ * @mem.defrag.suspended and cancelling the worker. A @kick (list became
++ * non-empty or the device resumed) uses mod_delayed_work() so that it pulls in
++ * a pending, backed-off timer rather than leaving it in place.
++ */
++static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
++{
++	unsigned long delay;
 +
-+	/* Nothing to gain without a beneficial order or for DMA-alloc pools. */
-+	if (!order || !count || ttm_pool_uses_dma_alloc(pool))
-+		return 0;
++	lockdep_assert_held(&xe->mem.defrag.lock);
 +
-+	pp->pages = kvzalloc_objs(*pp->pages, count);
-+	if (!pp->pages)
-+		return 0;
++	if (xe->mem.defrag.suspended)
++		return;
 +
-+	/*
-+	 * Every chunk is a fresh write-back system page of @order that needs a
-+	 * caching change; collect their constituent pages into an unpacked
-+	 * scratch array and issue a single set_pages_array_*() after the fill.
-+	 * Cached tts need no change (and non-x86 handles caching at map time).
-+	 */
-+	if (IS_ENABLED(CONFIG_X86) && tt_caching != ttm_cached) {
-+		cpages = kvzalloc_objs(*cpages, (size_t)count << order);
-+		if (!cpages) {
-+			kvfree(pp->pages);
-+			pp->pages = NULL;
-+			return 0;
-+		}
++	delay = msecs_to_jiffies(xe->mem.defrag.interval_ms);
++	if (kick)
++		mod_delayed_work(system_percpu_wq, &xe->mem.defrag.worker,
++				 delay);
++	else
++		queue_delayed_work(system_percpu_wq, &xe->mem.defrag.worker,
++				   delay);
++}
++
++static void xe_bo_defrag_kick_locked(struct xe_device *xe)
++{
++	lockdep_assert_held(&xe->mem.defrag.lock);
++
++	if (list_empty(&xe->mem.defrag.list))
++		return;
++
++	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++	xe_bo_defrag_schedule_locked(xe, true);
++}
++
++/**
++ * xe_bo_defrag_suspend() - Stop the defragmentation worker for suspend / FLR
++ * @xe: xe device instance
++ *
++ * Block the defrag worker from being queued and wait for any running instance
++ * to finish, so no defrag move (and its GPU copy) can run while the device is
++ * being suspended or reset. Idempotent; undone by xe_bo_defrag_resume().
++ */
++void xe_bo_defrag_suspend(struct xe_device *xe)
++{
++	scoped_guard(spinlock, &xe->mem.defrag.lock)
++		xe->mem.defrag.suspended = true;
++
++	cancel_delayed_work_sync(&xe->mem.defrag.worker);
++}
++
++/**
++ * xe_bo_defrag_resume() - Re-enable the defragmentation worker
++ * @xe: xe device instance
++ *
++ * Undo xe_bo_defrag_suspend() after system resume or FLR (or an aborted
++ * suspend) and re-arm the worker if BOs are still pending. Idempotent.
++ */
++void xe_bo_defrag_resume(struct xe_device *xe)
++{
++	guard(spinlock)(&xe->mem.defrag.lock);
++
++	xe->mem.defrag.suspended = false;
++	xe_bo_defrag_kick_locked(xe);
++}
++
++/**
++ * xe_bo_defrag_kick() - Re-arm the defragmentation worker
++ * @xe: xe device instance
++ *
++ * The defrag worker bails without rescheduling when it cannot take a runtime
++ * PM reference (the device is runtime suspended/suspending). Call this when the
++ * device becomes runtime active again (runtime resume, or a failed runtime
++ * suspend) so the worker is re-armed if BOs are still pending, rather than
++ * polling a wakeup timer while suspended. A no-op if the tracking list is empty
++ * (the next xe_bo_defrag_add() will kick the worker) or while
++ * xe_bo_defrag_suspend() is in effect.
++ */
++void xe_bo_defrag_kick(struct xe_device *xe)
++{
++	guard(spinlock)(&xe->mem.defrag.lock);
++
++	xe_bo_defrag_kick_locked(xe);
+ }
+ 
+ /*
+@@ -1243,9 +1403,14 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 	if (!list_empty(&bo->defrag_link))
+ 		return;
+ 
+-	scoped_guard(spinlock, &xe->mem.defrag.lock) {
+-		if (list_empty(&bo->defrag_link))
+-			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
++	guard(spinlock)(&xe->mem.defrag.lock);
++	if (list_empty(&bo->defrag_link)) {
++		/* Kick the worker when the list transitions to non-empty. */
++		bool kick = list_empty(&xe->mem.defrag.list);
++
++		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
++		if (kick)
++			xe_bo_defrag_kick_locked(xe);
+ 	}
+ }
+ 
+@@ -1292,6 +1457,216 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ 		xe_bo_defrag_remove(bo);
+ }
+ 
++/*
++ * Attempt to defragment a single BO by forcing a move that reallocates its
++ * backing at the device's beneficial order. @budget bounds how many bytes of
++ * new pages the move may (re)allocate; the remainder of the object is completed
++ * by harvesting the old backing, and the BO stays flagged for a later pass. On
++ * return *@consumed holds the bytes actually (re)allocated (0 on failure or
++ * when nothing needed reallocating). *@needs_more is set to true when the move
++ * succeeded but the BO still has sub-beneficial backing (partial upgrade) and
++ * should be revisited; it is computed under the BO lock so the caller does not
++ * need to re-inspect bo->ttm.ttm after the lock is dropped. Returns 0 if the BO
++ * no longer needs to be tracked (either defragmented or no longer eligible), or
++ * a negative error code if the attempt should be retried later.
++ */
++static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
++			    u64 budget, u64 *consumed, bool *needs_more)
++{
++	struct ttm_operation_ctx ctx = {
++		.gfp_retry_mayfail = true,
++		.defrag = true,
++		.defrag_bytes_remaining = budget,
++	};
++	struct ttm_buffer_object *ttm_bo = &bo->ttm;
++	struct ttm_placement placement;
++	struct ttm_place place;
++	int ret = 0;
++
++	*consumed = 0;
++	*needs_more = false;
++
++	xe_bo_lock(bo, false);
++
++	/* Re-check eligibility under the BO lock. */
++	if (!xe_bo_needs_defrag(bo)) {
++		xe_bo_defrag_remove(bo);
++		goto unlock;
 +	}
 +
-+	while (pp->count < count) {
-+		struct page *p = ttm_pool_alloc_page(pool, gfp, order, false);
++	xe_place_from_ttm_type(ttm_bo->resource->mem_type, &place);
++	place.flags |= TTM_PL_FLAG_TEMPORARY;
++	placement.num_placement = 1;
++	placement.placement = &place;
 +
-+		if (!p)
++	/*
++	 * On success the move reallocates the backing at beneficial order and
++	 * drops the BO from the defrag list. On failure the BO keeps its
++	 * original backing and stays on the list for a later retry.
++	 */
++	ret = ttm_bo_validate(ttm_bo, &placement, &ctx);
++
++	/*
++	 * TTM_PL_FLAG_TEMPORARY only lets the new XE_PL_TT resource bypass the
++	 * sys manager's size check while the old and new resources are
++	 * transiently both charged. ttm_resource_init() copied it into the new
++	 * resource's placement, where it would make ttm_resource_compatible()
++	 * reject the resource on the next validate and force a needless move.
++	 */
++	if (!ret)
++		ttm_bo->resource->placement &= ~TTM_PL_FLAG_TEMPORARY;
++
++	/*
++	 * The pool allocator decremented defrag_bytes_remaining as it
++	 * (re)allocated pages, so the unused budget tells us how much was spent.
++	 * Only meaningful when the move succeeded, in which case TTM has
++	 * (re)allocated at least one chunk.
++	 */
++	if (!ret) {
++		s64 spent = (s64)budget - ctx.defrag_bytes_remaining;
++
++		*consumed = spent > 0 ? spent : 0;
++	}
++
++	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
++	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
++
++	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
++		*needs_more = true;
++
++unlock:
++	xe_bo_unlock(bo);
++	return ret;
++}
++
++static void xe_bo_defrag_worker(struct work_struct *w)
++{
++	struct delayed_work *dwork = to_delayed_work(w);
++	struct xe_device *xe =
++		container_of(dwork, struct xe_device, mem.defrag.worker);
++	u64 defrag_bytes = 0;
++	bool requeue = false;
++	int idx;
++
++	if (!drm_dev_enter(&xe->drm, &idx))
++		return;
++
++	if (!xe_pm_runtime_get_if_active(xe)) {
++		/*
++		 * The device is (runtime) suspending/suspended. Do not spin a
++		 * wakeup timer here: the worker is re-armed via
++		 * xe_bo_defrag_kick() once the device is runtime active again
++		 * (runtime resume or a failed runtime suspend), so tracked BOs
++		 * are picked up without polling while suspended.
++		 */
++		drm_dev_exit(idx);
++		return;
++	}
++
++	/*
++	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
++	 * backing per run rather than draining the whole list in one go. Only
++	 * the pages a move actually reallocates are charged - pages harvested
++	 * (borrowed) from the old backing are free and do not count - so the
++	 * budget tracks real defrag work. A single object larger than the
++	 * budget is upgraded in slices across successive runs. Each defrag is
++	 * synchronous and relatively expensive, so bounding the work per run
++	 * keeps the worker from monopolising resources and lets concurrent
++	 * active work make progress; any remaining work is handled by a
++	 * follow-up run scheduled below.
++	 */
++	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
++		struct xe_bo *first, *bo;
++		u64 consumed = 0;
++		bool needs_more = false;
++		int ret;
++
++		scoped_guard(spinlock, &xe->mem.defrag.lock) {
++			bool again;
++
++			/* Progress, reset interval */
++			if (defrag_bytes)
++				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++
++			do {
++				first = list_first_entry_or_null(&xe->mem.defrag.list,
++								 struct xe_bo,
++								 defrag_link);
++				bo = first ? xe_bo_get_unless_zero(first) : NULL;
++				again = first && !bo;
++				if (again)
++					list_del_init(&first->defrag_link);
++			} while (again);
++		}
++
++		if (!bo)
 +			break;
 +
-+		pp->pages[pp->count++] = p;
-+		if (cpages)
-+			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
-+							order);
++		/*
++		 * Bound the per-BO move to the run's remaining byte budget. A
++		 * large object is upgraded in budget-sized slices across runs;
++		 * the slices already upgraded come back as free already-
++		 * beneficial harvests, so each run only spends budget on new
++		 * forward progress.
++		 */
++		ret = xe_bo_defrag_one(xe, bo, XE_BO_DEFRAG_SIZE_LIMIT - defrag_bytes,
++				       &consumed, &needs_more);
++		defrag_bytes += consumed;
++
++		if (ret || needs_more) {
++			scoped_guard(spinlock, &xe->mem.defrag.lock) {
++				if (ret)
++					/*
++					 * Abort the pass and retry the whole
++					 * list later, backing off exponentially
++					 * on every failure.
++					 */
++					xe->mem.defrag.interval_ms =
++						min(xe->mem.defrag.interval_ms * 2,
++						    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
++				else
++					/* Progress, reset interval */
++					xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++			}
++
++			xe_bo_put(bo);
++			requeue = true;
++			break;
++		}
++
++		xe_bo_put(bo);
 +	}
 +
 +	/*
-+	 * Apply the requested caching to every collected page in one shot. On
-+	 * failure the pages' caching is indeterminate, so drop the whole bag
-+	 * (freeing restores write-back) and let the consumer allocate in-line.
++	 * Decide whether to reschedule:
++	 *
++	 *  - The loop hit its per-run limit (defrag_bytes >=
++	 *    XE_BO_DEFRAG_SIZE_LIMIT): we stopped early to spread the work out,
++	 *    so requeue at the default interval (reset here since this run made
++	 *    progress) whenever the list still has entries.
++	 *
++	 *  - The loop aborted on a failed defrag (requeue): retry later at the
++	 *    backed-off interval computed above.
++	 *
++	 *  - The loop drained the list (broke on the empty list): nothing left to
++	 *    do, so stop scheduling. A fresh enqueue will kick the worker again.
 +	 */
-+	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
-+	kvfree(cpages);
-+	if (r) {
-+		unsigned int i;
++	if (defrag_bytes >= XE_BO_DEFRAG_SIZE_LIMIT) {
++		guard(spinlock)(&xe->mem.defrag.lock);
 +
-+		for (i = 0; i < pp->count; i++)
-+			ttm_pool_free_page(pool, tt_caching, order,
-+					   pp->pages[i], false);
-+		pp->count = 0;
++		xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
++		if (!list_empty(&xe->mem.defrag.list))
++			xe_bo_defrag_schedule_locked(xe, false);
++	} else if (requeue) {
++		guard(spinlock)(&xe->mem.defrag.lock);
++
++		xe_bo_defrag_schedule_locked(xe, false);
 +	}
 +
-+	return 0;
++	xe_pm_runtime_put(xe);
++	drm_dev_exit(idx);
 +}
-+EXPORT_SYMBOL(ttm_pool_prealloc_fill);
 +
-+/**
-+ * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
-+ * @pool: The pool the pages came from.
-+ * @pp: Prealloc bag to drain. Consumed pages (< @used) are now owned by the tt.
-+ */
-+void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
-+{
-+	unsigned int i;
-+
-+	for (i = pp->used; i < pp->count; ++i)
-+		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
-+				   false);
-+	kvfree(pp->pages);
-+	pp->pages = NULL;
-+	pp->count = 0;
-+	pp->used = 0;
-+}
-+EXPORT_SYMBOL(ttm_pool_prealloc_fini);
-+
- /**
-  * enum ttm_pool_iter_action - Outcome of a per-order allocation phase
-  * @TTM_POOL_ITER_FILL: A page (@it->p) was acquired; proceed to fill it in.
-@@ -1002,6 +1212,7 @@ struct ttm_pool_alloc_iter {
- 	const struct ttm_operation_ctx *ctx;
- 	struct ttm_pool_alloc_state *alloc;
- 	struct ttm_tt *defrag_old_tt;
-+	struct ttm_pool_prealloc *prealloc;
- 	unsigned int beneficial_order;
- 	gfp_t gfp_flags;
- 	bool defrag_capped;
-@@ -1017,16 +1228,20 @@ struct ttm_pool_alloc_iter {
- };
+ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		      struct ttm_operation_ctx *ctx,
+ 		      struct ttm_resource *new_mem,
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index f6b8b71228c6..ff99bed7089b 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -232,7 +232,11 @@ void xe_bo_unpin_external(struct xe_bo *bo);
+ void xe_bo_unpin(struct xe_bo *bo);
+ void xe_bo_pin_account(struct xe_bo *bo);
+ void xe_bo_unpin_account(struct xe_bo *bo);
+-void xe_bo_defrag_init_early(struct xe_device *xe);
++int xe_bo_defrag_init_early(struct xe_device *xe);
++int xe_bo_defrag_init(struct xe_device *xe);
++void xe_bo_defrag_suspend(struct xe_device *xe);
++void xe_bo_defrag_resume(struct xe_device *xe);
++void xe_bo_defrag_kick(struct xe_device *xe);
+ int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+ 		   struct drm_exec *exec);
  
- /*
-- * Defrag move budget exhausted: the upgrade can make no further progress this
-- * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
-- * entry.
-+ * Defrag move budget exhausted, or the out-of-lock prealloc bag ran dry: the
-+ * upgrade can make no further progress this pass. Snapshot @defrag_capped is
-+ * set only when a byte budget was in force at entry.
-  */
- static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
- {
-+	const struct ttm_pool_prealloc *pp = it->prealloc;
-+
- 	if (!it->defrag_old_tt)
- 		return false;
-+	if (it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0)
-+		return true;
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 67d648833030..637f9e71e78b 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -549,7 +549,9 @@ int xe_device_init_early(struct xe_device *xe)
+ 	if (err)
+ 		return err;
  
--	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
-+	return pp && pp->used >= pp->count;
- }
+-	xe_bo_defrag_init_early(xe);
++	err = xe_bo_defrag_init_early(xe);
++	if (err)
++		return err;
  
- /*
-@@ -1085,7 +1300,8 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
- 		return TTM_POOL_ITER_FILL;
- 
- 	it->order = harvest_order;
--	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order, off, it->alloc);
-+	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order, off,
-+				  it->alloc);
- 	if (r)
- 		return r;
- 
-@@ -1097,11 +1313,13 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
- 
- /*
-  * Acquire a single page for the current order, leaving it in @it->p (NULL on
-- * failure). Tries a same-order pool page, then a fresh system allocation. Fault
-- * injection can force the beneficial-order paths to "fail".
-+ * failure). Tries, in order: a beneficial-order page preallocated outside the
-+ * dma-resv lock (defrag), a same-order pool page, then a fresh system
-+ * allocation. Fault injection can force the beneficial-order paths to "fail".
-  */
- static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
- {
-+	struct ttm_pool_prealloc *pp = it->prealloc;
- 	struct ttm_pool_type *pt;
- 
- 	it->p = NULL;
-@@ -1116,7 +1334,18 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
- 		it->beneficial_order && it->order >= it->beneficial_order &&
- 		should_fail(&beneficial_order_fault_inject, 1);
- 
--	/* First, try to allocate a page from a pool if one exists. */
-+	/*
-+	 * Defrag move: consume a beneficial-order page preallocated outside the
-+	 * dma-resv lock instead of allocating one in-line (which may stall in
-+	 * reclaim/compaction). Falls through once the bag is empty.
-+	 */
-+	if (pp && !it->fail_beneficial && it->order >= it->beneficial_order &&
-+	    pp->used < pp->count) {
-+		it->order = it->beneficial_order;
-+		it->p = pp->pages[pp->used++];
-+		it->page_caching = it->tt->caching;
-+	}
-+
- 	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
- 	if (!it->p && pt && it->allow_pools && !it->fail_beneficial)
- 		it->p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
-@@ -1197,6 +1426,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		.ctx = ctx,
- 		.alloc = alloc,
- 		.defrag_old_tt = restore ? NULL : ctx->defrag_old_tt,
-+		.prealloc = restore ? NULL : ctx->prealloc,
- 		.beneficial_order = ttm_pool_beneficial_order(pool),
- 		.page_caching = tt->caching,
- 		.allow_pools = true,
-@@ -1239,8 +1469,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	     alloc->remaining_pages;
- 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
- 		/*
--		 * Out of defrag budget: harvest the rest of the old tt as-is and
--		 * stop (the tt is re-queued if the remainder is still
-+		 * Out of defrag budget/prealloc: harvest the rest of the old tt
-+		 * as-is and stop (the tt is re-queued if the remainder is still
- 		 * sub-optimal).
- 		 */
- 		if (ttm_pool_iter_defrag_exhausted(&it)) {
-@@ -1257,7 +1487,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		if (r == TTM_POOL_ITER_RETRY)
- 			continue;
- 
--		/* Acquire a page (pool / system) for this order. */
-+		/* Acquire a page (prealloc / pool / system) for this order. */
- 		ttm_pool_iter_acquire_page(&it);
- 		if (!it.p) {
- 			r = ttm_pool_iter_lower_order(&it);
-@@ -1292,6 +1522,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		it.alloc_count++;
- 	}
+ 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
+ 						       WQ_MEM_RECLAIM);
+@@ -1062,6 +1064,15 @@ int xe_device_probe(struct xe_device *xe)
+ 	if (err)
+ 		return err;
  
 +	/*
-+	 * A defrag move that (re)allocated nothing - e.g. an empty or
-+	 * unconsumable prealloc bag - would merely re-borrow the whole old tt.
-+	 * Fail it rather than commit a zero-progress move that still unmaps
-+	 * user mappings and triggers driver move/rebind work.
++	 * Register the defrag worker teardown now that the migrate contexts it
++	 * depends on are initialized, so devm's reverse-order cleanup stops the
++	 * worker before those contexts are torn down.
 +	 */
-+	if (it.defrag_old_tt && !it.alloc_count) {
-+		r = -ENOMEM;
-+		goto error_free_all;
-+	}
++	err = xe_bo_defrag_init(xe);
++	if (err)
++		return err;
 +
- 	r = ttm_pool_apply_caching(alloc);
- 	if (r)
- 		goto error_free_all;
-@@ -1345,7 +1586,7 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		return -EINVAL;
+ 	err = xe_pagefault_init(xe);
+ 	if (err)
+ 		return err;
+@@ -1445,9 +1456,12 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+ 	u8 id;
+ 	int err;
  
- 	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
--	ttm_pool_alloc_state_init(tt, &alloc);
-+	ttm_pool_alloc_state_init(pool, tt, &alloc);
- 	alloc.defrag_bytes_remaining = ctx->defrag_bytes_remaining;
- 
- 	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-@@ -1353,6 +1594,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	/* Report the unused defrag budget back to the caller. */
- 	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
- 
-+	if (!ret)
-+		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
++	/* No defrag moves (GPU copies) while suspending or across FLR. */
++	xe_bo_defrag_suspend(xe);
 +
- 	return ret;
- }
- EXPORT_SYMBOL(ttm_pool_alloc);
-@@ -1384,7 +1628,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		gfp_t gfp = GFP_KERNEL | __GFP_NOWARN;
+ 	err = xe_pxp_pm_suspend(xe->pxp);
+ 	if (err)
+-		return err;
++		goto err_defrag;
  
- 		tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
--		ttm_pool_alloc_state_init(tt, &alloc);
-+		ttm_pool_alloc_state_init(pool, tt, &alloc);
- 		if (ctx->gfp_retry_mayfail)
- 			gfp |= __GFP_RETRY_MAYFAIL;
+ 	xe_late_bind_pm_suspend(&xe->late_bind);
  
-@@ -1414,11 +1658,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			kfree(tt->restore);
- 			tt->restore = NULL;
- 
-+			tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
- 			return 0;
- 		}
- 	}
- 
--	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
-+	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
-+	if (!ret)
-+		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
-+
-+	return ret;
+@@ -1489,6 +1503,8 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
+ err_display:
+ 	xe_display_pm_resume(xe);
+ 	xe_pxp_pm_resume(xe->pxp);
++err_defrag:
++	xe_bo_defrag_resume(xe);
+ 	return err;
  }
  
- /**
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 4ab67d6a926e..3055cc411d73 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -237,6 +237,19 @@ struct ttm_operation_ctx {
- 	 * @defrag_old_tt is set.
- 	 */
- 	s64 defrag_bytes_remaining;
-+	/**
-+	 * @prealloc: Pages preallocated outside the dma-resv lock for a defrag
-+	 * move. The pool allocator consumes these instead of allocating fresh
-+	 * beneficial-order pages under the lock, moving the (potentially
-+	 * reclaim/compaction stalling) high-order allocations out of the
-+	 * critical section. NULL means allocate in-line as usual. The pool
-+	 * never allocates in-line once the bag is drained: the remainder is
-+	 * harvested from the old tt as-is, and a defrag move that allocates no
-+	 * chunk fails with -ENOMEM. The allocator consumes it for
-+	 * beneficial-order chunks of any populate; drivers only set it for a
-+	 * defrag move.
-+	 */
-+	struct ttm_pool_prealloc *prealloc;
- 	/**
- 	 * @resv: Reservation object to be used together with
- 	 * @allow_res_evict.
-diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-index 429f4f987a19..3f2e51151af9 100644
---- a/include/drm/ttm/ttm_pool.h
-+++ b/include/drm/ttm/ttm_pool.h
-@@ -81,6 +81,35 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		   struct ttm_operation_ctx *ctx);
- void ttm_pool_free(struct ttm_pool *pool, struct ttm_tt *tt);
+@@ -1582,5 +1598,7 @@ int xe_device_resume(struct xe_device *xe, bool flr)
  
-+/**
-+ * struct ttm_pool_prealloc - Pages preallocated outside the dma-resv lock
-+ * @pages: Array of @count beneficial-order pages (or fewer if a fill fell
-+ *         short); each entry is the head page of a 1 << @order chunk.
-+ * @order: Page order of every preallocated chunk.
-+ * @caching: CPU caching applied to the pages, so leftovers can be restored
-+ *           to write-back before being freed.
-+ * @count: Number of valid entries in @pages.
-+ * @used: Number of entries already consumed by the pool allocator.
-+ *
-+ * Defrag pages are interchangeable, so only a count of beneficial-order chunks
-+ * is needed. ttm_pool_prealloc_fill() populates this outside the lock and
-+ * __ttm_pool_alloc() drains it; any unused tail is released by
-+ * ttm_pool_prealloc_fini().
-+ */
-+struct ttm_pool_prealloc {
-+	struct page **pages;
-+	unsigned int order;
-+	enum ttm_caching caching;
-+	unsigned int count;
-+	unsigned int used;
-+};
-+
-+int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
-+			   struct ttm_pool_prealloc *pp, unsigned int count);
-+void ttm_pool_prealloc_fini(struct ttm_pool *pool,
-+			    struct ttm_pool_prealloc *pp);
-+unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool);
-+
- void ttm_pool_init(struct ttm_pool *pool, struct device *dev,
- 		   int nid, unsigned int alloc_flags);
- void ttm_pool_fini(struct ttm_pool *pool);
-diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
-index 55c35bcf134d..6e82d0309b05 100644
---- a/include/drm/ttm/ttm_tt.h
-+++ b/include/drm/ttm/ttm_tt.h
-@@ -135,6 +135,13 @@ struct ttm_tt {
- 	enum ttm_caching caching;
- 	/** @restore: Partial restoration from backup state. TTM private */
- 	struct ttm_pool_tt_restore *restore;
-+	/**
-+	 * @nr_suboptimal_pages: Number of pages backed below the pool's
-+	 * beneficial order. Recorded by the pool allocator after populate; a
-+	 * defrag pass reads it to size its out-of-lock preallocation rounding
-+	 * up. Only relavent if TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED is set.
-+	 */
-+	u32 nr_suboptimal_pages;
- };
+ 	xe_late_bind_pm_resume(&xe->late_bind);
  
- /**
-@@ -201,6 +208,17 @@ static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt *tt)
- 	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++	xe_bo_defrag_resume(xe);
++
+ 	return 0;
  }
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index 0d09cb5bd2d5..f64f19c85c71 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -337,6 +337,23 @@ struct xe_device {
+ 			spinlock_t lock;
+ 			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
+ 			struct list_head list;
++			/**
++			 * @mem.defrag.worker: Delayed worker that walks
++			 * @mem.defrag.list trying to reallocate BO backing
++			 * store at the device's beneficial order.
++			 */
++			struct delayed_work worker;
++			/**
++			 * @mem.defrag.interval_ms: Reschedule interval for
++			 * @mem.defrag.worker, in milliseconds.
++			 */
++			unsigned int interval_ms;
++			/**
++			 * @mem.defrag.suspended: The device is suspending,
++			 * suspended or undergoing FLR; @mem.defrag.worker must
++			 * not be queued. Protected by @mem.defrag.lock.
++			 */
++			bool suspended;
+ 		} defrag;
+ 	} mem;
  
-+/**
-+ * ttm_tt_suboptimal_pages() - Pages backed below the pool's beneficial order
-+ * @tt: The struct ttm_tt.
-+ *
-+ * Return: Number of pages a defrag move would (re)allocate at beneficial order.
-+ */
-+static inline u32 ttm_tt_suboptimal_pages(const struct ttm_tt *tt)
-+{
-+	return tt->nr_suboptimal_pages;
-+}
+diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
+index f73f68bd449b..a0c2ec7aa468 100644
+--- a/drivers/gpu/drm/xe/xe_pm.c
++++ b/drivers/gpu/drm/xe/xe_pm.c
+@@ -387,6 +387,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
+ 		struct xe_validation_ctx ctx;
+ 
+ 		reinit_completion(&xe->pm_block);
++		/* Don't defrag BOs we are about to evict or tear down under. */
++		xe_bo_defrag_suspend(xe);
+ 		if (!xe_pm_needs_bo_evict(xe, action == PM_HIBERNATION_PREPARE))
+ 			break;
+ 
+@@ -414,6 +416,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
+ 	case PM_POST_SUSPEND:
+ 		complete_all(&xe->pm_block);
+ 		xe_pm_wake_rebind_workers(xe);
++		/* Also covers a suspend aborted after PM_*_PREPARE. */
++		xe_bo_defrag_resume(xe);
+ 		if (!xe_pm_needs_bo_evict(xe, action == PM_POST_HIBERNATION))
+ 			break;
+ 
+@@ -606,6 +610,12 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
+ 	xe_display_pm_runtime_resume(xe);
+ 	xe_pxp_pm_resume(xe->pxp);
+ out:
++	/*
++	 * The runtime PM core puts the device back to active without calling
++	 * xe_pm_runtime_resume(), so re-arm a defrag worker that bailed while
++	 * we were suspending.
++	 */
++	xe_bo_defrag_kick(xe);
+ 	xe_rpm_lockmap_release(xe);
+ 	xe_pm_write_callback_task(xe, NULL);
+ 	return err;
+@@ -689,6 +699,8 @@ int xe_pm_runtime_resume(struct xe_device *xe)
+ 	if (xe->d3cold.allowed)
+ 		xe_late_bind_pm_resume(&xe->late_bind);
+ 
++	xe_bo_defrag_kick(xe);
 +
- /**
-  * ttm_tt_create
-  *
+ out:
+ 	xe_rpm_lockmap_release(xe);
+ 	xe_pm_write_callback_task(xe, NULL);
 -- 
 2.34.1
 
