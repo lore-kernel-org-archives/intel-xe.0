@@ -2,43 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD131606A331
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 00:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B64E606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 00:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxik1oym
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UsEGpBrR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9A42D10FE4E;
-	Wed,  2 Dec 2026 00:23:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6FDF510FE26;
- Wed,  2 Dec 2026 00:23:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E7A7145363;
- Wed,  2 Dec 2026 00:23:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9616F1F0089B;
- Wed,  2 Dec 2026 00:23:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796170987;
- bh=IWlaht6Ruam1+wOYLCX2swkO7i5M7DjBsbIUxcrifYg=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Vxik1oymolBUBvqG3qY08dXcQiIu+R76TKuVU9MhRuJqdtZjcVoCogQ3Jn67yQCsS
- PTgJ8TDt+NXVXXEwdUAkxDHnL5URtOI2nVV3wp3+MdY0cQj9D+c0vLs1PvO2YGsPQa
- UHQw/aWDsR/fJ4igLv/ebAUP7JYmzL+Obr2io6RPZl9qk1mZDQqOZT5c/ZzXwW4JDa
- UEmjVfknLkEkOlszkZAcoEGvla76PKh47fLQxhz0XReOpKyh6FCXrngUXH28VRyHv/
- MXSPsfCtQ6yyh4TBMOn19cWrA9ov1r0bVBd5UKZnArci+RHaO0a+bX0MOp25YPGVOI
- 1GKECnG2FS0Bw==
-Message-ID: <sashiko-outbox-244495@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 09/33] drm/ttm: Preallocate beneficial-order defrag
- pages outside the lock
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261201234915.3305331-10-matthew.brost@intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-10-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 00:23:07 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 61C0710FE65;
+	Wed,  2 Dec 2026 00:24:27 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D13110FE52
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 00:24:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796171061; x=1827707061;
+ h=from:subject:date:message-id:mime-version:
+ content-transfer-encoding:to:cc;
+ bh=gBgzgzvm8DdbxR+lwyOey0+HJq6pA61plEAGsww4fdA=;
+ b=UsEGpBrRsNGoQ3ITx0Bf+uyUSo5e3w5dZCpy631YqCs9zXQaB+YoBxXf
+ tKbLNq4yp0NVzt+rAkVMQYK5/Ib78c3goagmcr4zqJOXJki7QvwTd1z9S
+ m6X57Z7bf3UlfzVaOwimGoz+ilqclhG/hbUgfqdI+HN+s2SEZ2aR5WXHl
+ dHg1gKMMia40TKo1W3ra9GsROJJi3s6gtjtxdpUxZmTu7P094P0xItEHe
+ Hw1PbtR2v+lbaMKrcUXelRocOWbtar7pTqb7iUu1+nllYsws9ptVC9BkD
+ ejoXPYKG7BAZ7+j6qIVdKWLsCvakBRlDNjd+qh7N42RyPWeXdpNxcAcSb g==;
+X-CSE-ConnectionGUID: okvh7yPgSSyWVbDc296kKg==
+X-CSE-MsgGUID: bRvdpYD3TxiKM0Oev2R7cg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5013880"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5013880"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 16:24:21 -0800
+X-CSE-ConnectionGUID: 7ej4lSFnReCAomN3/ON05A==
+X-CSE-MsgGUID: McWRqvGuTvWqN2/zM/G5zA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="15349781"
+Received: from mdroper-desk1.fm.intel.com (HELO [127.0.1.1]) ([10.121.64.167])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 16:24:21 -0800
+From: Matt Roper <matthew.d.roper@intel.com>
+Subject: [PATCH 0/2] Reduce duplicate code for simple configfs attributes
+Date: Tue, 01 Dec 2026 16:23:47 -0800
+Message-Id: <20261201-configfs_simplify-v1-0-c90660854833@intel.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABNlD2sC/x3MTQqAIBBA4avIrBN0ohZdJSL6GWugVByIIrx70
+ vJbvPeCUGIS6NQLiS4WDr7AVgqWffIbaV6LAQ22Fo3VS/CONyej8BkPdo9eDSFiM1M711C6mMj
+ x/T/7IecPOoh6sWMAAAA=
+To: intel-xe@lists.freedesktop.org
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Stuart Summers <stuart.summers@intel.com>, 
+ Matt Roper <matthew.d.roper@intel.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1472;
+ i=matthew.d.roper@intel.com; h=from:subject:message-id;
+ bh=oHzRsqFj93rlIiNT2fmYGlg8NvQhyRwMbJPSD/+C+Ro=;
+ b=owEBbQKS/ZANAwAKAU15JAXIcpAEAcsmYgBrD2Us7n/tVWg6tjTpLbv3NhEUkIfPOgd9J+HUi
+ iW+i1wIVpyJAjMEAAEKAB0WIQTCZ8MJRH/rTz8hbaxNeSQFyHKQBAUCaw9lLAAKCRBNeSQFyHKQ
+ BFSUD/0eIuj7Ez0BPq8W0j/I5DebSZIWypaFIr/Gu/vTKh6bBVni1lUgfbwfVmsrlqiMNzmhM9F
+ DGoODZ1Fzy1agaTTfoE4cQ6iiQxgg20Jrv5kpmyBPG7L9VbfEpptkoggQ2E4p9MkdM3/ILe717s
+ 1vfCMfX2nLJ7qoQ3v5McI5iKHtHdU8wTumw5keKY/hWR4U0YEyA/QZFghIb1LxDYbzsimVknids
+ kGOB/+CAqe+MikcSIcByXmdcZ7mqMBKFWNMQW8sR9iqAq+yeS+KbrYrOw63CfNKt6Of2Vm3E2Bk
+ wXlAO9AFgKORXe9x3na337r1+EQAzP5HKM2zmPkacgFczBdBdQz+CRGGcTrLVajtbzJuufWBDek
+ 1MZpa1GD3Uu4PxrJ05doxTNCI0h/xeELOmimm1RefoXAUjZmm4Hw24cf44+WPvmgIwxGaM1XtVW
+ ECcrnoOdUlmwT3oJtQVknqcnwXTL4olgXxXmtjPVN70wHyirKc3lGW3tH3BTp+z200fY34jVuDt
+ nd60R5pqFHOxj4Lqm6T1+/1a7yXWD1Smdx0T/MVaQe7rsJtSxAlSOt5KWquF2SQks29/m08rqh6
+ yKT3zUHWi4QakTnZrnGMf9hZMeLUT5nJpt9pdr2JF1H8RYx02eZMAFobpelwAQRMlm1K2S0AyEG
+ K2UZUyd+Kx1QW2g==
+X-Developer-Key: i=matthew.d.roper@intel.com; a=openpgp;
+ fpr=C267C309447FEB4F3F216DAC4D792405C8729004
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,266 +81,45 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/ttm: lost nr_suboptimal_pages in restore->snapshot_alloc
-  on restore retry
-- [Medium] drm/ttm: nr_suboptimal_pages counts unupgradable unaligned
-  tail chunks
-- [Medium] drm/ttm: ttm_pool_iter_harvest_rest() succeeds with zero
-  allocated pages
-- [Medium] drm/ttm: ttm_pool_prealloc_fill() and fini() bypass WC/UC
-  page pools
---
+Many of our configfs attributes representing simple integer or boolean
+values have nearly duplicate implementations, both for the getter/setter
+filesystem callbacks, and for the general lookup functions which expose
+the underlying values to the rest of the Xe driver.  We expect many more
+"simple" configfs attributes to show up in the future, so let's move
+some of the common boilerplate into macros that can generate the common
+code in a consistent manner.  This will avoid minor behavioral
+inconsistencies or copy/paste errors like we've had in the past that are
+easy to overlook.
 
-commit 9332f88fafed52e6cb7db307cefb6601ea48bda1
-Author: Matthew Brost <matthew.brost@intel.com>
+These patches are mostly just refactoring, but there is one slight
+functional change introduced here --- the enable_vram_page_offline
+attribute now prints out as 0/1 in the same manner as our other boolean
+attributes, rather than breaking the pattern by printing yes/no strings.
 
-drm/ttm: Preallocate beneficial-order defrag pages outside the lock
+Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
+---
+Matt Roper (2):
+      drm/xe/configfs: Reduce attribute getters/setters duplication via macros
+      drm/xe/configfs: Consolidate duplicated configfs lookup boilerplate
 
-This commit adds out-of-lock preallocation of beneficial-order pages with
-bulk CPU caching updates for TTM defragmentation moves, and tracks the
-number of sub-optimal pages on each ttm_tt to size the preallocation.
+ drivers/gpu/drm/xe/xe_configfs.c | 318 +++++++++++----------------------------
+ 1 file changed, 85 insertions(+), 233 deletions(-)
+---
+base-commit: f41e77417fa4877273fbd673b967e0571e1421c6
+change-id: 20261201-configfs_simplify-d0e2225be6b3
 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 9e95e368ff829..7dcc79458b5ee 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+Best regards,
+-- 
+Matt Roper
+Graphics Software Engineer
+Linux GPU Platform Enablement
+Intel Corporation
 
-[ ... ]
-
-> @@ -903,6 +909,9 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_t=
-t, unsigned int order,
-> =20
->  	alloc->caching_divide =3D alloc->pages;
-> =20
-> +	if (order < beneficial_order)
-> +		alloc->nr_suboptimal_pages +=3D 0x1 << order;
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Does counting every chunk with order < beneficial_order here (and in
-__ttm_pool_alloc() and ttm_pool_restore_and_alloc()) include the trailing
-unaligned tail of a BO whose size is not a multiple of
-1 << beneficial_order?
-
-Chunks in the final partial region beyond
-round_down(tt->num_pages, 1UL << beneficial_order) can never be upgraded to
-beneficial_order because ttm_pool_alloc_find_order() caps the order to
-__fls(alloc->remaining_pages).  Including those tail pages in
-tt->nr_suboptimal_pages causes callers that round
-ttm_tt_suboptimal_pages() up to beneficial-order chunks to preallocate,
-remap caching on, and then tear down one extra beneficial-order chunk on
-every defrag pass that __ttm_pool_alloc() can never consume.
-
-[ ... ]
-
-> @@ -961,6 +971,173 @@ static int ttm_pool_harvest_remaining(struct ttm_po=
-ol *pool,
->  	return 0;
->  }
-> =20
-
-[ ... ]
-
-> +	while (pp->count < count) {
-> +		struct page *p =3D ttm_pool_alloc_page(pool, gfp, order, false);
-> +
-> +		if (!p)
-> +			break;
-> +
-> +		pp->pages[pp->count++] =3D p;
-> +		if (cpages)
-> +			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
-> +							order);
-> +	}
-> +
-> +	/*
-> +	 * Apply the requested caching to every collected page in one shot. On
-> +	 * failure the pages' caching is indeterminate, so drop the whole bag
-> +	 * (freeing restores write-back) and let the consumer allocate in-line.
-> +	 */
-> +	r =3D ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
-> +	kvfree(cpages);
-> +	if (r) {
-> +		unsigned int i;
-> +
-> +		for (i =3D 0; i < pp->count; i++)
-> +			ttm_pool_free_page(pool, tt_caching, order,
-> +					   pp->pages[i], false);
-> +		pp->count =3D 0;
-> +	}
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL(ttm_pool_prealloc_fill);
-> +
-> +/**
-> + * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
-> + * @pool: The pool the pages came from.
-> + * @pp: Prealloc bag to drain. Consumed pages (< @used) are now owned by=
- the tt.
-> + */
-> +void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_preal=
-loc *pp)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i =3D pp->used; i < pp->count; ++i)
-> +		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
-> +				   false);
-> +	kvfree(pp->pages);
-> +	pp->pages =3D NULL;
-> +	pp->count =3D 0;
-> +	pp->used =3D 0;
-> +}
-> +EXPORT_SYMBOL(ttm_pool_prealloc_fini);
-
-[Severity: Medium]
-Do ttm_pool_prealloc_fill() and ttm_pool_prealloc_fini() intentionally
-bypass the TTM page pools for write-combined and uncached allocations?
-
-Unlike ttm_pool_iter_acquire_page(), ttm_pool_prealloc_fill() allocates
-fresh write-back pages from the buddy allocator via ttm_pool_alloc_page()
-and runs set_pages_array_wc() or set_pages_array_uc() instead of first
-taking already-cached beneficial-order pages from ttm_pool_select_type() /
-ttm_pool_type_take().  In addition, when the prealloc bag is short or
-exhausted, ttm_pool_iter_defrag_exhausted() stops the loop before
-__ttm_pool_alloc() can take available beneficial-order pages from the pool.
-On teardown, ttm_pool_prealloc_fini() frees unconsumed chunks through
-ttm_pool_free_page(), which calls set_pages_wb() individually per chunk on
-x86 rather than returning them to the pool via ttm_pool_type_give().
-
-[ ... ]
-
-> @@ -1006,16 +1184,20 @@ struct ttm_pool_alloc_iter {
->  };
-> =20
->  /*
-> - * Defrag move budget exhausted: the upgrade can make no further progres=
-s this
-> - * pass. Snapshot @defrag_capped is set only when a byte budget was in f=
-orce at
-> - * entry.
-> + * Defrag move budget exhausted, or the out-of-lock prealloc bag ran dry=
-: the
-> + * upgrade can make no further progress this pass. Snapshot @defrag_capp=
-ed is
-> + * set only when a byte budget was in force at entry.
->   */
->  static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_i=
-ter *it)
->  {
-> +	const struct ttm_pool_prealloc *pp =3D it->prealloc;
-> +
->  	if (!it->defrag_old_tt)
->  		return false;
-> +	if (it->defrag_capped && it->alloc->defrag_bytes_remaining <=3D 0)
-> +		return true;
-> =20
-> -	return it->defrag_capped && it->alloc->defrag_bytes_remaining <=3D 0;
-> +	return pp && pp->used >=3D pp->count;
->  }
-
-[Severity: Medium]
-If ctx->prealloc is passed with pp->count =3D=3D 0 (or is exhausted before =
-any
-new chunk is allocated, so it.alloc_count =3D=3D 0), does
-ttm_pool_iter_defrag_exhausted() cause __ttm_pool_alloc() to succeed after
-borrowing 100% of defrag_old_tt?
-
-When ttm_pool_iter_defrag_exhausted() returns true on the first iteration,
-__ttm_pool_alloc() calls ttm_pool_iter_harvest_rest() and returns 0 with
-it.alloc_count =3D=3D 0, unlike ttm_pool_iter_lower_order() which returns
--ENOMEM when it->alloc_count =3D=3D 0.  Committing a zero-progress defrag m=
-ove
-still unmaps userspace mappings, runs driver move/rebind callbacks, and
-re-flags TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED.  This also contradicts the
-ttm_pool_prealloc_fill() and ctx->prealloc comments stating that the pool
-falls back to in-line allocation when a fill falls short.
-
-[ ... ]
-
-> @@ -1262,6 +1459,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, =
-struct ttm_tt *tt,
->  			alloc->defrag_bytes_remaining -=3D
->  				(s64)(1UL << it.order) << PAGE_SHIFT;
-> =20
-> +		if (it.order < it.beneficial_order)
-> +			alloc->nr_suboptimal_pages +=3D 0x1 << it.order;
->  		it.alloc_count++;
->  	}
-> =20
-> @@ -1326,6 +1525,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct tt=
-m_tt *tt,
->  	/* Report the unused defrag budget back to the caller. */
->  	ctx->defrag_bytes_remaining =3D alloc.defrag_bytes_remaining;
-> =20
-> +	if (!ret)
-> +		tt->nr_suboptimal_pages =3D alloc.nr_suboptimal_pages;
-> +
->  	return ret;
->  }
->  EXPORT_SYMBOL(ttm_pool_alloc);
-> @@ -1378,6 +1580,15 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *po=
-ol, struct ttm_tt *tt,
-> =20
->  			if (ret)
->  				return ret;
-> +
-> +			/*
-> +			 * __ttm_pool_alloc() counts each freshly (re)allocated
-> +			 * chunk against nr_suboptimal_pages, but a chunk whose
-> +			 * backup copy was interrupted and is finished here
-> +			 * resumes past that loop, so account for it directly.
-> +			 */
-> +			if (restore->order < ttm_pool_beneficial_order(pool))
-> +				alloc.nr_suboptimal_pages +=3D 1U << restore->order;
->  		}
->  		if (!alloc.remaining_pages) {
->  			ret =3D ttm_pool_apply_caching(&alloc);
-
-[Severity: Medium]
-Does updating alloc.nr_suboptimal_pages after ttm_pool_restore_commit() in
-__ttm_pool_alloc() and ttm_pool_restore_and_alloc() lose that count from
-restore->snapshot_alloc if a later step in the restore fails?
-
-ttm_pool_restore_commit() saves the post-commit state before returning:
-
-drivers/gpu/drm/ttm/ttm_pool.c:ttm_pool_restore_commit() {
-	...
-	ttm_pool_allocated_page_commit(restore->alloced_page, restore->first_dma,
-				       alloc, nr);
-	if (restore->page_caching =3D=3D alloc->tt_caching || PageHighMem(restore-=
->alloced_page))
-		alloc->caching_divide =3D alloc->pages;
-	restore->snapshot_alloc =3D *alloc;
-	restore->alloced_pages +=3D nr;
-	...
-}
-
-Because both callers increment alloc.nr_suboptimal_pages only after
-ttm_pool_restore_commit() returns, restore->snapshot_alloc retains the old
-nr_suboptimal_pages value.  If a subsequent chunk fails allocation (or is
-interrupted on its first page in ttm_pool_restore_commit()), retrying
-ttm_pool_restore_and_alloc() reloads alloc =3D restore->snapshot_alloc and
-drops the committed chunk's suboptimal page count, which can leave
-tt->nr_suboptimal_pages undercounted or 0 even when
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED is set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201234915.3305=
-331-1-matthew.brost@intel.com?part=3D9
