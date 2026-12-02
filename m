@@ -2,161 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9050B606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 00:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50E5606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 00:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjiphrJH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gw2lyoUK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5384910EB10;
-	Wed,  2 Dec 2026 00:19:24 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 62EE510EB10
- for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 00:19:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796170758; x=1827706758;
- h=from:to:subject:date:message-id:references:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=ZeTgNMgNLOgOQg65yWrfDkfEcS/f420xnCpnhw75yx8=;
- b=FjiphrJHDfOpkYixCJ9cjnkFeGx7qL7+vMs52expaG9/CAJcX0enK4nX
- XZGE9dNpb2cPcWZpiUKsxt93RiU+6dl1SydIstbzVAdrQAHi0/hke4QxN
- +4CXJKpd05GNePVfJ9DYvgzmdwkArICRMavw1616dkchkUc2uQWHCNJzS
- CKoHwVdWyfy7eQ5sbTZnoLaVhqp9Rhjft/YpWqm2ViUhPOvFoPi/G8aDw
- 3S+lVicIRS+SsDgljeqpKeMkzs264+xZlbV3xSV3q7RAUGalu9kKDyT15
- JXaGtjK4j7l/M0zlPG/FMiogUaLVZxOjomRwGUDkibNwpMEXhY76Ymx0f A==;
-X-CSE-ConnectionGUID: q5vXhtgsS9SLZxZGH2oKeA==
-X-CSE-MsgGUID: ph34ckaQTeKPkG9oUxS/Pw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5013442"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5013442"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 16:18:57 -0800
-X-CSE-ConnectionGUID: kS8XRynGSqyaDfh8Rzz03g==
-X-CSE-MsgGUID: gZpJia0NSM6yht5dYoFegw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13872774"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 16:18:57 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 16:18:56 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 16:18:56 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.0) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 16:18:56 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g3ogH8T4QI/fLB3AvUTYS2MB20WkhQ06uWzXn1m7jy0MJz0oxbAkBiersA34uThRN57bBT+biWTtqpdF/6CrGbSkEkCbsFaY3ox8EAsdVT2A0SQ0d7c6nj0Ult9lk3pTyisCT/P9NkPyrirTUo6U+K9pvc1D5jk92nuZOuYjItZz2NEXIPAdTUTHgF9n721ujOq7W5S1Esn0DA+ixDwMnWUtxCRag6XDEQgy558/kjwpi+pTAqF4p3DQ7nhIeZYJ+VigRw1gcZ2AxUgYtLyC90u//cnVUfd7nhHxqyY6sYQu1AfH6NESyeaGWdcuGZasBoOeaXXuF+lqhvj2VlGw9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZeTgNMgNLOgOQg65yWrfDkfEcS/f420xnCpnhw75yx8=;
- b=HV2zoqtZGAxxD8pz7IhX4i+KqZ7nn/RU7RPTniyScT7EGKO678yyG4rznCz19Tb7DBZJz1Ozf0c3GkiwIZdEmMjZppQw+qyUcy3MrPy1TYsAKQHr4UX/ZIRBEy5rZNT7UvALdiqY4gr9CTKJhCAEprNWDzrBzNaeoeDIA5vMo3YGCKgYskSjXx4jOUqVroCPUHj7Luqu/Rqr5XR0oMDerGuybfxGxMhXjMMYRxig1LgLDIWqiUWZAWwyLKaTU1ct0WOhfE5sHHLBWOubT3a3NxlZMC1PZrTNawKhFSC7bJESitmrbBbbdULzvPUp9xDDDPhDMFa3aEMZfW1w1dcbPw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from IA3PR11MB013943.namprd11.prod.outlook.com
- (2603:10b6:208:548::8) by LV2PR11MB900551.namprd11.prod.outlook.com
- (2603:10b6:408:424::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 00:18:54 +0000
-Received: from IA3PR11MB013943.namprd11.prod.outlook.com
- ([fe80::1766:4eec:eeb0:13c2]) by IA3PR11MB013943.namprd11.prod.outlook.com
- ([fe80::1766:4eec:eeb0:13c2%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 00:18:54 +0000
-From: "Bai, Zongyao" <zongyao.bai@intel.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-Subject: RE: [RESEND PATCH v3 2/3] drm/xe/forcewake: flush delayed release at
- power and teardown boundaries
-Thread-Topic: [RESEND PATCH v3 2/3] drm/xe/forcewake: flush delayed release at
- power and teardown boundaries
-Thread-Index: AQHdgejPPSh9Ajk58UifhDQzPlbeLrdI0nOAgAAOilA=
-Date: Wed, 2 Dec 2026 00:18:54 +0000
-Message-ID: <IA3PR11MB013943985E300CE17464A568ECE04C2@IA3PR11MB013943.namprd11.prod.outlook.com>
-References: <20261201230744.680448-1-zongyao.bai@intel.com>
- <20261201230744.680448-3-zongyao.bai@intel.com>
- <sashiko-outbox-244380@kernel.org>
-In-Reply-To: <sashiko-outbox-244380@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA3PR11MB013943:EE_|LV2PR11MB900551:EE_
-x-ms-office365-filtering-correlation-id: 7e52c100-b620-423a-6f09-08df5009d984
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|1800799024|23010399003|366016|22082099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|5023799004|11063799006|4143699003|18002099003|6133799003;
-x-microsoft-antispam-message-info: jv2dh1HYXzl8vTbREAu5Exy1yKyVxLUM8hfcH2jpy50LGc4pAJykarKTRl2GGIOHK+enGkFBdjLUZh2lA+MR8sHZtWIyivSynuGUM+J50vJ7FzRwffS1y9Pcacd4WemyaT4SDzyuuXWmQWRRoDhMeriyQLcGsJExQo1ujv5WcwD2dJZ2GfVe1rlmXSB/59taiad6GQZNS0zfCBZTreNjeU7zF4J1EKuO/Toq4c0BwDWTNEIZe6BcGVU5zNUOER1ztvtWYe7E+iZ0i1dkcmtz2ywOEymSwBCCFpWoL6zzD5tHRuhkBwzTodkP3RU5dKOZcmahvI+FFTNJhp0/Al6IvuPXreR7sjGzDBefYO5hxJy7ksiexqIPMzkEcOy4mHBBFXwJqnm1JZROno3Y6KDYUu2dN5Ms6YgB6XLwl6vCaKNrNLpyX3+408Ym9qeuj9fwYuX9eKqeD8OXpE4uha8LnjRSbPOSNaEcm8kplj2OvEvUsYn52GM4s+Xnth5d3Dl5MQSi2UYjEb5eLs8J7S8UOLOQdPSMRJ5HIW7HogmOPxrQzhwjjU9uuA1H9OgMpxDAMOU9IyaTm3XT044R4aZf/O1kn9cj8EeUlxR7iSP516VxF4BIuVmdJUocQ56bjkxDko+IrLVDkdghrGTqWmi0+1t3J3AJ89Fzg/NWgpb+CjU=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA3PR11MB013943.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(4143699003)(18002099003)(6133799003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?VTVhL1YzLzdVV0dEc3dDbEJZMVROcS8vUENCeXB5eGsyRXhKSVcva2txYXA3?=
- =?utf-8?B?TG9idmRGSEwzMENGNzR5bEk4VUtrSFlCemJKczVyaTA4Z1dYR3ZFYkFTK3ZM?=
- =?utf-8?B?Ry9Cd1VlWEptVU5CUjc4SlBFQVJzWDM1RVhsdmhhSFI1ZWlPQmdYNjE0NElj?=
- =?utf-8?B?Z09nditLMHI4STk5UWR5eWgreTFaMTVOWEgzUFowbVdzOTdHTklsVW5YMXk4?=
- =?utf-8?B?SEhzajJ6bnh6M1MrMElHdUFTczd0bldqRkRIWHczVEVhUXNLNnNMeFNtdkxj?=
- =?utf-8?B?SCtlbFFnUVdCT21oUE5EeWdlTHE4SGFzcW1wazlQYjdkOVNlV2xvZVdoaDFr?=
- =?utf-8?B?bWdVUU4zc3YyMmpsRTBTTU5UT0orWXczamVoTmVtdUVFUUt1MGdRbDBEQlI4?=
- =?utf-8?B?MStZSEkrWm4yZkhld0c1R1hma2VNbE9ZZUw2Q21HRno0T3lJaGs4Zk1xaldX?=
- =?utf-8?B?Wjl3cU92S0M4VHZOaW8yYmg3QmNCWVZlZWhNVXprWE5NVDkzNHhFZkZYRHpF?=
- =?utf-8?B?Z1hDTjR6Uk0zdnowSUpMdEk0TWJTNE8yYlNQODJjaDlxRUhaamxOaENueUtF?=
- =?utf-8?B?T2ZBejN2cUlrWEhScStXdVVtSXZaRGd4OHlJOUhJV0d5RnVodlF2eGhBTE9o?=
- =?utf-8?B?TEpONStYU2QreExkc3E3TEhCUmkra1RJZEcxbXdUWDJlUnV3SlExTnY0aUQ1?=
- =?utf-8?B?ZVhwbGhaRHFXSGhHdmJZU1BPQmhuM1plek1qWTgzdmpUVEN0YzhmdGRoWCtB?=
- =?utf-8?B?dmdwM2hXRzJWQVJaRGZUYzJPTnVrdzhhaVdCQ1lYdVd1eEQwT3o2eUJPdUx5?=
- =?utf-8?B?ZjdhYy95Ym9kQTJqbGVEdW5ScjBKQkJwM21jaGl3dHB4NWJUb1ZMcEVUdGly?=
- =?utf-8?B?SHZ3QUN1b0ZnSFpaS3RWcDE5VkQyNDBpZW5GVHY2ckQyUGcrdGkxd0Fta2V1?=
- =?utf-8?B?dGkveHd4TGJCT0hwWmNsZkY5enl2OCtIdEFJMWQvZUZyM3JLaXZFNUkzY3B5?=
- =?utf-8?B?VXE4cmpIc1dqVkplS2gxSFVUNHFCZE9lc1dDRnB5ZWhGb1VqZXhkTGZ4d25u?=
- =?utf-8?B?emNzMVF2alUreTZpRVRkNk1uaURwY3diYlZKelNVaUJFU3NEekRmeFBrS3ZC?=
- =?utf-8?B?b01hZDlWZEVRdFJtUmpzRkh0VjRIbTJyZmlzWm9wZXZhMk5sOU9NY0RpWmli?=
- =?utf-8?B?clVwd1gwT05XNTNSc2FoZXVnQnNwQm5IM2VRaEEwY3AyRTBGSTNHNzZmdmR0?=
- =?utf-8?B?VEl4TFhPUnlLVEZMc3pmQUwrTm5vMEgzMkEvdWVVcVJzM2ZWWXRpUjkxdTFz?=
- =?utf-8?B?eWtjWnZHYUJsOXhxbjFuNTQ1WG1Ed3I4VVh0UmxpNkVFdXlLaUdqTUttY3o2?=
- =?utf-8?B?Z3JKWnpQSEhYN21sWW5VWnhmZnlKY1J2RW9XdHB0TDB1RFl2OHJVMHp1KzFN?=
- =?utf-8?B?VUpmd1lGbmNVL3ZRK093UVVqZC9UdGhTTzB4bXk5dkhjeDAwQXFHUlJmczFG?=
- =?utf-8?B?MkR4SVJqZTJEUGJkQ3QvdFhnclJHSmRTcFRIN004ZjFVdTZDQUtUelRMUDh4?=
- =?utf-8?B?S2FiOEhBMUNpVEVTYk1XL2IzUHlDZ1NjajNJUVZGalhCK1gxdFlyU1d3cThN?=
- =?utf-8?B?R0ZqREUwcXVUOTZjdStsWmFuL3lBN2JCZ2dwSExONlFoTEhJZmZQM2RURXpK?=
- =?utf-8?B?eXFFOUI5VUtJNTZLNTZ6N2xPbVVERHV0SU5oK2didEVxaEhQN0JuWWFyeHc2?=
- =?utf-8?B?cGZyZzlCRVA3NU1xR3pWR1hCVXNGendpYkEvMmdqYkZlZGNkZDJ1Nk1MTzFP?=
- =?utf-8?B?SEdsYTJVOVJ0SWE2MTlPcndKeGZNTjRJY2ZaanRaNkRVZGtJU1Z5S3dyTzFT?=
- =?utf-8?B?UmpGTTlkWDBJdll6UVA4M2RlVTBpRHV0MlowUUFqdHpORWQ2RWxSdjg1R2gw?=
- =?utf-8?B?Y1MrODd0dlh4eWpReTJaTnoyN3A2RjFFcDBxR2FoMms4emtOYXUvcEgzZlBo?=
- =?utf-8?B?SVZNckFUVVZnU0NhNXEyNVVPUE5qKzBZV3ZxMWl1elhmUTNoTmtyU3lhSkEz?=
- =?utf-8?B?UDV6VmRydTlWNnlEQ3NNRGc2OXdqbWNhSTZaZDZwT1VrYk1yTytXSVQ0WmZN?=
- =?utf-8?B?cGJoZFM2R3RsWHk1MXk5YS9Wem1iYU4xbEhxaklacy9vVUJFa2lsTG9hazZ3?=
- =?utf-8?B?dVd2dW9nemNWZkFTSktGd1dQZGxOZUY0ZCtLcmNoQTQvcmlnRUsrR3JCSTlt?=
- =?utf-8?B?eDZOQWN2VlJ2UFVMdEI4eGhHa1M0M3dGbnJDbnRWbXV0elFVb0wreUF1Qzg5?=
- =?utf-8?B?YTdlaDZyb29LV2Z6eEZqQzUyWXNwdm9hcW55RnB6KzJQRFJBTkdmdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Df/s9nhQHKk3aZjfv16E+Me6mQBUO1s6wYl90Eyi8khqJ396dmw1xpsgsl7XKk7aFqTUvIAmePXdMrpEhMx1BqqbV9GUqPzNeg5afzcKFF5OsLUt8DB1tAhExU1pII9hhlM7ilDyCeehTSVR+o5sX22PmusDd//p6CVeK7VXN6GH6VjPK3tgruZdmhAit5Nl2xC8OFgnn5CMT6UjwsW6fZ7yiN17stgyVM5JYWc/52jwSFays9hRqrShiAk5d7Vbuz5tvbcG95Jq6xnMJZgK5fNimPo99R0Mzsf800UMEIUxaeGNolK2NLY8YfeI+/QJe57eeXQUltFVFwIw5ng61Q==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB013943.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7e52c100-b620-423a-6f09-08df5009d984
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 00:18:54.3949 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: uXfFLlNtjL13u1vEnF75UvJcBc43lmOXhvHZHhfs4aFcUtq+ERuw7UsF4MkdeUafzEnu5ZJPqCOrE91pv3260A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR11MB900551
-X-OriginatorOrg: intel.com
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8755910EB10;
+	Wed,  2 Dec 2026 00:19:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E4C010FE68;
+ Wed,  2 Dec 2026 00:19:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id C812D600CE;
+ Wed,  2 Dec 2026 00:19:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E3C1F00893;
+ Wed,  2 Dec 2026 00:19:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796170777;
+ bh=WLUO0SOrBH/Eu67aSD632zy+iyy1Z/E28SHNVqrAHlA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=gw2lyoUKIuUoNnmbQ0rChlzBEvO7b+nOg4xhf3W04M+Pr+ODOwpiD86+Bx+/wgmAx
+ QU3wRm18NJGpuq7jVZSjpslrOpowwGYVs1zXjNulay0b41c7/NS/TTVnZku7fFotSc
+ sSQdyaxUE2xZow788rX4QNkuqi1SHCgmd0GFoOAyfmyTV99rUvFAi98B/NNl7LteDm
+ EB4VRzFOo1zdihwjIJ+1ukmThLeU+Z7EHFfTl5SesuCSZtgzyd+Cqn/Fa6U7CWOihh
+ zJppcgCBx+NSvCXuc0vQjXIUJkU5c+zf/EyFog6pysPngfyPoR3W+19g73eR770ctR
+ TScmWrwCknESw==
+Message-ID: <sashiko-outbox-244486@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 13/33] drm/xe: Flush L2 asynchronously in
+ xe_bo_trigger_rebind()
+To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+In-Reply-To: <20261201234915.3305331-14-matthew.brost@intel.com>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-14-matthew.brost@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 00:19:37 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -166,67 +48,223 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-QSBuZXcgcGF0aCBvZiBGTFIgaXMgbWVyZ2VkIHJlY2VudGx5LiBpdCBza2lwcyB4ZV9ndF9zdXNw
-ZW5kKCksIA0Kc28gdGhlIGZsdXNoIGFkZGVkIGhlcmUgZG9lcyBub3QgY292ZXIgaXQuIFRoaXMg
-c2VyaWVzIHdhcyBiYXNlZCBvbiBhbiBvbGRlcg0KZHJtLXhlLW5leHQgdGhhdCBkaWQgbm90IGhh
-dmUgdGhlIFBDSWUgRkxSIHByZXBhcmUvZG9uZSBwYXRoIHlldCwNCndoaWNoIGlzIHdoeSBpdCB3
-YXMgbWlzc2VkLg0KDQpJIHdpbGwgcmViYXNlIG9uIHRoZSBjdXJyZW50IGRybS14ZS1uZXh0IGFu
-ZCBmbHVzaCB0aGUgZGVsYXllZA0KcmVsZWFzZSBpbiB4ZV9ndF9mbHJfcHJlcGFyZSgpIGJlZm9y
-ZSB0aGUgcmVzZXQsIHdoaWxlIE1NSU8gaXMgc3RpbGwNCmFjY2Vzc2libGUsIHNvIHRoYXQgbm8g
-ZG9tYWluIGlzIGxlZnQgaW4gZGVsYXllZF9kb21haW5zIGFjcm9zcyB0aGUNCkZMUi4gSSB3aWxs
-IGFsc28gY2hlY2sgdGhhdCBub3RoaW5nIGNhbiBxdWV1ZSBhIG5ldyBkZWxheWVkIHJlbGVhc2UN
-CmJldHdlZW4gdGhlIGZsdXNoIGFuZCB4ZV9wY2lfcmVzZXRfZG9uZSgpLg0KDQpUaGlzIHdpbGwg
-YmUgaW4gdjQuDQoNClRoYW5rcywNClpvbmd5YW8NCg0KPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2Ut
-LS0tLQ0KPiBGcm9tOiBzYXNoaWtvLWJvdEBrZXJuZWwub3JnIDxzYXNoaWtvLWJvdEBrZXJuZWwu
-b3JnPg0KPiBTZW50OiBUdWVzZGF5LCBEZWNlbWJlciAxLCAyMDI2IDM6MjUgUE0NCj4gVG86IEJh
-aSwgWm9uZ3lhbyA8em9uZ3lhby5iYWlAaW50ZWwuY29tPjsgaW50ZWwteGVAbGlzdHMuZnJlZWRl
-c2t0b3Aub3JnDQo+IFN1YmplY3Q6IFJlOiBbUkVTRU5EIFBBVENIIHYzIDIvM10gZHJtL3hlL2Zv
-cmNld2FrZTogZmx1c2ggZGVsYXllZCByZWxlYXNlDQo+IGF0IHBvd2VyIGFuZCB0ZWFyZG93biBi
-b3VuZGFyaWVzDQo+IA0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtv
-IEFJIHJldmlldyBmb3VuZCAxIHBvdGVudGlhbCBpc3N1ZSB0bw0KPiBjb25zaWRlcjoNCj4gLSBb
-TWVkaXVtXSBkcm0veGU6IG1pc3NpbmcgeGVfZm9yY2Vfd2FrZV9mbHVzaCgpIGluIHhlX2d0X2Zs
-cl9wcmVwYXJlKCkNCj4gICBiZWZvcmUgUENJZSBGTFINCj4gLS0NCj4gDQo+IGNvbW1pdCA5YzUz
-OGQ4MTNhZmE3MGUzY2QwZjI1ZTc5ZWVmYjBlNzUxOWE1MTBjDQo+IEF1dGhvcjogWm9uZ3lhbyBC
-YWkgPHpvbmd5YW8uYmFpQGludGVsLmNvbT4NCj4gDQo+IGRybS94ZS9mb3JjZXdha2U6IGZsdXNo
-IGRlbGF5ZWQgcmVsZWFzZSBhdCBwb3dlciBhbmQgdGVhcmRvd24gYm91bmRhcmllcw0KPiANCj4g
-VGhpcyBjb21taXQgYWRkcyB4ZV9mb3JjZV93YWtlX2ZsdXNoKCkgYW5kIHhlX2ZvcmNlX3dha2Vf
-c3RvcCgpIHRvIGNhbmNlbA0KPiBkZWxheWVkIGZvcmNld2FrZSByZWxlYXNlcyBhbmQgcHV0IGhl
-bGQgZG9tYWlucyB0byBzbGVlcCBhY3Jvc3Mgc3VzcGVuZCwNCj4gc2h1dGRvd24sIGFuZCBkZXZp
-Y2UgcmVtb3ZhbC4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9n
-dC5jIGIvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2d0LmMNCj4gPiBpbmRleCAxZDJmYmI4YTBkZThk
-Li45YzhjMzE1ZjYzYjI0IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9n
-dC5jDQo+ID4gKysrIGIvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2d0LmMNCj4gPiBAQCAtMTA1OCw3
-ICsxMDU4LDcgQEAgaW50IHhlX2d0X3N1c3BlbmQoc3RydWN0IHhlX2d0ICpndCkNCj4gPiAgCXhl
-X2d0X2RiZyhndCwgInN1c3BlbmRpbmdcbiIpOw0KPiA+ICAJeGVfZ3Rfc2FuaXRpemUoZ3QpOw0K
-PiA+DQo+ID4gLQlDTEFTUyh4ZV9mb3JjZV93YWtlLCBmd19yZWYpKGd0X3RvX2Z3KGd0KSwgWEVf
-Rk9SQ0VXQUtFX0FMTCk7DQo+ID4gKwlDTEFTUyh4ZV9mb3JjZV93YWtlX2ZsdXNoLCBmd19yZWYp
-KGd0X3RvX2Z3KGd0KSwNCj4gWEVfRk9SQ0VXQUtFX0FMTCk7DQo+ID4gIAlpZiAoIXhlX2ZvcmNl
-X3dha2VfcmVmX2hhc19kb21haW4oZndfcmVmLmRvbWFpbnMsDQo+IFhFX0ZPUkNFV0FLRV9BTEwp
-KSB7DQo+ID4gIAkJeGVfZ3RfZXJyKGd0LCAic3VzcGVuZCBmYWlsZWQgKCVwZSlcbiIsIEVSUl9Q
-VFIoLQ0KPiBFVElNRURPVVQpKTsNCj4gPiAgCQlyZXR1cm4gLUVUSU1FRE9VVDsNCj4gDQo+IFtT
-ZXZlcml0eTogTWVkaXVtXQ0KPiBTaG91bGQgeGVfZ3RfZmxyX3ByZXBhcmUoKSBhbHNvIGNhbGwg
-eGVfZm9yY2Vfd2FrZV9mbHVzaChndF90b19mdyhndCkpPw0KPiANCj4gV2hlbiB4ZV9wY2lfcmVz
-ZXRfcHJlcGFyZSgpIGNhbGxzIHhlX2RldmljZV9zdXNwZW5kKHhlLCBmYWxzZSwgdHJ1ZSksIHRo
-ZSBmbHINCj4gYnJhbmNoIGNhbGxzIHhlX2d0X2Zscl9wcmVwYXJlKCkgaW5zdGVhZCBvZiB4ZV9n
-dF9zdXNwZW5kKCk6DQo+IA0KPiBkcml2ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlLmM6eGVfZGV2
-aWNlX3N1c3BlbmQoKSB7DQo+IAkuLi4NCj4gCWlmIChmbHIpIHsNCj4gCQlmb3JfZWFjaF9ndChn
-dCwgeGUsIGlkKQ0KPiAJCQl4ZV9ndF9mbHJfcHJlcGFyZShndCk7DQo+IAl9IGVsc2Ugew0KPiAJ
-CS4uLg0KPiAJCWZvcl9lYWNoX2d0KGd0LCB4ZSwgaWQpIHsNCj4gCQkJZXJyID0geGVfZ3Rfc3Vz
-cGVuZChndCk7DQo+IAkuLi4NCj4gfQ0KPiANCj4gSWYgYSBmb3JjZXdha2UgZG9tYWluIGlzIGlu
-IGRlbGF5ZWQgaG9sZCB3aGVuIGEgUENJZSBGTFIgc3RhcnRzLA0KPiBkZWxheWVkX3JlbGVhc2Vf
-d29yayBjYW4gZmlyZSB3aGlsZSBNTUlPIGlzIGRpc2FibGVkIGR1cmluZyB0aGUgcmVzZXQgYW5k
-DQo+IHRyaWdnZXIgc2xlZXAgQUNLIHRpbWVvdXQgd2FybmluZ3MsIG9yIGZ3LT5kZWxheWVkX2Rv
-bWFpbnMgY2FuIHN0YXkgc2V0DQo+IGFmdGVyIHRoZSBoYXJkd2FyZSBGTFIgcmVzZXRzIGRvbWFp
-bnMgdG8gc2xlZXAsIGNhdXNpbmcNCj4geGVfZm9yY2Vfd2FrZV9nZXQoKSBkdXJpbmcgcG9zdC1G
-TFIgeGVfZGV2aWNlX3Jlc3VtZSgpIHRvIHJldXNlIHRoZQ0KPiBkb21haW4gd2l0aG91dCB3YWtp
-bmcgaXQuDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28u
-ZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDEyMzA3NDQuNjgwNDQ4LQ0KPiAxLXpvbmd5YW8uYmFpQGlu
-dGVsLmNvbT9wYXJ0PTINCg==
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/xe: wrong exec queue in xe_vma_tlb_flush_client() causes
+  crash and race
+- [High] drm/xe: GFP_KERNEL allocation under fs_reclaim in
+  xe_bo_trigger_rebind()
+- [Medium] drm/xe: missing tile offset when indexing tlb_inval[] in
+  async TLB flush
+- [Medium] drm/xe: sync waits in xe_bo_move() defeat async flush and
+  drop intr flag
+--
+
+commit 84c2ac189fd19c72925ce925ba1b909c879cc4a2
+Author: Matthew Brost <matthew.brost@intel.com>
+
+drm/xe: Flush L2 asynchronously in xe_bo_trigger_rebind()
+
+This commit replaces the synchronous idle wait and TLB invalidation in
+xe_bo_trigger_rebind() on L2-flush-optimized hardware with asynchronous TLB
+invalidation jobs installed into the BO's dma-resv as kernel fences.
+
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index ff5610ba4b740..920b7b6094582 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -857,6 +857,19 @@ static int xe_bo_trigger_rebind(struct xe_device *xe=
+, struct xe_bo *bo,
+>  			 */
+>  			if (!xe_device_is_l2_flush_optimized(xe))
+>  				continue;
+> +
+> +			/*
+> +			 * Attempt to flush L2 async, fallback to sync flush on
+> +			 * failure. Skip the async attempt under no_wait_gpu
+> +			 * (e.g. the shrinker's reclaim pass): job creation
+> +			 * allocates with GFP_KERNEL, which must not run while
+> +			 * holding the dma-resv lock under fs_reclaim. The sync
+> +			 * fallback below honors no_wait_gpu (returns -EBUSY if
+> +			 * the BO is not idle).
+> +			 */
+> +			if (!ctx->no_wait_gpu &&
+> +			    !xe_vm_flush_vm_bo_tlb_async(vm, bo, vm_bo))
+> +				continue;
+>  		}
+
+[Severity: High]
+Is checking !ctx->no_wait_gpu enough to prevent GFP_KERNEL allocations in
+xe_vm_flush_vm_bo_tlb_async() under fs_reclaim while holding the BO dma-resv
+lock?
+
+When kswapd runs xe_shrinker_scan(), ttm_bo_shrink_avoid_wait() returns fal=
+se
+(!current_is_kswapd()), so passes 2 and 3 in xe_shrinker_walk() call
+__xe_shrinker_walk() -> xe_bo_shrink() -> xe_bo_move_notify() ->
+xe_bo_trigger_rebind() with ctx->no_wait_gpu =3D=3D false inside fs_reclaim.
+Similarly, xe_ttm_bo_swap_notify() calls xe_ttm_bo_purge() with
+ctx.no_wait_gpu =3D=3D false during swapout.  Both paths hit the GFP_KERNEL
+allocations and might_alloc(GFP_KERNEL) in xe_tlb_inval_job_alloc_dep(),
+inverting the fs_reclaim -> dma_resv lock order and risking reclaim deadloc=
+k.
+
+[Severity: Medium]
+Does xe_bo_move() still block synchronously on the new flush fence right
+after xe_bo_move_notify() returns?
+
+xe_device_is_l2_flush_optimized() is only true on !IS_DGFX(xe), where BO
+eviction moves from XE_PL_TT to XE_PL_SYSTEM.  Immediately after
+xe_bo_move_notify(), xe_bo_move() waits uninterruptibly on
+DMA_RESV_USAGE_BOOKKEEP before reaching xe_migrate_copy():
+
+drivers/gpu/drm/xe/xe_bo.c:xe_bo_move() {
+    ...
+	if (old_mem_type =3D=3D XE_PL_TT &&
+	    new_mem->mem_type =3D=3D XE_PL_SYSTEM) {
+		long timeout =3D dma_resv_wait_timeout(ttm_bo->base.resv,
+						     DMA_RESV_USAGE_BOOKKEEP,
+						     false,
+						     MAX_SCHEDULE_TIMEOUT);
+    ...
+}
+
+Because DMA_RESV_USAGE_BOOKKEEP includes the DMA_RESV_USAGE_KERNEL fence
+installed by xe_vm_flush_vm_bo_tlb_async(), the calling thread still stalls
+under the BO dma-resv lock for all in-flight GPU work plus the extra
+dep_scheduler and job_wq hop, and the wait is no longer interruptible when
+ctx->interruptible is true.
+
+> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+> index c774804ca5567..842d99a6ae1a3 100644
+> --- a/drivers/gpu/drm/xe/xe_vm.c
+> +++ b/drivers/gpu/drm/xe/xe_vm.c
+[ ... ]
+> @@ -4668,6 +4669,130 @@ int xe_vm_invalidate_vma(struct xe_vma *vma)
+>  	return ret;
+>  }
+> =20
+> +/*
+> + * xe_vma_tlb_flush_client - Queue an async TLB flush for one VMA on one=
+ client
+> + *
+> + * Create and push a TLB invalidation job on the tile migrate (kernel) e=
+xec
+> + * queue covering @vma's range, depending on @dep (the BO's in-flight GP=
+U work)
+> + * so the flush only fires once the GPU is done with the current mapping=
+. The
+> + * job's completion fence is installed into @resv as a KERNEL fence so t=
+he
+> + * subsequent migration waits on the flush. No PTEs are zapped; this only
+> + * flushes L2 via the TLB invalidation.
+> + */
+> +static int xe_vma_tlb_flush_client(struct xe_vm *vm, struct xe_vma *vma,
+> +				   struct xe_tile *tile, struct xe_gt *gt,
+> +				   struct dma_resv *resv, struct dma_fence *dep,
+> +				   int type)
+> +{
+> +	struct xe_exec_queue *q =3D xe_migrate_exec_queue(tile->migrate);
+> +	struct xe_tlb_inval_job *job;
+> +	struct dma_fence *fence;
+> +	int err;
+> +
+> +	job =3D xe_tlb_inval_job_create(q, &gt->tlb_inval,
+> +				      q->tlb_inval[type].dep_scheduler, vm,
+> +				      xe_vma_start(vma), xe_vma_end(vma), type);
+> +	if (IS_ERR(job))
+> +		return PTR_ERR(job);
+> +
+> +	err =3D xe_tlb_inval_job_alloc_dep(job);
+> +	if (err)
+> +		goto out_put;
+> +
+> +	err =3D dma_resv_reserve_fences(resv, 1);
+> +	if (err)
+> +		goto out_put;
+> +
+> +	/* Cannot fail; takes its own ref on @dep and returns a referenced fenc=
+e. */
+> +	fence =3D xe_tlb_inval_job_push(job, dep);
+
+[Severity: High]
+Should xe_vma_tlb_flush_client() use xe_cpu_bind_queue(vm->xe->cpu_bind)
+instead of xe_migrate_exec_queue(tile->migrate)?
+
+Since commit f5708e761ed6 ("drm/xe: Add CPU bind layer"),
+xe_tlb_inval_job_push() serializes kernel TLB invalidation jobs via
+xe_cpu_bind_job_lock(cpu_bind, job->q):
+
+drivers/gpu/drm/xe/xe_cpu_bind.c:xe_cpu_bind_job_lock() {
+	bool is_cpu_bind =3D is_cpu_bind_queue(cpu_bind, q);
+
+	if (is_cpu_bind)
+		mutex_lock(&cpu_bind->job_mutex);
+	else
+		xe_vm_assert_held(q->user_vm);	/* User queues VM's should be locked */
+}
+
+Because tile->migrate->q is not cpu_bind->q and has q->user_vm =3D=3D NULL,
+xe_cpu_bind_job_lock() skips cpu_bind->job_mutex and dereferences a NULL
+q->user_vm in xe_vm_assert_held() when CONFIG_LOCKDEP is enabled, followed =
+by
+failing xe_assert(xe, q =3D=3D cpu_bind->q) in xe_cpu_bind_job_lock_assert(=
+).
+With lockdep and debug assertions disabled, no lock is taken at all, so
+concurrent BO evictions race on the shared dep_scheduler entity and on
+q->tlb_inval[idx].last_fence in xe_exec_queue_tlb_inval_last_fence_set().
+
+> +	dma_resv_add_fence(resv, fence, DMA_RESV_USAGE_KERNEL);
+> +	dma_fence_put(fence);
+> +
+> +out_put:
+> +	/* Drop the creation reference (destroys the job if it was not pushed).=
+ */
+> +	xe_tlb_inval_job_put(job);
+> +	return err;
+> +}
+[ ... ]
+> +		for_each_tile(tile, xe, id) {
+> +			if (!(vma->tile_present & BIT(id)))
+> +				continue;
+> +
+> +			err =3D xe_vma_tlb_flush_client(vm, vma, tile,
+> +						      tile->primary_gt, resv, dep,
+> +						      XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT);
+> +			if (err)
+> +				goto out;
+> +
+> +			if (tile->media_gt) {
+> +				err =3D xe_vma_tlb_flush_client(vm, vma, tile,
+> +							      tile->media_gt, resv, dep,
+> +							      XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT);
+> +				if (err)
+> +					goto out;
+> +			}
+> +		}
+
+[Severity: Medium]
+Does indexing q->tlb_inval[type] without a tile offset use tile 0's slots f=
+or
+every tile?
+
+Since commit 366365b7489f ("drm/xe: Make bind queues operate cross-tile"),
+alloc_dep_schedulers() populates q->tlb_inval[] across all tiles at
+id * (XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1) + type.  Passing the unshifted
+type (0 or 1) for tile->id > 0 selects tile 0's dep_scheduler and last_fence
+slot, which gives fences from different tiles the same dma_fence context so
+dma_resv_add_fence() overwrites tile 0's unsignaled flush fence in resv.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201234915.3305=
+331-1-matthew.brost@intel.com?part=3D13
