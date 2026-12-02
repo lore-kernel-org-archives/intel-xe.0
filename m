@@ -2,51 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6001606A687
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F91606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 23:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZqgwPyK7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C/mVpmLm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E8917112636;
-	Wed,  2 Dec 2026 23:34:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E60911264C;
+	Wed,  2 Dec 2026 23:34:11 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE39A11262F;
- Wed,  2 Dec 2026 23:34:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 40FAD11262A;
+ Wed,  2 Dec 2026 23:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796254443; x=1827790443;
+ t=1796254431; x=1827790431;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=QwLdL2Wdf8jJzUoxJ9gJDOVajAqJm7hb4QaLQOWynNE=;
- b=ZqgwPyK7XeK97eu+pFaMP53pMWS4Ks681RC2PYJ2d0D3oC1Q0kfzx+7Z
- yE6vnxponmqcpWbp926QtjGKl5spaoirCalfofczIOiOs45Y0AweuEkDq
- +OnlzAL4pm7DttvKbp21Q4PVAiVPRW0d0a/Vq0+gK9+++f3nQ12Yx8Zeh
- OSmKz0s3AauTVUhK0LQQmlyd9/xs+0CGMwvzN5GHqyCEElDVMq36LF9TU
- prSpGDkePfnZMGC/YUMjvviKBNVUR4llAscYWzaE5bWoMUoN0dkBHmcoT
- CUyDffEdidFE19Y3qOswXru4nsS/5dQvBt4wSMnhVkQpbYvIRoYJz8rgd w==;
-X-CSE-ConnectionGUID: uH8WUm6zQ9yAItkun1jdlA==
-X-CSE-MsgGUID: v/WYEgS3QyiinD7zzC3/xA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203328"
+ bh=MAgDBTs/VnlU6glCCNlBittbVC8+GTLShSj+V26d4QE=;
+ b=C/mVpmLmyFkbWT9QseDCB16JodjkAZkAlftkRehPmuN5Zgdhm4gbWgTV
+ jVdpwagaNw7dcs+evgwt2laiNdd37nbgYyES4jmk6nXsNTIvG/7ERR6fL
+ EmpwYw8b/KleZSDNjWlLPMs5ULO/DXWNXGPOn3xGg5cwheSCtvcSubbk/
+ hIoUPRfmP0ZzgUjHy5Yv7iJ28F6zvVbbQyyiN61RlZ2zKtCch8duM6o2a
+ LYBnPgze5aJWjHx84vumm9IT2/CtgbzcuhpQMmq2VdxyNxYuee4DBDdPz
+ mTZwdEl4oeGnYQQVpRdw7RSVoC7ymZ8dMlIbBlh5//VeQpQrXNr+X4jcl Q==;
+X-CSE-ConnectionGUID: RCs9eiCuQIiL0/xsj0YiBg==
+X-CSE-MsgGUID: ldQQYXHjS06NPtntm9DEKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203223"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203328"
+   d="scan'208";a="5203223"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:31 -0800
-X-CSE-ConnectionGUID: 3fcvpIyqQJq2KdfyT3x5OQ==
-X-CSE-MsgGUID: vtGCZfAAQvqNgjx8hV3/uA==
+ 02 Dec 2026 15:33:30 -0800
+X-CSE-ConnectionGUID: Uj9HYgEjT3q65ohDppAn4w==
+X-CSE-MsgGUID: ym57b1qjSKCMFsomfJQ0sA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484105"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13484068"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 15:33:30 -0800
+ 02 Dec 2026 15:33:29 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Matthew Auld <matthew.auld@intel.com>, stable@vger.kernel.org
-Subject: [PATCH v5 28/36] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-Date: Wed,  2 Dec 2026 15:33:15 -0800
-Message-Id: <20261202233323.3743190-29-matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v5 16/36] drm/xe: Handle defrag moves in xe_bo_move()
+Date: Wed,  2 Dec 2026 15:33:03 -0800
+Message-Id: <20261202233323.3743190-17-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -72,55 +79,93 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
-callback with only a bo reference held. Unlike the other pinned
-callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
-so on device removal it can race with an importer unpinning an exported
-bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
-tt, resulting in a double DMA unmap and sg table free. The imported-bo
-branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
-lock is held.
+Teach xe_bo_move() to service a defrag move, where TTM reallocates a
+BO's backing at the device's beneficial order and hands the old, still
+populated tt to the move via the BO's defrag_old_tt.
 
-Take the bo lock around the unmap.
+A defrag move always has existing contents to copy, so force
+move_lacks_source false and fall through the XE_PL_TT -> XE_PL_TT no-op
+shortcut so the copy path runs. The relocation is performed entirely on
+the GPU via xe_migrate_copy_defrag(), reading the old pages from the
+stashed tt's sg table and writing the freshly reallocated backing.
 
-Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Both copy passes run in order on the same migrate queue and are captured
+by the returned fence, so the teardown is pipelined via
+ttm_bo_move_accel_cleanup(): the old tt is handed to a ghost object and
+only unpopulated and freed once the fence signals, so the move need not
+block.
+
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
 Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: stable@vger.kernel.org # v6.16+
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 8ff92b2c9176..878a1b0e7dac 100644
+index 98c0b32e9543..4c735ec8754e 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2585,8 +2585,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
- int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
--	struct ttm_tt *tt = ttm_bo->ttm;
-+	struct ttm_tt *tt;
+@@ -1291,6 +1291,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	bool move_lacks_source;
+ 	bool tt_has_data;
+ 	bool needs_clear;
++	bool has_defrag_old_tt = !!ttm_bo->defrag_old_tt;
+ 	bool handle_system_ccs = (!IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo) &&
+ 				  ttm && ttm_tt_is_populated(ttm)) ? true : false;
+ 	int ret = 0;
+@@ -1331,6 +1332,13 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	move_lacks_source = !old_mem || (handle_system_ccs ? (!bo->ccs_cleared) :
+ 					 (!mem_type_is_vram(old_mem_type) && !tt_has_data));
  
 +	/*
-+	 * The caller only holds a reference: without the lock, a concurrent
-+	 * unpin followed by eviction or destruction may unmap, or free, the
-+	 * same tt.
++	 * A defrag move always copies the existing contents from the stashed
++	 * old tt into the freshly (re)allocated backing.
 +	 */
-+	xe_bo_lock(bo, false);
-+	tt = ttm_bo->ttm;
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
++	if (has_defrag_old_tt)
++		move_lacks_source = false;
++
+ 	needs_clear = (ttm && ttm->page_flags & TTM_TT_FLAG_ZERO_ALLOC) ||
+ 		(!ttm && ttm_bo->type == ttm_bo_type_device);
  
-@@ -2601,6 +2608,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 				       &xe_tt->ttm);
- 		}
+@@ -1374,9 +1382,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	/*
+ 	 * Failed multi-hop where the old_mem is still marked as
+ 	 * TTM_PL_FLAG_TEMPORARY, should just be a dummy move.
++	 *
++	 * For a defrag move the old and new tt differ, so fallthrough to the
++	 * copy path instead of treating it as a no-op.
+ 	 */
+ 	if (old_mem_type == XE_PL_TT &&
+-	    new_mem->mem_type == XE_PL_TT) {
++	    new_mem->mem_type == XE_PL_TT && !has_defrag_old_tt) {
+ 		ttm_bo_move_null(ttm_bo, new_mem);
+ 		goto out;
  	}
-+	xe_bo_unlock(bo);
+@@ -1463,6 +1474,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
  
- 	return 0;
- }
+ 		fence = xe_migrate_clear(migrate, bo, new_mem, flags,
+ 					 ctx->interruptible);
++	} else if (has_defrag_old_tt) {
++		struct xe_ttm_tt *old_xe_tt =
++			container_of(ttm_bo->defrag_old_tt, struct xe_ttm_tt, ttm);
++
++		fence = xe_migrate_copy_defrag(migrate, bo, old_mem, new_mem,
++					       old_xe_tt->sg, handle_system_ccs);
+ 	} else {
+ 		fence = xe_migrate_copy(migrate, bo, bo, old_mem, new_mem,
+ 					handle_system_ccs, ctx->interruptible);
 -- 
 2.34.1
 
