@@ -2,29 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55864606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 01:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32E5606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 01:14:54 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1A98610E416;
-	Wed,  2 Dec 2026 01:13:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E3B810E45B;
+	Wed,  2 Dec 2026 01:14:54 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE77610E416;
- Wed,  2 Dec 2026 01:13:40 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8071469838784284777=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4357F10E416;
+ Wed,  2 Dec 2026 01:14:53 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_series_starting_with_=5Bv4?=
- =?utf-8?q?=2C1/1=5D_platform/x86/intel/pmt=3A_Notify_userspace_when_crashlo?=
- =?utf-8?q?gs_complete?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Reduce_duplicate_code_for?=
+ =?utf-8?q?_simple_configfs_attributes?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "David E. Box" <david.e.box@linux.intel.com>
+To: "Matt Roper" <matthew.d.roper@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Wed, 02 Dec 2026 01:13:40 -0000
-Message-ID: <179617402090.22304.5329545303888963305@8b00d9f022d5>
+Date: Wed, 02 Dec 2026 01:14:53 -0000
+Message-ID: <179617409327.22304.16011906105649740948@8b00d9f022d5>
 X-Patchwork-Hint: ignore
-References: <cover.1796164100.git.david.e.box@linux.intel.com>
-In-Reply-To: <cover.1796164100.git.david.e.box@linux.intel.com>
+References: <20261201-configfs_simplify-v1-0-c90660854833@intel.com>
+In-Reply-To: <20261201-configfs_simplify-v1-0-c90660854833@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -36,269 +35,166 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8071469838784284777==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: series starting with [v4,1/1] platform/x86/intel/pmt: Notify userspace when crashlogs complete
-URL   : https://patchwork.freedesktop.org/series/180219/
-State : success
+Series: Reduce duplicate code for simple configfs attributes
+URL   : https://patchwork.freedesktop.org/series/180220/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6275-0d10a311349e0383a0abf441c749733f26a17041_BAT -> xe-pw-180219v1_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+3009867cd31863246e4afc138520a7a8bd37bb11
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 7ab039e22d311ee154021131ba2a66947c456f86
+Author: Matt Roper <matthew.d.roper@intel.com>
+Date:   Tue Dec 1 16:23:49 2026 -0800
 
-Summary
--------
+    drm/xe/configfs: Consolidate duplicated configfs lookup boilerplate
+    
+    Several of our configfs attributes have lookup functions intended to be
+    called from other parts of the driver.  These lookup functions handle
+    some non-obvious reference counting and locking before returning either
+    the pdev-specific value (when available) or a default value otherwise.
+    This code is mostly identical between several of these functions, so we
+    can pull the common boilerplate out to a macro that can be used to
+    provide the function body and avoid any accidental mistakes when adding
+    new attributes.
+    
+    Since these functions are intended for use elsewhere in the driver, them
+    macros added here only generate the function body, not the entire
+    function, so that the functions will still be easily searchable and
+    discoverable via tools like cscope/ctags.  Some of these functions also
+    have kerneldoc which we want to preserve.
+    
+    Note that the existing implementations were somewhat inconsistent in how
+    they implemented the "unavailable" case --- some returned the value from
+    device_defaults, while others returned a literal value that matched the
+    value from device_defaults.  The new macros always perform the lookup
+    from device_defaults for consistency.
+    
+    There should be no functional change here, only
+    refactoring/consolidation.
+    
+    Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
++ /mt/dim checkpatch 51fc35d2a44b7a10d2cc97e229b8d2c8f737f337 drm-intel
+5c7070d25e2e drm/xe/configfs: Reduce attribute getters/setters duplication via macros
+-:240: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'name' - possible side-effects?
+#240: FILE: drivers/gpu/drm/xe/xe_configfs.c:1065:
++#define _XE_SIMPLE_CONFIGFS_ATTR(name, type, validate)				\
++	static ssize_t name##_show(struct config_item *item, char *page)	\
++	{									\
++		struct xe_config_device *dev = to_xe_config_device(item);	\
++										\
++		return sprintf(page, _FORMAT_##type, dev->name);		\
++	}									\
++										\
++	static ssize_t name##_store(struct config_item *item,			\
++				    const char *page, size_t len)		\
++	{									\
++		struct xe_config_group_device *dev = to_xe_config_group_device(item); \
++		type val;							\
++		int ret;							\
++										\
++		ret = _GET_VAL_##type(page, val);				\
++		if (ret)							\
++			return ret;						\
++										\
++		if (!(validate))						\
++			return -EINVAL;						\
++										\
++		guard(mutex)(&dev->lock);					\
++		if (is_bound(dev))						\
++			return -EBUSY;						\
++										\
++		dev->config.name = val;						\
++										\
++		return len;							\
++	}									\
++										\
++	CONFIGFS_ATTR(, name)
 
-  **SUCCESS**
+-:240: CHECK:MACRO_ARG_PRECEDENCE: Macro argument 'name' may be better as '(name)' to avoid precedence issues
+#240: FILE: drivers/gpu/drm/xe/xe_configfs.c:1065:
++#define _XE_SIMPLE_CONFIGFS_ATTR(name, type, validate)				\
++	static ssize_t name##_show(struct config_item *item, char *page)	\
++	{									\
++		struct xe_config_device *dev = to_xe_config_device(item);	\
++										\
++		return sprintf(page, _FORMAT_##type, dev->name);		\
++	}									\
++										\
++	static ssize_t name##_store(struct config_item *item,			\
++				    const char *page, size_t len)		\
++	{									\
++		struct xe_config_group_device *dev = to_xe_config_group_device(item); \
++		type val;							\
++		int ret;							\
++										\
++		ret = _GET_VAL_##type(page, val);				\
++		if (ret)							\
++			return ret;						\
++										\
++		if (!(validate))						\
++			return -EINVAL;						\
++										\
++		guard(mutex)(&dev->lock);					\
++		if (is_bound(dev))						\
++			return -EBUSY;						\
++										\
++		dev->config.name = val;						\
++										\
++		return len;							\
++	}									\
++										\
++	CONFIGFS_ATTR(, name)
 
-  No regressions found.
+total: 0 errors, 0 warnings, 2 checks, 261 lines checked
+7ab039e22d31 drm/xe/configfs: Consolidate duplicated configfs lookup boilerplate
+-:41: WARNING:MACRO_WITH_FLOW_CONTROL: Macros with flow control statements should be avoided
+#41: FILE: drivers/gpu/drm/xe/xe_configfs.c:929:
++#define _XE_SIMPLE_CONFIGFS_LOOKUP_NODEV_DEFAULT(name) {			\
++	if (!dev)								\
++		return device_defaults.name;					\
++}
 
-  
+-:46: WARNING:MACRO_WITH_FLOW_CONTROL: Macros with flow control statements should be avoided
+#46: FILE: drivers/gpu/drm/xe/xe_configfs.c:934:
++#define _XE_SIMPLE_CONFIGFS_LOOKUP_NODEV_DEBUG(name) {				\
++	if (!dev || !IS_ENABLED(CONFIG_DRM_XE_DEBUG)) {				\
++		if (dev)							\
++			config_group_put(&dev->group);				\
++		return device_defaults.name;					\
++	}									\
++}
 
-Participating hosts (11 -> 12)
-------------------------------
+-:54: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'name' - possible side-effects?
+#54: FILE: drivers/gpu/drm/xe/xe_configfs.c:942:
++#define XE_SIMPLE_CONFIGFS_LOOKUP(name, buildtype) {				\
++	struct xe_config_group_device *dev = find_xe_config_group_device(pdev); \
++	typeof(dev->config.name) ret;						\
++										\
++	_XE_SIMPLE_CONFIGFS_LOOKUP_NODEV_##buildtype(name);			\
++										\
++	scoped_guard(mutex, &dev->lock)						\
++		ret = dev->config.name;						\
++	config_group_put(&dev->group);						\
++										\
++	return ret;								\
++}
 
-  Additional (1): bat-bmg-2 
-
-Known issues
-------------
-
-  Here are the changes found in xe-pw-180219v1_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-2:          NOTRUN -> [ABORT][1] ([Intel XE#9841])
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
-
-  * igt@fbdev@write:
-    - bat-bmg-2:          NOTRUN -> [SKIP][2] ([Intel XE#2134]) +4 other tests skip
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@fbdev@write.html
-
-  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
-    - bat-bmg-2:          NOTRUN -> [SKIP][3] ([Intel XE#2233])
-   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
-
-  * igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:
-    - bat-bmg-2:          NOTRUN -> [SKIP][4] ([Intel XE#2489] / [Intel XE#3419]) +13 other tests skip
-   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html
-
-  * igt@kms_flip@basic-flip-vs-modeset:
-    - bat-bmg-2:          NOTRUN -> [SKIP][5] ([Intel XE#2482]) +3 other tests skip
-   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html
-
-  * igt@kms_frontbuffer_tracking@basic:
-    - bat-bmg-2:          NOTRUN -> [SKIP][6] ([Intel XE#2434] / [Intel XE#2548] / [Intel XE#6314])
-   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html
-
-  * igt@kms_psr@psr-sprite-plane-onoff:
-    - bat-bmg-2:          NOTRUN -> [SKIP][7] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
-   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html
-
-  * igt@xe_exec_multi_queue@priority:
-    - bat-bmg-2:          NOTRUN -> [SKIP][8] ([Intel XE#8364]) +13 other tests skip
-   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_exec_multi_queue@priority.html
-
-  * igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:
-    - bat-bmg-2:          NOTRUN -> [SKIP][9] ([Intel XE#2229])
-   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
-
-  * igt@xe_pat@pat-index-xehpc:
-    - bat-bmg-2:          NOTRUN -> [SKIP][10] ([Intel XE#1420] / [Intel XE#7590])
-   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html
-
-  * igt@xe_pat@pat-index-xelp:
-    - bat-bmg-2:          NOTRUN -> [SKIP][11] ([Intel XE#2245] / [Intel XE#7590])
-   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelp.html
-
-  * igt@xe_pat@pat-index-xelpg:
-    - bat-bmg-2:          NOTRUN -> [SKIP][12] ([Intel XE#2236] / [Intel XE#7590])
-   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html
-
-  
-#### Possible fixes ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-1:          [ABORT][13] ([Intel XE#9841]) -> [PASS][14]
-   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6275-0d10a311349e0383a0abf441c749733f26a17041/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-
-  
-  [Intel XE#1420]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420
-  [Intel XE#2134]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134
-  [Intel XE#2229]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229
-  [Intel XE#2233]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233
-  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
-  [Intel XE#2236]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236
-  [Intel XE#2245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245
-  [Intel XE#2434]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434
-  [Intel XE#2482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482
-  [Intel XE#2489]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489
-  [Intel XE#2548]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548
-  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
-  [Intel XE#3419]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419
-  [Intel XE#6314]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314
-  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
-  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
-  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
-
-
-Build changes
--------------
-
-  * Linux: xe-6275-0d10a311349e0383a0abf441c749733f26a17041 -> xe-pw-180219v1
-
-  IGT_9221: 9221
-  xe-6275-0d10a311349e0383a0abf441c749733f26a17041: 0d10a311349e0383a0abf441c749733f26a17041
-  xe-pw-180219v1: 180219v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/index.html
-
---===============8071469838784284777==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>series starting with [v4,1/1] platform/x86/intel/pmt: Notify userspace when crashlogs complete</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180219/">https://patchwork.freedesktop.org/series/180219/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/index.html</a></td></tr>
-
-</table>
+total: 0 errors, 2 warnings, 1 checks, 141 lines checked
 
 
-    <h1>CI Bug Log - changes from xe-6275-0d10a311349e0383a0abf441c749733f26a17041_BAT -&gt; xe-pw-180219v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (11 -&gt; 12)</h2>
-<p>Additional (1): bat-bmg-2 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in xe-pw-180219v1_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@core_hotunplug@unbind-rebind:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@fbdev@write:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@fbdev@write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233">Intel XE#2233</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489">Intel XE#2489</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419">Intel XE#3419</a>) +13 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_flip@basic-flip-vs-modeset:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482">Intel XE#2482</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_frontbuffer_tracking@basic:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434">Intel XE#2434</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548">Intel XE#2548</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314">Intel XE#6314</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_exec_multi_queue@priority:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_pat@pat-index-xehpc:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_pat@pat-index-xelp:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_pat@pat-index-xelpg:</p>
-<ul>
-<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6275-0d10a311349e0383a0abf441c749733f26a17041/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180219v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6275-0d10a311349e0383a0abf441c749733f26a17041 -&gt; xe-pw-180219v1</li>
-</ul>
-<p>IGT_9221: 9221<br />
-  xe-6275-0d10a311349e0383a0abf441c749733f26a17041: 0d10a311349e0383a0abf441c749733f26a17041<br />
-  xe-pw-180219v1: 180219v1</p>
-
-</body>
-</html>
-
---===============8071469838784284777==--
