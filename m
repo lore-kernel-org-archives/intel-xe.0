@@ -2,149 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8D7606A322
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216CA606A322
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 19:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UsSo9us9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CjYU58/I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A37F311249E;
-	Wed,  2 Dec 2026 19:55:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A9CC410EA11;
- Wed,  2 Dec 2026 19:55:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA7FC1124AD;
+	Wed,  2 Dec 2026 19:55:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EBDB31124AC
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 19:55:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796241319; x=1827777319;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=PYAujzR28U2wGn+9Y6gKKEx7GLhrW8jlo+A8fivndo4=;
- b=UsSo9us9wZnXIJBrn9TYa+PKWaYfJKeUmBgOtpiDH5rMrEmP8XBosJtV
- KmpxfVC6q1ebtqFpLEko8NNpUX2/WLkVXEqcUgrXeHVI5tRS84HPOHxrk
- 6VZXQwb8F9zYa1JVYuO+nWJ8dfteEexbo5l/5Y1CO4hVDVjdSmeOUoMt1
- ZjvKWfz0rjdVvdY9YxeBGCn4vGUP7adi8WFQ8bv3gmc1jHfOAzfCt0k3j
- WGLitTKLn7v3Az8P08kUb153lmRnukhgLK0a/GCNHQUsg6kZmKs0yBg9V
- kWFj4pMjIqpyioyjtSyqka142DVTIlXmuf2UvKItmxpUl3NdrSSUpMLtF A==;
-X-CSE-ConnectionGUID: LuAagB7PR6SuA1OwscGwOA==
-X-CSE-MsgGUID: nffcpWq5SlWFJDNFqHuXsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5145312"
+ t=1796241329; x=1827777329;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=1Wj/d1fExcWUzGzFixI00a5yP3ZEvffZFZ/h2/MTs5s=;
+ b=CjYU58/IP1PB9KCMIfYfznAqmvRFzqQunWXejWA4PyDApOAzShYmiM5g
+ mEUTz7epLkmXpJ/RdveTc9pvRw332yCvW3nOqPx6uEE5ecx/cHMoYly1Y
+ 5ULAkAW/sEP05Uk3JSuWtr2f9VkTFCnaOmaH6EcFktqewhC0GwKxVnXlZ
+ TOGqyPw77sHsukxAWgXMmXsjMFVIgJ9NEzlY+wRMdCpM8/Ulw8D3w9xse
+ 9Q/sSDNfLJfWJZC882bSxQa07dXxowiDi9TkIQn8Aaewp/O3rkVzJh5Hn
+ /fUU2ocRwXeu5cjIEXc3NE+3aB+MTWI2Z+y8qH8b0Zc/LiXUwghGSqKwX Q==;
+X-CSE-ConnectionGUID: UKiNsrRBSm63ZIP1kMslig==
+X-CSE-MsgGUID: l54SCasUQbmDGnWXuj6Jzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5076261"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5145312"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 11:55:19 -0800
-X-CSE-ConnectionGUID: qrnxJ4jRSAq/XXRweN4kvA==
-X-CSE-MsgGUID: DVqEiCsBTWqvzEdnK15cRw==
+   d="scan'208";a="5076261"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 11:55:28 -0800
+X-CSE-ConnectionGUID: xPSh32+UR5G3nb+71t3jww==
+X-CSE-MsgGUID: FXH6RJj2QD2PEqPnJ24Suw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="14182131"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 11:55:18 -0800
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13713762"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 11:55:28 -0800
 Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:55:17 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ 15.2.2562.57; Wed, 2 Dec 2026 11:55:27 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
  FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:55:17 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.38) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:55:27 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.49) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:55:17 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 11:55:26 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=T006Nn5X476ptJ9mREli4RZfnOQeZaHk4xQvw1cmOJ+ZYqdZ2Tgn7P0vmlKV+rluq1MJG0aMXFeSPCgZpTTMekU/L1mf9UGjhbllhT6iBPAiZt4P8hjkgVC13/Yc5rTG/SHy/ClJEfPXmuGZ0Kl3d0Rz+A9RXElZWmsDCvwtAfu2Z7pGKX6Nf//U9rbugt0pSgZbPpALBrour4N8nzt+KIU7eLVx793IAfGDVeqMDul/zEgHxByFrCXgz9rWrSNjc1EEVM6bQSBMJTRjoV5sAtnzyjwv9uujux+yp2In71YgJg0dPyf1hfJHVUiWrw+6vQHodjkDWunpfkPOMhs+vQ==
+ b=i23BbqEO4Q3yG7xXiQO/eDBw1kHzMRBx6FUUGmQ7rBzslU6Bo7fbHyrR5Zgk9B5ApGMIBICcP/m3XAchHA/gxx/sBcvhtX24wwvfaLxk40O6f9/rhnU2MqiKPr5GrEMW5ZkEYrtgrIKVpGu4jDhDr0TOoapuafbcYDABSwokbgQqxuGig2oQEiBo/n79h60W8SmNzjaw5ng0VwfWgwmMSeo1xjb1A1yor+gVVrFqpoRv9UrytxhRVpStPcIur+kJ6qBPhC8SFfcgY8lAYcRSUeZ1FW62Xhi+z2xIy0rJYzEkhQaDVrETU0lHKsN6DcipslCJbM0cVGyN/ZzhJzKTpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=irtGnRFSBkp6tlJi7HUrgEItz9ouxy0zutZQ14NEIpw=;
- b=IxWIRmBdpkPyScCWABpR+b6eeJfAh4qQnapI6gKZRe4erRgNL8fQuvp2A9WLLTMFuUP0X2G60a5kmZLeVPka07y5v0W500wtWhgWpqHh2X0hcaINZIevZljU7Vjlo2//dgkb6jl0IMr/god9XjE9oSFub8FJbk+/rhtLYtP/18MM8MvqvWLWmOoKpRCwWAbUgspE6/5JRKgYrcKAKS5xHNLkVZaOCEHqkJB8sYVaYcGZEvEmu/qyLRdkMYPBOqSAznblhQmyUmc6Y2M7+dt/y5OXVfstHXTwk0uhcXoztbID2jDiVL6DNoBpd0flvvskqlgIxmubYxjVOWUSoh0asQ==
+ bh=1Wj/d1fExcWUzGzFixI00a5yP3ZEvffZFZ/h2/MTs5s=;
+ b=wMylxPtMHOFimCuLSn+eKTV5OfCLDrvZQ2KSTpdYV0WSzL1bu8lE3WkmNZASAeB0VqRvomCttrWo8efzGPNA/KeQZI1uJyiM54sH4zjgOvVoCaHK/yuFQjvrp/8p2Y3WRISH/s7p+tdsXmO+wzEOx5iXc+o/boDWa+B+YPjdTDswONph1rocOv8GOsNdsA71SfHRy8duRChyPMkanDGqvGWgnH/i7A+8nhnr1Av7CraA00PXiyYzcwUjG113W6I32cKqMRMSAO5Icg0pzU7t3g/lEhVHah3lW1H+CyweKRNSb4CUo9+edYMa8UoGBXe8HiNh85knlZsfho6T3olvjw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by BL1PR11MB5318.namprd11.prod.outlook.com (2603:10b6:208:312::24)
+Received: from DS6PR11MB087165.namprd11.prod.outlook.com (2603:10b6:8:4c4::7)
+ by DS3PR11MB020596.namprd11.prod.outlook.com (2603:10b6:8:43a::7)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 19:55:15 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 19:55:15 +0000
-Date: Wed, 2 Dec 2026 11:55:12 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 09/33] drm/ttm: Preallocate beneficial-order defrag
- pages outside the lock
-Message-ID: <axB3oOcqUviq6jcm@gsse-cloud1.jf.intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-10-matthew.brost@intel.com>
- <sashiko-outbox-244495@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244495@kernel.org>
-X-ClientProxiedBy: PH8P221CA0062.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:349::14) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 19:55:23 +0000
+Received: from DS6PR11MB087165.namprd11.prod.outlook.com
+ ([fe80::4223:7b03:1329:265f]) by DS6PR11MB087165.namprd11.prod.outlook.com
+ ([fe80::4223:7b03:1329:265f%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:55:23 +0000
+Message-ID: <ab911cf5-5151-4cf2-b765-90032523520b@intel.com>
+Date: Thu, 3 Dec 2026 01:25:15 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 11/11] drm/xe/hwmon: Add kernel-doc for fan control
+To: Karthik Poosa <karthik.poosa@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
+ <badal.nilawar@intel.com>, <raag.jadav@intel.com>
+References: <20261202195221.1862825-1-karthik.poosa@intel.com>
+ <20261202195221.1862825-12-karthik.poosa@intel.com>
+Content-Language: en-US
+From: "Purkait, Soham" <soham.purkait@intel.com>
+In-Reply-To: <20261202195221.1862825-12-karthik.poosa@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0082.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d8::12) To DS6PR11MB087165.namprd11.prod.outlook.com
+ (2603:10b6:8:4c4::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|BL1PR11MB5318:EE_
-X-MS-Office365-Filtering-Correlation-Id: 20f0b605-6904-410f-121e-08df50ae2ecd
+X-MS-TrafficTypeDiagnostic: DS6PR11MB087165:EE_|DS3PR11MB020596:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2028f408-90fb-48a4-b3e9-08df50ae33e2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223327099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102130727099003|261102123227099003|261026140227099003|261022075727099003|261021121427099003|261026121527099003|261022105027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: tLNWAjZ280LhJRELEHV4pis+frJg9IxjJLFZHp/gLG6K29O7Ud0ouQspUv5DEJIGa8qDPsUnAnewrgvv10s/sDxt4yAezAy4tYIjrstHLFSlLe7dpiwoQ1UgFCKijxT2n02xb+NtS837xLSzUMK+Funfr4zba7+S/AZUaX4uqOK3nR+bkyp75lpHd76UABkeTafsCimXpq5Jw9XUjuZw3cRjBhErmlyIHothidCmApyvhkoECbr3Psdg6ymYFANqs41NZ/BOAyRNEhjysAJhA9SWoT36ZtogIo6js+PY6QPFf8zxlnCyRa1mOKQUen7M1zpUGHD4s5Ei6lJiG1wnRvHAcdOnu5SiOlhZgd4sa3mudxP0uw7HvIhBfvjlgkNf+etxLxXtOmnJvtK2H3ueWGVWI2tw2li4kzhS1H1ZYtp1+nFP7a+P6TXw0brXB5aDONrkcbdhRgF0GZ+I5Wlsq0t4F2tRdOoBpMayvdfV+oh6AH1DIcjXyIu/SlOKcGwnfPo+6RSd7YyvaCdNhbxeDzp7vdttnvO8KXkTRoEDITatc1xEgCGK4sYYs6+yGKLL8RgOsPn2CFTKrnbZx/dDCL5sVJ9ntTn8hMzH02chfZQ=
+ ARA:13230040|366016|1800799024|376014|23010399003|56012099006|261021123027099003|261028144727099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|10067099003|261026121527099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|5023799004|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: 9WXdjt6z9SL2Esg21EFK0gTCbAuxVlwpMoJ8d3y9WvSHIzzfNG6KE2yAR5nKDyGPuHDVi4JHujdnRlwHhuHKcY1DkD5LsFd6G8v0dE/oF/V22jmCZTQRk+cxIfZr2/LzH1mJl586r8h+2IL6JQbuTd8JRIOLKAAMDcIyGqx/2lQeSNokt0D0ZPA5MNX8BX5iBb6xRqaZGci8IlWnRAuO5Clb5PNN9TasIii/M0sIttciILnetdnIZ085nrklsZC8ILLUiDX37H39l07gh9LQ0+Q3thZj+Hqrh+wi94nv6P24qr3HV1dDnU19py/IVyBthqWvFDZDMfJo3vo7C2g0PxzzWSXxW/PjVfACNUATOnNexYfwA9w+CawUUsu7VVmlTyEztrQCcgTQQZUplSSwC3DgRAkHolKxCVoRzLhXxR6SS1FTc8p0LYmmWhhWKq8ToOh3IYMgRs9lSYy7jlrwpApH5ND7Jx7ushkwd1bdfAJ4djIpUkohwE7vUwiXia4dkLE5iMQQukkkDzcLevjRXJNiataBtM5ISKmKcgO6SoUsg4wOC82gsJbVL1z5ZK3KOuAqNGdBN0AczwKblzFIjddhRU402nWecc2cuDSVI/f5lJewBX7amjgKnc0qwh3XOPX8stXN9IaxKMKmiRvi/JPlXque5voWvweJh2zhFS4=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261028144727099003);
+ IPV:NLI; SFV:NSPM; H:DS6PR11MB087165.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(261021123027099003)(261028144727099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(10067099003)(261026121527099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(5023799004)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?Kq5Vk7exuT55G3BchvLHMc/zGa59Pr6Ncf97SJRQovPcK/+Pj638VuhCTi?=
- =?iso-8859-1?Q?IG5Qo5kYAGToB9BwhGGkj1bLuKNl5G9doSi+BaQwaUw1jlayaBJOmSku/K?=
- =?iso-8859-1?Q?+rtNPaHcxkgLfrsx8T7GbRMKJyfk+rgAoByeMWcBJD1vJ78EAWGHGTihO6?=
- =?iso-8859-1?Q?Bn22jdiVvRnNu/GenHdddz/IgDTaqT/tysGE2u+NwIb8cPMprommdfb7ww?=
- =?iso-8859-1?Q?hJRt2U654LP/ty36X8v8WJ4RIpLWnXSDUyIlZPmhm9lPqFS9mvQWFX7pnH?=
- =?iso-8859-1?Q?OVvCEvkK/r+8wxXMI7xlc9hJOO3kHFSfX26hWM7EdjqnVLQ13tdYwy8ctX?=
- =?iso-8859-1?Q?W/NmZC5PiyYe8hJf3Q/dJM074d5NjTXAHrgAUKxNEvRVnRLSQdii/mCB/w?=
- =?iso-8859-1?Q?svEIpI7pZv0jpPnI8KoUEBwVF+839sPw3ZkX6u9ZE9RuJs59BbL6qcJABg?=
- =?iso-8859-1?Q?3LD/t9RUl5uHLgM6MQkPk47YxrkmW+tSABaGBxVgWFy4wTmeqemuTE1yUR?=
- =?iso-8859-1?Q?SkH/MfYSSP/mwS2p+K5/3643DhKEteMI/twD280uv96INJ/qsaEKMICtmG?=
- =?iso-8859-1?Q?A/thhNRyDrJkslryqAU9QLiM6Nqh5Uhfk/codw991RiA9k7h21iE1ntmEN?=
- =?iso-8859-1?Q?6RcPu5EFlqMXZIvp1z9VnZq/RQ6xCcdq+swLZpkzFEFt2c3K0jOGrrGPwe?=
- =?iso-8859-1?Q?GcNPwZQgvGGbvQyo/J/4uO1brkTmIKNu3JSfjIqeJIegthlYPmQGmV6ZDC?=
- =?iso-8859-1?Q?lYuTtmkME+15OYoP/SuAjeC9wbXe/dW5vMnfcq0kfiCDdC2a3qaXl0rDT5?=
- =?iso-8859-1?Q?CY51727/GfrD1dHZDKJlr2gDo7JSocLqhEn9rBZTBZFE4PKa9an+smusY3?=
- =?iso-8859-1?Q?AR/qb/FG9xG11Mi939L0UQ2ATDsZNfevdFOAeY3N+o6JcOamkBSxzn+jmn?=
- =?iso-8859-1?Q?EssPH13Ztx1VTTYH8Gt/F0UW1Hb57O0oBcSDuxJ9NEFPFa6FbJ0y6ky95k?=
- =?iso-8859-1?Q?ErUMrDN8HCt+7ZTsQn3R4TJHxMuz4S4ymxw401pNL37Bm9emOsP7jnt0zB?=
- =?iso-8859-1?Q?6KHDrBK3rpvTooipGgCoqbYLyD1aYIoAX4ERBLszKyxke3cG/6Z7qRMyrj?=
- =?iso-8859-1?Q?FaoY5G/TPXMsrlWeq7oyxAlBxCyeNX1n8p5PtphmPFnkD62LN5Y64cLKSv?=
- =?iso-8859-1?Q?+4NwkdcGdWX9dp59oNAZ3U8UrAo2+hY4wJ0OkIYGhXWpmyPVY3w2VWOMhA?=
- =?iso-8859-1?Q?gJZvOum4knbGuwoYm3IlK6xZq+W8zsqUG10jeNLGJkCCq+EDxHKd3ob0cd?=
- =?iso-8859-1?Q?RhTAlr4iZ7KC0SvDwJq0PPyWAy8e5RD7k2SVoBU0MzHEXeYsogwlVHQnkb?=
- =?iso-8859-1?Q?dG3zlgWj7d0oVgIzRNkjApiiEVcTqBm6HUqMtBQP7tEdkZ5sx1tAuWAuJ9?=
- =?iso-8859-1?Q?57EoDIz+VIavelY2La0g4SnywohED9noF7tmRC5kGgwJHc92uKuH15+FgF?=
- =?iso-8859-1?Q?zG3rwN3xC/PkqwMDzdmY1RV58OZk8R1GitLf5DbahBEQy+YrKi1c5mGlKN?=
- =?iso-8859-1?Q?9i06AN3JaYXTkSmxXY1m0Iuf+5XazRUxNRm+bGd0mhTRNZkaT1G4zLeupZ?=
- =?iso-8859-1?Q?lfBdGyn7rMARQgd0xlmOHI1zu3r7YMsebwfCf50rKximcjvna86ghqjCj7?=
- =?iso-8859-1?Q?sKsT+O6a/+bvDLyNoOvFT6Db1VlGifK4FuZxTzkh2qquvSDKbh2h9x1gEH?=
- =?iso-8859-1?Q?1xalZeIlfq+LKa5x+isLidFG/fIbJKhhK72H8/ifxYlTDan3zygjvUGW6f?=
- =?iso-8859-1?Q?oWEkdMJ+4A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: WcAuK0Xzfuq1j9MWK4UrII9Xb3nzEY1tq24qhXIb/uJqIzVAIO4Ut5nOGAgmULBs3sq5BtzVP4nN9a7i3AS8z99Xz2aqx7xnnrRxSKHSm7XmJqDW5IaRuGffduRhoF1odH8f4fAltumtEW/Zx33v/rxDAg9J6cJljDWH7/ZHgBILZm4Bu2anX65kCp5uVfjC1+DdAbyp+8vkGlwZb9Twx3r8xsRHLaGaLJwQ1fiZK0/sfUPkI40oxqcreD0pmP+xMCkpMSthxzwMIfA/pC0TKXiIM2VzI6CQZA4eWOpCK8zu/ZTjGAnN5fXk/PJF6nVqLEhomApf/quzLvnDfBRO/Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20f0b605-6904-410f-121e-08df50ae2ecd
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RkZ0c0VOVThwS2RVYWlTNTUvRzVjR0F1eW15ZWphYlhXN1NrUmNEN3dZZjFH?=
+ =?utf-8?B?WVZEVjhqT0pMcnZTNE55aFRtR2tDR3lOQXFQZWFQTXdEQ1kzVTdaaVFWUE52?=
+ =?utf-8?B?a3NnbldlbnhicWNWQmNYM2c1SkR1YS9GYWtwL0Fnc1ZQY0dmZWlCRWdtMkRI?=
+ =?utf-8?B?cVNWbWZ4R2RDNFBQV202dTU0akVQVnZJOXptdjBLdmNydzd3ZW9QakpHTkp0?=
+ =?utf-8?B?Vk5sLzhDVzJOb2c2VENsUS83WjBBTFZ6ZC9SeVpDOUJ6UzVBVzJSUGVJTmdU?=
+ =?utf-8?B?ZUxMZ0l4WXNxTDEyME1iZ3ZhNGdmOFpVYzd3RmVFUG44RXA5K3hNR2hRYUVr?=
+ =?utf-8?B?MDByNXBnbnlESDZhZ0oySzRmRWZLM3c3L25PSHNKS0pocllSV3VzN1RkeVJ3?=
+ =?utf-8?B?N3grSXExcmpHc09KSGNpS0FFS1NjOHRoYjhLai80ZVZ5RzkxVFlUcjBrc25P?=
+ =?utf-8?B?TWxvQlZhSE1NYWtzcjBoamtZOW4wYTZ3NUE1NjJ6WWo3NFR4M1ZrNWYxdDBa?=
+ =?utf-8?B?dGs0RkY2YlhaWFBrTFNqb0swdXhRVXFKMXJXMXIwVjVKelJFVElPK1VOVEZv?=
+ =?utf-8?B?NFd6N0FrOTRnTjBSem9nVW96NU12aDZrL3FFMnI1QklSM3prR2NSZXJIZDQ3?=
+ =?utf-8?B?OVU2citmZ2taQzdjQkxEU0FJWnArY3JKb2tKM3Y2WU5vMjYrT2pQR3pVSnZx?=
+ =?utf-8?B?TUdkUk1kVnpLWDVkNEdTK2x3UUlkVklkbGY5d1FCWFE3M0x5Unl6YWIyQlJM?=
+ =?utf-8?B?QllCTS9PdlMrWnZpbDUxQ3FxSmg2Z0pXVGFGb3ZaVWk3V1YrUHl6NmJnckNo?=
+ =?utf-8?B?dFFDMEZLSnFYQUwvYXZjZjhMTjJ5bHBVekJ1YzZETEVEY3dRNVBwSmVwRmMv?=
+ =?utf-8?B?NUpxd2pqa25UVkJVenRLZmZBMWR5VFRqQ1FsbWdBQi9hRW9hMTFxQWtWekFV?=
+ =?utf-8?B?OWRMeUN3WE1jTExoeFNid2FEb2FDU1hFNHhlSTZIbHluT3BOMmpsM2FlNzFx?=
+ =?utf-8?B?RElFdTUrQmdzZkd1WVZla0ptdFZNczU1djNSdlVUZFpCMXFRN0FQWlY1OXJV?=
+ =?utf-8?B?ejQ2NXB6Rlk3TVBoTlZJeEhYcXZuQzFMMmtxaittYU5jOUJSN2JVbXVxYUNL?=
+ =?utf-8?B?MHVua2xkZEt4cGZWQjRkeWlsR2VUaEh6aWRabUxldTJpelNBYjJGeVZ1Tk9L?=
+ =?utf-8?B?VkZvcFc3RVM1R2hhRjRFS0pwelJmbSsvaVR3SXVwcDhNcGlhQ0trTDBtR205?=
+ =?utf-8?B?UTBJb1NxTVJ0NWNxMkJicHdFMDh1b3lrMlpid05sYTlwNFVEcXRyTlNjUlN4?=
+ =?utf-8?B?ZkRaNmU4cGRBVU9RNHlmR05LTURsazhwYzZzczd4VG9TSllvbnpJQy9UYWNh?=
+ =?utf-8?B?cTduOXhlT21qK095d3RmUVZiOEYrTVAvOTl3cnZ4VEQyMitnZHpMNmNDenYy?=
+ =?utf-8?B?R201N1J6elhIRm1aa1daVHhxUS84aU5DODBBQ3FQbWVQYXZEZU9BUVp0UVEr?=
+ =?utf-8?B?SXY0enVoMHdXYXlraDhaaE50ZkhjMkUvYXRMcHQ2bUVnRUdFT21OSDcxL2J2?=
+ =?utf-8?B?aHQ5OG5aTitrLythYXB3eklPSSsxVmx6TW5HdUEzWUYxLzlTMEU1bDNtQ2c0?=
+ =?utf-8?B?cnYwYmlOOS95U0UybEFCVGtlai8xY2RXeE81QzNJTjJsOTcwVXczcTNFTXhJ?=
+ =?utf-8?B?RDBOZHNBTTNqVy9jUUNxWnYvV3lPQTlMTjN1ayt2L3p5WG8wUjdjN2tZbUc2?=
+ =?utf-8?B?MXlVMkFjYWRhOFBRSE9TOHFTMXRYeEp3V3ViclpDbXhCVXgwdGYxakVNVzRn?=
+ =?utf-8?B?ZEZUUG1CbUdObjU4Z3FzZmNETDFrOXp4S0pGN0hqS2dkMnNrWXV4S05HdzRa?=
+ =?utf-8?B?d3lzTGZwV3MvUi85YW9EaFB6RENWSlFJTHNrcHNWeG9nMnN1NXQrczBoUXc2?=
+ =?utf-8?B?cHFPQ0VYTmI3YXlnQkxNMFVmZjZkeDRtTlZHRGRHREVoRW5ucjVYdlo0cXNk?=
+ =?utf-8?B?Ymo1Q1V5bUxDZjg1NXlMR1JTZGh4bmtjTHl4WU8yWWJ2czRFVXMwcEtTUnhX?=
+ =?utf-8?B?aWhDeHRVSEdjU3VnMG02NEpjUXZWc1hvTG1QS2VZZ3hiUjFNWVNFY2Zsazdj?=
+ =?utf-8?B?c0x1VjlEV0FMME14VE02WVZOQVVEVXYxeUNrOHB1eXJZTGk3K0R4YU5LRnVO?=
+ =?utf-8?B?WkxBYkpQTHJ4VHdKSGsxUk9kOXBETUN5YlE1dFBQVzFsNjVTbG1xSlZDMVcw?=
+ =?utf-8?B?dlpqSzdQL09CZ1lxRVQ4bUNvYldORC9PU2ZZOHgrcS9vTnRsdFJxSmtrWGxa?=
+ =?utf-8?B?K1d5QVhuNFFRa2ZCcWxyRGVnVHFld0R1N00rWUFLdVh1L2h6cEdtUT09?=
+X-Exchange-RoutingPolicyChecked: X6sZX5EwoA1N8tPtO6PCupzVrLuHzjlsjBkFbf6HffrZvemphJ6jjk+/u7QhoPfzOqWTq7bD1kilF9EeTlrVf1LjErrZ6xZmqFbM+YKXRjc9yNjLkTcEQPwQWPco1v6EuzPZ51Mh0xtG/JkUIH6M1db8aT9eIug8fHLNgVjTMM7AXCFjlyeP4AovF6QBaH2wulPxtIwUUONSdjyVnA6OMGOtjvuMTRVH/TmDwaLDXWQF6LnspFAcRHkZ+J8UegdP+Fl3HXlcoybQialqFWKwurU2KZIY8XJoVx2uA6ximUF79VoYqbYNtAl+aXN//O0iPzRgs7okOjgY/s1Krw4Fcg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2028f408-90fb-48a4-b3e9-08df50ae33e2
+X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB087165.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:55:15.0952 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:55:23.8177 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ktb9cvRd6laOLFMUNon5oVVgnJ0waZH/EPrYmWVaO5ohTYanmtoxc8m9ilGOUwcnryNXpusNY2r6GYTfVL7WWA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB5318
+X-MS-Exchange-CrossTenant-UserPrincipalName: rMDrXiQaZ4Hn1JxvHW7zhYwj8A30ZcQ3EjL4N9xyQAH9DMMNSnyN/iMhn2MVqOHObchDKYGDIYnrKoZcb63m7w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR11MB020596
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -156,267 +164,135 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 12:23:07AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] drm/ttm: lost nr_suboptimal_pages in restore->snapshot_alloc
->   on restore retry
-> - [Medium] drm/ttm: nr_suboptimal_pages counts unupgradable unaligned
->   tail chunks
-> - [Medium] drm/ttm: ttm_pool_iter_harvest_rest() succeeds with zero
->   allocated pages
-> - [Medium] drm/ttm: ttm_pool_prealloc_fill() and fini() bypass WC/UC
->   page pools
-> --
-> 
-> commit 9332f88fafed52e6cb7db307cefb6601ea48bda1
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/ttm: Preallocate beneficial-order defrag pages outside the lock
-> 
-> This commit adds out-of-lock preallocation of beneficial-order pages with
-> bulk CPU caching updates for TTM defragmentation moves, and tracks the
-> number of sub-optimal pages on each ttm_tt to size the preallocation.
-> 
-> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> > index 9e95e368ff829..7dcc79458b5ee 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> 
-> [ ... ]
-> 
-> > @@ -903,6 +909,9 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
-> >  
-> >  	alloc->caching_divide = alloc->pages;
-> >  
-> > +	if (order < beneficial_order)
-> > +		alloc->nr_suboptimal_pages += 0x1 << order;
-> > +
-> >  	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> Does counting every chunk with order < beneficial_order here (and in
-> __ttm_pool_alloc() and ttm_pool_restore_and_alloc()) include the trailing
-> unaligned tail of a BO whose size is not a multiple of
-> 1 << beneficial_order?
-> 
-> Chunks in the final partial region beyond
-> round_down(tt->num_pages, 1UL << beneficial_order) can never be upgraded to
-> beneficial_order because ttm_pool_alloc_find_order() caps the order to
-> __fls(alloc->remaining_pages).  Including those tail pages in
-> tt->nr_suboptimal_pages causes callers that round
-> ttm_tt_suboptimal_pages() up to beneficial-order chunks to preallocate,
-> remap caching on, and then tear down one extra beneficial-order chunk on
-> every defrag pass that __ttm_pool_alloc() can never consume.
-> 
 
-I think will cause an 1 page over-alloc on the Xe side of things, so we
-should probably not count unaligned tail pages. It also makes debugfs
-entries look a bit odd too.
-
-> [ ... ]
-> 
-> > @@ -961,6 +971,173 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
-> >  	return 0;
-> >  }
-> >  
-> 
-> [ ... ]
-> 
-> > +	while (pp->count < count) {
-> > +		struct page *p = ttm_pool_alloc_page(pool, gfp, order, false);
-> > +
-> > +		if (!p)
-> > +			break;
-> > +
-> > +		pp->pages[pp->count++] = p;
-> > +		if (cpages)
-> > +			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
-> > +							order);
-> > +	}
-> > +
-> > +	/*
-> > +	 * Apply the requested caching to every collected page in one shot. On
-> > +	 * failure the pages' caching is indeterminate, so drop the whole bag
-> > +	 * (freeing restores write-back) and let the consumer allocate in-line.
-> > +	 */
-> > +	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
-> > +	kvfree(cpages);
-> > +	if (r) {
-> > +		unsigned int i;
-> > +
-> > +		for (i = 0; i < pp->count; i++)
-> > +			ttm_pool_free_page(pool, tt_caching, order,
-> > +					   pp->pages[i], false);
-> > +		pp->count = 0;
-> > +	}
-> > +
-> > +	return 0;
-> > +}
-> > +EXPORT_SYMBOL(ttm_pool_prealloc_fill);
-> > +
-> > +/**
-> > + * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
-> > + * @pool: The pool the pages came from.
-> > + * @pp: Prealloc bag to drain. Consumed pages (< @used) are now owned by the tt.
-> > + */
-> > +void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
-> > +{
-> > +	unsigned int i;
-> > +
-> > +	for (i = pp->used; i < pp->count; ++i)
-> > +		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
-> > +				   false);
-> > +	kvfree(pp->pages);
-> > +	pp->pages = NULL;
-> > +	pp->count = 0;
-> > +	pp->used = 0;
-> > +}
-> > +EXPORT_SYMBOL(ttm_pool_prealloc_fini);
-> 
-> [Severity: Medium]
-> Do ttm_pool_prealloc_fill() and ttm_pool_prealloc_fini() intentionally
-> bypass the TTM page pools for write-combined and uncached allocations?
-> 
-> Unlike ttm_pool_iter_acquire_page(), ttm_pool_prealloc_fill() allocates
-> fresh write-back pages from the buddy allocator via ttm_pool_alloc_page()
-> and runs set_pages_array_wc() or set_pages_array_uc() instead of first
-> taking already-cached beneficial-order pages from ttm_pool_select_type() /
-> ttm_pool_type_take().  In addition, when the prealloc bag is short or
-> exhausted, ttm_pool_iter_defrag_exhausted() stops the loop before
-> __ttm_pool_alloc() can take available beneficial-order pages from the pool.
-> On teardown, ttm_pool_prealloc_fini() frees unconsumed chunks through
-> ttm_pool_free_page(), which calls set_pages_wb() individually per chunk on
-> x86 rather than returning them to the pool via ttm_pool_type_give().
-> 
-
-This is intentional, once we miss on higher order page I think we really
-want to trigger aggresive reclaim to attempt to restore core MM health,
-thus I believe bypassing the pool is the right move. Since this runs in
-the background if this takes long than going to the pool, it really
-isn't a huge deal.
-
-> [ ... ]
-> 
-> > @@ -1006,16 +1184,20 @@ struct ttm_pool_alloc_iter {
-> >  };
-> >  
-> >  /*
-> > - * Defrag move budget exhausted: the upgrade can make no further progress this
-> > - * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
-> > - * entry.
-> > + * Defrag move budget exhausted, or the out-of-lock prealloc bag ran dry: the
-> > + * upgrade can make no further progress this pass. Snapshot @defrag_capped is
-> > + * set only when a byte budget was in force at entry.
-> >   */
-> >  static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
-> >  {
-> > +	const struct ttm_pool_prealloc *pp = it->prealloc;
-> > +
-> >  	if (!it->defrag_old_tt)
-> >  		return false;
-> > +	if (it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0)
-> > +		return true;
-> >  
-> > -	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
-> > +	return pp && pp->used >= pp->count;
-> >  }
-> 
-> [Severity: Medium]
-> If ctx->prealloc is passed with pp->count == 0 (or is exhausted before any
-> new chunk is allocated, so it.alloc_count == 0), does
-> ttm_pool_iter_defrag_exhausted() cause __ttm_pool_alloc() to succeed after
-> borrowing 100% of defrag_old_tt?
+On 03-12-2026 01:22, Karthik Poosa wrote:
+> Add kernel-doc for xe hwmon fan control and describe the fan control
+> model built around firmware stock tables and driver-managed user tables.
 >
-> When ttm_pool_iter_defrag_exhausted() returns true on the first iteration,
-> __ttm_pool_alloc() calls ttm_pool_iter_harvest_rest() and returns 0 with
-> it.alloc_count == 0, unlike ttm_pool_iter_lower_order() which returns
-> -ENOMEM when it->alloc_count == 0.  Committing a zero-progress defrag move
-> still unmaps userspace mappings, runs driver move/rebind callbacks, and
-> re-flags TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED.  This also contradicts the
-> ttm_pool_prealloc_fill() and ctx->prealloc comments stating that the pool
-> falls back to in-line allocation when a fill falls short.
-> 
+> Document the exposed sysfs files for fan speed, maximum speed, pwm
+> control, pwm mode selection, and per-point fan curve temperature/PWM
+> programming.
+>
+> This makes the hwmon fan control userspace interface easier to discover
+> and understand.
+>
+> Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
+> ---
+>
+> v2:
+>   -Update the fan-control documentation to describe late-binding visibility
+>    refresh, staged point-prefix curves, suspended and restored user tables,
+>    and TjMax fan-control preservation across suspend and resume.
+>
+> v3:
+> - Update pwmN that it reports active pwm duty cycle.
+> - Update pwmN_enable that it return -ENODATA when control mode is
+>    uninitialized.
+>
+>   drivers/gpu/drm/xe/xe_hwmon.c | 81 +++++++++++++++++++++++++++++++++++
+>   1 file changed, 81 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+> index 0407f6f1ab45..3e9a5d2e47c9 100644
+> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> @@ -141,6 +141,87 @@ struct xe_hwmon_energy_info {
+>   	long accum_energy;
+>   };
+>   
+> +/**
+> + * DOC: Xe fan control
+> + *
+> + * Xe fan control is exposed through the hwmon pwm and fan interfaces when the
+> + * platform advertises PCODE-backed fan management support.
+> + *
+> + * Attribute visibility is determined during hwmon registration. ``fanN_max``
+> + * requires maximum fan speed data, while ``pwmN``, ``pwmN_enable`` and the
+> + * ``pwmN_auto_pointM_*`` curve files require a readable stock fan table with at
+> + * least two points. Late binding refreshes cached data for existing fans but
+> + * does not create attributes that were hidden at registration. The stock table
+> + * can change with the late bound firmware; if a complete table cannot be read,
+> + * the previous one is kept.
+> + *
+> + * The implementation tracks two fan tables per fan:
+> + *
+> + * - A stock table read from firmware through PCODE.
+> + * - A user table cached in the driver and programmed back through PCODE.
+> + *
+> + * Late-bound fan firmware refreshes the stock table and maximum fan speed.
+> + * Active manual and full-speed user tables are re-programmed after the refresh,
+> + * while the cached user curve is preserved. Active manual and full-speed fan
+> + * state is also restored across system suspend, runtime D3cold, and FLR. TjMax
+> + * fan control is independently saved and restored across those state-loss
+> + * transitions. D3hot runtime suspend does not lose firmware state and does not
+> + * require TjMax or fan-table restoration.
+> + *
+> + * The pwmN_enable sysfs value selects how those tables are used:
+> + *
+> + * - 0 (``XE_FAN_PWM_FULL_SPEED``) programs the user table at 100 percent duty
+> + *   cycle as a full-speed override. The cached user curve is kept.
+> + * - 1 (``XE_FAN_PWM_MANUAL_USER_TABLE``) enables the user table for manual
+> + *   control. Without a cached user curve, it starts from the stock table.
+> + * - 2 (``XE_FAN_PWM_AUTO_STOCK_TABLE``) restores automatic control using the
+> + *   stock firmware table. The cached user curve is kept for a later switch to
+> + *   mode 1.
+> + *
+> + * Any table programmed by modes 0 and 1 must meet the curve rules below;
+> + * otherwise the mode switch fails with -EINVAL.
+> + *
+> + * The fan-control sysfs files are:
+> + *
+> + * - ``fanN_input`` reports the measured fan speed in RPM.
+> + * - ``fanN_max`` reports the maximum supported fan speed in RPM.
+> + * - ``pwmN`` reports the active PWM duty cycle in the hwmon 0..255 range.
+> + *   Writes set a fixed duty cycle in manual mode.
+> + * - ``pwmN_enable`` selects the mode described above.
+> + * - ``pwmN_auto_pointM_temp`` reports the temperature of point ``M`` of the
+> + *   stock table in mode 2 or of the user table otherwise, in millidegrees
+> + *   Celsius. Writes stage the user-table point.
+> + * - ``pwmN_auto_pointM_pwm`` reports the PWM value of point ``M`` of the same
+> + *   table in the hwmon 0..255 range. Writes stage the user-table point.
+> + *
+> + * Writes to ``pwmN``, ``pwmN_auto_pointM_temp`` and ``pwmN_auto_pointM_pwm``
+> + * are accepted only while ``pwmN_enable`` is 1; otherwise they fail with
+> + * -EINVAL. Firmware stores duty cycle in percent, so PWM values read back
+> + * rounded to the nearest percent step. Nonzero curve PWM writes are kept at
+> + * least 1 percent so rounding cannot turn them into an end marker.
+> + *
+> + * Writes to ``pwmN_auto_pointM_temp`` and ``pwmN_auto_pointM_pwm`` are staged
+> + * in the driver, so intermediate writes never reach firmware as a partial
+> + * curve. Each write fills the selected point, and the staged curve is committed
+> + * once a complete point prefix ends with (0, 0) or reaches the last supported
+> + * point. The (0, 0) end marker is not included in the committed curve.
+> + * A curve must have at least two points, temperature must increase and PWM
+> + * must not decrease from one point to the next; otherwise the completing write
+> + * fails with -EINVAL. Staged temperature and PWM values are cleared after the
+> + * completing write, whether firmware accepts or rejects the curve.
+> + * Firmware acceptance publishes the staged curve in the cached user table;
+> + * rejection keeps the previously cached user curve.
+> + *
+> + * Writes to ``pwmN`` replace the user table with a two-point table at a
+> + * constant duty cycle.
+> + *
+> + * If a user-table write is not accepted by firmware, the fan falls back to
+> + * mode 2 and the previously cached user curve is kept. If that fallback also
+> + * fails, the fan control mode is not established and reads of ``pwmN``,
+> + * ``pwmN_enable`` and ``pwmN_auto_pointM_*`` fail with -ENODATA while the
+> + * control mode is uninitialized.
+> + */
+> +
+>   /**
+>    * enum xe_fan_pwm_enable_mode - fan PWM enable modes
+>    */
+LGTM:
 
-This one should be fixed.
-
-> [ ... ]
-> 
-> > @@ -1262,6 +1459,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  			alloc->defrag_bytes_remaining -=
-> >  				(s64)(1UL << it.order) << PAGE_SHIFT;
-> >  
-> > +		if (it.order < it.beneficial_order)
-> > +			alloc->nr_suboptimal_pages += 0x1 << it.order;
-> >  		it.alloc_count++;
-> >  	}
-> >  
-> > @@ -1326,6 +1525,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  	/* Report the unused defrag budget back to the caller. */
-> >  	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
-> >  
-> > +	if (!ret)
-> > +		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
-> > +
-> >  	return ret;
-> >  }
-> >  EXPORT_SYMBOL(ttm_pool_alloc);
-> > @@ -1378,6 +1580,15 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  
-> >  			if (ret)
-> >  				return ret;
-> > +
-> > +			/*
-> > +			 * __ttm_pool_alloc() counts each freshly (re)allocated
-> > +			 * chunk against nr_suboptimal_pages, but a chunk whose
-> > +			 * backup copy was interrupted and is finished here
-> > +			 * resumes past that loop, so account for it directly.
-> > +			 */
-> > +			if (restore->order < ttm_pool_beneficial_order(pool))
-> > +				alloc.nr_suboptimal_pages += 1U << restore->order;
-> >  		}
-> >  		if (!alloc.remaining_pages) {
-> >  			ret = ttm_pool_apply_caching(&alloc);
-> 
-> [Severity: Medium]
-> Does updating alloc.nr_suboptimal_pages after ttm_pool_restore_commit() in
-> __ttm_pool_alloc() and ttm_pool_restore_and_alloc() lose that count from
-> restore->snapshot_alloc if a later step in the restore fails?
-> 
-
-This is real and fairly simple fix.
-
-Matt
-
-> ttm_pool_restore_commit() saves the post-commit state before returning:
-> 
-> drivers/gpu/drm/ttm/ttm_pool.c:ttm_pool_restore_commit() {
-> 	...
-> 	ttm_pool_allocated_page_commit(restore->alloced_page, restore->first_dma,
-> 				       alloc, nr);
-> 	if (restore->page_caching == alloc->tt_caching || PageHighMem(restore->alloced_page))
-> 		alloc->caching_divide = alloc->pages;
-> 	restore->snapshot_alloc = *alloc;
-> 	restore->alloced_pages += nr;
-> 	...
-> }
-> 
-> Because both callers increment alloc.nr_suboptimal_pages only after
-> ttm_pool_restore_commit() returns, restore->snapshot_alloc retains the old
-> nr_suboptimal_pages value.  If a subsequent chunk fails allocation (or is
-> interrupted on its first page in ttm_pool_restore_commit()), retrying
-> ttm_pool_restore_and_alloc() reloads alloc = restore->snapshot_alloc and
-> drops the committed chunk's suboptimal page count, which can leave
-> tt->nr_suboptimal_pages undercounted or 0 even when
-> TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED is set.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=9
+Reviewed-by: Soham Purkait <soham.purkait@intel.com>
