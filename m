@@ -2,157 +2,162 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEB3606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 06:10:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103F7606A323
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 06:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hWR3CVTI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pgu9Unnt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 63FFA10F798;
-	Wed,  2 Dec 2026 06:10:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3090910F798;
- Wed,  2 Dec 2026 06:10:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CAB7410E9D1;
+	Wed,  2 Dec 2026 06:24:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E21B10E327
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 06:24:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796191838; x=1827727838;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=e8OlwkrSjvPhxwQz2MKr0FriEPh1JmkV/6rKjaK/wNM=;
- b=hWR3CVTIqnA99lrwuAWaVm1dAvxU9qcdAn3xjg4Emd9OoRr/3KIFRbWq
- OpuyrNbB2qHu01r6qTwc1YBhHdBKIRZqAm5wfKK8ANKuSrEmBLPn6CFP+
- JQRDe+KI7CoOeWcUqiCgSLHBWQB+F22rNLUqfk9qpizrjhnr2306FDDwG
- trSTQbe6Nn0RZ9CJZB0bdTDh0R2GWeeqZRbZ0AoryemAASfHQrUrLpmhG
- jxLOqjTRi4Ax+ocdYMmF3WFbkzM31FOVHF9Y/IOnewFJDiT1tk+YQcSsT
- eof8SA/EPss/l59+CJSNduEywYTZdPfTlj7W0L5nZK0o8Vw0Qjzwo8oLR Q==;
-X-CSE-ConnectionGUID: AIAvV0MaSqayj03GN/BTrA==
-X-CSE-MsgGUID: xHVi2JxHSoajudozQJ+ipw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5010450"
+ t=1796192669; x=1827728669;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=43q991GK2vDFesOlKX5/Y8LlbR5wLpqHeYv4sbI903E=;
+ b=Pgu9Unnt946/rSlK3/cfGBQdoAhh/ovmAn4BHAiMovMq8GXQyUwKnKRi
+ 9XuXr7uiDYSW9WEDBjV3ClcvwJFEgjcuHAmvp5l/pkOMqCN4WYytJpGfS
+ uTZbt8oCIvVp3pBvh1CvktSGGodRZbDVtrsYbB2e0mSpBOQeke1fGgLiq
+ H766XQ6UMr7Mzuy1Q4THvuvKieiATFHDhHjMNUAZPfy1pe20qFIuYxd9o
+ zaLkZ3Ia0FvlAyNZ3HnO97Fxm7lYnfYwismK0h7E7CvtgRUxzg9HA5dw6
+ H5eipkpMEho3ZbI5Ielzbjc0d+DSNlsHOVOvtYJHgoeoHsiUFvRUQLcS3 A==;
+X-CSE-ConnectionGUID: Zq4xUWEPSIux98MMRGUDaA==
+X-CSE-MsgGUID: cl6ynDANRKa6d1ja6jk2zg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4943637"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5010450"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 22:10:37 -0800
-X-CSE-ConnectionGUID: 4bcU2Q0kRv228tIq/NOi+Q==
-X-CSE-MsgGUID: hqE5W5OwSHig/uM07IPBRg==
+   d="scan'208";a="4943637"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 22:24:27 -0800
+X-CSE-ConnectionGUID: hpB0WAeqT6Gv7QWT/yxa6Q==
+X-CSE-MsgGUID: ZX7nYfdSToqL3I9h+JDNGg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13723125"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 22:10:38 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15193262"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 22:24:27 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 22:10:36 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.57; Tue, 1 Dec 2026 22:24:25 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:10:36 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.27) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:24:25 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.9) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 22:10:36 -0800
+ 15.2.2562.57; Tue, 1 Dec 2026 22:24:25 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MlzucOG/+KmwgZoFhTYc945gQT6316CIya39jfdBHjzRTctrR8RP9we9Eb81rCKATNt5hibVZ2PYtTKJIpF3WGpuNuvUuFRTnJyCoKSvpw1inf4ePpPsgAJasWVZ9X8XdHklYtH/sGCrvdTYCnJoZbhXX1dYHA0d7wPB4MDN8Br1WQKYPt4IpVHs6TA5Up+LTQaPk9R+bmP5DpmgpIiA5SHJEMNE3b1wOb7udVGn7NAMIMEAzUzk6OnCwmCSEJEvzTz24ILx+BOC0qQD4OO2Bc1hMvVfJWGrzrLFrmz7rlLg0ZWyJBUC/CyNNrWXDRXeD6h7+ZjuSkqQ982OWAWceQ==
+ b=VkADkb8JkdKomyMYvoSuUdIkPOiamaD91WzA5/iPMHRIJuIwVVmp/1KGEbYau/DeTC67Hyf4CQ4pRKyrAxEqqh1XBJpWGPVnBXbWGm5Qe8ZX9RMgstYf8xwemfIpnVRlfJ9ewEL0z96y5mpTLjVCCs5vkOlZEPhqPD85Xgh4gWPhU27k4NC8RmRGKAh4QcJDhIKE6jyJytio18T1F1QTloIzGcds4KlnDB/Py1ZzRjII0GIvikouTlNicZK0RYb2A3GE0XPPZ8n1v30cVDBgXjJ3KZBwUo32glfc8+o8QTladPO9uDAL58taLZ8KeynRcnXm50l7yTiZjB0Zb/ukeQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=drjYdufqxS/A3zueF6fZuvzjj4kccRBBkPFFSGkcGU0=;
- b=sWk3pmFtX2rfze6VON3FUd0oCTjDuuVafMQCmIMUF+7RcJ5kOWRdbQfCfUs36qxgKcnyRInftQxRosbSnhtA4YhLM5Y9nyOMCOOTtgVI6YTiCljpAhFUtPNqut1JyvG1wFid0zkOhgxplw2Nzhc3sFWPotxXzZxNQh9yY+CqlBT6QpRB07r+PDcmnN0jeNHcWbF52rSJXYtRfUW4tSlZnILGHeSLJsn0RrQJxpAdEs/EhPHF9njGNCw0+oKBhYAP48YDI9FnCR/lzzyqoX3Ov9KvnAH80v6S+z/+AgyhmHlY6cG0CIz82S01u6EHRyqW6UOHXbiibkK7B0MllbKlFQ==
+ bh=43q991GK2vDFesOlKX5/Y8LlbR5wLpqHeYv4sbI903E=;
+ b=QZ0XyeO78rG77QWXrtqgnNLr+7NHIUU3+mpDMaRMBMKEj75f7iN9aIRA3df30u1cbmJSX6gtSG53C+m5Ov6voc6aIaygTPxxyiOw3rFmcViydcSkCo5f5HS/2dQXS6nDOSwD5DORPx75kydLw8Z2BN+VEm3XGQh9M6F5x7vXlNPNUQKdw+Hwi3Dhdbftm7eP8K2QXAtzIV9NbKAoXhOHlTkBbEI5XdYrn+ChtHjrF6AopddJAR9/FJkzexyOGbRbV8YBMhwO0KKoqhha9+/x7fHRRGUTxQRU7hijRTCgpGg2a/btPQmz5xP8bsmmMjVb50epnfxBhn1glyMe6ZyyDQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MN2PR11MB4677.namprd11.prod.outlook.com (2603:10b6:208:24e::23)
- by CH0PR11MB5236.namprd11.prod.outlook.com (2603:10b6:610:e3::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 06:10:29 +0000
-Received: from MN2PR11MB4677.namprd11.prod.outlook.com
- ([fe80::5b69:f9a9:3a17:ceb9]) by MN2PR11MB4677.namprd11.prod.outlook.com
- ([fe80::5b69:f9a9:3a17:ceb9%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 06:10:29 +0000
-Date: Tue, 1 Dec 2026 22:10:25 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
- <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 08/33] drm/ttm: Bound page (re)allocation per
- defragmentation move
-Message-ID: <aw-2UdflCRcm0z2F@nvishwa1-desk>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-9-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Disposition: inline
+Received: from LV0PR11MB9792.namprd11.prod.outlook.com (2603:10b6:408:385::5)
+ by DS7PR11MB6224.namprd11.prod.outlook.com (2603:10b6:8:97::7) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.10; Wed, 2 Dec 2026 06:24:23 +0000
+Received: from LV0PR11MB9792.namprd11.prod.outlook.com
+ ([fe80::1b1f:d9a8:ce76:e9d8]) by LV0PR11MB9792.namprd11.prod.outlook.com
+ ([fe80::1b1f:d9a8:ce76:e9d8%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 06:24:23 +0000
+Message-ID: <5b1a7587-bfbe-47b0-89f2-12ea37494591@intel.com>
+Date: Wed, 2 Dec 2026 11:54:13 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 08/10] drm/xe/hwmon: Refresh fan data after late binding
+To: "Poosa, Karthik" <karthik.poosa@intel.com>,
+ <intel-xe@lists.freedesktop.org>
+CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
+ <raag.jadav@intel.com>, <riana.tauro@intel.com>, <sk.anirban@intel.com>,
+ <mallesh.koujalagi@intel.com>, <soham.purkait@intel.com>,
+ <ravi.kishore.koppuravuri@intel.com>
+References: <20261130185050.36979-1-karthik.poosa@intel.com>
+ <20261130185050.36979-9-karthik.poosa@intel.com>
+ <2d1b877f-601f-44c6-856b-51abfde22ed9@intel.com>
+ <4c61f46b-ccce-4ec0-b115-0c845c724b88@intel.com>
+Content-Language: en-US
+From: "Nilawar, Badal" <badal.nilawar@intel.com>
+In-Reply-To: <4c61f46b-ccce-4ec0-b115-0c845c724b88@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201234915.3305331-9-matthew.brost@intel.com>
-X-ClientProxiedBy: SJ0PR13CA0188.namprd13.prod.outlook.com
- (2603:10b6:a03:2c3::13) To MN2PR11MB4677.namprd11.prod.outlook.com
- (2603:10b6:208:24e::23)
+X-ClientProxiedBy: MA5P287CA0263.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1f1::11) To DS3PR11MB9796.namprd11.prod.outlook.com
+ (2603:10b6:8:363::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN2PR11MB4677:EE_|CH0PR11MB5236:EE_
-X-MS-Office365-Filtering-Correlation-Id: f7bedff6-e4fc-4990-3c12-08df503af6dd
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: LV0PR11MB9792:EE_|DS7PR11MB6224:EE_
+X-MS-Office365-Filtering-Correlation-Id: a3161359-8bf0-42f7-1007-08df503ce7c5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|10067099003|56012099006|261022075727099003|261026140227099003|261026121527099003|261022105027099003|261022113327099003|261021121427099003|261021123027099003|261102123227099003|261102130727099003|261028144727099003|261009223327099003|261009221227099003|261009220027099003|261009223027099003|261009221727099003|11063799006|4143699003|18002099003;
-X-Microsoft-Antispam-Message-Info: NISBPTR0mV52ifHxKuPlMEtj0KGXUE6enwbLeMpjdbL+7mU32NaIVN1PLTy+cVSMf/DlcTHQft6nBDePkoFyw/bl51+laZVKhojIBN72IPMam6tZTSCGuyH0QU7+BQiedoApJNj+FOUJJjqAg2ZYV3Y4T8dC1U5b7HEBFPjS7X840+bqBvq1mKWZcEICzsAbQ4p6zOGjbhDTImYvn3tUMJ8Mix1JWI8tVr1x5NA5FVnScA5khE71bm/2Fp7rYmd7mlh219i7kBY0a/xxHYY7y6UmTxWcuw6gbIY+cVYUEihP5rR1/IKPh6dOmOXsrhrXNqoqWtsF0NQMm9JXd4X8Tuf5uxdR/MtcdKn6F/yQ+Ppk5V7jsN9it3UoSwZs3ohtJSdNj3YhAlyf/jNWbrVWNq3t3p5k2rsPGvx+uetzHLoTnkZ4pw9ubsNVvZy0ZgD2Y4iJNGmFVWH5hAJw9Y0mXF5MxbS+JEb/j33hm3X/yNKBJQpF490OziYIs2OUP2iV5J12ITGpBfHPql5+YG6mqUXXPvu16LihSip77XoP3o8KkK+/x39r67NkQaUyVYEGNwhNYtQTRlg/8Kev2d62lshW+Ni2b2nY14imvIWsJw6ho4gg16TAQ+sNxwHRgGjOopBCU68Mf4X68JNNgFVxGkeIZVFEDDOG7gjpS5WNiS8=
+ ARA:13230040|376014|1800799024|366016|23010399003|10067099003|11063799006|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|261026121527099003|261028144727099003|261022113327099003|261022075727099003|261022105027099003|261026140227099003|4143699003|22082099003|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info: BZXQ+2zMFni9Ks71yx9YI/9BE1iLPD64amSVZfo7rla5G0MqWnFDqRcNAZSytlGlYfB35CFmRs3kifQvzcH01y9L9QfFD8HbzZ43FR3Vij2vCIvZMAIDZ6dFGwhujBCESwv+SlHTO6XVKYltycuH1SPEjKcwCxqGSty1NoMpE5VrcFovS8fBBfF+qOYY8/TW5QAIpA0vGj7hxjZyDpoVLTUsYzi+Oh3lUe2wcyuoJiQaOcnm+DGW4q2pzUdiy5OO+w27ovagiXNscV5qTUNxS6rniqo1wyTK1z1Lnov4kACegnjQJdq3TNkRXqjJrVIp4t7zcVtPix2/PN5Hn3ZSZomExC0a//arQ7TdLeZEyP1VO6aKrEocdGSO+xfFjjVtArafjtiMfPXSW1lBfYUH9ns5tVyCd0dyNEnnFx0iTiMITTjM1jZej03ihSxWDWHEmJwirB+1wvMgmB/Cuqp69B6FWiSDw1cXs5QN5lwwd2ozgzGleQ8m36T2GnE5cgbALUnxUtdzavrFK6VivO72QThEs2UY83kAJOTcbgx15Yrcg1XUx9FBAl+5Lqee0hUq0xkjF2HLemedtTUzLZl7V/P3LbMAzDl0DHTNhdeYxqkVKOHoUxbL0MWgCylHU+d5J7VyY1MVMICf1kAw150+NVTJ70vPE7pkg3f5RlXeVp0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MN2PR11MB4677.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022113327099003)(261021121427099003)(261021123027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261009223327099003)(261009221227099003)(261009220027099003)(261009223027099003)(261009221727099003)(11063799006)(4143699003)(18002099003);
+ IPV:NLI; SFV:NSPM; H:LV0PR11MB9792.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(261026121527099003)(261028144727099003)(261022113327099003)(261022075727099003)(261022105027099003)(261026140227099003)(4143699003)(22082099003)(18002099003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?a4uMKkZxAtc0QFrhOVD5W/5xs+9GlkS96hhQueYtnywDMqcgxevOARIgm8?=
- =?iso-8859-1?Q?W+iocGSU4K8WUNkgGP3Es5XpkGIqtc5XCP5kPD9H09uDdVjWNnqbIPL9C8?=
- =?iso-8859-1?Q?pa41itiqcEQ8LkLClOjQc/KIaRHz5nB6oyqg3h4QJ6VCDi/++XH3i/giZ+?=
- =?iso-8859-1?Q?YXFg9t+rcsJZQc7jdzk7eerVeAqlNOLMouE4BMhZEaEtrEGpljCVNerkDG?=
- =?iso-8859-1?Q?EdytjJ/gSgiq/ebVDMurnvnTdjLl6Qfhl2Kp6Tz7H2kf7GEwoVYC5F60n7?=
- =?iso-8859-1?Q?zm5+6VNI6WIvaTPYwCM5QKnw/uJDtowojVGdVk3HpiFPyFVk47/hYQkpSW?=
- =?iso-8859-1?Q?a5neNyMlhxOReYh8MKvRqUTi+m214gZFXwzesboC8GFhj/m658iKESwmaU?=
- =?iso-8859-1?Q?wwfM6L/oeuOLlK4xEaPbZMHnuWzQYTIYQxO3Sl4GjLqpnYmrIf/fuu9Nc9?=
- =?iso-8859-1?Q?YsQQm3aOmm6r8RY0YDQAprGu9dWyPtAgcXjfZfeZBLjWa5dZL1zYM+E/YD?=
- =?iso-8859-1?Q?dupKlijSiihQEsmLbfaIT7mw5rdsQEAUzCz5cbwTsCDV/i0Ey9pK3seFqd?=
- =?iso-8859-1?Q?wlVKgXdQJmanAUvzvFCdHo48wQwB18Q/HzgI1ky6Ruh7TtSiUPm2c6XkCI?=
- =?iso-8859-1?Q?Tkc94Sxh5hcsD9jUmQSR74TzEbsOKSC+eV1sFVDVTUDc877K5c55pMv1AR?=
- =?iso-8859-1?Q?+tlhniByKAUIVgSFjsOuGilDTi6vmHXqEiAz+XGSw4alyK3fPnEu9/QLHk?=
- =?iso-8859-1?Q?2Nf6A/KWxdCJhtcZE4H6IFfCz3BsSP6nFiC1URCGdat2Fgq845xfdfk6tz?=
- =?iso-8859-1?Q?NobqehTmuWbVt5HwoCOjE4zHTRKj9CdLXztCvLdGQvPF6m5O+2aDLq9Oz5?=
- =?iso-8859-1?Q?4w/jeQOCYb/lSBWTN7tjWnnx6NIxKH4JcQAJzN2c0l/hqJ1ixd+29T2aJG?=
- =?iso-8859-1?Q?PR+22M+DUBEf4uYs0GyeXNaEq8Dx6k7pwtA2UwORRVOrh7Gb7cGxynp2wH?=
- =?iso-8859-1?Q?Jb0QRs3CSGBzlBOxyU6ayA3YCMxo3zk6pmAhhrbCv2T9GTmMM/cTtcrYdg?=
- =?iso-8859-1?Q?KD+S3orJD+rS4DTnNksbpUd2eRI00lmmsc7Jo1cAwMCRjs6IhnEumv52ag?=
- =?iso-8859-1?Q?0Bo0EJLLmC8uAsViyihzv/QIzOTYj6xOv4XvkDRhmgCsrPrPpeGuPCvZz9?=
- =?iso-8859-1?Q?YLiqLOwnE3NygBEwvax6tApP97FmsLLdPxOSrxIrvLh8PRj1nYfrxcz92R?=
- =?iso-8859-1?Q?fMDRdcSDbiY2ANgY+rYpC9/ONKSlI79tma+wOsKEpC5SkCBCZrNz8Q6rJo?=
- =?iso-8859-1?Q?khoZ2kRODtKJlpBCQTtDll5oK2hWpySHN0mdCSAd53CVvufhrb8GXQDgIF?=
- =?iso-8859-1?Q?pRtIy+osumqYcjRVw/4O2ufh+f4HO7FbXlOtuCTQY9bRoZcxmhGKmipHHw?=
- =?iso-8859-1?Q?NQEWCt8AvyG3IA/mZY7UUryRwvv69VhPPVGG0sMn/BLUB2+yjlM/TJ2Hcl?=
- =?iso-8859-1?Q?mk1MxJsZhx3Eya/US0lXRhCtpHr2JZ0orzXCujqaeu+m4hwhlgeTiDCNla?=
- =?iso-8859-1?Q?FnrSW/CGhDys3kqIeve/BAd8l6SX9OfmKQGtugjcPohwYHS3qJ+rSRz7jy?=
- =?iso-8859-1?Q?KggfwNyYw8CF5mRkOlASOVoLODFXURlUchsJl50bUM/nmljfwJKgFR8ycK?=
- =?iso-8859-1?Q?sRA7upjKwYzRKskYOkBeRsOSYVtIBdrTWLrkTbXj2e61P9+8W9lWy7Y1qR?=
- =?iso-8859-1?Q?D4QAApMSwo1N6Jy3X3BcqrQ34sHq1yZ9WMq7F2vu6L1rLc2HrAIo2QSjfX?=
- =?iso-8859-1?Q?H/AUEmb7t60ngEzCib02CfH1coJjIoKr9YfbisajZR0Bk6g5hVhW?=
-X-Exchange-RoutingPolicyChecked: HOaM/m9HSIel5I4LNqaFcIIqLc9VxJ6QoB5pwoxVPRSk2gEFfIFjnToQbuxL8qojmxl5Hb/1lz6dsJFlQ55F4WJNLF9PVk6hshmYhmQzufV6nh5CzIL8WOnLX53Md0gPmGd9I7/OYcvhM+vk4s4XrRcEBAhVqYgtM/QoxYcKe6/wx5MbTSH3uBSvJzyCSBdWoSxoi9jud0NZR1zF6h614KZdd9IRJrvLN1qQ7kw5Ifb0duhGfD4Q7YJN0RnT3WIedgvKDQMw3sDq14JQMNFx8d+VVVKxzR6jJRWnBOgRtc552fZ04nKabwyxR1IA6mDjUgl5NC63F81vjZ8jb1AAZg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7bedff6-e4fc-4990-3c12-08df503af6dd
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4677.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?R3lPOXU2bDN2NkhYVFp2Mkx4MER3U3pGR2tkVUhuSVlrVVN6VzV3N2kwVHJS?=
+ =?utf-8?B?ZjZTUzBiWnBuNlh0R01XdmIvSmpsWlNrZjFVSWV2MDNPKzAyWDhDelcxQUZO?=
+ =?utf-8?B?ZjdWWmJpbUdtOWZDMUwyYVFkSGFaK2pyNDFockgwVEVZUWNTMUN5dnk4Nldv?=
+ =?utf-8?B?OUoxczUxdk1SbEJxcnNoNm4yWElGQ3JQZ0JtUi9jcnF6TDkzNjlTWTJOeEJ1?=
+ =?utf-8?B?RlRCUXh3ME9xUzA4RDhmL2p4OS9mK0NrWFJBdGdvRWgzaWllemVhdVNxNnNS?=
+ =?utf-8?B?SHBTeExkdlRRaFZBbGJFY1E1T0J6Y2NNYkszcW5aNXZBKy8xTElpTm5uRFpD?=
+ =?utf-8?B?TDRGZWt3bHJFZHlwc2NLbTBJak5MTUxoSUMydEwwUk5tSCt5dTFlUXk3QnNF?=
+ =?utf-8?B?anlkSCtyWGg5dHk2cnV2dTRUOWlqMW5rZWhUT1ZSRkxVNmRORWVvWXNyQzRz?=
+ =?utf-8?B?RUZmQ0ZJbzdGcTlKUTZJUFAxZ3RsNkhtL2JESUVtb3VhMGx2UTRHbk56cmw4?=
+ =?utf-8?B?b3kybHB5OFVxeFdZZTBOc3g5aklXMEtJRVZyQTdkUlgrL1U3TmxiZng0cDJn?=
+ =?utf-8?B?L3ZQWDBTT3QxZzkyNFZWalB2S2czWWFFK284c3pMOGpITlYrZnZuUnlRNTJL?=
+ =?utf-8?B?a1J4cmN2VTY5M3paQ2VPd2QzanNFK3R0cWRBbzVsTFF6b25lT2grdnQ1MDNV?=
+ =?utf-8?B?ZE00eFgxS0dxaUJ6VzRJNjZkTk5xV0twbEZWT2VoSjViRHhSOHRkN2dUREFw?=
+ =?utf-8?B?S3Q2cTZmZGVMMndkTWttdklSamJZZGg0Ky96MUtPM3BTTDg4M216djlrd0RE?=
+ =?utf-8?B?VG1FblRZU2ZDVWFoR2ZoaHE0ZEQvS0dPYW85SHhZaDk4a01pTjlHK2JDdWVo?=
+ =?utf-8?B?T294RXlXYkZDbHdGQWttYXRmdzFjRnZnUUVMS3hVb2hIRXlIOWdKNTJrWlZq?=
+ =?utf-8?B?djFwMzNUN1BqazBnNjJOMU80ZE5FeDN5MlJhSnJua3BBb1dYajJvVERaOVR6?=
+ =?utf-8?B?Qk5kRGg2SmF6UXBEWDY0M1k0Y2tHRXd5YmI3VWVkb1RVRkUyTjg1alQwU0Qy?=
+ =?utf-8?B?eXFuT2duWHlwREtqVmpRaUxnQjlMRFV2d21JTzJxN0ZZTkI2L2lRWDFEYm5U?=
+ =?utf-8?B?UGh2OURBQ0tYTnA1Q2crajBBNVBocm5PRFpIVVoxRFp6WDNQeFVpUEE1bk5O?=
+ =?utf-8?B?eE1YeFl3U2lxQXVESTVDc0ppbHd4eFZ3V0s3ZFdUT3pzUkNHSFVsZGNSQUgw?=
+ =?utf-8?B?N0wxNHRMdklHNks3R0RJZ3EzZWlveUJMb3A4bC9GOVZPdHVWWlN4VnZGTnZQ?=
+ =?utf-8?B?eGJjdndlcGR3UU9MRkgyZ0tHb25JdHNQcm10dXE0cmJmY0MrbEdiaEpDR1Rx?=
+ =?utf-8?B?VnRwa3Z4dXQ3VTVOZ2RVWk05RWgwRFRSTDlXT2JJSGpTM2docGxOMHJVK2ZJ?=
+ =?utf-8?B?YTJKc0hxSmowZzkxSnI1UVNybmUrbUozQ2NBV0Rhd3ZaQncramNXOEVPUU1O?=
+ =?utf-8?B?OFQ5bVZSZVBIQVpnNlY2bTRwN0hSMFdtNVZueEZmUmpzdlZtSE9nSzYvbE40?=
+ =?utf-8?B?VGgzL0k4U293aC9yNkhWM1dWMS9veXhweUl3Y3h2dFllNTQwVmxzdStZUzBa?=
+ =?utf-8?B?cC9RVVo4akVoS0NRK1hmUkRZRlhPUnQvOFhHa1IxcklWRENWeWl3YTdOY3cx?=
+ =?utf-8?B?MFkyNzl6bDRRTW1kV011MjNKSXN4YTAzS3cwV0Jha2VMSzVWVHlLckt1WEhp?=
+ =?utf-8?B?SzJWK20yZWFtYU5IMzJ5cUMwNkF1ZEE1MkszQWNESlNtalo0TGlCMTF0MTRX?=
+ =?utf-8?B?aGlUNGdqTzlsTXpJVkdKUkl1QjhHb1JtMm05RnloOU1PejhDZmFCNndSd1ll?=
+ =?utf-8?B?TEE4L09UTlA3VnMxZDJtak43ak5iTm9jMDFwWjh0WkxrNWJGVlBpVHRLV2ZJ?=
+ =?utf-8?B?U3pCcy9RUURubCt5WlhDNytOTWJYeERnYkszeUtvSFJUaDFmNlB3a1BwREhx?=
+ =?utf-8?B?bm5MbVFQMHNmWkh0dkFXeWtvaDRvankvZlpScC9ZOFhQMTRuNitsSmQ2QVRE?=
+ =?utf-8?B?MEhLMVZRLzdOdUlOWFBRbUtnK3VYcXRTNjh1UVVVVWE4bGY0RWViOUNwWWFa?=
+ =?utf-8?B?NlVwVzdLUzlHbGxnRXhiQ0I2eGYyVUoza2tub0NSWlV1ck5udTFCdlJ0d3hT?=
+ =?utf-8?B?ZGhkaGp6QUx1V2J3WmNEbFVoTmtmNDRySWUwZk1tc3o0eXhwMlVhdUFFR1VY?=
+ =?utf-8?B?VTQ0UEc2eUh1OHZYOXVBYlo0VUdQcWJnajJLVTNoUlliMlV2Y3NRWldxck5x?=
+ =?utf-8?B?bnAwRnA5SEpQY0ZiME5YL1BkWEc1enFUSWFvZ1hIOTVtOXNLbmEyUT09?=
+X-Exchange-RoutingPolicyChecked: kAnE1BM3ieHuh1Prn0DMRD+aVSIraro8LLDbdht2DalF60Bl3wHMdQW1B+zLw7LpSE+s4WdRXCSIf54HPW8s2HRFtV5uzAZLITfT/ERi+SoNz6IJxVNklA1qceEOf+KG+xwgcleZjxQjsp4MdIKk5yVSQ8Wv/4EnSZWjz9BIfE9aBjLIakh1jcOSiRx5msR82WBQ6BM3dYmEYqnrJPSxDA91a4lEeReODJuhsRdiK77R+ZAoU2rQtPcAYEi/bTTEbrZJiwX4BwVs3kvSJ6lKrQszfzbwYBBx/dZLZBKX6WjmbBNziE5tpaNEuxtFuIxbBsLYj55vUV3LHy0Zo27dkg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3161359-8bf0-42f7-1007-08df503ce7c5
+X-MS-Exchange-CrossTenant-AuthSource: DS3PR11MB9796.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:10:29.0829 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:24:23.5485 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 38SiD82QQNP1p8XRgNW04mWUA/YQOmCoH4n7lRFUv+tPHF6qTO73eB58XQOyn3y6VJ51jAuYwBAznxTD9HExDuLu45xRqLXtIdUAOc0r2eSvcj7ZAWxGnfw64AYM8NZl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR11MB5236
+X-MS-Exchange-CrossTenant-UserPrincipalName: zkAjKzHIUBsnrRKkklDs0N/Ak/4nADUbwr0FUTcSixO3tbw+NeeFohk6JpsdMWomeEydXKMfN2AB7VQUqi3kyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR11MB6224
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -164,288 +169,343 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:48:50PM -0800, Matthew Brost wrote:
->A defragmentation move reallocates an object's backing at the device's
->beneficial order and harvests whatever the allocator cannot upgrade from
->the old tt. For a very large object this can reallocate (and have the
->driver re-copy) the entire backing in one move, which is expensive and
->can stall concurrent work for an unbounded stretch.
->
->Add an optional per-move byte budget so a large object can be upgraded in
->slices across successive moves. Plumb a new
->ttm_operation_ctx::defrag_bytes_remaining through to the pool allocator:
->only pages actually (re)allocated at the beneficial order are charged
->against it; pages harvested (borrowed) from defrag_old_tt are free and do
->not count. Once the budget is exhausted the allocator stops upgrading and
->completes the new tt by harvesting the remainder of the old tt as-is,
->marking the tt sub-optimal (TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED) so the
->driver re-queues it and a later move resumes the upgrade. The slices
->already upgraded come back as free already-beneficial harvests on the
->next pass, so each move spends budget only on new forward progress.
->
->The allocator decrements the budget as it allocates and writes the unused
->remainder back on success, letting the caller compute how many bytes were
->actually spent. A value of 0 means unlimited (upgrade the whole object in
->one move), preserving the previous behaviour. This is only consulted on a
->defragmentation move, i.e. when defrag_old_tt is set.
->
->v4:
-> - Allow suboptimal to be NULL (Niranjana)
-> - Reject defrag_bytes_remaining less than zero (Niranjana)
-> - Move num_pages outside of loop (Niranjana)
->
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellstr�m <thomas.hellstrom@linux.intel.com>
->Assisted-by: LLM
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
->---
-> drivers/gpu/drm/ttm/ttm_pool.c | 103 +++++++++++++++++++++++++++++++--
-> include/drm/ttm/ttm_bo.h       |  14 +++++
-> 2 files changed, 113 insertions(+), 4 deletions(-)
->
->diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
->index 111d83da5971..9e95e368ff82 100644
->--- a/drivers/gpu/drm/ttm/ttm_pool.c
->+++ b/drivers/gpu/drm/ttm/ttm_pool.c
->@@ -92,6 +92,11 @@ struct ttm_pool_dma {
->  * @dma_addr: Pointer to the next tt dma_address entry to populate if any.
->  * @remaining_pages: Remaining pages to populate.
->  * @tt_caching: The requested cpu-caching for the pages allocated.
->+ * @defrag_bytes_remaining: Byte budget for newly (re)allocated pages on a
->+ * defragmentation move, seeded from ttm_operation_ctx::defrag_bytes_remaining.
->+ * Pages harvested (borrowed) from the old tt are free and do not count; once
->+ * this drops to zero the allocator stops upgrading and harvests the remainder.
->+ * On completion it holds the unused budget. 0 means unlimited (no defrag cap).
->  */
-> struct ttm_pool_alloc_state {
-> 	struct page **pages;
->@@ -99,6 +104,7 @@ struct ttm_pool_alloc_state {
-> 	dma_addr_t *dma_addr;
-> 	pgoff_t remaining_pages;
-> 	enum ttm_caching tt_caching;
->+	s64 defrag_bytes_remaining;
-> };
->
-> /**
->@@ -796,6 +802,7 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
-> 	alloc->dma_addr = tt->dma_address;
-> 	alloc->remaining_pages = tt->num_pages;
-> 	alloc->tt_caching = tt->caching;
->+	alloc->defrag_bytes_remaining = 0;
-> }
->
-> /*
->@@ -901,8 +908,13 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
->
-> static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
-> 				      struct ttm_tt *old_tt, pgoff_t off,
->-				      struct ttm_pool_alloc_state *alloc)
->+				      struct ttm_pool_alloc_state *alloc,
->+				      bool *suboptimal)
-> {
->+	unsigned int beneficial = ttm_pool_beneficial_order(pool);
->+	pgoff_t bnr = 1UL << beneficial;
->+	pgoff_t num_pages = off + alloc->remaining_pages;
->+
-> 	/*
-> 	 * @off is always an old-tt chunk head here, never a tail page, so
-> 	 * reading the per-chunk order below is safe. This holds because:
->@@ -925,6 +937,20 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
-> 		pgoff_t nr = 1UL << order;
-> 		int r;
->
->+		/*
->+		 * Only report a sub-optimal backing when a chunk we cannot
->+		 * upgrade (out of budget/prealloc) sits in a beneficial-order
->+		 * aligned region that fully fits in the tt: that region could
->+		 * have been upgraded with more budget. A chunk below the
->+		 * beneficial order is expected for the unaligned tail (the last
->+		 * partial beneficial-order region) and for already beneficial-
->+		 * order harvests - neither leaves real defrag work, so they must
->+		 * not flag the tt for re-queue.
->+		 */
->+		if (suboptimal && beneficial && order < beneficial &&
->+		    round_down(off, bnr) + bnr <= num_pages)
->+			*suboptimal = true;
->+
-> 		r = ttm_pool_harvest_page(old_tt, order, off, alloc);
-> 		if (r)
-> 			return r;
->@@ -967,6 +993,7 @@ struct ttm_pool_alloc_iter {
-> 	struct ttm_tt *defrag_old_tt;
-> 	unsigned int beneficial_order;
-> 	gfp_t gfp_flags;
->+	bool defrag_capped;
 
-If using kernel-doc for the structure, the fields need documentation.
-With that taken care of,
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+On 01-12-2026 22:11, Poosa, Karthik wrote:
+>
+> On 01-12-2026 11:02, Nilawar, Badal wrote:
+>>
+>> On 01-12-2026 00:20, Karthik Poosa wrote:
+>>> Refresh cached stock fan tables and maximum RPM for registered fans 
+>>> after
+>>> fan-control firmware loads. The stock table can change with the late
+>>> bound firmware; keep the previous one if a complete table cannot be
+>>> read, and likewise keep the previous maximum RPM if its read fails.
+>>> Re-program the user table of fans in manual or full-speed mode.
+>>>
+>>> Serialize the refresh with hwmon registration and teardown. Flush
+>>> late binding work before releasing hwmon state, and protect fanN_max 
+>>> reads
+>>> against concurrent max_rps updates.
+>>>
+>>> Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
+>>> ---
+>>>
+>>> v2:
+>>>   - Compare lbfw->id with XE_LB_FW_FAN_CONTROL. (Soham)
+>>>   - Use xe already in scope. (Soham)
+>>>   - Spell out "late binding" in warnings. (Soham)
+>>>   - Start fans enabled after late binding in automatic mode.
+>>>
+>>> v3:
+>>>   - Serialize the refresh with hwmon registration and teardown. Flush
+>>>     late binding work before releasing hwmon state, and protect
+>>>     fanN_max reads against concurrent max_rps updates.
+>>>
+>>> v4:
+>>>   - Keep the previous stock table if the refresh does not read a
+>>>     complete one.
+>>>   - Re-program user tables of fans in manual or full-speed mode after
+>>>     late binding.
+>>>   - Unregister the hwmon device outside registration_lock, so sysfs
+>>>     callbacks resuming the device cannot deadlock with late binding 
+>>> work.
+>>>   - Keep the previous max RPM if the refresh read fails.
+>>>
+>>> v5:
+>>>   - Fix xe_hwmon_fan_late_binding_update() kernel-doc; it does not read
+>>>     the number of fans. (sashiko)
+>>>   - Drop a v2 note that does not belong to this patch. (sashiko)
+>>>   - Use "late binding" consistently and rename
+>>>     xe_hwmon_fan_update_post_lb() to 
+>>> xe_hwmon_fan_late_binding_update().
+>>>     (Soham)
+>>>   - Use guards for hwmon_lock. (Soham)
+>>>
+>>>   drivers/gpu/drm/xe/xe_hwmon.c        | 99 
+>>> +++++++++++++++++++++++++---
+>>>   drivers/gpu/drm/xe/xe_hwmon.h        |  2 +
+>>>   drivers/gpu/drm/xe/xe_late_bind_fw.c |  3 +
+>>>   3 files changed, 96 insertions(+), 8 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c 
+>>> b/drivers/gpu/drm/xe/xe_hwmon.c
+>>> index ea342f12a756..4ee51cfc9283 100644
+>>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+>>> @@ -16,6 +16,7 @@
+>>>   #include "regs/xe_pcode_regs.h"
+>>>   #include "xe_device.h"
+>>>   #include "xe_hwmon.h"
+>>> +#include "xe_late_bind_fw.h"
+>>>   #include "xe_log.h"
+>>>   #include "xe_mmio.h"
+>>>   #include "xe_pcode.h"
+>>> @@ -257,6 +258,8 @@ struct xe_hwmon {
+>>>       struct device *hwmon_dev;
+>>>       /** @xe: Xe device */
+>>>       struct xe_device *xe;
+>>> +    /** @registration_lock: serialize registration with late 
+>>> binding updates */
+>>> +    struct mutex registration_lock;
+>>>       /** @hwmon_lock: lock for rw attributes*/
+>>>       struct mutex hwmon_lock;
+>>>       /** @scl_shift_power: pkg power unit */
+>>> @@ -291,6 +294,13 @@ struct xe_hwmon {
+>>>       const struct attribute_group *groups[3];
+>>>   };
+>>>   +static void xe_hwmon_flush_late_bind(void *arg)
+>>> +{
+>>> +    struct xe_device *xe = arg;
+>>> +
+>>> +    xe_late_bind_pm_suspend(&xe->late_bind);
+>>> +}
+>>> +
+>>>   static inline int prepare_power_limit_param2(const struct xe_hwmon 
+>>> *hwmon, int channel)
+>>>   {
+>>>       if (hwmon->read_power_limit_from_pcode[channel]) {
+>>> @@ -1735,16 +1745,17 @@ static int 
+>>> xe_hwmon_read_fan_control_info(struct xe_hwmon *hwmon)
+>>>           struct fan_control_point stock_fcp[MAX_FAN_CONTROL_POINTS];
+>>>           struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
+>>>           u32 stock_fcp_count = 0;
+>>> +        u32 max_rps = 0;
+>>>             if (!IS_FAN_ENABLED(hwmon, fan))
+>>>               continue;
+>>>             ret = xe_hwmon_pcode_read_fan_control(hwmon, 
+>>> FSC_READ_MAX_FAN_RPS, fan,
+>>> -                              &fi->max_rps);
+>>> +                              &max_rps);
+>>>           if (ret) {
+>>> -            fi->max_rps = 0;
+>>>               xe_warn(hwmon->xe, "failed to read fan %d max RPS, 
+>>> ret=%d\n", fan, ret);
+>>>           } else {
+>>> +            fi->max_rps = max_rps;
+>>>               xe_dbg(hwmon->xe, "fan %d max RPS %u\n", fan, 
+>>> fi->max_rps);
+>>>           }
+>>>   @@ -2409,7 +2420,9 @@ xe_hwmon_fan_read(struct xe_hwmon *hwmon, 
+>>> u32 attr, int channel, long *val)
+>>>       case hwmon_fan_input:
+>>>           return xe_hwmon_fan_input_read(hwmon, channel, val);
+>>>       case hwmon_fan_max:
+>>> -        *val = mul_u32_u32(hwmon->fi[channel].max_rps, 60);
+>>> +        scoped_guard(mutex, &hwmon->hwmon_lock) {
+>>> +            *val = mul_u32_u32(hwmon->fi[channel].max_rps, 60);
+>>> +        }
+>>>           return 0;
+>>>       default:
+>>>           return -EOPNOTSUPP;
+>>> @@ -2874,9 +2887,21 @@ int xe_hwmon_register(struct xe_device *xe)
+>>>       if (ret)
+>>>           return ret;
+>>>   +    ret = devm_mutex_init(dev, &hwmon->registration_lock);
+>>> +    if (ret)
+>>> +        return ret;
+>>> +
+>>> +    /* Flush late binding work before devm releases the hwmon state 
+>>> it may use. */
+>>> +    ret = devm_add_action_or_reset(dev, xe_hwmon_flush_late_bind, xe);
+>> Why is this needed here? I would prefer hwmon not to manage the 
+>> lifetime or synchronization of late-binding work.
+>
+> This was needed only because hwmon state was devm-managed.
+>
+> With devm reverse cleanup, the late-bind worker could still use hwmon 
+> after that state was released.
+>
+> Instead of this, we can use drmm-managed state, so it remains valid 
+> until final DRM release.
+>
+>>> +    if (ret)
+>>> +        return ret;
+>>> +
+>>> +    guard(mutex)(&hwmon->registration_lock);
+>>> +
+>>>       /* There's only one instance of hwmon per device */
+>>>       hwmon->xe = xe;
+>>> -    xe->hwmon = hwmon;
+>>> +    /* Pair with the acquire load in 
+>>> xe_hwmon_fan_late_binding_update(). */
+>>> +    smp_store_release(&xe->hwmon, hwmon);
+>>>         ret = xe_hwmon_get_preregistration_info(hwmon);
+>>>       if (ret)
+>>> @@ -2903,7 +2928,7 @@ int xe_hwmon_register(struct xe_device *xe)
+>>>       return 0;
+>>>     err_null_hwmon:
+>>> -    xe->hwmon = NULL;
+>>> +    WRITE_ONCE(xe->hwmon, NULL);
+>>>       return ret;
+>>>   }
+>>>   @@ -2916,11 +2941,25 @@ int xe_hwmon_register(struct xe_device *xe)
+>>>    */
+>>>   void xe_hwmon_unregister(struct xe_device *xe)
+>>>   {
+>>> -    if (!xe->hwmon)
+>>> +    struct xe_hwmon *hwmon;
+>>> +
+>>> +    /* Stop updates before unregistering hwmon or unplugging the 
+>>> device. */
+>>> +    xe_late_bind_pm_suspend(&xe->late_bind);
+>>> +
+>>> +    hwmon = READ_ONCE(xe->hwmon);
+>>> +    if (!hwmon)
+>>>           return;
+>>>   -    hwmon_device_unregister(xe->hwmon->hwmon_dev);
+>>> -    xe->hwmon = NULL;
+>>> +    mutex_lock(&hwmon->registration_lock);
+>>> +    if (READ_ONCE(xe->hwmon) != hwmon) {
+>>> +        mutex_unlock(&hwmon->registration_lock);
+>>> +        return;
+>>> +    }
+>>> +    WRITE_ONCE(xe->hwmon, NULL);
+>>> +    mutex_unlock(&hwmon->registration_lock);
+>>> +
+>>> +    /* Sysfs callbacks may resume and wait on late binding work 
+>>> that takes registration_lock. */
+>>> +    hwmon_device_unregister(hwmon->hwmon_dev);
+>>>   }
+>>>     /**
+>>> @@ -3021,4 +3060,48 @@ void xe_hwmon_resume(struct xe_device *xe, 
+>>> bool runtime)
+>>>       mutex_unlock(&hwmon->hwmon_lock);
+>>>   }
+>>>   +/**
+>>> + * xe_hwmon_fan_late_binding_update - Update fan info after late 
+>>> binding
+>>> + * @xe: xe device instance
+>>> + *
+>>> + * Re-read the maximum fan speed and stock fan tables after late 
+>>> binding, and
+>>> + * re-program the user table of fans in manual or full-speed mode.
+>>> + */
+>>> +void xe_hwmon_fan_late_binding_update(struct xe_device *xe)
+>>> +{
+>>> +    /* Pair with the release store in xe_hwmon_register(). */
+>>> +    struct xe_hwmon *hwmon = smp_load_acquire(&xe->hwmon);
+>>> +    int fan;
+>>> +
+>>> +    if (!hwmon || !xe->info.has_fan_control)
+>>> +        return;
+>>> +
+>>> +    guard(mutex)(&hwmon->registration_lock);
+>>> +    if (READ_ONCE(xe->hwmon) != hwmon)
+>>> +        return;
+>>> +
+>>> +    guard(mutex)(&hwmon->hwmon_lock);
+>>> +
+>>> +    if (xe_hwmon_read_fan_control_info(hwmon))
+>>> +        xe_warn(hwmon->xe, "failed to read stock fan tables after 
+>>> late binding\n");
+>>> +
+>>> +    for (fan = 0; fan < FAN_MAX; fan++) {
+>>> +        struct xe_hwmon_fan_info *fi = &hwmon->fi[fan];
+>>> +        int ret;
+>>> +
+>>> +        if (!IS_FAN_ENABLED(hwmon, fan) ||
+>>> +            (fi->pwm_enable_mode != XE_FAN_PWM_MANUAL_USER_TABLE &&
+>>> +             fi->pwm_enable_mode != XE_FAN_PWM_FULL_SPEED))
+>>> +            continue;
+>>> +
+>>> +        ret = xe_hwmon_activate_user_fan_table(hwmon, fan,
+>>> +                               fi->pwm_enable_mode == 
+>>> XE_FAN_PWM_FULL_SPEED,
+>>> +                               USER_FAN_TABLE);
+>>> +        if (ret)
+>>> +            xe_warn(hwmon->xe,
+>>> +                "failed to restore fan %d user table after late 
+>>> binding, ret=%d\n",
+>>> +                fan, ret);
+>>> +    }
+>>> +}
+>>> +
+>>>   MODULE_IMPORT_NS("INTEL_PMT_TELEMETRY");
+>>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.h 
+>>> b/drivers/gpu/drm/xe/xe_hwmon.h
+>>> index 50874b6b6527..ceb3cbe93a5d 100644
+>>> --- a/drivers/gpu/drm/xe/xe_hwmon.h
+>>> +++ b/drivers/gpu/drm/xe/xe_hwmon.h
+>>> @@ -15,11 +15,13 @@ int xe_hwmon_register(struct xe_device *xe);
+>>>   void xe_hwmon_unregister(struct xe_device *xe);
+>>>   void xe_hwmon_suspend(struct xe_device *xe, bool runtime);
+>>>   void xe_hwmon_resume(struct xe_device *xe, bool runtime);
+>>> +void xe_hwmon_fan_late_binding_update(struct xe_device *xe);
+>>>   #else
+>>>   static inline int xe_hwmon_register(struct xe_device *xe) { return 
+>>> 0; };
+>>>   static inline void xe_hwmon_unregister(struct xe_device *xe) { }
+>>>   static inline void xe_hwmon_suspend(struct xe_device *xe, bool 
+>>> runtime) {}
+>>>   static inline void xe_hwmon_resume(struct xe_device *xe, bool 
+>>> runtime) {}
+>>> +static inline void xe_hwmon_fan_late_binding_update(struct 
+>>> xe_device *xe) {}
+>>>   #endif
+>>>     #endif /* _XE_HWMON_H_ */
+>>> diff --git a/drivers/gpu/drm/xe/xe_late_bind_fw.c 
+>>> b/drivers/gpu/drm/xe/xe_late_bind_fw.c
+>>> index ad39383a7e41..b76c18f91849 100644
+>>> --- a/drivers/gpu/drm/xe/xe_late_bind_fw.c
+>>> +++ b/drivers/gpu/drm/xe/xe_late_bind_fw.c
+>>> @@ -14,6 +14,7 @@
+>>>     #include "xe_configfs.h"
+>>>   #include "xe_device.h"
+>>> +#include "xe_hwmon.h"
+>>>   #include "xe_late_bind_fw.h"
+>>>   #include "xe_pcode.h"
+>>>   #include "xe_pcode_api.h"
+>>> @@ -298,6 +299,8 @@ static void xe_late_bind_work(struct work_struct 
+>>> *work)
+>>>       if (!ret) {
+>>>           drm_dbg(&xe->drm, "Load %s firmware successful\n",
+>>>               fw_id_to_name[lbfw->id]);
+>>> +        if (lbfw->id == XE_LB_FW_FAN_CONTROL)
+>>> +            xe_hwmon_fan_late_binding_update(xe);
+>>
+>> Instead of directly calling hwmon here, how about hwmon sync (in 
+>> another worker) with LB and then update the table.
+>>
+>> Thanks,
+>> Badal
+> I don't think another worker is needed here, any issues with this 
+> implementation.
 
->
-> 	/* Mutated as the loop walks the orders. */
-> 	unsigned int order;
->@@ -978,6 +1005,44 @@ struct ttm_pool_alloc_iter {
-> 	struct page *p;
-> };
->
->+/*
->+ * Defrag move budget exhausted: the upgrade can make no further progress this
->+ * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
->+ * entry.
->+ */
->+static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
->+{
->+	if (!it->defrag_old_tt)
->+		return false;
->+
->+	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
->+}
->+
->+/*
->+ * Complete the new tt by harvesting the rest of the old tt as-is (borrowing its
->+ * pages, including any still below beneficial order). Never fall back to in-lock
->+ * reclaim for the shortfall - that would reintroduce the stall we preallocated
->+ * to avoid. Only re-queue (flag) the tt when the harvested remainder is
->+ * genuinely sub-optimal; if every remaining old chunk was already at beneficial
->+ * order the move fully upgraded the object.
->+ */
->+static int ttm_pool_iter_harvest_rest(struct ttm_pool_alloc_iter *it)
->+{
->+	pgoff_t off = it->tt->num_pages - it->alloc->remaining_pages;
->+	bool suboptimal = false;
->+	int r;
->+
->+	r = ttm_pool_harvest_remaining(it->pool, it->defrag_old_tt, off,
->+				       it->alloc, &suboptimal);
->+	if (r)
->+		return r;
->+
->+	if (suboptimal)
->+		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
->+
->+	return 0;
->+}
->+
-> /*
->  * Defrag move: reuse an already beneficial-order chunk from the old tt at this
->  * offset rather than reallocating it. Harvest whatever order the old chunk has
->@@ -1082,7 +1147,7 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
->
-> 			r = ttm_pool_harvest_remaining(it->pool,
-> 						       it->defrag_old_tt, off,
->-						       it->alloc);
->+						       it->alloc, NULL);
-> 			if (r)
-> 				return r;
->
->@@ -1141,10 +1206,23 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 		gfp_flags |= GFP_HIGHUSER;
->
-> 	it.gfp_flags = gfp_flags;
->+	it.defrag_capped = it.defrag_old_tt && alloc->defrag_bytes_remaining > 0;
->
-> 	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-> 	     alloc->remaining_pages;
-> 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
->+		/*
->+		 * Out of defrag budget: harvest the rest of the old tt as-is and
->+		 * stop (the tt is re-queued if the remainder is still
->+		 * sub-optimal).
->+		 */
->+		if (ttm_pool_iter_defrag_exhausted(&it)) {
->+			r = ttm_pool_iter_harvest_rest(&it);
->+			if (r)
->+				goto error_free_all;
->+			break;
->+		}
->+
-> 		/* Reuse an already beneficial-order chunk from the old tt. */
-> 		r = ttm_pool_iter_reuse_old(&it);
-> 		if (r < 0)
->@@ -1175,6 +1253,15 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 				goto error_free_all;
-> 		}
->
->+		/*
->+		 * Charge a newly (re)allocated chunk against the defrag move
->+		 * budget. Harvested chunks borrow the old tt's pages for free
->+		 * and never reach here.
->+		 */
->+		if (it.defrag_capped)
->+			alloc->defrag_bytes_remaining -=
->+				(s64)(1UL << it.order) << PAGE_SHIFT;
->+
-> 		it.alloc_count++;
-> 	}
->
->@@ -1224,14 +1311,22 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> 		   struct ttm_operation_ctx *ctx)
-> {
-> 	struct ttm_pool_alloc_state alloc;
->+	int ret;
->
->-	if (WARN_ON(ttm_tt_is_backed_up(tt)))
->+	if (WARN_ON(ttm_tt_is_backed_up(tt)) ||
->+	    WARN_ON(ctx->defrag_bytes_remaining < 0))
-> 		return -EINVAL;
->
-> 	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-> 	ttm_pool_alloc_state_init(tt, &alloc);
->+	alloc.defrag_bytes_remaining = ctx->defrag_bytes_remaining;
->+
->+	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
->+
->+	/* Report the unused defrag budget back to the caller. */
->+	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
->
->-	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
->+	return ret;
-> }
-> EXPORT_SYMBOL(ttm_pool_alloc);
->
->diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
->index 22d12fea6f3c..4ab67d6a926e 100644
->--- a/include/drm/ttm/ttm_bo.h
->+++ b/include/drm/ttm/ttm_bo.h
->@@ -223,6 +223,20 @@ struct ttm_operation_ctx {
-> 	 * NULL for non-defrag operations.
-> 	 */
-> 	struct ttm_tt *defrag_old_tt;
->+	/**
->+	 * @defrag_bytes_remaining: Byte budget for newly allocated pages during
->+	 * a defragmentation move. Only pages that are actually (re)allocated at
->+	 * the beneficial order count against it; pages harvested (borrowed) from
->+	 * @defrag_old_tt are free and do not. When the budget is exhausted the
->+	 * pool allocator stops upgrading and completes the new tt by harvesting
->+	 * the remainder of @defrag_old_tt, marking the tt sub-optimal so the
->+	 * driver can resume on a later pass. The allocator decrements this as it
->+	 * allocates, so on return it holds the unused budget (which the caller
->+	 * can use to compute how many bytes were spent). A value of 0 means
->+	 * unlimited (upgrade the whole object). Only consulted when
->+	 * @defrag_old_tt is set.
->+	 */
->+	s64 defrag_bytes_remaining;
-> 	/**
-> 	 * @resv: Reservation object to be used together with
-> 	 * @allow_res_evict.
->-- 
->2.34.1
->
+I would prefer to keep this worker limited to late binding. Since it 
+handles different firmware types, including OCode, the consumer should 
+synchronize with LB completion and handle its own post-LB update.
+
+For the fan late-binding status, lb_fan_control_version_show() can be 
+leveraged.
+
+Flow can be.
+
+Check FAN control LB capability
+         |
+         +-- FAN LB already complete
+         |       |
+         |       +-- Refresh fan data
+         |
+         +-- FAN LB not complete
+                 |
+                 +-- Trigger LB worker
+                 |
+                 +-- Poll FAN LB status
+                 |
+
+                 +-- Refresh fan data once complete
+
+Thanks,
+Badal
+
+>>
+>>>           goto out;
+>>>       }
