@@ -2,53 +2,154 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A14606A323
-	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 04:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA33B606A68C
+	for <intel-xe@archiver.kernel.org>; Wed,  2 Dec 2026 05:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9FGt6Pc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ef1IThPA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F23B210E93D;
-	Wed,  2 Dec 2026 04:57:35 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 38E4310E59F;
- Wed,  2 Dec 2026 04:57:25 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AADE44245B;
- Wed,  2 Dec 2026 04:57:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA071F000C1;
- Wed,  2 Dec 2026 04:57:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796187444;
- bh=sLsJHuUOlFdg7HNMBXBMojdksZ7h8w2N8xG0PzyI5cs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=K9FGt6Pc9xHfS9ZTOPbLGKHGiKJ3CpkWrn7dUTd9iPYpXGPOoyVbqvhPLBVGlYADl
- IFOhgWSNigRfY3BDYrLOWZsv1eZFcFfNf1LdjaPsy7HhG4aPsw6CDJYfaZdiraVd+j
- DCxfe1SjOmGXID6Xn6IFUycEhERc/hFsMiG2SRjYgLk9scRF4Ditrp3CEz58xLZnYl
- aBibN51RqD2QBweOBLvaqLpOsPg4P38WXS8LMh6Qcz/WDZzl0ZEsEFaclktEmoYV0F
- UQQNLmfKrKI97VxIIlT6GBKbIlgFEX+kFb97qCsmcHGgbue7gpLBuueMQRiz0jNhD8
- BrzIxOYlJvlvQ==
-Message-ID: <sashiko-outbox-244879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 14/14] drm/nouveau/svm: add support for migrate on
- fault
-To: mpenttil@redhat.com, linux-mm@kvack.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, "David
- Hildenbrand" <david@kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>, "Leon
- Romanovsky" <leonro@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>,
- "Balbir Singh" <balbirs@nvidia.com>, "Zi Yan" <ziy@nvidia.com>,
- "Matthew Brost" <matthew.brost@intel.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>,
- "Lyude Paul" <lyude@redhat.com>, "Danilo
- Krummrich" <dakr@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <shuah@kernel.org>, "Madhavan Srinivasan" <maddy@linux.ibm.com>
-In-Reply-To: <20261201045531.3622535-15-mpenttil@redhat.com>
-References: <20261201045531.3622535-1-mpenttil@redhat.com>
- <20261201045531.3622535-15-mpenttil@redhat.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABC3E10E93D;
+	Wed,  2 Dec 2026 05:08:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BFA710E93D
+ for <intel-xe@lists.freedesktop.org>; Wed,  2 Dec 2026 05:08:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796188104; x=1827724104;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=tiIoWNL2+plpLPKFQt44NE3knZ9z0zzD86YxU7iGqWE=;
+ b=ef1IThPAt8yABkADjIPhdvCJx+CdNviAxCQ8uFiPZAqTPl0CoYbll0cJ
+ 1DL3/P0o5MbJXy814A1TchNpEyO72VY8XhWEOIS02A8HGrB2rHyXGvrmc
+ bsAyEECMKOz1LjdzMcvgU2vAnVFLWlCfQmVkO+qK8ZuRQwu6AN2E5GPJF
+ 7JE6YksW6i+5JX+7tp1ouUvTwlqVR/+S/yu8fW6YXGSPE0NP36DlhPShR
+ toHq+RkMsAlWXkSXxIuJjjGZ4hnBMj2Z3VajYDzrlD5aJhRqTVFa2fyrS
+ 99pMrKvX4P6Mt7pDzN/OlPIpuG974WqYMPo8V4gbpbpwqcRwX253MzZrQ g==;
+X-CSE-ConnectionGUID: BLIOXJOwRyGH4ZKyUK/buQ==
+X-CSE-MsgGUID: 7pnMNoQHQ9ayQmR0/I2KDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4937152"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4937152"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 21:08:24 -0800
+X-CSE-ConnectionGUID: 5/DUj6mCSVek7knQhemT3w==
+X-CSE-MsgGUID: mcIe3qkyT9+3sn+MCwHa9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13650296"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 21:08:23 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 21:08:23 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 21:08:23 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.53) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 21:08:23 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rKYewWMIWYeiFGlNf8CwlN8hV2J6b43VCZJ/lCb0O9payRQhSd6+vpB8S+46eIF6I9UJWVqVlcwGhdIrLvCMn8+oRKGBbpTMEoatnKzEG15Dg92+SMGSrixur5vS7bZUPB0TvURH1ir7/uf0NyGYL0LpC4fo7c/0eLxigUaWSqvlwNYL4kiyRlO/Avu+MuIOJ1Adhv5UwElGifof7K3R2zwzYE9us4kRJmg6QVy8Gd/n+EttikFSfWwftUgRoXuXLlM1uzi890u5qv99dpc05NWP99nep9xgj7FkoPtSYQaz/8EQeqjo7cAbK7fuV304vn3wsj+D0pPEJKMHCPz+oQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tiIoWNL2+plpLPKFQt44NE3knZ9z0zzD86YxU7iGqWE=;
+ b=uN9WW2Y+Hnd5OLtBDGo2QhfHZ6MvPCfWEPBKtVH7FwPKCexfubHZl4en8+c6f+Z4ULpMqoORro+3ijQPoDr3GEPSteDnUg7APhBpfuTfqyzwLb6581NFTXKfMaxcKymYIs4yYRG3svaF1LWcZl2Wq2J6qYBpncPOoFcVYfcbLJyAlw8rDYMH8IxT/O8V7LYdW6jWtjs3BECIwRxOR+GSqvqELogGerQCIQQfkW1Nwyvfu7NOgbolhTe/B52US79lJ/bQwXZaREw2B2j4Aa28QyYpnJj8ih/zgNyHqHUaYC/fVW7eVHUEm1UZGTeUqXfHmVPka1Fg9FLHkHqbeLzJUw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DM3PPF4C5964328.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f1e) by CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 05:08:20 +0000
+Received: from DM3PPF4C5964328.namprd11.prod.outlook.com
+ ([fe80::c7e3:9c29:8c22:715d]) by DM3PPF4C5964328.namprd11.prod.outlook.com
+ ([fe80::c7e3:9c29:8c22:715d%8]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 05:08:20 +0000
+From: "Upadhyay, Tejas" <tejas.upadhyay@intel.com>
+To: "Gote, Nitin R" <nitin.r.gote@intel.com>, "intel-xe@lists.freedesktop.org"
+ <intel-xe@lists.freedesktop.org>
+CC: "Gote, Nitin R" <nitin.r.gote@intel.com>, "Nikula, Jani"
+ <jani.nikula@intel.com>, Michal Wajdeczko <michal.wajdeczko@intel.com>,
+ "Vivi, Rodrigo" <rodrigo.vivi@intel.com>, "Brost, Matthew"
+ <matthew.brost@intel.com>, Thomas Hellstrom
+ <thomas.hellstrom@linux.intel.com>
+Subject: RE: [PATCH] drm/xe: Register display as the last step of probe
+Thread-Topic: [PATCH] drm/xe: Register display as the last step of probe
+Thread-Index: AQHdgZ1tJzvy2qcJmUS+TscRz00kXLdJMrvw
+Date: Wed, 2 Dec 2026 05:08:19 +0000
+Message-ID: <DM3PPF4C59643286691050C095E6CBE071B814C2@DM3PPF4C5964328.namprd11.prod.outlook.com>
+References: <20261201144805.3769682-2-nitin.r.gote@intel.com>
+In-Reply-To: <20261201144805.3769682-2-nitin.r.gote@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM3PPF4C5964328:EE_|CO1PR11MB4787:EE_
+x-ms-office365-filtering-correlation-id: 9fa49500-9c3b-45fe-bacd-08df50324834
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|10070799003|366016|1800799024|376014|11063799006|18002099003|261009223027099003|22082099003|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261022105027099003|261021135927099003|38070700021;
+x-microsoft-antispam-message-info: 4Xwmo6gKMOCum9ooFChuBlNsnctq0hksbLZfTYpQpJof+FZHtsK8lo6pwiNp+2oG7J/akaRqcA6NWgGfjYiEuwfYYA/p25K8b5/yckSu6vVxNrR59dYjZ87xOYF8g6rx5a8wXTWhZPUYHEJmGsQdepFmHaAlXpgceS9TXszX0A+H6N8kZZVGt7k977lW5kIMjT/HRl5tYUpCTXrdCr8G9n/tfvD8jBJXTG734vbT4rhjHlG/SyMh2i5W7l9yB5KBq/L0YD/13XTH4PQM73wAAuTbL0aJpXOvYgT6JY5EHANhvigYEaZ+Vrs7CcL9D1ouM7pDL+SEFCWK/J1o2LqeZhbDsp+B2gfq7zSdY452GeWuJh5cCTcLVoxSQJpHXnX/jBmSeL0AIeh8Csg/tRZ8ifTncOg/PhtUVw796VKdBZp3gP1rlx++Lzo52nesT33r79iz8yYMXikdGCaAPvO2yY5rs+qhzuVP4A1RIlD1RsV2u/jjknZZReUWgacmCsTNh2OXJcy94LrczxtmMiJhs7BX2SJdSX1474ZfdHiOqaV90uOGaYLCsyjF/lEV5Kb+MHDa24YqLHRxmWtQ5hsId4di03BLs31Wpik7LimfNDRj5mZmmGZCL1xEWd2e2KQuGBrwG57o5j4PxnXYeB6Q6eEbIgwBAlH/BLZ3k9R05kA=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM3PPF4C5964328.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(11063799006)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261022105027099003)(261021135927099003)(38070700021);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?BPCqczJfsTgRYbH9HtO9qjqPmqMFagtONs9hylWkfn8Pxz35/SCDk0YZi+cq?=
+ =?us-ascii?Q?zFmFHB8LuG3tKDbY7GN8D8Gt8AV6p1KziXrAPk+y94dxZo8GcOmvP5dGtHQ5?=
+ =?us-ascii?Q?sL9t3D6c+Gt/Ro6r4JEqIcMDPJ6ompNESJnEdfn+NsdVcbVfvKllCIVvtv80?=
+ =?us-ascii?Q?VhQbfHGrp6OqAo1TjiOYEMyo+or1crAx4Ft/pjYDNmdSAZF+ujXPHOK8RQck?=
+ =?us-ascii?Q?lLtli9yg1sNY3isnqqPyzR9F51VrKAZePaofFkXYcxbGG4tnzigJ2fVJb7k1?=
+ =?us-ascii?Q?HE4vyXbjlKQ7HVR1BAv6MFw1t5kPun4RfcB/JwLeboDdA53TLFUyHSDazvnG?=
+ =?us-ascii?Q?wq/WHX5hv2PTwzPoe+XAHXqubgGRtod2irihbvM8XY17VdEEigVStKcyjcT1?=
+ =?us-ascii?Q?gxYmM08WSI2PI6y5ixkVOnHyJ63ymLe3STrpXO/PGAuNKnAlh6whZLzipBpz?=
+ =?us-ascii?Q?OC/kRGuslefIJcwiUiws45U0ULp3HYKVOb1xVKViER718+li0efu1p+xVauD?=
+ =?us-ascii?Q?HQm9LgppsDy2QZGdRxXCLFdwMXdRvN4De1auCf5RFmIDgXjYPWvnsjg2IKD8?=
+ =?us-ascii?Q?iAxQBXWygeDH+SSUYjDw49BcUvZ5vR4aytLJVjgKw/hGedSoi8cmrECc/Rs6?=
+ =?us-ascii?Q?v/n12jNHgAtCQ36f5Jw1JudGRufii+hGbRsMCqsWRSSRPNyTfEGTgbiRbzyo?=
+ =?us-ascii?Q?cmUMrWAAZ7mzHQnmYajpX1qF3vGgnpGB4fhpCGeOz06shVq0ZsLL6vmYpsMU?=
+ =?us-ascii?Q?mCBnabPGW8qZ3BntesHpStTl1SlddSTPiJ9UhLGQADwxwxXR9TMcPJmVVOEq?=
+ =?us-ascii?Q?YUTH+d9zIoo7k5/DiPgeF2Wn8YTUiaz4DmmMmsoh8dVw5F8J1MTxbVFURGUo?=
+ =?us-ascii?Q?6Ja0xEhebvetCkpPrAxYL2h7UjUU1fY3tfy220PDnX9YpD/0oULxrZYWhPze?=
+ =?us-ascii?Q?Z0AzUf4pEocsCWl+FjoC967eWeALsEF2myeQKSjxFxVIDnWAZT8Lwk9Eq6Rf?=
+ =?us-ascii?Q?a0z6k457SebR6QlqKJHwCbb80UWkT3V2vsYD4UmpE+O12V/6U+4ATYNzdt+4?=
+ =?us-ascii?Q?g+D1d59UMyAmru0tThkVo4AyR27M511wO01b/oPT5LCfkTIdJBgf+SRDinqr?=
+ =?us-ascii?Q?1KW0twHoSegLeu1PuvA5cmWjZbnCU2hIEbMU3WfdkTPn2rSE2fz2jqFAT5Q4?=
+ =?us-ascii?Q?mSjyPBUoDvryNg/EruKsfCSkg6P720FDmicYkVLypdDCeoUQAR4PWzlaMLno?=
+ =?us-ascii?Q?enPNJjQ9snq5rZPqZCixmrimlvyBczJ1rCHbcB/mtl/UWp0AyvACk1rL6LGn?=
+ =?us-ascii?Q?OjLjGB0CQqvcD4pOLMA6GzaSI77CxH8U/6jFRwOHSbEc4GdP7yqOMZzhlqLZ?=
+ =?us-ascii?Q?M9uapehD13ZsT3sIwO/aLOr7S7XW62ckCsF773Yv56FuPgTYjAzdtFbXwfk5?=
+ =?us-ascii?Q?3ougJZFaBRBVkQXCqs8rwVkWwixfq+qEw2sDIUrrM2pwSSPux6G365tF1Ebr?=
+ =?us-ascii?Q?psLpSqhIZNewvbXpT7rwzTCFlIDQup3nKIYv/YvIGDz7igFLlP+8FnIWBMfN?=
+ =?us-ascii?Q?8r1ux0AUexEEPt7J0sQ3VQFVpzDCPo+ea3kzNwdfPWyLDCQjS9BF4PoR/zkH?=
+ =?us-ascii?Q?wArpp4ymdUCDmeNdd5u4+qL2seGGARsppPgnyJSizWiuf5XTkIlEX+dgy304?=
+ =?us-ascii?Q?qU8oJ9kQH8j1qQGvIwHUfWt8uCT4c5etRBYnf3ERzPGaIjvDiajcxw+/skHV?=
+ =?us-ascii?Q?Aw/LKi1ExzhnS5hGSleXNVbIjq/LS16jXCszygplRF25odelrOEsNKvft2Eg?=
+x-ms-exchange-antispam-messagedata-1: vki659UXSYYYIA==
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 04:57:23 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: RLHyBtBOsTgH07Dj4DZ1zFW+sBoXszaHD1qigsgp6MFxMnce6P+nhQpNtEXNYtoyDai21iw6D5EZhl/7yilPpSfOeQPExf64zoR+HxDDQWB/tO1oqVb9J/Uh/Psn89ONi4xaSulyxCJDBElQ0MIz1akK2QI8cf5Y4WhzWgpaMnTDftgKeUiC6uQ+uoDoGpIFddf5iKP+RwW6+4scRj55CJZvnpRqFa5Bjx1WK9UGVkUc54rKekqHUoKd0m0LoZICn+jo4Y3NJzdW7ijs9FeBahbNuYMf7mP/fuWRooIG9GHs5xn/qXIJc5YqQy9U0cY/lCoBKCYJSAAXkIYENNDMFg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM3PPF4C5964328.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9fa49500-9c3b-45fe-bacd-08df50324834
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 05:08:19.9499 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: tkLp2rY7NwYrJxtEF+hMP4iII1VgdEg39otyPPhN3bbaiWel2lZ0iyL+/8CSBqD9UQjgE6iFlXAC98LbhTB8RO9j8W79dwKySxe7NLOnk4I=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4787
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,199 +159,130 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/nouveau/dmem: unserialized shared channel access with TTM
-  moves
-- [High] drm/nouveau/dmem: unpinned DMA-mapped source in
-  nouveau_dmem_migrate_abort()
-- [Medium] drm/nouveau/dmem: self-invalidation on PTE-mapped large folio
-  split
-- [Low] drm/nouveau/svm: missing kernel-parameters.txt entry for
-  svm_migrate_on_fault
---
 
-commit 07015472583ba355493e1f5be29cf446dab4bad1
-Author: Mika Penttil=C3=A4 <mpenttil@redhat.com>
 
-drm/nouveau/svm: add support for migrate on fault
-
-This commit adds migrate-on-fault support for Nouveau SVM using
-HMM_PFN_REQ_MIGRATE and nouveau_dmem_migrate_fault(), gated by the
-svm_migrate_on_fault module parameter.
-
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nou=
-veau/nouveau_dmem.c
-> index 36c44d3a3c8fe..ecb8397951c1d 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
-> @@ -79,7 +80,7 @@ struct nouveau_dmem_migrate {
->  	struct nouveau_channel *chan;
->  	/*
->  	 * Serializes the dmem users of chan (CPU faults in migrate_to_ram(),
-> -	 * bulk migration, eviction): the copy and clear
-> +	 * migrate on fault, bulk migration, eviction): the copy and clear
->  	 * commands they write to its push buffer and the fences they emit.
->  	 * Held only around those writes, never across memory allocation
->  	 * (fences are allocated before taking it).
-
-[Severity: High]
-Can nouveau_dmem_migrate_fault() race with TTM buffer moves on the shared
-copy channel?
-
-nouveau_dmem_migrate_init() sets drm->dmem->migrate.chan to drm->ttm.chan.
-While nouveau_dmem_migrate_fault() serializes its pushbuffer writes and
-nouveau_dmem_fence_new() emissions with drm->dmem->migrate.lock,
-nouveau_bo_move_m2mf() accesses drm->ttm.chan under cli->mutex without
-taking migrate.lock:
-
-kworker (nouveau_svm_fault)       TTM move (nouveau_bo_move_m2mf)
-nouveau_dmem_migrate_fault()      mutex_lock(&cli->mutex)
-  nouveau_dmem_copy()             drm->ttm.move(chan, ...)
-    mutex_lock(&migrate.lock)       nve0_bo_move_copy()
-    nvc0b5_migrate_copy()             PUSH_MTHD(push, NVA0B5, ...)
-      PUSH_MTHD(push, NVA0B5, ...)  nouveau_fence_new(&fence, chan)
-    mutex_unlock(&migrate.lock)       nouveau_fence_emit()
-  nouveau_dmem_fence_new()              ++fctx->sequence
-    mutex_lock(&migrate.lock)
-    nouveau_fence_emit()
-      ++fctx->sequence  <-- concurrent pushbuffer and sequence corruption
-
-Concurrent GPU fault migrations and TTM moves can corrupt push->cur,
-interleave stateful NVA0B5 copy engine methods on the same subchannel, and
-race on the unlocked ++fctx->sequence increment in nouveau_fence_emit().
-
-[ ... ]
-
-> @@ -984,6 +1001,262 @@ static void nouveau_dmem_migrate_chunk(struct nouv=
-eau_drm *drm,
->  	migrate_vma_finalize(args);
->  }
-> =20
-> +/*
-> + * Encode an hmm_range_fault() pfn for @start into the nouveau PFNMAP fo=
-rmat,
-> + * shared by nouveau_hmm_convert_pfn() and the in-place map in
-> + * nouveau_dmem_migrate_fault().
-> + */
-
-[ ... ]
-
-> +		/*Without a fence (fret set) the copy can't be confirmed. */
-> +		if (migrated && !fret)
-> +			fret =3D nouveau_dmem_fence_poll(&fence);
+> -----Original Message-----
+> From: Intel-xe <intel-xe-bounces@lists.freedesktop.org> On Behalf Of Niti=
+n
+> Gote
+> Sent: 01 December 2026 20:18
+> To: intel-xe@lists.freedesktop.org
+> Cc: Gote, Nitin R <nitin.r.gote@intel.com>; Nikula, Jani
+> <jani.nikula@intel.com>; Michal Wajdeczko <michal.wajdeczko@intel.com>;
+> Vivi, Rodrigo <rodrigo.vivi@intel.com>; Brost, Matthew
+> <matthew.brost@intel.com>; Thomas Hellstrom
+> <thomas.hellstrom@linux.intel.com>
+> Subject: [PATCH] drm/xe: Register display as the last step of probe
+>=20
+> xe_display_register() adds the audio component, after which snd_hda_intel
+> may bind to it from another thread while
+> xe_device_probe() is still running. component_bind() opens a devres group=
+ on
+> the xe PCI device around the bind, so any devm resource xe registers in t=
+hat
+> window becomes part of the group. It is then released when snd_hda_intel =
+is
+> unloaded, while xe is still bound.
+>=20
+> This can free the SR-IOV PF sysfs kobject, and the next unbind in
+> igt@core_hotunplug@unbind-rebind hits a use-after-free:
+>=20
+>   Oops: general protection fault, probably for non-canonical address
+> 	0x6b6b6b6b6b6b6b9b
+>   RIP: 0010:kernfs_root+0x3e/0x1b0
+>    sysfs_remove_link+0x19/0x50
+>    action_rm_device_link+0x15/0x20 [xe]
+>    devm_action_release+0x16/0x30
+>    devres_release_all+0x96/0xd0
+>=20
+> Register display last, after all devm resources are set up, as i915 alrea=
+dy does,
+> and unregister it first on remove.
+>=20
+> Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
+> Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9463
+> Cc: Jani Nikula <jani.nikula@intel.com>
+> Cc: Michal Wajdeczko <michal.wajdeczko@intel.com>
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+> ---
+>  drivers/gpu/drm/xe/xe_device.c | 15 +++++++--------
+>  1 file changed, 7 insertions(+), 8 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index fccb0eff54ee..478c5e4e776f 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+> @@ -1088,19 +1088,17 @@ int xe_device_probe(struct xe_device *xe)
+>  	for_each_gt(gt, xe, id)
+>  		xe_gt_sanitize_freq(gt);
+>=20
+> -	xe_display_register(xe);
+> -
+>  	err =3D xe_oa_register(xe);
+>  	if (err)
+> -		goto err_unregister_display;
+> +		goto err_unregister_drm;
+>=20
+>  	err =3D xe_pmu_register(&xe->pmu);
+>  	if (err)
+> -		goto err_unregister_display;
+> +		goto err_unregister_drm;
+>=20
+>  	err =3D xe_device_sysfs_init(xe);
+>  	if (err)
+> -		goto err_unregister_display;
+> +		goto err_unregister_drm;
+>=20
+>  	xe_vsec_init(xe);
+>=20
+> @@ -1124,14 +1122,15 @@ int xe_device_probe(struct xe_device *xe)
+>  	if (err)
+>  		goto err_unregister_hwmon;
+>=20
+> +	xe_display_register(xe);
 > +
-> +		/* Commit the migration only once the copy is confirmed. */
-> +		if (fret)
-> +			nouveau_dmem_migrate_abort(drm, &migrate);
-> +		migrate_vma_pages(&migrate);
 
-[ ... ]
+Could you add a short comment at the xe_display_register() call explaining =
+it must stay last (devres captured by the audio component bind)? Otherwise =
+a future devm addition after it will silently bring this back.
 
-> +		/* After an aborted copy the engine may still use the mappings */
-> +		while (!fret && nr_dma--) {
-> +			dma_unmap_page(drm->dev->dev, dma_info[nr_dma].dma_addr,
-> +				       dma_info[nr_dma].size, DMA_BIDIRECTIONAL);
-> +		}
-> +		migrate_vma_finalize(&migrate);
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 
-[Severity: High]
-When fret is non-zero, does aborting the migration leave the DMA-mapped
-source system RAM folio unpinned while the copy engine may still be
-reading from it?
+Tejas
+>  	return 0;
+>=20
+>  err_unregister_hwmon:
+>  	xe_hwmon_unregister(xe);
+>  err_unregister_vsec:
+>  	xe_vsec_remove(xe);
+> -err_unregister_display:
+> -	xe_display_unregister(xe);
+> +err_unregister_drm:
+>  	drm_dev_unplug(&xe->drm);
+>=20
+>  	return err;
+> @@ -1139,9 +1138,9 @@ int xe_device_probe(struct xe_device *xe)
+>=20
+>  void xe_device_remove(struct xe_device *xe)  {
+> +	xe_display_unregister(xe);
+>  	xe_hwmon_unregister(xe);
+>  	xe_vsec_remove(xe);
+> -	xe_display_unregister(xe);
+>=20
+>  	drm_dev_unplug(&xe->drm);
+>=20
+> --
+> 2.50.1
 
-Unlike nouveau_dmem_migrate_to_ram() (where args.dst[0] is the DMA-mapped
-system RAM page), nouveau_dmem_migrate_copy_one() DMA-maps the source
-system RAM page spage (migrate.src[i]) into dma_info->dma_addr.  On abort,
-nouveau_dmem_migrate_abort() unlocks and zeroes migrate.dst[i] without
-pinning migrate.src[i], the loop above skips dma_unmap_page(), and
-migrate_vma_finalize() drops the migration reference on migrate.src[i] and
-restores its PTE.  If the process then unmaps the page or exits (or
-reclaim evicts it), the system RAM page can be freed back to the page
-allocator while its DMA mapping is still active.
-
-In addition, leaking the unmapped VRAM destination folio in migrate.dst[i]
-leaves chunk->callocated and pgmap->ref elevated without any PTE pointing
-to it, so nouveau_dmem_evict_chunk() cannot migrate it out during
-nouveau_dmem_fini(), triggering WARN_ON(chunk->callocated) and hanging in
-memunmap_pages().
-
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_svm.c b/drivers/gpu/drm/nouv=
-eau/nouveau_svm.c
-> index c519c28164fa0..a673952070324 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_svm.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_svm.c
-> @@ -78,6 +79,17 @@ struct nouveau_svm {
->  #define SVM_DBG(s,f,a...) NV_DEBUG((s)->drm, "svm: "f"\n", ##a)
->  #define SVM_ERR(s,f,a...) NV_WARN((s)->drm, "svm: "f"\n", ##a)
-> =20
-> +/*
-> + * When set, migrate the faulting range to VRAM on GPU fault (default of=
-f).
-> + * Like the other nouveau parameters, it is documented by MODULE_PARM_DE=
-SC
-> + * only, and it matters only with the experimental SVM support.
-> + */
-> +static bool nouveau_svm_migrate_on_fault;
-> +module_param_named(svm_migrate_on_fault, nouveau_svm_migrate_on_fault, b=
-ool,
-> +		   0644);
-> +MODULE_PARM_DESC(svm_migrate_on_fault,
-> +		 "migrate system memory to VRAM on GPU fault (default off)");
-
-[Severity: Low]
-This adds the nouveau.svm_migrate_on_fault module parameter without an
-entry in Documentation/admin-guide/kernel-parameters.txt (or
-Documentation/gpu/nouveau.rst); noting this for maintainer awareness since
-it is gated by the experimental CONFIG_DRM_NOUVEAU_SVM option.
-
-[ ... ]
-
-> @@ -527,6 +547,17 @@ static bool nouveau_svm_range_invalidate(struct mmu_=
-interval_notifier *mni,
->  	    range->owner =3D=3D sn->svmm->vmm->cli->drm->dev)
->  		return true;
-> =20
-> +	/*
-> +	 * Ignore the invalidation of this fault's own migrate-on-fault walk,
-> +	 * which runs in the walking task; otherwise its MMU_NOTIFY_MIGRATE
-> +	 * bumps the seq and read_retry() spins to timeout. Other migrations
-> +	 * on the device (CPU faults, bind) must still invalidate.
-> +	 */
-> +	if (range->event =3D=3D MMU_NOTIFY_MIGRATE &&
-> +	    range->owner =3D=3D sn->svmm->vmm->cli->drm->dev &&
-> +	    READ_ONCE(sn->migrating) =3D=3D current)
-> +		return true;
-
-[Severity: Medium]
-Does a migrate-on-fault walk that splits a PTE-mapped large folio
-self-invalidate its own mmu_interval_notifier?
-
-When a GPU fault lands on a PTE-mapped large anonymous folio (such as an
-mTHP or an already PMD-split THP), hmm_range_fault() splits the folio via
-hmm_vma_handle_migrate_prepare() -> hmm_migrate_split_folio() ->
-split_folio(), which emits an MMU_NOTIFY_CLEAR invalidation.  Because
-nouveau_svm_range_invalidate() only ignores MMU_NOTIFY_MIGRATE for
-sn->migrating =3D=3D current, MMU_NOTIFY_CLEAR updates mni->invalidate_seq.
-Unlike the PMD split path (which returns -EBUSY so
-hmm_range_fault_locked() checks mmu_interval_check_retry() before
-collecting), hmm_vma_handle_migrate_prepare() returns HMM_MIGRATE_REWALK
-and hmm_vma_walk_pmd() re-walks internally and returns 0 with a stale
-range.notifier_seq.  nouveau_dmem_migrate_fault() then completes the VRAM
-copy, fault replay, fence wait, and migrate_vma_pages(), only for
-mmu_interval_read_retry() to fail with -EBUSY, forcing
-nouveau_svmm_invalidate() and an unnecessary retry loop iteration.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201045531.3622=
-535-1-mpenttil@redhat.com?part=3D14
