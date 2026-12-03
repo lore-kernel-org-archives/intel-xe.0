@@ -2,41 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07706606A32C
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 14:54:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGPM4LaB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35132606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 14:57:54 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF56111296D;
-	Thu,  3 Dec 2026 14:54:52 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA94B11296A;
- Thu,  3 Dec 2026 14:54:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0ABBD61E2D;
- Thu,  3 Dec 2026 14:54:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0AAC1F0089A;
- Thu,  3 Dec 2026 14:54:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796309685;
- bh=ejYeUD+m5qXwO7yvk3+XHdeZILxyzZVHKwO9+2gsgQk=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=CGPM4LaBCTrqRF0bP6Orzhw5f1vvjYy+NpumxrYfVG+Erx7Q9LmsXhg0MV2EijJIK
- 6PbUozxtyKkVQxysdzJLJ1OCLRNyG40QAI5gwqpGMuNA5ORlaEOcBgRBoE1sXlX2Y2
- xSugy7i3lzmG3efM+KywbFLtzakpPlSW7YDuDyH3bki4gaqFGLbiEccVOSCoGrJQoU
- 2XsmieDtZD3KPWtv1Dj/C8BemLXyz/FDEWOcGnSKlPwo2KteSQCBP5D7yUbxNxfeAY
- PHjx550nIQ7F7alLtIzb56NESlgYZJJlgLjVhdVL6SyWqkrIB9t/69EF2/rboqmzlc
- mHRbD3GY/7jeg==
-Message-ID: <sashiko-outbox-248026@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/i915/psr: Allow PSR1 with joiner on display ver 35+
-To: =?utf-8?b?Sm91bmkgSMO2Z2FuZGVy?= <jouni.hogander@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261203142101.2040686-1-jouni.hogander@intel.com>
-References: <20261203142101.2040686-1-jouni.hogander@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:54:45 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id F113611299B;
+	Thu,  3 Dec 2026 14:57:53 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 50F65112986;
+ Thu,  3 Dec 2026 14:57:52 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0382660990310706164=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/edid=3A_Don=27t_mark_Di?=
+ =?utf-8?q?splayID_Type_VII_YCbCr_4=3A2=3A0_timings_preferred?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Arun Iyengar via B4 Relay" <devnull+aiyengar1990.gmail.com@kernel.org>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 14:57:52 -0000
+Message-ID: <179630987232.35279.1468657673123395319@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com>
+In-Reply-To: <20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -46,78 +33,279 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/psr: missing joined pipe A/B check when enabling
-  PSR1 on ver 35+
---
+--===============0382660990310706164==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 390208f3f2e76a149f5f5599bb82e11757699fe4
-Author: Jouni H=C3=B6gander <jouni.hogander@intel.com>
+== Series Details ==
 
-drm/i915/psr: Allow PSR1 with joiner on display ver 35+
+Series: drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings preferred
+URL   : https://patchwork.freedesktop.org/series/180418/
+State : success
 
-This commit restricts the joiner PSR1 rejection in
-intel_psr_compute_config() and intel_psr_compute_config_late() to display
-versions before 35, allowing plain PSR1 with joined pipes on display
-version 35 and later.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
-915/display/intel_psr.c
-> index bd16563603249..7b86a328f8ad2 100644
-> --- a/drivers/gpu/drm/i915/display/intel_psr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
-> @@ -1909,8 +1909,9 @@ void intel_psr_compute_config(struct intel_dp *inte=
-l_dp,
-> =20
->  	crtc_state->has_sel_update =3D intel_sel_update_config_valid(crtc_state=
-, conn_state);
-> =20
-> -	/* Plain PSR1 is not supported with joiner. */
-> -	if (crtc_state->joiner_pipes && !crtc_state->has_panel_replay &&
-> +	/* Plain PSR1 is not supported with joiner before display version 35. */
-> +	if (DISPLAY_VER(display) < 35 && crtc_state->joiner_pipes &&
-> +	    !crtc_state->has_panel_replay &&
->  	    !crtc_state->has_sel_update) {
->  		drm_dbg_kms(display->drm,
->  			    "PSR disabled, PSR1 not supported with joiner\n");
-> @@ -4762,8 +4763,8 @@ void intel_psr_compute_config_late(struct intel_dp =
-*intel_dp,
->  		crtc_state->enable_psr2_su_region_et =3D false;
->  		crtc_state->enable_psr2_sel_fetch =3D false;
-> =20
-> -		/* Plain PSR1 is not supported with joiner. */
-> -		if (crtc_state->joiner_pipes)
-> +		/* Plain PSR1 is not supported with joiner before display version 35. =
-*/
-> +		if (DISPLAY_VER(display) < 35 && crtc_state->joiner_pipes)
->  			crtc_state->has_psr =3D false;
->  	}
+CI Bug Log - changes from xe-6288-510efc2b4932f99250fd283990d633498e301ce2_BAT -> xe-pw-180418v1_BAT
+====================================================
 
-[Severity: Medium]
-Does allowing plain PSR1 with joiner on display version 35+ miss a check
-that all joined pipes are within PIPE_A and PIPE_B?
+Summary
+-------
 
-On 4-pipe display version 35, 2-pipe joiner can use pipes B+C or C+D.
-_panel_replay_compute_config() rejects masks outside PIPE_A | PIPE_B per
-82a273802e29 ("drm/i915/psr: Allow Panel Replay and PSR2 with joiner")
-because pipe C has no PSR/Panel Replay register block.
+  **SUCCESS**
 
-intel_psr_compute_config() then falls through to _psr_compute_config(),
-which has no pipe check, leaving has_psr set for plain PSR1 in both paths
-above.  Programming PSR1 on joined pipes extending onto pipe C or D risks
-unclaimed register accesses or display corruption.
+  No regressions found.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203142101.2040=
-686-1-jouni.hogander@intel.com?part=3D1
+  
+
+Participating hosts (11 -> 13)
+------------------------------
+
+  Additional (2): bat-bmg-2 bat-bmg-vm 
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-180418v1_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6288-510efc2b4932f99250fd283990d633498e301ce2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  * igt@fbdev@write:
+    - bat-bmg-2:          NOTRUN -> [SKIP][3] ([Intel XE#2134]) +4 other tests skip
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@fbdev@write.html
+
+  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][4] ([Intel XE#2233])
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][5] ([Intel XE#2489] / [Intel XE#3419]) +13 other tests skip
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html
+
+  * igt@kms_flip@basic-flip-vs-modeset:
+    - bat-bmg-2:          NOTRUN -> [SKIP][6] ([Intel XE#2482]) +3 other tests skip
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html
+
+  * igt@kms_frontbuffer_tracking@basic:
+    - bat-bmg-2:          NOTRUN -> [SKIP][7] ([Intel XE#2434] / [Intel XE#2548] / [Intel XE#6314])
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html
+
+  * igt@kms_psr@psr-sprite-plane-onoff:
+    - bat-bmg-2:          NOTRUN -> [SKIP][8] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html
+
+  * igt@xe_exec_multi_queue@many-queues-userptr-invalidate:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][9] ([Intel XE#8364]) +13 other tests skip
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html
+
+  * igt@xe_exec_multi_queue@priority:
+    - bat-bmg-2:          NOTRUN -> [SKIP][10] ([Intel XE#8364]) +13 other tests skip
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_exec_multi_queue@priority.html
+
+  * igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][11] ([Intel XE#2229])
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][12] ([Intel XE#2229])
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+
+  * igt@xe_pat@pat-index-xehpc:
+    - bat-bmg-2:          NOTRUN -> [SKIP][13] ([Intel XE#1420] / [Intel XE#7590])
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][14] ([Intel XE#1420] / [Intel XE#7590])
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html
+
+  * igt@xe_pat@pat-index-xelp:
+    - bat-bmg-2:          NOTRUN -> [SKIP][15] ([Intel XE#2245] / [Intel XE#7590])
+   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_pat@pat-index-xelp.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][16] ([Intel XE#2245] / [Intel XE#7590])
+   [16]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html
+
+  * igt@xe_pat@pat-index-xelpg:
+    - bat-bmg-2:          NOTRUN -> [SKIP][17] ([Intel XE#2236] / [Intel XE#7590])
+   [17]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][18] ([Intel XE#2236] / [Intel XE#7590])
+   [18]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html
+
+  
+  [Intel XE#1420]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420
+  [Intel XE#2134]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134
+  [Intel XE#2229]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229
+  [Intel XE#2233]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233
+  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
+  [Intel XE#2236]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236
+  [Intel XE#2245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245
+  [Intel XE#2434]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434
+  [Intel XE#2482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482
+  [Intel XE#2489]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489
+  [Intel XE#2548]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548
+  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
+  [Intel XE#3419]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419
+  [Intel XE#6314]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314
+  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6288-510efc2b4932f99250fd283990d633498e301ce2 -> xe-pw-180418v1
+
+  IGT_9223: 9223
+  xe-6288-510efc2b4932f99250fd283990d633498e301ce2: 510efc2b4932f99250fd283990d633498e301ce2
+  xe-pw-180418v1: 180418v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/index.html
+
+--===============0382660990310706164==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/edid: Don&#x27;t mark DisplayID Type VII YCbCr 4:2:0 timings preferred</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180418/">https://patchwork.freedesktop.org/series/180418/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6288-510efc2b4932f99250fd283990d633498e301ce2_BAT -&gt; xe-pw-180418v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (11 -&gt; 13)</h2>
+<p>Additional (2): bat-bmg-2 bat-bmg-vm </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180418v1_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@core_hotunplug@unbind-rebind:</p>
+<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6288-510efc2b4932f99250fd283990d633498e301ce2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@write:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@fbdev@write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233">Intel XE#2233</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489">Intel XE#2489</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419">Intel XE#3419</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@basic-flip-vs-modeset:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482">Intel XE#2482</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@basic:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434">Intel XE#2434</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548">Intel XE#2548</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314">Intel XE#6314</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-userptr-invalidate:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@priority:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xehpc:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelp:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelpg:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180418v1/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6288-510efc2b4932f99250fd283990d633498e301ce2 -&gt; xe-pw-180418v1</li>
+</ul>
+<p>IGT_9223: 9223<br />
+  xe-6288-510efc2b4932f99250fd283990d633498e301ce2: 510efc2b4932f99250fd283990d633498e301ce2<br />
+  xe-pw-180418v1: 180418v1</p>
+
+</body>
+</html>
+
+--===============0382660990310706164==--
