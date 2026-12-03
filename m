@@ -2,28 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F34C606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 12:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3424C606AC19
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 12:12:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P0AhuZLB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 271E210E6E1;
-	Thu,  3 Dec 2026 12:03:13 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E6DD10E6C4;
- Thu,  3 Dec 2026 12:03:12 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============3948369702380901379=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id F048E11284D;
+	Thu,  3 Dec 2026 12:12:24 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 15E6A11284D;
+ Thu,  3 Dec 2026 12:12:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796299939; x=1827835939;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=sHxXX3mk9Xocdvbp0VSl6w+tLvlzzLZ1tIS4kcByIPc=;
+ b=P0AhuZLBiJyEXKNfPXd18ESnS2GmdLNym0FYlUqwfIYviNPez7YByTZ2
+ 8EixGiAR2RtFjVPrIrQR9YSi5lmHROMyK8F+G9IeUkzf2iwhA+M9v8XTG
+ xAwhmkxKdArvDkFD8oG0K/lgikkFWTCD5OCE10hfScQfUOY2y+DwwblKe
+ 4qriJhb8qWl1zdUmAh+ZQWy0N4goFme7i9TPlrUH6NTpVwKbeN92hhR2Q
+ W629PTj2JmQDdHElxKF7dyw9Sdb2GKujL9R+diLl2H/6ONMhS51w1uSET
+ Ia5cZlMslgOibnnaDN4LqDbCi2MhLxZtT+JHWIuMW+uUQ0FNltWeiJ0nu g==;
+X-CSE-ConnectionGUID: fWtfKGnRQymGrt0i6LtX/Q==
+X-CSE-MsgGUID: LC8Hgz+DSGmZx/THJTP1dw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5107297"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5107297"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 04:11:47 -0800
+X-CSE-ConnectionGUID: Wkukbf+ZQvWCa0eI8UNZwg==
+X-CSE-MsgGUID: lwbXBjGcSEW5EnRV4jN+/A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14189805"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.117])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 04:11:45 -0800
+Date: Thu, 3 Dec 2026 14:11:40 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: dri-devel@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: [PATCH v2 0/5] drm/i915: Implement DisplayID based VBT panel
+ type detection
+Message-ID: <axFcfDEG5Lv9Ap3L@intel.com>
+References: <20261201181426.15395-1-ville.syrjala@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/ttm=2C_drm/xe=3A_Handle?=
- =?utf-8?q?_VRAM_eviction_failure_at_suspend_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 03 Dec 2026 12:03:12 -0000
-Message-ID: <179629939251.33920.8897797829385493629@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261203104715.270111-1-thomas.hellstrom@linux.intel.com>
-In-Reply-To: <20261203104715.270111-1-thomas.hellstrom@linux.intel.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201181426.15395-1-ville.syrjala@linux.intel.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +68,47 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3948369702380901379==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue, Dec 01, 2026 at 08:14:21PM +0200, Ville Syrjala wrote:
+> From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> 
+> On some new systems we apparently have to use the
+> the DisplayID product ID block rather than the EDID
+> base block to find the correct panel entry in the VBT.
+> Implement that.
+> 
+> v2: Call it drm_edid_get_displayid_product_id()
+>     Return errno from the get_product_id() functions
+>     Also skip bogus EDID product IDs
+>     Do one is_panel_type_valid_or_pnp() conversion while at it
+> 
+> Ville Syrjälä (5):
+>   drm/edid: Introduce drm_edid_get_displayid_product_id()
+>   drm/i915/bios: Attempt to match the VBT PnP ID against DisplayID first
+>   drm/edid: Have drm_edid_get_product_id() tell us if it found something
+>   drm/i915/bios: Skip VBT PnP ID match if there is no EDID product ID
+>   drm/i915/bios: Use is_panel_type_valid_or_pnp() for the sanity check
 
-== Series Details ==
+Maarten, Maxime, Thomas, can I get an ack for merging the
+drm_edid.c stuff via drm-intel?
 
-Series: drm/ttm, drm/xe: Handle VRAM eviction failure at suspend (rev2)
-URL   : https://patchwork.freedesktop.org/series/180400/
-State : success
+> 
+>  drivers/gpu/drm/drm_displayid_internal.h  | 11 +++
+>  drivers/gpu/drm/drm_edid.c                | 73 +++++++++++++++++--
+>  drivers/gpu/drm/i915/display/intel_bios.c | 87 +++++++++++++++++------
+>  include/drm/drm_edid.h                    | 14 +++-
+>  4 files changed, 158 insertions(+), 27 deletions(-)
+> 
+> -- 
+> 2.56.1
 
-== Summary ==
-
-CI Bug Log - changes from xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc_BAT -> xe-pw-180400v2_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (12 -> 11)
-------------------------------
-
-  Missing    (1): bat-bmg-2 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc -> xe-pw-180400v2
-
-  IGT_9223: 9223
-  xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc: 57c72fb5167a986cd837dc5df166fca5dc93d3dc
-  xe-pw-180400v2: 180400v2
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180400v2/index.html
-
---===============3948369702380901379==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/ttm, drm/xe: Handle VRAM eviction failure at suspend (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180400/">https://patchwork.freedesktop.org/series/180400/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180400v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180400v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc_BAT -&gt; xe-pw-180400v2_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (12 -&gt; 11)</h2>
-<p>Missing    (1): bat-bmg-2 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc -&gt; xe-pw-180400v2</li>
-</ul>
-<p>IGT_9223: 9223<br />
-  xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc: 57c72fb5167a986cd837dc5df166fca5dc93d3dc<br />
-  xe-pw-180400v2: 180400v2</p>
-
-</body>
-</html>
-
---===============3948369702380901379==--
+-- 
+Ville Syrjälä
+Intel
