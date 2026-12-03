@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743EF606A32F
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 19:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6B6606A32F
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 19:34:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iW/2snQ7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJlb8lIs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37BDD10EB20;
-	Thu,  3 Dec 2026 19:31:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 501B7112B41
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 19:31:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B6D74112B48;
+	Thu,  3 Dec 2026 19:34:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B6402112B48
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 19:34:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3F484600ED;
- Thu,  3 Dec 2026 19:31:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F1B1F000CE;
- Thu,  3 Dec 2026 19:31:42 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5C93741F95;
+ Thu,  3 Dec 2026 19:34:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FCAF1F000C2;
+ Thu,  3 Dec 2026 19:34:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796326303;
- bh=AFo3hya2J8OR5a/J1AJJYJM7R5AL9AAbu+YWzVootoM=;
+ s=k20260515; t=1796326463;
+ bh=B1WIjI37fRK/p5otJA5rG8+GWFTpw06Dw0T1mkDbDmI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=iW/2snQ7Y5vPINQPtuD2ahGjMs4VQhn4gHEMraDFc0GMkKS12zLx5OYxpMh+0UdlN
- eu1Vs6KgIyGD+OYys9RD4qGYWoudPBXP0z49jkveTzOqosUq2f/Vop8YrjQrp0xcFP
- gJ8cGeEURa8WFI2gkz/xd/daNMvVBcZ3mDQTdOOZuHlUjbqzg51PiO8nQ4FjJ7UGYr
- iU728QiYdrck+SCHR3krN84CPC81e+xjbRKrJ4H5WF8gsc4TqWt5JRhYyiVaMtUkNt
- ljkDfjys5yt517YRVoqh0kTHFpXU4dXBM9lEwhk2l83J6/vOMlO9YblV4Zt/w1vCjW
- L4MVMB4zkHkGw==
-Message-ID: <sashiko-outbox-248514@kernel.org>
+ b=jJlb8lIsa12B6HtqDvzjJ93ne46KIQeFWpZDQQpgyxeNXET55qKbLTch6VrYQoCEn
+ 8xjBOqZC2gdIojwxonmrqWMv1jv9+wZGZTsBl4FG7Tz87QbkCSBY5JUdfkL8DbKsLl
+ hAGf5txMIlvkKL4ZemvM2dlxNx0eTg87dcD259yiANf8IMT8mfFQ76wE67JHlgdeEo
+ 3XtyB3F17XORJdq9MrlxKSbNOXuYPsbN6FQzQoVBdXyJbr/8+nC7wjgs7hAOUAMkGm
+ ZAkPeqOLZt5OOkpFT9I3ZUz4FhUhyxfZfhx+VfObiQ9dWCNhkXCbUjmzjJpC5vDG9d
+ XbjLsc6i56zZQ==
+Message-ID: <sashiko-outbox-248519@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/xe: Work around media 52-bit limitation on CRI
+Subject: Re: [PATCH 1/2] drm/xe: Add enable_media module parameter
 To: "Stuart Summers" <stuart.summers@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261203190926.249488-6-stuart.summers@intel.com>
+In-Reply-To: <20261203190926.249488-5-stuart.summers@intel.com>
 References: <20261203190926.249488-4-stuart.summers@intel.com>
- <20261203190926.249488-6-stuart.summers@intel.com>
+ <20261203190926.249488-5-stuart.summers@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:31:42 +0000
+Date: Thu, 03 Dec 2026 19:34:22 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,219 +57,128 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/xe: xe_sysctrl_media_defeature() never sends media disable
-  command
-- [High] drm/xe: DIRECT_MAP_PHYSMEM_END breaks modular builds on
-  unexported symbols
-- [Medium] drm/xe: sysctrl_media_drop() leaves xe->info.gt_count stale
-- [Medium] drm/xe: xe_sysctrl_media_defeature() permanently disables WA
-  on any error
-- [Low] drm/xe: unused xe_force_wake.h include added in xe_sysctrl.c
-- [Low] drm/xe: unconditional xe_info() in
-  sysctrl_media_defeature_send()
+- [Low] drm/xe: bad kernel-doc xref and missing const in
+  xe_device_media_allowed()
+- [Low] drm/xe: enable_media 0444 permission contradicts writable commit
+  claim
+- [Low] drm/xe: unmatched closing parenthesis in enable_media
+  MODULE_PARM_DESC
+- [Low] drm/xe: alloc_media_gt() logs Media GT disabled on platforms
+  without media GT
 --
 
-commit 0799470412771e8575e374d3b80f09789379d8d6
+commit 9563da05b68af4398b300645f203417f22f81ae8
 Author: Stuart Summers <stuart.summers@intel.com>
 
-drm/xe: Work around media 52-bit limitation on CRI
+drm/xe: Add enable_media module parameter
 
-This commit disables media by default on CRI to work around its 46-bit GPA
-limitation and clamps the DMA mask to 46 bits when media is enabled.  It al=
-so
-adds a System Controller mailbox command to defeature media when disabled or
-disable media address translation when enabled.
+This commit adds a tri-state enable_media module parameter to control
+whether the media GT is enabled, latches the combined module parameter
+and configfs decision into xe->info.media_allowed during early probe,
+and exposes it via xe_device_media_allowed().
+
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index 86de5f183c0a0..de1b29071bb80 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+> @@ -379,6 +379,20 @@ bool xe_device_is_admin_only(const struct xe_device =
+*xe)
+>  }
+>  #endif
+> =20
+> +/**
+> + * xe_device_media_allowed() - Check whether the media IP may be used.
+> + * @xe: the &xe_device to check
+> + *
+> + * Returns the decision latched during early probe, see
+> + * @xe_device.info.media_allowed.
+> + *
+> + * Return: true if media may be used, false otherwise.
+> + */
+> +bool xe_device_media_allowed(struct xe_device *xe)
+> +{
+> +	return xe->info.media_allowed;
+> +}
+
+[Severity: Low]
+Should @xe_device.info.media_allowed use & instead of @ so kernel-doc
+generates a struct member cross-reference?  Also, since
+xe_device_media_allowed() only reads xe->info.media_allowed, should its
+parameter be const struct xe_device *xe (here and in xe_device.h) to
+match xe_device_is_admin_only() right above it?
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_module.c b/drivers/gpu/drm/xe/xe_modul=
+e.c
+> index 897724cb5cfb8..d6f3dd54613e4 100644
+> --- a/drivers/gpu/drm/xe/xe_module.c
+> +++ b/drivers/gpu/drm/xe/xe_module.c
+> @@ -38,6 +39,12 @@ module_param_named(svm_notifier_size, xe_modparam.svm_=
+notifier_size, uint, 0600)
+>  MODULE_PARM_DESC(svm_notifier_size, "Set the svm notifier size in MiB, m=
+ust be power of 2 "
+>  		 "[default=3D" __stringify(XE_DEFAULT_SVM_NOTIFIER_SIZE) "]");
+> =20
+> +module_param_named(enable_media, xe_modparam.enable_media, int, 0444);
+
+[Severity: Low]
+Should enable_media be writable (0600) or is the commit message inaccurate?
+
+The commit message states that both inputs are writable while the driver
+runs, which is why the decision is latched into xe->info.media_allowed.
+However, 0444 makes /sys/module/xe/parameters/enable_media read-only, and
+gt_types_allowed_store() in xe_configfs.c already rejects writes with
+-EBUSY once the device is bound.
+
+If enable_media is meant to be runtime-writable, media_wanted() in
+xe_pci.c also reads xe_modparam.enable_media twice without READ_ONCE()
+into a local variable, which would create a data race against concurrent
+sysfs writes.
+
+> +MODULE_PARM_DESC(enable_media, "Enable the media GT, when present (-1=3D=
+auto, 0=3Ddisable, 1=3Denable). "
+> +		 "Disabling overrides any media GT selected via the gt_types_allowed "
+> +		 "configfs attribute "
+> +		 "[default=3D" __stringify(XE_DEFAULT_ENABLE_MEDIA) "])");
+
+[Severity: Low]
+There is a stray unmatched closing parenthesis after [default=3D-1] at the
+end of this description string.
+
+[ ... ]
 
 > diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-> index 7afd20d1d2983..7184cd25bfea7 100644
+> index 3f61d3eec2e2c..7afd20d1d2983 100644
 > --- a/drivers/gpu/drm/xe/xe_pci.c
 > +++ b/drivers/gpu/drm/xe/xe_pci.c
-
-[ ... ]
-
-> @@ -789,6 +792,44 @@ static int xe_probe_info_early(struct xe_device *xe,
->  	return 0;
->  }
+> @@ -962,8 +977,8 @@ static struct xe_gt *alloc_media_gt(struct xe_tile *t=
+ile,
+>  	struct xe_device *xe =3D tile_to_xe(tile);
+>  	struct xe_gt *gt;
 > =20
-> +/*
-> + * Number of address bits media is able to reach on CRI, where it has no
-> + * address translation of its own.
-> + */
-> +#define XE_CRI_MEDIA_ADDR_BITS	46
-> +
-> +static bool device_iommu_iova_backed(struct device *dev)
-> +{
-> +	struct iommu_domain *domain =3D iommu_get_domain_for_dev(dev);
-> +
-> +	return domain && domain->type !=3D IOMMU_DOMAIN_IDENTITY;
-> +}
-> +
-> +/*
-> + * Decide whether media can be used on CRI.  Media there cannot translate
-> + * addresses, so it is only usable if device DMA is guaranteed to stay w=
-ithin
-> + * XE_CRI_MEDIA_ADDR_BITS.  The IOMMU guarantees that by allocating IOVAs
-> + * below the device dma mask.  Without it, DMA addresses are host physic=
-al
-> + * addresses, so media is only usable when the host cannot produce an ad=
-dress
-> + * wider than media can reach.
-> + */
-> +static bool cri_media_addressable(struct xe_device *xe)
-> +{
-> +	u64 host_max_addr =3D DIRECT_MAP_PHYSMEM_END;
-
-[Severity: High]
-Does referencing DIRECT_MAP_PHYSMEM_END here break modular builds
-(CONFIG_DRM_XE=3Dm)?
-
-On x86_64 with CONFIG_RANDOMIZE_MEMORY=3Dy, DIRECT_MAP_PHYSMEM_END expands
-to direct_map_physmem_end in arch/x86/mm/kaslr.c, which is not exported
-to modules, failing modpost (and arm64 KASAN and LoongArch similarly
-reference unexported symbols).
-
-Additionally, on x86_64 with CONFIG_X86_5LEVEL=3Dy and CONFIG_ZONE_DEVICE=
-=3Dy,
-direct_map_physmem_end stays at (1ULL << 52) - 1 regardless of installed
-RAM, so cri_media_addressable() disables media whenever the IOMMU is off
-or in identity mode.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_sysctrl.c b/drivers/gpu/drm/xe/xe_sysc=
-trl.c
-> index d362e8156fca2..2095355ae6745 100644
-> --- a/drivers/gpu/drm/xe/xe_sysctrl.c
-> +++ b/drivers/gpu/drm/xe/xe_sysctrl.c
-> @@ -5,12 +5,16 @@
-> =20
->  #include <linux/device.h>
->  #include <linux/mutex.h>
-> +#include <linux/pci.h>
-> =20
->  #include <drm/drm_managed.h>
-> =20
-> +#include <generated/xe_device_wa_oob.h>
-> +
->  #include "regs/xe_irq_regs.h"
->  #include "regs/xe_sysctrl_regs.h"
->  #include "xe_device.h"
-> +#include "xe_force_wake.h"
+> -	if (!xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
+> -		xe_tile_info(tile, "Media GT disabled via configfs\n");
+> +	if (!xe_device_media_allowed(xe)) {
+> +		xe_tile_info(tile, "Media GT disabled\n");
+>  		return NULL;
+>  	}
 
 [Severity: Low]
-xe_force_wake.h appears to be unused in xe_sysctrl.c; can this include be
-dropped?
+Should the MEDIA_VER(xe) < 13 || !media_desc check right below this run
+before logging "Media GT disabled"?
 
-[ ... ]
-
-> +/* Send the media defeature command and report the outcome */
-> +static int sysctrl_media_defeature_send(struct xe_device *xe, u8 feature)
-> +{
-> +	bool media_allowed =3D feature =3D=3D XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DI=
-SABLE;
-> +	int ret;
-> +
-> +	ret =3D sysctrl_media_defeature(xe, feature);
-> +	if (ret) {
-> +		xe_err(xe, "sysctrl: failed to defeature media (0x%02x): %pe\n",
-> +		       feature, ERR_PTR(ret));
-> +		return ret;
-> +	}
-> +
-> +	xe_info(xe, "sysctrl: media %s, %s defeatured\n",
-> +		media_allowed ? "enabled" : "disabled",
-> +		media_allowed ? "address translation" : "media");
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Will this xe_info() spam dmesg on every runtime PM resume?
-
-xe_pm_runtime_resume() calls xe_sysctrl_media_defeature() on every resume,
-so with media enabled and ATS active this prints at info level on each
-wakeup.  Using xe_dbg() here (or logging once at probe in
-xe_sysctrl_media_probe()) would avoid flooding the kernel log.
-
-[ ... ]
-
-> +int xe_sysctrl_media_defeature(struct xe_device *xe)
-> +{
-> +	bool media_allowed =3D xe_device_media_allowed(xe);
-> +	u8 feature;
-> +	int ret =3D 0;
-> +
-> +	if (!sysctrl_media_defeature_needed(xe))
-> +		return 0;
-> +
-> +	feature =3D media_allowed ? XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE :
-> +				  XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE;
-> +
-> +	/*
-> +	 * If media is not present or if it is allowed but ATS is disabled,
-> +	 * nothing to do.
-> +	 */
-> +	if (xe_device_get_root_tile(xe)->media_gt)
-> +		if (!media_allowed || (media_allowed && sysctrl_ats_enabled(xe)))
-> +			ret =3D sysctrl_media_defeature_send(xe, feature);
-
-[Severity: High]
-Can the !media_allowed branch ever run here?
-
-In xe_pci.c, alloc_media_gt() returns NULL whenever
-!xe_device_media_allowed(xe), so root tile->media_gt is always NULL when
-media_allowed is false.  As a result, XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE
-is never sent and the media IP stays powered on.
-
-Checking physical media presence (such as xe->info.media_verx100) instead
-of tile->media_gt would allow sending the disable command.
-
-> +	if (ret)
-> +		xe->sc.has_media_feature_disable =3D false;
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Should a failure here permanently clear has_media_feature_disable after
-probe?
-
-If a transient mailbox error occurs during xe_device_resume() or
-xe_pm_runtime_resume() while media_gt is active, clearing the flag causes
-all later resumes to skip XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE and bring
-up media with ATS still enabled.
-
-In xe_sysctrl_media_probe(), clearing the flag before the fallback
-XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE call also prevents future resumes from
-re-sending media disable even if that fallback succeeds.
-
-[ ... ]
-
-> +static void sysctrl_media_drop(struct xe_device *xe)
-> +{
-> +	struct xe_tile *tile;
-> +	u8 id;
-> +
-> +	xe->info.media_allowed =3D false;
-> +
-> +	for_each_tile(tile, xe, id)
-> +		tile->media_gt =3D NULL;
-> +}
-
-[Severity: Medium]
-Does sysctrl_media_drop() leave xe->info.gt_count out of sync with the
-remaining GTs?
-
-xe_info_init() already counts tile->media_gt into xe->info.gt_count before
-xe_sysctrl_media_probe() runs.  Clearing tile->media_gt without
-decrementing gt_count leaves query_gt_list() exposing a trailing
-zero-filled phantom GT entry in DRM_XE_DEVICE_QUERY_GT_LIST.
-
-GuC G2G setup (guc_g2g_start()) also relies on gt_count matching the
-active GTs.
+When xe.enable_media=3D0 is set on a pre-Media-13 device such as DG2,
+alloc_primary_gt() still adds media_desc->hw_engine_mask to primary_gt
+without checking xe_device_media_allowed(), and alloc_media_gt() then
+logs "Media GT disabled" anyway; on media-less devices it logs that
+message even though no media GT exists.  The comments on
+info.media_allowed and xe_device_media_allowed() also describe the flag
+as governing media IP rather than standalone media GTs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203190926.2494=
-88-4-stuart.summers@intel.com?part=3D2
+88-4-stuart.summers@intel.com?part=3D1
