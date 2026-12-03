@@ -2,28 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B15606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 05:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E19606A32F
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 05:22:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eTUgLaXy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DD6710E06A;
-	Thu,  3 Dec 2026 05:05:28 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CC0B10E06A;
- Thu,  3 Dec 2026 05:05:27 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============3532845861663688764=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0897910E0E0;
+	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8E9610E297
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 05:22:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796275338; x=1827811338;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=UCIScgQ6e5+710HGXo1xalJqJPr+nXE6oS9rNCTvJbA=;
+ b=eTUgLaXyOkoCTKl9ONlwZ/cV9kHxBRUrAhMNnluG9dhBvlE4fGak9oUD
+ fXZn3ET4qE8IfpE7ENy5M6EMUn+fOVd9bv5Rn6dHi4ErlbG2OGalLxr+C
+ ewYkIx4FqE19QUQD8wcYnXYJZSSn2ugVXE2f+LUG9CFSu9GReuseCfx32
+ +4EzWP0Zl6ldlIcycne5GuWEUS/flO3T/mmTD+qQC1uWQayAevIuhsR0r
+ x69n+8Dd7frM937oHez971ZIgWu5TdRgT15G4cb53QvrUGxTt2qqBY3bZ
+ S0B5QMTlAGRrChP/EWrUVR4Gb05sIgwwt/QCn6KpkbtqSpQ5R9ZgpMurK Q==;
+X-CSE-ConnectionGUID: 9CpE8oPlTweTbWxwu4F93A==
+X-CSE-MsgGUID: 6a3mmSB5TBCyeYgkABHs5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5158814"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5158814"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 21:22:17 -0800
+X-CSE-ConnectionGUID: CMy+X6gMTXquQCKUzumKsQ==
+X-CSE-MsgGUID: feJHljYMRxWxX2BXo3SaUQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="13807317"
+Received: from nitin-super-server.iind.intel.com ([10.190.238.72])
+ by fmviesa005.fm.intel.com with ESMTP; 02 Dec 2026 21:22:14 -0800
+From: Nitin Gote <nitin.r.gote@intel.com>
+To: tejas.upadhyay@intel.com,
+	intel-xe@lists.freedesktop.org
+Cc: Nitin Gote <nitin.r.gote@intel.com>, Jani Nikula <jani.nikula@intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH] drm/xe: Register display as the last step of probe
+Date: Thu,  3 Dec 2026 11:32:52 +0530
+Message-ID: <20261203060251.4040597-2-nitin.r.gote@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/alpm=3A_Fix_tCDS_m?=
- =?utf-8?q?ultiplier_in_AUX-less_wake_time?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Lee Shawn C" <shawn.c.lee@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 03 Dec 2026 05:05:27 -0000
-Message-ID: <179627432724.31561.16293697299546035412@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261203034645.582597-1-shawn.c.lee@intel.com>
-In-Reply-To: <20261203034645.582597-1-shawn.c.lee@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,144 +61,107 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3532845861663688764==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+xe_display_register() adds the audio component, after which
+snd_hda_intel may bind to it from another thread while
+xe_device_probe() is still running. component_bind() opens a devres
+group on the xe PCI device around the bind, so any devm resource xe
+registers in that window becomes part of the group. It is then
+released when snd_hda_intel is unloaded, while xe is still bound.
 
-== Series Details ==
+This can free the SR-IOV PF sysfs kobject, and the next unbind in
+igt@core_hotunplug@unbind-rebind hits a use-after-free:
 
-Series: drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
-URL   : https://patchwork.freedesktop.org/series/180384/
-State : success
+  Oops: general protection fault, probably for non-canonical address
+	0x6b6b6b6b6b6b6b9b
+  RIP: 0010:kernfs_root+0x3e/0x1b0
+   sysfs_remove_link+0x19/0x50
+   action_rm_device_link+0x15/0x20 [xe]
+   devm_action_release+0x16/0x30
+   devres_release_all+0x96/0xd0
 
-== Summary ==
+Register display last, after all devm resources are set up, as i915
+already does, and unregister it first on remove.
 
-CI Bug Log - changes from xe-6282-acd75be5933b65fbec28b648d318128a8b26593a_BAT -> xe-pw-180384v1_BAT
-====================================================
+v2:
+ - Add comment explaining why xe_display_register() must stay last (Tejas)
 
-Summary
--------
+Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9463
+Cc: Jani Nikula <jani.nikula@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+---
+ drivers/gpu/drm/xe/xe_device.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-  **SUCCESS**
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 86de5f183c0a..a0ab05721b77 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -1085,19 +1085,17 @@ int xe_device_probe(struct xe_device *xe)
+ 	for_each_gt(gt, xe, id)
+ 		xe_gt_sanitize_freq(gt);
+ 
+-	xe_display_register(xe);
+-
+ 	err = xe_oa_register(xe);
+ 	if (err)
+-		goto err_unregister_display;
++		goto err_unregister_drm;
+ 
+ 	err = xe_pmu_register(&xe->pmu);
+ 	if (err)
+-		goto err_unregister_display;
++		goto err_unregister_drm;
+ 
+ 	err = xe_device_sysfs_init(xe);
+ 	if (err)
+-		goto err_unregister_display;
++		goto err_unregister_drm;
+ 
+ 	xe_vsec_init(xe);
+ 
+@@ -1121,14 +1119,16 @@ int xe_device_probe(struct xe_device *xe)
+ 	if (err)
+ 		goto err_unregister_hwmon;
+ 
++	/* Keep last: audio component bind would capture concurrent devm resources */
++	xe_display_register(xe);
++
+ 	return 0;
+ 
+ err_unregister_hwmon:
+ 	xe_hwmon_unregister(xe);
+ err_unregister_vsec:
+ 	xe_vsec_remove(xe);
+-err_unregister_display:
+-	xe_display_unregister(xe);
++err_unregister_drm:
+ 	drm_dev_unplug(&xe->drm);
+ 
+ 	return err;
+@@ -1136,9 +1136,9 @@ int xe_device_probe(struct xe_device *xe)
+ 
+ void xe_device_remove(struct xe_device *xe)
+ {
++	xe_display_unregister(xe);
+ 	xe_hwmon_unregister(xe);
+ 	xe_vsec_remove(xe);
+-	xe_display_unregister(xe);
+ 
+ 	drm_dev_unplug(&xe->drm);
+ 
+-- 
+2.50.1
 
-  No regressions found.
-
-  
-
-Participating hosts (12 -> 12)
-------------------------------
-
-  No changes in participating hosts
-
-Known issues
-------------
-
-  Here are the changes found in xe-pw-180384v1_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6282-acd75be5933b65fbec28b648d318128a8b26593a/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-
-  
-#### Possible fixes ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-2:          [ABORT][3] ([Intel XE#9841]) -> [PASS][4]
-   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6282-acd75be5933b65fbec28b648d318128a8b26593a/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
-   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
-
-  
-  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
-
-
-Build changes
--------------
-
-  * Linux: xe-6282-acd75be5933b65fbec28b648d318128a8b26593a -> xe-pw-180384v1
-
-  IGT_9223: 9223
-  xe-6282-acd75be5933b65fbec28b648d318128a8b26593a: acd75be5933b65fbec28b648d318128a8b26593a
-  xe-pw-180384v1: 180384v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/index.html
-
---===============3532845861663688764==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180384/">https://patchwork.freedesktop.org/series/180384/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6282-acd75be5933b65fbec28b648d318128a8b26593a_BAT -&gt; xe-pw-180384v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (12 -&gt; 12)</h2>
-<p>No changes in participating hosts</p>
-<h2>Known issues</h2>
-<p>Here are the changes found in xe-pw-180384v1_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6282-acd75be5933b65fbec28b648d318128a8b26593a/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6282-acd75be5933b65fbec28b648d318128a8b26593a/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180384v1/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6282-acd75be5933b65fbec28b648d318128a8b26593a -&gt; xe-pw-180384v1</li>
-</ul>
-<p>IGT_9223: 9223<br />
-  xe-6282-acd75be5933b65fbec28b648d318128a8b26593a: acd75be5933b65fbec28b648d318128a8b26593a<br />
-  xe-pw-180384v1: 180384v1</p>
-
-</body>
-</html>
-
---===============3532845861663688764==--
