@@ -2,57 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A29E606A32D
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 08:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EC0606A32C
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 08:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fdz/K+YO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iZdrLlBY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5A85112033;
-	Thu,  3 Dec 2026 08:54:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A647C10FFEF;
+	Thu,  3 Dec 2026 08:54:04 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C753810E4B8;
- Thu,  3 Dec 2026 08:53:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD47E10FFEF;
+ Thu,  3 Dec 2026 08:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796288032; x=1827824032;
+ t=1796288037; x=1827824037;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=+WAumLBHiCAohsukAQUtkH4gAvfM2yaYYCNmkkh1SqE=;
- b=fdz/K+YO9MeKBgF+1DXM8tfWO+DXtW0HxSqNLBLjLftLqF683W11oN7d
- wNJPvJqM74ONuxo6zS9xWJ+Df9ebd0x0JL071dNQhp4JCJgyt/LmDev33
- 3N4rFHKvXKtZxBGDNCTLmHx/oR0ZPQg1Xm5IOp6I86QJbaT2/YzYUdv+l
- USsYQzmX4d7woN4qnVNJWMX3ZsYATJoetbAwrFQ0VqwCfp4vsqnpwbU5g
- QI0o2+vf1oB39TsPahFia7pT6syZi1Es711M8/kqgsmTmP1Zx0O8Bg1VK
- tDeN1ACXA2HPwWxzpRz/XX7NsfeJ+ywbVYyFHYM5PZvLBeL4wLKeXR32I Q==;
-X-CSE-ConnectionGUID: QO/7rzOORCCDrUMr0u/rHQ==
-X-CSE-MsgGUID: 4UkQC+XeQK6siCniQGGCbw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5248377"
+ bh=T6BFBDA786gAQKe6hBtKmXnU5olc3/v10UQ71zRpHGw=;
+ b=iZdrLlBYF6oB9ALyHKmxNxWTQIgBVwSwRYxuo1PNb3Dy5hlqKwnYPyUK
+ wMENK3H2nvsK4E8xqxPEonjz3Wwxp3fouNI1QASVjbvbFklcNpYRFw2IX
+ pGjpe1wsjB2lceECmDmrjftqU0e8v/OJ0x40zP2PolIRrgXvU/VavU830
+ jKmOVJrDkxPY72pidWVEebNyiUrlm0+RaDfMkWf9Eo7hMKY9U+EA9MWe1
+ ShdSFE+/wbwZQBM3sMmiv1Jcbczs5FlEgZrs1h65/7SPAnVSeiTgarmAa
+ AXqHoxjC3xIW1o0q0z6/oKBidq8LuaB2KGYI+8C8NQ6an1IAITr3G/2ST w==;
+X-CSE-ConnectionGUID: vvd17jUoSwWyJ6GlIsMexQ==
+X-CSE-MsgGUID: RqyWqDn9S4m8Bq8kGDpQcg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5248399"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5248377"
+   d="scan'208";a="5248399"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 00:53:52 -0800
-X-CSE-ConnectionGUID: aIZ0eU/zSDqlrDgR3M2qhQ==
-X-CSE-MsgGUID: FBEbXF5DQoWPqTtYWwDr0A==
+ 03 Dec 2026 00:53:57 -0800
+X-CSE-ConnectionGUID: tfkXEJutScS8zm4guedx5g==
+X-CSE-MsgGUID: BJlvCq+TRdeZ69QAMaBWNA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14077757"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14077766"
 Received: from kniemiec-mobl1.ger.corp.intel.com (HELO fedora)
  ([10.245.244.75])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 00:53:51 -0800
+ 03 Dec 2026 00:53:56 -0800
 From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Auld <matthew.auld@intel.com>,
- Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, stable@vger.kernel.org,
- Natalie Vock <nat@pixelcluster.dev>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
- DRI-devel <dri-devel@lists.freedesktop.org>
-Subject: [PATCH v2 1/3] drm/xe: Undo pinned BO eviction on suspend failure
-Date: Thu,  3 Dec 2026 09:53:19 +0100
-Message-ID: <20261203085321.235694-2-thomas.hellstrom@linux.intel.com>
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org,
+ Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+Subject: [PATCH v2 3/3] drm/ttm,
+ drm/xe: Don't invoke the OOM killer when evicting VRAM at suspend
+Date: Thu,  3 Dec 2026 09:53:21 +0100
+Message-ID: <20261203085321.235694-4-thomas.hellstrom@linux.intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
 References: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
@@ -78,213 +78,165 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pinned VRAM BOs are evicted at suspend by copying their contents to a
-backup object, while the BOs themselves remain in VRAM. Pinned kernel
-BOs are additionally moved to the evicted lists.
+When evicting user BOs from VRAM at suspend time, allocating system
+memory for the eviction may currently invoke the OOM killer. Under
+memory pressure it is preferable to abort the suspend and return
+-ENOMEM rather than killing processes.
 
-If suspend fails after some or all pinned BOs have been evicted, either
-in xe_bo_evict_all() itself, for example due to -ENOMEM when allocating
-a backup object, or in a later suspend step, nothing undoes this, and
-the device continues operating with the stale backups. That causes:
+TTM's ttm_resource_manager_evict_all() uses a default operation
+context, which doesn't allow the caller to request
+__GFP_RETRY_MAYFAIL allocations. Introduce
+ttm_resource_manager_evict_all_ctx() taking a caller-supplied
+struct ttm_operation_ctx, keeping ttm_resource_manager_evict_all()
+as an exported wrapper using a default context so that existing
+users are unaffected. Also honor the ctx interruptible setting when
+waiting for the eviction fences.
 
-- A subsequent suspend skipping the BOs on the evicted lists, and the
-  following resume overwriting their VRAM contents with stale data.
-- The backup objects of pinned external BOs being leaked through a
-  reference cycle when the BOs are later unpinned.
-- A subsequent PM notifier prepare step hitting the
-  xe_assert(xe, !bo->backup_obj) in xe_bo_notifier_prepare_pinned().
+Use the new function from xe_bo_evict_all_user() with
+gfp_retry_mayfail set.
 
-This has been an issue since the initial driver. Before commit
-86f69c26113c ("drm/xe: use backup object for pinned save/restore"),
-pinned BOs were instead moved out of VRAM, and with a failed suspend,
-the GuC would continue to access the freed VRAM through the GGTT while
-the CPU would access the moved copy. This patch only addresses the
-backup object scheme.
+Note that the PM notifier eviction is best-effort and ignores errors.
+Any remaining BOs are evicted again from the .suspend() callback,
+where an -ENOMEM might then cause the suspend to be aborted.
 
-Add xe_bo_evict_all_undo() that drops the backup objects created by the
-eviction and moves the pinned kernel BOs back to the present lists, and
-call it on failure in xe_bo_evict_all() and on failures after
-xe_bo_evict_all() in the system- and runtime suspend paths. Backup
-objects pre-allocated by the PM notifier are kept and released as
-usual by the notifier.
-
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Fixes: 86f69c26113c ("drm/xe: use backup object for pinned save/restore")
+Fixes: c6a4d46ec1d7 ("drm/xe: evict user memory in PM notifier")
 Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
 Cc: intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
 Cc: <stable@vger.kernel.org> # v6.16+
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9615
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c       | 26 +++++++++++++++++++++
- drivers/gpu/drm/xe/xe_bo.h       |  1 +
- drivers/gpu/drm/xe/xe_bo_evict.c | 39 ++++++++++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_bo_evict.h |  1 +
- drivers/gpu/drm/xe/xe_device.c   |  5 +++-
- drivers/gpu/drm/xe/xe_pm.c       |  5 +++-
- 6 files changed, 71 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/ttm/ttm_resource.c | 37 +++++++++++++++++++++++-------
+ drivers/gpu/drm/xe/xe_bo_evict.c   |  5 +++-
+ include/drm/ttm/ttm_resource.h     |  5 ++++
+ 3 files changed, 38 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index c89b39b503fe..af7365581f09 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1786,6 +1786,32 @@ int xe_bo_evict_pinned(struct xe_bo *bo)
+diff --git a/drivers/gpu/drm/ttm/ttm_resource.c b/drivers/gpu/drm/ttm/ttm_resource.c
+index 2db5d9bbfbe7..d1eccaeb1047 100644
+--- a/drivers/gpu/drm/ttm/ttm_resource.c
++++ b/drivers/gpu/drm/ttm/ttm_resource.c
+@@ -568,24 +568,26 @@ void ttm_resource_manager_init(struct ttm_resource_manager *man,
+ }
+ EXPORT_SYMBOL(ttm_resource_manager_init);
+ 
+-/*
+- * ttm_resource_manager_evict_all
+- *
++/**
++ * ttm_resource_manager_evict_all_ctx() - Evict all objects from a manager
+  * @bdev: device to use
+  * @man: manager to use
++ * @ctx: operation context for the eviction
+  *
+  * Evict all the objects out of a memory manager until it is empty.
+  * Part of memory manager cleanup sequence.
++ *
++ * Return: 0 on success, negative error code on failure.
+  */
+-int ttm_resource_manager_evict_all(struct ttm_device *bdev,
+-				   struct ttm_resource_manager *man)
++int ttm_resource_manager_evict_all_ctx(struct ttm_device *bdev,
++				       struct ttm_resource_manager *man,
++				       struct ttm_operation_ctx *ctx)
+ {
+-	struct ttm_operation_ctx ctx = { };
+ 	struct dma_fence *fence;
+ 	int ret, i;
+ 
+ 	do {
+-		ret = ttm_bo_evict_first(bdev, man, &ctx);
++		ret = ttm_bo_evict_first(bdev, man, ctx);
+ 		cond_resched();
+ 	} while (!ret);
+ 
+@@ -600,7 +602,7 @@ int ttm_resource_manager_evict_all(struct ttm_device *bdev,
+ 		if (fence && !dma_fence_is_signaled(fence)) {
+ 			dma_fence_get(fence);
+ 			spin_unlock(&man->eviction_lock);
+-			ret = dma_fence_wait(fence, false);
++			ret = dma_fence_wait(fence, ctx->interruptible);
+ 			dma_fence_put(fence);
+ 			if (ret)
+ 				return ret;
+@@ -611,6 +613,25 @@ int ttm_resource_manager_evict_all(struct ttm_device *bdev,
+ 
  	return ret;
  }
- 
++EXPORT_SYMBOL(ttm_resource_manager_evict_all_ctx);
++
 +/**
-+ * xe_bo_evict_pinned_undo() - Undo a pinned VRAM object eviction
-+ * @bo: The buffer object for which to undo the eviction.
++ * ttm_resource_manager_evict_all() - Evict all objects from a manager
++ * @bdev: device to use
++ * @man: manager to use
 + *
-+ * Drop the backup object created by xe_bo_evict_pinned(), if any. Backup
-+ * objects pre-allocated by xe_bo_notifier_prepare_pinned() are kept and
-+ * released by xe_bo_notifier_unprepare_pinned(). Only valid if the VRAM
-+ * contents of @bo were preserved since the eviction.
++ * Same as ttm_resource_manager_evict_all_ctx() using a default,
++ * non-interruptible operation context.
 + *
-+ * Return: Always returns 0.
++ * Return: 0 on success, negative error code on failure.
 + */
-+int xe_bo_evict_pinned_undo(struct xe_bo *bo)
++int ttm_resource_manager_evict_all(struct ttm_device *bdev,
++				   struct ttm_resource_manager *man)
 +{
-+	struct xe_bo *backup;
++	struct ttm_operation_ctx ctx = { };
 +
-+	xe_bo_lock(bo, false);
-+	backup = bo->backup_obj;
-+	if (backup && !xe_bo_is_pinned(backup)) {
-+		bo->backup_obj = NULL;
-+		xe_bo_put(backup);
-+	}
-+	xe_bo_unlock(bo);
-+
-+	return 0;
++	return ttm_resource_manager_evict_all_ctx(bdev, man, &ctx);
 +}
-+
- /**
-  * xe_bo_restore_pinned() - Restore a pinned VRAM object
-  * @bo: The buffer object to move.
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 6a1ae07d2904..bb3cb90cbfc4 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -440,6 +440,7 @@ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *ctc,
- int xe_bo_evict(struct xe_bo *bo, struct drm_exec *exec);
+ EXPORT_SYMBOL(ttm_resource_manager_evict_all);
  
- int xe_bo_evict_pinned(struct xe_bo *bo);
-+int xe_bo_evict_pinned_undo(struct xe_bo *bo);
- int xe_bo_notifier_prepare_pinned(struct xe_bo *bo);
- int xe_bo_notifier_unprepare_pinned(struct xe_bo *bo);
- int xe_bo_restore_pinned(struct xe_bo *bo);
+ /**
 diff --git a/drivers/gpu/drm/xe/xe_bo_evict.c b/drivers/gpu/drm/xe/xe_bo_evict.c
-index ab7cba57fb3c..61986422772c 100644
+index 61986422772c..7fdbe32473ab 100644
 --- a/drivers/gpu/drm/xe/xe_bo_evict.c
 +++ b/drivers/gpu/drm/xe/xe_bo_evict.c
-@@ -227,12 +227,43 @@ int xe_bo_evict_all(struct xe_device *xe)
- 	for_each_tile(tile, xe, id)
- 		xe_tile_migrate_wait(tile);
- 
-+	if (!ret)
-+		ret = xe_bo_apply_to_pinned(xe, &xe->pinned.early.kernel_bo_present,
-+					    &xe->pinned.early.evicted,
-+					    xe_bo_evict_pinned);
-+
- 	if (ret)
--		return ret;
-+		xe_bo_evict_all_undo(xe);
-+
-+	return ret;
-+}
-+
-+/**
-+ * xe_bo_evict_all_undo - undo the pinned BO eviction of xe_bo_evict_all()
-+ * @xe: xe device
-+ *
-+ * Drop the backups of pinned BOs created by xe_bo_evict_all() and move
-+ * evicted pinned kernel BOs back to the present lists, without restoring
-+ * their contents. Non-pinned user BOs are left evicted.
-+ *
-+ * This function should be called if suspend fails after xe_bo_evict_all()
-+ * while VRAM contents are still preserved, so that a subsequent suspend
-+ * doesn't skip the BOs, and a subsequent resume doesn't restore stale
-+ * contents.
-+ */
-+void xe_bo_evict_all_undo(struct xe_device *xe)
-+{
-+	(void)xe_bo_apply_to_pinned(xe, &xe->pinned.late.external,
-+				    &xe->pinned.late.external,
-+				    xe_bo_evict_pinned_undo);
-+
-+	(void)xe_bo_apply_to_pinned(xe, &xe->pinned.late.evicted,
-+				    &xe->pinned.late.kernel_bo_present,
-+				    xe_bo_evict_pinned_undo);
- 
--	return xe_bo_apply_to_pinned(xe, &xe->pinned.early.kernel_bo_present,
--				     &xe->pinned.early.evicted,
--				     xe_bo_evict_pinned);
-+	(void)xe_bo_apply_to_pinned(xe, &xe->pinned.early.evicted,
-+				    &xe->pinned.early.kernel_bo_present,
-+				    xe_bo_evict_pinned_undo);
- }
- 
- static int xe_bo_map_ggtt(struct xe_bo *bo)
-diff --git a/drivers/gpu/drm/xe/xe_bo_evict.h b/drivers/gpu/drm/xe/xe_bo_evict.h
-index aabba06f0abf..6dbdab3ebb66 100644
---- a/drivers/gpu/drm/xe/xe_bo_evict.h
-+++ b/drivers/gpu/drm/xe/xe_bo_evict.h
-@@ -9,6 +9,7 @@
- struct xe_device;
- 
- int xe_bo_evict_all(struct xe_device *xe);
-+void xe_bo_evict_all_undo(struct xe_device *xe);
- int xe_bo_evict_all_user(struct xe_device *xe);
- int xe_bo_notifier_prepare_all_pinned(struct xe_device *xe);
- void xe_bo_notifier_unprepare_all_pinned(struct xe_device *xe);
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 86de5f183c0a..6d40ab29d59e 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1444,7 +1444,7 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
- 		for_each_gt(gt, xe, id) {
- 			err = xe_gt_suspend(gt);
- 			if (err)
--				goto err_display;
-+				goto err_evict;
+@@ -156,6 +156,9 @@ static int xe_bo_evict_all_ccs(struct ttm_resource_manager *man)
+  */
+ int xe_bo_evict_all_user(struct xe_device *xe)
+ {
++	struct ttm_operation_ctx ctx = {
++		.gfp_retry_mayfail = true,
++	};
+ 	struct ttm_device *bdev = &xe->ttm;
+ 	u32 mem_type;
+ 	int ret;
+@@ -182,7 +185,7 @@ int xe_bo_evict_all_user(struct xe_device *xe)
+ 			continue;
  		}
+ 
+-		ret = ttm_resource_manager_evict_all(bdev, man);
++		ret = ttm_resource_manager_evict_all_ctx(bdev, man, &ctx);
+ 		if (ret)
+ 			return ret;
  	}
+diff --git a/include/drm/ttm/ttm_resource.h b/include/drm/ttm/ttm_resource.h
+index d90e1cffa862..103a241525e6 100644
+--- a/include/drm/ttm/ttm_resource.h
++++ b/include/drm/ttm/ttm_resource.h
+@@ -42,6 +42,7 @@ struct dmem_cgroup_device;
+ struct dmem_cgroup_region;
+ struct drm_printer;
+ struct ttm_device;
++struct ttm_operation_ctx;
+ struct ttm_resource_manager;
+ struct ttm_resource;
+ struct ttm_place;
+@@ -488,6 +489,10 @@ void ttm_resource_manager_set_dmem_region(struct ttm_resource_manager *man,
+ int ttm_resource_manager_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
+ 				      u64 target_bytes, void *priv);
  
-@@ -1460,6 +1460,9 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
++int ttm_resource_manager_evict_all_ctx(struct ttm_device *bdev,
++				       struct ttm_resource_manager *man,
++				       struct ttm_operation_ctx *ctx);
++
+ int ttm_resource_manager_evict_all(struct ttm_device *bdev,
+ 				   struct ttm_resource_manager *man);
  
- 	return 0;
- 
-+err_evict:
-+	if (xe_pm_needs_bo_evict(xe, hibernate))
-+		xe_bo_evict_all_undo(xe);
- err_display:
- 	xe_display_pm_resume(xe);
- 	xe_pxp_pm_resume(xe->pxp);
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index f73f68bd449b..103290fd6445 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -588,7 +588,7 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
- 	for_each_gt(gt, xe, id) {
- 		err = xe->d3cold.allowed ? xe_gt_suspend(gt) : xe_gt_runtime_suspend(gt);
- 		if (err)
--			goto out_resume;
-+			goto out_evict;
- 	}
- 
- 	xe_irq_suspend(xe);
-@@ -601,6 +601,9 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
- 	xe_pm_write_callback_task(xe, NULL);
- 	return 0;
- 
-+out_evict:
-+	if (xe->d3cold.allowed)
-+		xe_bo_evict_all_undo(xe);
- out_resume:
- 	xe_pm_update_pme_enabled(xe, false);
- 	xe_display_pm_runtime_resume(xe);
 -- 
 2.56.1
 
