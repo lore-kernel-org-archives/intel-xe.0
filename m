@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CB3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC28606A322
 	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 23:36:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpz9zSLd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a+DQMDZc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46A3010EA2F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 412C410E54A;
 	Thu,  3 Dec 2026 23:36:18 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C1B210EA2F
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5DBE510E54A
  for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 23:36:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796340972; x=1827876972;
+ t=1796340973; x=1827876973;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=EKX8KkpOZ2ZJaV5k+6skwo0r74qvPUBsiW/57abJv8s=;
- b=cpz9zSLdl68/F6/Ez64ZqDV4n5ubZk6gcbQWcfmfc0uETpoT/R3lPDah
- S/yGzihxB5q+vjrVqFqyA8rNV3SWnUXglR6K8shiUGQrfjo1kw4GTiqJD
- Hwzxf3Eck3snpKrA8rxrOaHmKFEv84TDgYRoLYkx/hNzqfCxiq1AI8XY6
- RwRB5j9rwEdQAL/DHrWLhTIv/84ATUfW68+crA6Lo+LTxHbV6QGW+7SLF
- G7qSh4V9bWwsLMca1BgNnpARge1UU7iZu4MDcvw8vRdR11zD1IEzXpzVU
- 3B6xrtmJiAq66Q8XY6osMEzn4AiNaDt3txZq1VDtns0H2+5QKBD2OYiLN g==;
-X-CSE-ConnectionGUID: 3Ys2JNLfSR2A8m+U/+OwOQ==
-X-CSE-MsgGUID: OhMVO4XnTkCIyTmzt7gQ7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="69215"
+ bh=VIk1n/1+spjG5Woa5CEZAeAEpA3++8IaAHh/x5O7rAo=;
+ b=a+DQMDZcQtpRGhWCR0Gph7xYIQufLR9AW2ruG9QkFOY9osVBrD+xUlKl
+ STlsJtAQLcmtgbhKtdbXTAmILKem0QcNNkKlJY1vNX2YqLaQ718xa24LJ
+ 18D+KQeCBBjM6k9T7JJmh8fdVOlIUkRtm31CatqhPoL09LA8s1CjR18IU
+ dmSENWJ45HwDDWWI1JE2VqLN+XnHfZLwxQPYkXVm1nHpsSA0vSKyqIW7N
+ VHi7orPkpy/VfpJZQMiJRCpZRgZNLOT/AdLCu1zYoM6cfqUQVP7ROX5d+
+ Zvof1ZLSTQzIOq/FnlS+G/72SofuE6ZJijVRE8Dbr8s39uS5CNDq4taRL g==;
+X-CSE-ConnectionGUID: 12y0r3DXTkiU8oPyqs5VaQ==
+X-CSE-MsgGUID: FYiVkl2dRoKym/86QQ0/6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="69216"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="69215"
+   d="scan'208";a="69216"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  03 Dec 2026 15:29:01 -0800
-X-CSE-ConnectionGUID: PXvMdQ5RQLK9LAhpGCbhpg==
-X-CSE-MsgGUID: GbkSzPvRRemb0IC2lEcFkw==
+X-CSE-ConnectionGUID: vyuOC8V+SC2x5pouvZYtLQ==
+X-CSE-MsgGUID: OIrHfGogTZ+QG4NF9uesKw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13722833"
+   d="scan'208";a="13722836"
 Received: from dut4459arlhx.fm.intel.com ([10.105.8.155])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 15:29:00 -0800
+ 03 Dec 2026 15:29:01 -0800
 From: Stuart Summers <stuart.summers@intel.com>
 To: 
 Cc: intel-xe@lists.freedesktop.org, thomas.hellstrom@linux.intel.com,
  rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
  fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
  matthew.d.roper@intel.com, Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 1/2] drm/xe: Add enable_media module parameter
-Date: Thu,  3 Dec 2026 23:28:59 +0000
-Message-ID: <20261203232859.321380-5-stuart.summers@intel.com>
+Subject: [PATCH 2/2] drm/xe: Work around media 52-bit limitation on CRI
+Date: Thu,  3 Dec 2026 23:29:00 +0000
+Message-ID: <20261203232859.321380-6-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203232859.321380-4-stuart.summers@intel.com>
 References: <20261203232859.321380-4-stuart.summers@intel.com>
@@ -72,206 +72,504 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The gt_types_allowed configfs attribute is intended for debug only,
-so provide a supported way to disable the media GT in production.
-Disabling media through the modparam takes precedence over configfs,
-so a single knob is enough to guarantee the media GT is left alone.
+CRI media only supports 46-bit GPA. With the IOMMU handing out IOVAs
+above 46 bits this shows up as ATS translation errors and a media
+GuC load failure.
 
-The parameter is tri-state so that -1 can leave the decision to the
-driver, which currently enables media wherever it is present. It only
-applies to platforms with a standalone media GT.
+The workaround for this is broken into a couple of parts:
+1) Media is now disabled by default on CRI.
+2) When media is enabled, implement certain workarounds to
+   ensure compute performance remains optimal and media accesses
+   do not result in the above mentioned translation errors.
 
-The decision is made once during early probe from the modparam and
-configfs, and latched into xe->info.media_allowed, read back through
-xe_device_media_allowed(). That keeps it fixed for the lifetime of
-the device and makes it available outside xe_pci.c.
+The first part of the workaround means for the customers who are
+not interested in using media, they can retain the full 52-bit GPA
+range for a broader PCIe installation without worrying about any
+specific limitation to support the media workloads on this device.
+
+Additionally, to ensure power is not consumed by media in this
+configuration, a new interfaces is added between the KMD and the GFSP
+firmware to bring media down into a low power state.
+
+The second part of the workaround again is broken down into a few
+parts:
+1) The whole device is restricted to 46-bit GPA.
+2) Disable address translation in the media block alone to allow
+   faster translation for compute workloads with PCIe level address
+   translation enabled while ensuring host accesses beyond 46-bits
+   (e.g. coming from another 52-bit supporting device) are still
+   limited to 46-bits for the CRI media.
+
+Media needs every device DMA address to stay within 46 bits. With the
+IOMMU translating device DMA that is guaranteed by the IOVA allocator
+honoring the clamped mask. Without it, DMA addresses are host physical
+addresses, so media stays enabled only when the architectural host
+physical address limit fits in 46 bits (e.g. x86-64 with 4-level
+paging). Beyond that the host can hand out an address media cannot
+reach, so disable media.
+
+In order to disable address translation for media, a certain register
+programming which is not accessible from the host must be engaged. To
+facilitate this, an additional new interface is added between the KMD
+and the GFSP firmware to do this programming.
+
+Media disable persists until a secondary bus reset, so it is only sent
+at probe. Address translation disable is lost on power loss, so it is
+sent again on resume from D3cold and system suspend.
+
+HSDES: 14028632488
 
 Signed-off-by: Stuart Summers <stuart.summers@intel.com>
 Assisted-by: LLM
 ---
- drivers/gpu/drm/xe/xe_configfs.c     |  3 +++
- drivers/gpu/drm/xe/xe_defaults.h     |  1 +
- drivers/gpu/drm/xe/xe_device.c       | 14 ++++++++++++++
- drivers/gpu/drm/xe/xe_device.h       |  1 +
- drivers/gpu/drm/xe/xe_device_types.h |  2 ++
- drivers/gpu/drm/xe/xe_module.c       |  7 +++++++
- drivers/gpu/drm/xe/xe_module.h       |  1 +
- drivers/gpu/drm/xe/xe_pci.c          | 25 ++++++++++++++++++++-----
- 8 files changed, 49 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/xe/xe_device.c                |  10 ++
+ drivers/gpu/drm/xe/xe_device_wa_oob.rules     |   1 +
+ drivers/gpu/drm/xe/xe_pci.c                   |  64 ++++++-
+ drivers/gpu/drm/xe/xe_pm.c                    |   7 +-
+ drivers/gpu/drm/xe/xe_sysctrl.c               | 164 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sysctrl.h               |   2 +
+ drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  34 ++++
+ drivers/gpu/drm/xe/xe_sysctrl_types.h         |   6 +
+ 8 files changed, 285 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-index 3a05e1cd9dda..7f1a809b0999 100644
---- a/drivers/gpu/drm/xe/xe_configfs.c
-+++ b/drivers/gpu/drm/xe/xe_configfs.c
-@@ -220,6 +220,9 @@
-  * will always return one GT type per line. "primary" and "media" are the
-  * GT type names supported by this interface.
-  *
-+ * Note that the ``enable_media=0`` module parameter takes precedence over
-+ * this attribute: it disables the media GT even if "media" is listed here.
-+ *
-  * This attribute can only be set before binding to the device.
-  *
-  * Examples:
-diff --git a/drivers/gpu/drm/xe/xe_defaults.h b/drivers/gpu/drm/xe/xe_defaults.h
-index 0884224ef7c7..8d69df72fe4e 100644
---- a/drivers/gpu/drm/xe/xe_defaults.h
-+++ b/drivers/gpu/drm/xe/xe_defaults.h
-@@ -13,6 +13,7 @@
- #define XE_DEFAULT_GUC_LOG_LEVEL		1
- #endif
- 
-+#define XE_DEFAULT_ENABLE_MEDIA			-1
- #define XE_DEFAULT_PROBE_DISPLAY		IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
- #define XE_DEFAULT_VRAM_BAR_SIZE		0
- #define XE_DEFAULT_FORCE_PROBE			CONFIG_DRM_XE_FORCE_PROBE
 diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 30710e3aff2a..de89342f737e 100644
+index de89342f737e..1ef4908a7d69 100644
 --- a/drivers/gpu/drm/xe/xe_device.c
 +++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -379,6 +379,20 @@ bool xe_device_is_admin_only(const struct xe_device *xe)
- }
- #endif
+@@ -1017,6 +1017,12 @@ int xe_device_probe(struct xe_device *xe)
+ 	if (err)
+ 		return err;
  
-+/**
-+ * xe_device_media_allowed() - Check whether the media IP may be used.
-+ * @xe: the &xe_device to check
-+ *
-+ * Returns the decision latched during early probe, see
-+ * &xe_device.info.media_allowed.
-+ *
-+ * Return: true if the media GT may be used, false otherwise.
-+ */
-+bool xe_device_media_allowed(const struct xe_device *xe)
-+{
-+	return xe->info.media_allowed;
-+}
++	/*
++	 * Let the System Controller know how media is configured as early as
++	 * the mailbox allows, before any media GT is brought up.
++	 */
++	xe_sysctrl_media_probe(xe);
 +
- /* Number of allocated struct xe_device */
- static atomic_t xe_device_count;
+ 	err = xe_ras_init(xe);
+ 	if (err)
+ 		return err;
+@@ -1560,6 +1566,10 @@ int xe_device_resume(struct xe_device *xe, bool flr)
  
-diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
-index 6b1e48369bdd..19b8914cd047 100644
---- a/drivers/gpu/drm/xe/xe_device.h
-+++ b/drivers/gpu/drm/xe/xe_device.h
-@@ -282,6 +282,7 @@ static inline bool xe_device_is_admin_only(const struct xe_device *xe)
- }
- #endif
+ 	xe_sysctrl_pm_resume(xe);
  
-+bool xe_device_media_allowed(const struct xe_device *xe);
- void xe_device_exit(void);
- 
- /*
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 62ca5c645179..19d235ae32e8 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -231,6 +231,8 @@ struct xe_device {
- 		u8 has_pt_mirror:1;
- 		/** @info.is_dgfx: is discrete device */
- 		u8 is_dgfx:1;
-+		/** @info.media_allowed: Media IP may be used */
-+		u8 media_allowed:1;
- 		/** @info.needs_scratch: needs scratch page for oob prefetch to work */
- 		u8 needs_scratch:1;
- 		/**
-diff --git a/drivers/gpu/drm/xe/xe_module.c b/drivers/gpu/drm/xe/xe_module.c
-index 897724cb5cfb..029443ec252a 100644
---- a/drivers/gpu/drm/xe/xe_module.c
-+++ b/drivers/gpu/drm/xe/xe_module.c
-@@ -22,6 +22,7 @@
- #include "xe_sched_job.h"
- 
- struct xe_modparam xe_modparam = {
-+	.enable_media =		XE_DEFAULT_ENABLE_MEDIA,
- 	.probe_display =	XE_DEFAULT_PROBE_DISPLAY,
- 	.guc_log_level =	XE_DEFAULT_GUC_LOG_LEVEL,
- 	.force_probe =		XE_DEFAULT_FORCE_PROBE,
-@@ -38,6 +39,12 @@ module_param_named(svm_notifier_size, xe_modparam.svm_notifier_size, uint, 0600)
- MODULE_PARM_DESC(svm_notifier_size, "Set the svm notifier size in MiB, must be power of 2 "
- 		 "[default=" __stringify(XE_DEFAULT_SVM_NOTIFIER_SIZE) "]");
- 
-+module_param_named(enable_media, xe_modparam.enable_media, int, 0444);
-+MODULE_PARM_DESC(enable_media, "Enable the standalone media GT, when present (-1=auto, 0=disable, 1=enable). "
-+		 "Disabling overrides any media GT selected via the gt_types_allowed "
-+		 "configfs attribute "
-+		 "[default=" __stringify(XE_DEFAULT_ENABLE_MEDIA) "]");
++	err = xe_sysctrl_media_resume(xe);
++	if (err)
++		return err;
 +
- #if IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
- module_param_named(probe_display, xe_modparam.probe_display, bool, 0444);
- MODULE_PARM_DESC(probe_display, "Probe display HW, otherwise it's left untouched "
-diff --git a/drivers/gpu/drm/xe/xe_module.h b/drivers/gpu/drm/xe/xe_module.h
-index 6272d9e41207..ffa5ca462207 100644
---- a/drivers/gpu/drm/xe/xe_module.h
-+++ b/drivers/gpu/drm/xe/xe_module.h
-@@ -12,6 +12,7 @@ struct work_struct;
+ 	xe_irq_resume(xe);
  
- /* Module modprobe variables */
- struct xe_modparam {
-+	int enable_media;
- 	bool probe_display;
- 	int force_vram_bar_size;
- 	int guc_log_level;
+ 	for_each_gt(gt, xe, id) {
+diff --git a/drivers/gpu/drm/xe/xe_device_wa_oob.rules b/drivers/gpu/drm/xe/xe_device_wa_oob.rules
+index 300207596893..14308f90938e 100644
+--- a/drivers/gpu/drm/xe/xe_device_wa_oob.rules
++++ b/drivers/gpu/drm/xe/xe_device_wa_oob.rules
+@@ -8,3 +8,4 @@
+ 14026779378	PLATFORM(CRESCENTISLAND)
+ 14028586678	PLATFORM(CRESCENTISLAND)
+ 14028434957	PLATFORM(CRESCENTISLAND)
++14028632488	PLATFORM(CRESCENTISLAND)
 diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-index 9a88520aae3c..2771e1a60e47 100644
+index 2771e1a60e47..d68f1050ee3d 100644
 --- a/drivers/gpu/drm/xe/xe_pci.c
 +++ b/drivers/gpu/drm/xe/xe_pci.c
-@@ -654,7 +654,7 @@ static int read_gmdid(struct xe_device *xe, enum xe_gmdid_type type, u32 *ver, u
- 		int err;
+@@ -7,6 +7,9 @@
  
- 		/* Don't try to read media ver if media GT is not allowed */
--		if (type == GMDID_MEDIA && !xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
-+		if (type == GMDID_MEDIA && !xe_device_media_allowed(xe)) {
- 			*ver = *revid = 0;
- 			return 0;
- 		}
-@@ -791,6 +791,18 @@ static int xe_probe_info_early(struct xe_device *xe,
+ #include <kunit/static_stub.h>
+ #include <linux/device/driver.h>
++#include <linux/dma-mapping.h>
++#include <linux/iommu.h>
++#include <linux/mm.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/pm_runtime.h>
+@@ -791,6 +794,54 @@ static int xe_probe_info_early(struct xe_device *xe,
  	return 0;
  }
  
 +/*
-+ * Whether the user wants media at all.  The default (-1) leaves the decision
-+ * to the driver.
++ * Number of address bits media is able to reach on CRI, where it has no
++ * address translation of its own.
 + */
-+static bool media_wanted(struct xe_device *xe)
++#define XE_CRI_MEDIA_ADDR_BITS	46
++
++static bool device_iommu_iova_backed(struct device *dev)
 +{
-+	if (xe_modparam.enable_media < 0)
++	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
++
++	return domain && domain->type != IOMMU_DOMAIN_IDENTITY;
++}
++
++/* Highest architectural physical address the host can produce */
++static u64 host_max_phys_addr(void)
++{
++#ifdef MAX_PHYSMEM_BITS
++	return DMA_BIT_MASK(MAX_PHYSMEM_BITS);
++#else
++	return (phys_addr_t)-1;
++#endif
++}
++
++/*
++ * Decide whether media can be used on CRI.  Media there cannot translate
++ * addresses, so it is only usable if device DMA is guaranteed to stay within
++ * XE_CRI_MEDIA_ADDR_BITS.  The IOMMU guarantees that by allocating IOVAs
++ * below the device dma mask.  Without it, DMA addresses are host physical
++ * addresses, so media is only usable when the host cannot produce an address
++ * wider than media can reach.
++ */
++static bool cri_media_addressable(struct xe_device *xe)
++{
++	u64 host_max_addr = host_max_phys_addr();
++
++	if (device_iommu_iova_backed(xe->drm.dev))
 +		return true;
 +
-+	return xe_modparam.enable_media;
++	if (host_max_addr <= DMA_BIT_MASK(XE_CRI_MEDIA_ADDR_BITS))
++		return true;
++
++	drm_info(&xe->drm,
++		 "IOMMU is not translating device DMA and the host can produce %u bit physical addresses, media is limited to %u\n",
++		 fls64(host_max_addr), XE_CRI_MEDIA_ADDR_BITS);
++
++	return false;
 +}
 +
  /*
-  * Initialize device info content that only depends on static driver_data
-  * passed to the driver at probe time from PCI ID table.
-@@ -817,6 +829,9 @@ static int xe_info_init_early(struct xe_device *xe,
+  * Whether the user wants media at all.  The default (-1) leaves the decision
+  * to the driver.
+@@ -798,7 +849,7 @@ static int xe_probe_info_early(struct xe_device *xe,
+ static bool media_wanted(struct xe_device *xe)
+ {
+ 	if (xe_modparam.enable_media < 0)
+-		return true;
++		return !XE_DEVICE_WA(xe, 14028632488);
  
+ 	return xe_modparam.enable_media;
+ }
+@@ -830,9 +881,18 @@ static int xe_info_init_early(struct xe_device *xe,
  	xe_wa_process_device_oob(xe);
  
-+	xe->info.media_allowed = media_wanted(xe) &&
-+		xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev));
-+
+ 	xe->info.media_allowed = media_wanted(xe) &&
+-		xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev));
++		xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev)) &&
++		(!XE_DEVICE_WA(xe, 14028632488) || cri_media_addressable(xe));
+ 
  	xe->info.dma_mask_size = desc->dma_mask_size;
++	/*
++	 * Some device media blocks cannot address beyond 46 bits. Clamp the
++	 * dma_mask_size to reflect this.
++	 */
++	if (XE_DEVICE_WA(xe, 14028632488) && xe_device_media_allowed(xe))
++		xe->info.dma_mask_size = min_t(u8, xe->info.dma_mask_size,
++					       XE_CRI_MEDIA_ADDR_BITS);
++
  	xe->info.va_bits = desc->va_bits;
  	xe->info.vm_max_level = desc->vm_max_level;
-@@ -965,13 +980,13 @@ static struct xe_gt *alloc_media_gt(struct xe_tile *tile,
- 	struct xe_device *xe = tile_to_xe(tile);
- 	struct xe_gt *gt;
+ 	xe->info.vram_flags = desc->vram_flags;
+diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
+index 51e020fbf9a6..1573fdd97b68 100644
+--- a/drivers/gpu/drm/xe/xe_pm.c
++++ b/drivers/gpu/drm/xe/xe_pm.c
+@@ -665,9 +665,14 @@ int xe_pm_runtime_resume(struct xe_device *xe)
  
--	if (!xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
--		xe_tile_info(tile, "Media GT disabled via configfs\n");
-+	if (MEDIA_VER(xe) < 13 || !media_desc)
- 		return NULL;
--	}
+ 	xe_i2c_pm_resume(xe, xe->d3cold.allowed);
  
--	if (MEDIA_VER(xe) < 13 || !media_desc)
-+	if (!xe_device_media_allowed(xe)) {
-+		xe_tile_info(tile, "Media GT disabled\n");
- 		return NULL;
+-	if (xe->d3cold.allowed)
++	if (xe->d3cold.allowed) {
+ 		xe_sysctrl_pm_resume(xe);
+ 
++		err = xe_sysctrl_media_resume(xe);
++		if (err)
++			goto out;
 +	}
++
+ 	xe_display_pm_runtime_resume_early(xe);
  
- 	gt = xe_gt_alloc(tile);
- 	if (IS_ERR(gt))
+ 	xe_irq_resume(xe);
+diff --git a/drivers/gpu/drm/xe/xe_sysctrl.c b/drivers/gpu/drm/xe/xe_sysctrl.c
+index d362e8156fca..2fc4e35f3e25 100644
+--- a/drivers/gpu/drm/xe/xe_sysctrl.c
++++ b/drivers/gpu/drm/xe/xe_sysctrl.c
+@@ -5,9 +5,12 @@
+ 
+ #include <linux/device.h>
+ #include <linux/mutex.h>
++#include <linux/pci.h>
+ 
+ #include <drm/drm_managed.h>
+ 
++#include <generated/xe_device_wa_oob.h>
++
+ #include "regs/xe_irq_regs.h"
+ #include "regs/xe_sysctrl_regs.h"
+ #include "xe_device.h"
+@@ -19,6 +22,7 @@
+ #include "xe_sysctrl_mailbox.h"
+ #include "xe_sysctrl_mailbox_types.h"
+ #include "xe_sysctrl_types.h"
++#include "xe_wa.h"
+ 
+ /**
+  * DOC: System Controller (sysctrl)
+@@ -103,6 +107,7 @@ int xe_sysctrl_init(struct xe_device *xe)
+ 
+ 	xe->soc_remapper.set_sysctrl_region(xe, SYSCTRL_MAILBOX_INDEX);
+ 	INIT_WORK(&sc->work, xe_sysctrl_work);
++	sc->has_media_feature_disable = true;
+ 
+ 	return devm_add_action_or_reset(xe->drm.dev, sysctrl_fini, xe);
+ }
+@@ -249,3 +254,162 @@ int xe_sysctrl_sdk_api_version(struct xe_device *xe, u16 *version)
+ 
+ 	return 0;
+ }
++
++static int sysctrl_media_defeature(struct xe_device *xe, u8 feature)
++{
++	struct xe_sysctrl_media_defeature_req req = { .feature = feature };
++	struct xe_sysctrl_media_defeature_resp resp = {};
++	struct xe_sysctrl_mailbox_command cmd = {};
++	size_t out_len = 0;
++	int ret;
++
++	xe_sysctrl_create_command(&cmd, XE_SYSCTRL_GROUP_RUNTIME,
++				  XE_SYSCTRL_CMD_MEDIA_DEFEATURE,
++				  &req, sizeof(req), &resp, sizeof(resp));
++
++	ret = xe_sysctrl_send_command(&xe->sc, &cmd, &out_len);
++	if (ret)
++		return ret;
++
++	if (out_len != sizeof(resp)) {
++		xe_err(xe, "sysctrl: unexpected media defeature response length %zu (expected %zu)\n",
++		       out_len, sizeof(resp));
++		return -EPROTO;
++	}
++
++	return 0;
++}
++
++/* Check whether the ATS Enable bit is set in the PCI ATS Control register */
++static bool sysctrl_ats_enabled(struct xe_device *xe)
++{
++	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
++	int ats_cap;
++	u16 ctrl;
++
++	ats_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_ATS);
++	if (!ats_cap)
++		return false;
++
++	if (pci_read_config_word(pdev, ats_cap + PCI_ATS_CTRL, &ctrl))
++		return false;
++
++	return ctrl & PCI_ATS_CTRL_ENABLE;
++}
++
++/* Send the media defeature command, logging any failure */
++static int sysctrl_media_defeature_send(struct xe_device *xe, u8 feature)
++{
++	int ret;
++
++	ret = sysctrl_media_defeature(xe, feature);
++	if (ret)
++		xe_err(xe, "sysctrl: failed to defeature media (0x%02x): %pe\n",
++		       feature, ERR_PTR(ret));
++	else
++		xe_dbg(xe, "sysctrl: media defeature 0x%02x done\n", feature);
++
++	return ret;
++}
++
++/* Whether this platform needs the media defeature workaround at all */
++static bool sysctrl_media_defeature_needed(struct xe_device *xe)
++{
++	return XE_DEVICE_WA(xe, 14028632488) &&
++	       xe->info.has_soc_remapper_sysctrl &&
++	       xe->info.has_sysctrl &&
++	       xe->sc.has_media_feature_disable;
++}
++
++/**
++ * xe_sysctrl_media_resume() - Restore media address translation defeature
++ * @xe: xe device instance
++ *
++ * The media address translation defeature does not survive a power loss, so
++ * it must be requested again on resume from D3cold or system suspend whenever
++ * media is in use and ATS is enabled.  The media defeature sent at probe when
++ * media is not in use persists until a secondary bus reset, which cannot
++ * happen while the driver is bound, so it is not resent here.
++ *
++ * Return: 0 on success, error code on failure
++ */
++int xe_sysctrl_media_resume(struct xe_device *xe)
++{
++	if (!sysctrl_media_defeature_needed(xe) ||
++	    !xe_device_media_allowed(xe) || !sysctrl_ats_enabled(xe))
++		return 0;
++
++	return sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE);
++}
++
++/*
++ * Drop media from the device.  Only safe during probe, before the media GT is
++ * fully brought up.  The dma_mask_size cap derived from the early media
++ * decision is left in place, which is harmless since it is only more
++ * restrictive than needed.
++ */
++static void sysctrl_media_drop(struct xe_device *xe)
++{
++	struct xe_tile *tile;
++	u8 id;
++
++	xe->info.media_allowed = false;
++
++	for_each_tile(tile, xe, id) {
++		if (!tile->media_gt)
++			continue;
++
++		tile->media_gt = NULL;
++		xe->info.gt_count--;
++	}
++}
++
++/**
++ * xe_sysctrl_media_probe() - Configure media with the System Controller at probe
++ * @xe: xe device instance
++ *
++ * The driver and the System Controller must agree on the media configuration
++ * before media is used.  When media is in use and ATS is enabled, address
++ * translation for media is not supported and must be defeatured.  When media
++ * has been disabled, via either the enable_media modparam or the
++ * gt_types_allowed configfs attribute, media itself is defeatured so it does
++ * not consume power.
++ *
++ * Media cannot be used while the System Controller does not know how it is
++ * configured, so if address translation cannot be defeatured, media is
++ * defeatured and dropped instead and probe continues without it.  If that
++ * fails too, the System Controller is assumed not to support these requests
++ * and none are sent again.
++ *
++ * This is restricted to platforms that need this workaround and must be called
++ * before any media GT is brought up.
++ */
++void xe_sysctrl_media_probe(struct xe_device *xe)
++{
++	bool media_allowed = xe_device_media_allowed(xe);
++	int ret;
++
++	if (!sysctrl_media_defeature_needed(xe) || !xe->info.media_verx100)
++		return;
++
++	if (media_allowed) {
++		if (!sysctrl_ats_enabled(xe))
++			return;
++
++		if (!sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE)) {
++			xe_dbg(xe, "sysctrl: media address translation defeatured\n");
++			return;
++		}
++	}
++
++	ret = sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE);
++	if (ret)
++		xe->sc.has_media_feature_disable = false;
++	else
++		xe_dbg(xe, "sysctrl: media defeatured\n");
++
++	if (media_allowed) {
++		sysctrl_media_drop(xe);
++		xe_err(xe, "sysctrl: media configuration failed, continuing without media\n");
++	}
++}
+diff --git a/drivers/gpu/drm/xe/xe_sysctrl.h b/drivers/gpu/drm/xe/xe_sysctrl.h
+index c0b6d4330c88..f751986f7f84 100644
+--- a/drivers/gpu/drm/xe/xe_sysctrl.h
++++ b/drivers/gpu/drm/xe/xe_sysctrl.h
+@@ -18,6 +18,8 @@ static inline struct xe_device *sc_to_xe(struct xe_sysctrl *sc)
+ 
+ void xe_sysctrl_event(struct xe_sysctrl *sc);
+ int xe_sysctrl_init(struct xe_device *xe);
++void xe_sysctrl_media_probe(struct xe_device *xe);
++int xe_sysctrl_media_resume(struct xe_device *xe);
+ void xe_sysctrl_irq_handler(struct xe_device *xe, u32 master_ctl);
+ void xe_sysctrl_pm_resume(struct xe_device *xe);
+ bool xe_sysctrl_is_oobmsm_fw_ready(struct xe_device *xe);
+diff --git a/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h b/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h
+index 50b1d9abaf1f..85ad92ffb2b1 100644
+--- a/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h
++++ b/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h
+@@ -15,11 +15,13 @@
+  *
+  * @XE_SYSCTRL_GROUP_GFSP: GFSP group
+  * @XE_SYSCTRL_GROUP_DIAG: Diag group
++ * @XE_SYSCTRL_GROUP_RUNTIME: Runtime group
+  * @XE_SYSCTRL_GROUP_CORE: Core group
+  */
+ enum xe_sysctrl_group {
+ 	XE_SYSCTRL_GROUP_GFSP			= 0x01,
+ 	XE_SYSCTRL_GROUP_DIAG			= 0x02,
++	XE_SYSCTRL_GROUP_RUNTIME		= 0x31,
+ 	XE_SYSCTRL_GROUP_CORE			= 0xFF,
+ };
+ 
+@@ -96,6 +98,38 @@ struct xe_sysctrl_diag_ras_err_inj_req {
+ 	u32 params;
+ } __packed;
+ 
++/**
++ * enum xe_sysctrl_runtime_cmd - Commands supported by Runtime group
++ *
++ * @XE_SYSCTRL_CMD_MEDIA_DEFEATURE: Disable feature in media
++ */
++enum xe_sysctrl_runtime_cmd {
++	XE_SYSCTRL_CMD_MEDIA_DEFEATURE		= 0x11,
++};
++
++#define XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE	0x01
++#define XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE	0x02
++
++/**
++ * struct xe_sysctrl_media_defeature_req - Media defeature request
++ *
++ * @feature: Media feature to defeature, one of
++ *	XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE or
++ *	XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE
++ */
++struct xe_sysctrl_media_defeature_req {
++	u8 feature;
++} __packed;
++
++/**
++ * struct xe_sysctrl_media_defeature_resp - Media defeature response
++ *
++ * @flags: Firmware status flags
++ */
++struct xe_sysctrl_media_defeature_resp {
++	u32 flags;
++} __packed;
++
+ /**
+  * struct xe_sysctrl_app_status_req - Get application status request
+  *
+diff --git a/drivers/gpu/drm/xe/xe_sysctrl_types.h b/drivers/gpu/drm/xe/xe_sysctrl_types.h
+index 605bdc62e0bf..1b44308b18b7 100644
+--- a/drivers/gpu/drm/xe/xe_sysctrl_types.h
++++ b/drivers/gpu/drm/xe/xe_sysctrl_types.h
+@@ -75,6 +75,12 @@ struct xe_sysctrl {
+ 	/** @event_lock: Mutex protecting pending events */
+ 	struct mutex event_lock;
+ 
++	/**
++	 * @has_media_feature_disable: The System Controller accepts media
++	 * defeature requests. Cleared only if they all fail at probe.
++	 */
++	bool has_media_feature_disable;
++
+ 	/** @debugfs: Debugfs entries */
+ 	struct {
+ 		/** @debugfs.root: Root debugfs directory */
 -- 
 2.43.0
 
