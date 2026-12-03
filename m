@@ -2,165 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A65B606A32C
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 08:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9233F606A32C
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 08:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dGdu6pXG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewMLlBqH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44D3D10F841;
-	Thu,  3 Dec 2026 08:07:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B22E10EA59;
- Thu,  3 Dec 2026 08:07:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796285257; x=1827821257;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=KGy9aYsuSogTcdGywT8csaS0F4yokmJifyXpMALUKQk=;
- b=dGdu6pXGJwpSyi4NdWUyNj9iZpa2++ymJzabPtqYfRy3CCdzXZtdNGth
- nHn+KTDV9OAhoJSlaV2IvAOV+ZZfi/EAxQ8FieVz6WuczV3UI4N3PfDi9
- dlLVRbpgubyyAIBIh04W1GjBOmSSlS9IPAFkQS/7cSmYtpOORTSDMkWk5
- gm0Z5osgTsV9kCUJma6fUC/j90SrAdbQ+3+4gilDiGXhDz0G02QOHiZhG
- UJAIprtxeiQzVr1mhQ2cfXIwkJcaSzM9VeF4IrnnQZnStclHL0Z/5Oxcr
- pdhorHfBcVDeM89H/VT0LCj9Tze7JIi1Xrz2Mim/bNaoToWcrXOqsoIxG Q==;
-X-CSE-ConnectionGUID: 7/dUWqEARsePhnWg6kupQA==
-X-CSE-MsgGUID: Zo+GD2JAQYSH7INX//gFQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5141882"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5141882"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 00:07:36 -0800
-X-CSE-ConnectionGUID: 2kKtMEEGRBOrgCWWX2gDiw==
-X-CSE-MsgGUID: K/196alDQDKjDt+da4+auA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5220915"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 00:07:35 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 00:07:34 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 00:07:34 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.22) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 00:07:34 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eTU+nDLu06qCfV4ihyIFKDS8UfLnovcdDTVgQwj2x56olVyc+2bnCxI2P4lgjanD1y1vblP5J9WUvWw3ZiT2vxUuGwMnWyTLMHK3Bl1cKaUEw7TABV2j2t8p9MFyt8OVMaNX3MuzCq0eGWJ1s9ozIcFc8jNpfDTHbmQL5cnw6pnw1JScVCZmqvAF3mUtsGpRMxsn/OIz1tyVUsQs5kHdn8u4Ru20Qg4sRU0LzQ0cCNcIK0Sb6usrNjHBMI3705EId8uitLA9l4Nr55HOKbecBxg0pHHf3Z97cDPtFbObFKK1FAh4Vwo/3QjYcAMttN72Sa4F8fVxo2M/FGPFglfsZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KGy9aYsuSogTcdGywT8csaS0F4yokmJifyXpMALUKQk=;
- b=WQxMHoQbfp8Zj2xPJmxYP/JGQd9kqjDpYZYRP1CEGwrHefaQjOgmb8UlSNZ7UFRs9QtECR8GWvciLRGH/Q2KZu495SPzsr/rnfC4F2aFBt6+1NmtiI/8zxP8rtXcw8OB1AfbKFto0g++Y3CJi0LYlxyhV0WD9M53YoHbiaImVnDPzJ2tAPr54GlPWhgTuUPdrPGvkYxqV+/B0dIW3eCtJZMrAKkVMmF6NAP8WtdUm8PL/tsUHy8XguTobh5yAR4nabFAkL/WNGKDBA6K4yhvU2tHcIc4612AcrVPjgZHWFDxxX96J2zKyT1bxvUknG3/NX4mL/jpz98AYAeqCHzhDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21) by LV2PR11MB9600.namprd11.prod.outlook.com
- (2603:10b6:408:379::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 08:07:32 +0000
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 08:07:32 +0000
-Message-ID: <01065ca3-0aff-4635-aeeb-94136452a84e@intel.com>
-Date: Thu, 3 Dec 2026 13:37:24 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/i915/alpm: Fix tCDS multiplier in AUX-less wake
- time
-To: "Hogander, Jouni" <jouni.hogander@intel.com>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Lee,
- Shawn C" <shawn.c.lee@intel.com>, "intel-gfx@lists.freedesktop.org"
- <intel-gfx@lists.freedesktop.org>
-References: <20261203034645.582597-1-shawn.c.lee@intel.com>
- <20261203041208.583013-1-shawn.c.lee@intel.com>
- <081499f6cd9d2c0281f82d286426adae9e11ca46.camel@intel.com>
- <CH0PR11MB5378532E39FD870AF51988EDA34B2@CH0PR11MB5378.namprd11.prod.outlook.com>
- <4164b57d4669c0ed905b97ea9c36d66eacdd2de7.camel@intel.com>
-Content-Language: en-US
-From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
-In-Reply-To: <4164b57d4669c0ed905b97ea9c36d66eacdd2de7.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0156.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1ac::6) To LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|LV2PR11MB9600:EE_
-X-MS-Office365-Filtering-Correlation-Id: 009e51fa-3740-4f38-bd8f-08df51147b63
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|10067099003|56012099006|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: bKgozY95Tm+Ro33oCG9WeIPiQoezWYsu/1tQbmaUOdF8mEwYIe2E9CzaC8be3ciga4bpy4b9tr4dxwG8EWkaMFJ5NZ+X7HgI6GCOPwhNcrz0ABLlNzOE1aZSDy8/wrPmoudW7XioFB/T0k9mTaIZOWivKBX3nF0Mg332CYSDIrkTUkBfgkuRZ3Otp5oaOCpSYvj/YTxMuLRnT1TXCk0A4IO/cfNizPQsbSG07d8aQCrK9NRIvCO0Na0eLqGsDOTNFgdEmQb14sSIeMv0Qpc6AG2mMZFSLv/rCqvs3l8Th7kpenzw9PlQp0lVUOv4sfyC51QdksGKTxj1lzBnkkhQw+PoOCAAsEmljhO/ahw/OjsUXezCv5SdXipE4YllA0Otww/aCn7WHoqqcs2KJuMAgf48/jvo0RudN7+ms9CMDelSzUgLlv7qMR0lDTx/FCao9lgGPsUwMR3YBktI76Pjb/MXagmTb5K3JDw2l9O9lZmb2/cAqBNyxg47k6GmYzj3PXlcSykNP+DsnaIGfASXrEZuYEUY4dRHupIW3+TFRjK7RqEkhVWS8hNOaPLiJEn3Z6DMKeYF11fuibU0AAH//lZLVjsJzRo3BRwO8N8cIu3vtG4jjoo84lMQ0qqdaUJaOf+veKK2CbJ+7vQb1dbZ+xFgvulUt304LJ5MQbRUsg8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR11MB148960.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(10067099003)(56012099006)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dWhMWmVaWlgwQVJMNEl1bGp5Q2pOSDZPdmUrT3UyeEUxTG91b21YZFJTLzFE?=
- =?utf-8?B?L0RQYVZzTmRuQjZuSGJzUVB4MWpzTDUwV05JdjhaQlFlVmM3TVVHYUFDaitk?=
- =?utf-8?B?bWgydXJNcGRCbjNoSm9rZnZ5cS9yMGU3MGVXczRjY1hYUkVRL1B0YnYyd1N0?=
- =?utf-8?B?OVkrcFplME8xaDJxalVOYWVkRTl3QnZxa0J3SjNJdmU2ZVhGa1hJc1l6ZHFu?=
- =?utf-8?B?c2VoNUJOZGtEM1JVdXNpMmV6SUtvdFBJd0JpOC90QkdPam9PUFJ4L1RpalJR?=
- =?utf-8?B?b3BFWFhNUVU1SXExRjd6WjRMODdaQjdYcmNwdkZBdm1JQUJBNGR0aTRlLzI5?=
- =?utf-8?B?YzVMV1RvTjNDQXRsVTZPS1BlMHNza0FxVGY4N1J6TEw3eSsyR2xTZFdtb0VU?=
- =?utf-8?B?T0xDZFR6SGJpUi9PTm1HTVJxSExNblV6K3EvT3c3WWFuazQzS2U2ZERoWmkv?=
- =?utf-8?B?Yjk5WWVCZ3Y4RHgvais2cEFrOW42RVZHT0ljUVNPMGFxVVhlOVpwUmxlQk9i?=
- =?utf-8?B?dDdtTDMyWTIxOTZRYUJKc2U5UDUzRTZ5Nm1kQ0J6Z1lQZ2NKQzRwY2pyVGhl?=
- =?utf-8?B?RHlNOGlYemlpMzRQTmRqUHhZL1ZHczErT29lTVlDbDRiTXVUQk5YQ29sZm8y?=
- =?utf-8?B?elF1U0tVb0lnei9mWmpGc3hUZlJmY25uV2xMSUsyMWhYMllOK0FlNk94UVlh?=
- =?utf-8?B?UXNTaWJtN1BDbjBhb0ZGRzFzSll3REM1UjBNSmdxMkN6VGZyOXI0c2RoMVlv?=
- =?utf-8?B?OFpKTlIzNTFIUEl5cStLQWZJYzhaYmdhMEhrWTFkdFkvR3ZpUVBsOExaV0o2?=
- =?utf-8?B?VEVJT0lOcDFvVCtTN0syRFlGSnl3cExIUzVpNkJuNnJyMkVDQmZXRExpSXJC?=
- =?utf-8?B?RmhFRTYrMlZnUzQ2aUFvZEFrenoycDdHQkRPcHpLUm1mUEpmeDY4WGdqdW9n?=
- =?utf-8?B?RENnbVFveXJMdjJTdDBvK2VMVWhQejF5YVYvMEk4ZTVMeUlmZzV6eWFRR0hy?=
- =?utf-8?B?QStQeWJKODhCL3VIL0EzeUw3ZzkxdmFwRGRmNzcxMnVneUQzbjZyOHI5K21p?=
- =?utf-8?B?SkZ4ZlpmNm5HTTRBeUZjaDRiVVZxNnVtajN3Yk1jZ2JXNVU1ckZnUWt4ZUhi?=
- =?utf-8?B?VkMxYXFibnVsWlpHb1RDRFBTMURaUXlmTFQrejlSVmsxakR0cmNiTFVTaVdX?=
- =?utf-8?B?MUh2d2V6RExKSlY2cThROTlXcUxEWGhXdE5tRC95dzhzU0V3VTVZejZLY2ho?=
- =?utf-8?B?ZGxQMzN1MlVuYVhoRUJDdCs0bGRIZ1pSa1MvTE1yMG9nVXpPd1NVd2xDcXo4?=
- =?utf-8?B?dFVUcGxSQVgzT2R2TDZEUDFVb1IzbUxwcXBVbld3Y295SnA3NTJIbzZHZU84?=
- =?utf-8?B?K2dqdDZ4RFVvWjg3NzVIS1pkZ0dFTWtUQWgzcDduSXM1QlNsYnlnbXZjUTJx?=
- =?utf-8?B?dEtXMmRBMFRvNS9oTHkzSlplZThIYkpPM0pmcTRBZGV3U3ZxV293NW9KMk1y?=
- =?utf-8?B?L1hNUUhteXdFbHlRZ1VSWDVqOTFQTXlzYlBBbkRPM0g2a0M3V3pZZ3l1UFVk?=
- =?utf-8?B?a3o5L093b0JtOUZEaXpMUzFoK003Tkk2YzBhY2FTdmF1Qk1pQUtvWWhOdzNV?=
- =?utf-8?B?QXdWd3NRTlBLWEM3MGthZXZ5L2VIT1AzMlRWNG9OUE9GL1p4SUlYdy9INjg1?=
- =?utf-8?B?OENYWE1uZ09vQ0R0U1pjTGJUOGRIZUh6R3lSVUVQcWxiYlpNRm9VR1owSkt5?=
- =?utf-8?B?MGtWdUpIalNQTE9mVGxPeGJQcTBkTFp1WWN5SHpkV285eXhQYWZCRi9sL2Zh?=
- =?utf-8?B?eFVJWUtTbU9XU3RZNjFsSTVnMExOTTZYcENId0REbzEyaEZUV2xUQkF6RmQv?=
- =?utf-8?B?dnQyd3ZwMWJBUGxudUhCelpIYzJmUkNBcTVUb3RJVVNkNDVMZFJvRFpnTVhB?=
- =?utf-8?B?YnB4OXZhT3h6ek95dkZnSDNveTN1M2o1dmpMc1RoTlJsend6SzRBWVpXdWNC?=
- =?utf-8?B?b29HUmZERHBlK3NWelQ5WlZRSUhQTlMvZHVBOVpnRWIrOTVlUXVkRlBGVWND?=
- =?utf-8?B?eDdZcFY5V3NGYnNoMGpBZ2NUSG1qRDNOTzhrLzdqUnFCUTRSMVloSzBhQTg3?=
- =?utf-8?B?MGMza092Z2F0VFVFK0FVYzdhUWRIWTBROStuelBMcjVtS0kvN1pBN1VRTW5D?=
- =?utf-8?B?NmZrZlpJQjdMb1pmUitOWXNCeG9ZZUhBRVBIZEtDZ1I5eEJsTW1XczVCMUo5?=
- =?utf-8?B?VUJYS001eTdGaWpUZzU3ckJWQ0c2cmlTVkhDcWNUTTQxVG1xVEFVRzBMVldx?=
- =?utf-8?B?TUNQVDd4RE9PZzlCQ1E3c2FpSis4NmlJRXBmSFloc25qc21ta3ViNk9OWFAy?=
- =?utf-8?Q?M/zC4d9XnwWyHy8A=3D?=
-X-Exchange-RoutingPolicyChecked: oZnYaNSoHIiC8QDGNU4wiBAUVVAwn/Da/uwfvV1gh5V1zzmZ3BQ7LkC4UH6uKljMS86OoE+y/naqVUX5mJUYIShuZOwvs3SqabWEyjyuusO6Ss/F/BnXEmfjDfdVYj2PSD/ek2yRJ912t0nJwg2I/NaToTQLFPvP3v7Mz3+ew7Nlt1QZWe0qADzI4jWrRdPOQEsWVWTSoOnzu+Zu0f4a7tG9bmq912VdWIP8G2k4RuacgrzVzXHNdqmudkF3f9tCAfTExqzd2yOCmWKXN9TzyDgeeXLyalSK0dm4YRHmBRvDgXOPcU0ETNqysHQqqQyA/sbnvo26vq+s+LhqKoLOFQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 009e51fa-3740-4f38-bd8f-08df51147b63
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:07:32.3703 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: joFpta8src8KR99Aqcie57V1eiGK69JzqAGlmQFN6cubDDTJ6N3SFbS8re4aY5oOprkeTkfmu1DmSYQB/JhI0fZ93Spt2ddL+7GOsLXc35g=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR11MB9600
-X-OriginatorOrg: intel.com
+	by gabe.freedesktop.org (Postfix) with ESMTP id 588E110E562;
+	Thu,  3 Dec 2026 08:18:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 25B1B10FF11
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 08:18:34 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 30006622AD;
+ Thu,  3 Dec 2026 08:18:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD53E1F000C1;
+ Thu,  3 Dec 2026 08:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796285912;
+ bh=M1al4bj3G5kObq5WRPxgp9FTYVk7BojBd841cRD527o=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ewMLlBqHQpYGo2OoYG/WMyvI6V3aYVpguo4Z8+d0m2sSVnbrycfGLnZWAPfofXMiK
+ mmvI7XQ22Q9hIFr9PydG/FSiqw9WFUyddjMzf/JG8t8F3qrgSGePSVrEToIU3Ou4AZ
+ h+nW4jhzPRioFVquvmzQsfwh75PEKHo6qLQHLtmZ3n1291kSaim/3cyF7+Sp13ZGlr
+ 3cIhiqE7mB3Ip0U807bKk3lZASVTM0c/Am6mPgKQB2wZ2aHaCQiupDdNbyVBl6KDSv
+ 4FGWOe5WlsJmut1ZqmKwb6TQDvGiJLjJDQ3JdYSdWFou34HSMEQ0DAfIbfd7gJWR4t
+ 4ttVKRs5joh5A==
+Message-ID: <sashiko-outbox-247346@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/xe/hw_engine_group: Fix resume racing a pending
+ suspend
+To: "Bommu Krishnaiah" <krishnaiah.bommu@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261203080016.3093097-1-krishnaiah.bommu@intel.com>
+References: <20261203080016.3093097-1-krishnaiah.bommu@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 08:18:32 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -170,109 +47,198 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/xe: queuing RESUME while stopped breaks GuC scheduling
+  state machine
+- [High] drm/xe: repeated suspend/resume while stopped collides static
+  msg slots
+- [High] drm/xe: stale lr.suspended on skipped resume stalls future mode
+  switches
+- [Medium] drm/xe: TOCTOU race across xe_guc_submit_start() still trips
+  resume assert
+- [Medium] drm/xe: skipping resume() on banned secondary leaks primary
+  suspend_count
+--
 
-On 12/3/2026 1:02 PM, Hogander, Jouni wrote:
-> On Thu, 2026-12-03 at 07:00 +0000, Lee, Shawn C wrote:
->> On Thursday, December 3, 2026 2:07 PM, Thu, Hogander, Jouni wrote:
->>> On Thu, 2026-12-03 at 04:12 +0000, Lee Shawn C wrote:
->>>> eDP 1.5 Figure 5-8 shows the CDS period as 2 x t2.
->>>> Use it in the wake time calculation instead of 1 x t2.
->>>>
->>>> v2: Add Fixes tag
->>> This is a good catch. There is a "Period of CDS Phase" in sink ALPM
->>> configuration register. Have you tested if it helps to set that as
->>> 1
->>> (1xt2) instead of switching to 2*t2? I assume this is fixing the
->>> issue where increasing AUX Less waketime by 1 lines helps.
->>>
->>> BR,
->>> Jouni Högander
->>>
->> Yes, I tried setting DPCD 0x116 bit 3 to 1 (1 x t2 on sink), with the
->> wake time calculated using 1 x t2.
->> The panel still flickers on Panel Replay enter/exit.
->>
->> With the wake time calculated with 2 x t2, the flicker is gone. From
->> my point of view, 2 x t2 adds a bit more AUX-less wake time,
->> but it gives better compatibility with the panel.
-> Ok, thank you for the confirmation. Lets use this one then:
->
-> Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
+commit 7adb9851ce0a8492837d8f79554f2c25836d3de5
+Author: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
 
+drm/xe/hw_engine_group: Fix resume racing a pending suspend
 
-Hi Shawn, Jouni,
+This commit drains pending queue suspends in
+hw_engine_group_resume_lr_jobs_func() before resuming faulting LR queues, a=
+nd
+relaxes the suspend_pending assertion in __guc_exec_queue_resume() while GuC
+submission is stopped.
 
-Great catch.
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index fce39dd4e1177..7421731d912c2 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> @@ -2463,10 +2463,13 @@ static bool __guc_exec_queue_resume(struct xe_exe=
+c_queue *q)
+>  	xe_sched_msg_lock(sched);
+>  	/*
+>  	 * A killed, banned or wedged queue keeps suspend_pending set until it
+> -	 * is torn down, so only assert the flag is clear otherwise.
+> +	 * is torn down. While submission is stopped (GT reset) a queued SUSPEND
+> +	 * cannot run, so the flag stays set; it is processed before this RESUME
+> +	 * once submission restarts. Only assert the flag is clear otherwise.
+>  	 */
+>  	xe_gt_assert(guc_to_gt(guc), !ge->suspend_pending ||
+> -		     exec_queue_killed_or_banned_or_wedged(q));
+> +		     exec_queue_killed_or_banned_or_wedged(q) ||
+> +		     xe_guc_read_stopped(guc));
 
-Since 2 x t2 is the default in DPCD 0x116[3], it is likely required for 
-panel stability.
+[Severity: High]
+Can queuing STATIC_MSG_RESUME behind a pending STATIC_MSG_SUSPEND while
+submission is stopped corrupt the GuC scheduling state machine?
 
-While this adjustment minutely increases AUX-less wake-up latency,  it 
-should not impact already-working panels.
+When xe_guc_submit_start() runs guc_exec_queue_start(),
+xe_sched_resubmit_jobs() runs before work_process_msg and can register and
+enable the queue.  When work_process_msg then processes STATIC_MSG_SUSPEND,
+disable_scheduling() sends GUC_CONTEXT_DISABLE asynchronously and returns
+with EXEC_QUEUE_STATE_PENDING_DISABLE set.
 
-Could we please document that the value of t2 is fixing the flicker 
-issues in some panels?
+work_process_msg                              GuC
+__guc_exec_queue_process_msg_suspend()
+  set_exec_queue_suspended(q)
+  disable_scheduling(q, false)
+    send GUC_CONTEXT_DISABLE (async)
+__guc_exec_queue_process_msg_resume()
+  clear_exec_queue_suspended(q)
+  enable_scheduling(q)                        <-- asserts !pending_disable
+                                              SCHED_DONE(0) arrives
+                                              handle_sched_done() sees
+                                              !exec_queue_suspended(q)
 
-Perhaps makes sense to CC: <stable@vger.kernel.org> # v6.10+
+__guc_exec_queue_process_msg_resume() does not wait for
+!exec_queue_pending_disable(q), so it trips the enable_scheduling() assert,
+sends an overlapping GUC_CONTEXT_ENABLE, and makes handle_sched_done() skip
+suspend_fence_signal(), leaving suspend_pending stuck true.
 
+In the pre-stop reset window (after xe_uc_reset_prepare() sets stopped and
+before guc_exec_queue_stop() stops the scheduler), STATIC_MSG_SUSPEND skips
+disable_scheduling() and STATIC_MSG_RESUME is consumed immediately.
 
-Regards,
+guc_exec_queue_stop() then still sees suspend_pending set and preserves
+EXEC_QUEUE_STATE_SUSPENDED across reset with no resume left to clear it, so
+submit_exec_queue() silently drops all future submissions on the queue.
 
-Ankit
+>  	xe_gt_assert(guc_to_gt(guc), ge->suspend_count > 0);
+>  	last =3D (--ge->suspend_count =3D=3D 0);
+>  	if (last) {
 
+[Severity: High]
+What happens if another suspend/resume cycle runs before
+xe_guc_submit_start() drains sched->msgs?
 
->
->> Best regards,
->> Shawn
->>
->>>> Fixes: da6a9836ac09 ("drm/i915/psr: Calculate aux less wake
->>>> time")
->>>> Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
->>>> Cc: Jouni Högander <jouni.hogander@intel.com>
->>>> Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
->>>> ---
->>>>   drivers/gpu/drm/i915/display/intel_alpm.c | 4 ++--
->>>>   1 file changed, 2 insertions(+), 2 deletions(-)
->>>>
->>>> diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c
->>>> b/drivers/gpu/drm/i915/display/intel_alpm.c
->>>> index 105006ca6be7..897b24c7fafd 100644
->>>> --- a/drivers/gpu/drm/i915/display/intel_alpm.c
->>>> +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
->>>> @@ -92,7 +92,7 @@ static int get_lfps_half_cycle_clocks(const
->>>> struct
->>>> intel_crtc_state *crtc_state)
->>>>    * The tLFPS_Period, Max term is 800ns
->>>>    * The tSilence, Max term is 180ns
->>>>    * The tPHY Establishment (a.k.a. t1) term is 50us
->>>> - * The tCDS term is 1 or 2 times t2
->>>> + * The tCDS term is 2 times t2, it can be configurable
->>>>    * t2 = Number ML_PHY_LOCK * tML_PHY_LOCK
->>>>    * Number ML_PHY_LOCK = ( 7 + CEILING( 6.5us / tML_PHY_LOCK ) +
->>>> 1)
->>>>    * Rounding up the 6.5us padding to the next ML_PHY_LOCK
->>>> boundary and
->>>> @@ -111,7 +111,7 @@ static int
->>>> _lnl_compute_aux_less_wake_time(const
->>>> struct intel_crtc_state *crtc_s
->>>>   	int tml_phy_lock = 1000 * 1000 * tps4 / crtc_state-
->>>>> port_clock;
->>>>   	int num_ml_phy_lock = 7 + DIV_ROUND_UP(6500,
->>>> tml_phy_lock) + 1;
->>>>   	int t2 = num_ml_phy_lock * tml_phy_lock;
->>>> -	int tcds = 1 * t2;
->>>> +	int tcds = 2 * t2;
->>>>   
->>>>   	return DIV_ROUND_UP(tphy2_p2_to_p0 +
->>>> get_lfps_cycle_time(crtc_state) +
->>>>   			    SILENCE_PERIOD_TIME + t1 + tcds,
->>>> 1000);
+Allowing __guc_exec_queue_resume() to decrement ge->suspend_count to 0 while
+stopped leaves both STATIC_MSG_SUSPEND and STATIC_MSG_RESUME linked on
+sched->msgs.  A second DMA-fence mode switch before restart then hits
+guc_exec_queue_try_add_msg() for STATIC_MSG_SUSPEND with !list_empty(),
+tripping xe_gt_assert(..., added) in __guc_exec_queue_suspend().
+
+On non-debug builds the second suspend is silently dropped, so restart runs
+SUSPEND followed by RESUME and re-enables the faulting LR queue while the
+engine group is in EXEC_MODE_DMA_FENCE.  A second resume before drain
+similarly drops STATIC_MSG_RESUME.
+
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe=
+/xe_hw_engine_group.c
+> index 418ff427ae308..4113ee52e8405 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
+> @@ -44,6 +44,10 @@ hw_engine_group_resume_lr_jobs_func(struct work_struct=
+ *w)
+>  		if (!READ_ONCE(q->lr.suspended))
+>  			continue;
+> =20
+> +		/* resume() asserts the suspend fence has signalled, so drain it first=
+. */
+> +		if (q->ops->suspend_wait_blocking(q) || q->ops->reset_status(q))
+> +			continue;
+> +
+>  		WRITE_ONCE(q->lr.suspended, false);
+>  		q->ops->resume(q);
+>  	}
+
+[Severity: High]
+Does skipping WRITE_ONCE(q->lr.suspended, false) on a failed wait or non-ze=
+ro
+reset_status() stall every future DMA-fence mode switch on the group?
+
+When suspend_wait_blocking() times out, guc_exec_queue_suspend_timeout_ban()
+bans the queue and leaves suspend_pending set until teardown.  The queue
+stays on group->exec_queue_list with q->lr.suspended set until closed.
+
+On the next DMA-fence mode switch,
+xe_hw_engine_group_suspend_faulting_lr_jobs() skips the banned queue in its
+first loop without clearing q->lr.suspended, then waits on it in the second
+loop.
+
+Because guc_exec_queue_wait_suspend_done() does not wake on
+EXEC_QUEUE_STATE_BANNED or EXEC_QUEUE_STATE_WEDGED, every mode switch sleeps
+5 seconds in suspend_wait() holding group->mode_sem write-locked, fails with
+-ETIME, and sleeps another 5 seconds in err_resume.
+
+Also, if reset_status() is non-zero only due to EXEC_QUEUE_STATE_RESET,
+skipping resume() while guc_exec_queue_suspend() still succeeds on the next
+switch leaks an unbalanced ge->suspend_count increment.
+
+[Severity: Medium]
+Can xe_guc_submit_start() still race between suspend_wait_blocking() and
+resume() and trip the __guc_exec_queue_resume() assertion?
+
+hw_engine_group_resume_lr_jobs_func() only holds group->mode_sem for reading
+and does not serialize against xe_guc_submit_start(), which clears
+guc->submission_state.stopped before work_process_msg clears suspend_pendin=
+g:
+
+CPU0 (resume worker)              CPU1 (GT reset)
+suspend_wait_blocking(q)
+  xe_guc_read_stopped() !=3D 0
+  returns 0 (suspend_pending=3D1)
+                                  xe_guc_submit_start()
+                                    atomic_dec(&stopped) -> 0
+q->ops->resume(q)
+  __guc_exec_queue_resume(q)      <-- assert fails: stopped=3D0, pending=3D1
+
+Once stopped drops to 0 before STATIC_MSG_SUSPEND finishes, all three claus=
+es
+of the xe_gt_assert() in __guc_exec_queue_resume() evaluate to false.
+
+[Severity: Medium]
+If reset_status() skips resume() on a banned multi-queue secondary, does th=
+is
+leak the secondary's forwarded suspend reference on the primary queue?
+
+guc_exec_queue_suspend() increments primary->guc->suspend_count on a
+secondary's 0->1 transition, and that reference is only dropped by
+guc_exec_queue_resume() or on teardown in guc_exec_queue_fini().
+
+During a GT reset, a secondary can be banned individually without banning i=
+ts
+primary (for example in guc_exec_queue_stop() when a completed job hits
+xe_sched_invalidate_job(), so TDR exits early without banning the group).
+
+Skipping q->ops->resume(q) then leaves primary->guc->suspend_count pinned at
+1 until userspace closes the secondary, either leaving the healthy primary
+permanently suspended or preventing later DMA-fence mode switches from
+suspending the group (incrementing suspend_count 1->2 instead of 0->1).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203080016.3093=
+097-1-krishnaiah.bommu@intel.com?part=3D1
