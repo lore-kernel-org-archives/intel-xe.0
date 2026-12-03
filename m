@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC6606A336
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B7606A32D
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WR5RpXZW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E+s3oISV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4AAF41128B4;
-	Thu,  3 Dec 2026 13:31:24 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 544751128B0;
- Thu,  3 Dec 2026 13:31:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 67D091128CE;
+	Thu,  3 Dec 2026 13:31:26 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7B9161128BB;
+ Thu,  3 Dec 2026 13:31:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796304678; x=1827840678;
+ t=1796304681; x=1827840681;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=bfh6BwikWZc6xGza1g/ttTFPfGkhKGsg3Mq7BYcLX0U=;
- b=WR5RpXZWpVQ5PchKU83WAtV6j/CHDtXsnl5XgftNkLZVfDXtN/cMT23i
- aacreFl86/RVup44vRFtT/omCAEoIfuBKLpjZHoQiQaqrqddMONw6N0/J
- 4hI5CnMhIg3YGa1DwQtYGnKMVekJXk0iOXFP24Qsg7X1XbwY1fdcMYaWY
- ayPZP3hlikQCYkHYNnBShJakGWtL9k0iyVC+j08uATTEQXscAZeoP4zFi
- EG3pn/yHCd+z5mfd826QlXCBeOmmpgq11YNyzzPBPbw+jOCyJ66UU1m3m
- +Btzlf20u2Fif2q/guW0wMOS6y2fBPjrXeaSXuzWfBGcGf2J9mloV/qBZ A==;
-X-CSE-ConnectionGUID: YtjdDs4pSQWO8+uC1U977Q==
-X-CSE-MsgGUID: JFzZQ/zESeyIT0+DgHD5MQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="17952"
+ bh=jiOnHTjGRKAp2IgIvqfiUJR8QhCFBxF5fMsJZLB/uIA=;
+ b=E+s3oISV4zrfZoc7noiygFiGW8syIkCQMq1+NKyqSvTEg7Cgpdkjwn+2
+ pjTm16x2FgTaFqCYfnTjddi/uFCvYC+ek9f1fNs/XYxiMldEtekVMoORE
+ 9S7T8rteIw1ETW/XxnKKD7hbs+4R5QzJvXUh//z/N5C3Y8Po/Q1CF3d3z
+ JkavQoaixTc/ogii/SBpXSqN6BoUz0rDBH5K3pAfoFzuQxU7HyUs/Rgbh
+ t2Pu8mFf7Tfx06JGH5OINTJK0VnLLANCrGA+IGtCUsDesHi8ebBnBhlae
+ vCsoQ/YoJBimD+bVPE9hRN+cL9CkgHjE7WUqgg7oY7E3MBSa/rLA5B0GP g==;
+X-CSE-ConnectionGUID: ey25fBnnSWS5sk4SWeQJhg==
+X-CSE-MsgGUID: Q2Ag8lBeS2qkLv6X8yK5Hw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183649"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="17952"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:16 -0800
-X-CSE-ConnectionGUID: Dxgwmnm+SJ+zI7fxeEtIEQ==
-X-CSE-MsgGUID: mprJfa3ARrCNEHLQSj8GiQ==
+   d="scan'208";a="5183649"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 05:31:20 -0800
+X-CSE-ConnectionGUID: /XPdyl0vRTWxeCBuO559Kw==
+X-CSE-MsgGUID: aexkvnjNQqKsnlUYp6EVvw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13735041"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="15564791"
 Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.244.132])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:15 -0800
+ 03 Dec 2026 05:31:19 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: jani.nikula@intel.com,
  =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
-Subject: [PATCH 1/8] drm/xe: Enable unclaimed register detection on xe for
- pre-LNL
-Date: Thu,  3 Dec 2026 15:30:53 +0200
-Message-ID: <6443ce90be6716f5e558cc1d9415105f98442f54.1796304421.git.jani.nikula@intel.com>
+Subject: [PATCH 2/8] drm/i915/de: Nuke driver_is_i915()
+Date: Thu,  3 Dec 2026 15:30:54 +0200
+Message-ID: <9615cc873b3c397de23c528a53b2688e0c8a1bd2.1796304421.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796304421.git.jani.nikula@intel.com>
 References: <cover.1796304421.git.jani.nikula@intel.com>
@@ -77,42 +76,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ville Syrjälä <ville.syrjala@linux.intel.com>
 
-Now that the unclaimed register detection code no longer relies
-on the lock we can enable it on xe, without bringing the lock
-along for the ride.
-
-xe only supports TGL+ class hardware, so that's all we have
-to care about here.
-
-The first attempt to enable this for all xe supported platforms
-ended in fire, so let's try to limit this to pre-LNL at first
-since those platforms already have unclaimed mmio detection
-on i915.
-
-One weird thing here is that the default value for the modparam
-still comes from i915's CONFIG_DRM_I915_DEBUG_MMIO. So xe will
-only get the modparam turned on by default if i915 is also
-included in the build.
+Now that both i915 and xe use the same mmio funcs for
+TGL+ we can unify the intel_de_init() if-ladders for
+the two drivers and get rid of driver_is_i915().
 
 Reviewed-by: Jani Nikula <jani.nikula@intel.com>
 Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_de.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_de.c | 49 ++++++++-----------------
+ 1 file changed, 15 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i915/display/intel_de.c
-index ed91e70fdabb..9fec9229c9ae 100644
+index 9fec9229c9ae..b05535178690 100644
 --- a/drivers/gpu/drm/i915/display/intel_de.c
 +++ b/drivers/gpu/drm/i915/display/intel_de.c
-@@ -632,7 +632,7 @@ void intel_de_init(struct intel_display *display)
- 		else if (DISPLAY_VER(display) >= 20)
- 			display->mmio.funcs = &lnl_mmio_funcs;
- 		else
+@@ -594,46 +594,27 @@ static const struct intel_mmio_funcs ptl_mmio_funcs = {
+ 	.write = ptl_mmio_write,
+ };
+ 
+-static bool driver_is_i915(void)
+-{
+-#ifdef I915
+-	return true;
+-#else
+-	return false;
+-#endif
+-}
+-
+ void intel_de_init(struct intel_display *display)
+ {
+ 	display->mmio.regs = intel_parent_mmio_regs(display);
+ 
+ 	spin_lock_init(&display->mmio.lock);
+ 
+-	/*
+-	 * TODO: enable unclaimed register detection
+-	 * (ideally without the lock) for xe and get
+-	 * rid of driver_is_i915().
+-	 */
+-	if (driver_is_i915()) {
+-		if (DISPLAY_VER(display) >= 12)
+-			display->mmio.funcs = &tgl_mmio_funcs;
+-		else if (DISPLAY_VER(display) >= 9 ||
+-			 display->platform.broadwell || display->platform.haswell)
+-			display->mmio.funcs = &hsw_mmio_funcs;
+-		else if (display->platform.valleyview || display->platform.cherryview)
+-			display->mmio.funcs = &vlv_mmio_funcs;
+-		else if (DISPLAY_VER(display) >= 6)
+-			display->mmio.funcs = &snb_mmio_funcs;
+-		else
 -			display->mmio.funcs = &i9xx_mmio_funcs;
-+			display->mmio.funcs = &tgl_mmio_funcs;
- 	}
+-	} else {
+-		if (DISPLAY_VER(display) >= 30)
+-			display->mmio.funcs = &ptl_mmio_funcs;
+-		else if (DISPLAY_VER(display) >= 20)
+-			display->mmio.funcs = &lnl_mmio_funcs;
+-		else
+-			display->mmio.funcs = &tgl_mmio_funcs;
+-	}
++	if (DISPLAY_VER(display) >= 30)
++		display->mmio.funcs = &ptl_mmio_funcs;
++	else if (DISPLAY_VER(display) >= 20)
++		display->mmio.funcs = &lnl_mmio_funcs;
++	else if (DISPLAY_VER(display) >= 12)
++		display->mmio.funcs = &tgl_mmio_funcs;
++	else if (DISPLAY_VER(display) >= 9 ||
++		 display->platform.broadwell || display->platform.haswell)
++		display->mmio.funcs = &hsw_mmio_funcs;
++	else if (display->platform.valleyview || display->platform.cherryview)
++		display->mmio.funcs = &vlv_mmio_funcs;
++	else if (DISPLAY_VER(display) >= 6)
++		display->mmio.funcs = &snb_mmio_funcs;
++	else
++		display->mmio.funcs = &i9xx_mmio_funcs;
  
  	if (display->mmio.funcs->check_for_unclaimed_mmio)
+ 		WRITE_ONCE(display->mmio.unclaimed_mmio_check, true);
 -- 
 2.47.3
 
