@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92E8606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 02:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BF5606A33E
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:01:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K3g8AnZ5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TAr1qXXq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8066C10E50A;
-	Thu,  3 Dec 2026 02:55:07 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D49DA10E50A
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 02:55:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3CEC010E083;
+	Thu,  3 Dec 2026 03:01:12 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8AB310E083
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 03:01:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796266502; x=1827802502;
+ t=1796266867; x=1827802867;
  h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=KD7MRVh3QApzU7JOPe7JEfhedDO0W4sop8Thkll1oVY=;
- b=K3g8AnZ5FKczgZq5NYixbeEb4yq+l6c30v5BVLtWZLSLFk2ri/5d8lW7
- utJiiehmwzvd7jEa9TVGAXh8v70zsup3h4iMh5QOWl9z8mhpy3574VODF
- MtTzhfOdlKJ7cXiglXwnSUlv594ek7vrAPuatcsyYvZo0jEvXj/MBx5U2
- NBm4QDyzrpaaO9Sci17Rgh1JEoWi6QD6UC+cX8UybLfAomQr0e7n23czQ
- qJqDCnPP0Vq080CvzpX/O/j8BUBk+k3oi1uLf4axROfG1rDrgej+seLtf
- gP6uPkzswljqrNt9nLgDy2IQZ9HrxwCqCUuqV3Ts7S9I9vftZM7rnRtA8 w==;
-X-CSE-ConnectionGUID: zNYIxMo+QQGXcxHovdQckw==
-X-CSE-MsgGUID: razd1vE4S7ChPvF+xtooWg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5107304"
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=4Mp6x53XlyfvMoZE7J5K5l8BYoeavUbhsXqL51jDvqM=;
+ b=TAr1qXXqz+USv/qMKHrVk64AAXBBlLeIX9KvDB1wp3xuqtBkeLzvXDeK
+ LpA00Mg4pewxJDmizZ6r5qE4jDwRYJBzL3VhOYldgJVnM5YsAE4+sYJwY
+ 1DW/qeksiBytquzY4ChLvMfd1MsvAGSDSzgjUaqMuRJ5MeVK5XpGWBIPE
+ tIr5kep0TFRdK42RHE2UdrvPyYm8R3qoKO3HySc3zSJMF9d3Mcvm23+1b
+ w50DEeXAY7Dzwx818ZU6MdENd6m2xph8pJtXNmDnesr++c18UOOO+o7Dt
+ NP3+KZk11a2QJfruBWws3GOBW6op2mOcaP4P5KOzQFc1NS5NiNFTBOYZ0 g==;
+X-CSE-ConnectionGUID: 2CEBMAZtQQa+6EWf9yEgTA==
+X-CSE-MsgGUID: vt9Rl3bNTYSrYf65eZ3QKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5125929"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5107304"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 18:54:59 -0800
-X-CSE-ConnectionGUID: n1kBPtq6SnSCaJeKs/RyNg==
-X-CSE-MsgGUID: LRAz1hXyTam7aPMsLo+luA==
+   d="scan'208";a="5125929"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 19:01:07 -0800
+X-CSE-ConnectionGUID: frNlj/eOSOC4XWiBTRBu6Q==
+X-CSE-MsgGUID: xdpwZ2RVQwmhvm9pNRI5vg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13628327"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15433423"
 Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 18:54:59 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 19:01:06 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
  fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 18:54:57 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 19:01:05 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 18:54:57 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.4) by
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:01:05 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.27) by
  edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 18:54:57 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 19:01:05 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B5G1WOVPcJw6CR2BeG7hu+iVXy0mG7lyYzyK3Vf7mc/MJA77z38op0qF8V9FLqY0yeq4HhWw2v2NtERBNn6cih8aOQyz+v+8wEIvxVsw6HwajUTfRoM3L9WrRPYLRlao4gIK6yyQa0mjB+FHWHF4dq4bOp+laSVQ39gTI34fQYfq88yRTQH8zUrPrhIkZx7LsYP8elKeCRUhHw5mJEF/NMbl+toVtyaIHO/SNw6cSNwXQW6Tt7YGV2LJGhs/C0NSefnO8c4eIkbpjx/tu+aUPVNE1AmUsphg+eUnexToURWtJ96gHImU1wAj5XmN1+6vrxWuhpiK2c7NzKs4bVn/Yg==
+ b=k0X6JraqcTzUuqBBLjvi4KfjEp5sS/iQI6Un5J5jgJnIFbck6gbITcJ3rY5JX5NA6F7S6RbKZxWMXuY4Vq7QMkBOh8/J29l5YvkniGOECjoqj850Wgw8aOqNgqJ3rOx5wswTT6mx/HBKZhFU4NB5D1RWG9OBdxOzCKEcGy9pO7eUWVHJmAHv3Lj+5NUDWCWI8E8wclppHC9VXtPCNrcuTwS1+/smG4sOxOp9sr51RaX4LelDfbtmv4lfaIbCm1gYIGrqbIinOub4KLPhw+pSIK4D6mYQ8S/qZatcrR7NAQI3lWyfjmNMvmATrbaSZpVYpkqWyCVV+3rumNl+IipX3w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KD7MRVh3QApzU7JOPe7JEfhedDO0W4sop8Thkll1oVY=;
- b=TT2dp/7pTnMBoFdwvRqggppUA6ACytsQ2ZLMfEVdI6BFXmQDWvtDpdBJ/PT+J1rULn2zSM1TVptjY7tq7mC4e+OIeaWdTkj4MtUG/M++CCxIgehlLRWoLBZR3mTk6D8qkQHDEDGZ7RXSWRd4pBv/dIgU1qOjmGEj7oK+FZgiS1EvEp+DRw6nfj8v3VQKx+8bV7mUA5s+uiv8n7H8zACt+VVJFM/1anenln40x5xKLD4KGtxsITYQOHwxyFfjYi5jX2S+iVRXW9StivXPijHrVaCmwllaqLlgH2L5mq/ahGTH2U8eTT3vyhf99HRfppLP2QFKeVdz9ncKEW3ixxTXkw==
+ bh=4Mp6x53XlyfvMoZE7J5K5l8BYoeavUbhsXqL51jDvqM=;
+ b=jfCHVFiC8j3WVKI4ueD3+0PPGruqrvv5yF4xjC3CnSrTdJVB3CX+NCZPGtVPKZ27dlJN/QLXSubAZrzswCQchtMbxuOW6MqLHjP/uq0DxmkTz5amPBugzxLccOXvuCyGlk/nctOPYGMpK0ryxZNfFEnnNUgQAOfxLPWhoENIciYXSQMAy8o6FUpzurc5D2aEtm/tCLv95uaTo7hcYpeM63uka1+wybiYxayaH57H80wqTsEmxq5JFHv+RhCU3HNYQbXp1U2b/iVI/4kX16DzJGnFT5oHCooSzq/4bapU8otNgEPZOaNkco/piQKuu2BzpcvMgqqpWmkxaV60jtW2mw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,79 +67,91 @@ Received: from LV2PR11MB6000.namprd11.prod.outlook.com (2603:10b6:408:17c::12)
  by DS4PPF6915D992B.namprd11.prod.outlook.com (2603:10b6:f:fc02::29)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 02:54:50 +0000
+ 2026 03:00:58 +0000
 Received: from LV2PR11MB6000.namprd11.prod.outlook.com
  ([fe80::7fd:3ebd:962e:1390]) by LV2PR11MB6000.namprd11.prod.outlook.com
  ([fe80::7fd:3ebd:962e:1390%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 02:54:50 +0000
-Date: Wed, 2 Dec 2026 21:54:47 -0500
+ 03:00:58 +0000
+Date: Wed, 2 Dec 2026 22:00:55 -0500
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
-CC: <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH v7 1/2] drm/xe: Disallow freq changes while mert cap is
- active
-Message-ID: <axDZ95k5VFI_Do0B@intel.com>
+To: <intel-xe@lists.freedesktop.org>
+CC: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+Subject: Re: =?utf-8?B?4pyXIFhlLkNJLkJBVDogZmFpbHVy?=
+ =?utf-8?Q?e_for_series_starting_with_=5Bv7=2C1=2F2?= =?utf-8?Q?=5D?= drm/xe:
+ Disallow freq changes while mert cap is active
+Message-ID: <axDbZw2fV6bfc9VU@intel.com>
 References: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
-Content-Type: text/plain; charset=us-ascii
+ <179623849574.28200.1455114511892600582@8b00d9f022d5>
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261202180655.2231347-3-vinay.belgaumkar@intel.com>
-X-ClientProxiedBy: SJ0PR03CA0097.namprd03.prod.outlook.com
- (2603:10b6:a03:333::12) To LV2PR11MB6000.namprd11.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179623849574.28200.1455114511892600582@8b00d9f022d5>
+X-ClientProxiedBy: SJ0PR13CA0208.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c3::33) To LV2PR11MB6000.namprd11.prod.outlook.com
  (2603:10b6:408:17c::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LV2PR11MB6000:EE_|DS4PPF6915D992B:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6542c47d-5a61-41fd-37b7-08df50e8cc74
+X-MS-Office365-Filtering-Correlation-Id: 7843f0f9-bddf-4cc0-2998-08df50e9a7d4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: 16JFhr9EoochqiLPY72kD9gYTNVGlbXPK2XjjuoipiWuqiIm4N6njFmfnOEqtrnfdYm/18cGta1PNIf0Frvwr7wWTwSzgQhuDZAFmMjmjK2c4sKIMjzl5t4nECD1DSiGTxLZm4slpXsM/skUfJQYFGhmNVTMOESBq5LmMaIZ1oUf0in+PDsFziBN93rz2Yw9un0lydcMLkaow/ZCBna95wOJRNhfQGH8fHR17y7pTyG9OL1LwNrusuVMauly0cr3pAM7kfpXx6Jq+lKu/oss2xc8zuv34aSu/8TyjhOcnsbAs//3zOpM9D6SBrA5JyZ9Qj82SucwG2RutYu78EPAf+cUa8RzN7ksYy4Sokkr3TOYMd2798nPMqmqShjktucFsoJlV6zFjGQzJXU6JPREs7OQTor2Ifbo/y1Lp8hwboTFEazd5LIKNRQ0iDmwz8hqp4u7wLeBFo3NTUblVzk1ANLHjYBJYHfBBboISuzSaKzXvNuq9TvuPIVSrPIQ2WHp//j2f7xWgkD1HF34/2mjvyVVQzyg6+irwAZz63Hh+OhpY10VTmo9PHiCVNl2eNFMXoL1lqHvLhFvEz/ogzV/MR3lryC7kAu/c+pip8ctFnT+rMCwmBWQeN0r1ErLmoN46RIdbO/Smw3OrPQGGyHds0pY57rauWm2XImh6iAipXk=
+ ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261009223027099003|4143699003|11063799006|5023799004|13003099007;
+X-Microsoft-Antispam-Message-Info: rVgSp3L9xPliSc/C46az3I90VUfHK65Sa4bCtzXww+TIUiRd77E+nUe+yTy0l0TsLVdCfFzeZMiRooUCeMIW097UjErXKXR05yI7y9Fz9Il2K6WE8hJn9c6l6jXHxm/qlt9er3SJ/fy2woMl1mMdkBNcJscTuWiFsIpQLAiCwWd/raU3h5svtF7oz2yLQHohXzEvBN8FHReGy/qlYCHQWw9mUD1cEYL/JxOGc7tvsOS1VGmqpOgdkwJNjbwCHTKHNULmQLHqCwx7FXAFGq9ZzPcqVS8p/f3QqqrzxQUUI+0O1qxeM9aiDS9yVOh15JPCbYDnjRDrZKo/GoeGSDUSLyK65eNZ7Ze2M27VotwSZB5bLJQn+jx0e07l1LgPSSTwuGdZeC0gorfF8F0IdY5qKhc/EMEMcn+cs0oFIUR2aTKWw4yKvnwX37BEdKqQ0f+l/eL8BtajgOwDNS+P0CMqPtt5lEeVn6W7B/35wTQgdIiHChomCIjrKVzM8oZdJuOjLLkLb7YOQWHhRGm6QMpxUnr50EnL4GI9KO7UUflcnO/rDKhWRhBCl8sEh6bPQz8rI23gwt++p99IU4dolJYW4nORABssXQAlY2mKtGTbaRk=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LV2PR11MB6000.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261009223027099003)(4143699003)(11063799006)(5023799004)(13003099007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?O4Ipf4uIFKyOrQc6dJK3wtTKpIkw1/MGA0nQHzX4CKnI0uN9Lwn8Rv01laMA?=
- =?us-ascii?Q?/InqwGVuwbx2L3HyL033ZdQ1BDzynOKdop7oWnk3D6qvUNZZzfgXeqAqSssx?=
- =?us-ascii?Q?yS2kMxuPQTPDRnG0foul1iIYtrbfbdcREQ1H7sqcqLvN5KvaFgIFVwLxa0oE?=
- =?us-ascii?Q?C9lDGoEkoOoldr44PhBsxr5xW+vW4YpSugAbwh5xa6grjoRK+Wt/zAjbO5yr?=
- =?us-ascii?Q?gSgm9OoRpYrfo+FGfIHIognsPs1+fWsTwUsDE7CdaYXdmpkZjaV7XLY1dZSI?=
- =?us-ascii?Q?DG8IYMOsTVkry/2lNg0+mbf+StMEsaqPR9vOvL9+xLy7O/n98PyAgz+Lcxnj?=
- =?us-ascii?Q?vIkhkQeimulPGjTkbAM2O+ep2KBx+35AYXDWUCaV3JgQtq6BC6DIZZyEkzMn?=
- =?us-ascii?Q?BROQTcS0/PHuIeg3tS/nCuRqVtR4cM0wQZiPYqSe63hilcZL5hgLe4BlOIia?=
- =?us-ascii?Q?VhMBtHyw96EdKuk188q/75/TeIgWM6GLwVrJVJkeDcPFeVsoP0JIl3bAQhZY?=
- =?us-ascii?Q?0wGaRl0Jj3u5DBX0gKkcylHkyuv2Zo0Aeh6b5WsqutaslbFltv4HvEKxPKtA?=
- =?us-ascii?Q?6x8s26QZnG/QxY0qc/IcrthcVi0seRbzfdyNhB7E3VKIlx2ObkdYZtUn0yhL?=
- =?us-ascii?Q?ggKkxPVP2DfL3lCDXY0SEbX7xwRJnugIlJps2KDemxrckckc8izZmixud1y5?=
- =?us-ascii?Q?giMoCOFoa070u8GqK/I9Me6SOynBwIVQFLGOZz+lr/4K3IN7t76XxLac6jQC?=
- =?us-ascii?Q?VqY70KNwUru1DpkmKc1kES1UR0/qa4MvawrSOzoMMGj5QQuDupdYZVIRgVz2?=
- =?us-ascii?Q?rxnyVaBOszUrgGciAedzMIjkpEjXA6yv8geedHez59FUmrL+G899thEiHRON?=
- =?us-ascii?Q?Cx8i8ocnLFbPuTES6TnNLJogIUeXrDX+8lFrMa2Jv+3mvSCDF8dg9xnCSAec?=
- =?us-ascii?Q?c7t/Yz5/OquWcfkAK3Aptv1VatkszDRTqesXi0wsPdJnGGqAfUiXQ4Sjx5qz?=
- =?us-ascii?Q?q3yTmEdw9f5HGANpRfc4+tme/SbR0BwCfY5fZiKAx94fnY2k1CIInsdr+3rL?=
- =?us-ascii?Q?RkM3dOF14j52A+HNy4t1KkKZcwLU2OrEuPwql4/r6CXkzYPwj8IEgOXZ1124?=
- =?us-ascii?Q?GuQGztmjb/LGSv1ALNrDUV5wPOwKF+00Pe+llur89Ocu9rNekfe6p24gs5tx?=
- =?us-ascii?Q?bDRu/O79G4Lu0eyJJUVHc9x/ssVmrFxUFJBqhLB710PQddOMzSLioCPmUIt0?=
- =?us-ascii?Q?TzMB5/rqinkP1WDcNmYU1S2KtvoD5nrcEVqMYBrn/ZfkYDguyY6Qgj6cfZZV?=
- =?us-ascii?Q?XzrNY5h53uYuQ/q0B++DLjxfFJ7uZ+PrLaRe6/sq+wF7vn1JOQji02G4lmPf?=
- =?us-ascii?Q?EaL9oGjD/V4pYD2feQzq/rs8/oBS6XfQRbPMCU2DNQ/8JEWOJXTe8I55OiNP?=
- =?us-ascii?Q?79wrm8hH2jlkPOOkVx4Ov9cbE5bf9c3oiuu1oTVy1VMw6uX94J4HC15Pm/Fj?=
- =?us-ascii?Q?nOoUUxc0u0lDt84Z9W07n5XcO7RR4a+EPpoTlmTOd1dinYpqTs4ThO9UYBvO?=
- =?us-ascii?Q?Ag/zJF2I/Jxk/+HbsJwI/RwstGo9PyrWz6DeGDNelz2qkNLDqaAu+noU5I9J?=
- =?us-ascii?Q?23lZAEG/8fw0TMaYmecVya3HiJEYXdJi3899UU0JaVb/xCjvhbNet8e97CTY?=
- =?us-ascii?Q?KOQzLjOwHLnrF4MRgq2JX/5ny8HSiuAyW6TIiQAd2jKN98OJA0LkCBqzt2p1?=
- =?us-ascii?Q?YAeQoNBe8g=3D=3D?=
-X-Exchange-RoutingPolicyChecked: bUF7cfQbq/8XbU5OK8NN09T0AFuJAZy5b9f9oZZqu3WcyJt8in5Wmem35DfwUtg11/DWz5ucc7roErqu42dwxjQQXLZuwIvY4RIcVQN3gMshjtjAt9wnqPG9Dg6kvXIW2HjPBm5S2A3ACfWRoHOqGhidGXUczSf7CxFR4at35Xb2FNBudWSA7/rIVaQlDypRgj7PTsmS+yTI8nKGIwiM8uKgS3kG+4vqoQSYpqr5+DvVvbXUOJHnRkck+GMgpTM1PSvYt6MFTySHvNBNzi2LJcpmXKloBbGCebAtsrcX+WaWg1/qnGN4OubLjlxYU390yEcA6jdaYrcgo+WJucFlmg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6542c47d-5a61-41fd-37b7-08df50e8cc74
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y0JValpxL0RlOGE4YURZQktMWjIzdDR2QW5EcEtISENockFCR2xhK0RvSkdQ?=
+ =?utf-8?B?ZW5GVUNxQW1GY2ZDRUkrOTB5cVNrOHdvRDhOMHVST2NMdDEydER3cFJwcjlH?=
+ =?utf-8?B?bG9kOFBiVlZ4Tm5lZFZORVN1eVVBS1ZXWm1hck03MUQzWlRCS3pVRzd0ZFFI?=
+ =?utf-8?B?aWcway93UHUwVkZ6S2EyUGMxaWxVUCtVaVJPdnhYZTFwcEZKSUw0alNrYUJq?=
+ =?utf-8?B?YWpTODhzUTVjMnNoTzBWWEJLcXZYcnJVV0RKaHVxcHhmcmxoQ2NlMzlaMHh4?=
+ =?utf-8?B?d1YydEN5YnVrSFhOTksyOTNzdklYcFcyMWtzdHRycE1mamRTUFhJeVBSK3I4?=
+ =?utf-8?B?Q2t1N3J1M1diQWxlUjM1NHNUU1JEQjRZcW56VEFRd2E5Z3NaUFpCT2hNYzV6?=
+ =?utf-8?B?SDRFU2NHV1dLUi9URVRNTUVUc2JOTjV0VzVIRG51MVMxUEJURDg4OXFSenUr?=
+ =?utf-8?B?UC9maXJiY0sycXRabCtwZmNzWjZSOTJiaFlqNTA3cWJySXAxNk9EMHJCalJL?=
+ =?utf-8?B?UW9JdHYxM2Jna2RmS0c2K0ZUWmZFVFdnbHZheWszV2dyWnRMKzNSNzlnTjdk?=
+ =?utf-8?B?L0I2OTNaTVMwQkdBSmptNHFwaVcvUERPSFlqdXFBQmlYSUU5VlE2NE8rTlYx?=
+ =?utf-8?B?SWdrY0NHS0ZPL0JVQWhVK2hZRU1jN0J1dUtxREE4aDdSNlIxbG9rcGdGRU9H?=
+ =?utf-8?B?U243TzF5UTJVcitXQUdPcFFTb2xLTjhpTmpRdjljWTBpSG1zb291VnYrRXZG?=
+ =?utf-8?B?L1VJcTRXUk9STnFSczRZcVJMbWdQdzdWZUoybEV5d25XSklvSHZBdkI0ZDhj?=
+ =?utf-8?B?R2xkbVhPd3AxbjhxNlphdDU1THJzamZ1bGc3K3lPZnR6TlRGYjV1bkcxNCtj?=
+ =?utf-8?B?ZFd5dUdXTUdvUWNIM2RNKzlpMk83VklzTTE3M09hMi9JYzJFbjQ5TVI2ZWhr?=
+ =?utf-8?B?bFNLOHRSSUxOenpYUC9EUGlnYkxySEk5U1RJdmxmQ0dBVW11RW9HUEVuc2J4?=
+ =?utf-8?B?UUwxWlhwUUxpSWF1NU5ZMWxISk55d3JEdHJBMXRLRXlyYnFXUW0zTUxldEhX?=
+ =?utf-8?B?SXZNVklDZnltOFVvMGh3VGlpdFJER05yRkptZG9ra21WWldNWEJyTzFyMVN5?=
+ =?utf-8?B?bzRvQ0ZvZ0thaGc2enp3anNYcUgvQVEvSXRKQXZtOVpNMktzWDBPTkk1TXJH?=
+ =?utf-8?B?a3FGQWFDYnNpbjNlaGdMWks5YllZaGpMb0Fac1dlU3lkYWxoQzY2d2pNRm1Z?=
+ =?utf-8?B?SWFCeHI3bHpISGgwekNHSkVtRTY3SnJ6bzF2eXFENlB5OENVamlyZHVHYSt1?=
+ =?utf-8?B?ajlVUE1BS01NeEQ5TUZVMHA4ZVNVQjdvVVhEbmF3YmZvWDM4NGdCVzl1Vk0z?=
+ =?utf-8?B?cFJMS2pNWmQ2YlREMlZsSlRsVmRuYnB6Y21PQUhXcEQ0MVZCSGpQM0I0UWky?=
+ =?utf-8?B?MHk2S1I2MVhITTZsNXJNNFlPZUp4MlowVVc2NHcrQi9nSUFKempLamVMSU0z?=
+ =?utf-8?B?TXorMHpkSU16ekVVdVVSR0tuTWxpbjJPbnpLUGNsVUpleUdFb3VGTUUzQTdP?=
+ =?utf-8?B?UDRmeEY4YU9YOVM2ZnExbFJqYXQ2bWhMTHBMcGdCdHpVSFRDZnBVa0lkWWl1?=
+ =?utf-8?B?UlV6Y2hQVjBuai9nUVdxNFJhU1JOQ2lHZFBIanRxRDZWVU1jZFcwQjRsUGV0?=
+ =?utf-8?B?eW5ia1BWbFpEMm5CeGY3eFowdk9DMGtTOXpIS3pJVGRJSDlPaWhpVTFOMEYz?=
+ =?utf-8?B?NzdTejZDSDBleEZCSENpS0JueFNRSWdWMTZEVGFVOWFKOGdUSTJFeDduTXd5?=
+ =?utf-8?B?OXhsNy9KSVE5TW9QUmNMRmIvQndwa1BxTkY1eDY4NHNOdEJ5S0k1cjlQaHJ6?=
+ =?utf-8?B?NVY5bzNFK0J2c2EvT1AwOEpTN2Nmejh4U3hqQlpYRVRVSHFGTW52ODRKZkVq?=
+ =?utf-8?B?dG5ySkIrTXBvbGpNalpEV3BrbVV2dE1maGkrbEQzOW94dXhab29SOFhKTnlU?=
+ =?utf-8?B?UWJEZDA5djJkN0RCbWJVQWlSY2NIa0VtTUM1NlZUNlI4RllhMVl4YlhxRGlP?=
+ =?utf-8?B?Si8zcU40VTNSRWI2NWx5MjVyOGl2bXlOaVVmT2Y5MzBpRVptNk9IODg2RmJT?=
+ =?utf-8?B?YzBCV1pTejI1VWlXRm5EWUNqU0I1b0lVaWZyTmc3bVZiRnIvMWRXMmhRbVcy?=
+ =?utf-8?B?dXowZ2dOMG5qckF2eDB3VDVOR0xxTnFWV1ZtMVNQa1N3bVczQkZSSHljbkVL?=
+ =?utf-8?B?cm1MSTZXMFBFT1hyZ3prUnpOK2Y0NzVwS0puZ202ZThleGphUVd1dzhvblFQ?=
+ =?utf-8?B?cjhPdlh1THB2WCtsRlFkZGJIUlAvSEcyTGRjMURFMHluK0ZNRXhLZz09?=
+X-Exchange-RoutingPolicyChecked: kpWuhBP8wQ+m9o82APz3kjwTQlAlCOK3/DcBTx5A2dNJ9G5bn/ZTxtRmVdyvOC8hW8ls7QfGi74QJFlBEeDozxgtB5iPTNiz6BuEPgYh+QQdua7SQnGWOqCyZ6T3DJWUVbTkei3RtL+Jpo2bume9Z5yzRqVDf389MjYgc7+iCHdB3pwjzk8rgQLGPZkDQAPZ3ASJhoJEn6aiH5sfOm1TzpVreELeJYQi6Ljmh49MZjmAvjwmmxasNPHU9PHvAz2zjwJmS6E8rTZ4ocku7bdqAuD7XY7Z7dQUdKALeSsCfOMNjznpuK1f2+DLzYAMJbKEE53ej4WfJhWMiSCjisO3Tg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7843f0f9-bddf-4cc0-2998-08df50e9a7d4
 X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB6000.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:54:50.5756 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:00:58.6402 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UjfcqHM7C3lB2/wU8w4U23z+VMWkyz6FKKqIQ0z+wS9BHsDNhsVYHq8j5LFr/rBwomyzm3HHIHyfCPdpEJwlRg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: FM5+Eaxmf6IYNre4cIYc6hxKrJre1+QErDi3LJI6D8obWF1i2R+Ewl1GYWb/RlH4XAsQ6OLgHVdA669zJotjUA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF6915D992B
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -152,256 +164,121 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 10:06:56AM -0800, Vinay Belgaumkar wrote:
-> When Wa_22019338487 is applied, GT freq is capped until GSC load is done.
-> During this time, it is possible that users can access sysfs to set min/max
-> GT frequencies. Modifying the frequencies between save/restore could cause
-> inconsistency. Prevent this by introducing a flag which tracks if the cap
-> is active and defer user min/max requests until the cap is lifted.
-> 
-> While we are here, fix the minor issue where mert cap is removed only on a
-> successful GSC load. Also, don't restore mert cap if GT is already in a
-> reset.
-> 
-> v2: Restore mert cap even after GSC load fails (Sashiko)
-> v5: Return stashed value for min/max during cap (Sashiko)
-> v6: Fix bug and set mert cap to false in xe_guc_pc_stop() (Sashiko)
-> v7: Don't restore mert cap if freq_ready is false (Sashiko) and other
-> comments (Anirban)
-> 
-> Fixes: 3b1592fb7835 ("drm/xe/lnl: Apply Wa_22019338487")
-> Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+On Wed, Dec 02, 2026 at 07:08:15PM -0000, Patchwork wrote:
+> Patch Details                                                                   
+>                                                                                 
+> Series:  series starting with [v7,1/2] drm/xe: Disallow freq changes while mert 
+>          cap is active                                                          
+> URL:     [1]https://patchwork.freedesktop.org/series/180339/                    
+> State:   failure                                                                
+> Details: [2]https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/index.html 
+>                                                                                 
+>  CI Bug Log - changes from xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4_BAT 
+>                              -> xe-pw-180339v1_BAT                              
+>                                                                                 
+> Summary                                                                         
+>                                                                                 
+> FAILURE                                                                         
+>                                                                                 
+> Serious unknown changes coming with xe-pw-180339v1_BAT absolutely need to be    
+> verified manually.                                                              
+>                                                                                 
+> If you think the reported changes have nothing to do with the changes           
+> introduced in xe-pw-180339v1_BAT, please notify your bug team                   
+> (I915-ci-infra@lists.freedesktop.org) to allow them                             
+> to document this new failure mode, which will reduce false positives in CI.     
+>                                                                                 
+> Participating hosts (12 -> 12)                                                  
+>                                                                                 
+> No changes in participating hosts                                               
+>                                                                                 
+> Possible new issues                                                             
+>                                                                                 
+> Here are the unknown changes that may have been introduced in                   
+> xe-pw-180339v1_BAT:                                                             
+>                                                                                 
+>   IGT changes                                                                   
+>                                                                                 
+>     Possible regressions                                                        
+>                                                                                 
+>   • igt@xe_gt_freq@freq_basic_api:                                              
+>                                                                                 
+>        • bat-adlp-7: [3]PASS -> [4]FAIL +2 other tests fail                     
+>        • bat-atsm-2: [5]PASS -> [6]FAIL +1 other test fail                      
+>        • bat-wcl-2: [7]PASS -> [8]FAIL +1 other test fail                       
+>        • bat-nvls-1: [9]PASS -> [10]FAIL +1 other test fail                     
+>        • bat-lnl-2: [11]PASS -> [12]FAIL +1 other test fail                     
+>        • bat-ptl-2: [13]PASS -> [14]FAIL +1 other test fail                     
+>        • bat-wcl-1: [15]PASS -> [16]FAIL +1 other test fail                     
+>   • igt@xe_gt_freq@freq_fixed_idle:                                             
+>                                                                                 
+>        • bat-ptl-1: [17]PASS -> [18]FAIL +1 other test fail                     
+>        • bat-lnl-1: [19]PASS -> [20]FAIL +1 other test fail                     
 
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+This is a regression that we should try to avoid...
 
-> ---
->  drivers/gpu/drm/xe/xe_gsc.c          |  6 +-
->  drivers/gpu/drm/xe/xe_guc_pc.c       | 89 +++++++++++++++++++++-------
->  drivers/gpu/drm/xe/xe_guc_pc_types.h |  2 +
->  3 files changed, 73 insertions(+), 24 deletions(-)
+What about keeping the automatic ignore when min < RPe, and adding the
+knob on top?
+
+        ignore = knob || min < RPe
+
+Then nothing changes for current users, and the knob still allows
+running below RPe without touching min_freq.
+
+Maybe also follow i915's slpc_ignore_eff_freq naming (1 = always
+ignore, 0 = default), since use_rpe=1 wouldn't really force RPe anymore.
+
+>                                                                                 
+> Known issues                                                                    
+>                                                                                 
+> Here are the changes found in xe-pw-180339v1_BAT that come from known issues:   
+>                                                                                 
+>   IGT changes                                                                   
+>                                                                                 
+>     Possible fixes                                                              
+>                                                                                 
+>   • igt@core_hotunplug@unbind-rebind:                                           
+>        • bat-bmg-1: [21]ABORT ([22]Intel XE#9841) -> [23]PASS                   
+>                                                                                 
+> Build changes                                                                   
+>                                                                                 
+>   • Linux: xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4 -> xe-pw-180339v1   
+>                                                                                 
+> IGT_9222: 9222                                                                  
+> xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4:                               
+> a334437751e824069fca9dde813b6d0014f9a7a4                                        
+> xe-pw-180339v1: 180339v1                                                        
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-> index 8edb8cee3cbd..c818a4e7863e 100644
-> --- a/drivers/gpu/drm/xe/xe_gsc.c
-> +++ b/drivers/gpu/drm/xe/xe_gsc.c
-> @@ -290,9 +290,6 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
->  
->  	xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_TRANSFERRED);
->  
-> -	/* GSC load is done, restore expected GT frequencies */
-> -	xe_gt_sanitize_freq(gt);
-> -
->  	xe_gt_dbg(gt, "GSC FW async load completed\n");
->  
->  	/* HuC auth failure is not fatal */
-> @@ -376,6 +373,9 @@ static void gsc_work(struct work_struct *work)
->  			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
->  		else
->  			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_RUNNING);
-> +
-> +		/* Undo the mert cap now that GSC load was attempted */
-> +		xe_gt_sanitize_freq(gt);
->  	}
->  
->  	if (actions & GSC_ACTION_SW_PROXY)
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_pc.c
-> index 9558d7196a51..cc1869e6bcbe 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-> @@ -344,13 +344,18 @@ static void pc_set_cur_freq(struct xe_guc_pc *pc, u32 freq)
->  	pc_set_manual_rp_ctrl(pc, false);
->  }
->  
-> -static int pc_set_min_freq(struct xe_guc_pc *pc, u32 freq)
-> +static bool pc_freq_in_range(struct xe_guc_pc *pc, u32 freq)
->  {
->  	/*
->  	 * Let's only check for the rpn-rp0 range. If max < min,
->  	 * min becomes a fixed request.
->  	 */
-> -	if (freq < pc->rpn_freq || freq > pc->rp0_freq)
-> +	return freq >= pc->rpn_freq && freq <= pc->rp0_freq;
-> +}
-> +
-> +static int pc_set_min_freq(struct xe_guc_pc *pc, u32 freq)
-> +{
-> +	if (!pc_freq_in_range(pc, freq))
->  		return -EINVAL;
->  
->  	/*
-> @@ -377,12 +382,8 @@ static int pc_get_max_freq(struct xe_guc_pc *pc)
->  
->  static int pc_set_max_freq(struct xe_guc_pc *pc, u32 freq)
->  {
-> -	/*
-> -	 * Let's only check for the rpn-rp0 range. If max < min,
-> -	 * min becomes a fixed request.
-> -	 * Also, overclocking is not supported.
-> -	 */
-> -	if (freq < pc->rpn_freq || freq > pc->rp0_freq)
-> +	/* Overclocking is not supported. */
-> +	if (!pc_freq_in_range(pc, freq))
->  		return -EINVAL;
->  
->  	return pc_action_set_param(pc,
-> @@ -612,6 +613,12 @@ static int xe_guc_pc_get_min_freq_locked(struct xe_guc_pc *pc, u32 *freq)
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
->  
-> +	/* In the middle of a temporary freq cap, return stashed or min freq */
-> +	if (pc->mert_freq_cap_active) {
-> +		*freq = pc->user_requested_min ?: pc->stashed_min_freq;
-> +		return 0;
-> +	}
-> +
->  	ret = pc_action_query_task_state(pc);
->  	if (ret)
->  		return ret;
-> @@ -638,17 +645,26 @@ int xe_guc_pc_get_min_freq(struct xe_guc_pc *pc, u32 *freq)
->  
->  static int xe_guc_pc_set_min_freq_locked(struct xe_guc_pc *pc, u32 freq)
->  {
-> -	int ret;
-> -
->  	lockdep_assert_held(&pc->freq_lock);
->  
->  	/* Might be in the middle of a gt reset */
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
->  
-> -	ret = pc_set_min_freq(pc, freq);
-> -	if (ret)
-> -		return ret;
-> +	/*
-> +	 * While the Wa_22019338487 cap is active, defer applying the new min
-> +	 * to GuC; xe_guc_pc_restore_stashed_freq() will apply it once the
-> +	 * cap is removed.
-> +	 */
-> +	if (pc->mert_freq_cap_active) {
-> +		if (!pc_freq_in_range(pc, freq))
-> +			return -EINVAL;
-> +	} else {
-> +		int ret = pc_set_min_freq(pc, freq);
-> +
-> +		if (ret)
-> +			return ret;
-> +	}
->  
->  	pc->user_requested_min = freq;
->  
-> @@ -681,6 +697,12 @@ static int xe_guc_pc_get_max_freq_locked(struct xe_guc_pc *pc, u32 *freq)
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
->  
-> +	/* In the middle of a temporary freq cap, return stashed value */
-> +	if (pc->mert_freq_cap_active) {
-> +		*freq = pc->user_requested_max ?: pc->stashed_max_freq;
-> +		return 0;
-> +	}
-> +
->  	ret = pc_action_query_task_state(pc);
->  	if (ret)
->  		return ret;
-> @@ -707,17 +729,26 @@ int xe_guc_pc_get_max_freq(struct xe_guc_pc *pc, u32 *freq)
->  
->  static int xe_guc_pc_set_max_freq_locked(struct xe_guc_pc *pc, u32 freq)
->  {
-> -	int ret;
-> -
->  	lockdep_assert_held(&pc->freq_lock);
->  
->  	/* Might be in the middle of a gt reset */
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
->  
-> -	ret = pc_set_max_freq(pc, freq);
-> -	if (ret)
-> -		return ret;
-> +	/*
-> +	 * While the Wa_22019338487 cap is active, defer applying the new max
-> +	 * to GuC; xe_guc_pc_restore_stashed_freq() will apply it once the
-> +	 * cap is lifted.
-> +	 */
-> +	if (pc->mert_freq_cap_active) {
-> +		if (!pc_freq_in_range(pc, freq))
-> +			return -EINVAL;
-> +	} else {
-> +		int ret = pc_set_max_freq(pc, freq);
-> +
-> +		if (ret)
-> +			return ret;
-> +	}
->  
->  	pc->user_requested_max = freq;
->  
-> @@ -1094,11 +1125,14 @@ static int pc_set_mert_freq_cap(struct xe_guc_pc *pc)
->  	if (!ret)
->  		ret = pc_set_max_freq(pc, min(pc->rp0_freq, pc_max_freq_cap(pc)));
->  
-> +	if (!ret)
-> +		pc->mert_freq_cap_active = true;
-> +
->  	return ret;
->  }
->  
->  /**
-> - * xe_guc_pc_restore_stashed_freq - Set min/max back to stashed values
-> + * xe_guc_pc_restore_stashed_freq - Set min/max back to stashed/user requested values
->   * @pc: The GuC PC
->   *
->   * Returns: 0 on success,
-> @@ -1112,9 +1146,20 @@ int xe_guc_pc_restore_stashed_freq(struct xe_guc_pc *pc)
->  		return 0;
->  
->  	mutex_lock(&pc->freq_lock);
-> -	ret = pc_set_max_freq(pc, pc->stashed_max_freq);
-> +
-> +	/* Restore not needed any more */
-> +	if (!pc->freq_ready || !pc->mert_freq_cap_active)
-> +		goto done;
-> +
-> +	/* Apply any user min/max request made while the cap was active, else the stash. */
-> +	ret = pc_set_max_freq(pc, pc->user_requested_max ?: pc->stashed_max_freq);
-> +
->  	if (!ret)
-> -		ret = pc_set_min_freq(pc, pc->stashed_min_freq);
-> +		ret = pc_set_min_freq(pc, pc->user_requested_min ?: pc->stashed_min_freq);
-> +	if (!ret)
-> +		pc->mert_freq_cap_active = false;
-> +
-> +done:
->  	mutex_unlock(&pc->freq_lock);
->  
->  	return ret;
-> @@ -1345,6 +1390,8 @@ void xe_guc_pc_stop(struct xe_guc_pc *pc)
->  		return;
->  
->  	mutex_lock(&pc->freq_lock);
-> +	/* GT reset could occur while mert cap is active */
-> +	pc->mert_freq_cap_active = false;
->  	pc->freq_ready = false;
->  	mutex_unlock(&pc->freq_lock);
->  }
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc_types.h b/drivers/gpu/drm/xe/xe_guc_pc_types.h
-> index 711bbcdcb0d3..9a6ea2904e33 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc_types.h
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc_types.h
-> @@ -35,6 +35,8 @@ struct xe_guc_pc {
->  	bool freq_ready;
->  	/** @power_profile: Base or power_saving profile */
->  	u32 power_profile;
-> +	/** @mert_freq_cap_active: Wa_22019338487 min/max cap is currently in force */
-> +	bool mert_freq_cap_active;
->  };
->  
->  #endif	/* _XE_GUC_PC_TYPES_H_ */
-> -- 
-> 2.53.0
+> References
 > 
+>    Visible links
+>    1. https://patchwork.freedesktop.org/series/180339/
+>    2. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/index.html
+>    3. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-adlp-7/igt@xe_gt_freq@freq_basic_api.html
+>    4. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-adlp-7/igt@xe_gt_freq@freq_basic_api.html
+>    5. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-atsm-2/igt@xe_gt_freq@freq_basic_api.html
+>    6. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-atsm-2/igt@xe_gt_freq@freq_basic_api.html
+>    7. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-wcl-2/igt@xe_gt_freq@freq_basic_api.html
+>    8. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-wcl-2/igt@xe_gt_freq@freq_basic_api.html
+>    9. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-nvls-1/igt@xe_gt_freq@freq_basic_api.html
+>   10. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-nvls-1/igt@xe_gt_freq@freq_basic_api.html
+>   11. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-lnl-2/igt@xe_gt_freq@freq_basic_api.html
+>   12. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-lnl-2/igt@xe_gt_freq@freq_basic_api.html
+>   13. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-ptl-2/igt@xe_gt_freq@freq_basic_api.html
+>   14. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-ptl-2/igt@xe_gt_freq@freq_basic_api.html
+>   15. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-wcl-1/igt@xe_gt_freq@freq_basic_api.html
+>   16. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-wcl-1/igt@xe_gt_freq@freq_basic_api.html
+>   17. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-ptl-1/igt@xe_gt_freq@freq_fixed_idle.html
+>   18. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-ptl-1/igt@xe_gt_freq@freq_fixed_idle.html
+>   19. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-lnl-1/igt@xe_gt_freq@freq_fixed_idle.html
+>   20. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-lnl-1/igt@xe_gt_freq@freq_fixed_idle.html
+>   21. https://intel-gfx-ci.01.org/tree/intel-xe/xe-6279-a334437751e824069fca9dde813b6d0014f9a7a4/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+>   22. https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+>   23. https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180339v1/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
