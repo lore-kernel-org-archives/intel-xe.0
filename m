@@ -2,58 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52360606A32C
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 04:14:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zari9rWa
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6753F606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 04:27:18 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B50410E3F1;
-	Thu,  3 Dec 2026 04:14:06 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D5C0C10E3F1;
- Thu,  3 Dec 2026 04:13:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796271240; x=1827807240;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=8N65dsXLjvc7PxgvN6ZBfFaHd383n9pTTJH4mf+s8Nw=;
- b=Zari9rWaZCw/I4NaF6DTaQMZ5mKFa1Vp93yxULxA76nbqXgKgOvNL7ga
- dDSoV6xt4zPzQ42GgHPQuR716k5GHntOIDx72gKIGZC0Q9ZywCOB3Q2KX
- 9K9khroX/frCu1whthd3R63Ar194qrAtbGLbxC4TVuI9woMCrpJYmxqgT
- Tu/zVPDBWyj9DWt810UGGw3h2FrhaKAeEoaRrFrPpE7qu8WiHH8fQxeAD
- GaeZw945iI3JN1anZ4E3L4+y+mg/0xeDyK5y3vagWc5pQ+ZUPmJdVSOZt
- bfJUGh5WwLSNDs/e9U1epcq2jo4LY27IRyXBmj6JcwysQK7QtRtFi0npy A==;
-X-CSE-ConnectionGUID: ljRSG7L/QVO32cHAXUk6Ig==
-X-CSE-MsgGUID: GRmoAblATUCZ4eQeSo68sQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5097083"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5097083"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 20:14:00 -0800
-X-CSE-ConnectionGUID: yUL4qTT8SXSXPoBRzf/uHw==
-X-CSE-MsgGUID: 54fRej+hRQS52pd1YxNXXA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15454554"
-Received: from shawnle1-z890-eagle-wifi7.itwn.intel.com ([10.225.64.208])
- by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 20:13:58 -0800
-From: Lee Shawn C <shawn.c.lee@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: Lee Shawn C <shawn.c.lee@intel.com>,
- Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
- =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>
-Subject: [PATCH v2] drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
-Date: Thu,  3 Dec 2026 04:12:08 +0000
-Message-ID: <20261203041208.583013-1-shawn.c.lee@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203034645.582597-1-shawn.c.lee@intel.com>
-References: <20261203034645.582597-1-shawn.c.lee@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2B36210E323;
+	Thu,  3 Dec 2026 04:27:18 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A6FB10E323;
+ Thu,  3 Dec 2026 04:27:17 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4900927784714517725=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/xe3p=5Flpg=3A_Implem?=
+ =?utf-8?q?ent_Wa=5F14028597154_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Varun Gupta" <varun.gupta@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 04:27:17 -0000
+Message-ID: <179627203710.31432.13912233419161736913@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261203034249.908987-4-varun.gupta@intel.com>
+In-Reply-To: <20261203034249.908987-4-varun.gupta@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,50 +33,129 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-eDP 1.5 Figure 5-8 shows the CDS period as 2 x t2.
-Use it in the wake time calculation instead of 1 x t2.
+--===============4900927784714517725==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-v2: Add Fixes tag
+== Series Details ==
 
-Fixes: da6a9836ac09 ("drm/i915/psr: Calculate aux less wake time")
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
----
- drivers/gpu/drm/i915/display/intel_alpm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Series: drm/xe/xe3p_lpg: Implement Wa_14028597154 (rev3)
+URL   : https://patchwork.freedesktop.org/series/179488/
+State : success
 
-diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 105006ca6be7..897b24c7fafd 100644
---- a/drivers/gpu/drm/i915/display/intel_alpm.c
-+++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -92,7 +92,7 @@ static int get_lfps_half_cycle_clocks(const struct intel_crtc_state *crtc_state)
-  * The tLFPS_Period, Max term is 800ns
-  * The tSilence, Max term is 180ns
-  * The tPHY Establishment (a.k.a. t1) term is 50us
-- * The tCDS term is 1 or 2 times t2
-+ * The tCDS term is 2 times t2, it can be configurable
-  * t2 = Number ML_PHY_LOCK * tML_PHY_LOCK
-  * Number ML_PHY_LOCK = ( 7 + CEILING( 6.5us / tML_PHY_LOCK ) + 1)
-  * Rounding up the 6.5us padding to the next ML_PHY_LOCK boundary and
-@@ -111,7 +111,7 @@ static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state *crtc_s
- 	int tml_phy_lock = 1000 * 1000 * tps4 / crtc_state->port_clock;
- 	int num_ml_phy_lock = 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
- 	int t2 = num_ml_phy_lock * tml_phy_lock;
--	int tcds = 1 * t2;
-+	int tcds = 2 * t2;
- 
- 	return DIV_ROUND_UP(tphy2_p2_to_p0 + get_lfps_cycle_time(crtc_state) +
- 			    SILENCE_PERIOD_TIME + t1 + tcds, 1000);
--- 
-2.53.0
+== Summary ==
 
+CI Bug Log - changes from xe-6282-acd75be5933b65fbec28b648d318128a8b26593a_BAT -> xe-pw-179488v3_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (12 -> 12)
+------------------------------
+
+  No changes in participating hosts
+
+Known issues
+------------
+
+  Here are the changes found in xe-pw-179488v3_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6282-acd75be5933b65fbec28b648d318128a8b26593a/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179488v3/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * Linux: xe-6282-acd75be5933b65fbec28b648d318128a8b26593a -> xe-pw-179488v3
+
+  IGT_9223: 9223
+  xe-6282-acd75be5933b65fbec28b648d318128a8b26593a: acd75be5933b65fbec28b648d318128a8b26593a
+  xe-pw-179488v3: 179488v3
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179488v3/index.html
+
+--===============4900927784714517725==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/xe3p_lpg: Implement Wa_14028597154 (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/179488/">https://patchwork.freedesktop.org/series/179488/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179488v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179488v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6282-acd75be5933b65fbec28b648d318128a8b26593a_BAT -&gt; xe-pw-179488v3_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (12 -&gt; 12)</h2>
+<p>No changes in participating hosts</p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-179488v3_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6282-acd75be5933b65fbec28b648d318128a8b26593a/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179488v3/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6282-acd75be5933b65fbec28b648d318128a8b26593a -&gt; xe-pw-179488v3</li>
+</ul>
+<p>IGT_9223: 9223<br />
+  xe-6282-acd75be5933b65fbec28b648d318128a8b26593a: acd75be5933b65fbec28b648d318128a8b26593a<br />
+  xe-pw-179488v3: 179488v3</p>
+
+</body>
+</html>
+
+--===============4900927784714517725==--
