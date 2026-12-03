@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECBB606A32C
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0400606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=di+IMmfu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ESlZV20G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C54641128C1;
-	Thu,  3 Dec 2026 13:31:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DEBE1128BE;
- Thu,  3 Dec 2026 13:31:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 60B451128D9;
+	Thu,  3 Dec 2026 13:31:38 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E9491128D4;
+ Thu,  3 Dec 2026 13:31:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796304685; x=1827840685;
+ t=1796304693; x=1827840693;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=ZlPOv5u/M4caUafQSyYcRBfURmhoXXj+9kNwzZFajSI=;
- b=di+IMmfuZ2teYj2oBP3C+JcYTkst1Eoc+MuW6mSYqhxdZyAG1I7teLD8
- flOpmucrVkvs2d0RPk1b1Z4OeMhVZ3UOkPUa56ScW2X0RTOrxjMBTbxOr
- 0dUrxs8tJqZmtrq0Q1To0f1iL6KdqaYgq3I8HinLVS0iPy0PdwFfAQrEc
- +dy53MiXwta5ttBSJxPV7qAS3hlB0UorWHpZuiouX+AxIkP5s5vtcad5a
- 0eeQbvvbL/GAIiZCQePoUB9ufQMkOsK/yd3JIR/uQW6qCYyWKuAkxwlzU
- j23Ol9DU0ePfcBSSAsKB5Tc63CeXRIiUB4bOb7r3wuWKYjk5joiMvGaIu Q==;
-X-CSE-ConnectionGUID: Eszaa1w8RmGkED8ttBJ+aQ==
-X-CSE-MsgGUID: H+nIyfxuT0G66ng53cwMdg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="17971"
+ bh=irKJiunz9KIZaBtcVIglgyKc8icydGDz72S0MuyO6Kk=;
+ b=ESlZV20GyM8KqdP0EGzTwd+iA9uylcFoCHN+WzzzqPj1J01CnfpGOd6+
+ bkn0OFwcRf8GaGbUoBCWRNDV2dIW5BXEiq7GRKauNzd9+g+F4J0MeMhIx
+ Xz+HtaYBc482lN9CycfmHBwowDQIBROotkcbrNBKO3pQ2uUSGiEMXMYYx
+ 9Bp8eeWiDw/uxjV94WJnPZ0ORNn8XAQh+fzOvtzcYjUQLbCybJdasjaM7
+ o7TEJzruSSwlHv8WH6HCREknIAK9qKsG1kZBSUeC8P9p8+SQJYRXUm15V
+ gZScrWS5u0asVoOzHBUl6wmBUickDoY8xd5MDsDVj9fLSuAyq1JbwiLOw A==;
+X-CSE-ConnectionGUID: hYjRW7lORmekr1ooJpJM3Q==
+X-CSE-MsgGUID: LDMLQskWRr+y/QSiVJawhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183672"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="17971"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:24 -0800
-X-CSE-ConnectionGUID: evLyBNkbTEK/mY43BdUoIQ==
-X-CSE-MsgGUID: gXQMyGNlS9GdhCS965xrow==
+   d="scan'208";a="5183672"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 05:31:32 -0800
+X-CSE-ConnectionGUID: sRsuEHx+Tc6D3wI9wsqsFg==
+X-CSE-MsgGUID: 3oJ9iVExRn2eQ4Gjmibyzg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13735065"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="15564855"
 Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.244.132])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:22 -0800
+ 03 Dec 2026 05:31:31 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: jani.nikula@intel.com
-Subject: [PATCH 3/8] drm/xe/display: remove xe display kunit tests
-Date: Thu,  3 Dec 2026 15:30:55 +0200
-Message-ID: <51da7e0cbdbf61e8a5671e0085cc16b7bcdea97b.1796304421.git.jani.nikula@intel.com>
+Subject: [PATCH 5/8] drm/intel-display: use intel_display for TRACE_SYSTEM
+Date: Thu,  3 Dec 2026 15:30:57 +0200
+Message-ID: <88badf6c8ea812cb146ad86dbc933a0b18cdf268.1796304421.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796304421.git.jani.nikula@intel.com>
 References: <cover.1796304421.git.jani.nikula@intel.com>
@@ -72,89 +72,28 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation for creating a dedicated display module, remove the
-display kunit tests from xe. They were duplicated between i915 and xe,
-and still remain in i915 after this, and will be migrated from i915 to
-the dedicated module in subsequent changes.
-
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp_link_caps.c   |  7 -------
- .../gpu/drm/i915/display/intel_dp_link_training.c   |  7 -------
- drivers/gpu/drm/xe/Makefile                         |  3 ---
- drivers/gpu/drm/xe/display/tests/Makefile           | 13 -------------
- 4 files changed, 30 deletions(-)
- delete mode 100644 drivers/gpu/drm/xe/display/tests/Makefile
+ drivers/gpu/drm/i915/display/intel_display_trace.h | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
-index abec3e2519ca..f8b7a23987b7 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
-@@ -1306,13 +1306,6 @@ const struct intel_dp_link_caps_test_ops i915_display_dp_link_caps_test_ops = {
- };
- EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_caps_test_ops);
+diff --git a/drivers/gpu/drm/i915/display/intel_display_trace.h b/drivers/gpu/drm/i915/display/intel_display_trace.h
+index 0cd1eed0bccf..8c9bbbd25ab3 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_trace.h
++++ b/drivers/gpu/drm/i915/display/intel_display_trace.h
+@@ -4,11 +4,7 @@
+  */
  
+ #undef TRACE_SYSTEM
+-#ifdef I915
+-#define TRACE_SYSTEM i915
 -#else
--
--const struct intel_dp_link_caps_test_ops intel_display_dp_link_caps_test_ops = {
--	INTEL_DP_LINK_CAPS_TEST_OPS_INIT
--};
--EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_caps_test_ops);
--
- #endif	/* I915 */
+-#define TRACE_SYSTEM xe
+-#endif
++#define TRACE_SYSTEM intel_display
  
- #undef INTEL_DP_LINK_CAPS_TEST_OPS_INIT
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 1efc78b329a6..5b84694f7f82 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -2841,13 +2841,6 @@ const struct intel_dp_link_training_test_ops i915_display_dp_link_training_test_
- };
- EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_training_test_ops);
- 
--#else
--
--const struct intel_dp_link_training_test_ops intel_display_dp_link_training_test_ops = {
--	INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
--};
--EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_training_test_ops);
--
- #endif	/* I915 */
- 
- #undef INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index acd32476356c..481f037df053 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -384,9 +384,6 @@ xe-$(CONFIG_DRM_XE_DP_TUNNEL) += \
- 
- obj-$(CONFIG_DRM_XE) += xe.o
- obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
--ifeq ($(CONFIG_DRM_XE_DISPLAY),y)
--	obj-$(CONFIG_DRM_XE_KUNIT_TEST) += display/tests/
--endif
- 
- # header test
- hdrtest_find_args := -not -path xe_rtp_helpers.h
-diff --git a/drivers/gpu/drm/xe/display/tests/Makefile b/drivers/gpu/drm/xe/display/tests/Makefile
-deleted file mode 100644
-index c71686458072..000000000000
---- a/drivers/gpu/drm/xe/display/tests/Makefile
-+++ /dev/null
-@@ -1,13 +0,0 @@
--# SPDX-License-Identifier: GPL-2.0
--
--subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
--	-I$(srctree)/drivers/gpu/drm/i915/display/
--
--# Rule to build display code shared with i915
--$(obj)/i915-display/tests/%.o: $(srctree)/drivers/gpu/drm/i915/display/tests/%.c FORCE
--	$(call cmd,force_checksrc)
--	$(call if_changed_rule,cc_o_c)
--
--obj-$(CONFIG_DRM_XE_KUNIT_TEST) += xe_display_test.o
--xe_display_test-y = \
--		i915-display/tests/intel_dp_link_test.o
+ #if !defined(__INTEL_DISPLAY_TRACE_H__) || defined(TRACE_HEADER_MULTI_READ)
+ #define __INTEL_DISPLAY_TRACE_H__
 -- 
 2.47.3
 
