@@ -2,59 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED9A606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 17:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74413606A688
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 17:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dgEnMiHA
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RnoBY5dk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 870A2112AA7;
-	Thu,  3 Dec 2026 17:45:15 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C853112AF3
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 17:45:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796319909; x=1827855909;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=CQJDRaogcGv/NZMoXJAQTS9apfY5cwYY8YoZbtk1l50=;
- b=dgEnMiHAySbk63vd5T+WY6D/pH38iTKnaPewydHN+WT5WzaS5DXB/3AF
- 039TEKf8buxXWWCW68KNxKb1iO1QGeyvXuS8sytCT04D0my+HtE2epz3D
- yVlfmzTKT1sh54RMIzo3gi2QL7qHbNfO6ReECGvbYDrBcPADx1dG4h4ui
- pj3bWd92dWQKi/xbwLCRhhHsMiqpSdUxJX2VP++a2Kk5LCE4NCxLxn0n3
- geUEBc8oexRsg48UsgzllIcQCbox1oI+qxo9YE5+jl47i79XorF/t/dCM
- LIcsp6wk+fu34LQaUc5Vin6z7kGFlgqp7qwW+8HHH33JDgLleSloeS4RM g==;
-X-CSE-ConnectionGUID: 6GShZmg/Sh6hAdcWwyoS5g==
-X-CSE-MsgGUID: gmf70uChT0KBs42uA/wAwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5306584"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5306584"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 09:45:08 -0800
-X-CSE-ConnectionGUID: GTQiqa+1SR++3tndURY8Fw==
-X-CSE-MsgGUID: YkxxVTpFSq2eURJD4SedIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13662533"
-Received: from psoham-ms-7e03.iind.intel.com ([10.223.55.64])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 09:45:06 -0800
-From: Soham Purkait <soham.purkait@intel.com>
-To: intel-xe@lists.freedesktop.org, riana.tauro@intel.com,
- anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
- badal.nilawar@intel.com, raag.jadav@intel.com, rodrigo.vivi@intel.com
-Cc: soham.purkait@intel.com
-Subject: [PATCH 2/2] drm/xe/ras: Use RAS config command for USP AER downgrade
- in passthrough
-Date: Thu,  3 Dec 2026 23:14:52 +0530
-Message-ID: <20261203174452.1398280-6-soham.purkait@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203174452.1398280-4-soham.purkait@intel.com>
-References: <20261203174452.1398280-4-soham.purkait@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2942F10E99C;
+	Thu,  3 Dec 2026 17:57:41 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 778B310E922;
+ Thu,  3 Dec 2026 17:57:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
+ From:Reply-To; bh=qA+54ysYd9akq/rOR7HMWxgbzOHCHEeB1hbJTz37YDo=; t=1796320649; 
+ x=2111680649; b=RnoBY5dkbyGIvxugX30zmb5lo4WJ8nOF0wG82kyEAtxAPYOSCcWS2gf2jL8E4
+ mvCFd5yKDYnNUlhHt6qkVJ410z6SqX4r4ZQynrk4QgkP/26+8CcqYLDIpKmnfkt4Eujg0zeCEzcbb
+ vI5rVp2qMWHDw5Z9GW7cmVP4QbjENnLaENtJUhAicllpmxoHFeMmQdFdMGjGzl/K/urXnk57hZTX9
+ o7SnVherz9kGfqelk0NW10cCCYNPsJHTKOKOBwoppMBTiWy1739Ix26Q6aoawsEp0CCldp8WckgdV
+ A27JfBA3za8s9FnRark4rQV+lGFgOUMRsMIlavNSF+YB57fKJA==;
+Received: from [81.79.79.1] (helo=localhost)
+ by fanzine2.igalia.com with utf8esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <tursulin@igalia.com>) id 1xZB3c-00000001kvk-1xgo;
+ Thu, 03 Dec 2026 18:57:24 +0100
+Date: Thu, 3 Dec 2026 17:57:23 +0000
+From: Tvrtko Ursulin <tursulin@igalia.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>,
+ Lucas De Marchi <lucas.demarchi@intel.com>,
+ dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-intel-gt-next
+Message-ID: <axGtg4R154GO8PXp@localhost.localdomain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,109 +57,78 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the device is used in passthrough, the USP is not accessible, so
-the Uncorrectable Internal Error cannot be downgraded to non-fatal by
-programming the AER registers directly.
 
-Detect the passthrough case and request the downgrade from the system
-controller, as already done for the non-native AER case.
+Hi Dave, Sima,
 
-Signed-off-by: Soham Purkait <soham.purkait@intel.com>
----
- drivers/gpu/drm/xe/xe_ras.c | 50 +++++++++++++++++++++++++++----------
- 1 file changed, 37 insertions(+), 13 deletions(-)
+A few cleanups landed since last week so this is the last drm-intel-gt-next
+pull request for 7.5.
 
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index a4bdd6f8125f..974c780a67bf 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -6,6 +6,10 @@
- #include <linux/aer.h>
- #include <linux/bitfield.h>
- 
-+#if IS_ENABLED(CONFIG_X86)
-+#include <asm/hypervisor.h>
-+#endif
-+
- #include <generated/xe_device_wa_oob.h>
- 
- #include "xe_assert.h"
-@@ -539,35 +543,55 @@ static int ras_config(struct xe_device *xe, enum xe_ras_config config,
- 	}
- 
- 	if (response.size)
--		xe_dbg(xe, "[RAS]: %s config %u, data (%u bytes): %*ph\n",
--		       action_to_str(response.action), response.config, response.size,
--		       (int)min(response.size, sizeof(response.data)), response.data);
-+		xe_debug(xe, "[RAS]: %s config %u, data (%u bytes): %*ph\n",
-+			 action_to_str(response.action), response.config, response.size,
-+			 (int)min(response.size, sizeof(response.data)), response.data);
- 
- 	return 0;
- }
- 
-+static bool xe_run_as_guest(void)
-+{
-+#if IS_ENABLED(CONFIG_X86)
-+	return !hypervisor_is_type(X86_HYPER_NATIVE);
-+#else
-+	return false;
-+#endif
-+}
-+
-+static void ras_usp_aer_config_mailbox(struct xe_device *xe)
-+{
-+	enum xe_ras_config config = XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL;
-+	int ret;
-+
-+	ret = ras_config(xe, config, XE_RAS_CONFIG_ACTION_SET);
-+	if (ret)
-+		return;
-+
-+	/* Read the configuration */
-+	ras_config(xe, config, XE_RAS_CONFIG_ACTION_GET);
-+}
-+
- static void ras_usp_aer_init(struct xe_device *xe)
- {
- 	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
--	enum xe_ras_config config;
- 	struct pci_dev *usp;
- 	u16 aer_cap;
- 	u32 status;
--	int ret;
-+
-+	if (xe_run_as_guest()) {
-+		xe_info(xe, "[RAS]: running as guest, using sysctrl mailbox\n");
-+		ras_usp_aer_config_mailbox(xe);
-+		return;
-+	}
- 
- 	usp = xe_pci_get_usp_dev(pdev);
- 	if (!usp)
- 		return;
- 
- 	if (!pcie_aer_is_native(usp)) {
--		config = XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL;
--
--		ret = ras_config(xe, config, XE_RAS_CONFIG_ACTION_SET);
--		if (ret)
--			return;
--
--		/* Read the configuration */
--		ras_config(xe, config, XE_RAS_CONFIG_ACTION_GET);
-+		xe_info(xe, "[RAS]: USP AER is non-native, using sysctrl mailbox\n");
-+		ras_usp_aer_config_mailbox(xe);
- 		return;
- 	}
- 
--- 
-2.43.0
+Apart from a security fix for read-only userptr objects, there are
+improvements and fixes to large object allocations and shmem folio code,
+and finally some stolen memory selftest improvements and fixes too.
 
+Tvrtko
+
+drm-intel-gt-next-2026-12-03:
+Driver Changes:
+
+Fixes/improvements/new stuff:
+
+- Reject relocation writes to RO userptr (Joonas Lahtinen)
+- Fixes and improvements for large object allocation and folio handling  (Krzysztof Karas)
+
+Miscellaneous:
+
+- Stolen memory selftests fixes and improvements (Sebastian Brzezinka)
+The following changes since commit 4e9db08db75f55c920986ac929cfd82a4ee99f41:
+
+  drm/i915/gem: Reset err for each fence entry (2026-10-29 09:40:26 +0100)
+
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-gt-next-2026-12-03
+
+for you to fetch changes up to 71c055728b729a412e71d38daad6e1baf4739d7e:
+
+  drm/i915/selftests: take error_mutex in stolen reset test (2026-12-02 16:47:10 +0100)
+
+----------------------------------------------------------------
+Driver Changes:
+
+Fixes/improvements/new stuff:
+
+- Reject relocation writes to RO userptr (Joonas Lahtinen)
+- Fixes and improvements for large object allocation and folio handling  (Krzysztof Karas)
+
+Miscellaneous:
+
+- Stolen memory selftests fixes and improvements (Sebastian Brzezinka)
+
+----------------------------------------------------------------
+Joonas Lahtinen (1):
+      drm/i915: Reject relocation writes to RO userptr
+
+Krzysztof Karas (6):
+      drm/i915/shmem: Validate max_segment
+      drm/i915/gem: Count mapped pages in a folio
+      drm/i915/gem: Free sg table on failure to acquire second folio
+      drm/i915/gem: Pull out size validation into a separate function
+      drm/i915/gem: Read and shrink memory in a separate function
+      drm/i915/gem: Remove iterator and use while loop
+
+Sebastian Brzezinka (3):
+      drm/i915/selftests: Fix unlocked mm.stolen in reset selftest
+      drm/i915/selftests: Limit stolen reset test to usable stolen
+      drm/i915/selftests: take error_mutex in stolen reset test
+
+ drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c |   4 +
+ drivers/gpu/drm/i915/gem/i915_gem_shmem.c      | 169 +++++++++++++++----------
+ drivers/gpu/drm/i915/gt/selftest_reset.c       |  52 +++++---
+ 3 files changed, 142 insertions(+), 83 deletions(-)
