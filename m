@@ -2,159 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B67606A680
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 18:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C535606A330
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 18:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HztJwFaI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EMpqYKwY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2035E10E9F1;
-	Thu,  3 Dec 2026 18:14:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30C1710E7D4;
+	Thu,  3 Dec 2026 18:14:57 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E381F10E7D4
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 18:14:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 036A210EA58
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 18:14:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796321681; x=1827857681;
+ t=1796321691; x=1827857691;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=2P4clupGaXBEiCkEb5EKKA2QawbG4BAcL2USnFADaQM=;
- b=HztJwFaIu6Jj12Yuzc7ha/qwkgiw+IyiafmG30iBCNpyA2dY4xZIrf29
- /S+XADEx9obzJefv4Nk7221Ja9OKg1wUaa8NNKNobrS4BCN5g5mov6kBL
- laNWHup3+ZjKHKEJgTAvusj9HJLsVdlOuchh+7jXRmvcbn1okH9wJnA61
- EADeI2pwAhOyIj+f9gdJqdbWYNYQ2YCMPt33XAyWxOviyNSK2/JZZKPqz
- Ei3bExSpdV42cqZkWbEXvGBia6NlOT6+GZMyQuKl7/YNXFWE4J72EEHB5
- DmqpUEHDPRHOw7rmSRNuRXhpdorRmQVteofdQtJ6ee8BdgnN4ZmUIM6cW A==;
-X-CSE-ConnectionGUID: 46mV1KWpSu2mwsHkoufbrA==
-X-CSE-MsgGUID: 1uWSCV1BRnKxdTIfbFskmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5148387"
+ bh=sRmLowET+HgfjTX20ZLLv5g15VJJ4I9bjQWZwYrRzRw=;
+ b=EMpqYKwY7bW4+aOt49MQffR6XR87oi/1hKZyvbYVtJy4wLRcUjr9nv10
+ CHVj/FVud0B8ymBvZiXeZ4bPVswrFc70QMexxp48xECf08b9X5yBaBWHk
+ ADxHC/FuOXTFUYuJbBMnpKUWvMhy4hxn37DkXZF1/773rdBQs4kY4NBxs
+ 3cs2fo8+xbksE8X11ncNuRm1fnhHoPjPUkkU8+zIZGRfHGpBc+1wwDq3y
+ OcYJPViMAiPl07MmLVcfKEshOValP29oLjscrJYHjfRWTdtqPsA5z/J4x
+ xfx81OKxHKkOtEHI/zClKTmViml+oMWz8TFdq180X8u0yZrjw9gUN4mz4 A==;
+X-CSE-ConnectionGUID: qwM4K87YRx+4jAExloqDHQ==
+X-CSE-MsgGUID: 5ieCGunEQQeFlHPaGhf4QQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5148516"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5148387"
+   d="scan'208";a="5148516"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 10:14:30 -0800
-X-CSE-ConnectionGUID: SJxs67QqSQagpG82idhwcg==
-X-CSE-MsgGUID: kQTvJ7CWQcmL4l0V8jPnyQ==
+ 03 Dec 2026 10:14:50 -0800
+X-CSE-ConnectionGUID: x2FLg/wfSj6CRKiTxR7D/A==
+X-CSE-MsgGUID: gbMkla8+RMqjEGRh2bWFdQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13877108"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+   d="scan'208";a="13877376"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 10:14:30 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 03 Dec 2026 10:14:50 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 10:14:29 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ 15.2.2562.57; Thu, 3 Dec 2026 10:14:49 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 10:14:29 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.31)
- by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 10:14:49 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.70) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 10:14:27 -0800
+ 15.2.2562.57; Thu, 3 Dec 2026 10:14:49 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nnExihfYbckv/2avMTABu5cQYzGHDhnKb4rEUnsiFM5hxZKrhQ3rTIpCjTgKotDmiDbLz9A/JR6r9NDZqkqZwgs3eUz3KMt8pFM7pMCzZ6xciaq6WY8wZHEOWxf7+4frPEMjetrAnWnvm1DmtGBQf2f4GNBTKeyCtlQhQiAwpRVk4NO+10ayzi0HzovIbFpzfS7GdSxUd1wZPaz6JZ7bU1eVrLR65l1FeuxTixf7h8v3D7ofMBKXkM3iY9aqP4XFdW+oeFp9d97NHr3y6yLLP1ihhorT2y6qPBKvOpIDxotvZU7dPHnvS+3Oc6g10B8SMsVpbv4K9szE0QcMwXY7kA==
+ b=Jpg/wElV6OLoVE7FADGT7yIMmyEvz2GYR9GCfhBd+ztsoa+6PMdy8dCyZgb+0ZF2fRhdhndndOqHDmNtwDshaQvj7vsDVk36PHyX0xPnme/MLHrTXJKj7aDNq69OfdNxLhl5Pe8dW/AwJW1fr/EbBSfIFPSp4se56eoonIKyItdWqBrqhpXyGqzRv9wG+dbjoGDz+hdyflsolrxFNIbJj6iPtDmzpwDn+K4NJRsKyzTHDSF1Md1bMxKz3UHbG/knVo5xdtdZJjmmrifbgH3s3Sgd5JCR59zNKVgjLLzOGZIQFqW2/Ff+1ix5UL9Y4qiGpLHxcF2/8+aasw2Q15LFSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2P4clupGaXBEiCkEb5EKKA2QawbG4BAcL2USnFADaQM=;
- b=Dm6ywwnqSgshA2qd42fJNRXTrMJ9duGFs4DnT1gBSNXKm69QRrlBlLYToi6OtKpMM+p6xiK8xvycDYbHn4LL9bfMZjXQYlRTi9i3MM9YWdPxOFL0H2TCVp5XNkSeefOy5y4bHCjrdoLY54GJLXUNkJtEVdnkBvpPf7QTWpeo+c/jewE6+4ZpgzdalpXGkpwNNhr9bh3wMIPq8yU47IwS/uE9d6k8rgXX16XXb3qg4Fcp10YnNoghQicHxz5bVKKUUeiVdwjtdT9hXBglda9rSgHJsXmxD4GeD48JcQPdOtCOscUnAZ0ndz2mhEYDj2LOVvcLLW6BaAlkrSHSemGH/w==
+ bh=sRmLowET+HgfjTX20ZLLv5g15VJJ4I9bjQWZwYrRzRw=;
+ b=nVB7XxPt83KMIjH0o81vzQSfNI6xtkZwjAeYhQ4MYDPFWv+ZGx0/s8i/Ranol4pWZMoauZ5kJ16/JuS5kd/0sUs9v+iN/2RJStFOMiBffQ690/yIJCd5arDtpWtk6kKE64VDoHhBD/1MHFXTfjFxEfvek5RQNN+l9+JJytix/GN9eYPvu+oKlazs8PKJM+5C6j6qm1S3I4tSspwX3lXf4KJElm5+CxtE9JbjVeyOB96p9LbegO1MC6xd+RIxKa25HwXmNL1D2ntq4Qdyi/ltkAGbvkYc7G/FBoAXH+qLpLMyflwmDhqNErL20ckl40Gl/paSmICKgnA7kx45pDTp+A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by SJ0PR11MB6624.namprd11.prod.outlook.com (2603:10b6:a03:47a::6)
+ by IA1PR11MB7824.namprd11.prod.outlook.com (2603:10b6:208:3f9::15)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 18:14:25 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 18:14:33 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 18:14:24 +0000
+ 18:14:29 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>, "Matt
  Atwood" <matthew.s.atwood@intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
  Satyanarayana K V P <satyanarayana.k.v.p@intel.com>, Tangudu Tilak Tirumalesh
  <tilak.tirumalesh.tangudu@intel.com>, Varun Gupta <varun.gupta@intel.com>
-Subject: [PATCH v2 2/5] drm/xe/ggtt: Align shareable GGTT nodes by GGTT address
-Date: Thu,  3 Dec 2026 19:14:05 +0100
-Message-Id: <20261203181408.362175-3-piotr.piorkowski@intel.com>
+Subject: [PATCH v2 3/5] drm/xe/tests: Test shareable GGTT alignment by GGTT
+ address
+Date: Thu,  3 Dec 2026 19:14:06 +0100
+Message-Id: <20261203181408.362175-4-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203181408.362175-1-piotr.piorkowski@intel.com>
 References: <20261203181408.362175-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0003.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:3c3::15) To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: DU2PR04CA0190.eurprd04.prod.outlook.com
+ (2603:10a6:10:28d::15) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|SJ0PR11MB6624:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d4ea129-eb84-4dee-738e-08df516942ee
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|IA1PR11MB7824:EE_
+X-MS-Office365-Filtering-Correlation-Id: 87b99236-b313-4764-3d39-08df5169457c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|56012099006|10067099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: GU3JwFLNZ/4wPQZufj6UvyYi6N7whtQbVyCNtOd++/cnjNmLS8yvca7wyJE7raaGmwgCmJDM9LnkHTeUb1lJwgQiwZ8o4EKsR8mg0UGHfqgDZYRGlOJIWqVIDrszq4LiKOvla7WSoWCeC2QxTgw/wvt970t8x1q8Os3ZQ44NI3C2PQlDrz+A9kmqxzIUMk5KELVdxqkiSUeH8Q7iMz379OtTCv7hYel9s/Ue9LFIRqsAy/j/uHUmATYAVM2f7gacapm6CXwsw1dUSpj2Qbss5MC9KF3y0+XRCh0lu66XLoBxntSJVHDr8Gg833p2i9DM3Xaa1/wE9uVBcypOFGB8i/Z+sz62NM3RrzRuwjNHyzUjXQs2Dvhcb5d+yEs8u6mWClHHHH4fb0FxvpOYDOjmc8TwxTK/py16BSOsHQ7BCpJBs+Rdw6m7pOxi0VvnOnNYuFvzYNOrVbo0m25Mfhl80ijbVMFr+ucP+I9HzRsfiztwvT9yPHjSp2iseaUJw0M5Qq3uelzyjPwre4M1ZzAbxWoZFZSWVbLhjHWnf4k4dZbvYsX3b2WUA45hMsXZiCgkCv0wntFsacVgoFs5jk9CdYWDTUVgYFjYzDhh14yvxgCSlDXm31TR1XdZ3Gpt0LKW6SokeKNyLfFk1pyJrFEcxFpuNqbeVtA0uIq+MMf0qNo=
+ ARA:13230040|366016|1800799024|376014|23010399003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: BkVVkg/XT2TZwAlEJ4KzA/8MJtg0kitZ4RbAAB1/O9sk8XNbp/oYt9b++th3KY42uBcJpLEfEzO01e9gioLq/H/4KgEceXcGCRzi1HIXswGfTuqub2ouKzb3PD0TamYdgbYbjHUcleCluK4RzX5/R0twLPVRK5QBecHZxd8K8Dj3ziJljzA+0M7bKtEULiMDZwC+NVgsDOaVJzHj3TiMnNCIuHhPZ9ZgSD9jHNKNwlt4q5Ujt3/WQCizlHA9fYZkFi5swhxKWZlbqOLzyI7C2WjN9mZLm3OZ5ptZN/1N+iyvpmGFGL1NzEuZdWIPrimmHpvcKE6xW1hfuHp9uYFXbLdbWYbWVn/Y3BTcblePg5dv08FJwGayvq3d8E3UwPa8CiDldC6LcYtHoZhzzokuKtAv3b0BM4DxkYG6CZGI99W43RkcKAVtYoLxNx2ybB4NO7ge6OUhjDpiU784ysFktL88ChdILG3sZKdTQNzGsgG1b6ixvIyJuU+EgcDVvBBI9hFrXPy5w6qa+jcOgp84AI31830seQF4o1OBocdjAyh91BFSG2XWeKRESoVS4DBr8zHcXXNoghkKtGfdxiGmZ3GDWsSaWVug42qV1FaT+/iP+G7kKwnJyyJHecR2YWuUzKkwEXg0fv0NdM4osAYuKtI7rVmciH7iusCV4S5LP7w=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dGQ2UkFOVzBCK0k4SU8rRnA2U00zWlhtY3BSTnV4R1VJNDFiNk8vQTRKOG9m?=
- =?utf-8?B?QzdoVDZzYithVVNwTDNJOEJtWFNQWEVBNmtSdXQzMFpZN2pqOXpXaUVYeEdz?=
- =?utf-8?B?RjR3RXhNY3EwU09MNzVmeGN3S2RXVXc1WkptVzkvQmpHSFhHSjBmU3hmSlpU?=
- =?utf-8?B?ZDZvL1JZS1JiUmZ0SEQ1a0xLOFJKbXhGR0RMdGllVU5SMXBhNVU2Z05STlZv?=
- =?utf-8?B?QWgwYXhFNWkvRmN6Ukl0bmlDWENmVzRQR3NlZktWblhZeXh0UVZHYUNYdHhH?=
- =?utf-8?B?bytpRDlvS0xmQnIyTmVoZ3BaMFhRQ0JCc2w1dEdSckdTTGlYenlXN1c3ZzZn?=
- =?utf-8?B?YWE3VDdzd3ZuVHFVTVo4MnEzRFFFU2Z4TDgzZ0JiTjM5V0ZjSURTTmF1K2J2?=
- =?utf-8?B?WG5hN0lnS2lkeG1QZ3Zna0dQZ3hTLzRJVjdLdG1GcjhXMjBjTStvUjUyVDVY?=
- =?utf-8?B?alhpWEltaVptU0Qya2twOC9XTmpPUFpkRUtuWXUra2ZDbHRPYUpyVytYMzJR?=
- =?utf-8?B?NEZTWU1rdFVoaHVuYkd6OWoraWZ5U2pVZDVyeEJnalIxMkNHcllHMGFkVmw0?=
- =?utf-8?B?d3JmQ3BTYlQzVnlJaUU5aWhEalp0OHgxRUprTlplSjBBZU56d2MvaFRxLzhF?=
- =?utf-8?B?MnFhemZCZ21iQ3N5RXpKSEtRSEkrRVg0MGdpSTRsWko3MVRtbytXNGFlN0gy?=
- =?utf-8?B?aHNHbERlWElMOWkxU2sxYnFvUTl2UDRCUTdxZzdMbnBSc291OUlTNW5tTi9D?=
- =?utf-8?B?N1cwU3RLQVJsWmdVZFFXRGtOSUs5UlhSTW51YUpNaGsvVW4zY3lXaGR6dWlk?=
- =?utf-8?B?TGNmNjVWT3hXSCt2amp4QTc5aTJJb24rWE1NcElYakhSM01yZnNNd0ZoWEFC?=
- =?utf-8?B?dmpKeXY2UTMvV1FFYVFPT3NhMENTVk5wOTd5a1NBTEloak83SmgzZENIQjF0?=
- =?utf-8?B?ZE1EMlpJNit3cGdXdmlWQWFzdG1oTCtodTkyTm9DTFhtcUhTa0FieFJYaU14?=
- =?utf-8?B?ZHJ0bG02dGxaN3dJS1RGL0V5NXFnWnMxOTNMRnA0anhZQlpPQ1dpZ3EyVVFu?=
- =?utf-8?B?a0NPeFF0eDJXdURrMWNtNVYxUDdYcnl0ZHpEcjFFVEVIMmcxR05udkpXNU4w?=
- =?utf-8?B?eXdjeWFDY2l4bG9TSmd3Z3lXbGl4SWlTTGVBdU5KT3ZZV2xSWVFmVEFtNFYz?=
- =?utf-8?B?THQ1S2p3RW4xYjg2Wkd3Q3JJR2lKb1VFNEZvdER5TkliMU82Zm9uWlU4Kyta?=
- =?utf-8?B?VTdpYjBqWitCUmE3ZUtrcmc5VWZqYnpYcmFjNXAzNG1QNWxlMkhJV0lpK043?=
- =?utf-8?B?Wk4rTHFwdWxVZW9VMEE3QW5qSEVJKzNIbmxPRG02b1BlTnZBYU1NUkpTalpm?=
- =?utf-8?B?dzlVMDRmcWdBODBadmF1UVRoVXpIcS9UaFZtcnB5Sk13Z1crYllEVlJjTjhZ?=
- =?utf-8?B?OUMvWnQ5cEMzRXpFUUN4ZGd5U2U0MXV3TFFoSFJiOU1QdE9GcWpVMi9yazg5?=
- =?utf-8?B?YVNicHlaMm1SbXB5cTJ3YzZUeGxJUXlFc2kxSGxUell5YnBYZzlzN1lQbzZU?=
- =?utf-8?B?NnBHajZ2b1dSNjA4SjgrZzRESGx0WXVLUjl5WHlTUEV4NGNITUpOMGQ5MDZM?=
- =?utf-8?B?VnVsMnlKNURXb0tLMXRSUmhtSUlYMmFkUzlBTVM1dldOWVhzREJsK1hUbVov?=
- =?utf-8?B?am9OVCtaQzJJQnEzZHBBY2lKTktNb2ptWjhjYnRYRXZXN21zTjFwVi9uckFE?=
- =?utf-8?B?SVQ4WVhMK2tKNFYvSk5Ua282ak02dWhqSEErTGk1MjV2NkhZa3Aya2t2NXlI?=
- =?utf-8?B?cjdBUnpvSGk4VlRQQjQxTW1qNnhyYXRhR3NESzU5QXNSMXdrNmtub1hFZGRU?=
- =?utf-8?B?TDc4cGNWQnBqSGVROXBMWXJBV2szcUl4NEg1Vmh2Rm0xQkRWTk9Wc2ZLVXps?=
- =?utf-8?B?SDkrU0hRVU9jaEZCd1lneWt5N295VkNURUMzREdabHRGT05ZM0N1Z0J3dnZ1?=
- =?utf-8?B?M3Z0OWdxVjBlVm5PSitLZHNpNE1OR2grcVZHR3F3RHg4WjJPeWk4ZHZRUzJC?=
- =?utf-8?B?UTZJbkJXY2o4WkFORFV5Y3JPVG9ad0U2akJzSzRiWER1ZTRmbnVxcWVNNEhC?=
- =?utf-8?B?cjJEMWNvVGd4THg4Q2ZuRzBFRWk5VEs3bDN6U2xKRHVjQmRzWXJhODNnN051?=
- =?utf-8?B?K2I2cThoZS93bytlZFpUQkhCbFJ0NjhOSXhWaUVubTZ4bXorTEZKbEhsaEhY?=
- =?utf-8?B?bjZIR1R2dEpLcnl1YWpTMXdRSzkzNUdiLytJTWhwTmxRdVJMcjVFL3VsVkdr?=
- =?utf-8?B?UEo4L1RDclN2TnoycEJaRlU1M2NZbFFraGNwaWNLeEtzK2ZldHY5Z3YyZXR3?=
- =?utf-8?Q?YYWaSBR1ovnEtTAk=3D?=
-X-Exchange-RoutingPolicyChecked: HMeUQeq2M2oBLVA+poiWZYcLcpiyU0MwCHh19B6XSCnO9uCHH9q/DpMFlJvrrAeck+NidM/GmB3FRcsjS3fBfjCiD4+I3W8qeW61X7e0P3vGhRmuD2FpIPBfI1Ax4FyVeWl4du/dAspNSSbbvGqu5LNdrlelKwkjvBjIukl0vGWhh066jJWlyNfpgYHsfNS7UVtC2T+4oGOFRcQ5Zoy4fm7Zy8+Ms9VNMW4quL/p2lp5TDAm7haekmETQIkmNaLjyWMWlr/Y4SfbE/OqgYCddXBo2gw5WwvqDFejb2O8DTUClKhkNgoT9CefcvgWjdXuo4P7pLIV20BhFpDEPOIw3A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d4ea129-eb84-4dee-738e-08df516942ee
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?c0xUcTUvZyszN3d4OUs5U0FNNXFMam8rZjhybTFvclM5Rk4vT1FDRk5TNjRH?=
+ =?utf-8?B?NEorNDFHTkUxaWQ2Z2lMNlNobyt0WUc2UWRiNjVNbDBLK0s5TnFYQk5ETHNv?=
+ =?utf-8?B?Mit3N0dNQzRwUE5oVjhEcHVmODRzT2RzVFhuY0JiM2xWTUE4UExObnd3Mzda?=
+ =?utf-8?B?dDhEVGtYREJsNnN2bktZWll0T2hRZC8xbS9rbWdITmttUzRQUkNCSjE5Um13?=
+ =?utf-8?B?V0NuUERnVmZuYlVYN2w3NWo0TmM5K1FMVWhQbU9IL1pQZVM1V1YvQUJDazNT?=
+ =?utf-8?B?ZjgwTEdjNDA3QnRSY0VKL29tZnA2RCtwL0prd2hrcG9GbEt3emlXVzhOTG11?=
+ =?utf-8?B?eENLd0hCWDVta2hGbms0T2xLTmpna2Jma0xaU3RVL0JNRUVXaDYyOTRjbWtx?=
+ =?utf-8?B?NFRZbFc3blZ3SmlhNlNqaUJxQnFHS2p5Q3A3RkpJL1BtQzlkQlM3cU5qMkM0?=
+ =?utf-8?B?L0tCblJoc2tVdUpCdDBwNURPRXBjYWxiRTRQUndxVDRKVVFmd0cvWHZGSlpz?=
+ =?utf-8?B?ZUZWM0h6enB2WDE1K2F4OTVab21YQzVmTERGdDFHUmtVM1NuZTF2d2VqNy96?=
+ =?utf-8?B?YTFESGxBKzFQb3FuUDYxdkVsdW9sc1NsOUdNbisrLzB5VDJlUDVsYTJkcnhz?=
+ =?utf-8?B?WXdvK1hIY0dwRHFUV3g5WjJUZllrM21NK1o0NExxNndIeDRFbk1LczA5UUhQ?=
+ =?utf-8?B?M09IMGI1Nk5MTEJGWkEyVFAwZk8vU0FwL0t5clFxZmRUQ2FCR1ViN2VmTkht?=
+ =?utf-8?B?b1BOek1MMGJTRm00Q0hLOUo5NGlrQVF3NnAraTFUSFBwb09oeVNNZExxMDk1?=
+ =?utf-8?B?WDkrZi96VUNpd3Qva1YvYzlYTjdxYy9LWjFiaXhBYlJyRWZvT2xqdUE4VFc5?=
+ =?utf-8?B?MWZkUDByR21FbXIrN0h6UXd0c3ZnM1NDd0d1cUdaSktXaWVNSzZrSlV4RXJz?=
+ =?utf-8?B?NlRHMHNFd08xeEZHUUFOT3g4YnVFZ1I0V2kxSllzNDdtYmptUVQwSzlmWXpo?=
+ =?utf-8?B?L05SUHRqUndobEMzbEpFUi8rc0FhVW1PaStIcENuQ1I5amRNeFdrVVJURlN0?=
+ =?utf-8?B?d2RKOExTaEt3elFJbWlCN1hhR2tiT0F2ZHk1Rk1aQUtPRUQ0YzNqTS9jenNW?=
+ =?utf-8?B?eTJVdkw0VG9iZVR2OXBwdEJMY2l0NXRPQldEL1BrTjJWMDZKdldSeWpzcnRS?=
+ =?utf-8?B?VUxLcUR2ZzJOSW5FRlVSR3Rjd3haR2hqaTJEQlV2c216SGIybXZ1am8vQjc4?=
+ =?utf-8?B?MFdhdDRoQ3NyZC80MlVURmpEVU5UNFozY1VOSE5JLzhZbkNFajg5QWJuUVYz?=
+ =?utf-8?B?NlZSc0tmZ3V1UXBxZVpUTnNJSUFreDUwUmRmRDRiMnpTWWFYV0tVQmc4Vk5C?=
+ =?utf-8?B?M3dLWUUyUHRNZUxTNlhPRFhoQ2d2SjBVVXBqNnJrbHZwdjZiYlBJbUZBekRQ?=
+ =?utf-8?B?aUNlRHVpWW02NTFzeUdGam4yTU0wNWlFZkxFWmNEam15OUF3MzNobUNSVGJU?=
+ =?utf-8?B?dk9QakZ4cThucDFRWjBrU0hRR2hMMGc5ajkyNWtST2taOVQ1RWRlOWI0QnU4?=
+ =?utf-8?B?VVVNbGxkT3M0OWtkZEJMTGlRTWk2UGpaWFZkQ2hHUVRUb21uYS9ob2FieWxa?=
+ =?utf-8?B?cHdjZ0w0WkFJTk1DSmp5dDRPeWp4UWJESEsrRFo3WW5LZmhIaHRjY0liQUMx?=
+ =?utf-8?B?UGZTTEdTRDZFakpuWjNmOHNWcmx4aHk3QVI5bzhmZUlxb2lNMU5UeEZjdE0v?=
+ =?utf-8?B?UHgvdkFlaXl1cmUxVGdFSkNJTkowV3lJb1FwMmhCR3VOZUJZdzhFMjVWc2VC?=
+ =?utf-8?B?WDhSQzBtdGQwUnVkRnVSeFZXVituZG53Vm5TMUZtYVZQdnhvczdnVnZYOWFy?=
+ =?utf-8?B?TWJFQjMwSU1tOUxWcytjOVFERGIvV2NNRStBZEJGMUFRclRRaitCbEpYWDgv?=
+ =?utf-8?B?UnlXUnV2VzNISEpnSkhLTGYrNHJ4VndHaW1pRUg3VlZGVG5wckY3UjlSalZJ?=
+ =?utf-8?B?U09FRVBaNTN1MGpTTDgrN2RhZTlQMzY1R0V2ZnFGMVdodVhJaWIydXN1dTJE?=
+ =?utf-8?B?ZVBjcnFnK3RObDV0VWJEMDBrSGZza25CRnYraTJmYWxBNlYzRjh2aWovSDZY?=
+ =?utf-8?B?VWpjT0tnS2lNM0xWUkk0VVlYaCsvQ3l2TENyTVNseHgvUWpJekZpQVdzYjUy?=
+ =?utf-8?B?YTNrbzNYOE05aDNhYXp0NTYzQTZyVFB6aWxlMzlranJFYWtnZ291OE5tYkhR?=
+ =?utf-8?B?YVdMTkJWRWI4a21GcmJWZDdwa0ovSVpGNldGNVZISXhJQWJrQ2dzT3EwRnlp?=
+ =?utf-8?B?YnVKeG1tcUszWm1mNzM4ak1FeXI3TGVsOHd2MTFYWkM5YmlUcVBTQldLM0lD?=
+ =?utf-8?Q?Su2nyUEA9f74IsFM=3D?=
+X-Exchange-RoutingPolicyChecked: GzB+GsHs1QvFfxPANLtoPN+ZMz8O8DrYUdL1d6Up6sdVxx/+9LuMXa6ujmzyWAT65Thto0iXxGCcPPYGZP3cZHVIb1brXHptyLXMkkr5SEN2o/pGk0y5U5kfDVd6byYHEVYYq45MKovlxOIS1A/Y4AnfZHHSvo3WpOhKr4Dzo91n/Ayj3ZGi7+13qrZHXNFYxD1neBkQ0Xu1loetiCgbVRuK8bJtfvQUSaon9SfEj+unn2u8bCfwphUoX6ijlrL6UXr3o9Eof48oHVr7X83EpX3/B4q7VpzQPLHgu+/1dUwa0fIuXy+oGx1h7t6Yl1wc63Ow/kyaLvYVU4BxAIOwng==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87b99236-b313-4764-3d39-08df5169457c
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:14:24.7903 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:14:29.1984 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tRhly/f3u8nYyRSf/dzKUPE6B3s2DjAlm6doBXRtqKq51oMBxltiHRDtS0rg3jfYJ6ltCKGGF3nVh6I1U9RqKy/O+o59zZUeObdBXaiZFE0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB6624
+X-MS-Exchange-CrossTenant-UserPrincipalName: HN2l8/x9XSmVdH6Qo/9tyv3LMa8mHP1iQPtEM1DmPvNAyREMKWKT6uxWWvXp/hurIH17ca5252sUs1d+3Y7EgyBnPskdyFwtfSLRjb4QqcM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7824
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -175,25 +176,11 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-drm_mm offsets of the GGTT start at ggtt->start (the WOPCM size), so the
-alignment passed to drm_mm is applied to the offset from ggtt->start, not
-to the GGTT address. The GGTT address is only aligned when ggtt->start
-is, which is not guaranteed as the WOPCM size differs between platforms.
-
-The GGTT range provisioned to a VF is programmed in the hardware by its
-GGTT address, so any alignment requirement for it applies to the GGTT
-address and not to the drm_mm offset.
-
-Make xe_ggtt_insert_node_shareable() align the GGTT address of the node.
-If ggtt->start is not aligned to the requested alignment, look for the
-highest suitable address in the holes of the shareable range and reserve
-the node there.
-
-Also align by GGTT address in xe_ggtt_largest_hole() and
-xe_ggtt_print_holes(), so the VF provisioning estimates match what can
-actually be allocated. While at it, drop the max() with ggtt->start
-there, a leftover from when drm_mm used GGTT addresses, which made both
-skip the first ggtt->start bytes of the lowest hole.
+Add a test for a shareable GGTT node and the largest GGTT hole with a
+4M alignment, which the 1M GGTT start used by the tests does not
+satisfy. Check that the GGTT address of the node is aligned and that
+the node is placed at the top of the GGTT. Also check the largest hole
+before and after the node is inserted.
 
 Cc: Matt Atwood <matthew.s.atwood@intel.com>
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
@@ -202,149 +189,51 @@ Cc: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 Cc: Varun Gupta <varun.gupta@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- drivers/gpu/drm/xe/xe_ggtt.c | 96 ++++++++++++++++++++++++++++++------
- 1 file changed, 82 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-index c24b7814c3ab..f3836a04eefd 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.c
-+++ b/drivers/gpu/drm/xe/xe_ggtt.c
-@@ -939,13 +939,66 @@ struct xe_ggtt_node *xe_ggtt_insert_node(struct xe_ggtt *ggtt, u32 size, u32 ali
+diff --git a/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c b/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c
+index 202b48b0c984..090b7dd88888 100644
+--- a/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c
++++ b/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c
+@@ -306,6 +306,29 @@ static void alloc_shareable_pool_oversized(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, PTR_ERR(node), -ENOSPC);
  }
  
- #ifdef CONFIG_PCI_IOV
-+/*
-+ * drm_mm aligns offsets from ggtt->start, but the GGTT address of a VF range
-+ * is what has to be aligned. If ggtt->start is not aligned to @align, look for
-+ * the highest offset with an aligned GGTT address in the holes of the
-+ * shareable range directly.
-+ */
-+static int ggtt_insert_node_shareable_locked(struct xe_ggtt_node *node, u64 size,
-+					     u64 align)
++static void alloc_shareable_aligned_addr(struct kunit *test)
 +{
-+	struct xe_ggtt *ggtt = node->ggtt;
-+	u64 range_start = ggtt_shareable_offset(ggtt);
-+	u64 range_end = ggtt->full_size;
-+	u64 hole_start, hole_end, best = U64_MAX;
-+	struct drm_mm_node *entry;
++	u64 accessible = ggtt_test_accessible_size(test);
++	u64 top = ALIGN_DOWN(GGTT_TEST_START + accessible, SZ_4M);
++	struct xe_ggtt_node *node;
++	struct xe_ggtt *ggtt;
 +
-+	lockdep_assert_held(&ggtt->lock);
++	ggtt = ggtt_test_create(test, accessible, accessible, accessible);
++	KUNIT_ASSERT_NOT_NULL(test, ggtt);
++	/* Force the path for a GGTT start that is not aligned */
++	KUNIT_ASSERT_FALSE(test, IS_ALIGNED(GGTT_TEST_START, SZ_4M));
 +
-+	if (align <= 1 || IS_ALIGNED(ggtt->start, align))
-+		return ggtt_insert_node_in_range_locked(node, size, align, range_start,
-+							ggtt->shareable_size,
-+							DRM_MM_INSERT_HIGH);
++	KUNIT_EXPECT_EQ(test, xe_ggtt_largest_hole(ggtt, SZ_4M, NULL),
++			top - ALIGN(GGTT_TEST_START, SZ_4M));
 +
-+	xe_tile_assert(ggtt->tile, is_power_of_2(align));
-+
-+	if (!size)
-+		return -EINVAL;
-+
-+	drm_mm_for_each_hole(entry, &ggtt->mm, hole_start, hole_end) {
-+		u64 lo = max(hole_start, range_start);
-+		u64 hi = min(hole_end, range_end);
-+		u64 addr;
-+
-+		if (hi <= lo || hi - lo < size)
-+			continue;
-+
-+		addr = ALIGN_DOWN(ggtt->start + hi - size, align);
-+		if (addr < ggtt->start + lo)
-+			continue;
-+
-+		if (best == U64_MAX || addr - ggtt->start > best)
-+			best = addr - ggtt->start;
-+	}
-+
-+	if (best == U64_MAX)
-+		return -ENOSPC;
-+
-+	node->base.start = best;
-+	node->base.size = size;
-+
-+	return drm_mm_reserve_node(&ggtt->mm, &node->base);
++	node = ggtt_test_track_node(test, xe_ggtt_insert_node_shareable(ggtt, SZ_8M, SZ_4M));
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, node);
++	KUNIT_EXPECT_TRUE(test, IS_ALIGNED(xe_ggtt_node_addr(node), SZ_4M));
++	KUNIT_EXPECT_EQ(test, xe_ggtt_node_addr(node) + SZ_8M, top);
++	KUNIT_EXPECT_EQ(test, xe_ggtt_largest_hole(ggtt, SZ_4M, NULL),
++			top - SZ_8M - ALIGN(GGTT_TEST_START, SZ_4M));
 +}
 +
- /**
-  * xe_ggtt_insert_node_shareable() - Insert a new node in the shareable GGTT range
-  * @ggtt: the &xe_ggtt into which the node should be inserted.
-  * @size: size of the node
-- * @align: alignment constrain of the node
-+ * @align: alignment constraint of the node
-  *
-- * Allocations always start from the top (DRM_MM_INSERT_HIGH).
-+ * Allocations always start from the top (DRM_MM_INSERT_HIGH). @align applies
-+ * to the GGTT address of the node, not to its offset from the GGTT start.
-  *
-  * Return: &xe_ggtt_node on success or an ERR_PTR on failure.
-  */
-@@ -963,10 +1016,7 @@ struct xe_ggtt_node *xe_ggtt_insert_node_shareable(struct xe_ggtt *ggtt, u32 siz
+ static struct kunit_case ggtt_iov_test_cases[] = {
+ 	KUNIT_CASE(init_shared_pf),
+ 	KUNIT_CASE(init_partial_overlap),
+@@ -316,6 +339,7 @@ static struct kunit_case ggtt_iov_test_cases[] = {
+ 	KUNIT_CASE(alloc_partial_overlap_shareable_full),
+ 	KUNIT_CASE(alloc_shareable_pool_unavailable),
+ 	KUNIT_CASE(alloc_shareable_pool_oversized),
++	KUNIT_CASE(alloc_shareable_aligned_addr),
+ 	{}
+ };
  
- 	guard(mutex)(&ggtt->lock);
- 
--	ret = ggtt_insert_node_in_range_locked(node, size, align,
--					       ggtt_shareable_offset(ggtt),
--					       ggtt->shareable_size,
--					       DRM_MM_INSERT_HIGH);
-+	ret = ggtt_insert_node_shareable_locked(node, size, align);
- 	if (ret) {
- 		ggtt_node_fini(node);
- 		return ERR_PTR(ret);
-@@ -1224,6 +1274,30 @@ void xe_ggtt_remove_bo(struct xe_ggtt *ggtt, struct xe_bo *bo)
- 			    bo->flags & XE_BO_FLAG_GGTT_INVALIDATE);
- }
- 
-+/*
-+ * Shrink a hole, given as drm_mm offsets, to aligned boundaries. Align the
-+ * GGTT addresses rather than the drm_mm offsets.
-+ */
-+static bool ggtt_align_hole(struct xe_ggtt *ggtt, u64 alignment,
-+			    u64 *hole_start, u64 *hole_end)
-+{
-+	u64 start = ggtt->start + *hole_start;
-+	u64 end = ggtt->start + *hole_end;
-+
-+	if (alignment > 1) {
-+		xe_tile_assert(ggtt->tile, is_power_of_2(alignment));
-+		start = ALIGN(start, alignment);
-+		end = ALIGN_DOWN(end, alignment);
-+	}
-+
-+	if (start >= end)
-+		return false;
-+
-+	*hole_start = start - ggtt->start;
-+	*hole_end = end - ggtt->start;
-+	return true;
-+}
-+
- /**
-  * xe_ggtt_largest_hole - Largest GGTT hole
-  * @ggtt: the &xe_ggtt that will be inspected
-@@ -1241,10 +1315,7 @@ u64 xe_ggtt_largest_hole(struct xe_ggtt *ggtt, u64 alignment, u64 *spare)
- 
- 	mutex_lock(&ggtt->lock);
- 	drm_mm_for_each_hole(entry, mm, hole_start, hole_end) {
--		hole_start = max(hole_start, ggtt->start);
--		hole_start = ALIGN(hole_start, alignment);
--		hole_end = ALIGN_DOWN(hole_end, alignment);
--		if (hole_start >= hole_end)
-+		if (!ggtt_align_hole(ggtt, alignment, &hole_start, &hole_end))
- 			continue;
- 		hole_size = hole_end - hole_start;
- 		if (spare)
-@@ -1416,10 +1487,7 @@ u64 xe_ggtt_print_holes(struct xe_ggtt *ggtt, u64 alignment, struct drm_printer
- 
- 	mutex_lock(&ggtt->lock);
- 	drm_mm_for_each_hole(entry, mm, hole_start, hole_end) {
--		hole_start = max(hole_start, ggtt->start);
--		hole_start = ALIGN(hole_start, alignment);
--		hole_end = ALIGN_DOWN(hole_end, alignment);
--		if (hole_start >= hole_end)
-+		if (!ggtt_align_hole(ggtt, alignment, &hole_start, &hole_end))
- 			continue;
- 		hole_size = hole_end - hole_start;
- 		total += hole_size;
 -- 
 2.34.1
 
