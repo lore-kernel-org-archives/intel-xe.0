@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C1D606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F35E606A68E
 	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A13JxOD5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gGXLmdOp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 299D110E1FD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 46E2610E6C1;
 	Thu,  3 Dec 2026 03:27:11 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 837C110E1FD;
- Thu,  3 Dec 2026 03:26:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B9C810E6C1;
+ Thu,  3 Dec 2026 03:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796268418; x=1827804418;
+ t=1796268419; x=1827804419;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=13QPIoR6R/qnPH0C0oCQn41ND07pugGtMlC92dq1zHc=;
- b=A13JxOD5vkBwUAPP5dYy0jVlDMUglHkvjWem6uXO89g9q3tYmEr/i3V5
- udgWgC+N7SwrFH0eB1S+5CV1oM2Y8wHvZx5E73Wx0CPESFdrHjYpWB4pC
- EgZotg6h+Xc5BWQdT4swPvJaRf8ybI7T7ljuAAhaJX3W29pyyB6h/7zQk
- PTJdl/JMcyA0AJVE1q64p6pO1w7GBmjmfEhII+SKCp6XYExgOacHZad4T
- RYiOOu1Gvpws4Ig5y/XMlRdPkPeHL8EMvlAgaz+G0EUYBbyPmaUaR5yo7
- SUNazuSnU9i5CiiWFv51JHqNN4TFvjTljddvNbPAGGJTcwnhF66rNbP3w Q==;
-X-CSE-ConnectionGUID: ix6/iHmHTWyXLh6wfX0FNw==
-X-CSE-MsgGUID: F+tpD3hcSoaA6pZcIn7WqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5315898"
+ bh=ihralVM0ePecC+cSxWc12VfyGoh5qquykQLyoaF80UM=;
+ b=gGXLmdOpijRyxH+I96TCEW7nD96MxvFspOYFVp7LUWh/TFxqcoQtEzIT
+ bPr2u5Ue4fjki7985gBuaCG0dlzMxc57jBdcJioQuNFryd1yozims3SGL
+ aQ+hbWi022r887DM8Y5oYrEchazxjNwoIRpBZueTz5wbQnKgW9eA4IGHI
+ xMuNBukBsfDu3wTPi1BolA+h3fRnnvgrN8/XLLABz3D2zY2p+aFvWWbN/
+ 8/evecYZQ0F+u2/rdRVxpVpc0rpz5FakbYIyHMalqxjKI3E5dd95j3Say
+ gjBpkO+kc2L47R2tu4NYCahNL96rfljnELjowAREuC6RQNGmPET+BaSEo g==;
+X-CSE-ConnectionGUID: euMihXYwQ/KCEWo2YSTUsQ==
+X-CSE-MsgGUID: +JZbv/vkQbWj+J9RuRX2Qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5315906"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5315898"
+   d="scan'208";a="5315906"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:26:55 -0800
-X-CSE-ConnectionGUID: 0QRyJRBXSZmhs3F6o9wyIQ==
-X-CSE-MsgGUID: s7+OtgjUQrCmAEfOdVShlA==
+ 02 Dec 2026 19:26:58 -0800
+X-CSE-ConnectionGUID: D8qvaASMTB+5pQmPrsVzoA==
+X-CSE-MsgGUID: pUFcNx1pS4S0Bos3zLGvtw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15675692"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15675715"
 Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:26:55 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ 02 Dec 2026 19:26:58 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:26:54 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 19:26:53 -0800
 Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:26:54 -0800
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:26:53 -0800
 Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.1) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:26:54 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 19:26:52 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AUAuKCzzms3SZAR9J+hHmJXDMf7tnZkGQtd6Mde9K94XgwZypOX1JZnsmeqsVnutm2zaYP78KRUWgYalqcsywgAghR/8+8tLOqqJ/R5VUL9M8e6+P+V6njHvZuyMM1Jbkqs4vLhF6UFy3cP8iKhRxxaKbNo4Uum1H2SX8X1jqDhxiAqAZ0cJp5zB3pTJu6VK5e94KZ3zPza/ZNqczR+orrkonPj1DRZAT1Y/xbfsSLhwuF7q8A0tdJJJmyadHzhOPGI/DiteKWAKf0jpsUg2nu1J6+CkY79Yo6qXCrnmTzx0PT09gRKWW/T4o6Ladlp2a9gQQmlrjSFep5YAE00eMw==
+ b=ilQ/0zjt6jRqI/RzqizPJ5NDkA+BPIjZEfa4fyAV/0uXaZa0H1JhIit7L7PaT0TeLnt8anOZU0c5RQZlzYRP8Kgg2k+I8XU507akJLes3bUhdMALuQMSM0sw7R0mso5J6Bs6LK2kkz+E6EI8E5YIZcNpdnLJQ8slPRpGIDme2YsaApzujoIGO0HxVhyrqYpvu+3vpytmeUZFNPfp4SHmL3R3JDJwzAoywuM+Ywn9YBtrMjvM9FhvnDCS6KD1lKAdi5R6dl1k0AIszV5uDtS4IODa8+/QVRFcKN1TIQY9zrH48eh+9OJ49C2lIqHorn95I21U+LoOET81xHnHHMxcUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=13QPIoR6R/qnPH0C0oCQn41ND07pugGtMlC92dq1zHc=;
- b=EQMPz27I4WykHJWa+lhKWqieRE1qu4Kfj7qnuM4gd3RgfpHdGjoQc92WoGsQEbG0XBpJALca3bXeayg+Pv1Ow/QuckBR/59ylGh426byzFUngnYQPL3JgT795NSEmO63mtkg4OIXvpsRK7b3AZKe8LHfZMZ92mcMv6lzAOOxfOACG0ZufsBsxlyQMRIzb7NbyYgGsIsj6Lgb8vx4EHNPhHpdVW7QZDCq8mDyCFulsDiwGKY0qHUZK2VYqVipKQHBHkrr5ggiXeSDsWfBQAnKWzA7IhfPoGMwnGax8sWsjx0tIhOBdE0zhw/ug8G/5tJD94xX7vdVipyx1vGucIESlA==
+ bh=ihralVM0ePecC+cSxWc12VfyGoh5qquykQLyoaF80UM=;
+ b=QWToC9VW4JgDpLmxlgYZCqwpMCVpWcqOkfSwd1NWO9au2fefaCG7GA48TOmbAGOLgBcv7aJMl4IaG7D5muz0fyPLf+vcXyTgXM9Q2qEAq4E3+epGWbMRtCzA0Q0Mdqxi2iSv6XBWP3JcOjeLBv7cBLZuP9Y/Vfs/4Uc/bh1OdRqByW3ZEpDv/ckkLxl9s8JkWXf/gBFJq0nztojZcnbu3JdLli2xS7LGxs+DOG1nsOhxj05hJNCsHL05GO6ozR9XKwQv9l0g3ckIgCRrvplKA24sB7WwiAvD2YxaYjF8QIFmFiRaViy5vQu3CYnrdyvfYJICgLCx5z7lLh6R4Ql9yg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,83 +67,82 @@ Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
  PH8PR11MB9748.namprd11.prod.outlook.com (2603:10b6:510:3a2::7) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Thu, 3 Dec 2026 03:26:52 +0000
+ 15.21.688.10; Thu, 3 Dec 2026 03:26:47 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 03:26:52 +0000
+ 03:26:47 +0000
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: <intel-xe@lists.freedesktop.org>, <tilak.tirumalesh.tangudu@intel.com>,
  <gustavo.sousa@intel.com>, <matthew.s.atwood@intel.com>, Rodrigo Vivi
  <rodrigo.vivi@intel.com>
-Subject: [PATCH i-g-t v2 3/3] tests/intel/xe_pat: Use MI_SEMAPHORE_WAIT_64
- when needed
-Date: Wed,  2 Dec 2026 22:26:40 -0500
-Message-ID: <20261203032636.1383656-8-rodrigo.vivi@intel.com>
+Subject: [PATCH i-g-t v2 1/3] lib/xe: Add helpers for MI_SEMAPHORE_WAIT_64
+Date: Wed,  2 Dec 2026 22:26:38 -0500
+Message-ID: <20261203032636.1383656-6-rodrigo.vivi@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261203032636.1383656-5-rodrigo.vivi@intel.com>
 References: <20261202223856.1032200-5-rodrigo.vivi@intel.com>
  <20261203032636.1383656-5-rodrigo.vivi@intel.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR03CA0290.namprd03.prod.outlook.com
- (2603:10b6:a03:39e::25) To DS7PR11MB5990.namprd11.prod.outlook.com
+X-ClientProxiedBy: BYAPR21CA0015.namprd21.prod.outlook.com
+ (2603:10b6:a03:114::25) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|PH8PR11MB9748:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ae68d5f-1ae9-4f14-963b-08df50ed45ee
+X-MS-Office365-Filtering-Correlation-Id: c391ccbf-583c-4b1b-6f39-08df50ed42e9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: 2MygWSAqAFkGW4xiN5hFPy1capwCiCVkiuK3eTAzZ8vmKOghlKrKErPERlNxKYCfREYm6JBAt+zMMIdjddwZIyK5c56vNNB19Qyr14zBs7w2q7ucH/uoeggA0u5ngBaC/aK1t5OMSmDT4u/bXV17WMW3WR9Y/NimYxBG829kP0XxsHBdJ/ZnhiL9LWsOJJlprKx8ud4MzZGIJ68p4FpoWLtsos3ko4+8VyVTeAfA4EwVg78PtkSC+SZ+Zr4kS7CFqS5YDyFvmFtno9Rtx7CL9YZXRsYQTnVe3iC/WOayKXlrgNGHZ3qzihr6rGgLqxJ2ylShNvQj2t44CDkyrPymSwiSOzf17AIb2k/vGcMS8jg5G/80GyVRgas0AMMcmuoA/oWv3MY0fmsEOn6hC05yJsxKvQkC00otXwVRSkoUMxDxwxaGZeow9hom9t3cWII/PXmje1zUBmoxTMYY5Q6wNtGnBWhZTyHEAr4RmiXC+sCISXYEOWrXYP39PBKkX7KC0dDWBA9BK5DOjrqW0Vabi1BZFwrDH5BTGEjPUOF5bkGUvqPpkxnEvqO+6F3yWckKZirPN6BPrrSn9zoOrUjSvWp2/hIqYlF+bU8a02VGjE03aC39jBzikRyMCKNfs6w1p3YyJBq2iuPI3cPJjABaOzpX4i4g4bVyoF8fJnPiDQU=
+ ARA:13230040|376014|366016|1800799024|23010399003|11063799006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|260925021911599003|260925021311599003|260925022911599003|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261021135927099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: 1Z13HtJt7xHgF/W+on3t5EqETPYm6z9QfqQLTO8XD2fnosuu91RcfVAJMyCCalonWWkj82+locWBz60j1tY8heXUhxJm1W/RquiuhYKcJ89yza7BaEXai02lav6sj30DlxYPv2hhXijz4DboQ6yb0+2/L27w/w3Ns04LO8YAigzxQIzsNo409r+pYJIAiwTcPAfCpA79H3SboU1RS5VXXwRtpFuK0Xcy0vkSKYmTPrSSqZ6KCvBsoxJ2fmt2yD0Oz8w/6jsGA661O20CUhxyuy8ijIVW5SxOWoY7k9NJ+BgfN9PgrDWFGMfuBWIdysWwgGpYrgNjA7SQhQLA2Vxa+LDpUs8YyZmKlNageojhUfndY0sBT/yqPUKTnJ+34Sv9uY4X366chSgnIr947Wj+D6t/7j9uo+/aYV6kCON0sEl8ZcE+01SCsu1WD80Hd6wXwMIl4StqpAfr+m7j8cDwE2i18zWGNO9mA+jvC5gUTYkw8kmDxznBwTxmRDHrZ6xqw+Je/Da7XVgUsI75Y93uoXt3OJiXLkiZDXMCQ6vP0YEyxWNpueIvMPE1ju8+yzdZpgfLgJWyK7x3gzSYFQLINbA1aUoJu9FTm9besnOQY/AFPY2f8vnMf+xU71+55FOQwUylmrIUwPKuZCsbimFi6WgB2bEFAJxRxzv2QppNmPg=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003);
+ SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(260925021911599003)(260925021311599003)(260925022911599003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261021135927099003)(261021121427099003)(261026121527099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?poslnhuNhy+c78Ap1+ls6kG5nl+JpCE8j7ZItRrk+KRV+tGuX3laoBgAp+Nv?=
- =?us-ascii?Q?Rh9dGqp1A2APzZMJ+O495WoMzAVg6CaOEsrPdEdgPDG5Fd5TZQw8jdogBk87?=
- =?us-ascii?Q?/WZHOOZGXU8r0PzZ4Z9zOUlJu+qslTiZt13YMrUAF8zRhbIZDf0nimr3eZLa?=
- =?us-ascii?Q?4bs1tqAfbBbqx7/sMPlQ2irYQpfBhVIRxnasSxhAmemNjzXvsNUWabjI3EsB?=
- =?us-ascii?Q?I8XQeuRWlFTCNk1Q4T0bOHEuLWvF1N6U5YEIbkTpg+xA6kJC/dIKXzeqAjWy?=
- =?us-ascii?Q?RTaQGL3cy39hGTmrTLQXNqnY0hL647y8FO7TR8bJJS8YKYv8PSdo66e3guGB?=
- =?us-ascii?Q?Gf9Ak4viTQhEDJgCWXUIDHcm95Ny16ceiBaEAT2JPhJ4ELqGx9nA3+DPSOz2?=
- =?us-ascii?Q?lRIMDHyj5sxceTVZ3rEny//4oEtXzf4kE7cNRQLdoWJa2qHuJTWqVnYbr9fR?=
- =?us-ascii?Q?a9Hc/k6eTn6XjolHN/ZbMLH6ubwQpA+SbQcpvJNsFDtTSR7761BZyenyTKKd?=
- =?us-ascii?Q?1CC6QMTwXwuzG05KROs0AaKxOwVEohnsZ4Q7EoffIm3Cs0zBnbLu0XIms9JJ?=
- =?us-ascii?Q?vhIj+RT118tQ0W0QJR4HhIASghinlk2vLrYSEokQ3W1zg18C6QBXuxFhglrL?=
- =?us-ascii?Q?WH0M60OLm6IlTV30oDth3UMNx0LVjGLvcLBWKXnc9jXMifLJgXOxCD0HQ8w4?=
- =?us-ascii?Q?vMJUII9eG47f+ldStHvMHpz7q7cVGri5gpCSZxfv5woRoKYR7B7quqBKQ/WJ?=
- =?us-ascii?Q?8eqdwmUt2x/GawCODnK0DYosV2zpQ/bwHuAA3PIPBN0i4wFCXCRIRihhrWbP?=
- =?us-ascii?Q?xe1rdXEzS5g2+wk3E2Ec7fq14O3rn7XbVG0ZmE+2UIv07OYLbLzOkDbCbH6L?=
- =?us-ascii?Q?wi+ZJrm0PpHMjICIm2JEPf5Kcvg1z+7l+HoOo4IBZ9QVFP7Xzj3cF5awK0AW?=
- =?us-ascii?Q?KNqW6gQ3n8NNAL8MG9HuAI6O0Y4zQh+6wuWopkg3iOkyBKAMXxADt+xpt3yO?=
- =?us-ascii?Q?UGtlSgw+PzvmV402P3mMYjOR4eQJhn/p4BgWw/v97v/1UUd9cT+Eq54NL/8H?=
- =?us-ascii?Q?TLBLr/2r703TbOdhathEvLI4O0nAaGtyuiyVIsrLSYiTQ2c9RJsba+8SB5p3?=
- =?us-ascii?Q?kVVQfBgbbYGBZ45LVBvAPdg3CcpasqEcG9Xj4IMKjHHkP0A00QevuY3btgaf?=
- =?us-ascii?Q?mJkuzRrPxTJKXf829FJMpfXY20aUGGH4DdTCSP9mDbcnEjFkG7MBo17rb9GA?=
- =?us-ascii?Q?2e7Ee0PM9CbvpQz8uHlzeo1Dh8NCoQm8h+t5VSqv9zYYPTSFWpCeEURRMlEd?=
- =?us-ascii?Q?XTKnG5FS+tV7umt40aPKPxvSdm7O0pOFABGxQ2ulZLSlHAQ1eBVk9lKDq3v1?=
- =?us-ascii?Q?PFXao90v2g6Dq/uUXl0l3jBEaPNO5FwyevmA07VdIO/nr/bo8uNwshHZgZkF?=
- =?us-ascii?Q?1J+Tfftpqp65pXzQ6snmC8djaYzCgnTV3nlQYZlNUXuA/CGZKL0RK898V2+6?=
- =?us-ascii?Q?5kBzDniVtW6dficVQy915OyMVCk4wMuk0Dy5aOFi9SvmV+o5Xa+SZ9Xkjlfn?=
- =?us-ascii?Q?q4In6KQFd3lj8jIML4/wzFBNarCvjCg6pSkq4pUGpFZXhUvyqzTT4+gZW4ff?=
- =?us-ascii?Q?AZvr7hubV2dfu6h8t5JxlZbk2A3FGitJ6ddy28HRkbuieZ1ApJbppXeVBrmg?=
- =?us-ascii?Q?Y1MuGocRFGCJBlhrOC8XD5YOurINZSQidEz7eAbteKpz1pTaRBdNJGIqkx7v?=
- =?us-ascii?Q?D9nhBfVh4g=3D=3D?=
-X-Exchange-RoutingPolicyChecked: KdSxOz4+w2uqH7ivJdxzINl6nS4ffOKa1LbTGLPUm0Lm9AOydJwNF9VkKNvAkufyjF7bEst3RL3zcqmXumMdD8LzjljLXVgOfrffZEKdZC8ygyHVaWiv50JyTdpYYfCUyrFMpcXf+D2fM9xYBzxqRHZSXORLyrgnt4u54Fp2YZgp1ceB3zWBs/iAqZY8SqwKRdN4JZM+0dqh7TszxAe1pO2XAwLpajWEG++1+XRcy4lEueFy5qV1fuwDkNjR+4F5ZTf65pIAxgVtV+7LOI5KXk2LrVChC7hI9GmWY47I1EojJOxFglfnpr9oE21KL1n7uTVFwBPvwVaG/D/8fyg3EA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ae68d5f-1ae9-4f14-963b-08df50ed45ee
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5zLyAPY8DMaVLQ9d8oRnegHuNk19m6L2EyPMG1g/iebIGmMX7+zJQ0QrgZ+J?=
+ =?us-ascii?Q?m/e7PfZRobgq/dquGG54WHjDGGqCbTxusDRcbozi9hAeqYa5B3dfKqLkpSjo?=
+ =?us-ascii?Q?OlV8C4Vfayp0atiNcoOwZi8mTOJ+0eOcrFtmSkRRsFxU/Yi232kOMYgj8igA?=
+ =?us-ascii?Q?LrejpwyAUbzcDdb1qOxu3IskBhSoQiuc6BPB4mQxxb7l7A2SmgRUJwCAc7et?=
+ =?us-ascii?Q?k6GICBiUxA87ZGbVv+Qap4QSCis9g4Z27paWuMSnWT078vEfgaeG2jePux56?=
+ =?us-ascii?Q?PfDmSeq2JZgt95DfOJN+ewuqc4DBsS5xLxrmFNosUgvNc8hJhXIT81U+JhIl?=
+ =?us-ascii?Q?kFajIj+H8F7qUMSG4VUgqNKAUf3Hw+X3ohuNEFb+ClN3goz2xete/IaBj8gT?=
+ =?us-ascii?Q?8EukSCBdron5x9GG5rDIJ1EIUBfIH9mYJTrFjhMj6iMPXejtp+mbFFMEJ3WQ?=
+ =?us-ascii?Q?I4AS3969+P67hR3qcMMQLxVlOh+e+42aAepwDs1xlVsBOUYKcM/rQBD1yYZy?=
+ =?us-ascii?Q?V+Z1AfeN+9SJvvrqocXom8632CCUs3CfeyG/E8qyUyScmeDRthe1zCS6uGr6?=
+ =?us-ascii?Q?yLBX8QxAGYpEyshCyUXuW//iA0pO2lY9Xy6lvtVpa+QrjV+iCujGXHjnVfxq?=
+ =?us-ascii?Q?gDrMHy7bdyvBuJzXCFTW9f6KHlCXx3J0rl2hNsfw450hddwVxCtA7jwPL6Um?=
+ =?us-ascii?Q?X57Ryl5WSsDDcV+d6HPWWaylDdRKEdkMg2HwsXvjKwwGOUvTOi6b1JeG0o7J?=
+ =?us-ascii?Q?AhhlBeIpRvjoDLnDZ8TEJ61spKMNJKW7WhmRkqSbksHS2Id/GXws+9xMn1PD?=
+ =?us-ascii?Q?XvTQljachx2zkJqQ1QHtslbjpFY0y4FzVU5y4ivhRJ6TTqdo2eV0Ai83ITIS?=
+ =?us-ascii?Q?6sxgb3xkr44hIraog60leBZcmkMW2TOcSo8ndXouJoIl2Bd2iqenRCgbfw+R?=
+ =?us-ascii?Q?muTiaYgJLMu0pLiCwMnhAPyXe6wY3OI1E/32scHypP5dLbYoitzTdy12zX3l?=
+ =?us-ascii?Q?yWU6xdf0Zl9KS0t9ZtxiitLZVJOrB1Krw4hTpIqYcmjQt1e5zZniIiJ17KUJ?=
+ =?us-ascii?Q?0pEPuDc0oMV2/XmuG1h48YoqbSnId4ns/s5Z2biiNCLvAKmNGEtd3epKMvl4?=
+ =?us-ascii?Q?Y3inDqeRpxQD5NLuJjW1+DpzbVnsdR1+DyUnQiOfPL2/tmLiMO2cvD741HQg?=
+ =?us-ascii?Q?vddt72iXxl58rHI84PsXjjYElaroo7i4lBsacoeGsVEUpgUTcglwn8cPpI92?=
+ =?us-ascii?Q?AIrvCJiEfheMahfugCYiSFOJns3aI1fJlTTKfEg1FTANh47ifqPJ9AG4aXdR?=
+ =?us-ascii?Q?QTxC1jAH8UMVwUhRmJLWe3EYbp8vmpGrB3p2ndU1TsquzmMxMYfU/CnYW5C2?=
+ =?us-ascii?Q?XdUlKv6eGrJpLUviRzZacpJbllxIoR1T7HDZ7e47hKA3E7aMqQ2fUrFVxrgq?=
+ =?us-ascii?Q?FaTVosyK5vqoZkgiteSEJ7Ck/PNMKT2gKVKWt18xD2JF2pZ/F5s/hSWs4pRf?=
+ =?us-ascii?Q?iZFeA4HpPq9FE3wUCPKVGnuhQOqwEQV/2+AAVxCzauzw9hvzd/DkOrDVmjeM?=
+ =?us-ascii?Q?5GKZmAB9KpvZB+OB3Xf2Hcc7BPcGnQEGk3WEMtlW9Igwl1WgzOkhCweF0PXs?=
+ =?us-ascii?Q?bLzHsybjpQpwrxTXspPGDSGJvKuUQFKpX3QGpbEZoAib8Pa82cYL7kNIs9a1?=
+ =?us-ascii?Q?D/Aqu+sZRpdANqh89S3+UgjKUuZvOWM36pc5b5cA2JW6nnnvL4R36tXtNiqn?=
+ =?us-ascii?Q?oR38KMXo2g=3D=3D?=
+X-Exchange-RoutingPolicyChecked: UxM7jfE3y1c0hBoCKW4ID3xaimgajLVZIsh15sYHzogAaYjSJVB9PTwMbtnUDmwGjeytrDSMRgyBCHt6mFoKaF6g0oCG+QrH7IYxrWw9peXsWtIQoYHqbQUZzewtS1Ur5ueIgW53UkfpMopWRAHxveehFhBF23LCJT9qJeW+9ea8jH5kmIqr3wJgLg1yGJxFx7F/5on+YVM7ncaL6mZxKwnaWTraekJ2094Bc8FFZSItFcjej80djaWYooM7hDzBhfkY9S5GEarKIyTdoZVYojCfjN3pKrdaWbyPFYNxfps7yJvL2HSgEFtx7WgWwlhTKOeLsr6Dh1upZPwG+nEG7g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c391ccbf-583c-4b1b-6f39-08df50ed42e9
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:26:52.2560 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:26:47.1843 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BsAOv+99JGv7leB9de43992FdmPpJYLVLZS30lrNcqB9PHfXGV/lG/ORdSCN9EJsI4Zk5leeVXVKJrMkr9UQsA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: NbI5mlUhhfKmO74gbXcPTJUXsJ4G54qpq8itU+eUYowqEP7RCcyQ6IOTqOin9uTueq73+OpIEMxwCAFxR4MlIg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB9748
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -163,33 +162,171 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use xe_emit_semaphore_wait() for the wait on the CPU counter, so it is
-MI_SEMAPHORE_WAIT_64 on the platforms that need it.
+Xe3p platforms with Wa_16029281913 need MI_SEMAPHORE_WAIT_64 instead of
+MI_SEMAPHORE_WAIT, and the two can't be mixed on the same device. The
+kernel uses the 64-bit version on Xe3p_LPG from B0 when the media GT is
+Xe3p_LPM from B0 or Xe3p_HPM, and the UMDs follow the same rule.
+
+There is no uAPI for it, so add xe_has_sem64() with the same rule, based
+on the GMD_ID versions from the GT list query. Also add
+xe_emit_semaphore_wait(), which emits either the legacy command, the same
+dwords as today, or the 64-bit one with a 32-bit compare.
+
+v2 (Rodrigo+LLM):
+ - Check for B0 on Xe3p_LPM too, as the kernel does (Tilak).
 
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 ---
- tests/intel/xe_pat.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ include/intel_gpu_commands.h |  4 ++++
+ lib/xe/xe_query.c            | 41 +++++++++++++++++++++++++++++++++
+ lib/xe/xe_query.h            |  1 +
+ lib/xe/xe_util.c             | 44 ++++++++++++++++++++++++++++++++++++
+ lib/xe/xe_util.h             |  3 +++
+ 5 files changed, 93 insertions(+)
 
-diff --git a/tests/intel/xe_pat.c b/tests/intel/xe_pat.c
-index 6c3432f90..d81f3b3f5 100644
---- a/tests/intel/xe_pat.c
-+++ b/tests/intel/xe_pat.c
-@@ -1796,12 +1796,8 @@ static void __false_sharing(int fd, const struct fs_pat_entry *fs_entry)
- 	batch[i++] = READY_VAL;
+diff --git a/include/intel_gpu_commands.h b/include/intel_gpu_commands.h
+index 1998db479..ad0dd9687 100644
+--- a/include/intel_gpu_commands.h
++++ b/include/intel_gpu_commands.h
+@@ -132,6 +132,10 @@
+ #define   MI_SEMAPHORE_SAD_NEQ_SDD	(5 << 12)
+ #define   MI_SEMAPHORE_TOKEN_MASK	REG_GENMASK(9, 5)
+ #define   MI_SEMAPHORE_TOKEN_SHIFT	5
++#define MI_SEMAPHORE_WAIT_64	MI_INSTR(0x3b, 5) /* Xe3p+, poll mode only */
++#define   MI_SEMAPHORE_64_INTERRUPT		(1 << 20)
++#define   MI_SEMAPHORE_64_32BIT_COMPARE		(1 << 19)
++#define   MI_SEMAPHORE_64_INHIBIT_CTX_SWITCH	(1 << 15)
+ #define MI_STORE_DATA_IMM	MI_INSTR(0x20, 0)
+ #define MI_STORE_DWORD_IMM	MI_INSTR(0x20, 1)
+ #define MI_STORE_DWORD_IMM_GEN4	MI_INSTR(0x20, 2)
+diff --git a/lib/xe/xe_query.c b/lib/xe/xe_query.c
+index 2566d02fc..7a930f57e 100644
+--- a/lib/xe/xe_query.c
++++ b/lib/xe/xe_query.c
+@@ -1035,6 +1035,47 @@ bool xe_has_media_gt(int fd)
+ 	return false;
+ }
  
- 	/* Unblock after cpu started to spin */
--	batch[i++] = MI_SEMAPHORE_WAIT_CMD | MI_SEMAPHORE_POLL |
--		     MI_SEMAPHORE_SAD_NEQ_SDD | 3;
--	batch[i++] = 0;
--	batch[i++] = addr + CPUDW_INC;
--	batch[i++] = addr >> 32;
--	batch[i++] = 0;
-+	i += xe_emit_semaphore_wait(&batch[i], xe_has_sem64(fd), MI_SEMAPHORE_SAD_NEQ_SDD,
-+				    true, 0, addr + CPUDW_INC);
++static bool xe_gt_has_sem64(const struct drm_xe_gt *gt)
++{
++	uint32_t ver = gt->ip_ver_major * 100 + gt->ip_ver_minor;
++
++	switch (gt->type) {
++	case DRM_XE_QUERY_GT_TYPE_MAIN:
++		/* Xe3p_LPG from B0 (GMD_ID revid 4) */
++		return ver == 3510 && gt->ip_ver_rev >= 4;
++	case DRM_XE_QUERY_GT_TYPE_MEDIA:
++		/* Xe3p_LPM from B0 (GMD_ID revid 4), and Xe3p_HPM */
++		return (ver == 3500 && gt->ip_ver_rev >= 4) || ver == 3503;
++	default:
++		return false;
++	}
++}
++
++/**
++ * xe_has_sem64:
++ * @fd: xe device fd
++ *
++ * Returns true if batches on device @fd must use MI_SEMAPHORE_WAIT_64
++ * instead of MI_SEMAPHORE_WAIT. The two can't be mixed on the same device,
++ * and the kernel uses the 64-bit version only when both the main and the
++ * media GT support it, so follow the same rule.
++ */
++bool xe_has_sem64(int fd)
++{
++	struct xe_device *xe_dev = xe_device_get(fd);
++
++	igt_assert(xe_dev);
++
++	if (!xe_dev->gt_list->num_gt)
++		return false;
++
++	for (int i = 0; i < xe_dev->gt_list->num_gt; i++)
++		if (!xe_gt_has_sem64(&xe_dev->gt_list->gt_list[i]))
++			return false;
++
++	return true;
++}
++
+ /**
+  * xe_gt_type:
+  * @fd: xe device fd
+diff --git a/lib/xe/xe_query.h b/lib/xe/xe_query.h
+index c50df0e34..3f5cc1bf1 100644
+--- a/lib/xe/xe_query.h
++++ b/lib/xe/xe_query.h
+@@ -176,6 +176,7 @@ const char *xe_engine_class_short_string(uint32_t engine_class);
+ bool xe_has_engine_class(int fd, uint16_t engine_class);
+ struct drm_xe_engine *xe_find_engine_by_class(int fd, uint16_t engine_class);
+ bool xe_has_media_gt(int fd);
++bool xe_has_sem64(int fd);
+ uint16_t xe_gt_type(int fd, int gt);
+ bool xe_is_media_gt(int fd, int gt);
+ bool xe_is_main_gt(int fd, int gt);
+diff --git a/lib/xe/xe_util.c b/lib/xe/xe_util.c
+index 6246841e6..93bef6fe0 100644
+--- a/lib/xe/xe_util.c
++++ b/lib/xe/xe_util.c
+@@ -360,3 +360,47 @@ void xe_fast_copy(int fd,
+ 	put_ahnd(ahnd);
+ 	intel_ctx_destroy(fd, ctx);
+ }
++
++/**
++ * xe_emit_semaphore_wait:
++ * @cs: batch buffer pointer to write to
++ * @sem64: emit MI_SEMAPHORE_WAIT_64, see xe_has_sem64()
++ * @flags: MI_SEMAPHORE_SAD_* compare operation, optionally with
++ *	   MI_SEMAPHORE_QUEUE_SWITCH_MODE
++ * @token: emit the token dword in the legacy MI_SEMAPHORE_WAIT
++ * @data: 32-bit value to compare with
++ * @addr: ppGTT address of the semaphore
++ *
++ * Emits a semaphore wait in poll mode. The legacy MI_SEMAPHORE_WAIT is used
++ * unless @sem64 is set, in which case MI_SEMAPHORE_WAIT_64 does a 32-bit
++ * compare.
++ *
++ * Returns: the number of dwords written.
++ */
++int xe_emit_semaphore_wait(uint32_t *cs, bool sem64, uint32_t flags, bool token,
++			   uint32_t data, uint64_t addr)
++{
++	int i = 0;
++
++	if (sem64) {
++		cs[i++] = MI_SEMAPHORE_WAIT_64 | MI_SEMAPHORE_64_INTERRUPT |
++			  MI_SEMAPHORE_64_32BIT_COMPARE |
++			  MI_SEMAPHORE_64_INHIBIT_CTX_SWITCH | flags;
++		cs[i++] = data;
++		cs[i++] = 0;
++		cs[i++] = lower_32_bits(addr);
++		cs[i++] = upper_32_bits(addr);
++		cs[i++] = 0;
++		cs[i++] = 0;
++	} else {
++		cs[i++] = (token ? MI_SEMAPHORE_WAIT_TOKEN : MI_SEMAPHORE_WAIT) |
++			  MI_SEMAPHORE_POLL | flags;
++		cs[i++] = data;
++		cs[i++] = lower_32_bits(addr);
++		cs[i++] = upper_32_bits(addr);
++		if (token)
++			cs[i++] = 0;
++	}
++
++	return i;
++}
+diff --git a/lib/xe/xe_util.h b/lib/xe/xe_util.h
+index 8dcfd2fb7..d4e5e8b03 100644
+--- a/lib/xe/xe_util.h
++++ b/lib/xe/xe_util.h
+@@ -59,4 +59,7 @@ static inline uint64_t xe_canonical_va(int fd, uint64_t offset) {
+ 	return sign_extend64(offset, xe_va_bits(fd) - 1);
+ }
  
- 	loop_addr = i;
- 	batch[i++] = MI_STORE_DWORD_IMM_GEN4;
++int xe_emit_semaphore_wait(uint32_t *cs, bool sem64, uint32_t flags, bool token,
++			   uint32_t data, uint64_t addr);
++
+ #endif /* XE_UTIL_H */
 -- 
 2.56.0
 
