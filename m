@@ -2,42 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DCC606A330
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 19:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704E4606A6B1
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 19:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZU5YeJCJ
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PcnxbwGD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B2B910EB46;
-	Thu,  3 Dec 2026 19:07:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 321B810EB1A
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 19:07:00 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E2150432AF;
- Thu,  3 Dec 2026 19:06:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60BF1F000C2;
- Thu,  3 Dec 2026 19:06:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796324819;
- bh=Jwdnb2rJyjCt/PZDFSLb6Nztp8Z1xIXuVt/rtphx5FI=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ZU5YeJCJY8wKTlHVgaYhk6bKVPtCa9HQkl4gWSOm8jqRb1a715kN9sVmw8pAApUUx
- o75lF0ItvjcDj6+OSwE9djNuF3J2RwGEcW0+ZNh0oitrpX1TmFjLjoF5NAkev2tohI
- rRzHpYju/8ST+Gy/FowFFPGHgS6Nlqv59NrXM8RQTcSAS/yzN3ER92sop5DHLqgdi5
- yTBEsfESTSYV9TsMVRTYhlam4FV4MFd4WHO6PJNdvnqhwv8wyNCt+kLdS1z9OqelIL
- YpoYwV4nZb9QjrOo/gd1fIq4R2SpXIlcIy0Wgjn+ZrSPKVvng4VWJAV1/Kleqnnpbw
- SBkwOHc8tomDg==
-Message-ID: <sashiko-outbox-248463@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/xe/ras: Use RAS config command for USP AER
- downgrade in passthrough
-To: "Soham Purkait" <soham.purkait@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261203174452.1398280-6-soham.purkait@intel.com>
-References: <20261203174452.1398280-4-soham.purkait@intel.com>
- <20261203174452.1398280-6-soham.purkait@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:06:59 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 368EC112AF3;
+	Thu,  3 Dec 2026 19:09:36 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9DDD10EB46
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 19:09:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796324969; x=1827860969;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=scvFj8ZesgxaDGVeCidfvXFcL80PL/Ft/djfvlhQt4k=;
+ b=PcnxbwGDMMiRP32vJFN1zMwS1J3O5+dDUoRdbGYInjJ3qWQpkLFKOBgq
+ N1LGOpGlsWIFDOjGJUfflnQYDb89q6wQg6VfUaUyfSLsYQFzY+MfrA53Z
+ WLNWfKQyS2AmO7P9WCbjqXYE7jE9muAf6O3pypAq19q5EbCmMBnZd+rph
+ zhv2oOq/OTI4u2zKx2vCjRZekK0wuSa7LAQJExYGoMg+zvWXSvVeYgbK9
+ f9FIJ4QxX6sncuw2bxVam4J5EUkw3EVQArkFg8Hp8IJ+vf9D9UWMBljOU
+ qa+cWEqrjYPdYytijJfgAwJ/GeLEjvCQCM4HjYMRzk7fAMSmRuTPCtjlc A==;
+X-CSE-ConnectionGUID: aZU0JfMFSt+8NbZCQmHlLQ==
+X-CSE-MsgGUID: kw5xcH5VTVylvlOBqH22DA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5184763"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5184763"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 11:09:28 -0800
+X-CSE-ConnectionGUID: WGwvHP0YTGei2VueEv7/bQ==
+X-CSE-MsgGUID: OMBpuwDiS5yqPRbPGroyQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15649557"
+Received: from dut4459arlhx.fm.intel.com ([10.105.8.155])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 11:09:28 -0800
+From: Stuart Summers <stuart.summers@intel.com>
+To: 
+Cc: intel-xe@lists.freedesktop.org, thomas.hellstrom@linux.intel.com,
+ rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
+ fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
+ matthew.d.roper@intel.com, Stuart Summers <stuart.summers@intel.com>
+Subject: [PATCH 0/2] Work around 52-bit limitation in CRI media
+Date: Thu,  3 Dec 2026 19:09:25 +0000
+Message-ID: <20261203190926.249488-4-stuart.summers@intel.com>
+X-Mailer: git-send-email 2.43.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,117 +62,54 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/xe/ras: undefined xe_debug() call in ras_config() breaks
-  compilation
-- [Medium] drm/xe/ras: CONFIG_PCIEAER guard skips sysctrl mailbox USP
-  AER downgrade
-- [Medium] drm/xe/ras: xe_run_as_guest() misses non-x86 and hidden x86
-  guests
---
+Individual commits have the detail of the workaround. Essentially
+we are now disabling media by default to give a more consistent
+user experience for CRI given that media can only be used in
+specific configurations. To enable, there is certain criteria
+that must be met, but essentially this means host addresses above
+46 bits must be translated down to within 46 bits before being
+sent into the media IP. If the KMD cannot guarantee this, media
+is disabled.
 
-commit b3d3f6b24b0c7ca07f4fe595f8fab5a93f21a954
-Author: Soham Purkait <soham.purkait@intel.com>
+I had submitted a version of this series already which had
+some extra preliminiary patches (which have now been merged)
+and some patches I was using for debug. For some reason patchworks
+isn't working for me. This series just takes the most critical
+patches for the workaround. The for-debug patches from that
+other series I'll submit and review separately.
 
-drm/xe/ras: Use RAS config command for USP AER downgrade in passthrough
+I tested this on a Xeon based CRI that was seeing the original
+issue and confirmed this is no longer present with the workaround
+and the appropriate changes in the IFWI.
 
-This commit detects guest execution in ras_usp_aer_init() and routes the
-Upstream Switch Port (USP) AER Uncorrectable Internal Error downgrade
-through the system controller mailbox instead of programming USP AER
-registers directly.
+Stuart Summers (2):
+  drm/xe: Add enable_media module parameter
+  drm/xe: Work around media 52-bit limitation on CRI
 
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index d2141a2fc8262..cc6ff7bd002ba 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
+ drivers/gpu/drm/xe/xe_configfs.c              |   3 +
+ drivers/gpu/drm/xe/xe_defaults.h              |   1 +
+ drivers/gpu/drm/xe/xe_device.c                |  24 +++
+ drivers/gpu/drm/xe/xe_device.h                |   1 +
+ drivers/gpu/drm/xe/xe_device_types.h          |   2 +
+ drivers/gpu/drm/xe/xe_device_wa_oob.rules     |   1 +
+ drivers/gpu/drm/xe/xe_module.c                |   7 +
+ drivers/gpu/drm/xe/xe_module.h                |   1 +
+ drivers/gpu/drm/xe/xe_pci.c                   |  71 +++++++-
+ drivers/gpu/drm/xe/xe_pm.c                    |   4 +
+ drivers/gpu/drm/xe/xe_sysctrl.c               | 166 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sysctrl.h               |   2 +
+ drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  34 ++++
+ drivers/gpu/drm/xe/xe_sysctrl_types.h         |   6 +
+ 14 files changed, 320 insertions(+), 3 deletions(-)
 
-[ ... ]
+-- 
+2.43.0
 
-> @@ -533,35 +537,55 @@ static int ras_config(struct xe_device *xe, enum xe=
-_ras_config config,
->  	}
-> =20
->  	if (response.size)
-> -		xe_dbg(xe, "[RAS]: %s config %u, data (%u bytes): %*ph\n",
-> -		       action_to_str(response.action), response.config, response.size,
-> -		       (int)min(response.size, sizeof(response.data)), response.data);
-> +		xe_debug(xe, "[RAS]: %s config %u, data (%u bytes): %*ph\n",
-> +			 action_to_str(response.action), response.config, response.size,
-> +			 (int)min(response.size, sizeof(response.data)), response.data);
-> =20
->  	return 0;
->  }
-
-[Severity: High]
-Does xe_debug() exist?  drivers/gpu/drm/xe/xe_printk.h only defines
-xe_dbg() and xe_dbg_ratelimited(), so this breaks compilation whenever
-CONFIG_DRM_XE is enabled.
-
-> =20
-> +static bool xe_run_as_guest(void)
-> +{
-> +#if IS_ENABLED(CONFIG_X86)
-> +	return !hypervisor_is_type(X86_HYPER_NATIVE);
-> +#else
-> +	return false;
-> +#endif
-> +}
-
-[Severity: Medium]
-Can xe_run_as_guest() miss passthrough guests on non-x86 architectures or
-on x86 when CONFIG_HYPERVISOR_GUEST is disabled or hypervisor CPUID is
-hidden?
-
-When it returns false in passthrough, xe_pci_get_usp_dev() returns NULL
-behind a virtual root bus or single root port, leaving the physical USP
-error fatal and able to trigger a Secondary Bus Reset.  Behind two
-virtual bridges, AER writes hit an emulated bridge instead.
-
-Conversely, on x86 Xen Dom0, !hypervisor_is_type(X86_HYPER_NATIVE)
-evaluates to true and misclassifies the host as a guest.
-
-[ ... ]
-
->  static void ras_usp_aer_init(struct xe_device *xe)
->  {
->  	struct pci_dev *pdev =3D to_pci_dev(xe->drm.dev);
-> -	enum xe_ras_config config;
->  	struct pci_dev *usp;
->  	u16 aer_cap;
->  	u32 status;
-> -	int ret;
-> +
-> +	if (xe_run_as_guest()) {
-> +		xe_info(xe, "[RAS]: running as guest, using sysctrl mailbox\n");
-> +		ras_usp_aer_config_mailbox(xe);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Will xe_ras_init() skip this sysctrl mailbox path when CONFIG_PCIEAER is
-disabled?
-
-xe_ras_init() only calls ras_usp_aer_init() when
-IS_ENABLED(CONFIG_PCIEAER) is true, even though CONFIG_DRM_XE does not
-select CONFIG_PCIEAER and guest kernels often omit it.  When disabled,
-the downgrade is never sent and the physical USP error stays fatal.
-
-Since include/linux/aer.h stubs pcie_aer_is_native() to return 0 when
-CONFIG_PCIEAER is disabled, dropping the IS_ENABLED(CONFIG_PCIEAER)
-guard in xe_ras_init() lets both passthrough guests and non-native hosts
-use the sysctrl mailbox.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203174452.1398=
-280-4-soham.purkait@intel.com?part=3D2
