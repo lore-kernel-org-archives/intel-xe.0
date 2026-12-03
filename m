@@ -2,61 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4FB606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:40:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEVmvKvX
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A47B606A333
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:56:19 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1EF1C112991;
-	Thu,  3 Dec 2026 20:40:48 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0D0C10EB4D;
- Thu,  3 Dec 2026 20:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796330442; x=1827866442;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=E/rqGQH6V4QiA67Toyn5P9aZDEKr6a0QjrkP0TVypn8=;
- b=PEVmvKvXpYU9DTw2S1zwePBTgSx9ZPTI749J6YvPjSKBf/OcSRiw+W3A
- WHEHMH0uW1aW3xuVx1y1hKcY/nCV+zGZL5K2aExKxJrTC7wT1ub2REMP7
- folUhR+7oWEH1CBCFKZmtUeGs1LUljLSNjTzAx8GnlndF1+tDwVhVU8fX
- +9CQGd/187Zk/BVg6fI5vrQpY06Nkr3hY2cquvI3z4kYZe+jbqNzOl6Lz
- hU6qSXk1GraGVFHsHj2hTcNCnojRvt55S+Wu1/bJK4lLlREwTGEHay9Kq
- HzB/nyITJixIEq6YgfdeGI1UKXco4WR26CEMK72oG0ht5MENiTNfYN14L g==;
-X-CSE-ConnectionGUID: WKN/8eUWRiSJTemY/vZ13w==
-X-CSE-MsgGUID: p8HyBReJR9CS4apywhlehw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5222324"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5222324"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:40:41 -0800
-X-CSE-ConnectionGUID: Dsj4+jklSUqq8iXyDaDS2g==
-X-CSE-MsgGUID: JIr9zgaiRXSpbvdl03yDTw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13692429"
-Received: from ncintean-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.190])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:40:39 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org, jani.nikula@intel.com,
- Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Subject: [PATCH 2/2] CREDITS: Add Jani Nikula
-Date: Thu,  3 Dec 2026 22:40:11 +0200
-Message-ID: <20261203204011.28738-2-jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 510AB112BFF;
+	Thu,  3 Dec 2026 20:56:19 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EEB89112BFF;
+ Thu,  3 Dec 2026 20:56:17 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8744410660121278636=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Read_the_PMT_tele?=
+ =?utf-8?q?metry_samples_as_defined_per_GUID?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 20:56:17 -0000
+Message-ID: <179633137796.37628.12684446126769737402@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261203201003.2301159-17-rodrigo.vivi@intel.com>
+In-Reply-To: <20261203201003.2301159-17-rodrigo.vivi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,43 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-As I move on from drm/i915 and Intel display maintainership, it's a good
-time to add myself to CREDITS.
+--===============8744410660121278636==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Simona Vetter <simona.vetter@ffwll.ch>
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- CREDITS | 7 +++++++
- 1 file changed, 7 insertions(+)
+== Series Details ==
 
-diff --git a/CREDITS b/CREDITS
-index 226a71e45edc..dd5a1028cda8 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
- S: Reston, Virginia 20191
- S: USA
- 
-+N: Jani Nikula
-+E: jani@nikula.dev
-+D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
-+D: drm/i915 and Intel display maintainer 2014-2026
-+D: drm-misc maintainer 2016-2017
-+S: Finland
-+
- N: Sekhar Nori
- E: nori.sekhar@gmail.com
- D: Maintainer of Texas Instruments DaVinci machine support, contributor
--- 
-2.47.3
+Series: drm/xe: Read the PMT telemetry samples as defined per GUID
+URL   : https://patchwork.freedesktop.org/series/180463/
+State : success
 
+== Summary ==
+
+CI Bug Log - changes from xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5_BAT -> xe-pw-180463v1_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 12)
+------------------------------
+
+  Missing    (1): bat-lnl-1 
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9223 -> IGT_9224
+  * Linux: xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5 -> xe-pw-180463v1
+
+  IGT_9223: 9223
+  IGT_9224: 9224
+  xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5: f360b5218783450630793ca7a462fdcff2dfd2e5
+  xe-pw-180463v1: 180463v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v1/index.html
+
+--===============8744410660121278636==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Read the PMT telemetry samples as defined per GUID</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180463/">https://patchwork.freedesktop.org/series/180463/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5_BAT -&gt; xe-pw-180463v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 12)</h2>
+<p>Missing    (1): bat-lnl-1 </p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9223 -&gt; IGT_9224</li>
+<li>Linux: xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5 -&gt; xe-pw-180463v1</li>
+</ul>
+<p>IGT_9223: 9223<br />
+  IGT_9224: 9224<br />
+  xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5: f360b5218783450630793ca7a462fdcff2dfd2e5<br />
+  xe-pw-180463v1: 180463v1</p>
+
+</body>
+</html>
+
+--===============8744410660121278636==--
