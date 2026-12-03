@@ -2,56 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F153A606A68A
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 10:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18525606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 10:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l8NcaE/J
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6R7EFga
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B9E5C1127B8;
-	Thu,  3 Dec 2026 10:47:35 +0000 (UTC)
-X-Greylist: delayed 435 seconds by postgrey-1.36 at gabe;
- Thu, 03 Dec 2026 10:47:29 UTC
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 35D3B1127B8;
- Thu,  3 Dec 2026 10:47:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D24AC1127B4;
+	Thu,  3 Dec 2026 10:47:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 663821127B4;
+ Thu,  3 Dec 2026 10:47:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796294849; x=1827830849;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=PzShrR3GNCXOjK8Mc8A1TIOHMBDxClAOvmJY/kdtnLs=;
- b=l8NcaE/J2wezh3Jzb00jwsGFHu5+WASx26Aw4BGvR7g7Pf4wc9d97CRG
- 5VnLg/K0JMq3zxWxb6Mj16Bg4mBMsDXUdiGVBCijZnZxdpwaS8lR5dnwz
- 0Gcy9wYkeJCHBu4fyK21ISEH1y8f5SyAc24HHlLOz4VAKGa6b/yOGkdMQ
- 5f/rcDlIlCKHmY72Do6WUQ0rJZoHHR29DeN0+Y+6g4FwkSfq1/+2p8/DK
- EFPdpgqsVilXULS/KSGbxS7XBOJsIdABY9nTCykwiDeqy+XuT17YVeKoC
- p0/lFOK9XYCVF2NO2zUaIRtkNlGrlpBXs0pgA8m66xoNMCtL54BueBHCa g==;
-X-CSE-ConnectionGUID: q+YdwmN8QGmjbWze+6pYEg==
-X-CSE-MsgGUID: oClb6FxWRpKgcwsNScvNNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="1361"
+ t=1796294866; x=1827830866;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=XxesLJDgvdAGeLoxDQLGjCuMnAgSeEw1/CKqoUpuv88=;
+ b=H6R7EFgabZjpV9IqV+wSOKedWrhfE7AJsxHwhyXRTzN5irGBajITeHNU
+ 2mymyzb9YxqoCAZlfWHf7vxs8q+l+keSz/YN/fXcBxgrEbnODH2emTa3r
+ GhaRNONsQ8mgULOOvkU73TLH3H8ZIb06F2I6BD701pAbPqkrBjJfDLb52
+ cygOpQ76f1IlZAUpJIdwYAN+thpEGneomiNhJ+ZT9HJTG1XBDEx4ZDm1N
+ k7zS5nPAM9PiqpEHj4FTRmIFGiYqDbhb5YByDOhLO6ACZxXM5CPcdtd4f
+ jUg7VUivwG4YeiK5+LJLHkCvRgTXc0NpudSEFj+a48PQhFHuQpyYSnejr Q==;
+X-CSE-ConnectionGUID: Zi3aBkD2TNCjW5MO6cTxiA==
+X-CSE-MsgGUID: usR3Ar1NRcCyzZwR2Rkz8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5161218"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="1361"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 02:40:12 -0800
-X-CSE-ConnectionGUID: y5UvS9OKRdqAy3rVLuS4Cg==
-X-CSE-MsgGUID: uxNjVwUpQnKKjtluPbWZlw==
+   d="scan'208";a="5161218"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 02:47:45 -0800
+X-CSE-ConnectionGUID: L1M2Ool0R1WwcO+hN+1c2g==
+X-CSE-MsgGUID: Z+S538Q/RRyThUBk17wNOw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="13644110"
-Received: from shawnle1-z890-eagle-wifi7.itwn.intel.com ([10.225.64.208])
- by orviesa003.jf.intel.com with ESMTP; 03 Dec 2026 02:40:11 -0800
-From: Lee Shawn C <shawn.c.lee@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: Lee Shawn C <shawn.c.lee@intel.com>,
- Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
- =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>
-Subject: [PATCH v3] drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
-Date: Thu,  3 Dec 2026 10:38:22 +0000
-Message-ID: <20261203103822.585716-1-shawn.c.lee@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203034645.582597-1-shawn.c.lee@intel.com>
-References: <20261203034645.582597-1-shawn.c.lee@intel.com>
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="13761691"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO fedora)
+ ([10.245.244.105])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 02:47:43 -0800
+From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ DRI-devel <dri-devel@lists.freedesktop.org>
+Subject: [PATCH v3 0/3] drm/ttm,
+ drm/xe: Handle VRAM eviction failure at suspend
+Date: Thu,  3 Dec 2026 11:47:12 +0100
+Message-ID: <20261203104715.270111-1-thomas.hellstrom@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -66,54 +68,72 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-eDP 1.5 Figure 5-8 shows the CDS period as 2 x t2, which is also
-the default of DPCD 0x116 bit 3. Use it in the wake time
-calculation instead of 1 x t2.
+When the amount of VRAM in use exceeds the free system memory, evicting
+VRAM at suspend may invoke the OOM killer, and under heavy memory
+pressure the system may hang [1].
 
-This fixes panel flickering seen on some panels when Panel Replay
-is enabled.
+Patch 3 avoids invoking the OOM killer by having the user BO eviction
+use __GFP_RETRY_MAYFAIL, so that suspend is aborted with -ENOMEM
+instead. That makes eviction failures more likely, which exposes two
+pre-existing issues in the failure paths, fixed by patches 1 and 2:
 
-v2: Add Fixes tag
-v3: Update commit message
+Patch 1 undoes the eviction of pinned BOs if suspend fails partway.
+Otherwise the device continues operating with stale backups, which a
+later resume restores over the live VRAM contents. This was reported
+by Sashiko on v1 of patch 2.
 
-Fixes: da6a9836ac09 ("drm/i915/psr: Calculate aux less wake time")
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
----
- drivers/gpu/drm/i915/display/intel_alpm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Patch 2 converts -ENOMEM from the eviction at runtime suspend to
+-EAGAIN, since runtime PM otherwise treats the error as fatal and
+stops runtime-suspending the device.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 105006ca6be7..897b24c7fafd 100644
---- a/drivers/gpu/drm/i915/display/intel_alpm.c
-+++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -92,7 +92,7 @@ static int get_lfps_half_cycle_clocks(const struct intel_crtc_state *crtc_state)
-  * The tLFPS_Period, Max term is 800ns
-  * The tSilence, Max term is 180ns
-  * The tPHY Establishment (a.k.a. t1) term is 50us
-- * The tCDS term is 1 or 2 times t2
-+ * The tCDS term is 2 times t2, it can be configurable
-  * t2 = Number ML_PHY_LOCK * tML_PHY_LOCK
-  * Number ML_PHY_LOCK = ( 7 + CEILING( 6.5us / tML_PHY_LOCK ) + 1)
-  * Rounding up the 6.5us padding to the next ML_PHY_LOCK boundary and
-@@ -111,7 +111,7 @@ static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state *crtc_s
- 	int tml_phy_lock = 1000 * 1000 * tps4 / crtc_state->port_clock;
- 	int num_ml_phy_lock = 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
- 	int t2 = num_ml_phy_lock * tml_phy_lock;
--	int tcds = 1 * t2;
-+	int tcds = 2 * t2;
- 
- 	return DIV_ROUND_UP(tphy2_p2_to_p0 + get_lfps_cycle_time(crtc_state) +
- 			    SILENCE_PERIOD_TIME + t1 + tcds, 1000);
+The patches are ordered so that no intermediate state makes the
+failure paths more likely to be hit before they are fixed. Patch 2
+depends on patch 1, since retrying runtime suspend would otherwise
+restore stale pinned BO backups.
+
+v2:
+- Patches 2 and 3 were previously posted separately. Combined them
+  into a series.
+- Patch 1: New patch. Undo pinned BO eviction on suspend failure, a
+  prerequisite for patch 2. Reported by Sashiko.
+- Patch 2: Reworded the commit message for the new patch order.
+- Patch 3: Rebased.
+
+v3:
+- Rebase onto latest drm-tip.
+
+Testing:
+- W=1 build and checkpatch are clean.
+
+[1] https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9615
+
+AI tool use: an AI coding assistant was used for review and for
+drafting parts of the implementation and commit messages.
+
+Thomas Hellström (3):
+  drm/xe: Undo pinned BO eviction on suspend failure
+  drm/xe: Don't fail runtime suspend permanently on VRAM eviction
+    -ENOMEM
+  drm/ttm, drm/xe: Don't invoke the OOM killer when evicting VRAM at
+    suspend
+
+ drivers/gpu/drm/ttm/ttm_resource.c | 37 +++++++++++++++++++------
+ drivers/gpu/drm/xe/xe_bo.c         | 26 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.h         |  1 +
+ drivers/gpu/drm/xe/xe_bo_evict.c   | 44 ++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_bo_evict.h   |  1 +
+ drivers/gpu/drm/xe/xe_device.c     |  5 +++-
+ drivers/gpu/drm/xe/xe_pm.c         | 15 ++++++++--
+ include/drm/ttm/ttm_resource.h     |  5 ++++
+ 8 files changed, 118 insertions(+), 16 deletions(-)
+
 -- 
-2.53.0
+2.56.1
 
