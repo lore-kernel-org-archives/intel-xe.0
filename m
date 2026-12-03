@@ -2,59 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF015606A69A
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524A9606A68E
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iNCNKbWZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ik5jP+oU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3819112B81;
-	Thu,  3 Dec 2026 20:06:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1329E10E78B;
+	Thu,  3 Dec 2026 20:06:52 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3428D112B83;
- Thu,  3 Dec 2026 20:06:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 565B5112B8F;
+ Thu,  3 Dec 2026 20:06:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796328374; x=1827864374;
+ t=1796328406; x=1827864406;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:content-transfer-encoding:in-reply-to;
- bh=i52U37zhcyNcHb+0QFWyVrUw3s5e7pbCmjAqLF5CVjg=;
- b=iNCNKbWZgcRt/cOxHUHO/ThPdsy/WdnkOrYZK/EGbWZ8X2g6FX3as0fb
- 4j6PZH8CrO/0iDt+lzmMD7V5IB0cXG4vOjnCcwDtjHs4j2iKn+QUnTDQj
- 3fSlz8WxoY4HcccyoXmDa3U8NwrdyLwRCuPj7jF8TsofYs5oyDYyAUHP/
- PqLRhno1vxqbEoia3PvL+b9tNVWx+qLRyROwD20y9X0+/yYwIl7vhQ3wU
- 8prbJzvZ7LG8qM/AaYq6QF9aKPCExM2WAVcE0Qodek/EAAgK3VJrTKvvx
- WhTB6zPCwdkD8Hnf+b+4sn5mr32SqoMKsVKq1EL+IjqGHWBk7YBngwKGV A==;
-X-CSE-ConnectionGUID: nludPYQrQ7mxaVKi9dnefw==
-X-CSE-MsgGUID: aPW2pYCoTq6TffhoyxkhgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5299213"
+ bh=RxJoX2nsMNTqlgZgcSQAVfhnxbCx/Xag5VVuG2NTzEY=;
+ b=Ik5jP+oU2Y7/EIiKIEmLC9zFYBRL5tg1uSIl7DbYIiWpzl50222RfZx9
+ OCjwI9ltoJuOHbVkc4df53JhJFkeCFdmyTLraoMsKszng/Wnj4zsdEh5t
+ 4qlBnLJcqqEVyxeWigf5WfEbbihFCR9g1q1cbOpfO+OUes3Wjj1AWzuID
+ LzEGNmUZG8z2D3mEG5nR8QIsGQkIo6on3LrwuBMZlXyUeZTBfomgDONo5
+ Yk/hTXXf5mUoz2aWh8LJlO2Ss1t8SpyVovjMDkvkucOwwf/qTA74Q31nF
+ 7h9D1PbD6CceM3WUigktYgFymlQE7Ahy2DmhE/jjJ8AuOz38iN/+hhfpZ Q==;
+X-CSE-ConnectionGUID: ra8x8EDgSrGRdKQH8bmedw==
+X-CSE-MsgGUID: pmon/55pSdm3iVYqGe9epw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5299271"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5299213"
+   d="scan'208";a="5299271"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:06:13 -0800
-X-CSE-ConnectionGUID: SufSQo1+RlOgJaA3q0M95Q==
-X-CSE-MsgGUID: 7Jtv7JyoQJWiPqVxwOoX5A==
+ 03 Dec 2026 12:06:39 -0800
+X-CSE-ConnectionGUID: 2yPxIBGIRnuYFUXNAYW8CQ==
+X-CSE-MsgGUID: zSnHMsFaTZGf6gppz370jA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14025567"
+   d="scan'208";a="14026585"
 Received: from dev-417.igk.intel.com (HELO dev-417) ([10.91.214.181])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:06:12 -0800
-Date: Thu, 3 Dec 2026 21:06:05 +0100
+ 03 Dec 2026 12:06:38 -0800
+Date: Thu, 3 Dec 2026 21:06:31 +0100
 From: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
 To: Ville Syrjala <ville.syrjala@linux.intel.com>
 Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH 7/9] drm/i915/global_state: Store the display in the
- global object and use it
-Message-ID: <e2qii7dddc72igkxo6rhdeesngpi3lfkjwplrsb76rlbfx2ry2@7drjscyzmrch>
+Subject: Re: [PATCH 8/9] drm/i915/global_state: Remove the obj_state->state
+ footgun
+Message-ID: <bgoda47bbbmnnhsujllqvndufwnxac4uxcgxjudle46ikbhe3g@qu7otklvgacs>
 References: <20261123225139.23087-1-ville.syrjala@linux.intel.com>
- <20261123225139.23087-8-ville.syrjala@linux.intel.com>
+ <20261123225139.23087-9-ville.syrjala@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123225139.23087-8-ville.syrjala@linux.intel.com>
+In-Reply-To: <20261123225139.23087-9-ville.syrjala@linux.intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,24 +72,24 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 12:51:37AM GMT, Ville Syrjala wrote:
+On Tue, Nov 24, 2026 at 12:51:38AM GMT, Ville Syrjala wrote:
 > From: Ville Syrjälä <ville.syrjala@linux.intel.com>
 > 
-> A few global state related dbuf functions are currently digging
-> out the intel_display pointer via the obj_state->state footgun.
-> Just store the display pointer in the global object itself
-> instead. Much safer.
+> Completely remove the dangerous obj_state->state pointer.
+> This pointer is only valid up swap_state() after which
+> it becomes NULL. Any code that uses this pointer can
+> therefore not be used during the actual atomic commit
+> phase without oopsing, or by adding completely broken
+> NULL checks.
 > 
-> The obj_state->state pointer is only valid up to swap_state()
-> after which it becomes NULL. Thus any code using it cannot be
-> reused between atomic_check() and atomic_commit().
+> Let's remove the temptation entirely by removing the
+> pointer. Now if anyone needs the overall atomic state
+> in any global state related code they will have to pass
+> it in explicitly, thus guaranteeing its existence.
 > 
-> intel_dbuf_enabled_slices() in particular look like something we
-> might even reuse during atomic_commit(). Currently the result is
-> getting cached in the dbuf_state itself, but since the function
-> is pure we might at some point entertain the idea of simply
-> removing the cached value and just always calling the function
-> instead.
+> Ideally we'd give all the core kms object types the same
+> treatment, but that requires a full audit of the entire
+> drm subsystem and drivers, which I've not done.
 > 
 > Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 
@@ -99,57 +99,44 @@ BR,
 Michał
 
 > ---
->  drivers/gpu/drm/i915/display/intel_global_state.c | 1 +
->  drivers/gpu/drm/i915/display/intel_global_state.h | 1 +
->  drivers/gpu/drm/i915/display/skl_watermark.c      | 4 ++--
->  3 files changed, 4 insertions(+), 2 deletions(-)
+>  drivers/gpu/drm/i915/display/intel_global_state.c | 4 ----
+>  drivers/gpu/drm/i915/display/intel_global_state.h | 1 -
+>  2 files changed, 5 deletions(-)
 > 
 > diff --git a/drivers/gpu/drm/i915/display/intel_global_state.c b/drivers/gpu/drm/i915/display/intel_global_state.c
-> index 436fbaa02831..ec9d1c9317f2 100644
+> index ec9d1c9317f2..c4aea021fb82 100644
 > --- a/drivers/gpu/drm/i915/display/intel_global_state.c
 > +++ b/drivers/gpu/drm/i915/display/intel_global_state.c
-> @@ -119,6 +119,7 @@ void intel_atomic_global_obj_init(struct intel_display *display,
+> @@ -214,7 +214,6 @@ intel_atomic_get_global_obj_state(struct intel_atomic_state *state,
+>  		intel_atomic_global_state_get(obj->state);
+>  	state->global_objs[index].new_state = obj_state;
+>  	state->global_objs[index].ptr = obj;
+> -	obj_state->state = state;
 >  
->  	kref_init(&state->ref);
+>  	state->num_global_objs = num_objs;
 >  
-> +	obj->display = display;
->  	obj->state = state;
->  	obj->funcs = funcs;
->  	list_add_tail(&obj->head, &display->global.obj_list);
+> @@ -270,9 +269,6 @@ void intel_atomic_swap_global_state(struct intel_atomic_state *state)
+>  
+>  		assert_global_state_write_locked(display);
+>  
+> -		old_obj_state->state = state;
+> -		new_obj_state->state = NULL;
+> -
+>  		state->global_objs[i].state = old_obj_state;
+>  
+>  		intel_atomic_global_state_put(obj->state);
 > diff --git a/drivers/gpu/drm/i915/display/intel_global_state.h b/drivers/gpu/drm/i915/display/intel_global_state.h
-> index 9759b9339d9b..33656d74460b 100644
+> index 33656d74460b..8aef5c2ee4f2 100644
 > --- a/drivers/gpu/drm/i915/display/intel_global_state.h
 > +++ b/drivers/gpu/drm/i915/display/intel_global_state.h
-> @@ -23,6 +23,7 @@ struct intel_global_state_funcs {
+> @@ -30,7 +30,6 @@ struct intel_global_obj {
 >  
->  struct intel_global_obj {
->  	struct list_head head;
-> +	struct intel_display *display;
->  	struct intel_global_state *state;
->  	const struct intel_global_state_funcs *funcs;
->  };
-> diff --git a/drivers/gpu/drm/i915/display/skl_watermark.c b/drivers/gpu/drm/i915/display/skl_watermark.c
-> index a5d933f7475c..b8ed1101261c 100644
-> --- a/drivers/gpu/drm/i915/display/skl_watermark.c
-> +++ b/drivers/gpu/drm/i915/display/skl_watermark.c
-> @@ -494,7 +494,7 @@ static void intel_crtc_dbuf_weights(const struct intel_dbuf_state *dbuf_state,
->  				    unsigned int *weight_end,
->  				    unsigned int *weight_total)
->  {
-> -	struct intel_display *display = to_intel_display(dbuf_state->base.state->base.dev);
-> +	struct intel_display *display = dbuf_state->base.obj->display;
->  	enum pipe pipe;
->  
->  	*weight_start = 0;
-> @@ -2477,7 +2477,7 @@ skl_ddb_add_affected_planes(struct intel_atomic_state *state,
->  
->  static u8 intel_dbuf_enabled_slices(const struct intel_dbuf_state *dbuf_state)
->  {
-> -	struct intel_display *display = to_intel_display(dbuf_state->base.state->base.dev);
-> +	struct intel_display *display = dbuf_state->base.obj->display;
->  	u8 enabled_slices;
->  	enum pipe pipe;
->  
+>  struct intel_global_state {
+>  	struct intel_global_obj *obj;
+> -	struct intel_atomic_state *state;
+>  	struct intel_global_commit *commit;
+>  	struct kref ref;
+>  	bool changed, serialized;
 > -- 
 > 2.56.1
 > 
