@@ -2,28 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48710606A332
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 08:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E496F606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 08:54:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f7HC//fl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0AFFB10E4B8;
-	Thu,  3 Dec 2026 08:52:57 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9059D10E4B8;
- Thu,  3 Dec 2026 08:52:55 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id B07DC10E52F;
+	Thu,  3 Dec 2026 08:53:56 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 532F510E1A1;
+ Thu,  3 Dec 2026 08:53:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796288030; x=1827824030;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=ngnH0evxpaWRw60pUO5d+udMJt3udSeXkXKirFP9DNE=;
+ b=f7HC//fl37I1FIVBA6woorBxP72rIZYatNKdSaQegrQWbCCv8fBXPUzq
+ /zaIKKaAg5CHxVJ6wWtuXAR06E2SirC8kYhnU18jSrTS3VveMcJ0oskWQ
+ E8/wb52+y9Mn+w85BWhDFJ/xmifLz01kCax1H+jFUUTHAAx+4uIsDfcKM
+ rRArxHrf1QfpXABOimJzYaM3PNHYp260GS14oOu6F9DFfGQZG/JICnsyE
+ e6fIc6HSGyFWCTVVuu1W3c8fh0fgTGEZPma5ObN4qZnZF/nPjDM16Hxm1
+ rl/T7VZRntpjKTBUxtLgjJI+ZoXxw+cNIi3eXGVWWSEt6WzeIgScPk+2K w==;
+X-CSE-ConnectionGUID: 7JDR5SYYRlWWH6FSGcyzcA==
+X-CSE-MsgGUID: baLrTI6eR8q+Zwn3jFOyQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5248371"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5248371"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 00:53:49 -0800
+X-CSE-ConnectionGUID: 0z6UDp85So+pHb7NqIOCWw==
+X-CSE-MsgGUID: TVLi+0zGQ3O0UqVj83PyRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14077752"
+Received: from kniemiec-mobl1.ger.corp.intel.com (HELO fedora)
+ ([10.245.244.75])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 00:53:48 -0800
+From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ DRI-devel <dri-devel@lists.freedesktop.org>
+Subject: [PATCH v2 0/3] drm/ttm,
+ drm/xe: Handle VRAM eviction failure at suspend
+Date: Thu,  3 Dec 2026 09:53:18 +0100
+Message-ID: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/display=3A_Leave?=
- =?utf-8?q?_the_PSR_frame_change_to_the_joiner_primary_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Mika Kahola" <mika.kahola@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 03 Dec 2026 08:52:55 -0000
-Message-ID: <179628797558.32496.6559672960373169363@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261203084518.179927-1-mika.kahola@intel.com>
-In-Reply-To: <20261203084518.179927-1-mika.kahola@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,62 +67,70 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+When the amount of VRAM in use exceeds the free system memory, evicting
+VRAM at suspend may invoke the OOM killer, and under heavy memory
+pressure the system may hang [1].
 
-Series: drm/i915/display: Leave the PSR frame change to the joiner primary (rev2)
-URL   : https://patchwork.freedesktop.org/series/179885/
-State : warning
+Patch 3 avoids invoking the OOM killer by having the user BO eviction
+use __GFP_RETRY_MAYFAIL, so that suspend is aborted with -ENOMEM
+instead. That makes eviction failures more likely, which exposes two
+pre-existing issues in the failure paths, fixed by patches 1 and 2:
 
-== Summary ==
+Patch 1 undoes the eviction of pinned BOs if suspend fails partway.
+Otherwise the device continues operating with stale backups, which a
+later resume restores over the live VRAM contents. This was reported
+by Sashiko on v1 of patch 2.
 
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-3009867cd31863246e4afc138520a7a8bd37bb11
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit f62e6f6052fdf45225489ed245f0b47e9f5948f4
-Author: Mika Kahola <mika.kahola@intel.com>
-Date:   Thu Dec 3 08:45:18 2026 +0000
+Patch 2 converts -ENOMEM from the eviction at runtime suspend to
+-EAGAIN, since runtime PM otherwise treats the error as fatal and
+stops runtime-suspending the device.
 
-    drm/i915/display: Leave the PSR frame change to the joiner primary
-    
-    With PSR2 on joined pipes the secondary's DSB also sends the trans push
-    and polls the PSR2 status of the primary's transcoder. The poll gets no
-    response and the DSB times out:
-    
-     [CRTC:354:pipe B] DSB 0 response timeout
-     [CRTC:354:pipe B] DSB 0 timed out waiting for idle (current head=0x140, head=0x0, tail=0x180)
-    
-    Both are per transcoder and the primary already does them. Skip them
-    on the secondary. Do it in intel_vrr_send_push() and
-    intel_psr_wait_for_idle_dsb() so that the color DSB and the MMIO commit
-    are covered too. The color DSB of the secondary fails the same way:
-    
-     [CRTC:354:pipe B] DSB 1 response timeout
-    
-    v2: Use intel_crtc_is_joiner_secondary() (Ville)
-        Check inside intel_vrr_send_push() and
-        intel_psr_wait_for_idle_dsb() (Sashiko)
-    
-    Signed-off-by: Mika Kahola <mika.kahola@intel.com>
-+ /mt/dim checkpatch 9ec138193382da0bc9024784d52cab11ca3a62b1 drm-intel
-f62e6f6052fd drm/i915/display: Leave the PSR frame change to the joiner primary
--:12: WARNING:COMMIT_LOG_LONG_LINE: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#12: 
- [CRTC:354:pipe B] DSB 0 timed out waiting for idle (current head=0x140, head=0x0, tail=0x180)
+The patches are ordered so that no intermediate state makes the
+failure paths more likely to be hit before they are fixed. Patch 2
+depends on patch 1, since retrying runtime suspend would otherwise
+restore stale pinned BO backups.
 
-total: 0 errors, 1 warnings, 0 checks, 20 lines checked
+v2:
+- Patches 2 and 3 were previously posted separately. Combined them
+  into a series.
+- Patch 1: New patch. Undo pinned BO eviction on suspend failure, a
+  prerequisite for patch 2. Reported by Sashiko.
+- Patch 2: Reworded the commit message for the new patch order.
+- Patch 3: Rebased.
 
+Testing:
+- W=1 build and checkpatch are clean.
+
+[1] https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9615
+
+AI tool use: an AI coding assistant was used for review and for
+drafting parts of the implementation and commit messages.
+
+Thomas Hellström (3):
+  drm/xe: Undo pinned BO eviction on suspend failure
+  drm/xe: Don't fail runtime suspend permanently on VRAM eviction
+    -ENOMEM
+  drm/ttm, drm/xe: Don't invoke the OOM killer when evicting VRAM at
+    suspend
+
+ drivers/gpu/drm/ttm/ttm_resource.c | 37 +++++++++++++++++++------
+ drivers/gpu/drm/xe/xe_bo.c         | 26 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.h         |  1 +
+ drivers/gpu/drm/xe/xe_bo_evict.c   | 44 ++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_bo_evict.h   |  1 +
+ drivers/gpu/drm/xe/xe_device.c     |  5 +++-
+ drivers/gpu/drm/xe/xe_pm.c         | 15 ++++++++--
+ include/drm/ttm/ttm_resource.h     |  5 ++++
+ 8 files changed, 118 insertions(+), 16 deletions(-)
+
+-- 
+2.56.1
 
