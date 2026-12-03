@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61300606A336
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756E3606A336
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RoPZruCN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=INCz1zBj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DAC5B112BBA;
-	Thu,  3 Dec 2026 20:24:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EBA93112BC5;
+	Thu,  3 Dec 2026 20:24:16 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E8E42112B77;
- Thu,  3 Dec 2026 20:24:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 191D1112B77;
+ Thu,  3 Dec 2026 20:24:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796329444; x=1827865444;
+ t=1796329451; x=1827865451;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=J7UGO9sic/G/Fek5A05mOMRleVLMNLo3oJEOKR4SLnw=;
- b=RoPZruCNH6WjAh7tur31J5GjqGegmNW37xXYdqnht1KCUQ5REBMLUJi/
- UW1wiJKznpOyIeMf/JXojBzhjw/Li25AfbVKt2OSn8ITyTrvg1Zv+xpXf
- DJrSqE33CPg8Gu/U/a4K625H0DV7R1how2DR+Sa0iWLaq19Js1wOP7qo+
- 6TUq3YFlV1IZ6R9S2pqpZvu+4r91MFnjaGwReudWFACqYM3NDePNbGaAA
- 8osHjQjTKlkzxnMO7LqZvqXWzeJApX2VDmY+QwwETwOj7mXGAU9W50iX0
- tHvHMGTbb+mEkYGvaxm5jjGixlLQR91mPPkqPqF5PB36U6wRg4pkxmWTL g==;
-X-CSE-ConnectionGUID: Pck+jqQiSYiohalIlgb/cQ==
-X-CSE-MsgGUID: l/+oDP4bSk6Gs48ac1A7Nw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351011"
+ bh=vqR/P9UrQIgfMoQ28mqluu7Wkh6pNHlNTW00nLGOCUQ=;
+ b=INCz1zBjUnn9UTRjmxT6dLdBe/3d/ybsMvdlpNcQ7Xi4gGio8LqBD3kk
+ gnx0ZKosksqOPDhXTuTtcoX6MY6UB9Rz+6dFYYSZv7AKSK+xvbiEQFvH3
+ QCwVXjXPUEnHKM5ECRg3YhXTyNKEQAju+iPPnFdxZe8+gkFDpZ7BtK99+
+ aM05Iy3ye+2qN5+ahhnpD5HH1tJHoWM2XSc2ZZt2WwcipI6N1CXAbwuNI
+ wRMgUfqnB8b/AByRniirz2/0Vk4iG3HZBETajxHvmFCei0CV0Yi5PqJ71
+ fZIqIPUd8or5pLzrxMOHur/B1orV+zL6ViHN2aB0Sv+150m2kUyEbV7lJ Q==;
+X-CSE-ConnectionGUID: tKCjE77mTfWm24jF559W/w==
+X-CSE-MsgGUID: y4Lvy9xbRxm29RNzTdk9hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351066"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351011"
+   d="scan'208";a="5351066"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:23:59 -0800
-X-CSE-ConnectionGUID: ioiiT3IVQ4qAtLwGgaRJsw==
-X-CSE-MsgGUID: z8mSMTtDQ1iQSsD11NytEQ==
+ 03 Dec 2026 12:24:01 -0800
+X-CSE-ConnectionGUID: SZ6Z2JNBQxSKcJ2kNwAPYA==
+X-CSE-MsgGUID: tSJfNltPRdOjVOCjbVJINA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862416"
+   d="scan'208";a="15862436"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:23:59 -0800
+ 03 Dec 2026 12:24:01 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -51,12 +51,11 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v6 04/35] drm/ttm: Introduce ttm_pool_alloc_iter for
- __ttm_pool_alloc()
-Date: Thu,  3 Dec 2026 12:23:21 -0800
-Message-Id: <20261203202352.4153159-5-matthew.brost@intel.com>
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v6 10/35] drm/ttm: Preallocate beneficial-order defrag pages
+ outside the lock
+Date: Thu,  3 Dec 2026 12:23:27 -0800
+Message-Id: <20261203202352.4153159-11-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
 References: <20261203202352.4153159-1-matthew.brost@intel.com>
@@ -82,23 +81,45 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__ttm_pool_alloc() walks the page orders in a single loop whose body is
-about to grow several defragmentation phases (reusing old pages, a move
-budget, out-of-lock preallocation and fault injection). Left inline these
-interleave into one deeply nested block of gotos and combinatorial
-conditionals that is hard to follow and extend.
+Defragmentation moves reallocate a BO's backing at the pool's beneficial
+order. On a fragmented system those high-order allocations frequently
+stall in direct reclaim/compaction, and they run under the BO dma-resv
+lock, holding up concurrent rendering. The defrag worker does not care
+how long the work takes; it only cares about minimizing locked time.
 
-Factor the loop's working state into a struct ttm_pool_alloc_iter and
-pull the per-order page acquisition and order-fallback into small phase
-helpers, so the main loop reads as a short sequence of named steps. This
-is a pure refactor with no functional change; subsequent patches extend
-the iterator with their defrag phases rather than nesting more logic into
-the loop.
+Add a preallocation bag so the expensive allocations can be hoisted out
+of the lock:
+
+ - struct ttm_pool_prealloc carries beneficial-order pages preallocated
+   outside the lock; ttm_pool_prealloc_fill()/_fini() allocate and
+   release them. __ttm_pool_alloc() consumes them via ctx->prealloc.
+ - Apply the requested cpu-caching to the bag pages during fill, so the
+   set_memory_*() cost is paid outside the lock too; consumed pages are
+   already cache-consistent and leftovers are restored to write-back on
+   free. Bag pages are never highmem so the kernel mapping is always
+   valid for set_memory_*().
+ - Record the exact number of sub-optimal pages on the tt
+   (nr_suboptimal_pages) at populate time so a defrag pass can size its
+   prealloc precisely instead of guessing.
+ - Once a defrag move exhausts the prealloc bag, harvest the remainder
+   of the old tt rather than entering reclaim under the lock, and flag
+   the tt sub-optimal so the driver re-queues it for a later pass.
+
+This keeps all reclaim/compaction stalls and cache mode changes out of
+the dma-resv critical section: lock-held time then tracks only the bytes
+actually copied.
 
 v4:
- - Drop restore field from iterator (Niranjana)
+ - skip p->count check in ttm_pool_iter_defrag_exhausted
+   (Sashiko, Niranjana)
+ - Adjust nr_suboptimal_pages kernel doc (Niranjana)
 v5:
- - Drop kernel style comment (Sashiko)
+ - Do no include unaligned tail pages in nr_suboptimal_pages (Sashiko)
+ - Fail with -ENOMEM if alloc_count == 0, i.e., no progress (Sashiko)
+ - Count nr_suboptimal_pages when pages committed (Sashiko)
+v6:
+ - Resync BENEFICIAL_ORDER_FAILED with snapshot on resumed restore
+   (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -114,206 +135,572 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 157 ++++++++++++++++++++++-----------
- 1 file changed, 104 insertions(+), 53 deletions(-)
+ drivers/gpu/drm/ttm/ttm_pool.c | 288 +++++++++++++++++++++++++++++++--
+ include/drm/ttm/ttm_bo.h       |  13 ++
+ include/drm/ttm/ttm_pool.h     |  29 ++++
+ include/drm/ttm/ttm_tt.h       |  18 +++
+ 4 files changed, 333 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index e06bd3cf6855..a053d78191f6 100644
+index 3e81f1b48cb6..bac4d45cc330 100644
 --- a/drivers/gpu/drm/ttm/ttm_pool.c
 +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -807,18 +807,100 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
- 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
+@@ -97,6 +97,13 @@ struct ttm_pool_dma {
+  * Pages harvested (borrowed) from the old tt are free and do not count; once
+  * this drops to zero the allocator stops upgrading and harvests the remainder.
+  * On completion it holds the unused budget. 0 means unlimited (no defrag cap).
++ * @nr_suboptimal_pages: Number of pages backed below the pool's beneficial
++ * order that a defrag move could upgrade (see ttm_pool_account_chunk()).
++ * Recorded by the pool allocator after populate; a defrag pass reads it to size
++ * its out-of-lock preallocation exactly.
++ * @first_page: The tt's first page pointer, to derive the current offset.
++ * @num_pages: Number of pages in the tt.
++ * @beneficial_order: The pool's beneficial order.
+  */
+ struct ttm_pool_alloc_state {
+ 	struct page **pages;
+@@ -105,6 +112,10 @@ struct ttm_pool_alloc_state {
+ 	pgoff_t remaining_pages;
+ 	enum ttm_caching tt_caching;
+ 	s64 defrag_bytes_remaining;
++	u32 nr_suboptimal_pages;
++	struct page **first_page;
++	pgoff_t num_pages;
++	unsigned int beneficial_order;
+ };
+ 
+ /**
+@@ -594,6 +605,27 @@ static pgoff_t ttm_pool_unmap_and_free(struct ttm_pool *pool, struct page *page,
+ 	return nr;
  }
  
 +/*
-+ * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc() loop
++ * Account a chunk of @nr pages about to be committed at the current offset.
++ * Only chunks below the beneficial order that sit in a beneficial-order aligned
++ * region fully inside the tt count as sub-optimal: the unaligned trailing tail
++ * can never be backed at the beneficial order, so counting it would make a
++ * defrag pass preallocate a chunk it can never consume.
 + *
-+ * Bundles the immutable inputs and the mutable per-order state that the
-+ * allocation phase helpers share, so the main loop reads as a short sequence
-+ * of named phases rather than one deeply nested block.
++ * Called from the commit step itself (before any restore snapshot is taken), so
++ * the count can never be lost when an interrupted restore is resumed.
 + */
-+struct ttm_pool_alloc_iter {
-+	/* Immutable for the duration of the allocation. */
-+	struct ttm_pool *pool;
-+	struct ttm_tt *tt;
-+	const struct ttm_operation_ctx *ctx;
-+	struct ttm_pool_alloc_state *alloc;
-+	unsigned int beneficial_order;
-+	gfp_t gfp_flags;
++static void ttm_pool_account_chunk(struct ttm_pool_alloc_state *alloc,
++				   pgoff_t nr)
++{
++	pgoff_t bnr = 1UL << alloc->beneficial_order;
++	pgoff_t off = alloc->pages - alloc->first_page;
 +
-+	/* Mutated as the loop walks the orders. */
-+	unsigned int order;
-+	enum ttm_caching page_caching;
-+	bool allow_pools;
-+	struct page *p;
-+};
++	if (alloc->beneficial_order && nr < bnr &&
++	    round_down(off, bnr) + bnr <= alloc->num_pages)
++		alloc->nr_suboptimal_pages += nr;
++}
++
+ /* Populate the page-array using the most recent allocated multi-order page. */
+ static void ttm_pool_allocated_page_commit(struct page *allocated,
+ 					   dma_addr_t first_dma,
+@@ -602,6 +634,8 @@ static void ttm_pool_allocated_page_commit(struct page *allocated,
+ {
+ 	pgoff_t i;
+ 
++	ttm_pool_account_chunk(alloc, nr);
++
+ 	for (i = 0; i < nr; ++i)
+ 		*alloc->pages++ = allocated++;
+ 
+@@ -794,7 +828,8 @@ static void ttm_pool_free_range(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	}
+ }
+ 
+-static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
++static void ttm_pool_alloc_state_init(struct ttm_pool *pool,
++				      const struct ttm_tt *tt,
+ 				      struct ttm_pool_alloc_state *alloc)
+ {
+ 	alloc->pages = tt->pages;
+@@ -803,6 +838,10 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
+ 	alloc->remaining_pages = tt->num_pages;
+ 	alloc->tt_caching = tt->caching;
+ 	alloc->defrag_bytes_remaining = 0;
++	alloc->nr_suboptimal_pages = 0;
++	alloc->first_page = tt->pages;
++	alloc->num_pages = tt->num_pages;
++	alloc->beneficial_order = ttm_pool_beneficial_order(pool);
+ }
+ 
+ /*
+@@ -899,6 +938,7 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
+ 	 * the populate fill from O(num_pages) individual stores into a handful
+ 	 * of bulk copies.
+ 	 */
++	ttm_pool_account_chunk(alloc, nr);
+ 	memcpy(alloc->pages, &old_tt->pages[off], nr * sizeof(*alloc->pages));
+ 	alloc->pages += nr;
+ 	alloc->remaining_pages -= nr;
+@@ -972,6 +1012,176 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
+ 	return 0;
+ }
+ 
++unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool)
++{
++	return ttm_pool_beneficial_order(pool);
++}
++EXPORT_SYMBOL(ttm_pool_prealloc_order);
 +
 +/*
-+ * Acquire a single page for the current order, leaving it in @it->p (NULL on
-+ * failure). Tries a same-order pool page, then a fresh system allocation.
++ * Build the gfp flags used for the high-order, possibly reclaiming, beneficial
++ * order page allocations, matching the in-line defrag alloc path.
 + */
-+static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
++static gfp_t ttm_pool_prealloc_gfp(struct ttm_pool *pool)
 +{
-+	struct ttm_pool_type *pt;
-+
-+	/* First, try to allocate a page from a pool if one exists. */
-+	it->p = NULL;
-+	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
-+	if (!it->p && pt && it->allow_pools)
-+		it->p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
++	gfp_t gfp = GFP_USER;
 +
 +	/*
-+	 * If that fails or previously failed, allocate from system. Note that
-+	 * this also disallows additional pool allocations using write-back
-+	 * cached pools of the same order.
++	 * No highmem: prealloc applies caching in bulk via set_pages_array_*()
++	 * on the kernel mapping, so the pages must be permanently mapped.
 +	 */
-+	if (!it->p) {
-+		it->page_caching = ttm_cached;
-+		it->allow_pools = false;
-+		it->p = ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
-+					    it->ctx->beneficial_reclaim_backoff);
-+	}
++	if (ttm_pool_uses_dma32(pool))
++		gfp |= GFP_DMA32;
++
++	return gfp;
 +}
 +
 +/*
-+ * The current order could not be satisfied. Lower it and retry, recording a
-+ * sub-optimal backing (so the driver can later re-defrag) when we drop below
-+ * the beneficial order.
-+ *
-+ * Returns 0 to retry the (lowered) order, or a negative errno.
++ * Apply a tt's cpu-caching to a batch of freshly system-allocated (write-back)
++ * prealloc pages in one shot. @cpages is an unpacked array of @ncpages
++ * individual 4K pages (the constituent pages of the mixed-order chunks, expanded
++ * so set_pages_array_*() sees one entry per page), since the packed prealloc bag
++ * holds multi-order chunks. Prealloc pages are never highmem (see
++ * ttm_pool_prealloc_gfp), so their kernel mapping is valid. No-op for cached
++ * pages and on non-x86. Returns non-zero if the caching change failed (the
++ * caller drops the whole bag and falls back to in-line allocation).
 + */
-+static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
++static int ttm_pool_prealloc_apply_caching(enum ttm_caching caching,
++					   struct page **cpages,
++					   unsigned int ncpages)
 +{
-+	if (!it->order)
-+		return -ENOMEM;
++#ifdef CONFIG_X86
++	if (!ncpages)
++		return 0;
 +
-+	/*
-+	 * Failing to allocate at the device's beneficial order means we are
-+	 * about to back this object with a sub-optimal (smaller order) set of
-+	 * pages. Record it so the driver can later try to defragment the object
-+	 * back to beneficial order.
-+	 */
-+	if (it->beneficial_order && it->order == it->beneficial_order)
-+		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-+
-+	it->order--;
-+	it->page_caching = it->tt->caching;
-+	it->allow_pools = true;
-+
++	switch (caching) {
++	case ttm_cached:
++		break;
++	case ttm_write_combined:
++		return set_pages_array_wc(cpages, ncpages);
++	case ttm_uncached:
++		return set_pages_array_uc(cpages, ncpages);
++	}
++#endif
 +	return 0;
 +}
 +
- static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			    const struct ttm_operation_ctx *ctx,
- 			    struct ttm_pool_alloc_state *alloc,
- 			    struct ttm_pool_tt_restore *restore)
- {
--	const unsigned int beneficial_order = ttm_pool_beneficial_order(pool);
--	enum ttm_caching page_caching;
-+	struct ttm_pool_alloc_iter it = {
-+		.pool = pool,
-+		.tt = tt,
-+		.ctx = ctx,
-+		.alloc = alloc,
-+		.beneficial_order = ttm_pool_beneficial_order(pool),
-+		.page_caching = tt->caching,
-+		.allow_pools = true,
-+	};
- 	gfp_t gfp_flags = GFP_USER;
- 	pgoff_t caching_divide;
--	unsigned int order;
--	bool allow_pools;
--	struct page *p;
- 	int r;
- 
- 	WARN_ON(!alloc->remaining_pages || ttm_tt_is_populated(tt));
-@@ -835,59 +917,28 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	else
- 		gfp_flags |= GFP_HIGHUSER;
- 
--	page_caching = tt->caching;
--	allow_pools = true;
--	for (order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
--	     alloc->remaining_pages;
--	     order = ttm_pool_alloc_find_order(order, alloc)) {
--		struct ttm_pool_type *pt;
--
--		/* First, try to allocate a page from a pool if one exists. */
--		p = NULL;
--		pt = ttm_pool_select_type(pool, page_caching, order);
--		if (pt && allow_pools)
--			p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
-+	it.gfp_flags = gfp_flags;
- 
--		/*
--		 * If that fails or previously failed, allocate from system.
--		 * Note that this also disallows additional pool allocations using
--		 * write-back cached pools of the same order. Consider removing
--		 * that behaviour.
--		 */
--		if (!p) {
--			page_caching = ttm_cached;
--			allow_pools = false;
--			p = ttm_pool_alloc_page(pool, gfp_flags, order,
--						ctx->beneficial_reclaim_backoff);
--		}
--		/* If that fails, lower the order if possible and retry. */
--		if (!p) {
--			if (order) {
--				/*
--				 * Failing to allocate at the device's beneficial
--				 * order means we are about to back this object
--				 * with a sub-optimal (smaller order) set of
--				 * pages. Record it so the driver can later try to
--				 * defragment the object back to beneficial order.
--				 */
--				if (beneficial_order && order == beneficial_order)
--					tt->page_flags |=
--						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
--				--order;
--				page_caching = tt->caching;
--				allow_pools = true;
--				continue;
--			}
--			r = -ENOMEM;
--			goto error_free_all;
-+	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-+	     alloc->remaining_pages;
-+	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
-+		/* Acquire a page (pool / system) for this order. */
-+		ttm_pool_iter_acquire_page(&it);
-+		if (!it.p) {
-+			r = ttm_pool_iter_lower_order(&it);
-+			if (r)
-+				goto error_free_all;
-+			continue;
- 		}
--		r = ttm_pool_page_allocated(pool, order, p, page_caching, alloc,
--					    restore);
++/* Expand an @order chunk into its constituent 4K pages for bulk caching. */
++static void ttm_pool_prealloc_stage_caching(struct page **cpages,
++					    unsigned int *ncpages,
++					    struct page *p, unsigned int order)
++{
++	unsigned int i, nr = 1u << order;
 +
-+		r = ttm_pool_page_allocated(pool, it.order, it.p,
-+					    it.page_caching, alloc, restore);
- 		if (r)
- 			goto error_free_page;
++	for (i = 0; i < nr; i++)
++		cpages[(*ncpages)++] = p + i;
++}
++
++/**
++ * ttm_pool_prealloc_fill() - Preallocate beneficial-order pages outside any lock
++ * @pool: The pool to allocate from.
++ * @tt_caching: The requested cpu-caching for the pages allocated.
++ * @pp: Prealloc bag to fill; @pp->order is set to the beneficial order.
++ * @count: Number of beneficial-order chunks to attempt.
++ *
++ * Allocate up to @count beneficial-order chunks, parking them in @pp for a
++ * later __ttm_pool_alloc() defrag move to consume under the dma-resv lock. May
++ * sleep/reclaim freely as it runs unlocked. A short fill is fine: once the bag
++ * is drained the move harvests the remainder of the old tt as-is (never
++ * allocating in-line under the lock) and leaves the tt flagged for a later
++ * pass. A move that ends up allocating no chunk at all fails with -ENOMEM.
++ * DMA-alloc pools are not supported (count stays 0). Returns 0 (release with
++ * ttm_pool_prealloc_fini()).
++ */
++int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
++			   struct ttm_pool_prealloc *pp, unsigned int count)
++{
++	unsigned int order = ttm_pool_beneficial_order(pool);
++	gfp_t gfp = ttm_pool_prealloc_gfp(pool);
++	struct page **cpages = NULL;
++	unsigned int ncpages = 0;
++	int r;
++
++	pp->pages = NULL;
++	pp->order = order;
++	pp->caching = tt_caching;
++	pp->count = 0;
++	pp->used = 0;
++
++	/* Nothing to gain without a beneficial order or for DMA-alloc pools. */
++	if (!order || !count || ttm_pool_uses_dma_alloc(pool))
++		return 0;
++
++	pp->pages = kvzalloc_objs(*pp->pages, count);
++	if (!pp->pages)
++		return 0;
++
++	/*
++	 * Every chunk is a fresh write-back system page of @order that needs a
++	 * caching change; collect their constituent pages into an unpacked
++	 * scratch array and issue a single set_pages_array_*() after the fill.
++	 * Cached tts need no change (and non-x86 handles caching at map time).
++	 */
++	if (IS_ENABLED(CONFIG_X86) && tt_caching != ttm_cached) {
++		cpages = kvzalloc_objs(*cpages, (size_t)count << order);
++		if (!cpages) {
++			kvfree(pp->pages);
++			pp->pages = NULL;
++			return 0;
++		}
++	}
++
++	while (pp->count < count) {
++		struct page *p = ttm_pool_alloc_page(pool, gfp, order, false);
++
++		if (!p)
++			break;
++
++		pp->pages[pp->count++] = p;
++		if (cpages)
++			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
++							order);
++	}
++
++	/*
++	 * Apply the requested caching to every collected page in one shot. On
++	 * failure the pages' caching is indeterminate, so drop the whole bag
++	 * (freeing restores write-back) and let the consumer allocate in-line.
++	 */
++	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
++	kvfree(cpages);
++	if (r) {
++		unsigned int i;
++
++		for (i = 0; i < pp->count; i++)
++			ttm_pool_free_page(pool, tt_caching, order,
++					   pp->pages[i], false);
++		pp->count = 0;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL(ttm_pool_prealloc_fill);
++
++/**
++ * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
++ * @pool: The pool the pages came from.
++ * @pp: Prealloc bag to drain. Consumed pages (< @used) are now owned by the tt.
++ */
++void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
++{
++	unsigned int i;
++
++	for (i = pp->used; i < pp->count; ++i)
++		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
++				   false);
++	kvfree(pp->pages);
++	pp->pages = NULL;
++	pp->count = 0;
++	pp->used = 0;
++}
++EXPORT_SYMBOL(ttm_pool_prealloc_fini);
++
+ /**
+  * enum ttm_pool_iter_action - Outcome of a per-order allocation phase
+  * @TTM_POOL_ITER_FILL: A page (@it->p) was acquired; proceed to fill it in.
+@@ -1002,6 +1212,7 @@ struct ttm_pool_alloc_iter {
+ 	const struct ttm_operation_ctx *ctx;
+ 	struct ttm_pool_alloc_state *alloc;
+ 	struct ttm_tt *defrag_old_tt;
++	struct ttm_pool_prealloc *prealloc;
+ 	unsigned int beneficial_order;
+ 	gfp_t gfp_flags;
+ 	bool defrag_capped;
+@@ -1017,16 +1228,20 @@ struct ttm_pool_alloc_iter {
+ };
  
+ /*
+- * Defrag move budget exhausted: the upgrade can make no further progress this
+- * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
+- * entry.
++ * Defrag move budget exhausted, or the out-of-lock prealloc bag ran dry: the
++ * upgrade can make no further progress this pass. Snapshot @defrag_capped is
++ * set only when a byte budget was in force at entry.
+  */
+ static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
+ {
++	const struct ttm_pool_prealloc *pp = it->prealloc;
++
+ 	if (!it->defrag_old_tt)
+ 		return false;
++	if (it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0)
++		return true;
+ 
+-	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
++	return pp && pp->used >= pp->count;
+ }
+ 
+ /*
+@@ -1085,7 +1300,8 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
+ 		return TTM_POOL_ITER_FILL;
+ 
+ 	it->order = harvest_order;
+-	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order, off, it->alloc);
++	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order, off,
++				  it->alloc);
+ 	if (r)
+ 		return r;
+ 
+@@ -1097,11 +1313,13 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
+ 
+ /*
+  * Acquire a single page for the current order, leaving it in @it->p (NULL on
+- * failure). Tries a same-order pool page, then a fresh system allocation. Fault
+- * injection can force the beneficial-order paths to "fail".
++ * failure). Tries, in order: a beneficial-order page preallocated outside the
++ * dma-resv lock (defrag), a same-order pool page, then a fresh system
++ * allocation. Fault injection can force the beneficial-order paths to "fail".
+  */
+ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+ {
++	struct ttm_pool_prealloc *pp = it->prealloc;
+ 	struct ttm_pool_type *pt;
+ 
+ 	it->p = NULL;
+@@ -1116,7 +1334,18 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+ 		it->beneficial_order && it->order >= it->beneficial_order &&
+ 		should_fail(&beneficial_order_fault_inject, 1);
+ 
+-	/* First, try to allocate a page from a pool if one exists. */
++	/*
++	 * Defrag move: consume a beneficial-order page preallocated outside the
++	 * dma-resv lock instead of allocating one in-line (which may stall in
++	 * reclaim/compaction). Allocates in-line once the bag is empty.
++	 */
++	if (pp && !it->fail_beneficial && it->order >= it->beneficial_order &&
++	    pp->used < pp->count) {
++		it->order = it->beneficial_order;
++		it->p = pp->pages[pp->used++];
++		it->page_caching = it->tt->caching;
++	}
++
+ 	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
+ 	if (!it->p && pt && it->allow_pools && !it->fail_beneficial)
+ 		it->p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
+@@ -1197,6 +1426,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		.ctx = ctx,
+ 		.alloc = alloc,
+ 		.defrag_old_tt = restore ? NULL : ctx->defrag_old_tt,
++		.prealloc = restore ? NULL : ctx->prealloc,
+ 		.beneficial_order = ttm_pool_beneficial_order(pool),
+ 		.page_caching = tt->caching,
+ 		.allow_pools = true,
+@@ -1239,8 +1469,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	     alloc->remaining_pages;
+ 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
+ 		/*
+-		 * Out of defrag budget: harvest the rest of the old tt as-is and
+-		 * stop (the tt is re-queued if the remainder is still
++		 * Out of defrag budget/prealloc: harvest the rest of the old tt
++		 * as-is and stop (the tt is re-queued if the remainder is still
+ 		 * sub-optimal).
+ 		 */
+ 		if (ttm_pool_iter_defrag_exhausted(&it)) {
+@@ -1257,7 +1487,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		if (r == TTM_POOL_ITER_RETRY)
+ 			continue;
+ 
+-		/* Acquire a page (pool / system) for this order. */
++		/* Acquire a page (prealloc / pool / system) for this order. */
+ 		ttm_pool_iter_acquire_page(&it);
+ 		if (!it.p) {
+ 			r = ttm_pool_iter_lower_order(&it);
+@@ -1292,6 +1522,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		it.alloc_count++;
+ 	}
+ 
++	/*
++	 * A defrag move that (re)allocated nothing - e.g. an empty or
++	 * unconsumable prealloc bag - would merely re-borrow the whole old tt.
++	 * Fail it rather than commit a zero-progress move that still unmaps
++	 * user mappings and triggers driver move/rebind work.
++	 */
++	if (it.defrag_old_tt && !it.alloc_count) {
++		r = -ENOMEM;
++		goto error_free_all;
++	}
++
+ 	r = ttm_pool_apply_caching(alloc);
+ 	if (r)
+ 		goto error_free_all;
+@@ -1345,7 +1586,7 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		return -EINVAL;
+ 
+ 	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+-	ttm_pool_alloc_state_init(tt, &alloc);
++	ttm_pool_alloc_state_init(pool, tt, &alloc);
+ 	alloc.defrag_bytes_remaining = ctx->defrag_bytes_remaining;
+ 
+ 	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
+@@ -1353,6 +1594,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	/* Report the unused defrag budget back to the caller. */
+ 	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
+ 
++	if (!ret)
++		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
++
+ 	return ret;
+ }
+ EXPORT_SYMBOL(ttm_pool_alloc);
+@@ -1384,7 +1628,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		gfp_t gfp = GFP_KERNEL | __GFP_NOWARN;
+ 
+ 		tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+-		ttm_pool_alloc_state_init(tt, &alloc);
++		ttm_pool_alloc_state_init(pool, tt, &alloc);
+ 		if (ctx->gfp_retry_mayfail)
+ 			gfp |= __GFP_RETRY_MAYFAIL;
+ 
+@@ -1399,6 +1643,15 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		tt->restore = restore;
+ 	} else {
+ 		alloc = restore->snapshot_alloc;
++
++		/*
++		 * An interrupted pass may have flagged a lower-order chunk that
++		 * was never committed; resync the flag with the snapshot, the
++		 * resumed pass re-flags if it falls back again.
++		 */
++		if (!alloc.nr_suboptimal_pages)
++			tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
++
  		if (ttm_pool_restore_valid(restore)) {
--			r = ttm_pool_restore_commit(restore, tt->backup, ctx, alloc);
-+			r = ttm_pool_restore_commit(restore, tt->backup, ctx,
-+						    alloc);
- 			if (r)
- 				goto error_free_all;
+ 			ret = ttm_pool_restore_commit(restore, tt->backup,
+ 						      ctx, &alloc);
+@@ -1414,11 +1667,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			kfree(tt->restore);
+ 			tt->restore = NULL;
+ 
++			tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
+ 			return 0;
  		}
-@@ -903,7 +954,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	return 0;
+ 	}
  
- error_free_page:
--	ttm_pool_free_page(pool, page_caching, order, p, false);
-+	ttm_pool_free_page(pool, it.page_caching, it.order, it.p, false);
+-	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
++	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
++	if (!ret)
++		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
++
++	return ret;
+ }
  
- error_free_all:
- 	if (tt->restore)
+ /**
+diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+index 4ab67d6a926e..3055cc411d73 100644
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -237,6 +237,19 @@ struct ttm_operation_ctx {
+ 	 * @defrag_old_tt is set.
+ 	 */
+ 	s64 defrag_bytes_remaining;
++	/**
++	 * @prealloc: Pages preallocated outside the dma-resv lock for a defrag
++	 * move. The pool allocator consumes these instead of allocating fresh
++	 * beneficial-order pages under the lock, moving the (potentially
++	 * reclaim/compaction stalling) high-order allocations out of the
++	 * critical section. NULL means allocate in-line as usual. The pool
++	 * never allocates in-line once the bag is drained: the remainder is
++	 * harvested from the old tt as-is, and a defrag move that allocates no
++	 * chunk fails with -ENOMEM. The allocator consumes it for
++	 * beneficial-order chunks of any populate; drivers only set it for a
++	 * defrag move.
++	 */
++	struct ttm_pool_prealloc *prealloc;
+ 	/**
+ 	 * @resv: Reservation object to be used together with
+ 	 * @allow_res_evict.
+diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+index 429f4f987a19..3f2e51151af9 100644
+--- a/include/drm/ttm/ttm_pool.h
++++ b/include/drm/ttm/ttm_pool.h
+@@ -81,6 +81,35 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		   struct ttm_operation_ctx *ctx);
+ void ttm_pool_free(struct ttm_pool *pool, struct ttm_tt *tt);
+ 
++/**
++ * struct ttm_pool_prealloc - Pages preallocated outside the dma-resv lock
++ * @pages: Array of @count beneficial-order pages (or fewer if a fill fell
++ *         short); each entry is the head page of a 1 << @order chunk.
++ * @order: Page order of every preallocated chunk.
++ * @caching: CPU caching applied to the pages, so leftovers can be restored
++ *           to write-back before being freed.
++ * @count: Number of valid entries in @pages.
++ * @used: Number of entries already consumed by the pool allocator.
++ *
++ * Defrag pages are interchangeable, so only a count of beneficial-order chunks
++ * is needed. ttm_pool_prealloc_fill() populates this outside the lock and
++ * __ttm_pool_alloc() drains it; any unused tail is released by
++ * ttm_pool_prealloc_fini().
++ */
++struct ttm_pool_prealloc {
++	struct page **pages;
++	unsigned int order;
++	enum ttm_caching caching;
++	unsigned int count;
++	unsigned int used;
++};
++
++int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
++			   struct ttm_pool_prealloc *pp, unsigned int count);
++void ttm_pool_prealloc_fini(struct ttm_pool *pool,
++			    struct ttm_pool_prealloc *pp);
++unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool);
++
+ void ttm_pool_init(struct ttm_pool *pool, struct device *dev,
+ 		   int nid, unsigned int alloc_flags);
+ void ttm_pool_fini(struct ttm_pool *pool);
+diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
+index 55c35bcf134d..6e82d0309b05 100644
+--- a/include/drm/ttm/ttm_tt.h
++++ b/include/drm/ttm/ttm_tt.h
+@@ -135,6 +135,13 @@ struct ttm_tt {
+ 	enum ttm_caching caching;
+ 	/** @restore: Partial restoration from backup state. TTM private */
+ 	struct ttm_pool_tt_restore *restore;
++	/**
++	 * @nr_suboptimal_pages: Number of pages backed below the pool's
++	 * beneficial order. Recorded by the pool allocator after populate; a
++	 * defrag pass reads it to size its out-of-lock preallocation rounding
++	 * up. Only relavent if TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED is set.
++	 */
++	u32 nr_suboptimal_pages;
+ };
+ 
+ /**
+@@ -201,6 +208,17 @@ static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt *tt)
+ 	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+ }
+ 
++/**
++ * ttm_tt_suboptimal_pages() - Pages backed below the pool's beneficial order
++ * @tt: The struct ttm_tt.
++ *
++ * Return: Number of pages a defrag move would (re)allocate at beneficial order.
++ */
++static inline u32 ttm_tt_suboptimal_pages(const struct ttm_tt *tt)
++{
++	return tt->nr_suboptimal_pages;
++}
++
+ /**
+  * ttm_tt_create
+  *
 -- 
 2.34.1
 
