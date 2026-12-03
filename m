@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176C3606A6A5
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AF3606A32C
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:45:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYe6OzzQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIyZqhjO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC63610E4C9;
-	Thu,  3 Dec 2026 13:42:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D7D8210E701;
+	Thu,  3 Dec 2026 13:45:17 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 39ED110E4C9
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 13:42:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5472F10E712
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 13:45:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2050545354;
- Thu,  3 Dec 2026 13:42:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81AC1F008A0;
- Thu,  3 Dec 2026 13:42:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C092244305;
+ Thu,  3 Dec 2026 13:45:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EAAF1F00893;
+ Thu,  3 Dec 2026 13:45:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796305361;
- bh=YQl4SS0R42vjDyWifMRoxjxmE1MD6TLgf4nJHKNP6Lg=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=EYe6OzzQ0UNNUSvF5hDwrQIRDZxv1JMn1lkPuXtPR3jB1QRc9fcPwtvsJCaRrXcvK
- HdPF6Ms3sSPCaurXQWiDAKrjYq80eJ8p/n5JT6VPu1W4eXRHhhaIJhaVeI9Oh3X8a2
- ZWNeZplVolraTRGudnGD6674a/73VY5HiD/W7ps6JlBO5VqY6YEqkPdpBWy6l6oC6R
- GWo1CCb2pTi+g6b9iev7e7RpNJSj/5tSCgSMTWtZtQlDcq6ATtVBVY0/7BO8dntxdW
- OQKdbbTJOLWCWYGngGp8ZilO4WHuehiLKFmNL7nX3X2IVKKh7kz8oSP09346dtfDtt
- uZxgPdtqXbgOw==
-Message-ID: <sashiko-outbox-247875@kernel.org>
+ s=k20260515; t=1796305511;
+ bh=ouyc23gyGZvOVFA/he2EbBWjRe0AH01C0mxcq7cPF/k=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=AIyZqhjOjL9YdL6PbWeWC77AYwnFLCA7Gd4027FHagjj1YAbXDLeBqVmkdmN1HZt0
+ w0N0sD7yWbeeCeZIkCn79QjOPh9GdgLBRZB3IKl85sSbyq2yHwu9FTRGuFdQZ3eads
+ UvpID7PrxZBzhI8sb77zWPj2FKXkj/gkQXC3KmvwZ4EOPJAXut+A7vOwaVntXVEGsH
+ 3RiimqPinWPMAjqBFOdvHTttprkgox4h9U2yLWbNXfCLbzSK1VhgQheQa59svGZS2q
+ QRRLUrtjAGDG72ECTu8cqdqTELLHEIfSEB6fcWmlr4MpQwM22GchDYi4RG29EjcgaL
+ yhPU5qe8YW1Ww==
+Message-ID: <sashiko-outbox-247880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] drm/xe/ras: Wedge device if page offline list is
- full during offlining
-To: "Soham Purkait" <soham.purkait@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261203131610.1375755-5-soham.purkait@intel.com>
-References: <20261203131610.1375755-4-soham.purkait@intel.com>
- <20261203131610.1375755-5-soham.purkait@intel.com>
+Subject: Re: [PATCH RFC 2/2] drm/xe/pmu: Don't hold forcewake while events
+ are open
+To: "Michal Hlavac" <miso@hlavki.eu>
+Cc: intel-xe@lists.freedesktop.org
+In-Reply-To: <20261202-xe-pmu-forcewake-rfc-v1-2-d048943a313f@hlavki.eu>
+References: <20261202-xe-pmu-forcewake-rfc-v1-0-d048943a313f@hlavki.eu>
+ <20261202-xe-pmu-forcewake-rfc-v1-2-d048943a313f@hlavki.eu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:42:40 +0000
+Date: Thu, 03 Dec 2026 13:45:11 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,114 +58,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/xe/ras: handle_device_memory_errors() requests reset on
-  full offline list
-- [Medium] drm/xe/ras: send_page_offline_cmd() wedges before
-  drm_dev_register()
-- [Low] drm/xe/ras: commit message names OUT_OF_RESOURCES instead of
-  actual status
+- [Medium] drm/xe/pmu: racy C0 checks allow unforced and torn GT MMIO
+  reads
+- [Medium] drm/xe/pmu: get_engine_active_ticks() clears active before C0
+  check
 --
 
-commit 950318c0654d4d72359d087413eebbadfa126d78
-Author: Soham Purkait <soham.purkait@intel.com>
+commit a6af47d823d7e8c9d019a4ccda5e046a28740376
+Author: Michal Hlavac <miso@hlavki.eu>
 
-drm/xe/ras: Wedge device if page offline list is full during offlining
+drm/xe/pmu: Don't hold forcewake while events are open
 
-This commit declares the device wedged with recovery method 0 when
-send_page_offline_cmd() receives XE_RAS_STATUS_INSUFFICIENT_RESOURCES from
-the system controller firmware.
+This commit drops GT forcewake tracking from the Xe PMU and its
+suspend/resume hooks so open engine activity and frequency events allow the
+GT to enter C6.  Instead, it guards the GPM timestamp and requested-frequen=
+cy
+MMIO reads with before-and-after GT_IDLE_C0 status checks.
 
-> When a page offline request is sent to the firmware, it response with
-> OUT_OF_RESOURCES if its offline list in flash is full and cannot hold
-> any more pages.
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9633
+Link: https://bugs.kde.org/show_bug.cgi?id=3D527160
 
-[Severity: Low]
-The commit message names OUT_OF_RESOURCES, while the code checks
-XE_RAS_STATUS_INSUFFICIENT_RESOURCES (and OUT_OF_RESOURCES does not exist
-in drivers/gpu/drm/xe).  Should the commit message be updated to match?
+> diff --git a/drivers/gpu/drm/xe/xe_guc_engine_activity.c b/drivers/gpu/dr=
+m/xe/xe_guc_engine_activity.c
+> index 729ce8ac140b6..bb978c141b68b 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_engine_activity.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_engine_activity.c
 
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index 9b04be3405ca7..b65c4ef42e459 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
-> @@ -291,6 +291,10 @@ static int send_page_offline_cmd(struct xe_device *x=
-e, u64 page_address,
->  	if (ret) {
->  		xe_err(xe, "sysctrl: page offline command failed with status %#x\n",
->  		       response.status);
-> +		if (response.status =3D=3D XE_RAS_STATUS_INSUFFICIENT_RESOURCES) {
-> +			xe_err(xe, "[RAS]: page offline list is full\n");
-> +			xe_wedge_declare(xe, 0);
-> +		}
->  		return ret;
->  	}
+[ ... ]
 
-[Severity: Medium]
-Should handle_device_memory_errors() return
-XE_RAS_RECOVERY_ACTION_DISCONNECT when send_page_offline_cmd() returns
--ENOSPC, instead of requesting a bus reset?
-
-send_page_offline_cmd() wedges the device with recovery method 0 and returns
--ENOSPC, which handle_page_offline() propagates to
-handle_device_memory_errors():
-
-drivers/gpu/drm/xe/xe_ras.c:handle_device_memory_errors() {
-	...
-	if (ret) {
-		xe_wedge_declare(xe, DRM_WEDGE_RECOVERY_BUS_RESET);
-		return XE_RAS_RECOVERY_ACTION_RESET;
-	}
-}
-
-Under XE_WEDGED_MODE_NEVER, xe_wedge_declare() returns without setting
-xe->wedged.perm.  ras_action_to_pci_result() then calls
-prepare_device_for_reset() -> xe_gt_wedge_declare() (hitting
-xe_gt_assert(gt, xe->wedged.mode)) and returns PCI_ERS_RESULT_NEED_RESET.
-
-Even under the default wedge mode, if an earlier error in the same
-xe_ras_process_errors() batch already wedged with
-DRM_WEDGE_RECOVERY_BUS_RESET, xe_wedge_declare(xe, 0) is silently ignored.
+> @@ -170,18 +171,36 @@ static u64 cpu_ns_to_guc_tsc_tick(ktime_t ns, u32 f=
+req)
+>  #define read_metadata_record(xe_, map_, field_) \
+>  	xe_map_rd_field(xe_, map_, 0, struct guc_engine_activity_metadata, fiel=
+d_)
+> =20
+> +/*
+> + * The PMU reads the engine activity without forcewake, and the GPM time=
+stamp
+> + * can only be read while the GT is awake. The GT is normally awake whil=
+e an
+> + * engine is running, but the engine can go idle and let the GT enter C6=
+ at any
+> + * time. Only trust the timestamp if the GT was in C0 before and after r=
+eading
+> + * it.
+> + */
+> +static bool read_gpm_timestamp(struct xe_guc *guc, u32 *gpm_ts)
+> +{
+> +	struct xe_gt *gt =3D guc_to_gt(guc);
+> +
+> +	if (xe_guc_pc_c_status(&guc->pc) !=3D GT_IDLE_C0)
+> +		return false;
+> +
+> +	*gpm_ts =3D lower_32_bits(xe_mmio_read64_2x32(&gt->mmio, MISC_STATUS_0)=
+ >>
+> +				guc->engine_activity.gpm_timestamp_shift);
+> +
+> +	return xe_guc_pc_c_status(&guc->pc) =3D=3D GT_IDLE_C0;
+> +}
 
 [Severity: Medium]
-Can xe_wedge_declare(xe, 0) run during probe before drm_dev_register()?
+Can read_gpm_timestamp() return a bogus or torn MISC_STATUS_0 value across a
+C0 -> C6 -> C0 transition?
 
-xe_device_probe() calls xe_ras_init() -> get_offline_queue() ->
-process_offline_pages() -> handle_page_offline() -> send_page_offline_cmd()
-before drm_dev_register() adds dev->primary->kdev.  When probe subsequently
-fails, devres teardown races with wedge_work():
+MISC_STATUS_0 is in the FORCEWAKE_GT domain, and xe_guc_pc_c_status() only
+samples the instantaneous C-state rather than pinning forcewake or checking
+a monotonic residency counter.  xe_mmio_read64_2x32() issues at least three
+sequential MMIO reads, so even with local IRQs disabled in the perf callbac=
+k,
+the GT can drop into C6 and be woken back to C0 by another CPU in between:
 
-CPU0 (probe)                     CPU1 (kworker)
-xe_device_probe()
-  xe_ras_init()
-    ...
-    send_page_offline_cmd()
-      xe_wedge_declare(xe, 0)
-        schedule_work(...)
-  ... (probe fails before
-       drm_dev_register())
-                                 wedge_work()
-                                   drm_dev_wedged_event()
-                                     kobject_uevent_env(...)
-                                       <-- DEVPATH=3D/cardN (unregistered)
-  drm_dev_put()
-    xe_wedge_fini()
-      disable_work_sync(...)
+CPU0 (perf read)                  GT / CPU1
+xe_guc_pc_c_status() =3D=3D C0
+xe_mmio_read64_2x32():
+  oldudw =3D read(udw)              (GT in C0, real upper dword)
+                                  engine goes idle -> GT enters C6
+  ldw =3D read(ldw)                 <-- unforced read in C6 (0 or ~0)
+                                  CPU1 submits work -> GT wakes to C0
+  udw =3D read(udw)                 (matches oldudw, loop exits)
+xe_guc_pc_c_status() =3D=3D C0        <-- returns true with torn gpm_ts
 
-If wedge_work() runs first, dev->primary->kdev has only been initialized by
-drm_sysfs_minor_alloc() and has a NULL parent, so drm_dev_wedged_event()
-emits a KOBJ_CHANGE uevent with DEVPATH=3D/cardN without any prior KOBJ_ADD
-and without matching standard DRM udev rules.
+In get_engine_active_ticks(), subtracting non-zero last_update_tick from a
+bogus or torn gpm_ts wraps u32 arithmetic into a spike up to U32_MAX ticks
+in ea->active.  If that happens during xe_pmu_enable(), the next
+xe_pmu_event_update() adds unsigned new - prev and permanently underflows
+event->count to ~U64_MAX.
 
-If disable_work_sync() in xe_wedge_fini() runs first during probe teardown,
-the WEDGED=3Dunknown uevent is silently dropped.
+xe_guc_pc_get_cur_freq_if_awake() has the same C0 -> C6 -> C0 race on
+FORCEWAKE_GT-gated RPNSWREQ, which can report 0 or 8517 MHz while in C0.
 
-Note that commit 20bc4883c7c0 ("drm/xe/ras: Fix boot-time ras error
-processing") previously moved xe_ras_process_errors() to avoid wedging
-before DRM device registration, and commit "drm/xe/ras: Wedge device if page
-offline list is full at probe" still aborts probe before drm_dev_register().
+[ ... ]
+
+> @@ -216,11 +235,8 @@ static u64 get_engine_active_ticks(struct xe_guc *gu=
+c, struct xe_hw_engine *hwe,
+>  	cached_activity->active_ticks =3D active_ticks;
+> =20
+>  update:
+> -	if (ea->running) {
+> -		gpm_ts =3D xe_mmio_read64_2x32(&gt->mmio, MISC_STATUS_0) >>
+> -			 engine_activity->gpm_timestamp_shift;
+> -		ea->active =3D lower_32_bits(gpm_ts) - cached_activity->last_update_ti=
+ck;
+> -	}
+> +	if (ea->running && read_gpm_timestamp(guc, &gpm_ts))
+> +		ea->active =3D gpm_ts - cached_activity->last_update_tick;
+> =20
+>  	trace_xe_guc_engine_activity(xe, ea, hwe->name, hwe->instance);
+
+[Severity: Medium]
+Can get_engine_active_ticks() return a smaller total than the previous call
+when read_gpm_timestamp() fails?
+
+Just above update:, when change_num advances, get_engine_active_ticks()
+updates ea->total and unconditionally zeroes ea->active.  Previously,
+forcewake kept the GT in C0 so ea->active was always recomputed while
+ea->running was true; now a C6 transition leaves ea->active at 0 instead of
+keeping the previous value:
+
+CPU0 (PMU read)                   GuC / GT
+read change_num=3D1, last=3D1000
+                                  checkpoint at 1400: change_num=3D2,
+                                  active_ticks=3D400, last=3D1400
+read MISC_STATUS_0 at 1500
+  ea->active =3D 500, returns 500
+...next read...
+read change_num=3D2:
+  ea->total =3D 400, ea->active =3D 0
+                                  engine finishes -> GT enters C6
+read_gpm_timestamp() =3D=3D false
+returns 400 (< 500)               <-- counter goes backwards
+
+xe_pmu_event_update() adds unsigned new - prev directly to event->count, so
+a backward step underflows event->count to ~U64_MAX if event->count is
+smaller than the drop (for example right after xe_pmu_enable()).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203131610.1375=
-755-4-soham.purkait@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-xe-pmu-for=
+cewake-rfc-v1-0-d048943a313f@hlavki.eu?part=3D2
