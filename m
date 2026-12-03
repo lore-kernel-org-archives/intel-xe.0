@@ -2,150 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A69606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354A4606A32C
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 21:00:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d7qkG6eT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTWogLNl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3489C10E65B;
-	Thu,  3 Dec 2026 20:59:43 +0000 (UTC)
-X-Greylist: delayed 426 seconds by postgrey-1.36 at gabe;
- Thu, 03 Dec 2026 20:59:36 UTC
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D2FC210E65B
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 20:59:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DB36610EB41;
+	Thu,  3 Dec 2026 21:00:53 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 26F4710E65B;
+ Thu,  3 Dec 2026 21:00:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796331577; x=1827867577;
+ t=1796331647; x=1827867647;
  h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=Q/uXvxcG0PAUeUjlL8VfjwrElXf65qeWnifxTvWm/eQ=;
- b=d7qkG6eT57OfJQ1ryyqyhBmBT18XUZu5duVTjNVtLAs4hR/NizeW/Fmg
- lahYN2Ukofi0p6HTZbdVkq9sOLFHu3rUS1iQARmfSC8/03hakMg5QvmDn
- jo1iDVYwg9GVkbFCZGeIZfxzErd2BBD8iKWleA7nsk/5ZocJYZIWOZvFU
- yQx+h/JH+0WbYfn1HF2/2X4qTx9dGDk7o6hRXSScO3ut9s75sggsAKSd6
- Q+ykwmAcG3pCaJXzZoBo2lzbJ+nIKZJ6abSe1MVy/wYR5ZTJnfLnQBM7X
- ECEpu9lqEpj0cvM8L9MujG+KbdQ1OG0RKeC8nOtHWK35G923IZbKlZaFX g==;
-X-CSE-ConnectionGUID: fF30ivAxQ9Sf1D+TxzT5bw==
-X-CSE-MsgGUID: 1dlB0sVXRbSL/ni9zZw/CA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="7527"
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=VikIuwQDb7WsdHGP58SqOoeoBspt/ZkfQUz4RK2JC/M=;
+ b=dTWogLNl0E8mEJj0AJk07b5qJKCTSLqxVzgu1y52dJxGWEKDrjPLYFuT
+ S06BU448VK4IP1JYMliOqITSlkeFPRp24Mt/4YKMcvbPjRe7B3gQz0cBa
+ 6Ct3WU1RoGCIbbjGZDNmhwlGZ4/P+Wq4M4MtWR30q5LRq0dqGiaLBSiVO
+ yRH70bqgrFt55GvhJj6QhwRIvd2ypX3LebFaqC62b6rm2Zc/7SlwcF0XO
+ m5M8T5mcPvjxk+wKiroUeh3fRbJRN9IxBkzd1zsieDr8+foDASFf2pkMJ
+ 0iRnKBXOUs4/4vmalCpO+V6HKbsB+NDyV2UEk9J7J/5GxunHu0QoU68Hm A==;
+X-CSE-ConnectionGUID: Zp/2a+SOQsqGgp2bj6BDug==
+X-CSE-MsgGUID: xpxbZjr5RlqjxAczjbz2aQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5323758"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="7527"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:52:31 -0800
-X-CSE-ConnectionGUID: 2NdKeH68RWqaUv+BVhZgZg==
-X-CSE-MsgGUID: rNdGOSfGSLKQbmSSiE4TeA==
+   d="scan'208";a="5323758"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 13:00:47 -0800
+X-CSE-ConnectionGUID: i83QXd3IQpWza9Kqq63Zpw==
+X-CSE-MsgGUID: PWEyo3BlRfW9r/FoHBwQMA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14072110"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:52:30 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+   d="scan'208";a="13946924"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 13:00:47 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 12:52:29 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57; Thu, 3 Dec 2026 13:00:45 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 12:52:29 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.36) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 13:00:45 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.58) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 12:52:29 -0800
+ 15.2.2562.57; Thu, 3 Dec 2026 13:00:45 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fjiYfrAn39DA9T00HJ6Lciw1dJZXE/Ch7MDAre8nFg9LzCLZmg033F8D15rgeyT9JFbyAowWgWMq3eglvxM/sfIitKUEYyftqx7O96FoMoc8wfmYhbfld8BfB0N5Ppkj5T0NzZKpWc95kDhfFfMoQ4jzSdNhlxRFQFbjzgcg8ARa22dwpX5GKJ5ORLsrlmwm7xmY/Hlb4hXyUOipL+WK7T987NiutGriW+/ZpiUEGYMLatwQvhjj50M1wj2whAN8ge53FX3e1gFAy3RrzbxaVY+/LwhFqm/CmHqtEZ6uLyv1TjpVhUMswIkBRtJzNdBPbG+NJKagrEIh3JapsXGsSA==
+ b=A+A3DVUjPrhwe9PbbMaxIyC8JgE4Ciryxjh7PSksdMLP9UyPr+P9jk9wu7YW+sqm8FqA/6BRcsCKH+mkeXqirXXOfdl03IKRZH73Ff8OoWQnu09EEVCB++2RzGtMKhntIxhU+5OZ06nSGcX6DikoQavv4oonAl6PV8OFDxVxHuS1plB6MUWJVKnyHgVwQQ6to+y9T0vyZZoDsJSYkWHIW8cgpoTijjBY7d3jwmSHnzCjYPiJ6tGg6/qSiwxWzltMPuWoMJZa632Q5m8ccHWyN/VBIVEHyD7jK4yjmUGrbPAv8ajETLBRONgw27VGWTdBrmFFxbrn95q3Q8AlPCJP5A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c6y95zH56r2GJIr8vm+6+4QDg9EwKoOFn/Le3pN/9mA=;
- b=Nx+O35S0v0g10gNt5P5P91Uv/ijbTr650HwBBubSbCpkLRIOizRkZXZKAdL6ZMg5EQDcSQDk4rDF8bN06rwWcqpUxwmQo/QMwACqDCn/DDudQKP06qs47ntY9WFiBufnG24guftO3gKQmDIju2t+stqsZZEt4jpXOiEFODgC74+A97vDjhPu/S7jIHDh7bwkcPo3wiB7d/uzYYwIjwnzZ21P/evogdZpdel+h4QRjGgEE+ERiDTdmTFAhCtsHP4bCFV6NMGLBoB0kqXp2H0d+febA5Cd02lm7EybpQPkJKPwClroHHu/sL3tUCw+LJtv/OtRsM5zRt2hh8RT/xffjg==
+ bh=EAGUB4B/OZySSSz2qr85/46XH3TM+QmdJre+46H2WZo=;
+ b=ZvcQ8IPrnDiPa9wnpn9BG2jy3YYOK8Y8CiwGVY23+II3c+5xkis6Z5NF6zZ8F76UTAkRG4cGLuS5r1dajp+B5+RTODv262ScRxDipEEwu8X4TSQCMnTsKHypySB3VdGixBzjRvkqzMc4ZOcXiPlucVl71ZThpNpdPIG5ddQYrWaEYniuhrwKVGhoo6kur9iZbMCrcc7Pre4msjUkyHftrW7O6gYGSDI7L7P+/4utBiIMax5dfcH4CjhNvsl/7fdInJQMmgT/ULr5YzpLaatA0wpDt1y275y8VDcQauZQVfr6V6Kv1RlcOUkI6VSIk5/grq5oH9lbVDj9L8G0qQinbg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB8185.namprd11.prod.outlook.com (2603:10b6:610:159::12)
- by CH3PR11MB8773.namprd11.prod.outlook.com (2603:10b6:610:1cb::13)
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
+ by CH3PR11MB7275.namprd11.prod.outlook.com (2603:10b6:610:14c::20)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 20:52:24 +0000
-Received: from CH3PR11MB8185.namprd11.prod.outlook.com
- ([fe80::443e:8ff8:c5ac:1ac4]) by CH3PR11MB8185.namprd11.prod.outlook.com
- ([fe80::443e:8ff8:c5ac:1ac4%4]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 20:52:23 +0000
-Date: Thu, 3 Dec 2026 12:52:21 -0800
-From: Matt Roper <matthew.d.roper@intel.com>
-To: Stuart Summers <stuart.summers@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <thomas.hellstrom@linux.intel.com>,
- <rodrigo.vivi@intel.com>, <alan.previn.teres.alexis@intel.com>,
- <fei.yang@intel.com>, <anoop.c.vijay@intel.com>, <riana.tauro@intel.com>
-Subject: Re: [PATCH 1/2] drm/xe: Add enable_media module parameter
-Message-ID: <20261203205221.GN6134@mdroper-desk1>
-References: <20261203190926.249488-4-stuart.summers@intel.com>
- <20261203190926.249488-5-stuart.summers@intel.com>
-Content-Type: text/plain; charset=us-ascii
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 21:00:41 +0000
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 21:00:38 +0000
+Date: Thu, 3 Dec 2026 13:00:36 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v6 07/35] drm/ttm/pool: Keep chunks self-aligned when
+ resuming an interrupted restore
+Message-ID: <axHYdPhldrBQ1Saz@nvishwa1-desk>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-8-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
 Content-Disposition: inline
-In-Reply-To: <20261203190926.249488-5-stuart.summers@intel.com>
-X-ClientProxiedBy: SJ0PR05CA0038.namprd05.prod.outlook.com
- (2603:10b6:a03:33f::13) To CH3PR11MB8185.namprd11.prod.outlook.com
- (2603:10b6:610:159::12)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203202352.4153159-8-matthew.brost@intel.com>
+X-ClientProxiedBy: SJ0PR13CA0198.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c3::23) To MW3PR11MB4684.namprd11.prod.outlook.com
+ (2603:10b6:303:5d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB8185:EE_|CH3PR11MB8773:EE_
-X-MS-Office365-Filtering-Correlation-Id: 877bae59-4adf-4747-bb4e-08df517f54c4
+X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|CH3PR11MB7275:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7e301a9c-7e63-49aa-35e4-08df51807b74
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|4143699003|11063799006|261009223027099003|3023799007|22082099003|18002099003|261026140227099003|56012099006|261021123027099003|10067099003|261022105027099003|261022113327099003|261102123227099003|261028144727099003|261021121427099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: fvm4rtCo3hR3gB+BiqrNDPgoBzGh8Fx+3rdfy6gPgjeYnCQHelM5SVc1LFVRqh92Sz8G2qaDJv8GvS/Lz1hLyabXEQ6ykeAT3eTIc3QnwAQmiSa9yAIHVkshp7nfYPHF1z9UMFdyBtEXo9XFfuPRoDsDnKJnpErXwnh6zXQe+RS4BxSFE/FekJRaWHRL+OtNdnm0lQ29uvd0HQQXrNmzwkgMjPPbNG2TbHegDosSgAj/jHvV1V46fbJgZkfeO0rieUCAK0nvEjUsDx4edignB+2Hjr+FQda6AgF8S5xqJtijYd8T2fEpcChl7LPWNsZA0iPYER6c2lmoHqL8TdgsanodtCt0kCS7lNCpDfqGe2TTjVGnCvkrKLOp5OjT00VJWVAs5DjN8ErCDqMM14teHmlayBIKMMX753BKNGhp+J4SjBuLE1opp0KUcWOrRhRXjF1JEUEC94f+BjLbIX+csbPHPFsynj/WnOA8b53j8VYJo33Ca8gL7hoMti+F8ViyW/w8fX0Tf5iIr71DHIaAkxBBs5RW2Ln2RY1aT16dg76EnMg2V5Uv/oePC9OzgTVAfVbzZX2+l2HOCwm5IJRxPUJwdY53VBE2JQ7sjxXUZnA+ovCDMbnxajGkrtk4+1fuUXYiWeXn5v+nUAqAKPCy2zmjdqOpTJ0mOqqxMje70II=
+ ARA:13230040|376014|7416014|1800799024|23010399003|366016|11063799006|4143699003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|18002099003|22082099003|261021123027099003|261022105027099003|10067099003|261102123227099003|56012099006|261028144727099003|261021121427099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: QmtNp8AsbqDQKl2V71Q3B8US/TdOjdk7PeJNaVwd8rbUj/7BoxxCBXddejhj6P580PAMUBlg9Z8+p22mJC439hnf2OOpt1GRR/ZfZyuAwjAgZN6zOGAkTEcJ37Lhk4sE0SA3aYC1NeITpWFv8GbJAxwTP9XuMELmLlgEQpVJSRBJ7HGV2/pFFF8vt0UmEN5CANG+rPFF2S4xTA32a3aPQ4V9A6FTuqKH64oeUkGTJCRh0BHeIboWgT137BrwAJt7JvPfT7Eezcby90YAj86iDXaToG5m6Hh9yDBvUVleqCdZrf6l7Dk+F++rysiysMJyDPccfH4p55wwh6+Dz4LJ3cG9N/oDIalzxxnk8BBoiT+YXZDYZfSvZd2ANqUASFy0jy2VCjLzAZ9hXgHFdk1p7gUaIT0urmfMTSr/9Ks/gJK83cuiB7vumEHjQRIOfsNOswQwWNkc/u4CXtMvMo9sv6+kcZFiKt8QUzh8gJFZMAlUhPfI99vy4+xuJIm/etC948Fs+mKANSzoNGV/IME7u94WmJfwl//jMhtk6N8d3u6dtlmrAvKHonQOn5j9Y06pZAEmfxDFkxOBcVubiUx50cD0Y/H9U9wkG8Fwqn7WyqjyDkyn2Srrpb/ehQnuhZwRRd1sramPDpbQIpuNyhAs9yAOE+pLMA0EcgQBFs5F8XU=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH3PR11MB8185.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(11063799006)(261009223027099003)(3023799007)(22082099003)(18002099003)(261026140227099003)(56012099006)(261021123027099003)(10067099003)(261022105027099003)(261022113327099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003);
+ IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(18002099003)(22082099003)(261021123027099003)(261022105027099003)(10067099003)(261102123227099003)(56012099006)(261028144727099003)(261021121427099003)(261026140227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?u4pkIlP/n0Nd+Wnu0o3kyLSc1RUPxkTyBrU/cyDE5ynLd5dGHido9p+0kvO6?=
- =?us-ascii?Q?qMn7OIodxH37OjPgtH32DNJlHsbCeUzVa4ngifkPbGZ0bwmMP85NBbo2hYrx?=
- =?us-ascii?Q?Me2cFAfVdQbGLBXgz2lytW+lYxnoKn8PqJxegyigq/dn8Ihi5B951K/CcG5S?=
- =?us-ascii?Q?UAl8dPIHHFfDXX31wKc1RUm+AoV7KNHlY/dEapKlZa7zJxZGvfsCnt/UtLap?=
- =?us-ascii?Q?M/e+dD/+axHn9qxYOmxLnuW8NdZqke/yfsMQCF2OChWJRsLii+IJnIwQOIHb?=
- =?us-ascii?Q?gEiQcl13aGD5wFZFJTtERQLp9PSOBP+x7ADBgZn2MRpQEKBbDZ2KwZl8ifF0?=
- =?us-ascii?Q?Lr0Bvaat+QmGvpF0Eh+fc8DW0BTyOZG6sgwJgUOMaJ11/YnB5EzV7egoO8Tv?=
- =?us-ascii?Q?tBUQmU+ghYBBRiDYbFJZinv3C7A06WKNRs9moCCcE4AsNfGfJe5z27GVTmkW?=
- =?us-ascii?Q?L/MmCdf3II2GAAN0bcQyTAGc0YJwl90j3K4xYJVkKKaygqjKvMF7bOUw/sfQ?=
- =?us-ascii?Q?qoH5NREXPGhjG59qV7CwHSrkltMKUqiZxMu1cKbfh5jHreo6XZqounWLQs7E?=
- =?us-ascii?Q?S0GejES141dRi3KZwHNO1WLsVT/jyNFZRwNXRiPCQ8bYnVPJCG8NEH3PFmzc?=
- =?us-ascii?Q?nuLXUGdtmHdWEOLXQH0A349p8qi++zR0GGUugVp/nzpusHdHztCVfPGs4fw/?=
- =?us-ascii?Q?ZydvFers+8l9LjBRQh7O2btYHwfVVfbKlHEBOrD2fdZl87WKRnw0IgBA5XJS?=
- =?us-ascii?Q?BoTCN3oeio2gzm+nDTKA52pEXzuw8be8xb0Ld9cgtc++cPTzQr8dCqi/yfsI?=
- =?us-ascii?Q?CE2fxhv/TL+eAgqMjCH4W0B2OZ2ufj9fLv7PGzdiW5T2RilUN9gSI8GYh1Kt?=
- =?us-ascii?Q?uHsyl0SWcuekTegx42EuDiVrTuRAiiLcyBx4z+1CY48LTpCA8zX7ztH0dwuw?=
- =?us-ascii?Q?z5A+6x1CBGfij+8BV7prE9gHyaEe5Diu2g2EVohFhI1YIZmY9w/wW5CpdPxK?=
- =?us-ascii?Q?4cbzkO3oZJhFqjan+FheppIVsVr4TQOXHE1yuh1+bKGV6CkI7TG//XyvQsv2?=
- =?us-ascii?Q?vbcrpJKZMcJKRfDaaQL/BQlg+SrhmIaeGdeAP9Fw5q1oC+p2ZDjAiqX8P4NI?=
- =?us-ascii?Q?COwWr8oFS250D4Bxo/biAfeYlPgV9ddGmuCmFFMlvfMXAg/xlVY5bUHUyrbJ?=
- =?us-ascii?Q?8oMpgEQKLXt+Tek09MnXXQ0MVygZMEiPNwAlK96siOMv8F3lWNEyQIkUaLLa?=
- =?us-ascii?Q?FW+6va1Pc5u9t08p6OSE27dO0eoXVn2Ad+ezyy5mkRM7eW0zH/CDb3AJVp7x?=
- =?us-ascii?Q?DCIYpAe5arfMP9BB0sjizE9PnmzueYhuWlnuEy68Yq69QigUbhKaPfX1UHvE?=
- =?us-ascii?Q?QPkjfbWEgTpZFOg/lFb2DxqabT34zEfoHF/mGYxTkMnRxXz5h6hMOntEmIsw?=
- =?us-ascii?Q?e06GziBMCEmvZ8kLV+v2h/Gu3bO6FORVArW+60tI+6JxWEtRz865q+Ypcsvd?=
- =?us-ascii?Q?c6QtBylEpEi9IafCPQfstjYqP72yEtSznWU+yu9fNj+BCcFsHxyIRY0N/sQ/?=
- =?us-ascii?Q?aKsp4GmhLPHywvzYIFp08RGyUxpuDLwY/j5v4kcDThVbhFdo1xb7MIKF1y42?=
- =?us-ascii?Q?TZ05u79BM5F6KP1cIdhCJA94Don5oA2X1giBhIZFMDkN1kvtn33h0JsfKSUw?=
- =?us-ascii?Q?kNQWT4nCNZWJa1Ns+lAhgEn/ar6XCVV3hrpLy+R5m1uBhDeFLHE/NaBF97aC?=
- =?us-ascii?Q?hL/l8gsd50fAczmN7YZTwYQNlP9dW6A=3D?=
-X-Exchange-RoutingPolicyChecked: ZaxRNa7J1MbNwpBDCMEPVyU5oVofKENPy1q9g0C9+r+J4aRVK0y83DVCZjPhCR5NFrZmSoM63Q91HHVhhEccucFWA8COuAmYjFufY3fqKERMlLBWCqB18oxUKydD+MiPJimDfy+yas2eLDtp3rQqEEX1ryVEoZOGuvTofb6nknoYDe/5cuzEhm/wJWIscOENMeSE/aGugUT589RgvhgIRj1fFYGIoQmGddXNdzvslBbR31278PT8eNIsjHnyNZ7hHOQHJiKZJwENyt+PSmmg3ZZuB8vcThgmfbkoU05EdjPcdpz8RySoteblT3hlkrzG663oRbvNV/ek2C5TenMhQg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 877bae59-4adf-4747-bb4e-08df517f54c4
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB8185.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?ZvP6DzGI0OKZpKMMlpXwj7Q//1jbC7lSdY8mR+Admt9p+qq9ULHaJJ1Nrx?=
+ =?iso-8859-1?Q?RaVeyde6xQO+BAU1hV/Y54y0zJ7Hs4rH6O4JlQWfgk7nbRoKshr1UFK71p?=
+ =?iso-8859-1?Q?aOr27LmIH5pfgwOlf6EI10aheIvskIvNFbtskajMWCjKBNIsoAMg1G2tZs?=
+ =?iso-8859-1?Q?QRX8cst4w5/3QSH7z4mAoM7D0wSB/oCtHvqJ22dfMwQhQ+JBiR3/B7wra8?=
+ =?iso-8859-1?Q?ZjewnWITXKREP1zIZ+pC0EVdzdqaDafCh11RxCeGy8/45OD7xiHJqJuc5h?=
+ =?iso-8859-1?Q?XMQE9yxKW1n63evtpRC85/ESsRlUdypuJM62BZYPVFlz2L1zIu3HdwIhD8?=
+ =?iso-8859-1?Q?aIVEeZyawHWOtPRlan5OjyF159WbV7SScE4XWpVTsmmVL/mEPjsP/P4zYS?=
+ =?iso-8859-1?Q?gm/oPmbvtyFKh+ZLSQVFW79Hx+JwMID+fvvlSUokWVfqm/yzr9aEMs+Yxb?=
+ =?iso-8859-1?Q?6vmPqJ+2unmWOnVPnMJBgFT49G1SSYSr9XgHpVslpFJuFERH7Wvv24Kxgq?=
+ =?iso-8859-1?Q?ouMXSsjgd9xfL/ZBfDavTnAdP/GJfhmB7BMK8tt4ELhmS4GHakOp7X9nbi?=
+ =?iso-8859-1?Q?OQij4ZWEsmttLR/lV0TOvfm3HxM9XWh0bJeC7TMc49SFBoOxDVMuHMXBQX?=
+ =?iso-8859-1?Q?ERowCy5jw+v/Eu5PW0wJ8YG7XCGLwU1+KOmMPhdLSTaF4wAAOxUsKebF2L?=
+ =?iso-8859-1?Q?J0nBe27Xyc2e3iIFWUg4/9vXnDPWkAbbm88u8zGJeDw6NKAL9PJvJc+HmJ?=
+ =?iso-8859-1?Q?YZecS9LfNvAgT5M+65pqXUuW8YBYucNSnOPvS83jDs50+uGGwy+we2EYnF?=
+ =?iso-8859-1?Q?2412Obx2zSBcKzAlTAWGkwSODqwOlGcji7ca9Af307j9pA7VWK6WP4gwzx?=
+ =?iso-8859-1?Q?okcGDUinq43plJqKeiJK8bRZTIeyJZ1zIyh+th7IPkiLaoSl2zc/vlc5vU?=
+ =?iso-8859-1?Q?qvfmemNNbKWtWCgrWEEuddgTzD480kvXxyHtTUfBc0nmJjYeqIxMV7a54+?=
+ =?iso-8859-1?Q?VDuSUCTm8xOuAtNaPWItc7ZSQkKnFovcEVSAUuIzv02H2WxwaMjHlMq6DB?=
+ =?iso-8859-1?Q?Fwci4yJgO9UDFWA4Zd9GjG7ca0nraAMnsclTC0/AvesPWOZEEUbi8l6F0S?=
+ =?iso-8859-1?Q?uvhNxDfxXOGAostcMH/eoU7/0RMqlGXnlvGF6B/rI8/VSX8quyCIqIo9DC?=
+ =?iso-8859-1?Q?lB9vgHOEZ3XmLbpVj6JFuXSaB9R/V6YzJfDp6k9KmjoQgZI9WMYzxYLCOP?=
+ =?iso-8859-1?Q?oCVjlHCvUUl/VNa0oTlUgWc3suRg/0pFJbd23g0NcxQj6QZXJyzfA/JrGZ?=
+ =?iso-8859-1?Q?1mQhvTdGQBzm5aF/jkXAfNni1LPWWd/cMbjANcua9Bd0agVcEGEWxyUS9i?=
+ =?iso-8859-1?Q?TXKLEUCnYNiRHIeod/ARj73GkdcC4Mjt04QZ/8uwr+Rk3NIIxyTB1gJm1l?=
+ =?iso-8859-1?Q?ECbd+d4snFSD34q4ZYzY6JmmNcj9nDDDw/ePXBirnUvdJiEhUAZJbnV5FD?=
+ =?iso-8859-1?Q?sMkVUoJ1FMf2oielfwF4USNeGwqrPcNbUq3byL+Kb0E4H3RgUxSFCs8dZN?=
+ =?iso-8859-1?Q?Q2jkzlzMJYfccJwFg0quAW3BBmLD24r/X42AvKcLgQMOCZl7GPobrAFc4/?=
+ =?iso-8859-1?Q?t4wkGFVHoraZ8RN6jrvJrp7yM4fjhayfgEKxGRcY/lgF5vHLMM9iha+aWl?=
+ =?iso-8859-1?Q?4oEE84rSXkWr4WQ+bNSOr+VUP5eZV+cJilXTBcmW/WLq0rAO2Ed/eF5nrK?=
+ =?iso-8859-1?Q?kxlgirtPqXJGvI51wpbpqU9ahLMwm1NOjlRxYgEHP/S88jbhXG1kW98u9A?=
+ =?iso-8859-1?Q?CXZdIXRmy/VFvmjAmSDXmsPlkaQ5S0yJZpzAiYBheKnTzIatwqZ7?=
+X-Exchange-RoutingPolicyChecked: TuSjGcdmsKwsLtVuPSIElAMEp92oSHSioWa85I+gBDuM/oN/XTfDZmX6vIDyuvElcFvM4XU1szFHOixNb+JLI3K7iQEFPwOfoiq2mdVzffacrck1Df6YAvBJaf2Ag2lQ+Oj6cw/icSZlFmgsWe0HnYh39lTBc4/+LcM4Gzf1nzWn8rE6se9F4twg3SRh6NVRSe6X5aXYAOz3PFo51770lUzwkAHjNzs7P/VpGGtgaYEYqi00+gHW3GNJwrjpfvEcKgsKydMK6lTXVa9Y0lfhqIQQmFrYDYo8si1bTKSLqh/rmHc1Csk9MIMNMvCaBZj9d3ieWd4l8QCWNpWsUTEd2g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7e301a9c-7e63-49aa-35e4-08df51807b74
+X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:52:23.7518 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:00:38.0097 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5+Gf1eBkA1H6UUZbayKrnaFnvivxCUbiJTgvao6mzZCVZiLscRkUHq5A1iqSR5iDGKOmesfkfKm1qNM5x/DbS83aLvspW9GROfiodIWv9pM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8773
+X-MS-Exchange-CrossTenant-UserPrincipalName: lZRaZRos66PVLIFTXx7Z6LIu4M6dCf6suOvA24m45RK0JHkO+JgcpPwINUSGytbh/nKfRqe24pPIXwuR7CBW+CkcbJwuIGWKYK7tnuIFqVnLfrWNTqzXfCebUUYPyunG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7275
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -160,231 +168,80 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 07:09:26PM +0000, Stuart Summers wrote:
-> The gt_types_allowed configfs attribute is intended for debug only,
-> so provide a supported way to disable the media GT in production.
-> The modparam takes precedence over configfs so a single knob is enough
-> to guarantee the media GT is left alone.
+On Thu, Dec 03, 2026 at 12:23:24PM -0800, Matthew Brost wrote:
+>__ttm_pool_alloc() fills a tt with a non-increasing order walk starting
+>at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
+>in the tt. ttm_pool_restore_and_alloc() however may be interrupted
+>(e.g. -EINTR from ttm_pool_restore_commit()) and later resume
+>__ttm_pool_alloc() at a non-zero offset. The walk then restarts at
+>MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
+>place a large chunk at an unaligned offset (e.g. an order-9 chunk at
+>offset 256 after an order-8 fallback).
+>
+>That is harmless today, but upcoming defragmentation support relies on
+>chunks being self-aligned to borrow whole chunks from an old tt at the
+>same offset. Cap the starting order by the alignment of the offset being
+>resumed at, which keeps the invariant at negligible cost: at worst an
+>interrupted restore misses a single larger order.
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+>---
+> drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
+> 1 file changed, 13 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+>index 4e146798848a..5c7fec62aa30 100644
+>--- a/drivers/gpu/drm/ttm/ttm_pool.c
+>+++ b/drivers/gpu/drm/ttm/ttm_pool.c
+>@@ -927,6 +927,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+> 		.page_caching = tt->caching,
+> 		.allow_pools = true,
+> 	};
+>+	pgoff_t off = tt->num_pages - alloc->remaining_pages;
+>+	unsigned int start_order = MAX_PAGE_ORDER;
+> 	gfp_t gfp_flags = GFP_USER;
+> 	pgoff_t caching_divide;
+> 	int r;
+>@@ -947,7 +949,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+>
+> 	it.gfp_flags = gfp_flags;
+>
+>-	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
+>+	/*
+>+	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
+>+	 * the order walk below is non-increasing, so that holds as long as it
+>+	 * starts at an order @off is aligned to. @off is only non-zero when
+>+	 * resuming an interrupted restore, which would otherwise restart at
+>+	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
+>+	 */
+>+	if (off)
+>+		start_order = min_t(unsigned int, start_order, __ffs(off));
+>+
+>+	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
+> 	     alloc->remaining_pages;
+> 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
+> 		/* Acquire a page (pool / system) for this order. */
 
-It's been mentioned before, but new module parameters like this simply
-aren't allowed anymore.  Upstream maintainers like Greg KH have been
-posting increasingly frustrated messages for years that drivers need to
-stop doing stuff like this.  We have various module parameters in Xe
-today that mostly just snuck in because the Xe driver was a massive code
-drop and nobody really paid much attention at the time they were going
-in with everything else, but I don't think we can continue ignoring the
-"don't add new module parameters" guidance that we've been hearing for
-many years now.
+LGTM.
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-Honestly I don't see a good reason for the module parameter here anyway.
-Disabling media really should be a per-device decision, not a
-driver-global one.  "Some customers are too lazy to configure the
-setting on each PCI device individually in a multi-GPU system" seems
-like a pretty weak justification too.  If we really want to eliminate
-the need for a simple bash loop or something, we could always add a
-"global" folder in configfs with settings that apply to all devices
-probed thereafter so give the same kind of "set only once" behavior.
-
-
-Matt
-
-> 
-> The parameter is tri-state so that -1 can leave the decision to the
-> driver, which currently enables media wherever it is present.
-> 
-> Both inputs are writable while the driver runs, so latch the result into
-> xe->info.media_allowed during early probe and read it back through
-> xe_device_media_allowed(). That keeps the decision fixed for the
-> lifetime of the device and makes it available outside xe_pci.c.
-> 
-> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-> ---
->  drivers/gpu/drm/xe/xe_configfs.c     |  3 +++
->  drivers/gpu/drm/xe/xe_defaults.h     |  1 +
->  drivers/gpu/drm/xe/xe_device.c       | 14 ++++++++++++++
->  drivers/gpu/drm/xe/xe_device.h       |  1 +
->  drivers/gpu/drm/xe/xe_device_types.h |  2 ++
->  drivers/gpu/drm/xe/xe_module.c       |  7 +++++++
->  drivers/gpu/drm/xe/xe_module.h       |  1 +
->  drivers/gpu/drm/xe/xe_pci.c          | 21 ++++++++++++++++++---
->  8 files changed, 47 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-> index 3a05e1cd9dda..7f1a809b0999 100644
-> --- a/drivers/gpu/drm/xe/xe_configfs.c
-> +++ b/drivers/gpu/drm/xe/xe_configfs.c
-> @@ -220,6 +220,9 @@
->   * will always return one GT type per line. "primary" and "media" are the
->   * GT type names supported by this interface.
->   *
-> + * Note that the ``enable_media=0`` module parameter takes precedence over
-> + * this attribute: it disables the media GT even if "media" is listed here.
-> + *
->   * This attribute can only be set before binding to the device.
->   *
->   * Examples:
-> diff --git a/drivers/gpu/drm/xe/xe_defaults.h b/drivers/gpu/drm/xe/xe_defaults.h
-> index 0884224ef7c7..8d69df72fe4e 100644
-> --- a/drivers/gpu/drm/xe/xe_defaults.h
-> +++ b/drivers/gpu/drm/xe/xe_defaults.h
-> @@ -13,6 +13,7 @@
->  #define XE_DEFAULT_GUC_LOG_LEVEL		1
->  #endif
->  
-> +#define XE_DEFAULT_ENABLE_MEDIA			-1
->  #define XE_DEFAULT_PROBE_DISPLAY		IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
->  #define XE_DEFAULT_VRAM_BAR_SIZE		0
->  #define XE_DEFAULT_FORCE_PROBE			CONFIG_DRM_XE_FORCE_PROBE
-> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-> index 30710e3aff2a..1d9a2655a57b 100644
-> --- a/drivers/gpu/drm/xe/xe_device.c
-> +++ b/drivers/gpu/drm/xe/xe_device.c
-> @@ -379,6 +379,20 @@ bool xe_device_is_admin_only(const struct xe_device *xe)
->  }
->  #endif
->  
-> +/**
-> + * xe_device_media_allowed() - Check whether the media IP may be used.
-> + * @xe: the &xe_device to check
-> + *
-> + * Returns the decision latched during early probe, see
-> + * @xe_device.info.media_allowed.
-> + *
-> + * Return: true if media may be used, false otherwise.
-> + */
-> +bool xe_device_media_allowed(struct xe_device *xe)
-> +{
-> +	return xe->info.media_allowed;
-> +}
-> +
->  /* Number of allocated struct xe_device */
->  static atomic_t xe_device_count;
->  
-> diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
-> index 6b1e48369bdd..9f890e692784 100644
-> --- a/drivers/gpu/drm/xe/xe_device.h
-> +++ b/drivers/gpu/drm/xe/xe_device.h
-> @@ -282,6 +282,7 @@ static inline bool xe_device_is_admin_only(const struct xe_device *xe)
->  }
->  #endif
->  
-> +bool xe_device_media_allowed(struct xe_device *xe);
->  void xe_device_exit(void);
->  
->  /*
-> diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-> index 62ca5c645179..19d235ae32e8 100644
-> --- a/drivers/gpu/drm/xe/xe_device_types.h
-> +++ b/drivers/gpu/drm/xe/xe_device_types.h
-> @@ -231,6 +231,8 @@ struct xe_device {
->  		u8 has_pt_mirror:1;
->  		/** @info.is_dgfx: is discrete device */
->  		u8 is_dgfx:1;
-> +		/** @info.media_allowed: Media IP may be used */
-> +		u8 media_allowed:1;
->  		/** @info.needs_scratch: needs scratch page for oob prefetch to work */
->  		u8 needs_scratch:1;
->  		/**
-> diff --git a/drivers/gpu/drm/xe/xe_module.c b/drivers/gpu/drm/xe/xe_module.c
-> index 897724cb5cfb..d6f3dd54613e 100644
-> --- a/drivers/gpu/drm/xe/xe_module.c
-> +++ b/drivers/gpu/drm/xe/xe_module.c
-> @@ -22,6 +22,7 @@
->  #include "xe_sched_job.h"
->  
->  struct xe_modparam xe_modparam = {
-> +	.enable_media =		XE_DEFAULT_ENABLE_MEDIA,
->  	.probe_display =	XE_DEFAULT_PROBE_DISPLAY,
->  	.guc_log_level =	XE_DEFAULT_GUC_LOG_LEVEL,
->  	.force_probe =		XE_DEFAULT_FORCE_PROBE,
-> @@ -38,6 +39,12 @@ module_param_named(svm_notifier_size, xe_modparam.svm_notifier_size, uint, 0600)
->  MODULE_PARM_DESC(svm_notifier_size, "Set the svm notifier size in MiB, must be power of 2 "
->  		 "[default=" __stringify(XE_DEFAULT_SVM_NOTIFIER_SIZE) "]");
->  
-> +module_param_named(enable_media, xe_modparam.enable_media, int, 0444);
-> +MODULE_PARM_DESC(enable_media, "Enable the media GT, when present (-1=auto, 0=disable, 1=enable). "
-> +		 "Disabling overrides any media GT selected via the gt_types_allowed "
-> +		 "configfs attribute "
-> +		 "[default=" __stringify(XE_DEFAULT_ENABLE_MEDIA) "])");
-> +
->  #if IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
->  module_param_named(probe_display, xe_modparam.probe_display, bool, 0444);
->  MODULE_PARM_DESC(probe_display, "Probe display HW, otherwise it's left untouched "
-> diff --git a/drivers/gpu/drm/xe/xe_module.h b/drivers/gpu/drm/xe/xe_module.h
-> index 6272d9e41207..ffa5ca462207 100644
-> --- a/drivers/gpu/drm/xe/xe_module.h
-> +++ b/drivers/gpu/drm/xe/xe_module.h
-> @@ -12,6 +12,7 @@ struct work_struct;
->  
->  /* Module modprobe variables */
->  struct xe_modparam {
-> +	int enable_media;
->  	bool probe_display;
->  	int force_vram_bar_size;
->  	int guc_log_level;
-> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-> index 9a88520aae3c..e1c31c96327d 100644
-> --- a/drivers/gpu/drm/xe/xe_pci.c
-> +++ b/drivers/gpu/drm/xe/xe_pci.c
-> @@ -654,7 +654,7 @@ static int read_gmdid(struct xe_device *xe, enum xe_gmdid_type type, u32 *ver, u
->  		int err;
->  
->  		/* Don't try to read media ver if media GT is not allowed */
-> -		if (type == GMDID_MEDIA && !xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
-> +		if (type == GMDID_MEDIA && !xe_device_media_allowed(xe)) {
->  			*ver = *revid = 0;
->  			return 0;
->  		}
-> @@ -791,6 +791,18 @@ static int xe_probe_info_early(struct xe_device *xe,
->  	return 0;
->  }
->  
-> +/*
-> + * Whether the user wants media at all.  The default (-1) leaves the decision
-> + * to the driver.
-> + */
-> +static bool media_wanted(struct xe_device *xe)
-> +{
-> +	if (xe_modparam.enable_media < 0)
-> +		return true;
-> +
-> +	return xe_modparam.enable_media;
-> +}
-> +
->  /*
->   * Initialize device info content that only depends on static driver_data
->   * passed to the driver at probe time from PCI ID table.
-> @@ -817,6 +829,9 @@ static int xe_info_init_early(struct xe_device *xe,
->  
->  	xe_wa_process_device_oob(xe);
->  
-> +	xe->info.media_allowed = media_wanted(xe) &&
-> +		xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev));
-> +
->  	xe->info.dma_mask_size = desc->dma_mask_size;
->  	xe->info.va_bits = desc->va_bits;
->  	xe->info.vm_max_level = desc->vm_max_level;
-> @@ -965,8 +980,8 @@ static struct xe_gt *alloc_media_gt(struct xe_tile *tile,
->  	struct xe_device *xe = tile_to_xe(tile);
->  	struct xe_gt *gt;
->  
-> -	if (!xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
-> -		xe_tile_info(tile, "Media GT disabled via configfs\n");
-> +	if (!xe_device_media_allowed(xe)) {
-> +		xe_tile_info(tile, "Media GT disabled\n");
->  		return NULL;
->  	}
->  
-> -- 
-> 2.43.0
-> 
-
--- 
-Matt Roper
-Graphics Software Engineer
-Linux GPU Platform Enablement
-Intel Corporation
+>-- 
+>2.34.1
+>
