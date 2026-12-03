@@ -2,125 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2B0606A32C
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:44:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W8f1StSK
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE74E606A334
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:50:04 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D12A10E083;
-	Thu,  3 Dec 2026 03:44:35 +0000 (UTC)
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com
- [209.85.219.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90C7D10E503
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 03:44:29 +0000 (UTC)
-Received: by mail-qv1-f54.google.com with SMTP id
- 6a1803df08f44-921d556c05dso2736276d6.0
- for <intel-xe@lists.freedesktop.org>; Wed, 02 Dec 2026 19:44:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796269468; cv=none;
- d=google.com; s=arc-20260327;
- b=ZL8XwA4kbOUlwP6j+F/FRDunS5hFmrPz3f7vV3SPXHOURO4TeOZGY6JFu0ur25e9nl
- D3p9hrQYJfZFZxX01boKwVoDCP9JbFHsHDcgl7KnA8DBihxxjNKsV3tJ/bf2X7wihTj2
- dYgQbMmxB497nIHKK7ofSMuj78c0zjjJVOxLjO8fTUfOs308wCiZh64hV2fisYX1wycq
- okAj81xGj+CRqax6oT6H6xwPybsruUZEv5iO72e3Vw9qe2lEWYhYIAC/L2ieaFbVpOuI
- BNcHZf+NkJEktExxACOFhUiN+SZgtvKTOCjGYkzXrc+MIvRhY4NxETQiucnujlGG/+hv
- hHAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
- fh=yMmHMlIqpuST5rhWIHvI4Ib9CgzuDw2akJYRmSm6bls=;
- b=hU0S5rDbvgAJeZBmkl67hE4FozaiadRO6mDp2/oOOWhjXbQ67bs9hU+jHfzPIci9Aq
- Zc5XYvjBtDOjJFAhVhejOJ3S5BkOUbkVR8kJJMCv+sRucjGQcAnpX22q6j9YGToGkxcP
- V0lPIL/eNkwNz9dg5oDgJcqU/jn/KZTZ3ReJwTvf+fBgmRx8eNBCftSEXcEVe8RFnF8N
- 1/mxBEb+1W/GwePiwTif8QMgIvdcfttahgS7K3bMDZq0lBNYCVKAr9QuKJqZuXoYkfMl
- dnCQstJbtawS+BxZn1ow9fCHkrh+d8/sN3F/P4TJMD3MZPJbeFA9P3wzEge0vgBRUYwr
- ro5A==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796269468; x=1796874268; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
- b=W8f1StSKLW8C0UP48ABAS5epR/jchoVB9qlYLx2jVd2SNL8wB9VrjHFak9dj13+Mnw
- yhFjqfkwprqZ29FE8T8zD6onv/uRdgjXAwKI1cQqVjZGIt4QO2s0fg8lx0/sVGOeqPxy
- uITzNpTJZK7xq+Iqssn6UZqz2NZChx5qOW6NCexJlbroyp//eF/Yy/u3FTtBF1OYEfid
- 3c92FalWp+m55A08SqbPv6X60hVKPVSHK311bE2qnTscmQ1jwReHxLiXN/4H2Nxd01XM
- LuipSDXJ5aPBKzeP6iMOY3FunLnhNlLhSdiy+oq5cPLddfW4Bt181pNyx9lVYk92IWta
- y1pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796269468; x=1796874268;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
- b=OwPyhSLE/YxUFKQYorSY2Y1fTf9NMH8viZVj+EuRyXkweBImxDpt9iLCQ55RG0GvuO
- DTyTqXzSGydZPJtBUPRRFssIc+HsIgKbvcro+IlpqTYmpWj7qarVLwTVANtBERBlhLF2
- uTPbDQgFGia1AxTeQeDe3kyBLHj/xTSGF3k5eIo9DbxLQ4viO0Oe8C/BYgX2nXc39ngt
- fhv7WEnZiKHolcUrHHxe/rroPnVCmuluUVXBUktmRl9gIJDP4KduPzj5YaPhSY9AWFEl
- ytEAwDTm+SUixfflu3NdhxGIxcpWhzWKwIBNwo6Vltdk8ABv284wZPqju5CCAZDj1Msq
- cRDw==
-X-Forwarded-Encrypted: i=1;
- AL+hErE36tHu4UhuF6XLe9ipCG6xy+E65iCN3DIZ2Mv6u64B5cDOWGh6S+qUPXLv3M7mVru5oJSMq+gCJA==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z81iU+O9o0PzPdeR3V+Cz2irrs/GZ574AdaYiYJXSi/U4LH/m26
- 9u+JFnlTCM/BnnRfxZ8itezBXTWxjy3bJDIfcz/CkGKr3fR/J7SS/Y+uriUzIJdWNtXhiGjB+nq
- Vs1GfemhgeiatzOxcmjFnCiNtme5Ce9Y=
-X-Gm-Gg: AZFdTZfxRJzYOzSIvBa+gI+WWyRj4siko/jBAeHN5dgxdwuuvh3JNBkseyT/VFTGuNU
- rnvn/8034skQ4VPzmojT4usBMLIV9Xx5NXEwguYRY4rZSjGqLhNdfFw71wV6/G8ODwj2bB4pW8G
- +sV2EBKBVcu90CPwIae9gwJG5LoWICOZES+AWQEJQoJSPcaSFV18ODUGpCAuxRWoLkCrTqkwuVs
- 8IcR3FCfFdGJSKTAvVAbqXTiuzrjKO7FXZn/4WtJVZsW/RrtAfO9JnGrVxgeVewzLJ4zlMZ0vpz
- ueS/j1Z6xfyi0J1B5oRGFNx5cpJXMJeCpeRvngCaUhiC9AQydHBnlsrrIPvmI3piq/zPahUFtIb
- XcS6Ha1WOo0Fvf9oIfARuD+USSDX4XkhIZG8L/6SwZD4WJ5KP0yL3yN7CCsnEXITAbbURarPL+Z
- wwoBwEW7CDi7gb9MWN+h7mUHfbdh0/KoR0nTN0gA4mQB8=
-X-Received: by 2002:a05:6214:5094:b0:921:d0e:3980 with SMTP id
- 6a1803df08f44-921d4eb0151mr14429346d6.13.1796269468439; Wed, 02 Dec 2026
- 19:44:28 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2FBB10E9BD;
+	Thu,  3 Dec 2026 03:50:04 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65C4C10E9BD;
+ Thu,  3 Dec 2026 03:50:03 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
-In-Reply-To: <aw-FM7FiJvl3R0El@nvdebian.thelocal>
-From: Dave Airlie <airlied@gmail.com>
-Date: Thu, 3 Dec 2026 13:44:16 +1000
-X-Gm-Features: Aa3M54pUYf08fQcYa_D-J-OlVrO0FtdSRPbl9GiGWA6EOIuUbu92-VG2u9Mq6z0
-Message-ID: <CAPM=9tx41X+t4u1xPM6Z_EYg0DBRYXLB0Z5sZdi0LRPx1HMTCQ@mail.gmail.com>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: Alistair Popple <apopple@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, 
- Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, 
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, 
- chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe/xe3p=5Flpg=3A_Impl?=
+ =?utf-8?q?ement_Wa=5F14028597154_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Varun Gupta" <varun.gupta@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 03:50:03 -0000
+Message-ID: <179626980340.31215.14601539982010143237@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261203034249.908987-4-varun.gupta@intel.com>
+In-Reply-To: <20261203034249.908987-4-varun.gupta@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,107 +33,57 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 at 13:54, Alistair Popple <apopple@nvidia.com> wrote:
->
-> On 2026-12-02 at 12:41 +1100, Dave Airlie <airlied@gmail.com> wrote...
-> > On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
-> > >
-> > > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
-> > >
-> > > > I think this is clearly where the divide is. I'm with Christian here,
-> > > > the exporter allocate the resource, then it owns the lifetime of the
-> > > > resource. In order for it to have complete ownership of the lifetime
-> > > > of the resource it needs the ability to remove the resource from other
-> > > > users (i.e. importers). If the exporter wasn't to free some pages, it
-> > > > should have all the information necessary to do so but traversing a
-> > > > list of places the object has been imported and a method to forcible
-> > > > unlink it from that side.
-> > >
-> > > If you change iommu mappings without telling the driver you will
-> > > create data corruption as new mappings can fall to places the device
-> > > is still doing DMA.
-> > >
-> > > The driver MUST be involved in any reclaim/move/revoke process and
-> > > DMABUF already has APIs for that. Managing this lifetime is one of the
-> > > main things it does.
-> > >
-> > > I don't like this notion we can trust one side more than the other, it
-> > > isn't like the exporter drivers are amazing clean things either. There
-> > > is a reasonable level of nannying..
-> >
-> > This isn't just about trust, it's about lifetime and ownership. If the
-> > exporter owns the resource, the exporter should have all necessary
-> > information to invalidate the resource and give it back to the system.
->
-> It does - that is what the reclaim/move/revoke callbacks are for - to tell the
-> importer to stop using the resource and invalidate any mappings it holds to the
-> resource because it's about to give it back to the system.
->
-> That necessarily has to live in the importer. Take for example PCIe P2P - there
-> might not be any IOMMU involved, so the only way to tear down the mapping is to
-> program some importing devices specific MMU (or stop work or whatever importer
-> specific thing needs doing).
->
-> > > Importers are expected to unmap. I think we have to consider any one
-> > > that doesn't to be broken. You can't fix broken with more broken
-> > > things like force DMA unmapping and hoping that there is an iommu,
-> > > then hoping no corruption happens to crash the system.
-> >
-> > But we should allow the exporter to tell the imported to invalidate,
-> > wait for a response and then have the exporter free it. What the
-> > importer does in the invalidate is up to it, but the exporter controls
-> > the resource lifetime and any things bound to it. If the importer
-> > fails to invalidate the resource then that is a clear problem. But an
-> > exporter can at least control all the mappings for the resource and
-> > tear them down without leaking things.
->
-> I think we may be conflating two things here - the importer contract and a
-> method of enforcing it.
+== Series Details ==
 
-Actually I'd forgotten one more point, we are just talking about the
-closing down end of the bargain.
+Series: drm/xe/xe3p_lpg: Implement Wa_14028597154 (rev3)
+URL   : https://patchwork.freedesktop.org/series/179488/
+State : warning
 
-We also don't want to trust importers at the setup phase, giving
-importers the physical addresses had led to problems in the past,
-hence we why make sure we remap the pages through their struct device
-before giving them the dma_addr_t pages back, it means the importer
-can't just go remapping the physical addresses and bypass any iommu
-etc.
+== Summary ==
 
-In the past these have been buggy importers but they have happened,
-they weren't caught in review, who even is on the hook to review a
-dma-buf importer in another subsystem, like I get Jason isn't going to
-write a bad importer on purpose, but the number of groups that can
-write a good importer on purpose is small, it's more likely we get a
-bad importer by accident. The resource belongs to the exporter, bugs
-stop at it and anything we can do to make importers not open-code a
-phys->ANYTHING else is worth doing, because it's clearly been broken
-before so we are just opening up bugs that we spend years squishing.
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+3009867cd31863246e4afc138520a7a8bd37bb11
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 364a67e3d4ae769fdc9a998b6e8acf8de7edb196
+Author: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
+Date:   Thu Dec 3 09:12:52 2026 +0530
 
-We don't worry about bad exporters because bad exporters will get the
-bug reports for bad exports since the pages were allocated by it.
+    drm/xe/guc: Enable the KLV for Wa_14028597154
+    
+    Wa_14028597154 requires enabling the dedicated GuC feature KLV
+    (GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64) when
+    multi-queue is enabled.
+    
+    Add the KLV definition and enable it in the GuC ADS workaround list on
+    GuC 70.81 or newer.
+    
+    v3:
+      Rename KLV define to GUC_FEATURE_KLV_*. (Daniele)
+    
+    Signed-off-by: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
+    Signed-off-by: Varun Gupta <varun.gupta@intel.com>
+    Reviewed-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
++ /mt/dim checkpatch acd75be5933b65fbec28b648d318128a8b26593a drm-intel
+1036e87aa5a4 drm/xe/xe3p_lpg: Implement Wa_14028597154
+364a67e3d4ae drm/xe/guc: Enable the KLV for Wa_14028597154
+-:46: WARNING:LONG_LINE: line length of 104 exceeds 100 columns
+#46: FILE: drivers/gpu/drm/xe/xe_guc_ads.c:422:
++					 GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64);
 
-In that sense I do get the "Switzerland" idea. But I still think we
-should lean into the exporter controlling what imports receive.
+total: 0 errors, 1 warnings, 0 checks, 25 lines checked
 
-Like we have a flow of
-Exporter - advertises a shared-buf available as dma pages or iommufd or whatever
-Importer asks for the buf under one of those categories, hands the
-metadata to the exporter (could be completely opaque), exporter hands
-all the info to the swiss border patrol, it returns the necessary info
-for the importer and it gets sent back.
 
-I can see this working for the common cross-device ones, but I'm not
-really sure what to do about transport specific things like ualink or
-protected VRAM. Since who would write/control the swiss piece of the
-library in those cases?
-
-Dave.
