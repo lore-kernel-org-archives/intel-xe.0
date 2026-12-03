@@ -2,59 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FAA606A337
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AB0606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P1AOrhuE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMsgzZfn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 88F8D10E741;
-	Thu,  3 Dec 2026 13:31:56 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B2351128B8;
- Thu,  3 Dec 2026 13:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796304710; x=1827840710;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=9BXa1KqKFqT2MOOC5TShEzzvz0FNIPp8cm93X3VuC/4=;
- b=P1AOrhuEMgqThqh3dzs0Fqf3G02axvMkbdhyE3AmiEkCSbhepiSr5ISm
- t3cvajLque2GI4Hxube6b/v936omS5mpuMfHuHM4V754xNMh5h3CtjcZE
- //E2xGgNGLabBqhOjDMNSNoUUVoScblLyZFZ4BvMqJBi5qLZXuD0wjq00
- 4zt47RgMbF5jqprnTbrwOgv6pKCZI6c1m/E0RYANgJmDg8jmjR8Zn6XBv
- 3hY0LVV0qEQuraSBoWXRWOvCj40GicEVJfRJl7WRBrewmF3Oh4qmrRex4
- jyJhvYBg1t2i6MCNR4bZps8iJgo+n13Bi+qqtUlVShBP/OKzIrQs1TGGq w==;
-X-CSE-ConnectionGUID: BWONL/pOQty43cd7vo189Q==
-X-CSE-MsgGUID: H1pt68FqSMS6iFN2oqIbTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5151771"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5151771"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:44 -0800
-X-CSE-ConnectionGUID: 4bBVHmrzQ0KNDh/pfZLBtg==
-X-CSE-MsgGUID: aoZRzJHsSBa1lP4NoUhWYQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="14015106"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.244.132])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:43 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: jani.nikula@intel.com
-Subject: [PATCH 8/8] drm/xe: remove compat i915 headers
-Date: Thu,  3 Dec 2026 15:31:00 +0200
-Message-ID: <c37070196cd9b3843350669addb0ae7b4b4ac160.1796304421.git.jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796304421.git.jani.nikula@intel.com>
-References: <cover.1796304421.git.jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 105C11128BE;
+	Thu,  3 Dec 2026 13:34:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB1C51128BE;
+ Thu,  3 Dec 2026 13:34:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 7C0214188B;
+ Thu,  3 Dec 2026 13:34:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32EEF1F000C1;
+ Thu,  3 Dec 2026 13:34:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796304872;
+ bh=uxFwXZ1LYgIqhY4ePLQZDKVtHBgSh+e1ND+RR8RAU54=;
+ h=From:To:Cc:Subject:Date;
+ b=LMsgzZfnX62m42mlETGlzBhIOGE8po8lbSgQumcoeyx5NmNzxqa1LMY1BzEY9EKDW
+ JJ5tgTHFjktVxOZBBAlPOs9yYaQMcbEThgOhUNS7SW3hrGThqaDFOW0b4ICaz+H3+5
+ YmpT0Qx4At0aA0AkjIQpApjr993pWPy0SUKTYy2Wt1Z7FvT6YFPycCVD+XGAMxWO5V
+ 0sBckeVlp3YuAyF2NVpRbB20KLZjmy0wPfZmucdQHx589RnsGNUySlcWbnIkFpilyx
+ laZIqASp6uMql/kyFdR34aTXZ7i8PLPVhNh6TnE1J054s/xj2tUnL6yjnuk1JX1PhS
+ WsdKzUQ5d5cAg==
+From: Sasha Levin <sashal@kernel.org>
+To: Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>,
+ Arvind Yadav <arvind.yadav@intel.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/xe/debugfs: Fix the indentation of a return statement
+Date: Thu,  3 Dec 2026 08:34:29 -0500
+Message-ID: <20261203133429.3922057-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -73,46 +59,44 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- drivers/gpu/drm/xe/Makefile                            | 3 +--
- drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h | 6 ------
- 2 files changed, 1 insertion(+), 8 deletions(-)
- delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
+Commit b2d368d1b266 ("drm/xe/vram: don't let firmware-confirmed
+permanent bad pages decay back in") added a tab in front of the last
+return statement of inject_mempage_offline_trigger() when it added an
+argument to the call. The statement now lines up with the body of the
+"if (pfn == 0)" above it, and with CONFIG_WERROR the build fails:
 
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index 3c06c3a5bc99..f766e5965172 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -216,7 +216,6 @@ endif
+  drivers/gpu/drm/xe/xe_debugfs.c:124:3: error: misleading indentation;
+    statement is not part of the previous 'if'
+    [-Werror,-Wmisleading-indentation]
+
+Remove the tab.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261203111901.XsHwVygi-lkp@intel.com/
+Fixes: b2d368d1b266 ("drm/xe/vram: don't let firmware-confirmed permanent bad pages decay back in")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on drm-xe-next (9aebc8e32250). Built xe_debugfs.o on x86_64
+allmodconfig with clang 21: it fails before this patch and builds after.
+
+ drivers/gpu/drm/xe/xe_debugfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
+index d4e7fd0b11012..52c50496fa352 100644
+--- a/drivers/gpu/drm/xe/xe_debugfs.c
++++ b/drivers/gpu/drm/xe/xe_debugfs.c
+@@ -121,7 +121,7 @@ static ssize_t inject_mempage_offline_trigger(struct file *f,
+ 		return xe_ttm_vram_inject_fault(xe) ?: size;
  
- # i915 Display compat #defines and #includes
- subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
--	-I$(src)/compat-i915-headers \
- 	-I$(srctree)/drivers/gpu/drm/i915/display/
+ 	/* User provided PFN - convert to DPA and inject */
+-		return xe_ttm_vram_handle_addr_fault(xe, pfn << PAGE_SHIFT, false) ?: size;
++	return xe_ttm_vram_handle_addr_fault(xe, pfn << PAGE_SHIFT, false) ?: size;
+ }
  
- # Display code specific to xe
-@@ -253,7 +252,7 @@ obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
- # header test
- hdrtest_find_args := -not -path xe_rtp_helpers.h
- ifneq ($(CONFIG_DRM_XE_DISPLAY),y)
--	hdrtest_find_args += -not -path display/\* -not -path compat-i915-headers/\* -not -path xe_display.h
-+	hdrtest_find_args += -not -path display/\* -not -path xe_display.h
- endif
- 
- always-$(CONFIG_DRM_XE_WERROR) += \
-diff --git a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h b/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-deleted file mode 100644
-index 723279c975b1..000000000000
---- a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-+++ /dev/null
-@@ -1,6 +0,0 @@
--/* SPDX-License-Identifier: MIT */
--/*
-- * Copyright © 2023 Intel Corporation
-- */
--
--#include "../../i915/i915_reg_defs.h"
+ static const struct file_operations inject_mempage_offline_fops = {
+
+base-commit: 9aebc8e322508d912451d9904b124bad09fa8dae
 -- 
-2.47.3
+2.53.0
 
