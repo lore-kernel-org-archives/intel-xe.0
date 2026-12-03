@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C574A606A32C
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6DD606A32F
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZpvAJ7lS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GCp4fyBI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 87AF410E2B5;
-	Thu,  3 Dec 2026 03:43:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 750FA10E9E8;
+	Thu,  3 Dec 2026 03:43:14 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A82810E2B5
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 03:43:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 857B210E446
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 03:43:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796269385; x=1827805385;
+ t=1796269388; x=1827805388;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=8Svm2LGIMz1T6HvxyWA1xhSAnobhEN1L5Ez/J4jWLgE=;
- b=ZpvAJ7lSRPmzwJSMRB5Ob3QBvx6P/MLXcS+K2bKfZKAozN0g+9XbFNhY
- HBenmekmEIDX/FQu/ZGdApZUKYW28t9jwgLKSIt+jovQRHdQ5pK/DnsN3
- c6XbQNnONToaVdcT5mnijPH66922fHx/QdFSu7eFzIrfSwkffjo7glk0D
- yIkrA1FNrqWp4t2M3h1NP4CM88h1PDs9KSxF+XVQccxvx/hmRe9JGdgtV
- W6gmGqhyaZHgq+jUG/sm7u9g+WrbwQrXY/VD6JyMDtUKuSXKXZiIyigrK
- 1sbD44qay1zBZNi1CqhRvrSx6oFkT+7xAdGdGR4iWN/DGe7fCvAzmNCkX Q==;
-X-CSE-ConnectionGUID: Bf0x1jDLSs60p3Y10lSsdQ==
-X-CSE-MsgGUID: d53YnlwjR86kDfZhhu/KiA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5231656"
+ bh=NXlGzZnhdF1UhlfgTvRH1MHek1AbzQ7kdEipJSq0SJE=;
+ b=GCp4fyBItrrFEYs4QAjax+vd8s5Jrxa/r9pacmh0sJ4QZn0Hv3oDT1rk
+ djM1qIIP4UPFRwtdTC3F2cgbf+oTWhysUJpvhy6bxM8MzacuVYHP3DLUs
+ RhMJxm9Ma3VcLxYbXUagfF6HD7jxBHHVfJSI8EqAT8OXLgx7wE6n0IYN5
+ piWywNM2FtJq1A15fQTv4tcQgHBOFEY5nOt8AGiZXaioqR8ozOtcCu+pP
+ iomXtU97NrM1nboKrRo6Q29aNcxSHjccHnJ0G/1ivVJEK0lq6+AONCXg6
+ BdBYHTy9UvHucf5aW0JZ1cI0lxuFY5muC1L+1KhkjNlwi8rPwa+lbN7R/ Q==;
+X-CSE-ConnectionGUID: 2Na7lv1tQqmmrMjyBe/Meg==
+X-CSE-MsgGUID: PPiHHBk5TQ2ULnIkTBrAeA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5231660"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5231656"
+   d="scan'208";a="5231660"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:43:05 -0800
-X-CSE-ConnectionGUID: UFgWItBtRtKSX7h+vfk5Fg==
-X-CSE-MsgGUID: bfM5/Kn+Qg+EIiepAVniJQ==
+ 02 Dec 2026 19:43:08 -0800
+X-CSE-ConnectionGUID: a+4anWTRQC2ScTThiOyDIA==
+X-CSE-MsgGUID: dz/7rMFMQjGFojFJDDVLEA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13791332"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13791349"
 Received: from varungup-desk.iind.intel.com ([10.190.238.71])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:43:03 -0800
+ 02 Dec 2026 19:43:07 -0800
 From: Varun Gupta <varun.gupta@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: Matthew Roper <matthew.d.roper@intel.com>,
@@ -47,9 +47,9 @@ Cc: Matthew Roper <matthew.d.roper@intel.com>,
  Tejas Upadhyay <tejas.upadhyay@intel.com>,
  Piotr Piorkowski <piotr.piorkowski@intel.com>,
  Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Subject: [PATCH v3 1/2] drm/xe/xe3p_lpg: Implement Wa_14028597154
-Date: Thu,  3 Dec 2026 09:12:51 +0530
-Message-ID: <20261203034249.908987-5-varun.gupta@intel.com>
+Subject: [PATCH v3 2/2] drm/xe/guc: Enable the KLV for Wa_14028597154
+Date: Thu,  3 Dec 2026 09:12:52 +0530
+Message-ID: <20261203034249.908987-6-varun.gupta@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203034249.908987-4-varun.gupta@intel.com>
 References: <20261203034249.908987-4-varun.gupta@intel.com>
@@ -73,217 +73,61 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On graphics version 35.10 (B0 onward), when multi-queue is enabled,
-Wa_14028597154 requires backing the low-4MB GGTT PTEs corresponding to
-the allocatable GGTT range shifted right by 10 bits (plus one trailing
-page, clamped to [4K, min(4M, ggtt->start))) with a dummy page.
+From: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 
-Implement this on native and PF by allocating a dedicated device-managed
-system page and programming the matching low-4MB PTEs for
-[ggtt->start, ggtt->start + ggtt->size) during GGTT initialization,
-leaving the existing GGTT scratch page untouched. Restore these low-4MB
-PTEs on suspend, FLR, and D3cold resume since they are not covered by
-pinned BO restore.
+Wa_14028597154 requires enabling the dedicated GuC feature KLV
+(GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64) when
+multi-queue is enabled.
 
-v2:
-- Use scoped_guard(mutex, &ggtt->lock) in ggtt_map_low_4m_wa() (Gustavo)
-- Update SR-IOV VF deferral TODO comment (Piotr)
-- Clamp low_end against min(SZ_4M, ggtt->start) in
-  ggtt_restore_low_4m_locked()
+Add the KLV definition and enable it in the GuC ADS workaround list on
+GuC 70.81 or newer.
 
+v3:
+  Rename KLV define to GUC_FEATURE_KLV_*. (Daniele)
+
+Signed-off-by: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 Signed-off-by: Varun Gupta <varun.gupta@intel.com>
-Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Reviewed-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 ---
- drivers/gpu/drm/xe/xe_device.c     |  3 +
- drivers/gpu/drm/xe/xe_ggtt.c       | 97 +++++++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_ggtt.h       |  1 +
- drivers/gpu/drm/xe/xe_pm.c         |  3 +
- drivers/gpu/drm/xe/xe_wa_oob.rules |  1 +
- 5 files changed, 103 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/abi/guc_klvs_abi.h |  1 +
+ drivers/gpu/drm/xe/xe_guc_ads.c       | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index eafc66d686e2..b02610d2cfe1 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1510,6 +1510,9 @@ int xe_device_resume(struct xe_device *xe, bool flr)
- 			return err;
+diff --git a/drivers/gpu/drm/xe/abi/guc_klvs_abi.h b/drivers/gpu/drm/xe/abi/guc_klvs_abi.h
+index 4103de0b1c97..20d6dc0bcf0c 100644
+--- a/drivers/gpu/drm/xe/abi/guc_klvs_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_klvs_abi.h
+@@ -513,6 +513,7 @@ enum  {
+  */
+ enum xe_guc_klv_ids {
+ 	GUC_FEATURE_KLV_DISABLE_MULTI_QUEUE						= 0x5001,
++	GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64			= 0x5002,
+ 	GUC_WORKAROUND_KLV_BLOCK_INTERRUPTS_WHEN_MGSR_BLOCKED				= 0x9002,
+ 	GUC_WORKAROUND_KLV_DISABLE_PSMI_INTERRUPTS_AT_C6_ENTRY_RESTORE_AT_EXIT		= 0x9004,
+ 	GUC_WORKAROUND_KLV_ID_GAM_PFQ_SHADOW_TAIL_POLLING				= 0x9005,
+diff --git a/drivers/gpu/drm/xe/xe_guc_ads.c b/drivers/gpu/drm/xe/xe_guc_ads.c
+index f333480f94e5..4b7d423e715c 100644
+--- a/drivers/gpu/drm/xe/xe_guc_ads.c
++++ b/drivers/gpu/drm/xe/xe_guc_ads.c
+@@ -413,6 +413,18 @@ static void guc_waklv_init(struct xe_guc_ads *ads)
+ 				 GUC_FEATURE_KLV_DISABLE_MULTI_QUEUE);
  	}
  
-+	for_each_tile(tile, xe, id)
-+		xe_ggtt_resume(tile->mem.ggtt);
++	/* Wa_14028597154: implemented by the GuC, only needed if multi-queue can be used */
++	if (XE_GT_WA(gt, 14028597154) && xe_gt_has_multi_queue(gt)) {
++		if (GUC_FIRMWARE_VER_AT_LEAST(&gt->uc.guc, 70, 81)) {
++			u32 data = 1;
 +
- 	xe_i2c_pm_resume(xe, true);
- 
- 	xe_sysctrl_pm_resume(xe);
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-index 86fc3d186fc8..c24b7814c3ab 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.c
-+++ b/drivers/gpu/drm/xe/xe_ggtt.c
-@@ -130,6 +130,8 @@ struct xe_ggtt {
- 	unsigned int flags;
- 	/** @scratch: Internal object allocation used as a scratch page */
- 	struct xe_bo *scratch;
-+	/** @low_4m_pte: PTE backing GGTT [4K, 4M), 0 if unused */
-+	u64 low_4m_pte;
- 	/** @lock: Mutex lock to protect GGTT data */
- 	struct mutex lock;
- 	/**
-@@ -250,13 +252,27 @@ u64 xe_ggtt_size(struct xe_ggtt *ggtt)
- 	return ggtt->size;
- }
- 
--static void xe_ggtt_set_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-+static void __xe_ggtt_set_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
- {
- 	xe_tile_assert(ggtt->tile, !(addr & XE_PTE_MASK));
-+
-+	writeq(pte, &ggtt->gsm[addr >> XE_PTE_SHIFT]);
-+}
-+
-+static void xe_ggtt_set_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-+{
- 	xe_tile_assert(ggtt->tile, addr >= ggtt->start);
- 	xe_tile_assert(ggtt->tile, addr < ggtt->start + ggtt->full_size);
- 
--	writeq(pte, &ggtt->gsm[addr >> XE_PTE_SHIFT]);
-+	__xe_ggtt_set_pte(ggtt, addr, pte);
-+}
-+
-+static void ggtt_set_low_4m_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-+{
-+	xe_tile_assert(ggtt->tile, addr >= XE_PAGE_SIZE && addr < SZ_4M);
-+	xe_tile_assert(ggtt->tile, addr < ggtt->start);
-+
-+	__xe_ggtt_set_pte(ggtt, addr, pte);
- }
- 
- static void xe_ggtt_set_pte_and_flush(struct xe_ggtt *ggtt, u64 addr, u64 pte)
-@@ -552,6 +568,78 @@ ALLOW_ERROR_INJECTION(xe_ggtt_init_early, ERRNO); /* See xe_pci_probe() */
- static void xe_ggtt_invalidate(struct xe_ggtt *ggtt);
- static void xe_ggtt_invalidate_engine(struct xe_ggtt *ggtt);
- 
-+static void ggtt_restore_low_4m_locked(struct xe_ggtt *ggtt)
-+{
-+	u64 low_start = max_t(u64, ALIGN_DOWN(ggtt->start, SZ_4M) >> 10,
-+			      XE_PAGE_SIZE);
-+	u64 low_end = min_t(u64,
-+			    (ALIGN(ggtt->start + ggtt->size, SZ_4M) >> 10) + XE_PAGE_SIZE,
-+			    min_t(u64, SZ_4M, ggtt->start));
-+	u64 addr;
-+
-+	lockdep_assert_held(&ggtt->lock);
-+
-+	if (!ggtt->low_4m_pte)
-+		return;
-+
-+	for (addr = low_start; addr < low_end; addr += XE_PAGE_SIZE)
-+		ggtt_set_low_4m_pte(ggtt, addr, ggtt->low_4m_pte);
-+}
-+
-+/*
-+ * Wa_14028597154: map the low-4MB GGTT PTEs corresponding to the allocatable
-+ * GGTT range shifted right by 10 bits (plus one trailing page) to a dummy page
-+ * when multi-queue is enabled.
-+ */
-+static int ggtt_map_low_4m_wa(struct xe_ggtt *ggtt)
-+{
-+	struct xe_tile *tile = ggtt->tile;
-+	struct xe_device *xe = tile_to_xe(tile);
-+	u16 pat_index = xe_cache_pat_idx(xe, XE_CACHE_WB);
-+	struct xe_bo *bo;
-+	u64 pte;
-+
-+	/*
-+	 * TODO: SR-IOV VF support for Wa_14028597154 is deferred to a follow-up
-+	 * (requires PF 4MB-aligned VF GGTT provisioning, low-4MB VFID PTE
-+	 * assignment, and VF dummy-page mapping).
-+	 */
-+	if (IS_SRIOV_VF(xe))
-+		return 0;
-+
-+	if (!tile->primary_gt || !XE_GT_WA(tile->primary_gt, 14028597154) ||
-+	    !xe_gt_has_multi_queue(tile->primary_gt))
-+		return 0;
-+
-+	bo = xe_managed_bo_create_pin_map(xe, tile, XE_PAGE_SIZE, XE_BO_FLAG_SYSTEM);
-+	if (IS_ERR(bo))
-+		return PTR_ERR(bo);
-+
-+	pte = xe_bo_addr(bo, 0, XE_PAGE_SIZE) |
-+	      ggtt->pt_ops->pte_encode_flags(bo, pat_index);
-+
-+	scoped_guard(mutex, &ggtt->lock) {
-+		ggtt->low_4m_pte = pte;
-+		ggtt_restore_low_4m_locked(ggtt);
++			guc_waklv_enable(ads, &data, 1, &offset, &remain,
++					 GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64);
++		} else {
++			xe_gt_info(gt, "Wa_14028597154 needs GuC 70.81 or greater\n");
++		}
 +	}
 +
-+	return 0;
-+}
-+
-+/**
-+ * xe_ggtt_resume - Restore GGTT entries not covered by pinned BO restore
-+ * @ggtt: the &xe_ggtt to restore
-+ */
-+void xe_ggtt_resume(struct xe_ggtt *ggtt)
-+{
-+	/*
-+	 * Called before xe_gt_resume() while TLBs are cold and GuC is not yet
-+	 * running, matching xe_bo_restore_early() / xe_ggtt_map_bo_unlocked().
-+	 */
-+	guard(mutex)(&ggtt->lock);
-+	ggtt_restore_low_4m_locked(ggtt);
-+}
-+
- static void xe_ggtt_initial_clear(struct xe_ggtt *ggtt)
- {
- 	struct drm_mm_node *hole;
-@@ -668,6 +756,11 @@ int xe_ggtt_init(struct xe_ggtt *ggtt)
- 			      xe_bo_size(ggtt->scratch));
- 	}
- 
-+	err = ggtt_map_low_4m_wa(ggtt);
-+	if (err)
-+		goto err;
-+
-+	/* Also invalidates GGTT TLBs for the low 4MB entries above */
- 	xe_ggtt_initial_clear(ggtt);
- 
- 	return devm_add_action_or_reset(xe->drm.dev, ggtt_fini, ggtt);
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.h b/drivers/gpu/drm/xe/xe_ggtt.h
-index 59b2f0287019..78e68c2ca3ad 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.h
-+++ b/drivers/gpu/drm/xe/xe_ggtt.h
-@@ -17,6 +17,7 @@ struct xe_ggtt *xe_ggtt_alloc(struct xe_tile *tile);
- int xe_ggtt_init_early(struct xe_ggtt *ggtt);
- int xe_ggtt_init_kunit(struct xe_ggtt *ggtt, u32 reserved, u32 size);
- int xe_ggtt_init(struct xe_ggtt *ggtt);
-+void xe_ggtt_resume(struct xe_ggtt *ggtt);
- 
- void xe_ggtt_shift_nodes(struct xe_ggtt *ggtt, u64 new_base);
- u64 xe_ggtt_start(struct xe_ggtt *ggtt);
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index f73f68bd449b..6a20a6648253 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -650,6 +650,9 @@ int xe_pm_runtime_resume(struct xe_device *xe)
- 		err = xe_bo_restore_early(xe);
- 		if (err)
- 			goto out;
-+
-+		for_each_tile(tile, xe, id)
-+			xe_ggtt_resume(tile->mem.ggtt);
- 	}
- 
- 	xe_i2c_pm_resume(xe, xe->d3cold.allowed);
-diff --git a/drivers/gpu/drm/xe/xe_wa_oob.rules b/drivers/gpu/drm/xe/xe_wa_oob.rules
-index 03b713f55dfb..6bae09c0b3ff 100644
---- a/drivers/gpu/drm/xe/xe_wa_oob.rules
-+++ b/drivers/gpu/drm/xe/xe_wa_oob.rules
-@@ -81,3 +81,4 @@
- 14028709524	GRAPHICS_VERSION(3510)
- 14028250015	GRAPHICS_VERSION(3510)
- 16031259911	GRAPHICS_VERSION_RANGE(3510, 3511)
-+14028597154	GRAPHICS_VERSION(3510), GRAPHICS_STEP(B0, FOREVER)
+ 	size = guc_ads_waklv_size(ads) - remain;
+ 	if (!size)
+ 		return;
 -- 
 2.43.0
 
