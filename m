@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E14606A333
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014F6606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ROU3627L
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IMWsL4bq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 90C2110E73A;
-	Thu,  3 Dec 2026 13:45:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9BB2210E712;
+	Thu,  3 Dec 2026 13:45:52 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46DCD10E73A
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 13:45:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 234B310E712
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 13:45:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796305543; x=1827841543;
+ t=1796305546; x=1827841546;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=xxd06wPpNSpK70tveMhiAm/MPqBoVQAgSK9S3YJ7d3U=;
- b=ROU3627L9E5t5ORIxNUmju/qAkRB7wCABvXsUUN0CAi8S9tm2NPxl2nM
- 9iAdSQODCsER0Snzmv7ekgy0vbV5tXB8HNZhPWRbQEgYOKBEa3bwfw7SB
- Qih7Ib8i34CgXr7QJtZ+3N/Jp613qSiBTMxR42CNgq/IOTUNI1c5ed6Ox
- D0YklHUfVgXNM4pv2aQJxRtykeCO4eSIMy2HbCf/B421hXWU6SJxtx/Gd
- jhk0a4abmosbaLVZp1+bG0LhdTO1IH+/weKAVPh3CpOArRk8F4ztIc9QL
- zpSDMRQSX1PG0plvZmbfQeFS0zS2PsK5agsMPnwutgUaMMheC6Yfs0Pth A==;
-X-CSE-ConnectionGUID: 6kRKsEVVSKKdEd6jl5BylA==
-X-CSE-MsgGUID: MU6KVz5XTA+4dhkpX39QVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="10722"
+ bh=73gI5RehHIgYj+O+5sNDeKaW0nbYbJF44uK0etam1Y8=;
+ b=IMWsL4bqtD4iwYcjBW4ylcBuCH1w5CnmXPHDV+XfRIoHhHHcDVUR4rqp
+ 6kr/Icp9pJqICYX7xx1XaeCXRUJFpiPzEGjez2MWicm4Po3vaAgb0l6T7
+ gvq4DEDKCS+30qGFNc6xw0vOcsbEW/tXSZekOv9H+qj5MDFckXIjRtwfW
+ 8AeykbivzNtbNx5+tgtXWvWaPM4PQ2wtxtio9ZhC5zNw6bRQtTydCDP1H
+ QeVWfCcBZgtuAp7KH7iSotHJdf6Os94PHYhQtwnikx84IX0MaXsS6NkrM
+ H9q4MdBbR7hYS3ifm/Z8K93SQKtfzb4eIp4A9MtJXYKcmmRA4cTh4tODX w==;
+X-CSE-ConnectionGUID: HR4/JzRCRjOfzNwfIVwWoQ==
+X-CSE-MsgGUID: rnIlRbA1SmGRON+QIc9oKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="10717"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="10722"
+   d="scan'208";a="10717"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:38:32 -0800
-X-CSE-ConnectionGUID: 9dauAX8RRCS4dl2ZABxwpA==
-X-CSE-MsgGUID: WXfw3mLaQ3uNxdQy67PLRA==
+ 03 Dec 2026 05:38:31 -0800
+X-CSE-ConnectionGUID: lcO/g5uuRm2fhX0rcYZDxw==
+X-CSE-MsgGUID: uJqeEV3ASomXqDCI9raRwA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13675820"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13675817"
 Received: from dev-417.igk.intel.com ([10.91.214.181])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:38:31 -0800
+ 03 Dec 2026 05:38:29 -0800
 From: =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@intel.com>,
@@ -47,9 +47,9 @@ Cc: =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Rodrigo Vivi <rodrigo.vivi@intel.com>
-Subject: [PATCH v1 3/3] drm/xe/wa: s/<whitespace>/<tab>/
-Date: Thu,  3 Dec 2026 14:38:19 +0100
-Message-ID: <20261203133819.1425896-4-michal.grzelak@linux.intel.com>
+Subject: [PATCH v1 2/3] drm/xe/Makefile: align build log output
+Date: Thu,  3 Dec 2026 14:38:18 +0100
+Message-ID: <20261203133819.1425896-3-michal.grzelak@linux.intel.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261203133819.1425896-1-michal.grzelak@linux.intel.com>
 References: <20261203133819.1425896-1-michal.grzelak@linux.intel.com>
@@ -76,30 +76,36 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Workaround 15015404425 is indented with whitespaces leading to
-producing generated/xe_device_wa_oob.c file with:
+Currently generating xe-device workaround files produces misaligned
+build log:
 
-XE_RTP_RULES(    PLATFORM(LUNARLAKE), OR,
-      PLATFORM(PANTHERLAKE)) },
+  DESCEND objtool
+  GEN     xe_wa_oob.c xe_wa_oob.h
+  GEN   xe_device_wa_oob.c xe_device_wa_oob.h
+  CC [M]  drivers/gpu/drm/xe/xe_bb.o
+  CC [M]  drivers/gpu/drm/xe/xe_bo.o
+  CC [M]  drivers/gpu/drm/xe/xe_bo_evict.o
 
-Indent rule for the workaround with tabulation instead of whitespace.
+Indent build log by replacing tabulation symbol with whitespaces.
 
 Signed-off-by: Michał Grzelak <michal.grzelak@linux.intel.com>
 ---
- drivers/gpu/drm/xe/xe_device_wa_oob.rules | 2 +-
+ drivers/gpu/drm/xe/Makefile | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_device_wa_oob.rules b/drivers/gpu/drm/xe/xe_device_wa_oob.rules
-index 300207596893b..46874d45d9152 100644
---- a/drivers/gpu/drm/xe/xe_device_wa_oob.rules
-+++ b/drivers/gpu/drm/xe/xe_device_wa_oob.rules
-@@ -1,5 +1,5 @@
- 22010954014	PLATFORM(DG2)
--15015404425     PLATFORM(LUNARLAKE)
-+15015404425	PLATFORM(LUNARLAKE)
- 		PLATFORM(PANTHERLAKE)
- 22019338487_display	PLATFORM(LUNARLAKE)
- 14022085890	SUBPLATFORM(BATTLEMAGE, G21)
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index baaecc0ef97e2..76642aff8ae79 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -21,7 +21,7 @@ $(obj)/generated/%_wa_oob.c $(obj)/generated/%_wa_oob.h: $(obj)/xe_gen_wa_oob \
+ 	$(call cmd,wa_oob)
+ 
+ generated_device_oob := $(obj)/generated/xe_device_wa_oob.c $(obj)/generated/xe_device_wa_oob.h
+-quiet_cmd_device_wa_oob = GEN	$(notdir $(generated_device_oob))
++quiet_cmd_device_wa_oob = GEN     $(notdir $(generated_device_oob))
+       cmd_device_wa_oob = mkdir -p $(@D); $(obj)/xe_gen_wa_oob $(src)/xe_device_wa_oob.rules $(generated_device_oob)
+ $(obj)/generated/%_device_wa_oob.c $(obj)/generated/%_device_wa_oob.h: $(obj)/xe_gen_wa_oob \
+ 		 $(src)/xe_device_wa_oob.rules
 -- 
 2.45.2
 
