@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C916606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 11:03:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2iN+B0f
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5444A606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 11:26:55 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 52D9B1127E2;
-	Thu,  3 Dec 2026 11:03:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E1CFB10E5EB
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 11:03:33 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9C88640513;
- Thu,  3 Dec 2026 11:03:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D0761F000C1;
- Thu,  3 Dec 2026 11:03:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796295813;
- bh=20kwzwjouNq2s+zy2pyQZUwai+KrEH63gqihfzQCc9A=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=H2iN+B0fR4Pe9eDTmht7EQ0dvDeFwliOTXXbCyYmq7u+6JXR584vJzNHeE10PATHZ
- DRhWFIo2Ysk7eBoJVYDP7wYEfEaT+Fl4nxic0gZVMS9Zl2POqWx+3y9sQ53FAVHzGb
- Y9IA7k8u80pZmiayQdMgEsNyYSyJdS4KyQ4KMgeUKdFLBy99uQm2xn6spTJ5EeeHl0
- 7FBKz1tFHZbPLupo+3p+QqXoDaPIcL7XSTqzXlzN0fD6nZwbfdVf43oNQwUGyTSwgl
- nWqtwHvrMn4Y9xqxSvjRW4F42SKezgStmE7VVfwXyhR1JZH1CbYKUKnC4P6BaYPdux
- SGYege17wSumQ==
-Message-ID: <sashiko-outbox-247639@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] drm/xe/ras: Suppress reports for repeated DB-ECC
- errors
-To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261203103632.2379654-8-mallesh.koujalagi@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F69910E617;
+	Thu,  3 Dec 2026 11:26:55 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D0CA810E617;
+ Thu,  3 Dec 2026 11:26:53 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6969625720816033039=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/ras=3A_Suppress_repe?=
+ =?utf-8?q?ated_DB-ECC_reports_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 11:26:53 -0000
+Message-ID: <179629721384.33768.10851396673971065032@8b00d9f022d5>
+X-Patchwork-Hint: ignore
 References: <20261203103632.2379654-5-mallesh.koujalagi@intel.com>
- <20261203103632.2379654-8-mallesh.koujalagi@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:03:33 +0000
+In-Reply-To: <20261203103632.2379654-5-mallesh.koujalagi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,175 +33,144 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe/ras: ras_send_error_event() drops events after wedging
-  errors
-- [Medium] drm/xe/ras: removing xe_info() leaves default RAS components
-  unlogged
-- [Medium] drm/xe/ras: quiet suppression masks failed or first-time page
-  offlines
-- [Low] drm/xe/ras: TOCTOU on offlined_pages in
-  handle_device_memory_errors()
---
+--===============6969625720816033039==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit df9f80dd3af4214c7ee1c52db5140c24a8bb1d09
-Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+== Series Details ==
 
-drm/xe/ras: Suppress reports for repeated DB-ECC errors
+Series: drm/xe/ras: Suppress repeated DB-ECC reports (rev2)
+URL   : https://patchwork.freedesktop.org/series/180294/
+State : success
 
-This commit suppresses dmesg logs, CPER records, and DRM-RAS error events
-when a repeated double-bit ECC error hits an already hard-offlined page
-and page offlining succeeds.  It also removes the generic info log from
-xe_ras_process_errors() and moves ras_send_error_event() after the
-component error handlers.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index fa23325fb691c..d8042ef83dbc5 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
+CI Bug Log - changes from xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc_BAT -> xe-pw-180294v2_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -675,11 +679,18 @@ static u8 handle_device_memory_errors(struct xe_dev=
-ice *xe, struct xe_ras_error_
->  			break;
->  		}
-> =20
-> +		/* Check if the page was already hard-offlined */
-> +		recurrent =3D xe_ras_get_enable_vram_page_offline(xe) &&
-> +			    page_is_hard_offlined(xe, info->sw_address);
->  		ret =3D handle_page_offline(xe, info->sw_address, true);
-> -		xe_log_comp(xe, ret ? cper_sev : CPER_SEV_INFORMATIONAL,
-> -			    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
-> -			    "Double-bit ECC error detected at sw address 0x%llx\n",
-> -			    info->sw_address);
-> +
-> +		/* Suppress reporting for repeated errors on hard-offlined pages */
-> +		*quiet =3D recurrent && !ret;
-> +		if (!*quiet)
-> +			xe_log_comp(xe, ret ? cper_sev : CPER_SEV_INFORMATIONAL,
-> +				    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
-> +				    "Double-bit ECC error detected at sw address 0x%llx\n",
-> +				    info->sw_address);
+  **SUCCESS**
 
-[Severity: Medium]
-Can setting *quiet from recurrent && !ret suppress reporting when
-handle_page_offline() actually failed or soft-offlined a live page?
+  No regressions found.
 
-In handle_page_offline(), errors from xe_ttm_vram_handle_addr_fault()
-other than -EIO, -EEXIST, or -ENOMEM (such as -EOPNOTSUPP or -ENXIO) skip
-send_page_offline_cmd() and return 0.  If the page is in
-state->offlined_pages, *quiet becomes true and drops the CPER and event.
+  
 
-Probe-time process_offline_pages() also inserts pages into
-state->offlined_pages even when handle_page_offline() fails with -ENOMEM,
-so a later DB-ECC error on a live BO at that address returns 0 and gets
-suppressed.
+Participating hosts (12 -> 12)
+------------------------------
 
-Returning quiet directly from handle_page_offline() only on a successful
--EEXIST hard-offlined path would avoid both cases and drop the duplicate
-checks.
+  No changes in participating hosts
 
-[Severity: Low]
-Can concurrent calls to xe_ras_process_errors() race on offlined_pages and
-miss suppressing a repeated DB-ECC error?
+Known issues
+------------
 
-For non-fatal PCIe AER errors where is_aer_internal_error() is false,
-xe_pci_error_detected() leaves hw_error_work enabled, and
-xe_ras_process_errors() has no lock serializing callers:
+  Here are the changes found in xe-pw-180294v2_BAT that come from known issues:
 
-CPU0 (hw_error_work)              CPU1 (xe_pci_error_mmio_enabled)
---------------------              --------------------------------
-xe_ras_process_errors()           xe_ras_process_errors()
-  handle_device_memory_errors()     handle_device_memory_errors()
-    handle_page_offline()             page_is_hard_offlined() -> false
-      send_page_offline_cmd()
-        xa_store(offlined_pages)
-                                      handle_page_offline()
-                                        page_is_hard_offlined() -> true
-                                        send_page_offline_cmd(REMOVE)
-                                      *quiet =3D false  <-- not suppressed
+### IGT changes ###
 
-CPU1 handles the error as a hard-offlined repeat and removes it from
-firmware, but still emits a duplicate log, CPER record, and DRM-RAS event.
+#### Issues hit ####
 
-[ ... ]
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-2:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html
 
-> @@ -880,15 +892,6 @@ enum xe_ras_recovery_action xe_ras_process_errors(st=
-ruct xe_device *xe)
->  			if (!ras_counter_is_valid(xe, &arr->counter))
->  				continue;
-> =20
-> -			xe_info(xe, "[RAS]: %s %s detected\n", comp_to_str(component),
-> -				sev_to_str(severity));
-> -
-> -			/* Send event once per component */
-> -			if (!(sent & BIT(component))) {
-> -				sent |=3D BIT(component);
-> -				ras_send_error_event(xe, severity, component);
-> -			}
-> -
->  			switch (component) {
->  			case XE_RAS_COMP_CORE_COMPUTE:
->  				action =3D handle_core_compute_errors(xe, arr);
+  
+#### Possible fixes ####
 
-[Severity: Medium]
-Does removing this xe_info() leave valid RAS components in the default
-switch branch completely unlogged?
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [ABORT][3] ([Intel XE#9841]) -> [PASS][4]
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
 
-ras_counter_is_valid() accepts XE_RAS_COMP_PCIE and XE_RAS_COMP_RESERVED,
-which fall into the default case and request XE_RAS_RECOVERY_ACTION_RESET
-with no dmesg diagnostic (and XE_RAS_COMP_RESERVED emits no DRM-RAS event
-either).  Logging in the default branch, with XE_RAS_COMP_FABRIC breaking
-before it, would preserve diagnostics for those resets.
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
 
-Also, the commit message does not mention removing this generic info log
-across all components.
 
-[ ... ]
+Build changes
+-------------
 
-> @@ -910,6 +913,12 @@ enum xe_ras_recovery_action xe_ras_process_errors(st=
-ruct xe_device *xe)
->  				break;
->  			}
-> =20
-> +			/* Send event once per component, except for quiet repeats */
-> +			if (!quiet && !(sent & BIT(component))) {
-> +				sent |=3D BIT(component);
-> +				ras_send_error_event(xe, severity, component);
-> +			}
-> +
+  * Linux: xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc -> xe-pw-180294v2
 
-[Severity: High]
-As reported by Rodrigo Vivi on v1 [1], does moving ras_send_error_event()
-after switch (component) drop DRM-RAS events whenever a handler wedges the
-device?
+  IGT_9223: 9223
+  xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc: 57c72fb5167a986cd837dc5df166fca5dc93d3dc
+  xe-pw-180294v2: 180294v2
 
-When handle_page_offline() fails in handle_device_memory_errors(), it
-calls xe_wedge_declare() before returning; handle_soc_internal_errors()
-does the same for CSC firmware and PUNIT errors.  In the default wedge
-mode, xe_wedge_declare() synchronously increments xe->wedged.ref via
-xe_wedge_get().
+== Logs ==
 
-When ras_send_error_event() then runs, it issues a sysctrl get_counter()
-mailbox round-trip and calls xe_drm_ras_event() -> drm_ras_counter_get(),
-which sees xe_wedged(xe) and returns -ECANCELED without emitting the
-netlink event.  Userspace therefore misses the DRM-RAS event on failed
-DB-ECC handling and fatal SoC errors.
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/index.html
 
-[1] https://lore.kernel.org/r/axBhw3UHcIu4IdFb@intel.com
+--===============6969625720816033039==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203103632.2379=
-654-5-mallesh.koujalagi@intel.com?part=3D3
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/ras: Suppress repeated DB-ECC reports (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180294/">https://patchwork.freedesktop.org/series/180294/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc_BAT -&gt; xe-pw-180294v2_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (12 -&gt; 12)</h2>
+<p>No changes in participating hosts</p>
+<h2>Known issues</h2>
+<p>Here are the changes found in xe-pw-180294v2_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/bat-bmg-2/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180294v2/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc -&gt; xe-pw-180294v2</li>
+</ul>
+<p>IGT_9223: 9223<br />
+  xe-6287-57c72fb5167a986cd837dc5df166fca5dc93d3dc: 57c72fb5167a986cd837dc5df166fca5dc93d3dc<br />
+  xe-pw-180294v2: 180294v2</p>
+
+</body>
+</html>
+
+--===============6969625720816033039==--
