@@ -2,58 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B7606A32D
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECBB606A32C
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 13:31:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E+s3oISV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=di+IMmfu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67D091128CE;
-	Thu,  3 Dec 2026 13:31:26 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B9161128BB;
- Thu,  3 Dec 2026 13:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C54641128C1;
+	Thu,  3 Dec 2026 13:31:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8DEBE1128BE;
+ Thu,  3 Dec 2026 13:31:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796304681; x=1827840681;
+ t=1796304685; x=1827840685;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=jiOnHTjGRKAp2IgIvqfiUJR8QhCFBxF5fMsJZLB/uIA=;
- b=E+s3oISV4zrfZoc7noiygFiGW8syIkCQMq1+NKyqSvTEg7Cgpdkjwn+2
- pjTm16x2FgTaFqCYfnTjddi/uFCvYC+ek9f1fNs/XYxiMldEtekVMoORE
- 9S7T8rteIw1ETW/XxnKKD7hbs+4R5QzJvXUh//z/N5C3Y8Po/Q1CF3d3z
- JkavQoaixTc/ogii/SBpXSqN6BoUz0rDBH5K3pAfoFzuQxU7HyUs/Rgbh
- t2Pu8mFf7Tfx06JGH5OINTJK0VnLLANCrGA+IGtCUsDesHi8ebBnBhlae
- vCsoQ/YoJBimD+bVPE9hRN+cL9CkgHjE7WUqgg7oY7E3MBSa/rLA5B0GP g==;
-X-CSE-ConnectionGUID: ey25fBnnSWS5sk4SWeQJhg==
-X-CSE-MsgGUID: Q2Ag8lBeS2qkLv6X8yK5Hw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183649"
+ bh=ZlPOv5u/M4caUafQSyYcRBfURmhoXXj+9kNwzZFajSI=;
+ b=di+IMmfuZ2teYj2oBP3C+JcYTkst1Eoc+MuW6mSYqhxdZyAG1I7teLD8
+ flOpmucrVkvs2d0RPk1b1Z4OeMhVZ3UOkPUa56ScW2X0RTOrxjMBTbxOr
+ 0dUrxs8tJqZmtrq0Q1To0f1iL6KdqaYgq3I8HinLVS0iPy0PdwFfAQrEc
+ +dy53MiXwta5ttBSJxPV7qAS3hlB0UorWHpZuiouX+AxIkP5s5vtcad5a
+ 0eeQbvvbL/GAIiZCQePoUB9ufQMkOsK/yd3JIR/uQW6qCYyWKuAkxwlzU
+ j23Ol9DU0ePfcBSSAsKB5Tc63CeXRIiUB4bOb7r3wuWKYjk5joiMvGaIu Q==;
+X-CSE-ConnectionGUID: Eszaa1w8RmGkED8ttBJ+aQ==
+X-CSE-MsgGUID: H+nIyfxuT0G66ng53cwMdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="17971"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5183649"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:20 -0800
-X-CSE-ConnectionGUID: /XPdyl0vRTWxeCBuO559Kw==
-X-CSE-MsgGUID: aexkvnjNQqKsnlUYp6EVvw==
+   d="scan'208";a="17971"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 05:31:24 -0800
+X-CSE-ConnectionGUID: evLyBNkbTEK/mY43BdUoIQ==
+X-CSE-MsgGUID: gXQMyGNlS9GdhCS965xrow==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="15564791"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13735065"
 Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.244.132])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:19 -0800
+ 03 Dec 2026 05:31:22 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
-Cc: jani.nikula@intel.com,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
-Subject: [PATCH 2/8] drm/i915/de: Nuke driver_is_i915()
-Date: Thu,  3 Dec 2026 15:30:54 +0200
-Message-ID: <9615cc873b3c397de23c528a53b2688e0c8a1bd2.1796304421.git.jani.nikula@intel.com>
+Cc: jani.nikula@intel.com
+Subject: [PATCH 3/8] drm/xe/display: remove xe display kunit tests
+Date: Thu,  3 Dec 2026 15:30:55 +0200
+Message-ID: <51da7e0cbdbf61e8a5671e0085cc16b7bcdea97b.1796304421.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796304421.git.jani.nikula@intel.com>
 References: <cover.1796304421.git.jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
@@ -74,84 +72,89 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+In preparation for creating a dedicated display module, remove the
+display kunit tests from xe. They were duplicated between i915 and xe,
+and still remain in i915 after this, and will be migrated from i915 to
+the dedicated module in subsequent changes.
 
-Now that both i915 and xe use the same mmio funcs for
-TGL+ we can unify the intel_de_init() if-ladders for
-the two drivers and get rid of driver_is_i915().
-
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_de.c | 49 ++++++++-----------------
- 1 file changed, 15 insertions(+), 34 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp_link_caps.c   |  7 -------
+ .../gpu/drm/i915/display/intel_dp_link_training.c   |  7 -------
+ drivers/gpu/drm/xe/Makefile                         |  3 ---
+ drivers/gpu/drm/xe/display/tests/Makefile           | 13 -------------
+ 4 files changed, 30 deletions(-)
+ delete mode 100644 drivers/gpu/drm/xe/display/tests/Makefile
 
-diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i915/display/intel_de.c
-index 9fec9229c9ae..b05535178690 100644
---- a/drivers/gpu/drm/i915/display/intel_de.c
-+++ b/drivers/gpu/drm/i915/display/intel_de.c
-@@ -594,46 +594,27 @@ static const struct intel_mmio_funcs ptl_mmio_funcs = {
- 	.write = ptl_mmio_write,
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
+index abec3e2519ca..f8b7a23987b7 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
+@@ -1306,13 +1306,6 @@ const struct intel_dp_link_caps_test_ops i915_display_dp_link_caps_test_ops = {
  };
+ EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_caps_test_ops);
  
--static bool driver_is_i915(void)
--{
--#ifdef I915
--	return true;
 -#else
--	return false;
--#endif
--}
 -
- void intel_de_init(struct intel_display *display)
- {
- 	display->mmio.regs = intel_parent_mmio_regs(display);
+-const struct intel_dp_link_caps_test_ops intel_display_dp_link_caps_test_ops = {
+-	INTEL_DP_LINK_CAPS_TEST_OPS_INIT
+-};
+-EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_caps_test_ops);
+-
+ #endif	/* I915 */
  
- 	spin_lock_init(&display->mmio.lock);
+ #undef INTEL_DP_LINK_CAPS_TEST_OPS_INIT
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+index 1efc78b329a6..5b84694f7f82 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+@@ -2841,13 +2841,6 @@ const struct intel_dp_link_training_test_ops i915_display_dp_link_training_test_
+ };
+ EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_training_test_ops);
  
--	/*
--	 * TODO: enable unclaimed register detection
--	 * (ideally without the lock) for xe and get
--	 * rid of driver_is_i915().
--	 */
--	if (driver_is_i915()) {
--		if (DISPLAY_VER(display) >= 12)
--			display->mmio.funcs = &tgl_mmio_funcs;
--		else if (DISPLAY_VER(display) >= 9 ||
--			 display->platform.broadwell || display->platform.haswell)
--			display->mmio.funcs = &hsw_mmio_funcs;
--		else if (display->platform.valleyview || display->platform.cherryview)
--			display->mmio.funcs = &vlv_mmio_funcs;
--		else if (DISPLAY_VER(display) >= 6)
--			display->mmio.funcs = &snb_mmio_funcs;
--		else
--			display->mmio.funcs = &i9xx_mmio_funcs;
--	} else {
--		if (DISPLAY_VER(display) >= 30)
--			display->mmio.funcs = &ptl_mmio_funcs;
--		else if (DISPLAY_VER(display) >= 20)
--			display->mmio.funcs = &lnl_mmio_funcs;
--		else
--			display->mmio.funcs = &tgl_mmio_funcs;
--	}
-+	if (DISPLAY_VER(display) >= 30)
-+		display->mmio.funcs = &ptl_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 20)
-+		display->mmio.funcs = &lnl_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 12)
-+		display->mmio.funcs = &tgl_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 9 ||
-+		 display->platform.broadwell || display->platform.haswell)
-+		display->mmio.funcs = &hsw_mmio_funcs;
-+	else if (display->platform.valleyview || display->platform.cherryview)
-+		display->mmio.funcs = &vlv_mmio_funcs;
-+	else if (DISPLAY_VER(display) >= 6)
-+		display->mmio.funcs = &snb_mmio_funcs;
-+	else
-+		display->mmio.funcs = &i9xx_mmio_funcs;
+-#else
+-
+-const struct intel_dp_link_training_test_ops intel_display_dp_link_training_test_ops = {
+-	INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
+-};
+-EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_training_test_ops);
+-
+ #endif	/* I915 */
  
- 	if (display->mmio.funcs->check_for_unclaimed_mmio)
- 		WRITE_ONCE(display->mmio.unclaimed_mmio_check, true);
+ #undef INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index acd32476356c..481f037df053 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -384,9 +384,6 @@ xe-$(CONFIG_DRM_XE_DP_TUNNEL) += \
+ 
+ obj-$(CONFIG_DRM_XE) += xe.o
+ obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
+-ifeq ($(CONFIG_DRM_XE_DISPLAY),y)
+-	obj-$(CONFIG_DRM_XE_KUNIT_TEST) += display/tests/
+-endif
+ 
+ # header test
+ hdrtest_find_args := -not -path xe_rtp_helpers.h
+diff --git a/drivers/gpu/drm/xe/display/tests/Makefile b/drivers/gpu/drm/xe/display/tests/Makefile
+deleted file mode 100644
+index c71686458072..000000000000
+--- a/drivers/gpu/drm/xe/display/tests/Makefile
++++ /dev/null
+@@ -1,13 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0
+-
+-subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
+-	-I$(srctree)/drivers/gpu/drm/i915/display/
+-
+-# Rule to build display code shared with i915
+-$(obj)/i915-display/tests/%.o: $(srctree)/drivers/gpu/drm/i915/display/tests/%.c FORCE
+-	$(call cmd,force_checksrc)
+-	$(call if_changed_rule,cc_o_c)
+-
+-obj-$(CONFIG_DRM_XE_KUNIT_TEST) += xe_display_test.o
+-xe_display_test-y = \
+-		i915-display/tests/intel_dp_link_test.o
 -- 
 2.47.3
 
