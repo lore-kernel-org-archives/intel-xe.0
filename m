@@ -2,152 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A69606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:06:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BB6606A32F
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 20:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HGFukdW1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ULafk0Pa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0FFFD10EB5C;
-	Thu,  3 Dec 2026 20:06:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69B6F112B91
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 20:06:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 27AC4112B89;
+	Thu,  3 Dec 2026 20:07:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8F42112B89
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 20:06:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796328406; x=1827864406;
+ t=1796328415; x=1827864415;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=XHrfAsKnpV5Y1466iFigcEBObr2lSK1F5mN1RhPlZYg=;
- b=HGFukdW1iwxYVyWqKPgyLAO0WBM5Z3DPSyhq1rAR+84t9W6IXMPWLqWQ
- VaLtVpGLLRmukPBrlSyfZYT/+B8ShDM93LxG5CigAXLYTSawDouOMXOLd
- JnYr3NtbkKvLH3DLakj8SLCbDOgh0MKcmxxZkbLdXCSpZUjjZyU+XiIvA
- UjqONnO0SCMqsiKV/gA3XdMQj+l8VLNzr2EVKEhJS4DfkfLn3FOMXA6MF
- By5V4tqg0fsJitvLBsi0ZWl54bxSOCa6+3It6vX5Dlq1eNt01hUHsyW8J
- pH84OboQ6oGZX0WFSMkFTkClxLrXyJ3ogVqYbuVMQd3G4aHkd0+ioQTFt g==;
-X-CSE-ConnectionGUID: UpxSt0GwRCGYCcNohXq4oQ==
-X-CSE-MsgGUID: EOhsKk8LTbaGr0HFYL9LCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5215798"
+ bh=tAhjzG3Jci1zhFl0feKolgDOhvxW4EYlxPsplZ2EUek=;
+ b=ULafk0PauwoEVN7OHSZ5yP53ftH9xziCxyFMSIBTYcfjwwt1mtcjApf+
+ e3+9N2NzCKaZ3nnUxet/5iVzNRMdzcouVLJJK8l2+I61GrU7/n3idFjJH
+ nt24A39eVW/eN6PGzgi9Bo2HdYHkVNM93Bl0PrDk6CypFU1Tw97O+fw4S
+ YitkjMTFM9nCV7JR+XPH4jGrxQDaCeZTaHfFlw0o3j2URIpCApAztrsAp
+ MrBmnPYAXxI7+jPSb+rvpntuVCPhwOMbw8U+4PilmxP+ucPdEynEXnV+2
+ eGkLDfoz5XlYt0jkhm2u3K+qSzvrAKTOhOV9ECE56/oZsWd5nyroXybM3 A==;
+X-CSE-ConnectionGUID: aLNkNYNPQH2StntCjbu/xg==
+X-CSE-MsgGUID: YDub10VdRlehcMKzfcWtnA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5200951"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5215798"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:06:46 -0800
-X-CSE-ConnectionGUID: VofMm288TOKylTU4MyJZdA==
-X-CSE-MsgGUID: m/Hqj53QRFuVVD0J9qclVA==
+   d="scan'208";a="5200951"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 12:06:55 -0800
+X-CSE-ConnectionGUID: ONgppKZBSz2XU5zotPK/tg==
+X-CSE-MsgGUID: OKIjQH2iSQGgctn//AKRAg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13963761"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:06:45 -0800
+   d="scan'208";a="14135372"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 12:06:55 -0800
 Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 12:06:45 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ 15.2.2562.57; Thu, 3 Dec 2026 12:06:55 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
  FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 12:06:45 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.11) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 12:06:55 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.43) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 12:06:45 -0800
+ 15.2.2562.57; Thu, 3 Dec 2026 12:06:54 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nXhNvjA0qOu17bY/APZSLOLY5Iiyh9NxKunm1dGJ4hzggC2JB9t7B2xK/yVLPgSSlYTnACzp3GVwr0RcqVYEUDwUpIOsKF+qvxKjL0nwlG2eSwqxaMJ/wdvcIQVCK6ptAXDhab7n9gmNh05oOPHKnrG/d8IjFUrA4WohPSdrw+qfI0nO1UzeiYmffuT3aSr10NFG+vaq5YBIM8emFCBprhhXO130uJFfshoU//1OzAn0llygRyLcr0wMq76UB7simDEY/JsjelyGRtA2QbHAgF6RpPLMKgIdij1BjbwgK6137gTVovz9+vx1KmEdVWGVb4/yJQVSKmoDGVcL2dW+BA==
+ b=D8CyMN14nUcjyHk/5c+SFB6mH6PGtVjSjvUfnbuvYw+06c6YFr8SWtoZJtesO003UIoSiIQnRKqxZ5HcQ/ZUEfUmt2aZEBCD4yIfkWNTjIV9xX7l48803ISU39khPcTgkPfnNRUU8aSr7CICbq9EvcB2wciQq/u2l8B6GVqcsfM6iPkzhbeHKSpCtgIg3/In1BqHGJYM27uCVUfP4svrZbCzzHRF/5L4B5gDEpZAgBf6Q2grCar/O57/TDvmszjfE0sdLmHPx/U1+T16RzSMRvsbhJ/ImCXOyvWJt93duyJRxybmP2FGPZaUC2q0TevP/LT2W1El5RwoEWtEypRjgQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ICekDMk+vtquOYNkuwkHOxfPPt4jRDDFSAligUL65uU=;
- b=vGaGEtjkuwVx+4OG4NQ7AB9pRZNm14r26KqjDVglGzrOUD8ao3956y7fA45W/a8YGtSPSvCxMqHXVGXvqNsqXnGYcshV69ZGyy4O5aHLgU4c5uYW3o+o5rvBbceNZiuNsmRz2VvRKlq7SoIQuni2a1Ct9tlvulyJVgQdRSycYs2AA984fLkn6s9AhfBiy3jHoPVcPJSMIYgCI08s3A9xCng+5YXQRQdSO4S+SPy3em48aVoQtCuyR3c2pwitZzslNmDPY2oPh2B8wsI42VDlYTTDrb0e6Lus9l8xJtHS4Y8xCCzW6gXVpV2oqpgXcLDGt2VUrRvFwGpHORuOshOX1g==
+ bh=tAhjzG3Jci1zhFl0feKolgDOhvxW4EYlxPsplZ2EUek=;
+ b=JQEkbGpFnvf9s454od9ekc7qnrwaGUC4EE4XE7EuqaxEkcxwnYBBbbkB1FWB/mVSRNtaBZ4h1tWzUajBh9z44jYe2/X1UWwTUgxO+nqS+5r3sTv0Sx2QRTOMNb2DLR0moFKezsgblcs+VVkNFCniOy4MF2ukTbL+0Moc2j6650Vxpmc4YRbOY3Tee5zO72cXhmUqFUhucGHqk5UgZDgcudJEe1pdTVtJUGP/qLdjoqrN5IB+y4rzDiK1ynN/5XuFvdv3jj7EUWfmSZ5eYuT+0RowtgRQxD3UvmtIf31KJWOs3wf2yeroIDrB5N3lngGB7z4HePYFjZl3joPgHY8/BQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- PH8PR11MB6975.namprd11.prod.outlook.com (2603:10b6:510:224::16) with
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
+ by DS3PR11MB9817.namprd11.prod.outlook.com (2603:10b6:8:365::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 20:06:41 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 20:06:41 +0000
-Date: Thu, 3 Dec 2026 15:06:38 -0500
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: =?iso-8859-1?Q?Pi=F3rkowski=2C?= Piotr <piotr.piorkowski@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, Matt Atwood
- <matthew.s.atwood@intel.com>, Satyanarayana K V P
+ 2026 20:06:51 +0000
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 20:06:50 +0000
+Date: Thu, 3 Dec 2026 21:06:46 +0100
+From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
+To: <intel-xe@lists.freedesktop.org>
+CC: Matt Atwood <matthew.s.atwood@intel.com>, Rodrigo Vivi
+ <rodrigo.vivi@intel.com>, Satyanarayana K V P
  <satyanarayana.k.v.p@intel.com>, Tangudu Tilak Tirumalesh
  <tilak.tirumalesh.tangudu@intel.com>, Varun Gupta <varun.gupta@intel.com>
-Subject: Re: [PATCH v2 2/5] drm/xe/ggtt: Align shareable GGTT nodes by GGTT
- address
-Message-ID: <axHLzhGDtUCBqlIg@intel.com>
+Subject: Re: [PATCH v2 1/5] drm/xe: Don't allow disabling multi-queue on PF
+Message-ID: <20261203200646.7rpwrjyoq62ej4uu@intel.com>
 References: <20261203181408.362175-1-piotr.piorkowski@intel.com>
- <20261203181408.362175-3-piotr.piorkowski@intel.com>
-Content-Type: text/plain; charset=iso-8859-1
+ <20261203181408.362175-2-piotr.piorkowski@intel.com>
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261203181408.362175-3-piotr.piorkowski@intel.com>
-X-ClientProxiedBy: BY3PR05CA0034.namprd05.prod.outlook.com
- (2603:10b6:a03:39b::9) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+In-Reply-To: <20261203181408.362175-2-piotr.piorkowski@intel.com>
+X-ClientProxiedBy: TL0P290CA0006.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::9)
+ To PH8PR11MB8039.namprd11.prod.outlook.com
+ (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|PH8PR11MB6975:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6b19c1a5-6bd0-449e-0f7b-08df5178f24f
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|DS3PR11MB9817:EE_
+X-MS-Office365-Filtering-Correlation-Id: 901404e8-cf27-4ac9-0788-08df5178f7cd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|10067099003|56012099006|11063799006|261102123227099003|261022075727099003|261021123027099003|261009223027099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info: gyIVWeKVL+r3U6jPWIep8iqDROWil6W1t038UlVaTOaJ5Fp7+6sIGHiipuPriU61rlWDzrGlxXKBTfWBVk0K098UHQX0LSZ4Jj8RC5vC5RyJM1soAgI8RlUIv8FGC1i3xvVtO+2WTfEp7673kWyECJ3r0+WR738f/25oN1vr2gGC0tceU570hpfXLP/rDQ4YHNChuIEpdGJBnQunyY+RZdpjhx0SKEmWjiupKwUoQPioc53hfuBR2ND8+1+unR6IUGo5vE4M0f42dACHjQQdIXnbLM7YoXI2/PVlTf1/Eu9ZLGifZkQ9+Yq1Y1BR2w5vdDaDe1cqMPLYYvN+gKXeMYF1p210d4FNEYLidFLGhUp1UUDiEE1jR9WXhOBt5iZjcPqhsOS0iOH4AsEIx5KhgsQ+7CxcepKdxdAwEqNG1u74leK+NTSFqBkhEqHfsonuoi8uMbKKYXQTQwwQU1pvScf8bJHcTlYGaPIM/BT6Bg+y1MYUR7ckUMwLA5Sw1dwMLDVSGX+Fg8H/uCUdcwq7BCSl/iA3ITJbhJALt38L2tPYISDK88hd77iSH3zUeSvPMNG/u8EhHOgvF7a6SPqUSX1+6YgkA5zG+rbHRGgbpr9DVcRoyLN+WU+gZKowKQ2GxUFqWv/l3yDZ8O2hosvZIfHut1ICTMYpszXgcOxqyi4=
+ ARA:13230040|23010399003|366016|376014|1800799024|18002099003|4143699003|11063799006|261009223027099003|22082099003|260925021311599003|260925022911599003|260925021911599003|56012099006|10067099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261028144727099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: SVDhqLslwjWwFORf2r+BCfdCP12Ct9hQ7sd3rVPcasKbh65r849ts3Cv4iV2Pm7DL/B6bEQ9ZsgmxMGmIjQKjh1LBYmZzXxPJDRI2wB+qwuKXlbizGaVp35VaBMKjZiI7+EBSp8Zp996eE5Vdg5eB9pxMCjqUwuh8IeWxEuVOxto2Ktcgm16OkQ8+JPH2R6tcO2tnCdVgMjCQYSK/NTedWrQUwAgedi0z9NMt2/CKuJEgTv5spX/riP3xori7r3evc1H9Sjj6PAbT6DhFc3drOEZY1UjbguHoOrv27tWFD8wmwOETpg0ld+jK8WOtCXGBDjyPwqtvGQzNFNhp3WdBvfBZOMlj7VnA8+hXYLtMQz7T9wusq6WxHq/wqZTuCToSdgl2jrlbOeoB6XUfR0PouYBxTMw1qdDz776CxDkHs3xpaeZp1dn4Ahy9CvQTP7Gt29bkE7GjKDaZBhrxYjOz2wARD8y0q4CBsXL5PzW/MHvEFUDeO81N5QFXULqwJ+7r2EydYoC0soyHuHYyIeAFyMBjHtcAo1rLki7M7Gpis0od0fEO76/fEvTPjwgSuax/CcbTOrgGsiMwWQpXtkb2v31m1ukenZK3aCSlLFhkoMMaelzaJ1lsGZgF1nBcyYOp+E9L2iiL3gJFY7hs5rv/8xyI/96wqlM4R4bx3EXImI=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(10067099003)(56012099006)(11063799006)(261102123227099003)(261022075727099003)(261021123027099003)(261009223027099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(4143699003);
+ IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(18002099003)(4143699003)(11063799006)(261009223027099003)(22082099003)(260925021311599003)(260925022911599003)(260925021911599003)(56012099006)(10067099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261022075727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?wbhRAchJzIHAaDY7hoP7/HKBf70BynCMGv+PZuf9ybtJvHxl96zl2y+jsF?=
- =?iso-8859-1?Q?5rG4KU18gA70AaPy+MiMn5TiGDkzRE5ABRZ3y7QA6neXhw49+lBHnFE4vR?=
- =?iso-8859-1?Q?mh7kjqDQ+DFQ7nR2t+7RZngnAQZ7jM1HSc/kV9zToBMKgmBWycpsv4/j37?=
- =?iso-8859-1?Q?TehRB3kvaGVFJZnrXhX2aYgaJxLJDwq+SxYDHVHKKtb5lXceAf1CO9vCtj?=
- =?iso-8859-1?Q?SKBGJR/ZRMyh2OjnNMirkVxAS3dZATM/BIkeiL0jSdkHdaHFc1xS+nj4/0?=
- =?iso-8859-1?Q?e1NlU9Zr7he7SxrbWLqokYL9fBMkhHFKI5fAR4mRD7FhqWgvzqjBr+kYpP?=
- =?iso-8859-1?Q?Emc148oGLb/u26MMaxukz8DkM86J584Pt+TnSzqu9bTgiiy0dYBnlxaoF6?=
- =?iso-8859-1?Q?fQlSdcfZwQRczSBKig/9D6nBcKZapXHmDMIUL6/UCWDdxTWWZJIH7lqpSp?=
- =?iso-8859-1?Q?PW+2RCYwwknW+4wvgrHZWyu9lPW0aPxm/ixxgkNJmR51EvqeNKIRX6Kn/z?=
- =?iso-8859-1?Q?MC0aFRB+N2K+URJPZOg9ezqCh8LQkfTL9ov6uiqV8whiA56iv/rlz7tRVF?=
- =?iso-8859-1?Q?9yzWG6+cbLxC0RB68XV0YaTkbO+fJ4p6GdJanyQYyju5e0IOVUbDjEIHQ6?=
- =?iso-8859-1?Q?zWAIL8+Vfr4I5afpzpJV9xNtRpqyOGDWagaWmZPCm8pxP6d2Vk5kL9dkNM?=
- =?iso-8859-1?Q?Kt5D9hmExzvfqB7zpCKJWrgI9Pt3R7+pIRVoThEn6i0bXj/iI3bkZhKLRY?=
- =?iso-8859-1?Q?uBmbsbY8NC5BLAXhQI5YH2IXHFSVqPM6bmDbvx9HOIoeQcHpewjX3LC98y?=
- =?iso-8859-1?Q?kJcn5jZNbILpVmhrvrqnfdgQcPP4CN1l9iZz6OfgTDcgbTw8rrrKw15mkU?=
- =?iso-8859-1?Q?6mvvDYSlWjQdoP+AaQFpbO4mC8xWTLScBqx37qa2zwKWA6Fj+KnB4nizPW?=
- =?iso-8859-1?Q?IKSg5PzHvtIoF3bl13PCaPxOdbMsSBlAVW1EVrbBJi9zo9RQiPVfmeOS8f?=
- =?iso-8859-1?Q?zf0yfvcAIZu4V/qNeYXkyEBOuLUphciqPO/9QvMHuf510yS2ZavztfXKKO?=
- =?iso-8859-1?Q?6AVsHDZNJ+Mj3eXk05nn8eJ4SYeSipkoRmjUSDImEKaNUKa7MYRX2GgCu3?=
- =?iso-8859-1?Q?IOylNmHULGcI+ZPSTVHpy5rb06kkpOXWOBgxBhj+vLBZmV+WITHyz83aYg?=
- =?iso-8859-1?Q?oxAR+qOlWhkehF9eNLpQPFLnjc4Uql5o8P+nq4LHgOURfnZTqKOYvT/R8C?=
- =?iso-8859-1?Q?KHrff/A5TADivhJg1Q1pnRAn4yFCQhdwHNj4pWMtvI5bpMNqIqEGK7yh/N?=
- =?iso-8859-1?Q?EBdXQ945tUwPSgtOy+ozinRJbqtHFU2xDJpuwuIevkysufz1F9qNp+EewN?=
- =?iso-8859-1?Q?YAx2t3IAVNxkP6ENi5+8qOhKTcnDtUnuXu13r6UJ0okR658o9qWvnf2Gpl?=
- =?iso-8859-1?Q?AfhSGf3gKoWxkiIOpydnvX3TPU54+U4YgHcfe6OSlynxjfoYYvULxvHy7/?=
- =?iso-8859-1?Q?XLgApxyfvJHaRyHynQT4PYKx8yixkfBmELUJ0YB+uO5c7/lvIRIkOm3AuP?=
- =?iso-8859-1?Q?7lFhg72HoKgetGw6qufEpy4g62+zuwv33Czi6DhS/7hoPpZHGKkx4LK3MZ?=
- =?iso-8859-1?Q?NOpdvmErzMgAIf5mQVKevR1I5Fee3l2qFA8ZbebSuvQPr1p4mJ9e4bZWBJ?=
- =?iso-8859-1?Q?A4slLSetpPfLNdb516Qxfa5z2pHR+7b721FKaNtKfkHqa2kC1mTNB+j4Bp?=
- =?iso-8859-1?Q?bU+LUfZNdoIuBuVP5oAn7fG8cuZdgW8iGU5FZ+HlCn6QHrs5Ar9RUGPE4r?=
- =?iso-8859-1?Q?qv0LzsswCQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: mrcrHDNDCBA6VUOkEHkP/oXuTRFGAUJ7S2XZQGCOCaaUqOVnrsQdq0ttvBmrZsk5pQGadQ+ZLlToptVISw395O16DRIwDhiOwT8YAwe5yEZCKZoNYq94y2SRS6esNXsrq2vNdap72QsJpAvile4/5TMfFIKpmaK6imBBPdZWjY0ZBYyIllhe/IyBlVra+pi6+d1JctSia7F2rTm7424WZ7HB7xsVNu+qACKacATP7ce7QdJzkGJAFzBNxdNMVJ9sPja0fFW4A81+6kDyw11NUefYPJAFl9kSLLU51XcPOzJLcZk3UNcZO65ljIxHzcMGnQF9z1jDoMyFQ+j97f3hww==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6b19c1a5-6bd0-449e-0f7b-08df5178f24f
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b0lVMjM4aTdWUERIdmFYR2l5eHVXTG5PeHdjU2t2bEUyQ1NqT3piazV3L0ll?=
+ =?utf-8?B?L0M3ejM0cE41QVdHTnEyRWU2dXd1TnpBSjlQbTNlNlU0eXl6WEVZS3JLMnBT?=
+ =?utf-8?B?Yy9Zc3lOcFRHSW9Nek5iaFNHZFBaR3ArbkFHOEtDS1JWNUlKR1Y4bXM3OFlG?=
+ =?utf-8?B?VkVSUVF3NkhiakZxSDNiUUF2S2hYby9FOXNtcmh1SGdHYlYzZlFEL05WcmdR?=
+ =?utf-8?B?eUpzcjJOZGRxc1FYRExITGg5UjI0b0JHUEJqOGFoVDByRkpwaTA4V0JPa0dk?=
+ =?utf-8?B?QzYwaU9vNVpkRHVTY1o4dElrVWhxUFZUbGwwTGRBbTBoTnRvL0E5Q1I1UXJG?=
+ =?utf-8?B?UVQ4ZHcxRE1aVDNDeEUwM3JQQkUzaUdvdFJpeDVTa0NnM0tpTVc3dHRlN1My?=
+ =?utf-8?B?RFh0WHdrZUpHVmJTL1ozYUV4WTR2eWxla1I5Y3R4SnU0bnc1dmoyV1g2TUJ0?=
+ =?utf-8?B?bGJ2SklTelBtdlVSaW50QW14ZzBFUkVmODNmQTRlT2E2cGtKVm9zNmYvb05p?=
+ =?utf-8?B?dDRNVkVkdmVGUWlqelYzZ0xDMWlwZEM0QVoxQVdFUm1CQlZ1V0pvdm5wQ24v?=
+ =?utf-8?B?QWhRdUloRDlhelp3VjMzeU43SktSZWZZaG9MbFFTd3EyUkpKVmFXU1BHc2gw?=
+ =?utf-8?B?blMyY0Npa2c1eW9Pb2Z5dHp6Q3Q1OGJGNm1KTjMvd2ZqVitISituS0xRUUli?=
+ =?utf-8?B?TERiVXZZWnNXMDVjRGg1N1ZvRWFvL0lHWjNUZ3FKNW16UGI0dTVsdXFLdkdZ?=
+ =?utf-8?B?WThXeWs0SWdoVXExUlNsU2l6WDhqajVIMVdNV2hMOXdjZUFTRzlvUStwa0s2?=
+ =?utf-8?B?RG9vbklBcENJbzJhM00vWmpjYmgyMkFJV1FZdEVvZDBsdXpqaWRMZFFCQUk3?=
+ =?utf-8?B?QWJtTC9DcTNVcklMb1B4S3VIeXg5Y1FCRStMQXM1Zm5tMHdrS3JhaXZNR09J?=
+ =?utf-8?B?NjNuVm5FRUR5OXVOTXAvMG5xSkZUT0d1d3BpUlVnd1FBZDhXak9pVVJWSTR2?=
+ =?utf-8?B?QmJITSt6TkhRSzhub3c5NnpraCtmckw4YTJNK3ozR1dZclNZNWtpSnk0N2dK?=
+ =?utf-8?B?SVNBT0tNbVlJc0NjOS9KZHpqeGhvbkU5cVdUM1I5cVlsWGxNSmlGUzZ1ZU9z?=
+ =?utf-8?B?VVp5VXI3MTduWW5laGd0cGlybXJtZHlpeWhJK3ljRjlFT0pBeHRiOFpxR0tN?=
+ =?utf-8?B?TWR1Z0dVVlNCcmVnTFRvSmkyL0hKRVNXaXdYaytEQlZvS0FYVzFpaFR4cGpN?=
+ =?utf-8?B?NmpjaGpuYUVubFp1OVhreWpkMS9zVndaZEZxZDB2STZ5VHZ5YmtmOVREbjNz?=
+ =?utf-8?B?UCt3TEhNbUt2UE1lNXl3amprN2x0VGJsK0h2UkNrL2doYUpaeUdoYVpsdVFU?=
+ =?utf-8?B?a045T3VNTHBCK3RRVGxqRWlWUTJCUjVUdURmWHo0ekpJeXBTS0NZMDl5aXls?=
+ =?utf-8?B?dk41NWV1OFJNcEx1MjFGMm5nLy8rV3BsbmtQck1qMUlack5DQmVDNlluOFp5?=
+ =?utf-8?B?SXpvWTBDR3ZGQnpNN3VuenV3U0Z0cTQ2MTBycGtFTE8xOTJoMjgrcE0weS84?=
+ =?utf-8?B?QzJGbUdNM3h5elR1VjlzMjBUZDNCZWFxSG9nWmdQR1hiQ0ZtNUxoZDhZNTdr?=
+ =?utf-8?B?WVZRT0Y4UFdianZRSTJuSE5lNjZBQTUzQ3NTTkcrMGZ0UnU5NUM3bE5OYVR3?=
+ =?utf-8?B?ZXVZd21aaUhNeGdHNXFkRnAzWmpqbGhjaDZYalVQWGE2Sk9aK0RBL1h4MXZw?=
+ =?utf-8?B?aitEV21HVitGWlRQQld4T2NoM3ZDRGV4eFpSRVlSUElPYkdXaGtJczhBSjgw?=
+ =?utf-8?B?RWZraUppL25veGdDQUszK2pRTmdmK05RQlpUQ1FhYWdaL21MVGFGVTRnYld3?=
+ =?utf-8?B?UHJLMDRSblJOalI5RzR1R0p6SzkxS3JWOFBtdHVIMlcySnV0ZGcyd1pZRWJv?=
+ =?utf-8?B?RW50SEt4WElSTk1sQlRqMERmNW9CVm1KTnlHT2dVZlNQemFoRUdUSEgvaTFV?=
+ =?utf-8?B?L0NwTE0vK2hsbzlWdjdQOWFBckxYR1ZBemt0NnZmZXdmUFFNSER4TGRhazVL?=
+ =?utf-8?B?cEtBOUFNZEttTHpDVnBSczlFcWlRaG1FQ3NvVFVKMnlZUUVHZlpFeUpRcDdN?=
+ =?utf-8?B?dGUrVG5HdFBOajRuSWhUV1lyTEZKZmlaYWF4U2VtaGVGMnZ5NHZ2eTFpdkxv?=
+ =?utf-8?B?eVk3VjNYODNOT1Q4VlpkVWJlNXFMTVphVW5OYXNMdXo2ZEV3SGxVQkxpbGFU?=
+ =?utf-8?B?enlZUDFobnp5YWlhdEpUNWJTRmNvTTVBa1hiREtoUUl2ZzZLMFZXa2lCZ01l?=
+ =?utf-8?B?T3NlSDRJVDRIaVA3Tm9VWXhsaER0OTdiZXhzVHd1RFloazRwL1V6RTA0eTJT?=
+ =?utf-8?Q?z+Oqy8Wh5EwIu8Xk=3D?=
+X-Exchange-RoutingPolicyChecked: n+NTPXirZfrxRu6G9FXJS/KyvhUAGiY0BwtVxDFlEoWAyUcJ5Qi/8GLBi6IipSfkyLVyluOkf4kbjlld7rI9ClkAaElpx05C0Y56q+IM38R0m5hgvIp/Ho/KDYSjgRfc+JDmR1CJ5AyfbfP4iCCCTHDryDOlTl2JEUXaOslD28CWAtKvkbh7/0OtIN8Cnc/5SksRPzNVrkRqP/qIspRUMQqsr81WKbQwmqxw3twuQoqNiOPxwZU2bIViC4DFodRHgj97rRfQeP6ZQcpX8V3Pv/zEkNHe5ovw1TXq4Lw7Zb93FNigGF0LAbAsnv+iGoqmcAXwu+RTnktBRS2wKZWoaQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 901404e8-cf27-4ac9-0788-08df5178f7cd
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:06:41.5559 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:06:50.7700 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XSlmVtlqvC60N4wxyRudM8GoOXRqR+59U31q0GfKpjybEuQs7gDvbUJ762pO4KmIJ6RlupAKI3IVZQ+Q3Mocsg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6975
+X-MS-Exchange-CrossTenant-UserPrincipalName: ggP8sqjaOng2643j9YnTEDoo04slwq4ecYVdYEWg5jYIMGN4+KIeaGTrXVXvNyYxt31JbileHfwn2oI90OPJupTo6Onn63iXFBtvORSeVh4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR11MB9817
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -166,182 +174,73 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 07:14:05PM +0100, PiÛrkowski, Piotr wrote:
-> From: Piotr PiÛrkowski <piotr.piorkowski@intel.com>
+Pi√≥rkowski, Piotr <piotr.piorkowski@intel.com> wrote on czw [2026-gru-03 19:14:04 +0100]:
+> From: Piotr Pi√≥rkowski <piotr.piorkowski@intel.com>
 > 
-> drm_mm offsets of the GGTT start at ggtt->start (the WOPCM size), so the
-> alignment passed to drm_mm is applied to the offset from ggtt->start, not
-> to the GGTT address. The GGTT address is only aligned when ggtt->start
-> is, which is not guaranteed as the WOPCM size differs between platforms.
+> Multi-queue can be disabled via configfs. On an SR-IOV PF this also
+> disables it in the GuC, which is shared with the VFs. Each VF has its
+> own configfs setting and may still expect multi-queue to be available.
+> The PF also has to prepare the VF resources needed by multi-queue, like
+> the GGTT layout required by Wa_14028597154, and it skips that when
+> multi-queue is disabled on the PF.
 > 
-> The GGTT range provisioned to a VF is programmed in the hardware by its
-> GGTT address, so any alignment requirement for it applies to the GGTT
-> address and not to the drm_mm offset.
-> 
-> Make xe_ggtt_insert_node_shareable() align the GGTT address of the node.
-> If ggtt->start is not aligned to the requested alignment, look for the
-> highest suitable address in the holes of the shareable range and reserve
-> the node there.
-> 
-> Also align by GGTT address in xe_ggtt_largest_hole() and
-> xe_ggtt_print_holes(), so the VF provisioning estimates match what can
-> actually be allocated. While at it, drop the max() with ggtt->start
-> there, a leftover from when drm_mm used GGTT addresses, which made both
-> skip the first ggtt->start bytes of the lowest hole.
+> Fail the probe if multi-queue is disabled on a PF that supports it and
+> tell the user to disable SR-IOV (sriov/max_vfs=0) first. Disabling
+> multi-queue on native and on a VF works as before.
+
+This patch, as it is, is garbage - but it seems there's a way for VF to realize
+that MQ is disabled - I'll implement it in correct way
+
+Thanks
+Piotr
 > 
 > Cc: Matt Atwood <matthew.s.atwood@intel.com>
 > Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 > Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 > Cc: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 > Cc: Varun Gupta <varun.gupta@intel.com>
-> Signed-off-by: Piotr PiÛrkowski <piotr.piorkowski@intel.com>
-
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-
+> Signed-off-by: Piotr Pi√≥rkowski <piotr.piorkowski@intel.com>
 > ---
->  drivers/gpu/drm/xe/xe_ggtt.c | 96 ++++++++++++++++++++++++++++++------
->  1 file changed, 82 insertions(+), 14 deletions(-)
+>  drivers/gpu/drm/xe/xe_configfs.c | 6 ++++++
+>  drivers/gpu/drm/xe/xe_pci.c      | 6 ++++++
+>  2 files changed, 12 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-> index c24b7814c3ab..f3836a04eefd 100644
-> --- a/drivers/gpu/drm/xe/xe_ggtt.c
-> +++ b/drivers/gpu/drm/xe/xe_ggtt.c
-> @@ -939,13 +939,66 @@ struct xe_ggtt_node *xe_ggtt_insert_node(struct xe_ggtt *ggtt, u32 size, u32 ali
->  }
->  
->  #ifdef CONFIG_PCI_IOV
-> +/*
-> + * drm_mm aligns offsets from ggtt->start, but the GGTT address of a VF range
-> + * is what has to be aligned. If ggtt->start is not aligned to @align, look for
-> + * the highest offset with an aligned GGTT address in the holes of the
-> + * shareable range directly.
-> + */
-> +static int ggtt_insert_node_shareable_locked(struct xe_ggtt_node *node, u64 size,
-> +					     u64 align)
-> +{
-> +	struct xe_ggtt *ggtt = node->ggtt;
-> +	u64 range_start = ggtt_shareable_offset(ggtt);
-> +	u64 range_end = ggtt->full_size;
-> +	u64 hole_start, hole_end, best = U64_MAX;
-> +	struct drm_mm_node *entry;
-> +
-> +	lockdep_assert_held(&ggtt->lock);
-> +
-> +	if (align <= 1 || IS_ALIGNED(ggtt->start, align))
-> +		return ggtt_insert_node_in_range_locked(node, size, align, range_start,
-> +							ggtt->shareable_size,
-> +							DRM_MM_INSERT_HIGH);
-> +
-> +	xe_tile_assert(ggtt->tile, is_power_of_2(align));
-> +
-> +	if (!size)
-> +		return -EINVAL;
-> +
-> +	drm_mm_for_each_hole(entry, &ggtt->mm, hole_start, hole_end) {
-> +		u64 lo = max(hole_start, range_start);
-> +		u64 hi = min(hole_end, range_end);
-> +		u64 addr;
-> +
-> +		if (hi <= lo || hi - lo < size)
-> +			continue;
-> +
-> +		addr = ALIGN_DOWN(ggtt->start + hi - size, align);
-> +		if (addr < ggtt->start + lo)
-> +			continue;
-> +
-> +		if (best == U64_MAX || addr - ggtt->start > best)
-> +			best = addr - ggtt->start;
-> +	}
-> +
-> +	if (best == U64_MAX)
-> +		return -ENOSPC;
-> +
-> +	node->base.start = best;
-> +	node->base.size = size;
-> +
-> +	return drm_mm_reserve_node(&ggtt->mm, &node->base);
-> +}
-> +
->  /**
->   * xe_ggtt_insert_node_shareable() - Insert a new node in the shareable GGTT range
->   * @ggtt: the &xe_ggtt into which the node should be inserted.
->   * @size: size of the node
-> - * @align: alignment constrain of the node
-> + * @align: alignment constraint of the node
+> diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
+> index 3a05e1cd9dda..9ad07ee4f58e 100644
+> --- a/drivers/gpu/drm/xe/xe_configfs.c
+> +++ b/drivers/gpu/drm/xe/xe_configfs.c
+> @@ -139,6 +139,12 @@
 >   *
-> - * Allocations always start from the top (DRM_MM_INSERT_HIGH).
-> + * Allocations always start from the top (DRM_MM_INSERT_HIGH). @align applies
-> + * to the GGTT address of the node, not to its offset from the GGTT start.
+>   *	# echo 0 > /sys/kernel/config/xe/0000:03:00.0/enable_multi_queue
 >   *
->   * Return: &xe_ggtt_node on success or an ERR_PTR on failure.
->   */
-> @@ -963,10 +1016,7 @@ struct xe_ggtt_node *xe_ggtt_insert_node_shareable(struct xe_ggtt *ggtt, u32 siz
->  
->  	guard(mutex)(&ggtt->lock);
->  
-> -	ret = ggtt_insert_node_in_range_locked(node, size, align,
-> -					       ggtt_shareable_offset(ggtt),
-> -					       ggtt->shareable_size,
-> -					       DRM_MM_INSERT_HIGH);
-> +	ret = ggtt_insert_node_shareable_locked(node, size, align);
->  	if (ret) {
->  		ggtt_node_fini(node);
->  		return ERR_PTR(ret);
-> @@ -1224,6 +1274,30 @@ void xe_ggtt_remove_bo(struct xe_ggtt *ggtt, struct xe_bo *bo)
->  			    bo->flags & XE_BO_FLAG_GGTT_INVALIDATE);
->  }
->  
-> +/*
-> + * Shrink a hole, given as drm_mm offsets, to aligned boundaries. Align the
-> + * GGTT addresses rather than the drm_mm offsets.
-> + */
-> +static bool ggtt_align_hole(struct xe_ggtt *ggtt, u64 alignment,
-> +			    u64 *hole_start, u64 *hole_end)
-> +{
-> +	u64 start = ggtt->start + *hole_start;
-> +	u64 end = ggtt->start + *hole_end;
+> + * Multi-queue can't be disabled on an SR-IOV PF, because the GuC is shared with
+> + * the VFs and each VF decides on its own whether it uses multi-queue. Setting 0
+> + * on a PF makes the probe fail. To disable multi-queue on such a device,
+> + * disable SR-IOV first, e.g. with ``sriov/max_vfs`` set to 0, so the device
+> + * runs as native.
+> + *
+>   * This attribute can only be set before binding to the device.
+>   *
+>   * PSMI
+> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+> index 0c6bc82d917b..1a457b3f8d25 100644
+> --- a/drivers/gpu/drm/xe/xe_pci.c
+> +++ b/drivers/gpu/drm/xe/xe_pci.c
+> @@ -931,6 +931,12 @@ static struct xe_gt *alloc_primary_gt(struct xe_tile *tile,
+>  		!(GRAPHICS_VERx100(xe) == 3510 && xe->info.step.graphics < STEP_B0);
+>  	gt->info.multi_queue_engine_class_mask = graphics_desc->multi_queue_engine_class_mask;
+>  	if (!xe_configfs_get_enable_multi_queue(to_pci_dev(xe->drm.dev))) {
+> +		/* GuC is shared with VFs and PF must prepare their multi-queue resources */
+> +		if (IS_SRIOV_PF(xe) && gt->info.multi_queue_engine_class_mask) {
+> +			xe_gt_err(gt, "Can't disable multi-queue in SR-IOV PF mode, disable SR-IOV first (sriov/max_vfs=0)!\n");
+> +			return ERR_PTR(-ENODEV);
+> +		}
 > +
-> +	if (alignment > 1) {
-> +		xe_tile_assert(ggtt->tile, is_power_of_2(alignment));
-> +		start = ALIGN(start, alignment);
-> +		end = ALIGN_DOWN(end, alignment);
-> +	}
-> +
-> +	if (start >= end)
-> +		return false;
-> +
-> +	*hole_start = start - ggtt->start;
-> +	*hole_end = end - ggtt->start;
-> +	return true;
-> +}
-> +
->  /**
->   * xe_ggtt_largest_hole - Largest GGTT hole
->   * @ggtt: the &xe_ggtt that will be inspected
-> @@ -1241,10 +1315,7 @@ u64 xe_ggtt_largest_hole(struct xe_ggtt *ggtt, u64 alignment, u64 *spare)
->  
->  	mutex_lock(&ggtt->lock);
->  	drm_mm_for_each_hole(entry, mm, hole_start, hole_end) {
-> -		hole_start = max(hole_start, ggtt->start);
-> -		hole_start = ALIGN(hole_start, alignment);
-> -		hole_end = ALIGN_DOWN(hole_end, alignment);
-> -		if (hole_start >= hole_end)
-> +		if (!ggtt_align_hole(ggtt, alignment, &hole_start, &hole_end))
->  			continue;
->  		hole_size = hole_end - hole_start;
->  		if (spare)
-> @@ -1416,10 +1487,7 @@ u64 xe_ggtt_print_holes(struct xe_ggtt *ggtt, u64 alignment, struct drm_printer
->  
->  	mutex_lock(&ggtt->lock);
->  	drm_mm_for_each_hole(entry, mm, hole_start, hole_end) {
-> -		hole_start = max(hole_start, ggtt->start);
-> -		hole_start = ALIGN(hole_start, alignment);
-> -		hole_end = ALIGN_DOWN(hole_end, alignment);
-> -		if (hole_start >= hole_end)
-> +		if (!ggtt_align_hole(ggtt, alignment, &hole_start, &hole_end))
->  			continue;
->  		hole_size = hole_end - hole_start;
->  		total += hole_size;
+>  		xe_gt_info(gt, "Multi-queue disabled via configfs\n");
+>  		gt->info.multi_queue_engine_class_mask = 0;
+>  	}
 > -- 
 > 2.34.1
 > 
+
+-- 
