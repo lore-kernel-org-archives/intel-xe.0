@@ -2,43 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012AD606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 00:18:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2N19Nng
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA41606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 00:21:42 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B74B61126C9;
-	Thu,  3 Dec 2026 00:18:51 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BFB7A1126C6;
- Thu,  3 Dec 2026 00:18:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E7DAB60DEC;
- Thu,  3 Dec 2026 00:18:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843C71F00893;
- Thu,  3 Dec 2026 00:18:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796257123;
- bh=6UYph0eFu2HFuUl/A0FsxnNHU5GicVeQpUF6aUVIksA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=V2N19NngPWneivfTU+XgGuOWfeybwXi9pUUF0UfEbeU0655uABfaUqN2RZ1lk+BHe
- 5/PCUGQAJ9HTXK6GPdA5VoTsMF4YlkzNg1SgvV0uAxUrWies5AKp+p87Qr7D+eT/oK
- lcIVj+2pxBBtBryQvlYTazyxJWlBfQbYklqdiUZEZ3mYz5qCufxa2RtfhYTkXo/Uod
- iTZWnqriTylE9FDlGtolaJeBe70iH5GIbnU80DHSWgtZbUDsfGExIwkWKv5kzeLABR
- O9zEmpC8dsn7Ikle7B//gJYViibVZVEa9imoa6r0etCSvM9LSyJINjkQoytiR2b6uW
- QcOBlTNXuibYA==
-Message-ID: <sashiko-outbox-246822@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 33/36] drm/xe: Finalize defrag-IOVA moves with
- post-copy job
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202233323.3743190-34-matthew.brost@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5213C1126C8;
+	Thu,  3 Dec 2026 00:21:42 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49C3E1126C8;
+ Thu,  3 Dec 2026 00:21:41 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/ttm=2C_drm/xe=3A_Avoi?=
+ =?utf-8?q?d_foreground_high-order_reclaim_and_defragment_sub-optimally_back?=
+ =?utf-8?q?ed_BOs_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Matthew Brost" <matthew.brost@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 00:21:41 -0000
+Message-ID: <179625730129.30501.15146727585663094279@8b00d9f022d5>
+X-Patchwork-Hint: ignore
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-34-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 00:18:43 +0000
+In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,122 +34,169 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: page range mismatch in xe_bo_defrag_iova_copy() with
-  CCS extra_pages
---
+== Series Details ==
 
-commit d43bc6ca2ee8e9ea06f7417aee36a16ea7bf5ca3
+Series: drm/ttm, drm/xe: Avoid foreground high-order reclaim and defragment sub-optimally backed BOs (rev2)
+URL   : https://patchwork.freedesktop.org/series/180217/
+State : warning
+
+== Summary ==
+
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+3009867cd31863246e4afc138520a7a8bd37bb11
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit f8632602d26620e69de8c3bfe90f515e03ff8ad9
 Author: Matthew Brost <matthew.brost@intel.com>
+Date:   Wed Dec 2 15:33:23 2026 -0800
 
-drm/xe: Finalize defrag-IOVA moves with post-copy job
+    drm/xe: Make BO defrag tunables configurable via sysfs
+    
+    The BO defrag per-run size limit, default worker interval and maximum
+    backed off worker interval are currently fixed at build time via
+    Kconfig. Tuning them requires a rebuild, which makes experimenting with
+    defrag behaviour on a running system painful.
+    
+    Add defrag_size_limit, defrag_interval_ms and defrag_interval_max_ms
+    device sysfs attributes, defaulting to the Kconfig values. Writes are
+    validated against the Kconfig ranges, the size limit must be 2M aligned,
+    and the default interval may not exceed the maximum interval. Lowering
+    the size limit below 2M (disabling defrag) remains a build time only
+    decision, so the attributes are only exposed when defrag is supported.
+    Report the runtime values in the bo_defrag debugfs entry.
+    
+    Cc: Carlos Santa <carlos.santa@intel.com>
+    Cc: Ryan Neph <ryanneph@google.com>
+    Cc: Matthew Auld <matthew.auld@intel.com>
+    Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+    Cc: Natalie Vock <nat@pixelcluster.dev>
+    Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+    Signed-off-by: Matthew Brost <matthew.brost@intel.com>
++ /mt/dim checkpatch acd75be5933b65fbec28b648d318128a8b26593a drm-intel
+bf021fa06f05 drm/ttm/pool: Allow backing off reclaim at the beneficial order
+835035329f90 drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
+3c3fa8183164 drm/ttm: Record sub-optimal page order allocations in ttm_tt
+2646f4f3b75b drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
+9dba1b1b1468 drm/ttm: Support defragmentation moves
+0eef0241cc96 drm/ttm: Add fault injection for beneficial-order allocation failures
+c3ce9784df44 drm/ttm/pool: Keep chunks self-aligned when resuming an interrupted restore
+fd4bd4d4e0bb drm/ttm: Harvest beneficial-order pages on defragmentation moves
+-:327: WARNING:PREFER_FALLTHROUGH: Prefer 'fallthrough;' over fallthrough comment
+#327: FILE: drivers/gpu/drm/ttm/ttm_pool.c:1001:
++ * fall through to a fresh allocation, or a negative errno.
 
-This commit wires up IOVA defragmentation moves using a packed temporary
-copy mapping and a post-copy dependency job to transfer the IOVA
-reservation and relink changed pages.
+total: 0 errors, 1 warnings, 0 checks, 488 lines checked
+96e3ad60a1dd drm/ttm: Bound page (re)allocation per defragmentation move
+54e902d8915f drm/ttm: Preallocate beneficial-order defrag pages outside the lock
+-:39: WARNING:COMMIT_LOG_LONG_LINE: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
+#39: 
+ - skip p->count check in ttm_pool_iter_defrag_exhausted (Sashiko, Niranjana)
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 9f216a7d115ea..65ab974c56acc 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-[ ... ]
-> @@ -1191,6 +1308,157 @@ static void xe_tt_iova_transfer(struct xe_device =
-*xe,
->  	old_tt->use_iova =3D false;
->  }
-> =20
-> +/*
-> + * xe_bo_defrag_iova_copy - Run an IOVA defrag move with a packed copy m=
-apping.
-> + *
-> + * Only the changed (non-borrowed) pages of @new_tt are DMA mapped, pack=
-ed
-> + * contiguously into the front of its reservation, the GPU copy blits th=
-em from
-> + * the old tt at natural offsets, and a post-copy finalize job adopts th=
-e old
-> + * tt's full reservation and relinks the changed runs. Returns the final=
-ize
-> + * job's finished fence (the fence the move waits on), or an ERR_PTR on =
-failure
-> + * with all partial state unwound.
-> + */
-> +static struct dma_fence *
-> +xe_bo_defrag_iova_copy(struct xe_device *xe, struct xe_migrate *migrate,
-> +		       struct xe_bo *bo, struct ttm_resource *old_mem,
-> +		       struct ttm_resource *new_mem, struct ttm_tt *old_tt,
-> +		       bool handle_system_ccs)
-> +{
-> +	struct ttm_tt *new_tt =3D bo->ttm.ttm;
-> +	struct xe_ttm_tt *new_xe_tt =3D container_of(new_tt, struct xe_ttm_tt, =
-ttm);
-> +	struct xe_ttm_tt *old_xe_tt =3D container_of(old_tt, struct xe_ttm_tt, =
-ttm);
-> +	struct drm_sched_entity *entity =3D
-> +		xe_dep_scheduler_entity(xe->mem.defrag.iova_sched);
-> +	struct xe_iova_defrag_job *job;
-> +	struct dma_fence *copy_fence;
-> +	struct dma_fence *fence;
-> +	struct xe_tt_iova_copy copy;
-> +	int err;
-> +
-> +	xe_assert(xe, new_xe_tt->iova_eligible && !new_xe_tt->use_iova);
-> +	xe_assert(xe, old_xe_tt->use_iova && old_xe_tt->iova_linked);
-> +
-> +	err =3D xe_tt_iova_copy_init(new_tt, old_tt, &copy);
-> +	if (err)
-> +		return ERR_PTR(err);
-> +
-> +	/*
-> +	 * TTM fails a defrag move that (re)allocates no chunk, so at least one
-> +	 * page always differs from the old tt.
-> +	 */
-> +	if (XE_WARN_ON(!copy.nr_changed)) {
-> +		err =3D -EINVAL;
-> +		goto err_copy;
-> +	}
-> +
-> +	err =3D xe_tt_map_iova_copy(xe, new_tt, &copy);
-> +	if (err)
-> +		goto err_copy;
-> +
-> +	copy_fence =3D xe_migrate_copy_defrag_iova(migrate, bo, old_mem, new_me=
-m,
-> +						 old_tt, copy.nr_changed,
-> +						 handle_system_ccs);
+-:400: WARNING:PREFER_FALLTHROUGH: Prefer 'fallthrough;' over fallthrough comment
+#400: FILE: drivers/gpu/drm/ttm/ttm_pool.c:1340:
++	 * reclaim/compaction). Falls through once the bag is empty.
 
-[Severity: Medium]
-Can xe_bo_defrag_iova_copy() hit XE_WARN_ON(!fence) in __xe_migrate_copy()
-when a defrag slice only upgrades Flat-CCS extra_pages?
+total: 0 errors, 2 warnings, 0 checks, 502 lines checked
+7939166cf8b7 drm/ttm: Add full out-of-lock preallocation for ttm_pool_alloc()
+-:319: WARNING:PREFER_FALLTHROUGH: Prefer 'fallthrough;' over fallthrough comment
+#319: FILE: drivers/gpu/drm/ttm/ttm_pool.c:1519:
++	 * taking its order from the page. Falls through to in-line allocation
 
-On integrated platforms with Flat-CCS, xe_ttm_tt_create() appends CCS
-extra_pages to tt->num_pages, and ttm_pool_alloc() upgrades and tracks
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED across the full tt->num_pages array.
-When a defrag pass borrows all data pages in [0, xe_bo_size(bo)) from
-old_tt and only reallocates a chunk in those trailing extra_pages (for
-example, on the final defrag slice of a >=3D 1 GB compressible BO where
-extra_pages >=3D 512), xe_tt_iova_copy_init() walks new_tt->num_pages and
-sets copy.nr_changed > 0.
+total: 0 errors, 1 warnings, 0 checks, 351 lines checked
+5472a612602e drm/gpusvm: Add a DMA-mapping accounting callback
+3d93331eb919 drm/xe: Add debugfs stats for DMA-mapped pages per order
+75be7d7af563 drm/xe: Track BOs backed at a sub-optimal page order
+739326a545d7 drm/xe: Add xe_migrate_copy_defrag() for on-GPU defrag copies
+-:67: CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations
+#67: FILE: drivers/gpu/drm/xe/xe_migrate.c:1295:
+ }
++/**
 
-However, xe_migrate_copy_defrag_iova() -> __xe_migrate_copy() only
-iterates over size =3D xe_bo_size(src_bo).  Because all pages in that range
-were borrowed, xe_migrate_leading_borrowed_pages() skips the entire
-buffer without emitting a job, hitting XE_WARN_ON(!fence) and returning
--EINVAL.  TTM then restores old_tt with
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED still set, leaving the BO at the head
-of xe->mem.defrag.list to warn and abort the defrag worker on every retry.
+total: 0 errors, 0 warnings, 1 checks, 235 lines checked
+c18d5a8fc847 drm/xe: Handle defrag moves in xe_bo_move()
+-:71: WARNING:PREFER_FALLTHROUGH: Prefer 'fallthrough;' over fallthrough comment
+#71: FILE: drivers/gpu/drm/xe/xe_bo.c:1386:
++	 * For a defrag move the old and new tt differ, so fallthrough to the
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202233323.3743=
-190-1-matthew.brost@intel.com?part=3D33
+total: 0 errors, 1 warnings, 0 checks, 45 lines checked
+8120f9e63690 drm/xe: Skip self-copies for borrowed pages on defrag moves
+6c3b35aacb96 drm/xe: Add a page defragmentation worker
+a305f4d9c782 drm/xe: Add defrag GT stats
+002d6bc34781 drm/xe: Add Kconfig.profile options for BO defrag configuration
+-:127: WARNING:CONSTANT_COMPARISON: Comparisons should place the constant on the right side of the test
+#127: FILE: drivers/gpu/drm/xe/xe_bo.c:1264:
++	BUILD_BUG_ON(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M &&
+
+-:155: WARNING:CONSTANT_COMPARISON: Comparisons should place the constant on the right side of the test
+#155: FILE: drivers/gpu/drm/xe/xe_bo.c:1395:
++	return XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M && !IS_VF_CCS_NEEDED(xe);
+
+total: 0 errors, 2 warnings, 0 checks, 123 lines checked
+96e40a7b97d2 drm/xe: Defrag using out-of-lock page preallocation
+c078d2ab72bb drm/xe: Add defrag profiling tracepoints
+-:134: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#134: FILE: drivers/gpu/drm/xe/xe_trace_bo.h:96:
++	    TP_STRUCT__entry(
+
+-:139: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#139: FILE: drivers/gpu/drm/xe/xe_trace_bo.h:101:
++	    TP_fast_assign(
+
+-:155: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#155: FILE: drivers/gpu/drm/xe/xe_trace_bo.h:117:
++	    TP_STRUCT__entry(
+
+-:167: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#167: FILE: drivers/gpu/drm/xe/xe_trace_bo.h:129:
++	    TP_fast_assign(
+
+total: 0 errors, 0 warnings, 4 checks, 128 lines checked
+bc5677002621 drm/xe: Preallocate system BO backing outside the dma-resv lock
+d88b9d69d0d6 drm/xe: Add tracepoint for xe_gem_create_ioctl
+-:89: CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis
+#89: FILE: drivers/gpu/drm/xe/xe_bo.c:4703:
++				  div_u64(ktime_to_ns(ktime_sub(ktime_get(),
++							ioctl_start)), 1000),
+
+-:108: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#108: FILE: drivers/gpu/drm/xe/xe_trace_bo.h:154:
++	    TP_STRUCT__entry(
+
+-:118: CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#118: FILE: drivers/gpu/drm/xe/xe_trace_bo.h:164:
++	    TP_fast_assign(
+
+total: 0 errors, 0 warnings, 3 checks, 84 lines checked
+4bdc9fe97ae6 drm/xe: Add IOVA-based xe_res_cursor variant
+afd3c507f0d9 drm/xe: Don't DMA map tt pages after device unplug
+e26ad7831730 drm/xe/display: Flush cleanup work on unregister
+9c89cf5ebbee drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
+33c6fa734308 drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
+792913663170 drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
+-:69: CHECK:BRACES: Blank lines aren't necessary after an open brace '{'
+#69: FILE: drivers/gpu/drm/xe/xe_bo.c:1593:
+ {
++
+
+total: 0 errors, 0 warnings, 1 checks, 59 lines checked
+10644f24ec33 drm/xe: Add packed copy-step IOVA mapping for defrag
+473c252c7bce drm/xe: Blit src-natural to dst-packed for defrag-IOVA copies
+17fca5cca8f6 drm/xe: Finalize defrag-IOVA moves with post-copy job
+e8b0b054dffb drm/xe: Grow the USM batch pool to 2M and map it via a single PDE
+aafdd9b66ddb drm/xe: Add bo_defrag debugfs entry
+f8632602d266 drm/xe: Make BO defrag tunables configurable via sysfs
+
+
