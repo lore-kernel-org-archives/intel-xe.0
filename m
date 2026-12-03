@@ -2,28 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38552606A32D
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 10:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541EA606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 10:18:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZpgRuL+k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F38D210E556;
-	Thu,  3 Dec 2026 10:10:39 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AF5F110E556;
- Thu,  3 Dec 2026 10:10:38 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4601858335000891703=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 185E411263F;
+	Thu,  3 Dec 2026 10:18:16 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 242521122DE;
+ Thu,  3 Dec 2026 10:18:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796293090; x=1827829090;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=nyLip3GjFZMdW/gEhqTQxRa3XOOxQor6lnFI3uQIfa0=;
+ b=ZpgRuL+k/xY566YshhDuv2f2SwmX9/5y7uk9xn6pBVSJaSIef3xo/dMK
+ /fuC6K8OkiWwpGonjyFI+cRP71LytUJgaFRxQEt2KR0OKSiVjIg4jES7t
+ D8I/zV8xqRhDadKef2Sts57pTJIJ8Dwtln0h7PO9uW5w2uiFSOs8RPxmE
+ Fiq02Hd7+ZNElwCVgG0DcpVN0O6HYdt80ysCA2kLwwg5tfE2XTqMSavBY
+ m832p+8Ecu6OQwAoW5zWPelEBF5sOKg+CmJgzv5FNXfHHJsyjMTCkYqB1
+ qZPOgsDWm+hTgd8AlRDf4RldafHK+PtvGXoB5pehPJ3En+DRyIelxu+3O Q==;
+X-CSE-ConnectionGUID: gkgGmRWnQYiS7PObyuzczg==
+X-CSE-MsgGUID: +w8IbBnyTQmg4jlRPM98Xw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5294229"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5294229"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 02:18:09 -0800
+X-CSE-ConnectionGUID: o8EQXlMwS3OGZtvs7fjzOQ==
+X-CSE-MsgGUID: Wf2VrOgJSdi9MAkNBY1ZFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="15439912"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO [10.245.244.94])
+ ([10.245.244.94])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 02:18:07 -0800
+Message-ID: <ba315743-92e1-44e4-b39b-637776ef7939@intel.com>
+Date: Thu, 3 Dec 2026 10:18:04 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/hwmon=3A_Add_fan_con?=
- =?utf-8?q?trol_support_=28rev8=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Karthik Poosa" <karthik.poosa@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 03 Dec 2026 10:10:38 -0000
-Message-ID: <179629263871.32983.15484601178774645384@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261203090705.2500610-1-karthik.poosa@intel.com>
-In-Reply-To: <20261203090705.2500610-1-karthik.poosa@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] drm/xe: Undo pinned BO eviction on suspend failure
+To: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, stable@vger.kernel.org,
+ Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ DRI-devel <dri-devel@lists.freedesktop.org>
+References: <20261203085321.235694-1-thomas.hellstrom@linux.intel.com>
+ <20261203085321.235694-2-thomas.hellstrom@linux.intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261203085321.235694-2-thomas.hellstrom@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,129 +70,55 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4601858335000891703==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 03/12/2026 08:53, Thomas Hellström wrote:
+> Pinned VRAM BOs are evicted at suspend by copying their contents to a
+> backup object, while the BOs themselves remain in VRAM. Pinned kernel
+> BOs are additionally moved to the evicted lists.
+> 
+> If suspend fails after some or all pinned BOs have been evicted, either
+> in xe_bo_evict_all() itself, for example due to -ENOMEM when allocating
+> a backup object, or in a later suspend step, nothing undoes this, and
+> the device continues operating with the stale backups. That causes:
+> 
+> - A subsequent suspend skipping the BOs on the evicted lists, and the
+>    following resume overwriting their VRAM contents with stale data.
+> - The backup objects of pinned external BOs being leaked through a
+>    reference cycle when the BOs are later unpinned.
+> - A subsequent PM notifier prepare step hitting the
+>    xe_assert(xe, !bo->backup_obj) in xe_bo_notifier_prepare_pinned().
+> 
+> This has been an issue since the initial driver. Before commit
+> 86f69c26113c ("drm/xe: use backup object for pinned save/restore"),
+> pinned BOs were instead moved out of VRAM, and with a failed suspend,
+> the GuC would continue to access the freed VRAM through the GGTT while
+> the CPU would access the moved copy. This patch only addresses the
+> backup object scheme.
+> 
+> Add xe_bo_evict_all_undo() that drops the backup objects created by the
+> eviction and moves the pinned kernel BOs back to the present lists, and
+> call it on failure in xe_bo_evict_all() and on failures after
+> xe_bo_evict_all() in the system- and runtime suspend paths. Backup
+> objects pre-allocated by the PM notifier are kept and released as
+> usual by the notifier.
+> 
+> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+> Fixes: 86f69c26113c ("drm/xe: use backup object for pinned save/restore")
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Cc: intel-xe@lists.freedesktop.org
+> Cc: <stable@vger.kernel.org> # v6.16+
+> Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-== Series Details ==
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 
-Series: drm/xe/hwmon: Add fan control support (rev8)
-URL   : https://patchwork.freedesktop.org/series/179435/
-State : success
-
-== Summary ==
-
-CI Bug Log - changes from xe-6285-603e34c221bc99919ea015472f0388e4de983efd_BAT -> xe-pw-179435v8_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (12 -> 12)
-------------------------------
-
-  No changes in participating hosts
-
-Known issues
-------------
-
-  Here are the changes found in xe-pw-179435v8_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Possible fixes ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-1:          [ABORT][1] ([Intel XE#9841]) -> [PASS][2]
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6285-603e34c221bc99919ea015472f0388e4de983efd/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179435v8/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-
-  
-  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
-
-
-Build changes
--------------
-
-  * Linux: xe-6285-603e34c221bc99919ea015472f0388e4de983efd -> xe-pw-179435v8
-
-  IGT_9223: 9223
-  xe-6285-603e34c221bc99919ea015472f0388e4de983efd: 603e34c221bc99919ea015472f0388e4de983efd
-  xe-pw-179435v8: 179435v8
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179435v8/index.html
-
---===============4601858335000891703==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/hwmon: Add fan control support (rev8)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/179435/">https://patchwork.freedesktop.org/series/179435/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179435v8/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179435v8/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6285-603e34c221bc99919ea015472f0388e4de983efd_BAT -&gt; xe-pw-179435v8_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (12 -&gt; 12)</h2>
-<p>No changes in participating hosts</p>
-<h2>Known issues</h2>
-<p>Here are the changes found in xe-pw-179435v8_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6285-603e34c221bc99919ea015472f0388e4de983efd/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179435v8/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6285-603e34c221bc99919ea015472f0388e4de983efd -&gt; xe-pw-179435v8</li>
-</ul>
-<p>IGT_9223: 9223<br />
-  xe-6285-603e34c221bc99919ea015472f0388e4de983efd: 603e34c221bc99919ea015472f0388e4de983efd<br />
-  xe-pw-179435v8: 179435v8</p>
-
-</body>
-</html>
-
---===============4601858335000891703==--
