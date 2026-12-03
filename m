@@ -2,60 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05889606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B8E606A322
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hQBiN07i
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PysBMajW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C215610E083;
-	Thu,  3 Dec 2026 03:40:24 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8859D10E083;
- Thu,  3 Dec 2026 03:40:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E107210E083;
+	Thu,  3 Dec 2026 03:43:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E531E10E083
+ for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 03:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796269219; x=1827805219;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=Ce4SL2rxHefaD6aY6nF0mpndsK8doSyelku8/VJzJGk=;
- b=hQBiN07iOFBdOQb5i+IEesAJp0fiN56APcV1LPKtOHqyF17g9Br032S4
- 79jLelRWCz8rvGFjfrJtTYay0280h6KIao+KUM4tK5g7x5ZIsr97gfTHK
- cdV9vluw24Dos1GhclGu/IlLUrywR+UvOIatJlIFh9NV0C+/l1An5LgI4
- smckRAxgCRS5VdKx1NEfZVriWpNYafi4L9veiXlRpBH5ZgGA0bbOppBst
- TPVoHX6W7nFKX9tm6c67yafwDTH4CmPFT1R9PV+CeQI1DXj2E60HxIRMA
- U1FVuDQKxh3Xcd0J/pTPh/t5FzPutVwWYUJpeOurwrFXfH6gQJoVLJ+Br g==;
-X-CSE-ConnectionGUID: EIfdpT2BRmW2i1+ELBbsPQ==
-X-CSE-MsgGUID: DRaGnhAkT76zHRm6J9IFPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5128402"
+ t=1796269381; x=1827805381;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=bJ7ypjaEsZBbAL2eMXEWXByR9D+al0j+oR4wIDso8js=;
+ b=PysBMajWYZyglCPLtB3OCiEJ59gqaqHEIwkzl282xA7cml0gRPjKP/ty
+ zM0ILcPrgd+81apzcfI39UKB738Qvta7DDsZw/VyUBasy7hUHh+X2zjgC
+ Q1rcVRPPkAV5UN95iUSwdyhHSLF15HnBst0V0yO3fbqZWhQmTWekgnw9d
+ /K0D9dQSZqgr/74ZJfmQcPGuRP9O+rq8F3x4xZTv/53HMs/73XMZ6gR+z
+ 4HGf32+t67IEbCm4NSpYvzzW2qOupUUvh99QUiXIkFrvDq0Dx6UM8ZBiQ
+ UNCBxD7rbx3uKLt7kzGMwYvTab10Qar/K8RYitASqoLrmjXRYJ3v7gzoN w==;
+X-CSE-ConnectionGUID: tz4veYbNQqOyghSdOdTSIg==
+X-CSE-MsgGUID: 9jvJUFzgS4m74NSIceDPWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5231650"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5128402"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:40:18 -0800
-X-CSE-ConnectionGUID: AElEpTSiQlyWzl6sojQcSw==
-X-CSE-MsgGUID: dJAkgQ4fRQ2BiHDKFENZZA==
+   d="scan'208";a="5231650"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 19:43:00 -0800
+X-CSE-ConnectionGUID: vBYVMC4bQQ+jDLdACOl48A==
+X-CSE-MsgGUID: KpmExfkhSPyMkt8jBVrm2Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="14261055"
-Received: from aiddamse-mobl3.gar.corp.intel.com (HELO [10.247.148.61])
- ([10.247.148.61])
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13791313"
+Received: from varungup-desk.iind.intel.com ([10.190.238.71])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:40:16 -0800
-Message-ID: <557d1d2d-fef5-410d-ab8c-7be2a3b53f6c@linux.intel.com>
-Date: Thu, 3 Dec 2026 09:10:13 +0530
+ 02 Dec 2026 19:42:58 -0800
+From: Varun Gupta <varun.gupta@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Matthew Roper <matthew.d.roper@intel.com>,
+ Gustavo Sousa <gustavo.sousa@intel.com>,
+ Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>,
+ Tejas Upadhyay <tejas.upadhyay@intel.com>,
+ Piotr Piorkowski <piotr.piorkowski@intel.com>,
+ Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+Subject: [PATCH v3 0/2] drm/xe/xe3p_lpg: Implement Wa_14028597154
+Date: Thu,  3 Dec 2026 09:12:50 +0530
+Message-ID: <20261203034249.908987-4-varun.gupta@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/3] drm/xe: Expose retired VRAM pages via drm-ras
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>, dri-devel@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org, riana.tauro@intel.com,
- tejas.upadhyay@intel.com, zachary.mckevitt@oss.qualcomm.com
-References: <20261202150056.337399-5-rodrigo.vivi@intel.com>
- <axBpzsm7tKwbLq92@intel.com>
-Content-Language: en-US
-From: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
-In-Reply-To: <axBpzsm7tKwbLq92@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,74 +64,49 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Implement Wa_14028597154 for graphics version 35.10 when
+multi-queue is enabled:
 
-On 03-12-2026 00:26, Rodrigo Vivi wrote:
-> On Wed, Dec 02, 2026 at 10:00:57AM -0500, Rodrigo Vivi wrote:
->> This is v8 of:
->>
->> https://lore.kernel.org/dri-devel/cover.1796060999.git.rodrigo.vivi@intel.com/
->>
->> Changes:
->> - Document the retired-pages node type in drm-ras.rst (Riana).
->> - Rebase on the enable_vram_page_offline configfs attribute, which
->>   fixes the build on today's drm-tip (Riana).
-> Patches 1 and 2 pushed to drm-misc-next. Patch 3 depends on commit
-> a6276b686dd3 ("drm/xe: Invert vram_page_offline configfs attribute")
-> that is only on drm-xe-next. So, it will go through
-> drm-xe-next after the next backmerge of drm-next later.
->
-> Thank you all.
+1. Back the low-4MB GGTT PTEs corresponding to the allocatable GGTT
+   range shifted right by 10 bits (plus one trailing page) with a
+   dedicated dummy page on native and PF, and restore them on suspend,
+   FLR, and D3cold resume.
+2. Add and enable the GuC feature KLV
+   (GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64) in
+   the GuC ADS on GuC 70.81 or newer.
 
-Thanks Rodrigo for owning it and taking it to conclusion, appreciate
-your help.
+v2:
+- Use scoped_guard(mutex, &ggtt->lock) in ggtt_map_low_4m_wa() (Gustavo)
+- Update SR-IOV VF deferral TODO comment (Piotr)
+- Clamp low_end against min(SZ_4M, ggtt->start) in
+  ggtt_restore_low_4m_locked()
 
-Regards,
-Aravind.
->
->> Userspace consumers:
->> - IGT test and tool:
->>   https://lore.kernel.org/igt-dev/20261127181133.801215-10-rodrigo.vivi@intel.com/T/#t
->> - Level Zero sysman:
->>   https://github.com/intel/compute-runtime/pull/1071
->> - XPU Manager:
->>   https://github.com/intel/xpumanager/pull/200
->>
->> The node can also be read with the in-tree ynl tool, without any changes:
->>
->>   ./tools/net/ynl/pyynl/cli.py --spec Documentation/netlink/specs/drm_ras.yaml \
->>       --dump get-retired-pages --json '{"node-id": 2}'
->>
->> Thanks,
->> Rodrigo.
->>
->> Aravind Iddamsetty (2):
->>   drm/ras: Add retired-pages node type
->>   drm/xe: Expose retired VRAM pages via drm-ras
->>
->> Rodrigo Vivi (1):
->>   drm/ras: Check the node type in node lookups
->>
->>  Documentation/gpu/drm-ras.rst            |  23 +-
->>  Documentation/netlink/specs/drm_ras.yaml |  78 ++++++-
->>  drivers/gpu/drm/drm_ras.c                | 282 +++++++++++++++++++++--
->>  drivers/gpu/drm/drm_ras_nl.c             |  26 +++
->>  drivers/gpu/drm/drm_ras_nl.h             |   6 +
->>  drivers/gpu/drm/xe/xe_drm_ras.c          |  78 +++++++
->>  drivers/gpu/drm/xe/xe_drm_ras.h          |   1 +
->>  drivers/gpu/drm/xe/xe_ras.c              |   2 +
->>  drivers/gpu/drm/xe/xe_ttm_vram_mgr.c     |  58 +++++
->>  drivers/gpu/drm/xe/xe_ttm_vram_mgr.h     |   2 +
->>  include/drm/drm_ras.h                    |  68 ++++++
->>  include/uapi/drm/drm_ras.h               |  34 ++-
->>  12 files changed, 633 insertions(+), 25 deletions(-)
->>
->> -- 
->> 2.56.0
->>
+v3:
+- Rename KLV define to
+  GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64 (Daniele)
+
+Tangudu Tilak Tirumalesh (1):
+  drm/xe/guc: Enable the KLV for Wa_14028597154
+
+Varun Gupta (1):
+  drm/xe/xe3p_lpg: Implement Wa_14028597154
+
+ drivers/gpu/drm/xe/abi/guc_klvs_abi.h |  1 +
+ drivers/gpu/drm/xe/xe_device.c        |  3 +
+ drivers/gpu/drm/xe/xe_ggtt.c          | 97 ++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_ggtt.h          |  1 +
+ drivers/gpu/drm/xe/xe_guc_ads.c       | 12 ++++
+ drivers/gpu/drm/xe/xe_pm.c            |  3 +
+ drivers/gpu/drm/xe/xe_wa_oob.rules    |  1 +
+ 7 files changed, 116 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
+
