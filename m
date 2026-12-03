@@ -2,149 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCFC606A695
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5765D606A338
+	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 03:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dDJJWFQt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebnz8oCh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4939710E7B6;
-	Thu,  3 Dec 2026 03:27:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9FE5010E137;
- Thu,  3 Dec 2026 03:26:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17D0710E6E9;
+	Thu,  3 Dec 2026 03:35:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 55F6810E6E9;
+ Thu,  3 Dec 2026 03:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796268415; x=1827804415;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:content-transfer-encoding:mime-version;
- bh=529YTXCdR22camYvgO6nlwKTWoB5S15oD7DvCPTVWQw=;
- b=dDJJWFQtiTmzbU/vjsBAs6+imxxi83shRIwmv80XjYg0SRgATbMGmBWT
- 3bs7Kko5Iu8SxIx9Dlen0mVg/KnGhaNmHSyNRy+MnF0pvsAc24a7qvt2H
- 8SkXlz3WPwhgnuoITi8fxaeJGtstbfKwRFEcPj9IvME+Pwwpp39+Atu3D
- g+5g6EBEJR0qXqoQvOpC3RtYfjj3abFh/T/FuRZl6eIYH0itJDxPeeGBY
- PGdlCv1ESOaPuFrtH/1Kz4n2vNtCJ5tqIUSd0TdkLr9g0XdHpvLbArdYm
- Y02slVcSTraiMecDWbPt8gRG2IyN2yCGKHEgLvx7KOCZPylOTYceYNbYq g==;
-X-CSE-ConnectionGUID: RJlPIFKRRv+eNuZj4aHcnQ==
-X-CSE-MsgGUID: wImL0jK+Rzyx0BkYk/I4Mw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5315895"
+ t=1796268944; x=1827804944;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=sB1Oozx7ERyE8W9bqKBWc1SBBSFqEBO2O3F4IrtOqx8=;
+ b=Ebnz8oChycFX4wnJ4Hm8ukCG8HupDxibmECyih6qrYdcXowxSm4JUkWQ
+ MlcSoXUk2KfZNHp8b00MP3jcULNKMLEQg181d3F41aGyBbOET5ksoZ4cg
+ hnuOp6Ovcl0lYlqYdre7h+mNmi/qNhK6joJpVA4g4Ps3BK3ug86SMEXRJ
+ C0cUUAQdHagbORekfYwTCDHZfRTrG17MfVfdOOONh1MEobHO9rsF2i15s
+ FCPX5WJTZD5UxCYE4I0v+GpPMWhxkV6ZIhDxrv++r6vnrOprMF/msjFUo
+ Ugd9FOIKJ2QT+r5GIqWMorhPJ12dqmlzeVBvmAQY3SPjUCpKnNdDklVtn g==;
+X-CSE-ConnectionGUID: lSnKKR3gS/GeVnAJ8fMojA==
+X-CSE-MsgGUID: 09q4GFOVQAePLZTEKGqAMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5110162"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5315895"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:26:55 -0800
-X-CSE-ConnectionGUID: F4IVjTX2QCSMxpVfGKqKEg==
-X-CSE-MsgGUID: KbdO6xn4Qx2LEMfA2U06Gw==
+   d="scan'208";a="5110162"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 19:35:42 -0800
+X-CSE-ConnectionGUID: je5KzUXYRI6vZPH8+hCUqQ==
+X-CSE-MsgGUID: WwSciEPBSW+JVTg4UAIAfA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15675688"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 19:26:55 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="15347097"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 19:35:40 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:26:53 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 2 Dec 2026 19:35:40 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:26:53 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.1) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:35:40 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.32) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:26:53 -0800
+ 15.2.2562.57; Wed, 2 Dec 2026 19:35:40 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Aqz5qHPX2Rw7bwtpJ5QgMzZaiexFR6/n1ZM1pV3DiDu17SqwCT/C6Phtxqr1pWfn78rmMisic2RDbJKV2hLAKpstzZmu5UGAsvTuH/6Ln21xaa9WVk1v2wQIIzIb3Vj/NW5Awxy9ePVRT0hEkfyW/j8M0aSS4lpmwa0f21gNWqQ7nQpzFDHjWRUd+EvDV03RUz/MOLW9/8jtPvlMm8+ko6+SCRB3VFpAJwdkjrAVcppEEKWUv4L8HoQpQL6w5ACdYEp5SP9ZYAoCAnT4hgKAsuZJrmh89K2sncjRpkq0jjbgPzYt6aa/Hf1jYZFHt/1KCZQJmS3PqKaJYCYO9xvHUQ==
+ b=wTre93P5J/dQqCg46YTRsTQ0aUMBPD5AyPNFV0zb+a5khY19AiOjlnOHUZ+dQIGD99J/i9k7aWT4Ln47kFhcsaKD58orsyXnKpeWpg/k+U9J3SwUtlK0h7VVKeSwPHD1Z1KVJ0ZG5Jq1RaXVfti987QLtecJKk1/QYIyFWiV4FNu7DJWlDh9s4g5zoCW/xLuvvZ5zLNYWqo7l6k0NJt1X5ZRpGSSqoDbGuwxIu/WCdTaFUMyHC9BJV6STA9tfk3IIlz+oCybPRG1pbxNSFOxCpUzbVb5JegI7z0eL5WrEjcOXa+Q9PMMFNRgmLTBmF3KG3ALtWmt6OBXOYcPTVZ2xw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=529YTXCdR22camYvgO6nlwKTWoB5S15oD7DvCPTVWQw=;
- b=LesOBhUX3+1AL3S5B2d2FzrwXqvTT7PXzF/2rjtCshjW6PjrAueAgiNnDKZd+U10eWaPK4+vcp9uClnyIXTKHpSaFh0E6O3LpRAvxW3u3+Yc/3uBsdvoSPH2LlIPMJ4xv0YD40zaiGcy5zvzNqzGw/MG/613LfIyjaohhKTyy6yhKCmuqeIml7hCLm2acqym0fpraioxVOAanU0EmIq8ujvUwL6TWMrYK6GD8Zfh2JMj6DXg567SpKxGJjQpCbk9xANYmRIwUfqoPkGrIr73JVedrwEgu82A6m6I3+Pul9tTBnKE9tjIPs6N/FATNuNpnA1OrneVD16GphZSJY4fBA==
+ bh=+NR0nW/VeVZh+UNruixlsZ9la6ZKyjQy8TY559ngFtY=;
+ b=dii+Y7rTi/T+W12YByFEM3QbTWaqJVNAT3dl5fXrvuiL4sPjD+F/Ffm/9WgbaWqxqqUGxYITi8IiTs9GfDCCQifqOAshw4Wy1HSCs8a8yqkwks7pj1AgTPxRahSLgyji9t3lYQRdii4PaYjh68BK2lMye37GSrEhlPA+wQro7u6lydloedfXbEEDR01429Jz3tBXUV9+M+qCbcIJhhdW7ViM3p2RU5oQ8WyNRVIgo8UpFjStnSS43bDQ+APmmr3pU2WOkmMFbEtLu2IYux0G4syLCj7KFZLqd2oxj8gKPxmWX1y0xG+KwBZWRr91Nt87HguTjudEYNlaF0cw0hQlrw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- PH8PR11MB9748.namprd11.prod.outlook.com (2603:10b6:510:3a2::7) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Thu, 3 Dec 2026 03:26:49 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 03:26:49 +0000
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: <igt-dev@lists.freedesktop.org>
-CC: <intel-xe@lists.freedesktop.org>, <tilak.tirumalesh.tangudu@intel.com>,
- <gustavo.sousa@intel.com>, <matthew.s.atwood@intel.com>, Rodrigo Vivi
- <rodrigo.vivi@intel.com>
-Subject: [PATCH i-g-t v2 2/3] lib/xe/xe_spin: Use MI_SEMAPHORE_WAIT_64 when
- needed
-Date: Wed,  2 Dec 2026 22:26:39 -0500
-Message-ID: <20261203032636.1383656-7-rodrigo.vivi@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203032636.1383656-5-rodrigo.vivi@intel.com>
-References: <20261202223856.1032200-5-rodrigo.vivi@intel.com>
- <20261203032636.1383656-5-rodrigo.vivi@intel.com>
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
+ by LV3PR11MB8556.namprd11.prod.outlook.com (2603:10b6:408:1b4::16)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Thu, 3 Dec
+ 2026 03:35:33 +0000
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 03:35:33 +0000
+Date: Wed, 2 Dec 2026 19:35:30 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+ <arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ <linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v5 20/36] drm/xe: Add Kconfig.profile options for BO
+ defrag configuration
+Message-ID: <axDjgqXS0JAyvmOB@nvishwa1-desk>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
+ <20261202233323.3743190-21-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BY1P220CA0033.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:4ba::8) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+In-Reply-To: <20261202233323.3743190-21-matthew.brost@intel.com>
+X-ClientProxiedBy: BY5PR20CA0027.namprd20.prod.outlook.com
+ (2603:10b6:a03:1f4::30) To MW3PR11MB4684.namprd11.prod.outlook.com
+ (2603:10b6:303:5d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|PH8PR11MB9748:EE_
-X-MS-Office365-Filtering-Correlation-Id: 87127bfa-eaef-4f0e-7a65-08df50ed446d
+X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|LV3PR11MB8556:EE_
+X-MS-Office365-Filtering-Correlation-Id: 34d732f2-2537-4e8f-6aff-08df50ee7c84
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|11063799006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: Cj8W8no7VxFgPoxCf7fMElhJ0/aZsOjHA8OH88QtIeA4pEhecP+qHsRuk4HcTK84xinomKFxzBtKhRK0Nh31zkzHfeYDNSy059Y1OnAOWiseAUV1WBgyXCRa7tOyggBvBEVLOnEHd+vfIbqFbmQYZZNvwRUd/RGDegucrk3rNb/vmCnk/NXOc5Fj5rUVXiTPlrGuJpZs0peBEQouNP3rgkhvuBcpfPZHPodM7vHFshYfEdoZO9PCVDWKmQ5ctC88Rm5NDZ47cP9UGYqmV3zsmH0pWkBGJT4ybEkeq/fW1q70vVeeTDQ5cyTwOu+aYMSOn+PD+ozY1sDh+rfF29or3bquAc8VMhYpeARdbNSv4uKwvF4CL7Pb7pC7UI5ElVTtFF52RWgr9zQMqDR/mqLOsOQTxuvPMB7XNK5Q++JQq/TRgFywVZKqhgh9IyMAQABf1CRMRANUq3sXZplsQ1weEtPxYLEKExeDuiYF7G6wzO02NDWbunVHAvQhXQypwMY0TX/8FdzW5qZr3H+oaoreQiDcWcjetxpSjDgKJZYdaQyr23XfxJSgZiTJAu4Zlqaj2xJzW/AwA3L0PV+4gugLIMXf1GtOveGqDLgS/sL00QPWHzIQn7UIQfCTtwNZgu/SPqsogHZ5UtLEq+McJZh3S0b1N7bQ510VyL1PyxdvfPY=
+ ARA:13230040|366016|1800799024|376014|7416014|23010399003|261026121527099003|10067099003|260925022911599003|11063799006|260925021311599003|56012099006|261022075727099003|261022105027099003|260925021911599003|261021121427099003|261021123027099003|261026140227099003|261028144727099003|261102123227099003|261009220027099003|261009221727099003|261009223327099003|261009221227099003|261009223027099003|18002099003|6133799003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info: LdcS1E9uy+IALh266P8PNX2COyeCBRxkEd9eXtvefxk+Ao7WOAutN6zfT/pNsNAPRhIcVeDjvhLTUmlT9gOA6Qtwww+aJJ67dITMJ2Niw0OIm5sM8HU1WNa8rKIq1HDaEg1BEdZ8aSi9lGhXnvu3bBs9DQ+gdGbxizU23Y+t1pQ3T5Q6P9z/JqjAiwP5RNztE1rxaq8uiDxqJPel7b6riwM+uAqdjZrb4fmaZAUuyiO36AQreB8THZYGOOdXWmWPRjnQnVXaOO4DRbKXdNq4x9LVl1ntkUMAFwOYsrMnlbpH0Z6yxf+uOx4jXdQv4jQfxP18RjzzaMg4MP34N7Cxkifgho/knT32tQIA/cBnr+lfmGSyBvU9aoCqMxXfYfknjSIimbdRySE6Q1Co7ohSlk3ZnaSb1NNDyXXtld7cZM10eqWBQKXCO3NK4OHGFc3Df0Z7pMJH/UTDeaCp20Rkh6h2ijeoFAKoN8yv5otIBt6e49rwBgtjx+BfT/H3EIUqKm3hFFEUQxBKvfGzFGukhFoUnW+/9V2KLocEY9KiSYWE9jvrsYzEeHP3XMCYX11zs6CfT+e5r8wJcaNEz+9xmNWPe5+3pPoamI3ElOTFn2Ddt41mnmk73twHGsplUiO4Jwsglm/eCEExEEPaTu60IGpRu1Yz1IchJeG7rvIPmIs=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003);
+ IPV:NLI; SFV:NSPM; H:MW3PR11MB4684.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(261026121527099003)(10067099003)(260925022911599003)(11063799006)(260925021311599003)(56012099006)(261022075727099003)(261022105027099003)(260925021911599003)(261021121427099003)(261021123027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009221227099003)(261009223027099003)(18002099003)(6133799003)(22082099003)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?GW16K1s+O/0NIt0Y4aQ7OlTVXFpjmjJDR6DYeDH33WvQEP8qHczZB7FMl9bW?=
- =?us-ascii?Q?xAEh71KaTlQXFXeK98gs+rmmtq+RLdxOpIqaWjd5Uxk6uS4CzUGFv9v8S8Wr?=
- =?us-ascii?Q?OKbfzjV7wWRL6aynHDtHzK3J90yc4Rv6N0R+mukQAi02dtIZ80Ilck+T+cDH?=
- =?us-ascii?Q?Wicuq81S0+6UA/BDnQu8tv7HdBqZd7oGBqVfC0HViT9RfKhRencB+cO9bZ0j?=
- =?us-ascii?Q?uWQ6nBDn4KCQlz8nZnAq7Xwu3oItW7+Ndzc5dxGzT7wXU4jKQb+QeJnl/odW?=
- =?us-ascii?Q?BuhUAanCtqQ4xdBCCyD/nfIHoSoA+WxFiFxxqzltIYyrADaPV/no9PE9HKSn?=
- =?us-ascii?Q?LxwBM9kGM4iZzJsFYMz56I6B47fFldI10mQQz/pcUZQgK//dfDc10mncwXem?=
- =?us-ascii?Q?hs2P1vSwxRAnMD1+jJjhp1CrXBrx2qb31WflY3ilbmeCqLek0yQWMc4v9Zbd?=
- =?us-ascii?Q?t3cTNS+eOdsCEXaGmX0p29y7efS6zNbCXp0g7MJQkALc4JlI/sMFg5dT4GAX?=
- =?us-ascii?Q?BR2EooKicS+XVmxuSFzdMCUJrF9+cYTbMxEeFG+XG2QzsxKD4Kpk2UxoYcw7?=
- =?us-ascii?Q?Rx+flsF2H265SfMEr24orC1o/fgGgga3ULVJzyq9qSfW8C//wGl2CJGEw3WJ?=
- =?us-ascii?Q?NxMVKnO9ePYiz/193SDMv/Pa35lD8cvQKPOK4ZB+kDtWFil2yvG5rGoJ8Vbe?=
- =?us-ascii?Q?1tDIxoYqZ10wT4lIg25HLEc3U8V4dFC1ZUJsbP3cPRDcEqxWcEqQbpzKmx1z?=
- =?us-ascii?Q?7JjHVSt4subgiP/lmCTZILJjRfee0TB9hzS8LLK66k3B3KglXxF2LZpPrj+N?=
- =?us-ascii?Q?yoiQP7mBj658vX4RCHJMXaHyN2EOg/yaMJMiMGjgyOdpdHxFNLMAyZrVdXbD?=
- =?us-ascii?Q?Wqld8FkZ8jCk9kHPhq61j7KBFRSWoUqo+rEXYs1EpdPLhSsKxWjV5AH9awm8?=
- =?us-ascii?Q?nnbfSWlH2exCugrn4vtvuCsnwyM2tVGQcuet/Rnex/DN9Yfg70z5qFjsyDcM?=
- =?us-ascii?Q?8bs2oazfto3P7eQyNEQzbVX5CRZHEvwbvQOf4DBU0X6AiyU8WnvwjzARRUDC?=
- =?us-ascii?Q?um0fXtcVsGwtsTsdING4WttavypDioo7qK4y+S+7b6BYg1sHI6kkY4vLuSUh?=
- =?us-ascii?Q?eaXIlpcxpKPxu0EC3/xp10l/zTwI7KksC4W8INe+pMT+euszwQ1dBzAgAVjT?=
- =?us-ascii?Q?MJfJHccTngFVSMIiAOapK76ozQHCHySNsBxghMavEnw8m/ddaosuWGE3e3yC?=
- =?us-ascii?Q?RKlplLuCyaW+Ranl5NP+7hapjjVCpzgVp+pOIh50kHqM+fzoRMJilRMWLuXW?=
- =?us-ascii?Q?8Y47X4bxlPsIlg1hSHYExXoyxczu8lRhECNxD6Pkov6HAQ5hxOawWiJRbyFj?=
- =?us-ascii?Q?ajZ1ja4P3L4dD+GTPySIB3Io4dZWFxpWopZTBpz7F449WzUBvBiXnHBau4HG?=
- =?us-ascii?Q?D0kdnfL00Mf5yXhlVqfrf08YYV+4kweNZkZ0FJouEoTaMI6cNp5Eq90w5b2q?=
- =?us-ascii?Q?4W55+8fkeX2gmQcADXCu1TgUhC5sBrguPfOD30kMk/vlH9NuhPhY1JzGVAdQ?=
- =?us-ascii?Q?hIH2IKCkggRGNvLUd5vipRZswTzdMk+r3q2r2dYecCmgvwIKIyPUll9BtUGn?=
- =?us-ascii?Q?3w4ZITQxk27r7uXqqiKW+oACHlSTQLi9zDz36QAQRpjIs/yUcp4sccAmYj/A?=
- =?us-ascii?Q?3IuGsw8jSxXuRK8DtXde7bRMI7mtKAsNpc8rZBcBHMmvTDYaPc3m6VLy0IUj?=
- =?us-ascii?Q?wg+qsPO7rg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: h4myzCRr27H9rm4cwmZbHyT/pkMav6+Z8VRVmD25AXRQJTDoDQH3YZWBeLuh15JC7kiYXabreets04OYdsvqqrODxz9Vf9B2s7WQL8chkaBz89OhslIA1C7yGxXhza2D2aWZq09hcvWb21h3XxMSC6Dz21W65ebrlldVm1vOoUSfNrBD3Qf2aqvDocVtrQJWTlcov8mqFrlG9wY/jWzcLQyG72ppZ9KI5hYigvxCFHr+BJeyoFkXwZVNMyixFnO+6W7UEg2QlyLqmngvpoZ2jCTk04P8kOhuj17Zb1xHftk9SOLeB1GJUzV7Z46roZkvhXhJjxDrxN02u10sCeFbOA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87127bfa-eaef-4f0e-7a65-08df50ed446d
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?CfGs71Bp/3fRHye+hMmzT+oy4rU5DA5DLlJloLatkPd3v/+S1gddHGTDHf?=
+ =?iso-8859-1?Q?XxuofM1s0nG/oJPBQfTdNwyE8+7SHg0c0q4KTP+jYyxY7QVknRNlFSNmbh?=
+ =?iso-8859-1?Q?qvH9LJQU3QzB18LwI9zF8KYqMR7iPZMF9Kxf8RqpyspFB65F5dh7jyMxAA?=
+ =?iso-8859-1?Q?10X7QQYWSB1skKMI6OE1prS8RR1FAv3CMRE0HlW2JAPc6Hx9df1eobSD1Z?=
+ =?iso-8859-1?Q?yJP+MZaXpyFwKEQEj2wfY0m4aOJEvqqIs6AW3zAyxG0ZJ+9nyk458as7/l?=
+ =?iso-8859-1?Q?TlyP4qI07+ly5lTYoFoiNVD14rpYG/i1cd3xU+k7OC2T1szDZHRqxpsuMi?=
+ =?iso-8859-1?Q?nLFgmbd88ECK3FHg/qtc4NHbTv7WwlqUhMiAnBGaGHUNv0pgC+kG2IxowI?=
+ =?iso-8859-1?Q?BsqPEyVa8ai5Y0u5KNDnfJ/G/tW9mhM+/WfpJRkEHoSSnHMqy2JkizJ3XI?=
+ =?iso-8859-1?Q?w/lKQNhP9jf+Z2vUYnnfcp7W8AC+JdR/wW0cSCQ2vz4vNqAKj/H/DAOgf3?=
+ =?iso-8859-1?Q?4fLb9j41jL5IN4iNYfMihZ8bsgAlm/05JbFkcpB6VXKZ10PI2KTxK4Ab7O?=
+ =?iso-8859-1?Q?GdE4B4Cmi04i83uO6azYiON6hq16AiFldXHi9xkQEQbDj9ldJHk/ztQtEb?=
+ =?iso-8859-1?Q?5F70vgSduiqFbbCFO/Dkup9960WP7rV9q/qimcqL1CztgWKKVdUqZggioo?=
+ =?iso-8859-1?Q?WBq546oG62YwBbC6ZREwGvhV/9pJNczlJ+LWUXV6sElfLYuhrBTPPMaQVv?=
+ =?iso-8859-1?Q?4SBS/T9ONvIADJDZcpRqycob6U+sDUJHZ9Jry4ag97WW0yGk946wWAAaTA?=
+ =?iso-8859-1?Q?XLNVQ+ciXRBtawCTbbzmp6ja6BcSrpgZW0oALFQbBeNhmL1mvDB1xC9VxJ?=
+ =?iso-8859-1?Q?bfMjmOzbW+H4mh1bnIFvqqVENFIhXRndJ5/MnWsHgEPgYefbosmNecf8bU?=
+ =?iso-8859-1?Q?Hqj6Sq0p4fivrKoAf/uGNgwBZF/wC14kY866sJVB8kkKgoMTqZOVx8F1A2?=
+ =?iso-8859-1?Q?g3ZIik2rrPT0wT2oNf5NsNqDNGdZnyr5ZI+Y7LDLQEY/yiOQ/TPGeXSk4L?=
+ =?iso-8859-1?Q?j58H3NxgffyOVFPydBx1L427WMoitw7lBxWuVJ6i/SoaT//CWT0KZI8Fv9?=
+ =?iso-8859-1?Q?FFYTHyXABsc2rhHlkIjHqPzmsjatQmTDrZ2ZnWma0c1KfTdlmHGJCT73UN?=
+ =?iso-8859-1?Q?FCCAqDJ9lf7CYXW0JsOZW/StrwlWBliQzfgpl9RZP3u2sttqPrIQM1zDEK?=
+ =?iso-8859-1?Q?Co7aOMV1aSMvB6aXydZm8i/x+KQ7YzC1ZimCBmOwtQlDT1QO/Kjq6vkdFr?=
+ =?iso-8859-1?Q?PPzzRl4Mb6Hi26O5D3AytDFZILaC1pRkLYhxvjPhzRvmmnoRU2F2xer4/1?=
+ =?iso-8859-1?Q?f+hoVIvAPIX5TRniSJZhedNILnvRxSwK/ogdQxcJUovM34OqcYZlSKt5o5?=
+ =?iso-8859-1?Q?2N8WMjteMaTO2M0Hx2CJolB3vtsLiX4HENQ/pocRFG+OxSgTTKdms6TJyR?=
+ =?iso-8859-1?Q?hSuilWROr7aPo+pBJ3qRbxqJkbdAt1coMhQZxHYZVe8wy0mQDaWhk3LL0H?=
+ =?iso-8859-1?Q?Y5Bs/nhdwLVjyhQjpcIHAkhf5u8WkYl0/bn7wDCym2dI30CIms/M+hh26I?=
+ =?iso-8859-1?Q?YzS4a+3AAMjctQwP7xVQEre6PaGgHiKP+6A/jqlQIOp4sbPy3tDn71pPNZ?=
+ =?iso-8859-1?Q?AHCQiOTQ0q1gwgMFW5ligFDRccPGIzrcZc6zNOvRhPQhyY1qQDoSCWzyhY?=
+ =?iso-8859-1?Q?9H5TbnLH/1Ycxa2OrolxH4Vs2wCVh8sr8V5xLM3nDRbe79QVwqIMsZsUob?=
+ =?iso-8859-1?Q?R7cTwI05wO0un/Mj7NIFvLzcjLdneodhtrn5dm8ZHhw0VlGxtK2P?=
+X-Exchange-RoutingPolicyChecked: jeNpDMMuehP2ULy53MGdLNNynwj3ojzyrUpGSoGPCw9YSUNeDLvuhUb6Id6yIhqKZDwJZIBg1YMIkxwApT4PiOLwrtgvvwsiQeTD/JRz/8/bwZpKlHOwVq/g/DJANSz7xlD6SNPfUj018dzpuqRdpMb8f/ExA6hwuZzlj5I+pbdYtaORP4yV4b/OJr1YXVDIuBZrW+ynblRkJONoX80qbBVuF9WBKyXb0hl0wWFqjkrywudPisAYk7gWtLhy4tusr0IxgW/DjCUEz1EARW+xB3oXbRMME/CsNzXJO2gJNvDl9/+ttv2qf7iFMKnhT+z0n4c0cGxMZTmcI16pz0u0dg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34d732f2-2537-4e8f-6aff-08df50ee7c84
+X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:26:49.7545 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:35:33.3938 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2zdcHQiu/8OC05iKBnwR4ZAo+Bwp4cmJLCYX/p0vrmDpyhPKmZ2iryYC9bySkPd1pFTg698VSbUoOx/dmJ9ikw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB9748
+X-MS-Exchange-CrossTenant-UserPrincipalName: PGz6Q9w0r8lg9F08rqrZgWzGLFiKGBqgS5WE7eFaRlo8JAqihW9BIs7sRmroawbRK4VmLOfZU3xgV9k5UcAOAMV8VcBfbp3eq8YSRquoToBQqEVIO6L+bTtFHDQF1bBZ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR11MB8556
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -156,234 +164,205 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The spinner emits a semaphore wait with ctx_ticks and for the multi queue
-switch point. Use xe_emit_semaphore_wait() so it is MI_SEMAPHORE_WAIT_64
-on the platforms that need it.
+On Wed, Dec 02, 2026 at 03:33:07PM -0800, Matthew Brost wrote:
+>Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
+>- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
+>  work run
+>- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
+>- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
+>  interval
+>
+>Update xe_bo.c to use these Kconfig options as defaults via #ifdef
+>guards, maintaining backward compatibility with hardcoded values when
+>not configured.
+>
+>Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
+>set less than 2M by returning early from xe_bo_defrag_update() (and
+>xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
+>worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
+>limit is at least 2M. A limit of 2M or more must be 2M aligned, which
+>is enforced with a BUILD_BUG_ON.
+>
+>v4:
+> - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
+> - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+>---
+> drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++++
+> drivers/gpu/drm/xe/xe_bo.c         | 30 ++++++++++++++++++++++++++++-
+> 2 files changed, 60 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+>index dd3985e502b8..32bc358e6968 100644
+>--- a/drivers/gpu/drm/xe/Kconfig.profile
+>+++ b/drivers/gpu/drm/xe/Kconfig.profile
+>@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
+> 	  set kept younger than this is never backed up and can cause OOM.
+> 	  Only set if that risk is preferred over thrashing a hot working
+> 	  set. 0 disables.
+>+
+>+config DRM_XE_BO_DEFRAG_SIZE_LIMIT
+>+	int "Maximum bytes to defrag per work run"
+>+	default 33554432
+>+	range 0 1073741824
+>+	help
+>+	  Maximum number of bytes the defrag worker will process in a single run
+>+	  before yielding and rescheduling itself. Set to less than large page
+>+	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
+>+	  defrag move synchronously reallocates and re-copies a BO's backing
+>+	  store, which is not free. If a large
+>+	  number of BOs become eligible at once, processing them all in one
+>+	  worker run would hold things up for a long, unbounded stretch.
+>+	  Instead, cap the work done per run and requeue, spreading the defrag
+>+	  effort out over time.
+>+
+>+config DRM_XE_BO_DEFRAG_INTERVAL_MS
+>+	int "Default delay before defrag worker run (ms)"
+>+	default 25
+>+	range 1 1000
+>+	help
+>+	  Default delay before (re)running the defrag worker, in milliseconds.
+>+
+>+config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
+>+	int "Upper bound for defrag worker interval (ms)"
+>+	default 15000
+>+	range 100 1000000
+>+	help
+>+	  Upper bound for the (exponentially backed off) defrag worker interval,
+>+	  in milliseconds, so repeated failures don't push the retry arbitrarily
+>+	  far out. 15000 ms = 15 seconds.
+>diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+>index b3f1a40c4425..af9bdb7f05ef 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.c
+>+++ b/drivers/gpu/drm/xe/xe_bo.c
+>@@ -61,17 +61,31 @@
+>  * Only pages a move truly reallocates are charged; pages harvested from the old
+>  * backing are free, so an object larger than the budget is upgraded in
+>  * budget-sized slices across runs.
+>+ *
+>+ * Set to 0 to disable defrag completely, otherwise must be 2M aligned.
+>  */
+>+#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
+>+#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
+>+#else
+> #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
+>+#endif
+>
+> /* Default delay before (re)running the defrag worker, in milliseconds. */
+>+#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
+>+#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
+>+#else
+> #define XE_BO_DEFRAG_INTERVAL_MS		25
+>+#endif
+>
+> /*
+>  * Upper bound for the (exponentially backed off) defrag worker interval, in
+>  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+>  */
+>+#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
+>+#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
+>+#else
+> #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
+>+#endif
+>
+> static void xe_bo_defrag_worker(struct work_struct *w);
+> static void xe_place_from_ttm_type(u32 mem_type, struct ttm_place *place);
+>@@ -1246,6 +1260,10 @@ static void xe_bo_defrag_fini(void *arg)
+>  */
+> int xe_bo_defrag_init_early(struct xe_device *xe)
+> {
+>+	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
+>+	BUILD_BUG_ON(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M &&
+>+		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
+>+
+> 	spin_lock_init(&xe->mem.defrag.lock);
+> 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+> 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+>@@ -1283,6 +1301,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
+> 	unsigned long delay;
+>
+> 	lockdep_assert_held(&xe->mem.defrag.lock);
+>+	xe_assert(xe, XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M);
 
-xe_spin_init() has no device to check, so add an fd to xe_spin_opts. It
-is only needed for the options that emit a semaphore wait, and it is
-checked there so a missing fd fails on every platform. Pass it from the
-callers that use those options.
+NIT..may be asserting for xe_bo_defrag_supported() is more readable?
 
-v2 (Rodrigo+LLM):
- - Set the fd after xe_legacy reopens it with CLOSE_FD (Copilot).
+>
+> 	if (xe->mem.defrag.suspended)
+> 		return;
+>@@ -1361,6 +1380,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+>  * xe_bo_defrag_supported() - Whether background defragmentation is usable
+>  * @xe: xe device instance
+>  *
+>+ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
+>+ *
+>  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+>  * platform that requires CCS save/restore this interacts badly with CCS
+>  * metadata migration (which is currently broken for VF migration), so disable
+>@@ -1371,7 +1392,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+>  */
+> static bool xe_bo_defrag_supported(struct xe_device *xe)
+> {
+>-	return !IS_VF_CCS_NEEDED(xe);
+>+	return XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M && !IS_VF_CCS_NEEDED(xe);
+> }
+>
+> static bool xe_bo_needs_defrag(struct xe_bo *bo)
+>@@ -1396,6 +1417,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+>
+> 	xe_bo_assert_held(bo);
+> 	xe_assert(xe, xe_bo_needs_defrag(bo));
+>+	xe_assert(xe, XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M);
 
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
----
- benchmarks/gem_wsim.c             |  2 ++
- lib/xe/xe_legacy.c                |  1 +
- lib/xe/xe_spin.c                  | 30 ++++++++++++++++--------------
- lib/xe/xe_spin.h                  |  3 +++
- tests/intel/xe_exec_mix_modes.c   |  2 +-
- tests/intel/xe_exec_multi_queue.c |  3 ++-
- tests/intel/xe_render_copy.c      |  2 +-
- tests/intel/xe_spin_batch.c       |  4 ++--
- tests/intel/xe_sriov_scheduling.c |  2 +-
- 9 files changed, 29 insertions(+), 20 deletions(-)
+NIT..This assert is not needed as xe_bo_needs_defrag(bo) above already
+checks for xe_bo_defrag_supported().
 
-diff --git a/benchmarks/gem_wsim.c b/benchmarks/gem_wsim.c
-index 8cdf940f9..a538cb404 100644
---- a/benchmarks/gem_wsim.c
-+++ b/benchmarks/gem_wsim.c
-@@ -1904,6 +1904,7 @@ xe_alloc_step_batch(struct workload *wrk, struct w_step *w)
- 	w->duration.requested_ticks = xe_spin_nsec_to_ticks(fd, eq->hwe_list[0].gt_id,
- 							    1000LL * get_duration(wrk, w));
- 	xe_spin_init_opts(&w->xe.data->spin,
-+			  .fd = fd,
- 			  .addr = w->xe.exec.address,
- 			  .preempt = (w->preempt_us > 0),
- 			  .ctx_ticks = w->duration.requested_ticks);
-@@ -2884,6 +2885,7 @@ static void do_xe_exec(struct workload *wrk, struct w_step *w)
- 		w->duration.requested_ticks = xe_spin_nsec_to_ticks(fd, eq->hwe_list[0].gt_id,
- 								    1000LL * get_duration(wrk, w));
- 		xe_spin_init_opts(&w->xe.data->spin,
-+				  .fd = fd,
- 				  .addr = w->xe.exec.address,
- 				  .preempt = (w->preempt_us > 0),
- 				  .ctx_ticks = w->duration.requested_ticks);
-diff --git a/lib/xe/xe_legacy.c b/lib/xe/xe_legacy.c
-index b7054756c..e9fde2b6e 100644
---- a/lib/xe/xe_legacy.c
-+++ b/lib/xe/xe_legacy.c
-@@ -87,6 +87,7 @@ xe_legacy_test_mode(int fd, struct drm_xe_engine_class_instance *eci,
- 
- 	if (flags & CLOSE_FD)
- 		fd = drm_open_driver(DRIVER_XE);
-+	spin_opts.fd = fd;
- 
- 	vm = xe_vm_create(fd, 0, 0);
- 	bo_size = sizeof(*data) * (n_execs + extra_execs);
-diff --git a/lib/xe/xe_spin.c b/lib/xe/xe_spin.c
-index 2863d2163..6bedf13e5 100644
---- a/lib/xe/xe_spin.c
-+++ b/lib/xe/xe_spin.c
-@@ -55,6 +55,13 @@ void xe_spin_init(struct xe_spin *spin, struct xe_spin_opts *opts)
- 	uint64_t timestamp_addr = opts->addr + offsetof(struct xe_spin, timestamp);
- 	int b = 0;
- 	uint32_t devid;
-+	bool sem64 = false;
-+
-+	if (opts->ctx_ticks || opts->multi_queue_switch ||
-+	    opts->multi_queue_switch_on_wait) {
-+		igt_assert_f(opts->fd > 0, "xe_spin_opts.fd is needed for a semaphore wait\n");
-+		sem64 = xe_has_sem64(opts->fd);
-+	}
- 
- 	spin->start = 0;
- 	spin->end = 0xffffffff;
-@@ -82,10 +89,8 @@ void xe_spin_init(struct xe_spin *spin, struct xe_spin_opts *opts)
- 		spin->batch[b++] = ticks_delta_addr;
- 		spin->batch[b++] = ticks_delta_addr >> 32;
- 		spin->batch[b++] = 0;
--		spin->batch[b++] = MI_SEMAPHORE_WAIT | MI_SEMAPHORE_POLL | MI_SEMAPHORE_SAD_EQ_SDD;
--		spin->batch[b++] = 0;
--		spin->batch[b++] = ticks_delta_addr;
--		spin->batch[b++] = ticks_delta_addr >> 32;
-+		b += xe_emit_semaphore_wait(&spin->batch[b], sem64, MI_SEMAPHORE_SAD_EQ_SDD,
-+					    false, 0, ticks_delta_addr);
- 	}
- 
- 	loop_addr = opts->addr + b * sizeof(uint32_t);
-@@ -180,22 +185,18 @@ void xe_spin_init(struct xe_spin *spin, struct xe_spin_opts *opts)
- 	}
- 
- 	/*
--	 * Insert a MI_SEMAPHORE_WAIT_CMD instruction with condition controlled
--	 * by the user which acts as a queue switch point in multi queue mode.
-+	 * Insert a semaphore wait with condition controlled by the user which
-+	 * acts as a queue switch point in multi queue mode.
- 	 */
- 	if (opts->multi_queue_switch || opts->multi_queue_switch_on_wait) {
- 		uint64_t wait_addr = opts->addr + offsetof(struct xe_spin, wait_cond);
--		uint32_t sema_cmd = MI_SEMAPHORE_WAIT_CMD | MI_SEMAPHORE_POLL |
--				    MI_SEMAPHORE_SAD_EQ_SDD | 3;
-+		uint32_t flags = MI_SEMAPHORE_SAD_EQ_SDD;
- 
- 		if (opts->multi_queue_switch_on_wait)
--			sema_cmd |= MI_SEMAPHORE_QUEUE_SWITCH_MODE;
-+			flags |= MI_SEMAPHORE_QUEUE_SWITCH_MODE;
- 
--		spin->batch[b++] = sema_cmd;
--		spin->batch[b++] = 0;
--		spin->batch[b++] = wait_addr;
--		spin->batch[b++] = wait_addr >> 32;
--		spin->batch[b++] = 0;
-+		b += xe_emit_semaphore_wait(&spin->batch[b], sem64, flags, true, 0,
-+					    wait_addr);
- 	}
- 
- 	spin->batch[b++] = MI_COND_BATCH_BUFFER_END | MI_DO_COMPARE | 2;
-@@ -500,6 +501,7 @@ void xe_cork_sync_start(int fd, struct xe_cork *cork)
- {
- 	igt_assert(cork);
- 
-+	cork->spin_opts.fd = fd;
- 	cork->spin_opts.addr = cork->addr[0];
- 	cork->spin_opts.write_timestamp = true;
- 	cork->spin_opts.preempt = true;
-diff --git a/lib/xe/xe_spin.h b/lib/xe/xe_spin.h
-index 75a6ada42..d919cee00 100644
---- a/lib/xe/xe_spin.h
-+++ b/lib/xe/xe_spin.h
-@@ -44,6 +44,8 @@ struct xe_spin_mem_copy {
- 
- /**
-  * struct xe_spin_opts
-+ * @fd: xe device fd, needed with @ctx_ticks, @multi_queue_switch or
-+ * @multi_queue_switch_on_wait to pick the semaphore wait instruction
-  * @addr: offset of spinner within vm
-  * @preempt: allow spinner to be preempted or not
-  * @multi_queue_switch: Add a SEMAPHORE_WAIT multi-queue switch point
-@@ -57,6 +59,7 @@ struct xe_spin_mem_copy {
-  * Used to initialize struct xe_spin spinner behavior.
-  */
- struct xe_spin_opts {
-+	int fd;
- 	uint64_t addr;
- 	bool preempt;
- 	bool multi_queue_switch;
-diff --git a/tests/intel/xe_exec_mix_modes.c b/tests/intel/xe_exec_mix_modes.c
-index 373058277..adef8ff2a 100644
---- a/tests/intel/xe_exec_mix_modes.c
-+++ b/tests/intel/xe_exec_mix_modes.c
-@@ -279,7 +279,7 @@ run_job_multi_queue(int fd, struct drm_xe_engine_class_instance *hwe)
- 
- 	for (i = 0; i < N_GROUP_QUEUES; i++) {
- 		/* Yield the shared engine at a switch point instead of busy-spinning. */
--		xe_spin_init_opts(spin[i], .addr = addr[i], .preempt = true,
-+		xe_spin_init_opts(spin[i], .fd = fd, .addr = addr[i], .preempt = true,
- 				  .multi_queue_switch = true);
- 		sync.addr = addr[i] + (char *)&spin[i]->exec_sync - (char *)spin[i];
- 		exec.exec_queue_id = exec_queues[i];
-diff --git a/tests/intel/xe_exec_multi_queue.c b/tests/intel/xe_exec_multi_queue.c
-index b9f72968b..a34b37877 100644
---- a/tests/intel/xe_exec_multi_queue.c
-+++ b/tests/intel/xe_exec_multi_queue.c
-@@ -475,7 +475,8 @@ __test_priority(int fd, struct drm_xe_engine_class_instance *eci,
- 	for (i = 0; i < num_queues; i++) {
- 		uint64_t spin_addr = addr + i * sizeof(struct xe_spin);
- 
--		xe_spin_init_opts(spin[i], .addr = spin_addr, .multi_queue_switch_on_wait = true,
-+		xe_spin_init_opts(spin[i], .fd = fd, .addr = spin_addr,
-+				  .multi_queue_switch_on_wait = true,
- 				  .write_timestamp = true);
- 		/*
- 		 * Pre-set all spinners to preempt-wait so each queue, once
-diff --git a/tests/intel/xe_render_copy.c b/tests/intel/xe_render_copy.c
-index a2a0f652d..4c5bdc24b 100644
---- a/tests/intel/xe_render_copy.c
-+++ b/tests/intel/xe_render_copy.c
-@@ -488,7 +488,7 @@ static void mem_copy_busy(int fd, struct drm_xe_engine_class_instance *hwe, uint
- 	spin_addr = intel_allocator_alloc_with_strategy(ahnd, bo, bo_size, 0,
- 							ALLOC_STRATEGY_LOW_TO_HIGH);
- 	xe_vm_bind_sync(fd, vm, bo, 0, spin_addr, bo_size);
--	xe_spin_init_opts(*spin, .addr = spin_addr, .preempt = true,
-+	xe_spin_init_opts(*spin, .fd = fd, .addr = spin_addr, .preempt = true,
- 			  .ctx_ticks = xe_spin_nsec_to_ticks(fd, 0, duration_ns),
- 			  .mem_copy = &mem_copy);
- 	igt_assert_eq(pthread_mutex_unlock(lock_init_spin), 0);
-diff --git a/tests/intel/xe_spin_batch.c b/tests/intel/xe_spin_batch.c
-index 6d2736eeb..08f628b3b 100644
---- a/tests/intel/xe_spin_batch.c
-+++ b/tests/intel/xe_spin_batch.c
-@@ -282,7 +282,7 @@ static void xe_spin_fixed_duration(int fd, int gt, int class, int flags)
- 	spin_addr = intel_allocator_alloc_with_strategy(ahnd, bo, bo_size, 0,
- 							ALLOC_STRATEGY_LOW_TO_HIGH);
- 	xe_vm_bind_sync(fd, vm, bo, 0, spin_addr, bo_size);
--	xe_spin_init_opts(spin, .addr = spin_addr,
-+	xe_spin_init_opts(spin, .fd = fd, .addr = spin_addr,
- 				.preempt = true,
- 				.ctx_ticks = xe_spin_nsec_to_ticks(fd, 0, duration_ns));
- 	exec.address = spin_addr;
-@@ -371,7 +371,7 @@ static void xe_spin_mem_copy_region(int fd, struct drm_xe_engine_class_instance
- 	spin_addr = intel_allocator_alloc_with_strategy(ahnd, bo, bo_size, 0,
- 							ALLOC_STRATEGY_LOW_TO_HIGH);
- 	xe_vm_bind_sync(fd, vm, bo, 0, spin_addr, bo_size);
--	xe_spin_init_opts(spin, .addr = spin_addr,
-+	xe_spin_init_opts(spin, .fd = fd, .addr = spin_addr,
- 			  .preempt = true,
- 			  .ctx_ticks = xe_spin_nsec_to_ticks(fd, 0, duration_ns),
- 			  .mem_copy = &mem_copy);
-diff --git a/tests/intel/xe_sriov_scheduling.c b/tests/intel/xe_sriov_scheduling.c
-index 75f1b2322..e1ef2208e 100644
---- a/tests/intel/xe_sriov_scheduling.c
-+++ b/tests/intel/xe_sriov_scheduling.c
-@@ -162,7 +162,7 @@ static void subm_workload_init(struct subm *s, struct subm_work_desc *work)
- 	s->expected_ticks = xe_spin_nsec_to_ticks(s->fd, s->hwe.gt_id,
- 						  s->work.duration_ms * 1000000);
- 	for (unsigned int i = 0; i < s->slots; i++)
--		xe_spin_init_opts(s->spin[i], .addr = s->addr[i],
-+		xe_spin_init_opts(s->spin[i], .fd = s->fd, .addr = s->addr[i],
- 				  .preempt = s->work.preempt,
- 				  .ctx_ticks = s->expected_ticks);
- }
--- 
-2.56.0
+In anycase,
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
+>
+> 	/*
+> 	 * Under the dma-resv lock only the dying-BO path in the worker can
+>@@ -1435,6 +1457,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
+> {
+> 	xe_bo_assert_held(bo);
+>
+>+	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
+>+		return;
+>+
+> 	if (list_empty(&bo->defrag_link))
+> 		return;
+>
+>@@ -1454,6 +1479,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+> {
+> 	xe_bo_assert_held(bo);
+>
+>+	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
+>+		return;
+>+
+> 	if (xe_bo_needs_defrag(bo))
+> 		xe_bo_defrag_add(bo);
+> 	else
+>-- 
+>2.34.1
+>
