@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FCB606A330
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACFA606A332
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 09:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nPOsXIrg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yy/yyAyz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE041112E20;
-	Fri,  4 Dec 2026 09:21:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3FF25112E2C;
+	Fri,  4 Dec 2026 09:21:18 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54026112DEA;
- Fri,  4 Dec 2026 09:20:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E478D112E0C;
+ Fri,  4 Dec 2026 09:20:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796376039; x=1827912039;
+ t=1796376050; x=1827912050;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=xETMFwf7bwcQux7aoZ8R1hqmA+7uPMeIthFEuDKJk3w=;
- b=nPOsXIrgkaUHqBgD5I9AXKvmmqCWaYklxcnnTJpZSYNvpXtGc4HcmAoZ
- HXZnNqA41LDcK/Dlv0iCwO+bdY++Kxtb8ClherY7gYS4TVJAH+6rBRmxK
- ZfFBrJzEmfdPLeQwn8wusHOvzeTuA2zfok3YhgWNy7rKBHvVrN87deLto
- P1FNFSZL6tdcU8N3tkPZvvbsJJr3olrhagYBiwPVjuZcxQmNlw1btdp+X
- KmhvGLxWe4yjmFmli/i9c3bFuwGpa0CRhEx8BOfawmdlHyB+mu7uStbgd
- dW9kvzpDrgCRZ4oqT3RMsSSkvPbmDqPEwVX+AHDG049aVRoPLztDX5A8+ w==;
-X-CSE-ConnectionGUID: 8bBSgs56STC3EETY5J0nDQ==
-X-CSE-MsgGUID: UR2RkAkKTHiLAeNIkTB7aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109031"
+ bh=KAViGtannC5waUpgu7f8a5g5o6f6/m8cjWEapsaFxHM=;
+ b=Yy/yyAyz7Daa8mimIOjCGFt9PU0Q5KfFENas3z4ICURnqhsOUxTrFL1I
+ K3ZGGD/P8TUXV+MxzpKsFTwOxJKoPKN8lch0QuJE3LTiEGNURBADB/JjD
+ w+DZZFdT4jWICRbCTE7Xphp/ocpVQdrZmZHqJD1qk6wtcLqCD9zNPzOY+
+ qdo39on4lke6VYhOHSAprHPaf9Xah0N2b3vzcKu8vOfCbcaiJup4bTYJE
+ gMEcW55Ob0GOpOqJVRHr6EKZ9TjBDuZeqV9oxiU2GGjYuwqlGnSUFmJXI
+ J+StLJAH9MbotY2ChyyTN1goFwTeJekCFx+ubxDcSuPLsNmG9P5OoyIoe A==;
+X-CSE-ConnectionGUID: oeEr1zQ0SX2Sgch4xAlwdg==
+X-CSE-MsgGUID: D/RzzK2aTn+qix0PodjmWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109064"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="109031"
+   d="scan'208";a="109064"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:30 -0800
-X-CSE-ConnectionGUID: 8xXNnFTnRIq07eEBIp68lQ==
-X-CSE-MsgGUID: k+MsXwNGQkqlreGZaWazng==
+ 04 Dec 2026 01:13:40 -0800
+X-CSE-ConnectionGUID: b8VueunrS7KMySqD9CylaQ==
+X-CSE-MsgGUID: BUvncOGeRxGGfJ3vFLrM0g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13864130"
+   d="scan'208";a="13864210"
 Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:28 -0800
+ 04 Dec 2026 01:13:38 -0800
 From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, alexander.kaplan@sms-medipool.de,
  suraj.kandpal@intel.com, Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Subject: [PATCH v5 08/15] drm/i915/dp: Clamp PCON DSC bpp to the FRL link
- bandwidth
-Date: Fri,  4 Dec 2026 14:27:39 +0530
-Message-ID: <20261204085746.391918-9-ankit.k.nautiyal@intel.com>
+Subject: [PATCH v5 13/15] drm/i915/dp: Use the FRL rate of the stream on the
+ HDMI link
+Date: Fri,  4 Dec 2026 14:27:44 +0530
+Message-ID: <20261204085746.391918-14-ankit.k.nautiyal@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
 References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
@@ -73,81 +73,157 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While configuring the PCON DSC encoder, intel_hdmi_dsc_get_bpp() picks
-the highest compressed bpp that fits the sink's per-scanline chunk-bytes
-limit. However it does not account for the FRL link bandwidth, so the
-selected bpp can end up exceeding what the trained PCON/sink FRL link can
-actually carry.
+Currently the FRL rate stored in the crtc state is the lower of the PCON
+and sink max rates, as the previous change only made the rate a part of
+the state. The HDMI sink has two max FRL rates: one for uncompressed
+video and a separate, possibly lower one for compressed video
+transport. The max rate helper returns the lower of the two whenever the
+PCON has a DSC encoder, even if the HDMI link carries an uncompressed
+stream.
 
-Add a parameter to limit the maximum bpp to what the link can carry. All
-callers pass 0 for now, which means no limit.
+Pass to the helpers whether the stream on the HDMI link is compressed,
+and use the regular max rate for an uncompressed stream and the sink DSC
+max rate for a compressed one.
+
+The capability checks and the bandwidth check for an uncompressed stream
+use the regular rate, the check for a compressed stream the DSC rate.
+Store the rate matching the PCON DSC operation in the crtc state, which
+the FRL training uses.
+
+As a result, modes that fit the HDMI link uncompressed at the regular
+max rate of a sink with a lower DSC max rate are not dropped any more
+for a PCON with a DSC encoder.
+
+This makes way for allowing the DSC modes through the FRL bandwidth check
+using the rate of the compressed stream.
 
 Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c   | 2 +-
- drivers/gpu/drm/i915/display/intel_hdmi.c | 8 +++++++-
- drivers/gpu/drm/i915/display/intel_hdmi.h | 3 ++-
- 3 files changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 44 ++++++++++++++-----------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index a469766c0a6b..e84c060e5563 100644
+index da3aeba84c60..f2505b707cad 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -4578,7 +4578,7 @@ intel_dp_pcon_dsc_enc_bpp(struct intel_dp *intel_dp,
- 
- 	return intel_hdmi_dsc_get_bpp(pcon_fractional_bpp, slice_width,
- 				      num_slices, output_format, bpc, hdmi_all_bpp,
--				      hdmi_max_chunk_bytes);
-+				      hdmi_max_chunk_bytes, 0);
+@@ -128,7 +128,7 @@ bool intel_dp_is_edp(struct intel_dp *intel_dp)
  }
  
- void
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
-index b4b39f5edfae..834900b0d11a 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -3469,13 +3469,15 @@ get_dsc_compressed_bpp(enum intel_output_format output_format, int bpc,
-  * @bpc: bits per color
-  * @hdmi_all_bpp: sink supports decoding of 1/16th bpp setting
-  * @hdmi_max_chunk_bytes: max bytes in a line of chunks supported by sink
-+ * @max_link_dsc_bpp: max compressed bpp the link bandwidth can carry, or 0 if not limited
-  *
-  * @return: compressed bits_per_pixel in step of 1/16 of bits_per_pixel
-  */
- int
- intel_hdmi_dsc_get_bpp(int src_fractional_bpp, int slice_width, int num_slices,
- 		       enum intel_output_format output_format, int bpc,
--		       bool hdmi_all_bpp, int hdmi_max_chunk_bytes)
-+		       bool hdmi_all_bpp, int hdmi_max_chunk_bytes,
-+		       int max_link_dsc_bpp)
- {
- 	int max_dsc_bpp, min_dsc_bpp;
- 	int dsc_bpp_x16;
-@@ -3483,6 +3485,10 @@ intel_hdmi_dsc_get_bpp(int src_fractional_bpp, int slice_width, int num_slices,
- 	intel_hdmi_dsc_get_min_max_bpp(output_format, bpc, hdmi_all_bpp,
- 				       &min_dsc_bpp, &max_dsc_bpp);
+ static void intel_dp_unset_edid(struct intel_dp *intel_dp);
+-static int intel_dp_hdmi_sink_max_frl(struct intel_dp *intel_dp);
++static int intel_dp_hdmi_sink_max_frl(struct intel_dp *intel_dp, bool dsc);
+ static bool intel_dp_is_hdmi_2_1_sink(struct intel_dp *intel_dp);
  
-+	/* Limit the bpp to what the link bandwidth can carry */
-+	if (max_link_dsc_bpp)
-+		max_dsc_bpp = min(max_dsc_bpp, max_link_dsc_bpp);
-+
- 	dsc_bpp_x16 = get_dsc_compressed_bpp(output_format, bpc,
- 					     num_slices, slice_width,
- 					     hdmi_max_chunk_bytes,
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.h b/drivers/gpu/drm/i915/display/intel_hdmi.h
-index 375f1b4decfb..acc025ae507c 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.h
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.h
-@@ -56,7 +56,8 @@ bool intel_hdmi_bpc_possible(const struct intel_crtc_state *crtc_state,
- int intel_hdmi_tmds_clock(int clock, int bpc, enum intel_output_format sink_format);
- int intel_hdmi_dsc_get_bpp(int src_fractional_bpp, int slice_width,
- 			   int num_slices, enum intel_output_format output_format,
--			   int bpc, bool hdmi_all_bpp, int hdmi_max_chunk_bytes);
-+			   int bpc, bool hdmi_all_bpp, int hdmi_max_chunk_bytes,
-+			   int max_link_dsc_bpp);
- void intel_hdmi_dsc_get_min_max_bpp(enum intel_output_format output_format, u8 bpc,
- 				    bool hdmi_all_bpp, int *min_dsc_bpp, int *max_dsc_bpp);
- bool intel_hdmi_dsc_bpp_fits_chunk_bytes(int bpp, int num_slices, int slice_width,
+ /* Is link rate UHBR and thus 128b/132b? */
+@@ -1191,15 +1191,22 @@ static int frl_required_bw(int clock, int bpc,
+ }
+ 
+ /*
+- * Both the PCON and the HDMI 2.1 sink limit the FRL rate. FRL uses 16b/18b
+- * line coding, so only 16/18 of the raw rate carries payload. Returns kbps.
++ * Both the PCON and the HDMI 2.1 sink limit the FRL rate. The sink has a
++ * separate limit for @dsc, a compressed stream on the HDMI link.
+  */
+-static int intel_dp_hdmi_frl_payload_bw(struct intel_dp *intel_dp)
++static int intel_dp_pcon_max_frl_rate(struct intel_dp *intel_dp, bool dsc)
+ {
+-	int max_frl_rate = min(intel_dp->dfp.pcon_max_frl_bw,
+-			       intel_dp_hdmi_sink_max_frl(intel_dp));
++	return min(intel_dp->dfp.pcon_max_frl_bw,
++		   intel_dp_hdmi_sink_max_frl(intel_dp, dsc));
++}
+ 
+-	return max_frl_rate * 1000000 * 16 / 18;
++/*
++ * FRL uses 16b/18b line coding, so only 16/18 of the raw rate carries
++ * payload. Returns kbps.
++ */
++static int intel_dp_hdmi_frl_payload_bw(struct intel_dp *intel_dp, bool dsc)
++{
++	return intel_dp_pcon_max_frl_rate(intel_dp, dsc) * 1000000 * 16 / 18;
+ }
+ 
+ static enum drm_mode_status
+@@ -1216,7 +1223,7 @@ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, int target_clock,
+ 	target_bw = frl_required_bw(target_clock, bpc, sink_format);
+ 
+ 	/* check for MAX FRL BW for both PCON and HDMI2.1 sink */
+-	max_frl_bw = intel_dp_hdmi_frl_payload_bw(intel_dp);
++	max_frl_bw = intel_dp_hdmi_frl_payload_bw(intel_dp, false);
+ 
+ 	/* #FIXME check bandwidth with DSC if both PCON and HDMI sink support DSC */
+ 	if (target_bw > max_frl_bw)
+@@ -1229,7 +1236,7 @@ static bool
+ intel_dp_pcon_sink_support_frl(struct intel_dp *intel_dp)
+ {
+ 	return intel_dp->dfp.pcon_max_frl_bw &&
+-		intel_dp_hdmi_sink_max_frl(intel_dp);
++		intel_dp_hdmi_sink_max_frl(intel_dp, false);
+ }
+ 
+ static bool intel_dp_pcon_can_encode_dsc(struct intel_dp *intel_dp)
+@@ -1274,7 +1281,7 @@ intel_dp_pcon_dsc_enc_compute(struct intel_dp *intel_dp,
+ 	slice_width = DIV_ROUND_UP(mode->hdisplay, num_slices);
+ 
+ 	/* The compressed stream has to fit the FRL link */
+-	max_link_dsc_bpp = intel_dp_hdmi_frl_payload_bw(intel_dp) / pixel_clock;
++	max_link_dsc_bpp = intel_dp_hdmi_frl_payload_bw(intel_dp, true) / pixel_clock;
+ 	if (!max_link_dsc_bpp)
+ 		return false;
+ 
+@@ -3094,8 +3101,8 @@ intel_dp_pcon_compute_config(struct intel_dp *intel_dp,
+ 	if (!intel_dp_is_hdmi_2_1_sink(intel_dp))
+ 		return 0;
+ 
+-	crtc_state->pcon_config.frl_rate_gbps =
+-		min(intel_dp->dfp.pcon_max_frl_bw, intel_dp_hdmi_sink_max_frl(intel_dp));
++	/* The HDMI link carries an uncompressed stream, unless the PCON compresses it */
++	crtc_state->pcon_config.frl_rate_gbps = intel_dp_pcon_max_frl_rate(intel_dp, false);
+ 
+ 	if (crtc_state->dsc.compression_enable)
+ 		crtc_state->pcon_config.dsc_op = INTEL_PCON_DSC_DECODE;
+@@ -3127,6 +3134,7 @@ intel_dp_pcon_compute_config(struct intel_dp *intel_dp,
+ 	}
+ 
+ 	crtc_state->pcon_config.dsc_op = INTEL_PCON_DSC_DECODE_ENCODE;
++	crtc_state->pcon_config.frl_rate_gbps = intel_dp_pcon_max_frl_rate(intel_dp, true);
+ 
+ 	return 0;
+ }
+@@ -4478,7 +4486,7 @@ static int intel_dp_pcon_set_frl_mask(int max_frl)
+ 	return 0;
+ }
+ 
+-static int intel_dp_hdmi_sink_max_frl(struct intel_dp *intel_dp)
++static int intel_dp_hdmi_sink_max_frl(struct intel_dp *intel_dp, bool dsc)
+ {
+ 	struct intel_connector *connector = intel_dp->attached_connector;
+ 	struct drm_connector *drm_connector = &connector->base;
+@@ -4487,12 +4495,10 @@ static int intel_dp_hdmi_sink_max_frl(struct intel_dp *intel_dp)
+ 
+ 	/*
+ 	 * The sink's DSC max FRL rate only applies to compressed video
+-	 * transport, which requires a DSC 1.2 encoder in the PCON. Without
+-	 * one the HDMI link always carries uncompressed video, for which
+-	 * the regular max FRL rate is the limit.
++	 * transport. For uncompressed video the regular max FRL rate is the
++	 * limit.
+ 	 */
+-	if (drm_dp_pcon_enc_is_dsc_1_2(intel_dp->pcon_dsc_dpcd) &&
+-	    dsc_max_frl_rate)
++	if (dsc && dsc_max_frl_rate)
+ 		return min(max_frl_rate, dsc_max_frl_rate);
+ 
+ 	return max_frl_rate;
+@@ -4578,7 +4584,7 @@ static bool intel_dp_is_hdmi_2_1_sink(struct intel_dp *intel_dp)
+ {
+ 	if (drm_dp_is_branch(intel_dp->dpcd) &&
+ 	    intel_dp_has_hdmi_sink(intel_dp) &&
+-	    intel_dp_hdmi_sink_max_frl(intel_dp) > 0)
++	    intel_dp_hdmi_sink_max_frl(intel_dp, false) > 0)
+ 		return true;
+ 
+ 	return false;
 -- 
 2.50.1
 
