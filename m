@@ -2,73 +2,112 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DA3606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 13:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3C9606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 13:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=D020uGve
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WOsT0vhF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CF9810E87A;
-	Fri,  4 Dec 2026 13:17:58 +0000 (UTC)
-X-Greylist: delayed 321 seconds by postgrey-1.36 at gabe;
- Fri, 04 Dec 2026 13:17:51 UTC
-Received: from smtpout6.mo540.mail-out.ovh.net
- (smtpout6.mo540.mail-out.ovh.net [51.210.91.55])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2115110EA96
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 13:17:51 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net [79.137.60.36])
- by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW5yc0z45Hp;
- Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net. [127.0.0.1])
- by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.0.63])
- by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW4zqjz1ykX;
- Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.6])
- (Authenticated sender: nat@pixelcluster.dev)
- by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id E846A9A177B;
- Fri,  4 Dec 2026 13:12:26 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-114S008092c2954-4730-4e6b-9a21-e46fc43fb544,
- C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp: 141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma()
- helper
-Date: Fri, 04 Dec 2026 14:12:26 +0100
-Message-ID: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
-In-Reply-To: <20261203202352.4153159-3-matthew.brost@intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-3-matthew.brost@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E53CA10E8CA;
+	Fri,  4 Dec 2026 13:18:28 +0000 (UTC)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D1E1A10E4BF
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 10:48:01 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-490d59c3f0aso245488f8f.1
+ for <intel-xe@lists.freedesktop.org>; Fri, 04 Dec 2026 02:48:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1796381280; x=1796986080;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=SDhj07Vlx9Y8hroLc5YL/Nzs8YvJxTax+iJoOqoBEfw=;
+ b=WOsT0vhFh7sKuVbYpKGkXGe6hQ6cvwBC5hWXWDHXy2iO6DkFWp/+hgotZll2gFrpwC
+ XpHdHMgxu1BfHztXLFVYpW+0CiDjWuWb4hSwIq2XkH3aDJfkNrO0XAR4XEoJRr4QX2r8
+ 3TQ7W1FJchSgNrD+iRQrH5RoA7sO8Kb7QDyNM/Dh0a6qlCPh/jajOcPrIaYI1o2HtOEh
+ lVzWRUIGNBPxUYtBxYWJUnj7Q3LoZorxUBsqCY6RP/2Kg5h1nFGHz0hoV99SYHnKg4xK
+ IHJM4FLsTaPvRLpnbD/VYH4toqOI9w95zCtTNcpZ+jjXoQlQLbbce5+WEoKh8l4DQfKc
+ bHLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796381280; x=1796986080;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=SDhj07Vlx9Y8hroLc5YL/Nzs8YvJxTax+iJoOqoBEfw=;
+ b=EMyZiPl8RnT/TafK9bn37arGa2EqvbuqK+yxMuYtcwqXkHOK/yf4HyxkOgMwPFx0/H
+ HxYttLtKAE0zlEWQiiDxeftV685ezEGk6xUgKvZ5ewq/aGuVuDtmVzQSto+QBi8EfxCj
+ EO4+5rEgTu+LuDRwSJV4oTNFku/17hHGHdslHay/PGt8xaewtheBQWUn1S3ArHO8vdwO
+ AoSVUFbhmcExx9DjP+HGhue6sahEWDP2VVGXB09xdhlipG5kOzXn1rqGhx9YzVGiLKvY
+ 9sBoFVERW3OkgBS2aZNNVjFS8eezenvRt9aUhaT04VztFDNUI5KUTAcaZ2hz5MIbYxde
+ b8AQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFaNN8FlXyS//gPZFW1TQOoofp4K66aZMNjTiqtgUDo5zw6diCm24oC6kV8XzWT9HXAtIkqEKiKcg==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z86xGMYSD0MCRqWGq46Gtf/3gBTSzvcSuRmaenHjk50loHyaFcK
+ 8wZ8BJHHpnF7Yc5ZywQobJ10KDpu38ZlxFcHx0Iyc1+eIktDezaFr97fi/2aGkxHH1U=
+X-Gm-Gg: AZFdTZc31gN22OK0605Kz8GBr6nd+XnEfDNRVUMDqa6Um8V/0kLONiZq7D/wuAG5AzP
+ Pe+ihXl1q4PdtWjIOIfKkWLuQoeiVPUa3zNK871m0TA2koCfZeTgGPT1PRfHmaEZE6z/+oRyW5i
+ nEavM9EcX/WT81fG5XgdXcS5SWzn2elmlLWQhZH5JbTyoSPzBLz0xuUJ/Cf3Ko2T4ezjpqw1NZB
+ uxL4BW/+1fNffIi+RYl8nciDvarEr5aWSApXs+FyJf6K77e2bR/nfdDW1k+tLz4zQ0E6pC8lc1J
+ gxqQ3y5Q9sYfxnNc57z3c+dlp3lLjrB6KwrY4BNU4lDrOE1sV0VGsj0yYozoaJutoqjl6Ab8qOl
+ pbe+FFuNbMZSxkJFMxyKCUcyAy9o/JvcvNppL7w1KB4RtNRufS20DbQGf0iHPtkh3egWNX6r5Q9
+ D7r5YrGWC1qjzdVaVECiUq/SPBHj2ED5gyzYhRxtXyxl5zG7h8BtxFRor0Cb6vuZz3lS3R0S3kT
+ Uyi/pA0GtQy2+Pc6wTT6Mdx05fy6XZ5QBQtqa1uPtMdFOni+oD0aQ5ki79ALkgTzbNeIYrN2Q4P
+ gg3UjtEXsx2imJ2Eywex553/fUURXIGWgLk0fdhz9Y9bVzq1wpvB5eG9ABnmJzR6cnEFiVR9cDy
+ TXOT5Ak4FeMvwj5NayZH3B3y04GLC19HzVogWfg==
+X-Received: by 2002:a5d:5f46:0:b0:4a6:d298:832e with SMTP id
+ ffacd0b85a97d-4d1ec0732a2mr3004294f8f.45.1796381280201; 
+ Fri, 04 Dec 2026 02:48:00 -0800 (PST)
+Received: from localhost
+ (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de.
+ [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+ by smtp.gmail.com with UTF8SMTPSA id
+ ffacd0b85a97d-4d1723b8b54sm4067560f8f.17.2026.12.04.02.47.59
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 02:47:59 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Alex Williamson <alex@shazbot.org>
+Cc: Gary Guo <gary@garyguo.net>, Nipun Gupta <nipun.gupta@amd.com>,
+ Nikhil Agarwal <nikhil.agarwal@amd.com>,
+ Ioana Ciornei <ioana.ciornei@nxp.com>,
+ Longfang Liu <liulongfang@huawei.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Yishai Hadas <yishaih@nvidia.com>,
+ Shameer Kolothum <skolothumtho@nvidia.com>,
+ Kevin Tian <kevin.tian@intel.com>, Julian Ruess <julianr@linux.ibm.com>,
+ Ankit Agrawal <ankita@nvidia.com>, Brett Creeley <brett.creeley@amd.com>,
+ Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+ =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+ Eric Auger <eric.auger@redhat.com>, Mostafa Saleh <smostafa@google.com>,
+ Pranjal Shrivastava <praan@google.com>, Yuan Yao <yaoyuan0329os@gmail.com>,
+ Simon Song <xinmengs@nvidia.com>, kvm@vger.kernel.org, qat-linux@intel.com,
+ virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
+ Yuan Yao <yaoyuan@linux.alibaba.com>
+Subject: [PATCH v3 07/11] vfio: Allow untainted use of driver_override
+Date: Fri,  4 Dec 2026 11:47:25 +0100
+Message-ID: <bdd6d1b83efc62fc44ae0ff2924c9f3af91d0926.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 13563434704198590780
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGz6sL0E8IvN8pe+gz3Buklfz7vUr+W5KAUacCsKEs3jTWoqXOr2KHBYh0oRseSYPZ1czesvY31ufIf6BsVezssGj1sycGGJoSsSz8WFDkj9ubIS2rWWA82zQ+vvzIFx/fpssEncws/z6aGt15G39nQlxcFKHMMSuLPldCYgniyN4DzbPNKtVS8+jeosq4y3Q6NV064RbEcz/t5P+gkXKF2mlKYJ6m4n1vdGlpvTEIZKei1sNXNO0+6LpSFi0fTDgQroBil54NbufuZzB1UPx5/pwTtK+a7UI/hd0RYmefP/kzcBPIDroHpbI90ffHJwKzqUO1GyhP9mDZAvP90UxseO/kfo/jGCpGH2K3sf1JG82KAuSLNuC47gw+Y4oKaCJtFtVtXz6SFEi1tmrTwxApA4BNnw+O3tSbUdGBAtfTOgFOondqy4TUu3j+rJ64ZCiAq9qZO1jNPIQSrkg1Y5ORrc9l6O2uwfFJ5AfKIPYg0Ki8Run5gkeq0q8aWlhcG8NsBA73USHoCVXs0Ft6yzyRKDmlLQNQDsVwlLe03vbhjuTAvwmsG2ypptoaN1FROrgaSPqJdmsJzkzHskZ3hlIIWdTErvp5Cx2eIUNONd6vAtfMBwtHQqVHF5VNHlGJzFskNVzlsxGxaFF56U4PytSjEaXNVorB8HWtv9fdPxDEJSA
-DKIM-Signature: a=rsa-sha256; bh=H2JEliPioDvK/e1dDoG6khFwDHr0MqUAFXTHSGZ58Rs=; 
- c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1796389948; v=1;
- b=D020uGveJHdNvMCZCJXRdO7icRx94k8LmapueiyglhVaPDsWV4iRP978XcMNhBehtk/+HB5h
- SnN8++cGbZ34h91F+ONP5iTezDZDSGALlHc/R1PNIirCROKzTvnuJRYHVT5Fp8hpP6jn2ggdQyg
- vDgreYEvJsSh5jh4KOCOS1sWk2OAtnTdZuQAgDTYq77IPPc6rUTPc2cSoFsROWkuOgFCmaTiEkg
- wpPSKUFR/zGnqBhRsuKI6PnRWPtEVZFSxlaIlhBP+oP96WjgnxyB/g67rVmk2EAQQ08HY3sWzsL
- yxIsTtRnZ7UZdvDObIEvnPWt9KoVkxcuJS9mbznGtcRcQ==
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8781;
+ i=u.kleine-koenig@baylibre.com; h=from:subject:message-id;
+ bh=7/czxlnCoXyApEsaGbEnWfG11/HUd4KHBvGWalhkuNU=;
+ b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppHVbUs8VWa24GqAWbens4BNLcjE399ZrYVw
+ xPCQ51bcx6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaRwAKCRCPgPtYfRL+
+ Th/nB/0aYqYlti9xOPhg7eNCLIoCZY2LXJGNUrBw1+fzsGdRHxZknvfWGnIWhacto6DWVIRvjmc
+ Bgrc9vOKxGgoq016HEGsVoWYp4e6Nt7gyVDgEtFyZlzSbZFUfxeTKUzaDy4iWBiBTvZ/1b9gyLI
+ SR5IOdnWK/nvy1tQcxd0eOo7sMSrXp2yHq7rqC6DFXnPzbPrzjTLvp4Hiqs4Y/Ub5hlnvr6ADEq
+ aSayYdIQ+vQ84PPXYNcy74Cn7RDkVpjGm9/DCp7S1nIFukxGFrM5zSMRdJk2lXuknPkK10LrBrB
+ QvYZARGEHU/W63wVTLnMyURi4vC3N22s1wSPuvjX3/4oCwID
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp;
+ fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Fri, 04 Dec 2026 13:18:28 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,137 +118,225 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
-> TTM records the allocation order of a multi-order page in page->private at
-> allocation time. For pools that do not use dma_alloc the order is stored
-> directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
-> instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
-> order to walk a populated ttm_tt one chunk at a time, but cannot rely on
-> folio_order(): TTM allocates high-order pages with alloc_pages_node()
-> without __GFP_COMP, so they are not compound and folio_order() always
-> returns 0.
+From: Alex Williamson <alex@shazbot.org>
 
-I'm not completely sure why this is needed?
-Is the problem that you don't know the relevant ttm_pool at the
-callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
-why isn't ttm_pool_page_order enough?
+Driver overrides are the standard mechanism for binding vfio drivers
+to devices.  With the introduction of the support_driver_override flag
+in the core driver struct, it's now required for drivers to declare
+themselves as driver_override compatible, otherwise driver_override
+bindings will be denied or generate a kernel taint.
 
-Besides, why can't TTM know about the IOVA-based DMA mapping?
-Managing DMA mappings for pool pages sounds like a TTM responsibility,
-is there any reason why the logic needs to be hidden from it inside Xe?
+Set the support_driver_override flag on the driver struct across all
+vfio drivers.
 
-Thanks,
-Natalie
+Signed-off-by: Alex Williamson <alex@shazbot.org>
+Reviewed-by: Brett Creeley <brett.creeley@amd.com>
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Reviewed-by: Ankit Agrawal <ankita@nvidia.com>
+Reviewed-by: Yuan Yao <yaoyuan0329os@gmail.com>
+Reviewed-by: Pranjal Shrivastava <praan@google.com>
+Reviewed-by: Longfang Liu <liulongfang@huawei.com>
+Reviewed-by: Ioana Ciornei <ioana.ciornei@nxp.com> # for vfio-fsl-mc
+Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+---
+ drivers/vfio/cdx/main.c                        | 1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c              | 1 +
+ drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c | 3 ++-
+ drivers/vfio/pci/ism/main.c                    | 3 ++-
+ drivers/vfio/pci/mlx5/main.c                   | 3 ++-
+ drivers/vfio/pci/nvgrace-gpu/main.c            | 3 ++-
+ drivers/vfio/pci/pds/pci_drv.c                 | 3 ++-
+ drivers/vfio/pci/qat/main.c                    | 3 ++-
+ drivers/vfio/pci/vfio_pci.c                    | 3 ++-
+ drivers/vfio/pci/virtio/main.c                 | 3 ++-
+ drivers/vfio/pci/xe/main.c                     | 3 ++-
+ drivers/vfio/platform/vfio_amba.c              | 1 +
+ drivers/vfio/platform/vfio_platform.c          | 1 +
+ 13 files changed, 22 insertions(+), 9 deletions(-)
 
->=20
-> Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
-> recorded in page->private. It is only valid for pages from a pool that do=
-es
-> not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
-> device init time, so callers know from their device configuration that th=
-is
-> helper applies. Use it from the existing internal ttm_pool_page_order() to
-> keep a single source of truth.
->=20
-> v4:
->  - const struct page (Niranjana)
->=20
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
-om>
-> ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
->  include/drm/ttm/ttm_pool.h     |  2 ++
->  2 files changed, 26 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 16fd125d7375..c6fbcdba9bdb 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
-d long num_to_free)
->  	return num_pages;
->  }
-> =20
-> +/**
-> + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM=
- page
-> + * @p: The page to query.
-> + *
-> + * Return the allocation order that the TTM pool allocator recorded in
-> + * @p->private at allocation time. This only works for pages that were
-> + * allocated from a pool which does *not* use dma_alloc (i.e. pages back=
-ed by
-> + * alloc_pages_node()), where TTM stores the order directly in page->pri=
-vate.
-> + *
-> + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
-> + * pointer and this helper must not be used. Whether a TTM device uses
-> + * dma_alloc is fixed at ttm device init time, so callers are expected t=
-o know
-> + * from their TTM device configuration that their pages are not dma_alloc
-> + * backed before using this helper.
-> + *
-> + * Return: The allocation order of the page.
-> + */
-> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
-> +{
-> +	return p->private;
-> +}
-> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
-> +
->  /* Return the allocation order based for a page */
->  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
-ge *p)
->  {
-> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
-ol *pool, struct page *p)
->  		return dma->vaddr & ~PAGE_MASK;
->  	}
-> =20
-> -	return p->private;
-> +	return ttm_pool_page_order_nodma(p);
->  }
-> =20
->  /*
-> diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-> index bb6347e5b297..429f4f987a19 100644
-> --- a/include/drm/ttm/ttm_pool.h
-> +++ b/include/drm/ttm/ttm_pool.h
-> @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_=
-tt *ttm,
->  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
->  			       const struct ttm_operation_ctx *ctx);
-> =20
-> +unsigned int ttm_pool_page_order_nodma(const struct page *p);
-> +
->  int ttm_pool_mgr_init(void);
->  void ttm_pool_mgr_fini(void);
-> =20
->=20
-
-
-
+diff --git a/drivers/vfio/cdx/main.c b/drivers/vfio/cdx/main.c
+index 28dc8c825600..fb7679bf92fd 100644
+--- a/drivers/vfio/cdx/main.c
++++ b/drivers/vfio/cdx/main.c
+@@ -358,6 +358,7 @@ static struct cdx_driver vfio_cdx_driver = {
+ 	.match_id_table	= vfio_cdx_table,
+ 	.driver	= {
+ 		.name	= "vfio-cdx",
++		.support_driver_override = true,
+ 	},
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/fsl-mc/vfio_fsl_mc.c b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
+index 15b05b8c0c90..1603f81e0257 100644
+--- a/drivers/vfio/fsl-mc/vfio_fsl_mc.c
++++ b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
+@@ -597,6 +597,7 @@ static struct fsl_mc_driver vfio_fsl_mc_driver = {
+ 	.remove		= vfio_fsl_mc_remove,
+ 	.driver	= {
+ 		.name	= "vfio-fsl-mc",
++		.support_driver_override = true,
+ 	},
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+index c82c59246a3f..5c56aff8db01 100644
+--- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
++++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+@@ -1737,7 +1737,8 @@ static struct pci_driver hisi_acc_vfio_pci_driver = {
+ 	.id_table = hisi_acc_vfio_pci_table,
+ 	.probe = hisi_acc_vfio_pci_probe,
+ 	.remove = hisi_acc_vfio_pci_remove,
+-	.driver = { .pm = pm_ptr(&hisi_acc_vf_pm_ops) },
++	.driver = { .pm = pm_ptr(&hisi_acc_vf_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &hisi_acc_vf_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/ism/main.c b/drivers/vfio/pci/ism/main.c
+index cce3bdf1f070..263b377e87c4 100644
+--- a/drivers/vfio/pci/ism/main.c
++++ b/drivers/vfio/pci/ism/main.c
+@@ -399,7 +399,8 @@ static struct pci_driver ism_vfio_pci_driver = {
+ 	.id_table = ism_device_table,
+ 	.probe = ism_vfio_pci_probe,
+ 	.remove = ism_vfio_pci_remove,
+-	.driver	= { .pm = pm_ptr(&ism_vfio_pm_ops) },
++	.driver	= { .pm = pm_ptr(&ism_vfio_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &ism_vfio_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/mlx5/main.c b/drivers/vfio/pci/mlx5/main.c
+index ebcc22bcb754..41695d975ad3 100644
+--- a/drivers/vfio/pci/mlx5/main.c
++++ b/drivers/vfio/pci/mlx5/main.c
+@@ -1456,7 +1456,8 @@ static struct pci_driver mlx5vf_pci_driver = {
+ 	.id_table = mlx5vf_pci_table,
+ 	.probe = mlx5vf_pci_probe,
+ 	.remove = mlx5vf_pci_remove,
+-	.driver	= { .pm = pm_ptr(&mlx5vf_pm_ops) },
++	.driver	= { .pm = pm_ptr(&mlx5vf_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &mlx5vf_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
+index 5ddec340b73b..946da32c61ff 100644
+--- a/drivers/vfio/pci/nvgrace-gpu/main.c
++++ b/drivers/vfio/pci/nvgrace-gpu/main.c
+@@ -1438,7 +1438,8 @@ static struct pci_driver nvgrace_gpu_vfio_pci_driver = {
+ 	.id_table = nvgrace_gpu_vfio_pci_table,
+ 	.probe = nvgrace_gpu_probe,
+ 	.remove = nvgrace_gpu_remove,
+-	.driver = { .pm = pm_ptr(&nvgrace_gpu_pm_ops) },
++	.driver = { .pm = pm_ptr(&nvgrace_gpu_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &nvgrace_gpu_vfio_pci_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/pds/pci_drv.c b/drivers/vfio/pci/pds/pci_drv.c
+index cf7e33d4d17b..1fcef987f1b0 100644
+--- a/drivers/vfio/pci/pds/pci_drv.c
++++ b/drivers/vfio/pci/pds/pci_drv.c
+@@ -184,7 +184,8 @@ static struct pci_driver pds_vfio_pci_driver = {
+ 	.id_table = pds_vfio_pci_table,
+ 	.probe = pds_vfio_pci_probe,
+ 	.remove = pds_vfio_pci_remove,
+-	.driver = { .pm = pm_ptr(&pds_vfio_pm_ops) },
++	.driver = { .pm = pm_ptr(&pds_vfio_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &pds_vfio_pci_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/qat/main.c b/drivers/vfio/pci/qat/main.c
+index 69448fa57df4..8a616f9b6494 100644
+--- a/drivers/vfio/pci/qat/main.c
++++ b/drivers/vfio/pci/qat/main.c
+@@ -695,7 +695,8 @@ static struct pci_driver qat_vf_vfio_pci_driver = {
+ 	.id_table = qat_vf_vfio_pci_table,
+ 	.probe = qat_vf_vfio_pci_probe,
+ 	.remove = qat_vf_vfio_pci_remove,
+-	.driver	= { .pm = pm_ptr(&qat_vf_pm_ops) },
++	.driver	= { .pm = pm_ptr(&qat_vf_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &qat_vf_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/vfio_pci.c b/drivers/vfio/pci/vfio_pci.c
+index e7c012febe91..fde2c3fc88eb 100644
+--- a/drivers/vfio/pci/vfio_pci.c
++++ b/drivers/vfio/pci/vfio_pci.c
+@@ -260,7 +260,8 @@ static struct pci_driver vfio_pci_driver = {
+ 	.remove			= vfio_pci_remove,
+ 	.sriov_configure	= vfio_pci_sriov_configure,
+ 	.err_handler		= &vfio_pci_err_handlers,
+-	.driver		= { .pm = pm_ptr(&vfio_pci_pm_ops) },
++	.driver		= { .pm = pm_ptr(&vfio_pci_pm_ops),
++			    .support_driver_override = true },
+ 	.driver_managed_dma	= true,
+ };
+ 
+diff --git a/drivers/vfio/pci/virtio/main.c b/drivers/vfio/pci/virtio/main.c
+index 123ff5193812..1e02a8fd4a61 100644
+--- a/drivers/vfio/pci/virtio/main.c
++++ b/drivers/vfio/pci/virtio/main.c
+@@ -222,7 +222,8 @@ static struct pci_driver virtiovf_pci_driver = {
+ 	.id_table = virtiovf_pci_table,
+ 	.probe = virtiovf_pci_probe,
+ 	.remove = virtiovf_pci_remove,
+-	.driver = { .pm = pm_ptr(&virtiovf_pm_ops) },
++	.driver = { .pm = pm_ptr(&virtiovf_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &virtiovf_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
+index 7dab3e024aa8..e0ab61f604de 100644
+--- a/drivers/vfio/pci/xe/main.c
++++ b/drivers/vfio/pci/xe/main.c
+@@ -592,7 +592,8 @@ static struct pci_driver xe_vfio_pci_driver = {
+ 	.id_table = xe_vfio_pci_table,
+ 	.probe = xe_vfio_pci_probe,
+ 	.remove = xe_vfio_pci_remove,
+-	.driver = { .pm = pm_ptr(&xe_vfio_pm_ops) },
++	.driver = { .pm = pm_ptr(&xe_vfio_pm_ops),
++		    .support_driver_override = true },
+ 	.err_handler = &xe_vfio_pci_err_handlers,
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/platform/vfio_amba.c b/drivers/vfio/platform/vfio_amba.c
+index fa754f203b2d..2c87caf1b7f7 100644
+--- a/drivers/vfio/platform/vfio_amba.c
++++ b/drivers/vfio/platform/vfio_amba.c
+@@ -137,6 +137,7 @@ static struct amba_driver vfio_amba_driver = {
+ 	.id_table = vfio_amba_ids,
+ 	.drv = {
+ 		.name = "vfio-amba",
++		.support_driver_override = true,
+ 	},
+ 	.driver_managed_dma = true,
+ };
+diff --git a/drivers/vfio/platform/vfio_platform.c b/drivers/vfio/platform/vfio_platform.c
+index a4d3ace3e02d..93d06032cdde 100644
+--- a/drivers/vfio/platform/vfio_platform.c
++++ b/drivers/vfio/platform/vfio_platform.c
+@@ -116,6 +116,7 @@ static struct platform_driver vfio_platform_driver = {
+ 	.remove		= vfio_platform_remove,
+ 	.driver	= {
+ 		.name	= "vfio-platform",
++		.support_driver_override = true,
+ 	},
+ 	.driver_managed_dma = true,
+ };
+-- 
+2.47.3
 
