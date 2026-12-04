@@ -2,67 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C96D606A693
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 15:29:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=xP4dPH59
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E92D606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 15:34:14 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2096811301B;
-	Fri,  4 Dec 2026 15:29:54 +0000 (UTC)
-X-Greylist: delayed 2134 seconds by postgrey-1.36 at gabe;
- Fri, 04 Dec 2026 15:29:48 UTC
-Received: from 4.mo2.mail-out.ovh.net (4.mo2.mail-out.ovh.net [46.105.54.237])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2240410EC05
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 15:29:48 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net [79.137.60.36])
- by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jgvdw2k32z431p;
- Fri,  4 Dec 2026 14:54:12 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net. [127.0.0.1])
- by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 14:54:12 +0000 (UTC)
-Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.109.231.2])
- by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgvdw1B5Tz1xyM;
- Fri,  4 Dec 2026 14:54:12 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.1])
- (Authenticated sender: nat@pixelcluster.dev)
- by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id BC173B8178D; 
- Fri,  4 Dec 2026 14:54:11 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-108S002d85514f2-9491-4f42-864f-bd8aa797ee2a,
- C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp: 141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>
-Cc: Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when
- it's no longer needed
-Date: Fri, 04 Dec 2026 15:54:11 +0100
-Message-ID: <XCxCL68CSaedPpfBDvs9nQ@pixelcluster.dev>
-In-Reply-To: <20261124190954.47690-1-thomas.hellstrom@linux.intel.com>
-References: <20261124190954.47690-1-thomas.hellstrom@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D891A10EBFD;
+	Fri,  4 Dec 2026 15:34:13 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 54E8E10EBFD;
+ Fri,  4 Dec 2026 15:34:12 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============2632562065749486485=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 15281839438858314011
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTE4XTwNsxlZKrWijd539zQh02RIfXGwRUOuxJnDPUsjv+2YgwFxiwEVx384n3kU7NyAsNaDBAJs5NCINzchdkLk4GCk+bMb13PxqPcc2RdnKt1+qV3jVYlUezAaC8fqIfCF0KTu90fi09hozwHRZgO2Ih3rDYYU5NeJa2rtYW2CLklDeH4MGqeAcEgE68moQiepdZTbkXTrUCcnWyMkLECPMUKxHpzqcOnZ4JZp9Pb8qW4TluwT2jCgImJtkaiEFKGrFetQ4jPzvWceXNh4roapOYNMnFJ/mu6VTox1Z4hGEeFBrWuI6lBa7n8o/aH8NhVe0+HWgx0PLyOERe8vdvwWdgErkuUqZSJ2D7msb4U37TIhWKGDDWNH8DMaN+BeiOZyMF1pMhSW/HA6taJ/wj/anW6JGjoEDWBpMsmahHEe9RpcFmmwpsHyNFH8yJVRBSZpwFiOKzPL6LjdcfoHOPub9VAjSRREqVeC7HebwJqgS4KjvKbnCUileQIG+gmnjc7aUzP9+tyjdNmsqNgKG+C/RI8InbjhKAcOAO5OQ7vSHg7g/qP4yL563uopC026NXUZ/s9l1igTkqn+aB4+5moUTH+SZ7LSyMqWFSdcHnKmwF+IoAUiPgkWXl72lGOu4oqA9sD7yugGhd3ND9+kkEnLhfSjSlHzfer7ZOIf/w3RZA
-DKIM-Signature: a=rsa-sha256; bh=eZKs0ucRHZqAn1nx9uAbO5fRYEl6lahusUIF98jrD6c=; 
- c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1796396052; v=1;
- b=xP4dPH59OshFLh15Fu9MZ888d/EMOoFIsgOwz/6cM7oN17Pv/78c46tcSCm1GTBp2V7qcj0n
- NbdJr9gqHpgjbSbAB/OBGnhEqe5PxxMFLfuItVh3qJDrKCYrBmSHZt7ro5tQg4txLTcVWSxwL8g
- WZlfBjS/iu1/jGD5C5UKYugrhOn4QIvu/9DEYQY45Wl9HHYVNkBQbNa+GWreR8SXE326MquAkuF
- lt7fG1xR/4CWyCglkzomKp9LHa3KatL3zV7vD7xMskUNmNSDxz3nXjUphgKWHUwW3zqvFZ1qOXv
- r3egOdd+dZoaZU3bAqBT2enlxHuJjhkiPyDkcGRntp3Qg==
+Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EBAT=3A_failure_for_Enable_GuC_log_and_debug_er?=
+ =?utf-8?q?ror_state_capture_for_VF?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Fri, 04 Dec 2026 15:34:12 -0000
+Message-ID: <179639845234.42897.15586278324067374350@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
+In-Reply-To: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,107 +33,141 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tuesday, 24 November 2026 20:09 Thomas Hellstr=C3=B6m wrote:
-> The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
-> VRAM. In that case the bo may still carry a ttm_tt that was created
-> for its deferred placement, and it is left dangling on a bo whose new
-> resource doesn't use a ttm_tt.
->=20
-> Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
-> or its memory type manager doesn't use a ttm_tt.
->=20
-> ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
-> exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
-> export that instead.
->=20
-> Patch and commit message was drafted using an LLM.
->=20
-> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: <stable@vger.kernel.org> # v6.8+
-> Signed-off-by: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+--===============2632562065749486485==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
+== Series Details ==
 
-> ---
->  drivers/gpu/drm/ttm/ttm_bo_util.c | 20 ++++++++++++++++++++
->  include/drm/ttm/ttm_bo.h          | 15 ++-------------
->  2 files changed, 22 insertions(+), 13 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
-bo_util.c
-> index f9458a4d5a09..7f3459db596a 100644
-> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-> @@ -202,6 +202,26 @@ int ttm_bo_move_memcpy(struct ttm_buffer_object *bo,
->  }
->  EXPORT_SYMBOL(ttm_bo_move_memcpy);
-> =20
-> +/**
-> + * ttm_bo_move_null() - assign memory for a buffer object.
-> + * @bo: The bo to assign the memory to.
-> + * @new_mem: The memory to be assigned, or NULL.
-> + *
-> + * Free the current resource of @bo and assign @new_mem to it. If @new_m=
-em is
-> + * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
-> + * &struct ttm_tt, if any, is unpopulated and destroyed.
-> + */
-> +void ttm_bo_move_null(struct ttm_buffer_object *bo,
-> +		      struct ttm_resource *new_mem)
-> +{
-> +	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
-> +		ttm_bo_tt_destroy(bo);
-> +
-> +	ttm_resource_free(bo, &bo->resource);
-> +	ttm_bo_assign_mem(bo, new_mem);
-> +}
-> +EXPORT_SYMBOL(ttm_bo_move_null);
-> +
->  static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
->  {
->  	struct ttm_transfer_obj *fbo;
-> diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-> index 32791c4db2a9..d525e04893ed 100644
-> --- a/include/drm/ttm/ttm_bo.h
-> +++ b/include/drm/ttm/ttm_bo.h
-> @@ -356,19 +356,8 @@ static inline void ttm_bo_assign_mem(struct ttm_buff=
-er_object *bo,
->  	bo->resource =3D new_mem;
->  }
-> =20
-> -/**
-> - * ttm_bo_move_null - assign memory for a buffer object.
-> - * @bo: The bo to assign the memory to
-> - * @new_mem: The memory to be assigned.
-> - *
-> - * Assign the memory from new_mem to the memory of the buffer object bo.
-> - */
-> -static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
-> -				    struct ttm_resource *new_mem)
-> -{
-> -	ttm_resource_free(bo, &bo->resource);
-> -	ttm_bo_assign_mem(bo, new_mem);
-> -}
-> +void ttm_bo_move_null(struct ttm_buffer_object *bo,
-> +		      struct ttm_resource *new_mem);
-> =20
->  /**
->   * ttm_bo_unreserve
->=20
+Series: Enable GuC log and debug error state capture for VF
+URL   : https://patchwork.freedesktop.org/series/180547/
+State : failure
+
+== Summary ==
+
+CI Bug Log - changes from xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321_BAT -> xe-pw-180547v1_BAT
+====================================================
+
+Summary
+-------
+
+  **FAILURE**
+
+  Serious unknown changes coming with xe-pw-180547v1_BAT absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in xe-pw-180547v1_BAT, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
+
+  
+
+Participating hosts (13 -> 13)
+------------------------------
+
+  No changes in participating hosts
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in xe-pw-180547v1_BAT:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@xe_exec_fault_mode@invalid-va:
+    - bat-bmg-2:          [PASS][1] -> [DMESG-WARN][2]
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321/bat-bmg-2/igt@xe_exec_fault_mode@invalid-va.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180547v1/bat-bmg-2/igt@xe_exec_fault_mode@invalid-va.html
+
+  
 
 
+Build changes
+-------------
+
+  * IGT: IGT_9226 -> IGT_9227
+  * Linux: xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321 -> xe-pw-180547v1
+
+  IGT_9226: 9226
+  IGT_9227: 9227
+  xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321: 6c52f47aacb26f5876a49f010c8d5a97b7a9a321
+  xe-pw-180547v1: 180547v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180547v1/index.html
+
+--===============2632562065749486485==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
 
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Enable GuC log and debug error state capture for VF</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180547/">https://patchwork.freedesktop.org/series/180547/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180547v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180547v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321_BAT -&gt; xe-pw-180547v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with xe-pw-180547v1_BAT absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in xe-pw-180547v1_BAT, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in xe-pw-180547v1_BAT:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>igt@xe_exec_fault_mode@invalid-va:<ul>
+<li>bat-bmg-2:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321/bat-bmg-2/igt@xe_exec_fault_mode@invalid-va.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180547v1/bat-bmg-2/igt@xe_exec_fault_mode@invalid-va.html">DMESG-WARN</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9226 -&gt; IGT_9227</li>
+<li>Linux: xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321 -&gt; xe-pw-180547v1</li>
+</ul>
+<p>IGT_9226: 9226<br />
+  IGT_9227: 9227<br />
+  xe-6296-6c52f47aacb26f5876a49f010c8d5a97b7a9a321: 6c52f47aacb26f5876a49f010c8d5a97b7a9a321<br />
+  xe-pw-180547v1: 180547v1</p>
+
+</body>
+</html>
+
+--===============2632562065749486485==--
