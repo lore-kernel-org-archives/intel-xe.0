@@ -2,165 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEE6606A33C
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 14:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F857606A32D
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 14:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AJi94fh6
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=AAEe8/cv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E099510EC03;
-	Fri,  4 Dec 2026 13:59:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B2BD10EC03
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 13:59:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796392792; x=1827928792;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=ptzTPD5sACD034vVuI3KbaKzrHOdaytYTAxRGvc+A/0=;
- b=AJi94fh6z8Z4nZXZCb4PLRa+Ey78jcQ3obKLqY249TxPiQQy4de0rI0W
- YTBqjRHlv/yMnXvN5RRILsSD9weStRCUdrGd6New2hr8thhfhVVzWNZDZ
- 8mSGK4oAPZvmcXhLW2/Q95J3gKvEI90cbmiTpT44jEIrFhkfLerI8ECU3
- u2i88YihSb2eLM3Q/kOHUSArAFYui9WhJwgg9sbJmoQ0JUm0W2eULt5IF
- upkO/IkU8v/sRjf66HegUCWFrlZoGyiUHdSgbe8SpSRhMHq9QUmmm7wsp
- UhB1xNqk/JfnzA9JqBgxUARdoa+97CPgYO8fleSER30vJXXsPbXFy/X1L A==;
-X-CSE-ConnectionGUID: pfO7/cG7T1WzdbUq9b15bA==
-X-CSE-MsgGUID: OBCGvZl/S1aOCMQoJdAG7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5312232"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5312232"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 05:59:51 -0800
-X-CSE-ConnectionGUID: 4XAWlfM9TRqDZpE2b/udsw==
-X-CSE-MsgGUID: q9y2pEFoSk2zO5aJbiCrYA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13890954"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 05:59:51 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 05:59:50 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 05:59:50 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.30) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 05:59:49 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=doWZMhYn2vash3Az7fP6Q0ldasLvi+dD6wtEhW3TkJUmXC6p7/RgMog+aobje3lAQG4ShKrICuTBZgXIuOPokeIFFy6Y0yIIyZcw6myVrwUk6z6ZPoXBE3jNjaOLsz6OkMWogLBz6G2vRcfg3UXlXObzND0EUOo7uhgcPxTctL+wGOgDs9yaBfbt3JZ1HLmj4sruNeKlwBe3Ll1iCZ3tvUDcQgP5oZXqsERjaI92nGOiI3XhIzWX2nj9c+kv9M9QXd7DM37+0yJWq0QRmk7Xo4wKA29I0vahnXD/KIH9B6+Dssol3zichJdmJPjz0bzw5JlC24jz4GtHcOBmhG0b0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ptzTPD5sACD034vVuI3KbaKzrHOdaytYTAxRGvc+A/0=;
- b=yGjiA24mYaj40FUVE3NUxR0E5bAf4ibB30RKhneNNmcraUVHu02SirVz3ysePP0rw3ERyeM6GyKEuAwhi6xICst8kH33eYNk0DE2o8EufvST5a9yNZisb7NWD4pLtSbFYIOswGJ4wvC+6H6X18eP8n4o7vQFPJaMcvWcRbuSwb1KGCSLocYwYbwXSci5zG0WpyjZv7bqQ16Otb3JgALBnYoA7FfI0ZCgun5wuyobHtNg3PsVkGtKMuGNa3VeNAiRr5nLXzkVSDt+cBv9e1zT5L1YEZPSBFs7ou4I2f60zxqCrc8KvGTX8HAGxZ36KFKoKgA38p5XZy45+5Ik6Tcatw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB7862.namprd11.prod.outlook.com (2603:10b6:208:3dc::8)
- by CH3PR11MB875824.namprd11.prod.outlook.com (2603:10b6:610:361::14)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 13:59:48 +0000
-Received: from IA0PR11MB7862.namprd11.prod.outlook.com
- ([fe80::3b4e:43a6:6e22:22f]) by IA0PR11MB7862.namprd11.prod.outlook.com
- ([fe80::3b4e:43a6:6e22:22f%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 13:59:47 +0000
-Message-ID: <4f6f406a-b531-455f-8c76-863627fc9208@intel.com>
-Date: Fri, 4 Dec 2026 19:29:37 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drm/xe/ras: Suppress reports for repeated DB-ECC
- errors
-To: "Tauro, Riana" <riana.tauro@intel.com>
-CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
- <badal.nilawar@intel.com>, <karthik.poosa@intel.com>, <sk.anirban@intel.com>, 
- <raag.jadav@intel.com>, <himal.prasad.ghimiray@intel.com>,
- <tejas.upadhyay@intel.com>, <aravind.iddamsetty@linux.intel.com>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-References: <20261203103632.2379654-5-mallesh.koujalagi@intel.com>
- <20261203103632.2379654-8-mallesh.koujalagi@intel.com>
- <073be648-0779-40d3-8f69-518bcbf9e9d5@intel.com>
-Content-Language: en-US
-From: "Mallesh, Koujalagi" <mallesh.koujalagi@intel.com>
-In-Reply-To: <073be648-0779-40d3-8f69-518bcbf9e9d5@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA0PR01CA0074.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:ad::7) To IA0PR11MB7862.namprd11.prod.outlook.com
- (2603:10b6:208:3dc::8)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C517C112FA7;
+	Fri,  4 Dec 2026 14:04:44 +0000 (UTC)
+Received: from smtpout1.mo540.mail-out.ovh.net
+ (smtpout1.mo540.mail-out.ovh.net [51.210.91.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 802D6112FAD
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 14:04:38 +0000 (UTC)
+Received: from director3.derp.mail-out.ovh.net
+ (director3.derp.mail-out.ovh.net [79.137.60.223])
+ by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jgtXh6P1Wz455L;
+ Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Received: from director3.derp.mail-out.ovh.net
+ (director3.derp.mail-out.ovh.net. [127.0.0.1])
+ by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.58.197])
+ by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jgtXh5hSjz1xvf; Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.15])
+ (Authenticated sender: nat@pixelcluster.dev)
+ by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 0E3A59A177B;
+ Fri,  4 Dec 2026 14:04:36 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-111S005baf23f02-4b7a-429d-b6d8-28a11bdaa437,
+ C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp: 141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v6 05/35] drm/ttm: Support defragmentation moves
+Date: Fri, 04 Dec 2026 15:04:35 +0100
+Message-ID: <oSBtwxXhSwSj3ZfM2wEHwQ@pixelcluster.dev>
+In-Reply-To: <20261203202352.4153159-6-matthew.brost@intel.com>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-6-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB7862:EE_|CH3PR11MB875824:EE_
-X-MS-Office365-Filtering-Correlation-Id: ecb434d4-8166-4eb9-c71e-08df520edb6f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|376014|1800799024|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261009223027099003|261009221227099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: XqSGAptUGhiZs5oxltswhOWsqZwZ28lABd+hZLC481BRttmBiN2OdMGMgnGpZ7utOI4S9+5qtlwS3A9xHVZAa3wHrOnWHe31WAt9+WIpQ6CRwxm8yt/jDQqs3z98QAk6/V/ioeaTy+zMXXB47c8wIAnjE/yYWysxYEM7WwOlWZIFxskZ9n5IjP5Ivboy2MgmGW59SUdGy26gyp+sPeiGVIZDJ3GPf53F5hzlfjSWOKitpNFH0HeOXP8kJicsISjRkjBvPFGjXKkLxYaPTaTC/k1P5awm/5haMudRnILW2knVD4kO4oMYy28Y0R57Q9zPhwHBJYHEHNrLaU+iomE2O+CPLxLPnJnsrbtZAYk8ISLEQDPNKVUs+NQiJ1KxPElxjwmP1viw17jgYYQVlwGvdtkLKzJxyAP1RJuaxsgtmce5coLNEpcDRpEtOkjDOPTNyJS+6YQlYPCPFqlQVZSrVEG2P2U2S7MVNr/yfOj/WTgj4kKtN+QoqUHbloObW8+BC43Fth+mR5vaI0R2SBW4MDEXFEJNSl55PJapIOJ7M6PEdw/Z2QZhGywQy+AYKWCyn2yMUjlibJ8T0yVqwwrbmbIRTkMyylI5+Zmj/X8Mr3GgOhoVOQyIex2N97BfEDvNE2uI0WirmMS2dW2FRX3ri7QluC0IoeLAhlv89LjxdJw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA0PR11MB7862.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(261009221227099003)(11063799006)(4143699003)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WUxjdkJYT0E3SWc5V3NEKzVob2JLRDVXeTc3V0I0S0tqR2p6Y0NFT0NiKzhj?=
- =?utf-8?B?c01hNmIyNkRPcHJIUXhXb1FQbERQK0xvdXVKMVU4bVZHVElhQ0ljemRmMUhy?=
- =?utf-8?B?VWo3U0k1MGhaVlVYbU9iSmRrNVJRZGsyR283SFhpWlJHQ0VtS0trU1B5QkhK?=
- =?utf-8?B?eVUvM0lMdnRKdllwcnVqM2I4VG55Q2czWDFOK25SSWRqZngwRTRoclR0WVZP?=
- =?utf-8?B?cFlOaSthRWRKYlFncGFHcWt6VWtjZmNGSnJ4U09ZN0t2MWsrZjBjMmd6cHVZ?=
- =?utf-8?B?c2psTEFnODgwWXF0elNGclp2bTc5VEtjYU1BU2R4MHdjTEhFeW80aEJ0M3pK?=
- =?utf-8?B?aW9KRldVc1JzdTNYSXNhWmwxajB5RnJJK1pad0oyeFpIUXBBUmMrODhkVU85?=
- =?utf-8?B?cS9lVEx5dlFmTnpCWU1TUlpkQVozVXRET2Q5RnhNZ0dMV09yMHpYaXE3cTNW?=
- =?utf-8?B?czhPV2JMdXc3ajNpQ1pCZ3dUcVd5ZXEvK2lGaWxDMHRYOUVhckFWeHNHZkYx?=
- =?utf-8?B?SzR1ajM1cWhJbGVtazJydStRNGdBdGVtQld3L3UvSmN0dXQ2Njh6ZG5KVW9u?=
- =?utf-8?B?NzkvbDZydmNXaXMycytGdjVVb2YvVlZVSjNseEp5SDlHZGFvL0FPZjlTMVRG?=
- =?utf-8?B?NDZYbXpkMmRlbzVhbEc4UnExbXIvWXptOFNBTlVrcWw2ZHJieTB0RU81bnlH?=
- =?utf-8?B?eHI5cTZCTzFtRTY2eEt4ZHljbFBTYmhGNjhiWmZ0eWdUaXg3ZDBRQ01FaVpD?=
- =?utf-8?B?RVlEUDJQQjBvRVVsZ3h6SmVDMVNyL09Nc0JCRWJOaVl1VTBpbnVnMlk4aEJn?=
- =?utf-8?B?VUdXRnFhYUh6c2tLUUZ4VGZMTURMWEx1aEtwUytaaWpjcWpjYjNQUGcwVXA4?=
- =?utf-8?B?RFZVNmVjeFRMWWI0dlRNemsvd2R5Z1dkREVUWGM4UWpyTDBueTJwSno1aWk2?=
- =?utf-8?B?bkIzbHBGaUlReHhESklFT0hDNDVRZEE3MTZhL0NocDdMVWw1TmNpUHJaT21l?=
- =?utf-8?B?T0Z5RmNSQ2dDY01WazhiSnUrSUdlVitOUTlJNXU5R2t3OUsxS3F5NGQ3U0xJ?=
- =?utf-8?B?RHpLdFo5VDhPQmdFUE9EOUorWmFYWlpWaEQrLzlUV2thVFF3YlBwVHNURWNh?=
- =?utf-8?B?N29GeWVNcTRoRk9FcmxTZjQ2MmN1WnRkUS9Wc1pLVEQvbEpiQ1VuZXZlbXR0?=
- =?utf-8?B?MkNXQ2hBMGlUT2ZHSDcwdER2YVkxTTArVkRZMTZZZjl3citJalY1TWdGOFhJ?=
- =?utf-8?B?eDA4K1VYKzN5ZzJxUWdpVnh5UjBBemV5ekx3Zll5RVRwOEtiMmFvQmxWcXRV?=
- =?utf-8?B?OTNkaDQvZzAzMG5DQWpaU0dJSTU3RSs1cHhkVndBcVg3WFYyQnRvRS84TWVT?=
- =?utf-8?B?b0FYY3poT1hMTVdMUzdvTlJseDkrN21HUnU4TEpXV2k3QnlGU2NFTWNQb3g0?=
- =?utf-8?B?VnQ3RFd3ZVdPR01SeThLMzNiWDBlajI1U2Y1VHRYVWhOMVl1Z1VxQkpnS1RO?=
- =?utf-8?B?SW84ZTdsMmRyMjhuSVc2UzI1V3BSczNjMUFXbVVXVHMrZVhDUHVka0tPTzlX?=
- =?utf-8?B?MjJIMkptRWpIQTluU0prWVBkUnhJdGNsZGVNeVN4eWRnak5iV1pJNlJlT3d6?=
- =?utf-8?B?TkU4bmJLWUdtb2pjUWhZRE5FVWt2R2c5cEJYcHQ3RmMxUFVhOWZsZk9hemMw?=
- =?utf-8?B?dnQyMHZhZHRUbkpkSm5ybEtqZTdraERoSHR0YUk4MHF4YUR0R2M2MlBLeWgw?=
- =?utf-8?B?TzZDZC81OE41WWd6c3ZuNmdncXMzRGxLMUdZV2RtbDRwUHZQSnRPV2RJRUg3?=
- =?utf-8?B?ZUlyeGlRaEszRVJOOXJnZ3VkTFRBdlk1VmV6b00wUGF1cCtvRGpnR1VmZ0t4?=
- =?utf-8?B?bGNrdHVYYjBTeTRDQWV5WGdPOVdHQXhGRGFxZ2ZQTWNVZkdra2RhcjBvcVkv?=
- =?utf-8?B?NFNhTnlraWd5T1RNNEp5bjF3OVJhTDBSTFZ4NVQ1aWRHaGI5Z2FIUWw0MVNY?=
- =?utf-8?B?TzJzeWFtQXRTSkptb09JeTh1ZzlHU2U3bU15SzM4MnpYaFNLUDdkNXk5UXVh?=
- =?utf-8?B?ZEZteVdBRzlZYkFzdFBuandKRlB5QnVsQy8rNVk5S3ZrZ2NyWm80eE0wYnFa?=
- =?utf-8?B?R2p6c3hJQVloa3VxQWJqL2FYY3dubUdJcmkzSkljZ2xXZytJTkFZOVdIUTN5?=
- =?utf-8?B?Z0xwWndoZXNKUVN3V3crRzY2bkdNV2NpaTc4d2FxdlRLZWNKTEQ5QlBjWVdw?=
- =?utf-8?B?bklic0NQQ3hkM2Z6ejROU08wUDdUNHc0YVVKT2NldmMwRXNNSkl4MW1iMjMx?=
- =?utf-8?B?ejF6RllGSm1ZTVhDMlVRRHQyT1Q5NU14a2ZCL1ZGcUlDSE1Ka0plTkREc1NN?=
- =?utf-8?Q?Td/FuZ0gRhrrQUb4=3D?=
-X-Exchange-RoutingPolicyChecked: XU2r1t+OTnBlJKcKynj30hZVwfteJs2Oy9Hm5uu9m8NmZDaDpPC0L4WemtRVCEJIV8vWNodDvW3TtZqfCAWvRUOE3IWFQ4U4Np7X6pBiu0Z6bZmMNn/VsCiy1e7cROWU6P04vVwSFsFJF169+ZxYPIZVpIJ0O3WwMCjb+BFMFK/PO9Xy/+C/cvuM1lkLLkhoXiAKixDFpdzOF5t9GzrtdvjZwzmk464OGWZ8Muk3vAfdGa5N7vemvVE32NNSJygVEKWcNQoqEcCPYnsDfeYYDb/TbZ0Z/oNTs+bDhmaUuT7783fKRsWy5gsTx/xi2RMHfd5fSXJ0F+dEwuxrfxnVwg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ecb434d4-8166-4eb9-c71e-08df520edb6f
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB7862.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:59:47.6793 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KwLGosF0C15qrXfXFDvi+TNBvIhdWWKw/qd6FpizJre3+ORCISu+mvPqF/wB6mDBAqbtZ/2DceYRcJ9JLKwVwodR8zSLJSi53YxxVAzw/8E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB875824
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 14444169905836220732
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGEZxfeJ9QYFxuyXbn2v+2EUYb46Hrf0zyTNfp/13eTZpGYkB9KTmgb9OGOOFQh5QZfla3Y8BYdrsCBCXoGiGpu2xXSCmFxcm01Tt9t8lb/fwrYbsxIzQP+lMXSfEzXoj5vz5Wcfj9otonTl6eeUdevTPuy8dzSwWLoyx/ofzxuawV7le1UsBGDzAJ1qoIo0E2FnCsw735PHP5n+8ZygDufvdvNXUiFSdOpBi2NVzaiskjk1/SsqlNpiFQRAU86LQmZ/bq5M6dpYSPmz3hk+A9/HHQiIKLwVGS2eq7b2HntDURwMnKwtWBrhPQ+VoxhX/muuyS1JpB0jqogBv1H2f8YtRL6IOoP46Z1qM7TZu58qOrwXMS21Sx1a/CSVi5VxetuS5DV59MaHlybxhMM4Fpa/Jry5dwPqShed17BMvx6AUlsGwwfHBL/9tYa9z9QDbKb1clBSC3NEx/gOUPMq6ihT3fvEcwQSSOc8rlnvpbH/elkwuNZfXBzQ6xVJCHihXNhdnGUxzu7bfkG3TkWAvGkvMZ1z1HuZiWV4kze97EduW5+0dF2o93b4DjBvtIwgvR+4x0w2F4LEhTBwpnFFGfF43BKuwTHtb0PpPG+TRO/Sxwu0BgPxsNdf5vauLP1t/mL7n57MeHN3qecCQUR8L6GiJl4XfEdukID6O5R5vYV4g
+DKIM-Signature: a=rsa-sha256; bh=klPBJNfGeOSvXkoYxsMXwe75xYmvLb3KX+HYk6b054E=; 
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From;
+ s=ovhmo-selector-1; t=1796393077; v=1;
+ b=AAEe8/cvK2wgwsKRgr7DLm+uqHWp4G/tGSi9V284Rv3UKMfkND2Pm1Ly2o+QpFpgjltaz/ua
+ 6BhuXdwhRQ8O2eCDp0ravtSiQK5nmlPqgIu0FEdmfBLEpkhMnEkFvFHbew4JFDmQLrjHxZ2X/y3
+ dqR+60unRUUoG7d+amG1rfVWWe5GocsAKj2BmrztuIXx2F4L+PVb1UfeeQ2LszWZs2lNB+orbks
+ vXDzw7ThKeVpn3UXqYgAi1CW0IAYu9VOfdEz5EC2lIRG3k51wGiZvWJ+ZxwdWnPAFbt7vwM2Tqc
+ m4vE9HkxnMgBtHoN/3ZklU61uA4Hbll0cHXZKOO8fX9Vg==
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -171,173 +76,379 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> Add infrastructure to let a driver re-back an already-resident BO with
+> fresh pages (e.g. at a more beneficial order) by reusing the normal move
+> machinery.
+>=20
+> Add ctx->defrag, which makes ttm_bo_validate() skip the "current
+> resource already compatible" short-circuit so a move is forced even when
+> placement is unchanged. In ttm_bo_handle_move_mem(), when defragging a
+> populated BO, stash the old tt, create and populate a fresh one
+> (allocating new backing), and hand the old tt to the driver move
+> callback via bo->defrag_old_tt for copying. On success the old tt is
+> unpopulated and freed; if populate or the move fails, the freshly
+> allocated backing is discharged and the BO is restored to its original
+> tt and placement.
+>=20
+> The old tt is handed off through bo->defrag_old_tt (reservation-lock
+> protected) rather than the operation context. The pointer describes BO
+> state for the duration of the move, so keeping it on the buffer object
+> is better layering and lets ttm_bo_move_accel_cleanup() pick it up.
+>=20
+> Because a defrag move commonly fails (beneficial-order pages are often
+> unavailable) and then leaves the BO untouched on its original backing,
+> defer ttm_bo_unmap_virtual() for the defrag case until the new backing
+> has been populated and the move is about to commit. Ordinary moves still
+> unmap up front. This avoids needlessly zapping and refaulting every
+> userspace mapping on the common failure path where nothing moved.
+>=20
+> Teach ttm_bo_move_accel_cleanup()'s ghost path about defrag: instead of
+> tearing the move's source tt down synchronously, hand bo->defrag_old_tt
+> to the ghost object so it is kept populated until the copy fence signals
+> and then unbound and destroyed asynchronously, while the BO keeps its
+> new tt. This lets a driver pipeline defrag teardown behind the GPU copy
+> rather than blocking on it.
+>=20
+> This is driver-opt-in and a no-op unless ctx->defrag is set.
+>=20
+> v4:
+>  - Single unmap (Niranjana)
+>  - Warn on defrag_old_tt in TTM memcpy (Niranjana)
+>  - comment around -ENOMEM in ttm_pool_iter_lower_order (Niranjana)
+>  - warn on defrag in ttm_bo_bounce_temp_buffer (Niranjana)
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
+> ---
+>  drivers/gpu/drm/ttm/ttm_bo.c      | 90 ++++++++++++++++++++++++++++---
+>  drivers/gpu/drm/ttm/ttm_bo_util.c | 18 +++++--
+>  drivers/gpu/drm/ttm/ttm_pool.c    | 10 +++-
+>  include/drm/ttm/ttm_bo.h          | 17 ++++++
+>  4 files changed, 123 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
+> index 53c68e29ebc2..a32b78c80989 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo.c
+> @@ -125,49 +125,119 @@ static int ttm_bo_handle_move_mem(struct ttm_buffe=
+r_object *bo,
+>  {
+>  	struct ttm_device *bdev =3D bo->bdev;
+>  	bool old_use_tt, new_use_tt;
+> +	bool defrag;
+>  	int ret;
+> =20
+>  	old_use_tt =3D !bo->resource || ttm_manager_type(bdev, bo->resource->me=
+m_type)->use_tt;
+>  	new_use_tt =3D ttm_manager_type(bdev, mem->mem_type)->use_tt;
+> =20
+> -	ttm_bo_unmap_virtual(bo);
+> +	/*
+> +	 * Only the BO that is the actual defrag target (moved in place via
+> +	 * ttm_bo_validate(), evict =3D=3D false) is being defragmented. The sa=
+me
+> +	 * ctx->defrag is threaded into evictions triggered while allocating
+> +	 * that target's new backing (ttm_bo_evict_alloc()), so guard against
+> +	 * an unrelated victim BO (evict =3D=3D true) being misclassified as a
+> +	 * defrag move and needlessly reallocating its backing.
+> +	 */
+> +	defrag =3D ctx->defrag && !evict && new_use_tt && bo->ttm &&
+> +		 ttm_tt_is_populated(bo->ttm);
 
-On 03-12-2026 06:57 pm, Tauro, Riana wrote:
->
-> On 03-12-2026 16:06, Mallesh Koujalagi wrote:
->> Repeated DB-ECC errors can be reported for pages that have already been
->> hard-offlined. Such errors are not actionable, but they still generate
->> log messages, error events, and CPER records.
->>
->> Skip reporting when a repeated error on a hard-offlined page is handled
->> successfully. Continue reporting when page offlining is disabled or
->> error handling fails.
->>
->> Cc: Raag Jadav <raag.jadav@intel.com>
->> Cc: Riana Tauro <riana.tauro@intel.com>
->> Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->> Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
->> Suggested-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
->> Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
->> ---
->> v2:
->> - Remove info log from xe_ras_process_errors(). (Riana)
->> ---
->>   drivers/gpu/drm/xe/xe_ras.c | 39 +++++++++++++++++++++++--------------
->>   1 file changed, 24 insertions(+), 15 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
->> index df1e3901b4e0..645ff6363444 100644
->> --- a/drivers/gpu/drm/xe/xe_ras.c
->> +++ b/drivers/gpu/drm/xe/xe_ras.c
->> @@ -654,12 +654,16 @@ static u8 handle_soc_internal_errors(struct 
->> xe_device *xe, struct xe_ras_error_a
->>       return XE_RAS_RECOVERY_ACTION_RESET;
->>   }
->>   -static u8 handle_device_memory_errors(struct xe_device *xe, struct 
->> xe_ras_error_array *arr)
->> +static u8 handle_device_memory_errors(struct xe_device *xe, struct 
->> xe_ras_error_array *arr,
->> +                      bool *quiet)
->>   {
->>       struct xe_ras_memory_error *info = (void *)arr->details;
->>       u8 cper_sev = ras_sev_to_cper_sev(arr->counter.common.severity);
->> +    bool recurrent;
->>       int ret;
->>   +    *quiet = false;
->
-> you are already setting quiet to false in caller.
-Good catch!!, will remove it.
->
->> +
->>       /*
->>        * For memory errors, the recovery action depends on the error 
->> category
->>        *
->> @@ -694,11 +698,18 @@ static u8 handle_device_memory_errors(struct 
->> xe_device *xe, struct xe_ras_error_
->>               break;
->>           }
->>   +        /* Check if the page was already hard-offlined */
->> +        recurrent = xe_ras_get_enable_vram_page_offline(xe) &&
->> +                page_is_hard_offlined(xe, info->sw_address);
->
-> Afaiu, address will be added to the list only if page offlining is 
-> enabled.
-> First check is unnecessary
-Ok.
->
->>           ret = handle_page_offline(xe, info->sw_address, true);
->> -        xe_log_comp(xe, ret ? cper_sev : CPER_SEV_INFORMATIONAL,
->> -                DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
->> -                "Double-bit ECC error detected at sw address 0x%llx\n",
->> -                info->sw_address);
->
-> Please move this log to handle_page offline as mentioned in previous rev
+If ctx->defrag && !evict, any other part of this condition failing is
+invalid and means a driver bug, doesn't it?
 
-As we discussed offline, will set 'quiet' flag in handle_page_offline(), 
-based on that CPER logs going to emit.
+	defrag =3D ctx->defrag && !evict;
 
-Keeping log here make cleaner approach.
+	if (defrag && WARN_ON(!new_use_tt || !bo->ttm || !ttm_tt_is_populated(bo->=
+ttm))
+		return -EINVAL;
 
->
->> +
->> +        /* Suppress reporting for repeated errors on hard-offlined 
->> pages */
->> +        *quiet = recurrent && !ret;
->> +        if (!*quiet)
->> +            xe_log_comp(xe, ret ? cper_sev : CPER_SEV_INFORMATIONAL,
->> +                    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
->> +                    "Double-bit ECC error detected at sw address 
->> 0x%llx\n",
->> +                    info->sw_address);
->>           /*
->>            * Wedge the device with a bus reset for errors that 
->> require SBR to recover.
->>            * TODO: Trigger SBR using pci_reset_bus
->> @@ -892,6 +903,7 @@ enum xe_ras_recovery_action 
->> xe_ras_process_errors(struct xe_device *xe)
->>               struct xe_ras_error_array *arr = &response.arr[i];
->>               enum xe_ras_recovery_action action;
->>               u8 component, severity;
->> +            bool quiet = false;
->>                 component = arr->counter.common.component;
->>               severity = arr->counter.common.severity;
->> @@ -899,15 +911,6 @@ enum xe_ras_recovery_action 
->> xe_ras_process_errors(struct xe_device *xe)
->>               if (!ras_counter_is_valid(xe, &arr->counter))
->>                   continue;
->>   -            xe_info(xe, "[RAS]: %s %s detected\n", 
->> comp_to_str(component),
->> -                sev_to_str(severity));
->> -
->> -            /* Send event once per component */
->> -            if (!(sent & BIT(component))) {
->> -                sent |= BIT(component);
->> -                ras_send_error_event(xe, severity, component);
->> -            }
->> -
->>               switch (component) {
->>               case XE_RAS_COMP_CORE_COMPUTE:
->>                   action = handle_core_compute_errors(xe, arr);
->> @@ -916,7 +919,7 @@ enum xe_ras_recovery_action 
->> xe_ras_process_errors(struct xe_device *xe)
->>                   action = handle_soc_internal_errors(xe, arr);
->>                   break;
->>               case XE_RAS_COMP_DEVICE_MEMORY:
->> -                action = handle_device_memory_errors(xe, arr);
->> +                action = handle_device_memory_errors(xe, arr, &quiet);
->>                   break;
->>               case XE_RAS_COMP_FABRIC:
->>                   xe_log_comp(xe, ras_sev_to_cper_sev(severity), FABRIC,
->> @@ -929,6 +932,12 @@ enum xe_ras_recovery_action 
->> xe_ras_process_errors(struct xe_device *xe)
->>                   break;
->>               }
->>   +            /* Send event once per component, except for quiet 
->> repeats */
->> +            if (!quiet && !(sent & BIT(component))) {
->> +                sent |= BIT(component);
->> +                ras_send_error_event(xe, severity, component);
->> +            }
->
-> As mentioned in previous revision and offline discussion. This is not 
-> right. It will skip event for other errors
-> like Punit or CSC since error_event has wedge check.
->
-> Maybe you should move the error event to per-class handlers like cper
+(or WARN_ON_ONCE, see below)
 
-Yes, will handle ras_send_error_event() function in SOC/Device memory 
-cases properly.
+> =20
+>  	/*
+>  	 * Create and bind a ttm if required.
+>  	 */
+> =20
+>  	if (new_use_tt) {
+> +		struct ttm_tt *defrag_old_tt =3D NULL;
+> +
+> +		/*
+> +		 * For a defrag move, stash the current populated tt and force a
+> +		 * fresh one to be created and populated (at beneficial order).
+> +		 * The old tt is handed to the driver move callback to copy the
+> +		 * contents from, and freed once the move completes.
+> +		 */
+> +		if (defrag) {
+> +			defrag_old_tt =3D bo->ttm;
+> +			bo->ttm =3D NULL;
+> +		}
+> +
+>  		/* Zero init the new TTM structure if the old location should
+>  		 * have used one as well.
+>  		 */
+> -		ret =3D ttm_tt_create(bo, old_use_tt);
+> -		if (ret)
+> +		ret =3D ttm_tt_create(bo, old_use_tt && !defrag_old_tt);
+> +		if (ret) {
+> +			if (defrag_old_tt)
+> +				bo->ttm =3D defrag_old_tt;
+>  			goto out_err;
+> +		}
+> =20
+> -		if (mem->mem_type !=3D TTM_PL_SYSTEM) {
+> +		if (defrag_old_tt || mem->mem_type !=3D TTM_PL_SYSTEM) {
+>  			ret =3D ttm_bo_populate(bo, ctx);
+> -			if (ret)
+> +			if (ret) {
+> +				/*
+> +				 * Discharge the freshly allocated backing and
+> +				 * leave the BO on its original tt/placement.
+> +				 */
+> +				if (defrag_old_tt) {
+> +					ttm_tt_destroy(bo->bdev, bo->ttm);
+> +					bo->ttm =3D defrag_old_tt;
+> +				}
+>  				goto out_err;
+> +			}
+>  		}
+> +
+> +		bo->defrag_old_tt =3D defrag_old_tt;
+>  	}
+> =20
+>  	ret =3D dma_resv_reserve_fences(bo->base.resv, 1);
+>  	if (ret)
+>  		goto out_err;
+> =20
+> +	/*
+> +	 * Only tear down mappings after populate succeeds, as population can
+> +	 * commonly fail during defragmentation moves.
+> +	 */
+> +	ttm_bo_unmap_virtual(bo);
+> +
+>  	ret =3D bdev->funcs->move(bo, evict, ctx, mem, hop);
+>  	if (ret) {
+> -		if (ret =3D=3D -EMULTIHOP)
+> +		if (ret =3D=3D -EMULTIHOP) {
+> +			/*
+> +			 * A defrag move targets the BO's current placement and
+> +			 * must complete in a single hop. A driver requesting a
+> +			 * bounce here is unsupported: restore the original
+> +			 * backing and fail the defrag rather than retrying the
+> +			 * multihop with ctx->defrag still set, which would
+> +			 * misclassify the bounce as another defrag move and
+> +			 * overwrite/leak bo->defrag_old_tt.
+> +			 */
+> +			if (unlikely(defrag)) {
+> +				WARN_ON_ONCE(1);
 
-Thanks,
+Here you use WARN_ON_ONCE (which, btw, could probably be folded into the if=
+ like so:)
 
--/Mallesh
+		if (WARN_ON_ONCE(defrag))
 
->
-> Thanks
-> Riana
->
->> +
->>               /* Process and log all errors and then trigger highest 
->> recovery action */
->>               if (action > final_action)
->>                   final_action = action;
+which should imply unlikely()
+
+> +				ret =3D -EINVAL;
+> +				goto out_err;
+> +			}
+>  			return ret;
+> +		}
+>  		goto out_err;
+>  	}
+> =20
+> +	if (bo->defrag_old_tt) {
+> +		ttm_tt_unpopulate(bo->bdev, bo->defrag_old_tt);
+> +		ttm_tt_destroy(bo->bdev, bo->defrag_old_tt);
+> +		bo->defrag_old_tt =3D NULL;
+> +	}
+> +
+>  	ctx->bytes_moved +=3D bo->base.size;
+>  	return 0;
+> =20
+>  out_err:
+> -	if (!old_use_tt)
+> +	if (bo->defrag_old_tt) {
+> +		/* Failed defrag move: restore the original backing. */
+>  		ttm_bo_tt_destroy(bo);
+> +		bo->ttm =3D bo->defrag_old_tt;
+> +		bo->defrag_old_tt =3D NULL;
+> +	} else if (!old_use_tt) {
+> +		ttm_bo_tt_destroy(bo);
+> +	}
+> =20
+>  	return ret;
+>  }
+> @@ -339,6 +409,10 @@ static int ttm_bo_bounce_temp_buffer(struct ttm_buff=
+er_object *bo,
+>  	struct ttm_resource *hop_mem;
+>  	int ret;
+> =20
+> +	/* We shouldn't be bouncing temp buffers during a defrag */
+> +	if (WARN_ON(ctx->defrag))
+> +		return -EINVAL;
+
+but here you use WARN_ON without ONCE. Any reason for that mismatch?
+I get not wanting to spam the journal on every move if something in the
+driver is busted, but then we should be consistent.
+
+> +
+>  	hop_placement.num_placement =3D 1;
+>  	hop_placement.placement =3D hop;
+> =20
+> @@ -1090,7 +1164,7 @@ int ttm_bo_validate(struct ttm_buffer_object *bo,
+>  	force_space =3D false;
+>  	do {
+>  		/* Check whether we need to move buffer. */
+> -		if (bo->resource &&
+> +		if (bo->resource && !ctx->defrag &&
+>  		    ttm_resource_compatible(bo->resource, placement,
+>  					    force_space))
+>  			return 0;
+> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
+bo_util.c
+> index 8c5de3a0506f..21a25048d64d 100644
+> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
+> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+> @@ -161,7 +161,7 @@ int ttm_bo_move_memcpy(struct ttm_buffer_object *bo,
+>  	bool clear;
+>  	int ret =3D 0;
+> =20
+> -	if (WARN_ON(!src_mem))
+> +	if (WARN_ON(!src_mem) || WARN_ON(bo->defrag_old_tt))
+>  		return -EINVAL;
+> =20
+>  	src_man =3D ttm_manager_type(bdev, src_mem->mem_type);
+> @@ -653,10 +653,22 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_o=
+bject *bo,
+>  	 * bo to be unbound and destroyed.
+>  	 */
+> =20
+> -	if (dst_use_tt)
+> +	if (bo->defrag_old_tt) {
+> +		/*
+> +		 * Defrag move: @bo already points at the freshly allocated,
+> +		 * beneficial-order tt that the move copied into. Hand the old
+> +		 * tt (the move's source) to the ghost so it is kept populated
+> +		 * until @fence signals and then unbound and destroyed, instead
+> +		 * of being torn down synchronously. @bo keeps its new tt.
+> +		 */
+> +		ghost_obj->ttm =3D bo->defrag_old_tt;
+> +		ghost_obj->defrag_old_tt =3D NULL;
+
+ghost_obj->defrag_old_tt needs to be in ttm_bo_transfer.
+(I really need to get around to the per-member-copy TODO there, I don't
+like this footgun at all)
+
+> +		bo->defrag_old_tt =3D NULL;
+> +	} else if (dst_use_tt) {
+>  		ghost_obj->ttm =3D NULL;
+> -	else
+> +	} else {
+>  		bo->ttm =3D NULL;
+> +	}
+> =20
+>  	dma_resv_unlock(&ghost_obj->base._resv);
+>  	ttm_bo_put(ghost_obj);
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index a053d78191f6..182e84efcd92 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -875,9 +875,17 @@ static int ttm_pool_iter_lower_order(struct ttm_pool=
+_alloc_iter *it)
+>  	 * pages. Record it so the driver can later try to defragment the object
+>  	 * back to beneficial order.
+>  	 */
+> -	if (it->beneficial_order && it->order =3D=3D it->beneficial_order)
+> +	if (it->beneficial_order && it->order =3D=3D it->beneficial_order) {
+>  		it->tt->page_flags |=3D TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+> =20
+> +		/*
+> +		 * If we are defragmenting, we only want beneficial_order, so
+> +		 * any failure is treated as -ENOMEM.
+> +		 */
+> +		if (it->ctx->defrag)
+> +			return -ENOMEM;
+> +	}
+> +
+>  	it->order--;
+>  	it->page_caching =3D it->tt->caching;
+>  	it->allow_pools =3D true;
+> diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+> index cd3d3980dbce..c5205b8e8f10 100644
+> --- a/include/drm/ttm/ttm_bo.h
+> +++ b/include/drm/ttm/ttm_bo.h
+> @@ -135,6 +135,16 @@ struct ttm_buffer_object {
+>  	 * reservation lock.
+>  	 */
+>  	struct sg_table *sg;
+> +
+> +	/**
+> +	 * @defrag_old_tt: Used internally during a defrag move to hand the BO's
+> +	 * previous, populated struct ttm_tt to the driver's move callback so
+> +	 * that it can copy the contents into the freshly allocated
+> +	 * beneficial-order backing. Set by TTM, consumed by the driver; the old
+> +	 * tt is freed (or restored on failure) by TTM once the move completes.
+> +	 * Protected by the reservation lock.
+> +	 */
+> +	struct ttm_tt *defrag_old_tt;
+
+=46WIW, I don't exactly love stashing temporary state in BO members like
+this.
+
+We already have the "evict" being passed around in a similar way as
+defrag_old_tt needs to be passed around, i.e. given to the move_notify
+callback and then passed to accel_cleanup.
+
+Maybe we could refactor the move_notify callback to take a some kind of
+"notify data" struct that contains these kinds of parameters and then
+add defrag_old_tt there?
+
+Natalie
+
+>  };
+> =20
+>  #define TTM_BO_MAP_IOMEM_MASK 0x80
+> @@ -194,6 +204,13 @@ struct ttm_operation_ctx {
+>  	 * reclaim/compaction before falling back to a smaller order anyway.
+>  	 */
+>  	bool beneficial_reclaim_backoff;
+> +	/**
+> +	 * @defrag: Defragmentation pass. Attempt a move even when the bo's
+> +	 * current resource is already compatible with the requested placement,
+> +	 * so that the backing store can be reallocated at the pool's beneficial
+> +	 * order.
+> +	 */
+> +	bool defrag;
+>  	/**
+>  	 * @resv: Reservation object to be used together with
+>  	 * @allow_res_evict.
+>=20
+
+
+
+
