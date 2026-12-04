@@ -2,63 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2246C606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 23:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15E0606A32D
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HdfT32cV
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X40bWhqG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CD61710ECF0;
-	Fri,  4 Dec 2026 23:41:26 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7C0610ECF0;
- Fri,  4 Dec 2026 23:41:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9B0C91131E4;
+	Fri,  4 Dec 2026 23:42:39 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9390B1131C7
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:33 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-93f2373e9b4so176967285a.1
+ for <intel-xe@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796427681; x=1827963681;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=WCMujbkyIDIsmZ0jGQxXHGDdL56RvYZiusoaM+PfWZ8=;
- b=HdfT32cVVRY6M57GZX3FUxFgoIzHHCYlc1HbylG94vKI2SEosoLUln7N
- 4UXLtMIPn0SaLLg2rt8K1o4FQrieRRq6XnvTx8XBW09yVRzxsVxBU1jkg
- kfvkdchvmslGJThgTTcLEtY5H4nxBPEsXcUVj4O9yQjWWvMoIcbcTw1F+
- EvdRZ0wXCNoijrEZ+ZiCCwDnz5ONVmrrT5WoK6zNOfiP0kaCnzskWX6YL
- fZXxdsBnciiS0llMLe1/V9EllE3zvMKlm9vza3QCLJgqR7dGCCagBVpmQ
- 7RbkzD1xG4O6Tdf1hR7RKzPn1SW8YWQXV0yb4xWApgwmapiCqcuHnd4jt g==;
-X-CSE-ConnectionGUID: QnB2yqx1TZmSkEcQXXA0uw==
-X-CSE-MsgGUID: ZgEq1ZkjQNWYkXbg8/NQTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5436769"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5436769"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 15:41:20 -0800
-X-CSE-ConnectionGUID: igZIISzQSzC1Vj4zMygo7A==
-X-CSE-MsgGUID: 7xQZ1GNLRm+R1fegn0OQRA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="15840600"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.245.100])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 15:41:19 -0800
-Date: Sat, 5 Dec 2026 01:41:15 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
-Cc: g@dev-417, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH 4/9] drm/i915/fdi: Pass the full atomic state to
- ilk_check_fdi_lanes()
-Message-ID: <axNPm2B3tLtA6Lpi@intel.com>
-References: <20261123225139.23087-1-ville.syrjala@linux.intel.com>
- <20261123225139.23087-5-ville.syrjala@linux.intel.com>
- <7qisebhjww4jknaafuchto4byxn3dr3xxpraihzgx2dcovxtex@oas4l2hevg5a>
+ d=google.com; s=20260707; t=1796427752; x=1797032552;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
+ b=X40bWhqGUQ2vhTTm50+X6RXTVvibqAgYImZpVnJm/IGizGcmbPdB4eXH6oyf/38ZAl
+ Fces0i736zQDb6OKYPArs/u37gDCg5iz6RLQS2i36BHKeAKz7fY6aZ1W6/A5Gg22STm0
+ M3Vy2OdWUpwKpMkQNTJtgVBnG+PIoLRR0Mff92F+zP8qF2WyFfDX6V6Yr2iQM+1LDuAU
+ DDADPefL1z4NhwOFTc7ceJZPn45tmuEEYTVWQM9gxmq49IVVfZnXQraSjnj2RZUdivUd
+ Soik2tv7wsYaxL3LWimJgK0XxbJ5Oh0+bmemivQQZdTLUbSFmqX6IH6tBl+l3eHmqEJq
+ nSbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796427752; x=1797032552;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
+ b=nKUTjn0FvRl/v5gVr31s7GGUTYi7HDYygZEN2Tnbdi0FM3fIVQY4DTnsyQ+u4by+bA
+ f5MJlC79svAK1F5+629pQGPZJoYLuDjkXIDAq+PcWQ8TBHlnAcrDe8KqgFi2Vf6Y9qh+
+ 55W+rATC7GUlVdj29weIk/LC7FfyGgnW6ZZrHpe2KiDuevdWJzd57A58a8S0A40mOAUM
+ N+Tdqo2CcIZXN5XrDmqeKqNgF0owR19rkYD8gGMSUJSh/sJ2Xvk3n74nk2WIL1ouJOH6
+ k7JLnWQDQdKVPzJ3NwWE/npPpK0XdxxCYA4BTL3KEhNzLek55iKDpNC+wqHGhhI79P7z
+ LSPw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErExgUqc0xXdhWPRA3RK8OV1oT0CAYeqSiVS6tE4qycX3UikxQwe3LjoFUwU8kUeKO6bJrpM6SZ6Ng==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+mS1O35b5abAFjuwZIp4IaxqQvSbcvuZzqGKIppFGQM7i5sSkQ
+ bCC7x3ykLfdDb3cSIcGX3Iwa0aGY4mGE2OCzoglKBTpJkR5KPy83HG48BSBdVMo3FMS7JZrmpEu
+ xLWASsAUDdC9YzA==
+X-Received: from qknvm2.prod.google.com ([2002:a05:620a:7182:b0:949:5752:bf6d])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:488f:b0:949:74d8:470e with SMTP id
+ af79cd13be357-94a8268864emr589527985a.5.1796427752202; 
+ Fri, 04 Dec 2026 15:42:32 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:31 -0500
+In-Reply-To: <20261111160814.21326-4-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7qisebhjww4jknaafuchto4byxn3dr3xxpraihzgx2dcovxtex@oas4l2hevg5a>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Mime-Version: 1.0
+References: <20261111160814.21326-1-mwen@igalia.com>
+ <20261111160814.21326-4-mwen@igalia.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204234231.2131404-1-gildekel@google.com>
+Subject: Re: [PATCH v5 03/15] drm/atomic: only add states of active or
+ transient active colorops
+From: Gil Dekel <gildekel@google.com>
+To: Melissa Wen <mwen@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Sean Paul <sean@poorly.run>, airlied@gmail.com, 
+ simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
+ alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
+ daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
+ Xaver Hugl <xaver.hugl@gmail.com>,
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
+ freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
+ John Harrison <John.Harrison@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,186 +90,67 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 09:03:21PM +0100, Michał Grzelak wrote:
-> On Tue, Nov 24, 2026 at 12:51:34AM GMT, Ville Syrjala wrote:
-> > From: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> > 
-> > ilk_check_fdi_lanes() is currently using the crtc_state_uapi.state
-> > footgun. Get rid of it by passing the full atomic state all the
-> > way from the top.
-> > 
-> > The crtc_state->uapi.state pointer is only valid up to
-> > swap_state() after which it becomes NULL. Thus any code
-> > using it cannot be reused between atomic_check() and
-> > atomic_commit(). It's best if people just forget that
-> > the pointer even exists. Then they are forced to pass in
-> > the atomic state explicitly, thus guaranteeing its existence.
-> > 
-> > And while there, let's also eliminate all the redundant function
-> > parameters. All we need is the overall state, the crtc, and the
-> > one output parameter.
-> > 
-> > Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> > ---
-> >  drivers/gpu/drm/i915/display/intel_fdi.c | 22 +++++++++++-----------
-> >  1 file changed, 11 insertions(+), 11 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/i915/display/intel_fdi.c b/drivers/gpu/drm/i915/display/intel_fdi.c
-> > index c170d3104e4c..2a823494f8b2 100644
-> > --- a/drivers/gpu/drm/i915/display/intel_fdi.c
-> > +++ b/drivers/gpu/drm/i915/display/intel_fdi.c
-> > @@ -182,13 +182,16 @@ static int pipe_required_fdi_lanes(struct intel_crtc_state *crtc_state)
-> >  	return 0;
-> >  }
-> >  
-> > -static int ilk_check_fdi_lanes(struct intel_display *display, enum pipe pipe,
-> > -			       struct intel_crtc_state *pipe_config,
-> > +static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
-> > +			       struct intel_crtc *crtc,
-> >  			       enum pipe *pipe_to_reduce)
-> >  {
-> > -	struct drm_atomic_commit *state = pipe_config->uapi.state;
-> > -	struct intel_crtc *other_crtc;
-> > +	struct intel_display *display = to_intel_display(state);
-> > +	const struct intel_crtc_state *pipe_config =
-> > +		intel_atomic_get_new_crtc_state(state, crtc);
-> >  	struct intel_crtc_state *other_crtc_state;
-> > +	struct intel_crtc *other_crtc;
-> > +	enum pipe pipe = crtc->pipe;
-> 
-> not part of this patch, but would it make sense to rename pipe_config
-> into like crtc_state? Especially that just beneath there are
-> other_crtc_state and other_crtc.
+Hi Melissa,
 
-Yeah, we should finish that rename, across the whole driver. Feel
-free to go at it. I think one patch per file should be a decent
-approach.
+Checked this against i915/xe (including intel_load_detect's
+drm_atomic_add_affected_planes() call) and it looks good there. A few
+small comments inline.
 
-> 
-> also not part of this patch, but do you think it would harm to sprinkle
-> intel_fdi.c with a handful of newlines before return statements? I mean:
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_fdi.c b/drivers/gpu/drm/i915/display/intel_fdi.c
-> index eecd2ddb24a1c..4023ebb30a477 100644
-> --- a/drivers/gpu/drm/i915/display/intel_fdi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_fdi.c
-> @@ -202,6 +202,7 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
->                 drm_dbg_kms(display->drm,
->                             "invalid fdi lane config on pipe %c: %i lanes\n",
->                             pipe_name(pipe), pipe_config->fdi_lanes);
-> +
->                 return -EINVAL;
->         }
-> 
-> @@ -210,6 +211,7 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
->                         drm_dbg_kms(display->drm,
->                                     "only 2 lanes on haswell, required: %i lanes\n",
->                                     pipe_config->fdi_lanes);
-> +
->                         return -EINVAL;
->                 } else {
->                         return 0;
-> @@ -237,14 +239,17 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
->                         drm_dbg_kms(display->drm,
->                                     "invalid shared fdi lane config on pipe %c: %i lanes\n",
->                                     pipe_name(pipe), pipe_config->fdi_lanes);
-> +
->                         return -EINVAL;
->                 }
-> +
->                 return 0;
->         case PIPE_C:
->                 if (pipe_config->fdi_lanes > 2) {
->                         drm_dbg_kms(display->drm,
->                                     "only 2 lanes on pipe %c: required %i lanes\n",
->                                     pipe_name(pipe), pipe_config->fdi_lanes);
-> +
->                         return -EINVAL;
->                 }
-> 
-> @@ -262,9 +267,11 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
-> 
->                         return -EINVAL;
->                 }
-> +
->                 return 0;
->         default:
->                 MISSING_CASE(pipe);
-> +
->                 return 0;
->         }
->  }
+> Only consider affected colorop states those that are part of an active
+> color pipeline or a pipeline that is about to be activated or
+> deactivated in the same atomic commit, i.e., colorop is in the chain of
+> old/new plane color pipeline property. To cover color_pipeline
+> deactivation, remove the condition for plane_state->color_pipeline.
+>
+> Signed-off-by: Melissa Wen <mwen@igalia.com>
 
-I suppose an empty line before return is the usual style. Since
-this code doesn't see a lot of churn it'd probably OK to do without
-too much risk of annoying conflicts.
+Should this carry a Fixes tag for the earlier commit adding affected
+colorops with affected planes [1]?
 
-> 
-> Apart from those side questions:
-> 
-> Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
-> 
-> BR,
-> Michał
-> 
-> >  
-> >  	*pipe_to_reduce = pipe;
-> >  
-> > @@ -226,7 +229,7 @@ static int ilk_check_fdi_lanes(struct intel_display *display, enum pipe pipe,
-> >  
-> >  		other_crtc = intel_crtc_for_pipe(display, PIPE_C);
-> >  		other_crtc_state =
-> > -			intel_atomic_get_crtc_state(state, other_crtc);
-> > +			intel_atomic_get_crtc_state(&state->base, other_crtc);
-> >  		if (IS_ERR(other_crtc_state))
-> >  			return PTR_ERR(other_crtc_state);
-> >  
-> > @@ -247,7 +250,7 @@ static int ilk_check_fdi_lanes(struct intel_display *display, enum pipe pipe,
-> >  
-> >  		other_crtc = intel_crtc_for_pipe(display, PIPE_B);
-> >  		other_crtc_state =
-> > -			intel_atomic_get_crtc_state(state, other_crtc);
-> > +			intel_atomic_get_crtc_state(&state->base, other_crtc);
-> >  		if (IS_ERR(other_crtc_state))
-> >  			return PTR_ERR(other_crtc_state);
-> >  
-> > @@ -326,15 +329,12 @@ int ilk_fdi_compute_config(struct intel_crtc *crtc,
-> >  
-> >  static int intel_fdi_atomic_check_bw(struct intel_atomic_state *state,
-> >  				     struct intel_crtc *crtc,
-> > -				     struct intel_crtc_state *pipe_config,
-> >  				     struct intel_link_bw_limits *limits)
-> >  {
-> > -	struct intel_display *display = to_intel_display(crtc);
-> >  	enum pipe pipe_to_reduce;
-> >  	int ret;
-> >  
-> > -	ret = ilk_check_fdi_lanes(display, crtc->pipe, pipe_config,
-> > -				  &pipe_to_reduce);
-> > +	ret = ilk_check_fdi_lanes(state, crtc, &pipe_to_reduce);
-> >  	if (ret != -EINVAL)
-> >  		return ret;
-> >  
-> > @@ -377,7 +377,7 @@ int intel_fdi_atomic_check_link(struct intel_atomic_state *state,
-> >  		    !crtc_state->hw.enable)
-> >  			continue;
-> >  
-> > -		ret = intel_fdi_atomic_check_bw(state, crtc, crtc_state, limits);
-> > +		ret = intel_fdi_atomic_check_bw(state, crtc, limits);
-> >  		if (ret)
-> >  			return ret;
-> >  	}
-> > -- 
-> > 2.56.1
-> > 
+> +/*
+> + * This function walks old and new plane state color pipelines and adds all
+> + * colorops in use by @plane to the atomic configuration @state. This is useful
+> + * when an atomic commit needs to check all currently enabled or about to be
+> + * enabled colorop on @plane, e.g. when changing the mode. This also avoids
+> + * including colorop states that are not part of the atomic state.
 
--- 
-Ville Syrjälä
-Intel
+"avoids including colorop states that are not part of the atomic state"
+reads a bit unclear. Maybe "avoids pulling in colorops from inactive
+pipelines"?
+
+> +	/* Same color pipeline as new; no point walking old. */
+> +	if (new_plane_state->color_pipeline == old_plane_state->color_pipeline)
+> +		return 0;
+> +
+> +	drm_for_each_colorop_in_pipeline(colorop,
+> +					 old_plane_state->color_pipeline) {
+> +		colorop_state = drm_atomic_get_colorop_state(state, colorop);
+> +		if (IS_ERR(colorop_state))
+> +			return PTR_ERR(colorop_state);
+> +	}
+
+Small question: on deactivation (P1 -> 0) during a modeset, is there
+still a consumer that needs the old pipeline's colorop states pulled
+here once drivers fall back to committed state?
+
+> +#define drm_for_each_colorop_in_pipeline(colorop, pipeline) \
+> +	for ((colorop) = (pipeline); (colorop); (colorop) = (colorop)->next)
+
+Worth adding brief kerneldoc here since drivers (i915, vkms, amdgpu)
+will reuse this macro.
+
+[1] https://lore.kernel.org/dri-devel/20260310113238.3495981-3-chaitanya.kumar.borah@intel.com/
+
+Assisted-by: Gemini
+Assisted-by: Claude:claude-fable-5.2
+
+Thanks,
+Gil
