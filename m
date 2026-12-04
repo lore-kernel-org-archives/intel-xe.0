@@ -2,148 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC46606A32C
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 16:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FAA606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 16:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TmLMhJeq
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=llP/Zurh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 529571130F7;
-	Fri,  4 Dec 2026 16:09:24 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 379121130F3;
- Fri,  4 Dec 2026 16:09:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6CEB610EBFA;
+	Fri,  4 Dec 2026 16:23:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5E27310E8B3;
+ Fri,  4 Dec 2026 16:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796400557; x=1827936557;
- h=date:from:to:cc:subject:message-id:reply-to:references:
- in-reply-to:mime-version;
- bh=yrYiHNx4Bh67MaUS5DUGzasL/Me6OIHjEYU1aRg4DtE=;
- b=TmLMhJeqJ6bUUI4XFc6OjU/Jm9rmHyJEqr8GKxqR0bveXdcvegFwpPxo
- NFvwO80VAQsLwKsvUhVCJI/wvxiIDzNUgy38da9waMQbRhifeBReR5bDB
- fFPIA9webzuX1iMIu6e2nuPusmU4uL/tsYP+iD6j83ZyTft4ilZTLkAaJ
- /El0Wew2fb2jPR97WQWAlKUlVB11aSNu8axjT+pd5RjtCnLWWaJL+TFLN
- ENf61j4xdX4jMvCmGYzNu9BFHH073qbuGVP8RjvbTLa9DwiFRqvOenRQn
- /69QTUPg9+ErRn+CFmauvgtWZFkfC4XUWXPKkF0lG3xrFyaySizE6vuuC Q==;
-X-CSE-ConnectionGUID: MbJceCe3RRW5K/z4cwpiTg==
-X-CSE-MsgGUID: J8x0FYkTT5uzhLeCFbJS+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5489283"
+ t=1796401425; x=1827937425;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=qX+ADyFzTqDzkMG4aVGbTTvNngKXNyKvXKVSvmc5w9o=;
+ b=llP/Zurh8v5s3sxQ7XD/AoaylRlBGOOgfoUU6W3ZvSNNE77ETdUPgmBI
+ 5VtujBV14vmV+cjuaUcaxudDMRq4gqH4wA6joS0AGCj9mGeYDda+kNYo9
+ tKavV2Pi5ML9X3GTj6pBkuuQyszD+vGoPrWQ4WWUm1IdbhuHpJGh254Hc
+ 8kc5V0/9cwFZVhopor36zNSVMH5jsVCW9wwQXFgCLcRL8E/fmCHo325AX
+ WHUBB04vX1Fy77umAF6xFv5CB9WuCDz+DCLgovIWUW1811UTj+R9iMqVL
+ ZipT5h2xSjrIQyGRHCQXH1G6pwr5s2bnZ336dHbj8UT/aMLr2tXMjDxZV A==;
+X-CSE-ConnectionGUID: +jn2YGDbTJ+zSlWkkgOfmw==
+X-CSE-MsgGUID: ifbh4mz2RdCaMFDs0/n7yw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5398202"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5489283"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 08:09:17 -0800
-X-CSE-ConnectionGUID: uvJ8QzCcSfuS7J7+EmcUzA==
-X-CSE-MsgGUID: v/q9X2lTTve1RDt2eGUCHA==
+   d="scan'208";a="5398202"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 08:23:45 -0800
+X-CSE-ConnectionGUID: z9IkaYZgSWOXpY/nYmPemQ==
+X-CSE-MsgGUID: +0Ijm/bvSwi7afHREJ98iw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14364375"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 08:09:16 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 08:09:16 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 08:09:16 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.52) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 08:09:14 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LOqrwz2o1IhwZFD1yE3JyR7VT3ZYuAtwt5V2fJoMl7sTXen5dZE1Tx716unKrlp0cSjQg0Xj2HpIAyCunmv/n+loaX+dgTyuu61AXpLTCck8Kx9Hq0o4IC3/qDOP5rehrtteb6+ir8COh07wxNWqce9VS7YRHFz9eL+xhLkr6FmRlByKyee1L6sGUTr1PRzzveOwJd2iziXxY12wO2kLnvDiW9niMqutHty+QUabRTRIcZut7idJGcL7Zq0EYl3qgvs+WimgVdCabPpZ00VlIoZqPLRI2kRnsS9I8Avpb2kc8YmKPvWZJYGo/mLy4GD7udy84CrR/2c3slDuQCpnIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yrYiHNx4Bh67MaUS5DUGzasL/Me6OIHjEYU1aRg4DtE=;
- b=xzo06qwZv2pC2zIuzI0jVt7t1+0D5CJRM/BeWlhv3Uhv3DjdU4u4rnvGUcMZ55vkDVE9xpA0zS39Jcrc8A6m8vdrbBSialIa/RTS/4cwdntxALbXHiA3lS2F5wTZ07PPqD74W27pPuBrO5bnSWMYs4h2uFjmr7aqHa392eQw7oYDZPoy+iPLlXEoSuRNQoCSGtYk9Va4J+dMb4PUd9UBSPVajM+UtHk4z+e6JGqhKXL3gkHvhtzdFUg6xepb4vksmJvyHNNfWzN9qCWenHDp0I/JmgrdxLBUuel25IFS6KJTOpG220YEkDidt3JBYi+6qVOtPkeXG74uAOzGU0Dhzg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
- by IA4PR11MB9323.namprd11.prod.outlook.com (2603:10b6:208:565::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 16:09:09 +0000
-Received: from IA3PR11MB9273.namprd11.prod.outlook.com
- ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
- ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 16:09:09 +0000
-Date: Fri, 4 Dec 2026 18:09:02 +0200
-From: Imre Deak <imre.deak@intel.com>
-To: Mika Kahola <mika.kahola@intel.com>
-CC: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH v2] drm/i915/display: Select AUX path before power-up
-Message-ID: <axLlnt52Q8St9UJ2@ideak-desk.lan>
-References: <20261204142043.1049728-1-mika.kahola@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204142043.1049728-1-mika.kahola@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-X-ClientProxiedBy: GV3PEPF0001DBC1.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:401::6a4) To IA3PR11MB9273.namprd11.prod.outlook.com
- (2603:10b6:208:573::17)
+   d="scan'208";a="14168945"
+Received: from kniemiec-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.244])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 08:23:40 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>, Joonas Lahtinen
+ <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar
+ <uma.shankar@intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Matthew Brost <matthew.brost@intel.com>, Thomas
+ =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Oded Gabbay
+ <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-intel-next
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Date: Fri, 04 Dec 2026 18:23:36 +0200
+Message-ID: <4e697f1b636d2f0ddee0449ac9726015918c0cee@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|IA4PR11MB9323:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2b5febd3-386a-4273-f289-08df5220eda4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: LzP2oNc1AMObAr8YmStJ5qPqFrUCCrDjGaFU9p/hdvtifsM45PRwleN75OHAkeDC6q3MAnelQQZT2loE1IYC644vKks+VI19TGRhkTwCVksX4qezaxFK2wWWO0UcjNCjWqJ9LJnQdS+cj3U+oUB32MLhPltn9uJnJZQOETxrjS+AjkH5q22rxuiiCWXu4mSZszBIuy/n+KuoiYxyHKXx7XHuqXgK5BESuCUhfwSTWdLssLU7vpgew6w/vg7TWAN9Kg9LX1VQBeTkT3yuJKuz16mYS8pd9CDoMtw4l5EarpdEEcSnky54o/aq/JgcT6o9cW4I/3qSyR7y5fID1MrMeqVUfRKUq+OnZzgpMPGRo9Ynp6nk9/17DADEdgcqvXP5ut5O7ValRFF8pYbPPb04jugiFsNzCZtfTA0aCTiEypVOgXFd5+liSZ2WIWx7F8G12lkxD9fxYS1Jwzvf2Zi+LOG1shcb/IjnoJJTTPWcBQhfjEd65xjlDvcGaQJwMNcbYno7+Cry1sBLJVE0FRPAFfdNEmTCXU+5RR0I5iLDdSCB0SWHqucSuFrox9K1gdL7fGuE1iaGfoS4AdWivMOQ9M2NC8oibvKKnJ5P2gUgWhbUbfF6GTDrGmQtYZDpuzgVijOXkS84t+hwXYy7HuDHvb5FGT4enmAiAuP1kz9gtZA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?s2pHStqAt+CDq4RiY0D/YBobQGFBFWRTxiGBLQX/vdqVnkn2Jx6/kDjHanlU?=
- =?us-ascii?Q?2YFXJz68e3eVxxrzhj9dcYb/U0gsqWUxge4ej+tHyyvrRrMEQGHJHPbTNwQd?=
- =?us-ascii?Q?9+9riSXIIfvGD5le4mPrbOY7xO58UcWQsFb3IYWtY++MfR5eMamfiYKrlqDe?=
- =?us-ascii?Q?3EaKngMr+QBbzRXTdQWPtUvDjyXC5Dt8ocpOiSeuqecYugoUXweT4G9A81SY?=
- =?us-ascii?Q?txs/dZEAltGyflCQCLiLlDgzFAtieRSQDpv8ZTKVA+AacaC9G6FNpgJ4DMPk?=
- =?us-ascii?Q?W6o3PZXYIwqu9BghoY2jj7EOJ4kPRQ4Zq2gUO4UmMtVMN0lhGtt2XKx65BfV?=
- =?us-ascii?Q?NewrARdF1u3EU8oBaH/iQAXAj59+M7b/ffAaKzPF+NH9kDdne/VG/rvMAXZU?=
- =?us-ascii?Q?MTq3Z12xIK0jGHKurqMu9+L01//sr9ZJFS6xISDn+ybqqx7D89z6cQY+qiwq?=
- =?us-ascii?Q?UyLnUB+7pw07+D1JOoqY+5ulR+dlRbV6LK8fsKru7VRLTFpPy1eAaoigsW88?=
- =?us-ascii?Q?pPhyvV+QvJd3ofaGpFt7jO0fP+Grkr7YHN1JpwYvC2KR1+zjBI8Xt6hBb9Is?=
- =?us-ascii?Q?1NGjXcQJsXrzKAYNKL+scAJ7N1uNeaWA/MH1pGMt0MqLmgTt+6CQyBNPv86F?=
- =?us-ascii?Q?TFLY5+SxMaOXFzVsd7GXFis+dT6CrR+huxOykR9LU7ipFp+gzaXQdWapWZlP?=
- =?us-ascii?Q?sN2cLxrjZkkwLomQsW3UainQRxsBTF4dBcZSOe4ze9Yoi3FF86mdDlejZcE5?=
- =?us-ascii?Q?yJucyTHBY7hAgywEmaqv7lo112qWRBuQdUWKAYP/H76FG5XIJEcPdPs/oC32?=
- =?us-ascii?Q?ohrfeWVq4u4vztv7dhdpE6AXL3ccQ8FRYB2v8bBuueNb8eCI+amSvR6ekeyy?=
- =?us-ascii?Q?6jaW42SKOnp2vlpdmdgYajF5Pka6egNkUuaiLL9hLb9/EN2eWbtCbnS2iFDJ?=
- =?us-ascii?Q?BKyeqPpo5AkUROCDyv5VN2/6efGVzn9RHbSl84tkt+V8CPbWSz8QfKxTTKQB?=
- =?us-ascii?Q?sK0M66bRA5xMGMHcyotgIWSV2CVDpnT4PJxiHNlLircknxqVci5M8zLI5+Wy?=
- =?us-ascii?Q?zC7wQqUHf5bD+/RKNWJy3/N8O6ftIbrwdAiInfcr7Q7nfxmpCVwgI9xzCRaE?=
- =?us-ascii?Q?cUkvT3fxkJdMx2CH4JZ22g31tr1j8kh0/2b2TY/dl4RC07z58L7CpIB59EWo?=
- =?us-ascii?Q?CFyvZdWxK9unTxE8VdeU+X/WTMAwt8FSk7lh+hPtCmsHAek5ItWpekZNVGug?=
- =?us-ascii?Q?1quLd7EcxQt9BBhIZ8DTE+lkSG73OtP9mEtTIfpU4MVJPQ6TKEtTm/CbCgIM?=
- =?us-ascii?Q?+LrTf+3CNAGAWav02DjWlAzlA62VvVZyr6OO9C6k6XVeKbxv8q8jlCyM5MCJ?=
- =?us-ascii?Q?F4mcQhFU3/N9J2BPrbgZit0zQNjkaxnRZUBjkNeHa2E6XmoHsmpvnPWUzSxV?=
- =?us-ascii?Q?a6t0dBmUNeJcx9RTU5Un4uAtpg2j9UPQxdoLPbzcb7nwfAP96X/kBj1gTVcV?=
- =?us-ascii?Q?My89kzEDdFRqXYvGlProSAXDac/mwUoH1XnKdd6btKuNCx0J7sNYH3EAIqd5?=
- =?us-ascii?Q?0bTaoCi663OtVcqv0P/5S6UOJaFWvy3foZq5hkCmWTmYDchm6nbYzogJ1mst?=
- =?us-ascii?Q?WKXfmh3ZQ6KboqogSVmHoiOmQZ8bMTAMScxCw4EaWDcHS2rJYS8I9nfnmQBz?=
- =?us-ascii?Q?SK38//Lx/Nn522ARPu4/nky9ZdcaeS/IMLcLPtuN8WDZjbw/qu7y6HmaYzAO?=
- =?us-ascii?Q?2Xvubz6sIg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: WMSCTFm5u6woSUn3OJw8skTr+0dN87GrCNyCGu+FweJqg34MkXiu1/vzhG4D8O5Ean4e6Lx9XUeO7rpX/XENqyoZycnSJhhoXcrA3JUl9Y5aFqmWMOzoqdG2kt2jVFCFSH6EFlYaNWEq8NTFhUsuRBnpVO0jsWieTaKt2D6BiToptzyuK8TlclD2xEukEIt7jTc/XuJIVc/TS6UBrc1mm9/3hBxamrpZgfCaUVMydOX7vmNplUSUUfhN8UmQFbelTqNkhmRygQh9Hr2XHvp7tKhTAnKr40ehvjN+DJ5ZYi8UlMEluNU8yuwFHoEWwIXGNKKQh5c35hAdjIoS0DIX7w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2b5febd3-386a-4273-f289-08df5220eda4
-X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:09:09.2200 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Njg11uYw4zaUME9B8P/38r7s95Xk0T8GqAcUY0pRiZhUbYfx9z+JU+OWAaT1UnUbeMJC8qcug33J+nt2CEGuBQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9323
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -153,96 +71,286 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: imre.deak@intel.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 02:20:43PM +0000, Mika Kahola wrote:
-> Select TBT/native AUX before requesting power on display version 20+.
-> Clear it on AUX power-well disable. This patch updates the sequence
-> according to a recent BSpec change to avoid following error.
-> 
->  [drm] Timeout waiting for PHY G AUX channel power to be up
-> 
-> The timeout was only occurring during the first AUX power-up, since the
-> AUX transfer left the TBT_IO bit on, so all subsequent power-ups would see
-> that bit set.
-> 
-> BSpec: 65247, 68967
-> 
-> v2: Combine AUX selector and power request in one RMW (Imre)
-> 
-> Signed-off-by: Mika Kahola <mika.kahola@intel.com>
 
-Reviewed-by: Imre Deak <imre.deak@intel.com>
+Hi Dave & Sima -
 
-> ---
->  .../i915/display/intel_display_power_well.c   | 27 +++++++++++++------
->  1 file changed, 19 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_power_well.c b/drivers/gpu/drm/i915/display/intel_display_power_well.c
-> index cc91eafb30f8..044b819cf1ef 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_power_well.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display_power_well.c
-> @@ -1941,11 +1941,20 @@ static void xelpdp_aux_power_well_enable(struct intel_display *display,
->  					 struct i915_power_well *power_well)
->  {
->  	enum aux_ch aux_ch = i915_power_well_instance(power_well)->xelpdp.aux_ch;
-> +	struct intel_digital_port *dig_port = aux_ch_to_digital_port(display, aux_ch);
->  	enum phy phy = icl_aux_pw_to_phy(display, power_well);
-> +	u32 clear_bits = XELPDP_DP_AUX_CH_CTL_POWER_REQUEST |
-> +			 DP_AUX_CH_CTL_SEND_BUSY;
-> +	u32 set_bits = XELPDP_DP_AUX_CH_CTL_POWER_REQUEST;
->  
->  	if (icl_aux_pw_is_tc_phy(display, power_well))
-> -		icl_tc_port_assert_ref_held(display, power_well,
-> -					    aux_ch_to_digital_port(display, aux_ch));
-> +		icl_tc_port_assert_ref_held(display, power_well, dig_port);
-> +
-> +	if (DISPLAY_VER(display) >= 20) {
-> +		clear_bits |= DP_AUX_CH_CTL_TBT_IO;
-> +		if (dig_port && intel_tc_port_in_tbt_alt_mode(dig_port))
-> +			set_bits |= DP_AUX_CH_CTL_TBT_IO;
-> +	}
->  
->  	/*
->  	 * This is the same register the AUX engine is driven through, so
-> @@ -1954,9 +1963,7 @@ static void xelpdp_aux_power_well_enable(struct intel_display *display,
->  	 * and trigger the transaction again.
->  	 */
->  	intel_de_rmw(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
-> -		     XELPDP_DP_AUX_CH_CTL_POWER_REQUEST |
-> -		     DP_AUX_CH_CTL_SEND_BUSY,
-> -		     XELPDP_DP_AUX_CH_CTL_POWER_REQUEST);
-> +		     clear_bits, set_bits);
->  
->  	if (HAS_LT_PHY(display)) {
->  		if (intel_de_wait_for_set_ms(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
-> @@ -1980,12 +1987,16 @@ static void xelpdp_aux_power_well_disable(struct intel_display *display,
->  {
->  	enum aux_ch aux_ch = i915_power_well_instance(power_well)->xelpdp.aux_ch;
->  	enum phy phy = icl_aux_pw_to_phy(display, power_well);
-> +	u32 clear_bits = XELPDP_DP_AUX_CH_CTL_POWER_REQUEST |
-> +			 DP_AUX_CH_CTL_SEND_BUSY;
-> +	u32 set_bits = 0;
-> +
-> +	if (DISPLAY_VER(display) >= 20)
-> +		clear_bits |= DP_AUX_CH_CTL_TBT_IO;
->  
->  	/* don't write Send Busy back as 1, see the enable path */
->  	intel_de_rmw(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
-> -		     XELPDP_DP_AUX_CH_CTL_POWER_REQUEST |
-> -		     DP_AUX_CH_CTL_SEND_BUSY,
-> -		     0);
-> +		     clear_bits, set_bits);
->  
->  	if (HAS_LT_PHY(display)) {
->  		if (intel_de_wait_for_clear_ms(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
-> -- 
-> 2.43.0
-> 
+Here's the final drm-intel-next feature pull request towards v7.5.
+
+This also marks my last drm-intel pull request. As you already know, I
+have decided to leave Intel and step down as drm/i915 and Intel display
+maintainer. I'll still be working at Intel for a few months. The
+MAINTAINERS and CREDITS updates are included.
+
+Tvrtko will take care of the v7.5 fixes according to our usual rotation.
+
+Uma is my replacement, and it'll be up to the new maintainer team to
+decide when he starts sending pull requests. All the best to Uma in his
+new role!
+
+It has been a good run. Thank you for the maintainer collaboration over
+the years! I've been privileged to be part of some of the major changes
+in how we maintain the drivers and the subsystem, including the
+committer/maintainer model, the drm-tip integration tree, and all the
+tooling around them.
+
+I'll still be around the graphics and kernel communities in the future,
+so you won't get rid of me that easily. But I'll enjoy not being a
+maintainer for a while. ;)
+
+
+BR,
+Jani.
+
+
+drm-intel-next-2026-12-04:
+drm/i915 feature pull #2 for v7.5:
+
+Highlights:
+- Refactor and separate display MMIO access from i915 and xe, removing one =
+of
+  the last blockers for converting display support into a dedicate module (=
+Ville)
+- Fix FRL/TMDS bandwidth checks for HDMI 2.1 PCON (Ankit)
+- Replace Jani with Uma in the drm/i915 and Intel display maintainer team
+
+Refactoring and cleanups:
+- Fix PSR function and register macro name typos (Micha=C5=82)
+- Add and use intel_sbi_rmw() helper (Jani)
+- Refactor to reduce i915<->display includes further (Jani)
+- Descend to GVT through kbuild, not direct Makefile includes (Jani)
+- Hide some private uncore helpers (Jani)
+- Gmbus debugfs cleanups (Jani)
+- Use str_enable_disable() more (Jani)
+
+Fixes:
+- Fix tCDS multiplier in AUX-less ALPM wake time (Lee Shawn)
+- Fix VBT PnP ID matching for DisplayID (Ville)
+- Fix locking for PXP component data access (Daniele)
+- Fix dbuf bandwidth accounting on hardware readout/sanitization (Hanson Wa=
+ng)
+- Fix DIP VSC SELECT enabling (Eriksen Xie)
+- Fix eDP Panel Replay pipe/transcoder check (Mika)
+
+DRM core:
+- Add and improve helpers for EDID/DisplayID product IDs (Ville)
+
+BR,
+Jani.
+
+The following changes since commit 1c9c76bbb563020c25e7c88dd6e50d4155df96eb:
+
+  drm/i915/fb: move intel_dumb_fb_max_stride() to intel_fb.[ch] (2026-11-19=
+ 14:32:28 +0200)
+
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-next-20=
+26-12-04
+
+for you to fetch changes up to 8cb8c8c8a542464b4fdcfac5a4ee7915d3ed36e7:
+
+  CREDITS: Add Jani Nikula (2026-12-04 13:42:05 +0200)
+
+----------------------------------------------------------------
+drm/i915 feature pull #2 for v7.5:
+
+Highlights:
+- Refactor and separate display MMIO access from i915 and xe, removing one =
+of
+  the last blockers for converting display support into a dedicate module (=
+Ville)
+- Fix FRL/TMDS bandwidth checks for HDMI 2.1 PCON (Ankit)
+- Replace Jani with Uma in the drm/i915 and Intel display maintainer team
+
+Refactoring and cleanups:
+- Fix PSR function and register macro name typos (Micha=C5=82)
+- Add and use intel_sbi_rmw() helper (Jani)
+- Refactor to reduce i915<->display includes further (Jani)
+- Descend to GVT through kbuild, not direct Makefile includes (Jani)
+- Hide some private uncore helpers (Jani)
+- Gmbus debugfs cleanups (Jani)
+- Use str_enable_disable() more (Jani)
+
+Fixes:
+- Fix tCDS multiplier in AUX-less ALPM wake time (Lee Shawn)
+- Fix VBT PnP ID matching for DisplayID (Ville)
+- Fix locking for PXP component data access (Daniele)
+- Fix dbuf bandwidth accounting on hardware readout/sanitization (Hanson Wa=
+ng)
+- Fix DIP VSC SELECT enabling (Eriksen Xie)
+- Fix eDP Panel Replay pipe/transcoder check (Mika)
+
+DRM core:
+- Add and improve helpers for EDID/DisplayID product IDs (Ville)
+
+----------------------------------------------------------------
+Ankit Nautiyal (10):
+      drm/i915/dsc: Fix QP table index calculation for bpp selection
+      drm/i915/dsc: Fix the helper range_bpg_offset()
+      drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG Strix SCAR 18
+      drm/i915/hdmi: Split the intel_hdmi_dsc_get_bpp()
+      drm/i915/dp: Fix FRL BW check for HDMI2.1 DFP
+      drm/i915/dp: Add a wrapper to check frl/tmds downstream constraints
+      drm/i915/dp: Use the common downstream bw check in compute_bpc
+      drm/i915/hdmi: Expose DSC min/max bpp helpers
+      drm/i915/hdmi: Add helper to check if DSC chunksize fits the sink lim=
+its
+      drm/i915/hdmi: Pass pixel clock to DSC slice helper
+
+Chaitanya Kumar Borah (1):
+      drm/i915/dip: Write the DIP header last
+
+Daniele Ceraolo Spurio (2):
+      drm/i915/pxp: access the component data under lock when sending IO me=
+ssages
+      drm/i915/pxp: access the component data under lock when sending strea=
+m messages
+
+Eriksen Xie (1):
+      drm/i915/dip: Clear VSC_SELECT before setting it
+
+Frederik Schwan (1):
+      drm/i915/dp: Fix source PHY updates for UHBR links with LTTPRs
+
+Hanson Wang (1):
+      drm/i915/display: Refresh global state after non-atomic sanitization
+
+Jani Nikula (19):
+      drm/i915: drop unnecessary display/ includes
+      drm/i915: move FBC_RT_BASE register macros to intel_gt_regs.h
+      drm/i915/gvt: rename kvmgt.c to kvmgt_module.c
+      drm/i915/gvt: Descend to GVT Makefile through kbuild, not include
+      drm/i915: use local __VLV_DISPLAY_BASE for i915 registers
+      drm/i915/uncore: abstract intel_uncore_fw_domains_show()
+      drm/i915/uncore: hide uncore forcewake iterators
+      drm/i915/sbi: add and use intel_sbi_rmw()
+      drm/i915/backlight: move struct intel_panel_bl_funcs to intel_backlig=
+ht.h
+      drm/xe/compat: remove leftover intel_uncore_arm_unclaimed_mmio_detect=
+ion()
+      drm/xe: remove unused fake uncore lock
+      drm/i915/gmbus: move debugfs stuff at the end of the file
+      drm/i915/gmbus: pass struct i2c_adapter to debugfs functions
+      drm/i915/gmbus: remove and open-code intel_gmbus_is_adapter()
+      drm/i915/gmbus: deduplicate setting force bit-banging
+      drm/i915/display: don't be cute about printing enabling/disabling
+      drm/i915/display: use str_enable_disable() more
+      MAINTAINERS: Change drm/i915 and Intel display maintainership
+      CREDITS: Add Jani Nikula
+
+Jouni H=C3=B6gander (2):
+      drm/i915/psr: Adjust Xiaomi Book Pro 14 2026 psr2 disable quirk
+      drm/i915/alpm: Track the configured transcoder lifetime
+
+Lee Shawn C (1):
+      drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
+
+Micha=C5=82 Grzelak (2):
+      drm/i915/psr: clean function's name from typo
+      drm/i915/psr: clean register macro's name from typo
+
+Mika Kahola (1):
+      drm/i915/psr: Check the transcoder for eDP Panel Replay
+
+Suraj Kandpal (1):
+      drm/i915/pps: Reject eDP ports whose PPS is already in use
+
+Uma Shankar (1):
+      drm/i915/cdclk: Fix 2 PPC hscale adjustment for min CDCLK
+
+Ville Syrj=C3=A4l=C3=A4 (18):
+      drm/i915/de: Uninline intel_de_{read,write}_fw()
+      drm/i915/de: Pimp the intel_de_{read,write}_fw() docs
+      drm/i915/de: Flatten the unclaimed mmio code
+      drm/i915/de: Make mmio_debug lockless
+      drm/i915/de: Optimize the mmio_debug checks in intel_de_{read,write}()
+      drm/i915/de: Make display registers unlocked for TGL+ on i915
+      drm/i915/de: Move the register tracepoint to display
+      drm/i915/de: Pimp the intel_reg_rw tracepoint printf format
+      drm/i915/de: Convert intel_de_read_fw() into a vfunc
+      drm/i915/de: Use raw readl()/writel()/etc for register access in disp=
+lay
+      drm/i915/de: Add intel_parent_mmio_regs() interface
+      drm/xe: Nuke the compat uncore stuff
+      drm/i915/de: Document intel_de_write8()'s usage restrictions
+      drm/edid: Introduce drm_edid_get_displayid_product_id()
+      drm/i915/bios: Attempt to match the VBT PnP ID against DisplayID first
+      drm/edid: Have drm_edid_get_product_id() tell us if it found something
+      drm/i915/bios: Skip VBT PnP ID match if there is no EDID product ID
+      drm/i915/bios: Use is_panel_type_valid_or_pnp() for the sanity check
+
+ CREDITS                                            |   7 +
+ MAINTAINERS                                        |   4 +-
+ drivers/gpu/drm/drm_displayid_internal.h           |  11 +
+ drivers/gpu/drm/drm_edid.c                         |  73 +++++-
+ drivers/gpu/drm/i915/Makefile                      |   4 +-
+ drivers/gpu/drm/i915/display/intel_alpm.c          |  15 +-
+ drivers/gpu/drm/i915/display/intel_backlight.h     |  11 +
+ drivers/gpu/drm/i915/display/intel_bios.c          |  92 +++++--
+ drivers/gpu/drm/i915/display/intel_de.c            | 267 ++++++++++++++++-=
+----
+ drivers/gpu/drm/i915/display/intel_de.h            |  40 ++-
+ drivers/gpu/drm/i915/display/intel_display_core.h  |  19 +-
+ .../gpu/drm/i915/display/intel_display_params.c    |   2 +-
+ drivers/gpu/drm/i915/display/intel_display_trace.h |  25 ++
+ drivers/gpu/drm/i915/display/intel_display_types.h |  12 +-
+ drivers/gpu/drm/i915/display/intel_dp.c            |  90 +++++--
+ drivers/gpu/drm/i915/display/intel_dp_hdcp.c       |   4 +-
+ .../gpu/drm/i915/display/intel_dp_link_training.c  |  16 +-
+ .../gpu/drm/i915/display/intel_dsi_dcs_backlight.c |   1 +
+ drivers/gpu/drm/i915/display/intel_fbc_regs.h      |   7 -
+ drivers/gpu/drm/i915/display/intel_fdi.c           |   3 +-
+ drivers/gpu/drm/i915/display/intel_gmbus.c         | 172 +++++++------
+ drivers/gpu/drm/i915/display/intel_hdmi.c          | 146 +++++++----
+ drivers/gpu/drm/i915/display/intel_hdmi.h          |   5 +
+ drivers/gpu/drm/i915/display/intel_hotplug.c       |   4 +-
+ drivers/gpu/drm/i915/display/intel_initial_plane.c |   4 +
+ drivers/gpu/drm/i915/display/intel_modeset_setup.c |  24 +-
+ drivers/gpu/drm/i915/display/intel_modeset_setup.h |   1 +
+ drivers/gpu/drm/i915/display/intel_parent.c        |   5 +
+ drivers/gpu/drm/i915/display/intel_parent.h        |   1 +
+ drivers/gpu/drm/i915/display/intel_pch_refclk.c    | 144 +++--------
+ drivers/gpu/drm/i915/display/intel_plane.c         |  42 ++--
+ drivers/gpu/drm/i915/display/intel_pps.c           |  59 +++--
+ drivers/gpu/drm/i915/display/intel_pps.h           |   2 +-
+ drivers/gpu/drm/i915/display/intel_psr.c           |  18 +-
+ drivers/gpu/drm/i915/display/intel_psr_regs.h      |   4 +-
+ drivers/gpu/drm/i915/display/intel_quirks.c        |  14 ++
+ drivers/gpu/drm/i915/display/intel_quirks.h        |   1 +
+ drivers/gpu/drm/i915/display/intel_sbi.c           |  12 +
+ drivers/gpu/drm/i915/display/intel_sbi.h           |   2 +
+ drivers/gpu/drm/i915/display/intel_vdsc.c          |  10 +-
+ drivers/gpu/drm/i915/gt/intel_gt_pm_debugfs.c      |  14 +-
+ drivers/gpu/drm/i915/gt/intel_gt_regs.h            |   7 +
+ drivers/gpu/drm/i915/gt/intel_workarounds.c        |   2 -
+ drivers/gpu/drm/i915/gvt/Makefile                  |  48 ++--
+ .../gpu/drm/i915/gvt/{kvmgt.c =3D> kvmgt_module.c}   |   0
+ drivers/gpu/drm/i915/i915_driver.c                 |   6 +
+ drivers/gpu/drm/i915/i915_initial_plane.c          |   1 -
+ drivers/gpu/drm/i915/i915_reg.h                    |  19 +-
+ drivers/gpu/drm/i915/intel_uncore.c                |  27 ++-
+ drivers/gpu/drm/i915/intel_uncore.h                |  10 +-
+ drivers/gpu/drm/i915/pxp/intel_pxp_tee.c           |   7 +-
+ .../gpu/drm/xe/compat-i915-headers/intel_uncore.h  |  72 ------
+ .../xe/compat-i915-headers/intel_uncore_trace.h    |   6 -
+ drivers/gpu/drm/xe/display/xe_display.c            |  11 +-
+ drivers/gpu/drm/xe/xe_device_types.h               |  15 --
+ include/drm/drm_edid.h                             |  14 +-
+ include/drm/intel/display_parent_interface.h       |   3 +
+ include/drm/intel/intel_gmd_interrupt_regs.h       |  14 +-
+ 58 files changed, 1013 insertions(+), 636 deletions(-)
+ rename drivers/gpu/drm/i915/gvt/{kvmgt.c =3D> kvmgt_module.c} (100%)
+ delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/intel_uncore.h
+ delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/intel_uncore_tra=
+ce.h
+
+--=20
+Jani Nikula, Intel
