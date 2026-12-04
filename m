@@ -2,62 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1473B606A332
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 09:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8145A606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 09:20:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=InHYRf9c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D4274112D8D;
-	Fri,  4 Dec 2026 09:14:29 +0000 (UTC)
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3EFB0112D8D;
- Fri,  4 Dec 2026 09:14:27 +0000 (UTC)
-Received: by verein.lst.de (Postfix, from userid 2407)
- id 1DE2B68C7B; Fri,  4 Dec 2026 10:14:20 +0100 (CET)
-Date: Fri, 4 Dec 2026 10:14:19 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Alistair Popple <apopple@nvidia.com>,
- Dave Airlie <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>,
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
- treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
- Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261204091419.GA21065@lst.de>
-References: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal> <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 47668112DD5;
+	Fri,  4 Dec 2026 09:20:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 542A7112DD0;
+ Fri,  4 Dec 2026 09:20:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796376024; x=1827912024;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=egb363QNckFIaUyueeRiQUPIgyPOTnnpGUSg69+D1iM=;
+ b=InHYRf9cP//sYFtIXkkbxWlOW1c4PTg1UJglX9wJDDcNMO4ZoHdABjmH
+ uu5CUjtT5LAAZHB+rKNZpRJ6GS8s0UBthQZXlqVB4nStG+cOaY1By7grC
+ k1Qy9dnTV+hqPULk/KijJ03Dg+LfccHrBLsUSr1dmKd/RDBDl8XV9v4Lm
+ oA6CvcxTKxZOaPcSgGvZhbiZOrs6aC/WOi+MhhQwb7k/q1dlFinTg/PKX
+ MYy6l01t0CuMV4xR7utY87dS5neO5lvdw2+/15kx7CZVMUztFWxMENgiS
+ OMj6hlJgGfJZpyoNcYND8tZbIgDDLQYCS+9xRLpiNkXju+6MGcAG2vydO Q==;
+X-CSE-ConnectionGUID: IfJufkiyTUyqy1I2NVK9BA==
+X-CSE-MsgGUID: 6rnvgbj4T9iDuulGv+skRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="108974"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="108974"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 01:13:18 -0800
+X-CSE-ConnectionGUID: TrA4JUVrRE6WWyI0UJ+YFw==
+X-CSE-MsgGUID: t/Sqv2d8TAKLyYFaFgGAzA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13864004"
+Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 01:13:16 -0800
+From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, alexander.kaplan@sms-medipool.de,
+ suraj.kandpal@intel.com, Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Subject: [PATCH v5 02/15] drm/i915/dp: Account for FRL 16b/18b encoding
+ overhead
+Date: Fri,  4 Dec 2026 14:27:33 +0530
+Message-ID: <20261204085746.391918-3-ankit.k.nautiyal@intel.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
+References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,36 +65,45 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 01:09:58AM -0800, Matthew Brost wrote:
-> Yes, but that isn't how it works when exporting hands off a physical
-> address. For example, this is how scale-up fabrics operate unless you
-> want translation on fabric ingress, a TLB miss, and network
-> backpressure, none of which is desirable.
-> 
-> In the case of a physical address, the exporter literally cannot revoke
-> it unless the importer behaves according to our cross-driver contract.
-> 
-> Given that, I'm really unsure what this entire thread has devolved
-> into - I don't have solution but I will say: 
-> 
-> The repeated "I'll nack this" responses, are beyond disappointing and,
-> in my opinion, not how a reasonable maintainer should behave.
+HDMI 2.1 FRL uses 16b/18b line coding, so only 16/18 of the raw FRL
+rate carries payload. The FRL bandwidth check compared the required
+bandwidth against the raw rate of the PCON and the sink, and so
+accepted modes that cannot be carried.
 
-FYI, the way we solved that for pNFS scsi/block layouts is that the
-exporter-equivalent gets a big hammer to fence the importer-equivalent.
-In the PCIe P2P case this would be using PCIe FLRs or similar
-reset mechanisms to cut the importer off.
+Use the payload bandwidth for the check. The requirement is still
+estimated from the full pixel clock including blanking, so it remains
+an upper bound.
 
-I've kinda been out of these, by the whole idea of trying to export
-anything but physical addresses seems pretty bonkers to me.  That
-is literally the only universally understood description of memory
-ranges.  Everything else depends on the access method and can vary
-wildly.
+Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_dp.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 179e0d8b89c2..c0cf0938a7b6 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -1206,8 +1206,11 @@ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, int target_clock,
+ 	max_frl_bw = min(intel_dp->dfp.pcon_max_frl_bw,
+ 			 intel_dp_hdmi_sink_max_frl(intel_dp));
+ 
+-	/* converting bw from Gbps to Kbps*/
+-	max_frl_bw = max_frl_bw * 1000000;
++	/*
++	 * Convert the rate from Gbps to kbps. FRL uses 16b/18b line coding, so
++	 * only 16/18 of the raw rate carries payload.
++	 */
++	max_frl_bw = max_frl_bw * 1000000 * 16 / 18;
+ 
+ 	/* #FIXME check bandwidth with DSC if both PCON and HDMI sink support DSC */
+ 	if (target_bw > max_frl_bw)
+-- 
+2.50.1
 
