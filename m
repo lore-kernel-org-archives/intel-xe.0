@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF7B606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D93606A32C
 	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 09:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dwe63t8L
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kFDxj/bm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92EA9112DFA;
-	Fri,  4 Dec 2026 09:20:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87257112DD5;
+	Fri,  4 Dec 2026 09:20:47 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 071B8112DCF;
- Fri,  4 Dec 2026 09:20:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2DD9112DF9;
+ Fri,  4 Dec 2026 09:20:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796376029; x=1827912029;
+ t=1796376040; x=1827912040;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=OR008/R0KVaFUK9h0HWToetwi2yna1IUQH9LuOeZqww=;
- b=Dwe63t8LtPbASzsmIp5hXxz+Ga//YZdNCzPyL03fdylLPaak9Ktv93kQ
- Bx3H0w5neoikBCr12xFOdy6LGPviHJJYtMggV10Gq1jYLH5uyvdYDAhio
- nGa/GjOS3SJSO3Lk/iawdLU2eJ561pnwLoMEB76eHnpqfXK9rQrnuVUHp
- Ax8RmMjoAcTnQIdIr3Q5PQRo1+A09dfBf3sqEStl34FmulmYgNhBAd+1z
- Yz91e4QcrD6pECaNkFKXPWMara49FaiieUojlSqkuUpdQoY/lcxAaW8oF
- SedaRVdum+SYD1lEbwhJ2S8LVbu9gS56yZjxAgF7FdiwvWx/c0RF5igR8 A==;
-X-CSE-ConnectionGUID: 7sCYMTVHSHGJhDywwx46Pw==
-X-CSE-MsgGUID: +P7uJy8mSNiC834qGROVXg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="108982"
+ bh=9UmKejwhA9Jj1rki4dH7wO7dQpksgdoG8SGS0jYiAMc=;
+ b=kFDxj/bmRz4knU+5KbvQkPnRLCb8a4i9L08zmN4eoe27MFOklrwby6o+
+ w3RjwHClJwhFnHULKoLdt5zfsrxAgpLos+kV7DylTtfxzQWXu+zCSdafP
+ AunO9KlhPXcB9J2lUmHEBD4eyZfMzW5aneXAV0w1PWA45VSG0jQ0yf1C2
+ f4ZWPrtyCL8QyAv+pX9Q7ImmEFFVGJd7/wyhGzOWzizh28/07o/pmeqMG
+ QxDPJbus3MmHmgDQvqhIlb8srrzKnASId19xsviAz5MVouzoGDHUaGd7K
+ aMsnj4wLNPgfVPtTuHwHyr+cVSXPQT31zB6q7FSMMIY/eZ0zmdrVFhUeB g==;
+X-CSE-ConnectionGUID: 0nFGjel+Rq6bnqSbd+ZNyA==
+X-CSE-MsgGUID: BBCIzWtdQzy9iEyvHddmPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="109039"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="108982"
+   d="scan'208";a="109039"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:20 -0800
-X-CSE-ConnectionGUID: haE5olrlSSmzxj2LsyY7yg==
-X-CSE-MsgGUID: Hug6SHFVQBidxyE4NpnSXA==
+ 04 Dec 2026 01:13:32 -0800
+X-CSE-ConnectionGUID: z08qn3TOSHi6TlnnetHJ7g==
+X-CSE-MsgGUID: phZoiXtAQ0WL815NkoxOiQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13864024"
+   d="scan'208";a="13864144"
 Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:13:18 -0800
+ 04 Dec 2026 01:13:30 -0800
 From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org, alexander.kaplan@sms-medipool.de,
  suraj.kandpal@intel.com, Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Subject: [PATCH v5 03/15] drm/i915/hdmi: Clamp the target_bpp only when it
- equals the link bpp
-Date: Fri,  4 Dec 2026 14:27:34 +0530
-Message-ID: <20261204085746.391918-4-ankit.k.nautiyal@intel.com>
+Subject: [PATCH v5 09/15] drm/i915/dp: Add a helper for the FRL payload
+ bandwidth
+Date: Fri,  4 Dec 2026 14:27:40 +0530
+Message-ID: <20261204085746.391918-10-ankit.k.nautiyal@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
 References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
@@ -73,72 +73,56 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The max bpp from intel_hdmi_dsc_get_min_max_bpp() is at most the
-uncompressed link bpp, so when picking the compressed bpp we reduce the
-target to keep it below the uncompressed link bpp. Doing this
-unconditionally makes the search skip both the max and min boundaries,
-returning 0 when max_dsc_bpp equals min_dsc_bpp.
+The payload bandwidth of the HDMI FRL link is limited by both the PCON
+and the HDMI 2.1 sink. Add a helper for it, so that the following
+changes can use it as well.
 
-That case isn't hit as of now, but an upcoming FRL link-bandwidth clamp
-can make max_dsc_bpp == min_dsc_bpp.
-
-Reduce the target only when it equals the uncompressed link bpp, start
-at max_dsc_bpp otherwise, and iterate down to and including min_dsc_bpp.
-
-v2: Use link bpp, reuse intel_dp_output_format_link_bpp_x16(). (Suraj)
+No functional change.
 
 Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_hdmi.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
-index 7c44fb03f6c9..b4b39f5edfae 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -3402,13 +3402,15 @@ intel_hdmi_dsc_bpp_fits_chunk_bytes(int bpp, int num_slices, int slice_width,
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index e84c060e5563..ca218481182f 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -1190,6 +1190,18 @@ static int frl_required_bw(int clock, int bpc,
+ 	return clock * bpc * 3;
  }
  
- static int
--get_dsc_compressed_bpp(int num_slices, int slice_width, int hdmi_max_chunk_bytes,
-+get_dsc_compressed_bpp(enum intel_output_format output_format, int bpc,
-+		       int num_slices, int slice_width, int hdmi_max_chunk_bytes,
- 		       int src_fractional_bpp, int min_dsc_bpp, int max_dsc_bpp)
- {
- 	bool bpp_found = false;
- 	int bpp_decrement_x16;
- 	int bpp_target;
- 	int bpp_target_x16;
-+	int link_bpp_x16 = intel_dp_output_format_link_bpp_x16(output_format, 3 * bpc);
- 
- 	/*
- 	 * The Sink has a limit of compressed data in bytes for a scanline,
-@@ -3433,9 +3435,13 @@ get_dsc_compressed_bpp(int num_slices, int slice_width, int hdmi_max_chunk_bytes
- 	if (!src_fractional_bpp)
- 		src_fractional_bpp = 1;
- 	bpp_decrement_x16 = DIV_ROUND_UP(16, src_fractional_bpp);
--	bpp_target_x16 = (bpp_target * 16) - bpp_decrement_x16;
-+	bpp_target_x16 = bpp_target * 16;
- 
--	while (bpp_target_x16 > (min_dsc_bpp * 16)) {
-+	/* The compressed bpp can't be the same as the uncompressed link bpp */
-+	if (bpp_target_x16 == link_bpp_x16)
-+		bpp_target_x16 -= bpp_decrement_x16;
++/*
++ * Both the PCON and the HDMI 2.1 sink limit the FRL rate. FRL uses 16b/18b
++ * line coding, so only 16/18 of the raw rate carries payload. Returns kbps.
++ */
++static int intel_dp_hdmi_frl_payload_bw(struct intel_dp *intel_dp)
++{
++	int max_frl_rate = min(intel_dp->dfp.pcon_max_frl_bw,
++			       intel_dp_hdmi_sink_max_frl(intel_dp));
 +
-+	while (bpp_target_x16 >= (min_dsc_bpp * 16)) {
- 		int bpp;
++	return max_frl_rate * 1000000 * 16 / 18;
++}
++
+ static enum drm_mode_status
+ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, int target_clock,
+ 		      int bpc, enum intel_output_format sink_format,
+@@ -1204,14 +1216,7 @@ intel_dp_frl_bw_valid(struct intel_dp *intel_dp, int target_clock,
+ 	target_bw = frl_required_bw(target_clock, bpc, sink_format);
  
- 		bpp = DIV_ROUND_UP(bpp_target_x16, 16);
-@@ -3477,7 +3483,8 @@ intel_hdmi_dsc_get_bpp(int src_fractional_bpp, int slice_width, int num_slices,
- 	intel_hdmi_dsc_get_min_max_bpp(output_format, bpc, hdmi_all_bpp,
- 				       &min_dsc_bpp, &max_dsc_bpp);
+ 	/* check for MAX FRL BW for both PCON and HDMI2.1 sink */
+-	max_frl_bw = min(intel_dp->dfp.pcon_max_frl_bw,
+-			 intel_dp_hdmi_sink_max_frl(intel_dp));
+-
+-	/*
+-	 * Convert the rate from Gbps to kbps. FRL uses 16b/18b line coding, so
+-	 * only 16/18 of the raw rate carries payload.
+-	 */
+-	max_frl_bw = max_frl_bw * 1000000 * 16 / 18;
++	max_frl_bw = intel_dp_hdmi_frl_payload_bw(intel_dp);
  
--	dsc_bpp_x16 = get_dsc_compressed_bpp(num_slices, slice_width,
-+	dsc_bpp_x16 = get_dsc_compressed_bpp(output_format, bpc,
-+					     num_slices, slice_width,
- 					     hdmi_max_chunk_bytes,
- 					     src_fractional_bpp,
- 					     min_dsc_bpp, max_dsc_bpp);
+ 	/* #FIXME check bandwidth with DSC if both PCON and HDMI sink support DSC */
+ 	if (target_bw > max_frl_bw)
 -- 
 2.50.1
 
