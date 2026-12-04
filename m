@@ -2,72 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D92D606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 23:12:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2246C606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 23:41:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO/jOls1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HdfT32cV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D060410ECF5;
-	Fri,  4 Dec 2026 23:12:47 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A289F10E214;
- Fri,  4 Dec 2026 23:12:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD61710ECF0;
+	Fri,  4 Dec 2026 23:41:26 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E7C0610ECF0;
+ Fri,  4 Dec 2026 23:41:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796425961; x=1827961961;
+ t=1796427681; x=1827963681;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:content-transfer-encoding:in-reply-to;
- bh=FXAVSUUMPn2QIYseUfalE/Q7Gb+d8RpvlGzXp9VhnAk=;
- b=WO/jOls136JIRXwilewzksHmOtShkLP/F+2t/oA0KLFEEOdCLYbIZct7
- ge00u2b2AZTy8tzuDLg5XQ+GAVxyfk7XG/1df91L+V9NZydFyEX6Kd2NH
- Z35jcXPwgYkeqBHTBKyvpxxmSKRW5UDR5jX9n9+xY/Q1jPMUBqng4nvpD
- VX8Bz1FxMbTVt1QUZ5CWmNIVR5MlHxnT4v0nG3X6nqjXPh8HeHWl0c8Zs
- nVNGLXjATFXoum2AXd8yp4YGk9DYKsQaxg6vehbFzaBMSq/Y4Wc/0jLdE
- ZQ20fG7kX1+kXlY85+plCgiq5BIh/WIR0S89WBNr6AltZgsg/5vhiXRgE A==;
-X-CSE-ConnectionGUID: JTRM1HE8SqqCC+IT27gc9g==
-X-CSE-MsgGUID: SqFId/I4SDSoxnidZreiDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5428417"
+ bh=WCMujbkyIDIsmZ0jGQxXHGDdL56RvYZiusoaM+PfWZ8=;
+ b=HdfT32cVVRY6M57GZX3FUxFgoIzHHCYlc1HbylG94vKI2SEosoLUln7N
+ 4UXLtMIPn0SaLLg2rt8K1o4FQrieRRq6XnvTx8XBW09yVRzxsVxBU1jkg
+ kfvkdchvmslGJThgTTcLEtY5H4nxBPEsXcUVj4O9yQjWWvMoIcbcTw1F+
+ EvdRZ0wXCNoijrEZ+ZiCCwDnz5ONVmrrT5WoK6zNOfiP0kaCnzskWX6YL
+ fZXxdsBnciiS0llMLe1/V9EllE3zvMKlm9vza3QCLJgqR7dGCCagBVpmQ
+ 7RbkzD1xG4O6Tdf1hR7RKzPn1SW8YWQXV0yb4xWApgwmapiCqcuHnd4jt g==;
+X-CSE-ConnectionGUID: QnB2yqx1TZmSkEcQXXA0uw==
+X-CSE-MsgGUID: ZgEq1ZkjQNWYkXbg8/NQTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5436769"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5428417"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 15:12:40 -0800
-X-CSE-ConnectionGUID: ncQA5seXROOAphdbiNIa/g==
-X-CSE-MsgGUID: 0+owvK/yRp6XB8exo6BO0g==
+   d="scan'208";a="5436769"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 15:41:20 -0800
+X-CSE-ConnectionGUID: igZIISzQSzC1Vj4zMygo7A==
+X-CSE-MsgGUID: 7xQZ1GNLRm+R1fegn0OQRA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14520857"
+   d="scan'208";a="15840600"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.245.100])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 15:12:32 -0800
-Date: Sat, 5 Dec 2026 01:12:29 +0200
+ 04 Dec 2026 15:41:19 -0800
+Date: Sat, 5 Dec 2026 01:41:15 +0200
 From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: mripard@kernel.org, maarten.lankhorst@linux.intel.com,
- airlied@redhat.com, airlied@gmail.com, simona@ffwll.ch,
- admin@kodeit.net, gargaditya08@proton.me, paul@crapouillou.net,
- jani.nikula@linux.intel.com, mhklkml@zohomail.com,
- zack.rusin@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
- harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
- alexander.deucher@amd.com, rodrigo.vivi@intel.com,
- joonas.lahtinen@linux.intel.com, tursulin@ursulin.net,
- javierm@redhat.com, dmitry.osipenko@collabora.com,
- gurchetansingh@chromium.org, olvaffe@gmail.com,
- dri-devel@lists.freedesktop.org, linux-hyperv@vger.kernel.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-mips@vger.kernel.org, virtualization@lists.linux.dev,
- amd-gfx@lists.freedesktop.org
-Subject: Re: [PATCH v5 07/15] drm/damage-helper: Do not alter damage clips on
- modeset, but ignore them
-Message-ID: <axNGjVDqcPbrEbxf@intel.com>
-References: <20260610152505.260172-1-tzimmermann@suse.de>
- <20260610152505.260172-8-tzimmermann@suse.de>
+To: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
+Cc: g@dev-417, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH 4/9] drm/i915/fdi: Pass the full atomic state to
+ ilk_check_fdi_lanes()
+Message-ID: <axNPm2B3tLtA6Lpi@intel.com>
+References: <20261123225139.23087-1-ville.syrjala@linux.intel.com>
+ <20261123225139.23087-5-ville.syrjala@linux.intel.com>
+ <7qisebhjww4jknaafuchto4byxn3dr3xxpraihzgx2dcovxtex@oas4l2hevg5a>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20260610152505.260172-8-tzimmermann@suse.de>
+In-Reply-To: <7qisebhjww4jknaafuchto4byxn3dr3xxpraihzgx2dcovxtex@oas4l2hevg5a>
 X-Patchwork-Hint: comment
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
@@ -88,118 +76,179 @@ X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Jun 10, 2026 at 05:18:23PM +0200, Thomas Zimmermann wrote:
-> User space supplies rectangles for damage clipping in a plane property.
-> For full mode sets, drivers still require a full plane update. In this
-> case, leave the information as-is and set the ignore_damage_clips flag
-> instead. The damage iterator will later ignore any damage information.
+On Thu, Dec 03, 2026 at 09:03:21PM +0100, Michał Grzelak wrote:
+> On Tue, Nov 24, 2026 at 12:51:34AM GMT, Ville Syrjala wrote:
+> > From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> > 
+> > ilk_check_fdi_lanes() is currently using the crtc_state_uapi.state
+> > footgun. Get rid of it by passing the full atomic state all the
+> > way from the top.
+> > 
+> > The crtc_state->uapi.state pointer is only valid up to
+> > swap_state() after which it becomes NULL. Thus any code
+> > using it cannot be reused between atomic_check() and
+> > atomic_commit(). It's best if people just forget that
+> > the pointer even exists. Then they are forced to pass in
+> > the atomic state explicitly, thus guaranteeing its existence.
+> > 
+> > And while there, let's also eliminate all the redundant function
+> > parameters. All we need is the overall state, the crtc, and the
+> > one output parameter.
+> > 
+> > Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> > ---
+> >  drivers/gpu/drm/i915/display/intel_fdi.c | 22 +++++++++++-----------
+> >  1 file changed, 11 insertions(+), 11 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/i915/display/intel_fdi.c b/drivers/gpu/drm/i915/display/intel_fdi.c
+> > index c170d3104e4c..2a823494f8b2 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_fdi.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_fdi.c
+> > @@ -182,13 +182,16 @@ static int pipe_required_fdi_lanes(struct intel_crtc_state *crtc_state)
+> >  	return 0;
+> >  }
+> >  
+> > -static int ilk_check_fdi_lanes(struct intel_display *display, enum pipe pipe,
+> > -			       struct intel_crtc_state *pipe_config,
+> > +static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
+> > +			       struct intel_crtc *crtc,
+> >  			       enum pipe *pipe_to_reduce)
+> >  {
+> > -	struct drm_atomic_commit *state = pipe_config->uapi.state;
+> > -	struct intel_crtc *other_crtc;
+> > +	struct intel_display *display = to_intel_display(state);
+> > +	const struct intel_crtc_state *pipe_config =
+> > +		intel_atomic_get_new_crtc_state(state, crtc);
+> >  	struct intel_crtc_state *other_crtc_state;
+> > +	struct intel_crtc *other_crtc;
+> > +	enum pipe pipe = crtc->pipe;
 > 
-> Leaving the damage information as-is might be helpful to drivers that
-> benefit from this information even on full modesets (e.g., for cache
-> management). It will also help with consolidating the damage-handling
-> logic.
+> not part of this patch, but would it make sense to rename pipe_config
+> into like crtc_state? Especially that just beneath there are
+> other_crtc_state and other_crtc.
+
+Yeah, we should finish that rename, across the whole driver. Feel
+free to go at it. I think one patch per file should be a decent
+approach.
+
 > 
-> Also add a new unit test that evaluates the ignore_damage_clips flag. It
-> sets two damage clips plus the flag and tests if the reported damage
-> covers the entire framebuffer.
+> also not part of this patch, but do you think it would harm to sprinkle
+> intel_fdi.c with a handful of newlines before return statements? I mean:
 > 
-> v5:
-> - clear ignore_damage_clips in a separate patch (Javier)
-> v4:
-> - slightly reword the commit description
+> diff --git a/drivers/gpu/drm/i915/display/intel_fdi.c b/drivers/gpu/drm/i915/display/intel_fdi.c
+> index eecd2ddb24a1c..4023ebb30a477 100644
+> --- a/drivers/gpu/drm/i915/display/intel_fdi.c
+> +++ b/drivers/gpu/drm/i915/display/intel_fdi.c
+> @@ -202,6 +202,7 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
+>                 drm_dbg_kms(display->drm,
+>                             "invalid fdi lane config on pipe %c: %i lanes\n",
+>                             pipe_name(pipe), pipe_config->fdi_lanes);
+> +
+>                 return -EINVAL;
+>         }
 > 
-> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-> Acked-by: Zack Rusin <zack.rusin@broadcom.com>
-> ---
->  drivers/gpu/drm/drm_damage_helper.c           |  6 ++--
->  .../gpu/drm/tests/drm_damage_helper_test.c    | 28 +++++++++++++++++++
->  2 files changed, 30 insertions(+), 4 deletions(-)
+> @@ -210,6 +211,7 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
+>                         drm_dbg_kms(display->drm,
+>                                     "only 2 lanes on haswell, required: %i lanes\n",
+>                                     pipe_config->fdi_lanes);
+> +
+>                         return -EINVAL;
+>                 } else {
+>                         return 0;
+> @@ -237,14 +239,17 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
+>                         drm_dbg_kms(display->drm,
+>                                     "invalid shared fdi lane config on pipe %c: %i lanes\n",
+>                                     pipe_name(pipe), pipe_config->fdi_lanes);
+> +
+>                         return -EINVAL;
+>                 }
+> +
+>                 return 0;
+>         case PIPE_C:
+>                 if (pipe_config->fdi_lanes > 2) {
+>                         drm_dbg_kms(display->drm,
+>                                     "only 2 lanes on pipe %c: required %i lanes\n",
+>                                     pipe_name(pipe), pipe_config->fdi_lanes);
+> +
+>                         return -EINVAL;
+>                 }
 > 
-> diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
-> index 74a7f4252ecf..945fac8dc27b 100644
-> --- a/drivers/gpu/drm/drm_damage_helper.c
-> +++ b/drivers/gpu/drm/drm_damage_helper.c
-> @@ -78,10 +78,8 @@ void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
->  		if (WARN_ON(!crtc_state))
->  			return;
->  
-> -		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
-> -			drm_property_blob_put(plane_state->fb_damage_clips);
-> -			plane_state->fb_damage_clips = NULL;
-> -		}
-> +		if (drm_atomic_crtc_needs_modeset(crtc_state))
-> +			plane_state->ignore_damage_clips = true;
-
-OK, so this part I like in that it stops clobbering the uapi state.
-
-However what I was suggesting earlier that you could take this further
-and just store the final merged damage into plane_state, at
-which point drivers could just stop calling the merge() function
-themselves. But maybe there's some reason that doesn't work for some
-driver. Shrug.
-
-Regardless this one is
-Reviewed-by: Ville Syrj�l� <ville.syrjala@linux.intel.com>
-
-But for i915/xe I think we'll want to just hand roll it all. The
-uapi damage is just a very early starting point for us, after which
-the path forks into two completely separate directions (FBC vs. PSR),
-each of which operate in various different hardware coordinate spaces.
-Or that's my plan anyway, the current state of the code is not great.
-
->  	}
+> @@ -262,9 +267,11 @@ static int ilk_check_fdi_lanes(struct intel_atomic_state *state,
+> 
+>                         return -EINVAL;
+>                 }
+> +
+>                 return 0;
+>         default:
+>                 MISSING_CASE(pipe);
+> +
+>                 return 0;
+>         }
 >  }
->  EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
-> diff --git a/drivers/gpu/drm/tests/drm_damage_helper_test.c b/drivers/gpu/drm/tests/drm_damage_helper_test.c
-> index 0df2e1a54b0d..64f038a62ffe 100644
-> --- a/drivers/gpu/drm/tests/drm_damage_helper_test.c
-> +++ b/drivers/gpu/drm/tests/drm_damage_helper_test.c
-> @@ -603,6 +603,33 @@ static void drm_test_damage_iter_damage_not_visible(struct kunit *test)
->  	KUNIT_EXPECT_EQ_MSG(test, num_hits, 0, "Should not return any damage.");
->  }
->  
-> +static void drm_test_damage_iter_damage_ignore(struct kunit *test)
-> +{
-> +	struct drm_damage_mock *mock = test->priv;
-> +	struct drm_atomic_helper_damage_iter iter;
-> +	struct drm_property_blob damage_blob;
-> +	struct drm_mode_rect damage[2];
-> +	struct drm_rect clip;
-> +	u32 num_hits = 0;
-> +
-> +	set_plane_src(&mock->old_state, 0, 0, 1024 << 16, 768 << 16);
-> +	set_plane_src(&mock->state, 0, 0, 1024 << 16, 768 << 16);
-> +	/* 2 damage clips, but ignore them. */
-> +	set_damage_clip(&damage[0], 20, 30, 200, 180);
-> +	set_damage_clip(&damage[1], 240, 200, 280, 250);
-> +	set_damage_blob(&damage_blob, &damage[0], sizeof(damage));
-> +	set_plane_damage(&mock->state, &damage_blob);
-> +	mock->state.ignore_damage_clips = true;
-> +	drm_atomic_helper_damage_iter_init(&iter, &mock->old_state, &mock->state);
-> +	drm_atomic_for_each_plane_damage(&iter, &clip) {
-> +		if (num_hits == 0)
-> +			check_damage_clip(test, &clip, 0, 0, 1024, 768);
-> +		num_hits++;
-> +	}
-> +
-> +	KUNIT_EXPECT_EQ_MSG(test, num_hits, 1, "Should return full-framebuffer damage.");
-> +}
-> +
->  static struct kunit_case drm_damage_helper_tests[] = {
->  	KUNIT_CASE(drm_test_damage_iter_no_damage),
->  	KUNIT_CASE(drm_test_damage_iter_no_damage_fractional_src),
-> @@ -625,6 +652,7 @@ static struct kunit_case drm_damage_helper_tests[] = {
->  	KUNIT_CASE(drm_test_damage_iter_damage_one_outside),
->  	KUNIT_CASE(drm_test_damage_iter_damage_src_moved),
->  	KUNIT_CASE(drm_test_damage_iter_damage_not_visible),
-> +	KUNIT_CASE(drm_test_damage_iter_damage_ignore),
->  	{ }
->  };
->  
-> -- 
-> 2.54.0
+
+I suppose an empty line before return is the usual style. Since
+this code doesn't see a lot of churn it'd probably OK to do without
+too much risk of annoying conflicts.
+
+> 
+> Apart from those side questions:
+> 
+> Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
+> 
+> BR,
+> Michał
+> 
+> >  
+> >  	*pipe_to_reduce = pipe;
+> >  
+> > @@ -226,7 +229,7 @@ static int ilk_check_fdi_lanes(struct intel_display *display, enum pipe pipe,
+> >  
+> >  		other_crtc = intel_crtc_for_pipe(display, PIPE_C);
+> >  		other_crtc_state =
+> > -			intel_atomic_get_crtc_state(state, other_crtc);
+> > +			intel_atomic_get_crtc_state(&state->base, other_crtc);
+> >  		if (IS_ERR(other_crtc_state))
+> >  			return PTR_ERR(other_crtc_state);
+> >  
+> > @@ -247,7 +250,7 @@ static int ilk_check_fdi_lanes(struct intel_display *display, enum pipe pipe,
+> >  
+> >  		other_crtc = intel_crtc_for_pipe(display, PIPE_B);
+> >  		other_crtc_state =
+> > -			intel_atomic_get_crtc_state(state, other_crtc);
+> > +			intel_atomic_get_crtc_state(&state->base, other_crtc);
+> >  		if (IS_ERR(other_crtc_state))
+> >  			return PTR_ERR(other_crtc_state);
+> >  
+> > @@ -326,15 +329,12 @@ int ilk_fdi_compute_config(struct intel_crtc *crtc,
+> >  
+> >  static int intel_fdi_atomic_check_bw(struct intel_atomic_state *state,
+> >  				     struct intel_crtc *crtc,
+> > -				     struct intel_crtc_state *pipe_config,
+> >  				     struct intel_link_bw_limits *limits)
+> >  {
+> > -	struct intel_display *display = to_intel_display(crtc);
+> >  	enum pipe pipe_to_reduce;
+> >  	int ret;
+> >  
+> > -	ret = ilk_check_fdi_lanes(display, crtc->pipe, pipe_config,
+> > -				  &pipe_to_reduce);
+> > +	ret = ilk_check_fdi_lanes(state, crtc, &pipe_to_reduce);
+> >  	if (ret != -EINVAL)
+> >  		return ret;
+> >  
+> > @@ -377,7 +377,7 @@ int intel_fdi_atomic_check_link(struct intel_atomic_state *state,
+> >  		    !crtc_state->hw.enable)
+> >  			continue;
+> >  
+> > -		ret = intel_fdi_atomic_check_bw(state, crtc, crtc_state, limits);
+> > +		ret = intel_fdi_atomic_check_bw(state, crtc, limits);
+> >  		if (ret)
+> >  			return ret;
+> >  	}
+> > -- 
+> > 2.56.1
+> > 
 
 -- 
-Ville Syrj�l�
+Ville Syrjälä
 Intel
