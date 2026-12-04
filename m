@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D94E606A330
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBA4606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVSeiyyw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSUcjn6L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 501DA10E72E;
-	Fri,  4 Dec 2026 19:59:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2AF8110E72E;
+	Fri,  4 Dec 2026 19:59:43 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 917AB10E72E
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 19:58:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38E5310E89B
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 19:59:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 60B4440136;
- Fri,  4 Dec 2026 19:58:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357481F00936;
- Fri,  4 Dec 2026 19:58:57 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E69AA404F0;
+ Fri,  4 Dec 2026 19:59:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8BC1F00A12;
+ Fri,  4 Dec 2026 19:59:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796414337;
- bh=jBrTY/9KTVbIZEPE8UGU4+Fj6vcMIYvozWS/uNb4Rfs=;
+ s=k20260515; t=1796414375;
+ bh=dDgALa0pHYNlZVmoIj1FISkvYue+e7yOcVrnOy/TuMM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=EVSeiyywJ8bolU07RNuIzWePz0sN2O/+9rHwKgGl7YvhYe2BKKRwDreHYhKd6A6Aj
- 2EHyL6+uIxbFtccdNjOeM57aEkqgwWXeHQmxvR171CDpZBWpVtQeKgoKvfIqRROkoC
- AxUmbCpgCgZ2G7+XI2alOBIFmv9FjNyKJ019qI1qLWpnvfqPhR9bbv9mh6/WqGgGev
- Bm84LEHpExJgZ5XiaNAESrGBUI9zGAh3V50sHyUwBRMPTkCdr0+///+SnGpWlatbHv
- 9oTcKm+T7YBb4+JDSAAbMzXoYp30wQ9TafKXpElpylnKLxtjxaQdPvK8LV7gPdBwTM
- iMUKITq+vX2zw==
-Message-ID: <sashiko-outbox-250585@kernel.org>
+ b=kSUcjn6LzNmumjE/CF6U+X5u9TTp8+e/igE2+GJosoGsuAVeBdAPNVcMGhF6x/0dB
+ p1N8eOaO/w4EBeVEt1NB2cvLktNV7Mctyrlj/UXLpG/ekwuTIrpVey5B/aNOs3QKSL
+ zX18CGwN5LjDru7eFwv+nuUvEEHZanUDrtIDlVK705e+smwdM+gDtNVat5qNq0lT2a
+ GWchsrIm58BMhZY7MFgcTaLsyJlnE/dHZWlIBVvizD9RMKqD8JdFMV6FzzvwXW9KEY
+ PBsKmJMR3jNAf3pn8QRP6h+jFmgoGF41S7P4LYZWzNlpyo9WjnXnpm19c7+PXM4Spp
+ CFXZbpVyJaxiQ==
+Message-ID: <sashiko-outbox-250586@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/6] drm/xe/uc: mark HuC and GSC as only available on
- the media GT
+Subject: Re: [PATCH v3 3/6] drm/xe/uc: Add FW file fallback support
 To: "Daniele Ceraolo Spurio" <daniele.ceraolospurio@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204193456.1035581-12-daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261204193456.1035581-11-daniele.ceraolospurio@intel.com>
 References: <20261204193456.1035581-8-daniele.ceraolospurio@intel.com>
- <20261204193456.1035581-12-daniele.ceraolospurio@intel.com>
+ <20261204193456.1035581-11-daniele.ceraolospurio@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:58:56 +0000
+Date: Fri, 04 Dec 2026 19:59:35 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,109 +57,127 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/xe: uc_fw_override() breaks primary GT filtering for
-  HuC/GSC overrides
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] drm/xe/uc: false fallback warning on user-overridden firmware
+  path
+- [Low] drm/xe/uc: uc_fw_vf_override() leaves stale wanted_path for
+  xe_uc_fw_print()
+- [Low] drm/xe: uc_fw_request() omits missing firmware filename on
+  -ENOENT
+- [Low] drm/xe: xe_uc_fw_check_version_requirements() misreports
+  override as fallback
 --
 
-commit a0239ef6ac8f953a8c6f268f7370c54daa00bf6c
+commit ea10bcbf948cd65162dcd530c37f512adf516565
 Author: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
-drm/xe/uc: mark HuC and GSC as only available on the media GT
+drm/xe/uc: Add FW file fallback support
 
-This commit restricts the HuC and GSC firmware definitions on multi-GT
-platforms to GT_TYPE_MEDIA and removes the early GT-type checks from
-xe_gsc_init() and xe_huc_init().
+This commit adds fallback support when loading uC firmware files so that
+if the preferred firmware blob is missing, the driver can try older
+matching entries in the firmware table while tracking both the wanted
+and comparison versions.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-> index 8edb8cee3cbd8..f8ce76ca05759 100644
-> --- a/drivers/gpu/drm/xe/xe_gsc.c
-> +++ b/drivers/gpu/drm/xe/xe_gsc.c
-> @@ -402,19 +402,12 @@ void xe_gsc_hwe_irq_handler(struct xe_hw_engine *hw=
-e, u16 intr_vec)
->  int xe_gsc_init(struct xe_gsc *gsc)
+> diff --git a/drivers/gpu/drm/xe/xe_uc_fw.c b/drivers/gpu/drm/xe/xe_uc_fw.c
+> index d0ea059239fa0..2099543021663 100644
+> --- a/drivers/gpu/drm/xe/xe_uc_fw.c
+> +++ b/drivers/gpu/drm/xe/xe_uc_fw.c
+
+[ ... ]
+
+> @@ -376,13 +397,21 @@ static int guc_read_css_info(struct xe_uc_fw *uc_fw=
+, struct uc_css_guc_info *guc
+>  int xe_uc_fw_check_version_requirements(struct xe_uc_fw *uc_fw)
 >  {
->  	struct xe_gt *gt =3D gsc_to_gt(gsc);
-> -	struct xe_tile *tile =3D gt_to_tile(gt);
->  	int ret;
+>  	struct xe_device *xe =3D uc_fw_to_xe(uc_fw);
+> -	struct xe_uc_fw_version *wanted =3D &uc_fw->versions.wanted;
+> +	struct xe_uc_fw_version *wanted =3D &uc_fw->versions.comparison;
+>  	struct xe_uc_fw_version *found =3D &uc_fw->versions.found[uc_fw->versio=
+ns.wanted_type];
+> +	bool need_update =3D false;
 > =20
->  	gsc->fw.type =3D XE_UC_FW_TYPE_GSC;
->  	INIT_WORK(&gsc->work, gsc_work);
->  	spin_lock_init(&gsc->lock);
+>  	/* Driver has no requirement on any version, any is good. */
+>  	if (!wanted->major)
+>  		return 0;
 > =20
-> -	/* The GSC uC is only available on the media GT */
-> -	if (tile->media_gt && (gt !=3D tile->media_gt)) {
-> -		xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_NOT_SUPPORTED);
-> -		return 0;
-> -	}
-> -
->  	/*
->  	 * Starting from BMG the GSC is no longer needed for MC6 entry, so the
->  	 * only missing features if the FW is lacking would be the content
-> diff --git a/drivers/gpu/drm/xe/xe_huc.c b/drivers/gpu/drm/xe/xe_huc.c
-> index c73e1acbd091b..dbd420fb46bd5 100644
-> --- a/drivers/gpu/drm/xe/xe_huc.c
-> +++ b/drivers/gpu/drm/xe/xe_huc.c
-> @@ -70,17 +70,6 @@ int xe_huc_init(struct xe_huc *huc)
+> +	if (uc_fw->wanted_path !=3D uc_fw->path) {
+> +		drm_notice(&xe->drm,
+> +			   "%s firmware: using fallback path %s instead of the recommended %s=
+\n",
+> +			   xe_uc_fw_type_repr(uc_fw->type), uc_fw->path, uc_fw->wanted_path);
+> +		need_update =3D true;
+> +	}
+
+[Severity: Low]
+Can this falsely warn about a fallback path when firmware is overridden
+via module parameter?
+
+In uc_fw_request(), uc_fw_override() replaces uc_fw->path with the
+modparam pointer while leaving uc_fw->wanted_path pointing to the table
+entry.  Because the pointers always differ, any overridden GuC or GSC
+firmware emits the fallback notice and linux-firmware update message.
+
+Guarding this check with !xe_uc_fw_is_overridden(uc_fw) would avoid that.
+
+[ ... ]
+
+> @@ -803,8 +843,8 @@ static int uc_fw_request(struct xe_uc_fw *uc_fw, cons=
+t struct firmware **firmwar
+>  			       XE_UC_FIRMWARE_ERROR);
 > =20
->  	huc->fw.type =3D XE_UC_FW_TYPE_HUC;
+>  	if (err =3D=3D -ENOENT)
+> -		xe_gt_info(gt, "%s firmware %s not found\n",
+> -			   xe_uc_fw_type_repr(uc_fw->type), uc_fw->path);
+> +		xe_gt_info(gt, "%s firmware not found\n",
+> +			   xe_uc_fw_type_repr(uc_fw->type));
+>  	else
+>  		xe_gt_notice(gt, "%s firmware %s: fetch failed with error %pe\n",
+>  			     xe_uc_fw_type_repr(uc_fw->type), uc_fw->path, ERR_PTR(err));
+
+[Severity: Low]
+Does dropping the path here hide which firmware file is missing from
+default dmesg logs?
+
+firmware_request_nowarn() suppresses the loader's own warning and
+fallback attempts only log at xe_gt_dbg(), so on -ENOENT dmesg no longer
+reports the missing filename (even on single-entry platforms or with a
+mistyped modparam override).
+
+Exhausting the fallback loop also leaves uc_fw->path as NULL, so on
+platforms >=3D XE_BATTLEMAGE where xe_gsc_init() continues without GSC
+firmware, debugfs gsc_info prints (null) as the path.
+
+Logging uc_fw->path ?: uc_fw->wanted_path (or restoring wanted_path on
+exhaustion) would keep the filename visible.
+
+[ ... ]
+
+> @@ -1045,8 +1085,8 @@ void xe_uc_fw_print(struct xe_uc_fw *uc_fw, struct =
+drm_printer *p)
+>  {
+>  	int i;
 > =20
-> -	/*
-> -	 * The HuC is only available on the media GT on most platforms.  The
-> -	 * exception to that rule are the old Xe1 platforms where there was
-> -	 * no separate GT for media IP, so the HuC was part of the primary
-> -	 * GT.  Such platforms have graphics versions 12.55 and earlier.
-> -	 */
-> -	if (!xe_gt_is_media_type(gt) && GRAPHICS_VERx100(xe) > 1255) {
-> -		xe_uc_fw_change_status(&huc->fw, XE_UC_FIRMWARE_NOT_SUPPORTED);
-> -		return 0;
-> -	}
-> -
->  	ret =3D xe_uc_fw_init(&huc->fw);
->  	if (ret)
->  		goto out;
+> -	drm_printf(p, "%s firmware: %s\n",
+> -		   xe_uc_fw_type_repr(uc_fw->type), uc_fw->path);
+> +	drm_printf(p, "%s firmware: %s [wanted %s]\n",
+> +		   xe_uc_fw_type_repr(uc_fw->type), uc_fw->path, uc_fw->wanted_path);
+>  	drm_printf(p, "\tstatus: %s\n",
+>  		   xe_uc_fw_status_repr(uc_fw->status));
 
-[Severity: High]
-Does removing these checks break gsc_firmware_path and huc_firmware_path
-overrides on platforms with a media GT?
+[Severity: Low]
+Will this print stale host firmware paths on SR-IOV VFs and
+[wanted (null)] for unsupported firmwares?
 
-In uc_fw_request(), uc_fw_override() runs unconditionally after
-uc_fw_auto_select() and before XE_UC_FIRMWARE_NOT_SUPPORTED is set:
+uc_fw_auto_select() sets uc_fw->wanted_path before the IS_SRIOV_VF(xe)
+check in uc_fw_request(), and uc_fw_vf_override() only updates
+uc_fw->path (to NULL for GSC and "Loaded by PF" for GuC/HuC) without
+clearing uc_fw->wanted_path.
 
-drivers/gpu/drm/xe/xe_uc_fw.c:uc_fw_request() {
-	...
-	uc_fw_auto_select(xe, uc_fw);
-
-	if (IS_SRIOV_VF(xe)) {
-		uc_fw_vf_override(uc_fw);
-		return 0;
-	}
-
-	uc_fw_override(uc_fw);
-
-	xe_uc_fw_change_status(uc_fw, uc_fw->path ?
-			       XE_UC_FIRMWARE_SELECTED :
-			       XE_UC_FIRMWARE_NOT_SUPPORTED);
-	...
-}
-
-When gsc_firmware_path is set on a multi-GT platform, uc_fw_override()
-sets uc_fw->path on primary_gt despite GT_TYPE_MEDIA filtering.
-xe_gsc_init() then calls xe_gsc_proxy_init() on primary_gt, and binding
-mei_gsc_proxy locks the uninitialized media_gt->uc.gsc.proxy.mutex.
-
-xe_gsc_init_post_hwconfig() then fails probe with -ENODEV because
-primary_gt has no GSCCS engine, and devm unwind runs
-xe_gsc_proxy_component_unbind() against the uninitialized media_gt.
-
-With huc_firmware_path set, primary_gt marks HuC loadable, allocates
-pinned BOs, and attempts HuC upload and authentication on a GT without
-HuC hardware.
-
-Checking the GT type in uc_fw_override() would keep primary_gt marked
-XE_UC_FIRMWARE_NOT_SUPPORTED.
+Clearing uc_fw->wanted_path in uc_fw_vf_override() and only printing
+[wanted %s] when wanted_path is non-NULL and differs from path would
+keep debugfs output consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193456.1035=
-581-8-daniele.ceraolospurio@intel.com?part=3D4
+581-8-daniele.ceraolospurio@intel.com?part=3D3
