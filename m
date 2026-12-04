@@ -2,87 +2,162 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2E9606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 17:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A51B606A33A
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 17:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eejJg4bI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 00BB31130CA;
-	Fri,  4 Dec 2026 17:40:46 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3FE511130CA
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:31 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 46F0161517;
- Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
- Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796406030;
- bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
- h=Date:From:Subject:Cc:To:References:In-Reply-To;
- b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
- G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
- 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
- DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
- sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
- c12A3oehcgwOA==
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED5D210E708;
+	Fri,  4 Dec 2026 17:44:10 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8CDF21130DB
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 17:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796406245; x=1827942245;
+ h=from:to:subject:date:message-id:references:in-reply-to:
+ content-id:content-transfer-encoding:mime-version;
+ bh=h71YqBivx+Kh+5J07AKorMddiFEUj9qrrdnIEgjefno=;
+ b=eejJg4bIACfnxdJcUsNprt03LiJxmPGwYaiv1TXdVqdod3Ub185a3QAJ
+ EvjjWAyYIEjZccEPmemkvuk/YUDhySlmWoMKh0+F+HqAFy4SN0Hj4u43Z
+ xVV7xoDjnwj7PCmhD1xdivco36ODOnMOxcggsldPs6BmYkB98M+D8Gy0y
+ bXTVClL7MLMZnQT+4kZ5NdLj4+qWOUg7V7TiiHX2yutmtOompd1q+nO+4
+ sXK2zXPldRZdLZBV+5M256ItzoCH+RYU0qi6gJPmN7Cbe27hl0ZLRK0L7
+ oWI7HGcFH+mlHVIvcJ5wPrWrVJwKTkvxPD0rvprgQIQhm4GFgLlPX24iV Q==;
+X-CSE-ConnectionGUID: JJdi+Mn6RuWpxBQVWWSSWA==
+X-CSE-MsgGUID: bIoNfe1aQrOfF83azBVVOQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5413503"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5413503"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 09:44:04 -0800
+X-CSE-ConnectionGUID: 0H/sTmCXQK2WcMySA33oEw==
+X-CSE-MsgGUID: QhnN6jLWRBCQvGgxlffYpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14540436"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 09:44:04 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 09:44:03 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 09:44:03 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.56) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 09:44:03 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k5AHOOJvOXKdt8GXket4nGUcpwzfndlwunZxtCCQyJab+BZBA8ozR0wC+xAx9DZLU2S4Q++tZCaDYUrDFs7JENdArxfML89A+hGWP4tBXee5dk3RZkCXMt2q8a0VMHRwoJQZoKl2C3kZf9ysuo8+HEZUlmD7BjT9TMtPZUETPOH+hHVXWayc5gb2FOkQFNW/RdLEFELM1fLobugPbwPd1BWkWu4UnDJWjtKjLaFdBXP7xbtUkrJkY8dQzdi2Y6G1cvynra2E/mTkTyauKqmoKJ0EuDEcm9XJj0Vx/GQH6ddv/gks206kTKO5nVs7lpYnLUCk/um/pGNZF3yRR97UYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h71YqBivx+Kh+5J07AKorMddiFEUj9qrrdnIEgjefno=;
+ b=Mnp+epqWmjtveGM6eaTAQD8sNxHgWViEExVBytyy4sFiR+IdLJiQfFjY5z7me3H6o2VG2mAh6JS4l35OYaYiaGwtVhF+Zi+pyoUrmScIS7Es+88+zZGN480RvNQTOOybMJUncqxZs6WbV0C6Mb10D+ofdusEi7kKcmf78dKJ4io9QmcP0wFTIg7oJVyQEsas1/WJr/PSfP7j31J0X6HWZnP+wSt9jA7/19QvivYvHmokZphbIsBL+Krun3oWdLnP27k2wU8ElzQebDWeNBJ4xhGjexEFhzlUvY7vCRcCK5C5PuwpWtZSlBb3KDWMQp60X6xlcLFZKS6zwt5YHAtlvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ (2603:10b6:170:10a::16) by SA3PR11MB754728.namprd11.prod.outlook.com
+ (2603:10b6:806:595::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 17:44:02 +0000
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 17:44:01 +0000
+From: "Summers, Stuart" <stuart.summers@intel.com>
+To: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Vivi, 
+ Rodrigo" <rodrigo.vivi@intel.com>, "Atwood, Matthew S"
+ <matthew.s.atwood@intel.com>
+Subject: Re: [PATCH] drm/xe/nvlp: add new PCI ID
+Thread-Topic: [PATCH] drm/xe/nvlp: add new PCI ID
+Thread-Index: AQHdhBU2fUTQdBYwWEmeSvsw23dBG7dNJewA
+Date: Fri, 4 Dec 2026 17:44:01 +0000
+Message-ID: <6385809f7d8b6068b15800d91d421f4f58f8bbfd.camel@intel.com>
+References: <20261204172956.107200-1-matthew.s.atwood@intel.com>
+In-Reply-To: <20261204172956.107200-1-matthew.s.atwood@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.44.4-0ubuntu2 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|SA3PR11MB754728:EE_
+x-ms-office365-filtering-correlation-id: d6a10b71-20bb-4a90-fc3c-08df522e2eee
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|38070700021|56012099006|10067099003|261102123227099003|261021121427099003|261021135927099003|261009223027099003|11063799006;
+x-microsoft-antispam-message-info: qOBNGeAZjpf/uYW96NKt1RXuizlBU2XyJ+c0ahMBu7y2XWqW4FDxmLjwdWxIJZ9p4t25H90zL0/at+qQdbiP1qMoOSAoQZERO6PyRw/vCFLMD17BrKgMRXU04xQ7hPDbYeFnD+grYuyzJJR9P8pxs3bgzeM4+qwUhnSFeZvKmZEAFXrdtN6G54nJagng1dZ0zIkq+siMELi7Puid/IylWIEbRFuvmLLfJikRZNjSdB+tXrbtWz++NbHmJZTDC67Mauyq3rHx9fIIZjNB5YFH+dWXAI4NANqoboKAYVijVOtNrHcsB3VS3itV6i/ONEwUk41xHYtHOU6CgV3HU/i7DjwGw1xLS/lj05NoE/hsqcRWUX4Wn92gOvwIeNg+oLv3u06fcSL8ohKRt1Iw/xPz9yw49p/DvmNa8p6qWfHygOvbvBsZ1l+gbA3T/iXOB1gSrKS/KEwGAfesS/rM6sHgpKHSApnq/bAaw1N0iHzTUIB8Xx7LfSqzqLP6Og/f5iYoNelmsIqvRYxUre1XhDc6HKVSvaEqGGkQBF4Tmo/tvpRhvw92zbgzKDCu+OXYtFJtC2w/6MjX+FFkAthv+TZP3EnN0IoQECWueot4SpDIsojWhzlbQMawigJDxfT2uQcpx6GgC+qL38ZAKptdFyuYuC03qWuuZFNqAqrpMDeOMrE+sVmnTKtWjMXXP8LTfxmdR4uOQhzzolZNVRCyjboR/Zmg6uRDeMVGQghP1dMW4A8=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:AT6PR11MB072844.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261021135927099003)(261009223027099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?aytSM1VRTkhQMEYzaUd6ZjJyeldOWng0L2tKYXlVdGM3MkJ2S2FxNGsrZnZX?=
+ =?utf-8?B?Wm1iems0WGd0eEJTT3ZUSU15Q1hMUFRkb1FhaTlPbVhENTdNcXdIS29hZzlC?=
+ =?utf-8?B?a2NVMXNJRkhSTFkyUHBUcjZ4ejQ5dksvSlpneW0xSzI5YjJmc0JxOXFvVEpU?=
+ =?utf-8?B?Zm95a3Z0dHhlSXNCcDR0ZDYyOW1OZWZqYy80WGpWVnFJZ0NzTGF2Yk03T3BD?=
+ =?utf-8?B?YlJ5NWdDVEZnYVpzZDRNdXBuRTJQQlhoS1NhTHpGZkc3ZGpCSXJpeHNMZk1l?=
+ =?utf-8?B?OVBtMUhaZnY2K0l5OU16Lzk5alpLYzhWcjR0V053V25tVHZwOVZQSUdybU54?=
+ =?utf-8?B?OU0wMFhLT3hlY0pHbVlnVmFuWExLdHB2UjgvMFNYSWNnYTA3eFZLOW1iZkpI?=
+ =?utf-8?B?bFVydVFjUU1XbHBKVldORG1DdHlWVlYxUGZGSWdxbXVaUUFMM0w0bGs4L2ww?=
+ =?utf-8?B?V2MyYlFUMjlWd2t0K0dIVDIzNlB5aWhLeTdLMzdmSFA1QmJTaG1UeFA2TGh2?=
+ =?utf-8?B?SUpoZ2V1Y3lTVlo2d3czbmkwRyswNmkrUW1QanFvVUlGL0V6VUVReHpTb3Ar?=
+ =?utf-8?B?Ykk4YXRheUE1VjJaNndZa1FiMk0rdTRTTFVhYW5DMllzejQ4RUNmOG5iVTcv?=
+ =?utf-8?B?aXRkUE5reUd3ZlNFUHNqNkhZWUJJTXFSQU5DL1NyWUNUVFE2WWZuZW1CNktS?=
+ =?utf-8?B?dno0U01UVHQxUkNxRnJWWHovam53a1IvdHBqVjVwbTQxdG5nUWhTeU1NZHBt?=
+ =?utf-8?B?N3dIVmlmOFROZ2FLKy90L1NWOC9YbkVTdkltcjNGYXlSNGcxQmZQdDAvMkFh?=
+ =?utf-8?B?dU1xOUdmSmwvTFp1bkM4dEtBdUhoTy9OTWZJVVFRa3BFL2s2dXNmckIrSTB4?=
+ =?utf-8?B?eUc4Y2lXdTZhR0NSNktsV2UyM09aQVVFLzVJenFiSHZHbEtINmpHMmlBRWh6?=
+ =?utf-8?B?WW5LRUhwbkhCSnNKRmRQM1A3N1l2elhaOUtOQkVXM3BSYUpNeHh6cERWQklp?=
+ =?utf-8?B?WFVDMU9aeHNJMkg0S1JkaGpsdTBoblNRSkZnbjJuVmUraVp2alhic3lZT0xU?=
+ =?utf-8?B?UExWOEZwSkIzeDQyYUV2UTlhUndHR1hpUFN6cFlBMEtOS2M2ZFk1R1dDUXJN?=
+ =?utf-8?B?UUZXeGwvRFJ0dmtWckQzYzM0RTdLTUdoYXJQYjN3a0UvZEpwMTJFdGtYNmYw?=
+ =?utf-8?B?MklMREdndDhST3RYdnVVT21BZU5XbW5qem44aU0zbENrMXVjbG52bDJRTUts?=
+ =?utf-8?B?NDV6Sm4wdE00K2pvYkFDbG1kbEhLUjhTMiszaEJLZ1JNRlBQQzhLY3AxV2FE?=
+ =?utf-8?B?R0tJMTVKd1BES2o1eE9HbDd5ZUpaZGgyZnZwSkYzWVB3ZGtBNWxoVzA1RDc3?=
+ =?utf-8?B?WldVSXBzR1NONVc1WldUK1VxSWdzZ2Y2QjNSYjRtcDRKMlI2THBDell4dlI1?=
+ =?utf-8?B?ZHB4RDJBUkRVZWhzY1dLVDlaY0MxbCtvd24wUXV6bzM0cDh6TThqQVYvNUJV?=
+ =?utf-8?B?SnIxdzVYR1ArWGZlSEVDRWJMd1U0VzhtTGVRSHBDak5EM0FJSHBXSUhZTHRD?=
+ =?utf-8?B?MG5SSXZUZlU5NG80cjJwWmZvZXFtU2FKd0ZVUWtUWUhPNDF3SkljWERsUmdZ?=
+ =?utf-8?B?UU9ZUVBkSXYzam1uSWpKTDJUZkNsaGF5TkdaOHZxVnl3Z0YrMWJzcEhwVkJN?=
+ =?utf-8?B?aWMrMGVwQzN3aW4zVUhvTFRJRTdnSHI5Y1lic2JONEMvS1FoamlnY0VqY0pP?=
+ =?utf-8?B?Ym16ZXhpU2svb3hPZGFTMGZiQU5nTEVMUjNlNE90R3NuRGhtZVZwalNCR1Ba?=
+ =?utf-8?B?K0lXZWVTRllrZzY3S2FPVmR4ZUVUdnFzUUs3Q2RCaThhRDF6VlhyZU14T2hG?=
+ =?utf-8?B?K1BkeGRDczFNaElJYjRMYVZyaHU4NER1c1paaG5SQ1JqVHBkVXI1SjcyNHFy?=
+ =?utf-8?B?M3Mya3Bnd0VpdDh5dzA2dXdDMEh0dTkwVFNOSFRNYWRZTEROSE93bVQ4VnZx?=
+ =?utf-8?B?N3NWSGVwajJEMWNBQXZHeWVkM0FYd3dxZWx3RTlQMDBVOVZHck1BeDVsbVpD?=
+ =?utf-8?B?YmtWRzdCbEpjWlBXSmVZd1R3Zklzd21ZOGhUOGpDbzZ4RVUxenU4Q01MMld0?=
+ =?utf-8?B?ZmZ6V1Rua25VWVVOTU94TGxQMGlyaEVrR21UbzVVc2tQYXh0U0Vlc01BZjdP?=
+ =?utf-8?B?c2ovdFR1dDVjT2xzMHNHTTNlN24vSWhtRDZzaXlLUDdTVE1Tem1hZkdDUXdn?=
+ =?utf-8?B?dVVyWGo4bFFoaXBGWUVmaHUrRVVaRUZIaVJVSzJ4UVQ4K1duMk5pR2RBSnZP?=
+ =?utf-8?B?b3dERXdrZDJ2VC8rZndhbll0YzlvWkhtWVNHUXpSOWZYV1JMN2JJMkdML2w0?=
+ =?utf-8?Q?psCPx2wsC1iGkJyk=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <21C3CA591BB36247BD77B121EAF41A53@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: Sxd6WH/XIa9vsP8fsaFDnfLl+DDoSBpLrPz49KqRbPmG6NM7CDT4Bde6N6OKHegrgX0dz4V7gQsk0gLTF0pbSsjMcUNAhxbI0/ExaDZM3t6aih0hke2exS3LLOQ+MxJvCbJuQEjAaFdVVuQBoG4zVXFe1MvtFZK17UtML+1XEGOq9AnOBIAWGO7DuRMVU8m0kqMXJ17iy+fIRHQu7rw/mpqiI5nEgz73cxx0CS09dIas/oM7iX9ZP2Q/yHOBflmFSJWT2wJHFkRKPTULkrJq1SLjw977RFalvv7BiG2o3fLyVzn1jeu1vMngDYJ+ZdKv47zWLWWNnpjUOhchplDXyw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d6a10b71-20bb-4a90-fc3c-08df522e2eee
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 17:44:01.9047 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KPgYIZIottsnlL1aBOUzGycCbMkSoP2txujGM9sKdtHWm8FtLcSHhfZjdsU/vJ/RFINFsx8Tek52JvV1YnReJXYFtV/WvKkLRnDtTzYx1h4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB754728
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,98 +168,25 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
-
-On this point, I think it makes sense to provide some general context.
-
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
-
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
-
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
-
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
-
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
-
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
-
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
-
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
-
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
-
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
-
-Thanks,
-Danilo
+T24gRnJpLCAyMDI2LTEyLTA0IGF0IDA5OjI5IC0wODAwLCBNYXR0IEF0d29vZCB3cm90ZToNCj4g
+RW5hYmxlIG5ldyBOVkxQIFBDSSBJRC4NCj4gDQo+IFNpZ25lZC1vZmYtYnk6IE1hdHQgQXR3b29k
+IDxtYXR0aGV3LnMuYXR3b29kQGludGVsLmNvbT4NCg0KTmljZSwgc2hvdWxkIHdlIGluY2x1ZGUg
+dGhlIGJzcGVjIElEPw0KDQpSZXZpZXdlZC1ieTogU3R1YXJ0IFN1bW1lcnMgPHN0dWFydC5zdW1t
+ZXJzQGludGVsLmNvbT4NCg0KPiAtLS0NCj4gwqBpbmNsdWRlL2RybS9pbnRlbC9wY2lpZHMuaCB8
+IDEgKw0KPiDCoDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKQ0KPiANCj4gZGlmZiAtLWdp
+dCBhL2luY2x1ZGUvZHJtL2ludGVsL3BjaWlkcy5oIGIvaW5jbHVkZS9kcm0vaW50ZWwvcGNpaWRz
+LmgNCj4gaW5kZXggYWIwMmJlZjI2MmYxLi43ZDZiY2JhMDVmOWMgMTAwNjQ0DQo+IC0tLSBhL2lu
+Y2x1ZGUvZHJtL2ludGVsL3BjaWlkcy5oDQo+ICsrKyBiL2luY2x1ZGUvZHJtL2ludGVsL3BjaWlk
+cy5oDQo+IEBAIC05MTQsNiArOTE0LDcgQEANCj4gwqANCj4gwqAvKiBOVkwtUCAqLw0KPiDCoCNk
+ZWZpbmUgSU5URUxfTlZMUF9JRFMoTUFDUk9fXywgLi4uKSBcDQo+ICvCoMKgwqDCoMKgwqDCoE1B
+Q1JPX18oMHhENzRGLCAjIyBfX1ZBX0FSR1NfXyksIFwNCj4gwqDCoMKgwqDCoMKgwqDCoE1BQ1JP
+X18oMHhENzUwLCAjIyBfX1ZBX0FSR1NfXyksIFwNCj4gwqDCoMKgwqDCoMKgwqDCoE1BQ1JPX18o
+MHhENzUxLCAjIyBfX1ZBX0FSR1NfXyksIFwNCj4gwqDCoMKgwqDCoMKgwqDCoE1BQ1JPX18oMHhE
+NzUyLCAjIyBfX1ZBX0FSR1NfXyksIFwNCg0K
