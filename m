@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1FC606A685
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 10:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27965606A332
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 10:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ytGUwfjB
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mBJYEH45
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2EE94112E20;
-	Fri,  4 Dec 2026 10:37:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E65FA112E87;
+	Fri,  4 Dec 2026 10:39:00 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98B92112E20
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 10:37:26 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0056112E87
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 10:38:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A563D62D48;
- Fri,  4 Dec 2026 10:37:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063C71F000C2;
- Fri,  4 Dec 2026 10:37:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0A32262D5E;
+ Fri,  4 Dec 2026 10:38:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CA31F000CE;
+ Fri,  4 Dec 2026 10:38:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
- s=korg; t=1796380645;
- bh=UWlAu4akUEiURyemwBWeWUUAABTVdYMSqvhUeMrxY3A=;
+ s=korg; t=1796380733;
+ bh=mhqivwAHodOFog+epoUUkHjUyTfNkLB3Um5RbdDQzVw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ytGUwfjBt6W1jt3SYCVOqM7rqhgJH1xdG7U/9hkl0kpMPW5ph4dFmm8szCDGpPJtp
- /XZNCEAPWpYc2EzOGJshvWV5Ps/t6CRkqbBd/Oro34tpUi873nj0AL7P/l/uEAmNRe
- 26ZRKPTnsATwTs+IK8rh0Rga/2H7i/5S+2F0vtM0=
+ b=mBJYEH45j9extaoeO9OV9saw7vU+EPurK72BPdky+BOPVhdF2JjWavlUzXOJyaEW2
+ mCYNtLrCpM3/q9RJOw7thDioffD4hfMetIgn8RBfwI8BVS3iFCGFT4VVRMFl4XIzut
+ M7MIiQVjPLmdS7YOvlM6a78EDMVc7vq/m1X3TAr0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, patches@lists.linux.dev,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Matthew Brost <matthew.brost@intel.com>,
+ Matthew Auld <matthew.auld@intel.com>, Dave Airlie <airlied@redhat.com>,
  Rodrigo Vivi <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 7.3 365/742] drm/xe: Dont abort the shrinker walk on -EBUSY
-Date: Fri,  4 Dec 2026 19:03:49 +0900
-Message-ID: <20261204100644.779270556@linuxfoundation.org>
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH 7.3 361/742] drm/xe/dma-buf: Validate BOs on export to charge
+ the exporter
+Date: Fri,  4 Dec 2026 19:03:45 +0900
+Message-ID: <20261204100644.669500284@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,52 +68,145 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-commit 9de430b6fbbdfeee1a5eec33edf53f52c13c869b upstream.
+commit 22e05ee854e1bdacebcfa36ecd3f33ec80cf897a upstream.
 
-xe_bo_shrink() returns -EBUSY for bos that can't currently be shrunk,
-for example imported dma-bufs, bos whose vm is currently validating,
-bos that are still busy after the wait timeout, or bos whose backup
-fails. The shrinker LRU walk treats any negative return value as
-fatal and aborts, which also skips the remaining shrinker passes.
+xe_gem_prime_export() calls ttm_bo_setup_export() to make sure the
+exporter is charged for the memory backing an exported BO. However,
+that only populates a TTM_PL_SYSTEM tt. A BO that has been evicted, or
+that has deferred backing, will instead get its memory allocated when
+the importer maps it. For p2p imports this happens through
+xe_bo_validate() in xe_dma_buf_map(), so the importer, not the
+exporter, is charged for the allocation.
 
-As a result, a single such bo, like an imported dma-buf on the
-XE_PL_TT LRU, prevents reclaim of all bos behind it on the LRU.
+Call xe_bo_validate() at export time instead, so that the BO is moved
+into its preferred placement and the exporter is charged.
 
-Skip bos for which xe_bo_shrink() returns -EBUSY and continue the
-walk, like the TTM LRU walk does.
+Do the purgeable checks and the validation in the same
+xe_validation_guard() transaction, to avoid locking the BO twice.
 
-v4:
-- Patch introduced.
+The commit message and code was drafted using LLM.
 
-Fixes: 00c8efc3180f ("drm/xe: Add a shrinker for xe bos")
-Cc: Christian König <christian.koenig@amd.com>
+Link: https://patchwork.freedesktop.org/patch/747480/?series=172524&rev=1
+Fixes: 91494dee1091 ("xe: populate buffers before exporting them.")
 Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.15+
-Assisted-by: LLM
+Cc: stable@vger.kernel.org # v6.18+
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261111100929.2228-1-thomas.hellstrom@linux.intel.com
 Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261019095655.3501-2-thomas.hellstrom@linux.intel.com
-(cherry picked from commit 846f333b3e0b48065f96bee74ffa0b9d390ed05f)
+(cherry picked from commit 451162b9f6570d19da1c5944aa0a0e3e8f17773d)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/xe/xe_shrinker.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/xe/xe_dma_buf.c |   80 ++++++++++++++++++++--------------------
+ 1 file changed, 41 insertions(+), 39 deletions(-)
 
---- a/drivers/gpu/drm/xe/xe_shrinker.c
-+++ b/drivers/gpu/drm/xe/xe_shrinker.c
-@@ -113,6 +113,9 @@ static int __xe_shrinker_walk(struct xe_
- 				continue;
+--- a/drivers/gpu/drm/xe/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+@@ -222,60 +222,62 @@ static const struct dma_buf_ops xe_dmabu
+ struct dma_buf *xe_gem_prime_export(struct drm_gem_object *obj, int flags)
+ {
+ 	struct xe_bo *bo = gem_to_xe_bo(obj);
++	struct xe_validation_ctx ctx;
++	struct drm_exec exec;
+ 	struct dma_buf *buf;
+-	struct ttm_operation_ctx ctx = {
+-		.interruptible = true,
+-		.no_wait_gpu = true,
+-		/* We opt to avoid OOM on system pages allocations */
+-		.gfp_retry_mayfail = true,
+-		.allow_res_evict = false,
+-	};
+-	int ret;
++	int ret = 0;
  
- 			lret = xe_bo_shrink(ctx, ttm_bo, flags, scanned);
-+			/* Like the TTM LRU walk, skip bos we can't shrink now. */
-+			if (lret == -EBUSY)
-+				continue;
- 			if (lret < 0) {
- 				ret = lret;
- 				goto out;
+ 	if (bo->vm)
+ 		return ERR_PTR(-EPERM);
+ 
+-	/*
+-	 * Reject exporting purgeable BOs. DONTNEED BOs can be purged
+-	 * at any time, making the exported dma-buf unusable. Purged BOs
+-	 * have no backing store and are permanently invalid.
+-	 */
+-	ret = xe_bo_lock(bo, true);
+-	if (ret)
+-		return ERR_PTR(ret);
+-
+-	if (xe_bo_madv_is_dontneed(bo)) {
+-		ret = -EBUSY;
+-		goto out_unlock;
+-	}
++	xe_validation_guard(&ctx, &xe_bo_device(bo)->val, &exec,
++			    (struct xe_val_flags) {.interruptible = true}, ret) {
++		ret = drm_exec_lock_obj(&exec, &bo->ttm.base);
++		drm_exec_retry_on_contention(&exec);
++		if (ret)
++			break;
++
++		/*
++		 * Reject exporting purgeable BOs. DONTNEED BOs can be purged
++		 * at any time, making the exported dma-buf unusable. Purged BOs
++		 * have no backing store and are permanently invalid.
++		 */
++		if (xe_bo_madv_is_dontneed(bo)) {
++			ret = -EBUSY;
++			break;
++		}
++
++		if (xe_bo_is_purged(bo)) {
++			ret = -EINVAL;
++			break;
++		}
++
++		/*
++		 * Make sure the BO is backed in its preferred placement so that
++		 * the exporter, rather than the importer, is charged for the
++		 * memory allocation.
++		 */
++		ret = xe_bo_validate(bo, NULL, false, &exec);
++		drm_exec_retry_on_contention(&exec);
++		xe_validation_retry_on_oom(&ctx, &ret);
++		if (ret)
++			break;
+ 
+-	if (xe_bo_is_purged(bo)) {
+-		ret = -EINVAL;
+-		goto out_unlock;
++		xe_bo_willneed_get_locked(bo);
+ 	}
+-
+-	xe_bo_willneed_get_locked(bo);
+-	xe_bo_unlock(bo);
+-
+-	ret = ttm_bo_setup_export(&bo->ttm, &ctx);
+ 	if (ret)
+-		goto out_put;
++		return ERR_PTR(ret);
+ 
+ 	buf = drm_gem_prime_export(obj, flags);
+ 	if (IS_ERR(buf)) {
+-		ret = PTR_ERR(buf);
+-		goto out_put;
++		xe_bo_lock(bo, false);
++		xe_bo_willneed_put_locked(bo);
++		xe_bo_unlock(bo);
++		return buf;
+ 	}
+ 
+ 	buf->ops = &xe_dmabuf_ops;
+ 	return buf;
+-
+-out_put:
+-	xe_bo_lock(bo, false);
+-	xe_bo_willneed_put_locked(bo);
+-out_unlock:
+-	xe_bo_unlock(bo);
+-	return ERR_PTR(ret);
+ }
+ 
+ static struct drm_gem_object *
 
 
