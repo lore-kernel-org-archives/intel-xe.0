@@ -2,66 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FAA606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 16:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320D1606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 16:32:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=llP/Zurh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXXKCM+b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6CEB610EBFA;
-	Fri,  4 Dec 2026 16:23:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E27310E8B3;
- Fri,  4 Dec 2026 16:23:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796401425; x=1827937425;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=qX+ADyFzTqDzkMG4aVGbTTvNngKXNyKvXKVSvmc5w9o=;
- b=llP/Zurh8v5s3sxQ7XD/AoaylRlBGOOgfoUU6W3ZvSNNE77ETdUPgmBI
- 5VtujBV14vmV+cjuaUcaxudDMRq4gqH4wA6joS0AGCj9mGeYDda+kNYo9
- tKavV2Pi5ML9X3GTj6pBkuuQyszD+vGoPrWQ4WWUm1IdbhuHpJGh254Hc
- 8kc5V0/9cwFZVhopor36zNSVMH5jsVCW9wwQXFgCLcRL8E/fmCHo325AX
- WHUBB04vX1Fy77umAF6xFv5CB9WuCDz+DCLgovIWUW1811UTj+R9iMqVL
- ZipT5h2xSjrIQyGRHCQXH1G6pwr5s2bnZ336dHbj8UT/aMLr2tXMjDxZV A==;
-X-CSE-ConnectionGUID: +jn2YGDbTJ+zSlWkkgOfmw==
-X-CSE-MsgGUID: ifbh4mz2RdCaMFDs0/n7yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5398202"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5398202"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 08:23:45 -0800
-X-CSE-ConnectionGUID: z9IkaYZgSWOXpY/nYmPemQ==
-X-CSE-MsgGUID: +0Ijm/bvSwi7afHREJ98iw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14168945"
-Received: from kniemiec-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.244])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 08:23:40 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, Joonas Lahtinen
- <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar
- <uma.shankar@intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Matthew Brost <matthew.brost@intel.com>, Thomas
- =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Oded Gabbay
- <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dim-tools@lists.freedesktop.org
-Subject: [PULL] drm-intel-next
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Date: Fri, 04 Dec 2026 18:23:36 +0200
-Message-ID: <4e697f1b636d2f0ddee0449ac9726015918c0cee@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB2CD11307C;
+	Fri,  4 Dec 2026 16:31:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF39C10E89B
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 16:31:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id B190E41989;
+ Fri,  4 Dec 2026 16:31:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 814451F000CE;
+ Fri,  4 Dec 2026 16:31:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796401910;
+ bh=tHK1J8FY777SYxShGG+DVHaiXu0KyhjohZsskGONN10=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=PXXKCM+bcp3Xzm4K5eh+3W0IDrEcjRJGrSZxCfl+k5PAm3Qr5OI6i2gnKrPylDPv9
+ kl4BUS1mSbCCu/3wGb/Z0ZcrhyWAmc9QfbJHUBgczJxPC7MFpaOWz6oa1zQljDMmsD
+ LpZ2c4QVN3FDSiBuK0fGh7EZYd1q7zeSIAKEeyHo4wiDkN5Vm3raJtxu7murH97lR5
+ 9HQWKh8oLxEC1D8LJZyMo9QENxLVOBtScBT00C82EYKBKDiPYma2rF5dzt5Io42yVw
+ k5ZcPz6H0wvRkawRtHafztgnPEn40sOw3MnEMIEv4T5qcS+naUIEbkhIU0jaUp4dQX
+ FLt0ax1xryi7Q==
+Message-ID: <sashiko-outbox-250196@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC 06/11] drm/xe/vf: Query and allocate VF GuC log and debug
+ capture buffers
+To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261204144712.3520695-19-satyanarayana.k.v.p@intel.com>
+References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
+ <20261204144712.3520695-19-satyanarayana.k.v.p@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 16:31:50 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,286 +48,275 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] drm/xe: unguarded gt->sriov.vf union read in VF debug/log
+  helpers
+- [High] drm/xe: unaligned VF GuC log size triggers BUG_ON in
+  xe_guc_log_init()
+- [Medium] drm/xe: VF capture BO over-allocated and unzeroed in
+  xe_guc_ads_init()
+- [Medium] drm/xe: uninitialized VF ads->bo mapped to GGTT in
+  xe_guc_ads_init()
+- [Medium] drm/xe: 32-bit overflow in PAGE_ALIGN() in
+  guc_ads_capture_size()
+- [Medium] drm/xe: signed int overflow in xe_guc_log_snapshot_capture()
+--
 
-Hi Dave & Sima -
+commit ed04b7320e3205eaeb1e90354391eab392dd317d
+Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-Here's the final drm-intel-next feature pull request towards v7.5.
+drm/xe/vf: Query and allocate VF GuC log and debug capture buffers
 
-This also marks my last drm-intel pull request. As you already know, I
-have decided to leave Intel and step down as drm/i915 and Intel display
-maintainer. I'll still be working at Intel for a few months. The
-MAINTAINERS and CREDITS updates are included.
+This commit adds VF helpers to query the GuC log and debug state capture
+buffer sizes from the PF and uses them to allocate the corresponding
+buffers in xe_guc_log_init() and xe_guc_ads_init().
 
-Tvrtko will take care of the v7.5 fixes according to our usual rotation.
+> diff --git a/drivers/gpu/drm/xe/xe_guc_ads.c b/drivers/gpu/drm/xe/xe_guc_=
+ads.c
+> index 4b7d423e715ca..1cce54cc711d4 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_ads.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_ads.c
+> @@ -446,6 +446,49 @@ static int calculate_waklv_size(struct xe_guc_ads *a=
+ds)
+>  	return SZ_4K;
+>  }
+> =20
+> +/**
+> + * xe_guc_debug_capture_support() - Check if VF GuC debug state capture =
+is
+> + * supported
+> + * @ads: the &ads
+> + *
+> + * Returns: true if VF GuC debug state capture is enabled, false otherwi=
+se.
+> + */
+> +bool xe_guc_debug_capture_support(struct xe_guc_ads *ads)
+> +{
+> +	struct xe_gt *gt =3D ads_to_gt(ads);
+> +
+> +	return gt->sriov.vf.debug_log.debug_state_capture_enabled;
+> +}
 
-Uma is my replacement, and it'll be up to the new maintainer team to
-decide when he starts sending pull requests. All the best to Uma in his
-new role!
+[Severity: High]
+Can xe_guc_debug_capture_support() and xe_guc_log_vf_supported() read
+aliased PF state when called on a non-VF device?
 
-It has been a good run. Thank you for the maintainer collaboration over
-the years! I've been privileged to be part of some of the major changes
-in how we maintain the drivers and the subsystem, including the
-committer/maintainer model, the drm-tip integration tree, and all the
-tooling around them.
+gt->sriov is a union of pf and vf, so reading gt->sriov.vf.debug_log
+without checking IS_SRIOV_VF(gt_to_xe(gt)) performs an unlocked read of
+live PF fields on a PF and can return true.  Later in this series,
+devcoredump_snapshot() calls xe_guc_log_vf_supported() unconditionally on
+PF devices, which can then run xe_guc_log_vf_request_snapshot() on a PF
+and lock the uninitialized vf_log_capture_lock mutex.
 
-I'll still be around the graphics and kernel communities in the future,
-so you won't get rid of me that easily. But I'll enjoy not being a
-maintainer for a while. ;)
+Returning false when !IS_SRIOV_VF(gt_to_xe(gt)) in both helpers (and
+reflecting VF-only scope in xe_guc_debug_capture_support()'s name) would
+avoid the union aliasing.
 
+> +
+> +static u32 guc_capture_size(struct xe_guc_ads *ads)
+> +{
+> +	u32 size =3D xe_guc_capture_ads_input_worst_size(ads_to_guc(ads));
+> +	struct xe_gt *gt =3D ads_to_gt(ads);
+> +	int err;
+> +
+> +	if (!IS_SRIOV_VF(gt_to_xe(gt)))
+> +		return size;
+> +
+> +	gt->sriov.vf.debug_log.debug_state_capture_enabled =3D false;
+> +	err =3D xe_gt_sriov_vf_guc_debug_state_capture_buff_size(gt, &size);
+> +	if (err) {
+> +		xe_gt_err(gt, "Failed to query debug state capture size!\n");
+> +		size =3D 0;
+> +		goto out;
+> +	}
+> +
+> +	if (!size) {
+> +		xe_gt_notice(gt, "VF debug state capture is not enabled by PF\n");
+> +		goto out;
+> +	}
+> +
+> +	gt->sriov.vf.debug_log.debug_state_capture_enabled =3D true;
+> +	xe_gt_notice(gt, "VF GuC debug state capture buffer size: %u bytes\n", =
+size);
+> +
+> +out:
+> +	return size;
+> +}
 
-BR,
-Jani.
+[Severity: Medium]
+Can an unchecked capture buffer size from GuC overflow PAGE_ALIGN() in
+guc_ads_capture_size()?
 
+drivers/gpu/drm/xe/xe_guc_ads.c:guc_ads_capture_size() {
+	return PAGE_ALIGN(ads->capture_size);
+}
 
-drm-intel-next-2026-12-04:
-drm/i915 feature pull #2 for v7.5:
+Because ads->capture_size is a u32, PAGE_ALIGN() evaluates in 32-bit
+arithmetic and wraps values above U32_MAX - (PAGE_SIZE - 1) to 0.
+xe_guc_ads_init() then allocates ads->bo with 0 bytes for capture while
+leaving ads->capture_size near 4 GiB and debug_state_capture_enabled set.
 
-Highlights:
-- Refactor and separate display MMIO access from i915 and xe, removing one =
-of
-  the last blockers for converting display support into a dedicate module (=
-Ville)
-- Fix FRL/TMDS bandwidth checks for HDMI 2.1 PCON (Ankit)
-- Replace Jani with Uma in the drm/i915 and Intel display maintainer team
+Validating an upper bound on size in guc_capture_size() would prevent
+this wrap.
 
-Refactoring and cleanups:
-- Fix PSR function and register macro name typos (Micha=C5=82)
-- Add and use intel_sbi_rmw() helper (Jani)
-- Refactor to reduce i915<->display includes further (Jani)
-- Descend to GVT through kbuild, not direct Makefile includes (Jani)
-- Hide some private uncore helpers (Jani)
-- Gmbus debugfs cleanups (Jani)
-- Use str_enable_disable() more (Jani)
+[ ... ]
 
-Fixes:
-- Fix tCDS multiplier in AUX-less ALPM wake time (Lee Shawn)
-- Fix VBT PnP ID matching for DisplayID (Ville)
-- Fix locking for PXP component data access (Daniele)
-- Fix dbuf bandwidth accounting on hardware readout/sanitization (Hanson Wa=
-ng)
-- Fix DIP VSC SELECT enabling (Eriksen Xie)
-- Fix eDP Panel Replay pipe/transcoder check (Mika)
+> @@ -456,10 +499,13 @@ int xe_guc_ads_init(struct xe_guc_ads *ads)
+>  	struct xe_bo *bo;
+> =20
+>  	ads->golden_lrc_size =3D calculate_golden_lrc_size(ads);
+> -	ads->capture_size =3D xe_guc_capture_ads_input_worst_size(ads_to_guc(ad=
+s));
+> +	ads->capture_size =3D guc_capture_size(ads);
+>  	ads->regset_size =3D calculate_regset_size(gt);
+>  	ads->ads_waklv_size =3D calculate_waklv_size(ads);
+> =20
+> +	if (!ads->capture_size)
+> +		return 0;
+> +
+>  	bo =3D xe_managed_bo_create_pin_map(xe, tile, guc_ads_size(ads) + MAX_G=
+OLDEN_LRC_SIZE,
+>  					  XE_BO_FLAG_SYSTEM |
+>  					  XE_BO_FLAG_GGTT |
 
-DRM core:
-- Add and improve helpers for EDID/DisplayID product IDs (Ville)
+[Severity: Medium]
+Does reusing xe_guc_ads_init() over-allocate VF GGTT and pinned RAM for
+the VF debug state capture buffer?
 
-BR,
-Jani.
+On a VF, guc_ads_size(ads) + MAX_GOLDEN_LRC_SIZE adds at least 256 KiB
+plus unused PF ADS headers, golden LRC, regset, and WA KLV space per GT,
+which can exhaust tight PF-provisioned VF GGTT budgets and makes
+xe_bo_size(ads->bo) disagree with ads->capture_size.
 
-The following changes since commit 1c9c76bbb563020c25e7c88dd6e50d4155df96eb:
+Also, gating BO allocation on !ads->capture_size unconditionally skips
+ads->bo on native and PF devices where xe_guc_ads_populate_minimal()
+expects it to be non-NULL.  Restricting the zero-size skip to
+IS_SRIOV_VF(xe) and allocating only the validated capture size for VFs
+would avoid both issues.
 
-  drm/i915/fb: move intel_dumb_fb_max_stride() to intel_fb.[ch] (2026-11-19=
- 14:32:28 +0200)
+[ ... ]
 
-are available in the Git repository at:
+> @@ -471,6 +517,9 @@ int xe_guc_ads_init(struct xe_guc_ads *ads)
+> =20
+>  	ads->bo =3D bo;
+> =20
+> +	if (IS_SRIOV_VF(xe))
+> +		return 0;
+> +
 
-  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-next-20=
-26-12-04
+[Severity: Medium]
+Is ads->bo left uninitialized when mapped into the GGTT on a VF?
 
-for you to fetch changes up to 8cb8c8c8a542464b4fdcfac5a4ee7915d3ed36e7:
+ttm_tt_create() does not zero-allocate ttm_bo_type_kernel BOs, and VFs
+never call xe_guc_ads_populate*().  Without an xe_map_memset() here like
+xe_guc_log_init() does, stale guest memory is exposed to the GPU/GuC/PF
+and remains in unwritten parts of the capture buffer and its header.
 
-  CREDITS: Add Jani Nikula (2026-12-04 13:42:05 +0200)
+[ ... ]
 
-----------------------------------------------------------------
-drm/i915 feature pull #2 for v7.5:
+> diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_=
+log.c
+> index 80d80393b05db..7625e07026a7d 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_log.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_log.c
 
-Highlights:
-- Refactor and separate display MMIO access from i915 and xe, removing one =
-of
-  the last blockers for converting display support into a dedicate module (=
-Ville)
-- Fix FRL/TMDS bandwidth checks for HDMI 2.1 PCON (Ankit)
-- Replace Jani with Uma in the drm/i915 and Intel display maintainer team
+[ ... ]
 
-Refactoring and cleanups:
-- Fix PSR function and register macro name typos (Micha=C5=82)
-- Add and use intel_sbi_rmw() helper (Jani)
-- Refactor to reduce i915<->display includes further (Jani)
-- Descend to GVT through kbuild, not direct Makefile includes (Jani)
-- Hide some private uncore helpers (Jani)
-- Gmbus debugfs cleanups (Jani)
-- Use str_enable_disable() more (Jani)
+> +static size_t guc_log_size(struct xe_gt *gt)
+> +{
+> +	u32 size =3D GUC_LOG_SIZE;
+> +	int err;
+> +
+> +	if (!IS_SRIOV_VF(gt_to_xe(gt)))
+> +		return size;
+> +
+> +	gt->sriov.vf.debug_log.guc_log_enabled =3D false;
+> +	err =3D xe_gt_sriov_vf_guc_log_buff_size(gt, &size);
+> +	if (err) {
+> +		xe_gt_err(gt, "Failed to query Guc log size!\n");
+> +		size =3D 0;
+> +		goto out;
+> +	}
+> +
+> +	if (!size) {
+> +		xe_gt_notice(gt, "VF GuC log not enabled by PF\n");
+> +		goto out;
+> +	}
+> +
+> +	gt->sriov.vf.debug_log.guc_log_enabled =3D true;
+> +	xe_gt_notice(gt, "VF Guc log size is %u\n", size);
+> +out:
+> +	return size;
+> +}
 
-Fixes:
-- Fix tCDS multiplier in AUX-less ALPM wake time (Lee Shawn)
-- Fix VBT PnP ID matching for DisplayID (Ville)
-- Fix locking for PXP component data access (Daniele)
-- Fix dbuf bandwidth accounting on hardware readout/sanitization (Hanson Wa=
-ng)
-- Fix DIP VSC SELECT enabling (Eriksen Xie)
-- Fix eDP Panel Replay pipe/transcoder check (Mika)
+[Severity: Medium]
+Can an unbounded VF GuC log size trigger a signed int overflow in
+xe_guc_log_snapshot_capture()?
 
-DRM core:
-- Add and improve helpers for EDID/DisplayID product IDs (Ville)
+drivers/gpu/drm/xe/xe_guc_log.c:xe_guc_log_snapshot_capture() {
+    ...
+	for (i =3D 0; i < snapshot->num_chunks; i++) {
+		size_t size =3D min(GUC_LOG_CHUNK_SIZE, remain);
 
-----------------------------------------------------------------
-Ankit Nautiyal (10):
-      drm/i915/dsc: Fix QP table index calculation for bpp selection
-      drm/i915/dsc: Fix the helper range_bpg_offset()
-      drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG Strix SCAR 18
-      drm/i915/hdmi: Split the intel_hdmi_dsc_get_bpp()
-      drm/i915/dp: Fix FRL BW check for HDMI2.1 DFP
-      drm/i915/dp: Add a wrapper to check frl/tmds downstream constraints
-      drm/i915/dp: Use the common downstream bw check in compute_bpc
-      drm/i915/hdmi: Expose DSC min/max bpp helpers
-      drm/i915/hdmi: Add helper to check if DSC chunksize fits the sink lim=
-its
-      drm/i915/hdmi: Pass pixel clock to DSC slice helper
+		xe_map_memcpy_from(xe, snapshot->copy[i], &log->bo->vmap,
+				   i * GUC_LOG_CHUNK_SIZE, size);
+    ...
+}
 
-Chaitanya Kumar Borah (1):
-      drm/i915/dip: Write the DIP header last
+Both i and GUC_LOG_CHUNK_SIZE (SZ_2M) are signed 32-bit ints.  If GuC
+reports a log size above 2 GiB, i * GUC_LOG_CHUNK_SIZE overflows at
+i =3D=3D 1024 and sign-extends to a huge size_t offset in
+xe_map_memcpy_from(), causing an out-of-bounds read.
 
-Daniele Ceraolo Spurio (2):
-      drm/i915/pxp: access the component data under lock when sending IO me=
-ssages
-      drm/i915/pxp: access the component data under lock when sending strea=
-m messages
+Enforcing an upper bound in guc_log_size() and using size_t for the
+offset calculation would prevent this.
 
-Eriksen Xie (1):
-      drm/i915/dip: Clear VSC_SELECT before setting it
+> +
+>  int xe_guc_log_init(struct xe_guc_log *log)
+>  {
+>  	struct xe_device *xe =3D log_to_xe(log);
+>  	struct xe_gt *gt =3D log_to_gt(log);
+>  	struct xe_tile *tile =3D gt_to_tile(gt);
+> +	size_t size =3D guc_log_size(gt);
+>  	struct xe_bo *bo;
+> =20
+> -	bo =3D xe_managed_bo_create_pin_map(xe, tile, GUC_LOG_SIZE,
+> +	if (!size)
+> +		return 0;
+> +
+> +	bo =3D xe_managed_bo_create_pin_map(xe, tile, size,
+>  					  XE_BO_FLAG_SYSTEM |
 
-Frederik Schwan (1):
-      drm/i915/dp: Fix source PHY updates for UHBR links with LTTPRs
+[Severity: High]
+Can an unaligned VF GuC log size panic the kernel in
+drm_gem_private_object_init()?
 
-Hanson Wang (1):
-      drm/i915/display: Refresh global state after non-atomic sanitization
+xe_guc_log_init() passes the raw KLV byte count directly to
+xe_managed_bo_create_pin_map().  For ttm_bo_type_kernel system BOs,
+xe_bo_init_locked() passes size unchanged to
+drm_gem_private_object_init(), which runs:
 
-Jani Nikula (19):
-      drm/i915: drop unnecessary display/ includes
-      drm/i915: move FBC_RT_BASE register macros to intel_gt_regs.h
-      drm/i915/gvt: rename kvmgt.c to kvmgt_module.c
-      drm/i915/gvt: Descend to GVT Makefile through kbuild, not include
-      drm/i915: use local __VLV_DISPLAY_BASE for i915 registers
-      drm/i915/uncore: abstract intel_uncore_fw_domains_show()
-      drm/i915/uncore: hide uncore forcewake iterators
-      drm/i915/sbi: add and use intel_sbi_rmw()
-      drm/i915/backlight: move struct intel_panel_bl_funcs to intel_backlig=
-ht.h
-      drm/xe/compat: remove leftover intel_uncore_arm_unclaimed_mmio_detect=
-ion()
-      drm/xe: remove unused fake uncore lock
-      drm/i915/gmbus: move debugfs stuff at the end of the file
-      drm/i915/gmbus: pass struct i2c_adapter to debugfs functions
-      drm/i915/gmbus: remove and open-code intel_gmbus_is_adapter()
-      drm/i915/gmbus: deduplicate setting force bit-banging
-      drm/i915/display: don't be cute about printing enabling/disabling
-      drm/i915/display: use str_enable_disable() more
-      MAINTAINERS: Change drm/i915 and Intel display maintainership
-      CREDITS: Add Jani Nikula
+drivers/gpu/drm/drm_gem.c:drm_gem_private_object_init() {
+    ...
+	BUG_ON((size & (PAGE_SIZE - 1)) !=3D 0);
+    ...
+}
 
-Jouni H=C3=B6gander (2):
-      drm/i915/psr: Adjust Xiaomi Book Pro 14 2026 psr2 disable quirk
-      drm/i915/alpm: Track the configured transcoder lifetime
-
-Lee Shawn C (1):
-      drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
-
-Micha=C5=82 Grzelak (2):
-      drm/i915/psr: clean function's name from typo
-      drm/i915/psr: clean register macro's name from typo
-
-Mika Kahola (1):
-      drm/i915/psr: Check the transcoder for eDP Panel Replay
-
-Suraj Kandpal (1):
-      drm/i915/pps: Reject eDP ports whose PPS is already in use
-
-Uma Shankar (1):
-      drm/i915/cdclk: Fix 2 PPC hscale adjustment for min CDCLK
-
-Ville Syrj=C3=A4l=C3=A4 (18):
-      drm/i915/de: Uninline intel_de_{read,write}_fw()
-      drm/i915/de: Pimp the intel_de_{read,write}_fw() docs
-      drm/i915/de: Flatten the unclaimed mmio code
-      drm/i915/de: Make mmio_debug lockless
-      drm/i915/de: Optimize the mmio_debug checks in intel_de_{read,write}()
-      drm/i915/de: Make display registers unlocked for TGL+ on i915
-      drm/i915/de: Move the register tracepoint to display
-      drm/i915/de: Pimp the intel_reg_rw tracepoint printf format
-      drm/i915/de: Convert intel_de_read_fw() into a vfunc
-      drm/i915/de: Use raw readl()/writel()/etc for register access in disp=
-lay
-      drm/i915/de: Add intel_parent_mmio_regs() interface
-      drm/xe: Nuke the compat uncore stuff
-      drm/i915/de: Document intel_de_write8()'s usage restrictions
-      drm/edid: Introduce drm_edid_get_displayid_product_id()
-      drm/i915/bios: Attempt to match the VBT PnP ID against DisplayID first
-      drm/edid: Have drm_edid_get_product_id() tell us if it found something
-      drm/i915/bios: Skip VBT PnP ID match if there is no EDID product ID
-      drm/i915/bios: Use is_panel_type_valid_or_pnp() for the sanity check
-
- CREDITS                                            |   7 +
- MAINTAINERS                                        |   4 +-
- drivers/gpu/drm/drm_displayid_internal.h           |  11 +
- drivers/gpu/drm/drm_edid.c                         |  73 +++++-
- drivers/gpu/drm/i915/Makefile                      |   4 +-
- drivers/gpu/drm/i915/display/intel_alpm.c          |  15 +-
- drivers/gpu/drm/i915/display/intel_backlight.h     |  11 +
- drivers/gpu/drm/i915/display/intel_bios.c          |  92 +++++--
- drivers/gpu/drm/i915/display/intel_de.c            | 267 ++++++++++++++++-=
-----
- drivers/gpu/drm/i915/display/intel_de.h            |  40 ++-
- drivers/gpu/drm/i915/display/intel_display_core.h  |  19 +-
- .../gpu/drm/i915/display/intel_display_params.c    |   2 +-
- drivers/gpu/drm/i915/display/intel_display_trace.h |  25 ++
- drivers/gpu/drm/i915/display/intel_display_types.h |  12 +-
- drivers/gpu/drm/i915/display/intel_dp.c            |  90 +++++--
- drivers/gpu/drm/i915/display/intel_dp_hdcp.c       |   4 +-
- .../gpu/drm/i915/display/intel_dp_link_training.c  |  16 +-
- .../gpu/drm/i915/display/intel_dsi_dcs_backlight.c |   1 +
- drivers/gpu/drm/i915/display/intel_fbc_regs.h      |   7 -
- drivers/gpu/drm/i915/display/intel_fdi.c           |   3 +-
- drivers/gpu/drm/i915/display/intel_gmbus.c         | 172 +++++++------
- drivers/gpu/drm/i915/display/intel_hdmi.c          | 146 +++++++----
- drivers/gpu/drm/i915/display/intel_hdmi.h          |   5 +
- drivers/gpu/drm/i915/display/intel_hotplug.c       |   4 +-
- drivers/gpu/drm/i915/display/intel_initial_plane.c |   4 +
- drivers/gpu/drm/i915/display/intel_modeset_setup.c |  24 +-
- drivers/gpu/drm/i915/display/intel_modeset_setup.h |   1 +
- drivers/gpu/drm/i915/display/intel_parent.c        |   5 +
- drivers/gpu/drm/i915/display/intel_parent.h        |   1 +
- drivers/gpu/drm/i915/display/intel_pch_refclk.c    | 144 +++--------
- drivers/gpu/drm/i915/display/intel_plane.c         |  42 ++--
- drivers/gpu/drm/i915/display/intel_pps.c           |  59 +++--
- drivers/gpu/drm/i915/display/intel_pps.h           |   2 +-
- drivers/gpu/drm/i915/display/intel_psr.c           |  18 +-
- drivers/gpu/drm/i915/display/intel_psr_regs.h      |   4 +-
- drivers/gpu/drm/i915/display/intel_quirks.c        |  14 ++
- drivers/gpu/drm/i915/display/intel_quirks.h        |   1 +
- drivers/gpu/drm/i915/display/intel_sbi.c           |  12 +
- drivers/gpu/drm/i915/display/intel_sbi.h           |   2 +
- drivers/gpu/drm/i915/display/intel_vdsc.c          |  10 +-
- drivers/gpu/drm/i915/gt/intel_gt_pm_debugfs.c      |  14 +-
- drivers/gpu/drm/i915/gt/intel_gt_regs.h            |   7 +
- drivers/gpu/drm/i915/gt/intel_workarounds.c        |   2 -
- drivers/gpu/drm/i915/gvt/Makefile                  |  48 ++--
- .../gpu/drm/i915/gvt/{kvmgt.c =3D> kvmgt_module.c}   |   0
- drivers/gpu/drm/i915/i915_driver.c                 |   6 +
- drivers/gpu/drm/i915/i915_initial_plane.c          |   1 -
- drivers/gpu/drm/i915/i915_reg.h                    |  19 +-
- drivers/gpu/drm/i915/intel_uncore.c                |  27 ++-
- drivers/gpu/drm/i915/intel_uncore.h                |  10 +-
- drivers/gpu/drm/i915/pxp/intel_pxp_tee.c           |   7 +-
- .../gpu/drm/xe/compat-i915-headers/intel_uncore.h  |  72 ------
- .../xe/compat-i915-headers/intel_uncore_trace.h    |   6 -
- drivers/gpu/drm/xe/display/xe_display.c            |  11 +-
- drivers/gpu/drm/xe/xe_device_types.h               |  15 --
- include/drm/drm_edid.h                             |  14 +-
- include/drm/intel/display_parent_interface.h       |   3 +
- include/drm/intel/intel_gmd_interrupt_regs.h       |  14 +-
- 58 files changed, 1013 insertions(+), 636 deletions(-)
- rename drivers/gpu/drm/i915/gvt/{kvmgt.c =3D> kvmgt_module.c} (100%)
- delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/intel_uncore.h
- delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/intel_uncore_tra=
-ce.h
+On 16 KiB or 64 KiB page kernels (or if GuC reports any size not aligned
+to PAGE_SIZE), this panics during VF probe.  Checking alignment or
+safely aligning size in size_t before allocation would avoid the crash.
 
 --=20
-Jani Nikula, Intel
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144712.3520=
+695-13-satyanarayana.k.v.p@intel.com?part=3D6
