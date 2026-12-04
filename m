@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F5C606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:48:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF6B606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:49:44 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF14210E7CF;
-	Fri,  4 Dec 2026 19:48:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 361AD10EC8F;
+	Fri,  4 Dec 2026 19:49:44 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C744110E7CF;
- Fri,  4 Dec 2026 19:48:45 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5875720787230908613=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C67A10EC8F;
+ Fri,  4 Dec 2026 19:49:43 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Order_video_decod?=
- =?utf-8?q?e_engines_even_physical_instances_first?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Add_support_for_WCL_GSC_F?=
+ =?utf-8?q?W?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
+To: "Daniele Ceraolo Spurio" <daniele.ceraolospurio@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Fri, 04 Dec 2026 19:48:45 -0000
-Message-ID: <179641372580.44016.6849159334673982718@8b00d9f022d5>
+Date: Fri, 04 Dec 2026 19:49:43 -0000
+Message-ID: <179641378311.44035.6824523604328020629@8b00d9f022d5>
 X-Patchwork-Hint: ignore
-References: <20261204190130.937235-2-rodrigo.vivi@intel.com>
-In-Reply-To: <20261204190130.937235-2-rodrigo.vivi@intel.com>
+References: <20261204193456.1035581-8-daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261204193456.1035581-8-daniele.ceraolospurio@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,108 +35,71 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5875720787230908613==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/xe: Order video decode engines even physical instances first
-URL   : https://patchwork.freedesktop.org/series/180556/
-State : success
+Series: Add support for WCL GSC FW
+URL   : https://patchwork.freedesktop.org/series/180559/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6298-a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb_BAT -> xe-pw-180556v1_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+3009867cd31863246e4afc138520a7a8bd37bb11
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit e7e6c2489423dddcb0ead48109fb81de409e9018
+Author: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+Date:   Fri Dec 4 19:35:03 2026 +0000
 
-Summary
--------
+    drm/xe/gsc: define GSC for WCL
+    
+    The WCL GSC has the same compatibility version as the PTL one. The PTL
+    GSC works on WCL, but not the other way around, so the new define is
+    restricted to the WCL subplatform while the old one is left working on
+    all PTL and derivatives.
+    
+    Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+    Cc: Alan Previn <alan.previn.teres.alexis@intel.com>
+    Cc: Julia Filipchuk <julia.filipchuk@intel.com>
++ /mt/dim checkpatch bb7c2c8fa680e572b25c5cf2631c3c1896d5121c drm-intel
+a8cd3465e6d4 drm/xe/pxp: Fix PTL GSC version check for PXP support
+6eb597391eb9 drm/xe: Define WCL as a PTL subplatform
+85528267dae1 drm/xe/uc: Add FW file fallback support
+20e1e946aaef drm/xe/uc: mark HuC and GSC as only available on the media GT
+0827cdbc8a54 drm/xe/uc: Support fetching different FW files per-subplatform
+-:49: WARNING:LONG_LINE: line length of 105 exceeds 100 columns
+#49: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:152:
++	fw_def(NOVALAKE_P,	SUBPLATFORM_ANY,	major_ver(xe,	gsc,	nvl,	108, 1, 0))	\
 
-  **SUCCESS**
+-:50: WARNING:LONG_LINE: line length of 105 exceeds 100 columns
+#50: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:153:
++	fw_def(NOVALAKE_S,	SUBPLATFORM_ANY,	major_ver(xe,	gsc,	nvl,	108, 1, 0))	\
 
-  No regressions found.
+-:51: WARNING:LONG_LINE: line length of 105 exceeds 100 columns
+#51: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:154:
++	fw_def(PANTHERLAKE,	SUBPLATFORM_ANY,	major_ver(xe,	gsc,	ptl,	105, 1, 0))	\
 
-  
+-:52: WARNING:LONG_LINE: line length of 105 exceeds 100 columns
+#52: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:155:
++	fw_def(LUNARLAKE,	SUBPLATFORM_ANY,	major_ver(xe,	gsc,	lnl,	104, 1, 0))	\
 
-Participating hosts (13 -> 13)
-------------------------------
+total: 0 errors, 4 warnings, 0 checks, 67 lines checked
+e7e6c2489423 drm/xe/gsc: define GSC for WCL
+-:23: WARNING:LONG_LINE: line length of 105 exceeds 100 columns
+#23: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:154:
++	fw_def(PANTHERLAKE,	SUBPLATFORM_WILDCATLAKE, major_ver(xe,	gsc,	wcl,	105, 1, 0))	\
 
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6298-a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb -> xe-pw-180556v1
-
-  IGT_9227: 9227
-  xe-6298-a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb: a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb
-  xe-pw-180556v1: 180556v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180556v1/index.html
-
---===============5875720787230908613==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Order video decode engines even physical instances first</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180556/">https://patchwork.freedesktop.org/series/180556/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180556v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180556v1/index.html</a></td></tr>
-
-</table>
+total: 0 errors, 1 warnings, 0 checks, 7 lines checked
 
 
-    <h1>CI Bug Log - changes from xe-6298-a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb_BAT -&gt; xe-pw-180556v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (13 -&gt; 13)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6298-a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb -&gt; xe-pw-180556v1</li>
-</ul>
-<p>IGT_9227: 9227<br />
-  xe-6298-a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb: a7caba16ffc6bcdbc5dea34b2a6ccddbc6fc98eb<br />
-  xe-pw-180556v1: 180556v1</p>
-
-</body>
-</html>
-
---===============5875720787230908613==--
