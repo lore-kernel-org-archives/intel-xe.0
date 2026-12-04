@@ -2,43 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5DB606A330
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 17:31:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16899606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 17:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe/l8II3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G//VpUWP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8298B10EC53;
-	Fri,  4 Dec 2026 17:30:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C05E10EC4B
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 17:30:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F036441918;
- Fri,  4 Dec 2026 17:30:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89BC1F00936;
- Fri,  4 Dec 2026 17:30:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796405450;
- bh=OPykZwLEaWK5mguSqMZn9t5SflsOZQujWQ42BXip+hg=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Oe/l8II3A/KSwsrAeYohJyb58cjYYkaNS5rWOG4AupB/GYDPRRJWj35m9s7qJsTYI
- /z8htPDtDv7jGVtqFjCWuNJLUMDXVlsD4iqPQULJL0star1F3qiIngCg9B70IynHhc
- orLVX4W/sBkdazsUdwwSVGyFlomLqkGDracPahd9cFOwV51Jvcr4uKoacsy9TSKZRu
- yPccI3lbd0k3wJV/i1ePZavODGkYqPUDkpXZzMwVIP6aTCWnmvSmjCdyWKAywEBy3c
- Foud6tkSCBsNBM0bYEGQJPyESsBdfWUZFAgvDs+nVwPhiY4bfff2cwEpLbOmhMCwHW
- 2PAVSD6FYo1kA==
-Message-ID: <sashiko-outbox-250321@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC 08/11] drm/xe/vf: Initialize GuC logging buffers during
- GuC setup
-To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204144712.3520695-21-satyanarayana.k.v.p@intel.com>
-References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
- <20261204144712.3520695-21-satyanarayana.k.v.p@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:30:50 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id C8E541130E2;
+	Fri,  4 Dec 2026 17:36:46 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 17301112F9D;
+ Fri,  4 Dec 2026 17:36:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796405800; x=1827941800;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=tqJoo6mMLyNj1Wx0BzjcZMHTzs3PQsW67O4KIyvcGfw=;
+ b=G//VpUWPgbMusO4tBna30bXWa54+n+1jDnaq6dMD00EBAC2z32C/HNvG
+ /Tflz2VObDdFVQXg8VGbWck6vQkc6hajOXzcCpTOIl5ic69cf+D9hEbTs
+ SLE2bxC89ixh4TTkUqPLqyUljWHaW37PHhgHepAgCNlxUU/Ef1E/ur/44
+ +ixcCHRKriyb3zu5jnmxG21bNrrEv+SocXZ9QmbdM8JZOSC++CL5QL+I/
+ 4iAIOJSCGwIHoXY68xClfHwydIpFFYwAC4ALcrlDXEhWf0bFaahVhACcX
+ gvjSo22kswuHDqOzf0TgiI9ozvigiAzGJ+9GJgE9WHDafNuYyrzCxEfBS g==;
+X-CSE-ConnectionGUID: w+yr5WwbT329LAQ0uM+Zvw==
+X-CSE-MsgGUID: 9Va5L7jGSW2SOIa75jZmxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5316852"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5316852"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 09:36:40 -0800
+X-CSE-ConnectionGUID: wkThbjLRQ++SjSEDezkqSQ==
+X-CSE-MsgGUID: h/7v6EUgRdur35rZACh7LA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5604375"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 09:36:39 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 09:36:38 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 09:36:38 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.58) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 09:36:38 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Jlfppmq80aOwcyhWFwcmfiDvaCfnyT3/bf4qKoZO+f+Tlsy6FK8hxlwuhvZ/xnjEnOcBgFev8veh8t2iAViWugLLwc8kdXPUBGmHpoAC2QcHa69XDC0dMIXriK27WOHvt4YmPgazhLlIeCJtF4qwEMMkglsE3P8s4xRpP2jrJIpv8LWuIaTQzgS2MNQEQtCenljiOi1LfyXbvR/L93DslKyD4GQQTOOjaR+GqP9K3Os+5pYS2GflqcsXtrT6AjEWsGWZRSgXuyMNp0cRjj5n6euEJPO8kvsUKGuYABn0UMcfxCW7vR/Uin6qd6YRKUC/6bkxD9B28xrtrieo06qQtw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2jXD7mGWOMVaF276U4B2fcWp5jGalesY9oNPd1HSQuY=;
+ b=KRg0Qbus8IpY9OsZOczios5B/ea3ZxzS9A/n6cKv24M06oxcAUjJHrc1a7KcdNcUayfB9rRrgEAOTJuRe8nEZMXWU1hddn84SCzTAzj6MfQdyPPJHGg20Q2TM00Qqr36AdcugstGJl6sddcdX4ZAFY/OHNggsi0fD5F4Ubf5OMLGnKAFXX2/4YmWEkJG1y0vZFs1eG2B2soQ063Qw6rxwvJ/IE7+hcvw11d0rL3JNbaBGt4eVoX1VgjgIWphNNZGogKh/X5SUHCpZRElRn2KpXksmq+Vuz2Wk7xQgkVRg2Cp97NOuMJuyaVid0U4sTSsQ8VSbb3AWfFbJHIsJYatGg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by PH7PR11MB8525.namprd11.prod.outlook.com (2603:10b6:510:304::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 17:36:35 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 17:36:35 +0000
+Date: Fri, 4 Dec 2026 09:36:31 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Natalie Vock <nat@pixelcluster.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>, "Arun
+ Pravin" <arunpravin.paneerselvam@amd.com>, Matthew Auld
+ <matthew.auld@intel.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, "Niranjana
+ Vishwanathapura" <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma()
+ helper
+Message-ID: <axL6H4s5WBi4f8NB@gsse-cloud1.jf.intel.com>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-3-matthew.brost@intel.com>
+ <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
+X-ClientProxiedBy: PH8P221CA0011.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:2d8::26) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB8525:EE_
+X-MS-Office365-Filtering-Correlation-Id: dede7848-d30f-4bcf-c3be-08df522d248d
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|56012099006|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261102130727099003|10067099003|261009221227099003|261009220027099003|261009221727099003|261009223327099003|261009223027099003|11063799006|4143699003|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: nk+yJtooWDEdiRwx22AetIhRiZL/Y0DqfK4jZbp8hWDfE5l5X3TQKzyR94z4xtJPFL1FGYI+SQhKl8ZzpPCeKKZH0f/7AEUVFlun6wfmZezOFapynjiiyPeLghoLW5W5EoqWhWeyKheLdMjSDwNnpJQx56sRD/6wUV6g4OxCh6WUweCc2zi/7QamJrqYstofbm4RS8Qdy+IFKlYfpTsUrVloyeNroJ6j8gGVspHghGNeYd+kHrs+fWYX0EEkeJw0vSdGba8ZbOLHnXx1/JHO1fzdJrCYOodH1vl6DDVMx6hWhyqBDHvGl27UMg25xP5E1VWag1qOYUEG3tYR2BPzMY2uDE+aDOHvrpZWLRrWWjr3vw54MpzQZ3WEVWdCbgM0+ed2F4eDIFPh32ldVI2XZQTh7XptgTMoTq1yUkZ9bT0zGYgWI3/imx/n1AvhNUS0p7iCG4b9DNUXQak4a01Rc4GtLubL5nQE2WPg9xiCTYIK5E56g/l4SQ1wargRAPHasLZUBrh48j1LNROOd0HynOaTYjCKJqQxmGTqwtfs+Fk2/bPLGZo+2j84zp6N4W0jT0fhnOPP3fBdsFn5wOfuNIlUJGlEeBjhJxcSy/vCiw2zy/AzGxU2LRERKveoUFSdAQnLDsMmcQYu3huISQARmCd0O4lgyZsvhW9E9PgHxZ8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(56012099006)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102130727099003)(10067099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009223027099003)(11063799006)(4143699003)(5023799004)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?fLc6Fm2ub4vD378edDah3DhzA535GJZsxbI4b/Rq1bc4sWMzkHUL4/XAXn?=
+ =?iso-8859-1?Q?1cvWhHneVajztGitjA/1T1NjcEt8PaezignMpnzfu/rtaQFhGXu4tJLgre?=
+ =?iso-8859-1?Q?ncJybVIG516s5bKd3rDF3mGNvnnEnEunmUpgnqZNN+OFjTwNFil8dg6uI/?=
+ =?iso-8859-1?Q?CfvSkBXxDnmLkwV1WJUOgfLcPr4sT5dVsQt5iDfc+ygu7MOmcuEdG83ty7?=
+ =?iso-8859-1?Q?abrG9bP2/+EEdDlqJbmVF8JAASPVNVWQKw1ZgXifWdZcnV8iI1/Z6Ol+Jw?=
+ =?iso-8859-1?Q?SPrJ2E0cKhkqFuR3cYiqZd3Be2cy75vxHF4nIxPMTZUcm/AYUV95PRdj+P?=
+ =?iso-8859-1?Q?LX+5EdcPxEfnDdmF6tshDM6zL7yWG4d5j2kyV+qtfBfZfCdK6gHO1+G0xz?=
+ =?iso-8859-1?Q?wX9Qx8BbLvPmJyVCG858z2Nhe5lf0IWIMevnFHbIupLIha9aTrxMoD/OCW?=
+ =?iso-8859-1?Q?ThuRXxwZI0h2ZvWof9QHmNSMn/JbBPR2LYdXAvXIe7CNYzKvQvJobpBXbR?=
+ =?iso-8859-1?Q?LRgit56TNTd2iWSHn7xV4lkVQfsGhiMf+nu06hXXmMbnEp1CHnEqzKK8LA?=
+ =?iso-8859-1?Q?jzr0+emKJ52nT/+jB54tvlbs1zBc+f1Y8sno3S+BtuiKJSFAlkoo3g4mJE?=
+ =?iso-8859-1?Q?ucQt2INueNo+zoqE/Qbz+rZ+klaCqiZJCAcs67ZmOZyoB8A8gRjryu16Pk?=
+ =?iso-8859-1?Q?NMjygVfm0xxuLDOEOb6DQPiuCxt/a8mRtTLSQAkqPuDEvghu6z6VaUvFeH?=
+ =?iso-8859-1?Q?CNvyHZ9Mr63t/ndEVVqU9lWw40Obpqraey0H1EgKt8/0PhtreVDtNR6J/s?=
+ =?iso-8859-1?Q?9WYoathVXMvltPKzZLRbaHMagHD2Fx8Jb5HIDse0ll4qaSCtQ5b+Rhoi1y?=
+ =?iso-8859-1?Q?e7Cy3379/k4orJvjaBrPVDk4R5tnMVwvcw9mr7wEVF2unwpuldljxC9ET7?=
+ =?iso-8859-1?Q?CA65bQqJeU9VmglludVh90dmPfP8DKlJiA4+plVG9UqfdCbwTR9gjzSr2v?=
+ =?iso-8859-1?Q?IwdO6bRzJEm5I3Pv0zVpQ6+eX8+dUm9qQ8ha8k8RFHQqth2kIOUS3nNjYn?=
+ =?iso-8859-1?Q?CvvDxksOzUbHaFqjCd3qBu80VyQ+5lgWK5ImZJLv6x8/rRp3F6ZZuzPj8M?=
+ =?iso-8859-1?Q?f04kz5daKUay1h9kLXEMmkurE+rDYvUBtw/6iigSA2azSASE6Wd4CU+Qp9?=
+ =?iso-8859-1?Q?rh43d188FbTlJOEyjEb7JHre7q9Ozf/CFE1giovCIfww0bFW1ZwhxfRxHu?=
+ =?iso-8859-1?Q?iNt0Zl2sfg7QVYL//7DgFwtt1pNF187JR1MIG3NersqQ9oXBcpJ8+z+AsT?=
+ =?iso-8859-1?Q?vefTJWBTy7BtX+s/hcu49nYgwu6O2FDDwKMqLHsdLG3aztOFIUiF+7xRpY?=
+ =?iso-8859-1?Q?F/HSSRhYkP98cYSOU+8gS+o8WWbzqbcV5aQldSok5MXs3dURqhtTr8vL1v?=
+ =?iso-8859-1?Q?Dar6t/Km+SGTIW7dT3Ad8T/pxYLG7y/6+JGJ/guWrvQ9aGN0fCM/JP0a8+?=
+ =?iso-8859-1?Q?3ikBU99LhfGWZ81NLbFxHRtm+lsFIaS7ziXgVKzu/1D3JWCOQ3A6KYZngW?=
+ =?iso-8859-1?Q?oDS/tqn1kNtIfI2MiRQVdu6gByTYxmP9waOfyNZUEbAriLmdeaP6UjxK6o?=
+ =?iso-8859-1?Q?Vomup1nmrdjdtyoiUhV3edETuQv4lOS2sqqziPkTmFhJOs69BhUUNXHTy6?=
+ =?iso-8859-1?Q?QI2iGrK9wrnehMTTCMYUR1QAYjH3QCnrHJpw/wzg1jQcKg1FY9YyCCkF2s?=
+ =?iso-8859-1?Q?sPXOGVgHbhhuhyOyyRxG6HFAEIv5D2YsTz45XcbP717OgGlQrPGPRr9K4u?=
+ =?iso-8859-1?Q?q2Ohv12Ou4h0zNTeGJZJ3BTtbfuv8FE=3D?=
+X-Exchange-RoutingPolicyChecked: BZUZeG17lUcb1G0TBxm2fZykHoh+vOhStSkDeYdrBnaRKeixDEGgb8+MRdCJNKqzij74Ka+CiHp1K5KU1hrHwjpifVk9x0IGTJzPLel2FugPH/f2JON45iXN8TdMRSqtSpI2hEK5rw3QyVE7tB/8nENJX3MPDrW30G62QtTNX7m8Yo+8LSCip9FiTI2pVMqXtR/lXRjcie1eW5wwEjOjc1TGOlxRpoScAZpzqlM9cLw54/jlbDGnbxFmur148w0x5BDBFulSYrnS1JrfUdMWefXR9l6zfMpP0xI6udvMmCYLUjqUPjhwGDs1L+6aVGn6Dva3WfqPLIZPS6cfop4wnA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: dede7848-d30f-4bcf-c3be-08df522d248d
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:36:35.1903 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qUm2LPsaRjXRF+AvkF5uHbk560UQOYG33O0htDVGglAq3qh2vjIR/ws77iwiM4MPoBFIcvWqhEnINpnnJKDuCA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB8525
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,513 +165,165 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 15 potential
-issues to consider:
-- [High] drm/xe/vf: vf_guc_fini_hw() registered before log and ADS BO
-  allocations
-- [Medium] drm/xe/vf: xe_guc_ads_init() over-allocates PF ADS and golden
-  LRC space
-- [Medium] drm/xe: complete() called on uninitialized vf_log_ready
-  completion
-- [Medium] drm/xe: unsynchronized xe_guc_mmio_send() races with VF reset
-  and migration
-- [Medium] drm/xe: vf_log_capture_lock dropped before log->bo copy and
-  ct_mode TOCTOU
-- [Medium] drm/xe: completion race in
-  xe_guc_log_vf_request_snapshot_ct_locked()
-- [Medium] drm/xe: stale or missing GUC_PMTIMESTAMP in VF
-  xe_guc_log_snapshot_capture()
-- [Medium] drm/xe: guc_init_vf() initializes guc->capture when capture
-  BO is NULL
-- [Medium] drm/xe: missing page alignment for VF GuC log size in
-  xe_guc_log_init()
-- [Low] drm/xe/vf: guc_init_params_vf() fills unused guc->params with PF
-  sizes
-- [Low] drm/xe/vf: commit message omits G2H handler, snapshot APIs, and
-  debugfs
-- [Low] drm/xe: guc_log_vf() mis-sizes seq_file buffer for ASCII85 and
-  zstd dumps
-- [Low] drm/xe: commit message omits VF log capture protocol and debugfs
-  changes
-- [Low] drm/xe: stale CT mode check before mutex in
-  xe_guc_log_vf_request_snapshot()
-- [Low] drm/xe: 32-bit wraparound in PAGE_ALIGN() in
-  guc_ads_capture_size()
---
+On Fri, Dec 04, 2026 at 02:12:26PM +0100, Natalie Vock wrote:
+> On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> > TTM records the allocation order of a multi-order page in page->private at
+> > allocation time. For pools that do not use dma_alloc the order is stored
+> > directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
+> > instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
+> > order to walk a populated ttm_tt one chunk at a time, but cannot rely on
+> > folio_order(): TTM allocates high-order pages with alloc_pages_node()
+> > without __GFP_COMP, so they are not compound and folio_order() always
+> > returns 0.
+> 
+> I'm not completely sure why this is needed?
+> Is the problem that you don't know the relevant ttm_pool at the
+> callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
+> why isn't ttm_pool_page_order enough?
+> 
 
-commit 90511c95d48796d8b3f7ed4ec94220879d274db8
-Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Xe doesn't set TTM_ALLOCATION_POOL_USE_DMA_ALLOC and doesn't (easily)
+have access to the TTM pool at the call site, so add a new helper to
+derive the order from a page.
 
-> drm/xe/vf: Initialize GuC logging buffers during GuC setup
->
-> Initialize VF GuC log and debug capture resources as part of GuC
-> initialization, so their buffers are ready before the VF GuC load path
-> registers them.
->
-> Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-> Cc: Piotr Pi=C3=B3rkowski <piotr.piorkowski@intel.com>
-> Cc: Micha=C5=82 Winiarski <michal.winiarski@intel.com>
+Eventually, we should switch to using compound pages (i.e., folios), and
+this entire helper can go away. I floated a patch for that, but
+Christian said there might be historical reasons why this didn't
+work with KVM, if I recall correctly. Neither of us had time to
+investigate whether that's true, but for what it's worth, compound pages
+worked just fine in TTM/Xe.
 
-[Severity: Low]
-Does the commit message describe all of the significant changes in this
-patch?  Beyond initializing the VF GuC log and debug capture buffers in
-xe_guc.c, this commit also adds the
-XE_GUC_ACTION_GUC2VF_NOTIFY_GUC_LOG_READY G2H handler, VF firmware version
-handling in xe_guc_log_snapshot_capture(), the CTB and MMIO VF log snapshot
-helpers, and the VF guc_log debugfs entry.
+> Besides, why can't TTM know about the IOVA-based DMA mapping?
+> Managing DMA mappings for pool pages sounds like a TTM responsibility,
+> is there any reason why the logic needs to be hidden from it inside Xe?
+> 
 
-[Severity: Low]
-Should the VF GuC log capture protocol and debugfs exposure either be
-described in the commit message or split into separate patches so this
-commit matches its title?
+Ok, this is a bit of a can of worms. Let me give you some background.
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
-> index b8939f04ea24c..2d3a174e74c9a 100644
-> --- a/drivers/gpu/drm/xe/xe_guc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc.c
-> @@ -260,10 +260,31 @@ static void guc_print_params(struct xe_guc *guc)
->  		xe_gt_dbg(gt, "GuC param[%2d] =3D 0x%08x\n", i, params[i]);
->  }
-> =20
-> +static void guc_init_params_vf(struct xe_guc *guc)
-> +{
-> +	bool debug_capt_en =3D xe_guc_debug_capture_support(&guc->ads);
-> +	bool guc_log_en =3D xe_guc_log_vf_supported(&guc->log);
-> +	u32 *params =3D guc->params;
-> +
-> +	params[GUC_CTL_LOG_PARAMS] =3D guc_log_en ? guc_ctl_log_params_flags(gu=
-c) : 0;
-> +	params[GUC_CTL_DEBUG] =3D guc_log_en ? guc_ctl_debug_flags(guc) : 0;
-> +	params[GUC_CTL_ADS] =3D debug_capt_en ? guc_ctl_ads_flags(guc) : 0;
-> +	params[GUC_CTL_FEATURE] =3D 0;
-> +	params[GUC_CTL_WA] =3D 0;
-> +	params[GUC_CTL_DEVID] =3D guc_ctl_devid(guc);
-> +
-> +	guc_print_params(guc);
-> +}
+When Xe had the PoC from Faith, by the time she handed it over to me and
+a few others, the DMA mapping was already implemented inside Xe. I was
+blissfully unaware that TTM could perform the DMA mapping itself. I only
+realized that TTM had DMA-mapping support once I started working on this
+series.
 
-[Severity: Low]
-Is guc_init_params_vf() dead code on VFs?  guc->params is only read by
-guc_write_params() during PF firmware upload, which VFs never run, and
-guc_ctl_log_params_flags() encodes compile-time PF buffer sizes rather than
-the queried VF log size, causing guc_print_params() to emit misleading
-debug output.
+I also noticed that TTM performs DMA mapping in about the worst possible
+way for performance: it calls dma_map_page() on each individual page,
+and each call issues an IOMMU sync. Compare that to SG-based DMA mapping
+or IOVA-based DMA mapping, where all IOMMU page tables are programmed
+first and then a single IOMMU sync is issued. iirc when I switched
+GPUSVM to use dma_iova_* vs. dma_map_page for 512 4k pages, I got
+something like a 100x speedup.
 
-[ ... ]
+I'm not going to switch Xe over to TTM-based DMA mapping and knowingly
+regress performance.
 
-> @@ -796,6 +817,44 @@ int xe_guc_init_noalloc(struct xe_guc *guc)
->  	return ret;
->  }
-> =20
-> +static int guc_init_vf(struct xe_guc *guc)
-> +{
-> +	struct xe_device *xe =3D guc_to_xe(guc);
-> +	struct xe_gt *gt =3D guc_to_gt(guc);
-> +	int ret;
-> +
-> +	xe_gt_assert(gt, IS_SRIOV_VF(xe));
-> +
-> +	ret =3D devm_add_action_or_reset(xe->drm.dev, vf_guc_fini_hw, guc);
-> +	if (ret)
-> +		goto out;
-> +
-> +	xe_sriov_vf_debug_log_init_early(xe);
-> +
-> +	ret =3D xe_guc_log_init(&guc->log);
-> +	if (ret)
-> +		goto out;
+Maybe we can look at making TTM's DMA-mapping implementation less
+terrible in a follow-up, but that would require reworking multiple
+drivers and is, in my opinion, out of scope for this series.
 
-[Severity: High]
-Does registering vf_guc_fini_hw() before xe_guc_log_init() and
-xe_guc_ads_init() invert the devm teardown order?
+Matt
 
-Because devm actions run in LIFO order and xe_managed_bo_create_pin_map()
-registers __xe_bo_unpin_map_no_vm() on the same devm list, unbinding the VF
-driver will unpin log->bo and ads->bo, clear their GGTT PTEs, and free
-their backing pages before vf_guc_fini_hw() resets VF GuC state.  Since
-neither buffer is deregistered earlier, GuC can still DMA to those GGTT
-addresses during teardown, causing GGTT page faults or use-after-free.
-Registering vf_guc_fini_hw() after the BO allocations, matching PF
-guc_fini_hw(), would keep the buffers pinned until VF reset.
-
-> +
-> +	ret =3D xe_guc_capture_init(guc);
-> +	if (ret)
-> +		goto out;
-
-[Severity: Medium]
-Can calling xe_guc_capture_init() unconditionally on VFs cause a NULL
-pointer dereference when debug state capture is disabled or unsupported?
-
-When VF debug state capture is disabled by the PF or unsupported by GuC
-firmware, xe_guc_ads_init() returns 0 with guc->ads.bo left NULL (and
-xe_guc_log_init() leaves guc->log.bo NULL when VF logging is disabled).
-Because guc->capture is now non-NULL, xe_guc_capture_process() enters
-__guc_capture_process_output() and dereferences &guc->log.bo->vmap (or
-reads hardcoded PF capture offsets out of bounds on a VF log BO).
-
-Although commit "drm/xe/guc: Process VF GuC error state captures" later
-switches VFs to guc_capture_process_output_vf() reading &guc->ads.bo->vmap,
-an unexpected G2H capture notification on a VF with debug capture disabled
-still dereferences NULL guc->ads.bo, and VFs with capture disabled still
-allocate guc->capture unnecessarily.  Moving the IS_SRIOV_VF() check before
-xe_guc_capture_ads_input_worst_size() in guc_capture_size() allows skipping
-xe_guc_capture_init() when VF debug capture is disabled, provided capture
-consumers check guc->capture and guc->ads.bo.
-
-> +
-> +	ret =3D xe_guc_ads_init(&guc->ads);
-> +	if (ret)
-> +		goto out;
-
-[Severity: Medium]
-Does calling xe_guc_ads_init() on VFs over-allocate pinned memory and GGTT
-space?
-
-xe_guc_ads_init() allocates guc_ads_size(ads) + MAX_GOLDEN_LRC_SIZE, which
-includes the PF ADS blob, regsets, WA KLVs, and 256 KiB of golden LRC
-space, even though VFs only use ads->bo as the debug state capture buffer
-of size PAGE_ALIGN(ads->capture_size).  That wastes roughly 280 KiB of
-pinned system memory and provisioned VF GGTT quota per VF GT whenever debug
-state capture is enabled.
-
-[Severity: Low]
-Can PAGE_ALIGN(ads->capture_size) in guc_ads_capture_size() wrap around to
-0 in 32-bit arithmetic?
-
-xe_guc_ads_init() sets ads->capture_size (u32) from the GuC KLV query
-GUC_KLV_GLOBAL_CFG_GUC_DEBUG_CAPTURE_BUFF_SIZE_KEY with no upper-bound
-check.  Because PAGE_ALIGN() preserves __typeof__(x), any value in
-[0xfffff001, 0xffffffff] wraps to 0 before widening to size_t, causing
-xe_guc_ads_init() to allocate and register an undersized BO with zero bytes
-reserved for capture instead of failing.  Widening capture_size to size_t
-or bounds-checking it in guc_capture_size() avoids the wraparound.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_c=
-t.c
-> index 121955ac4abf9..3cc1851b96add 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_ct.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_ct.c
-> @@ -1863,6 +1863,9 @@ static int process_g2h_msg(struct xe_guc_ct *ct, u3=
-2 *msg, u32 len)
->  	case XE_GUC_ACTION_NOTIFY_FLUSH_LOG_BUFFER_TO_FILE:
->  		/* FIXME: Handle this */
->  		break;
-> +	case XE_GUC_ACTION_GUC2VF_NOTIFY_GUC_LOG_READY:
-> +		ret =3D xe_guc_log_vf_handler(&guc->log, payload, adj_len);
-> +		break;
-
-[Severity: Medium]
-Can XE_GUC_ACTION_GUC2VF_NOTIFY_GUC_LOG_READY trigger a NULL pointer
-dereference on an uninitialized vf_log_ready completion?
-
-xe_guc_log_init() only calls init_completion(&log->vf_log_ready) when
-IS_SRIOV_VF(xe) is true and guc_log_size() is non-zero, leaving
-vf_log_ready zero-initialized on PF/native devices and on VFs with logging
-disabled.  If an unexpected G2H notification arrives,
-xe_guc_log_vf_handler() calls complete(&log->vf_log_ready) directly; in
-swake_up_locked(), list_empty(&q->task_list) returns false when
-task_list.next is NULL, causing a near-NULL dereference in
-try_to_wake_up().  Validating IS_SRIOV_VF(xe) and
-xe_guc_log_vf_supported(log) in xe_guc_log_vf_handler() (or unconditionally
-initializing vf_log_ready) avoids the crash.
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_debugfs.c b/drivers/gpu/drm/xe/xe_=
-guc_debugfs.c
-> index 2f23119686d44..bc5f10a34236b 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_debugfs.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_debugfs.c
-
-[ ... ]
-
-> @@ -104,6 +106,35 @@ static int guc_pc(struct xe_guc *guc, struct drm_pri=
-nter *p)
->  	return 0;
->  }
-> =20
-> +static int guc_log_vf(struct xe_guc *guc, struct drm_printer *p)
-> +{
-> +	struct seq_file *m =3D p->arg;
-> +	size_t size;
-> +	char *buf;
-> +
-> +	size =3D xe_guc_log_vf_size(&guc->log);
-> +	if (!size) {
-> +		drm_printf(p, "GuC log capture from VF is not supported / disabled by =
-PF!!!\n");
-> +		return 0;
-> +	}
-> +
-> +	if (IS_ENABLED(CONFIG_DRM_XE_COMPRESS_DUMP))
-> +		size =3D max(size, zstd_compress_bound(size));
-> +
-> +	if (seq_get_buf(m, &buf) <=3D size) {
-> +		seq_commit(m, -1);
-> +		return 0;
-> +	}
-> +
-> +	xe_guc_log_vf_print(&guc->log, p);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Does guc_log_vf() mis-size the seq_file buffer for both uncompressed and
-ZSTD-compressed dumps?
-
-xe_guc_log_vf_print() emits metadata headers and ASCII85-encoded text
-(expanding 4 binary bytes up to 5 characters), which exceeds the raw or
-zstd_compress_bound() byte size checked against seq_get_buf().  When
-compression is disabled or falls back to raw, m->buf can still overflow and
-cause seq_file to re-run guc_log_vf() and request a second GuC log
-snapshot.  Conversely, when CONFIG_DRM_XE_COMPRESS_DUMP is enabled,
-requiring seq_get_buf() > zstd_compress_bound(size) up front forces
-repeated seq_file kvmalloc() doublings up to 32 MiB even when the
-compressed output is much smaller.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_=
-log.c
-> index 0ed905c739dd3..e2cf275b7fd72 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_log.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_log.c
-
-[ ... ]
-
-> @@ -223,8 +227,13 @@ struct xe_guc_log_snapshot *xe_guc_log_snapshot_capt=
-ure(struct xe_guc_log *log,
-> =20
->  	snapshot->ktime =3D ktime_get_boottime_ns();
->  	snapshot->level =3D log->level;
-> -	snapshot->ver_found =3D guc->fw.versions.found[XE_UC_FW_VER_RELEASE];
-> -	snapshot->ver_want =3D guc->fw.versions.wanted;
-> +	if (!IS_SRIOV_VF(xe)) {
-> +		snapshot->ver_found =3D guc->fw.versions.found[XE_UC_FW_VER_RELEASE];
-> +		snapshot->ver_want =3D guc->fw.versions.wanted;
-> +	} else {
-> +		snapshot->ver_found =3D gt->sriov.vf.guc_version;
-> +		snapshot->ver_want =3D gt->sriov.vf.wanted_guc_version;
-> +	}
-
-[Severity: Medium]
-Will GUC_PMTIMESTAMP_LO/HI in xe_guc_log_snapshot_capture() return a stale
-or zero timestamp on VFs?
-
-GUC_PMTIMESTAMP_LO and GUC_PMTIMESTAMP_HI are defined without
-XE_REG_OPTION_VF, so xe_mmio_read64_2x32() diverts VF reads to
-xe_gt_sriov_vf_read32(), which consults the static VF runtime register
-cache.  Those registers are only in ver_35_runtime_regs[] and are read once
-during PF init, so on GRAPHICS_VER < 35 VFs read 0 with two xe_gt_WARN()
-splats under CONFIG_DRM_XE_DEBUG, and on GRAPHICS_VER >=3D 35
-snapshot->stamp stays frozen at the PF boot-time value instead of the live
-GuC timestamp.
-
-[ ... ]
-
-> @@ -857,12 +867,22 @@ int xe_guc_log_init(struct xe_guc_log *log)
->  	struct xe_device *xe =3D log_to_xe(log);
->  	struct xe_gt *gt =3D log_to_gt(log);
->  	struct xe_tile *tile =3D gt_to_tile(gt);
-> -	size_t size =3D guc_log_size(gt);
-> +	size_t size =3D guc_log_size(log);
->  	struct xe_bo *bo;
-> +	int err;
-> =20
->  	if (!size)
->  		return 0;
-> =20
-> +	if (IS_SRIOV_VF(xe)) {
-> +		err =3D drmm_mutex_init(&xe->drm, &log->vf_log_capture_lock);
-> +		if (err) {
-> +			gt->sriov.vf.debug_log.guc_log_enabled =3D false;
-> +			return err;
-> +		}
-> +		init_completion(&log->vf_log_ready);
-> +	}
-> +
->  	bo =3D xe_managed_bo_create_pin_map(xe, tile, size,
-
-[Severity: Medium]
-Can an unaligned VF GuC log size from GuC hit BUG_ON() in
-drm_gem_private_object_init()?
-
-guc_log_size() returns the raw u32 byte count from
-GUC_KLV_GLOBAL_CFG_GUC_LOG_BUFF_SIZE_KEY without checking
-IS_ALIGNED(size, PAGE_SIZE) or applying PAGE_ALIGN().  For
-XE_BO_FLAG_SYSTEM kernel BOs, xe_bo_init_locked() passes size straight to
-drm_gem_private_object_init(), which panics on
-BUG_ON((size & (PAGE_SIZE - 1)) !=3D 0) if GuC returns a non-page-aligned
-size.  Validating alignment or using PAGE_ALIGN(size) (with bounds
-checking) avoids the panic.
-
-[ ... ]
-
-> +static int xe_guc_log_vf_request_snapshot_mmio_locked(struct xe_guc_log =
-*log)
-> +{
-> +	struct xe_guc *guc =3D log_to_guc(log);
-> +	struct xe_gt *gt =3D log_to_gt(log);
-> +	int ret;
-> +	u32 request[GUC_HXG_REQUEST_MSG_MIN_LEN] =3D {
-> +		FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
-> +			FIELD_PREP(GUC_HXG_MSG_0_TYPE,  GUC_HXG_TYPE_REQUEST) |
-> +			FIELD_PREP(GUC_HXG_REQUEST_MSG_0_ACTION,
-> +				   XE_GUC_ACTION_VF2GUC_REQUEST_GUC_LOGS_MMIO),
-> +	};
-> +
-> +	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
-> +	xe_gt_notice(gt, "Requesting Guc log using MMIO mode\n");
-> +
-> +	ret =3D xe_guc_mmio_send(guc, request, ARRAY_SIZE(request));
-> +
-> +	return ret > 0 ? -EPROTO : ret;
-> +}
-
-[Severity: Medium]
-Can xe_guc_log_vf_request_snapshot_mmio_locked() race with GT reset or VF
-post-migration recovery on the shared MMIO mailbox?
-
-xe_guc_mmio_send_recv() writes and polls VF_SW_FLAG / MED_VF_SW_FLAG with
-no lock.  When CT is stopped during gt_reset_worker() or
-vf_post_migration_shutdown(), a concurrent debugfs read of guc_log falls
-back to MMIO mode while holding only vf_log_capture_lock:
-
-CPU0 (debugfs guc_log)              CPU1 (gt_reset_worker)
-guc_log_vf()                        xe_uc_stop()  /* CT now disabled */
-  xe_guc_ct_enabled() =3D=3D false      do_gt_restart() -> vf_uc_load_hw()
-  xe_guc_mmio_send()                  xe_guc_mmio_send_recv()
-    write VF_SW_FLAG(0)                 write VF_SW_FLAG(0..len-1)
-                                        poll reply  <-- corrupted HXG
-
-Overlapping MMIO HXG transactions corrupt both exchanges, which can fail VF
-post-migration recovery or fail GT reset and wedge the GPU.
-
-> +
-> +static int xe_guc_log_vf_request_snapshot_ct_locked(struct xe_guc_log *l=
-og)
-> +{
-> +	struct xe_guc *guc =3D log_to_guc(log);
-> +	struct xe_gt *gt =3D log_to_gt(log);
-> +	int ret;
-> +	u32 action[] =3D {
-> +		XE_GUC_ACTION_VF2GUC_REQUEST_GUC_LOGS,
-> +	};
-> +
-> +	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
-> +	xe_gt_notice(gt, "Requesting Guc log using CTB mode\n");
-> +
-> +	reinit_completion(&log->vf_log_ready);
-> +	ret =3D xe_guc_ct_send(&guc->ct, action, ARRAY_SIZE(action), 0, 0);
-> +	if (ret < 0) {
-> +		xe_gt_err(gt, "Failed to request GuC log snapshot from GuC: %d\n", ret=
-);
-> +		return ret;
-> +	} else if (!wait_for_completion_timeout(&log->vf_log_ready,
-> +						GUC_LOG_VF_READY_TIMEOUT)) {
-> +		xe_gt_err(gt, "Timedout waiting for Guc log capture!\n");
-> +		return -ETIMEDOUT;
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can a delayed G2H notification after a timeout race with
-reinit_completion() and prematurely wake a later snapshot request?
-
-reinit_completion() stores vf_log_ready.done =3D 0 without locking, which
-data-races with complete() in xe_guc_log_vf_handler() on ct->g2h_wq, and
-requests have no sequence correlation:
-
-CPU0 (caller 2)                     ct->g2h_wq (late reply to caller 1)
-reinit_completion(&vf_log_ready)
-xe_guc_ct_send(REQUEST_GUC_LOGS)
-                                    xe_guc_log_vf_handler()
-                                      complete(&vf_log_ready)
-wait_for_completion_timeout()       /* wakes early while GuC writes */
-xe_guc_log_snapshot_capture()       <-- reads log->bo during GuC DMA
-
-Caller 2 then copies log->bo while GuC is still writing caller 2's snapshot
-into it, producing a torn log dump.
-
-> +
-> +int xe_guc_log_vf_request_snapshot(struct xe_guc_log *log)
-> +{
-> +	struct xe_guc *guc =3D log_to_guc(log);
-> +	bool ct_mode =3D xe_guc_ct_enabled(&guc->ct);
-> +
-> +	xe_gt_assert(guc_to_gt(guc), IS_SRIOV_VF(guc_to_xe(guc)));
-> +
-> +	if (!xe_guc_log_vf_supported(log))
-> +		return 0;
-> +
-> +	guard(mutex)(&log->vf_log_capture_lock);
-> +
-> +	if (ct_mode)
-> +		return xe_guc_log_vf_request_snapshot_ct_locked(log);
-> +	else
-> +		return xe_guc_log_vf_request_snapshot_mmio_locked(log);
-> +}
-
-[Severity: Low]
-Can ct_mode become stale before vf_log_capture_lock is acquired?
-
-xe_guc_ct_enabled(&guc->ct) is sampled before blocking on
-log->vf_log_capture_lock, which another caller can hold for up to
-GUC_LOG_VF_READY_TIMEOUT (5 seconds).  If CT state transitions while
-waiting (for example during GT reset or migration), the waiter dispatches
-using the stale transport mode; sampling xe_guc_ct_enabled() after
-acquiring vf_log_capture_lock avoids this.
-
-> +
-> +void xe_guc_log_vf_print(struct xe_guc_log *log, struct drm_printer *p)
-> +{
-> +	int err;
-> +
-> +	err =3D xe_guc_log_vf_request_snapshot(log);
-> +	if (err < 0) {
-> +		drm_printf(p, "Error in capturing Guc log!!\n");
-> +		return;
-> +	}
-> +
-> +	xe_guc_log_print(log, p);
-> +}
-
-[Severity: Medium]
-Does dropping vf_log_capture_lock before xe_guc_log_print() allow a
-concurrent reader to overwrite log->bo mid-copy?
-
-xe_guc_log_vf_request_snapshot() releases log->vf_log_capture_lock upon
-return, before xe_guc_log_print() -> xe_guc_log_snapshot_capture() copies
-multi-MB chunks out of log->bo->vmap:
-
-CPU0 (reader 1)                     CPU1 (reader 2)
-xe_guc_log_vf_request_snapshot()
-  lock(&vf_log_capture_lock)
-  ... GuC writes log->bo ...
-  unlock(&vf_log_capture_lock)
-xe_guc_log_print()                  xe_guc_log_vf_request_snapshot()
-  xe_map_memcpy_from(log->bo)         lock(&vf_log_capture_lock)
-                                      request GuC DMA to log->bo <-- race
-
-Holding vf_log_capture_lock across both the GuC snapshot request and
-xe_guc_log_snapshot_capture() prevents concurrent readers from tearing
-log->bo.  In addition, ct_mode is sampled before acquiring
-vf_log_capture_lock, and delayed G2H notifications after a timeout can
-prematurely wake a subsequent CTB request.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144712.3520=
-695-13-satyanarayana.k.v.p@intel.com?part=3D8
+> Thanks,
+> Natalie
+> 
+> > 
+> > Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
+> > recorded in page->private. It is only valid for pages from a pool that does
+> > not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
+> > device init time, so callers know from their device configuration that this
+> > helper applies. Use it from the existing internal ttm_pool_page_order() to
+> > keep a single source of truth.
+> > 
+> > v4:
+> >  - const struct page (Niranjana)
+> > 
+> > Cc: Carlos Santa <carlos.santa@intel.com>
+> > Cc: Ryan Neph <ryanneph@google.com>
+> > Cc: Natalie Vock <nat@pixelcluster.dev>
+> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> > Cc: Matthew Auld <matthew.auld@intel.com>
+> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > Cc: Maxime Ripard <mripard@kernel.org>
+> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > Cc: David Airlie <airlied@gmail.com>
+> > Cc: Simona Vetter <simona@ffwll.ch>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: linux-kernel@vger.kernel.org
+> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> > Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+> > Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+> > ---
+> >  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
+> >  include/drm/ttm/ttm_pool.h     |  2 ++
+> >  2 files changed, 26 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> > index 16fd125d7375..c6fbcdba9bdb 100644
+> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> > @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigned long num_to_free)
+> >  	return num_pages;
+> >  }
+> >  
+> > +/**
+> > + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM page
+> > + * @p: The page to query.
+> > + *
+> > + * Return the allocation order that the TTM pool allocator recorded in
+> > + * @p->private at allocation time. This only works for pages that were
+> > + * allocated from a pool which does *not* use dma_alloc (i.e. pages backed by
+> > + * alloc_pages_node()), where TTM stores the order directly in page->private.
+> > + *
+> > + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
+> > + * pointer and this helper must not be used. Whether a TTM device uses
+> > + * dma_alloc is fixed at ttm device init time, so callers are expected to know
+> > + * from their TTM device configuration that their pages are not dma_alloc
+> > + * backed before using this helper.
+> > + *
+> > + * Return: The allocation order of the page.
+> > + */
+> > +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> > +{
+> > +	return p->private;
+> > +}
+> > +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
+> > +
+> >  /* Return the allocation order based for a page */
+> >  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
+> >  {
+> > @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct page *p)
+> >  		return dma->vaddr & ~PAGE_MASK;
+> >  	}
+> >  
+> > -	return p->private;
+> > +	return ttm_pool_page_order_nodma(p);
+> >  }
+> >  
+> >  /*
+> > diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+> > index bb6347e5b297..429f4f987a19 100644
+> > --- a/include/drm/ttm/ttm_pool.h
+> > +++ b/include/drm/ttm/ttm_pool.h
+> > @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *ttm,
+> >  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+> >  			       const struct ttm_operation_ctx *ctx);
+> >  
+> > +unsigned int ttm_pool_page_order_nodma(const struct page *p);
+> > +
+> >  int ttm_pool_mgr_init(void);
+> >  void ttm_pool_mgr_fini(void);
+> >  
+> > 
+> 
+> 
+> 
+> 
