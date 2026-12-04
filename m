@@ -2,84 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966D7606A32C
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1777606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 23:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B8qZotUI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RFvQn6Tb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C77341131D7;
-	Fri,  4 Dec 2026 23:42:47 +0000 (UTC)
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D16521131E7
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:37 +0000 (UTC)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-947a607ec40so158411385a.3
- for <intel-xe@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:37 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A4E761131D9;
+	Fri,  4 Dec 2026 23:45:47 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A71E10ED0F;
+ Fri,  4 Dec 2026 23:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427757; x=1797032557;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
- b=B8qZotUIDqDNa0T3S+iMU127E5vFPG6wEbZLdS7wnU1TJ+Jb2SE1sfnAUubcXjVDIr
- 7fKeovfF/x7yEuRvjbDsVnTnsqvSfl4SOXQtuS5TnzRXxs8URuXIRARD6MeT937R1du0
- +d3ImUa3moUqB+fjdYRyANB9xlNtUXLyNTObQiT2icPFC2uAsdGrCXw+dKZVc+D5XF6M
- +oJlhGzY/QuqF1FmMkUDWgJXILay52bU6K9Y9K0jfkk8d96wSxkhaqIo9c7aGCnQtjzO
- kTMktuON6lAhm2dCIGL7Mm9SpEDVgpT9DwaAp63E70Mz0+bv4CIyK8gfN4m25RmAD1Nd
- QoqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427757; x=1797032557;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
- b=NVuPzMkrKaraoBmRc4mb1wSA12Vab18ZQsBqpuRUrLK2VNnGufiJ+xuCHXm9CQkH3H
- cSTB/dX4ta/vsK9nkVecD1aNyVH18YPAIzih09LLQIJiS2w/wH1vCz2qTaEOZ/yMWmBT
- wLX7KV9N4KGmPfzGrMb5mG3mwdtyyH7P3rK51qZQTSvMSCx6h7EqRGxk03gyEWXF/uIC
- 07n4rXs+zCo0VJFVQP1VlcfvSDiGXHoHtVSxuYFov2EGTlk/IPizdWb4rRiVI0XyITO4
- Bn1y3xjM+cCTVn6Z+WgwAk2+d76WtmJMcVGA7Gr8Lnyd1oklMHxx9sVplBmoO1qictNY
- 8J4Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErGI4yN+o8h1MDoIrosvQNHB2bOWkYhsp9E+ePaQOFVg/WEeXx/yUmLORx8kzpum7ovlA2jIejiJOw==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+t+GyBgsWtd/zs4iE6zcSEZiNmmhME5Fb4EZ84MD5W/eL+UhcG
- 6KoXd4w+uNPcv8yyAvQh3D/W7E8ubZPP4lZWtB6a7l5UukU97AoHSKi3LaAoRXpP+uu5jc89ioE
- O/Wxm2QEzsoVGPA==
-X-Received: from qkjb6.prod.google.com ([2002:a05:620a:cc6:b0:94a:58bd:f31a])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:6313:10b0:94a:8337:5cb6 with SMTP id
- af79cd13be357-94a83375f31mr437483685a.45.1796427756606; 
- Fri, 04 Dec 2026 15:42:36 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:35 -0500
-In-Reply-To: <20261111160814.21326-9-mwen@igalia.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796427941; x=1827963941;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=0+mLY2zeEwUMnvewm8RHL+3RW57qGD2/NHW6C3Zr+Y0=;
+ b=RFvQn6TbHvxkz+sswSuP96pOLH9XQNPELwdePi2W2k89n6dg9V4nitjw
+ k5n6tMvx0xiU68yTQa3p0Ww0gpm0Zeb1p0Rm1v2jCIppXxoLKQ+c29eAD
+ yDhFuqUxsj/ofIG+xV2evPgYe+6TL49RPWVZdfaz2mZ7TWnLxwZ/5c9QT
+ sBNFaBEmrhzkUnv1OYlIoSTjoxyr959psOFNRNOSdSuywgFgS2nZhTcPT
+ 8OERxZyGRjG7IwLu9icG7dYa74X8e7iK69/7hJ0lUUIyoLFJMdbT5bVj1
+ 6MIc0mB7+sJI6fXhzySS48+EFwA7EOoFuutlzfT8zS9u+fzqR83CimI53 Q==;
+X-CSE-ConnectionGUID: CtSwHjoTRcS51uijnApwuw==
+X-CSE-MsgGUID: okX83nbNTPe9N3YS3Us0oA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5305292"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5305292"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 15:45:41 -0800
+X-CSE-ConnectionGUID: klIKIuUZSHmHE8ZF0uXakw==
+X-CSE-MsgGUID: 125nlicFSoaMZ+pgnF1F7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="13999856"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.245.100])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 15:45:40 -0800
+Date: Sat, 5 Dec 2026 01:45:10 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH 5/9] drm/i915/hdcp: Pass the full atomic state to
+ intel_hdcp_atomic_check()
+Message-ID: <axNQhuYMxJzkClXe@intel.com>
+References: <20261123225139.23087-1-ville.syrjala@linux.intel.com>
+ <20261123225139.23087-6-ville.syrjala@linux.intel.com>
+ <g2j5ubelcvkpauvt4nexkdx3cx6sfm57l3ypryiaaade7kez5n@js2quue2fx47>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-9-mwen@igalia.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234235.2132255-1-gildekel@google.com>
-Subject: Re: [PATCH v5 08/15] drm/atomic: check if an active colorop has a
- blob if its type requires one
-From: Gil Dekel <gildekel@google.com>
-To: Melissa Wen <mwen@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- Uma Shankar <uma.shankar@intel.com>, 
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
- Sean Paul <sean@poorly.run>, airlied@gmail.com, 
- simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
- maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
- alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
- harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
- daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
- Xaver Hugl <xaver.hugl@gmail.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
- freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
- John Harrison <John.Harrison@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <g2j5ubelcvkpauvt4nexkdx3cx6sfm57l3ypryiaaade7kez5n@js2quue2fx47>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,61 +69,117 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Melissa,
+On Thu, Dec 03, 2026 at 09:04:16PM +0100, Michał Grzelak wrote:
+> On Tue, Nov 24, 2026 at 12:51:35AM GMT, Ville Syrjala wrote:
+> > From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> > 
+> > Stop looking at the connector_state->state footgun in
+> > intel_hdcp_atomic_check(). Pass the full atomic state
+> > from the caller instead.
+> > 
+> > The connector_state->state pointer is only valid up to
+> > swap_state() after which it becomes NULL. In this case
+> > the code only gets called during atomic_check() so we
+> > do know that the pointer is valid, but it's best to never
+> > use it since other people, unaware of the danger, might
+> > blindly mimic the same approach elsewhere.
+> 
+> for same reason, shouldn't we get rid of  'crtc = connector->base.state->crtc;'
+> from intel_hdcp_force_14_show() as well?
 
-Enforcing DATA != NULL when !bypass makes sense in core (and by code
-inspection looks like it also closes a potential NULL blob->length deref
-on amdgpu, though I have not tested AMD). A few comments inline.
+That's the connector's connector_state. One shouldn't use that
+in any code that gets called from the atomic commit paths, there
+you should always use the new/old atomic state stuff. But this
+is some kind of debugfs file so there it's OK to look at the 
+object's current state, as long as one holds the appropriate
+mutex that protects said state (connection_mutex in this case).
 
-> Clarify this in the documentation and reject the atomic commit if
-> colorop TYPE requires a DATA but set bypass to false and no blob
-> submitted.
+> 
+> if comment does not apply:
+> 
+> Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
+> 
+> BR,
+> Michał
+> 
+> > 
+> > Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> > ---
+> >  drivers/gpu/drm/i915/display/intel_atomic.c | 2 +-
+> >  drivers/gpu/drm/i915/display/intel_hdcp.c   | 6 +++---
+> >  drivers/gpu/drm/i915/display/intel_hdcp.h   | 4 +++-
+> >  3 files changed, 7 insertions(+), 5 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
+> > index b042c3cc78e1..8badcd4c04ae 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_atomic.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+> > @@ -124,7 +124,7 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
+> >  		to_intel_digital_connector_state(old_state);
+> >  	struct drm_crtc_state *crtc_state;
+> >  
+> > -	intel_hdcp_atomic_check(conn, old_state, new_state);
+> > +	intel_hdcp_atomic_check(state, conn, old_state, new_state);
+> >  
+> >  	if (!new_state->crtc)
+> >  		return 0;
+> > diff --git a/drivers/gpu/drm/i915/display/intel_hdcp.c b/drivers/gpu/drm/i915/display/intel_hdcp.c
+> > index dad0c854e4fa..1eb740243bba 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_hdcp.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_hdcp.c
+> > @@ -2684,7 +2684,8 @@ void intel_hdcp_cleanup(struct intel_connector *connector)
+> >  	mutex_unlock(&hdcp->mutex);
+> >  }
+> >  
+> > -void intel_hdcp_atomic_check(struct drm_connector *connector,
+> > +void intel_hdcp_atomic_check(struct drm_atomic_commit *state,
+> > +			     struct drm_connector *connector,
+> >  			     struct drm_connector_state *old_state,
+> >  			     struct drm_connector_state *new_state)
+> >  {
+> > @@ -2703,8 +2704,7 @@ void intel_hdcp_atomic_check(struct drm_connector *connector,
+> >  		return;
+> >  	}
+> >  
+> > -	crtc_state = drm_atomic_get_new_crtc_state(new_state->state,
+> > -						   new_state->crtc);
+> > +	crtc_state = drm_atomic_get_new_crtc_state(state, new_state->crtc);
+> >  	/*
+> >  	 * Fix the HDCP uapi content protection state in case of modeset.
+> >  	 * FIXME: As per HDCP content protection property uapi doc, an uevent()
+> > diff --git a/drivers/gpu/drm/i915/display/intel_hdcp.h b/drivers/gpu/drm/i915/display/intel_hdcp.h
+> > index 00f2b265ab4a..09a344823460 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_hdcp.h
+> > +++ b/drivers/gpu/drm/i915/display/intel_hdcp.h
+> > @@ -10,6 +10,7 @@
+> >  
+> >  #define HDCP_ENCRYPT_STATUS_CHANGE_TIMEOUT_MS	50
+> >  
+> > +struct drm_atomic_commit;
+> >  struct drm_connector;
+> >  struct drm_connector_state;
+> >  struct drm_printer;
+> > @@ -22,7 +23,8 @@ struct intel_encoder;
+> >  struct intel_hdcp_shim;
+> >  enum port;
+> >  
+> > -void intel_hdcp_atomic_check(struct drm_connector *connector,
+> > +void intel_hdcp_atomic_check(struct drm_atomic_commit *state,
+> > +			     struct drm_connector *connector,
+> >  			     struct drm_connector_state *old_state,
+> >  			     struct drm_connector_state *new_state);
+> >  int intel_hdcp_init(struct intel_connector *connector,
+> > -- 
+> > 2.56.1
+> > 
 
-Worth briefly noting here that i915 and vkms previously accepted
-BYPASS=0 + DATA=0 as pass-through and will now return -EINVAL
-(including on a deactivating commit that clears DATA while leaving
-BYPASS=0, if this behavior has not changed given the discussion on
-patch 06/15).
-
-> Fixes: e5719e7f1900 ("drm/colorop: Add 3x4 CTM type")
-
-Because this patch edits drm_atomic_colorop_check() introduced in 06/15
-(which has no Fixes tag), it cannot be cherry-picked to stable on its
-own for [1]. Introducing drm_atomic_colorop_check() in this patch first
-(before 06/15), or guarding !blob in drivers for stable, would avoid
-that dependency.
-
-> +	if (new_colorop_state->colorop->data_property &&
-> +	    !new_colorop_state->bypass && !new_colorop_state->data) {
-> +		drm_dbg_atomic(new_colorop_state->colorop->dev,
-> +			       "[COLOROP:%d:%d] enabled without a DATA blob\n",
-> +			       new_colorop_state->colorop->base.id,
-> +			       new_colorop_state->colorop->type);
-> +		return -EINVAL;
-> +	}
-
-Two notes here:
-1. As noted on 06/15, returning -EINVAL here also triggers the caller's
-   "isn't in an active color pipeline." log in drm_atomic_check_only().
-2. __drm_colorop_state_init() initializes bypass = true unconditionally
-   even when DRM_COLOROP_FLAG_ALLOW_BYPASS is not set, so a future DATA
-   colorop without a BYPASS property would not hit this check. No
-   in-tree driver creates one today, so should we either document that
-   limitation or handle it (e.g. in __drm_colorop_state_init() or by
-   checking !colorop->bypass_property here)?
-
-[1] https://lore.kernel.org/dri-devel/20251115000237.3561250-19-alex.hung@amd.com/
-
-Assisted-by: Gemini
-Assisted-by: Claude:claude-fable-5.2
-
-Thanks,
-Gil
+-- 
+Ville Syrjälä
+Intel
