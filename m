@@ -2,60 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837B8606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 06:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9833F606A32F
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 07:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OmJ4wBTf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWLggZPb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 486031129CE;
-	Fri,  4 Dec 2026 06:53:41 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 323A41129CE;
- Fri,  4 Dec 2026 06:53:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796367215; x=1827903215;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=wLh1SyOf6LIqIHm6bM6IjXAC78o9h0lsq891BS2mcbE=;
- b=OmJ4wBTfk2wVuETLCZAm7jCVNja0aFegvvrx5EYcS7xlk+c7eBA+3EjP
- iIoVYVnwU9wS2Q3FlXuM6OcPfMrl1QQg1ge+GL0FfGyWDl6wr0LDF4noG
- BaUEK6G9Lex1XyLvlWw45yinVhsBDxnlpXaXJGzb5EjKv1ge51Vfb8s7b
- /wCqbWY5vGxzuyOJhjHZFzHca1c4SoL8w1TEJ3ScunsL9afnxaFhIVTlZ
- mivKbaGihhGZzCQGXE0GthRJPUtXc94HXiAj7ZjkJL/73PXLrSqaZfVif
- 0tzFq9iQtV8O5HIRiD3axkbmK5ETaiBCN5i5M6RG2qiL5QKrkAYlPgHYv A==;
-X-CSE-ConnectionGUID: XsSFHsEWS5+sgb+qSbwFqA==
-X-CSE-MsgGUID: kO/DIrsFQCmDuKNuFtXDZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5341226"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5341226"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 22:53:35 -0800
-X-CSE-ConnectionGUID: 9fsZpMrLSjahnlHHXyLcVw==
-X-CSE-MsgGUID: r0SgTuD+TeuBks2eI5SgZA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13917115"
-Received: from varungup-desk.iind.intel.com ([10.190.238.71])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 22:53:33 -0800
-From: Arvind Yadav <arvind.yadav@intel.com>
-To: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Cc: matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, himal.prasad.ghimiray@intel.com
-Subject: [PATCH v2 2/2] drm/gpusvm: Clear inline DMA mapping state on unmap
-Date: Fri,  4 Dec 2026 12:23:18 +0530
-Message-ID: <20261204065318.1785149-3-arvind.yadav@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204065318.1785149-1-arvind.yadav@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5EF88112C68;
+	Fri,  4 Dec 2026 07:21:52 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 707DC112BC1;
+ Fri,  4 Dec 2026 07:21:45 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3358C43599;
+ Fri,  4 Dec 2026 07:21:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9C721F00897;
+ Fri,  4 Dec 2026 07:21:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796368905;
+ bh=ogLxtpgKEPyqJaB/6bmH4JiF3c4wRy26hxAE8BRPb00=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=cWLggZPbitzgh22o4zzCnsA1e/qqSaaOj0h55xT6eHltZ0ohaWLPcpl6umKIcaG1l
+ d7rvn2SUAjwrVAX04pXn/y/jh12+T/mwaNhEf6qAFFHNq6V9eYmjaJCNnpv0OfmIcT
+ CrFNq3ZpKFn9++ZCfgtRMJ9r5mW5Qun+byBkk/8MRTxNolIgc1tXk0ekAiTJlo8NGD
+ l1OElF6t+gyqKkiaRNFJgtL0QIEvjr7f0bXE7umHkhrsYQDGqzxqjEQw6wKcPUX8CE
+ kYLFbaFzk3pkr0JA1S14cLL5e8fprIZ6yw7qSfJCtas+flSqaaWPC6835EMCuI8Wa0
+ xwhOOG4i1XZ+Q==
+Message-ID: <sashiko-outbox-249304@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] drm/xe: Snapshot inline DMA addresses before
+ staging page tables
+To: "Arvind Yadav" <arvind.yadav@intel.com>, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261204065318.1785149-2-arvind.yadav@intel.com>
 References: <20261204065318.1785149-1-arvind.yadav@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+ <20261204065318.1785149-2-arvind.yadav@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 07:21:44 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,89 +48,106 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Unmap clears has_dma_mapping but leaves the inline DMA address and
-inline_dma_mapping flag intact.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: unconditional extra pt_op scan in
+  xe_pt_update_ops_run()
+--
 
-When a devmem callback is present, get_pages() continues through HMM
-even with a valid DMA mapping. Invalidation during HMM can leave stale
-inline state while HMM refreshes notifier_seq. The later sequence
-check can then pass, but DMA array allocation is skipped. The mapper
-treats the stored DMA address as an array pointer.
+commit ac07d47429f6fccce3b202a8348537d6d71f609b
+Author: Arvind Yadav <arvind.yadav@intel.com>
 
-  BUG: KASAN: user-memory-access in drm_gpusvm_get_pages+0xe12/0x1380 [drm_gpusvm_helper]
-  Write of size 16 at addr 000000027abfd000 by task kworker/u64:71/693678
-  Workqueue: xe_prefetch_work_queue prefetch_work_func [xe]
+drm/xe: Snapshot inline DMA addresses before staging page tables
 
-Clear the inline address and flag during unmap so the allocation pass
-after HMM can allocate a DMA array. Update the helper documentation
-to describe the inline entry's lifetime.
+This commit protects userptr DMA address lookups with notifier_lock and
+copies inline DMA entries before staging page tables in xe_pt_stage_bind().
+For invalidated userptrs outside fault mode, it stages cleared PTEs and
+keeps the affected tiles marked invalidated at commit time.
 
-v2:
-- Clear inline DMA mapping state in __drm_gpusvm_unmap_pages()
-  instead of adding a retry in drm_gpusvm_get_pages() (Matt).
-- Update the inline DMA helper's lifetime documentation. (Sashiko)
+> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> index 0e0bf428df0f7..4a6135ab2c8d3 100644
+> --- a/drivers/gpu/drm/xe/xe_pt.c
+> +++ b/drivers/gpu/drm/xe/xe_pt.c
 
-Fixes: 8d242e452ed7 ("drm/gpusvm: keep a single DMA mapping inline for THP")
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Suggested-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
----
- drivers/gpu/drm/drm_gpusvm.c |  5 +++++
- include/drm/drm_gpusvm.h     | 14 ++++++++------
- 2 files changed, 13 insertions(+), 6 deletions(-)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index de2fa2684e84..1a61b13384a0 100644
---- a/drivers/gpu/drm/drm_gpusvm.c
-+++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -1286,6 +1286,11 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
- 			i += 1 << addr->order;
- 		}
- 
-+		if (flags.inline_dma_mapping) {
-+			svm_pages->inline_addr = (struct drm_pagemap_addr){};
-+			flags.inline_dma_mapping = false;
-+		}
-+
- 		/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
- 		flags.has_devmem_pages = false;
- 		flags.has_dma_mapping = false;
-diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
-index b43432af5637..9d55c34ffbb8 100644
---- a/include/drm/drm_gpusvm.h
-+++ b/include/drm/drm_gpusvm.h
-@@ -428,12 +428,14 @@ drm_gpusvm_pages_read_retry(struct drm_gpusvm *gpusvm,
-  * from the order. The order still states what one PTE may cover: the range
-  * length for a huge page, PAGE_SIZE for an IOVA mapped range of single pages.
-  *
-- * Only get_pages() and the free path switch between the two union members.
-- * Both hold the notifier lock for read, so taking that lock does not stop
-- * them; callers need the driver lock that does, which every reader of the
-- * addresses holds anyway. The notifier never touches the union, so the
-- * pointer returned here stays good and can then be used under the notifier
-- * lock.
-+ * Callers must hold the driver lock that serializes get_pages() and the
-+ * free path. Invalidation can clear inline storage under the notifier
-+ * lock, so callers must also hold that lock while resolving and copying
-+ * an inline entry.
-+ *
-+ * To use an inline entry after releasing the notifier lock, copy it while
-+ * holding the lock and use the copy. The copy does not keep the DMA mapping
-+ * valid. Callers must still validate it before committing GPU access.
-  *
-  * Return: Pointer to the first device address, NULL if none is populated.
-  */
--- 
-2.43.0
+> @@ -2869,7 +2904,6 @@ xe_pt_update_ops_run(struct xe_device *xe, struct x=
+e_vma_ops *vops)
+>  			xe_pt_commit(pt_op->vma, pt_op->entries,
+>  				     pt_op->num_entries,
+>  				     &pt_update_ops->pt_job_ops->deferred);
+> -			pt_op->vma =3D NULL;	/* skip in xe_pt_update_ops_abort */
+>  			tile_mask |=3D BIT(tile->id);
+>  		}
+>  	}
+> @@ -2905,6 +2939,38 @@ xe_pt_update_ops_run(struct xe_device *xe, struct =
+xe_vma_ops *vops)
+>  				  tile_mask);
+>  	}
+> =20
+> +	/*
+> +	 * op_commit() assumes a normal bind installed valid PTEs. Restore the
+> +	 * actual userptr state from the staged operations, in operation order,
+> +	 * before releasing the notifier lock. With shared page tables, tile 0
+> +	 * determines the state for all tiles.
+> +	 */
+> +	for_each_tile(tile, xe, j) {
+> +		struct xe_vm_pgtable_update_ops *pt_update_ops =3D
+> +			&vops->pt_update_ops[j];
+> +		u8 mask =3D xe->info.has_pt_mirror ? BIT(tile->id) : tile_mask;
+> +
+> +		if (pt_mirroring_disabled_for_tile(vm, j))
+> +			continue;
+> +
+> +		for (i =3D 0; i < get_current_op(pt_update_ops); ++i) {
+> +			struct xe_vm_pgtable_update_op *pt_op =3D
+> +				to_pt_op(pt_update_ops, i);
+> +			struct xe_vma *vma =3D pt_op->vma;
+> +
+> +			if (pt_op->bind && xe_vma_is_userptr(vma)) {
+> +				/* Pairs with READ_ONCE in xe_vm_has_valid_gpu_mapping(). */
+> +				if (pt_op->pt_cleared)
+> +					WRITE_ONCE(vma->tile_invalidated,
+> +						   vma->tile_invalidated | mask);
+> +				else
+> +					WRITE_ONCE(vma->tile_invalidated,
+> +						   vma->tile_invalidated & ~mask);
+> +			}
+> +			pt_op->vma =3D NULL; /* skip in xe_pt_update_ops_abort */
+> +		}
+> +	}
+> +
+>  	if (needs_svm_lock)
+>  		xe_pt_svm_userptr_notifier_unlock(vm);
 
+[Severity: Medium]
+Can this second pass over pt_job_ops->ops be skipped when no userptr bind
+staged cleared PTEs?
+
+Moving pt_op->vma =3D NULL out of the xe_pt_commit() loop forces every
+xe_pt_update_ops_run() call to stride across all 384-byte pt_op entries
+again and dereference pt_op->vma on every bind, even for pure BO VM_BIND
+batches where needs_svm_lock is false and no userptr ops exist.
+
+When needs_svm_lock is true, such as multi-range SVM prefetches or normal
+non-invalidated userptr batches, this extra scan also runs while holding
+vm->svm.gpusvm.notifier_lock, extending the read-side hold window against
+MMU notifier invalidations.
+
+Recording a flag on pt_update_ops or vops when bind_op_prepare() stages a
+userptr with pt_op->pt_cleared would let pt_op->vma =3D NULL stay in the
+first loop and skip this post-op_commit() walk in the common case.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204065318.1785=
+149-1-arvind.yadav@intel.com?part=3D1
