@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9833F606A32F
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 07:21:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWLggZPb
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A2F606A32D
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 07:26:11 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5EF88112C68;
-	Fri,  4 Dec 2026 07:21:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 707DC112BC1;
- Fri,  4 Dec 2026 07:21:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3358C43599;
- Fri,  4 Dec 2026 07:21:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9C721F00897;
- Fri,  4 Dec 2026 07:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796368905;
- bh=ogLxtpgKEPyqJaB/6bmH4JiF3c4wRy26hxAE8BRPb00=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cWLggZPbitzgh22o4zzCnsA1e/qqSaaOj0h55xT6eHltZ0ohaWLPcpl6umKIcaG1l
- d7rvn2SUAjwrVAX04pXn/y/jh12+T/mwaNhEf6qAFFHNq6V9eYmjaJCNnpv0OfmIcT
- CrFNq3ZpKFn9++ZCfgtRMJ9r5mW5Qun+byBkk/8MRTxNolIgc1tXk0ekAiTJlo8NGD
- l1OElF6t+gyqKkiaRNFJgtL0QIEvjr7f0bXE7umHkhrsYQDGqzxqjEQw6wKcPUX8CE
- kYLFbaFzk3pkr0JA1S14cLL5e8fprIZ6yw7qSfJCtas+flSqaaWPC6835EMCuI8Wa0
- xwhOOG4i1XZ+Q==
-Message-ID: <sashiko-outbox-249304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] drm/xe: Snapshot inline DMA addresses before
- staging page tables
-To: "Arvind Yadav" <arvind.yadav@intel.com>, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204065318.1785149-2-arvind.yadav@intel.com>
-References: <20261204065318.1785149-1-arvind.yadav@intel.com>
- <20261204065318.1785149-2-arvind.yadav@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 07:21:44 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id A357B112CD0;
+	Fri,  4 Dec 2026 07:26:11 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D8DA7112CCE;
+ Fri,  4 Dec 2026 07:26:10 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============1725092838225071692=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/xe=5Fras=3A_Add_supp?=
+ =?utf-8?q?ort_for_PCIe_error_component_handling_=28rev4=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Tauro, Riana" <riana.tauro@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Fri, 04 Dec 2026 07:26:10 -0000
+Message-ID: <179636917088.39679.14981545895121793618@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261203093922.3917965-2-riana.tauro@intel.com>
+In-Reply-To: <20261203093922.3917965-2-riana.tauro@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,106 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: unconditional extra pt_op scan in
-  xe_pt_update_ops_run()
---
+--===============1725092838225071692==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit ac07d47429f6fccce3b202a8348537d6d71f609b
-Author: Arvind Yadav <arvind.yadav@intel.com>
+== Series Details ==
 
-drm/xe: Snapshot inline DMA addresses before staging page tables
+Series: drm/xe/xe_ras: Add support for PCIe error component handling (rev4)
+URL   : https://patchwork.freedesktop.org/series/178316/
+State : success
 
-This commit protects userptr DMA address lookups with notifier_lock and
-copies inline DMA entries before staging page tables in xe_pt_stage_bind().
-For invalidated userptrs outside fault mode, it stages cleared PTEs and
-keeps the affected tiles marked invalidated at commit time.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-> index 0e0bf428df0f7..4a6135ab2c8d3 100644
-> --- a/drivers/gpu/drm/xe/xe_pt.c
-> +++ b/drivers/gpu/drm/xe/xe_pt.c
+CI Bug Log - changes from xe-6293-f9b8124c80c95744f0510148991dab1a3befffab_BAT -> xe-pw-178316v4_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -2869,7 +2904,6 @@ xe_pt_update_ops_run(struct xe_device *xe, struct x=
-e_vma_ops *vops)
->  			xe_pt_commit(pt_op->vma, pt_op->entries,
->  				     pt_op->num_entries,
->  				     &pt_update_ops->pt_job_ops->deferred);
-> -			pt_op->vma =3D NULL;	/* skip in xe_pt_update_ops_abort */
->  			tile_mask |=3D BIT(tile->id);
->  		}
->  	}
-> @@ -2905,6 +2939,38 @@ xe_pt_update_ops_run(struct xe_device *xe, struct =
-xe_vma_ops *vops)
->  				  tile_mask);
->  	}
-> =20
-> +	/*
-> +	 * op_commit() assumes a normal bind installed valid PTEs. Restore the
-> +	 * actual userptr state from the staged operations, in operation order,
-> +	 * before releasing the notifier lock. With shared page tables, tile 0
-> +	 * determines the state for all tiles.
-> +	 */
-> +	for_each_tile(tile, xe, j) {
-> +		struct xe_vm_pgtable_update_ops *pt_update_ops =3D
-> +			&vops->pt_update_ops[j];
-> +		u8 mask =3D xe->info.has_pt_mirror ? BIT(tile->id) : tile_mask;
-> +
-> +		if (pt_mirroring_disabled_for_tile(vm, j))
-> +			continue;
-> +
-> +		for (i =3D 0; i < get_current_op(pt_update_ops); ++i) {
-> +			struct xe_vm_pgtable_update_op *pt_op =3D
-> +				to_pt_op(pt_update_ops, i);
-> +			struct xe_vma *vma =3D pt_op->vma;
-> +
-> +			if (pt_op->bind && xe_vma_is_userptr(vma)) {
-> +				/* Pairs with READ_ONCE in xe_vm_has_valid_gpu_mapping(). */
-> +				if (pt_op->pt_cleared)
-> +					WRITE_ONCE(vma->tile_invalidated,
-> +						   vma->tile_invalidated | mask);
-> +				else
-> +					WRITE_ONCE(vma->tile_invalidated,
-> +						   vma->tile_invalidated & ~mask);
-> +			}
-> +			pt_op->vma =3D NULL; /* skip in xe_pt_update_ops_abort */
-> +		}
-> +	}
-> +
->  	if (needs_svm_lock)
->  		xe_pt_svm_userptr_notifier_unlock(vm);
+  **SUCCESS**
 
-[Severity: Medium]
-Can this second pass over pt_job_ops->ops be skipped when no userptr bind
-staged cleared PTEs?
+  No regressions found.
 
-Moving pt_op->vma =3D NULL out of the xe_pt_commit() loop forces every
-xe_pt_update_ops_run() call to stride across all 384-byte pt_op entries
-again and dereference pt_op->vma on every bind, even for pure BO VM_BIND
-batches where needs_svm_lock is false and no userptr ops exist.
+  
 
-When needs_svm_lock is true, such as multi-range SVM prefetches or normal
-non-invalidated userptr batches, this extra scan also runs while holding
-vm->svm.gpusvm.notifier_lock, extending the read-side hold window against
-MMU notifier invalidations.
+Participating hosts (13 -> 13)
+------------------------------
 
-Recording a flag on pt_update_ops or vops when bind_op_prepare() stages a
-userptr with pt_op->pt_cleared would let pt_op->vma =3D NULL stay in the
-first loop and skip this post-op_commit() walk in the common case.
+  No changes in participating hosts
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204065318.1785=
-149-1-arvind.yadav@intel.com?part=3D1
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6293-f9b8124c80c95744f0510148991dab1a3befffab -> xe-pw-178316v4
+
+  IGT_9224: 9224
+  xe-6293-f9b8124c80c95744f0510148991dab1a3befffab: f9b8124c80c95744f0510148991dab1a3befffab
+  xe-pw-178316v4: 178316v4
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178316v4/index.html
+
+--===============1725092838225071692==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/xe_ras: Add support for PCIe error component handling (rev4)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/178316/">https://patchwork.freedesktop.org/series/178316/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178316v4/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-178316v4/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6293-f9b8124c80c95744f0510148991dab1a3befffab_BAT -&gt; xe-pw-178316v4_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6293-f9b8124c80c95744f0510148991dab1a3befffab -&gt; xe-pw-178316v4</li>
+</ul>
+<p>IGT_9224: 9224<br />
+  xe-6293-f9b8124c80c95744f0510148991dab1a3befffab: f9b8124c80c95744f0510148991dab1a3befffab<br />
+  xe-pw-178316v4: 178316v4</p>
+
+</body>
+</html>
+
+--===============1725092838225071692==--
