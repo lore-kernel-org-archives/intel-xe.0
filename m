@@ -2,163 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17110606A32C
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 18:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104F3606A32C
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z4paYJlJ
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdqeieUP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CACF810E404;
-	Fri,  4 Dec 2026 18:49:40 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A23D610EC49
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 18:49:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CCD3D10E863;
+	Fri,  4 Dec 2026 19:01:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E590710EC57
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 19:01:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796410175; x=1827946175;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-id:content-transfer-encoding: mime-version;
- bh=yWQMIS3qW7Y3Rz2Wzd95LPdUo0IMz5YwgUNx2lV/ba0=;
- b=Z4paYJlJSOrdNzWF+vZwzIo3N3WRtWuHK/mjAc2uEe4qa8pit0GO/Ppa
- 1HqT476vI/Zgx1AFBD7kOK4SRIJA96Jf4Z4FIw2T8TMVTEQEPQ+xaKVb3
- nn7xSOHl8SKDxEdHOjrt7ypkJq5vYRSIDyiGwws2N6+fxXCPmicHUN3Xd
- UUJ1FLV1BfPp0YAl3P+jA0gpk4hPj428UupB+GhcKfVvGKtN+HPMPjRrX
- ss65HnLngh4gTYkNqzkEeE7valGRNoxcBNKYW06og7VCX/3oya6d4cjpZ
- Nq1ILJ8qHB81vssMbH3EQdCV4YZvGC5kryHKpay02vFqyZ590xeQlm795 w==;
-X-CSE-ConnectionGUID: 1MP7qpr/QOicbLoFx4P2Tw==
-X-CSE-MsgGUID: 8peKnTdmSHqVRMbWTjbL5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5322780"
+ t=1796410905; x=1827946905;
+ h=from:to:cc:subject:date:message-id:
+ content-transfer-encoding:mime-version;
+ bh=Frd2HvSN8bZ1AIk73bJ0ZjgYHRG37tWIuadYG/mP5GY=;
+ b=SdqeieUPImK11mKheH/1egI2cVZj7QSNCeXVUewfWjrAP//cBFPJ4nVA
+ mX4QD+NoB7TqnTpV6Wu8T7n41eOpUZAPgXktxwyJuwJw6Ds8i5oTjpwIi
+ UV+KBcos3gwXXi0EHtvX4xd+/xXWsJpc73MyK5M1JxDyZtqCi1t6xGZ5W
+ C5shK7yo97qcGNsTQj7B9zlnfsmXSqS/nyY0OJbbmfVbAGcOMO5RSGBbZ
+ katT5UQaepw/iXjmrIUlMR03YAV3NegqzTwZwtL9qqe3PKPv+ZVrSwFNI
+ vnmJISt8q0IhUu+Hrv2PSbUsQFqkluejD+Pg1Lz5l2/rwLbHJ+a3FWpUN w==;
+X-CSE-ConnectionGUID: qizn1WAYQqCYdpGXGW3e8w==
+X-CSE-MsgGUID: MYY1GB/nQDOlx0tEEoVw0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5409692"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5322780"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 10:49:35 -0800
-X-CSE-ConnectionGUID: yHLXf5vqRuG6aDHEuIExGQ==
-X-CSE-MsgGUID: UguVatOkSWeK6+LzBJ3oJA==
+   d="scan'208";a="5409692"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 11:01:44 -0800
+X-CSE-ConnectionGUID: lBurlMh0T3WpxJuVUi7VtA==
+X-CSE-MsgGUID: +g3/MYLuS4GXQXqMGOW7Zw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14714840"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 10:49:34 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+   d="scan'208";a="15789986"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 11:01:44 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 10:49:33 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.57; Fri, 4 Dec 2026 11:01:44 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 10:49:33 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.66) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 11:01:44 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.20) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 10:49:32 -0800
+ 15.2.2562.57; Fri, 4 Dec 2026 11:01:43 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mRFzaC8Hbb6ysl8ctmr19bG8uyko8ikGgerQbwGxngzUwYN8hNlhPQ0Wn/wRKSDVkuLOh3ZenYhItSLOzsCvEIZUGMWk9DTE/izKDWLMxrOoZdPbKGlj6+rcTFcEvzCn4OLtYKLrPpSJG4FnbYNsk2AqZnRjqmLt8Mo82NJiwOp6eQ8EIDGtKxUckuAEJh/cLhXIB8VX54MzUmYUwvLenoU/ZzyKZLqE7yeUs3tvXDxOOawIBtaMq9mQPZ1gZB+OqnPg9CpdNx2BiSqneu4S8nx6wJz3o0jJEyG2E6PWY415+1watbFrHdFzxmUURA1vO14Aa+d00lQV5ztI83AnsA==
+ b=SG2Z0enn+Oo2FZHVOqxsaOH12Tyynpy3Br3hmnrwcFjChTZUKWZ9kL63DRKQP2nv1DbLNyWbEymq8ox8/fHcFvoG32wmZM7OMWyDqJthOIcRI9pNxEnKrAZ7QUyCorpniNxbr+jjEH4vX1vf8M+A23LF8J50Inlh/rCDedijzuGP9ak1ey1nSdTqT2kD2kNlJgfYKNFWHomQ6n2+7GLRuV6dkETS6164Vgn9lgTLewmXHgKH8wDkn/KyCEGpFc259lmKEZ+oihj6eRgpo79IhrxRAPVtvJLBk1h0hauO/lmtcu9iM20BvMrA5kr3vw6SAd8a9rLMWpJ0HDyN2YMHzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yWQMIS3qW7Y3Rz2Wzd95LPdUo0IMz5YwgUNx2lV/ba0=;
- b=LZnQP9DhESyWKL1LVrUIS560sCQyEAk9pWfs8X8nCO+UqRJauX7Opcbwv6vTKfG68ttubx7V6O2atO87VbPGqHvoa7zb+2FJRye/sNdiAjE1yelLIkEPFKoc+Y6QWnnyzVIZTr76FzAE9SabLTPFeDA1P/tPlOClRfQOnUmj1mINmwuGR4K7cCVZa70pIXtJnIkee9JRWsLwxCWqx+4t05c7HGMwIY2f+DorE0OULC9eTTsGT8e7E2KHpsuBGvvvgw3cYvslEjQNmt4buTnLQ8EoJJMsFtLi4uurFPptPpoz/G4f6ux/mLDFLOsE7lo8yNK3hsn5dyuKAaO2vmN7BQ==
+ bh=Frd2HvSN8bZ1AIk73bJ0ZjgYHRG37tWIuadYG/mP5GY=;
+ b=Heb4an0qrtIrL/7K3Jeg+xlMtbvYv+ZPENbwt77s8omheSt4pFezz+jM8onmgD2txGzRP+NXFifbvWj+kDoF1+6kbwIrd+aqY4JHjdGUavSEX1Du7nBGJeTGUGHtIkBIWNzwJCELi5byHEyfDTdxG+qL0cFgV1aVdxNGQ24RuWL0n5TpVxpQToQV0jpj9XLeO11OK0NLNtS9WtpqAE493jYXqdsOZU84pI5Xcz3azd/Lis2fLy6dpRZW2/b6wDR0OCvJnegId3EnI1py8emVzXaYQrboHXN9cSbm8CruF7OEsN5R0pY5MSU2TrE4W9L6SyK4RwaiVPxwDCyd07B4Ug==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- (2603:10b6:170:10a::16) by SA1PR11MB8544.namprd11.prod.outlook.com
- (2603:10b6:806:3a3::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Fri, 4 Dec
- 2026 18:49:18 +0000
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 18:49:18 +0000
-From: "Summers, Stuart" <stuart.summers@intel.com>
-To: "Brost, Matthew" <matthew.brost@intel.com>
-CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH] drm/xe: Remove the 256G VRAM limit in the identity map
-Thread-Topic: [PATCH] drm/xe: Remove the 256G VRAM limit in the identity map
-Thread-Index: AQHdgoR+8vBB9kJPWkOdGykyuTnNxrdMBcoAgAAB5YCAAD30gIAA9aiA
-Date: Fri, 4 Dec 2026 18:49:18 +0000
-Message-ID: <a7af69634db458ce6c10b971b9fcc9f237e5210f.camel@intel.com>
-References: <20261202174137.3331767-1-matthew.brost@intel.com>
- <7e2844dfecd6b30dfe9b80f576b1f50f58b8f208.camel@intel.com>
- <axIJIwm91zFmjaXe@gsse-cloud1.jf.intel.com>
- <axI9G++aLwDoCnLT@gsse-cloud1.jf.intel.com>
-In-Reply-To: <axI9G++aLwDoCnLT@gsse-cloud1.jf.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.44.4-0ubuntu2 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|SA1PR11MB8544:EE_
-x-ms-office365-filtering-correlation-id: 25420869-67f2-4f47-c010-08df52374d7e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|4143699003|261022113327099003|10067099003|38070700021|261022105027099003|11063799006|261021123027099003|261028144727099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261009221227099003|261026121527099003|56012099006|261022075727099003|22082099003|18002099003;
-x-microsoft-antispam-message-info: aDC+IUUjowGTlq2YZ/u9NI/BdxgI1Xn6LdD969CByQBeleyfIKUuxTkR0v+F+3P/f+X1KfZzlnZqpTm++YEEGyUmfKrLVzcitzA7ZK9rj12u/hDUZM4U8BbS1mK70r18scVJ7AxlSOITqNT+Bda4c2hIup2Dgg8Q4lL3kC0iPTdm3qUeDXpDpBHGb9XirfQmFOj5VzcpioyD9Mtg7T4V6KkATyO0fnqnm6Nr0/HoBITG9vOHDfhq6SGQaPVMPalf6RNYjy7PLTkKd+bbGz5d5tvy5Qf4uq/vZ5gpFRYlVD0utf+Zptixxw8wrmfXBOZpJz5fQ1p5u1DITJOyCh24Sna8IBk7lmD1idRGc7vXQG2buo3LS8981U4MSPg5rdTrMOlvVV1+TSyhZ2cVmprH7R42eXXbin5XIvUf9rPXNbUsYm4Ausf/EJQoB+LMiOZMj3ODaJQVrZCqI+z8FSihiMjToKiaw0rqynCx1TvYorQtTHvQiikffGoboa5LX/rER+CwZBQkcHZwZ8oCA7gvUyjc/Dl8eAgS7jwOThUE0OqptvQF/g7iA2Z+2AQ8GTCVbayC7QIZHncf37eYsv6LCUKoZrsjyXW+dujxy3pwoSuGJpHc3ASAwCEltOCFeB745/0d5McyqbnoIyoKGWZzBi1TBRAiQ8bDa/nChXYmPF+vy32FVpwxsyjkdAJm7/Xm
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:AT6PR11MB072844.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(4143699003)(261022113327099003)(10067099003)(38070700021)(261022105027099003)(11063799006)(261021123027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261009221227099003)(261026121527099003)(56012099006)(261022075727099003)(22082099003)(18002099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?K1Zmd3hlVlZxbkZBbWU2RWVBUGZLL1grRHdoSm1NUnJLbDFhbHp6UnBHc1Fo?=
- =?utf-8?B?S1g5VnRUWjQ5eTZJU2FQaUthT20wWnFiVDlRWkRxU1FrR3FVTWFQUE9jSVJH?=
- =?utf-8?B?cFNZckZmQVBHcUxCQUNjY1BGd20xSUZDdmVFcm02NUVGR2I2cVdZODgrNG5n?=
- =?utf-8?B?eW5pa3BTR3RNMS91anc3S0c2WnpHWEx1TmJmMVljbzJQUGd4L1IzZ1UwT2lm?=
- =?utf-8?B?YXZiNGdzc0RpY3Jld3c3TFVZOVBTSWdwMHVtMGJNeHF0ZzlXREVaakpEVkI5?=
- =?utf-8?B?bFNnYngya0R3a2RMTGkzdjg4TFVZcjJjQWdFRkVkc090eWcveUpnWG9DTEVC?=
- =?utf-8?B?WEVxdVBiQzNud2pvUmgybkFCT3lXaGc1b1NLemgxWTVTZUlTRG5RZi90NDdO?=
- =?utf-8?B?U09TcjhNOGVVbktTSC93ajNaM0RWdXBMZmNyeHJaWS9Cb3Rxc2EzMmJYTTZD?=
- =?utf-8?B?ZmNEeXA0R1NvbTBwSnVZVWxac1dpRGFKaTZXTENYSlVES1JCbnhFbnZzbWdy?=
- =?utf-8?B?RDQ5M3BVb3R3WVBWRUxKa2o1VFY3TVFxSXAzenlYcVk1ZDdYRHdoZ2d4Q1dw?=
- =?utf-8?B?ZTZYQm9mVitFcjFnNkFQekVtdFA5ZktYWUdEeVBqaEVRcHQrUFM0a1hRR3dn?=
- =?utf-8?B?OCtlVnpEUnZnRTVwRVc5eWszQk5hMXZsZHVtT3R0OFZ5aFhmN0NnVk1rYURn?=
- =?utf-8?B?U0hIQXZvWmliaHRZUGFVQ3NOcnhXTUQ5d055eFliN2tLakRYM01HQ0FLVnVI?=
- =?utf-8?B?aEtEc3lUQXU5bmtJNnpRNUlhaFJUSkptOWJ5VTlpa3J6MzRGdWFVUTREeHM0?=
- =?utf-8?B?REwzREM0aml3cmxoVm5ZSUhJQWRMakovbStxM2ZZY0JCVEtzMGNYTDVsRFlS?=
- =?utf-8?B?aTFOMWk5bGxGRXNRYWlialBSaUR6N0dtTUl5N25OVzUrYlhZWGg3c2RXV3Zm?=
- =?utf-8?B?THZjSGtrMWZicDJLQVlLU0F1ZVVrU1N0cU56SldxOG81dlltWlp6NkhNZEJH?=
- =?utf-8?B?UnczSzFuWmc1alZiYSs5OGtmNlZJRHVNdFhsZHp4NHdPdXVkZ0dPN01NeGp6?=
- =?utf-8?B?U08vd3Zyc0FNTnNMNkpGa1FYeTZVK3kySzNDTkMvaGdFV2ZGNmk3UlVBRDJT?=
- =?utf-8?B?TFhHdnRDdWh5UEJXdDZqS1d2VEdubDBFaTROYm90SWpuSEZvM1JmdTgrUVE1?=
- =?utf-8?B?a0hLVHFIVE4xb2JWUHR3SkNkSjZZdHhNRU1lMG03dEFDR0pQb3MvcDc0Tzh3?=
- =?utf-8?B?b1JKRzc3Sy96NFk4bVExeWV1dWdwdTFrVzMvS0RMS1A0WHZCZHp5VUdnU1di?=
- =?utf-8?B?Vi9GYXFyM1BJVTVJVEFEZ1VpcDlaN1NOK2ZvbmJWQnVGUzFpWVN3dWpaOWRx?=
- =?utf-8?B?blpLUEFVNEx6bU5PZzNNa1ZjL3g1dGVvRVFtM0NjeUZ0Z3VWMHdkaWlxUmpZ?=
- =?utf-8?B?Q3AwM1djS0JMU1o5L3g4Z0JMei9rOWY4dW5LbFY0eDZYeHBlbWc2d3cyb1V3?=
- =?utf-8?B?cUlFQTFXWlZzbElvS05PWlNFQ1JFSXBxbG94b3A4TDgzbG9rRDN0QzNyWHU3?=
- =?utf-8?B?R0IxRVo0clZ6UUc4dnFKNXEzY25HN2o3VTBaRUl1bFVsazZXZ2x0K3Bsdjhv?=
- =?utf-8?B?cVV4OFJPeXUxVkYrU3g2K1ZRdEtnQ016YVRZUmoxSFZmK2JiSG9uOVVFSUdD?=
- =?utf-8?B?QUdoYk9ERTBPV2FuVzZtRHFDNlJVeUdBSndYSmdXTTZnbTFPTE5ZQ3EwL2tz?=
- =?utf-8?B?a3ptdVFiUHRMbklSQjZKY1UxN2t4TWZMQlBWdWkxYkNGK3N1OG5NTGpXck1Y?=
- =?utf-8?B?OE9tdDJGUjI1ZFFidHJYaTc3SFFmdTE0RHVueGl2VzdaRFUzaXZWc0NINURs?=
- =?utf-8?B?M0VmU1c0NHlQUFQ5SmxQb1p2dmtGSnRCUDMvczJ5aXBQNGNoOVcwR1ZIWmpS?=
- =?utf-8?B?V2FMRjBZLzZiNDEzR05DWFFiZDRvRDk2RmQyWkNib3dIbUJESTd2Zmt4MDZv?=
- =?utf-8?B?dXRMOWU3aHc4bkFwWXdldDhJbGVzNkZvbXNFRTFvb2Y0aVpnaXdtZzl2Yzhn?=
- =?utf-8?B?bEdHUGZ2TGdnZHV5Qm1jYnJrcHJkMVZrd25rQml6bGdqSUVoWGQ5K1R0eWxB?=
- =?utf-8?B?ZGRxOWo5NnRGakVGZHFhZ2lqMExVOURXRkpSbWw2SVcrcWtzOGhvbTE2TGRE?=
- =?utf-8?B?VVQybThucmpGYytBUEs0emlFU1lhRmF6L0VJa0V1YXNpaExuTDZZbEx3dTdr?=
- =?utf-8?B?SzJGckFkY2YvM2k0RXQ4MTdVd01tajRGYnVuNzEwenFhYzRCYTNia3BkZ3Zz?=
- =?utf-8?B?TVY2SXBpU0o0elVzd3dJa3NyN0VOZnRPcVFoakdUTU8yN3d3NUluTDZDZW1U?=
- =?utf-8?Q?amEODPWHHLGrN8Nk=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <86EC6D441BC0BA4B8B3283B1B4D0EC49@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
+ CO1PR11MB4771.namprd11.prod.outlook.com (2603:10b6:303:9f::9) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.12; Fri, 4 Dec 2026 19:01:36 +0000
+Received: from DS7PR11MB5990.namprd11.prod.outlook.com
+ ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
+ ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 19:01:36 +0000
+From: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: <intel-xe@lists.freedesktop.org>
+CC: Rodrigo Vivi <rodrigo.vivi@intel.com>, Carl Zhang <carl.zhang@intel.com>, 
+ Tony Ye <tony.ye@intel.com>, Matthew Brost <matthew.brost@intel.com>,
+ "Matthew Auld" <matthew.auld@intel.com>, Matt Roper
+ <matthew.d.roper@intel.com>, Gustavo Sousa <gustavo.sousa@intel.com>, Michal
+ Wajdeczko <michal.wajdeczko@intel.com>
+Subject: [PATCH] drm/xe: Order video decode engines even physical instances
+ first
+Date: Fri,  4 Dec 2026 14:01:31 -0500
+Message-ID: <20261204190130.937235-2-rodrigo.vivi@intel.com>
+X-Mailer: git-send-email 2.56.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR03CA0280.namprd03.prod.outlook.com
+ (2603:10b6:a03:39e::15) To DS7PR11MB5990.namprd11.prod.outlook.com
+ (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: KnzGKY/M633/MJVSuMaQjbcLA58xJ+h5d3ZhU1NtMO9UGhVJ70yQrbCnIYB9uJJqQXZRc02Kvvj4Np+duB6kFvARblSXF9dKqyxK5gEqaO4I6Jvd/EsAPhkD2ivdUwADp8hdyHsYpdSeNcIRSRT51KyeETAhtCxc/OA95SC+JpcXoJWjAj8k3KIWCq1B+IUei2VCGSdgDjua3eDhO7dcPcTD8YaQFugRLrUOYGjRYiZfKVsh1VXEYQuN1Tc4zhb1IoZR6LvS/YDYNSfqSEyF6MsyDotbDKA5ZHM+HKPlaLTcOA0jrCAN2vVqevRwo3IFXsyrtQ3UQzgysfV2f3vsvw==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|CO1PR11MB4771:EE_
+X-MS-Office365-Filtering-Correlation-Id: 72a52835-3f71-4238-f402-08df523904bf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|1800799024|376014|11063799006|261009223027099003|18002099003|261026140227099003|56012099006|261022105027099003|261021121427099003|261102123227099003|261028144727099003|10067099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: NyOdVG9q2mqaWYIXlE5u/gE8J5Gps24vvxcd9laY7EH38w/eydOJUWb55LnSh7OqNWOLs5f0fKpAvvsB0CMEdoavkQNnh2DNzqS8XZ+0Zawgy7w4uNbMZ9sxSMOx9H4so11Apqh1C63zrXMkSVWwND672G3u0AJ6W8kMmx9P9+LiDCRzDvJfnhHhemQRMdDaDehQmAlT8UgXn3xueh/dpmMgyIGxS8+t3PK5KRINv9ZIkBSrhUiWG3puLisujoYQ2pRbgbMdL6qbutpC9lx4wMbpBeQtOX538itVxNXfyS6GMFJvXpOloy/0TXFLunDkn6x9zV4+qRZX2D8q0TN1pUuRw/dcwcp1NdQ7VYlWJZmDV1YzWk7JkYrUcN+QAVTUVz4IqS9GR0Kl4IhtbMDSziYyfebyi0psw0cCkRsTr6iVFqMy3Yvb0EaD+fsraK7dT5wx4ML9anzugmVap2HLAJrYmZ4wNgEm6WE1K9XmBFNI8FoYpAkRUJ6N19RFzpraCvA93q2BMi2/ayB3/TcjPaZv5iJdP1J2KlfxqnXvp00Kj5H+6VYal5g/9sSmxV7rXQB0axuI+xNtueR9qX2qW+xs4ikNlAjiLlGxngZYakmkAxdmsDjjU0Jh+jgpPCfI9RYXSh5dd+jad4fz3iBTgIeFmmWq8WnDKvZP19kBHAs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(261009223027099003)(18002099003)(261026140227099003)(56012099006)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(10067099003)(261026121527099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?b4PKF7IOVmxs1aytCPC9aFgXG4pMu2ebUtnWHj3a1IJ2Lu9SWy41nw4cUfWm?=
+ =?us-ascii?Q?LJ4InSlWcGixYllL/U/YpA69jgjHKq4s67TqTXQ/lF4Y89hyBv71xQQbr/s3?=
+ =?us-ascii?Q?c46DvMj34YALwOBIcIgi8QPfqiBBeQFVtuIMzX7bsxMUB43tr+GXfzEjWdtt?=
+ =?us-ascii?Q?qzAO5feykj9vyIx4+UiTji15HdGDcTgpUIBWpdvXCtJPPjWc/++kgEy6JoYN?=
+ =?us-ascii?Q?xNbW2GzEkW74+25Vbel/haZXDVt7eD787SofkasczOR77zvjqd4/WMOvr40s?=
+ =?us-ascii?Q?HT1jIvnrc/x6dwf7o86Pxj7lYcU7ZSFYIp9brOGeFkIlDl2ymPZR09QOyBN7?=
+ =?us-ascii?Q?KCbVh2WMiFgR3yvCWZAvRU2CDNrqZIJ/C1Mo9Sere/L89r0RetxYsMyRJzxd?=
+ =?us-ascii?Q?JjDlQI8WOJaZg7keW8uzIIs4F0PQE4R0RbXarggCnxOHXh2Mfn7TRXt6x1c9?=
+ =?us-ascii?Q?qMwvP14LFI+9tl20IT60namZORJb1M5rwmLiGuF/gsyjjlyQ9W+ggAQxOjdF?=
+ =?us-ascii?Q?3/Pjjof/65h6oRBZY2FipfFbKSPHh0IKD3r9qq7ztOt29kcqAnU54f8w5k+3?=
+ =?us-ascii?Q?iI7EY17ybGFFPpMiNT/CKlxGMRgHPrBpQ72t4orxNwZLap569NZdMx0/p/s8?=
+ =?us-ascii?Q?HMK/iXH/Sf4dk8yFojSuZ4pjRGUkaKejymXppUxin5076FQ17qax7E0gnLBJ?=
+ =?us-ascii?Q?J29W6TfYlZ6x38Ix/BptTuXFsCi4lGTo2D/KjOYsv+vBfuGbPlIdjUsDF80T?=
+ =?us-ascii?Q?lh8EAMbXLm5ypiA7Jn4g24E+AQtqaNZTiFBz18t2kb5HLYKWgfVPOZmAR/m0?=
+ =?us-ascii?Q?B9PzBj4G8DbJxfVTDyE2tgigqoKZ8vywbjRHFolqpEgvOHLnHO2T49zIy28M?=
+ =?us-ascii?Q?AujYAgall9jTuGzue4+YVAZ3M5Z9vwgY8Pp56zEtOFoSuFHF4W5agTzZdkpp?=
+ =?us-ascii?Q?nNlDeBEW095lwDb2CV1fyZd3AM0oZ2KSAdUUgDpzSeV2kUSD7Gds68h0OYmE?=
+ =?us-ascii?Q?FnIRPwYh5DcXTisC0mLOZAufyBMGMw82dIouLqOl8B/AhD+IdiJqKoVv3ZwY?=
+ =?us-ascii?Q?Pv25UFdYgSfzk8KytyEvRwYDg+2K2yzWDxvlEOHyu1Zc2WRKN9/fQg9tThyJ?=
+ =?us-ascii?Q?H+LB7jWp6ZVENdXWTRwPO7qmKgVkOpWlEvNvbBbHri1UVblfVgquU5an/1y+?=
+ =?us-ascii?Q?irLyJYl+n/cMBAVRWYaw7Y4I0xBnqa1aqqOSqlqyAkRQES5SSGq2P1c9/CTY?=
+ =?us-ascii?Q?xykfvzSXE9Im8oKt/AhMz0j5JxbqDHY6cStomQ8TSe29DGK5znq7Ee2mL6EO?=
+ =?us-ascii?Q?F4kbbRWwkpPPgER3Igph7/NEBO2CKuue6JEquGkOubDrH4Wc9jj4ezmPdatY?=
+ =?us-ascii?Q?KCwQ37RjjmZZai38ByJpcej+MJke5r5LzY2PPMXxBgV73oaWhb8FxuCWF0zM?=
+ =?us-ascii?Q?LXSA6hAN9w+LDeh4yAUUznYZGi+vE0IXNLId/maR6cmZF6Zb7u3sDhztR8l6?=
+ =?us-ascii?Q?hFCoxctcw604W3VvdFJJtBMePli04Td4YCMr8S1R5r2iWg6n4MUwMjHriBnP?=
+ =?us-ascii?Q?BBaHHujXCKGOce7NypJip61PGuckcG7UIAp/C5sPZ1t+wA7Jl4saMK4bStJG?=
+ =?us-ascii?Q?MGUpaTHZ+Uw1YdM/+UovYCwvMbw2zBYHSM6/tJWymXS1/wKGeebfElNnJAKU?=
+ =?us-ascii?Q?ZRJnDfcYDiPL4hcwDtXyKw+MvWuGEqalBfhs0Gt1Av+uSuwNgfGWc7dMW7Mt?=
+ =?us-ascii?Q?N9Xd7hr4oQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: VeD2PuBD8wAQWTxOm4duvrSQfxUwkvYSwl3aL8uksCgUanwlbyfYPT/c3uWBI/XZAOEMDVrEIQ7T70laOIuREcEV/pUQj7VzkizAHwJmT56UwFaB+/s7KHO99D+LFjyB4I5C85fj4YGP6JF7kpTlYp1Hb69o90AAfJ45zG0EbebitlW2xusn3FcbkobmVBYD0YDgccME9pVrn4EjnvEKXg8yscbQmHX+6x24icmxNeMGptebQLckBSHRhCYFyyFssZ/OuWjezGZ9qLSs27QDymD/M+iJfPjd7B7OIX1PP2yUj3uuFwnYlZPgyt5Xuzy50+EDzGbJn0HpIJQPpxNjiw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 72a52835-3f71-4238-f402-08df523904bf
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 25420869-67f2-4f47-c010-08df52374d7e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 18:49:18.6308 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: uEEves4cWBBASamA7Dsspl4RCn1VhiqZRoM28MN+aLdKw/n9faP1eKvgAiNkoVuZW5XhT7XBPvqB3lvhLaI0ZRKE7Po0yVnbbgU0bBSDODs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB8544
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 19:01:35.9255 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +IBIrdhR+FyMe/bcandt+LqKbujChi4u5BHuBSWR7Rq+qN4rqIwYlJUkcdU7CXU4U+pUeuOzQJYMIyj3By1xoQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4771
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -170,266 +156,85 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVGh1LCAyMDI2LTEyLTAzIGF0IDIwOjEwIC0wODAwLCBNYXR0aGV3IEJyb3N0IHdyb3RlOgo+
-IE9uIFRodSwgRGVjIDAzLCAyMDI2IGF0IDA0OjI4OjE5UE0gLTA4MDAsIE1hdHRoZXcgQnJvc3Qg
-d3JvdGU6Cj4gPiBPbiBUaHUsIERlYyAwMywgMjAyNiBhdCAwNToyMTozM1BNIC0wNzAwLCBTdW1t
-ZXJzLCBTdHVhcnQgd3JvdGU6Cj4gPiA+IEF0IGEgaGlnaCBsZXZlbCB0aGlzIGxvb2tzIG9rIHRv
-IG1lLiBJIGhhdmUgYSBjb3VwbGUgY29tbWVudHMKPiA+ID4gYmVsb3csCj4gPiA+IGJ1dCBJIGRv
-bid0IHF1aXRlIGhhdmUgdGltZSB0byBmaW5pc2ggdXAgYSBjb3VwbGUgcmV2aWV3IGRldGFpbHMu
-Cj4gPiA+IEknbGwKPiA+ID4gdHJ5IHRvIGdldCBoZXJlIHRvbmlnaHQsIG90aGVyd2lzZSBJJ2xs
-IGhhdmUgdG8gcmVzcG9uZCBpbiB0aGUKPiA+ID4gbW9ybmluZwo+ID4gPiB3aXRoIGEgZnVsbCBS
-LUIsIGFzc3VtaW5nIHRoZSBiZWxvdyBjb21tZW50cyBhcmUgYWRkcmVzc2VkLgo+ID4gPiAKPiA+
-ID4gT24gV2VkLCAyMDI2LTEyLTAyIGF0IDA5OjQxIC0wODAwLCBNYXR0aGV3IEJyb3N0IHdyb3Rl
-Ogo+ID4gPiA+IER5bmFtaWNhbGx5IGFsbG9jYXRlIGFkZGl0aW9uYWwgbWlncmF0aW9uIFZNIGxl
-dmVsLTIgcGFnZXMgKDEKPiA+ID4gPiBHQiBsZWFmCj4gPiA+ID4gZW50cmllcyksIGFsbG93aW5n
-IHRoZSBpZGVudGl0eSBtYXAgdG8gc3VwcG9ydCBhbiBhcmJpdHJhcnkKPiA+ID4gPiBhbW91bnQg
-b2YKPiA+ID4gPiBWUkFNIGluc3RlYWQgb2YgYmVpbmcgbGltaXRlZCB0byAyNTZHLgo+ID4gPiA+
-IAo+ID4gPiA+IFNpZ25lZC1vZmYtYnk6IE1hdHRoZXcgQnJvc3QgPG1hdHRoZXcuYnJvc3RAaW50
-ZWwuY29tPgo+ID4gPiA+IC0tLQo+ID4gPiA+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX21pZ3Jh
-dGUuYyB8IDgzCj4gPiA+ID4gKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLQo+ID4gPiA+
-IC0tCj4gPiA+ID4gwqAxIGZpbGUgY2hhbmdlZCwgNjUgaW5zZXJ0aW9ucygrKSwgMTggZGVsZXRp
-b25zKC0pCj4gPiA+ID4gCj4gPiA+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94
-ZV9taWdyYXRlLmMKPiA+ID4gPiBiL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9taWdyYXRlLmMKPiA+
-ID4gPiBpbmRleCAyMzU3NWY5ZGM2NTEuLjQ1MDk2ZDNkYjgxNyAxMDA2NDQKPiA+ID4gPiAtLS0g
-YS9kcml2ZXJzL2dwdS9kcm0veGUveGVfbWlncmF0ZS5jCj4gPiA+ID4gKysrIGIvZHJpdmVycy9n
-cHUvZHJtL3hlL3hlX21pZ3JhdGUuYwo+ID4gPiA+IEBAIC0yNjUsNyArMjY1LDExIEBAIHN0cnVj
-dCB4ZV9taWdyYXRlIHsKPiA+ID4gPiDCoCNkZWZpbmUgTlVNX1BUX1NMT1RTIDQ4Cj4gPiA+ID4g
-wqAjZGVmaW5lIExFVkVMMF9QQUdFX1RBQkxFX0VOQ09ERV9TSVpFIFNaXzJNCj4gPiA+ID4gwqAj
-ZGVmaW5lIE1BWF9OVU1fUFRFIDUxMgo+ID4gPiA+IC0jZGVmaW5lIElERU5USVRZX09GRlNFVCAy
-NTZVTEwKPiA+ID4gPiArLyoKPiA+ID4gPiArICogVlJBTSBpZGVudGl0eSBtYXAgc3RhcnRzIGF0
-IDUxMkdpQiwgaS5lLiBsZXZlbC0zIFBERSAxLgo+ID4gPiA+IEVhY2gKPiA+ID4gPiA1MTJHaUIg
-Y2h1bmsKPiA+ID4gPiArICogdXNlcyBhIGRlZGljYXRlZCBsZXZlbC0yIFBULCBhcHBlbmRlZCBh
-ZnRlciBOVU1fUFRfU0xPVFMgaW4KPiA+ID4gPiB0aGUKPiA+ID4gPiBQVCBCTy4KPiA+ID4gPiAr
-ICovCj4gPiA+ID4gKyNkZWZpbmUgSURFTlRJVFlfT0ZGU0VUIDUxMlVMTAo+ID4gPiA+IMKgCj4g
-PiA+ID4gwqAvKgo+ID4gPiA+IMKgICogQWx0aG91Z2ggTUlfU1RPUkVfREFUQV9JTU0ncyAibGVu
-Z3RoIiBmaWVsZCBpcyAxMC1iaXRzLAo+ID4gPiA+IDB4M0ZFIGlzCj4gPiA+ID4gdGhlIGxhcmdl
-c3QKPiA+ID4gPiBAQCAtMzcwLDkgKzM3NCwyNCBAQCBzdGF0aWMgdTY0IHhlX21pZ3JhdGVfdnJh
-bV9vZnMoc3RydWN0Cj4gPiA+ID4geGVfZGV2aWNlCj4gPiA+ID4gKnhlLCB1NjQgYWRkciwgYm9v
-bCBpc19jb21wX3B0ZSkKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIGFkZHIgKyAoaWRl
-bnRpdHlfb2Zmc2V0IDw8IHhlX3B0X3NoaWZ0KDIpKTsKPiA+ID4gPiDCoH0KPiA+ID4gPiDCoAo+
-ID4gPiA+ICtzdGF0aWMgdTMyIHhlX21pZ3JhdGVfaWRlbnRpdHlfbnVtX2wyX3B0cyhzdHJ1Y3Qg
-eGVfZGV2aWNlCj4gPiA+ID4gKnhlKQo+ID4gPiA+ICt7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKg
-dTY0IG51bV9nYjsKPiA+ID4gPiArCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgaWYgKCFJU19ER0ZY
-KHhlKSkKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIDA7Cj4g
-PiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoG51bV9nYiA9Cj4gPiA+ID4gRElWX1JPVU5E
-X1VQX1VMTCh4ZV92cmFtX3JlZ2lvbl9hY3R1YWxfcGh5c2ljYWxfc2l6ZSh4ZS0KPiA+ID4gPiA+
-bWVtLnZyYW0pLAo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIFNaXzFHKTsKPiA+ID4gCj4gPiA+IFNob3VsZG4n
-dCB0aGlzIGJlIHhlX3ZyYW1fcmVnaW9uX3VzYWJsZV9zaXplKCk/IFBhcnRpY3VsYXJseSBpZgo+
-ID4gPiB3ZSdyZQo+ID4gPiBhZGRpbmcgdGhlIGZsYXQgY2NzIHNpemUgYmVsb3cgd2hpY2ggd2Fz
-IHRha2VuIG9mZiBkdXJpbmcgdGhlCj4gPiA+IHZyYW0KPiA+ID4gaW5pdC4KPiA+ID4gCj4gPiAK
-PiA+IFllcywgaXQgc2hvdWxkIGJlIHVzYWJsZS4gV2lsbCBmaXguCj4gPiAKPiAKPiBBY3R1YWxs
-eSwgdGhpcyBpcyBhIGJpdCBvZiBhbiBpbmNvbnNpc3RlbmN5IGluIHRoZSBjb2RlLCBidXQgdGhp
-cyBpcwo+IGFjdHVhbGx5IGNvcnJlY3QgdW5sZXNzIHdlIGZpeCB1cCB0aGUgY29kZSBpbiBhIGZl
-dyBvdGhlciBwbGFjZXMuCj4gR2l2ZW4KPiB0aGF0IHRoaXMgd29ya3MsIENJIHBhc3NlcywgYW5k
-IFNhc2hpa28gaXMgb2theSB3aXRoIGl0LCBJJ2QgbGVhbgo+IHRvd2FyZAo+IG1lcmdpbmcgdGhp
-cyBzbyBpdCBjYW4gbWFrZSBpdCBpbnRvIDcuNSwgYW5kIHRoZW4gY2xlYW4gdXAgdGhlCj4gaW5j
-b25zaXN0ZW5jaWVzIGluIGEgZm9sbG93LXVwLgoKWWVhaCBJJ20gb2sgd2l0aCB0aGF0LiBXb3Jz
-dCBjYXNlIGhlcmUgSSBndWVzcyB3ZSdyZSBwcm92aWRpbmcgbW9yZSBQVHMKdGhhbiB0aGUgZHJp
-dmVyL0hXIHdpbGwgZXZlciBhY3R1YWxseSB1c2UuCgotU3R1YXJ0Cgo+IAo+IE1hdHQgCj4gCj4g
-PiA+ID4gK8KgwqDCoMKgwqDCoMKgaWYgKEdSQVBISUNTX1ZFUih4ZSkgPj0gMjAgJiYKPiA+ID4g
-PiB4ZV9kZXZpY2VfaGFzX2ZsYXRfY2NzKHhlKSkKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgbnVtX2diICo9IDI7Cj4gPiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDC
-oHJldHVybiBESVZfUk9VTkRfVVBfVUxMKG51bV9nYiwgTUFYX05VTV9QVEUpOwo+ID4gPiA+ICt9
-Cj4gPiA+ID4gKwo+ID4gPiA+IMKgc3RhdGljIHZvaWQgeGVfbWlncmF0ZV9wcm9ncmFtX2lkZW50
-aXR5KHN0cnVjdCB4ZV9kZXZpY2UgKnhlLAo+ID4gPiA+IHN0cnVjdAo+ID4gPiA+IHhlX3ZtICp2
-bSwgc3RydWN0IHhlX2JvICpibywKPiA+ID4gPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgdTY0IG1h
-cF9vZnMsIHU2NAo+ID4gPiA+IHZyYW1fb2Zmc2V0LAo+ID4gPiA+IHUxNiBwYXRfaW5kZXgsIHU2
-NCBwdF8ybV9vZnMsCj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdF80a19vZnMp
-Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBsMl9wdF9vZnMsIHU2NAo+ID4gPiA+
-IHZyYW1fb2Zmc2V0LCB1MTYgcGF0X2luZGV4LAo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqB1NjQgcHRfMm1fb2ZzLCB1NjQKPiA+ID4gPiBwdF80a19vZnMpCj4gPiA+ID4gwqB7Cj4gPiA+
-ID4gwqDCoMKgwqDCoMKgwqDCoHN0cnVjdCB4ZV92cmFtX3JlZ2lvbiAqdnJhbSA9IHhlLT5tZW0u
-dnJhbTsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgcmVzb3VyY2Vfc2l6ZV90IGRwYV9iYXNlID0K
-PiA+ID4gPiB4ZV92cmFtX3JlZ2lvbl9kcGFfYmFzZSh2cmFtKTsKPiA+ID4gPiBAQCAtMzgxLDcg
-KzQwMCw4IEBAIHN0YXRpYyB2b2lkCj4gPiA+ID4geGVfbWlncmF0ZV9wcm9ncmFtX2lkZW50aXR5
-KHN0cnVjdAo+ID4gPiA+IHhlX2RldmljZSAqeGUsIHN0cnVjdCB4ZV92bSAqdm0sCj4gPiA+ID4g
-wqDCoMKgwqDCoMKgwqDCoHU2NCB2cmFtX2xpbWl0ID0geGVfdnJhbV9yZWdpb25fdXNhYmxlX3Np
-emUodnJhbSkgKwo+ID4gPiA+IGRwYV9iYXNlOwo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqB1MzIg
-bGV2ZWwgPSAyOwo+ID4gPiA+IMKgCj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgb2ZzID0gbWFwX29m
-cyArIFhFX1BBR0VfU0laRSAqIGxldmVsICsgdnJhbV9vZmZzZXQgKiA4Owo+ID4gPiA+ICvCoMKg
-wqDCoMKgwqDCoC8qIElkZW50aXR5IGxldmVsLTIgUFRzIGFyZSBjb250aWd1b3VzLCBzbyB0aGlz
-IG1heQo+ID4gPiA+IHNwYW4KPiA+ID4gPiBzZXZlcmFsIFBUcyAqLwo+ID4gPiA+ICvCoMKgwqDC
-oMKgwqDCoG9mcyA9IGwyX3B0X29mcyArICh2cmFtX29mZnNldCAtIElERU5USVRZX09GRlNFVCkg
-KiA4Owo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqBmbGFncyA9IHZtLT5wdF9vcHMtPnB0ZV9lbmNv
-ZGVfYWRkcih4ZSwgMCwgcGF0X2luZGV4LAo+ID4gPiA+IGxldmVsLAo+ID4gPiA+IMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgIHRydWUsIDApOwo+ID4gPiA+IMKgCj4gPiA+ID4gQEAgLTQz
-NCw2ICs0NTQsNyBAQCBzdGF0aWMgaW50IHhlX21pZ3JhdGVfcHRfYm9fYWxsb2Moc3RydWN0Cj4g
-PiA+ID4geGVfdGlsZQo+ID4gPiA+ICp0aWxlLCBzdHJ1Y3QgeGVfbWlncmF0ZSAqbSwKPiA+ID4g
-PiDCoHsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgc3RydWN0IHhlX2JvICpibywgKmJhdGNoID0g
-dGlsZS0+bWVtLmtlcm5lbF9iYl9wb29sLQo+ID4gPiA+ID5ibzsKPiA+ID4gPiDCoMKgwqDCoMKg
-wqDCoMKgdTMyIG51bV9lbnRyaWVzID0gTlVNX1BUX1NMT1RTOwo+ID4gPiA+ICvCoMKgwqDCoMKg
-wqDCoHUzMiBudW1faWRlbnRpdHlfcHRzID0KPiA+ID4gPiB4ZV9taWdyYXRlX2lkZW50aXR5X251
-bV9sMl9wdHModm0tCj4gPiA+ID4gPiB4ZSk7Cj4gPiA+ID4gwqAKPiA+ID4gPiDCoMKgwqDCoMKg
-wqDCoMKgLyogQ2FuJ3QgYnVtcCBOVU1fUFRfU0xPVFMgdG9vIGhpZ2ggKi8KPiA+ID4gPiDCoMKg
-wqDCoMKgwqDCoMKgQlVJTERfQlVHX09OKE5VTV9QVF9TTE9UUyA+IFNaXzJNL1hFX1BBR0VfU0la
-RSk7Cj4gPiA+ID4gQEAgLTQ0Myw4ICs0NjQsMTIgQEAgc3RhdGljIGludCB4ZV9taWdyYXRlX3B0
-X2JvX2FsbG9jKHN0cnVjdAo+ID4gPiA+IHhlX3RpbGUKPiA+ID4gPiAqdGlsZSwgc3RydWN0IHhl
-X21pZ3JhdGUgKm0sCj4gPiA+ID4gwqDCoMKgwqDCoMKgwqDCoC8qIE5lZWQgdG8gYmUgc3VyZSBl
-dmVyeXRoaW5nIGZpdHMgaW4gdGhlIGZpcnN0IFBULCBvcgo+ID4gPiA+IGNyZWF0ZQo+ID4gPiA+
-IG1vcmUgKi8KPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgeGVfdGlsZV9hc3NlcnQodGlsZSwgbS0+
-YmF0Y2hfYmFzZV9vZnMgKwo+ID4gPiA+IHhlX2JvX3NpemUoYmF0Y2gpIDwKPiA+ID4gPiBTWl8y
-TSk7Cj4gPiA+ID4gwqAKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqAvKiBMZXZlbC0zIFBERSAwIGlz
-IHVzZWQgZm9yIHRoZSBrZXJuZWwgbWFwcGluZ3MgKi8KPiA+ID4gPiArwqDCoMKgwqDCoMKgwqB4
-ZV90aWxlX2Fzc2VydCh0aWxlLCBudW1faWRlbnRpdHlfcHRzIDwgTUFYX05VTV9QVEUpOwo+ID4g
-PiA+ICsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgYm8gPSB4ZV9ib19jcmVhdGVfcGluX21hcCh2
-bS0+eGUsIHRpbGUsIHZtLAo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIG51bV9lbnRyaWVzICogWEVfUEFHRV9T
-SVpFLAo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgIG51bV9lbnRyaWVzICogWEVfUEFHRV9TSVpFICsKPiA+ID4g
-PiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoAo+ID4gPiA+IHJvdW5kX3VwKCh1NjQpbnVtX2lkZW50aXR5X3B0cyAqCj4gPiA+
-ID4gWEVfUEFHRV9TSVpFLCBTWl82NEspLAo+ID4gPiAKPiA+ID4gSSBrbm93IHdlJ3JlIGRvaW5n
-IGFuIGFzc2VydCBvZiB0aGlzIGFnYWluc3QgdGhlIE1BWF9OVU1fUFRFcwo+ID4gPiBhYm92ZSwK
-PiA+ID4gYnV0IEknbSBhIGxpdHRsZSB3b3JyaWVkIGFib3V0IGFsbCB0aGUgcm91bmRpbmcgeW91
-J3JlIGRvaW5nLgo+ID4gPiAKPiA+ID4gQWxzbyBzaG91bGRuJ3QgdGhpcyBiZSBST1VORF9VUF9V
-TEwgLSBvaCBJIHNlZSB0aGlzIGlzIHR5cGUKPiA+ID4gY2FzdGluZwo+ID4gPiBpbnNpZGUgdGhl
-IHJvdW5kX3VwIGZ1bmN0aW9uIHNvIHNlZW1zIG9rLgo+ID4gPiAKPiA+IAo+ID4gUk9VTkRfVVBf
-VUxMIGlzbid0IGEgbWFjcm8/Cj4gPiAKPiA+IGh0dHBzOi8vZWxpeGlyLmJvb3RsaW4uY29tL2xp
-bnV4L3Y3LjQtcmMyL0MvaWRlbnQvUk9VTkRfVVBfVUxMCj4gPiAKPiA+IE1hdHQKPiA+IAo+ID4g
-PiBUaGFua3MsCj4gPiA+IFN0dWFydAo+ID4gPiAKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgdHRtX2JvX3R5
-cGVfa2VybmVsLAo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBYRV9CT19GTEFHX1ZSQU1fSUZfREdGWCh0aWxl
-KQo+ID4gPiA+IHwKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgWEVfQk9fRkxBR19QQUdFVEFCTEUsIGV4ZWMp
-Owo+ID4gPiA+IEBAIC00NjksOSArNDk0LDEwIEBAIHN0YXRpYyB2b2lkIHhlX21pZ3JhdGVfcHJl
-cGFyZV92bShzdHJ1Y3QKPiA+ID4gPiB4ZV90aWxlCj4gPiA+ID4gKnRpbGUsIHN0cnVjdCB4ZV9t
-aWdyYXRlICptLAo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqB1MzIgbWFwX29mcywgbGV2ZWwsIGk7
-Cj4gPiA+ID4gwqDCoMKgwqDCoMKgwqDCoHN0cnVjdCB4ZV9ibyAqYm8gPSBtLT5wdF9ibywgKmJh
-dGNoID0gdGlsZS0KPiA+ID4gPiA+IG1lbS5rZXJuZWxfYmJfcG9vbC0+Ym87Cj4gPiA+ID4gwqDC
-oMKgwqDCoMKgwqDCoHU2NCBlbnRyeTsKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqB1NjQgcHRfc2xv
-dHNfZW5kID0gTlVNX1BUX1NMT1RTICogWEVfUEFHRV9TSVpFOwo+ID4gPiA+IMKgCj4gPiA+ID4g
-wqDCoMKgwqDCoMKgwqDCoC8qIFBUNDQuLlBUNDcgcmVzZXJ2ZWQgZm9yIDRLIGFuZCAyTSBpZGVu
-dGl0eSBtYXAgKi8KPiA+ID4gPiAtwqDCoMKgwqDCoMKgwqB1NjQgbDFfcHRfb2ZzID0geGVfYm9f
-c2l6ZShibykgLSA1ICogWEVfUEFHRV9TSVpFOwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoHU2NCBs
-MV9wdF9vZnMgPSBwdF9zbG90c19lbmQgLSA1ICogWEVfUEFHRV9TSVpFOwo+ID4gPiA+IMKgCj4g
-PiA+ID4gwqDCoMKgwqDCoMKgwqDCoGVudHJ5ID0gdm0tPnB0X29wcy0+cGRlX2VuY29kZV9ibyhi
-bywgbDFfcHRfb2ZzKTsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgeGVfcHRfd3JpdGUoeGUsICZ4
-ZV92bV9wdF9yb290KHZtLCBpZCktPmJvLT52bWFwLCAwLAo+ID4gPiA+IGVudHJ5KTsKPiA+ID4g
-PiBAQCAtNTY3LDE1ICs1OTMsMzcgQEAgc3RhdGljIHZvaWQgeGVfbWlncmF0ZV9wcmVwYXJlX3Zt
-KHN0cnVjdAo+ID4gPiA+IHhlX3RpbGUgKnRpbGUsIHN0cnVjdCB4ZV9taWdyYXRlICptLAo+ID4g
-PiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgfCBYRV9QVEVfTlVMTCk7Cj4g
-PiA+ID4gwqDCoMKgwqDCoMKgwqDCoG0tPmNsZWFyZWRfbWVtX29mcyA9ICgyNTVVTEwgPDwgeGVf
-cHRfc2hpZnQobGV2ZWwpKTsKPiA+ID4gPiDCoAo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoC8qIElk
-ZW50aXR5IG1hcCB0aGUgZW50aXJlIHZyYW0gYXQgMjU2R2lCIG9mZnNldCAqLwo+ID4gPiA+ICvC
-oMKgwqDCoMKgwqDCoC8qIElkZW50aXR5IG1hcCB0aGUgZW50aXJlIHZyYW0gYXQgNTEyR2lCIG9m
-ZnNldCAqLwo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqBpZiAoSVNfREdGWCh4ZSkpIHsKPiA+ID4g
-PiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgdTY0IHB0NDZfb2ZzID0geGVfYm9fc2l6
-ZShibykgLSAyICoKPiA+ID4gPiBYRV9QQUdFX1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ0X29mcyA9IHB0X3Nsb3RzX2VuZCAtIDQgKiBYRV9QQUdF
-X1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ1X29m
-cyA9IHB0X3Nsb3RzX2VuZCAtIDMgKiBYRV9QQUdFX1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ2X29mcyA9IHB0X3Nsb3RzX2VuZCAtIDIgKiBYRV9Q
-QUdFX1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ3
-X29mcyA9IHB0X3Nsb3RzX2VuZCAtIFhFX1BBR0VfU0laRTsKPiA+ID4gPiArwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgdTMyIG51bV9pZGVudGl0eV9wdHMgPQo+ID4gPiA+IHhlX21pZ3Jh
-dGVfaWRlbnRpdHlfbnVtX2wyX3B0cyh4ZSk7Cj4gPiA+ID4gwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqByZXNvdXJjZV9zaXplX3QgYWN0dWFsX3BoeV9zaXplID0KPiA+ID4gPiB4ZV92
-cmFtX3JlZ2lvbl9hY3R1YWxfcGh5c2ljYWxfc2l6ZSh4ZS0+bWVtLnZyYW0pOwo+ID4gPiA+ICvC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1NjQgaWRlbnRpdHlfcHRzX29mcyA9IHB0X3Ns
-b3RzX2VuZDsKPiA+ID4gPiArCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oHhlX3RpbGVfYXNzZXJ0KHRpbGUsIG51bV9sZXZlbCA+PSAzKTsKPiA+ID4gPiArwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgeGVfdGlsZV9hc3NlcnQodGlsZSwgeGVfYm9fc2l6ZShibykg
-Pj0KPiA+ID4gPiBpZGVudGl0eV9wdHNfb2ZzICsKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAodTY0KW51bV9pZGVudGl0
-eV9wdHMgKgo+ID4gPiA+IFhFX1BBR0VfU0laRSk7Cj4gPiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAvKiBIb29rIGlkZW50aXR5IGxldmVsLTIgUFRzIGludG8g
-bGV2ZWwtMyBQREVzCj4gPiA+ID4gMS4ubnVtX2lkZW50aXR5X3B0cyAqLwo+ID4gPiA+ICvCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBmb3IgKGkgPSAwOyBpIDwgbnVtX2lkZW50aXR5X3B0
-czsgaSsrKSB7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqB1MzIgaWR4ID0gSURFTlRJVFlfT0ZGU0VUIC8gTUFYX05VTV9QVEUKPiA+ID4gPiAr
-IGk7Cj4gPiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgZW50cnkgPSB2bS0+cHRfb3BzLT5wZGVfZW5jb2RlX2JvKGJvLAo+ID4gPiA+
-IGlkZW50aXR5X3B0c19vZnMgKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgCj4gPiA+ID4gKHU2NClpICoKPiA+ID4gPiBYRV9Q
-QUdFX1NJWkUpOwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgaWYgKG51bV9sZXZlbCA9PSAzKQo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHhlX3B0X3dyaXRlKHhl
-LAo+ID4gPiA+ICZ4ZV92bV9wdF9yb290KHZtLAo+ID4gPiA+IGlkKS0+Ym8tPnZtYXAsCj4gPiA+
-ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBpZHgsIGVudHJ5KTsKPiA+ID4gPiArwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGVsc2UKPiA+ID4gPiAr
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqB4ZV9tYXBfd3IoeGUsICZiby0+dm1hcCwKPiA+ID4gPiBtYXBfb2ZzICsKPiA+ID4gPiBY
-RV9QQUdFX1NJWkUgKiAzICsKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaWR4ICog
-OCwgdTY0LCBlbnRyeSk7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoH0K
-PiA+ID4gPiDCoAo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1NjQgcHQ0
-NF9vZnMgPSB4ZV9ib19zaXplKGJvKSAtIDQgKgo+ID4gPiA+IFhFX1BBR0VfU0laRTsKPiA+ID4g
-PiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgeGVfbWlncmF0ZV9wcm9ncmFtX2lkZW50
-aXR5KHhlLCB2bSwgYm8sCj4gPiA+ID4gbWFwX29mcywKPiA+ID4gPiBJREVOVElUWV9PRkZTRVQs
-Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBwYXRfaW5kZXgsCj4gPiA+ID4g
-cHQ0Nl9vZnMsCj4gPiA+ID4gcHQ0NF9vZnMpOwo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqB4ZV9hc3NlcnQoeGUsIGFjdHVhbF9waHlfc2l6ZSA8PSAoTUFYX05VTV9QVEUg
-LQo+ID4gPiA+IElERU5USVRZX09GRlNFVCkgKiBTWl8xRyk7Cj4gPiA+ID4gK8KgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoHhlX21pZ3JhdGVfcHJvZ3JhbV9pZGVudGl0eSh4ZSwgdm0sIGJv
-LAo+ID4gPiA+IGlkZW50aXR5X3B0c19vZnMsCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoCBJREVOVElUWV9PRkZTRVQsCj4gPiA+ID4gcGF0X2luZGV4LCBwdDQ2X29mcywKPiA+
-ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHB0NDRfb2ZzKTsKPiA+ID4gPiDCoAo+
-ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLyoKPiA+ID4gPiDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAqIElkZW50aXR5IG1hcCB0aGUgZW50aXJlIHZyYW0g
-Zm9yIGNvbXByZXNzZWQKPiA+ID4gPiBwYXRfaW5kZXggZm9yIHhlMisKPiA+ID4gPiBAQCAtNTg1
-LDEzICs2MzMsMTAgQEAgc3RhdGljIHZvaWQgeGVfbWlncmF0ZV9wcmVwYXJlX3ZtKHN0cnVjdAo+
-ID4gPiA+IHhlX3RpbGUgKnRpbGUsIHN0cnVjdCB4ZV9taWdyYXRlICptLAo+ID4gPiA+IMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHUxNiBjb21wX3BhdF9p
-bmRleCA9Cj4gPiA+ID4geGVfY2FjaGVfcGF0X2lkeCh4ZSwKPiA+ID4gPiBYRV9DQUNIRV9OT05F
-X0NPTVBSRVNTSU9OKTsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqB1NjQgdnJhbV9vZmZzZXQgPSBJREVOVElUWV9PRkZTRVQgKwo+ID4gPiA+
-IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqBESVZfUk9VTkRfVVBfVUxMKGFjdHVhbF9waHlfc2l6Cj4gPiA+ID4gZSwKPiA+ID4g
-PiBTWl8xRyk7Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqB1NjQgcHQ0N19vZnMgPSB4ZV9ib19zaXplKGJvKSAtCj4gPiA+ID4gWEVfUEFHRV9T
-SVpFOwo+ID4gPiA+IMKgCj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqB4ZV9hc3NlcnQoeGUsIGFjdHVhbF9waHlfc2l6ZSA8PQo+ID4gPiA+IChN
-QVhfTlVNX1BURQo+ID4gPiA+IC0gSURFTlRJVFlfT0ZGU0VUIC0KPiA+ID4gPiAtwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoAo+ID4gPiA+IElE
-RU5USVRZX09GRlNFVCAvIDIpICogU1pfMUcpOwo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgdTY0IHB0NDVfb2ZzID0geGVfYm9fc2l6ZShibykg
-LSAzICoKPiA+ID4gPiBYRV9QQUdFX1NJWkU7Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB4ZV9taWdyYXRlX3Byb2dyYW1faWRlbnRpdHkoeGUs
-IHZtLCBibywKPiA+ID4gPiBtYXBfb2ZzLCB2cmFtX29mZnNldCwKPiA+ID4gPiAtwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoAo+ID4gPiA+IGNvbXBfcGF0X2luZGV4
-LAo+ID4gPiA+IHB0NDdfb2ZzLCBwdDQ1X29mcyk7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB4ZV9taWdyYXRlX3Byb2dyYW1faWRlbnRpdHko
-eGUsIHZtLCBibywKPiA+ID4gPiBpZGVudGl0eV9wdHNfb2ZzLAo+ID4gPiA+ICvCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgCj4gPiA+ID4gdnJhbV9vZmZzZXQsCj4g
-PiA+ID4gY29tcF9wYXRfaW5kZXgsCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqAgcHQ0N19vZnMsCj4gPiA+ID4gcHQ0NV9vZnMpOwo+ID4gPiA+IMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgfQo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqB9
-Cj4gPiA+ID4gwqAKPiA+ID4gPiBAQCAtNTk5LDYgKzY0NCw4IEBAIHN0YXRpYyB2b2lkIHhlX21p
-Z3JhdGVfcHJlcGFyZV92bShzdHJ1Y3QKPiA+ID4gPiB4ZV90aWxlCj4gPiA+ID4gKnRpbGUsIHN0
-cnVjdCB4ZV9taWdyYXRlICptLAo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqAgKiBFeGFtcGxlIGxh
-eW91dCBjcmVhdGVkIGFib3ZlLCB3aXRoIHJvb3QgbGV2ZWwgPSAzOgo+ID4gPiA+IMKgwqDCoMKg
-wqDCoMKgwqAgKiBbUFQwLi4uUFQ3XToga2VybmVsIFBUJ3MgZm9yIGNvcHkvY2xlYXI7IDY0IG9y
-IDRLaUIKPiA+ID4gPiBQVEUncwo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqAgKiBbUFQ0MSA9IFBE
-RSAwXSBbUFQ0NC4uLlBUNDcgPSA0SyBhbmQgMk0gdnJhbQo+ID4gPiA+IGlkZW50aXR5Cj4gPiA+
-ID4gbWFwc10KPiA+ID4gPiArwqDCoMKgwqDCoMKgwqAgKiBbUFQ0OC4uLl06IGRHUFUgb25seSwg
-bGV2ZWwtMiBQVHMgZm9yIHRoZSAxR2lCIHZyYW0KPiA+ID4gPiBpZGVudGl0eSBtYXBzLAo+ID4g
-PiA+ICvCoMKgwqDCoMKgwqDCoCAqwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBob29rZWQgaW50byBs
-ZXZlbC0zIFBERSAxIG9ud2FyZCAoNTEyR2lCKwo+ID4gPiA+IFZBKQo+ID4gPiA+IMKgwqDCoMKg
-wqDCoMKgwqAgKgo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqAgKiBUaGlzIG1ha2VzIHRoZSBsb3dl
-c3QgcGFydCBvZiB0aGUgVk0gcG9pbnQgdG8gdGhlCj4gPiA+ID4gcGFnZXRhYmxlcy4KPiA+ID4g
-PiDCoMKgwqDCoMKgwqDCoMKgICogSGVuY2UgdGhlIGxvd2VzdCAyTSBpbiB0aGUgdm0gc2hvdWxk
-IHBvaW50IHRvCj4gPiA+ID4gaXRzZWxmLCB3aXRoCj4gPiA+ID4gYSBmZXcgd3JpdGVzCj4gPiA+
-IAoK
+Video decode engines share some units in pairs (VCS0/VCS1, VCS2/VCS3,
+...), and only engines from different pairs can decode the same frame
+together. GuC requires the engines of a parallel exec queue to be
+logically contiguous, but logical instances are assigned in physical
+order. So on a part with VCS0, VCS1 and VCS2, the valid pair VCS0+VCS2
+can't be used, and the logically contiguous VCS0+VCS1 is not useful.
+
+Number the even physical instances first, then the odd ones, like i915
+does (setup_logical_ids()) and like Windows. With VCS0/1/2, logical
+0/1/2 map to physical 0/2/1, so both logical pairs are on different
+units.
+
+This changes the logical numbering of video decode engines on some parts,
+but the logical order was never part of the uAPI and already changes with
+fusing. On DG2 it also restores the order i915 always used there.
+
+Cc: Carl Zhang <carl.zhang@intel.com>
+Cc: Tony Ye <tony.ye@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Matt Roper <matthew.d.roper@intel.com>
+Cc: Gustavo Sousa <gustavo.sousa@intel.com>
+Cc: Michal Wajdeczko <michal.wajdeczko@intel.com>
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+---
+ drivers/gpu/drm/xe/xe_hw_engine.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
+index 959661ecb1a2..010e87cf5f4d 100644
+--- a/drivers/gpu/drm/xe/xe_hw_engine.c
++++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+@@ -742,6 +742,27 @@ static int hw_engine_init(struct xe_gt *gt, struct xe_hw_engine *hwe,
+ 	return err;
+ }
+ 
++/*
++ * Video decode engines share some units in pairs (VCS0/VCS1, VCS2/VCS3, ...),
++ * and only engines from different pairs can work together on the same frame.
++ * GuC requires the engines of a parallel exec queue to be logically
++ * contiguous, so number the even physical instances first, then the odd ones.
++ * This way logically adjacent engines are on different pairs.
++ */
++static void hw_engine_setup_vcs_logical_order(struct xe_gt *gt)
++{
++	static const u8 order[] = { 0, 2, 4, 6, 1, 3, 5, 7 };
++	int logical_instance = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(order); i++) {
++		struct xe_hw_engine *hwe = &gt->hw_engines[XE_HW_ENGINE_VCS0 + order[i]];
++
++		if (xe_hw_engine_is_valid(hwe))
++			hwe->logical_instance = logical_instance++;
++	}
++}
++
+ static int hw_engine_setup_logical_and_paging_mapping(struct xe_gt *gt)
+ {
+ 	struct xe_device *xe = gt_to_xe(gt);
+@@ -799,6 +820,11 @@ static int hw_engine_setup_logical_and_paging_mapping(struct xe_gt *gt)
+ 	for (class = 0; class < XE_ENGINE_CLASS_MAX; ++class) {
+ 		int logical_instance = 0;
+ 
++		if (class == XE_ENGINE_CLASS_VIDEO_DECODE) {
++			hw_engine_setup_vcs_logical_order(gt);
++			continue;
++		}
++
+ 		for_each_hw_engine(hwe, gt, id) {
+ 			if (hwe->class == class) {
+ 				hwe->logical_instance = logical_instance++;
+-- 
+2.56.0
+
