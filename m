@@ -2,42 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E10606A332
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 18:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17110606A32C
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 18:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNsU+0bW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z4paYJlJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC90410E830;
-	Fri,  4 Dec 2026 18:41:37 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D05C310E830
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 18:41:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 82290445F6;
- Fri,  4 Dec 2026 18:41:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22B941F00A1F;
- Fri,  4 Dec 2026 18:41:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796409690;
- bh=GEQ1jGOsmh4hnmhIY6cuihtbYHNAHaDzaiPgMZb668w=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=LNsU+0bW6cAGDtUIhCQ7HU8ZAipBh39k4FenTbkjFnZHwQMKerAm/0E8ro7Il8azY
- oTOUpwJdU50W20nLHg+6ygFHVgGJDR5TzvjBSqA2MlXB3swBY0bK9f0xGaL9nYZweH
- KHiohalhzu/BLGbhgvu74fsmFBqu8Raa6S92DyEPhmgcdiCNz29LNc2vrvw+HqHxrV
- aWUV4xRpm8sSVgDxYij8AC8MOiMVGJKrRvys4cwwgYn1yS0wTUdpBffCHMUrYWc9zZ
- AVWhNf8b4DvuF4t5Ph4kPG6uji4yhk9tWgke5lssW2n8SaQWG0oX+SHGOpZiL5LV7w
- WL4WOxsUZVG6Q==
-Message-ID: <sashiko-outbox-250442@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC 11/11] drm/xe/guc: Process VF GuC error state captures
-To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204144712.3520695-24-satyanarayana.k.v.p@intel.com>
-References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
- <20261204144712.3520695-24-satyanarayana.k.v.p@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:41:29 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id CACF810E404;
+	Fri,  4 Dec 2026 18:49:40 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A23D610EC49
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 18:49:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796410175; x=1827946175;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-id:content-transfer-encoding: mime-version;
+ bh=yWQMIS3qW7Y3Rz2Wzd95LPdUo0IMz5YwgUNx2lV/ba0=;
+ b=Z4paYJlJSOrdNzWF+vZwzIo3N3WRtWuHK/mjAc2uEe4qa8pit0GO/Ppa
+ 1HqT476vI/Zgx1AFBD7kOK4SRIJA96Jf4Z4FIw2T8TMVTEQEPQ+xaKVb3
+ nn7xSOHl8SKDxEdHOjrt7ypkJq5vYRSIDyiGwws2N6+fxXCPmicHUN3Xd
+ UUJ1FLV1BfPp0YAl3P+jA0gpk4hPj428UupB+GhcKfVvGKtN+HPMPjRrX
+ ss65HnLngh4gTYkNqzkEeE7valGRNoxcBNKYW06og7VCX/3oya6d4cjpZ
+ Nq1ILJ8qHB81vssMbH3EQdCV4YZvGC5kryHKpay02vFqyZ590xeQlm795 w==;
+X-CSE-ConnectionGUID: 1MP7qpr/QOicbLoFx4P2Tw==
+X-CSE-MsgGUID: 8peKnTdmSHqVRMbWTjbL5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5322780"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5322780"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 10:49:35 -0800
+X-CSE-ConnectionGUID: yHLXf5vqRuG6aDHEuIExGQ==
+X-CSE-MsgGUID: UguVatOkSWeK6+LzBJ3oJA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14714840"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 10:49:34 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 10:49:33 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 10:49:33 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.66) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 10:49:32 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mRFzaC8Hbb6ysl8ctmr19bG8uyko8ikGgerQbwGxngzUwYN8hNlhPQ0Wn/wRKSDVkuLOh3ZenYhItSLOzsCvEIZUGMWk9DTE/izKDWLMxrOoZdPbKGlj6+rcTFcEvzCn4OLtYKLrPpSJG4FnbYNsk2AqZnRjqmLt8Mo82NJiwOp6eQ8EIDGtKxUckuAEJh/cLhXIB8VX54MzUmYUwvLenoU/ZzyKZLqE7yeUs3tvXDxOOawIBtaMq9mQPZ1gZB+OqnPg9CpdNx2BiSqneu4S8nx6wJz3o0jJEyG2E6PWY415+1watbFrHdFzxmUURA1vO14Aa+d00lQV5ztI83AnsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yWQMIS3qW7Y3Rz2Wzd95LPdUo0IMz5YwgUNx2lV/ba0=;
+ b=LZnQP9DhESyWKL1LVrUIS560sCQyEAk9pWfs8X8nCO+UqRJauX7Opcbwv6vTKfG68ttubx7V6O2atO87VbPGqHvoa7zb+2FJRye/sNdiAjE1yelLIkEPFKoc+Y6QWnnyzVIZTr76FzAE9SabLTPFeDA1P/tPlOClRfQOnUmj1mINmwuGR4K7cCVZa70pIXtJnIkee9JRWsLwxCWqx+4t05c7HGMwIY2f+DorE0OULC9eTTsGT8e7E2KHpsuBGvvvgw3cYvslEjQNmt4buTnLQ8EoJJMsFtLi4uurFPptPpoz/G4f6ux/mLDFLOsE7lo8yNK3hsn5dyuKAaO2vmN7BQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ (2603:10b6:170:10a::16) by SA1PR11MB8544.namprd11.prod.outlook.com
+ (2603:10b6:806:3a3::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Fri, 4 Dec
+ 2026 18:49:18 +0000
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:49:18 +0000
+From: "Summers, Stuart" <stuart.summers@intel.com>
+To: "Brost, Matthew" <matthew.brost@intel.com>
+CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH] drm/xe: Remove the 256G VRAM limit in the identity map
+Thread-Topic: [PATCH] drm/xe: Remove the 256G VRAM limit in the identity map
+Thread-Index: AQHdgoR+8vBB9kJPWkOdGykyuTnNxrdMBcoAgAAB5YCAAD30gIAA9aiA
+Date: Fri, 4 Dec 2026 18:49:18 +0000
+Message-ID: <a7af69634db458ce6c10b971b9fcc9f237e5210f.camel@intel.com>
+References: <20261202174137.3331767-1-matthew.brost@intel.com>
+ <7e2844dfecd6b30dfe9b80f576b1f50f58b8f208.camel@intel.com>
+ <axIJIwm91zFmjaXe@gsse-cloud1.jf.intel.com>
+ <axI9G++aLwDoCnLT@gsse-cloud1.jf.intel.com>
+In-Reply-To: <axI9G++aLwDoCnLT@gsse-cloud1.jf.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.44.4-0ubuntu2 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|SA1PR11MB8544:EE_
+x-ms-office365-filtering-correlation-id: 25420869-67f2-4f47-c010-08df52374d7e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|376014|1800799024|23010399003|4143699003|261022113327099003|10067099003|38070700021|261022105027099003|11063799006|261021123027099003|261028144727099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261009221227099003|261026121527099003|56012099006|261022075727099003|22082099003|18002099003;
+x-microsoft-antispam-message-info: aDC+IUUjowGTlq2YZ/u9NI/BdxgI1Xn6LdD969CByQBeleyfIKUuxTkR0v+F+3P/f+X1KfZzlnZqpTm++YEEGyUmfKrLVzcitzA7ZK9rj12u/hDUZM4U8BbS1mK70r18scVJ7AxlSOITqNT+Bda4c2hIup2Dgg8Q4lL3kC0iPTdm3qUeDXpDpBHGb9XirfQmFOj5VzcpioyD9Mtg7T4V6KkATyO0fnqnm6Nr0/HoBITG9vOHDfhq6SGQaPVMPalf6RNYjy7PLTkKd+bbGz5d5tvy5Qf4uq/vZ5gpFRYlVD0utf+Zptixxw8wrmfXBOZpJz5fQ1p5u1DITJOyCh24Sna8IBk7lmD1idRGc7vXQG2buo3LS8981U4MSPg5rdTrMOlvVV1+TSyhZ2cVmprH7R42eXXbin5XIvUf9rPXNbUsYm4Ausf/EJQoB+LMiOZMj3ODaJQVrZCqI+z8FSihiMjToKiaw0rqynCx1TvYorQtTHvQiikffGoboa5LX/rER+CwZBQkcHZwZ8oCA7gvUyjc/Dl8eAgS7jwOThUE0OqptvQF/g7iA2Z+2AQ8GTCVbayC7QIZHncf37eYsv6LCUKoZrsjyXW+dujxy3pwoSuGJpHc3ASAwCEltOCFeB745/0d5McyqbnoIyoKGWZzBi1TBRAiQ8bDa/nChXYmPF+vy32FVpwxsyjkdAJm7/Xm
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:AT6PR11MB072844.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(4143699003)(261022113327099003)(10067099003)(38070700021)(261022105027099003)(11063799006)(261021123027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261009221227099003)(261026121527099003)(56012099006)(261022075727099003)(22082099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?K1Zmd3hlVlZxbkZBbWU2RWVBUGZLL1grRHdoSm1NUnJLbDFhbHp6UnBHc1Fo?=
+ =?utf-8?B?S1g5VnRUWjQ5eTZJU2FQaUthT20wWnFiVDlRWkRxU1FrR3FVTWFQUE9jSVJH?=
+ =?utf-8?B?cFNZckZmQVBHcUxCQUNjY1BGd20xSUZDdmVFcm02NUVGR2I2cVdZODgrNG5n?=
+ =?utf-8?B?eW5pa3BTR3RNMS91anc3S0c2WnpHWEx1TmJmMVljbzJQUGd4L1IzZ1UwT2lm?=
+ =?utf-8?B?YXZiNGdzc0RpY3Jld3c3TFVZOVBTSWdwMHVtMGJNeHF0ZzlXREVaakpEVkI5?=
+ =?utf-8?B?bFNnYngya0R3a2RMTGkzdjg4TFVZcjJjQWdFRkVkc090eWcveUpnWG9DTEVC?=
+ =?utf-8?B?WEVxdVBiQzNud2pvUmgybkFCT3lXaGc1b1NLemgxWTVTZUlTRG5RZi90NDdO?=
+ =?utf-8?B?U09TcjhNOGVVbktTSC93ajNaM0RWdXBMZmNyeHJaWS9Cb3Rxc2EzMmJYTTZD?=
+ =?utf-8?B?ZmNEeXA0R1NvbTBwSnVZVWxac1dpRGFKaTZXTENYSlVES1JCbnhFbnZzbWdy?=
+ =?utf-8?B?RDQ5M3BVb3R3WVBWRUxKa2o1VFY3TVFxSXAzenlYcVk1ZDdYRHdoZ2d4Q1dw?=
+ =?utf-8?B?ZTZYQm9mVitFcjFnNkFQekVtdFA5ZktYWUdEeVBqaEVRcHQrUFM0a1hRR3dn?=
+ =?utf-8?B?OCtlVnpEUnZnRTVwRVc5eWszQk5hMXZsZHVtT3R0OFZ5aFhmN0NnVk1rYURn?=
+ =?utf-8?B?U0hIQXZvWmliaHRZUGFVQ3NOcnhXTUQ5d055eFliN2tLakRYM01HQ0FLVnVI?=
+ =?utf-8?B?aEtEc3lUQXU5bmtJNnpRNUlhaFJUSkptOWJ5VTlpa3J6MzRGdWFVUTREeHM0?=
+ =?utf-8?B?REwzREM0aml3cmxoVm5ZSUhJQWRMakovbStxM2ZZY0JCVEtzMGNYTDVsRFlS?=
+ =?utf-8?B?aTFOMWk5bGxGRXNRYWlialBSaUR6N0dtTUl5N25OVzUrYlhZWGg3c2RXV3Zm?=
+ =?utf-8?B?THZjSGtrMWZicDJLQVlLU0F1ZVVrU1N0cU56SldxOG81dlltWlp6NkhNZEJH?=
+ =?utf-8?B?UnczSzFuWmc1alZiYSs5OGtmNlZJRHVNdFhsZHp4NHdPdXVkZ0dPN01NeGp6?=
+ =?utf-8?B?U08vd3Zyc0FNTnNMNkpGa1FYeTZVK3kySzNDTkMvaGdFV2ZGNmk3UlVBRDJT?=
+ =?utf-8?B?TFhHdnRDdWh5UEJXdDZqS1d2VEdubDBFaTROYm90SWpuSEZvM1JmdTgrUVE1?=
+ =?utf-8?B?a0hLVHFIVE4xb2JWUHR3SkNkSjZZdHhNRU1lMG03dEFDR0pQb3MvcDc0Tzh3?=
+ =?utf-8?B?b1JKRzc3Sy96NFk4bVExeWV1dWdwdTFrVzMvS0RMS1A0WHZCZHp5VUdnU1di?=
+ =?utf-8?B?Vi9GYXFyM1BJVTVJVEFEZ1VpcDlaN1NOK2ZvbmJWQnVGUzFpWVN3dWpaOWRx?=
+ =?utf-8?B?blpLUEFVNEx6bU5PZzNNa1ZjL3g1dGVvRVFtM0NjeUZ0Z3VWMHdkaWlxUmpZ?=
+ =?utf-8?B?Q3AwM1djS0JMU1o5L3g4Z0JMei9rOWY4dW5LbFY0eDZYeHBlbWc2d3cyb1V3?=
+ =?utf-8?B?cUlFQTFXWlZzbElvS05PWlNFQ1JFSXBxbG94b3A4TDgzbG9rRDN0QzNyWHU3?=
+ =?utf-8?B?R0IxRVo0clZ6UUc4dnFKNXEzY25HN2o3VTBaRUl1bFVsazZXZ2x0K3Bsdjhv?=
+ =?utf-8?B?cVV4OFJPeXUxVkYrU3g2K1ZRdEtnQ016YVRZUmoxSFZmK2JiSG9uOVVFSUdD?=
+ =?utf-8?B?QUdoYk9ERTBPV2FuVzZtRHFDNlJVeUdBSndYSmdXTTZnbTFPTE5ZQ3EwL2tz?=
+ =?utf-8?B?a3ptdVFiUHRMbklSQjZKY1UxN2t4TWZMQlBWdWkxYkNGK3N1OG5NTGpXck1Y?=
+ =?utf-8?B?OE9tdDJGUjI1ZFFidHJYaTc3SFFmdTE0RHVueGl2VzdaRFUzaXZWc0NINURs?=
+ =?utf-8?B?M0VmU1c0NHlQUFQ5SmxQb1p2dmtGSnRCUDMvczJ5aXBQNGNoOVcwR1ZIWmpS?=
+ =?utf-8?B?V2FMRjBZLzZiNDEzR05DWFFiZDRvRDk2RmQyWkNib3dIbUJESTd2Zmt4MDZv?=
+ =?utf-8?B?dXRMOWU3aHc4bkFwWXdldDhJbGVzNkZvbXNFRTFvb2Y0aVpnaXdtZzl2Yzhn?=
+ =?utf-8?B?bEdHUGZ2TGdnZHV5Qm1jYnJrcHJkMVZrd25rQml6bGdqSUVoWGQ5K1R0eWxB?=
+ =?utf-8?B?ZGRxOWo5NnRGakVGZHFhZ2lqMExVOURXRkpSbWw2SVcrcWtzOGhvbTE2TGRE?=
+ =?utf-8?B?VVQybThucmpGYytBUEs0emlFU1lhRmF6L0VJa0V1YXNpaExuTDZZbEx3dTdr?=
+ =?utf-8?B?SzJGckFkY2YvM2k0RXQ4MTdVd01tajRGYnVuNzEwenFhYzRCYTNia3BkZ3Zz?=
+ =?utf-8?B?TVY2SXBpU0o0elVzd3dJa3NyN0VOZnRPcVFoakdUTU8yN3d3NUluTDZDZW1U?=
+ =?utf-8?Q?amEODPWHHLGrN8Nk=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <86EC6D441BC0BA4B8B3283B1B4D0EC49@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: KnzGKY/M633/MJVSuMaQjbcLA58xJ+h5d3ZhU1NtMO9UGhVJ70yQrbCnIYB9uJJqQXZRc02Kvvj4Np+duB6kFvARblSXF9dKqyxK5gEqaO4I6Jvd/EsAPhkD2ivdUwADp8hdyHsYpdSeNcIRSRT51KyeETAhtCxc/OA95SC+JpcXoJWjAj8k3KIWCq1B+IUei2VCGSdgDjua3eDhO7dcPcTD8YaQFugRLrUOYGjRYiZfKVsh1VXEYQuN1Tc4zhb1IoZR6LvS/YDYNSfqSEyF6MsyDotbDKA5ZHM+HKPlaLTcOA0jrCAN2vVqevRwo3IFXsyrtQ3UQzgysfV2f3vsvw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 25420869-67f2-4f47-c010-08df52374d7e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 18:49:18.6308 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: uEEves4cWBBASamA7Dsspl4RCn1VhiqZRoM28MN+aLdKw/n9faP1eKvgAiNkoVuZW5XhT7XBPvqB3lvhLaI0ZRKE7Po0yVnbbgU0bBSDODs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB8544
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,7 +169,6 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -55,354 +176,260 @@ X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 14 potential
-issues to consider:
-- [High] drm/xe: union type confusion in devcoredump_snapshot() on
-  SR-IOV PF
-- [High] drm/xe: xe_hw_engine_snapshot_capture() drops VF captures and
-  leaks nodes
-- [Medium] drm/xe: devcoredump_snapshot() stalls TDR on hung or stopped
-  VF GuC
-- [Medium] drm/xe/guc: NULL guc->ads.bo deref in
-  guc_capture_process_output_vf()
-- [Medium] drm/xe/guc: unvalidated VF header bounds in
-  guc_capture_process_output_vf()
-- [Medium] drm/xe/guc: guc_capture_process_output_vf() ignores
-  wrap_offset and FULL flag
-- [Medium] drm/xe/guc: unconditional VF node prealloc in
-  xe_guc_capture_init()
-- [Medium] drm/xe: unserialized xe_guc_mmio_send() from
-  devcoredump_snapshot()
-- [Low] drm/xe: vf_log_capture_lock dropped before log BO copy in
-  devcoredump
-- [Low] drm/xe: non-portable bitfields and struct version tag in
-  guc_log_abi.h
-- [Low] drm/xe/guc: swapped overflow and full args in
-  guc_capture_process_output_vf()
-- [Low] drm/xe/guc: non-portable bitfields and wrong DOC size in
-  guc_log_abi.h
-- [Low] drm/xe: unused uc variable and unreachable VF check in
-  xe_guc_capture.c
-- [Low] drm/xe: commit message omits VF GuC log request in
-  devcoredump_snapshot()
---
-
-commit 4aa56cd4efff155a6869d4a8e1711b02a0d8fd3a
-Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-
-> drm/xe/guc: Process VF GuC error state captures
->
-> Process the debug error state capture snapshot received from GuC for a VF.
-> Initialize the capture preallocated nodes for VFs and allow coredump
-> matching and engine snapshot collection to consume captures reported
-> for VF queues.
->
-> Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-
-[Severity: Low]
-Should the commit message mention the VF GuC event log snapshot request
-added to devcoredump_snapshot()?  Calling xe_guc_log_vf_request_snapshot()
-populates guc->log.bo before xe_guc_log_snapshot_capture() copies it,
-which is separate from error state capture processing and may belong in
-its own commit or be described here.
-
-> diff --git a/drivers/gpu/drm/xe/abi/guc_log_abi.h b/drivers/gpu/drm/xe/ab=
-i/guc_log_abi.h
-> index fbf212d59a40e..58706b0e80c4c 100644
-> --- a/drivers/gpu/drm/xe/abi/guc_log_abi.h
-> +++ b/drivers/gpu/drm/xe/abi/guc_log_abi.h
-[ ... ]
-> + *  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+	      0000h
-> + *  |    Crash dump state header    |		^
-> + *  +-------------------------------+ 32B	|
-> + *  |                               |		|
-> + *  |            Reserved           |		4KB
-
-[Severity: Low]
-Are the header label and size in this diagram accurate?  This buffer holds
-error state capture rather than a crash dump, and
-struct guc_debug_snapshot_buffer_state_vf has nine u32 fields (36 bytes),
-not 32B.
-
-[ ... ]
-> +struct guc_debug_snapshot_buffer_state_vf {
-> +	/** @marker: buffer state start marker */
-> +	u32 marker[2];
-> +	/** @version: The version of the this structure */
-> +	struct version {
-> +		/** @version.minor: Minor version number  */
-> +		u32 minor:8;
-> +		/** @version.major: Major version number */
-> +		u32 major:8;
-> +		/** @version.reserved: Reserved for future use */
-> +		u32 reserved:16;
-> +	} __packed version;
-
-[Severity: Low]
-Should version be a plain u32 with GENMASK() definitions instead of a
-named bitfield struct?  C bitfield ordering is endianness- and
-compiler-dependent (unlike the rest of drivers/gpu/drm/xe/abi/), and
-declaring a tagged struct version here exports that tag at file scope to
-every includer of this header.
-
-> diff --git a/drivers/gpu/drm/xe/xe_devcoredump.c b/drivers/gpu/drm/xe/xe_=
-devcoredump.c
-> index 7634246d77258..c9768842c6435 100644
-> --- a/drivers/gpu/drm/xe/xe_devcoredump.c
-> +++ b/drivers/gpu/drm/xe/xe_devcoredump.c
-> @@ -678,6 +678,10 @@ static void devcoredump_snapshot(struct xe_devcoredu=
-mp *coredump,
-> =20
->  	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
-> =20
-> +	/* We need request GuC log and keep it ready in the buffer */
-> +	if (xe_guc_log_vf_supported(&guc->log))
-> +		xe_guc_log_vf_request_snapshot(&guc->log);
-> +
->  	cookie =3D dma_fence_begin_signalling();
-
-[Severity: High]
-Can this trigger union type confusion and a NULL pointer dereference on an
-SR-IOV PF?
-
-devcoredump_snapshot() runs on native, PF, and VF devices, but
-xe_guc_log_vf_supported() reads gt->sriov.vf.debug_log.guc_log_enabled
-without checking IS_SRIOV_VF().  Because gt->sriov is a union of pf and
-vf, on a PF this reads an aliased byte from live gt->sriov.pf data.
-
-If that byte is non-zero, xe_guc_log_vf_request_snapshot() runs on the PF,
-where xe_guc_log_init() never initialized log->vf_log_capture_lock or
-log->vf_log_ready, hitting xe_gt_assert(gt, IS_SRIOV_VF(xe)) and crashing
-in wait_for_completion_timeout().  Checking IS_SRIOV_VF(gt_to_xe(gt))
-inside xe_guc_log_vf_supported() would prevent this.
-
-[Severity: Medium]
-Can calling xe_guc_log_vf_request_snapshot() here stall TDR and GT reset
-recovery when the VF GuC is hung or stopped?
-
-guc_exec_queue_timedout_job() calls xe_devcoredump() right before
-xe_gt_reset_async(), including after a schedule-disable timeout or when
-xe_guc_read_stopped(guc) is already set.  Without checking
-xe_guc_read_stopped(guc), this blocks under coredump->lock for up to
-GUC_LOG_VF_READY_TIMEOUT (5 seconds) waiting on CTB (or falls back to
-blocking MMIO HXG requests when CT is stopped), while also ignoring the
-return value.
-
-[Severity: Medium]
-Can the MMIO fallback in xe_guc_log_vf_request_snapshot() race with
-xe_uc_suspend() on the shared per-GT MMIO mailbox?
-
-CPU0 (PM suspend)                 CPU1 (gt->ordered_wq)
-xe_uc_suspend()
-  uc_reset_wait()  /* stopped=3D1 */
-  xe_uc_stop()
-    xe_guc_ct_stop()
-                                  guc_exec_queue_timedout_job()
-                                    xe_devcoredump()
-                                      devcoredump_snapshot()
-                                        xe_guc_log_vf_request_snapshot()
-                                          /* !ct_enabled -> MMIO path */
-  xe_guc_suspend()
-    xe_guc_softreset()
-      xe_guc_mmio_send()                  xe_guc_mmio_send()
-                                            <-- concurrent VF_SW_FLAG use
-
-drm_sched_wqueue_stop() does not cancel sched->work_tdr, and
-xe_guc_mmio_send_recv() writes and polls VF_SW_FLAG / MED_VF_SW_FLAG
-without mutual exclusion.  Overlapping requests can corrupt the mailbox
-exchange and fail xe_guc_softreset(), aborting suspend.
-
-[Severity: Low]
-Can log->bo be overwritten by GuC while devcoredump_snapshot() is copying
-it?
-
-xe_guc_log_vf_request_snapshot() drops log->vf_log_capture_lock before
-returning, while xe_guc_log_snapshot_capture() copies log->bo->vmap in
-chunks later in devcoredump_snapshot().  A concurrent debugfs guc_log read
-via xe_guc_log_vf_print() can request a new snapshot mid-copy, producing
-a torn log dump.
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_=
-guc_capture.c
-> index 7e3b1bb234331..45bbc7cd48936 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_capture.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
-[ ... ]
-> @@ -1581,6 +1583,60 @@ static void __guc_capture_process_output(struct xe=
-_guc *guc)
->  	__guc_capture_flushlog_complete(guc);
->  }
-> =20
-> +static void guc_capture_process_output_vf(struct xe_guc *guc)
-> +{
-> +	struct guc_debug_snapshot_buffer_state_vf log_buf_state_local;
-> +	struct xe_uc *uc =3D container_of(guc, typeof(*uc), guc);
-
-[Severity: Low]
-Is uc unused here?  Also, now that xe_guc_capture_process() routes all VFs
-to guc_capture_process_output_vf(), the IS_SRIOV_VF() early return inside
-__guc_capture_process_output() is unreachable dead code and can be
-removed.
-
-[ ... ]
-> +	xe_map_memcpy_from(guc_to_xe(guc), &log_buf_state_local, &guc->ads.bo->=
-vmap,
-> +			   log_buf_state_offset, sizeof(struct guc_debug_snapshot_buffer_stat=
-e_vf));
-
-[Severity: Medium]
-Can guc->ads.bo be NULL here?
-
-guc_init_vf() always allocates guc->capture before calling
-xe_guc_ads_init(), which returns 0 early leaving ads->bo =3D=3D NULL when
-ads->capture_size is 0 (VF debug state capture disabled by the PF).  If an
-unexpected capture G2H notification arrives, xe_guc_capture_process() only
-checks !guc->capture and reaches &guc->ads.bo->vmap, causing a NULL
-pointer dereference.
-
-[ ... ]
-> +	/* Overflow and full count are for the dump parser. */
-> +	xe_gt_dbg(guc_to_gt(guc), "vf log-state: overflow =3D %lu full =3D %lu\=
-n",
-> +		  FIELD_GET(GUC_LOG_BUFFER_STATE_FULL, log_buf_state_local.flags),
-> +		  FIELD_GET(GUC_LOG_BUFFER_STATE_OVERFLOW, log_buf_state_local.flags));
-
-[Severity: Low]
-Are the FIELD_GET() arguments swapped relative to the format string?
-The format prints overflow first and full second, while the arguments pass
-GUC_LOG_BUFFER_STATE_FULL then GUC_LOG_BUFFER_STATE_OVERFLOW.
-
-> +
-> +	buf.size =3D log_buf_state_local.size;
-> +	buf.rd =3D log_buf_state_local.start_ptr;
-> +	buf.wr =3D log_buf_state_local.end_ptr;
-> +	buf.data_offset =3D src_data_offset;
-
-[Severity: Medium]
-Can malformed or uninitialized header fields in guc->ads.bo cause an
-out-of-bounds read or buffer overflow in guc_capture_log_remove_bytes()?
-
-Unlike __guc_capture_process_output(), this assigns size, start_ptr, and
-end_ptr from firmware-writable memory without checking them against
-xe_bo_size(guc->ads.bo) - src_data_offset (or INT_MAX), or verifying
-rd <=3D size and wr <=3D size.  If start_ptr > size and start_ptr > end_ptr,
-guc_capture_buf_cnt_to_end() returns a negative int that
-guc_capture_log_remove_bytes() passes as copy_size to xe_map_memcpy_from(),
-sign-extending it to size_t and overflowing the destination buffer.
-
-> +
-> +	if (!xe_guc_read_stopped(guc)) {
-> +		do {
-> +			ret =3D guc_capture_extract_reglists(guc, &buf);
-> +			if (ret && ret !=3D -ENODATA)
-> +				xe_gt_dbg(guc_to_gt(guc), "Capture extraction failed:%d\n", ret);
-> +		} while (ret >=3D 0);
-> +	}
-> +
-> +	/* Make start_ptr same as end_ptr */
-> +	xe_map_wr(guc_to_xe(guc), &guc->ads.bo->vmap,
-> +		  log_buf_state_offset + offsetof(struct guc_debug_snapshot_buffer_sta=
-te_vf,
-> +						  start_ptr), u32, log_buf_state_local.end_ptr);
-> +}
-
-[Severity: Medium]
-Does this drop full capture buffers and corrupt wrapped streams?
-
-Per struct guc_debug_snapshot_buffer_state_vf, when start_ptr >=3D end_ptr
-valid data is [start_ptr, wrap_offset) followed by [0, end_ptr), and
-GUC_LOG_BUFFER_STATE_FULL distinguishes a full buffer from an empty one
-when start_ptr =3D=3D end_ptr.
-
-Because wrap_offset is ignored, guc_capture_buf_cnt_to_end() reads stale
-bytes in [wrap_offset, size) when wrap_offset < size, breaking header
-parsing.  When GUC_LOG_BUFFER_STATE_FULL is set with start_ptr =3D=3D end_p=
-tr,
-guc_capture_buf_cnt() returns 0 and silently discards the entire buffer,
-and updating start_ptr without clearing GUC_LOG_BUFFER_STATE_FULL leaves
-the header still marked full.
-
-[ ... ]
-> @@ -2024,9 +2087,6 @@ xe_guc_capture_get_matching_and_lock(struct xe_exec=
-_queue *q)
->  	if (!xe_device_uc_enabled(xe))
->  		return NULL;
-> =20
-> -	if (IS_SRIOV_VF(xe))
-> -		return NULL;
-> -
->  	ss =3D &xe->devcoredump.snapshot;
->  	if (ss->matched_node && ss->matched_node->source =3D=3D XE_ENGINE_CAPTU=
-RE_SOURCE_GUC)
->  		return ss->matched_node;
-> @@ -2079,9 +2139,6 @@ xe_engine_snapshot_capture_for_queue(struct xe_exec=
-_queue *q)
->  	enum xe_hw_engine_id id;
->  	u32 adj_logical_mask =3D q->logical_mask;
-> =20
-> -	if (IS_SRIOV_VF(xe))
-> -		return;
-> -
->  	for_each_hw_engine(hwe, q->gt, id) {
->  		if (hwe->class !=3D q->hwe->class ||
->  		    !(BIT(hwe->logical_instance) & adj_logical_mask)) {
-
-[Severity: High]
-Does removing these IS_SRIOV_VF() guards without updating
-xe_hw_engine_snapshot_capture() drop VF captures and leak preallocated
-nodes?
-
-xe_hw_engine_snapshot_capture() still returns early on VFs before
-attaching the matched GuC capture node:
-
-drivers/gpu/drm/xe/xe_hw_engine.c:xe_hw_engine_snapshot_capture() {
-	...
-	/* no more VF accessible data below this point */
-	if (IS_SRIOV_VF(gt_to_xe(hwe->gt)))
-		return snapshot;
-
-	if (q) {
-		/* If got guc capture, set source to GuC */
-		node =3D xe_guc_capture_get_matching_and_lock(q);
-	...
-}
-
-When GuC delivers a VF capture before TDR runs,
-guc_exec_queue_timedout_job() calls xe_guc_capture_get_matching_and_lock(),
-setting n->locked =3D 1 and skipping the early
-xe_engine_snapshot_capture_for_queue() call.  Later, devcoredump_snapshot()
-calls xe_hw_engine_snapshot_capture(), which returns early leaving
-coredump->snapshot.matched_node NULL.
-
-As a result, xe_engine_snapshot_print() omits the captured registers from
-the devcoredump, and xe_guc_capture_put_matched_nodes() never unlocks or
-returns n to cachelist, permanently leaking one node per hang until the
-pool is exhausted.  Moving the VF check after the if (q) block (or relying
-on the existing VF guard in xe_engine_manual_capture()) would fix both.
-
-> @@ -2175,6 +2232,9 @@ int xe_guc_capture_init(struct xe_guc *guc)
->  	INIT_LIST_HEAD(&guc->capture->outlist);
->  	INIT_LIST_HEAD(&guc->capture->cachelist);
-> =20
-> +	if (IS_SRIOV_VF(guc_to_xe(guc)))
-> +		guc_capture_create_prealloc_nodes(guc);
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Should VF node preallocation be gated on VF debug state capture support?
-
-guc_init_vf() calls xe_guc_capture_init() before xe_guc_ads_init() checks
-whether the PF enabled VF debug state capture, so this unconditionally
-allocates PREALLOC_NODES_MAX_COUNT (1,536) nodes via 6,144 drmm_kzalloc()
-calls per GT (~5 MiB per GT) on every VF even when capture is disabled.
-Deferring this until after xe_guc_ads_init() and checking
-xe_guc_debug_capture_support(&guc->ads) would avoid that overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144712.3520=
-695-13-satyanarayana.k.v.p@intel.com?part=3D11
+T24gVGh1LCAyMDI2LTEyLTAzIGF0IDIwOjEwIC0wODAwLCBNYXR0aGV3IEJyb3N0IHdyb3RlOgo+
+IE9uIFRodSwgRGVjIDAzLCAyMDI2IGF0IDA0OjI4OjE5UE0gLTA4MDAsIE1hdHRoZXcgQnJvc3Qg
+d3JvdGU6Cj4gPiBPbiBUaHUsIERlYyAwMywgMjAyNiBhdCAwNToyMTozM1BNIC0wNzAwLCBTdW1t
+ZXJzLCBTdHVhcnQgd3JvdGU6Cj4gPiA+IEF0IGEgaGlnaCBsZXZlbCB0aGlzIGxvb2tzIG9rIHRv
+IG1lLiBJIGhhdmUgYSBjb3VwbGUgY29tbWVudHMKPiA+ID4gYmVsb3csCj4gPiA+IGJ1dCBJIGRv
+bid0IHF1aXRlIGhhdmUgdGltZSB0byBmaW5pc2ggdXAgYSBjb3VwbGUgcmV2aWV3IGRldGFpbHMu
+Cj4gPiA+IEknbGwKPiA+ID4gdHJ5IHRvIGdldCBoZXJlIHRvbmlnaHQsIG90aGVyd2lzZSBJJ2xs
+IGhhdmUgdG8gcmVzcG9uZCBpbiB0aGUKPiA+ID4gbW9ybmluZwo+ID4gPiB3aXRoIGEgZnVsbCBS
+LUIsIGFzc3VtaW5nIHRoZSBiZWxvdyBjb21tZW50cyBhcmUgYWRkcmVzc2VkLgo+ID4gPiAKPiA+
+ID4gT24gV2VkLCAyMDI2LTEyLTAyIGF0IDA5OjQxIC0wODAwLCBNYXR0aGV3IEJyb3N0IHdyb3Rl
+Ogo+ID4gPiA+IER5bmFtaWNhbGx5IGFsbG9jYXRlIGFkZGl0aW9uYWwgbWlncmF0aW9uIFZNIGxl
+dmVsLTIgcGFnZXMgKDEKPiA+ID4gPiBHQiBsZWFmCj4gPiA+ID4gZW50cmllcyksIGFsbG93aW5n
+IHRoZSBpZGVudGl0eSBtYXAgdG8gc3VwcG9ydCBhbiBhcmJpdHJhcnkKPiA+ID4gPiBhbW91bnQg
+b2YKPiA+ID4gPiBWUkFNIGluc3RlYWQgb2YgYmVpbmcgbGltaXRlZCB0byAyNTZHLgo+ID4gPiA+
+IAo+ID4gPiA+IFNpZ25lZC1vZmYtYnk6IE1hdHRoZXcgQnJvc3QgPG1hdHRoZXcuYnJvc3RAaW50
+ZWwuY29tPgo+ID4gPiA+IC0tLQo+ID4gPiA+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX21pZ3Jh
+dGUuYyB8IDgzCj4gPiA+ID4gKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLQo+ID4gPiA+
+IC0tCj4gPiA+ID4gwqAxIGZpbGUgY2hhbmdlZCwgNjUgaW5zZXJ0aW9ucygrKSwgMTggZGVsZXRp
+b25zKC0pCj4gPiA+ID4gCj4gPiA+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94
+ZV9taWdyYXRlLmMKPiA+ID4gPiBiL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9taWdyYXRlLmMKPiA+
+ID4gPiBpbmRleCAyMzU3NWY5ZGM2NTEuLjQ1MDk2ZDNkYjgxNyAxMDA2NDQKPiA+ID4gPiAtLS0g
+YS9kcml2ZXJzL2dwdS9kcm0veGUveGVfbWlncmF0ZS5jCj4gPiA+ID4gKysrIGIvZHJpdmVycy9n
+cHUvZHJtL3hlL3hlX21pZ3JhdGUuYwo+ID4gPiA+IEBAIC0yNjUsNyArMjY1LDExIEBAIHN0cnVj
+dCB4ZV9taWdyYXRlIHsKPiA+ID4gPiDCoCNkZWZpbmUgTlVNX1BUX1NMT1RTIDQ4Cj4gPiA+ID4g
+wqAjZGVmaW5lIExFVkVMMF9QQUdFX1RBQkxFX0VOQ09ERV9TSVpFIFNaXzJNCj4gPiA+ID4gwqAj
+ZGVmaW5lIE1BWF9OVU1fUFRFIDUxMgo+ID4gPiA+IC0jZGVmaW5lIElERU5USVRZX09GRlNFVCAy
+NTZVTEwKPiA+ID4gPiArLyoKPiA+ID4gPiArICogVlJBTSBpZGVudGl0eSBtYXAgc3RhcnRzIGF0
+IDUxMkdpQiwgaS5lLiBsZXZlbC0zIFBERSAxLgo+ID4gPiA+IEVhY2gKPiA+ID4gPiA1MTJHaUIg
+Y2h1bmsKPiA+ID4gPiArICogdXNlcyBhIGRlZGljYXRlZCBsZXZlbC0yIFBULCBhcHBlbmRlZCBh
+ZnRlciBOVU1fUFRfU0xPVFMgaW4KPiA+ID4gPiB0aGUKPiA+ID4gPiBQVCBCTy4KPiA+ID4gPiAr
+ICovCj4gPiA+ID4gKyNkZWZpbmUgSURFTlRJVFlfT0ZGU0VUIDUxMlVMTAo+ID4gPiA+IMKgCj4g
+PiA+ID4gwqAvKgo+ID4gPiA+IMKgICogQWx0aG91Z2ggTUlfU1RPUkVfREFUQV9JTU0ncyAibGVu
+Z3RoIiBmaWVsZCBpcyAxMC1iaXRzLAo+ID4gPiA+IDB4M0ZFIGlzCj4gPiA+ID4gdGhlIGxhcmdl
+c3QKPiA+ID4gPiBAQCAtMzcwLDkgKzM3NCwyNCBAQCBzdGF0aWMgdTY0IHhlX21pZ3JhdGVfdnJh
+bV9vZnMoc3RydWN0Cj4gPiA+ID4geGVfZGV2aWNlCj4gPiA+ID4gKnhlLCB1NjQgYWRkciwgYm9v
+bCBpc19jb21wX3B0ZSkKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIGFkZHIgKyAoaWRl
+bnRpdHlfb2Zmc2V0IDw8IHhlX3B0X3NoaWZ0KDIpKTsKPiA+ID4gPiDCoH0KPiA+ID4gPiDCoAo+
+ID4gPiA+ICtzdGF0aWMgdTMyIHhlX21pZ3JhdGVfaWRlbnRpdHlfbnVtX2wyX3B0cyhzdHJ1Y3Qg
+eGVfZGV2aWNlCj4gPiA+ID4gKnhlKQo+ID4gPiA+ICt7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKg
+dTY0IG51bV9nYjsKPiA+ID4gPiArCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgaWYgKCFJU19ER0ZY
+KHhlKSkKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIDA7Cj4g
+PiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoG51bV9nYiA9Cj4gPiA+ID4gRElWX1JPVU5E
+X1VQX1VMTCh4ZV92cmFtX3JlZ2lvbl9hY3R1YWxfcGh5c2ljYWxfc2l6ZSh4ZS0KPiA+ID4gPiA+
+bWVtLnZyYW0pLAo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIFNaXzFHKTsKPiA+ID4gCj4gPiA+IFNob3VsZG4n
+dCB0aGlzIGJlIHhlX3ZyYW1fcmVnaW9uX3VzYWJsZV9zaXplKCk/IFBhcnRpY3VsYXJseSBpZgo+
+ID4gPiB3ZSdyZQo+ID4gPiBhZGRpbmcgdGhlIGZsYXQgY2NzIHNpemUgYmVsb3cgd2hpY2ggd2Fz
+IHRha2VuIG9mZiBkdXJpbmcgdGhlCj4gPiA+IHZyYW0KPiA+ID4gaW5pdC4KPiA+ID4gCj4gPiAK
+PiA+IFllcywgaXQgc2hvdWxkIGJlIHVzYWJsZS4gV2lsbCBmaXguCj4gPiAKPiAKPiBBY3R1YWxs
+eSwgdGhpcyBpcyBhIGJpdCBvZiBhbiBpbmNvbnNpc3RlbmN5IGluIHRoZSBjb2RlLCBidXQgdGhp
+cyBpcwo+IGFjdHVhbGx5IGNvcnJlY3QgdW5sZXNzIHdlIGZpeCB1cCB0aGUgY29kZSBpbiBhIGZl
+dyBvdGhlciBwbGFjZXMuCj4gR2l2ZW4KPiB0aGF0IHRoaXMgd29ya3MsIENJIHBhc3NlcywgYW5k
+IFNhc2hpa28gaXMgb2theSB3aXRoIGl0LCBJJ2QgbGVhbgo+IHRvd2FyZAo+IG1lcmdpbmcgdGhp
+cyBzbyBpdCBjYW4gbWFrZSBpdCBpbnRvIDcuNSwgYW5kIHRoZW4gY2xlYW4gdXAgdGhlCj4gaW5j
+b25zaXN0ZW5jaWVzIGluIGEgZm9sbG93LXVwLgoKWWVhaCBJJ20gb2sgd2l0aCB0aGF0LiBXb3Jz
+dCBjYXNlIGhlcmUgSSBndWVzcyB3ZSdyZSBwcm92aWRpbmcgbW9yZSBQVHMKdGhhbiB0aGUgZHJp
+dmVyL0hXIHdpbGwgZXZlciBhY3R1YWxseSB1c2UuCgotU3R1YXJ0Cgo+IAo+IE1hdHQgCj4gCj4g
+PiA+ID4gK8KgwqDCoMKgwqDCoMKgaWYgKEdSQVBISUNTX1ZFUih4ZSkgPj0gMjAgJiYKPiA+ID4g
+PiB4ZV9kZXZpY2VfaGFzX2ZsYXRfY2NzKHhlKSkKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgbnVtX2diICo9IDI7Cj4gPiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDC
+oHJldHVybiBESVZfUk9VTkRfVVBfVUxMKG51bV9nYiwgTUFYX05VTV9QVEUpOwo+ID4gPiA+ICt9
+Cj4gPiA+ID4gKwo+ID4gPiA+IMKgc3RhdGljIHZvaWQgeGVfbWlncmF0ZV9wcm9ncmFtX2lkZW50
+aXR5KHN0cnVjdCB4ZV9kZXZpY2UgKnhlLAo+ID4gPiA+IHN0cnVjdAo+ID4gPiA+IHhlX3ZtICp2
+bSwgc3RydWN0IHhlX2JvICpibywKPiA+ID4gPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgdTY0IG1h
+cF9vZnMsIHU2NAo+ID4gPiA+IHZyYW1fb2Zmc2V0LAo+ID4gPiA+IHUxNiBwYXRfaW5kZXgsIHU2
+NCBwdF8ybV9vZnMsCj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdF80a19vZnMp
+Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBsMl9wdF9vZnMsIHU2NAo+ID4gPiA+
+IHZyYW1fb2Zmc2V0LCB1MTYgcGF0X2luZGV4LAo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqB1NjQgcHRfMm1fb2ZzLCB1NjQKPiA+ID4gPiBwdF80a19vZnMpCj4gPiA+ID4gwqB7Cj4gPiA+
+ID4gwqDCoMKgwqDCoMKgwqDCoHN0cnVjdCB4ZV92cmFtX3JlZ2lvbiAqdnJhbSA9IHhlLT5tZW0u
+dnJhbTsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgcmVzb3VyY2Vfc2l6ZV90IGRwYV9iYXNlID0K
+PiA+ID4gPiB4ZV92cmFtX3JlZ2lvbl9kcGFfYmFzZSh2cmFtKTsKPiA+ID4gPiBAQCAtMzgxLDcg
+KzQwMCw4IEBAIHN0YXRpYyB2b2lkCj4gPiA+ID4geGVfbWlncmF0ZV9wcm9ncmFtX2lkZW50aXR5
+KHN0cnVjdAo+ID4gPiA+IHhlX2RldmljZSAqeGUsIHN0cnVjdCB4ZV92bSAqdm0sCj4gPiA+ID4g
+wqDCoMKgwqDCoMKgwqDCoHU2NCB2cmFtX2xpbWl0ID0geGVfdnJhbV9yZWdpb25fdXNhYmxlX3Np
+emUodnJhbSkgKwo+ID4gPiA+IGRwYV9iYXNlOwo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqB1MzIg
+bGV2ZWwgPSAyOwo+ID4gPiA+IMKgCj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgb2ZzID0gbWFwX29m
+cyArIFhFX1BBR0VfU0laRSAqIGxldmVsICsgdnJhbV9vZmZzZXQgKiA4Owo+ID4gPiA+ICvCoMKg
+wqDCoMKgwqDCoC8qIElkZW50aXR5IGxldmVsLTIgUFRzIGFyZSBjb250aWd1b3VzLCBzbyB0aGlz
+IG1heQo+ID4gPiA+IHNwYW4KPiA+ID4gPiBzZXZlcmFsIFBUcyAqLwo+ID4gPiA+ICvCoMKgwqDC
+oMKgwqDCoG9mcyA9IGwyX3B0X29mcyArICh2cmFtX29mZnNldCAtIElERU5USVRZX09GRlNFVCkg
+KiA4Owo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqBmbGFncyA9IHZtLT5wdF9vcHMtPnB0ZV9lbmNv
+ZGVfYWRkcih4ZSwgMCwgcGF0X2luZGV4LAo+ID4gPiA+IGxldmVsLAo+ID4gPiA+IMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgIHRydWUsIDApOwo+ID4gPiA+IMKgCj4gPiA+ID4gQEAgLTQz
+NCw2ICs0NTQsNyBAQCBzdGF0aWMgaW50IHhlX21pZ3JhdGVfcHRfYm9fYWxsb2Moc3RydWN0Cj4g
+PiA+ID4geGVfdGlsZQo+ID4gPiA+ICp0aWxlLCBzdHJ1Y3QgeGVfbWlncmF0ZSAqbSwKPiA+ID4g
+PiDCoHsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgc3RydWN0IHhlX2JvICpibywgKmJhdGNoID0g
+dGlsZS0+bWVtLmtlcm5lbF9iYl9wb29sLQo+ID4gPiA+ID5ibzsKPiA+ID4gPiDCoMKgwqDCoMKg
+wqDCoMKgdTMyIG51bV9lbnRyaWVzID0gTlVNX1BUX1NMT1RTOwo+ID4gPiA+ICvCoMKgwqDCoMKg
+wqDCoHUzMiBudW1faWRlbnRpdHlfcHRzID0KPiA+ID4gPiB4ZV9taWdyYXRlX2lkZW50aXR5X251
+bV9sMl9wdHModm0tCj4gPiA+ID4gPiB4ZSk7Cj4gPiA+ID4gwqAKPiA+ID4gPiDCoMKgwqDCoMKg
+wqDCoMKgLyogQ2FuJ3QgYnVtcCBOVU1fUFRfU0xPVFMgdG9vIGhpZ2ggKi8KPiA+ID4gPiDCoMKg
+wqDCoMKgwqDCoMKgQlVJTERfQlVHX09OKE5VTV9QVF9TTE9UUyA+IFNaXzJNL1hFX1BBR0VfU0la
+RSk7Cj4gPiA+ID4gQEAgLTQ0Myw4ICs0NjQsMTIgQEAgc3RhdGljIGludCB4ZV9taWdyYXRlX3B0
+X2JvX2FsbG9jKHN0cnVjdAo+ID4gPiA+IHhlX3RpbGUKPiA+ID4gPiAqdGlsZSwgc3RydWN0IHhl
+X21pZ3JhdGUgKm0sCj4gPiA+ID4gwqDCoMKgwqDCoMKgwqDCoC8qIE5lZWQgdG8gYmUgc3VyZSBl
+dmVyeXRoaW5nIGZpdHMgaW4gdGhlIGZpcnN0IFBULCBvcgo+ID4gPiA+IGNyZWF0ZQo+ID4gPiA+
+IG1vcmUgKi8KPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgeGVfdGlsZV9hc3NlcnQodGlsZSwgbS0+
+YmF0Y2hfYmFzZV9vZnMgKwo+ID4gPiA+IHhlX2JvX3NpemUoYmF0Y2gpIDwKPiA+ID4gPiBTWl8y
+TSk7Cj4gPiA+ID4gwqAKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqAvKiBMZXZlbC0zIFBERSAwIGlz
+IHVzZWQgZm9yIHRoZSBrZXJuZWwgbWFwcGluZ3MgKi8KPiA+ID4gPiArwqDCoMKgwqDCoMKgwqB4
+ZV90aWxlX2Fzc2VydCh0aWxlLCBudW1faWRlbnRpdHlfcHRzIDwgTUFYX05VTV9QVEUpOwo+ID4g
+PiA+ICsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgYm8gPSB4ZV9ib19jcmVhdGVfcGluX21hcCh2
+bS0+eGUsIHRpbGUsIHZtLAo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIG51bV9lbnRyaWVzICogWEVfUEFHRV9T
+SVpFLAo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgIG51bV9lbnRyaWVzICogWEVfUEFHRV9TSVpFICsKPiA+ID4g
+PiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoAo+ID4gPiA+IHJvdW5kX3VwKCh1NjQpbnVtX2lkZW50aXR5X3B0cyAqCj4gPiA+
+ID4gWEVfUEFHRV9TSVpFLCBTWl82NEspLAo+ID4gPiAKPiA+ID4gSSBrbm93IHdlJ3JlIGRvaW5n
+IGFuIGFzc2VydCBvZiB0aGlzIGFnYWluc3QgdGhlIE1BWF9OVU1fUFRFcwo+ID4gPiBhYm92ZSwK
+PiA+ID4gYnV0IEknbSBhIGxpdHRsZSB3b3JyaWVkIGFib3V0IGFsbCB0aGUgcm91bmRpbmcgeW91
+J3JlIGRvaW5nLgo+ID4gPiAKPiA+ID4gQWxzbyBzaG91bGRuJ3QgdGhpcyBiZSBST1VORF9VUF9V
+TEwgLSBvaCBJIHNlZSB0aGlzIGlzIHR5cGUKPiA+ID4gY2FzdGluZwo+ID4gPiBpbnNpZGUgdGhl
+IHJvdW5kX3VwIGZ1bmN0aW9uIHNvIHNlZW1zIG9rLgo+ID4gPiAKPiA+IAo+ID4gUk9VTkRfVVBf
+VUxMIGlzbid0IGEgbWFjcm8/Cj4gPiAKPiA+IGh0dHBzOi8vZWxpeGlyLmJvb3RsaW4uY29tL2xp
+bnV4L3Y3LjQtcmMyL0MvaWRlbnQvUk9VTkRfVVBfVUxMCj4gPiAKPiA+IE1hdHQKPiA+IAo+ID4g
+PiBUaGFua3MsCj4gPiA+IFN0dWFydAo+ID4gPiAKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgdHRtX2JvX3R5
+cGVfa2VybmVsLAo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBYRV9CT19GTEFHX1ZSQU1fSUZfREdGWCh0aWxl
+KQo+ID4gPiA+IHwKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgWEVfQk9fRkxBR19QQUdFVEFCTEUsIGV4ZWMp
+Owo+ID4gPiA+IEBAIC00NjksOSArNDk0LDEwIEBAIHN0YXRpYyB2b2lkIHhlX21pZ3JhdGVfcHJl
+cGFyZV92bShzdHJ1Y3QKPiA+ID4gPiB4ZV90aWxlCj4gPiA+ID4gKnRpbGUsIHN0cnVjdCB4ZV9t
+aWdyYXRlICptLAo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqB1MzIgbWFwX29mcywgbGV2ZWwsIGk7
+Cj4gPiA+ID4gwqDCoMKgwqDCoMKgwqDCoHN0cnVjdCB4ZV9ibyAqYm8gPSBtLT5wdF9ibywgKmJh
+dGNoID0gdGlsZS0KPiA+ID4gPiA+IG1lbS5rZXJuZWxfYmJfcG9vbC0+Ym87Cj4gPiA+ID4gwqDC
+oMKgwqDCoMKgwqDCoHU2NCBlbnRyeTsKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqB1NjQgcHRfc2xv
+dHNfZW5kID0gTlVNX1BUX1NMT1RTICogWEVfUEFHRV9TSVpFOwo+ID4gPiA+IMKgCj4gPiA+ID4g
+wqDCoMKgwqDCoMKgwqDCoC8qIFBUNDQuLlBUNDcgcmVzZXJ2ZWQgZm9yIDRLIGFuZCAyTSBpZGVu
+dGl0eSBtYXAgKi8KPiA+ID4gPiAtwqDCoMKgwqDCoMKgwqB1NjQgbDFfcHRfb2ZzID0geGVfYm9f
+c2l6ZShibykgLSA1ICogWEVfUEFHRV9TSVpFOwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoHU2NCBs
+MV9wdF9vZnMgPSBwdF9zbG90c19lbmQgLSA1ICogWEVfUEFHRV9TSVpFOwo+ID4gPiA+IMKgCj4g
+PiA+ID4gwqDCoMKgwqDCoMKgwqDCoGVudHJ5ID0gdm0tPnB0X29wcy0+cGRlX2VuY29kZV9ibyhi
+bywgbDFfcHRfb2ZzKTsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgeGVfcHRfd3JpdGUoeGUsICZ4
+ZV92bV9wdF9yb290KHZtLCBpZCktPmJvLT52bWFwLCAwLAo+ID4gPiA+IGVudHJ5KTsKPiA+ID4g
+PiBAQCAtNTY3LDE1ICs1OTMsMzcgQEAgc3RhdGljIHZvaWQgeGVfbWlncmF0ZV9wcmVwYXJlX3Zt
+KHN0cnVjdAo+ID4gPiA+IHhlX3RpbGUgKnRpbGUsIHN0cnVjdCB4ZV9taWdyYXRlICptLAo+ID4g
+PiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgfCBYRV9QVEVfTlVMTCk7Cj4g
+PiA+ID4gwqDCoMKgwqDCoMKgwqDCoG0tPmNsZWFyZWRfbWVtX29mcyA9ICgyNTVVTEwgPDwgeGVf
+cHRfc2hpZnQobGV2ZWwpKTsKPiA+ID4gPiDCoAo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoC8qIElk
+ZW50aXR5IG1hcCB0aGUgZW50aXJlIHZyYW0gYXQgMjU2R2lCIG9mZnNldCAqLwo+ID4gPiA+ICvC
+oMKgwqDCoMKgwqDCoC8qIElkZW50aXR5IG1hcCB0aGUgZW50aXJlIHZyYW0gYXQgNTEyR2lCIG9m
+ZnNldCAqLwo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqBpZiAoSVNfREdGWCh4ZSkpIHsKPiA+ID4g
+PiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgdTY0IHB0NDZfb2ZzID0geGVfYm9fc2l6
+ZShibykgLSAyICoKPiA+ID4gPiBYRV9QQUdFX1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ0X29mcyA9IHB0X3Nsb3RzX2VuZCAtIDQgKiBYRV9QQUdF
+X1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ1X29m
+cyA9IHB0X3Nsb3RzX2VuZCAtIDMgKiBYRV9QQUdFX1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ2X29mcyA9IHB0X3Nsb3RzX2VuZCAtIDIgKiBYRV9Q
+QUdFX1NJWkU7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU2NCBwdDQ3
+X29mcyA9IHB0X3Nsb3RzX2VuZCAtIFhFX1BBR0VfU0laRTsKPiA+ID4gPiArwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgdTMyIG51bV9pZGVudGl0eV9wdHMgPQo+ID4gPiA+IHhlX21pZ3Jh
+dGVfaWRlbnRpdHlfbnVtX2wyX3B0cyh4ZSk7Cj4gPiA+ID4gwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqByZXNvdXJjZV9zaXplX3QgYWN0dWFsX3BoeV9zaXplID0KPiA+ID4gPiB4ZV92
+cmFtX3JlZ2lvbl9hY3R1YWxfcGh5c2ljYWxfc2l6ZSh4ZS0+bWVtLnZyYW0pOwo+ID4gPiA+ICvC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1NjQgaWRlbnRpdHlfcHRzX29mcyA9IHB0X3Ns
+b3RzX2VuZDsKPiA+ID4gPiArCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oHhlX3RpbGVfYXNzZXJ0KHRpbGUsIG51bV9sZXZlbCA+PSAzKTsKPiA+ID4gPiArwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgeGVfdGlsZV9hc3NlcnQodGlsZSwgeGVfYm9fc2l6ZShibykg
+Pj0KPiA+ID4gPiBpZGVudGl0eV9wdHNfb2ZzICsKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAodTY0KW51bV9pZGVudGl0
+eV9wdHMgKgo+ID4gPiA+IFhFX1BBR0VfU0laRSk7Cj4gPiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAvKiBIb29rIGlkZW50aXR5IGxldmVsLTIgUFRzIGludG8g
+bGV2ZWwtMyBQREVzCj4gPiA+ID4gMS4ubnVtX2lkZW50aXR5X3B0cyAqLwo+ID4gPiA+ICvCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBmb3IgKGkgPSAwOyBpIDwgbnVtX2lkZW50aXR5X3B0
+czsgaSsrKSB7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqB1MzIgaWR4ID0gSURFTlRJVFlfT0ZGU0VUIC8gTUFYX05VTV9QVEUKPiA+ID4gPiAr
+IGk7Cj4gPiA+ID4gKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgZW50cnkgPSB2bS0+cHRfb3BzLT5wZGVfZW5jb2RlX2JvKGJvLAo+ID4gPiA+
+IGlkZW50aXR5X3B0c19vZnMgKwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgCj4gPiA+ID4gKHU2NClpICoKPiA+ID4gPiBYRV9Q
+QUdFX1NJWkUpOwo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgaWYgKG51bV9sZXZlbCA9PSAzKQo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHhlX3B0X3dyaXRlKHhl
+LAo+ID4gPiA+ICZ4ZV92bV9wdF9yb290KHZtLAo+ID4gPiA+IGlkKS0+Ym8tPnZtYXAsCj4gPiA+
+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBpZHgsIGVudHJ5KTsKPiA+ID4gPiArwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGVsc2UKPiA+ID4gPiAr
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqB4ZV9tYXBfd3IoeGUsICZiby0+dm1hcCwKPiA+ID4gPiBtYXBfb2ZzICsKPiA+ID4gPiBY
+RV9QQUdFX1NJWkUgKiAzICsKPiA+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaWR4ICog
+OCwgdTY0LCBlbnRyeSk7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoH0K
+PiA+ID4gPiDCoAo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1NjQgcHQ0
+NF9vZnMgPSB4ZV9ib19zaXplKGJvKSAtIDQgKgo+ID4gPiA+IFhFX1BBR0VfU0laRTsKPiA+ID4g
+PiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgeGVfbWlncmF0ZV9wcm9ncmFtX2lkZW50
+aXR5KHhlLCB2bSwgYm8sCj4gPiA+ID4gbWFwX29mcywKPiA+ID4gPiBJREVOVElUWV9PRkZTRVQs
+Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBwYXRfaW5kZXgsCj4gPiA+ID4g
+cHQ0Nl9vZnMsCj4gPiA+ID4gcHQ0NF9vZnMpOwo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqB4ZV9hc3NlcnQoeGUsIGFjdHVhbF9waHlfc2l6ZSA8PSAoTUFYX05VTV9QVEUg
+LQo+ID4gPiA+IElERU5USVRZX09GRlNFVCkgKiBTWl8xRyk7Cj4gPiA+ID4gK8KgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoHhlX21pZ3JhdGVfcHJvZ3JhbV9pZGVudGl0eSh4ZSwgdm0sIGJv
+LAo+ID4gPiA+IGlkZW50aXR5X3B0c19vZnMsCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoCBJREVOVElUWV9PRkZTRVQsCj4gPiA+ID4gcGF0X2luZGV4LCBwdDQ2X29mcywKPiA+
+ID4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHB0NDRfb2ZzKTsKPiA+ID4gPiDCoAo+
+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLyoKPiA+ID4gPiDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAqIElkZW50aXR5IG1hcCB0aGUgZW50aXJlIHZyYW0g
+Zm9yIGNvbXByZXNzZWQKPiA+ID4gPiBwYXRfaW5kZXggZm9yIHhlMisKPiA+ID4gPiBAQCAtNTg1
+LDEzICs2MzMsMTAgQEAgc3RhdGljIHZvaWQgeGVfbWlncmF0ZV9wcmVwYXJlX3ZtKHN0cnVjdAo+
+ID4gPiA+IHhlX3RpbGUgKnRpbGUsIHN0cnVjdCB4ZV9taWdyYXRlICptLAo+ID4gPiA+IMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHUxNiBjb21wX3BhdF9p
+bmRleCA9Cj4gPiA+ID4geGVfY2FjaGVfcGF0X2lkeCh4ZSwKPiA+ID4gPiBYRV9DQUNIRV9OT05F
+X0NPTVBSRVNTSU9OKTsKPiA+ID4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqB1NjQgdnJhbV9vZmZzZXQgPSBJREVOVElUWV9PRkZTRVQgKwo+ID4gPiA+
+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqBESVZfUk9VTkRfVVBfVUxMKGFjdHVhbF9waHlfc2l6Cj4gPiA+ID4gZSwKPiA+ID4g
+PiBTWl8xRyk7Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqB1NjQgcHQ0N19vZnMgPSB4ZV9ib19zaXplKGJvKSAtCj4gPiA+ID4gWEVfUEFHRV9T
+SVpFOwo+ID4gPiA+IMKgCj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqB4ZV9hc3NlcnQoeGUsIGFjdHVhbF9waHlfc2l6ZSA8PQo+ID4gPiA+IChN
+QVhfTlVNX1BURQo+ID4gPiA+IC0gSURFTlRJVFlfT0ZGU0VUIC0KPiA+ID4gPiAtwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoAo+ID4gPiA+IElE
+RU5USVRZX09GRlNFVCAvIDIpICogU1pfMUcpOwo+ID4gPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgdTY0IHB0NDVfb2ZzID0geGVfYm9fc2l6ZShibykg
+LSAzICoKPiA+ID4gPiBYRV9QQUdFX1NJWkU7Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB4ZV9taWdyYXRlX3Byb2dyYW1faWRlbnRpdHkoeGUs
+IHZtLCBibywKPiA+ID4gPiBtYXBfb2ZzLCB2cmFtX29mZnNldCwKPiA+ID4gPiAtwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoAo+ID4gPiA+IGNvbXBfcGF0X2luZGV4
+LAo+ID4gPiA+IHB0NDdfb2ZzLCBwdDQ1X29mcyk7Cj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB4ZV9taWdyYXRlX3Byb2dyYW1faWRlbnRpdHko
+eGUsIHZtLCBibywKPiA+ID4gPiBpZGVudGl0eV9wdHNfb2ZzLAo+ID4gPiA+ICvCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgCj4gPiA+ID4gdnJhbV9vZmZzZXQsCj4g
+PiA+ID4gY29tcF9wYXRfaW5kZXgsCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqAgcHQ0N19vZnMsCj4gPiA+ID4gcHQ0NV9vZnMpOwo+ID4gPiA+IMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgfQo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqB9
+Cj4gPiA+ID4gwqAKPiA+ID4gPiBAQCAtNTk5LDYgKzY0NCw4IEBAIHN0YXRpYyB2b2lkIHhlX21p
+Z3JhdGVfcHJlcGFyZV92bShzdHJ1Y3QKPiA+ID4gPiB4ZV90aWxlCj4gPiA+ID4gKnRpbGUsIHN0
+cnVjdCB4ZV9taWdyYXRlICptLAo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqAgKiBFeGFtcGxlIGxh
+eW91dCBjcmVhdGVkIGFib3ZlLCB3aXRoIHJvb3QgbGV2ZWwgPSAzOgo+ID4gPiA+IMKgwqDCoMKg
+wqDCoMKgwqAgKiBbUFQwLi4uUFQ3XToga2VybmVsIFBUJ3MgZm9yIGNvcHkvY2xlYXI7IDY0IG9y
+IDRLaUIKPiA+ID4gPiBQVEUncwo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqAgKiBbUFQ0MSA9IFBE
+RSAwXSBbUFQ0NC4uLlBUNDcgPSA0SyBhbmQgMk0gdnJhbQo+ID4gPiA+IGlkZW50aXR5Cj4gPiA+
+ID4gbWFwc10KPiA+ID4gPiArwqDCoMKgwqDCoMKgwqAgKiBbUFQ0OC4uLl06IGRHUFUgb25seSwg
+bGV2ZWwtMiBQVHMgZm9yIHRoZSAxR2lCIHZyYW0KPiA+ID4gPiBpZGVudGl0eSBtYXBzLAo+ID4g
+PiA+ICvCoMKgwqDCoMKgwqDCoCAqwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBob29rZWQgaW50byBs
+ZXZlbC0zIFBERSAxIG9ud2FyZCAoNTEyR2lCKwo+ID4gPiA+IFZBKQo+ID4gPiA+IMKgwqDCoMKg
+wqDCoMKgwqAgKgo+ID4gPiA+IMKgwqDCoMKgwqDCoMKgwqAgKiBUaGlzIG1ha2VzIHRoZSBsb3dl
+c3QgcGFydCBvZiB0aGUgVk0gcG9pbnQgdG8gdGhlCj4gPiA+ID4gcGFnZXRhYmxlcy4KPiA+ID4g
+PiDCoMKgwqDCoMKgwqDCoMKgICogSGVuY2UgdGhlIGxvd2VzdCAyTSBpbiB0aGUgdm0gc2hvdWxk
+IHBvaW50IHRvCj4gPiA+ID4gaXRzZWxmLCB3aXRoCj4gPiA+ID4gYSBmZXcgd3JpdGVzCj4gPiA+
+IAoK
