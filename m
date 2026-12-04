@@ -2,43 +2,163 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F2C7606A32F
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 17:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22109606AEB7
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 18:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1/lkool
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZRtiO3Lj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 17B8410E648;
-	Fri,  4 Dec 2026 17:52:36 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7A8110EC42
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 17:52:29 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E694F6152A;
- Fri,  4 Dec 2026 17:52:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8804F1F0093B;
- Fri,  4 Dec 2026 17:52:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796406748;
- bh=LXN65TYQCxtLq8B0VnlgHa67DpO0hLuJoA3C2hPCLQk=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=n1/lkoolKfJvTyB4MrxWFAiCK809/KYooy9Ja+aIRTAlgLzZPO0eygZIcjkpyCiFq
- 72N4OOch750K1s6HLteLUHNMvIoO/JqE3+iC3A0LKxQOb1lnIZJNHhMIs9NroFvkzn
- 3fEAEeXfkduq6v1acTNN0lGmkmrbYlTfomyRGBh03oI61pCWPe3embLzqZiPW7bDmV
- l2xaEXfNY2e7D9IFbvGxIskiM2DeMfHQLqkwItOaAd12rkYXnLGpHw8Y38Q+xubG3Z
- 6j2y3zWhOIcCUNSJfE3/+lcQFkLLZ0yTKxsMewaOOIkGlX2tE//Q2VG/id7V7dvRf7
- vE72BPI7TCGWw==
-Message-ID: <sashiko-outbox-250352@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC 09/11] drm/xe/guc: Register VF-accessible registers for
- error capture
-To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204144712.3520695-22-satyanarayana.k.v.p@intel.com>
-References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
- <20261204144712.3520695-22-satyanarayana.k.v.p@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:52:28 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE3A810EC4E;
+	Fri,  4 Dec 2026 18:03:48 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B27D710EC5E
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 18:03:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796407423; x=1827943423;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-id:content-transfer-encoding: mime-version;
+ bh=69QPwZnh9L3yWD2Iqt2IFV+TOQW7N6Bxb3XPna3MSn4=;
+ b=ZRtiO3LjRGWtBE3vMFOCxhc0dUlQWyBOE329YdgSVVPBoiDYsxZA4DxV
+ JuwXG7oz8Z4YsOQFiMv6d0gpj/jXdfaJUCUECayNswvpIyXWg2yTZjVVg
+ 4JkfWCWfDdlFTYoY2DgAKfWc9FhRPXPG86AJs6EyvoOUqtkbQmylOgktg
+ zwPY/qJ/LISGWvPDg29/7Gbxia7zI4K+Y29qCDh9Xjm2ujHSlU0iC2T4e
+ lsjaSiihG1yx8nhGCsMQVKcZ8u8X8iM5b8e9mRoKhOPPYcHnCemTEWptJ
+ 9xyzbgTzGCiPPpKpMybfzaFdd/7o3s0ICaPt3O6UOh64C1MZ5Wvo1iZbe A==;
+X-CSE-ConnectionGUID: M4e/CB/wTQitUreaB7bNFQ==
+X-CSE-MsgGUID: ROnD5e42QWSR5O+/lkjvGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5282124"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5282124"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 10:03:30 -0800
+X-CSE-ConnectionGUID: 5k0eSbr4T4C5A1fu0vTYvQ==
+X-CSE-MsgGUID: smpOvaujTRq9zHEvhajvXA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14039499"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 10:03:31 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 10:03:29 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 10:03:29 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.39) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 10:03:29 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uQ6v1nYX3Dxo1LqkymiEJgJunuZhpxtW4d881wPt97yKFCQQZ9fohn42NPrhbu4zlGRzZ10raiDmT8hgU4V8yrFCxK/KA8lbvprKfAxEE7BcE2TXgwgpZUJyl2t3l3Ui8kyr3Vq1vkU7FMEbBPAgNyknWxUHjRY5f48mOPtXUhg92iD9kRZyCK6KLZGE4uY1tgHFB8a67mAqMkQnji1PPaBQBGe6z0/Q4mKCexDnNvaOX9EEJU3mUUavmg7G17kWROsJISA1DX4SGHU+bHwH4Yk6vL/hW5cHoRbWLFStZE4gvcCpHpmnlecsXlDmnn9BJhMhrfXWAIR5lO2Q/Aaf/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=69QPwZnh9L3yWD2Iqt2IFV+TOQW7N6Bxb3XPna3MSn4=;
+ b=UY6D1aeTXyP3QdGw8Ar2SYZouSIsxvnzBI2QF0TS/r9Cogahqmdf8PTmnFKQ+P2qlzXJLKFNfjAHk3BIpZv7NFXQf1JGaacQH6WeiU3OxUoY95xKh7dTQ0V/CGtOLHvwAt23+b/yI7hKF8xtOs1TmUehPGBL1o7ik0i0vNxsa0iLjuki6L9QRbcb/d5gQFTEmU2lg/wTB5fuEpCOW4e0JdmpDg00PrdSd9wMF3huMs0BOCzlO1bJxpmVpkHaFi45wu2GxCJWfxQAwpbROAeTKrXB+41Zg+D6A1mWNRzLcCxKpQ26x+OWTilxicAc4wpBG6zS+vFH3JndSe2W1NCygg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ (2603:10b6:170:10a::16) by MW5PR11MB5881.namprd11.prod.outlook.com
+ (2603:10b6:303:19d::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 18:03:26 +0000
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:03:26 +0000
+From: "Summers, Stuart" <stuart.summers@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH 1/2] drm/xe: Add enable_media module parameter
+Thread-Topic: [PATCH 1/2] drm/xe: Add enable_media module parameter
+Thread-Index: AQHdg34a86ddTfaf5kG/lVTwpRmM7rdL/YYAgAEvAAA=
+Date: Fri, 4 Dec 2026 18:03:26 +0000
+Message-ID: <ea5bf01ef7a02a9aeb6fa9d15a3c2ed1f8a5adbe.camel@intel.com>
+References: <20261203232859.321380-4-stuart.summers@intel.com>
+ <20261203232859.321380-5-stuart.summers@intel.com>
+ <sashiko-outbox-248796@kernel.org>
+In-Reply-To: <sashiko-outbox-248796@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.44.4-0ubuntu2 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|MW5PR11MB5881:EE_
+x-ms-office365-filtering-correlation-id: 85592794-961a-470b-e90d-08df5230e4f3
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|376014|1800799024|11063799006|38070700021|56012099006|261028144727099003|261026140227099003|261102123227099003|261021121427099003|10067099003|261009223027099003|261022075727099003|261022105027099003|261026121527099003|18002099003|22082099003|4143699003;
+x-microsoft-antispam-message-info: mrEANRbE9oEvImUWLQf3gqRK7JfFzg3dxF4fyIjY0M2CUxclqFxOqSHnkpSWii6hGJmqTaqQIsKYfrLheoOFds9pnRq9hvthoNmlJggDOYECWML0jwsh7eqjRjqJUSI1p0HTqRp6C6PTWTHrNiw4UmM80IRXJQeacqundgJ6Zpcl/C2q/XLsOskOtTR87FpqhdY6174EQVl0p9bCqFWsJTsLXNS2RkXzqHE/7xa9lqHAOyUpsDld12p2RpOzRH+ao+GbFZwuehbYzAXUkyvWprMy4wAvEDp61U03fdgFv58MtuC8wsckuprs/WzJ4J70sLWe++GM4U/D76WkpPBYS8qndj+3eHhearGqlR42kYM8izzhgvBymFSbY/6wuLI5CfjPUlGnMurLGrkaAL24PNvYnDQ8C6XCYqtMWPvxb5dTX+e+EvUTqB3IaBwkqRgSZ44dmLi0Fj0GnyJfqd2Esp+8EHJ+ebVv0AsqVyzVS0SGR8GuemNtOzDjh2GYrKsWXa6DMAeBBfVN5iP56uUq+LDMso8cLjY+BXcS1yVcWbe8wFroei3GlMkLLm1cfsNYIlxwuYl7x5DcCkLWPAu3BJ/Z4EeiTcPA2bNHmH0hDG2gDyzJ9en08pkcWjssgc0DW0ihixTib7Cd/cQXBs0gx0hX/aG5xNyYqDtxXJvLAr4VwjM6Oo58/7GK+4sBYDXbfxylWTrOTQwkxNc3bOwiNTLv9Bj00c/Y7jSPS1rDSIM=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:AT6PR11MB072844.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(38070700021)(56012099006)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(10067099003)(261009223027099003)(261022075727099003)(261022105027099003)(261026121527099003)(18002099003)(22082099003)(4143699003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?RFVOZTE5ZVErNFJ2UVg3QzV0aVhDN0l0M1RvQ3RYcGczMGZuZks0c1pFMmN0?=
+ =?utf-8?B?NXZycTluNUpYcGFGK0lHSHcrYWpUVXg3UXZ3NWxoMXd6WWJ4QUt2N3htMGJt?=
+ =?utf-8?B?bGdJUkdPNnZWbVIzMzB0OUt1eWV0Y2JBOEJ5VFFSbUczQ1kwM1dRZWlISnd6?=
+ =?utf-8?B?TFp1Y2FvTXJ6V3ZPMTltcCtwZGxTbkxjdzB2Qm5ld2VrR2dWL3J6aC9yTkM3?=
+ =?utf-8?B?RHVrdkVHdDk4UmYwZnpFMXFRRTg1Vml6WXVVN0lxMUs2dE1VWVhPL29hUkdQ?=
+ =?utf-8?B?d3g4L1JNY3Vpd3lKQVFrdzdkOEhCRnh1bUV3NWRla2hJUzAwT0FlYmZxZ0sz?=
+ =?utf-8?B?Sm96TjEvUTZ5YWJ2WktSWDhBYlcwNUIvMjlBWjVvbnMyclJ1dTBUSWtzRlVl?=
+ =?utf-8?B?RDNzN2JYUkFCRWVCWE9McERlNVhqaGx6aXlJaHdMTU5GaUlHQ0JoMGFWNk5n?=
+ =?utf-8?B?MFlMaUxMamRGb2VFZkQvSlJoZlhRYU5ZVHpmVksxRkxMdENjaVh4cWFEOUtE?=
+ =?utf-8?B?aUwvTVpkMXBVWUxmRjkreEtqM3djSjF2U3VaSTZTNHJmYlRnejkwR0FJcDk2?=
+ =?utf-8?B?YzhFOTkxVzNXZGt2UFJWdFZhNnhhTStLd01LY2ZSdCtYY2xiWW91RjdwbnpC?=
+ =?utf-8?B?NmMvSWtHVzJxakp4MTNKalVNbnNlaG4vaEFVMFlYa0huMEVOOGZPUU9vMEtS?=
+ =?utf-8?B?YlN0TDhBQjlKU1NvNGNYank4ckk4My9vTktJd0FRR3o1WmNadmpoZDdvcXcw?=
+ =?utf-8?B?cWtYMytuUEE5bHJ2dTQ0K3VMQmNFKzJIaXRNa3MvelkzMXRiODBqdGVrVnNk?=
+ =?utf-8?B?WUtoK1JEeHh6bGFYajdaTnlaZEtNOWdzRXlzWXE3UWZuQ0NucEdpRHVPRk1B?=
+ =?utf-8?B?Wk1WV3hIVTFrT2tUVDRrZHdWVXNORG9TYm5JTFlkNUVlbm9yWG56cWU5MTcx?=
+ =?utf-8?B?N2M4WWI0czE1dVhCSEd6TCs0SmU5T1hLaFRSWmJMRTBZWG9JcGlQbms3cHRQ?=
+ =?utf-8?B?RThzZkhENmlvQWMwdGJWWVlWaHprZ29VcWtjUTR3dFB0Q25CWUhyZHcreWcr?=
+ =?utf-8?B?WFBsb05nRjFvdm1CTit0MDRmNURNMnkzTE54bVN5cmJkd2ZudUZSSXZhWUFw?=
+ =?utf-8?B?bkdXNURUTVRFN0JVK1Qyc2piRmlNYldXUlhyNjVReDUycFBBdy9Wa3FNdUty?=
+ =?utf-8?B?Tmo0Zi83R1FZcklKRGFkWGlId2VhK3hqbHRPODZxUWRFOHh3b1RSQlBaYWZV?=
+ =?utf-8?B?eFIxOTVsdkhqYkdJQmVWL3ZhdU9NN3lXRTAreXEvRkR1NHJKNXZseHYySnFo?=
+ =?utf-8?B?b0JQeEFDTG55dXZxVGkvc1hIaWtmYlE1MWgzMkN2QTA4RVdlM242dytrN2tI?=
+ =?utf-8?B?OTZhOU5PQzgwOGNSZHdMekRYWnl1eE43NkNtWHJYNnpTV3JtMTFkd3FDSVpC?=
+ =?utf-8?B?Z2p1M1ZiaWpaR1JPNTBJK2t2dFU5S2p1dHBWcnQraTNtSlJ4MjJ5dzhMZ1dC?=
+ =?utf-8?B?akc1ODRSREJKdVBWZkwvQzQrNHFxOFhWeGZLQktSNTRpN0FiKzFSRm1wSmxy?=
+ =?utf-8?B?aXJVSGZwS3o1QWZ2UkZvTE52ekR4c3Z5clZuSzhUQlpoVnVVV0ZWRXgyVkxy?=
+ =?utf-8?B?eDQ0bjJ2UmlMMno5ZG9TZlpNNlM2SHZwL2d4dm5TMjFxWVR1Ykh1aDdmRmtJ?=
+ =?utf-8?B?a3QwRzNvejhQTWVZYytJRzE0c3lCdXF6aXpRUXZVQjZOOEJoaUNVdnZjYzRL?=
+ =?utf-8?B?RW9sZ0dmb0VLVms1TFROMjJCV1V1QkQxbWZDZGJxQSt1ZzNxZ21XV1d2MVhv?=
+ =?utf-8?B?TVR3VDd2eDZZRjVFQlhEMG9Yc2w4cE51RHZzak9hVDg2M3pZRmt6azA5NVZ4?=
+ =?utf-8?B?WVQvZWhTb3NFdFBPWDJ3SmZjd3dOQkFPNEE2UG5NL213MzF1R1ZoblhJbHBv?=
+ =?utf-8?B?Q3AvRlFkYWxIZU5naUdzY0FPYXIvdTAzQnFvM2M0ckprL053RHNubFh4MnZw?=
+ =?utf-8?B?b0p4cUxNOXgrV3FhTWNDNzc4Ty82Q2hLbk9ySDdVd2pNSWFURUs3d0orNVJj?=
+ =?utf-8?B?dWNQbGFqMTZ1K29xTFZUUDJQNnAzVTVNeVRjVDEzVzMrb2NqT2lFMWR3NlYz?=
+ =?utf-8?B?NndSU2htZUkwYkNHMXgrSEVBb3BUVVVWUExHMVRnaWlpd3U3UFJaengzSHRk?=
+ =?utf-8?B?MFFrQjJWUjBaMVRaQmVDSjV0YWFWMWtDY2JuYm1DK1dQcnh4bUhQMUJHTnhS?=
+ =?utf-8?B?cUpaZldPc3kyODEzRVR2MnozQU05MVFINDB0NDdCMTAvcmZrUi93Yi9hZkhw?=
+ =?utf-8?B?aEw3SkU0N3NLdkplVUd2SHZGMmQyemJPaGY1bldoazlCOVo0VUN1QUFtVTZ5?=
+ =?utf-8?Q?7OSTjLhh52t3QAhA=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <F34FE9C4DB4DC64B9E90384B0F86C8B2@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: PrQ7I6L2cZ4jBuvyAppJZYbxonDp+0lHGi80pIHC8//JZlHeEkAxL6NaYWAMdEawIql+Sa1YW8/9pD7JbeNyNKkQ1rxErJGh2+UbXWcf6BJ39NbdGLfOQvl6Wh9ebRregxWe1nohJ/8Pki80AEw1fkJcK+KsRN6BU9/7V4YPiom10r5xKyKAoexSUOuvIWCh4B4YNSB61FTcEbXzRNmC/NJmxmg0GEU8Qc/TQFzKnWEC6w/AtIeliDRN4oV4Xt0tX/yy0/YM/n8rIlba05lEWA9xaXnsJrNjWQBAe1P3GXdd8TJhfwH3v0CAwgRG90P/sK8jACkljnlgWg1C3D0INw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 85592794-961a-470b-e90d-08df5230e4f3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 18:03:26.1940 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: LV4BSM7GOF0osrYLXTdLbSEyFM2yn5MRuzixZmKik4GEXsjdyWfXUDrWR1u8qrn7i2j5wkWz6V8JRD1bsGk1hWLXoYFDNQjw3yFKqb+bzz0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR11MB5881
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,140 +168,63 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/xe/guc: VF capture lists missing from xe_hpg_lists and
-  xe_lp_lists
-- [Medium] drm/xe/guc: PF-owned RING_HWS_PGA left in VF capture register
-  lists
-- [Medium] drm/xe/guc: GT-global SFC_DONE registers exposed in VF
-  capture list
-- [Medium] drm/xe/guc: RING_EXECLIST_SQ_CONTENTS exposed in VF capture
-  lists
-- [Low] drm/xe/guc: commit message omits PF-only rationale and Xe3p-only
-  scope
---
-
-commit 228223cb9db744854f25f4fc783254a025baa753
-Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-
-> drm/xe/guc: Register VF-accessible registers for error capture
->
-> Separate the capture register set into common and PF only register sets
-> and register common register sets for both PF and VF.
->
-> Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-> Cc: Piotr Pi=C3=B3rkowski <piotr.piorkowski@intel.com>
-> Cc: Micha=C5=82 Winiarski <michal.winiarski@intel.com>
-> Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-
-[Severity: Low]
-Could the commit message explain why RING_HWSTAM, GFX_MODE, and
-RING_PSMI_CTL are moved to PF-only sets while the remaining registers stay
-VF-accessible?  It also says common register sets are registered for both
-PF and VF without noting that VF lists are only wired into xe3p_lists,
-leaving xe_hpg_lists and xe_lp_lists PF-only.
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_=
-guc_capture.c
-> index e528b3e9d158c..49a15f86eca8e 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_capture.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
-> @@ -106,13 +106,11 @@ struct __guc_capture_parsed_output {
->  	{ FORCEWAKE_GT,			REG_32BIT,	0,	0,	0,	"FORCEWAKE_GT"}
-> =20
->  #define COMMON_BASE_ENGINE_INSTANCE \
-> -	{ RING_HWSTAM(0),		REG_32BIT,	0,	0,	0,	"HWSTAM"}, \
->  	{ RING_HWS_PGA(0),		REG_32BIT,	0,	0,	0,	"RING_HWS_PGA"}, \
-
-[Severity: Medium]
-Should RING_HWS_PGA(0) also move into COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
-alongside RING_HWSTAM(0)?
-
-xe_hw_engine_enable_ring() writes the PF's Global HWSP GGTT address to
-RING_HWS_PGA on PF only.  Leaving it in all VF capture lists in xe3p_lists[]
-could leak that PF GGTT address into a VF's capture buffer on an engine hang
-or cause GuC to reject the capture.
-
-[ ... ]
-
-> @@ -138,6 +136,10 @@ struct __guc_capture_parsed_output {
->  	{ RING_BUFFER_HEAD_PREEMPT_REG(0),		REG_32BIT, 0,	0,	0,	"RING_BUFFER_HE=
-AD_PREEMPT_REG"}, \
->  	{ RING_BB_ADDR_DIFF(0),		REG_32BIT, 0,	0,	0,	"RING_BB_ADDR_DIFF"} \
-> =20
-> +#define COMMON_BASE_ENGINE_INSTANCE_PF_ONLY \
-> +	{ RING_HWSTAM(0),               REG_32BIT,      0,      0,      0,     =
- "HWSTAM"}, \
-> +	{ GFX_MODE(0),                  REG_32BIT,      0,      0,      0,     =
- "GFX_MODE"}
-
-[Severity: Medium]
-Does COMMON_BASE_ENGINE_INSTANCE still expose
-RING_EXECLIST_SQ_CONTENTS_LO/HI to VFs across all six VF engine-instance
-capture lists?
-
-Those registers hold the 64-bit LRC descriptor written to Execlist Submit
-Queue slot 0 and are not cleared by hardware.  If a VF hang collides with
-GuC submitting a preempting PF or co-resident VF descriptor, capturing them
-could leak another tenant's GGTT LRCA and context ID unless GuC scrubs them.
-
-Moving RING_EXECLIST_SQ_CONTENTS_LO/HI into
-COMMON_BASE_ENGINE_INSTANCE_PF_ONLY (or documenting a GuC scrubbing
-guarantee) would avoid this cross-tenant leak.
-
-[ ... ]
-
-> @@ -193,6 +197,7 @@ static const struct __guc_mmio_reg_descr xe_lp_global=
-_regs[] =3D {
->  /* Render / Compute Per-Engine-Instance */
->  static const struct __guc_mmio_reg_descr xe_rc_inst_regs[] =3D {
->  	COMMON_BASE_ENGINE_INSTANCE,
-> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
->  };
-
-[Severity: Medium]
-Should VF capture lists also be added to xe_hpg_lists and xe_lp_lists,
-including a VF counterpart for xe_rc_inst_regs?
-
-pf_check_vf_debug_support() enables VF debug state capture on every SR-IOV
-platform running GuC >=3D 70.84.0 without restricting to Xe3p, and
-guc_capture_get_device_reglist() selects xe_hpg_lists or xe_lp_lists for all
-SR-IOV platforms with GRAPHICS_VER < 35 (such as BMG, PTL, ATS-M, and ADL).
-
-Because only xe3p_lists has VF entries, guc_capture_prep_lists() gets
--ENODATA for every VF list on pre-Xe3p platforms and points every VF capture
-slot in ADS to null_ggtt, silently producing empty VF error captures.
-
-[ ... ]
-
-> @@ -307,16 +347,28 @@ static const struct __guc_mmio_reg_descr_group xe3p=
-_lists[] =3D {
-[ ... ]
->  	MAKE_REGLIST(xe_vec_class_regs, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLAS=
-S_VIDEOENHANCE),
-> +	MAKE_REGLIST(xe_vec_class_regs, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLAS=
-S_VIDEOENHANCE),
-
-[Severity: Medium]
-Should VF VIDEOENHANCE ENGINE_CLASS use empty_regs_list instead of
-xe_vec_class_regs?
-
-xe_vec_class_regs captures all four GT-global SFC_DONE(0..3) registers,
-while every other VF GLOBAL and ENGINE_CLASS entry uses empty_regs_list or
-is omitted.  On a VECS hang, this could expose PF or co-resident VF SFC
-pipeline state across media slices unless GuC filters them for VF captures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144712.3520=
-695-13-satyanarayana.k.v.p@intel.com?part=3D9
+T24gVGh1LCAyMDI2LTEyLTAzIGF0IDIzOjU4ICswMDAwLCBzYXNoaWtvLWJvdEBrZXJuZWwub3Jn
+IHdyb3RlOgo+IFRoYW5rIHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2
+aWV3IGZvdW5kIDEgcG90ZW50aWFsCj4gaXNzdWUgdG8gY29uc2lkZXI6Cj4gLSBbTG93XSBkcm0v
+eGU6IGFsbG9jX21lZGlhX2d0KCkgc3VwcHJlc3NlcyBNZWRpYSBHVCBkaXNhYmxlZCBsb2cgb24K
+PiDCoCBTUi1JT1YgVkZzCj4gLS0KPiAKPiBjb21taXQgNzBiOTIzZTAyZTAwMjY5MzQ3OWY1Nzc4
+NTE2YjJiMTJhYmU1MzJkNQo+IEF1dGhvcjogU3R1YXJ0IFN1bW1lcnMgPHN0dWFydC5zdW1tZXJz
+QGludGVsLmNvbT4KPiAKPiBkcm0veGU6IEFkZCBlbmFibGVfbWVkaWEgbW9kdWxlIHBhcmFtZXRl
+cgo+IAo+IFRoaXMgY29tbWl0IGFkZHMgYSB0cmktc3RhdGUgZW5hYmxlX21lZGlhIG1vZHVsZSBw
+YXJhbWV0ZXIgYW5kCj4gbGF0Y2hlcwo+IHRoZSBjb21iaW5lZCBtb2RwYXJhbSBhbmQgY29uZmln
+ZnMgZGVjaXNpb24gaW50byB4ZS0KPiA+aW5mby5tZWRpYV9hbGxvd2VkCj4gZHVyaW5nIGVhcmx5
+IHByb2JlLgo+IAo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9wY2kuYwo+
+ID4gYi9kcml2ZXJzL2dwdS9kcm0veGUveGVfcGNpLmMKPiA+IGluZGV4IDNmNjFkM2VlYzJlMmMu
+LjRlNDY0YmEzYmJlZTggMTAwNjQ0Cj4gPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0veGUveGVfcGNp
+LmMKPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9wY2kuYwo+ID4gQEAgLTY1Miw3ICs2
+NTIsNyBAQCBzdGF0aWMgaW50IHJlYWRfZ21kaWQoc3RydWN0IHhlX2RldmljZSAqeGUsCj4gPiBl
+bnVtIHhlX2dtZGlkX3R5cGUgdHlwZSwgdTMyICp2ZXIsIHUKPiA+IMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgaW50IGVycjsKPiA+IMKgCj4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoC8qIERvbid0IHRyeSB0byByZWFkIG1lZGlhIHZlciBpZiBtZWRpYSBHVCBpcyBu
+b3QKPiA+IGFsbG93ZWQgKi8KPiA+IC3CoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBpZiAo
+dHlwZSA9PSBHTURJRF9NRURJQSAmJgo+ID4gIXhlX2NvbmZpZ2ZzX21lZGlhX2d0X2FsbG93ZWQo
+dG9fcGNpX2Rldih4ZS0+ZHJtLmRldikpKSB7Cj4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgaWYgKHR5cGUgPT0gR01ESURfTUVESUEgJiYKPiA+ICF4ZV9kZXZpY2VfbWVkaWFfYWxs
+b3dlZCh4ZSkpIHsKPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoCp2ZXIgPSAqcmV2aWQgPSAwOwo+ID4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIDA7Cj4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoH0KPiAKPiBbIC4uLiBdCj4gCj4gPiBAQCAtOTYyLDEzICs5NzcsMTMgQEAgc3Rh
+dGljIHN0cnVjdCB4ZV9ndCAqYWxsb2NfbWVkaWFfZ3Qoc3RydWN0Cj4gPiB4ZV90aWxlICp0aWxl
+LAo+ID4gwqDCoMKgwqDCoMKgwqDCoHN0cnVjdCB4ZV9kZXZpY2UgKnhlID0gdGlsZV90b194ZSh0
+aWxlKTsKPiA+IMKgwqDCoMKgwqDCoMKgwqBzdHJ1Y3QgeGVfZ3QgKmd0Owo+ID4gwqAKPiA+IC3C
+oMKgwqDCoMKgwqDCoGlmICgheGVfY29uZmlnZnNfbWVkaWFfZ3RfYWxsb3dlZCh0b19wY2lfZGV2
+KHhlLT5kcm0uZGV2KSkpCj4gPiB7Cj4gPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+eGVfdGlsZV9pbmZvKHRpbGUsICJNZWRpYSBHVCBkaXNhYmxlZCB2aWEKPiA+IGNvbmZpZ2ZzXG4i
+KTsKPiA+ICvCoMKgwqDCoMKgwqDCoGlmIChNRURJQV9WRVIoeGUpIDwgMTMgfHwgIW1lZGlhX2Rl
+c2MpCj4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHJldHVybiBOVUxMOwo+ID4g
+LcKgwqDCoMKgwqDCoMKgfQo+ID4gwqAKPiA+IC3CoMKgwqDCoMKgwqDCoGlmIChNRURJQV9WRVIo
+eGUpIDwgMTMgfHwgIW1lZGlhX2Rlc2MpCj4gPiArwqDCoMKgwqDCoMKgwqBpZiAoIXhlX2Rldmlj
+ZV9tZWRpYV9hbGxvd2VkKHhlKSkgewo+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oHhlX3RpbGVfaW5mbyh0aWxlLCAiTWVkaWEgR1QgZGlzYWJsZWRcbiIpOwo+ID4gwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gTlVMTDsKPiA+ICvCoMKgwqDCoMKgwqDCoH0K
+PiA+IMKgCj4gPiDCoMKgwqDCoMKgwqDCoMKgZ3QgPSB4ZV9ndF9hbGxvYyh0aWxlKTsKPiA+IMKg
+wqDCoMKgwqDCoMKgwqBpZiAoSVNfRVJSKGd0KSkKPiAKPiBbU2V2ZXJpdHk6IExvd10KPiBEb2Vz
+IHJlb3JkZXJpbmcgdGhlc2UgY2hlY2tzIHN1cHByZXNzIHRoZSAiTWVkaWEgR1QgZGlzYWJsZWQi
+IGxvZwo+IG1lc3NhZ2UKPiBvbiBTUi1JT1YgVkZzPwo+IAo+IFdoZW4gbWVkaWEgaXMgZGlzYWxs
+b3dlZCBvbiBhIFZGLCByZWFkX2dtZGlkKCkgcmV0dXJucyAqdmVyID0gMCBmb3IKPiBHTURJRF9N
+RURJQSwgbGVhdmluZyBNRURJQV9WRVIoeGUpID09IDAgYW5kIG1lZGlhX2Rlc2MgPT0gTlVMTC4K
+PiBhbGxvY19tZWRpYV9ndCgpIHRoZW4gcmV0dXJucyBlYXJseSBiZWZvcmUgeGVfdGlsZV9pbmZv
+KCksIHNvIFZGIGxvZ3MKPiBjYW4KPiBubyBsb25nZXIgZGlzdGluZ3Vpc2ggZGlzYWJsZWQgbWVk
+aWEgZnJvbSBoYXJkd2FyZSB3aXRob3V0IGEgbWVkaWEKPiBHVC4KCklNTyB0aGlzIGlzbid0IGEg
+cmVhbCBwcm9ibGVtLiBUaGUgUEYgc3RpbGwgaGFzIHRoaXMgaW5mb3JtYXRpb24KYXZhaWxhYmxl
+IGFuZCB0aGlzIHdhcyBhbnl3YXkgYW4gaW5mbyBtZXNzYWdlLiBUaGUgdXNlciBjYW4gY2xlYXJs
+eSBzZWUKbWVkaWEgaXMgbm90IGF2YWlsYWJsZSBmcm9tIHRoZSBWRiBzaWRlIGVpdGhlciB3YXku
+CgpUaGFua3MsClN0dWFydAoKPiAKCg==
