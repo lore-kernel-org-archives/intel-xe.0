@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8659606A32D
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46EF606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 19:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9P/aull
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iufVTAX+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 70ABD112FF8;
-	Fri,  4 Dec 2026 19:53:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D320411300B
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 19:53:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D0B010EC3A;
+	Fri,  4 Dec 2026 19:56:46 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E1F5F10EC3A
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 19:56:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1D61560CDC;
- Fri,  4 Dec 2026 19:53:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60AD1F0093B;
- Fri,  4 Dec 2026 19:53:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B47F944669;
+ Fri,  4 Dec 2026 19:56:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861E71F00936;
+ Fri,  4 Dec 2026 19:56:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796413988;
- bh=IN7wV82WBAGwPFd00gtbnNKAi1LPS24r78h1GSaUUH0=;
+ s=k20260515; t=1796414200;
+ bh=tlk6inKvgsLevuJ2wHx5EtRR3njAPawSsf2Qlte4SUg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=h9P/aulldblr8nHu10RMsvCrM/wvOKbQf1259QjXyxu4jycYxxHzeQSb+hyW4/P+2
- UIV1JGd6q76gMe59Gl00ImjI19CiVoFynCtVEpGkdOEMHC8mGogHs3pWE7jVgfRJdO
- 2g8eFDM8/clkWVNJlau63Ehu046EwZgMx1N3WSmdgdIMAA8dyqWfhaTaR0R0KyBitZ
- VI3rx4ACBeImH/nyF5RCZwICoKg9PSonQ1Q5g/UWy8mWSs0QxHDGhRqMleVu3ITwsV
- g46Efsrogv2ZosU9Cu6Lik38pSd6j0Q9uN55+2b89jnOlH2cdiXcXUx0vRwxoP2W58
- A9Rd22/tp4ezQ==
-Message-ID: <sashiko-outbox-250570@kernel.org>
+ b=iufVTAX+eAUdk1W2LtkEg6vNm+9EPDFUi0ObRY3NrbYbdp/dDOumMt2b6FnPkyd4d
+ sWEcRRr8/Ppmuq+XjrQ1+Q2jib2TZJN8y4HUOsGMLbkWW5sWwkWYnaQO7o3zdWykyG
+ Co4xsYSDEYlWKdh+gA3yFQ0OZ+8nUkkC8OPT1YJarDYoxTm7WCYyJ/O2+M+AH8IIsE
+ 3t+SthgoFrh9wZWQrjTzyvvYKpziQCJ/oEJysQKgcgAS3Y+74XlQlL9sDiigfEM4a5
+ VqPGD5oYYEqFXiqoFqHdsOJSeqrteDb24FytVgZybKlgY2T4ldGK6I80z+BcQ5f8lb
+ epz/qo+Bl/qBA==
+Message-ID: <sashiko-outbox-250577@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/6] drm/xe: Define WCL as a PTL subplatform
+Subject: Re: [PATCH v3 5/6] drm/xe/uc: Support fetching different FW files
+ per-subplatform
 To: "Daniele Ceraolo Spurio" <daniele.ceraolospurio@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204193456.1035581-10-daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261204193456.1035581-13-daniele.ceraolospurio@intel.com>
 References: <20261204193456.1035581-8-daniele.ceraolospurio@intel.com>
- <20261204193456.1035581-10-daniele.ceraolospurio@intel.com>
+ <20261204193456.1035581-13-daniele.ceraolospurio@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:53:08 +0000
+Date: Fri, 04 Dec 2026 19:56:40 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,45 +58,111 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe: XE_SUBPLATFORM_WILDCATLAKE breaks subplatform macro
-  naming contract
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/xe/uc: modparam firmware overrides bypass media-GT filter
+  for GSC and HuC
+- [Low] drm/xe/uc: spurious fallback firmware notice for
+  modparam-overridden paths
 --
 
-commit 084398a188a8d1fd88718700f5c290d9d568c8e8
+commit 27f0e65a8ceab7b5459f3e28d494c58aea0ce589
 Author: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
-drm/xe: Define WCL as a PTL subplatform
+drm/xe/uc: Support fetching different FW files per-subplatform
 
-This commit adds XE_SUBPLATFORM_WILDCATLAKE to enum xe_subplatform and
-registers the WCL PCI IDs as a subplatform of PTL in ptl_desc.
+This commit adds subplatform matching to uc_fw_entry and uc_fw_auto_select(=
+),
+and updates the GSC firmware table to use a dedicated XE_GSC_FW_ENTRY macro
+that takes a subplatform parameter.
 
-> diff --git a/drivers/gpu/drm/xe/xe_platform_types.h b/drivers/gpu/drm/xe/=
-xe_platform_types.h
-> index 3447848b74e3b..9399198278a03 100644
-> --- a/drivers/gpu/drm/xe/xe_platform_types.h
-> +++ b/drivers/gpu/drm/xe/xe_platform_types.h
-> @@ -38,6 +38,7 @@ enum xe_subplatform {
->  	XE_SUBPLATFORM_DG2_G11,
->  	XE_SUBPLATFORM_DG2_G12,
->  	XE_SUBPLATFORM_BATTLEMAGE_G21,
-> +	XE_SUBPLATFORM_WILDCATLAKE,
->  };
+> diff --git a/drivers/gpu/drm/xe/xe_uc_fw.c b/drivers/gpu/drm/xe/xe_uc_fw.c
+> index 2696e1fe0be0c..701e7709d330b 100644
+> --- a/drivers/gpu/drm/xe/xe_uc_fw.c
+> +++ b/drivers/gpu/drm/xe/xe_uc_fw.c
+
+[ ... ]
+
+> @@ -184,10 +186,19 @@ struct fw_blobs_by_type {
+>  #define XE_UC_FW_ENTRY(platform__, gt_type__, entry__)				\
+>  	{									\
+>  		.platform =3D XE_ ## platform__,					\
+> +		.subplatform =3D XE_SUBPLATFORM_ANY,				\
+>  		.gt_type =3D XE_ ## gt_type__,					\
+>  		entry__,							\
+>  	},
+> =20
+> +#define XE_GSC_FW_ENTRY(platform__, subplatform__, entry__)			\
+> +	{									\
+> +		.platform =3D XE_ ## platform__,					\
+> +		.subplatform =3D XE_ ## subplatform__,				\
+> +		.gt_type =3D XE_GT_TYPE_MEDIA,					\
+> +		entry__,							\
+> +	},
+
+[Severity: Medium]
+Can setting gsc_firmware_path or huc_firmware_path bypass the
+XE_GT_TYPE_MEDIA filter and select firmware on the primary GT?
+
+Since commit "drm/xe/uc: mark HuC and GSC as only available on the media GT"
+removed the GT-type guards in xe_gsc_init() and xe_huc_init(),
+uc_fw_auto_select() is the only place excluding GSC and HuC from the primary
+GT.
+
+In uc_fw_request(), uc_fw_override() runs before the
+XE_UC_FIRMWARE_NOT_SUPPORTED status check and sets uc_fw->path
+unconditionally:
+
+drivers/gpu/drm/xe/xe_uc_fw.c:uc_fw_request() {
+	...
+	uc_fw_auto_select(xe, uc_fw);
+	...
+	uc_fw_override(uc_fw);
+
+	xe_uc_fw_change_status(uc_fw, uc_fw->path ?
+			       XE_UC_FIRMWARE_SELECTED :
+			       XE_UC_FIRMWARE_NOT_SUPPORTED);
+	...
+}
+
+With a non-empty gsc_firmware_path on a platform with a separate media GT,
+gsc->fw is marked available on the primary GT and xe_gsc_init_post_hwconfig=
+()
+aborts probe with -ENODEV because that GT has no XE_ENGINE_CLASS_OTHER
+engine.
+
+Similarly, huc_firmware_path marks HuC loadable on the primary GT and causes
+xe_uc_load_hw() to call xe_huc_upload() on a GT without HuC hardware.
+
+[ ... ]
+
+> @@ -269,6 +280,10 @@ uc_fw_auto_select(struct xe_device *xe, struct xe_uc=
+_fw *uc_fw)
+>  		if (p !=3D entries[i].platform)
+>  			continue;
+> =20
+> +		if (entries[i].subplatform !=3D XE_SUBPLATFORM_ANY &&
+> +		    entries[i].subplatform !=3D xe->info.subplatform)
+> +			continue;
+> +
+>  		if (entries[i].gt_type !=3D XE_GT_TYPE_ANY &&
+>  		    entries[i].gt_type !=3D gt->info.type)
+>  			continue;
 
 [Severity: Low]
-Should XE_SUBPLATFORM_WILDCATLAKE include the PANTHERLAKE_ parent platform
-prefix?
+Does xe_uc_fw_check_version_requirements() log a spurious fallback notice
+when guc_firmware_path or gsc_firmware_path is overridden?
 
-XE_RTP_RULE_SUBPLATFORM(plat_, sub_) in drivers/gpu/drm/xe/xe_rtp.h and
-SUBPLATFORM_CASE() in drivers/gpu/drm/xe/tests/xe_pci.c both token-paste
-XE_SUBPLATFORM_<platform>_<subplatform>.  Without the PANTHERLAKE_ prefix,
-any future WCL workaround or RTP rule using these macros will not compile.
+uc_fw_auto_select() sets both uc_fw->path and uc_fw->wanted_path, and
+uc_fw_override() later replaces uc_fw->path with the modparam string without
+updating uc_fw->wanted_path.
 
-Renaming this to XE_SUBPLATFORM_PANTHERLAKE_WCL (or
-XE_SUBPLATFORM_PANTHERLAKE_WILDCATLAKE) would keep it compatible with
-those macros.
+In xe_uc_fw_check_version_requirements() (added in commit "drm/xe/uc: Add FW
+file fallback support"), the uc_fw->wanted_path !=3D uc_fw->path check does=
+ not
+guard on !xe_uc_fw_is_overridden(uc_fw), so any GuC or GSC modparam override
+emits misleading fallback and linux-firmware update messages.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193456.1035=
-581-8-daniele.ceraolospurio@intel.com?part=3D2
+581-8-daniele.ceraolospurio@intel.com?part=3D5
