@@ -2,67 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2EB606A682
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 12:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DA3606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 13:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S7LNjfGO
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=D020uGve
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 851E5112F25;
-	Fri,  4 Dec 2026 12:48:23 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C08A10EBE1;
- Fri,  4 Dec 2026 12:48:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796388497; x=1827924497;
- h=date:from:to:cc:subject:message-id:mime-version:
- content-transfer-encoding;
- bh=om9fH8cUsgiaInsCeC4WVTCIPfaONXrN12eIBByD7jo=;
- b=S7LNjfGOAZRzpcbCDFWoI12ZFuqb5MAHMSo7FIWHBAZD/UAaSmK+ne/D
- Fav8v43CZUTndJLHsiFIVBa2nCGgFBSHG5mCyNQwB5Nrt5YSpFhj0hzvp
- wn27zWor6gtamg7hJGJaKDmeUTsIteslJEivVJ4DKByiVgd64ZgSf5OQh
- wa/ZrHobJn2aovjQudDQJloL2m4WIfQhavMASbJRBRdJk+LFymqvZpxnz
- Iu5/i7mVkJdomQtI55U2g7NepzaR5uX/NLmLK2PMkKQvvzvjzMXWbAx9W
- aM2VFQ4ium8PWzC21nGt7xIcNChbvYwmoSJYrptugPrd8KGE9Ab7OXi/P g==;
-X-CSE-ConnectionGUID: hAaWNFIlQBWDeukDcXAmcg==
-X-CSE-MsgGUID: UpEfBIp1S2CqrsRdBMaByA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5375061"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5375061"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 04:45:45 -0800
-X-CSE-ConnectionGUID: I/QM26KUTJWAWdOSpgxIlw==
-X-CSE-MsgGUID: 2UEz4XajTSyfDkgW0f83MA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14276896"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO fedora)
- ([10.245.245.50])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 04:45:42 -0800
-Date: Fri, 4 Dec 2026 13:45:30 +0100
-From: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
-To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1CF9810E87A;
+	Fri,  4 Dec 2026 13:17:58 +0000 (UTC)
+X-Greylist: delayed 321 seconds by postgrey-1.36 at gabe;
+ Fri, 04 Dec 2026 13:17:51 UTC
+Received: from smtpout6.mo540.mail-out.ovh.net
+ (smtpout6.mo540.mail-out.ovh.net [51.210.91.55])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2115110EA96
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 13:17:51 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net
+ (director2.derp.mail-out.ovh.net [79.137.60.36])
+ by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW5yc0z45Hp;
+ Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net
+ (director2.derp.mail-out.ovh.net. [127.0.0.1])
+ by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.0.63])
+ by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW4zqjz1ykX;
+ Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.6])
+ (Authenticated sender: nat@pixelcluster.dev)
+ by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id E846A9A177B;
+ Fri,  4 Dec 2026 13:12:26 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-114S008092c2954-4730-4e6b-9a21-e46fc43fb544,
+ C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp: 141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dim-tools@lists.freedesktop.org
-Subject: [PULL] drm-xe-next
-Message-ID: <axK16j37m9KchjXJ@fedora>
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma()
+ helper
+Date: Fri, 04 Dec 2026 14:12:26 +0100
+Message-ID: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
+In-Reply-To: <20261203202352.4153159-3-matthew.brost@intel.com>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-3-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 13563434704198590780
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGz6sL0E8IvN8pe+gz3Buklfz7vUr+W5KAUacCsKEs3jTWoqXOr2KHBYh0oRseSYPZ1czesvY31ufIf6BsVezssGj1sycGGJoSsSz8WFDkj9ubIS2rWWA82zQ+vvzIFx/fpssEncws/z6aGt15G39nQlxcFKHMMSuLPldCYgniyN4DzbPNKtVS8+jeosq4y3Q6NV064RbEcz/t5P+gkXKF2mlKYJ6m4n1vdGlpvTEIZKei1sNXNO0+6LpSFi0fTDgQroBil54NbufuZzB1UPx5/pwTtK+a7UI/hd0RYmefP/kzcBPIDroHpbI90ffHJwKzqUO1GyhP9mDZAvP90UxseO/kfo/jGCpGH2K3sf1JG82KAuSLNuC47gw+Y4oKaCJtFtVtXz6SFEi1tmrTwxApA4BNnw+O3tSbUdGBAtfTOgFOondqy4TUu3j+rJ64ZCiAq9qZO1jNPIQSrkg1Y5ORrc9l6O2uwfFJ5AfKIPYg0Ki8Run5gkeq0q8aWlhcG8NsBA73USHoCVXs0Ft6yzyRKDmlLQNQDsVwlLe03vbhjuTAvwmsG2ypptoaN1FROrgaSPqJdmsJzkzHskZ3hlIIWdTErvp5Cx2eIUNONd6vAtfMBwtHQqVHF5VNHlGJzFskNVzlsxGxaFF56U4PytSjEaXNVorB8HWtv9fdPxDEJSA
+DKIM-Signature: a=rsa-sha256; bh=H2JEliPioDvK/e1dDoG6khFwDHr0MqUAFXTHSGZ58Rs=; 
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From;
+ s=ovhmo-selector-1; t=1796389948; v=1;
+ b=D020uGveJHdNvMCZCJXRdO7icRx94k8LmapueiyglhVaPDsWV4iRP978XcMNhBehtk/+HB5h
+ SnN8++cGbZ34h91F+ONP5iTezDZDSGALlHc/R1PNIirCROKzTvnuJRYHVT5Fp8hpP6jn2ggdQyg
+ vDgreYEvJsSh5jh4KOCOS1sWk2OAtnTdZuQAgDTYq77IPPc6rUTPc2cSoFsROWkuOgFCmaTiEkg
+ wpPSKUFR/zGnqBhRsuKI6PnRWPtEVZFSxlaIlhBP+oP96WjgnxyB/g67rVmk2EAQQ08HY3sWzsL
+ yxIsTtRnZ7UZdvDObIEvnPWt9KoVkxcuJS9mbznGtcRcQ==
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,109 +79,137 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dave, Sima!
+On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> TTM records the allocation order of a multi-order page in page->private at
+> allocation time. For pools that do not use dma_alloc the order is stored
+> directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
+> instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
+> order to walk a populated ttm_tt one chunk at a time, but cannot rely on
+> folio_order(): TTM allocates high-order pages with alloc_pages_node()
+> without __GFP_COMP, so they are not compound and folio_order() always
+> returns 0.
 
-Here's the second PR this week towards 7.5, as discussed on #xe IRC
+I'm not completely sure why this is needed?
+Is the problem that you don't know the relevant ttm_pool at the
+callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
+why isn't ttm_pool_page_order enough?
 
-It's the series mentioned, and a force-probe lift of NVL-P,
-plus some fixes.
-
-Highlights:
-
-Series
-------
-
-- Apply Wa_14028597154 to SR-IOV VF (v3)
-  5/5 patches pushed
-  Extends Wa_14028597154 (dummy-page backing of the low-4MB GGTT PTEs for
-  each 4MB GGTT chunk) from native to SR-IOV PF and VF. Shareable GGTT nodes
-  are now aligned by GGTT address rather than drm_mm offset (with a KUnit
-  test), the PF provisions VF GGTT ranges in 4MB-aligned chunks, and the VF
-  maps its own dummy page at probe, resume and migration. The VF also stops
-  using multi-queue when the PF has disabled it in GuC.
-  (Piotr Piórkowski, Varun Gupta)
-
-
-Single patches
---------------
-
-- drm/xe: Register display as the last step of probe (Nitin Gote)
-- drm/xe/nvlp: Drop force_probe requirement (Gustavo Sousa)
-- drm/xe/guc: Don't send the multi-queue disable KLV to the media GT (Piotr Piórkowski)
-- drm/xe: Delay preempt fence retries during VF migration recovery (Tomasz Lis)
+Besides, why can't TTM know about the IOVA-based DMA mapping?
+Managing DMA mappings for pool pages sounds like a TTM responsibility,
+is there any reason why the logic needs to be hidden from it inside Xe?
 
 Thanks,
-Thomas
+Natalie
 
-The following changes since commit d2d544ad2d8c0c0edc344e7f49d774c4f68dc9b1:
+>=20
+> Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
+> recorded in page->private. It is only valid for pages from a pool that do=
+es
+> not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
+> device init time, so callers know from their device configuration that th=
+is
+> helper applies. Use it from the existing internal ttm_pool_page_order() to
+> keep a single source of truth.
+>=20
+> v4:
+>  - const struct page (Niranjana)
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
+> ---
+>  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
+>  include/drm/ttm/ttm_pool.h     |  2 ++
+>  2 files changed, 26 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 16fd125d7375..c6fbcdba9bdb 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
+d long num_to_free)
+>  	return num_pages;
+>  }
+> =20
+> +/**
+> + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM=
+ page
+> + * @p: The page to query.
+> + *
+> + * Return the allocation order that the TTM pool allocator recorded in
+> + * @p->private at allocation time. This only works for pages that were
+> + * allocated from a pool which does *not* use dma_alloc (i.e. pages back=
+ed by
+> + * alloc_pages_node()), where TTM stores the order directly in page->pri=
+vate.
+> + *
+> + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
+> + * pointer and this helper must not be used. Whether a TTM device uses
+> + * dma_alloc is fixed at ttm device init time, so callers are expected t=
+o know
+> + * from their TTM device configuration that their pages are not dma_alloc
+> + * backed before using this helper.
+> + *
+> + * Return: The allocation order of the page.
+> + */
+> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> +{
+> +	return p->private;
+> +}
+> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
+> +
+>  /* Return the allocation order based for a page */
+>  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
+ge *p)
+>  {
+> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
+ol *pool, struct page *p)
+>  		return dma->vaddr & ~PAGE_MASK;
+>  	}
+> =20
+> -	return p->private;
+> +	return ttm_pool_page_order_nodma(p);
+>  }
+> =20
+>  /*
+> diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+> index bb6347e5b297..429f4f987a19 100644
+> --- a/include/drm/ttm/ttm_pool.h
+> +++ b/include/drm/ttm/ttm_pool.h
+> @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_=
+tt *ttm,
+>  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+>  			       const struct ttm_operation_ctx *ctx);
+> =20
+> +unsigned int ttm_pool_page_order_nodma(const struct page *p);
+> +
+>  int ttm_pool_mgr_init(void);
+>  void ttm_pool_mgr_fini(void);
+> =20
+>=20
 
-  drm/xe/debugfs: Fix the indentation of a return statement (2026-12-03 10:00:36 -0500)
 
-are available in the Git repository at:
 
-  https://gitlab.freedesktop.org/drm/xe/kernel.git tags/drm-xe-next-2026-12-04
 
-for you to fetch changes up to 8b89a8e9b003fce11009009b1a3be677969a6f54:
-
-  drm/xe/pf: Extract helper to reset VFs provisioning (2026-12-04 12:32:36 +0100)
-
-----------------------------------------------------------------
-Driver Changes:
-- drm/xe: Register display as the last step of probe (Nitin Gote)
-- drm/xe/nvlp: Drop force_probe requirement (Gustavo Sousa)
-- drm/xe/guc: Don't send the multi-queue disable KLV to the media GT (Piotr Piórkowski)
-- drm/xe/xe3p_lpg: Apply Wa_14028597154 to SR-IOV VF (Varun Gupta)
-- drm/xe/xe3p_lpg: Apply Wa_14028597154 to SR-IOV PF (Varun Gupta)
-- drm/xe/tests: Test shareable GGTT alignment by GGTT address (Piotr Piórkowski)
-- drm/xe/ggtt: Align shareable GGTT nodes by GGTT address (Piotr Piórkowski)
-- drm/xe/vf: Don't use multi-queue if it is disabled in GuC (Piotr Piórkowski)
-- drm/xe: Delay preempt fence retries during VF migration recovery (Tomasz Lis)
-
-----------------------------------------------------------------
-Gustavo Sousa (1):
-      drm/xe/nvlp: Drop force_probe requirement
-
-Nitin Gote (1):
-      drm/xe: Register display as the last step of probe
-
-Piotr Piórkowski (8):
-      drm/xe/vf: Don't use multi-queue if it is disabled in GuC
-      drm/xe/ggtt: Align shareable GGTT nodes by GGTT address
-      drm/xe/tests: Test shareable GGTT alignment by GGTT address
-      drm/xe/guc: Don't send the multi-queue disable KLV to the media GT
-      drm/xe/pf: Share SR-IOV config unit helpers
-      drm/xe/pf: Allow to configure execution quantum for range of VFs
-      drm/xe/pf: Allow to configure preemption timeout for range of VFs
-      drm/xe/pf: Extract helper to reset VFs provisioning
-
-Tomasz Lis (1):
-      drm/xe: Delay preempt fence retries during VF migration recovery
-
-Varun Gupta (2):
-      drm/xe/xe3p_lpg: Apply Wa_14028597154 to SR-IOV PF
-      drm/xe/xe3p_lpg: Apply Wa_14028597154 to SR-IOV VF
-
- drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c    |  24 ++
- drivers/gpu/drm/xe/xe_device.c              |  16 +-
- drivers/gpu/drm/xe/xe_ggtt.c                | 428 +++++++++++++++++++++++++---
- drivers/gpu/drm/xe/xe_ggtt.h                |   3 +-
- drivers/gpu/drm/xe/xe_gt.h                  |  10 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c  |  99 +++++--
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h  |   5 +
- drivers/gpu/drm/xe/xe_gt_sriov_vf.c         |  75 ++++-
- drivers/gpu/drm/xe/xe_gt_sriov_vf.h         |   1 +
- drivers/gpu/drm/xe/xe_guc.c                 |   2 +
- drivers/gpu/drm/xe/xe_guc_ads.c             |   5 +-
- drivers/gpu/drm/xe/xe_pci.c                 |   3 +-
- drivers/gpu/drm/xe/xe_preempt_fence.c       |  19 +-
- drivers/gpu/drm/xe/xe_preempt_fence_types.h |   4 +-
- drivers/gpu/drm/xe/xe_sriov_pf_helpers.h    |  37 +++
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c  |  24 +-
- 16 files changed, 653 insertions(+), 102 deletions(-)
