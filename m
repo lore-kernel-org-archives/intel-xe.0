@@ -2,140 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0563606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 13:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18EFC606A32D
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 13:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TbD9nZgr
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=uLLUjATd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 656F910EA53;
-	Fri,  4 Dec 2026 13:18:31 +0000 (UTC)
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
- [209.85.128.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 039E110E4BF
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 10:47:52 +0000 (UTC)
-Received: by mail-wm1-f52.google.com with SMTP id
- 5b1f17b1804b1-4bb6886d30aso7414775e9.3
- for <intel-xe@lists.freedesktop.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796381270; x=1796986070;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
- b=TbD9nZgriC58+GnZrgg1JuTpxjLuJW6UD7d7mY683y3OTJ/JzcuAhV5+Dw64aIUg/q
- YHG/HhPEzpm1tGR7RthHYj9izCaDq6MmCXAeeyQW1Hy6KoSKinNmlpeeUgjAdPvH12yL
- Ra31RRPu2tIUUZwlNWHyChOH4lXImL3/MLudmdasSEEUEFXxbMHsXP2pFfHh5Mig3eDY
- hTDRl3dIw3+I2TheToBLZzO3IZSztfCgKXv/LAaFYyHPyprdz3G2A1eL9eaTEDwELdvo
- vi6fAYzVwzLN643t+0GkbGeuhmZB4BBFjGgB1CUN3IaPTpsKldUeIroLaeX3CFkH3i3A
- xOmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796381270; x=1796986070;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
- b=WMWWFbkqFDPcexc863rFx/vMFfrQgJMdy19EalradA3+AxdGJWiLoorJ+WilXywrY+
- LMgxO4DMW1+08D4zORPujIYPxBKx5z+FBaII8VazuNxLMVQ2SS86cpRpmUtUe0Gsco2j
- Ds+xebJK6c/EuyDb2verBtwD83wi/vZm4QhiWRyHp50V9SPoaXT6dVWoO7U/qF47yPFj
- tgDhfHA6mfKFP3J1/4s6DeepyhBmm08C0YJFVrQgJlp1aFbjvJ2Mi28NJnourVOWAg5U
- gy6t6h85TYhnH8pYBVeqDEvjrWlUEJbGJYh6ExnX0GQcRbKGk27P6J52z+69UR3k3R2n
- 8MFg==
-X-Forwarded-Encrypted: i=1;
- AL+hErH9ACeLUAF41U33106eD1tcwcmb4FtfBMJMqO57mKhJQzrpT/oWnCOI/46DE/wOzBTBbw2OFWN2iQ==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9RGmLJq3n447wpJPS2z3IImUiBc7d7rspdtH9h1OeOzQ7ekfs+
- acDR8wRnrtBa2vATTCTAXcGOVc20D75GTlTU1fznmv4PKpUoL1iYYu+R391LPwnXBTk=
-X-Gm-Gg: AZFdTZdXrawO9mP2rbzmfxnZAElrR/KEVSwfp/P8OW+SjE+yXoM9viYxEB7W/HdBzTK
- r30yHyTRoYfbHbR8piavp7jHXq+EGprqBbyYbO3xIpRg9+HngR7HaK05PRVy9XjMDehhBEWq+uT
- bF+bCDZVPVDwKigiCyG4C6Jrkc13UWFXUZbLTH9YuMpGIcawkiFbRSHd/g1sH2bXzNPEjcgDzNY
- 4c/HwHKEB/Jt9qu7vRARcrbGjDRPlT89PHU3wklohUse+SPWa+tAT/bXRW75merdqDnrkOY++r8
- lERGbpsjaIS09KyHuU4E/F/oawPneOc38m2otlQ7tCPUXsYaaJt3RKijhuhSw3+59S8ci/Pnvmb
- +X5B5DjDtKMfZoOEPT4hoAoQIa560z7pHeq8wREpfa1eM/yE/8PqfAuA1AwOIC0yomBrawJEiNr
- tIMSO6xISTwo5536NqzHtQdMqdZc4zII/EATjK4DDzySLoIiJBByQI2OJz9g2XzKCfEiQZV/KMu
- HCht0E9vB+/QzTZjBtKMiEmLPhFVw6zrmuox28VEmKHhCwpeQeyRZ/YkFImznY5yUe1EvX7aKyM
- KiUCdchBDz21y9dWd27SA2g5nYpoehGwEsXlxyZd5HKcU7kiYZ+Rmul4GK3K+aFIoN2vhHObExd
- AJu14Qta0WZlD+lPE
-X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id
- 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223; 
- Fri, 04 Dec 2026 02:47:50 -0800 (PST)
-Received: from localhost
- (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de.
- [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
- by smtp.gmail.com with UTF8SMTPSA id
- 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 02:47:49 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Alex Williamson <alex@shazbot.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Srinivas Kandagatla <srini@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- Gary Guo <gary@garyguo.net>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>,
- Michael Kelley <mhklinux@outlook.com>, linux-doc@vger.kernel.org,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
- Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- linux-remoteproc@vger.kernel.org, Eric Farman <farman@linux.ibm.com>,
- Matthew Rosato <mjrosato@linux.ibm.com>, Halil Pasic <pasic@linux.ibm.com>,
- Vineeth Vijayan <vneethv@linux.ibm.com>,
- Peter Oberparleiter <oberpar@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Tony Krowiak <akrowiak@linux.ibm.com>,
- Jason Herne <jjherne@linux.ibm.com>,
- Harald Freudenberger <freude@linux.ibm.com>,
- Holger Dengler <dengler@linux.ibm.com>, linux-s390@vger.kernel.org,
- kvm@vger.kernel.org, linux-pci@vger.kernel.org,
- Nipun Gupta <nipun.gupta@amd.com>, Nikhil Agarwal <nikhil.agarwal@amd.com>,
- Ioana Ciornei <ioana.ciornei@nxp.com>,
- Longfang Liu <liulongfang@huawei.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Yishai Hadas <yishaih@nvidia.com>,
- Shameer Kolothum <skolothumtho@nvidia.com>,
- Kevin Tian <kevin.tian@intel.com>, Julian Ruess <julianr@linux.ibm.com>,
- Ankit Agrawal <ankita@nvidia.com>, Brett Creeley <brett.creeley@amd.com>,
- Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
- Eric Auger <eric.auger@redhat.com>, Mostafa Saleh <smostafa@google.com>,
- Pranjal Shrivastava <praan@google.com>, Simon Song <xinmengs@nvidia.com>,
- qat-linux@intel.com, virtualization@lists.linux.dev,
- intel-xe@lists.freedesktop.org, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, linux-hyperv@vger.kernel.org,
- Abel Vesa <abelvesa@kernel.org>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, linux-clk@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
- Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Fri,  4 Dec 2026 11:47:18 +0100
-Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Mailer: git-send-email 2.47.3
+	by gabe.freedesktop.org (Postfix) with ESMTP id D350C10E34A;
+	Fri,  4 Dec 2026 13:23:44 +0000 (UTC)
+Received: from smtpout9.mo538.mail-out.ovh.net
+ (smtpout9.mo538.mail-out.ovh.net [51.210.91.38])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B8AF10EA96
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 13:23:38 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net [79.137.60.221])
+ by mo538.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsTm4y0Pz61p7;
+ Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net
+ (director1.derp.mail-out.ovh.net. [127.0.0.1])
+ by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+ for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
+Received: from mta6.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.164.72])
+ by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id
+ 4jgsTm3bqRz6Ly1; Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.0])
+ (Authenticated sender: nat@pixelcluster.dev)
+ by mta6.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 625678E177E; 
+ Fri,  4 Dec 2026 13:16:59 +0000 (UTC)
+Authentication-Results: garm.ovh; auth=pass
+ (GARM-112S006a8e6f40e-8d03-422b-b86a-44da128dbd7b,
+ C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp: 141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: Re: [PATCH v6 03/35] drm/ttm: Record sub-optimal page order
+ allocations in ttm_tt
+Date: Fri, 04 Dec 2026 14:16:58 +0100
+Message-ID: <sMHf2OrwT5utLgEBBWQc5Q@pixelcluster.dev>
+In-Reply-To: <20261203202352.4153159-4-matthew.brost@intel.com>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-4-matthew.brost@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5845;
- i=u.kleine-koenig@baylibre.com; h=from:subject:message-id;
- bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=;
- b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp
- wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+
- TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD
- 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV
- 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU
- 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y
- uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp;
- fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Fri, 04 Dec 2026 13:18:28 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 13640277372568953148
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTETSJhkvPh3bnEfCmYQnBVDpdqHuLuYhNvn4Or+h/E1kg8Cw7JbmS+2s7CFogAWAIPqKFx+qQAsxKO4sOXz/zbbGPp59DVCKHPKJWh56UzEkErRA2eaiQycZ5R4wV577IVvkh9vj+zifTALsfWSWLiyUkDph1z6+hdVqHyyTGxwrChXMTn4at2QI7pk2rIWm7RTYkE26ujGVX/47H/tPIxAHHuvGJ0g16BzBfnS5TCCAGZVxb78cF9dAPl06dajRlLMZ+6useSck5CgrGtFqoNQrRq4GLOqe+VWifnO7jUzMPtnKxEiQ7/khkJh3Kv424rGJGZxFbeFbi4K5fKA5peTUUE5+ME8KfBU/9wh4L9tMrJGKxPexmmUEV66nT1yuihSU7M6n8NC22894oIui29wkCDZklwuL5AY4dtOYXeWwLbQKXJYGZ6MJeMQIHsQgpiDE4OIoE578BVBJWV9qWaHCCgguD0o9KfLpYf/vsu3N7XgAM+wZwxgIepq8BKE9QkjRm5ufPZf7vuZu6mcMp88MSDTItp3P8w1ntlr0eVmcVmnQZku1wTK3RetPfEw58H70J7krFFrgMwczL7Yk2EWWoKYVEEUnurQte0PUqIMnbX7r6oXKH3xB/T+birsKZPLLJtESJtaay7tLNgnGqRdhP+iTDERn3pEth9kbU1iqQ
+DKIM-Signature: a=rsa-sha256; bh=tzbtQHWdSgp8LA3U6zFxnEn0TpQ7QUGuSvjIEaW+5X8=; 
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From;
+ s=ovhmo-selector-1; t=1796390220; v=1;
+ b=uLLUjATdmE2EYolqlXN8BzUKzX3CdDNFHop02uVJHdtbnACvlOpZ9zi1gcP8r8YYX9nH/Tw3
+ d4TBnYA2o9eGQ/Z6iCxuU3WM6B42jdnUTU0DU8DVRZfcAx3vCDhOXX5qEXqiGO6h8SrDJrIkSzt
+ 5WRPkGXjVOtX3OA5rtEL1ZW+9V3wqbzyc3otwvU8Z2degwtPl2e79fLPVJZ/h/jQgyd25O0EAAj
+ jNdyyWmPpt3yXZjfWgDARn0iSrvb5jsAR2+4ayguz0fdaBKJUBPPwlTV2Pviwv1BP/WpwneIfI3
+ fwFQtGDFbAdvllnOyjBOHviowQABAO0EvJqblRTlOtrMw==
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,140 +77,157 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> When __ttm_pool_alloc() fails to allocate a chunk at the device's
+> beneficial order and falls back to a smaller order, the object ends up
+> backed by a sub-optimal set of pages. Nothing currently records this, so
+> a driver has no way to know an object would benefit from being re-backed
+> with beneficial-order pages later.
+>=20
+> Add TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED to struct ttm_tt page_flags,
+> cleared at the start of every fresh allocation (in both ttm_pool_alloc()
+> and ttm_pool_restore_and_alloc()). Set it in __ttm_pool_alloc() when an
+> allocation at exactly the beneficial order fails before dropping to a
+> lower order.
+>=20
+> Drivers can use this hint to queue the buffer object for later
+> defragmentation.
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
 
-here comes v3 of this series, compared to v2[1] the following things
-changed:
+Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
 
- - reshuffled the series to have patches which I consider adequately
-   acked by maintainers to be picked up (that is patch #2 (spi) for
-   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
-
- - Added a patch by Peter Oberparleiter that was created in reply to
-   v2's patch #4
-
- - Dropped a =1 in patch #1's commit log that I failed to adapt for the
-   changed parameter usage, thanks to Michael Kelley.
-
-As before this series closes the possibility for root-triggered oopses
-which happen for many drivers when bound to devices they don't match to
-without the driver_override mechanism. With this series drivers must
-explicitly allow matching devices using driver_override. If a driver is
-missed, this can be easily addressed by setting the new driver flag (as
-done in patches #2 and later) and for end-users there is a kernel
-parameter that can be set without source changes to restore the current
-behaviour (with a taint however).
-
-Danilo Krummrich wrote that he expects a stable branch won't be needed
-and just taking the whole patch set via driver-core should be fine. I'd
-give him the responsibility to judge if the patches without maintainer
-feedback should be picked, too. If you're such a maintainer, an ack
-would be helpful for sure. That would be:
-
-- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
-  Bjorn Helgaas <bhelgaas@google.com>
-
-- patch #7: vfio: Allow untainted use of driver_override
-  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
-  given he is the author of the patch)
-
-- patch #8: uio: Allow untainted use of driver_override
-  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
-- patch #9: clk: imx: scu: Allow untainted use of driver_override
-  Stephen Boyd <sboyd@kernel.org>
-  Brian Masney <bmasney+clk@redhat.com>
-  Jerome Brunet <jbrunet+clk@baylibre.com>
-
-- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-  Srinivas Kandagatla <srini@kernel.org>
-
-- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
-  Liam Girdwood <lgirdwood@gmail.com>
-  Mark Brown <broonie@kernel.org>
-  Jaroslav Kysela <perex@perex.cz> (?)
-  Takashi Iwai <tiwai@suse.com> (?)
-  
-Gary Guo mentioned an alternative for some busses in
-https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
-didn't check/understood his proposal in detail, but I think for all the
-busses that don't have their own override management the approach from
-this patch set is the way to go. For the busses mentioned by Gary (CDX,
-PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
-discussed separately. 
-@Gary: Please speak up if I misjudged that and this series needs
-adaption.
-
-Best regards
-Uwe
-
-[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
-
-
-Alex Williamson (3):
-  s390/vfio: Allow untainted use of driver_override
-  PCI: Allow untainted driver_override for PCI stub drivers
-  vfio: Allow untainted use of driver_override
-
-Peter Oberparleiter (1):
-  s390/cio: Allow untainted use of driver_override
-
-Uwe Kleine-König (7):
-  driver core: Disable driver overriding by default
-  spi: spidev: Allow untainted use of driver_override
-  remoteproc: Allow untainted use of driver_override
-  uio: Allow untainted use of driver_override
-  clk: imx: scu: Allow untainted use of driver_override
-  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-  ASoC: samsung: i2s: Allow untainted use of driver_override
-
- .../admin-guide/kernel-parameters.txt         |  6 +++
- Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
- drivers/base/bus.c                            | 51 ++++++++++++++++++
- drivers/clk/imx/clk-scu.c                     |  1 +
- drivers/pci/pci-pf-stub.c                     |  1 +
- drivers/pci/pci-stub.c                        |  1 +
- drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
- drivers/rpmsg/rpmsg_ns.c                      |  5 +-
- drivers/s390/cio/device.c                     |  1 +
- drivers/s390/cio/vfio_ccw_drv.c               |  1 +
- drivers/s390/crypto/vfio_ap_drv.c             |  1 +
- drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
- drivers/spi/spidev.c                          |  1 +
- drivers/uio/uio_dmem_genirq.c                 |  1 +
- drivers/uio/uio_hv_generic.c                  |  1 +
- drivers/uio/uio_pci_generic.c                 |  1 +
- drivers/uio/uio_pdrv_genirq.c                 |  1 +
- drivers/vfio/cdx/main.c                       |  1 +
- drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
- .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
- drivers/vfio/pci/ism/main.c                   |  3 +-
- drivers/vfio/pci/mlx5/main.c                  |  3 +-
- drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
- drivers/vfio/pci/pds/pci_drv.c                |  3 +-
- drivers/vfio/pci/qat/main.c                   |  3 +-
- drivers/vfio/pci/vfio_pci.c                   |  3 +-
- drivers/vfio/pci/virtio/main.c                |  3 +-
- drivers/vfio/pci/xe/main.c                    |  3 +-
- drivers/vfio/platform/vfio_amba.c             |  1 +
- drivers/vfio/platform/vfio_platform.c         |  1 +
- include/linux/device.h                        | 19 +------
- include/linux/device/driver.h                 |  2 +
- include/linux/panic.h                         |  3 +-
- include/trace/events/module.h                 |  3 +-
- kernel/panic.c                                |  3 +-
- sound/soc/samsung/i2s.c                       |  1 +
- tools/debugging/kernel-chktaint               |  9 ++++
- 37 files changed, 145 insertions(+), 55 deletions(-)
+> ---
+>  drivers/gpu/drm/ttm/ttm_pool.c | 13 +++++++++++++
+>  include/drm/ttm/ttm_tt.h       | 24 +++++++++++++++++++++++-
+>  2 files changed, 36 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index c6fbcdba9bdb..e06bd3cf6855 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -812,6 +812,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
+ruct ttm_tt *tt,
+>  			    struct ttm_pool_alloc_state *alloc,
+>  			    struct ttm_pool_tt_restore *restore)
+>  {
+> +	const unsigned int beneficial_order =3D ttm_pool_beneficial_order(pool);
+>  	enum ttm_caching page_caching;
+>  	gfp_t gfp_flags =3D GFP_USER;
+>  	pgoff_t caching_divide;
+> @@ -862,6 +863,16 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
+truct ttm_tt *tt,
+>  		/* If that fails, lower the order if possible and retry. */
+>  		if (!p) {
+>  			if (order) {
+> +				/*
+> +				 * Failing to allocate at the device's beneficial
+> +				 * order means we are about to back this object
+> +				 * with a sub-optimal (smaller order) set of
+> +				 * pages. Record it so the driver can later try to
+> +				 * defragment the object back to beneficial order.
+> +				 */
+> +				if (beneficial_order && order =3D=3D beneficial_order)
+> +					tt->page_flags |=3D
+> +						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>  				--order;
+>  				page_caching =3D tt->caching;
+>  				allow_pools =3D true;
+> @@ -926,6 +937,7 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_=
+tt *tt,
+>  	if (WARN_ON(ttm_tt_is_backed_up(tt)))
+>  		return -EINVAL;
+> =20
+> +	tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>  	ttm_pool_alloc_state_init(tt, &alloc);
+> =20
+>  	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
+> @@ -958,6 +970,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool,=
+ struct ttm_tt *tt,
+>  	if (!restore) {
+>  		gfp_t gfp =3D GFP_KERNEL | __GFP_NOWARN;
+> =20
+> +		tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>  		ttm_pool_alloc_state_init(tt, &alloc);
+>  		if (ctx->gfp_retry_mayfail)
+>  			gfp |=3D __GFP_RETRY_MAYFAIL;
+> diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
+> index 406437ad674b..ce7533677d77 100644
+> --- a/include/drm/ttm/ttm_tt.h
+> +++ b/include/drm/ttm/ttm_tt.h
+> @@ -90,6 +90,14 @@ struct ttm_tt {
+>  	 * TTM_TT_FLAG_BACKED_UP: TTM internal only. This is set if the
+>  	 * struct ttm_tt has been (possibly partially) backed up.
+>  	 *
+> +	 * TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED: Set by the TTM pool allocator
+> +	 * when at least one chunk that could have been allocated at the pool's
+> +	 * beneficial order had to fall back to a smaller order. This indicates
+> +	 * that a sub-optimal set of pages was chosen for this object, and can
+> +	 * be used by drivers to queue the buffer object for later
+> +	 * defragmentation. Drivers should access this via the
+> +	 * ttm_tt_is_beneficial_order_failed() helper.
+> +	 *
+>  	 * TTM_TT_FLAG_PRIV_POPULATED: TTM internal only. DO NOT USE. This is
+>  	 * set by TTM after ttm_tt_populate() has successfully returned, and is
+>  	 * then unset when TTM calls ttm_tt_unpopulate().
+> @@ -101,8 +109,9 @@ struct ttm_tt {
+>  #define TTM_TT_FLAG_EXTERNAL_MAPPABLE	BIT(3)
+>  #define TTM_TT_FLAG_DECRYPTED		BIT(4)
+>  #define TTM_TT_FLAG_BACKED_UP	        BIT(5)
+> +#define TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED	BIT(6)
+> =20
+> -#define TTM_TT_FLAG_PRIV_POPULATED	BIT(6)
+> +#define TTM_TT_FLAG_PRIV_POPULATED	BIT(7)
+>  	uint32_t page_flags;
+>  	/** @num_pages: Number of pages in the page array. */
+>  	uint32_t num_pages;
+> @@ -179,6 +188,19 @@ static inline void ttm_tt_clear_backed_up(struct ttm=
+_tt *tt)
+>  	tt->page_flags &=3D ~TTM_TT_FLAG_BACKED_UP;
+>  }
+> =20
+> +/**
+> + * ttm_tt_is_beneficial_order_failed() - Whether the tt is backed at a
+> + * sub-optimal page order
+> + * @tt: The struct ttm_tt.
+> + *
+> + * Return: true if the pool allocator had to fall back below the pool's
+> + * beneficial order when backing this tt, false otherwise.
+> + */
+> +static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt=
+ *tt)
+> +{
+> +	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+> +}
+> +
+>  /**
+>   * ttm_tt_create
+>   *
+>=20
 
 
-base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
--- 
-2.47.3
+
+
