@@ -2,42 +2,152 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E01606A322
-	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 02:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7F4606A322
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 02:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+4pQyyR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YhGEkUMj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7BBD810EBA7;
-	Fri,  4 Dec 2026 02:09:31 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8AB510EBB5
- for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 02:09:25 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 64B60443B1;
- Fri,  4 Dec 2026 02:09:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391531F0092C;
- Fri,  4 Dec 2026 02:09:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796350165;
- bh=z7/ZXNFeczvkya51K3rroC/ZDG/lHJjjt0v1OEveO7U=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=e+4pQyyR3aGb/vKZmbOFSrMHQhnh9Q8ytyhRDlz2trmrLWvzgsM769LwnI3Rpd34x
- zwFgrZFSfnlyeT1yARe/cD/YpGt8X9jpo0SKjm/lHf0yF7mtK5ecatLM4OIPvGzrBI
- BuMRGiUewI2uvcbd839z3U/j22G+maNA7R+VYjAdVjLOTdsl5cSUsaJzsu0FcD+zhd
- BPELMkwSXUFYrTIcxIBLj4Doni4R9a4TwcxeAaak+IGYMJB6Temxq+rzDcMjV/Ni0v
- BIA5jACn1vtNN+NQ3AmsdRn/vwadE1t5De6xho1vDfaCi/Dnj07Q/nHS2mD1AtFvM3
- 64LVJmdiVwMFQ==
-Message-ID: <sashiko-outbox-248948@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/2] drm/xe: Add sysfs to disable RPe
-To: "Vinay Belgaumkar" <vinay.belgaumkar@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261204014137.2470389-4-vinay.belgaumkar@intel.com>
-References: <20261204014137.2470389-3-vinay.belgaumkar@intel.com>
- <20261204014137.2470389-4-vinay.belgaumkar@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:09:24 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id E3A1210EBA7;
+	Fri,  4 Dec 2026 02:10:07 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 337DA10EBA7
+ for <intel-xe@lists.freedesktop.org>; Fri,  4 Dec 2026 02:10:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796350201; x=1827886201;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=q3Y6hUzFKKmBieRrOzQEWsv6u4JjLluQLJ6NVRe2RY4=;
+ b=YhGEkUMjJM1GbCPo7zEk+sdK/HYTnA8OIHsOzHbt8F5mCaeXTRRPs+AF
+ z8EBna4Y/ItZpnJJHFfoybVHwH/2r8iO6JACnp0c1lR2mD7uYdz3Q+cd2
+ ruORApZF/iB2R0cvk9MH6V0VBvB9b7EBtUOUEpWGfRrucSyqMxYo7rhTU
+ J00fnSwQrvmODX8s184SkjZfpzJ0kUk14sSYUCsudI9r6VCG9MxE2oBH2
+ /59qRoXLHD0gil9Nlc1QABj3IC6f94Dk3BQJcwUSFQ+I3WWkDDsczT9Gc
+ pwbgcosyxhGKvRfds89sHTV5mdhf9VWKx+9CxQTK82xDnWZukjQ3cZF7Q Q==;
+X-CSE-ConnectionGUID: j3OTP3XNTg6bkGIimROpuQ==
+X-CSE-MsgGUID: R1Tx+vSZQBijTTKy3vbndQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5430352"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5430352"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 18:10:01 -0800
+X-CSE-ConnectionGUID: 4QK9F2q/QQG2KypoGp0/kA==
+X-CSE-MsgGUID: tIFS9I38TIW3Mhecm50P5g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13870550"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 18:10:00 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 18:09:59 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 18:09:59 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.17) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 18:09:59 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Q5dF84BXgA2l/MdmEwu1x2tSZerBG+Op/7wD89sMB84OfBOduUoI8vBYEeVoCruAPWRXDzy4UEATw0ozlMABiyqmaWnzytS7uvFnWKDiDviEoEXQ2GvJ+loIW+bpB95w1AF+7eW5YwgL9gi3ItvIGq6uZF3X8xL4Foe+XmUKJwSpLXvM7v+DaZTkASpsU6ScYRwwsbu4qMufss3W5jlbvW3yuaRCjoTkzjiMn8dSvCRnbXHzTx7ScRA0XEX2XqJT0L92Uwr74U4n9BPhsgiuY0S6DuHpa1KD+4bvVxLUgMxdaUnhtGXm7XBXYiskjepIs8DQoft55a6oDTsJiPPgDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HMgHG6vDkhFkEyijkE6ITHNmlsAZqcp5mVjiJGKxxhY=;
+ b=N+RsCDNz2PmNopn+O4OSlvbly+KLpUHBCQefwqvPFH827cp08SWVfq0aH89Bh0r9V6kxr7Uj3aoN/sTer1NHTmhp3OhoyZWySYGpDsi31zWO9+p2AvAf0sprjFaWy6GS1XI85COhxQDWeVggvtnbksj7nGaWo/4MSkz8fyMQM+2GN4VDVLxhbKcfbCJPzX93qnhMDDi0H9z5GxteVPpMI+b1R3oFFtKSy0xgGiOM/Xh4QCL7ffIzekBkcnUPZ9FzAJPSp/pLv22FvVFlWM2y3xEptz8P6Oyblyy0nCPlSm6DYz4Maugof7uS2dlbgNsknBZ4AwvIR/cG/8PWBSPgvg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB6000.namprd11.prod.outlook.com (2603:10b6:408:17c::12)
+ by MN0PR11MB6231.namprd11.prod.outlook.com (2603:10b6:208:3c4::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 02:09:57 +0000
+Received: from LV2PR11MB6000.namprd11.prod.outlook.com
+ ([fe80::7fd:3ebd:962e:1390]) by LV2PR11MB6000.namprd11.prod.outlook.com
+ ([fe80::7fd:3ebd:962e:1390%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 02:09:57 +0000
+Date: Thu, 3 Dec 2026 21:09:53 -0500
+From: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: =?iso-8859-1?Q?Pi=F3rkowski=2C?= Piotr <piotr.piorkowski@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, Varun Gupta <varun.gupta@intel.com>,
+ Matt Atwood <matthew.s.atwood@intel.com>, Satyanarayana K V P
+ <satyanarayana.k.v.p@intel.com>, Tangudu Tilak Tirumalesh
+ <tilak.tirumalesh.tangudu@intel.com>, Tomasz Lis <tomasz.lis@intel.com>
+Subject: Re: [PATCH v3 5/5] drm/xe/xe3p_lpg: Apply Wa_14028597154 to SR-IOV VF
+Message-ID: <axIg8UgbB6fO5vP2@intel.com>
+References: <20261203231835.437637-1-piotr.piorkowski@intel.com>
+ <20261203231835.437637-6-piotr.piorkowski@intel.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203231835.437637-6-piotr.piorkowski@intel.com>
+X-ClientProxiedBy: PH8PR07CA0045.namprd07.prod.outlook.com
+ (2603:10b6:510:2cf::14) To LV2PR11MB6000.namprd11.prod.outlook.com
+ (2603:10b6:408:17c::12)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB6000:EE_|MN0PR11MB6231:EE_
+X-MS-Office365-Filtering-Correlation-Id: b54fe12b-88f3-489c-001d-08df51abb16d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|261022113327099003|260925021311599003|260925021911599003|260925022911599003|10067099003|56012099006|261021135927099003|261102123227099003|261102130727099003|261022075727099003|261028144727099003|261022115727099003|261022105027099003|261021121427099003|261021130227099003|261021123027099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: PF2c7yfbL+V/cm5FB4yVqzUOCDrwZHyi1KcnGyhHjV4UE6ox+R84wL4QBwmSXkviRFS2xTmiQH3ey9joFLYoyrEZb+6G4F2Uhjt2OESKsR/il2UZAwfTfDUhHXfGaoEZS6sGrWNreRzBjYZPjKoSkMCnwIWczdi5ByXB6z7wIWPsPKOL+7QPBhO37QjdcgIa1U3q7nZaCJPE7Dpr6Qz8vU0zhLhXTX3UjSqNZ9VWuDBGeT2ubDb+FSoyETcD5GjYVZgpbRobBDwloTIZQkLzBAN9D1kpEC1Nnvr7lqDiraPA4xKwiO3gtGXvRdZafXpoF00dr6QlTukbMi11Ri3DprzLG3aYwqhsEvIXVTNocd7vxqpj4UeOJKAsyJcjricPlsP+iK+suPKa8XL5tFTodJLSlemNP4cex/ekQcKsvALSVw1JjTW4fKFZW3xDvJ50hd5bnHOnhyzKgNBAq3Yc7gxVjVAL8Rle8lacVFXofIVCTRZCZBB6QBKmcXwsmXCqk9eLWNanV8gdwAnzTx4e1jJtvuGhDuq3OPcsKWbAepkgmnoXcnkj4vmIonsg6CXVKAhuYPXdYNqjPHxpwqNHXO0FyNrYkXSTQgjUTcAis6rHzXrLKp60FqwvX9LM/hWDr2ZQuOpPKliV8pajPFoUZO63M9pVxr2IC3WmdPu/h5E=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV2PR11MB6000.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261022113327099003)(260925021311599003)(260925021911599003)(260925022911599003)(10067099003)(56012099006)(261021135927099003)(261102123227099003)(261102130727099003)(261022075727099003)(261028144727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261021130227099003)(261021123027099003)(261026121527099003)(261026140227099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?Pw4O1xjqPehiunOpAQ+eXKhJqpmoTH9/s87ycFQDCAp/BGIZJCi4b8jp2c?=
+ =?iso-8859-1?Q?wTUjBf0zQLJ8KDrfC9dMq6XUxpNq7oQo4ySbBQYHQyTwJ3+5abCNUP45sl?=
+ =?iso-8859-1?Q?JouHksXP8urn2J8K+2ySUtmI5B9v8Dblg0Bn4Uxo2ZFS/MLzNGpHA/nWqA?=
+ =?iso-8859-1?Q?MUoFcXd8BD7tvDccmpM8t8e5o7GMK7JWiLu2VbGzjDsLM5EesPn84K3cvJ?=
+ =?iso-8859-1?Q?ZIN5x73gHpYRn9RzVGJc9phIL6zy/WTnF/VdfaRYgeEjXzpEzJSGJo8Qyk?=
+ =?iso-8859-1?Q?HprVyWXMF/v6F6ZFvFo1YU17CfxKhsOfPnOoXfJrr3CKgDkNX6dxADQssU?=
+ =?iso-8859-1?Q?PM01JcVsmari0PdEzyNWtGodbGhwl5svRt1Nzb+aISa5Asgj5GGPRLITgb?=
+ =?iso-8859-1?Q?BPF7jLgT2pElRSlJIYO1/9q1nnXUvYT+rdEG8IvEfnKaiUU6CtGpqUzp4z?=
+ =?iso-8859-1?Q?VJFjqYkmA6tW5NS+EWSS7tnhqCBRo9OddribQ7mBsks3ZFbC6jpL2fEzDS?=
+ =?iso-8859-1?Q?4SU4EvqyIc4qoGOEy0oX7wPUr+j+dtqveHIhFLxMpC0Vkx+Sfy2olJ36Kf?=
+ =?iso-8859-1?Q?iIlSNWCOHA5nhwCwGktbkCSB7sB5boAqxBde2Dvn2ztry4acfE5GuCG1pC?=
+ =?iso-8859-1?Q?cX33DYpIalCfCHgTB2YTJy/MAFM+/O1t6hb7HSk4vAroiAPmoTjuacpgrc?=
+ =?iso-8859-1?Q?32mVbvEkoogwy/1L1jkKxQp2TYSiw6G+L0Gspf5pj59k99k0r96JZxjV7D?=
+ =?iso-8859-1?Q?GKsCXLShgHm3MfJQyQdwcYVmKNV0h/U6URfjIHGqrMOMYh3F+Kpn2qB7m/?=
+ =?iso-8859-1?Q?ce75NhVlkx6ypTFjipedylMibRfFGVxCJ90VVj4ihjt88nNs7dpTK8qFHm?=
+ =?iso-8859-1?Q?blwYlvGSwIswBu2+GZmc4W0eKZTfE3kgbVyGQJaELMt0e8JSh6PkU0qRGz?=
+ =?iso-8859-1?Q?munf1BRcVFNiKYPpnKBPHtCD9WWTaeXCKh/Xs2CcqedRVi3DKZSDd1bsVl?=
+ =?iso-8859-1?Q?JhP7eETmtrxMt2C0Fi5Mry+0A/O6sNSPw8PXdS1/6aSOvxMwaCDMCyinNN?=
+ =?iso-8859-1?Q?O7G7xGmDl2RUdtrk5Haqgf0iRistJqI5NT+rsSu2QvoBjwXGWlIQOTH0kT?=
+ =?iso-8859-1?Q?/sFAnpXXWsDDYEUyDeryVtdV24cT55zhGjaOVtXHU4Juj7cYmk55e0gWbf?=
+ =?iso-8859-1?Q?tT1DulqT8Lg1OWvFcZTmKMVdXknWWsvZxiRCyBFdCeUQSfH2m8i+rnirVV?=
+ =?iso-8859-1?Q?Yf4eArhwPMq5vypfjhHKcXlrYxY7myQgAzhqfH8UeXO85bkjZmoqE9jaNB?=
+ =?iso-8859-1?Q?UHCmPN+g/KbXVJO9YeLRcHYJFlw1vBsyQTjbMrQQrmlgfORCSTEIrazJSa?=
+ =?iso-8859-1?Q?Yz8h+2XQaRcCb2B823q5Z8ijrMoGD7p/mD5DEvM5H3s1lsuNZT8Ctz6T01?=
+ =?iso-8859-1?Q?vLzoQr7kcfbiQ5QDlQVKAkMJ2Q07LvRGM5BubLzHSZ9FjRpfEaZJoiJvJU?=
+ =?iso-8859-1?Q?Ho7Q9HmeFiGC/8tJ5Wn/7pPvYzW2nS9Lz7K2ZySzAFK7fUbWi1vkPXuds4?=
+ =?iso-8859-1?Q?Y7AOZqdpJH8QC+CYqsCDMZbVtZeKjqLrhGERLin55AUN+k1e0uo0Gkp1Y1?=
+ =?iso-8859-1?Q?4jDAxBzzZM3G6qIFMQCOCUMfwmLB7aX/v42ZWUgtfe2zOK6PJDV6Sss/0x?=
+ =?iso-8859-1?Q?7lD4tZzqj6vEMrappKhdGzAJUX3025YG8C7ybS/6JLrfoxTsBWlOULItXm?=
+ =?iso-8859-1?Q?8J6uC6An66N2ObyCK6kctXPyWsqX1z3XHGjvnJKShoZ+D+DwY+zA0jz2Gh?=
+ =?iso-8859-1?Q?CgK2nfpVgA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: a847fqbQ4L57lhq0D+M56EZIKwtHtFTjKT58vvPgVVgozLlJrW0g1GKrofXbc4LXfqnhhko1oegBv2MVDh0RKyBxeWEWAKEbShL5UcwKZwDQu9Tgw6UbRYxsw7UreM2XTr9vzeWbKWTzwLVTWe6NvlEmItsmBMMSvpjXV6D1dj2HYnPDJhFXGGgmfQJpvM/8cjHgQJ2Lm8raG7YctJNviET+lmCPS+s6OosvR8tnfjudZGjuyE3vRgD2lbUHvy1iiju+AClNNoJwkzJWMMh8D0EY4A//6Of4NyJkvzLdidjGVMeHEjxYeTSach7WsZtjwYHxXkVNqyQcZUrqxQHJSQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b54fe12b-88f3-489c-001d-08df51abb16d
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB6000.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:09:57.0328 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CokPSVBZqhQBCS4MnlxqgpG6xpqZNL4oakRos+fQsfMnfzkDuHulRFZfEmUcMJGEiqg4/9tvBvP+UtYTl72fMQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6231
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,296 +157,458 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/xe: disabling RPe without min_freq update breaks GuC 70.x
-  SLPC
-- [Medium] drm/xe: partial error in xe_guc_pc_restore_stashed_freq()
-  locks mert cap
-- [Medium] drm/xe: removing RPe override in pc_set_min_freq() breaks
-  min_freq sysfs ABI
-- [Medium] drm/xe: D3cold skips xe_guc_pc_stop(), corrupting
-  stashed_min_freq
-- [Low] drm/xe: unlocked direct pc->ignore_eff_freq read in
-  ignore_eff_freq_show()
-- [Low] drm/xe: missing ignore_eff_freq restore on
-  pc_set_mert_freq_cap() error
---
+On Fri, Dec 04, 2026 at 12:18:35AM +0100, Piórkowski, Piotr wrote:
+> From: Varun Gupta <varun.gupta@intel.com>
+> 
+> Wa_14028597154 requires the low-4MB GGTT PTEs to be backed by a dummy
+> page, as the HW may write multi-queue semaphore tokens there.
+> 
+> The PF driver assigns these PTEs to each VF, matching the GGTT range
+> provisioned for that VF. The VF driver then has to map them to its own
+> dummy page.
+> 
+> When the WA is active, map the VF dummy page into the low-4MB PTEs
+> matching the VF GGTT range at probe, on resume and in
+> xe_ggtt_shift_nodes(), even if the GGTT base did not change, as these
+> PTEs are not migrated with the VF. Read them back to verify the mapping
+> and log an error on resume if they were not written. Keep the top 4MB
+> chunk of the VF GGTT range out of the usable range.
+> 
+> The WA can only be applied if the PF has enabled the GuC part of it,
+> the VF GGTT range is 4MB aligned, starts at or above 4MB, is at least
+> 8MB and its low-4MB PTEs are assigned to the VF. Multi-queue is not used
+> during the probe, so instead of failing the probe, don't use multi-queue
+> on the VF if any of this is not met. Query the GuC part of the WA from
+> the GuC together with the multi-queue status. Check the GGTT range and
+> write a test PTE to each of the low-4MB PTEs in xe_ggtt_init_early().
+> Map the VF dummy page in xe_ggtt_init() before the scratch page is set
+> up, so the scratch setup sees the final multi-queue state.
+> 
+> Let xe_ggtt_shift_nodes() return an error, without moving the nodes, if
+> the low-4MB PTEs of the new GGTT range can't be mapped, so the
+> post-migration recovery fails.
+> 
+> v3:
+>  - Don't use multi-queue on the VF instead of failing the probe if the
+>    WA can't be applied
+>  - Flush the GSM writes before reading back the low-4MB PTEs
+>  - Move the VF GGTT range setup to a helper (Tomasz)
+>  - Reword comments and commit message (Tomasz)
+> 
+> Cc: Matt Atwood <matthew.s.atwood@intel.com>
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+> Cc: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
+> Cc: Tomasz Lis <tomasz.lis@intel.com>
+> Signed-off-by: Varun Gupta <varun.gupta@intel.com>
+> Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-commit 7df33a9238986839478707b9a4d3d637a6501d51
-Author: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/xe: Add sysfs to disable RPe
+pushing it soon
 
-This patch adds an ignore_eff_freq sysfs attribute to control GuC SLPC's
-use of efficient frequency (RPe), removes the implicit RPe override from
-pc_set_min_freq(), and disables RPe while stashing frequencies for the
-MERT frequency cap.
-
-> diff --git a/drivers/gpu/drm/xe/xe_gt_freq.c b/drivers/gpu/drm/xe/xe_gt_f=
-req.c
-> index a40dd074106f3..b02a9c1fe33e1 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_freq.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_freq.c
-> @@ -242,6 +242,40 @@ static ssize_t power_profile_store(struct kobject *k=
-obj,
+> ---
+>  drivers/gpu/drm/xe/xe_ggtt.c        | 181 +++++++++++++++++++++++++---
+>  drivers/gpu/drm/xe/xe_ggtt.h        |   2 +-
+>  drivers/gpu/drm/xe/xe_gt_sriov_vf.c |  37 +++++-
+>  3 files changed, 197 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
+> index 64b81c0c48a38..065247ed358b6 100644
+> --- a/drivers/gpu/drm/xe/xe_ggtt.c
+> +++ b/drivers/gpu/drm/xe/xe_ggtt.c
+> @@ -280,6 +280,11 @@ static void ggtt_set_low_4m_pte(struct xe_ggtt *ggtt, u64 addr, u64 pte)
+>  	__xe_ggtt_set_pte(ggtt, addr, pte);
 >  }
->  static struct kobj_attribute attr_power_profile =3D __ATTR_RW(power_prof=
-ile);
-> =20
-> +static ssize_t ignore_eff_freq_show(struct kobject *kobj,
-> +				    struct kobj_attribute *attr,
-> +				    char *buff)
+>  
+> +static void ggtt_flush_pte_writes(struct xe_ggtt *ggtt)
 > +{
-> +	struct device *dev =3D kobj_to_dev(kobj);
-> +	struct xe_guc_pc *pc =3D dev_to_pc(dev);
-> +
-> +	return sysfs_emit(buff, "%u\n", pc->ignore_eff_freq);
+> +	xe_mmio_read32(xe_root_tile_mmio(tile_to_xe(ggtt->tile)), VF_CAP_REG);
 > +}
-
-[Severity: Low]
-Is this an unlocked data race on pc->ignore_eff_freq?
-xe_guc_pc_set_ignore_eff_freq() updates pc->ignore_eff_freq under
-pc->freq_lock, whereas ignore_eff_freq_show() performs a plain unlocked
-read that can race with concurrent sysfs writes.
-
-Every other callback in xe_gt_freq.c also reads struct xe_guc_pc through a
-xe_guc_pc_*() helper rather than accessing fields directly, and
-xe_guc_pc_set_ignore_eff_freq() takes u32 even though pc->ignore_eff_freq
-is a bool.  Adding a locked xe_guc_pc_get_ignore_eff_freq() accessor and
-switching the parameter to bool would clean up all three.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_p=
-c.c
-> index cc1869e6bcbef..bda0dde9c19f2 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-
-[ ... ]
-
-> @@ -358,13 +373,6 @@ static int pc_set_min_freq(struct xe_guc_pc *pc, u32=
- freq)
->  	if (!pc_freq_in_range(pc, freq))
->  		return -EINVAL;
-> =20
-> -	/*
-> -	 * GuC policy is to elevate minimum frequency to the efficient levels
-> -	 * Our goal is to have the admin choices respected.
-> -	 */
-> -	pc_action_set_param(pc, SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY,
-> -			    freq < xe_guc_pc_get_rpe_freq(pc));
-> -
->  	return pc_action_set_param(pc,
->  				   SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ,
->  				   freq);
-
-[Severity: Medium]
-Does removing the SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY update here break
-the existing freq0/min_freq sysfs ABI for values below rpe_freq?
-
-Since commit dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel
-GPUs"), writing min_freq < rpe_freq disabled RPe so admin minimum and
-fixed-frequency (max_freq <=3D min_freq) requests below rpe_freq took effec=
-t.
-With pc->ignore_eff_freq defaulting to false, existing tools writing a
-lower min_freq now get a successful write return while GuC keeps the
-effective minimum pinned at rpe_freq.
-
-DOC: Xe GT Frequency Management in drivers/gpu/drm/xe/xe_gt_freq.c is also
-not updated to document ignore_eff_freq or note that max <=3D min no longer
-acts as a fixed-frequency request below rpe_freq by default.
-
-> @@ -615,7 +623,10 @@ static int xe_guc_pc_get_min_freq_locked(struct xe_g=
-uc_pc *pc, u32 *freq)
-> =20
->  	/* In the middle of a temporary freq cap, return stashed or min freq */
->  	if (pc->mert_freq_cap_active) {
-> -		*freq =3D pc->user_requested_min ?: pc->stashed_min_freq;
-> +		u32 min =3D pc->user_requested_min ?: pc->stashed_min_freq;
 > +
-> +		/* Return what GuC would report based on ignore_eff_freq */
-> +		*freq =3D !pc->ignore_eff_freq ? max(min, xe_guc_pc_get_rpe_freq(pc)) =
-: min;
->  		return 0;
->  	}
-
-[Severity: Medium]
-Can this synthetic RPe elevation corrupt pc->stashed_min_freq across a
-D3cold runtime suspend/resume cycle?
-
-If xe_guc_pc_restore_stashed_freq() fails on a platform with Wa_22019338487,
-callers such as xe_device_probe() and do_gt_restart() ignore the error from
-xe_gt_sanitize_freq() and leave pc->mert_freq_cap_active true.  On D3cold
-runtime suspend, xe_pm_runtime_suspend() calls xe_gt_suspend() directly
-without calling xe_guc_pc_stop(), so pc->mert_freq_cap_active is still true
-when resume reaches pc_set_mert_freq_cap().
-
-pc_set_mert_freq_cap() then calls xe_guc_pc_get_min_freq_locked() to stash
-the underlying minimum, which hits this branch instead of querying GuC and
-overwrites pc->stashed_min_freq with the RPe-elevated value.  Once
-xe_guc_pc_restore_stashed_freq() programs that stashed value as GuC's
-global minimum, setting ignore_eff_freq to 1 can no longer lower min_freq
-below RPe.  Clearing pc->mert_freq_cap_active in pc_init_freqs() (or
-calling xe_guc_pc_stop() during D3cold suspend) would avoid this.
-
-[ ... ]
-
-> @@ -1103,12 +1123,23 @@ void xe_guc_pc_remove_flush_freq_limit(struct xe_=
-guc_pc *pc)
->  static int pc_set_mert_freq_cap(struct xe_guc_pc *pc)
+>  static void xe_ggtt_set_pte_and_flush(struct xe_ggtt *ggtt, u64 addr, u64 pte)
 >  {
->  	int ret;
-> +	u32 mert_freq_cap;
-> =20
->  	if (!XE_GT_WA(pc_to_gt(pc), 22019338487))
->  		return 0;
-> =20
->  	guard(mutex)(&pc->freq_lock);
-> =20
-> +	/*
-> +	 * Disable the RPe floor so the min queried below reflects the real
-> +	 * underlying minimum (RPn or user_requested_min) instead of a value
-> +	 * GuC may have elevated to RPe. This stays disabled until
-> +	 * xe_guc_pc_restore_stashed_freq() reinstates it.
-> +	 */
-> +	ret =3D pc_set_ignore_eff_freq(pc, 1);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * Get updated min/max and stash them.
->  	 */
-> @@ -1121,7 +1152,9 @@ static int pc_set_mert_freq_cap(struct xe_guc_pc *p=
-c)
->  	/*
->  	 * Ensure min and max are bound by MERT_FREQ_CAP until driver loads.
->  	 */
-> -	ret =3D pc_set_min_freq(pc, min(xe_guc_pc_get_rpe_freq(pc), pc_max_freq=
-_cap(pc)));
-> +	mert_freq_cap =3D min(xe_guc_pc_get_rpe_freq(pc), pc_max_freq_cap(pc));
-> +
-> +	ret =3D pc_set_min_freq(pc, mert_freq_cap);
->  	if (!ret)
->  		ret =3D pc_set_max_freq(pc, min(pc->rp0_freq, pc_max_freq_cap(pc)));
-
-[Severity: Low]
-If querying or programming the frequencies fails after
-pc_set_ignore_eff_freq(pc, 1), does this leave GuC with RPe disabled while
-pc->ignore_eff_freq stays false?
-
-Because pc->mert_freq_cap_active remains false on error,
-xe_guc_pc_restore_stashed_freq() will not reinstate the saved setting.  On
-non-fatal resume paths such as xe_device_resume() (when !flr) or a canceled
-D3cold runtime suspend in xe_pci_runtime_suspend(), pc_init_freqs() has
-already set pc->freq_ready =3D true, leaving the device live with sysfs
-reporting ignore_eff_freq as 0 while GuC ignores RPe.  Restoring
-pc_set_ignore_eff_freq(pc, pc->ignore_eff_freq) on the error path would
-keep them in sync.
-
-> @@ -1153,9 +1186,11 @@ int xe_guc_pc_restore_stashed_freq(struct xe_guc_p=
-c *pc)
-> =20
->  	/* Apply any user min/max request made while the cap was active, else t=
-he stash. */
->  	ret =3D pc_set_max_freq(pc, pc->user_requested_max ?: pc->stashed_max_f=
-req);
-> -
->  	if (!ret)
->  		ret =3D pc_set_min_freq(pc, pc->user_requested_min ?: pc->stashed_min_=
-freq);
-> +	/* Restore ignore_eff_freq override from pc_set_mert_freq_cap(). */
-> +	if (!ret)
-> +		ret =3D pc_set_ignore_eff_freq(pc, pc->ignore_eff_freq);
->  	if (!ret)
->  		pc->mert_freq_cap_active =3D false;
-
-[Severity: Medium]
-If pc_set_ignore_eff_freq() (or pc_set_min_freq()) fails after
-pc_set_max_freq() succeeds, does pc->mert_freq_cap_active stay stuck true?
-
-Every caller invokes xe_guc_pc_restore_stashed_freq() via
-xe_gt_sanitize_freq() (xe_device_probe(), gsc_work(), and do_gt_restart())
-and discards the return value without retrying.  While
-pc->mert_freq_cap_active remains stuck true, subsequent sysfs writes to
-min_freq, max_freq, and ignore_eff_freq silently skip GuC updates and
-return success, while min_freq and max_freq reads return cached values
-instead of querying GuC.
-
-[ ... ]
-
-> @@ -1211,6 +1251,32 @@ static int pc_action_set_strategy(struct xe_guc_pc=
- *pc, u32 val)
->  	return ret;
+>  	xe_ggtt_set_pte(ggtt, addr, pte);
+> @@ -493,14 +498,22 @@ static bool ggtt_needs_low_4m_wa(struct xe_ggtt *ggtt)
+>  	       xe_gt_has_multi_queue(tile->primary_gt);
 >  }
-> =20
-> +int xe_guc_pc_set_ignore_eff_freq(struct xe_guc_pc *pc, u32 val)
+>  
+> +/* Wa_14028597154: the top 4MB chunk of the VF GGTT range is not usable */
+> +static void ggtt_init_vf_low_4m(struct xe_ggtt *ggtt, u64 start, u64 size)
 > +{
-> +	int ret =3D 0;
+> +	ggtt_init_ranges(ggtt, start, size, size - SZ_4M, 0);
+> +}
 > +
-> +	guard(mutex)(&pc->freq_lock);
+>  static void ggtt_init_generic(struct xe_ggtt *ggtt, u64 start, u64 size)
+>  {
+>  	struct xe_device *xe = tile_to_xe(ggtt->tile);
+>  
+> -	if (!IS_SRIOV_PF(xe))
+> -		ggtt_init_native(ggtt, start, size);
+> -	else
+> +	if (IS_SRIOV_PF(xe))
+>  		ggtt_init_shared(ggtt, start, size);
+> +	else if (IS_SRIOV_VF(xe) && ggtt_needs_low_4m_wa(ggtt))
+> +		ggtt_init_vf_low_4m(ggtt, start, size);
+> +	else
+> +		ggtt_init_native(ggtt, start, size);
+>  
+>  	xe_tile_info(ggtt->tile, "GGTT usable %#llx-%#llx = %lluK\n",
+>  		     ggtt->start, ggtt->start + ggtt->size - 1,
+> @@ -521,6 +534,39 @@ int xe_ggtt_init_kunit(struct xe_ggtt *ggtt, u32 start, u32 size)
+>  }
+>  EXPORT_SYMBOL_IF_KUNIT(xe_ggtt_init_kunit);
+>  
+> +/*
+> + * Wa_14028597154: the PF provisions VF GGTT ranges 4MB aligned, above 4MB and
+> + * of at least 8MB, and assigns the matching low-4MB PTEs to the VF. The VF can
+> + * only modify these PTEs if the PF has assigned them, so write a non-present
+> + * test PTE to each of them, read it back and restore the previous value.
+> + */
+> +static bool ggtt_vf_low_4m_usable(struct xe_ggtt *ggtt, u64 start, u64 size)
+> +{
+> +	u64 mask = XE_PAGE_ADDR_MASK(XE_PTE_SHIFT);
+> +	u64 va;
 > +
-> +	/* Might be in the middle of a gt reset */
-> +	if (!pc->freq_ready)
-> +		return -EAGAIN;
+> +	if (start < SZ_4M || size < SZ_8M || !IS_ALIGNED(start | size, SZ_4M))
+> +		return false;
 > +
-> +	if (!pc->mert_freq_cap_active) {
-> +		/*
-> +		 * If ignore_eff_freq =3D=3D 0, GuC elevates min_freq to RPe when
-> +		 * enabled, and resets it back to the previously set min when
-> +		 * disabled (ignore_eff_freq =3D=3D 1), so no explicit set_min_freq
-> +		 * request is needed here.
-> +		 */
-> +		ret =3D pc_set_ignore_eff_freq(pc, val);
+> +	for (va = start; va < start + size; va += SZ_4M) {
+> +		u64 __iomem *pte = &ggtt->gsm[(va >> 10) >> XE_PTE_SHIFT];
+> +		u64 old = readq(pte);
+> +		u64 test = (old & mask) == XE_PAGE_SIZE ? 2 * XE_PAGE_SIZE : XE_PAGE_SIZE;
+> +		bool written;
+> +
+> +		writeq(test, pte);
+> +		ggtt_flush_pte_writes(ggtt);
+> +		written = (readq(pte) & mask) == test;
+> +		writeq(old, pte);
+> +		ggtt_flush_pte_writes(ggtt);
+> +
+> +		if (!written)
+> +			return false;
 > +	}
 > +
-> +	if (!ret)
-> +		pc->ignore_eff_freq =3D val;
-> +
-> +	return ret;
+> +	return true;
 > +}
-
-[Severity: Medium]
-Does setting SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY to 1 without also
-sending SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ actually lower GuC's
-minimum frequency on GuC 70.x firmware?
-
-Commit 28e671114fb0 ("drm/i915/guc/slpc: Restore efficient freq earlier")
-noted that GuC does not bring min_freq back down to RPn on its own when
-SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY is set to 1, so i915 follows it
-with an explicit min frequency update:
-
-drivers/gpu/drm/i915/gt/uc/intel_guc_slpc.c:intel_guc_slpc_set_ignore_eff_f=
-req() {
-	...
-		/* Set min to RPn when we disable efficient freq */
-		if (val)
-			ret =3D slpc_set_param(slpc,
-					     SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ,
-					     slpc->min_freq);
-	...
-}
-
-Because xe loads the same i915/*_guc_70.bin firmware family without
-requiring a newer minor version (full_ver_required is false in
-xe_uc_fw_check_version_requirements()), relying on GuC to lower min_freq
-automatically can leave min_freq stuck at RPe here, after GT reset/resume
-in pc_init_freqs() (which restores ignore_eff_freq after
-pc_adjust_requested_freq()), and when pc_adjust_freq_bounds() or
-pc_set_mert_freq_cap() queries the underlying minimum right after disabling
-RPe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204014137.2470=
-389-3-vinay.belgaumkar@intel.com?part=3D2
+> +
+>  static void dev_fini_ggtt(void *arg)
+>  {
+>  	struct xe_ggtt *ggtt = arg;
+> @@ -563,6 +609,18 @@ int xe_ggtt_init_early(struct xe_ggtt *ggtt)
+>  	else
+>  		ggtt->pt_ops = &xelp_pt_ops;
+>  
+> +	/*
+> +	 * Wa_14028597154: multi-queue is not used yet, so if the WA can't be
+> +	 * applied to the VF GGTT range, don't use multi-queue on the VF.
+> +	 */
+> +	if (IS_SRIOV_VF(xe) && ggtt_needs_low_4m_wa(ggtt) &&
+> +	    !ggtt_vf_low_4m_usable(ggtt, ggtt_start, ggtt_size)) {
+> +		xe_tile_warn(ggtt->tile,
+> +			     "Wa_14028597154 can't be applied to GGTT %#llx-%#llx, disabling multi-queue\n",
+> +			     ggtt_start, ggtt_start + ggtt_size - 1);
+> +		xe_gt_disable_multi_queue(ggtt->tile->primary_gt);
+> +	}
+> +
+>  	ggtt->wq = alloc_workqueue("xe-ggtt-wq", WQ_MEM_RECLAIM | WQ_PERCPU, 0);
+>  	if (!ggtt->wq)
+>  		return -ENOMEM;
+> @@ -581,6 +639,14 @@ ALLOW_ERROR_INJECTION(xe_ggtt_init_early, ERRNO); /* See xe_pci_probe() */
+>  static void xe_ggtt_invalidate(struct xe_ggtt *ggtt);
+>  static void xe_ggtt_invalidate_engine(struct xe_ggtt *ggtt);
+>  
+> +static u64 ggtt_get_low_4m_pte(struct xe_ggtt *ggtt, u64 addr)
+> +{
+> +	xe_tile_assert(ggtt->tile, addr >= XE_PAGE_SIZE && addr < SZ_4M);
+> +	xe_tile_assert(ggtt->tile, !(addr & XE_PTE_MASK));
+> +
+> +	return readq(&ggtt->gsm[addr >> XE_PTE_SHIFT]);
+> +}
+> +
+>  /*
+>   * Return the low-4MB PTEs of the VF chunks in [start, start + size) to the PF
+>   * dummy page. Chunks not assigned to a VF are left alone, so releasing a PF
+> @@ -662,8 +728,42 @@ static u64 ggtt_low_4m_hole_start(struct xe_ggtt *ggtt, u64 hole_start)
+>  	return hole_start + SZ_4M;
+>  }
+>  
+> +/*
+> + * Map the VF dummy page into the low-4MB PTEs matching the whole VF GGTT
+> + * range from @start. The VF can only modify them if the PF has assigned them
+> + * to it, so read them back to verify the mapping.
+> + */
+> +static int ggtt_vf_map_low_4m_locked(struct xe_ggtt *ggtt, u64 start)
+> +{
+> +	u64 mask = XE_PAGE_ADDR_MASK(XE_PTE_SHIFT) | XE_PAGE_PRESENT;
+> +	u64 end = start + ggtt->full_size;
+> +	u64 va;
+> +
+> +	xe_tile_assert(ggtt->tile, IS_SRIOV_VF(tile_to_xe(ggtt->tile)));
+> +	xe_tile_assert(ggtt->tile, ggtt->low_4m_pte);
+> +	lockdep_assert_held(&ggtt->lock);
+> +
+> +	if (start < SZ_4M || !IS_ALIGNED(start | ggtt->full_size, SZ_4M))
+> +		return -ERANGE;
+> +
+> +	for (va = start; va < end; va += SZ_4M)
+> +		ggtt_set_low_4m_pte(ggtt, va >> 10, ggtt->low_4m_pte);
+> +
+> +	ggtt_flush_pte_writes(ggtt);
+> +
+> +	for (va = start; va < end; va += SZ_4M) {
+> +		u64 pte = ggtt_get_low_4m_pte(ggtt, va >> 10);
+> +
+> +		if ((pte & mask) != (ggtt->low_4m_pte & mask))
+> +			return -EPERM;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static void ggtt_restore_low_4m_locked(struct xe_ggtt *ggtt)
+>  {
+> +	struct xe_device *xe = tile_to_xe(ggtt->tile);
+>  	u64 low_start = max_t(u64, ALIGN_DOWN(ggtt->start, SZ_4M) >> 10,
+>  			      XE_PAGE_SIZE);
+>  	u64 low_end = min_t(u64,
+> @@ -676,6 +776,14 @@ static void ggtt_restore_low_4m_locked(struct xe_ggtt *ggtt)
+>  	if (!ggtt->low_4m_pte)
+>  		return;
+>  
+> +	/* A VF only owns the low-4MB PTEs matching its own GGTT range */
+> +	if (IS_SRIOV_VF(xe)) {
+> +		if (ggtt_vf_map_low_4m_locked(ggtt, ggtt->start))
+> +			xe_tile_err(ggtt->tile,
+> +				    "Failed to restore low-4MB GGTT PTEs for Wa_14028597154\n");
+> +		return;
+> +	}
+> +
+>  	for (addr = low_start; addr < low_end; addr += XE_PAGE_SIZE) {
+>  		if (test_bit(addr >> XE_PTE_SHIFT, ggtt->vf_chunks))
+>  			continue;
+> @@ -694,16 +802,9 @@ static int ggtt_map_low_4m_wa(struct xe_ggtt *ggtt)
+>  	struct xe_device *xe = tile_to_xe(tile);
+>  	u16 pat_index = xe_cache_pat_idx(xe, XE_CACHE_WB);
+>  	struct xe_bo *bo;
+> +	int err = 0;
+>  	u64 pte;
+>  
+> -	/*
+> -	 * TODO: SR-IOV VF support for Wa_14028597154 is deferred to a follow-up
+> -	 * (requires PF 4MB-aligned VF GGTT provisioning, low-4MB VFID PTE
+> -	 * assignment, and VF dummy-page mapping).
+> -	 */
+> -	if (IS_SRIOV_VF(xe))
+> -		return 0;
+> -
+>  	if (!ggtt_needs_low_4m_wa(ggtt))
+>  		return 0;
+>  
+> @@ -716,7 +817,21 @@ static int ggtt_map_low_4m_wa(struct xe_ggtt *ggtt)
+>  
+>  	scoped_guard(mutex, &ggtt->lock) {
+>  		ggtt->low_4m_pte = pte;
+> -		ggtt_restore_low_4m_locked(ggtt);
+> +		if (IS_SRIOV_VF(xe))
+> +			err = ggtt_vf_map_low_4m_locked(ggtt, ggtt->start);
+> +		else
+> +			ggtt_restore_low_4m_locked(ggtt);
+> +		if (err)
+> +			ggtt->low_4m_pte = 0;
+> +	}
+> +
+> +	/* Multi-queue is not used yet, so the VF can still go without it */
+> +	if (err) {
+> +		xe_tile_warn(tile,
+> +			     "Low-4MB GGTT range %#llx-%#llx not writable, disabling multi-queue (%pe)\n",
+> +			     ggtt->start >> 10,
+> +			     ((ggtt->start + ggtt->full_size) >> 10) - 1, ERR_PTR(err));
+> +		xe_gt_disable_multi_queue(tile->primary_gt);
+>  	}
+>  
+>  	return 0;
+> @@ -839,6 +954,11 @@ int xe_ggtt_init(struct xe_ggtt *ggtt)
+>  	struct xe_device *xe = tile_to_xe(ggtt->tile);
+>  	int err;
+>  
+> +	/* Before scratch, as the VF may disable multi-queue here */
+> +	err = ggtt_map_low_4m_wa(ggtt);
+> +	if (err)
+> +		return err;
+> +
+>  	/*
+>  	 * Multi-queue misses engine GGTT TLB invalidations (GuC lite-restore
+>  	 * skips the full context restore), so skip scratch: a stale translation
+> @@ -868,10 +988,6 @@ int xe_ggtt_init(struct xe_ggtt *ggtt)
+>  			      xe_bo_size(ggtt->scratch));
+>  	}
+>  
+> -	err = ggtt_map_low_4m_wa(ggtt);
+> -	if (err)
+> -		goto err;
+> -
+>  	/* Also invalidates GGTT TLBs for the low 4MB entries above */
+>  	xe_ggtt_initial_clear(ggtt);
+>  
+> @@ -945,23 +1061,48 @@ static void xe_ggtt_invalidate_engine(struct xe_ggtt *ggtt)
+>   * Ensure that all struct &xe_ggtt_node are moved to the @new_start base address
+>   * by changing the base offset of the GGTT.
+>   *
+> - * This function may be called multiple times during recovery, but if
+> - * @new_start is unchanged from the current base, it's a noop.
+> + * This function may be called multiple times during recovery. If @new_start
+> + * is unchanged from the current base, the nodes stay where they are.
+> + *
+> + * When Wa_14028597154 is applied, the low-4MB PTEs matching the VF GGTT range
+> + * are mapped to the VF dummy page again on every call, even if the base is
+> + * unchanged, as they are not migrated with the VF.
+>   *
+>   * @new_start should be a value between the WOPCM size and #GUC_GGTT_TOP. VFs
+>   * don't have access to the WOPCM size so we can't test against that.
+> + *
+> + * Return: 0 on success or a negative error code if the low-4MB PTEs for the
+> + * new range can't be mapped, in which case the nodes are not moved.
+>   */
+> -void xe_ggtt_shift_nodes(struct xe_ggtt *ggtt, u64 new_start)
+> +int xe_ggtt_shift_nodes(struct xe_ggtt *ggtt, u64 new_start)
+>  {
+> +	int err;
+> +
+>  	guard(mutex)(&ggtt->lock);
+>  
+> -	xe_tile_assert(ggtt->tile, new_start + ggtt->size <= GUC_GGTT_TOP);
+> +	xe_tile_assert(ggtt->tile, new_start + ggtt->full_size <= GUC_GGTT_TOP);
+>  #ifdef CONFIG_PCI_IOV
+>  	xe_tile_assert(ggtt->tile, ggtt->shareable_size == 0);
+>  #endif
+>  
+> +	/*
+> +	 * Wa_14028597154: the low-4MB PTEs lie outside the VF GGTT range, so no
+> +	 * node covers them and they are not migrated with the VF. Map them again.
+> +	 */
+> +	if (ggtt->low_4m_pte) {
+> +		err = ggtt_vf_map_low_4m_locked(ggtt, new_start);
+> +		if (err) {
+> +			xe_tile_err(ggtt->tile,
+> +				    "Failed to map low-4MB GGTT PTEs for Wa_14028597154 (%pe)\n",
+> +				    ERR_PTR(err));
+> +			return err;
+> +		}
+> +	}
+> +
+>  	/* pairs with READ_ONCE in xe_ggtt_node_addr() */
+>  	WRITE_ONCE(ggtt->start, new_start);
+> +
+> +	return 0;
+>  }
+>  
+>  static int ggtt_insert_node_in_range_locked(struct xe_ggtt_node *node, u32 size,
+> diff --git a/drivers/gpu/drm/xe/xe_ggtt.h b/drivers/gpu/drm/xe/xe_ggtt.h
+> index 7b5221d6f733d..22cf19d2b8eb2 100644
+> --- a/drivers/gpu/drm/xe/xe_ggtt.h
+> +++ b/drivers/gpu/drm/xe/xe_ggtt.h
+> @@ -20,7 +20,7 @@ int xe_ggtt_init(struct xe_ggtt *ggtt);
+>  void xe_ggtt_resume(struct xe_ggtt *ggtt);
+>  bool xe_ggtt_has_low_4m_wa(struct xe_ggtt *ggtt);
+>  
+> -void xe_ggtt_shift_nodes(struct xe_ggtt *ggtt, u64 new_base);
+> +int xe_ggtt_shift_nodes(struct xe_ggtt *ggtt, u64 new_base);
+>  u64 xe_ggtt_start(struct xe_ggtt *ggtt);
+>  u64 xe_ggtt_size(struct xe_ggtt *ggtt);
+>  
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+> index 6cad30e4a892b..f28af714e7849 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+> @@ -10,6 +10,8 @@
+>  #include <drm/drm_managed.h>
+>  #include <drm/drm_print.h>
+>  
+> +#include <generated/xe_wa_oob.h>
+> +
+>  #include "abi/guc_actions_sriov_abi.h"
+>  #include "abi/guc_communication_mmio_abi.h"
+>  #include "abi/guc_klvs_abi.h"
+> @@ -38,6 +40,7 @@
+>  #include "xe_tile_sriov_vf.h"
+>  #include "xe_tlb_inval.h"
+>  #include "xe_uc_fw.h"
+> +#include "xe_wa.h"
+>  #include "xe_wedge.h"
+>  
+>  #define make_u64_from_u32(hi, lo) ((u64)((u64)(u32)(hi) << 32 | (u32)(lo)))
+> @@ -535,9 +538,12 @@ static int vf_get_ggtt_info(struct xe_gt *gt)
+>  	 * xe_ggtt_shift_nodes() may be called multiple times for each migration,
+>  	 * but will be a noop if the base is unchanged.
+>  	 */
+> -	xe_ggtt_shift_nodes(tile->mem.ggtt, start);
+> +	err = xe_ggtt_shift_nodes(tile->mem.ggtt, start);
+> +	if (err)
+> +		xe_gt_sriov_err(gt, "Failed to move GGTT to %#llx-%#llx (%pe)\n",
+> +				start, start + size - 1, ERR_PTR(err));
+>  
+> -	return 0;
+> +	return err;
+>  }
+>  
+>  static int vf_get_lmem_info(struct xe_gt *gt)
+> @@ -729,6 +735,23 @@ int xe_gt_sriov_vf_query_config(struct xe_gt *gt)
+>  	return 0;
+>  }
+>  
+> +/* Wa_14028597154: check that the PF has enabled the GuC part of the WA */
+> +static bool vf_low_4m_wa_enabled(struct xe_gt *gt)
+> +{
+> +	u32 key = GUC_FEATURE_KLV_DISABLE_PPHWSP_ACCESS_FOR_MULTIQ_SEM_TOKEN_64;
+> +	u32 enabled;
+> +	int err;
+> +
+> +	err = guc_action_query_single_klv32(&gt->uc.guc, key, &enabled);
+> +	if (err) {
+> +		xe_gt_sriov_dbg(gt, "Failed to query Wa_14028597154 status (%pe)\n",
+> +				ERR_PTR(err));
+> +		return false;
+> +	}
+> +
+> +	return enabled;
+> +}
+> +
+>  /**
+>   * xe_gt_sriov_vf_check_multi_queue() - Check if multi-queue is enabled in GuC.
+>   * @gt: the &xe_gt
+> @@ -737,6 +760,9 @@ int xe_gt_sriov_vf_query_config(struct xe_gt *gt)
+>   * Query the GuC and don't use multi-queue on the VF if it is disabled there.
+>   * If the GuC can't report it, assume multi-queue is enabled.
+>   *
+> + * If Wa_14028597154 applies, also don't use multi-queue if the GuC part of
+> + * the WA is not enabled.
+> + *
+>   * This function is for VF use only.
+>   */
+>  void xe_gt_sriov_vf_check_multi_queue(struct xe_gt *gt)
+> @@ -763,6 +789,13 @@ void xe_gt_sriov_vf_check_multi_queue(struct xe_gt *gt)
+>  	if (disabled) {
+>  		xe_gt_sriov_info(gt, "Multi-queue disabled by the PF\n");
+>  		xe_gt_disable_multi_queue(gt);
+> +		return;
+> +	}
+> +
+> +	if (XE_GT_WA(gt, 14028597154) && !vf_low_4m_wa_enabled(gt)) {
+> +		xe_gt_sriov_notice(gt,
+> +				   "Wa_14028597154 not enabled in GuC, disabling multi-queue\n");
+> +		xe_gt_disable_multi_queue(gt);
+>  	}
+>  }
+>  
+> -- 
+> 2.34.1
+> 
