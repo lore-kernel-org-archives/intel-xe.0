@@ -2,42 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBCB606A322
-	for <intel-xe@archiver.kernel.org>; Thu,  3 Dec 2026 23:59:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rv6vQyqG
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B017606A32D
+	for <intel-xe@archiver.kernel.org>; Fri,  4 Dec 2026 00:03:14 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 149B3112C85;
-	Thu,  3 Dec 2026 23:59:04 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2F60112C70
- for <intel-xe@lists.freedesktop.org>; Thu,  3 Dec 2026 23:58:57 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6AABE414C8;
- Thu,  3 Dec 2026 23:58:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B21D1F000C2;
- Thu,  3 Dec 2026 23:58:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796342337;
- bh=GB5kFDNeOCHNyu6YGud9FrcCwAIrptz45ghcuD6FSvo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Rv6vQyqGr3dVwAEZZczB75C7H8TNKDQW9Px2KOiV3fI+JK/w0TNoWCPL7rp+/pCqk
- CP7nEBnbA8u0GqixEjFvO8Pk/onuNsqvn6mXKhSdgnHhZAt8sQ8rX6NtTqNQ0l1Y+u
- I0TiP8wwQNMjipEctmxR3VOkUvOQ54pfqZMbpEVTA41IKdLzXZPPsJAucfKEVQnmzh
- 0gwbrkEV4ODnQOntMLT+Z5CSclgSLGXHLbrC2LNTiQ/hlhxa7jUXCqv0wJyxEnD24P
- u1WzEGWW7NCxR8GUhXwJkbQo8KGLlKn1ZIVLFrPsNMga6FLpQn0f9k/lYWGtCfsl1R
- oajdwgNhIUQFA==
-Message-ID: <sashiko-outbox-248796@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/xe: Add enable_media module parameter
-To: "Stuart Summers" <stuart.summers@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id F32E210EBA9;
+	Fri,  4 Dec 2026 00:03:13 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AEB69112BB1;
+ Fri,  4 Dec 2026 00:03:12 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============3785488085602570050=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Apply_Wa=5F14028597154_to_S?=
+ =?utf-8?q?R-IOV_VF_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: =?utf-8?q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261203232859.321380-5-stuart.summers@intel.com>
-References: <20261203232859.321380-4-stuart.summers@intel.com>
- <20261203232859.321380-5-stuart.summers@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 23:58:56 +0000
+Date: Fri, 04 Dec 2026 00:03:12 -0000
+Message-ID: <179634259270.38337.17425198968595694527@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261203231835.437637-1-piotr.piorkowski@intel.com>
+In-Reply-To: <20261203231835.437637-1-piotr.piorkowski@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,78 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe: alloc_media_gt() suppresses Media GT disabled log on
-  SR-IOV VFs
---
+--===============3785488085602570050==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 70b923e02e002693479f5778516b2b12abe532d5
-Author: Stuart Summers <stuart.summers@intel.com>
+== Series Details ==
 
-drm/xe: Add enable_media module parameter
+Series: Apply Wa_14028597154 to SR-IOV VF (rev3)
+URL   : https://patchwork.freedesktop.org/series/180447/
+State : success
 
-This commit adds a tri-state enable_media module parameter and latches
-the combined modparam and configfs decision into xe->info.media_allowed
-during early probe.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-> index 3f61d3eec2e2c..4e464ba3bbee8 100644
-> --- a/drivers/gpu/drm/xe/xe_pci.c
-> +++ b/drivers/gpu/drm/xe/xe_pci.c
-> @@ -652,7 +652,7 @@ static int read_gmdid(struct xe_device *xe, enum xe_g=
-mdid_type type, u32 *ver, u
->  		int err;
-> =20
->  		/* Don't try to read media ver if media GT is not allowed */
-> -		if (type =3D=3D GMDID_MEDIA && !xe_configfs_media_gt_allowed(to_pci_de=
-v(xe->drm.dev))) {
-> +		if (type =3D=3D GMDID_MEDIA && !xe_device_media_allowed(xe)) {
->  			*ver =3D *revid =3D 0;
->  			return 0;
->  		}
+CI Bug Log - changes from xe-6292-eb69f50b19853224b27973de6286c9abf9f928af_BAT -> xe-pw-180447v3_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -962,13 +977,13 @@ static struct xe_gt *alloc_media_gt(struct xe_tile =
-*tile,
->  	struct xe_device *xe =3D tile_to_xe(tile);
->  	struct xe_gt *gt;
-> =20
-> -	if (!xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
-> -		xe_tile_info(tile, "Media GT disabled via configfs\n");
-> +	if (MEDIA_VER(xe) < 13 || !media_desc)
->  		return NULL;
-> -	}
-> =20
-> -	if (MEDIA_VER(xe) < 13 || !media_desc)
-> +	if (!xe_device_media_allowed(xe)) {
-> +		xe_tile_info(tile, "Media GT disabled\n");
->  		return NULL;
-> +	}
-> =20
->  	gt =3D xe_gt_alloc(tile);
->  	if (IS_ERR(gt))
+  **SUCCESS**
 
-[Severity: Low]
-Does reordering these checks suppress the "Media GT disabled" log message
-on SR-IOV VFs?
+  No regressions found.
 
-When media is disallowed on a VF, read_gmdid() returns *ver =3D 0 for
-GMDID_MEDIA, leaving MEDIA_VER(xe) =3D=3D 0 and media_desc =3D=3D NULL.
-alloc_media_gt() then returns early before xe_tile_info(), so VF logs can
-no longer distinguish disabled media from hardware without a media GT.
+  
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203232859.3213=
-80-4-stuart.summers@intel.com?part=3D1
+Participating hosts (13 -> 13)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6292-eb69f50b19853224b27973de6286c9abf9f928af -> xe-pw-180447v3
+
+  IGT_9224: 9224
+  xe-6292-eb69f50b19853224b27973de6286c9abf9f928af: eb69f50b19853224b27973de6286c9abf9f928af
+  xe-pw-180447v3: 180447v3
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180447v3/index.html
+
+--===============3785488085602570050==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Apply Wa_14028597154 to SR-IOV VF (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180447/">https://patchwork.freedesktop.org/series/180447/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180447v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180447v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6292-eb69f50b19853224b27973de6286c9abf9f928af_BAT -&gt; xe-pw-180447v3_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6292-eb69f50b19853224b27973de6286c9abf9f928af -&gt; xe-pw-180447v3</li>
+</ul>
+<p>IGT_9224: 9224<br />
+  xe-6292-eb69f50b19853224b27973de6286c9abf9f928af: eb69f50b19853224b27973de6286c9abf9f928af<br />
+  xe-pw-180447v3: 180447v3</p>
+
+</body>
+</html>
+
+--===============3785488085602570050==--
