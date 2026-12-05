@@ -2,93 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58548606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 13:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53366606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 13:52:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9jJiuye
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bYqyO9nx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C50910F31A;
-	Mon,  7 Dec 2026 13:52:18 +0000 (UTC)
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com
- [209.85.160.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B355910E3D8
- for <intel-xe@lists.freedesktop.org>; Sun,  6 Dec 2026 15:13:55 +0000 (UTC)
-Received: by mail-qt1-f171.google.com with SMTP id
- d75a77b69052e-53644ab1f7bso23139741cf.3
- for <intel-xe@lists.freedesktop.org>; Sun, 06 Dec 2026 07:13:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796570035; cv=none;
- d=google.com; s=arc-20260327;
- b=eO3vyC7zAoQ5s9MbA2944n98uT5ICFDkQT8HO4+nK7Hxl1F9SfwcfxXFT7TYSs8E9P
- F/qRoUPf9Ij5GWMykpDKOsPkvj0C1e/tmQTmfsoiMA04ccwFC/N+FfDxbHn2JoZLHpVG
- smkziYH5hk3+i7wXoP7ZT/nz5LoFeSRN8oDxxT5CtlfRLIdbkIchvSUdH9VYTdCQHqpu
- +DgTGGxzSoJ39giW08EkUfpqs83LQPbrai1S+Ek3zBvA+DYwEFS6QSM+RamMLnAFFQ8c
- VxLAc9oOSqkzOLiCABg+DfmOZBHD4rYUNHcP22+G1mB2gs3rxPEtoWMCJnkTGbHu5uGy
- Acqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
- fh=YxYRB+AyzrGU5WzKIIZGECF7vGAdfamzC0a2wMoy6Do=;
- b=O2K8xY0jOrlSzfzACyZV7W8b0uob1zHxushyt8u1ORMfLlEqizQ3d+v5wpcWTo1lRE
- DsioASQHmoEfOsipVojFLOJ7yFU79NKL3+r115uzy77IRVhaZetjjelXn8q7gIbQC/O1
- 7kTfmHN4LfBJCIj/9AlB85fU4HYMuRJ9MIt6Hl+i6T51AcmYi5f6eW1Z0nsPpuw9zWRX
- VXMfJKh+6gWyWcFoTIsQgLSpn4fnjHu5Ni7m7fFC+oBop8gqWDQyQWhznxPgZAjmLAMs
- ojG4w/tzrF6g2JqSCLH6m9UdcaBF33xhd0PxVZwFJV+eWF3IerNH8+8qvhT5e5ShvKd/
- +0xQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19D3610F322;
+	Mon,  7 Dec 2026 13:52:19 +0000 (UTC)
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
+ [74.125.82.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0E1710E224
+ for <intel-xe@lists.freedesktop.org>; Sat,  5 Dec 2026 02:46:25 +0000 (UTC)
+Received: by mail-dy1-f181.google.com with SMTP id
+ 5a478bee46e88-3866a784546so2216532eec.0
+ for <intel-xe@lists.freedesktop.org>; Fri, 04 Dec 2026 18:46:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796570035; x=1797174835; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
- b=k9jJiuyeMiOX+Q4+by8Di9qqA9B3JStymJH7OdoW84/8xMI7LEogdYUhYxOzya1fC1
- 8/JqxXLiTsGO3kVNhm/o3ULCIHdc+BOQgMugfj5eZQqg3tFlCqzJWh1/Q1iyfcQtn7gp
- vSuIY18sPYK/coYvj35cgwys+M7zDU77On8ldKC6JUaIEbyXfbPHq+zVls7AR1U4DIH1
- EHAQDcfi4fVNIH1XJgKsAeBqnK3rMX1PU4NlaLSn4k7utp70DZme4Go0AV64QyGCacOu
- qNWlV/PZ4dc0cr+r92EVBGzoOz84NNcj4vdhj8wXWwSNeTmZtbMFGx0aAmpyPaOeGE6f
- Nqiw==
+ d=gmail.com; s=20260707; t=1796438785; x=1797043585; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tJeM1LDKpteSy7COT2AjMXymZHOIzsPPf5LLQNpuR5c=;
+ b=bYqyO9nxoHKy2QTuc5bWd8QQtZv+bsPpmf7DRzaiQuug5TezI16w8x4f9JRYLTxG4B
+ z8qpTpssohODhcaH95ux38ObqFKW0H1UfxYdPedPsHqob1y07tjk/usDwrfIXv++UMIR
+ OP+eoeXnCM3QPtjDnuZegrZUQhPqRPqrhlmJDpdUTVn7IZLtDbavx0GpW0UkbA/EPn58
+ anJaVfcfLwWG3AxW1z8efb0zLYtTske72rb+c1AOxFeSbxA7Is+v5x0fYwvxQtD9LRvj
+ g3d0xASnvOYaQ05dVFiADZTvB2NE/r8nBxaQcO7GLhzp11RHtnrESMESLvaa+Ya1E/vB
+ aT1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796570035; x=1797174835;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
- b=PdmC4XGdKJ+UnwPtdmbvZ23KUmWO51pTbXbIQmVuoOcO71oYvuZ8CVqcVJ5nrJ2ykH
- LTR7CQTQjlp3/CiChhdKqndOUTO6JqP2/hb+hTaYi724O+7tPa1RPbFPDmfQTaPWOP1R
- EB853/Al+BUPTr8ZKOlsBYnXDOk/t0c7ZAYa4ns3aacvRL+2p8KqSX0jOtb+Hsxw017g
- F0x/IT7kS4sjU9+loxtl3t96APfa7rqlAwQLFQ5WKXiN9PCkiPC5FykxL5sQ3iAHGzJu
- WYjrt2DbjlAuA1kS8a+VdfWDMFmeyI2O6n+xJTjzfbVc2c1zgwaSzkxSNiwFLdc4Irfq
- rZwA==
+ d=1e100.net; s=20260707; t=1796438785; x=1797043585;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=tJeM1LDKpteSy7COT2AjMXymZHOIzsPPf5LLQNpuR5c=;
+ b=2jvFaF+0W46S26wsILJHakagEZfDXq5+wipmOviMQ5F7N29k/mjYvYxEZdmxHYE12I
+ MJhx136ED3/MFoFvbD6n7e8czT76D5iw1D77i4yV3sPINmp4Kinaz1hqvylrYNdWpqRS
+ 7M3yOMDeKtl9SKyf3y/Vpwb9F3yw8/Z4GH+l8Du0FRixJj3oeVm4K2nPbbiyA/A1VnG6
+ rN2ip6mF7UdX9XgxdJhtjHz975xzSKS06s7KhyCnoX59loKpTNNp1m2ql0A2q2RDKSxr
+ 8Y6fXdpUbReqxVnj1Ptp9SLNnFzgVbQYYgjkSamiomIJjhMRWYkesQ/ntJHpMFUTWBCs
+ p8/Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErH7H+DSMbPi9lmjdirdtrI4H26eTfotpDKTLskW2dxARx1zPRmBeMjPbx72H8PTamW41JM+MRtMdg==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9iSGuDrEzPh12Ce+wzo1blnEw0D9olWw0FusRDhX3Yodeuc7/+
- BEmHQfkhQWik8V0DxZSBTo6uc/lzqD+escG47a+f2nIF6VuURNff00gzCSog1cc9oCG4RsSSuQ3
- jC7o3Ufnt4pVTXcGvV76U+OF77cIrq/0=
-X-Gm-Gg: AZFdTZd98WoMEJHBiONr5S04HhyDvkkbtLrvQMN4hrrpqz7cFl/I2isrgENd39CgopL
- ChKTBFzE4xd8E3ryim/CT1C4oFOBNWPeN1YADdLv0Z8v/PEjB7LIob26rtID95dyQ5599vTAwfM
- M93uOq7SHCnGJR/MpbRykIROP1Y/dVlcnQnQJxzI4fzlukh8LKtgidOuXiIyihYe/iHPXQlIqFX
- 1lzKy2aZfEQXxiuiflwcaKWlDlshRgGImxG/9m9SDFaVS52zvGAm82jr3gQ5chmVUKWQIHKsB7t
- iCxv33J7FwYBsuDvOkPYeFxggtHQZHBos5kzzTkeK/dtUwpUkwyb641KIqkj2tvBYkXrWcZp5AR
- ZgvdLXeoGQUmO/6LpqQ3UXcAMJmxzegdfSuntfdwNGDUpOi+PbPgSfsM48kNDetHToIIda5Zs09
- lGPQh9AEo+wN1jwmlukQ==
-X-Received: by 2002:a05:622a:5e0c:b0:533:972d:ff91 with SMTP id
- d75a77b69052e-55e3895bf9emr113567881cf.26.1796570034554; Sun, 06 Dec 2026
- 07:13:54 -0800 (PST)
+ AL+hErFyz34kbllLMS8gnDIVBcVJHhyJftnv0JE50mNDnGNtXw1ZB5yirMxt+xRdeHVusyrHtmZX7lQSqw==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGY6e6AhFCvDwAq+ZyZfeVDxcw3Y2M3t4POTyv3Xt41irIbZwai
+ 5YWU51b17Ijv78SZoAjptpkmx9BcuWh76/KvRRCMVj+poF4PPmq5JsGCF6V6L9OJbyfj
+X-Gm-Gg: AZFdTZerE0xcoeYCFcLcVdx/AvgcLz67VEZlWCuXqwcy1gaLE9yk+X0PvJFds6KtHPD
+ uaB02A7Qy87syp+ojFuYEjJk3p8bwFVDHjVNRglV9jqymLltybFMJAsxAYC3YcLKW/eix/o0b0+
+ jzVctD0oLennK5sd5UHZMdhRiR8YE22+3MHpyXDRR6CtckdgTlSfTf587jzUkrzTJlHNH6DmJHA
+ avDBJAuKhM5Xj4Kld/MfYIACtYP3JJ5lzra71Hwsknj7gbVcyZuXeG+wmIrcqoANH9wW6b+lqfk
+ 5hCHd6YysU7C0gGzDzu1jaCsomh4g4m/FPv1ldywxMlc6iSA3bALzOVmhiKB3ZUNzDbZcrHkEMF
+ WRkNiY112xTSgkz3CiHup5juBa08sfZGD891CzabKg7xoe7iH0QfAQJXLqEt/+77Xb6yfXVYDxV
+ Hx5ob3Keei9814wkyEg8tZisKzE61cVkN1WELTjxyWmzrjdPdrLSs2cpf9TllUj6tWDyhLd1apM
+ SR0vurmd1aY6np5LUE5f6sImxWJGkSb63OZndoAzAIxCmaJ7NOOiprwVSH/OEqSlE4zu/qi4sEM
+ mG4DKLdmvIiG9HzzGJABvMchHijUMNq1VLEL1Iu4aJ0kQ1N38/Sq1+24DcRB/yMsPr6WEg==
+X-Received: by 2002:a05:7301:1a:b0:386:959c:11ac with SMTP id
+ 5a478bee46e88-387520b1bb3mr3749622eec.6.1796438784734; 
+ Fri, 04 Dec 2026 18:46:24 -0800 (PST)
+Received: from cachyos-x8664 ([179.182.114.114])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-3875218bd23sm13276390eec.8.2026.12.04.18.46.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 18:46:24 -0800 (PST)
+From: Rogerio Lucas <rogeriolucas@gmail.com>
+To: Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Christian Koenig <christian.koenig@amd.com>
+Cc: Huang Rui <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org,
+ amd-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ regressions@lists.linux.dev
+Subject: [REGRESSION] drm/ttm/pool: amdgpu APU stalls in order-9 direct
+ reclaim since dd8dde5745ea
+Date: Fri,  4 Dec 2026 23:44:56 -0300
+Message-ID: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: ukw2d <kromerx@gmail.com>
-Date: Sun, 6 Dec 2026 18:13:43 +0300
-X-Gm-Features: Aa3M54oYmKV12ZkKTBR-4FxY1wUHTsbvLfUWhq6rnsmUeYFio1z8WHkrrqL-ULY
-Message-ID: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
-Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
-To: talesam@gmail.com
-Cc: matthew.brost@intel.com, thomas.hellstrom@linux.intel.com, 
- rodrigo.vivi@intel.com, daniele.ceraolospurio@intel.com, 
- jani.nikula@intel.com, julia.filipchuk@intel.com, stuart.summers@intel.com, 
- Navon John Lukose <navonjohnlukose@gmail.com>, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, regressions@lists.linux.dev, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 13:52:16 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -100,47 +89,133 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,LOTS_OF_MONEY,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tales,
+Hi,
 
-This patch makes every s2idle resume on my Arrow Lake laptop (Arc Pro
-130T/140T, 8086:7d51, GuC 70.53.0) about 2.1 s slower. The time is
-spent in xe_guc_ads_populate() for the media GT, which per the
-function_graph tracer takes ~2.08 s on each resume:
+Since dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders"),
+TTM allocates the beneficial order with __GFP_RETRY_MAYFAIL instead of
+__GFP_NORETRY. amdgpu sets that order to 2 MiB, and on an APU most BOs
+are system memory. Once compaction cannot form an order-9 block, each
+new BO sends the allocating task through direct reclaim and the
+reclaim/compaction retry loops instead of falling back to a smaller
+order.
 
-  $ 2075722 us } /* xe_guc_ads_populate [xe] */
-  $ 2096977 us } /* xe_guc_upload [xe] */
-  $ 2145782 us } /* xe_gt_resume [xe] */
+The code is unchanged in current mainline (2076c0591c1f) and in v7.3.5,
+v7.3.6 and v7.3.7.
 
-None of the functions it calls takes 50 ms or more, so it looks like the
-memset/fill of the ADS through the new uncached CPU mapping, not a wait
-on the hardware.
+Seen twice on the same machine (Ryzen 9 9950X3D, Radeon 610M driving the
+display, 96 GiB RAM, zram swap), once with each compositor. All kernels
+below are CachyOS distribution builds and run tainted (S, O and E in the
+November boots): clearcpuid=umip on the command line, and out-of-tree
+nvidia-open, vboxdrv and mt7925e modules. The RTX 5090 that nvidia-open
+drives has no display attached.
 
-xe pci_pm_resume, vanilla kernels, 3 resumes each:
+1. 7.3-rc4 (linux-cachyos-rc), KDE Plasma Wayland, after 13 days of
+   uptime. Zone Normal had no free order-9 block with about 38 GB
+   free, and window switching stalled. In 8 s, kwin_wayland,
+   plasmashell and Qt render threads entered direct reclaim at order 9
+   about 340 times.
 
-  v7.3 311-314 ms
-  v7.3.7 2420-2432 ms
-  v7.3.7 + revert c760e6b0cb7c 315-325 ms
+2. 7.3.5 (linux-cachyos), GNOME 51 Wayland. The mouse cursor freezes
+   for a few seconds at a time. Measured with a cargo build running:
+   perf record -e vmscan:mm_vmscan_direct_reclaim_begin -a for 15 s
+   gave 87 events from gnome-shell, every one with order=9
+   gfp_flags=0x386dc2. The gnome-shell cgroup memory.pressure "full"
+   grew by up to 514 ms in a one-second window. The compositor main
+   thread is not in D state: it runs inside reclaim and compaction,
+   which is why blocked-task tracing does not show it.
 
-The stable backport (c760e6b0cb7c) is in 7.3.y since v7.3.4, so stable
-users see this too.
+The 7.3-rc4 trace, recorded with perf -g, ends in:
 
-Your commit message says a CPU-WC mapping was equally effective against
-the stale G2H reads. That might avoid the slow ADS writes. I'm happy to
-test patches on this machine.
+  try_to_free_pages
+  __alloc_pages_slowpath
+  alloc_pages_node_noprof
+  __ttm_pool_alloc
+  ttm_pool_alloc
+  amdgpu_ttm_tt_populate
+  ttm_tt_populate
+  ttm_bo_populate
+  ttm_bo_handle_move_mem
+  ttm_bo_validate
+  ttm_bo_init_reserved
+  amdgpu_bo_create
+  amdgpu_bo_create_user
+  amdgpu_gem_create_ioctl
 
-Details, logs and trace:
-https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
+Measured on 7.3-rc6 (linux-cachyos-rc) with a test module that pins one
+page per pageblock of zone Normal, so compaction cannot form an order-9
+block, and then makes 64 order-9 allocations with the TTM flags without
+(NORETRY) and with (RETRY_MAYFAIL) the commit. Reclaim and swap are in
+4 KiB pages:
 
-#regzbot introduced: d5b0bf3f37f1
-#regzbot title: drm/xe: s2idle resume ~2.1 s slower on ARL since
-Wa_22016122933 (uncached ADS)
-#regzbot link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
+                  p50       max      direct   kswapd    swap
+                                     reclaim  reclaim   out
+  NORETRY         0.1 ms    9.9 ms   0        59258     0
+  RETRY_MAYFAIL   12.1 ms   103 ms   73184    605287    113491
+  NORETRY         0.0 ms    22.8 ms  0        3992      3405
+  RETRY_MAYFAIL   12.5 ms   321 ms   70817    1241209   96777
 
-Thanks, Vlad
+The retries got one 2 MiB page in 128 attempts.
+
+The difference comes from __alloc_pages_slowpath() in mm/page_alloc.c
+(same code in 2076c0591c1f and v7.3.7). A costly order tries direct
+compaction first, and with __GFP_NORETRY | __GFP_THISNODE it goes to
+nopage right after that single attempt, so TTM gets NULL and falls back
+to a smaller order. Without __GFP_NORETRY, and with
+__GFP_RETRY_MAYFAIL, the same allocation restores the default
+compaction priority and goes on to direct reclaim and the
+should_reclaim_retry() / should_compact_retry() loops before it fails.
+
+I found no earlier report of this for amdgpu. The same kind of stall
+was reported for xe in "Limit reclaim to avoid TTM desktop stutter
+under mem pressure" (March 2026). Patch 01 of "drm/ttm, drm/xe: Avoid
+foreground high-order reclaim and defragment sub-optimally backed BOs"
+(v6, 3 December) adds a beneficial_reclaim_backoff flag, but it is a
+no-op until a driver opts in, and only xe does. That is a 35-patch
+series under review, and 7.3 is affected now, so the revert follows as
+a reply, as the minimal fix for stable. If xe wants the retry, a
+per-pool opt-in would keep amdgpu APUs out of it.
+
+The revert is built into a linux-cachyos 7.3.6 kernel and booted here. A
+perf trace of kmem:mm_page_alloc at order 9, taken while a VA-API job
+runs on the amdgpu render node, shows the TTM allocation with
+__GFP_NORETRY set again:
+
+  GFP_HIGHUSER|__GFP_ZERO|__GFP_NOWARN|__GFP_RETRY_MAYFAIL|__GFP_NORETRY|
+  __GFP_NOMEMALLOC|__GFP_THISNODE
+
+That only checks the flags. With zone Normal showing no free order-9 or
+order-10 block (MemFree 3.4 GiB, 48 GiB available), the same VA-API job
+through the real TTM path ran four times in 3.03 to 3.21 s, with no direct
+reclaim event at any order, allocstall_normal +0 and pgsteal_direct +0 in
+every run. Two runs started with 0 free order-9 blocks, two with 61 and 240
+(the job itself frees some). There is no control run on the unpatched kernel
+in this state yet.
+
+On the same kernel, with cargo builds running (load average 16 to 20 on
+32 threads, MemAvailable 27 GiB, no free order-9 or order-10 block),
+the gnome-shell cgroup had no one-second window with a memory stall of
+150 ms or more in 34 minutes, and a 15 s perf trace of
+vmscan:mm_vmscan_direct_reclaim_begin showed no event at any order. On
+7.3.5 the same measurement logged 26 such windows in 3.5 h (worst
+1007 ms), with 534 allocstall_normal and 168 compact_stall events
+inside them, and the trace showed 87 order-9 direct reclaims from
+gnome-shell in 15 s. The two loads were not identical.
+
+That kernel then ran for 7 days of desktop use. The same measurement
+logged 15 such windows, 12 of them on one day. None had an allocation
+stall (allocstall_normal and allocstall_movable +0 in all 15, and 4
+compact_stall events in total), and each came with system-wide io
+pressure (139 to 715 ms of the same second) and file refaults.
+
+#regzbot introduced: dd8dde5745ea
+#regzbot title: drm/ttm/pool: amdgpu APU stalls in order-9 direct reclaim
+
+Thanks,
+Rogerio Lucas
