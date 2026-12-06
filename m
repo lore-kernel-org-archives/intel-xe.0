@@ -2,42 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C9B606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 13:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58548606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 13:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGQnW5Vr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9jJiuye
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D61EF10F39F;
-	Mon,  7 Dec 2026 13:48:28 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E377310F37B
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 13:48:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0A95A6212C;
- Mon,  7 Dec 2026 13:48:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A583D1F0093B;
- Mon,  7 Dec 2026 13:48:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796651301;
- bh=9ptphckCunLJ9gROxKEzRquGuTGGHOxcGF/4iRjFfuM=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=iGQnW5Vrpqe/GVgFMWHe5hARdEpKCpjPGXFc8kYPsaz26fur4Ipb5HVMkR5CbjT9T
- cuXFv4HbuLrmFu+SS5NBPMK34t/84Y79i/2+6Lj37J98/0G1oSg1XSfXE6444qS2qN
- 6NqfYLIwFUGsnJKObRrI0UgmvvmYRO2O3EF0VUcsddQXenQ2rlihc5uvsh1kJn0I4k
- IP9lcI23e27qrFboeBmSx9toff5QjqEiYDvwEVgcWfV2kGFoBOSWHAgsr4TggT+2M5
- D10vkMvZFCF1pkV9S/UbXHtsLuoO+4dNKyKZO6OS47wD0lwDZgH8RjDyUvALsQN4CV
- Ip6wt7pY6JAMA==
-Message-ID: <sashiko-outbox-254171@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] drm/xe/hw_engine_group: Fix resume racing a pending
- suspend
-To: "Bommu Krishnaiah" <krishnaiah.bommu@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207131740.449202-1-krishnaiah.bommu@intel.com>
-References: <20261207131740.449202-1-krishnaiah.bommu@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:48:21 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C50910F31A;
+	Mon,  7 Dec 2026 13:52:18 +0000 (UTC)
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com
+ [209.85.160.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B355910E3D8
+ for <intel-xe@lists.freedesktop.org>; Sun,  6 Dec 2026 15:13:55 +0000 (UTC)
+Received: by mail-qt1-f171.google.com with SMTP id
+ d75a77b69052e-53644ab1f7bso23139741cf.3
+ for <intel-xe@lists.freedesktop.org>; Sun, 06 Dec 2026 07:13:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796570035; cv=none;
+ d=google.com; s=arc-20260327;
+ b=eO3vyC7zAoQ5s9MbA2944n98uT5ICFDkQT8HO4+nK7Hxl1F9SfwcfxXFT7TYSs8E9P
+ F/qRoUPf9Ij5GWMykpDKOsPkvj0C1e/tmQTmfsoiMA04ccwFC/N+FfDxbHn2JoZLHpVG
+ smkziYH5hk3+i7wXoP7ZT/nz5LoFeSRN8oDxxT5CtlfRLIdbkIchvSUdH9VYTdCQHqpu
+ +DgTGGxzSoJ39giW08EkUfpqs83LQPbrai1S+Ek3zBvA+DYwEFS6QSM+RamMLnAFFQ8c
+ VxLAc9oOSqkzOLiCABg+DfmOZBHD4rYUNHcP22+G1mB2gs3rxPEtoWMCJnkTGbHu5uGy
+ Acqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+ fh=YxYRB+AyzrGU5WzKIIZGECF7vGAdfamzC0a2wMoy6Do=;
+ b=O2K8xY0jOrlSzfzACyZV7W8b0uob1zHxushyt8u1ORMfLlEqizQ3d+v5wpcWTo1lRE
+ DsioASQHmoEfOsipVojFLOJ7yFU79NKL3+r115uzy77IRVhaZetjjelXn8q7gIbQC/O1
+ 7kTfmHN4LfBJCIj/9AlB85fU4HYMuRJ9MIt6Hl+i6T51AcmYi5f6eW1Z0nsPpuw9zWRX
+ VXMfJKh+6gWyWcFoTIsQgLSpn4fnjHu5Ni7m7fFC+oBop8gqWDQyQWhznxPgZAjmLAMs
+ ojG4w/tzrF6g2JqSCLH6m9UdcaBF33xhd0PxVZwFJV+eWF3IerNH8+8qvhT5e5ShvKd/
+ +0xQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796570035; x=1797174835; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+ b=k9jJiuyeMiOX+Q4+by8Di9qqA9B3JStymJH7OdoW84/8xMI7LEogdYUhYxOzya1fC1
+ 8/JqxXLiTsGO3kVNhm/o3ULCIHdc+BOQgMugfj5eZQqg3tFlCqzJWh1/Q1iyfcQtn7gp
+ vSuIY18sPYK/coYvj35cgwys+M7zDU77On8ldKC6JUaIEbyXfbPHq+zVls7AR1U4DIH1
+ EHAQDcfi4fVNIH1XJgKsAeBqnK3rMX1PU4NlaLSn4k7utp70DZme4Go0AV64QyGCacOu
+ qNWlV/PZ4dc0cr+r92EVBGzoOz84NNcj4vdhj8wXWwSNeTmZtbMFGx0aAmpyPaOeGE6f
+ Nqiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796570035; x=1797174835;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+ b=PdmC4XGdKJ+UnwPtdmbvZ23KUmWO51pTbXbIQmVuoOcO71oYvuZ8CVqcVJ5nrJ2ykH
+ LTR7CQTQjlp3/CiChhdKqndOUTO6JqP2/hb+hTaYi724O+7tPa1RPbFPDmfQTaPWOP1R
+ EB853/Al+BUPTr8ZKOlsBYnXDOk/t0c7ZAYa4ns3aacvRL+2p8KqSX0jOtb+Hsxw017g
+ F0x/IT7kS4sjU9+loxtl3t96APfa7rqlAwQLFQ5WKXiN9PCkiPC5FykxL5sQ3iAHGzJu
+ WYjrt2DbjlAuA1kS8a+VdfWDMFmeyI2O6n+xJTjzfbVc2c1zgwaSzkxSNiwFLdc4Irfq
+ rZwA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH7H+DSMbPi9lmjdirdtrI4H26eTfotpDKTLskW2dxARx1zPRmBeMjPbx72H8PTamW41JM+MRtMdg==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9iSGuDrEzPh12Ce+wzo1blnEw0D9olWw0FusRDhX3Yodeuc7/+
+ BEmHQfkhQWik8V0DxZSBTo6uc/lzqD+escG47a+f2nIF6VuURNff00gzCSog1cc9oCG4RsSSuQ3
+ jC7o3Ufnt4pVTXcGvV76U+OF77cIrq/0=
+X-Gm-Gg: AZFdTZd98WoMEJHBiONr5S04HhyDvkkbtLrvQMN4hrrpqz7cFl/I2isrgENd39CgopL
+ ChKTBFzE4xd8E3ryim/CT1C4oFOBNWPeN1YADdLv0Z8v/PEjB7LIob26rtID95dyQ5599vTAwfM
+ M93uOq7SHCnGJR/MpbRykIROP1Y/dVlcnQnQJxzI4fzlukh8LKtgidOuXiIyihYe/iHPXQlIqFX
+ 1lzKy2aZfEQXxiuiflwcaKWlDlshRgGImxG/9m9SDFaVS52zvGAm82jr3gQ5chmVUKWQIHKsB7t
+ iCxv33J7FwYBsuDvOkPYeFxggtHQZHBos5kzzTkeK/dtUwpUkwyb641KIqkj2tvBYkXrWcZp5AR
+ ZgvdLXeoGQUmO/6LpqQ3UXcAMJmxzegdfSuntfdwNGDUpOi+PbPgSfsM48kNDetHToIIda5Zs09
+ lGPQh9AEo+wN1jwmlukQ==
+X-Received: by 2002:a05:622a:5e0c:b0:533:972d:ff91 with SMTP id
+ d75a77b69052e-55e3895bf9emr113567881cf.26.1796570034554; Sun, 06 Dec 2026
+ 07:13:54 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+From: ukw2d <kromerx@gmail.com>
+Date: Sun, 6 Dec 2026 18:13:43 +0300
+X-Gm-Features: Aa3M54oYmKV12ZkKTBR-4FxY1wUHTsbvLfUWhq6rnsmUeYFio1z8WHkrrqL-ULY
+Message-ID: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
+Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
+To: talesam@gmail.com
+Cc: matthew.brost@intel.com, thomas.hellstrom@linux.intel.com, 
+ rodrigo.vivi@intel.com, daniele.ceraolospurio@intel.com, 
+ jani.nikula@intel.com, julia.filipchuk@intel.com, stuart.summers@intel.com, 
+ Navon John Lukose <navonjohnlukose@gmail.com>, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, regressions@lists.linux.dev, 
+ stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Mailman-Approved-At: Mon, 07 Dec 2026 13:52:16 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,247 +99,48 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,LOTS_OF_MONEY,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/xe: double jiffies read in
-  guc_exec_queue_wait_suspend_unstopped()
-- [Medium] drm/xe: missing read barrier before stopped_since load in
-  suspend wait
-- [Medium] drm/xe: TOCTOU race updating stopped_since in
-  guc_submit_reset_prepare()
-- [Medium] drm/xe: premature timeout ban in
-  guc_exec_queue_wait_suspend_unstopped()
-- [Medium] drm/xe: unconditional resume() trips RESUME slot assert and
-  inverts msg order
-- [Low] drm/xe: WAIT_DONE_BLOCKING macro not undefined after WAIT_DONE
---
+Hi Tales,
 
-commit 0ad6407c58ce2e2241218b090676abcc6ee916f7
-Author: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+This patch makes every s2idle resume on my Arrow Lake laptop (Arc Pro
+130T/140T, 8086:7d51, GuC 70.53.0) about 2.1 s slower. The time is
+spent in xe_guc_ads_populate() for the media GT, which per the
+function_graph tracer takes ~2.08 s on each resume:
 
-drm/xe/hw_engine_group: Fix resume racing a pending suspend
+  $ 2075722 us } /* xe_guc_ads_populate [xe] */
+  $ 2096977 us } /* xe_guc_upload [xe] */
+  $ 2145782 us } /* xe_gt_resume [xe] */
 
-This commit drains pending suspends in hw_engine_group_resume_lr_jobs_func()
-with suspend_wait_blocking() before resuming each queue, and updates the
-blocking wait in the GuC backend to sit out GT resets up to a shared 30s
-limit rather than returning early while GuC submission is stopped.
+None of the functions it calls takes 50 ms or more, so it looks like the
+memset/fill of the ADS through the new uncached CPU mapping, not a wait
+on the hardware.
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 2eb2e9ca34641..d3527946bd184 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-> @@ -2557,11 +2557,72 @@ static void guc_exec_queue_suspend_timeout_ban(st=
-ruct xe_exec_queue *q)
->  	}
->  }
-> =20
-> +/*
-> + * A kill does not clear suspend_pending, the queue may still be running=
- on the
-> + * hardware, so exec_queue_killed() is what ends the wait in that case a=
-nd the
-> + * queue is torn down asynchronously.
-> + */
-> +#define WAIT_DONE \
-> +	(!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q))
-> +#define WAIT_COND (WAIT_DONE || xe_guc_read_stopped(guc))
-> +
-> +/*
-> + * A banned or wedged queue is being torn down and resume() tolerates it=
- with a
-> + * pending suspend, so the blocking wait need not sit on it either.
-> + */
-> +#define WAIT_DONE_BLOCKING \
-> +	(WAIT_DONE || exec_queue_banned(q) || exec_queue_wedged(q))
-> +
-> +/* Longest a blocking suspend wait sits out a GuC stopped for a reset. */
-> +#define GUC_SUSPEND_STOPPED_MAX	(HZ * 30)
+xe pci_pm_resume, vanilla kernels, 3 resumes each:
 
-[ ... ]
+  v7.3 311-314 ms
+  v7.3.7 2420-2432 ms
+  v7.3.7 + revert c760e6b0cb7c 315-325 ms
 
-> +static long guc_exec_queue_wait_suspend_unstopped(struct xe_exec_queue *=
-q,
-> +						  long timeout)
-> +{
-> +	struct xe_guc *guc =3D exec_queue_to_guc(q);
-> +	struct xe_device *xe =3D guc_to_xe(guc);
-> +	wait_queue_head_t *wq =3D IS_SRIOV_VF(xe) ? &guc->ct.wq : &q->guc->susp=
-end_wait;
-> +	long slice, ret;
-> +
-> +	while (timeout > 0) {
-> +		bool stopped =3D xe_guc_read_stopped(guc);
-> +
-> +		slice =3D min_t(long, timeout, HZ / 4);
-> +		if (stopped) {
-> +			unsigned long deadline =3D
-> +				READ_ONCE(guc->submission_state.stopped_since) +
-> +				GUC_SUSPEND_STOPPED_MAX;
+The stable backport (c760e6b0cb7c) is in 7.3.y since v7.3.4, so stable
+users see this too.
 
-[Severity: Medium]
-Can this read a stale stopped_since on weakly-ordered architectures?
+Your commit message says a CPU-WC mapping was equally effective against
+the stale G2H reads. That might avoid the slow ADS writes. I'm happy to
+test patches on this machine.
 
-guc_submit_reset_prepare() writes stopped_since before setting stopped
-with atomic_fetch_or(), but xe_guc_read_stopped() uses a relaxed
-atomic_read() and the control dependency does not order the following
-READ_ONCE() of stopped_since.
+Details, logs and trace:
+https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
 
-On a weakly-ordered CPU (such as arm64), a speculative load can pair
-stopped =3D=3D 1 with an older stopped_since, making time_after_eq() fire
-immediately and spuriously ban healthy queues.  An smp_rmb() after
-checking stopped (or atomic_read_acquire()) pairs with the writer.
+#regzbot introduced: d5b0bf3f37f1
+#regzbot title: drm/xe: s2idle resume ~2.1 s slower on ARL since
+Wa_22016122933 (uncached ADS)
+#regzbot link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
 
-> +
-> +			if (xe_wedged(xe) || time_after_eq(jiffies, deadline))
-> +				return 0;
-
-[Severity: Medium]
-Should WAIT_DONE_BLOCKING be checked before bailing out on xe_wedged(xe)
-or deadline expiry?
-
-Returning 0 here before wait_event_timeout() evaluates WAIT_DONE_BLOCKING
-turns into -ETIME in guc_exec_queue_wait_suspend_done(), causing
-guc_exec_queue_suspend_wait_common() to ban the queue even if it is
-already suspended, killed, banned, or wedged.
-
-During a wedge or slow reset, this falsely bans healthy already-suspended
-queues (so err_resume skips resuming them) and can re-trigger TDR cleanup
-on already-wedged queues in guc_exec_queue_fini().  Checking
-WAIT_DONE_BLOCKING before the stopped bailout avoids this.
-
-> +			slice =3D min_t(long, HZ / 4, (long)(deadline - jiffies));
-> +		}
-> +
-> +		ret =3D wait_event_timeout(*wq, WAIT_DONE_BLOCKING, slice);
-> +		if (ret)
-> +			return ret;
-
-[Severity: Medium]
-Can reading jiffies twice pass a negative slice to wait_event_timeout()?
-
-If jiffies crosses deadline between time_after_eq(jiffies, deadline) and
-(long)(deadline - jiffies), slice becomes negative.  When
-WAIT_DONE_BLOCKING is false, schedule_timeout() logs a wrong-timeout error
-and dumps a stack trace.
-
-When WAIT_DONE_BLOCKING is true, wait_event_timeout() returns that
-negative slice verbatim, and guc_exec_queue_wait_suspend_done() propagates
-it as a bogus negative errno instead of 0, causing err_resume to skip
-resuming a healthy queue.  Caching jiffies in a local variable avoids it.
-
-[ ... ]
-
-> @@ -2621,6 +2669,7 @@ static int guc_exec_queue_wait_suspend_done(struct =
-xe_exec_queue *q, bool blocki
->  		goto retry;
-> =20
->  #undef WAIT_COND
-> +#undef WAIT_DONE
-
-[Severity: Low]
-WAIT_DONE_BLOCKING is left defined for the rest of the file with a
-dangling reference to the undefined WAIT_DONE.  Should it be undefined
-here as well?
-
-[ ... ]
-
-> @@ -2852,6 +2902,8 @@ static int guc_submit_reset_prepare(struct xe_guc *=
-guc)
->  	 * Atomic is not ideal, but it works to prevent against concurrent reset
->  	 * and releasing any TDRs waiting on guc->submission_state.stopped.
->  	 */
-> +	if (!atomic_read(&guc->submission_state.stopped))
-> +		WRITE_ONCE(guc->submission_state.stopped_since, jiffies);
->  	ret =3D atomic_fetch_or(1, &guc->submission_state.stopped);
-
-[Severity: Medium]
-Can the non-atomic check-then-write of stopped_since race with
-xe_guc_submit_start() and leave a stale timestamp for a new reset?
-
-CPU0                              CPU1
-guc_submit_reset_prepare()
-  atomic_read(&stopped) -> 1
-  (skips stopped_since update)
-                                  xe_guc_submit_start()
-                                    atomic_dec(&stopped) -> 0
-  atomic_fetch_or(1, &stopped)
-    -> 0 (starts new reset)       <-- stopped_since stays stale
-
-If that earlier timestamp is more than 30s old,
-guc_exec_queue_wait_suspend_unstopped() immediately times out and bans
-healthy queues.  Two concurrent guc_submit_reset_prepare() callers can
-also both see stopped =3D=3D 0 and overwrite stopped_since mid-reset.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe=
-/xe_hw_engine_group.c
-> index 418ff427ae308..fdbbd80a16e0f 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> @@ -44,6 +44,13 @@ hw_engine_group_resume_lr_jobs_func(struct work_struct=
- *w)
->  		if (!READ_ONCE(q->lr.suspended))
->  			continue;
-> =20
-> +		/*
-> +		 * resume() needs the suspend to have completed. A failed wait
-> +		 * bans the queue, which resume() tolerates, so ignore the result
-> +		 * and always resume to keep the suspend counts balanced.
-> +		 */
-> +		q->ops->suspend_wait_blocking(q);
-> +
->  		WRITE_ONCE(q->lr.suspended, false);
->  		q->ops->resume(q);
->  	}
-
-[Severity: Medium]
-Can calling resume() unconditionally here trip the
-xe_gt_assert(guc_to_gt(guc), added) assertion in __guc_exec_queue_resume()
-and leave a healthy queue permanently suspended?
-
-__guc_exec_queue_resume() relaxes the !ge->suspend_pending check for
-killed, banned, or wedged queues, but on the 1->0 suspend_count transition
-it still unconditionally asserts that STATIC_MSG_RESUME is not already
-queued on sched->msgs.
-
-Because xe_sched_submission_stop() stops the scheduler without draining
-sched->msgs, and guc_exec_queue_stop() clears suspend_pending while
-stopped, suspend_wait_blocking() can return while an earlier
-STATIC_MSG_RESUME is still linked:
-
-CPU0 (mode switch / resume)       CPU1 (GT reset)
-resume() -> queues RESUME
-suspend() -> queues SUSPEND
-                                  guc_exec_queue_stop()
-                                    xe_sched_submission_stop()
-                                    (msgs stays [RESUME, SUSPEND])
-                                    suspend_fence_signal()
-                                      -> clears suspend_pending
-hw_engine_group_resume_lr_jobs_func()
-  suspend_wait_blocking() -> 0
-  resume() -> suspend_count 1->0
-    try_add_msg(RESUME) -> false  <-- trips xe_gt_assert(..., added)
-                                  xe_guc_submit_start()
-                                    runs RESUME, then SUSPEND
-                                    <-- queue stuck suspended
-
-Without debug asserts, dropping the second RESUME leaves the messages
-inverted so STATIC_MSG_SUSPEND runs last, leaving a healthy queue stuck
-suspended with suspend_count =3D=3D 0.  The same assert fires if the wait
-exits on a killed, banned, or wedged queue with RESUME still queued.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207131740.4492=
-02-1-krishnaiah.bommu@intel.com?part=3D1
+Thanks, Vlad
