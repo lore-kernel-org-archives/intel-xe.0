@@ -2,53 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78062606A31F
-	for <intel-xe@archiver.kernel.org>; Sun,  6 Dec 2026 10:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F21F606A31F
+	for <intel-xe@archiver.kernel.org>; Sun,  6 Dec 2026 10:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jI7YbLo8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fqSfI8ee
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3762810E636;
-	Sun,  6 Dec 2026 10:27:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4597A10E815;
+	Sun,  6 Dec 2026 10:27:08 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5A8B10E242
- for <intel-xe@lists.freedesktop.org>; Sun,  6 Dec 2026 10:26:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0AA5410E636
+ for <intel-xe@lists.freedesktop.org>; Sun,  6 Dec 2026 10:27:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796552819; x=1828088819;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=9Hxnx1a0VDxEVE+lqYmwBFDeYcS+sMV8FMYoMp4F+uQ=;
- b=jI7YbLo81Ui7zCIIEn5Hgl9COgxB15O6rrQEs0XOMCYtUfsDMW2TTbpA
- GSwr/41V6lOyFft/PKS08w3WQkG1lzVB8Ueurq5MSF7IapX8sGlaTdUVy
- ZCRpNhHGRcDuOeR99qIrOaeyMz62YS10DfvovQ5sv2zSmjsnyY9i24HPZ
- kU4fnZ0dS5k7mAGXolfKXftOVud1EDpVSVxSPp67KGyn4YqqjZ54fv6q7
- 9vzJbyeqGb0g5CAZkZ/rpQqLZWeUdyoMEKebzfzv8LPxOxUWWPC5mv+YI
- j/K1VaVgUFbCPBfL8mVC4KJSHOO2m7YwPlkBYonP87hC7zjnY55q4vlLI w==;
-X-CSE-ConnectionGUID: fLB8A9adSBqsprxJN/thTg==
-X-CSE-MsgGUID: nMRtgpn7RW+GnHBgfUyMYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5483112"
+ t=1796552821; x=1828088821;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=0e4NJfp9gbiyKmnackj92Lh7PBPwrnBGIl0iwEhpFmM=;
+ b=fqSfI8eeBKP5XAX/bYZQ3iUjWokYHz98adRCTLvi4tDNIWLAIwLJe/Fs
+ wOS7dbICWaLLemzZG+xMLeUp/FS0/MQfdCpkZsEe0vKavOaFs7gfan7ZA
+ w08/HSonCYX5ITlU3/ww8opGlifS7zdUCqokL8C+mFYW/U08RX2E+X+Qd
+ bcqerpyqBDI8+qrPzdrxx3/IV8DroBRaMgAaFJocQVI8dNjv+cR/wtex7
+ MMrix0ZF6tDxl6BRn5oRwTX0BtH2qA/4IVrsOCob5HD1eM6UiErjepL2X
+ hPGkqKaTNNfboDtrA7+FOE9FOkHfSC7EwZR7nHGjcDDV4wyaK5aStD4dT w==;
+X-CSE-ConnectionGUID: Xknk9DhaSPSgZV6wHEIbWA==
+X-CSE-MsgGUID: 9AWNqzeXTrWgnwaDV6jtHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5483113"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5483112"
+   d="scan'208";a="5483113"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 06 Dec 2026 02:26:59 -0800
-X-CSE-ConnectionGUID: XbPQx61GSPG1FKi6EyjWZg==
-X-CSE-MsgGUID: 8RLckdr4RFum73oV6Vo4bw==
+ 06 Dec 2026 02:27:00 -0800
+X-CSE-ConnectionGUID: mSiBtRjrSnGCtZmM9dvBTQ==
+X-CSE-MsgGUID: uN9UMlmTTCOKCkGdTdsaBw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14665593"
+   d="scan'208";a="14665602"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 06 Dec 2026 02:26:58 -0800
+ 06 Dec 2026 02:26:59 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, matthew.brost@intel.com,
- lukasz.laguna@intel.com, Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [RFC 0/6] drm/xe: Report and retire bad VRAM pages in VF LMEM
-Date: Sun,  6 Dec 2026 15:56:46 +0530
-Message-ID: <20261206102648.274371-8-tejas.upadhyay@intel.com>
+ lukasz.laguna@intel.com
+Subject: [RFC 1/6] drm/xe/abi: Add VF2PF_QUERY_BAD_PAGES relay action
+ definitions
+Date: Sun,  6 Dec 2026 15:56:47 +0530
+Message-ID: <20261206102648.274371-9-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261206102648.274371-8-tejas.upadhyay@intel.com>
+References: <20261206102648.274371-8-tejas.upadhyay@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -69,78 +72,104 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+From: Lukasz Laguna <lukasz.laguna@intel.com>
 
-This series extends Xe's RAS bad-page handling to SR-IOV VFs.
+---
+ .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
 
-Today, when the PF discovers a bad VRAM page it purges the owning BO
-and reserves the page in its own VRAM manager so it's never allocated
-again. That flow assumes the page belongs to PF-managed memory. It
-does not, however, when the page falls inside an LMEM range that has
-already been provisioned to a VF: that range is no longer under the
-PF's VRAM manager, and only the VF itself can retire the page from its
-own allocator. Today the PF has no way to even tell the VF such a page
-exists, so the VF keeps using it until its next probe, reset or FLR.
-
-This series adds a small GuC Relay VF/PF ABI extension (bumped to
-1.1, backward compatible with 1.0 VFs) so the PF can:
-
- - let a VF query the list of bad pages in its own LMEM at init time
-   (VF2PF_QUERY_BAD_PAGES), paginated via START/LIMIT so arbitrarily
-   large lists can be retrieved across multiple requests;
-
- - push newly discovered bad pages to an already-running VF as soon
-   as they're found, instead of waiting for the VF's next init
-   (PF2VF_OFFLINE_PAGE);
-
- - let the VF report back the final retirement status of a page for
-   PF-side RAS telemetry (VF2PF_PAGE_OFFLINE_DONE). The VF is not
-   trusted, so this status is only ever used for telemetry - the PF
-   never makes policy decisions based on what a VF reports.
-
-Patch breakdown:
-
- 1/6 - abi: define the VF2PF_QUERY_BAD_PAGES relay message
- 2/6 - abi: bump GuC Relay VF/PF ABI to 1.1 to gate the new actions
- 3/6 - abi: define PF2VF_OFFLINE_PAGE and VF2PF_PAGE_OFFLINE_DONE
- 4/6 - pf: detect bad pages that fall in VF LMEM during the existing
-       reservation path and record {VF, VF-relative PFN} instead of
-       purging/reserving in the PF's own VRAM manager; a repeated
-       report of the same page is surfaced as -EEXIST so the existing
-       RAS flow still promotes it to a permanent firmware offline
- 5/6 - pf: answer VF2PF_QUERY_BAD_PAGES with the recorded pages
- 6/6 - pf: push newly recorded pages to running VFs via
-       PF2VF_OFFLINE_PAGE from a worker (outside the RAS path), and
-       handle the VF's VF2PF_PAGE_OFFLINE_DONE / pending-page replies
-
-Tejas Upadhyay (3):
-  drm/xe/abi: Add PF2VF_OFFLINE_PAGE and VF2PF_PAGE_OFFLINE_DONE relay
-    actions
-  drm/xe/pf: Track bad pages in VF LMEM
-  drm/xe/pf: Notify VFs about new bad pages in their LMEM
-
-Lukasz Laguna (3):
-  drm/xe/abi: Add VF2PF_QUERY_BAD_PAGES relay action definitions
-  drm/xe/abi: Bump GuC Relay VF/PF ABI version to 1.1
-  drm/xe/pf: Handle VF2PF_QUERY_BAD_PAGES relay action
-
- drivers/gpu/drm/xe/Makefile                       |   1 +
- drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h     | 195 +++++++++++++++++++-
- drivers/gpu/drm/xe/xe_gt_sriov_pf.c                |   7 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c      | 398 +++++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h      |  39 ++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h|  49 +++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c         |  23 +++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h         |   2 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c        |  89 +++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h        |   9 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h          |   3 +
- drivers/gpu/drm/xe/xe_guc_relay.c                  |   2 +
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c               |  15 ++
- 13 files changed, 832 insertions(+), 1 deletion(-)
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
-
+diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+index 6c2834613081..b7e9ea588d70 100644
+--- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+@@ -174,6 +174,87 @@
+ #define VF2PF_QUERY_RUNTIME_RESPONSE_DATAn_REG_OFFSETx	GUC_HXG_RESPONSE_MSG_n_DATAn
+ #define VF2PF_QUERY_RUNTIME_RESPONSE_DATAn_REG_VALUEx	GUC_HXG_RESPONSE_MSG_n_DATAn
+ 
++/**
++ * DOC: VF2PF_QUERY_BAD_PAGES
++ *
++ * This `Relay Message`_ is used by the VF to query bad pages within its
++ * assigned LMEM range for a given tile.
++ *
++ * Bad pages are LMEM pages that were found to be faulty and shall not be used.
++ * They are discovered either at boot time (known bad pages remembered from
++ * previous runs) or dynamically at runtime, so the list can grow while the VF
++ * is running. The PF driver owns the information about all bad pages and, for
++ * the LMEM range provisioned to the VF, reports them as 0-based page offsets
++ * @VF_PFN within that range, so the VF driver can avoid allocating those pages.
++ *
++ * The VF driver shall use @TILE field to indicate which tile it is asking about,
++ * as each tile has its own LMEM range and its own list of bad pages.
++ * The VF driver may only initiate the query sequence and indicate in the @START
++ * field the starting index of the next requested bad page from the list
++ * maintained by the PF driver.
++ *
++ * In the response, the PF driver will return @COUNT bad page PFNs, one per
++ * dword, along with the number of entries that were not included (@REMAINING).
++ * If @REMAINING is non-zero, the VF driver shall send another request with
++ * @START advanced by the number of already received entries.
++ *
++ * The VF driver can use @LIMIT field to limit number of returned entries.
++ * If @LIMIT is unset then PF decides about number of returned entries.
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_REQUEST_                                 |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 27:16 | DATA0 = **LIMIT** - limit number of returned entries         |
++ *  |   |       | (use zero to not enforce any limits on the response)         |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES` = 0x0200  |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 | 31:28 | DATA1 = **TILE** - index of the tile to query                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  27:0 | DATA1 = **START** - index of the first requested entry       |
++ *  +---+-------+--------------------------------------------------------------+
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_RESPONSE_SUCCESS_                        |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  27:0 | DATA0 = **COUNT** - number of entries included in response   |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 |  31:0 | DATA1 = **REMAINING** - number of remaining entries          |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 2 |  31:0 | DATA2 = **VF_PFN** - PFN of bad page[START] (0-based offset  |
++ *  |   |       | within the LMEM range assigned to the VF)                    |
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   |       |                                                              |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | n |  31:0 | DATAn = VF_PFN - PFN of bad page[START + x]                  |
++ *  +---+-------+--------------------------------------------------------------+
++ */
++#define GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES		0x0200u
++
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_LEN		2u
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_0_LIMIT	GUC_HXG_REQUEST_MSG_0_DATA0
++#define   VF2PF_QUERY_BAD_PAGES_NO_LIMIT		0u
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_TILE	(0xfu << 28)
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_START	(0xfffffffu << 0)
++
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN	(GUC_HXG_MSG_MIN_LEN + 1u)
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MAX_LEN	\
++		(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN + VF2PF_QUERY_BAD_PAGES_MAX_COUNT)
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_0_COUNT	GUC_HXG_RESPONSE_MSG_0_DATA0
++#define   VF2PF_QUERY_BAD_PAGES_MIN_COUNT		0
++#define   VF2PF_QUERY_BAD_PAGES_MAX_COUNT		\
++		(GUC_RELAY_MSG_MAX_LEN - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN)
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_DATAn_VF_PFNx	GUC_HXG_RESPONSE_MSG_n_DATAn
++
+ /**
+  * DOC: GuC Relay Debug Actions
+  *
 -- 
 2.52.0
+
