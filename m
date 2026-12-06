@@ -2,97 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2421C606A322
-	for <intel-xe@archiver.kernel.org>; Sun,  6 Dec 2026 17:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3337606A339
+	for <intel-xe@archiver.kernel.org>; Sun,  6 Dec 2026 17:53:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D7A0589089;
-	Sun,  6 Dec 2026 17:03:18 +0000 (UTC)
-Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com
- [209.85.221.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A373C89089
- for <intel-xe@lists.freedesktop.org>; Sun,  6 Dec 2026 17:03:18 +0000 (UTC)
-Received: by mail-vk1-f175.google.com with SMTP id
- 71dfb90a1353d-5ee36376a0dso1490767e0c.0
- for <intel-xe@lists.freedesktop.org>; Sun, 06 Dec 2026 09:03:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796576597; x=1797181397;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
- b=Hbyv7V9tnOzKzRntSVx9X/3d3rAMr0L1nM01WVlPtTb5VZzecOyZ+MtGuP6FdtEvc6
- kI1qwF/J4UPk4wUiheGBe7wvPCWu1JsrZqnxXac166aMfilTqn9dDlW0KjU/HvIc2Qnh
- FxHw2akEEQ5o0LKLgB413TvD3V015yPrMQSXIg1lxMgdL+5j83jK+XX76rLNbKXRHwlr
- c1YItnprFwNwdjgx/wntb9ptQd991m+hqT7YMoKW8GNBRzMehe2Df9FtOWkga+ZYULfP
- kNdKsclWOMzQNuS6xdZHjCGvagU+YTUk8V7lIIIYWLZyKahZrzkGsWQ12sSSMzn3xDQy
- xu4Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErGfKDveGJcDS9YCPzrQTs5LTxJJmQrEZxYT7zL3LNeCjBZYubUxWxLVHxxO3FNdNv/DbwezH+JJAg==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF2YZDmZ9lVTu8ds6M5r8ZzT4wg7MOwfGz6KhknjDZ7QwiaSZo6
- J/bZY7wlTiYaj+L4Lis+EbTNriJx2gulgWKp/TPvW2tbHs39q5igOk+pleFrkOp3
-X-Gm-Gg: AZFdTZd8X6N8KecZcv/z0NN7fkEnBs1nhtNaQ4GZimzhEu+P4VK0cKPM+Ff6L50FaPH
- Ogs+ErZAyn398w0QfHE4Pp78Ryn7X4DKy4Aw9b3F4Z1M+xB7cF1Lfruvy32bXDEZPnd74YVNtjm
- 3edSZi0VvsmjDjdoOGLC0LX/n/VyQ6+4wDj7cnDS0t8X6jxhh5ZznG+HrrVoJf2H3+SDCEcaOrt
- BXzVprpyg0cWVKVXYBXNhB0SzbI7p2rTG1A5uEvABJHzAVLVkhfz3qPfvsYY5Kp4iijqXQKlAWx
- p/tq2TEZLzB1jLHa1P+gVGcIunKg6/zH8LgZ+/zdbfDduwqjJJLsx8u3ntjIrKRpp6+N2PyyXRm
- s9aYECUT/MwAUl1xr/ZOWrLlnX+MtLusBX196WhrUw9yyZHEDKlp27dnBAp29SclvC9DY4Sp+fs
- onSYULuzAxZgcurKQyilNUlDlj16hX+gm0cka344KHsoTWoBXEon3iTQtnSrbCljwFPdgRvuyxd
- aPMsIhFVFZjincgxQQEECSwoDzj8bIMW4ZuvQYMxr0vHlHswDF3IaA3U5wVq5q5mHHDPYxw/E8+
- QEgNHayB2pG3cYNs9EDLbnhQiu/Oq+7z6TpVxzCijeAcp7pRG9GBEOXdeDEmaG/uB/tUxQ==
-X-Received: by 2002:a05:6122:8b1c:b0:5cd:590:c22e with SMTP id
- 71dfb90a1353d-5f01d0fb74bmr8039659e0c.21.1796576597402; 
- Sun, 06 Dec 2026 09:03:17 -0800 (PST)
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com.
- [209.85.221.176]) by smtp.gmail.com with ESMTPSA id
- 71dfb90a1353d-5f01d3bf3dasm4704999e0c.7.2026.12.06.09.03.16
- for <intel-xe@lists.freedesktop.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 06 Dec 2026 09:03:16 -0800 (PST)
-Received: by mail-vk1-f176.google.com with SMTP id
- 71dfb90a1353d-5ee36376a0dso1490750e0c.0
- for <intel-xe@lists.freedesktop.org>; Sun, 06 Dec 2026 09:03:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1;
- AL+hErEkaiX/JPx38WEB8j0xpccbyRzfrCXAW7yS4xm0nn0hc6YZOuNOh/lsvVXA29P8wgvQSDVdLzMe4g==@lists.freedesktop.org
-X-Received: by 2002:a05:6122:179c:b0:5ea:c722:b3a with SMTP id
- 71dfb90a1353d-5f01cfa71e6mr7880764e0c.7.1796576596615; Sun, 06 Dec 2026
- 09:03:16 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABF1810E3C7;
+	Sun,  6 Dec 2026 17:53:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 22F7210E3C7
+ for <intel-xe@lists.freedesktop.org>; Sun,  6 Dec 2026 17:52:55 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1C521612EC;
+ Sun,  6 Dec 2026 17:52:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
+ Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796579573;
+ bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
+ 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
+ rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
+ EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
+ Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
+ cFitDdbObGoEw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Bjorn Helgaas <bhelgaas@google.com>, Alex Williamson <alex@shazbot.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Srinivas Kandagatla <srini@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Gary Guo <gary@garyguo.net>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Michael Kelley <mhklinux@outlook.com>, linux-doc@vger.kernel.org,
+ driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+ Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ linux-remoteproc@vger.kernel.org, Eric Farman <farman@linux.ibm.com>,
+ Matthew Rosato <mjrosato@linux.ibm.com>, Halil Pasic <pasic@linux.ibm.com>,
+ Vineeth Vijayan <vneethv@linux.ibm.com>,
+ Peter Oberparleiter <oberpar@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Tony Krowiak <akrowiak@linux.ibm.com>,
+ Jason Herne <jjherne@linux.ibm.com>,
+ Harald Freudenberger <freude@linux.ibm.com>,
+ Holger Dengler <dengler@linux.ibm.com>, linux-s390@vger.kernel.org,
+ kvm@vger.kernel.org, linux-pci@vger.kernel.org,
+ Nipun Gupta <nipun.gupta@amd.com>, Nikhil Agarwal <nikhil.agarwal@amd.com>,
+ Ioana Ciornei <ioana.ciornei@nxp.com>,
+ Longfang Liu <liulongfang@huawei.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Yishai Hadas <yishaih@nvidia.com>,
+ Shameer Kolothum <skolothumtho@nvidia.com>,
+ Kevin Tian <kevin.tian@intel.com>, Julian Ruess <julianr@linux.ibm.com>,
+ Ankit Agrawal <ankita@nvidia.com>, Brett Creeley <brett.creeley@amd.com>,
+ Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ Eric Auger <eric.auger@redhat.com>, Mostafa Saleh <smostafa@google.com>,
+ Pranjal Shrivastava <praan@google.com>, Simon Song <xinmengs@nvidia.com>,
+ qat-linux@intel.com, virtualization@lists.linux.dev,
+ intel-xe@lists.freedesktop.org, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>, linux-hyperv@vger.kernel.org,
+ Abel Vesa <abelvesa@kernel.org>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, linux-clk@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+ Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Sun,  6 Dec 2026 18:52:33 +0100
+Message-ID: <20261206175233.600437-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Patch-Reply: applied
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 18:03:04 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
-X-Gm-Features: Aa3M54okaRYTOYzVCrKLcRHtLjgZ1WFjwdlwXxYT1fu5-sIdY3J6jFlBUyf-FSA
-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
-Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
-To: Alistair Popple <apopple@nvidia.com>
-Cc: Karol Wachowski <karol.wachowski@linux.intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alex Williamson <alex@shazbot.org>, 
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- kvm@vger.kernel.org, iommu@lists.linux.dev, 
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
- Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling <felix.kuehling@amd.com>,
- jhubbard@nvidia.com, Karl Mehltretter <kmehltretter@gmail.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,80 +100,49 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alistair,
+On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
+> [PATCH v3 00/11] driver core: Disable driver overriding by default
 
-On Tue, 1 Dec 2026 at 08:08, Alistair Popple <apopple@nvidia.com> wrote:
-> Currently the sg_table is used by dma-buf exporters to describe the
-> range of physical addresses to map to the DMA API. This is then passed
-> directly back to importers.
->
-> This is problematic for a number of reasons. It exposes exporter side
-> information to importers and doesn't have the capability to describe
-> memory that isn't backed by struct page which is what MMIO such as PCI
-> BAR needs.
->
-> Add the dma-shared-buf as a library to handle this. A new type to
-> replace the exporter's sg_table, struct dma_shared_buf, is added
-> to describe a range of physical regions for mapping by the library.
-> dma_shared_buf_map() can then be used to map this for a particular
-> device.
->
-> The mapping function handles either direct P2P mappings using the PCI
-> peer-to-peer core if a p2pdma provider is listed, or system memory
-> otherwise. This allows dma-buf exporters to use common logic to
-> create mappings instead of open-coding it which is hard to get right,
-> especially for P2P cases with complex routing and IOMMU requirements.
->
-> This is kept in a file of its own as none of it depends on a DMA-buf and
-> it could be a library elsewhere.
->
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+Applied, thanks!
 
-Thanks for your patch!
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-> +/**
-> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
-> + *                        space
-> + * @size: Sum of the range lengths
-> + * @nr_ranges: Number of entries in @ranges
-> + * @priv: For the owner of the list, which is whoever called
-> + *        dma_shared_buf_map() or built the list itself
-> + * @state: IOVA state when the list was linked into a single IOVA
-> + * @attrs: The DMA attributes the list was mapped with
-> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
-> + * @ranges: The DMA addresses covering the memory in order. For a mapped
-> + *          dma_shared_buf that is one entry per range of it, or a single
-> + *          entry when it was linked into one IOVA.
-> + *
-> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
-> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
-> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
-> + */
-> +struct dma_addr_list {
-> +       size_t size;
-> +       unsigned int nr_ranges;
-> +       void *priv;
-> +       struct dma_iova_state state;
-> +       unsigned long attrs;
-> +       bool bus_addr;
-> +       struct dma_addr_range ranges[] __counted_by(nr_ranges);
-> +};
+[1/11] driver core: Disable driver overriding by default
+      commit: 9472d33e3998
 
-Please keep nr_ranges and bus_addr together, to reduce holes.
+      [ Fix minor checkpatch.pl warning. - Danilo ]
 
-Gr{oetje,eeting}s,
+[2/11] spi: spidev: Allow untainted use of driver_override
+      commit: 86906ece7c8c
+[3/11] remoteproc: Allow untainted use of driver_override
+      commit: 0593bda788bb
+[4/11] s390/vfio: Allow untainted use of driver_override
+      commit: 590d09489cb3
+[5/11] s390/cio: Allow untainted use of driver_override
+      commit: d3793d6151b5
+[6/11] PCI: Allow untainted driver_override for PCI stub drivers
+      commit: 843169b87ed0
+[7/11] vfio: Allow untainted use of driver_override
+      commit: 17e95515140c
+[8/11] uio: Allow untainted use of driver_override
+      commit: f171b3002c24
+[9/11] clk: imx: scu: Allow untainted use of driver_override
+      commit: 253a46337e85
+[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+      commit: bb17fcdd19af
+[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
+      commit: e573003a3710
 
-                        Geert
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+The patches are in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
