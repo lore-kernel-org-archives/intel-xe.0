@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53253606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 22:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1C2606A681
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 22:36:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CTTc1mgS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ipZRo/iV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 08BE910F701;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D957910F703;
 	Mon,  7 Dec 2026 22:36:22 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F364F10F6EB
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 22:36:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3E53810F701
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 22:36:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796682976; x=1828218976;
+ t=1796682977; x=1828218977;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=ICZbfMLXTE0wVl4o2g8GC2T6dI5YPa6asnyTsLAg+A4=;
- b=CTTc1mgS9Gk0PXLiu+AqKhNBXBPlOKjaKo5mZbBA4Urh165Th5n9zWdR
- bIUNfiXhQqi0jqKUB7PsO5drtY6M0IGr28fuVg8VFpcgCdxumhMhruJfq
- 5UL1HaSDqteaBQGO5GHMFxlpKhxxROPn/dv5tZOWWqQujcCQUsU0ERNae
- EBQL8kD2JbNRlgJhTDiSGYA2cjP/pOHPi893F2g/SwzFDblgz+zee6WSg
- 5IAdyuIbesfYgqRlsLMiwzHzZEIB4gT0Ok3eTGLRRZ5wbizJOebksFC+T
- qs/vkfZIDCSSSAIWlQ5RoP4E9pMQs8RXT6g8DqpaEBQT00PmglR2kavvr A==;
-X-CSE-ConnectionGUID: ObhITAV1QFWgMDi3986qqg==
-X-CSE-MsgGUID: fXzKtmFlRMO5sxcXHDizCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528287"
+ bh=bOgQbY0Xt2yIOvhJ0Q8aT9IM6CB9HqwO2M0w3v/jLRs=;
+ b=ipZRo/iViO1oMiYO0V2eln2KmtXQsPTM7PnSLirQrVIU2uwh4Gd3Sszm
+ +p3RxybUBvXOL7TwkEWDB2y8rV+qWzQ116U6aubarGd77rkQQ6qRTWHEc
+ 6wbPuzWK1ymS/pYW/qHbieipaR4ab9XEnqHwam/l3xfxC/zsaCKw48zF6
+ NgidTkm7v0L8Vr04aMrh/1kB4P87tT6ttkzrDpA+0H6QgZPRjmsHKn5PH
+ JsiQCt1WYTZD5fAIZ9/kYQsAFFfYiwFdbxd2MyntJjFLQ8bSbWLBVHpxI
+ WMGmdpJvmOdIlcwwsX63uwqAdMXMrm8cl2Ph/EJr6qUZODbPPXpY0AE6J Q==;
+X-CSE-ConnectionGUID: KFBsUBAVTFimxdRWr0uoUw==
+X-CSE-MsgGUID: V2Rd145sT4yNXrTxE0gRgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528289"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5528287"
+   d="scan'208";a="5528289"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  07 Dec 2026 14:36:06 -0800
-X-CSE-ConnectionGUID: idY4gy51Q36mWvzn1bbDPA==
-X-CSE-MsgGUID: gk87B+RrRAK3mRsHyt2Pmg==
+X-CSE-ConnectionGUID: Dwea44/QQxuxHc8NADiIAg==
+X-CSE-MsgGUID: Et0zfjXLS2KSlGy5tThYrw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15065458"
+   d="scan'208";a="15065463"
 Received: from dut4459arlhx.fm.intel.com ([10.105.8.213])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  07 Dec 2026 14:36:05 -0800
@@ -47,9 +47,9 @@ Cc: intel-xe@lists.freedesktop.org, rodrigo.vivi@intel.com,
  gustavo.sousa@intel.com, matthew.d.roper@intel.com,
  daniele.ceraolospurio@intel.com, shuicheng.lin@intel.com,
  Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 3/7] drm/xe/guc: Add configfs support for guc_log_level
-Date: Mon,  7 Dec 2026 22:36:04 +0000
-Message-ID: <20261207223603.74942-12-stuart.summers@intel.com>
+Subject: [PATCH 5/7] drm/xe: Add infrastructure for debug configfs parameters
+Date: Mon,  7 Dec 2026 22:36:06 +0000
+Message-ID: <20261207223603.74942-14-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207223603.74942-9-stuart.summers@intel.com>
 References: <20261207223603.74942-9-stuart.summers@intel.com>
@@ -74,262 +74,354 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow the GuC log level to be selected per-device via configfs in
-addition to the existing 'guc_log_level' module parameter. The configfs
-attribute lives under the new 'debug' configfs subdirectory:
+Borrow the X-macro pattern from i915_debugfs_params.c and adapt it to
+the Xe debug configfs interface, so future debug-only configfs entries
+can be added with a single line.
 
-  /sys/kernel/config/xe/<bdf>/debug/guc_log_level
+Add a new header xe_configfs_debug_params.h that defines:
 
-When the configfs attribute is set to a valid level (0-5), it overrides
-the module parameter for that device. The default value is -1
-(XE_GUC_LOG_LEVEL_UNSET), which means 'unset' and falls back to the
-'guc_log_level' module parameter, ensuring existing users that rely
-solely on the module parameter are unaffected by this change.
+  XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(param)
 
-The module parameter implementation itself is untouched.
+invoked as 'param(type, name, default, validator, visibility)' for
+each debug configfs parameter. The matching backing struct, default
+initializer fragment, configfs_attribute objects, show/store handlers
+and entries in xe_configfs_debug_attrs[] are all generated from this
+single list.
 
-Note that the expectation is a user will only set the log level when
-CONFIG_DRM_XE_DEBUG is set.
+Supported type tokens are int, bool, u8, u16, u32 and u64. Sized
+unsigned types are used directly rather than mirroring i915's
+int/unsigned int (which exists there only because those debugfs
+entries shadow module_param values, and module_param itself does not
+support sized types).
+
+The validator slot is a function-like macro that takes the parsed
+typed value and returns 0 or a negative errno. XE_PARAM_VALIDATE_NONE
+is provided for parameters whose full type range is acceptable.
+Function-like macros (rather than function pointers) let the compiler
+fold trivial validators away entirely.
+
+The visibility slot is a function-like macro that takes a config_item
+and returns whether the attribute should be visible.
+
+The auto-generated handlers and configfs_attribute objects live in a
+new xe_configfs_debug_params.c so they do not crowd the hand-written
+entries in xe_configfs_debug.c. The attribute objects are
+non-static (declared 'extern' in the header) so xe_configfs_debug.c can
+splice them into xe_configfs_debug_attrs[] and reference them from
+is_visible().
+
+The parameter list is intentionally empty in this patch; converting
+existing entries (or adding new ones) is left to follow-up changes so
+this infrastructure can be reviewed in isolation.
+
+Note that the expectation is a user will only set these debug
+parameters when CONFIG_DRM_XE_DEBUG is set; the entire facility lives
+behind that Kconfig.
 
 Signed-off-by: Stuart Summers <stuart.summers@intel.com>
 ---
- drivers/gpu/drm/xe/xe_configfs.c       |  2 +
- drivers/gpu/drm/xe/xe_configfs_debug.c | 83 ++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_configfs_debug.h |  7 +++
- drivers/gpu/drm/xe/xe_configfs_types.h |  1 +
- drivers/gpu/drm/xe/xe_defaults.h       |  3 +
- drivers/gpu/drm/xe/xe_guc_log.c        |  3 +-
- 6 files changed, 98 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/Makefile                   |   3 +-
+ drivers/gpu/drm/xe/xe_configfs_debug_params.c | 112 +++++++++++++
+ drivers/gpu/drm/xe/xe_configfs_debug_params.h | 157 ++++++++++++++++++
+ 3 files changed, 271 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/gpu/drm/xe/xe_configfs_debug_params.c
+ create mode 100644 drivers/gpu/drm/xe/xe_configfs_debug_params.h
 
-diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-index 60133b1603b0..f767491e870e 100644
---- a/drivers/gpu/drm/xe/xe_configfs.c
-+++ b/drivers/gpu/drm/xe/xe_configfs.c
-@@ -116,6 +116,7 @@ const struct xe_config_device xe_configfs_device_defaults = {
- 	.debug = {
- 		.engines_allowed = U64_MAX,
- 		.gt_types_allowed = U64_MAX,
-+		.guc_log_level = XE_GUC_LOG_LEVEL_UNSET,
- 		.migrate_ulls_period_ms = 5,
- 		.enable_multi_queue = true,
- 		.enable_psmi = false,
-@@ -513,6 +514,7 @@ static void dump_custom_dev_config(struct pci_dev *pdev,
- #if IS_ENABLED(CONFIG_DRM_XE_DEBUG)
- 	PRI_CUSTOM_ATTR("%llx", debug.engines_allowed);
- 	PRI_CUSTOM_ATTR("%llx", debug.gt_types_allowed);
-+	PRI_CUSTOM_ATTR("%d", debug.guc_log_level);
- 	PRI_CUSTOM_ATTR("%u", debug.migrate_ulls_period_ms);
- 	PRI_CUSTOM_ATTR("%d", debug.enable_multi_queue);
- 	PRI_CUSTOM_ATTR("%d", debug.enable_psmi);
-diff --git a/drivers/gpu/drm/xe/xe_configfs_debug.c b/drivers/gpu/drm/xe/xe_configfs_debug.c
-index 38c056296b64..d3d5a7a746b7 100644
---- a/drivers/gpu/drm/xe/xe_configfs_debug.c
-+++ b/drivers/gpu/drm/xe/xe_configfs_debug.c
-@@ -17,6 +17,7 @@
- #include "xe_configfs_debug.h"
- #include "xe_configfs_types.h"
- #include "xe_gt_types.h"
-+#include "xe_guc_log.h"
- #include "xe_hw_engine_types.h"
- #include "xe_pci_types.h"
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index acd32476356c..0a58db47ac4c 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -167,7 +167,8 @@ xe-$(CONFIG_HWMON) += xe_hwmon.o
  
-@@ -48,6 +49,7 @@
-  *	        ├── engines_allowed
-  *	        ├── force_ocode_load
-  *	        ├── gt_types_allowed
-+ *	        ├── guc_log_level
-  *	        └── migrate_ulls_period_ms
-  *
-  * Configure Attributes
-@@ -226,6 +228,27 @@
-  *
-  * This attribute can only be set before binding to the device.
-  *
-+ * GuC log level:
-+ * --------------
-+ *
-+ * Set the GuC firmware logging verbosity for this device. Accepted values
-+ * match the ``guc_log_level`` module parameter:
-+ *
-+ *   - 0: disable
-+ *   - 1: normal (non-verbose)
-+ *   - 2..%GUC_LOG_LEVEL_MAX: verbose levels
-+ *
-+ * Example::
-+ *
-+ *	# echo 3 > /sys/kernel/config/xe/0000:03:00.0/debug/guc_log_level
-+ *
-+ * The default value is %XE_GUC_LOG_LEVEL_UNSET (-1), which means the value
-+ * of the ``guc_log_level`` module parameter is used. Any value greater
-+ * than -1 written to this attribute overrides the module parameter for
-+ * this device.
-+ *
-+ * This attribute can only be set before binding to the device.
-+ *
-  */
+ xe-$(CONFIG_PERF_EVENTS) += xe_pmu.o
+ xe-$(CONFIG_CONFIGFS_FS) += xe_configfs.o
+-xe-$(CONFIG_DRM_XE_DEBUG) += xe_configfs_debug.o
++xe-$(CONFIG_DRM_XE_DEBUG) += xe_configfs_debug.o \
++			     xe_configfs_debug_params.o
  
- struct engine_info {
-@@ -805,6 +828,64 @@ static ssize_t gt_types_allowed_store(struct config_item *item, const char *page
- 	return len;
- }
- 
-+/**
-+ * xe_configfs_get_guc_log_level - get configfs guc_log_level setting
-+ * @pdev: pci device
-+ *
-+ * Returns the guc_log_level value configured via configfs. If the configfs
-+ * value is negative (the default is %XE_GUC_LOG_LEVEL_UNSET, -1), the value
-+ * of the ``guc_log_level`` module parameter is returned instead, allowing
-+ * the configfs entry to override the module parameter without affecting
-+ * users that rely solely on the module parameter.
-+ *
-+ * Return: GuC log level to use for this device.
+ xe-$(CONFIG_UEFI_CPER) += xe_cper.o \
+ 			  xe_trace_cper.o
+diff --git a/drivers/gpu/drm/xe/xe_configfs_debug_params.c b/drivers/gpu/drm/xe/xe_configfs_debug_params.c
+new file mode 100644
+index 000000000000..e8f935316372
+--- /dev/null
++++ b/drivers/gpu/drm/xe/xe_configfs_debug_params.c
+@@ -0,0 +1,112 @@
++// SPDX-License-Identifier: MIT
++/*
++ * Copyright © 2026 Intel Corporation
 + */
-+int xe_configfs_get_guc_log_level(struct pci_dev *pdev)
-+{
-+	struct xe_config_group_device *dev = find_device(pdev);
-+	int level = xe_modparam.guc_log_level;
 +
-+	if (!dev)
-+		return level;
++/*
++ * Auto-generated debug configfs parameters.
++ *
++ * This file expands XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH() (defined in
++ * xe_configfs_debug_params.h) to define the show/store handlers and
++ * configfs_attribute objects for every parameter in the list.
++ *
++ * Per-type ops generators are provided for the simple scalar types
++ * supported by &struct xe_configfs_debug_params: int, bool, u8, u16,
++ * u32, u64. The integer template is parameterised on the kstrto helper
++ * and the printf format string; bool gets its own template because
++ * kstrtobool() has a different signature.
++ *
++ * Each store handler invokes the per-parameter validator (a
++ * function-like macro from the X-macro list), allowing range or
++ * sentinel checks to be expressed declaratively next to the parameter
++ * definition.
++ *
++ * Generated configfs_attribute objects are non-static so that
++ * xe_configfs_debug.c can reference them by symbol (attr_<name>) when
++ * assembling its xe_configfs_debug_attrs[] array and its is_visible()
++ * callback.
++ */
 +
-+	scoped_guard(mutex, &dev->lock) {
-+		if (dev->config.debug.guc_log_level >= 0)
-+			level = dev->config.debug.guc_log_level;
-+	}
-+	config_group_put(&dev->group);
++#include <linux/cleanup.h>
++#include <linux/configfs.h>
++#include <linux/kernel.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
 +
-+	return level;
++#include "xe_configfs_debug_params.h"
++#include "xe_configfs.h"
++
++#define _XE_PARAM_DEFINE_OPS_NUMERIC(_T, _name, _kstrto, _fmt, _validator) \
++static ssize_t _name##_show(struct config_item *item, char *page) \
++{ \
++	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item); \
++	return sprintf(page, _fmt "\n", dev->debug.params._name); \
++} \
++static ssize_t _name##_store(struct config_item *item, const char *page, size_t len) \
++{ \
++	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item); \
++	XE_PARAM_TYPE_##_T val; \
++	int ret = _kstrto(page, 0, &val); \
++	if (ret) \
++		return ret; \
++	ret = _validator(val); \
++	if (ret) \
++		return ret; \
++	guard(mutex)(&dev->lock); \
++	if (xe_configfs_is_bound(dev)) \
++		return -EBUSY; \
++	dev->config.debug.params._name = val; \
++	return len; \
 +}
 +
-+static ssize_t guc_log_level_show(struct config_item *item, char *page)
-+{
-+	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
-+
-+	return sprintf(page, "%d\n", dev->debug.guc_log_level);
++#define _XE_PARAM_DEFINE_OPS_int(_name, _validator) \
++	_XE_PARAM_DEFINE_OPS_NUMERIC(int, _name, kstrtoint, "%d", _validator)
++#define _XE_PARAM_DEFINE_OPS_u8(_name, _validator) \
++	_XE_PARAM_DEFINE_OPS_NUMERIC(u8,  _name, kstrtou8,  "%u", _validator)
++#define _XE_PARAM_DEFINE_OPS_u16(_name, _validator) \
++	_XE_PARAM_DEFINE_OPS_NUMERIC(u16, _name, kstrtou16, "%u", _validator)
++#define _XE_PARAM_DEFINE_OPS_u32(_name, _validator) \
++	_XE_PARAM_DEFINE_OPS_NUMERIC(u32, _name, kstrtou32, "%u", _validator)
++#define _XE_PARAM_DEFINE_OPS_u64(_name, _validator) \
++	_XE_PARAM_DEFINE_OPS_NUMERIC(u64, _name, kstrtou64, "%llu", _validator)
++#define _XE_PARAM_DEFINE_OPS_bool(_name, _validator) \
++static ssize_t _name##_show(struct config_item *item, char *page) \
++{ \
++	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item); \
++	return sprintf(page, "%d\n", dev->debug.params._name); \
++} \
++static ssize_t _name##_store(struct config_item *item, const char *page, size_t len) \
++{ \
++	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item); \
++	bool val; \
++	int ret = kstrtobool(page, &val); \
++	if (ret) \
++		return ret; \
++	ret = _validator(val); \
++	if (ret) \
++		return ret; \
++	guard(mutex)(&dev->lock); \
++	if (xe_configfs_is_bound(dev)) \
++		return -EBUSY; \
++	dev->config.debug.params._name = val; \
++	return len; \
 +}
 +
-+static ssize_t guc_log_level_store(struct config_item *item, const char *page, size_t len)
-+{
-+	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
-+	int val;
-+	int ret;
++#define _XE_PARAM_DEFINE_OPS(_T, _name, _def, _validator, _vis) \
++	_XE_PARAM_DEFINE_OPS_##_T(_name, _validator)
++XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_DEFINE_OPS)
 +
-+	ret = kstrtoint(page, 0, &val);
-+	if (ret)
-+		return ret;
++/*
++ * Define the configfs_attribute objects. These are non-static so they
++ * can be referenced from xe_configfs_debug.c.
++ */
++#define _XE_PARAM_DEFINE_ATTR(_T, _name, _def, _val, _vis) \
++struct configfs_attribute attr_##_name = {                              \
++	.ca_name	= __stringify(_name),                           \
++	.ca_owner	= THIS_MODULE,                                  \
++	.ca_mode	= 0644,                                         \
++	.show		= _name##_show,                                 \
++	.store		= _name##_store,                                \
++};
 +
-+	if (val > GUC_LOG_LEVEL_MAX)
-+		return -EINVAL;
++XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_DEFINE_ATTR)
+diff --git a/drivers/gpu/drm/xe/xe_configfs_debug_params.h b/drivers/gpu/drm/xe/xe_configfs_debug_params.h
+new file mode 100644
+index 000000000000..2211a5b6556e
+--- /dev/null
++++ b/drivers/gpu/drm/xe/xe_configfs_debug_params.h
+@@ -0,0 +1,157 @@
++/* SPDX-License-Identifier: MIT */
++/*
++ * Copyright © 2026 Intel Corporation
++ */
 +
-+	guard(mutex)(&dev->lock);
-+	if (xe_configfs_is_bound(dev))
-+		return -EBUSY;
++#ifndef _XE_CONFIGFS_DEBUG_PARAMS_H_
++#define _XE_CONFIGFS_DEBUG_PARAMS_H_
 +
-+	dev->config.debug.guc_log_level = val;
++#include <linux/configfs.h>
++#include <linux/errno.h>
++#include <linux/types.h>
 +
-+	return len;
-+}
++/*
++ * Internal type/format aliases resolved by XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH().
++ *
++ * Each parameter declares its type using one of these tokens; the helper
++ * macros below and in xe_configfs_debug_params.c resolve the token to the
++ * underlying C type, printf format, and kstrto helper.
++ *
++ * Supported type tokens: int, bool, u8, u16, u32, u64. Add new types by
++ * defining matching XE_PARAM_TYPE_<token> and XE_PARAM_FMT_<token> here,
++ * plus an ops generator in xe_configfs_debug_params.c.
++ */
++#define XE_PARAM_TYPE_int		int
++#define XE_PARAM_TYPE_bool		bool
++#define XE_PARAM_TYPE_u8		u8
++#define XE_PARAM_TYPE_u16		u16
++#define XE_PARAM_TYPE_u32		u32
++#define XE_PARAM_TYPE_u64		u64
 +
- /**
-  * xe_configfs_get_migrate_ulls_period_ms - get configfs migrate_ulls_period_ms setting
-  * @pdev: pci device
-@@ -1042,6 +1123,7 @@ CONFIGFS_ATTR(, ctx_restore_mid_bb);
- CONFIGFS_ATTR(, ctx_restore_post_bb);
- CONFIGFS_ATTR(, engines_allowed);
- CONFIGFS_ATTR(, gt_types_allowed);
-+CONFIGFS_ATTR(, guc_log_level);
- CONFIGFS_ATTR(, migrate_ulls_period_ms);
- CONFIGFS_ATTR(, enable_multi_queue);
- CONFIGFS_ATTR(, enable_psmi);
-@@ -1053,6 +1135,7 @@ static struct configfs_attribute *xe_configfs_debug_attrs[] = {
- 	&attr_ctx_restore_post_bb,
- 	&attr_engines_allowed,
- 	&attr_gt_types_allowed,
-+	&attr_guc_log_level,
- 	&attr_migrate_ulls_period_ms,
- 	&attr_enable_multi_queue,
- 	&attr_enable_psmi,
-diff --git a/drivers/gpu/drm/xe/xe_configfs_debug.h b/drivers/gpu/drm/xe/xe_configfs_debug.h
-index 06ef5dd65994..929e9b4e10be 100644
---- a/drivers/gpu/drm/xe/xe_configfs_debug.h
-+++ b/drivers/gpu/drm/xe/xe_configfs_debug.h
-@@ -9,7 +9,9 @@
- #include <linux/limits.h>
- #include <linux/types.h>
- 
-+#include "xe_defaults.h"
- #include "xe_hw_engine_types.h"
-+#include "xe_module.h"
- 
- struct pci_dev;
- struct xe_config_device;
-@@ -26,6 +28,7 @@ ssize_t xe_configfs_get_ctx_restore_post_bb(struct pci_dev *pdev,
- u64 xe_configfs_get_engines_allowed(struct pci_dev *pdev);
- bool xe_configfs_primary_gt_allowed(struct pci_dev *pdev);
- bool xe_configfs_media_gt_allowed(struct pci_dev *pdev);
-+int xe_configfs_get_guc_log_level(struct pci_dev *pdev);
- u32 xe_configfs_get_migrate_ulls_period_ms(struct pci_dev *pdev);
- bool xe_configfs_get_enable_multi_queue(struct pci_dev *pdev);
- bool xe_configfs_get_psmi_enabled(struct pci_dev *pdev);
-@@ -43,6 +46,10 @@ static inline ssize_t xe_configfs_get_ctx_restore_post_bb(struct pci_dev *pdev,
- static inline u64 xe_configfs_get_engines_allowed(struct pci_dev *pdev) { return U64_MAX; }
- static inline bool xe_configfs_primary_gt_allowed(struct pci_dev *pdev) { return true; }
- static inline bool xe_configfs_media_gt_allowed(struct pci_dev *pdev) { return true; }
-+static inline int xe_configfs_get_guc_log_level(struct pci_dev *pdev)
-+{
-+	return xe_modparam.guc_log_level;
-+}
- static inline u32 xe_configfs_get_migrate_ulls_period_ms(struct pci_dev *pdev) { return 5; }
- static inline bool xe_configfs_get_enable_multi_queue(struct pci_dev *pdev) { return true; }
- static inline bool xe_configfs_get_psmi_enabled(struct pci_dev *pdev) { return false; }
-diff --git a/drivers/gpu/drm/xe/xe_configfs_types.h b/drivers/gpu/drm/xe/xe_configfs_types.h
-index bd6620ae027a..bb624785cce4 100644
---- a/drivers/gpu/drm/xe/xe_configfs_types.h
-+++ b/drivers/gpu/drm/xe/xe_configfs_types.h
-@@ -39,6 +39,7 @@ struct xe_config_group_device {
- 			struct wa_bb ctx_restore_post_bb[XE_ENGINE_CLASS_MAX];
- 			u64 engines_allowed;
- 			u64 gt_types_allowed;
-+			int guc_log_level;
- 			u32 migrate_ulls_period_ms;
- 			bool enable_multi_queue;
- 			bool enable_psmi;
-diff --git a/drivers/gpu/drm/xe/xe_defaults.h b/drivers/gpu/drm/xe/xe_defaults.h
-index 0884224ef7c7..a9467b77fabd 100644
---- a/drivers/gpu/drm/xe/xe_defaults.h
-+++ b/drivers/gpu/drm/xe/xe_defaults.h
-@@ -13,6 +13,9 @@
- #define XE_DEFAULT_GUC_LOG_LEVEL		1
- #endif
- 
-+/* Sentinel value for guc_log_level configfs: not set, fall back to module param */
-+#define XE_GUC_LOG_LEVEL_UNSET			-1
++#define XE_PARAM_FMT_int		"%d"
++#define XE_PARAM_FMT_bool		"%d"
++#define XE_PARAM_FMT_u8			"%u"
++#define XE_PARAM_FMT_u16		"%u"
++#define XE_PARAM_FMT_u32		"%u"
++#define XE_PARAM_FMT_u64		"%llu"
 +
- #define XE_DEFAULT_PROBE_DISPLAY		IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
- #define XE_DEFAULT_VRAM_BAR_SIZE		0
- #define XE_DEFAULT_FORCE_PROBE			CONFIG_DRM_XE_FORCE_PROBE
-diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_log.c
-index 80d80393b05d..8ca2d4c25aad 100644
---- a/drivers/gpu/drm/xe/xe_guc_log.c
-+++ b/drivers/gpu/drm/xe/xe_guc_log.c
-@@ -16,6 +16,7 @@
- #include "abi/guc_lfd_abi.h"
- #include "regs/xe_guc_regs.h"
- #include "xe_bo.h"
-+#include "xe_configfs_debug.h"
- #include "xe_devcoredump.h"
- #include "xe_force_wake.h"
- #include "xe_gt_printk.h"
-@@ -830,7 +831,7 @@ int xe_guc_log_init(struct xe_guc_log *log)
- 
- 	xe_map_memset(xe, &bo->vmap, 0, 0, xe_bo_size(bo));
- 	log->bo = bo;
--	log->level = xe_modparam.guc_log_level;
-+	log->level = xe_configfs_get_guc_log_level(to_pci_dev(xe->drm.dev));
- 
- 	return 0;
- }
++/*
++ * Per-parameter validators
++ *
++ * A validator is a function-like macro that takes the (already-parsed)
++ * typed value and expands to an int expression: 0 if the value is
++ * acceptable, a negative errno (typically -EINVAL) otherwise.
++ *
++ * XE_PARAM_VALIDATE_NONE is the no-op validator for parameters whose
++ * full type range is acceptable.
++ */
++#define XE_PARAM_VALIDATE_NONE(_v)		(0)
++
++/**
++ * XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH - iterate over debug configfs params
++ * @param: function-like macro called as
++ *	   ``param(type, name, default, validator, visibility)``
++ *
++ *   type:      parameter type token, one of {int, bool, u8, u16, u32, u64}
++ *   name:      parameter name; appears as a configfs file at
++ *              /sys/kernel/config/xe/<bdf>/debug/<name>
++ *   default:   initial/default value of the parameter
++ *   validator: function-like macro ``v -> int`` returning 0 or a negative
++ *              errno; use XE_PARAM_VALIDATE_NONE when no extra constraints
++ *              apply beyond the underlying type's range
++ *   visibility: function-like macro ``item -> bool`` returning true when
++ *              the attribute should be visible; evaluated in
++ *              xe_configfs_debug.c where the platform descriptor is
++ *              accessible; use XE_PARAM_VISIBLE_ALWAYS for unconditional
++ *              visibility
++ *
++ * To add a new debug-only configfs parameter, append a single line to
++ * this list. The infrastructure auto-generates the struct member,
++ * default initialization, configfs attribute (show/store), inclusion in
++ * the debug attrs[] array, and the diagnostic dump in
++ * dump_custom_dev_config().
++ *
++ * The driver-facing xe_configfs_get_<name>() accessor is intentionally
++ * not generated, so it can be found with cscope/grep and carry its own
++ * kernel-doc. If the rest of the driver needs to read the parameter,
++ * hand-write the accessor in xe_configfs_debug.c using
++ * XE_CONFIGFS_DEBUG_PARAM_GET() for its body, and add its prototype and
++ * CONFIG_DRM_XE_DEBUG=n stub to xe_configfs_debug.h.
++ *
++ * Generated configfs files use the default permissions provided by the
++ * configfs core (read-write); a system administrator can restrict them
++ * at runtime if needed.
++ */
++#define XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(param) \
++	/* No parameters yet - add entries above this line. */
++
++/* Generate the struct that backs all debug params in xe_config_device. */
++#define _XE_PARAM_MEMBER(_T, _name, _def, _val, _vis) XE_PARAM_TYPE_##_T _name;
++struct xe_configfs_debug_params {
++	XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_MEMBER)
++};
++
++#undef _XE_PARAM_MEMBER
++
++/*
++ * Designated-initializer fragment for &xe_configfs_device_defaults. Use as:
++ *
++ *	.debug.params = {
++ *		XE_CONFIGFS_DEBUG_PARAMS_DEFAULTS
++ *	},
++ */
++#define _XE_PARAM_DEFAULT_INIT(_T, _name, _def, _val, _vis)	._name = (_def),
++#define XE_CONFIGFS_DEBUG_PARAMS_DEFAULTS \
++	XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_DEFAULT_INIT)
++
++/*
++ * Forward declarations of the per-parameter configfs_attribute objects.
++ *
++ * The objects themselves are defined in xe_configfs_debug_params.c (as
++ * non-static so they can be referenced from xe_configfs_debug.c's
++ * xe_configfs_debug_attrs[] array and is_visible() callback). They live
++ * in the same translation unit as the X-macro-generated show/store
++ * handlers; consumers should reference them via attr_<name>.
++ */
++#define _XE_PARAM_DECLARE_ATTR(_T, _name, _def, _val, _vis) \
++	extern struct configfs_attribute attr_##_name;
++XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_DECLARE_ATTR)
++#undef _XE_PARAM_DECLARE_ATTR
++
++/*
++ * Helper used by xe_configfs_debug.c to splice the auto-generated
++ * attribute pointers into its xe_configfs_debug_attrs[] array.
++ */
++#define XE_PARAM_ATTR_PTR(_T, _name, _def, _val, _vis) &attr_##_name,
++
++/**
++ * XE_CONFIGFS_DEBUG_PARAM_GET - read a debug configfs parameter
++ * @_pdev: &struct pci_dev to look up
++ * @_name: parameter name from XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH()
++ *
++ * Body helper for the hand-written xe_configfs_get_<name>() accessors.
++ * Looks up the configfs device group matching @_pdev and reads @_name
++ * under the group lock, dropping the group reference afterwards. If no
++ * group exists, the parameter's default from &xe_configfs_device_defaults
++ * is used instead.
++ *
++ * Callers must include xe_configfs.h.
++ *
++ * Return: the effective value of @_name, typed as the parameter.
++ */
++#define XE_CONFIGFS_DEBUG_PARAM_GET(_pdev, _name) ({				\
++	struct xe_config_group_device *__dev =					\
++		xe_configfs_find_group_device(_pdev);				\
++	typeof(xe_configfs_device_defaults.debug.params._name) __val;		\
++										\
++	if (__dev) {								\
++		scoped_guard(mutex, &__dev->lock)				\
++			__val = __dev->config.debug.params._name;		\
++		config_group_put(&__dev->group);				\
++	} else {								\
++		__val = xe_configfs_device_defaults.debug.params._name;		\
++	}									\
++	__val;									\
++})
++
++#endif /* _XE_CONFIGFS_DEBUG_PARAMS_H_ */
 -- 
 2.43.0
 
