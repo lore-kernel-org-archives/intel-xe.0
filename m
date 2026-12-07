@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D58606A681
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 14:37:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5965D606A324
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 14:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i8SEC2jS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I+IKpgOt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE34510EDF1;
-	Mon,  7 Dec 2026 14:37:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 20A6110E077;
+	Mon,  7 Dec 2026 14:37:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A0A6710EDF1
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 14:37:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BB3CF10E077
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 14:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796654267; x=1828190267;
+ t=1796654273; x=1828190273;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=uMjESH6f3KKF39oCPzWaRiGchTe/0FISixooxbF67aA=;
- b=i8SEC2jSNkWGUwg2MNdqM/aP5YRkMFeq2VXPgcKCxOhSupDWETkr+8PP
- cZK3w5crHt95NU/HPL1V329NrjKO3w96lMqJVrBf+Krc53ZBCtQA3arWo
- ZBQXL3eSLGfplRVIyh6FglqZJmBm0P1kFFNr65fSQ6oBBN2zaIN75ey+K
- /n+WbQPxtt8NaAry5YMNmqAtih5BpGEUbg5yILPl41ObFColHYh7tgiLz
- sgYfF9DcTwglhaOK3rccqloXItx1ho9IL/FKgejSyL5D339HutnRq2M0a
- Wm7bT4tLQMJy/Th59Fzidk8DYPz9+MggLoOXmPMhVIU91H1G5kxCeFbJO Q==;
-X-CSE-ConnectionGUID: obci1TLxQDuovferiFK49g==
-X-CSE-MsgGUID: xVx3MJGmRAuL6sVDdjim4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5588791"
+ bh=UrynpIXIdogncL7fxGDzqGz6RzBb4YmOE/znqSSuuo8=;
+ b=I+IKpgOt8dc7vIhHaZVctX5H1g093ATTaiH4piZwYp3I7O5wBxz0i3eN
+ qia8kLezDTfW+Q8vLjFNToru+LzdNjfiE8zyF/iZrXTgc7dI4mFxVOfGb
+ sqt+/J9Q6obpIpynmSY05oSOt2SZA7yXkOEFLxl2BJPcvR5p3dmg9FAGb
+ cfNbjOXu76AuR6jjiELSYBEZDLu68hHu40L0z174DQdFOHRCc5mN7MPnz
+ rOEWGT5DdsGCToqiBWqAXj6kksXB/L/WNnpkBHcf1b/kUsUtnT1DEWPE7
+ YUaQdnNT4iwkAinmvnzRb2mCLhGbVLSc1/mXMBvPrHz/kTVQuBsvHhP3m Q==;
+X-CSE-ConnectionGUID: iM1+1WvuRkeW4SaeZpcj/w==
+X-CSE-MsgGUID: PVpsltQ3RXia7F42JtcxWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5588794"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5588791"
+   d="scan'208";a="5588794"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:37:47 -0800
-X-CSE-ConnectionGUID: AJTjf/MuRmS+CevfSU6vrQ==
-X-CSE-MsgGUID: ySe/YokZSKS7/Zcy93TFsw==
+ 07 Dec 2026 06:37:48 -0800
+X-CSE-ConnectionGUID: mJlHlxoWQW6tFPI5gpquQA==
+X-CSE-MsgGUID: 7DX5t2cSQMa8TdakFPHl8A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14727313"
+   d="scan'208";a="14727317"
 Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:37:47 -0800
+ 07 Dec 2026 06:37:48 -0800
 Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
  fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 06:37:46 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 06:37:47 -0800
 Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
  FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 06:37:46 -0800
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 06:37:47 -0800
 Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.20) by
  edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 06:37:46 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 06:37:47 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UC3jxJfvydpTIsqZYl7tjKGSnbdTpnhXvUMaEIdCkjhlI2VHt31j/sgXR/laQNrRzuHD3RUF0SWUI9P5Otuoh7HPuU1yiKMlwYCYplWpsrrcaVfDiohhvlvP2GzxIP+3Ph6nPMR8qxQxEhX7uPYn5u/ngiCDLnwPJ1BiceSIEVemv/6XBhw2Xp2RJEkc6Kk2IruGZA9MToDQGtAFjo0el6jRHub19gE0/IPetNXPI/uhIkpFo67nJ5K4NdRzSD/RTrf9Ods/5ygh1ghRWXAESy0b3NCe4XWVxOBYdBgELYWalUQuX8zvpCSiYC2lsIKVSEsadj+t2Idy5VY66eX86Q==
+ b=rl/VmU8kYHXCO6vw7+QfaOENmv8k6faySLBHUkbv5ViCkxgpctf1HZTbCr4sdAFdnvNLYMEUWf8fkazpEo9HD2pyCnzYTmaR9+COsPG180djYIyLLbldeKF/6mJxZgeQ7X8/3OmtL2Y1mdBHx5E/oo0nRSJCx3tp5bdqptwaER1aFUW7QDs7zMvO/CWyCdqcN0z5MmUk/Hk6QvpML3HDbfk0GavCoJ2z0BGHkPhWxcNEEtCwuu9SBxGU9QSndNN6ZdOojZujpSUQmgtvhKogDg3afHBrX2LRG+3ZBCtVrwFgKHm4ndq7eNR2Y3HUrpePKp5gqjmKjFXCorkkLwW4sg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uMjESH6f3KKF39oCPzWaRiGchTe/0FISixooxbF67aA=;
- b=JrQxsvpJVxBTbjtIUmTJNi+0ALt3EUcPt93CwvzjPgKVvBAwMl16lmmRy7jRG3uyMSad/+mzyESC0QXzpzWQSvEuQPZyPznLwJh5G1u44yEchriS/2Ui1leExPd0FoWwR6Pe9kb6pxjKJjb4+ydCZL8s+DLMt4ozP1cd5lHhBR6mKL5ftaVSyMn0bvuBL4CzOR3JkiS+XHb6Ze0hqDYPlgx4xotOFVf+9oMG6r+EZHpUTLSl7yhX6a2Fcr3gzLUX8QmUwluNkXkgDmf/ajgCy144Hsjs0l8uPb8KRwa44/oi1+h/ar7szE6O8QpLKjXPRZqd7/uT2PZfHJ+V1BU4aA==
+ bh=UrynpIXIdogncL7fxGDzqGz6RzBb4YmOE/znqSSuuo8=;
+ b=zEn9Wrq9V4u7irHAjewXRoNfN7qelFRU7hJlMhi5DRn99npVyy8mcKS/Fe6ChYlWgmnXRu6a/pMgkysB8dxf613KvZyD4PahxP2d3GrbIupa/1tfNTH8Hf87Qisun55J61tXlaDNIeDuka477/umHmBcuHMnopkC86CmQQIs3vwU++twqewM1WLmSUp+nSGG4ufqs0OnggMawvgetJXu4UXb5wZbfCLpo1p4m51kbkB61kol919DmDBDsZIhwiPDnAf+az3QxEpabC+hO5f5PGXLJIybs9Qzl+zlzv3cma6vNj2ckUgO1Wovw1w70nMSqvDfQ5DzG8x95ALhTB4hCQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,90 +68,90 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by IA3PR11MB8920.namprd11.prod.outlook.com (2603:10b6:208:578::15)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:37:36 +0000
+ 2026 14:37:39 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 14:37:36 +0000
+ 14:37:39 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>, "Matthew
  Auld" <matthew.auld@intel.com>, Matthew Brost <matthew.brost@intel.com>
-Subject: [PATCH v5 7/8] drm/xe/kunit: Test zoned VRAM manager
-Date: Mon,  7 Dec 2026 15:36:59 +0100
-Message-Id: <20261207143700.833625-8-piotr.piorkowski@intel.com>
+Subject: [PATCH v5 8/8] drm/xe/kunit: Test VRAM pool allocation
+Date: Mon,  7 Dec 2026 15:37:00 +0100
+Message-Id: <20261207143700.833625-9-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207143700.833625-1-piotr.piorkowski@intel.com>
 References: <20261207143700.833625-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0200.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b6::10) To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: DB9PR06CA0015.eurprd06.prod.outlook.com
+ (2603:10a6:10:1db::20) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|IA3PR11MB8920:EE_
-X-MS-Office365-Filtering-Correlation-Id: f759f516-3f32-4e6f-1c11-08df546fa262
+X-MS-Office365-Filtering-Correlation-Id: 4775eb1f-1f55-4210-3900-08df546fa4ed
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|261028144727099003|261009223027099003|261021121427099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: M593EuMa0hlmirVzoZ5rFBc45RGeGwH+WhQUP0OUQiTbdX6CDayKTbyk7KPFv13gAYgzUEtrhwSnXRoTshPO2Xe99ixqxUQwI5VTL0lmIjK8v3SSRd/nchn9qks5HgdxfIvVBdBrd96RSjcMkjwuZdTO+iiG81+8fNjih/59pWm8mdeR9hcJTJqYMLyYR0Vf4TSK2WHsWSOLlsP/lcKhIOEp3r4ZHq1f78Cu8CuFrP9adCTnKfRC9MjynENv/Z5usuPz7yQNgDAUAr2BwHM0Qnlh6mA1obNF7deF1X6Iu+D/aWbOLY2Oh+snc7v6ykieqxevm8BMCW961cxRYU5HLLb1ng9xQ+2RKKX95QUExMBmQIJXjyYkmqrgTWjvyXgPi2Mas8s7dxfDylBgMSd5/gvtMmnztbBbp2yDpzeiXa3RNL/guqui2fPfl8oAHccVUAAd2oAykg6+ucj+bddAQ8LL7aWa1WlrRJrbazawGewBKIHC+Gg3N1KVcbwobN9Rn0bkDsqPik3OUSIwSmMt2hobSrB6FYeaytS92SRNIeE4BzYEWUtywpjeqY9lG3AsT6eFChvnPS0scYnFxkOKHtM+g1n2b7yjhHW/gP5vLpdsF6WDRoDbQhF+J2YL0OPaoH6wIYiNPWKyRhr/3dkDHHorS5AfyEZOFML9Ea1Sv10=
+ ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261102130727099003|261026121527099003|261022115727099003|261022113327099003|261022075727099003|261009223027099003|261021121427099003|11063799006;
+X-Microsoft-Antispam-Message-Info: Fs12Poe2RTAv6md/6wMn+WD9JQi6hpcx0AAeYZkiVcbGD8O2lsuWrL1/QM8I0/p19kCCp/v3ktp9FEe/WqpHouhW9NVMWneZmFFx9ymQarsRkvaMk4JhE+zl3n8+xaoeBLq9Zeb3hAsR0YCf/6zphy9Wdw35A9R9HNdxH9JjKnV/0uUZVcQCxIy3FxzfIjuN76ebKfkZ+4JveJaggGVFJsvTI1yCA5kHreTs+qL0xMryCCxErnlFPS0Zb50vJ4tW//CCqysBFWUUB5vy7py3g0p33l0czZ/Aq2FzFwcJ7ioagFAdI2so4Y34ZKMikD4k1Ej7YEToUIQUq2NZ9flzO8b6wjHn3bSuxYFukewUnjYmPw5+rZI7k5jbPOWYN7vLSeR+94BiHAvtBtr6ZalnHC9ENPQlDOEgx8pcspj6ImHRC9YTyoYqC4CqXEBym0CVevprFT5KefL0g3VZymnSpCuuznO/mwsGg3tiaSGwDKLSa+eBs/oGAlIAHjsSJ6xH6IZotriYEJa0XzAlnewXaW/zNl3/pYWGxXga0wAFU+ZFiktWgqUxpHRpf7jgqsA3HdcDM5dFCRFYezzHjXMtxP80sEqH+BF9HnXJyz4gR0UK7tOFrLMXTRdI0wXtLJ9CNIF5oY2EYey4mxrVUQ3XnswuDFIM+t06lZSfCInB/DM=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261028144727099003)(261009223027099003)(261021121427099003)(11063799006)(6133799003);
+ SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261102130727099003)(261026121527099003)(261022115727099003)(261022113327099003)(261022075727099003)(261009223027099003)(261021121427099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cWZsYjdyYzY2QlhNaUdibDk4WFpSMzFwZEJTVTVYOERSeXdoQW56VXd1Ym5K?=
- =?utf-8?B?TDdDRytqdHNzVEJ4a2ZWQTdJSFd1dnIwR1FFZ2pUSFNYUFZGakJCU1R0ZmRV?=
- =?utf-8?B?dXZmRjY3SWlLMzJkTUVGZEY5bjV3Tk5DN3lkZVZyQzhESGsvZ25iUHUvVHdO?=
- =?utf-8?B?LzhYaS9QOWVGYzljSzl5VURiZE1kVzlTaGVyMTBraWwyelFZNHBBdnhHODd5?=
- =?utf-8?B?MEpYeU5BaG0rVG1OUEVCeks1bXRhaHFqNjE0YVFlWnpqRlozTno1TDlzL2Q3?=
- =?utf-8?B?U3lmYkpmY2dQRmJkaGp4UjQxL0lYRzIyaEdPaEtrV3pyTHhKbVVWYkpCd1Bt?=
- =?utf-8?B?WWpZK1ZaTmJ4ZTRYTDM1cmVYNHU5c3RyRlhjVEZ5b3J1bTF3cmdmOHNSU0pu?=
- =?utf-8?B?eXBVODB2ZXVEU2FjTWNXTThJc1k2RjZTUUFHSm1jbFcvNms3WCt6US9Ibk0w?=
- =?utf-8?B?YVpjTWRJallWWXdpZkpDVWd6OTZURCtNd1V4MmhZZWQvN0RWN1M1bXIvMFlE?=
- =?utf-8?B?TmZnZkFUbTRlbXpnbDRmdUZSSUdTRHpDbFN3bnpxZzh5ZS9KQlJxRys2Z2xu?=
- =?utf-8?B?MytraWJVdzR2UDRDdnordnkyKy95L0JzT3Z0dnkrWlJqM0ZCMFBlUW1od1FG?=
- =?utf-8?B?WWJTVHR2SFJSbGRnNHlrSU52QzVBYS8vK2ZrMmdKd2NvT3p1WFlqcUkwUUg2?=
- =?utf-8?B?eE5IVjBtcWYxNnJZSzB1c0pvOGVwWDRNcGxDdUJQQkxqMmZLbWxMTHZhMGZ3?=
- =?utf-8?B?bnlJSVIwTUE2aXN4eW4wQkJFamZ2YW1oVTdTdi9tNyt6Y1NZeHV0bkp0QnJy?=
- =?utf-8?B?L25lTGQrc3ZpTFlMRmpzRHhJTk5qdlY4WUlCZldmUXhxNitGazNTT0N5eTNt?=
- =?utf-8?B?T3BYRDRVRk13Tys1VXMwYXJxS1ZBTFZhQWlpSUZ4QXpKWlUwNkFSOFV0SmI5?=
- =?utf-8?B?TWZHeUlwME10SmdZOFltc3IvS3J0QlRvWnpHNkN4ZVdNTEFhbmNxRnZLdUcx?=
- =?utf-8?B?MUtQWjdHRnlGenVxemQrc3FaeXRvQWxuMHJwTGw4amlCRTROTGM0Rm8zNDNN?=
- =?utf-8?B?MGk3TnVOc1l0SUd3RmE2T0YwS200UUgzNnc5MHk3NWZMVWZjVGFEbHJxUWlv?=
- =?utf-8?B?Rjd6OEpXVVBZVzBCdXhFRmgrakVLa013U0NQd1UrU0N3OEdER2g4elk3NDJT?=
- =?utf-8?B?L1l3WExNNkI1aFlNZFZ4Yk9tckpFb3dRMjRjUkZBUG5BSzFHTGVLU2RUZDhG?=
- =?utf-8?B?Z2FBZWx5VnRCWTBnS0FnYXhMODBsTTA4TTZPRkVlY0YvZnZGWE5jT3hJSFVC?=
- =?utf-8?B?OGd0eWFoUG1XcnQ3TWdOQU1sQm1VaDlJTmpLV1JoOWhKVWhIY2hTTnBFSmVl?=
- =?utf-8?B?NmtSREhhcGsxRWVzellFcFBWRFdORkZqSW91a1lzbUQ5K2s4WWNOdVhSWmp2?=
- =?utf-8?B?TGFWYmJ1RGF1UTFqSUJHMGxWUDhjcERQeFl6SlJYTW9EQWJjTXpnTnVUZDJ5?=
- =?utf-8?B?aitBRVoyT1k2eitlZEdtZHNjZ2ZLZXY2b2J5QzdEL0ZPVlN2UUdxUEdtbXMr?=
- =?utf-8?B?dU9yWmFxQTUydFdHMng2UEVvNVl6TC9UWlptMnMwN2I2d3oxNmpvaHc0b3Q2?=
- =?utf-8?B?djNoay9uQSs2bEdBTjNQalNzcW95TVptelVJcndSRXcvMURnRlptMkZOM2Fs?=
- =?utf-8?B?bzVTOHlHWHNkOG05TmtTRmtlaytMbThMV1pyTVorVi9VTm10azRLWTRNWnJ6?=
- =?utf-8?B?eDNlK0lUc08rZTl0U1ZHWXFNekx6Yi8rY28zTFUvU245K1A1dWxDczVjM055?=
- =?utf-8?B?b2hpWjlIa0orZk50V2s0WTVVaXJmdHZxM2FkSXdhTTRycUhsRy9MNDlaUHJ4?=
- =?utf-8?B?SThtL1ROR0h3RDJzRzBZblcwemQ2STBoVE5DMzZOV3l4VW1HUmdPcHlWa2xF?=
- =?utf-8?B?WUNCNDVOUTY4WHZmNkdJNVlnVjZZSkhpMzU0bzJWSmZiMU9XU3JqR2hHaHdD?=
- =?utf-8?B?S2xjUHhoYUdDT0gvUFU1TXlSb2cvaVdJdjhKNHducE02Z0Q2Z0dJQ0JMUis2?=
- =?utf-8?B?UHE3NHhxWUxadDVZdWNvVUNwU0xrTFRxTmlzU0NoS01MdUplMURiQnlNNnRK?=
- =?utf-8?B?VVNNOWlUd3FqUFhYM3JLK2ZCcFllUC8vUHBadzJHM0VzVTI0c1JmWVlRQ0pm?=
- =?utf-8?B?Z3hIVmltYW5pTWYvT3RzK3RNN25YUDFsZTdZdEhRZFVkZ29GSThZQ00rZGhW?=
- =?utf-8?B?NU80MXQ3WXZXd01LWWtwdStGREF4V2g3Rkd4WWx5QVNsQ3kzYnBXRjB1djZD?=
- =?utf-8?B?YWQzVGs5cWJ1cU9iUUNKMmk0c1RQT1NvUUhCSmtJMHJJTkNqZUVuVTdVa0dL?=
- =?utf-8?Q?7GG4yZrmzKooWw28=3D?=
-X-Exchange-RoutingPolicyChecked: msrysC/Jk7Nu9chdLy3fi98FvVd7LmuuEnKKdQbLnDXHtCzVj7vJTjV+nR+PoWyovLFe95PYYGC4JWBz/M1tMRlPjpNUa1PIkxyDhexTHeDxiNGdks0LPH0DN2RdNPA80Rt6YkYGffXIKPDzcT+0wuIM2mlJgFO3pmjzTq4QLIUnCVmssGyeNREzawhi/5WZJ7+JX3fiVWGdpMclxDYxBh1o3bnHy8EYfzBH9P7rWOrqL7Hi/mmrhhaCly6Wr8vBZmS4Ayor/TpgZuom8utzByGs/xJuOQCfnYpYj7LszmZyu3sOMpz+bz2b/HdDNxDqCIjbIHiODUZR0dDiCdEnaw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f759f516-3f32-4e6f-1c11-08df546fa262
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YytQdkdlNGtMMmVqUmxLU216LzB1RDM0bmFjanE0NG9IOUVla05TT3ZpMkw5?=
+ =?utf-8?B?TmxXTmI1UVlSSDNHQ0h0eG5kM2h1MU9jTTJXQ2FoUVhHcG9Rdkw3d1RKUHRt?=
+ =?utf-8?B?ZEFNcVBIQmYzZHFKMFM5K3RkcS9jVXZPUWdOVG43RDRvenJ5TVY0d2FZNnNq?=
+ =?utf-8?B?U3NvcVpuL1d2UzhnTkR0ZHhJL05leWxaUWxwS2hRZGQ4SERCc2E3Y3ZucTJP?=
+ =?utf-8?B?dFA4Qlh1d1dhWnc4ZHoyVlR6S1RESmJEalNXOHdVdWlCRkMrdVFjTzlXNHhv?=
+ =?utf-8?B?ZGROcTlPRGhtcm41UE83ZXhLMTNCZmFZS2ttSFlZNW1nQit5N29GTStRL3hr?=
+ =?utf-8?B?NkVybFZudU1HN25NMlMyS3c5SFQvNlluTEZtMm1MMGxsdlFMUTJYMmJteldE?=
+ =?utf-8?B?Q2VNL2laTCs0V1UxYUJSNTd2eWxJc3A4MVRQaWhya2QxMGMyVWpURXNROUpv?=
+ =?utf-8?B?bEVOcDlPZWhxZUVBbGZ4dmVtS3BRZWdsbjB3cTZqanN5eFF1anZEVi94VmVi?=
+ =?utf-8?B?aDV2TFcveStndm9sTVZyd1dtV1dhTWxhSGRCZHZnQU5NdlBEQVptV01tNkh5?=
+ =?utf-8?B?bHFHSkk1QmJIQXVwSTg5UURPbHlaMEsxeFRDMTN3aysydFBKNXZBQjh0S2RB?=
+ =?utf-8?B?Z3pYM3VpZklzbXBDdTlvUlk3NU9zQWhQWXBiaTJXU2RMTDlocFE3M0xjQXRv?=
+ =?utf-8?B?cmhxbXkwY1dWcTY2VGlRYVoxVXhMdzA3b3hEK0pRUDVlSTg4LzRKeXhKSDhz?=
+ =?utf-8?B?R3JONXBmWUV6WURldFZFd2dmVWhQSEl3Y3lFOU1WSUdSRVhQUHkzTWdON20z?=
+ =?utf-8?B?R25wMTlpQ1hPQkxxVnVCV1hKamgwVjMyUHozOElXY1BGOXQ3eE10bk4zR3lo?=
+ =?utf-8?B?bWRnSE1aa01hcW8vUWhGWDNtcVo2d0tZYXNZZVpoY2V4QmpqYkZBWDNlUERv?=
+ =?utf-8?B?b1J1aGlqWS9RMTRDS1NGeG1qUlhKTGdidm5BNU4vb0tqcXpDL01va08xemtC?=
+ =?utf-8?B?S0xqM2lXei9jZDVPd3Iwc1dBbkdSN2ZMZG1CNUdvRCszVVlvSSszd0w0WmVz?=
+ =?utf-8?B?WnhTRU9Wa2FqK01TOHY5cUF5NDlqYVkxNXJ5amY2a0hvUTVBamt0cGh5S2VZ?=
+ =?utf-8?B?b0t3aTVQVFdxUU5SVlZycDU5dE14bVFNbXFVdlVML3VUUHdmT3gwTDA0V3I0?=
+ =?utf-8?B?MzVESU56MmNiUExMRnlNUFNaTy9NWE1FQUFQV3krbWRXbkV3RGF0YXMzK3ow?=
+ =?utf-8?B?TDNYZllvanIyU0FPTkhXZzJrYUp3SHNXWkx6eHpuTnBwaDJmWkhBdTdmTlF0?=
+ =?utf-8?B?VCtYYlE5WTRrdEF0ZjgwNHRpMnZMMVhvMXZFNUpkY1ByWExKb2krWHFQaGpm?=
+ =?utf-8?B?eHk1eWx1azN2TjBYOURZeFM3YzBlKy9ldE5ibUlYRjNja2pLVjRBTDlOZkV3?=
+ =?utf-8?B?cDh2Z2FnYnlYdnJ6ZEQxQlBPaDZieXFYNjk2Q2FDT3dNM3MrRkN0Um9Bajhv?=
+ =?utf-8?B?d3UxY2xvYW5EK2VudEZLTnFZMyt3WXlzZS9JeGlaUS9wRHIzQjhFd0dxRUNt?=
+ =?utf-8?B?ZE9JYWNHZVF1NFFOV3FBT204NmI4WlJwWUFaT1p2NU5OSjVTVGVrTmlMajA3?=
+ =?utf-8?B?cy9kSzB2czRmUlB3OHZoUnI5VDA3U2lSZ2lKMzhFUDRPa2NRUXRTWGpZWE9v?=
+ =?utf-8?B?MUJ4VjFIYnVZemFoLzhXZGNzL3A5aHJXWGxNTmZ1WlZqNTBCK3BXOElUUm5w?=
+ =?utf-8?B?VzlKb0hXditYQ3o0eG0rT21XOE5KbXR3c2tnWHlyOUxIb3YxZkxuVVllanN5?=
+ =?utf-8?B?VzV3ZmtodjRtTUpPQzg1TlVmSXpFSXlHbWVOZ3VkVTBWUTEyVHNNYzdSTm02?=
+ =?utf-8?B?VlJkNUlqN2g1QWZsL3BpaUE0VFRwbmRuRjhZMWFqOVlUUkU1TGZseTd2Ly9O?=
+ =?utf-8?B?SG40RlB0b1AvM3QvTVQ4NlNDWWpXc09WMnZ2eFBaOFRLWkwvOU1ZTG9FLzRr?=
+ =?utf-8?B?VUN5UUpVbDluNGFkWkhld2RpY1hoWGtNbm9nalQzZFpTdFFCSDBadStob1Ur?=
+ =?utf-8?B?RHlnUnU0L3JkK2JuYlhjU0ZHaGJadm4ra01DMkVRcDJ2U2FXNXBSQkJpeTRi?=
+ =?utf-8?B?bHZYQ1pFVlQweTVCUGRpbG04ZXdZU01xYnVYUXJsY1B5SGdUbTNsZTB1RVpt?=
+ =?utf-8?B?VFQ1MzJ4alBzUWlQdnlYQ1luMkJOejRScHBNYmduTDVUMFd3Z1ZiMVhBSitD?=
+ =?utf-8?B?eXNxYVFURFlhTHVWd3hCak9mUWpXQmMvOEpDeDFaS0FVNFBHV09DMW80cmIr?=
+ =?utf-8?B?UXNOLzkxNGVuWDNDL2tBWG5rTHRycWRudXk2T1pyRUdkMDA1WVJUV1RFRmVw?=
+ =?utf-8?Q?NiJyZoziljqKjAs0=3D?=
+X-Exchange-RoutingPolicyChecked: UGiTnFHmzTGfZMWPIBmgIpijoFBFGIT1xlkanN37ecYarec58LfWvVLqpPpaJ+yVSFfHSRLFC42WtAv5M1WKx9Tag2iu6B/5sxyTXn1waGhM1SluidYi+Y1/th6r0/7br2i2H80TcxzsiTAO2qfPQ8BT7bL2GGSDTNhCQC4Ik4Py+QzKfvyRywf23hO+/HugEL0/67yDkJivXrRYNNNs/QuWFgYbaoEmoN/8glKqJ+4QNLtOAYN87Mkh5EXzL5lSBLZGBc4TXCgdRWDUQ2vzfqgcNn+iF0JpCRjIiyugg1SVsIe/ENIJjikeiR2aTxIbdpKSpvGOSEKeoU+QnUpzEw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4775eb1f-1f55-4210-3900-08df546fa4ed
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:37:35.5184 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:37:39.6771 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BWrOfCLcezSv0PeVvupwQ9Gacw3RStUbOC6y/y+yU8qsCqzfFZ+LqorZ5/Rn0cyRo/3l4LNJy2eWVrpbgLfrIBcoduJwFmzgpkn+w6Sfej4=
+X-MS-Exchange-CrossTenant-UserPrincipalName: uLH/ROU0DF7veijbbXUXT2+Gr1H6hTJV3GLfzYfH8Vf2I9HSVJc+8nQ5SAZa44tzhkcAFiwT5LCnD/ANE7PITw9KlOuEbEPglQaC6PmgGgo=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB8920
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -173,41 +173,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-Add KUnit coverage for the zone handling in xe_ttm_vram_mgr: carving
-zones out of a region (including invalid sizes and alignment), picking
-the zone for a placement range, address to zone lookup, per-pool total
-and CPU visible usage across the small BAR boundary, and intersects() and
-compatible() for places inside, outside and across the zone of a
-resource, including places without an upper limit and resources that
-are only partly CPU visible.
+Add KUnit coverage for the VRAM pools of a tile: the default general
+pool and the kernel pool aliasing it, carving out dedicated pools up to
+XE_TTM_VRAM_MGR_MAX_ZONES, also on small BAR, rejecting invalid pools,
+and fpfn/lpfn clamping in xe_vram_pool_place().
 
 v2:
  - Guard the test include with IS_BUILTIN() instead of IS_ENABLED(), so
    that the suite is not built into xe.ko when the KUnit tests are
    modular (Sashiko).
 v5:
- - Follow the move of the zone layout to the VRAM manager, and test
-   adding zones (Matthew Auld).
- - Release the buddy allocators and the lock with KUnit actions, so that
-   a failed assertion does not leak them.
- - Rename the test file to tests/xe_ttm_vram_mgr_kunit.c.
- - Test intersects() and compatible().
+ - Follow the move of the zone layout to the VRAM manager, finding the
+   zone of an address is now tested with the manager (Matthew Auld).
+ - Rename the test file to tests/xe_vram_kunit.c.
+ - Test carving pools on a small BAR and the rejection of invalid pool
+   purposes.
+ - Keep the fake device data static and include the test headers with
+   the tests/ prefix.
 
 Cc: Matthew Auld <matthew.auld@intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- .../gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c  | 315 ++++++++++++++++++
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c          |   4 +
- 2 files changed, 319 insertions(+)
- create mode 100644 drivers/gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c
+ drivers/gpu/drm/xe/tests/xe_vram_kunit.c | 201 +++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_vram.c             |   4 +
+ 2 files changed, 205 insertions(+)
+ create mode 100644 drivers/gpu/drm/xe/tests/xe_vram_kunit.c
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c b/drivers/gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c
+diff --git a/drivers/gpu/drm/xe/tests/xe_vram_kunit.c b/drivers/gpu/drm/xe/tests/xe_vram_kunit.c
 new file mode 100644
-index 0000000000000..396576d31b002
+index 0000000000000..d808d628e8d4f
 --- /dev/null
-+++ b/drivers/gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c
-@@ -0,0 +1,315 @@
++++ b/drivers/gpu/drm/xe/tests/xe_vram_kunit.c
+@@ -0,0 +1,201 @@
 +// SPDX-License-Identifier: GPL-2.0 AND MIT
 +/*
 + * Copyright © 2026 Intel Corporation
@@ -215,326 +213,215 @@ index 0000000000000..396576d31b002
 +
 +#include <kunit/test.h>
 +
-+#include "xe_vram_types.h"
++#include "tests/xe_kunit_helpers.h"
++#include "tests/xe_pci_test.h"
 +
-+/*
-+ * A region of size bytes with a kernel zone of kernel_size bytes carved out
-+ * of its bottom: zones[1] is [0, kernel_size), zones[0] is [kernel_size, size).
-+ */
-+static struct xe_vram_region *split_region(struct kunit *test, u64 kernel_size, u64 size)
++static int xe_vram_test_init(struct kunit *test)
 +{
-+	struct xe_vram_region *vram;
++	/* test->priv is restored to this pointer when the test ends */
++	static struct xe_pci_fake_data fake = {
++		.platform = XE_BATTLEMAGE,
++		.graphics_verx100 = 2001,
++	};
 +
-+	vram = kunit_kzalloc(test, sizeof(*vram), GFP_KERNEL);
++	test->priv = &fake;
++	xe_kunit_helper_xe_device_test_init(test);
++
++	return 0;
++}
++
++static struct xe_vram_pool *tile_pool(struct kunit *test, struct xe_device *xe)
++{
++	struct xe_vram_region *vram = xe_vram_region_alloc_tile(xe, 0);
++	struct xe_vram_pool *pool;
++
 +	KUNIT_ASSERT_NOT_NULL(test, vram);
-+	vram->usable_size = size;
++	vram->usable_size = SZ_64M;
++	vram->io_size = SZ_64M;
++	xe_ttm_vram_mgr_setup_zones(&vram->ttm, SZ_64M);
++	pool = xe_vram_region_alloc_general_pool(vram);
++	KUNIT_ASSERT_NOT_NULL(test, pool);
 +
-+	xe_ttm_vram_mgr_setup_zones(&vram->ttm, size);
-+	KUNIT_ASSERT_PTR_EQ(test, xe_ttm_vram_mgr_add_zone(&vram->ttm, kernel_size),
-+			    &vram->ttm.zones[1]);
-+
-+	return vram;
++	return pool;
 +}
 +
-+static void add_zone(struct kunit *test)
++static void general_pool(struct kunit *test)
 +{
-+	struct xe_vram_region *vram = split_region(test, SZ_128M, SZ_1G);
-+	struct xe_ttm_vram_mgr *mgr = &vram->ttm;
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
 +
-+	KUNIT_EXPECT_EQ(test, mgr->num_zones, 2u);
-+	KUNIT_EXPECT_EQ(test, mgr->zones[0].offset, (u64)SZ_128M);
-+	KUNIT_EXPECT_EQ(test, mgr->zones[0].size, (u64)(SZ_1G - SZ_128M));
-+	KUNIT_EXPECT_EQ(test, mgr->zones[1].offset, 0ull);
-+	KUNIT_EXPECT_EQ(test, mgr->zones[1].size, (u64)SZ_128M);
-+
-+	/* All zones are in use */
-+	KUNIT_EXPECT_NULL(test, xe_ttm_vram_mgr_add_zone(mgr, SZ_2M));
++	KUNIT_EXPECT_EQ(test, general->purpose, XE_VRAM_POOL_GENERAL);
++	KUNIT_EXPECT_PTR_EQ(test, general->zone, &general->region->ttm.zones[0]);
++	KUNIT_EXPECT_EQ(test, xe_vram_pool_usable_size(general), (resource_size_t)SZ_64M);
 +}
 +
-+static void add_zone_invalid(struct kunit *test)
++static void kernel_pool_defaults_to_general(struct kunit *test)
 +{
-+	struct xe_vram_region *vram;
-+	struct xe_ttm_vram_mgr *mgr;
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
++	struct xe_tile *tile = &xe->tiles[0];
 +
-+	vram = kunit_kzalloc(test, sizeof(*vram), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, vram);
-+	mgr = &vram->ttm;
++	tile->mem.vram = general;
++	tile->mem.kernel_vram = NULL;
 +
-+	/* A manager without zones, e.g. of the device aggregate */
-+	KUNIT_EXPECT_NULL(test, xe_ttm_vram_mgr_add_zone(mgr, SZ_2M));
-+
-+	xe_ttm_vram_mgr_setup_zones(mgr, SZ_64M);
-+	KUNIT_EXPECT_NULL(test, xe_ttm_vram_mgr_add_zone(mgr, 0));
-+	KUNIT_EXPECT_NULL(test, xe_ttm_vram_mgr_add_zone(mgr, SZ_1M));
-+	KUNIT_EXPECT_NULL(test, xe_ttm_vram_mgr_add_zone(mgr, SZ_64M));
-+	KUNIT_EXPECT_EQ(test, mgr->num_zones, 1u);
-+	KUNIT_EXPECT_EQ(test, mgr->zones[0].offset, 0ull);
-+	KUNIT_EXPECT_EQ(test, mgr->zones[0].size, (u64)SZ_64M);
++	KUNIT_ASSERT_EQ(test, xe_vram_tile_alloc_kernel(tile), 0);
++	KUNIT_EXPECT_PTR_EQ(test, tile->mem.kernel_vram, tile->mem.vram);
 +}
 +
-+static void select_zone(struct kunit *test)
++static void pool_create(struct kunit *test)
 +{
-+	struct xe_ttm_vram_mgr *mgr = &split_region(test, SZ_128M, SZ_1G)->ttm;
-+	struct xe_ttm_vram_mgr_zone *zone;
-+	bool exact = false;
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
++	struct xe_vram_region *vram = general->region;
++	struct xe_vram_pool *kernel;
 +
-+	/* The ranges a pool places in cover a whole zone */
-+	zone = xe_ttm_vram_mgr_select_zone(mgr, 0, SZ_128M, &exact);
-+	KUNIT_EXPECT_PTR_EQ(test, zone, &mgr->zones[1]);
-+	KUNIT_EXPECT_TRUE(test, exact);
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, 0));
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_1M));
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_64M));
++	KUNIT_EXPECT_EQ(test, vram->ttm.num_zones, 1u);
 +
-+	zone = xe_ttm_vram_mgr_select_zone(mgr, SZ_128M, SZ_1G, &exact);
-+	KUNIT_EXPECT_PTR_EQ(test, zone, &mgr->zones[0]);
-+	KUNIT_EXPECT_TRUE(test, exact);
++	kernel = xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_8M);
++	KUNIT_ASSERT_NOT_NULL(test, kernel);
++	KUNIT_EXPECT_EQ(test, kernel->purpose, XE_VRAM_POOL_KERNEL);
++	KUNIT_EXPECT_PTR_EQ(test, kernel->zone, &vram->ttm.zones[1]);
++	KUNIT_EXPECT_EQ(test, kernel->zone->offset, 0ull);
++	KUNIT_EXPECT_EQ(test, kernel->zone->size, (u64)SZ_8M);
 +
-+	/* A smaller range still works, but needs a range allocation */
-+	zone = xe_ttm_vram_mgr_select_zone(mgr, SZ_256M, SZ_512M, &exact);
-+	KUNIT_EXPECT_PTR_EQ(test, zone, &mgr->zones[0]);
-+	KUNIT_EXPECT_FALSE(test, exact);
++	/* The general pool keeps zone 0, which now starts above the new zone */
++	KUNIT_EXPECT_PTR_EQ(test, general->zone, &vram->ttm.zones[0]);
++	KUNIT_EXPECT_EQ(test, general->zone->offset, (u64)SZ_8M);
++	KUNIT_EXPECT_EQ(test, general->zone->size, (u64)(SZ_64M - SZ_8M));
 +
-+	/* A range can never cross a zone boundary */
-+	zone = xe_ttm_vram_mgr_select_zone(mgr, 0, SZ_256M, &exact);
-+	KUNIT_EXPECT_NULL(test, zone);
-+	zone = xe_ttm_vram_mgr_select_zone(mgr, 0, SZ_2G, &exact);
-+	KUNIT_EXPECT_NULL(test, zone);
++	/* Both pools use the same region, manager and placement */
++	KUNIT_EXPECT_PTR_EQ(test, kernel->region, vram);
++	KUNIT_EXPECT_PTR_EQ(test, general->region, vram);
++	KUNIT_EXPECT_EQ(test, vram->placement, (u32)XE_PL_VRAM0);
++
++	KUNIT_EXPECT_EQ(test, xe_vram_pool_usable_size(kernel), (resource_size_t)SZ_8M);
++	KUNIT_EXPECT_EQ(test, xe_vram_pool_usable_size(general),
++			(resource_size_t)(SZ_64M - SZ_8M));
 +}
 +
-+static void addr_to_zone(struct kunit *test)
++static void pool_create_invalid(struct kunit *test)
 +{
-+	struct xe_ttm_vram_mgr *mgr = &split_region(test, SZ_128M, SZ_1G)->ttm;
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
++	struct xe_vram_region *vram = general->region;
 +
-+	KUNIT_EXPECT_PTR_EQ(test, xe_ttm_vram_mgr_addr_to_zone(mgr, 0), &mgr->zones[1]);
-+	KUNIT_EXPECT_PTR_EQ(test, xe_ttm_vram_mgr_addr_to_zone(mgr, SZ_128M - PAGE_SIZE),
-+			    &mgr->zones[1]);
-+	KUNIT_EXPECT_PTR_EQ(test, xe_ttm_vram_mgr_addr_to_zone(mgr, SZ_128M), &mgr->zones[0]);
-+	KUNIT_EXPECT_PTR_EQ(test, xe_ttm_vram_mgr_addr_to_zone(mgr, SZ_1G - PAGE_SIZE),
-+			    &mgr->zones[0]);
-+	KUNIT_EXPECT_NULL(test, xe_ttm_vram_mgr_addr_to_zone(mgr, SZ_1G));
++	/* The general pool always exists */
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, XE_VRAM_POOL_GENERAL, SZ_8M));
++	/* Unknown purpose */
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, (enum xe_vram_pool_purpose)2,
++						    SZ_8M));
++	KUNIT_EXPECT_EQ(test, vram->ttm.num_zones, 1u);
 +}
 +
-+KUNIT_DEFINE_ACTION_WRAPPER(mutex_destroy_action, mutex_destroy, struct mutex *);
-+KUNIT_DEFINE_ACTION_WRAPPER(buddy_fini_action, gpu_buddy_fini, struct gpu_buddy *);
-+
-+/*
-+ * Initialize the lock and the buddy allocators of a region set up by
-+ * split_region(), with only the bottom visible_size bytes CPU visible.
-+ */
-+static void init_zones(struct kunit *test, struct xe_ttm_vram_mgr *mgr, u64 visible_size)
++static void pool_create_small_bar(struct kunit *test)
 +{
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
++	struct xe_vram_region *vram = general->region;
++	struct xe_vram_pool *pool;
++
++	vram->io_size = SZ_16M;
++
++	/* A new pool has to leave CPU visible VRAM to the general pool */
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_16M));
++	KUNIT_EXPECT_EQ(test, vram->ttm.num_zones, 1u);
++
++	pool = xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_8M);
++	KUNIT_ASSERT_NOT_NULL(test, pool);
++	KUNIT_EXPECT_EQ(test, pool->zone->offset, 0ull);
++	KUNIT_EXPECT_EQ(test, general->zone->offset, (u64)SZ_8M);
++}
++
++static void pool_limit(struct kunit *test)
++{
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
++	struct xe_vram_region *vram = general->region;
 +	unsigned int i;
 +
-+	mutex_init(&mgr->lock);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mutex_destroy_action,
-+							&mgr->lock), 0);
-+	mgr->manager.size = mgr->zones[0].offset + mgr->zones[0].size;
-+	mgr->visible_size = visible_size;
-+	mgr->visible_avail = visible_size;
-+	for (i = 0; i < mgr->num_zones; ++i) {
-+		KUNIT_ASSERT_EQ(test, gpu_buddy_init(&mgr->zones[i].mm,
-+						     mgr->zones[i].size,
-+						     PAGE_SIZE), 0);
-+		KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, buddy_fini_action,
-+								&mgr->zones[i].mm), 0);
-+		gpu_buddy_driver_set_lock(&mgr->zones[i].mm, &mgr->lock);
-+	}
++	for (i = 1; i < XE_TTM_VRAM_MGR_MAX_ZONES; i++)
++		KUNIT_ASSERT_NOT_NULL(test,
++				      xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_2M));
++
++	KUNIT_EXPECT_EQ(test, vram->ttm.num_zones, XE_TTM_VRAM_MGR_MAX_ZONES);
++	KUNIT_EXPECT_NULL(test, xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_2M));
 +}
 +
-+static void pool_usage(struct kunit *test)
++static void pool_place(struct kunit *test)
 +{
-+	struct xe_vram_region *vram = split_region(test, SZ_128M, SZ_1G);
-+	struct xe_ttm_vram_mgr *mgr = &vram->ttm;
-+	struct xe_vram_pool general = {
-+		.region = vram,
-+		.zone = &mgr->zones[0],
-+		.purpose = XE_VRAM_POOL_GENERAL,
-+	};
-+	struct xe_vram_pool kernel = {
-+		.region = vram,
-+		.zone = &mgr->zones[1],
-+		.purpose = XE_VRAM_POOL_KERNEL,
-+	};
-+	LIST_HEAD(kernel_blocks);
-+	LIST_HEAD(general_blocks);
-+	u64 kernel_visible = 0;
-+	u64 general_visible = 0;
-+	u64 used, used_visible;
-+	u64 size, visible_size;
-+	int err;
++	struct xe_device *xe = test->priv;
++	struct xe_vram_pool *general = tile_pool(test, xe);
++	struct xe_vram_region *vram = general->region;
++	struct xe_vram_pool *kernel;
++	struct ttm_place place = {};
 +
-+	/* Only the bottom 256M are CPU visible */
-+	init_zones(test, mgr, SZ_256M);
++	/* A pool spanning the whole region only sets the memory type */
++	xe_vram_pool_place(general, &place);
++	KUNIT_EXPECT_EQ(test, place.mem_type, (u32)XE_PL_VRAM0);
++	KUNIT_EXPECT_EQ(test, place.fpfn, 0u);
++	KUNIT_EXPECT_EQ(test, place.lpfn, 0u);
 +
-+	xe_ttm_vram_get_pool_sizes(&general, &size, &visible_size);
-+	KUNIT_EXPECT_EQ(test, size, (u64)(SZ_1G - SZ_128M));
-+	KUNIT_EXPECT_EQ(test, visible_size, (u64)(SZ_256M - SZ_128M));
-+	xe_ttm_vram_get_pool_sizes(&kernel, &size, &visible_size);
-+	KUNIT_EXPECT_EQ(test, size, (u64)SZ_128M);
-+	KUNIT_EXPECT_EQ(test, visible_size, (u64)SZ_128M);
++	kernel = xe_vram_pool_create(vram, XE_VRAM_POOL_KERNEL, SZ_8M);
++	KUNIT_ASSERT_NOT_NULL(test, kernel);
 +
-+	mutex_lock(&mgr->lock);
-+	err = xe_ttm_vram_buddy_alloc(mgr, kernel.zone, 0, SZ_128M, SZ_8M,
-+				      PAGE_SIZE, &kernel_blocks,
-+				      GPU_BUDDY_RANGE_ALLOCATION, NULL,
-+				      &kernel_visible);
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	/* Crosses the end of the CPU visible range */
-+	err = xe_ttm_vram_buddy_alloc(mgr, general.zone, SZ_256M - SZ_4M,
-+				      SZ_256M + SZ_4M, SZ_8M, PAGE_SIZE,
-+				      &general_blocks,
-+				      GPU_BUDDY_RANGE_ALLOCATION, NULL,
-+				      &general_visible);
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	mutex_unlock(&mgr->lock);
++	place = (struct ttm_place) {};
++	xe_vram_pool_place(kernel, &place);
++	KUNIT_EXPECT_EQ(test, place.fpfn, 0u);
++	KUNIT_EXPECT_EQ(test, place.lpfn, SZ_8M >> PAGE_SHIFT);
 +
-+	KUNIT_EXPECT_EQ(test, kernel_visible, (u64)SZ_8M);
-+	KUNIT_EXPECT_EQ(test, general_visible, (u64)SZ_4M);
-+	KUNIT_EXPECT_EQ(test, mgr->visible_avail, (u64)(SZ_256M - SZ_8M - SZ_4M));
++	place = (struct ttm_place) {};
++	xe_vram_pool_place(general, &place);
++	KUNIT_EXPECT_EQ(test, place.fpfn, SZ_8M >> PAGE_SHIFT);
++	KUNIT_EXPECT_EQ(test, place.lpfn, SZ_64M >> PAGE_SHIFT);
 +
-+	/* Each pool only counts the VRAM allocated from its own zone */
-+	xe_ttm_vram_get_pool_used(&general, &used, &used_visible);
-+	KUNIT_EXPECT_EQ(test, used, (u64)SZ_8M);
-+	KUNIT_EXPECT_EQ(test, used_visible, (u64)SZ_4M);
-+	xe_ttm_vram_get_pool_used(&kernel, &used, &used_visible);
-+	KUNIT_EXPECT_EQ(test, used, (u64)SZ_8M);
-+	KUNIT_EXPECT_EQ(test, used_visible, (u64)SZ_8M);
-+	KUNIT_EXPECT_EQ(test, xe_ttm_vram_get_pool_avail(&kernel),
-+			(u64)(SZ_128M - SZ_8M));
++	/* A range set by the caller, e.g. the CPU visible one, is clamped, never widened */
++	place = (struct ttm_place) { .lpfn = SZ_4M >> PAGE_SHIFT };
++	xe_vram_pool_place(kernel, &place);
++	KUNIT_EXPECT_EQ(test, place.fpfn, 0u);
++	KUNIT_EXPECT_EQ(test, place.lpfn, SZ_4M >> PAGE_SHIFT);
 +
-+	mutex_lock(&mgr->lock);
-+	xe_ttm_vram_buddy_free(mgr, kernel.zone, &kernel_blocks, kernel_visible);
-+	xe_ttm_vram_buddy_free(mgr, general.zone, &general_blocks, general_visible);
-+	mutex_unlock(&mgr->lock);
-+
-+	xe_ttm_vram_get_pool_used(&general, &used, &used_visible);
-+	KUNIT_EXPECT_EQ(test, used, 0ull);
-+	KUNIT_EXPECT_EQ(test, used_visible, 0ull);
-+	KUNIT_EXPECT_EQ(test, mgr->visible_avail, (u64)SZ_256M);
++	place = (struct ttm_place) { .lpfn = SZ_32M >> PAGE_SHIFT };
++	xe_vram_pool_place(general, &place);
++	KUNIT_EXPECT_EQ(test, place.fpfn, SZ_8M >> PAGE_SHIFT);
++	KUNIT_EXPECT_EQ(test, place.lpfn, SZ_32M >> PAGE_SHIFT);
 +}
 +
-+struct place_case {
-+	u64 start, end;
-+	bool intersects, compatible;
-+};
-+
-+/*
-+ * Allocate size bytes of the general zone of a region set up by
-+ * split_region() and init_zones() at offset start, and check how
-+ * intersects() and compatible() see the resource for each place.
-+ */
-+static void check_places(struct kunit *test, struct xe_ttm_vram_mgr *mgr,
-+			 u64 start, u64 size, const struct place_case *cases,
-+			 unsigned int count)
-+{
-+	struct xe_ttm_vram_mgr_resource *vres;
-+	unsigned int i;
-+	int err;
-+
-+	vres = kunit_kzalloc(test, sizeof(*vres), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, vres);
-+	INIT_LIST_HEAD(&vres->blocks);
-+	vres->zone = &mgr->zones[0];
-+
-+	mutex_lock(&mgr->lock);
-+	err = xe_ttm_vram_buddy_alloc(mgr, vres->zone, start, start + size, size,
-+				      PAGE_SIZE, &vres->blocks,
-+				      GPU_BUDDY_RANGE_ALLOCATION, NULL,
-+				      &vres->used_visible_size);
-+	mutex_unlock(&mgr->lock);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+
-+	for (i = 0; i < count; i++) {
-+		struct ttm_place place = {
-+			.fpfn = cases[i].start >> PAGE_SHIFT,
-+			.lpfn = cases[i].end >> PAGE_SHIFT,
-+		};
-+
-+		KUNIT_EXPECT_EQ_MSG(test,
-+				    xe_ttm_vram_mgr_intersects(&mgr->manager, &vres->base,
-+							       &place, size),
-+				    cases[i].intersects,
-+				    "resource 0x%llx, place [0x%llx, 0x%llx)",
-+				    start, cases[i].start, cases[i].end);
-+		KUNIT_EXPECT_EQ_MSG(test,
-+				    xe_ttm_vram_mgr_compatible(&mgr->manager, &vres->base,
-+							       &place, size),
-+				    cases[i].compatible,
-+				    "resource 0x%llx, place [0x%llx, 0x%llx)",
-+				    start, cases[i].start, cases[i].end);
-+	}
-+
-+	mutex_lock(&mgr->lock);
-+	xe_ttm_vram_buddy_free(mgr, vres->zone, &vres->blocks, vres->used_visible_size);
-+	mutex_unlock(&mgr->lock);
-+}
-+
-+static void intersects_compatible(struct kunit *test)
-+{
-+	/* 8M of the general zone, above the CPU visible range */
-+	static const struct place_case above_visible[] = {
-+		/* Anywhere */
-+		{ 0, 0, true, true },
-+		/* A zero end means no upper limit */
-+		{ SZ_256M, 0, true, true },
-+		{ SZ_512M + SZ_256M, 0, false, false },
-+		/* The kernel zone */
-+		{ 0, SZ_128M, false, false },
-+		/* The whole general zone */
-+		{ SZ_128M, SZ_1G, true, true },
-+		/* The CPU visible range, also limited to the general zone */
-+		{ 0, SZ_256M, false, false },
-+		{ SZ_128M, SZ_256M, false, false },
-+		/* Parts of the general zone */
-+		{ SZ_512M - SZ_4M, SZ_512M + SZ_4M, true, false },
-+		{ SZ_512M - SZ_4M, SZ_512M + SZ_16M, true, true },
-+		{ SZ_512M + SZ_256M, SZ_1G, false, false },
-+	};
-+	/* 8M of the general zone, across the end of the CPU visible range */
-+	static const struct place_case across_visible[] = {
-+		{ 0, 0, true, true },
-+		{ SZ_256M, 0, true, false },
-+		{ SZ_128M, SZ_1G, true, true },
-+		{ 0, SZ_256M, true, false },
-+		{ SZ_128M, SZ_256M, true, false },
-+		{ SZ_512M, SZ_1G, false, false },
-+	};
-+	struct xe_vram_region *vram = split_region(test, SZ_128M, SZ_1G);
-+	struct xe_ttm_vram_mgr *mgr = &vram->ttm;
-+
-+	init_zones(test, mgr, SZ_256M);
-+
-+	check_places(test, mgr, SZ_512M, SZ_8M, above_visible, ARRAY_SIZE(above_visible));
-+	check_places(test, mgr, SZ_256M - SZ_4M, SZ_8M, across_visible,
-+		     ARRAY_SIZE(across_visible));
-+}
-+
-+static struct kunit_case xe_ttm_vram_mgr_tests[] = {
-+	KUNIT_CASE(add_zone),
-+	KUNIT_CASE(add_zone_invalid),
-+	KUNIT_CASE(select_zone),
-+	KUNIT_CASE(addr_to_zone),
-+	KUNIT_CASE(pool_usage),
-+	KUNIT_CASE(intersects_compatible),
++static struct kunit_case xe_vram_tests[] = {
++	KUNIT_CASE(general_pool),
++	KUNIT_CASE(kernel_pool_defaults_to_general),
++	KUNIT_CASE(pool_create),
++	KUNIT_CASE(pool_create_invalid),
++	KUNIT_CASE(pool_create_small_bar),
++	KUNIT_CASE(pool_limit),
++	KUNIT_CASE(pool_place),
 +	{}
 +};
 +
-+static struct kunit_suite xe_ttm_vram_mgr_test_suite = {
-+	.name = "xe_ttm_vram_mgr",
-+	.test_cases = xe_ttm_vram_mgr_tests,
++static struct kunit_suite xe_vram_test_suite = {
++	.name = "xe_vram",
++	.test_cases = xe_vram_tests,
++	.init = xe_vram_test_init,
 +};
 +
-+kunit_test_suite(xe_ttm_vram_mgr_test_suite);
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index e9824eae1f5b1..8ffa3dae74a7a 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -1440,3 +1440,7 @@ void xe_ttm_vram_debugfs_init(struct xe_device *xe, struct dentry *root)
- 		return;
- 	debugfs_create_file("vram_bad_pages", 0444, root, xe, &vram_bad_pages_fops);
++kunit_test_suite(xe_vram_test_suite);
+diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
+index 79e6dfc6b884c..8fef4b4ec196f 100644
+--- a/drivers/gpu/drm/xe/xe_vram.c
++++ b/drivers/gpu/drm/xe/xe_vram.c
+@@ -657,6 +657,10 @@ resource_size_t xe_vram_region_actual_physical_size(const struct xe_vram_region
  }
-+
+ EXPORT_SYMBOL_IF_KUNIT(xe_vram_region_actual_physical_size);
+ 
 +#if IS_BUILTIN(CONFIG_DRM_XE_KUNIT_TEST)
-+#include "tests/xe_ttm_vram_mgr_kunit.c"
++#include "tests/xe_vram_kunit.c"
 +#endif
++
+ #if IS_ENABLED(CONFIG_DRM_XE_DEBUG_MEM)
+ static void memtest_bo_cleanup(void *arg)
+ {
 -- 
 2.34.1
 
