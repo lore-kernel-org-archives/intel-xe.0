@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C254B606A31F
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86367606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:13:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sk76nVqQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIubpcPa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 838BE10E515;
-	Mon,  7 Dec 2026 11:11:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4E08210E3EA;
+	Mon,  7 Dec 2026 11:13:19 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5868C10E515
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:11:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7734610E3EA
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:13:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 054D743B68;
- Mon,  7 Dec 2026 11:11:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0C51F00936;
- Mon,  7 Dec 2026 11:11:44 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4040940A8C;
+ Mon,  7 Dec 2026 11:13:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1511C1F00936;
+ Mon,  7 Dec 2026 11:13:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796641904;
- bh=FpFosheSo0rgw11P4y1/qmQkm2CUyxAPU8oqhX7k3a4=;
+ s=k20260515; t=1796641992;
+ bh=JZeWj2e1LUT7FvJJijxplsavyJr7xKTlyFJ+7N1AFIk=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Sk76nVqQQ3tHCZW/JhqohxXZSP5Tfl0idEjdyeEF+XWfqrKFDw1xSxvHE4RLGb8be
- AhCTzcYb46uOUBHMO5r8sBgBaIhN1oKfXuINPkK8VJSPbKSD3e2D6RQFcdiaAy6JAk
- ODF/lRp5aZlzsU7Eu0vTfR8o9BAk/nlBgObY0Ib/vHUNNAES/mAcmvSmvdZ6zJm5tB
- l+by3pgm3wYg/O1UU+yo/tnx1/fJye0V6D7YG2s943umuiOB0RFwwuQwPV7BnQ/8un
- vdQXbHv2+iu5beNiv/YyG4rYN0PpUiDw51qUtX36ugS2fJFrzqJbIbeDoiZhbCWmym
- y/KgElvjWd4DQ==
-Message-ID: <sashiko-outbox-253867@kernel.org>
+ b=OIubpcPaTA3viIrdWM55mbfH0rF9ztzpYRLAgBENeOOvDzF8dw8CRPuRAcZlogZwC
+ euRKjSvMlR3NHVmV2fckkMrP5HZDVHgeqT5pj2eebhdxZSi7huCJ/AUO8JDjvZb9hl
+ Rf4bgapDmypMbF5zEAec2K9rrkOaX+4n6gRpdFrZ1wQvHv9OjBmJ0apRG4jmGknlmW
+ S7G48LCRNjpQXef9Qpy43pfMuCIVmHY0yk/yRABDvWJmg+Rkb2qT3TLT5M0tXubMWR
+ u0rWWg1hFY+CpSoqI4h5ridnzJVQCUsfIfBSZIu4VuuHTLyk74mfsWO3myU4ElEjqA
+ FA+Vtb5gQid9g==
+Message-ID: <sashiko-outbox-253870@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 09/12] drm/xe/pf: Prepare to import VGPU Profiles
+Subject: Re: [PATCH v1 11/12] drm/xe/pf: Allow to select VGPU profile using
+ debugfs
 To: =?utf-8?b?UGnDs3Jrb3dza2ksIFBpb3Ry?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207104626.649886-10-piotr.piorkowski@intel.com>
+In-Reply-To: <20261207104626.649886-12-piotr.piorkowski@intel.com>
 References: <20261207104626.649886-1-piotr.piorkowski@intel.com>
- <20261207104626.649886-10-piotr.piorkowski@intel.com>
+ <20261207104626.649886-12-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:11:44 +0000
+Date: Mon, 07 Dec 2026 11:13:11 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,105 +60,90 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/xe/pf: xe_sriov_pf_provision_profile() can leave
-  provision.profile set
-- [Low] drm/xe/pf: pf_import_vgpu_profile() skips validation over
-  max_vfs
+- [Medium] drm/xe: AB-BA deadlock in xe_pci_sriov_reconfigure() vs PCI
+  removal
+- [Medium] drm/xe/pf: xe_sriov_pf_provision_profile() can leave PROFILE
+  mode stuck
 --
 
-commit f556796052f95eac9185ff9a1d9241237c9c4409
+commit 794add12f08359fb1543790e0178b4814a1c56ae
 Author: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-drm/xe/pf: Prepare to import VGPU Profiles
+drm/xe/pf: Allow to select VGPU profile using debugfs
 
-This commit adds KLV-based parsing and validation to import or replace
-SR-IOV VGPU profiles from binary blobs, along with a check for whether
-profiles are currently in use and name copying when querying provisioning
-modes.
+This commit adds the sriov/provisioning_mode debugfs file so userspace can
+inspect the active provisioning mode and switch between auto, custom, or a
+named VGPU profile.
 
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c b/drivers/gpu/drm/=
-xe/xe_sriov_pf_profiles.c
-> index 7dfe28589fd11..6e53ab827e3d0 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c b/drivers/gpu/drm/x=
+e/xe_sriov_pf_debugfs.c
+> index 1d59b5826b0ea..43bf7598c30a0 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c
 
 [ ... ]
 
-> +static int pf_validate_vgpu_profile(struct vgpu_profiles_import_args *ar=
-gs,
-> +				    const struct vgpu_profile_decoder_args *decoder_args)
+> +static ssize_t provisioning_mode_write(struct file *file, const char __u=
+ser *userbuf,
+> +				       size_t count, loff_t *ppos)
 > +{
-> +	const struct xe_vgpu_profile *profile =3D decoder_args->profile;
-> +	struct xe_device *xe =3D args->xe;
-> +
-> +	if (profile->num_vfs > xe->sriov.pf.device_total_vfs)
-> +		return -ERANGE;
-> +	if (xe_device_has_lmtt(xe)) {
-> +		if (!test_bit(VGPU_FIELD_VF_VRAM, decoder_args->seen))
-> +			return -ENOKEY;
-> +		if (!profile->vf.vram_size)
-> +			return -ERANGE;
-> +	}
-> +	if ((!args->replace && find_profile(&xe->sriov.pf.profiles.profiles, pr=
-ofile->name)) ||
-> +	    find_profile(&args->pending, profile->name))
-> +		return -EEXIST;
-> +	return 0;
-> +}
 
 [ ... ]
 
-> +	/* respect the number of VFs limited by the admin, like using max_vfs */
-> +	if (profile->num_vfs > xe_sriov_pf_get_totalvfs(xe) &&
-> +	    profile->num_vfs <=3D xe->sriov.pf.device_total_vfs) {
-> +		xe_sriov_dbg(xe, "skipping profile %s: %u VFs over the limit %u\n",
-> +			     profile->name, profile->num_vfs, xe_sriov_pf_get_totalvfs(xe));
-> +		goto skipped;
-> +	}
-> +
-> +	ret =3D pf_validate_vgpu_profile(args, &decoder_args);
-> +	if (ret < 0)
-> +		goto failed;
-
-[Severity: Low]
-Should pf_validate_vgpu_profile() run before the max_vfs skip check?
-
-When max_vfs lowers xe_sriov_pf_get_totalvfs(xe) below device_total_vfs,
-an applicable profile with num_vfs in between jumps to skipped before
-pf_validate_vgpu_profile() runs.  On a discrete GPU, a malformed profile
-that omits GUC_KLV_VF_CFG_LMEM_SIZE, sets vram_size to 0, or duplicates an
-existing profile name is silently skipped instead of rejecting the blob.
-
-This breaks the all-or-nothing import semantics and lets
-xe_sriov_pf_profiles_replace() overwrite existing profiles with the
-remaining valid entries from a malformed blob.  Moving
-pf_validate_vgpu_profile() before the skip check keeps validation
-consistent regardless of max_vfs and removes the redundant
-device_total_vfs bound check.
-
-[ ... ]
-
-> +static bool pf_profiles_in_use(struct xe_device *xe)
-> +{
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-> +
-> +	/* the profile used by the VFs must stay until the VFs are unprovisione=
-d */
-> +	return xe->sriov.pf.provision.profile || xe->sriov.pf.profiles.holds;
-> +}
+> +	if (sysfs_streq("", buf))
+> +		ret =3D -EINVAL;
+> +	else if (sysfs_streq("auto", buf))
+> +		ret =3D xe_sriov_pf_provision_set_mode(xe, XE_SRIOV_PROVISIONING_MODE_=
+AUTO);
+> +	else if (sysfs_streq("custom", buf))
+> +		ret =3D xe_sriov_pf_provision_set_custom_mode(xe);
+> +	else
+> +		ret =3D xe_sriov_pf_reconfigure(xe, buf);
 
 [Severity: Medium]
-Can xe->sriov.pf.provision.profile stay set after a failed profile
-provisioning, leaving pf_profiles_in_use() returning true with no VFs
-enabled?
+Can calling xe_sriov_pf_reconfigure() here cause an ABBA deadlock with
+concurrent PCI device removal?
 
-In commit "drm/xe/pf: Provision VFs using VGPU profile",
-xe_sriov_pf_provision_profile() assigns xe->sriov.pf.provision.profile
-before calling pf_provision_profile() and ignores errors from the rollback
-call to pf_change_mode():
+xe_pci_sriov_reconfigure() acquires pdev->dev.mutex via device_trylock()
+and then blocks on pci_lock_rescan_remove().  PCI removal takes those two
+locks in the opposite order:
+
+CPU0                              CPU1
+----                              ----
+lock(&pdev->dev.mutex)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  lock(&pdev->dev.mutex)
+
+ *** DEADLOCK ***
+
+CPU0: provisioning_mode_write() -> xe_pci_sriov_reconfigure()
+CPU1: remove_store() -> pci_stop_and_remove_bus_device_locked() ->
+      pci_stop_dev() -> device_release_driver()
+
+Both threads hang permanently while holding the global
+pci_rescan_remove_lock, blocking all subsequent PCI hotplug, rescan, and
+removal operations system-wide.
+
+Moving blocking pci_lock_rescan_remove() before device_trylock() would
+still deadlock with xe_pci_remove(), which waits for debugfs_file_get()
+under pci_rescan_remove_lock.  Trylocking both in pci_rescan_remove_lock
+-> pdev->dev.mutex order with restart, or deferring work, avoids this.
+
+[Severity: Medium]
+Can a failed xe_sriov_pf_reconfigure() leave provision.mode stuck in
+XE_SRIOV_PROVISIONING_MODE_PROFILE with a stale provision.profile pointer?
+
+xe_sriov_pf_provision_profile() updates provision.mode and
+provision.profile before pf_provision_profile() runs, then ignores the
+return value of the rollback pf_change_mode() call:
 
 drivers/gpu/drm/xe/xe_sriov_pf_provision.c:xe_sriov_pf_provision_profile() {
     ...
+	ret =3D pf_change_mode(xe, XE_SRIOV_PROVISIONING_MODE_PROFILE, __builtin_r=
+eturn_address(0));
+	if (ret)
+		return ret;
 	xe->sriov.pf.provision.profile =3D profile;
 
 	ret =3D pf_provision_profile(xe, profile);
@@ -168,16 +154,19 @@ ess(0));
     ...
 }
 
-If pf_provision_profile() fails and the rollback pf_change_mode() ->
-pf_reset_provisioning() also fails (for example during a GuC H2G error),
-pf_change_mode() returns early before clearing
-xe->sriov.pf.provision.mode and xe->sriov.pf.provision.profile.
+When rolling back to auto mode, pf_change_mode() returns early if
+pf_reset_provisioning() fails, without clearing provision.mode or
+provision.profile.  If a GuC H2G error breaks both calls,
+pf_enable_profile() also skips xe_sriov_pf_unprovision_vfs().
 
-Its caller pf_enable_profile() then jumps to revert without calling
-xe_sriov_pf_unprovision_vfs(), leaving zero VFs enabled while
-provision.profile remains set and causing xe_sriov_pf_profiles_replace()
-to fail with -EBUSY.
+This leaves the failed profile reported as active with zero VFs enabled,
+keeps pf_profiles_in_use() true (blocking profiles_import with -EBUSY),
+and makes later sriov_numvfs writes skip auto-provisioning.
+
+Updating provision.mode and provision.profile only after
+pf_provision_profile() succeeds, or clearing them unconditionally on
+failure, would prevent this stuck state.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207104626.6498=
-86-1-piotr.piorkowski@intel.com?part=3D9
+86-1-piotr.piorkowski@intel.com?part=3D11
