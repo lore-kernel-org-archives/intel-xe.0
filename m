@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF4F606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C254B606A31F
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:11:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMedUH3Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sk76nVqQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C78E310F252;
-	Mon,  7 Dec 2026 11:10:03 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 329E910E515
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:09:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 838BE10E515;
+	Mon,  7 Dec 2026 11:11:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5868C10E515
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:11:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9C96B61252;
- Mon,  7 Dec 2026 11:09:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404701F0093B;
- Mon,  7 Dec 2026 11:09:56 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 054D743B68;
+ Mon,  7 Dec 2026 11:11:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0C51F00936;
+ Mon,  7 Dec 2026 11:11:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796641796;
- bh=vvwL7/o7XMQBqZI7ONQVD16PA60VkbjwNhBLVK9Kxio=;
+ s=k20260515; t=1796641904;
+ bh=FpFosheSo0rgw11P4y1/qmQkm2CUyxAPU8oqhX7k3a4=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=SMedUH3ZehTXd4FUSrmOLbDZGo5/4scRMhVOdjb6RrKT67MbmIyjiE78caW+EVXiP
- tXr++j4Wx0No7z7dZBTo+KlOOAd/QaPE07WlT0vXYxwOlBTCO5b3YazLmujWpD8IWX
- RQWNWyBdZRpl35P1F+KdNTLlOJp6S0GaTSrGxLJ9VaUmF1EytmiKit970w5imsm5Do
- KFQOKvUU3cnts1PuNEuhQ7cV2Gr7Acrs6bdCU/tZ1P0z5z7UWMpnrzlRFZE9yf+QgA
- 0SwSQxuPkHI9PdNGhHHIb/9VD5K4WlNhaa4lrNmkd+f7q3IO/z0+8kHGe/eN/Etp5y
- RGUqjBsHcgqxg==
-Message-ID: <sashiko-outbox-253864@kernel.org>
+ b=Sk76nVqQQ3tHCZW/JhqohxXZSP5Tfl0idEjdyeEF+XWfqrKFDw1xSxvHE4RLGb8be
+ AhCTzcYb46uOUBHMO5r8sBgBaIhN1oKfXuINPkK8VJSPbKSD3e2D6RQFcdiaAy6JAk
+ ODF/lRp5aZlzsU7Eu0vTfR8o9BAk/nlBgObY0Ib/vHUNNAES/mAcmvSmvdZ6zJm5tB
+ l+by3pgm3wYg/O1UU+yo/tnx1/fJye0V6D7YG2s943umuiOB0RFwwuQwPV7BnQ/8un
+ vdQXbHv2+iu5beNiv/YyG4rYN0PpUiDw51qUtX36ugS2fJFrzqJbIbeDoiZhbCWmym
+ y/KgElvjWd4DQ==
+Message-ID: <sashiko-outbox-253867@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 10/12] drm/xe/pf: Import VGPU profiles using debugfs
+Subject: Re: [PATCH v1 09/12] drm/xe/pf: Prepare to import VGPU Profiles
 To: =?utf-8?b?UGnDs3Jrb3dza2ksIFBpb3Ry?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207104626.649886-11-piotr.piorkowski@intel.com>
+In-Reply-To: <20261207104626.649886-10-piotr.piorkowski@intel.com>
 References: <20261207104626.649886-1-piotr.piorkowski@intel.com>
- <20261207104626.649886-11-piotr.piorkowski@intel.com>
+ <20261207104626.649886-10-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:09:55 +0000
+Date: Mon, 07 Dec 2026 11:11:44 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,117 +59,125 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/xe/pf: failed open() with O_TRUNC deletes all VGPU
-  profiles on release
-- [Medium] drm/xe/pf: write errors in profiles_import do not abort
-  pending replace/import
+- [Medium] drm/xe/pf: xe_sriov_pf_provision_profile() can leave
+  provision.profile set
+- [Low] drm/xe/pf: pf_import_vgpu_profile() skips validation over
+  max_vfs
 --
 
-commit 757b3ec964e121a479c88aee13a107ef6f7ced05
+commit f556796052f95eac9185ff9a1d9241237c9c4409
 Author: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-drm/xe/pf: Import VGPU profiles using debugfs
+drm/xe/pf: Prepare to import VGPU Profiles
 
-This commit adds a write-only debugfs file profiles_import for SR-IOV PFs to
-collect VGPU profile blobs across writes and import or replace them when the
-last file descriptor is closed.
+This commit adds KLV-based parsing and validation to import or replace
+SR-IOV VGPU profiles from binary blobs, along with a check for whether
+profiles are currently in use and name copying when querying provisioning
+modes.
 
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c b/drivers/gpu/drm/x=
-e/xe_sriov_pf_debugfs.c
-> index e9a295e6e85a3..1d59b5826b0ea 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c b/drivers/gpu/drm/=
+xe/xe_sriov_pf_profiles.c
+> index 7dfe28589fd11..6e53ab827e3d0 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
 
 [ ... ]
 
-> +static ssize_t pf_profiles_import_write_locked(struct profiles_import *p=
-i, loff_t *pos,
-> +					       const char __user *buf, size_t count)
+> +static int pf_validate_vgpu_profile(struct vgpu_profiles_import_args *ar=
+gs,
+> +				    const struct vgpu_profile_decoder_args *decoder_args)
 > +{
-> +	ssize_t ret;
+> +	const struct xe_vgpu_profile *profile =3D decoder_args->profile;
+> +	struct xe_device *xe =3D args->xe;
 > +
-> +	lockdep_assert_held(&pi->lock);
-> +
-> +	/* only append */
-> +	if (*pos !=3D pi->used)
-> +		return -EINVAL;
-> +
-> +	if (*pos + count > XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE)
-> +		return -EFBIG;
-> +
-> +	if (pi->used + count > pi->size) {
-> +		size_t size =3D min_t(size_t, round_up(pi->used + count, SZ_4K),
-> +				    XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE);
-> +		u8 *blob;
-> +
-> +		blob =3D kvrealloc(pi->blob, size, GFP_KERNEL | __GFP_ZERO);
-> +		if (!blob)
-> +			return -ENOMEM;
-> +
-> +		pi->blob =3D blob;
-> +		pi->size =3D size;
+> +	if (profile->num_vfs > xe->sriov.pf.device_total_vfs)
+> +		return -ERANGE;
+> +	if (xe_device_has_lmtt(xe)) {
+> +		if (!test_bit(VGPU_FIELD_VF_VRAM, decoder_args->seen))
+> +			return -ENOKEY;
+> +		if (!profile->vf.vram_size)
+> +			return -ERANGE;
 > +	}
-> +
-> +	ret =3D simple_write_to_buffer(pi->blob, pi->size, pos, buf, count);
-> +	if (ret < 0)
-> +		return ret;
-> +	pi->used +=3D ret;
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can a failed write() leave a pending replace or partial blob that close()
-still commits?
-
-When pf_profiles_import_write_locked() fails with -EFBIG (such as "cat
-oversized.bin > profiles_import" on a file larger than 64 KiB), nothing
-records the error or clears pi->replace.
-
-When userspace closes the fd, profiles_import_flush() runs
-pf_profiles_import_pending() with pi->replace true and pi->used =3D=3D 0,
-silently deleting all existing VGPU profiles and returning 0.
-
-If an earlier write succeeded before a later write failed, close() commits
-that truncated prefix instead.  Recording a sticky write error in struct
-profiles_import and aborting the pending import in
-pf_profiles_import_pending() would avoid both outcomes.
-
-[ ... ]
-
-> +static int profiles_import_release(struct inode *inode, struct file *fil=
-e)
-> +{
-> +	struct profiles_import *pi =3D file->private_data;
-> +
-> +	/* in case the last flush was skipped due to a transient file reference=
- */
-> +	pf_profiles_import_pending(file);
-> +
-> +	mutex_destroy(&pi->lock);
-> +	kvfree(pi->blob);
-> +	kfree(pi);
+> +	if ((!args->replace && find_profile(&xe->sriov.pf.profiles.profiles, pr=
+ofile->name)) ||
+> +	    find_profile(&args->pending, profile->name))
+> +		return -EEXIST;
 > +	return 0;
 > +}
 
+[ ... ]
+
+> +	/* respect the number of VFs limited by the admin, like using max_vfs */
+> +	if (profile->num_vfs > xe_sriov_pf_get_totalvfs(xe) &&
+> +	    profile->num_vfs <=3D xe->sriov.pf.device_total_vfs) {
+> +		xe_sriov_dbg(xe, "skipping profile %s: %u VFs over the limit %u\n",
+> +			     profile->name, profile->num_vfs, xe_sriov_pf_get_totalvfs(xe));
+> +		goto skipped;
+> +	}
+> +
+> +	ret =3D pf_validate_vgpu_profile(args, &decoder_args);
+> +	if (ret < 0)
+> +		goto failed;
+
+[Severity: Low]
+Should pf_validate_vgpu_profile() run before the max_vfs skip check?
+
+When max_vfs lowers xe_sriov_pf_get_totalvfs(xe) below device_total_vfs,
+an applicable profile with num_vfs in between jumps to skipped before
+pf_validate_vgpu_profile() runs.  On a discrete GPU, a malformed profile
+that omits GUC_KLV_VF_CFG_LMEM_SIZE, sets vram_size to 0, or duplicates an
+existing profile name is silently skipped instead of rejecting the blob.
+
+This breaks the all-or-nothing import semantics and lets
+xe_sriov_pf_profiles_replace() overwrite existing profiles with the
+remaining valid entries from a malformed blob.  Moving
+pf_validate_vgpu_profile() before the skip check keeps validation
+consistent regardless of max_vfs and removes the redundant
+device_total_vfs bound check.
+
+[ ... ]
+
+> +static bool pf_profiles_in_use(struct xe_device *xe)
+> +{
+> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> +
+> +	/* the profile used by the VFs must stay until the VFs are unprovisione=
+d */
+> +	return xe->sriov.pf.provision.profile || xe->sriov.pf.profiles.holds;
+> +}
+
 [Severity: Medium]
-Does profiles_import_release() delete all VGPU profiles if open() fails
-after profiles_import_open() succeeds?
+Can xe->sriov.pf.provision.profile stay set after a failed profile
+provisioning, leaving pf_profiles_in_use() returning true with no VFs
+enabled?
 
-In do_dentry_open(), FMODE_OPENED is set once profiles_import_open() returns
-0 (with pi->replace set for O_TRUNC).  If a later check fails, such as
-O_DIRECT rejection in do_dentry_open() or an LSM denial in do_open(),
-path_openat() calls fput_close() -> __fput() -> profiles_import_release().
+In commit "drm/xe/pf: Provision VFs using VGPU profile",
+xe_sriov_pf_provision_profile() assigns xe->sriov.pf.provision.profile
+before calling pf_provision_profile() and ignores errors from the rollback
+call to pf_change_mode():
 
-Because profiles_import_release() unconditionally calls
-pf_profiles_import_pending(), it runs xe_sriov_pf_profiles_replace() with a
-zero-length blob and wipes all available VGPU profiles even though open()
-failed without ever returning an fd.
+drivers/gpu/drm/xe/xe_sriov_pf_provision.c:xe_sriov_pf_provision_profile() {
+    ...
+	xe->sriov.pf.provision.profile =3D profile;
 
-Skipping pf_profiles_import_pending() in profiles_import_release() unless
-profiles_import_flush() was entered would prevent a failed open() from
-modifying profiles.
+	ret =3D pf_provision_profile(xe, profile);
+	if (ret < 0)
+		/* don't leave partially applied profile, VFs are still disabled */
+		pf_change_mode(xe, XE_SRIOV_PROVISIONING_MODE_AUTO, __builtin_return_addr=
+ess(0));
+    ...
+}
+
+If pf_provision_profile() fails and the rollback pf_change_mode() ->
+pf_reset_provisioning() also fails (for example during a GuC H2G error),
+pf_change_mode() returns early before clearing
+xe->sriov.pf.provision.mode and xe->sriov.pf.provision.profile.
+
+Its caller pf_enable_profile() then jumps to revert without calling
+xe_sriov_pf_unprovision_vfs(), leaving zero VFs enabled while
+provision.profile remains set and causing xe_sriov_pf_profiles_replace()
+to fail with -EBUSY.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207104626.6498=
-86-1-piotr.piorkowski@intel.com?part=3D10
+86-1-piotr.piorkowski@intel.com?part=3D9
