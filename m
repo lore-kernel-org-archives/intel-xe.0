@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DE8606A69D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68245606A31F
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 12:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmshyVT9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7tnvzpk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3067D10F317;
-	Mon,  7 Dec 2026 12:35:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E6C010F32E
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 12:35:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2AC7C10F34D;
+	Mon,  7 Dec 2026 12:50:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D8BB410F34D
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 12:50:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EBECA62058;
- Mon,  7 Dec 2026 12:35:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9387F1F00A2E;
- Mon,  7 Dec 2026 12:35:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A3CE3449A5;
+ Mon,  7 Dec 2026 12:50:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 739B81F00A07;
+ Mon,  7 Dec 2026 12:50:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796646904;
- bh=jSC7vkewFsZQIwotoy3LLzNyMiAjqYjhJVgAvPsjTFo=;
+ s=k20260515; t=1796647822;
+ bh=iL1sjIXj05o4lKcuetwrxRUGjdvw/Mng40T/ipnC6XM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=jmshyVT9qyhhXzFoXLtDrxjXKU0yCIe8fh21iltc1NZ6KWmCdHvOoQWZ5lbn4Kqp5
- /R0+2KDbj+gxcf9Z9/E24RM21iTOlPLD/R+mcz9PtCtBdMyXtbQATpiFgAevFRREu6
- Pya0fVcNx3ZxF0Tgz/eQM3t9wsHu1vF98i5B53k0XsvvSwbOQkN69mWuuAnP35EeT8
- 2SDvhTaK4zj0qzu4KdXUjtbtnP4HSmKWf5RE8yQN+LLmkpXUwps+ZqLsO58elmCPv+
- Olc8OIXUvyN/LkISOxgRdqxsfiGeAPefi4Z0n+8H2ufQS3VIHRKcfxKnOA1WOXlP3l
- xwvmOhoHxtbjg==
-Message-ID: <sashiko-outbox-254027@kernel.org>
+ b=b7tnvzpky/oSRDc+sN0rnEgpMvLrjQcmUCtFuTL8m2k0LTzCu+4LzoZ4shlSdQw/I
+ Ko9lG4P68N9snzQI4wnggesR5OXLY7Ye57fZwN23dnkHlBGLnrkP1Y8k7FMbWt0c8U
+ Is/naRXRktMm8OsNhr2OAQl10BedwHlR5pY9iXS6JRg3Knlxc+DMOPhst3JtkNWPNF
+ X5tXgU81DZqxSlpwLuUGXGERqJoTBLnw358PeGU71+G/6878I4ZkbI7nh9y0b3LRHM
+ pnrWqT+75yHzMEU5vS8iUU4T9+czxw2VS/kmz9CjLgnBFQ2lPrbWN3jgEz/dfkqu8s
+ HGh/pqtEF1XTw==
+Message-ID: <sashiko-outbox-254053@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/xe/hw_engine_group: Fix resume racing a pending
- suspend
-To: "Bommu Krishnaiah" <krishnaiah.bommu@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207121407.412923-1-krishnaiah.bommu@intel.com>
-References: <20261207121407.412923-1-krishnaiah.bommu@intel.com>
+Subject: Re: [PATCH v4 1/2] drm/xe/ras: Wedge device if page offline list is
+ full during offlining
+To: "Soham Purkait" <soham.purkait@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261207121550.2274185-5-soham.purkait@intel.com>
+References: <20261207121550.2274185-4-soham.purkait@intel.com>
+ <20261207121550.2274185-5-soham.purkait@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:35:04 +0000
+Date: Mon, 07 Dec 2026 12:50:22 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,227 +57,99 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/xe: premature wedged exit in
-  guc_exec_queue_wait_suspend_unstopped()
-- [Medium] drm/xe: unconditional resume() in hw_engine_group can trip
-  RESUME slot assert
-- [Medium] drm/xe: serial per-queue 30s and banned waits under mode_sem
-  cause O(N) stalls
-- [Low] drm/xe: wrong slice cap in
-  guc_exec_queue_wait_suspend_unstopped()
-- [Low] drm/xe: stale bare-metal comment on
-  guc_exec_queue_suspend_wait_blocking()
+- [Medium] drm/xe: inline xe_wedge_declare() lets earlier error mask
+  -ENOSPC wedge
+- [Medium] drm/xe/ras: process_offline_pages() drops -ENOSPC from
+  handle_page_offline()
+- [Low] drm/xe: redundant -ENOSPC return and unguarded log in
+  send_page_offline_cmd()
 --
 
-commit c37c6016c612859cdaa05eb193785637c0025d21
-Author: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+commit c259b9704d2aa27189a2739f202106658ded6409
+Author: Soham Purkait <soham.purkait@intel.com>
 
-drm/xe/hw_engine_group: Fix resume racing a pending suspend
+drm/xe/ras: Wedge device if page offline list is full during offlining
 
-This commit waits for pending suspends with suspend_wait_blocking() in
-hw_engine_group_resume_lr_jobs_func() before resuming each queue, and
-changes suspend_wait_blocking() to sit out a stopped GuC during GT resets
-instead of returning immediately.
+This commit logs an error and returns -ENOSPC when firmware responds with
+XE_RAS_STATUS_INSUFFICIENT_RESOURCES to a page offline command, and wedges
+the device with an unknown recovery method in
+handle_device_memory_errors().
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 2eb2e9ca34641..829cdeb7d6b5e 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-> @@ -2557,11 +2557,61 @@ static void guc_exec_queue_suspend_timeout_ban(st=
-ruct xe_exec_queue *q)
+> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+> index 9415e4f45b804..629c2be23928b 100644
+> --- a/drivers/gpu/drm/xe/xe_ras.c
+> +++ b/drivers/gpu/drm/xe/xe_ras.c
+> @@ -292,6 +292,10 @@ static int send_page_offline_cmd(struct xe_device *x=
+e, u64 page_address,
+>  	if (ret) {
+>  		xe_err(xe, "sysctrl: page offline command failed with status %#x\n",
+>  		       response.status);
+> +		if (response.status =3D=3D XE_RAS_STATUS_INSUFFICIENT_RESOURCES) {
+> +			xe_err(xe, "[RAS]: page offline list is full\n");
+> +			return -ENOSPC;
+> +		}
+>  		return ret;
 >  	}
->  }
-> =20
-> +/*
-> + * A kill does not clear suspend_pending, the queue may still be running=
- on the
-> + * hardware, so exec_queue_killed() is what ends the wait in that case a=
-nd the
-> + * queue is torn down asynchronously.
-> + */
-> +#define WAIT_DONE \
-> +	(!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q))
-> +#define WAIT_COND (WAIT_DONE || xe_guc_read_stopped(guc))
-> +
-> +/* Longest a blocking suspend wait sits out a stopped GuC before giving =
-up. */
-> +#define GUC_SUSPEND_STOPPED_MAX	(HZ * 30)
-> +
-> +/*
-> + * Blocking wait that rides out GT resets. A SUSPEND queued while GuC su=
-bmission
-> + * is stopped cannot run, so a stop must not count as completion, and th=
-e time
-> + * spent stopped is not charged against @timeout. Returns early when the=
- device
-> + * is wedged, or 0 if the GuC stays stopped for GUC_SUSPEND_STOPPED_MAX.
-> + */
-> +static long guc_exec_queue_wait_suspend_unstopped(struct xe_exec_queue *=
-q,
-> +						  long timeout)
-> +{
-> +	struct xe_guc *guc =3D exec_queue_to_guc(q);
-> +	struct xe_device *xe =3D guc_to_xe(guc);
-> +	wait_queue_head_t *wq =3D IS_SRIOV_VF(xe) ? &guc->ct.wq : &q->guc->susp=
-end_wait;
-> +	long stopped_left =3D GUC_SUSPEND_STOPPED_MAX;
-> +	long slice, ret;
-> +
-> +	while (timeout > 0) {
-> +		bool stopped =3D xe_guc_read_stopped(guc);
-> +
-> +		if (stopped && xe_wedged(xe))
-> +			return 1;
-
-[Severity: Medium]
-Can returning 1 here still trip the !ge->suspend_pending assertion in
-__guc_exec_queue_resume()?
-
-guc_exec_queue_wait_suspend_done() treats a positive return as success and
-skips banning q.  However, xe_wedge_declare() sets xe_wedged(xe) and stops
-GuC submission synchronously, while per-queue wedging is deferred to
-gt->wedge.worker:
-
-CPU0                                  CPU1
-xe_wedge_declare()
-  xe_wedge_get(xe)
-  xe_gt_wedge_declare()
-    xe_uc_reset_prepare()
-      stopped =3D 1
-    queue_work(..., &gt->wedge.worker)
-                                      hw_engine_group_resume_lr_jobs_func()
-                                        suspend_wait_blocking(q)
-                                          stopped && xe_wedged(xe) -> 1
-                                        q->ops->resume(q)
-                                          __guc_exec_queue_resume()
-                                            <-- !suspend_pending assert
-
-In this window q still has suspend_pending set and is not yet marked
-killed, banned, or wedged, so __guc_exec_queue_resume() trips its
-assertion and queues STATIC_MSG_RESUME while STATIC_MSG_SUSPEND is still
-pending.
-
-Returning 0 here (so q gets banned) or waiting until
-exec_queue_killed_or_banned_or_wedged(q) holds would avoid violating the
-resume precondition.
-
-> +		if (stopped && stopped_left <=3D 0)
-> +			return 0;
-> +
-> +		slice =3D min_t(long, timeout, HZ / 4);
-> +		ret =3D wait_event_timeout(*wq, WAIT_DONE, slice);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (stopped)
-> +			stopped_left -=3D slice;
-> +		else
-> +			timeout -=3D slice;
-> +	}
 
 [Severity: Low]
-Should slice be capped against stopped_left when stopped is true instead
-of timeout?
+Is the explicit return -ENOSPC redundant here?  ras_status_to_errno()
+already maps XE_RAS_STATUS_INSUFFICIENT_RESOURCES to -ENOSPC, so ret is
+already -ENOSPC on the return ret line below.
 
-If timeout has been decremented down to a small remainder (as little as 1
-jiffy) right before a GT reset sets stopped, timeout stops decrementing
-and every iteration sleeps for only that remainder until stopped_left
-expires, causing up to 1 kHz polling for 30 seconds.
+Also, unlike the success path below, this log does not check that action
+is XE_RAS_PAGE_ACTION_OFFLINE, so it would log that the offline list is
+full even if firmware returned insufficient resources for
+XE_RAS_PAGE_ACTION_REMOVE.
 
-When stopped_left is smaller than slice, this also overshoots
-GUC_SUSPEND_STOPPED_MAX.  Using
-min_t(long, stopped ? stopped_left : timeout, HZ / 4) avoids both.
-
-[ ... ]
-
-> @@ -2675,7 +2713,8 @@ static int guc_exec_queue_suspend_wait(struct xe_ex=
-ec_queue *q)
->   * process (e.g. cleanup/undo paths). An interruptible wait could return
->   * -ERESTARTSYS if the calling task is signalled, leaving that queue sus=
-pended
->   * forever (cross-process DoS). VF recovery is deliberately not handled =
-(no
-> - * -EAGAIN) since a blocking caller cannot retry.
-> + * -EAGAIN) since a blocking caller cannot retry. On bare metal it also =
-keeps
-> + * waiting while the GuC is stopped, as the suspend has not run yet.
->   */
->  static int guc_exec_queue_suspend_wait_blocking(struct xe_exec_queue *q)
-
-[Severity: Low]
-The "On bare metal" qualifier here is stale:
-guc_exec_queue_wait_suspend_done() calls
-guc_exec_queue_wait_suspend_unstopped() for both bare metal and SR-IOV
-VFs, matching the kernel-doc in xe_exec_queue_types.h.
-
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe=
-/xe_hw_engine_group.c
-> index 418ff427ae308..fdbbd80a16e0f 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> @@ -44,6 +44,13 @@ hw_engine_group_resume_lr_jobs_func(struct work_struct=
- *w)
->  		if (!READ_ONCE(q->lr.suspended))
->  			continue;
-> =20
+> @@ -692,6 +696,13 @@ static u8 handle_device_memory_errors(struct xe_devi=
+ce *xe, struct xe_ras_error_
+>  			    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
+>  			    "Double-bit ECC error detected at sw address 0x%llx\n",
+>  			    info->sw_address);
 > +		/*
-> +		 * resume() needs the suspend to have completed. A failed wait
-> +		 * bans the queue, which resume() tolerates, so ignore the result
-> +		 * and always resume to keep the suspend counts balanced.
+> +		 * Wedge the device with UNKNOWN method in case of page offline list f=
+ull.
 > +		 */
-> +		q->ops->suspend_wait_blocking(q);
+> +		if (ret =3D=3D -ENOSPC) {
+> +			xe_wedge_declare(xe, 0);
+> +			return XE_RAS_RECOVERY_ACTION_DISCONNECT;
+> +		}
+>  		/*
+>  		 * Wedge the device with a bus reset for errors that require SBR to re=
+cover.
+>  		 * TODO: Trigger SBR using pci_reset_bus
 
 [Severity: Medium]
-Can calling suspend_wait_blocking() serially for every queue under
-group->mode_sem stall unrelated tasks past the hung-task timeout?
+Can an earlier error in the same xe_ras_process_errors() batch suppress
+this xe_wedge_declare(xe, 0) call?
 
-All queues in group->exec_queue_list share one GT and struct xe_guc, yet
-each call gets its own 30-second GUC_SUSPEND_STOPPED_MAX budget and both
-this loop and the err_resume loop in
-xe_hw_engine_group_suspend_faulting_lr_jobs() keep looping after -ETIME.
+xe_wedge_declare() returns early once atomic_xchg(&xe->wedged.perm, 1)
+succeeds, so the first caller wins.  If an earlier double-bit ECC error
+in the batch fails with -EIO, it latches DRM_WEDGE_RECOVERY_BUS_RESET and
+silently drops a later -ENOSPC wedge.
 
-With as few as 5 suspended queues on a stuck-stopped GuC, mode_sem stays
-held for over 120 seconds, blocking uninterruptible
-down_write(&group->mode_sem) in xe_hw_engine_group_del_exec_queue() during
-xe_file_close().
+Userspace then receives a bus-reset wedge event instead of an unknown
+recovery method, even though xe_ras_process_errors() escalates
+final_action to XE_RAS_RECOVERY_ACTION_DISCONNECT and a bus reset cannot
+recover a full offline list.
 
-In addition, WAIT_DONE does not check exec_queue_banned(q) while
-guc_exec_queue_suspend_timeout_ban() leaves suspend_pending set, so if a
-multi-queue primary times out here, every secondary in the group sleeps
-for another full timeout on the same already-banned primary.
-
-> +
->  		WRITE_ONCE(q->lr.suspended, false);
->  		q->ops->resume(q);
->  	}
+Deferring xe_wedge_declare() until xe_ras_process_errors() finishes the
+batch would let the highest recovery action determine the wedge method.
 
 [Severity: Medium]
-Can this unconditional resume() trip the xe_gt_assert(guc_to_gt(guc),
-added) assertion in __guc_exec_queue_resume()?
+Should process_offline_pages() also wedge the device when
+handle_page_offline() returns -ENOSPC?
 
-Although __guc_exec_queue_resume() allows suspend_pending on a killed,
-banned, or wedged queue, on the 1->0 suspend_count transition it still
-calls guc_exec_queue_try_add_msg() for STATIC_MSG_RESUME and asserts that
-the slot was free.
+get_offline_queue() calls process_offline_pages() with notify_fw=3Dtrue
+during xe_ras_init(), and process_offline_pages() discards the return
+value of handle_page_offline().
 
-Because xe_sched_submission_stop() cancels work_process_msg without
-draining sched->msgs, a prior resume can leave STATIC_MSG_RESUME linked
-when a later mode switch queues STATIC_MSG_SUSPEND behind it.
-
-If guc_exec_queue_stop() clears suspend_pending while the scheduler is
-stopped (or the 30s timeout bans q without restarting sched),
-suspend_wait_blocking() returns with STATIC_MSG_RESUME still on
-sched->msgs.
-
-Calling q->ops->resume(q) then hits guc_exec_queue_try_add_msg() =3D=3D fal=
-se
-and trips the assertion; on a healthy queue it also drops the new RESUME
-so STATIC_MSG_SUSPEND executes last after GT restart, leaving the queue
-suspended.
+If a replayed page triggers XE_RAS_PAGE_ACTION_OFFLINE when the flash
+offline list is full, -ENOSPC is dropped and the device is left unwedged
+even though the bad page could not be persisted to flash.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207121407.4129=
-23-1-krishnaiah.bommu@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207121550.2274=
+185-4-soham.purkait@intel.com?part=3D1
