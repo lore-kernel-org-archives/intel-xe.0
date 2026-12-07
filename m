@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDC1606A31C
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 20:16:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAxcm2cH
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059E0606A330
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 20:46:50 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0FDBA10F62B;
-	Mon,  7 Dec 2026 20:16:24 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB83510F64A;
- Mon,  7 Dec 2026 20:16:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9581962467;
- Mon,  7 Dec 2026 20:16:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304E71F00A04;
- Mon,  7 Dec 2026 20:16:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796674576;
- bh=dJs5WdmxwL2NW1J46NyFdTKpV4NUyppiM75jVS4TD9M=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cAxcm2cHZQ8yQPUAX1FlbKFJIf+rGDjt/AvtvULQ7a2QtFRXbqe21x/hkUTwTiWzD
- iH4RHe4tIMUaBockP53u8F9ZAISe5tDIBc+YHHpcL0RnYA9/rA/jVcwdXbdsVKvDXF
- 28nBUls5X67T7fcWN2h1kxqcjyt9Ey9lWOUV3BWihqQ/Vb29LBDp7/5JIkD3yovC6H
- 1awNnK9v6tYvxrmjKOcD7PJYSMgXyVBoeSNIarstpRG+UHPSr5sk5D/nkTRH2wxwky
- fXRQ69wxOGYjE/Z77KezMKegPp1XiNNMXZeWiNnOWyG+2/7o6j5XtlJ/W7ghn3/uC7
- aQ0UThumWAtzg==
-Message-ID: <sashiko-outbox-254989@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/13] drm/i915/dp: Allow rebuilding the source rate
- list
-To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207192418.1584765-2-imre.deak@intel.com>
-References: <20261207192418.1584765-1-imre.deak@intel.com>
- <20261207192418.1584765-2-imre.deak@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:16:15 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id A73AE10F621;
+	Mon,  7 Dec 2026 20:46:49 +0000 (UTC)
+Received: from 04efc21d0ff1 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 846BA89F49;
+ Mon,  7 Dec 2026 20:46:47 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7555494847323337742=="
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Introduce_purpose-specific_?=
+ =?utf-8?q?VRAM_pools_=28rev5=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: =?utf-8?q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Mon, 07 Dec 2026 20:46:47 -0000
+Message-ID: <179667640754.6766.9545987109714652767@04efc21d0ff1>
+X-Patchwork-Hint: ignore
+References: <20261207143700.833625-1-piotr.piorkowski@intel.com>
+In-Reply-To: <20261207143700.833625-1-piotr.piorkowski@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,42 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/dp: commit message omits v2 resume clarification
---
+--===============7555494847323337742==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 8521879c9a6050ae5b5e1ef0149ece135fce626e
-Author: Imre Deak <imre.deak@intel.com>
+== Series Details ==
 
-> drm/i915/dp: Allow rebuilding the source rate list
->
-> Follow-up changes will move the handling of a legacy PHY to a different
-> encoder, requiring the source rates to be rebuilt, allow for this.
->
-> v2:
-> - Clarify in the commit message that only the source rates need to be
->   rebuilt on resume.
->
-> Signed-off-by: Imre Deak <imre.deak@intel.com>
+Series: Introduce purpose-specific VRAM pools (rev5)
+URL   : https://patchwork.freedesktop.org/series/175411/
+State : success
 
-[Severity: Low]
-Did the v2 clarification get dropped from the commit message body?
+== Summary ==
 
-The v2 note says the message clarifies that only the source rates need to
-be rebuilt on resume, but the body mentions neither resume nor why only
-the source rates (and not intel_dp->link.caps) need rebuilding.
+CI Bug Log - changes from xe-6307-dd2cfcc353048721e0151cb3ed0165d2256761af_BAT -> xe-pw-175411v5_BAT
+====================================================
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
-765-1-imre.deak@intel.com?part=3D1
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 12)
+------------------------------
+
+  Missing    (1): bat-bmg-3 
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6307-dd2cfcc353048721e0151cb3ed0165d2256761af -> xe-pw-175411v5
+
+  IGT_9228: 9228
+  xe-6307-dd2cfcc353048721e0151cb3ed0165d2256761af: dd2cfcc353048721e0151cb3ed0165d2256761af
+  xe-pw-175411v5: 175411v5
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-175411v5/index.html
+
+--===============7555494847323337742==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Introduce purpose-specific VRAM pools (rev5)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/175411/">https://patchwork.freedesktop.org/series/175411/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-175411v5/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-175411v5/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6307-dd2cfcc353048721e0151cb3ed0165d2256761af_BAT -&gt; xe-pw-175411v5_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 12)</h2>
+<p>Missing    (1): bat-bmg-3 </p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6307-dd2cfcc353048721e0151cb3ed0165d2256761af -&gt; xe-pw-175411v5</li>
+</ul>
+<p>IGT_9228: 9228<br />
+  xe-6307-dd2cfcc353048721e0151cb3ed0165d2256761af: dd2cfcc353048721e0151cb3ed0165d2256761af<br />
+  xe-pw-175411v5: 175411v5</p>
+
+</body>
+</html>
+
+--===============7555494847323337742==--
