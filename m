@@ -2,61 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794E2606A32D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 22:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4605C606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 22:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N/DrRMXE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuiAl8VW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3BEBE10F6FA;
-	Mon,  7 Dec 2026 22:36:28 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C08510F706
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 22:36:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796682981; x=1828218981;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=yHZrXV3SbpVaoGroNl2NIg4uPoOZevqP8e70pccatHA=;
- b=N/DrRMXEhw3X4/9A2FBQczYN+T+m70G83q3ecszcpuZ0anl0sbL/gJSj
- 7K0yS9w2wYejiUT6oOBdl/wYWaHlLefEiRU6TeX5gmPG22YCFfUMjamqs
- 0MUpEHtrfHcmufN5hODMzTTP9WwqXaWeBtdjBOb5FlshT38n9nUL1Itcv
- kjgNzjq0TKutDWD2bF1IJarJm1evkayGyWU6+gM23fH0CcCC2GXnwV7uW
- 07NExA8RpFDfRo0LtC5V6XiL30secMmC4Lrme5TERYM5CCQdy8Vh73tbT
- WlFFV0mPBPh44X0QG1xcYePKECuNl2rm6ZVbSCVbP4yT6wPkKVAvrJTTM w==;
-X-CSE-ConnectionGUID: 1QyO1KjcSx6FgkS6BNcXvA==
-X-CSE-MsgGUID: jEf7OoELS9SweP7az62p3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528290"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5528290"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 14:36:06 -0800
-X-CSE-ConnectionGUID: Q5TE7KzvTAOo8uEi4OW7Sw==
-X-CSE-MsgGUID: bnbP3HZrQeaieNJlUL/ufg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15065467"
-Received: from dut4459arlhx.fm.intel.com ([10.105.8.213])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 14:36:05 -0800
-From: Stuart Summers <stuart.summers@intel.com>
-To: 
-Cc: intel-xe@lists.freedesktop.org, rodrigo.vivi@intel.com,
- matthew.brost@intel.com, umesh.nerlige.ramappa@intel.com,
- gustavo.sousa@intel.com, matthew.d.roper@intel.com,
- daniele.ceraolospurio@intel.com, shuicheng.lin@intel.com,
- Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 6/7] drm/xe: Migrate existing debug configfs entries to params
- infrastructure
-Date: Mon,  7 Dec 2026 22:36:07 +0000
-Message-ID: <20261207223603.74942-15-stuart.summers@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207223603.74942-9-stuart.summers@intel.com>
-References: <20261207223603.74942-9-stuart.summers@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0DDD710E2BE;
+	Mon,  7 Dec 2026 22:38:25 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9471F10E2BE;
+ Mon,  7 Dec 2026 22:38:19 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 4C52F40664;
+ Mon,  7 Dec 2026 22:38:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13F841F00936;
+ Mon,  7 Dec 2026 22:38:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796683099;
+ bh=+C1is3aXuNhz8EYTkGkznbcb0xxa1rDTbylUUbbI67w=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=BuiAl8VW2RdoVardezyNmFH4FPFPfcQMv/7B5vcz8QAaECJ8AvijeJii8E/tAqYct
+ vr3zkBmLfNgXrB0f1TtZdtD2CT/mFid23HZBVi/i8yoWNQx3J/j9B/I4qnVXLxNEjO
+ YXqSB/Qi1GILh04l73Jl8jjnr9lymsH0AdJFYQkxoiZA54nYldk/KZofM4aYUdRG3Y
+ hQiJVRgca0+PG2ViQI+LJwVfc7svg3wmo6S/fEVfGslwnBJPcXwySOf/xupupIxX+g
+ TqHL37gjXEi/6ZYOPrRhZco4F1EK/5z/sDXXXqBENrOCWe2Ij69YgFh0PAJAAzD7lw
+ D4FRj+s6ArfGA==
+Message-ID: <sashiko-outbox-255313@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 09/13] drm/i915/ddi_mgr: Register encoders with
+ dynamic DDI support
+To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261207192418.1584765-10-imre.deak@intel.com>
+References: <20261207192418.1584765-1-imre.deak@intel.com>
+ <20261207192418.1584765-10-imre.deak@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 22:38:18 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,522 +48,289 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Move the existing debug configfs entries whose semantics fit the
-generic show/store template into the new parameter list.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/i915/ddi_mgr: HDMI init overwrites shared HDCP protocol on
+  pool DDIs
+- [Medium] drm/i915/ddi_mgr: data race on connector->encoder in
+  connector_dig_port()
+- [Medium] drm/i915/ddi_mgr: -ENODEV in connector atomic check aborts
+  init/resume commits
+- [Medium] drm/i915/ddi_mgr: ALT fallback uses non-DP VBT entry, capping
+  DP to 1 lane
+- [Medium] drm/i915/ddi_mgr: stale DDI_BUF_PORT_REVERSAL inherited on
+  reallocated DDI
+- [Medium] drm/i915/ddi_mgr: find_alt_devdata() may pick eDP VBT entry
+  outside pool
+- [Low] drm/i915/ddi_mgr: unavailable DP connectors run 32-retry DPCD
+  probes
+--
 
-Add validators for the guc_log_level and guc_log_target.
+commit 443f0c8f3c1f58de4ef8511480002c872b0d7cb7
+Author: Imre Deak <imre.deak@intel.com>
 
-Keep the xe_configfs_get_*() accessors as regular functions with their
-kernel-doc, implemented using XE_CONFIGFS_DEBUG_PARAM_GET().
-guc_log_level still falls back to the modparam when unset.
+drm/i915/ddi_mgr: Register encoders with dynamic DDI support
 
-The new parameters are intentionally longer than the normal 80
-character limit for readability.
+This commit registers DP and, when needed, HDMI connectors for encoders in
+the dynamic DDI pool, selects their VBT devdata, lane reversal, and legacy
+Type-C mode from the active allocation, and rejects modesets on unavailable
+pool connectors.
 
-Signed-off-by: Stuart Summers <stuart.summers@intel.com>
----
- drivers/gpu/drm/xe/xe_configfs.c              |  21 +-
- drivers/gpu/drm/xe/xe_configfs_debug.c        | 287 +++---------------
- drivers/gpu/drm/xe/xe_configfs_debug_params.c |   1 +
- drivers/gpu/drm/xe/xe_configfs_debug_params.h |  17 +-
- drivers/gpu/drm/xe/xe_configfs_types.h        |   9 +-
- 5 files changed, 65 insertions(+), 270 deletions(-)
+> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/dr=
+m/i915/display/intel_atomic.c
+> index 8badcd4c04aea..874df5e60cedc 100644
+> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
+> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
 
-diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-index 921d8f4255f3..985130571ff6 100644
---- a/drivers/gpu/drm/xe/xe_configfs.c
-+++ b/drivers/gpu/drm/xe/xe_configfs.c
-@@ -116,13 +116,9 @@ const struct xe_config_device xe_configfs_device_defaults = {
- 	.debug = {
- 		.engines_allowed = U64_MAX,
- 		.gt_types_allowed = U64_MAX,
--		.guc_log_level = XE_GUC_LOG_LEVEL_UNSET,
--		.migrate_ulls_period_ms = 5,
--		.guc_log_target = XE_DEFAULT_GUC_LOG_TARGET,
--		.enable_multi_queue = true,
--		.enable_psmi = false,
--		.enable_vram_page_offline = true,
--		.force_ocode_load = false,
-+		.params = {
-+			XE_CONFIGFS_DEBUG_PARAMS_DEFAULTS
-+		},
- 	},
- #endif
- 	.sriov = {
-@@ -515,13 +511,10 @@ static void dump_custom_dev_config(struct pci_dev *pdev,
- #if IS_ENABLED(CONFIG_DRM_XE_DEBUG)
- 	PRI_CUSTOM_ATTR("%llx", debug.engines_allowed);
- 	PRI_CUSTOM_ATTR("%llx", debug.gt_types_allowed);
--	PRI_CUSTOM_ATTR("%d", debug.guc_log_level);
--	PRI_CUSTOM_ATTR("%u", debug.migrate_ulls_period_ms);
--	PRI_CUSTOM_ATTR("%u", debug.guc_log_target);
--	PRI_CUSTOM_ATTR("%d", debug.enable_multi_queue);
--	PRI_CUSTOM_ATTR("%d", debug.enable_psmi);
--	PRI_CUSTOM_ATTR("%d", debug.enable_vram_page_offline);
--	PRI_CUSTOM_ATTR("%d", debug.force_ocode_load);
-+#define _XE_PARAM_DUMP(_T, _name, _def, _val, _vis) \
-+	PRI_CUSTOM_ATTR(XE_PARAM_FMT_##_T, debug.params._name);
-+	XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_DUMP)
-+#undef _XE_PARAM_DUMP
- #endif
- 	PRI_CUSTOM_ATTR("%u", sriov.admin_only_pf);
- 
-diff --git a/drivers/gpu/drm/xe/xe_configfs_debug.c b/drivers/gpu/drm/xe/xe_configfs_debug.c
-index 6da6c3454be0..db8b783d068b 100644
---- a/drivers/gpu/drm/xe/xe_configfs_debug.c
-+++ b/drivers/gpu/drm/xe/xe_configfs_debug.c
-@@ -15,6 +15,7 @@
- #include "instructions/xe_mi_commands.h"
- #include "xe_configfs.h"
- #include "xe_configfs_debug.h"
-+#include "xe_configfs_debug_params.h"
- #include "xe_configfs_types.h"
- #include "xe_gt_types.h"
- #include "xe_guc_log.h"
-@@ -853,48 +854,9 @@ static ssize_t gt_types_allowed_store(struct config_item *item, const char *page
-  */
- int xe_configfs_get_guc_log_level(struct pci_dev *pdev)
- {
--	struct xe_config_group_device *dev = find_device(pdev);
--	int level = xe_modparam.guc_log_level;
--
--	if (!dev)
--		return level;
--
--	scoped_guard(mutex, &dev->lock) {
--		if (dev->config.debug.guc_log_level >= 0)
--			level = dev->config.debug.guc_log_level;
--	}
--	config_group_put(&dev->group);
--
--	return level;
--}
--
--static ssize_t guc_log_level_show(struct config_item *item, char *page)
--{
--	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
--
--	return sprintf(page, "%d\n", dev->debug.guc_log_level);
--}
--
--static ssize_t guc_log_level_store(struct config_item *item, const char *page, size_t len)
--{
--	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
--	int val;
--	int ret;
--
--	ret = kstrtoint(page, 0, &val);
--	if (ret)
--		return ret;
--
--	if (val > GUC_LOG_LEVEL_MAX)
--		return -EINVAL;
--
--	guard(mutex)(&dev->lock);
--	if (xe_configfs_is_bound(dev))
--		return -EBUSY;
-+	int level = XE_CONFIGFS_DEBUG_PARAM_GET(pdev, guc_log_level);
- 
--	dev->config.debug.guc_log_level = val;
--
--	return len;
-+	return level >= 0 ? level : xe_modparam.guc_log_level;
- }
- 
- /**
-@@ -905,44 +867,7 @@ static ssize_t guc_log_level_store(struct config_item *item, const char *page, s
-  */
- u32 xe_configfs_get_migrate_ulls_period_ms(struct pci_dev *pdev)
- {
--	struct xe_config_group_device *dev = find_device(pdev);
--	u32 ret;
--
--	if (!dev)
--		return xe_configfs_device_defaults.debug.migrate_ulls_period_ms;
--
--	scoped_guard(mutex, &dev->lock)
--		ret = dev->config.debug.migrate_ulls_period_ms;
--	config_group_put(&dev->group);
--
--	return ret;
--}
--
--static ssize_t migrate_ulls_period_ms_show(struct config_item *item, char *page)
--{
--	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
--
--	return sprintf(page, "%u\n", dev->debug.migrate_ulls_period_ms);
--}
--
--static ssize_t migrate_ulls_period_ms_store(struct config_item *item,
--					    const char *page, size_t len)
--{
--	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
--	u32 val;
--	int ret;
--
--	ret = kstrtou32(page, 0, &val);
--	if (ret)
--		return ret;
--
--	guard(mutex)(&dev->lock);
--	if (xe_configfs_is_bound(dev))
--		return -EBUSY;
--
--	dev->config.debug.migrate_ulls_period_ms = val;
--
--	return len;
-+	return XE_CONFIGFS_DEBUG_PARAM_GET(pdev, migrate_ulls_period_ms);
- }
- 
- /**
-@@ -953,46 +878,7 @@ static ssize_t migrate_ulls_period_ms_store(struct config_item *item,
-  */
- u8 xe_configfs_get_guc_log_target(struct pci_dev *pdev)
- {
--	struct xe_config_group_device *dev = find_device(pdev);
--	u8 target;
--
--	if (!dev)
--		return xe_configfs_device_defaults.debug.guc_log_target;
--
--	scoped_guard(mutex, &dev->lock)
--		target = dev->config.debug.guc_log_target;
--	config_group_put(&dev->group);
--
--	return target;
--}
--
--static ssize_t guc_log_target_show(struct config_item *item, char *page)
--{
--	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
--
--	return sprintf(page, "%u\n", dev->debug.guc_log_target);
--}
--
--static ssize_t guc_log_target_store(struct config_item *item, const char *page, size_t len)
--{
--	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
--	u8 guc_log_target;
--	int ret;
--
--	ret = kstrtou8(page, 0, &guc_log_target);
--	if (ret)
--		return ret;
--
--	if (guc_log_target > GUC_LOG_TARGET_MAX)
--		return -EINVAL;
--
--	guard(mutex)(&dev->lock);
--	if (xe_configfs_is_bound(dev))
--		return -EBUSY;
--
--	dev->config.debug.guc_log_target = guc_log_target;
--
--	return len;
-+	return XE_CONFIGFS_DEBUG_PARAM_GET(pdev, guc_log_target);
- }
- 
- /**
-@@ -1004,44 +890,7 @@ static ssize_t guc_log_target_store(struct config_item *item, const char *page,
-  */
- bool xe_configfs_get_enable_multi_queue(struct pci_dev *pdev)
- {
--	struct xe_config_group_device *dev = find_device(pdev);
--	bool ret;
--
--	if (!dev)
--		return true;
--
--	scoped_guard(mutex, &dev->lock)
--		ret = dev->config.debug.enable_multi_queue;
--	config_group_put(&dev->group);
--
--	return ret;
--}
--
--static ssize_t enable_multi_queue_show(struct config_item *item, char *page)
--{
--	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
--
--	return sprintf(page, "%d\n", dev->debug.enable_multi_queue);
--}
--
--static ssize_t enable_multi_queue_store(struct config_item *item, const char *page,
--					size_t len)
--{
--	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
--	bool val;
--	int ret;
--
--	ret = kstrtobool(page, &val);
--	if (ret)
--		return ret;
--
--	guard(mutex)(&dev->lock);
--	if (xe_configfs_is_bound(dev))
--		return -EBUSY;
--
--	dev->config.debug.enable_multi_queue = val;
--
--	return len;
-+	return XE_CONFIGFS_DEBUG_PARAM_GET(pdev, enable_multi_queue);
- }
- 
- /**
-@@ -1052,43 +901,19 @@ static ssize_t enable_multi_queue_store(struct config_item *item, const char *pa
-  */
- bool xe_configfs_get_psmi_enabled(struct pci_dev *pdev)
- {
--	struct xe_config_group_device *dev = find_device(pdev);
--	bool ret;
--
--	if (!dev)
--		return false;
--
--	scoped_guard(mutex, &dev->lock)
--		ret = dev->config.debug.enable_psmi;
--	config_group_put(&dev->group);
--
--	return ret;
-+	return XE_CONFIGFS_DEBUG_PARAM_GET(pdev, enable_psmi);
- }
- 
--static ssize_t enable_psmi_show(struct config_item *item, char *page)
-+/**
-+ * xe_configfs_get_force_ocode_load - get configfs force_ocode_load setting
-+ * @pdev: pci device
-+ *
-+ * Return: true if the OCODE late-binding firmware should be loaded even when
-+ * it is already reported as loaded, false otherwise (the default).
-+ */
-+bool xe_configfs_get_force_ocode_load(struct pci_dev *pdev)
- {
--	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
--
--	return sprintf(page, "%d\n", dev->debug.enable_psmi);
--}
--
--static ssize_t enable_psmi_store(struct config_item *item, const char *page, size_t len)
--{
--	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
--	bool val;
--	int ret;
--
--	ret = kstrtobool(page, &val);
--	if (ret)
--		return ret;
--
--	guard(mutex)(&dev->lock);
--	if (xe_configfs_is_bound(dev))
--		return -EBUSY;
--
--	dev->config.debug.enable_psmi = val;
--
--	return len;
-+	return XE_CONFIGFS_DEBUG_PARAM_GET(pdev, force_ocode_load);
- }
- 
- /**
-@@ -1139,86 +964,52 @@ static ssize_t enable_vram_page_offline_store(struct config_item *item,
- 	return len;
- }
- 
--bool xe_configfs_get_force_ocode_load(struct pci_dev *pdev)
--{
--	struct xe_config_group_device *dev = find_device(pdev);
--	bool force_load;
--
--	if (!dev)
--		return xe_configfs_device_defaults.debug.force_ocode_load;
--
--	scoped_guard(mutex, &dev->lock)
--		force_load = dev->config.debug.force_ocode_load;
--	config_group_put(&dev->group);
--
--	return force_load;
--}
--
--static ssize_t force_ocode_load_show(struct config_item *item, char *page)
--{
--	struct xe_config_device *dev = xe_configfs_subgroup_to_device(item);
--
--	return sprintf(page, "%d\n", dev->debug.force_ocode_load);
--}
--
--static ssize_t force_ocode_load_store(struct config_item *item, const char *page, size_t len)
--{
--	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
--	bool force_load;
--	int ret;
--
--	ret = kstrtobool(page, &force_load);
--	if (ret)
--		return ret;
--
--	guard(mutex)(&dev->lock);
--	if (xe_configfs_is_bound(dev))
--		return -EBUSY;
--
--	dev->config.debug.force_ocode_load = force_load;
--
--	return len;
--}
--
- CONFIGFS_ATTR(, ctx_restore_mid_bb);
- CONFIGFS_ATTR(, ctx_restore_post_bb);
- CONFIGFS_ATTR(, engines_allowed);
- CONFIGFS_ATTR(, gt_types_allowed);
--CONFIGFS_ATTR(, guc_log_level);
--CONFIGFS_ATTR(, migrate_ulls_period_ms);
--CONFIGFS_ATTR(, guc_log_target);
--CONFIGFS_ATTR(, enable_multi_queue);
--CONFIGFS_ATTR(, enable_psmi);
- CONFIGFS_ATTR(, enable_vram_page_offline);
--CONFIGFS_ATTR(, force_ocode_load);
- 
- static struct configfs_attribute *xe_configfs_debug_attrs[] = {
- 	&attr_ctx_restore_mid_bb,
- 	&attr_ctx_restore_post_bb,
- 	&attr_engines_allowed,
- 	&attr_gt_types_allowed,
--	&attr_guc_log_level,
--	&attr_migrate_ulls_period_ms,
--	&attr_guc_log_target,
--	&attr_enable_multi_queue,
--	&attr_enable_psmi,
- 	&attr_enable_vram_page_offline,
--	&attr_force_ocode_load,
-+	XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(XE_PARAM_ATTR_PTR)
- 	NULL,
- };
-+
-+/*
-+ * Per-parameter visibility predicates.
-+ *
-+ * XE_PARAM_VISIBLE_ALWAYS - attribute is always shown.
-+ *
-+ * These macros are only evaluated here, where the platform descriptor is
-+ * reachable. xe_configfs_debug_params.h treats them as opaque tokens.
-+ */
-+#define XE_PARAM_VISIBLE_ALWAYS(_item) \
-+	(true)
-+
- static bool xe_configfs_debug_is_visible(struct config_item *item,
- 					 const struct configfs_attribute *attr, int n)
- {
- 	struct xe_config_group_device *dev = xe_configfs_subgroup_to_group_device(item);
- 
--	if (attr == &attr_enable_vram_page_offline) {
--		if (!dev->desc->is_dgfx || dev->desc->platform != XE_CRESCENTISLAND)
--			return false;
--	}
-+	if (attr == &attr_enable_vram_page_offline)
-+		return dev->desc->is_dgfx && dev->desc->platform == XE_CRESCENTISLAND;
-+
-+#define _XE_PARAM_VIS_CHECK(_T, _name, _def, _val, _vis) \
-+	if (attr == &attr_##_name) \
-+		return _vis(item);
-+	XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(_XE_PARAM_VIS_CHECK)
-+#undef _XE_PARAM_VIS_CHECK
- 
- 	return true;
- }
- 
-+#undef XE_PARAM_VISIBLE_ALWAYS
-+
- static struct configfs_group_operations xe_configfs_debug_group_ops = {
- 	.is_visible	= xe_configfs_debug_is_visible,
- };
-diff --git a/drivers/gpu/drm/xe/xe_configfs_debug_params.c b/drivers/gpu/drm/xe/xe_configfs_debug_params.c
-index e8f935316372..d5ac814a7988 100644
---- a/drivers/gpu/drm/xe/xe_configfs_debug_params.c
-+++ b/drivers/gpu/drm/xe/xe_configfs_debug_params.c
-@@ -35,6 +35,7 @@
- 
- #include "xe_configfs_debug_params.h"
- #include "xe_configfs.h"
-+#include "xe_configfs_debug.h"
- 
- #define _XE_PARAM_DEFINE_OPS_NUMERIC(_T, _name, _kstrto, _fmt, _validator) \
- static ssize_t _name##_show(struct config_item *item, char *page) \
-diff --git a/drivers/gpu/drm/xe/xe_configfs_debug_params.h b/drivers/gpu/drm/xe/xe_configfs_debug_params.h
-index 2211a5b6556e..ca715e4ef566 100644
---- a/drivers/gpu/drm/xe/xe_configfs_debug_params.h
-+++ b/drivers/gpu/drm/xe/xe_configfs_debug_params.h
-@@ -10,6 +10,11 @@
- #include <linux/errno.h>
- #include <linux/types.h>
- 
-+#include "abi/guc_log_abi.h"
-+#include "xe_defaults.h"
-+#include "xe_guc_fwif.h"
-+#include "xe_guc_log.h"
-+
- /*
-  * Internal type/format aliases resolved by XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH().
-  *
-@@ -47,6 +52,11 @@
-  */
- #define XE_PARAM_VALIDATE_NONE(_v)		(0)
- 
-+#define XE_PARAM_VALIDATE_GUC_LOG_LEVEL(_v) \
-+	((((_v) < 0) || ((_v) <= GUC_LOG_LEVEL_MAX)) ? 0 : -EINVAL)
-+#define XE_PARAM_VALIDATE_GUC_LOG_TARGET(_v) \
-+	(((_v) <= GUC_LOG_TARGET_MAX) ? 0 : -EINVAL)
-+
- /**
-  * XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH - iterate over debug configfs params
-  * @param: function-like macro called as
-@@ -83,7 +93,12 @@
-  * at runtime if needed.
-  */
- #define XE_CONFIGFS_DEBUG_PARAMS_FOR_EACH(param) \
--	/* No parameters yet - add entries above this line. */
-+	param(int,  guc_log_level,          XE_GUC_LOG_LEVEL_UNSET,    XE_PARAM_VALIDATE_GUC_LOG_LEVEL,  XE_PARAM_VISIBLE_ALWAYS) \
-+	param(u32,  migrate_ulls_period_ms, 5,                         XE_PARAM_VALIDATE_NONE,           XE_PARAM_VISIBLE_ALWAYS) \
-+	param(u8,   guc_log_target,         XE_DEFAULT_GUC_LOG_TARGET, XE_PARAM_VALIDATE_GUC_LOG_TARGET, XE_PARAM_VISIBLE_ALWAYS) \
-+	param(bool, enable_multi_queue,     true,                      XE_PARAM_VALIDATE_NONE,           XE_PARAM_VISIBLE_ALWAYS) \
-+	param(bool, enable_psmi,            false,                     XE_PARAM_VALIDATE_NONE,           XE_PARAM_VISIBLE_ALWAYS) \
-+	param(bool, force_ocode_load,       false,                     XE_PARAM_VALIDATE_NONE,           XE_PARAM_VISIBLE_ALWAYS)
- 
- /* Generate the struct that backs all debug params in xe_config_device. */
- #define _XE_PARAM_MEMBER(_T, _name, _def, _val, _vis) XE_PARAM_TYPE_##_T _name;
-diff --git a/drivers/gpu/drm/xe/xe_configfs_types.h b/drivers/gpu/drm/xe/xe_configfs_types.h
-index 4e1b20fa1397..32d31b92ea3e 100644
---- a/drivers/gpu/drm/xe/xe_configfs_types.h
-+++ b/drivers/gpu/drm/xe/xe_configfs_types.h
-@@ -9,6 +9,7 @@
- #include <linux/mutex.h>
- #include <linux/types.h>
- 
-+#include "xe_configfs_debug_params.h"
- #include "xe_hw_engine_types.h"
- #include "xe_pci_types.h"
- #include "xe_sriov_types.h"
-@@ -39,13 +40,7 @@ struct xe_config_group_device {
- 			struct wa_bb ctx_restore_post_bb[XE_ENGINE_CLASS_MAX];
- 			u64 engines_allowed;
- 			u64 gt_types_allowed;
--			int guc_log_level;
--			u32 migrate_ulls_period_ms;
--			u8 guc_log_target;
--			bool enable_multi_queue;
--			bool enable_psmi;
--			bool enable_vram_page_offline;
--			bool force_ocode_load;
-+			struct xe_configfs_debug_params params;
- 		} debug;
- #endif
- 		struct {
--- 
-2.43.0
+[ ... ]
 
+> @@ -129,6 +130,9 @@ int intel_digital_connector_atomic_check(struct drm_c=
+onnector *conn,
+>  	if (!new_state->crtc)
+>  		return 0;
+> =20
+> +	if (!intel_ddi_mgr_connector_available(to_intel_connector(conn)))
+> +		return -ENODEV;
+> +
+>  	crtc_state =3D drm_atomic_get_new_crtc_state(state, new_state->crtc);
+
+[Severity: Medium]
+Can returning -ENODEV here abort the entire restore commit on system resume
+and leave unaffected displays like eDP blank?
+
+If a system suspends with an active legacy HDMI output on a pool DDI and
+firmware reallocates that DDI to a DP-alt sink during suspend,
+intel_ddi_mgr_resume() updates the route before
+__intel_display_driver_resume() commits the saved state in one
+drm_atomic_helper_commit_duplicated_state() call.  Because the unavailable
+connector is still attached to its CRTC, this check fails the whole commit
+instead of letting unaffected CRTCs restore.
+
+The same failure can hit intel_initial_commit() at boot if
+intel_ddi_mgr_init() falls back to ALT mode while BIOS left a legacy HDMI
+output active without PHY ownership set.  Detaching or disabling unavailable
+pool connectors before committing during resume and initial sanitization
+would avoid aborting the other CRTCs.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i=
+915/display/intel_ddi.c
+> index 25e8dedd17093..c8af8417a45b6 100644
+> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
+> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+
+[ ... ]
+
+> @@ -5297,6 +5298,12 @@ void intel_ddi_init(struct intel_display *display,
+>  		intel_bios_encoder_supports_hdmi(devdata);
+>  	init_dp =3D intel_bios_encoder_supports_dp(devdata);
+> =20
+> +	if (intel_ddi_mgr_is_pool_ddi(display, port)) {
+> +		init_dp =3D true;
+> +		init_hdmi =3D intel_ddi_mgr_pool_supports_hdmi(display);
+> +		devdata =3D intel_ddi_mgr_get_devdata_for_ddi(display, port);
+> +	}
+> +
+>  	if (intel_bios_encoder_is_lspcon(devdata)) {
+
+[Severity: High]
+Does initializing both DP and HDMI connectors on every pool DDI clobber the
+shared HDCP protocol on dig_port and break HDCP 2.2 on DP links?
+
+When any dynamic legacy port in the pool supports HDMI, intel_ddi_init()
+registers the DP connector first and the HDMI connector second.  In
+intel_hdmi_init_connector() -> intel_hdcp_init() ->
+initialize_hdcp_port_data(), the shared dig_port->hdcp.port_data.protocol is
+overwritten with HDCP_PROTOCOL_HDMI.  _intel_hdcp_enable() never refreshes
+data->protocol from hdcp->shim->protocol before
+intel_hdcp_gsc_initiate_session(), so GSC firmware receives
+HDCP_PROTOCOL_HDMI for DP-alt, TBT-alt, and legacy DP SST sessions.
+
+Updating dig_port->hdcp.port_data.protocol from hdcp->shim->protocol in
+_intel_hdcp_enable() under dig_port->hdcp.mutex would prevent the clobber.
+
+[Severity: Low]
+Will registering a DP connector on an HDMI-only legacy pool DDI cause
+32-retry DPCD probe sleeps whenever an HDMI monitor is connected?
+
+Because the legacy TC PHY asserts live HPD for the HDMI sink,
+intel_digital_port_connected() returns true.  Even with AUX access gated to
+return -ENXIO in commit "drm/i915/ddi_mgr: Keep AUX access consistent with
+DDI pool routes", drm_dp_dpcd_access() does not stop on -ENXIO and sleeps
+500-600 us across 31 retries (~15.5-18.6 ms) on every long HPD in
+intel_dp_hpd_pulse() and on every intel_dp_detect() probe while holding
+mode_config.mutex and connection_mutex.
+
+Bailing out early in intel_dp_detect() and intel_dp_hpd_pulse() when the DP
+connector or its AUX channel is unavailable would avoid these stalls.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/d=
+rm/i915/display/intel_ddi_mgr.c
+> index dab802536935d..9c9e3ad6d0027 100644
+> --- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+
+[ ... ]
+
+> +bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encod=
+er)
+> +{
+> +	struct intel_display *display =3D to_intel_display(encoder);
+> +
+> +	if (!intel_ddi_mgr_is_legacy_pool_encoder(encoder))
+> +		return false;
+> +
+> +	return intel_bios_encoder_lane_reversal(encoder->devdata) ||
+> +		intel_de_read(display, DDI_BUF_CTL(encoder->port)) & DDI_BUF_PORT_REVE=
+RSAL;
+> +}
+
+[Severity: Medium]
+Can reading DDI_BUF_PORT_REVERSAL here without checking DDI_BUF_CTL_ENABLE
+inherit stale lane reversal from a different legacy PHY?
+
+intel_ddi_buf_disable() clears only DDI_BUF_CTL_ENABLE and leaves
+DDI_BUF_PORT_REVERSAL latched in DDI_BUF_CTL(port).  Across driver reload,
+kexec, or BIOS handoff while PW_2 stays powered, a disabled DDI is not in
+busy_ddi_mask and can be reallocated to a non-reversed legacy PHY.
+ORing in the stale DDI_BUF_PORT_REVERSAL bit then sets
+dig_port->lane_reversal on the new PHY and programs reversed lanes,
+breaking output on that port.
+
+Only consulting DDI_BUF_PORT_REVERSAL when DDI_BUF_CTL_ENABLE is set would
+limit hardware readout to active inherited routes.
+
+> +const struct intel_bios_encoder_data *
+> +intel_ddi_mgr_get_devdata_for_ddi(struct intel_display *display, enum po=
+rt ddi)
+> +{
+> +	struct intel_ddi_mgr *mgr =3D display->ddi_mgr;
+> +	enum tc_port phy =3D legacy_phy_for_ddi(display, ddi);
+> +
+> +	if (phy !=3D TC_PORT_NONE)
+> +		return intel_bios_encoder_data_lookup(display, tc_to_port(phy));
+> +
+> +	/*
+> +	 * Routes are all ALT if the manager fell back to ALT mode, in which
+> +	 * case DDIs with a legacy VBT entry can also serve alt-mode sinks.
+> +	 */
+> +	if (intel_ddi_mgr_is_pool_ddi(display, ddi) && mgr->alt_devdata)
+> +		return mgr->alt_devdata;
+> +
+> +	return intel_bios_encoder_data_lookup(display, ddi);
+> +}
+
+[Severity: Medium]
+If mgr->alt_devdata is NULL and a pool DDI whose own VBT entry is HDMI-only
+operates in ALT mode, does falling back to intel_bios_encoder_data_lookup()
+clamp its DP link to 1 lane?
+
+intel_ddi_mgr only activates on VBT version >=3D 264, so
+intel_bios_dp_max_lane_count() unconditionally returns
+devdata->child.dp_max_lane_count + 1 without checking
+intel_bios_encoder_supports_dp().  On an HDMI-only entry where
+dp_max_lane_count is zero, that returns 1, and
+intel_dp_max_source_lane_count() caps the alt-mode DP link to a single lane.
+
+Checking intel_bios_encoder_supports_dp() in intel_bios_dp_max_lane_count()
+(or not applying non-DP VBT entries to DP link limits) would avoid this cap.
+
+> +static struct intel_digital_port *connector_dig_port(struct intel_connec=
+tor *connector)
+> +{
+> +	if (intel_attached_encoder(connector))
+> +		return intel_attached_dig_port(connector);
+> +
+> +	if (connector->mst.dp)
+> +		return dp_to_dig_port(connector->mst.dp);
+> +
+> +	return NULL;
+> +}
+
+[Severity: Medium]
+Is there a data race on connector->encoder for DP MST connectors here?
+
+For MST connectors, connector->encoder is initialized to NULL and written
+without modeset locks in mst_stream_pre_enable() during an asynchronous
+non-blocking commit.  A concurrent atomic check (such as
+DRM_MODE_ATOMIC_TEST_ONLY) reaches connector_dig_port() under
+connection_mutex and performs two plain reads of connector->encoder before
+checking the immutable connector->mst.dp:
+
+CPU0 (atomic_check)              CPU1 (commit_work)
+mst_connector_atomic_check()
+  ...
+    connector_dig_port()
+      intel_attached_encoder()   mst_stream_pre_enable()
+        read conn->encoder         conn->encoder =3D encoder  <-- data race
+
+Checking connector->mst.dp before intel_attached_encoder(connector), as
+intel_attached_dp() does, avoids reading the mutable connector->encoder
+field on MST connectors altogether.
+
+[ ... ]
+
+> +static bool is_alt_devdata(const struct intel_bios_encoder_data *vbt)
+> +{
+> +	return vbt && (intel_bios_encoder_supports_typec_usb(vbt) ||
+> +		       intel_bios_encoder_supports_tbt(vbt));
+> +}
+> +
+> +/*
+> + * Prefer an alt-mode VBT entry for a DDI in the pool. Firmware can
+> + * assign a pool DDI to an alt-mode sink even when all in-pool VBT
+> + * entries describe legacy ports. In that case, use the link limits
+> + * from an alt-mode VBT entry for a DDI outside the pool, if available.
+> + */
+> +static const struct intel_bios_encoder_data *
+> +find_alt_devdata(struct intel_display *display, u8 pool_ddi_mask)
+> +{
+> +	const struct intel_bios_encoder_data *in_pool_vbt =3D NULL;
+> +	const struct intel_bios_encoder_data *out_of_pool_vbt =3D NULL;
+> +	int ddi;
+> +
+> +	for (ddi =3D 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
+> +		const struct intel_bios_encoder_data *vbt;
+> +
+> +		vbt =3D intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
+> +		if (!is_alt_devdata(vbt))
+> +			continue;
+> +
+> +		if (pool_ddi_mask & BIT(ddi)) {
+> +			if (!in_pool_vbt)
+> +				in_pool_vbt =3D vbt;
+> +		} else if (!out_of_pool_vbt) {
+> +			out_of_pool_vbt =3D vbt;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can find_alt_devdata() pick an out-of-pool eDP VBT entry when no in-pool
+alt-mode entry exists, causing alt-mode pool encoders to be misclassified as
+eDP?
+
+verify_ddi_pool() rejects eDP entries only for in-pool DDIs, and
+is_alt_devdata() does not exclude eDP or require DP support.  On
+DISPLAY_VER >=3D 30, eDP-on-TC is supported outside the pool and intel_bios=
+.c
+does not clear stray dp_usb_type_c or tbt bits on eDP entries.  If such an
+entry is selected as mgr->alt_devdata, _intel_dp_is_port_edp() matches it in
+intel_dp_init_connector(), turning the alt-mode pool encoder into
+INTEL_OUTPUT_EDP and tearing it down when eDP PPS/DPCD initialization fails.
+
+Rejecting eDP entries and requiring intel_bios_encoder_supports_dp() in
+is_alt_devdata() would keep out-of-pool candidates consistent with
+verify_ddi_pool().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
+765-1-imre.deak@intel.com?part=3D9
