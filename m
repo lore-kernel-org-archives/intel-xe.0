@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6645606A684
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 14:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8DD606A321
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 14:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E2sc3r3r
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VJReNf5j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0C5D10EA55;
-	Mon,  7 Dec 2026 14:37:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A26A910EEBB;
+	Mon,  7 Dec 2026 14:37:43 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A14AD10EA55
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 14:37:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED0BA10EEBB
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 14:37:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796654255; x=1828190255;
+ t=1796654257; x=1828190257;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=Ay1Dyz+y51wEL2n+R+a9zGT8nxzGyB1eyyOHjqkTRcs=;
- b=E2sc3r3re0Oien++e0JsMJc/eUIGTUWq0ECiRbuq4qvRMb968qZF3k3L
- ihUyFet3k4gfseIfCCKUBi0++BTUw8Te2EyacRu5MZR8JHmZecAT+HRMH
- O/FnNc+58pcj8sdzHVAu8mA4DFlLWk1CEOXiI59OC4jZKkcRUlx6Tdkqt
- HZQD+Nd9HLwz/ABsK5Abrtn7C5TZzwekF0Fas4N/MCcqyiSZjcaU9fgON
- 0JCZ/+ZLuEiQ9UisTqA+D39MjMCDDmwxX+pAK/kNVcg/kILZvrLsr6yz/
- NiEjSTHzHsbvTG8f6VES6hpQaX12EvJZ/vzPlmZAtWxem9Awh66VEOZ56 A==;
-X-CSE-ConnectionGUID: K+L3plO9RVq4cmGYriu7xA==
-X-CSE-MsgGUID: A5t7u7MwQRmZGjquRvunPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5580468"
+ bh=VihRu/BtzjGaC8hk367x/08dGMil8UvkUoM9zra+rgE=;
+ b=VJReNf5jXbpO6qQE308i3axNO5OZfRlg4CAwlSyEUPhGehC9M7gawrhI
+ 1lqE8LeULeDRbYhzzNdpzMlCA+Is7J4hjQloTsbtvnXeNSm1kNGNyjs4R
+ bvJWNefe4aid0a9FyUGp0Y/ooWp84KxkxnlQTnLFTOI0aj+DZ/r78VdmK
+ 8kw7iw5TRzrDyjoQb/8LLfGHocLSPG4uJV2sxSBXgcKJI5/eYpHMckKId
+ f+uDuCe9NjRssXdB6WrIfS73JxTEffu+mTL49fuhjVL5RtL53mWI8hbuU
+ 7qO50kGBxOzsTJs8UUTF049K3r8001FR6doLjjiEJhjAN07Wwc9X99wZc A==;
+X-CSE-ConnectionGUID: hn3nVVwlTkafbzAi8F5z5g==
+X-CSE-MsgGUID: 4L8nVZ+ASmuaNXRChpNWgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5580471"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5580468"
+   d="scan'208";a="5580471"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:37:35 -0800
-X-CSE-ConnectionGUID: Dz8ovqyPQICwBMvRQJtb3w==
-X-CSE-MsgGUID: ykgmS+VbQxCSBod1vnx6WA==
+ 07 Dec 2026 06:37:36 -0800
+X-CSE-ConnectionGUID: n0pgMmjAQzCiA1zCvB1ucw==
+X-CSE-MsgGUID: I6i/7nbPQtKH5OvgSO+/DQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14737474"
+   d="scan'208";a="14737481"
 Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:37:35 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ 07 Dec 2026 06:37:37 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
  ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 06:37:35 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 06:37:36 -0800
 Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 06:37:35 -0800
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 06:37:36 -0800
 Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.53) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 06:37:32 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 06:37:35 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fASrkY4JE3G0QhWBDtE1dMxKGhcEKwZkPUyJMlUAT15tuO2BexNtW5KqwhYBRjtEeul7IFdHElOCd4dg4Z434b1DJXild34N3GoQz2kpkd2TPqN2z/IxXMBlRLIb0obsSiR04PJ0pkdAkov17ROvdyLtfY+whcZWRIQL17sj0UGd8yTPOe/m8q062J4YfNnjC1DMJJ3ip3f91KiQheMvnMteLCVFARc/AYTyD9XbENGEvoOKof5LoYmbiUixRig0IGVWpfN6qoVsd7yYtdQrniJ9L815UJKnmHYkwx7sIEGBYxncpWza+9jCOvUhU5mK/d4+I/9llDnBJU+ksTionA==
+ b=OQa8tTu/XwTopqXX5tiIt71nT48Ub1/yI82h0lC/zvnNbgT8NYm2Un4H3WAb9Kl/VyOtkATL2K8Zwdm/fAsy08RZ3o+bBUWBY5ESXpx8jfF8ftE6wEHfCmSWvanvdM1W0jLhjGM2HokdpvCCKhyj/cap7mojDRaHAXZqvbKVKJnLOdGg+/1ELee8zz4dAK/XPw+npx6EnSs/6jrwusLemroTUSON106lvil1nmh/bEVXsxA0eVSxcWH/vJZPJhcZoW5qb/zENgDIz+9YiV3SMbRKWpAeOp6jvKQubuEUFsbJ0vQxBZ/Czmvd/lIkLjZPsu9dKGjKCdzSgNev1p339w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ay1Dyz+y51wEL2n+R+a9zGT8nxzGyB1eyyOHjqkTRcs=;
- b=YDbbbmgm73Z3XMcXJBz8RU2DYJOHsI91e0vGVhlgVb7Ln5Tz+nVFJNm2tFs1o6cozJtfa9LXYtW/WMYbIAz/ZYl4gjFdbdetjpfChe87iK1vmmcBS4FrwERT+ZBFGrK2hOIgEilTIY1kxP/j7S1ITGcsW8on+Ww30OvYYyyE4PlcWXrhwjKiDROK2g1Fk5eyMzGgaXbD3TWsPWCG9Kh9kiU5gLxr32V52LmR6zfuQBoWgpkvgfS9SDjNKUvwLxMZS9TxdJAE8GLlJ3Pi35yYlhASCdM8V3q1alPoIoJoNCUUCW0e9JlUJ+omP91045qvQU3vP9GrmbvkThjzCN28NA==
+ bh=VihRu/BtzjGaC8hk367x/08dGMil8UvkUoM9zra+rgE=;
+ b=xNia3LWUJ6V2mUCw6Vk/08IAVR56b3CwysYd1NoWeZ+tAma0k7hJuP2nPyF+OBR8W8kGviqquGbgS0Rrp6gsxEXgu7nvfhblUN+uM5T0rJGxGMTaCnofFz8jJ6We4+3VYl2rRcPtqV2Sy355H03o0Eo/l5JUKCLgs+KjNs/aPQ4bnW0nc+Gi0ejNhCOd1ruYGwJAq+GTVc0q/oVSnt6aSeP472fbNwDMFcZcCC5PN/0qRODTPaRrS/gj6zSOgdWi1pm62c6jL7q6nrGtJpdiXfCoJO7R+d0k2DY0azmWAa5/2baZ4BjUcol2kNWLcO2CiT0Hnffc7iG537YWPfSP1g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,90 +68,91 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by SA2PR11MB4890.namprd11.prod.outlook.com (2603:10b6:806:117::17)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:37:23 +0000
+ 2026 14:37:27 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 14:37:23 +0000
+ 14:37:27 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>, "Matthew
- Auld" <matthew.auld@intel.com>, Matthew Brost <matthew.brost@intel.com>
-Subject: [PATCH v5 4/8] drm/xe/vram: Make VRAM pools the allocation handle
-Date: Mon,  7 Dec 2026 15:36:56 +0100
-Message-Id: <20261207143700.833625-5-piotr.piorkowski@intel.com>
+ Brost" <matthew.brost@intel.com>, Matthew Auld <matthew.auld@intel.com>
+Subject: [PATCH v5 5/8] drm/xe/ttm: Back each VRAM zone with its own buddy
+ allocator
+Date: Mon,  7 Dec 2026 15:36:57 +0100
+Message-Id: <20261207143700.833625-6-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207143700.833625-1-piotr.piorkowski@intel.com>
 References: <20261207143700.833625-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0021.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:46b::15) To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: DU7P251CA0002.EURP251.PROD.OUTLOOK.COM
+ (2603:10a6:10:551::26) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|SA2PR11MB4890:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d2e79fc-30cd-4921-ace3-08df546f9aed
+X-MS-Office365-Filtering-Correlation-Id: 5a3f3620-3c77-4e2e-a88b-08df546f9d64
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|23010399003|22082099003|18002099003|261102123227099003|10067099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261102130727099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261021135927099003|261021123027099003|261009223027099003|261009223327099003|261009221727099003|261009220027099003|261009221227099003|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: rXUWm5o1eYeG4ECPefx5/G4Z5OPODiZnjw2V45I1mWGK5gUGjN0JakgTLOfBBJ/kPFTmPnFfQQUFF2QldBHcDnQySDjSOBdakFbbMckp6+acY8ot9gNWW5AbPkdUOUtCnOEMjB+XyVdRojb54oFRawBODkq0bKUeoTMuOpny9Gf+uE1h1crIcMKjjzRJwGz8cdAa5PaQpaDz+M59qBP36g4d05hZl60LCIksURooI5MzSuFfEEwQDdW2u4wZ8uRcGvf/7gKjdp7yC5I7H+5kR3/QepimpbSQH6yRTecIg0rYPtFMntgTP2PhczPOPPUIaaLP0lkf0xkeOxN2zJUdKZyle1eTkHEpHSO8tph463Bx+ohFAw6AOBZ/NAcYpyh/uTXfVv+RSifhr2Qxnt21Tn9bUgJONL1vAlS8aiR61l5SB4HAoekfHpZ53MOl5GgI1cUyGtwqqGb7U7z0D4CvIXVqjfk2NKv4P7UKJTWpW/AIomgaNJvV6P906COjXOLZsIpLBVOwmpyzVsNqSjsPdv03QfGB8BmQ2n8XyZ045Uw495oPVnjJPXEAU6OB5ZGmIxXEdIvrNIS793fkEaisuCwcqti0YPyTCPGSJtVBTbta4tMtmMzYcAxmmSxC3Tkm5qJTHM0BZkVkgEm1dSpMCYA+eES21KiOYYt40UC/Ukg=
+ ARA:13230040|1800799024|366016|376014|23010399003|22082099003|18002099003|261102123227099003|10067099003|56012099006|261102130727099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|261009223327099003|261009221727099003|261009220027099003|261009221227099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: e0aydIpaQ0xDjYNI3iZLdI3mpd/8mRtnY3OqWt5/1R3dgAHaelwRGaRTGqLJUcPVmKhorwyvGxMCaw4hs9Ewk8Nlyiuoh9/o9XZV+UdsDh/+q4jNjLPT8KEVeW9f81E0Epkn/1GxxTBOoMIyEoxMBsBnHtilbrf8Yin2pV472WJ4lyDjVTtHykgd8N2NBpuUh56CndquCfYsWcLV8mE5FUpY+mgIvw33moRdrKOHEyuIswq10sgMKVYGu/ygo342TfLc4NiKu6Zh80B6sgLDG1MTkVt5XtG4rpmtrPXPqk59vnzXe5H0N/ATNkXPXWWqW+2/AEhDEat58Rsu/crMuE43Ku+hOWYH/BnBoAkhrI4jmrP9VqfWTRzsWOha+8V82dHBjf4PbrS3ONld6zSOxhgYp+g48w7+VepPdMr+8arS3Otpvp/+LsjFY6eTDBjiGPdXx9L/mrIXqb3mUIbe0pEkkjU7ax+J8zwBYZ+9h2u/CJQZjU+lfsHiKlCaYekaloXzA+hcDD/rmdPMh+kleT16jJNBhExQzGvWe57AbAhwpvZfqAdspdZ5/3PtZv7fIdBpTZsux5IrJJGaYjGesFqF9lOkCiKKLAhfrMyrjlgd04D9xrTwwYEgoYMZ3lEGNsIzReVITACsUNiUs+19J/FL7V/HXjzC/grDvax7f5E=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261102130727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021135927099003)(261021123027099003)(261009223027099003)(261009223327099003)(261009221727099003)(261009220027099003)(261009221227099003)(5023799004)(11063799006)(6133799003);
+ SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(261102130727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261009223327099003)(261009221727099003)(261009220027099003)(261009221227099003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RzhtMXRROW9UY0V5WWFhN2ZwQnhDa1FZU1YybXJwZ3dqOW5xZ05FWTVzVmlw?=
- =?utf-8?B?VGNCeVg4UjJmdEZvK2VVcU9PdVZyYklyV3VxT2x6bllzemt2TUZ1QVBlQTJO?=
- =?utf-8?B?TkxnZHM2UHBvWXdlOHhva0l4a0xUdjAwM09vUmFmT0d6OTlBTi9SNWQ3MXpU?=
- =?utf-8?B?c1NwTXhYbGVEWXpHMHpIdnBoQ0V4YXZGZWNCdTk2U0hRZzdTalpZV2lqWXNt?=
- =?utf-8?B?N2dndHBNOHg0YnB3ZXJ6WUZYWDFDY2dhUndRN3lHYXZGc21FMmo1NWRzb3dY?=
- =?utf-8?B?TFZ5V0tVRThibEticGNRa1RQYmhlSGs0ckNLbnRFNXdNWm5Kb1ZhdmRCUmhN?=
- =?utf-8?B?RHVRRnptZHJlVEhVam5CMWNnZ3BCQlR2Q0NrckM3VFNRNUNrWGZWL2N1ZW5t?=
- =?utf-8?B?RGdZRTk5WXVybjdlbnd5a09aMFBrcHZsSEhRa1JQV1hmMjF1ei9lczhVYm4r?=
- =?utf-8?B?cEN3YjI4V3E2RmQ0UGM5MkhCMm9oZ3RnZVZCMkI3dU9jcFFjazg2TFlabUlu?=
- =?utf-8?B?VC83elh6Q0hNa3MvNVBwUThlSEZtWjFvOTVXUVpFTkpoU1JDdHdUVTB2YUVN?=
- =?utf-8?B?MUE5OEpmb0xuTFAreWxmUnNIa3NRcFp0VWxlcTBCQjliOVRIUCtWOVpoVHVw?=
- =?utf-8?B?OVJuVUw1eFZ4aE02QWZUcmVxUmExc3IzbDJ1MG5YYWp4UWc2blBPUlUxVlRW?=
- =?utf-8?B?TDR0MTRoaWlzWUllWGRqby83VGVlRUd2QUJnSkN4UExjNE5DVVN3OUFPMENh?=
- =?utf-8?B?WkY3QjBrM3E5emh6MGZMdjNLWE8wdjJYWGw4L2puRnlIWVdESVVwMXdGbnpD?=
- =?utf-8?B?bWRTYmJBb3J3d2pURFluSU85VkgyUGpCTkVNYkVpbk9MK2pkOE51T3NZU1Nm?=
- =?utf-8?B?QUZEVVRjWFJQWDRuTlZMT3NUdmtYWW9DQTZ4L3Q4QjZKdWpwT0J1WVRmaDdn?=
- =?utf-8?B?dTVVMllwOE9lclRCdjlFSXBUaGFYZHl4Q3lTTVBEVzBuMVQ4ZGNUZTllK3Ax?=
- =?utf-8?B?dHQ3TFdVRysxQm1ScG9TajhsaDRuTHZTSXA3OU5ZSzlwRG5OZGpRUEhKTDdk?=
- =?utf-8?B?VmI4RURkNEU4NDVud3k1MVRsODlTUUtzYjBJVG9Ob3RVbzZ2akhtaEQxZUJi?=
- =?utf-8?B?eFlQL2tSazFCNU9sWVRVQW5SK0dFTWZmb3FYaDJGZ3Z5VHJiRkplWWpjM2cv?=
- =?utf-8?B?RFkrMFp6NW92czNuTFUzVUxEd2ladDh0aDg1Mnp2Uk1HTUF2R0FCU09TNXlx?=
- =?utf-8?B?UlphRUtUUWN5S25tcjZYR1ZoTWVyTWx3RFo1cWpFbkVkV1o5OTNkaG9PSitn?=
- =?utf-8?B?eG51eFhJcmNRRVdaWmRibmo0ek12d0VzRnF2UUtjZVpXOUwvZ3Rxc2haSHdM?=
- =?utf-8?B?ZUpLYUlxZGUySlNKc2VxdnowOWdmc1NvVjJLbFhvUmxHa24wV1hmTDJCdjRG?=
- =?utf-8?B?NnoyZUtYalRObGFZbGJhdXA4SVp2Ty9GSDFoTmlsL0pObms4YUdxbE54S1kr?=
- =?utf-8?B?N3hLbk9lSTEyUzJ5RTNQN0xnVVViZ0thTWc2SVVSRHRyTW9ubytaTzUrSXZI?=
- =?utf-8?B?WlNsR0JwZ1ZkL1pUZFgyLyttM0x5SzFvMWIrd2hxbTUzdjZ4TGMzbVhxbkQ0?=
- =?utf-8?B?djB1cWFMdlFhZWVsRTFlQ2M1R1VOcUVReGdCSnBUeFd6V01GanpiRlQwdENt?=
- =?utf-8?B?TzlFTU0xaDZIQjJ2bmRFcE9QZWxZL1lOTXVtYkNYNHQrZ1ZFSS9kWXFLVXB5?=
- =?utf-8?B?Vm1vbzFmY3hkQUhqWWJyNERVNkx3cTBtUm1YRVJ3RGdkaHRMdGVFZ2dRMHVx?=
- =?utf-8?B?OGxQVlM5ak9GZDA5dSszOStoN1B3dHRVYytCOHRPZEhxNmRCSHNoR0ZLaVV3?=
- =?utf-8?B?b1RwdE0xOVE2bkJUMzhlaXVjUnlwQ01zWVcveDZZQXdsQ3lpQThHcVVQR21s?=
- =?utf-8?B?TXVVTmx3RGdyTGtKZ2hUWVpUSHRIWldWbzFYcnRlTHhsK250RzhYSDZ1ZVNQ?=
- =?utf-8?B?S2hjS0x0eVR4U2cvV2xRaGZFQ0ZQamdFRXFtWnFUYVpsY29EZmdYYTZ4QVVY?=
- =?utf-8?B?eExPL2MwdmZWRVJDbFNYT1NjbG9RSUlCeitjWDJwSjUzV2UxZzNHdllmSDhx?=
- =?utf-8?B?RGNPUXM3WHoybHN4TXA2QmVJSkt2YXp6eDdqN1kwU3JvWVpqUTN2ZEFmRmd0?=
- =?utf-8?B?cmkwa011MHM3ZnNKT2dnWGNOSk1mU3ZMb3VmQ2RGNGtuZ1Q0K2xJY2taYUUr?=
- =?utf-8?B?bU9SK3Qxei9KUDJIMU44Ym9CcDl3YkgvMzl3Y0NIcXVqRTFnOUo5NHVHYUZZ?=
- =?utf-8?B?QUo2QVQ2SEhEYkRBcGpQUUtxQ2t1UDRZOEN1eERlMVlraUVITXI0UzZMSjJv?=
- =?utf-8?Q?Q7R3CkbU4S93f+vI=3D?=
-X-Exchange-RoutingPolicyChecked: Qw4T8xpr2q+hk3X7dIaA4ZApOvHKZCmoS7Dj+yiB4VfUNFD+7Wl2+KoW9bLdXdJHy69m/qM72d+yY4JrnFOM6wY6qbxYSq/RlGbYOHZci0+GvdTWRUfhVFsLFZjM8LdFfj9csznB6ibV0coCROs0wKCRroDFoIJ+rF5kSjGuD2ezwnZJTG1Qothrt1cDQmq7WzplkhmihPaapPq9eFgo0xYMIalbZkni3QyC1qi44CayomjvKwzIBrwLyvX13dilAMB3p3v8ONt9ySNjFwmb6cq1zXc6C1Gykw1DjYPfAiA/8eJWInl++10cytbKOD17zWDzYe9a2Mn3URMO7l0Ocg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d2e79fc-30cd-4921-ace3-08df546f9aed
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S2YwZlJTZVZjU1lscG9pVzI2Z3loZTRpSUpIZGFEYzlQdXBvbXBEVXFudE9i?=
+ =?utf-8?B?WEd5RUtydysxbEZoTkJaOC9vb2QxNXhLajMvdWpBSjJFQWh3bWFLV1RnTVBY?=
+ =?utf-8?B?NDN5MHFwYStnWi9kUDJGU1JISnlNV1Q4YnFMQ2ZqRWcrOFN1YStOekI3azNK?=
+ =?utf-8?B?a1N3YmZaelh1aGxFb1VESmV4RHhpZmc0RW5MbkNFcXN2bHFING5DaWpXZnpU?=
+ =?utf-8?B?ckJNalJaOXVndnhjZHJQNnJVYlozL3RscWtyKzR2ZVFwWGttSldXcitwTG16?=
+ =?utf-8?B?eGw3WnlMUC9TNWJ3cGhRRklwdGFuQS9XTExKRlAyOEswS1BaMlp3SC91WVJi?=
+ =?utf-8?B?MHVjbkVGOVpGL0VpeTV3bU8yOWtJa0ZTc1liV1AvM2ZudjU1L2tjMUZTbk5v?=
+ =?utf-8?B?Z1JTbUJOV3dha2tZbkRkTjN1SXJCb3A5WW1nOERCdU1UVE9Za3FjdWtSQklt?=
+ =?utf-8?B?SWtucmN4b0NxUmtySzBjdk01L1RRRWVyMnpTZUViYnAvNHN4V2FkN1BWYWlH?=
+ =?utf-8?B?VXJnYVFXekh4akxJbXZpanZaZS95cVg2a3QvRXJBOUhRdFR3cUxJN3M5dkdl?=
+ =?utf-8?B?bERseGJhd044RTNmaytlM3JPeXJtYjNJTlVvMC9TSU5xNVVsZzM3aVV4bTZt?=
+ =?utf-8?B?eVVUT2E0MG83YUNwU01Xd1MwUnJzWEVaNHNySVJDZ3hTTHMrMHFnTzVjbElJ?=
+ =?utf-8?B?WWhPOXZPQ01OZVdOSG5tTEkrNldDZlV0OENwUGtQU0hyU2xwREFFSThxNnMy?=
+ =?utf-8?B?cjQwQlVlTmVTUnFVR2srdlFEQTI2RjhhOEU2N0NvOGZXVlNPeEhkb3hncEc3?=
+ =?utf-8?B?dS8zcUE5UExJeXhZNnFkanNUUXIvUVNYWVZiZXMvSU8yeURGL0N0UEk0SnYz?=
+ =?utf-8?B?TmgrcmpQYmY4djd0U1dsYS9EY1BtTmczZnYvSUp4TGZCVHE0NkZHWWJOUmsx?=
+ =?utf-8?B?OEpaVTNnYzJTS3E2cmRTL0xEMktGVmdWVFkrTlgrMmFoR0hWcW1NWFNPekhz?=
+ =?utf-8?B?Nm1kU2VXN2ZyWUpEY3oyYjhWcmVnU1FRbVB2WXZ4dGlVOE5TZSsvYzIxc04z?=
+ =?utf-8?B?OFdrSVRST0ZiSnFxb2hiV2R4aGVFQ0FWZkwxMm1VSWlWcDFkQk9DbkMrM084?=
+ =?utf-8?B?dG5qZk1SMmtxWnRCZFFMM2s5US9FY2NhblYyc2FXK1BjQ2ltZXFnRlBwaWMz?=
+ =?utf-8?B?a0VNL2xvaFVXanJYeGxEYkNieERITGUrVThlQWsvenNkN0F4VDMrWmtwQ3RY?=
+ =?utf-8?B?RW9ocHJtUjI1TTZCZ084YW1qcUFxbUdQaVJReWluTWtRWHFhRHZIL2s2YU9N?=
+ =?utf-8?B?YWMwSE1TcForZHBxWXJPT3Y0U3VGU3R0S1lHaUhLVDdUdjBBeXNPTk8xZWhN?=
+ =?utf-8?B?YTBSa1lOSW1iSE1xT1R2S05Sc0hwRlkwVk84dWNpSWNWcWkxai9HRUtBamlS?=
+ =?utf-8?B?RTB1NjZBYlFPOXpGSlBCSEpQQlYzRUVQUkhob2V5b3BPQTdkZk9LMkVxL3JL?=
+ =?utf-8?B?Sm5MOElNVzgxazJ3bGVEcmFhaEVsRVduZnBvcUtxU2cxT3IwVXpjaE5GeGg0?=
+ =?utf-8?B?NFRvZm1tZkI0T3BtWmNvL3Y4WXVoZEJhOHZ4M3dDMWZxVjFONDkyMU1HcU44?=
+ =?utf-8?B?SG0rZnhWcUpKNS9IR01PNW9LTjAzSlA3Qm4wL3hUWjZPVDE3Y3NwQ1hiOUdF?=
+ =?utf-8?B?NitVR3VmMElPKzE5ZVcrZUpTeVc2YWF5T05YZ1M4RlJwS2laRURuNVBTQldz?=
+ =?utf-8?B?azc4dUhPOXIzV3MwWTJlQ0xLR2tjZ0tWWUhsSXNocktoQlZXeDFmY1FsaFJU?=
+ =?utf-8?B?RWFNZjhWNSt6SGRhejZRd3BjU0lML2p0QlJUdVZIUUROQk5vK1B6OVRhdGht?=
+ =?utf-8?B?Wllxd0wxS3BlSFloMTRiazFWSmVuWmtuOHUrRG9nSG12N0l5S2U2c0UvN01a?=
+ =?utf-8?B?eVZDVUVWQnFQdGtVZ1g3Wkw5OGZ2R1daOUdZaHprNHF4bC9TV2tPelk1cjhJ?=
+ =?utf-8?B?WTFTdlVYd2lGQmR5ajZRRk9QcGdIdlBkZWFMYjYxdlcwamdTMmVLencvWjJG?=
+ =?utf-8?B?QXdRYVJDY2J0ZXVrcFd0SHBpaDRRMmlHcHZOeVhoRFVSMG9KOFhNT3pySGtR?=
+ =?utf-8?B?WFkvVDM3Z1Z3UVBGWkE4bzQyYjNGNzdvTWRKeEhhUFVOM3RQWGdBYlNxWTdo?=
+ =?utf-8?B?VE9aNnhqN0I1OEdmME1nOEI3UmdkSDVxUVc5MFJ2Z05BSWRwK0NTbzcwd0Ux?=
+ =?utf-8?B?NmhTOEVqUU9vS3QwcEVHTTRITVgvM2pUVGgyTzhCMmZLOVRWek45dFJPczdV?=
+ =?utf-8?B?NU5HaHpVWG1qNzFRcjUyMGxiWkNYdnZ6ZzdnSmtKd2RBMUNXeTNlUE1xTEdK?=
+ =?utf-8?Q?bb2Od00S6Qe4h7sU=3D?=
+X-Exchange-RoutingPolicyChecked: Ptz62wENDX+2Tz+5Ahb/kXrAVbcaUxLv8ks+jbbFF2wjq+dkfMuEyYp53ezUXKf5f2o6cNzSoC+Y9xXFRdi4qkvFebRxi8uJA8o/Y3MRiSpNVUKwXYwCqcr3UKMWxIv4q8ODHRDB6+XNL+15OV3cDJVIzcPXJwI7Pai+7+CHvHZpm73CULmSWU5v76GwUyzLDb4m9MIqxJc21qE32Imai2FZjMQEJwzVQaDaZ6ywlpNT9llbcEpDXf4oUJJY0Iow1iM/faRhjowZ2ILOrfnR4go5eGbGyaQ7ETjeuyR71KM9CgHhZQtnswod4azRRVjbij/JZ+qxi8MXkUl8NiYG/g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5a3f3620-3c77-4e2e-a88b-08df546f9d64
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:37:23.0149 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:37:27.1322 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vaSxFNqQnR27rHoCF6enIbJ/CAB04q9gFHXq6NHBOvTTqCa352Yk65XX7PRrnB7pYJ+VEeo6MsnfVQGD2aVfkRcgbJ2WhTmQR6iV1uC9JXw=
+X-MS-Exchange-CrossTenant-UserPrincipalName: jC6QatPXZPkqw4Sha9iu8JzOAcLsdEJuIbfozx9j59ssamZPyj2fEJ9/h/cIWgC2TSvL6MaKmeW7gScLgLfxwwTJ71MQhomLkbRmQaTUQZE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB4890
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -173,1117 +174,1053 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-Convert tile->mem.vram, tile->mem.kernel_vram and the BO placement paths
-from struct xe_vram_region to struct xe_vram_pool, so that a region can
-later be split without touching every user again. Callers that need the
-physical properties of the region (BAR mapping, DPA base, stolen and CCS
-layout, debugfs) now go through pool->region explicitly.
+Replace the region-wide mgr->mm with one gpu_buddy per
+xe_ttm_vram_mgr_zone. An allocation whose [fpfn, lpfn) covers a whole
+zone is now served by that zone's buddy without
+GPU_BUDDY_RANGE_ALLOCATION, while narrower ranges (e.g. CPU visible
+allocations on small BAR) still use range allocation inside the zone
+that contains them.
 
-For now each tile region has a single zones[0] spanning its whole usable
-range, and kernel_vram aliases the general pool. xe_vram_pool_place()
-sets the memory type and clamps fpfn/lpfn to the pool's zone without
-widening a range already set by the caller, such as the CPU visible
-range on small BAR.
+Buddy block offsets become zone relative, so add
+xe_ttm_vram_mgr_block_offset() and xe_ttm_vram_mgr_block_size() and
+carry the zone through xe_res_cursor, SVM pfn population and RAS page
+offlining.
 
-BO creation and BO migration resolve the pool through the same helper,
-so they always agree on the target zone. The PF reports the free VRAM of
-the pool backing VF LMEM.
+Clamping a placement to a zone can leave an empty range, e.g. when the
+CPU visible range on small BAR ends below the zone. Reject it early with
+-E2BIG instead of underflowing the size check and the zone relative
+offsets.
 
-An exact address of a fixed placement (e.g. the BIOS initial plane or
-the memtest BO) is dictated externally, not by the BO type, so
-__xe_bo_fixed_placement() places it in the zone containing that address
-and rejects it if it crosses the zone end. A fixed range is narrowed to
-the zone of the pool, like any other placement.
+DRM_XE_DEVICE_QUERY_MEM_REGIONS and the PF free LMEM accounting now take
+size and usage from the tile's general pool rather than from the whole
+TTM manager, and CPU visible usage is tracked per zone.
 
-No functional change intended.
+All zones of a region still share one TTM manager and LRU, so eviction
+for one zone walks BOs of the other zones as well. They are skipped by
+xe_ttm_vram_mgr_intersects() and xe_ttm_vram_mgr_compatible() by
+comparing the place with the zone of the resource, without walking its
+blocks. An allocation larger than the free space, or the free CPU visible
+space, of its zone fails early.
 
-v2:
- - Handle tiles without a VRAM pool on integrated GPUs (Sashiko).
-v3:
- - Place fixed placements in the pool covering their address, not in the
-   pool serving their purpose (Sashiko).
+Every tile still has a single zone, so no functional change is expected.
+
 v5:
- - Take the range of a pool from its zone instead of keeping a copy in
-   the pool, and look up the zone by address for fixed placements
-   (Matthew Auld).
+ - Take the zone layout from the manager instead of the region pools, and
+   report usage per pool through its zone (Matthew Auld).
  - Reword commit message (Matthew Auld).
- - Look up the zone by address only for an exact fixed placement, and
-   narrow a fixed range to the zone of the pool. Reject a range that
-   does not fit in that zone with -EINVAL, whether the region is split or
-   not, and a range that ends before it starts.
+ - Move the zero lpfn fix in intersects/compatible to a separate patch.
+ - Find the zone for a range in a single pass.
+ - Compare the place with the zone of the resource in intersects/compatible
+   before walking the blocks, and fail early when the zone has not enough
+   free space or, for a CPU visible allocation, not enough free CPU
+   visible space.
 
+Suggested-by: Matthew Brost <matthew.brost@intel.com>
 Cc: Matthew Auld <matthew.auld@intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- drivers/gpu/drm/xe/display/xe_fb_pin.c        |   2 +-
- drivers/gpu/drm/xe/display/xe_initial_plane.c |   2 +-
- drivers/gpu/drm/xe/display/xe_panic.c         |   4 +-
- .../xe/tests/xe_gt_sriov_pf_config_kunit.c    |  13 +-
- drivers/gpu/drm/xe/xe_assert.h                |   3 +-
- drivers/gpu/drm/xe/xe_bo.c                    | 113 ++++++++---
- drivers/gpu/drm/xe/xe_bo.h                    |   2 +-
- drivers/gpu/drm/xe/xe_debugfs.c               |   3 +-
- drivers/gpu/drm/xe/xe_device.c                |   2 +-
- drivers/gpu/drm/xe/xe_device_types.h          |   2 +-
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    |   7 +-
- drivers/gpu/drm/xe/xe_migrate.c               |   2 +-
- drivers/gpu/drm/xe/xe_pagefault.c             |   3 +-
- drivers/gpu/drm/xe/xe_query.c                 |   6 +-
- drivers/gpu/drm/xe/xe_svm.c                   |   2 +-
- drivers/gpu/drm/xe/xe_tile.c                  |  24 +--
- drivers/gpu/drm/xe/xe_tile.h                  |   6 +-
- drivers/gpu/drm/xe/xe_tile_debugfs.c          |   4 +-
- drivers/gpu/drm/xe/xe_tile_types.h            |   8 +-
- drivers/gpu/drm/xe/xe_ttm_stolen_mgr.c        |   2 +-
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c          |  71 ++++++-
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.h          |   6 +-
- drivers/gpu/drm/xe/xe_vram.c                  | 186 ++++++++++++++++--
- drivers/gpu/drm/xe/xe_vram.h                  |  13 +-
- 24 files changed, 386 insertions(+), 100 deletions(-)
+ drivers/gpu/drm/xe/xe_query.c              |  24 +-
+ drivers/gpu/drm/xe/xe_res_cursor.h         |  44 +--
+ drivers/gpu/drm/xe/xe_svm.c                |  16 +-
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c       | 350 +++++++++++++++------
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.h       |  51 ++-
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h |   2 -
+ 6 files changed, 342 insertions(+), 145 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/display/xe_fb_pin.c b/drivers/gpu/drm/xe/display/xe_fb_pin.c
-index 1bb484254d6e9..91c7501eeb543 100644
---- a/drivers/gpu/drm/xe/display/xe_fb_pin.c
-+++ b/drivers/gpu/drm/xe/display/xe_fb_pin.c
-@@ -322,7 +322,7 @@ static struct i915_vma *__xe_pin_fb_vma(struct drm_gem_object *obj, bool is_dpt,
- 	if (IS_DGFX(to_xe_device(bo->ttm.base.dev)) &&
- 	    pin_params->needs_cpu_lmem_access &&
- 	    !(bo->flags & XE_BO_FLAG_NEEDS_CPU_ACCESS)) {
--		struct xe_vram_region *vram = xe_device_get_root_tile(xe)->mem.vram;
-+		struct xe_vram_region *vram = xe_device_get_root_tile(xe)->mem.vram->region;
- 
- 		/*
- 		 * If we need to able to access the clear-color value stored in
-diff --git a/drivers/gpu/drm/xe/display/xe_initial_plane.c b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-index 8988c07e61934..9b8f18e5b8067 100644
---- a/drivers/gpu/drm/xe/display/xe_initial_plane.c
-+++ b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-@@ -72,7 +72,7 @@ initial_plane_bo(struct xe_device *xe,
- 		 * We don't currently expect this to ever be placed in the
- 		 * stolen portion.
- 		 */
--		if (phys_base >= xe_vram_region_usable_size(tile0->mem.vram)) {
-+		if (phys_base >= xe_vram_region_usable_size(tile0->mem.vram->region)) {
- 			drm_err(&xe->drm,
- 				"Initial plane programming using invalid range, phys_base=%pa\n",
- 				&phys_base);
-diff --git a/drivers/gpu/drm/xe/display/xe_panic.c b/drivers/gpu/drm/xe/display/xe_panic.c
-index 1a6cee25e9d76..b223ae8fc0209 100644
---- a/drivers/gpu/drm/xe/display/xe_panic.c
-+++ b/drivers/gpu/drm/xe/display/xe_panic.c
-@@ -52,7 +52,7 @@ static void xe_panic_page_set_pixel(struct drm_scanout_buffer *sb, unsigned int
- 	if (new_page != panic->page) {
- 		if (xe_bo_is_vram(bo)) {
- 			/* Display is always mapped on root tile */
--			struct xe_vram_region *vram =
-+			struct xe_vram_pool *vram =
- 				xe_device_get_root_tile(xe_bo_device(bo))->mem.vram;
- 
- 			if (panic->page < 0 || new_page < panic->page) {
-@@ -62,7 +62,7 @@ static void xe_panic_page_set_pixel(struct drm_scanout_buffer *sb, unsigned int
- 				xe_res_next(&panic->res, PAGE_SIZE * (new_page - panic->page));
- 			}
- 			iosys_map_set_vaddr_iomem(&panic->vmap,
--						  vram->mapping + panic->res.start);
-+						  vram->region->mapping + panic->res.start);
- 		} else {
- 			xe_panic_kunmap(panic);
- 			iosys_map_set_vaddr(&panic->vmap,
-diff --git a/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c b/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c
-index 4d72411cd570c..cdff83ce5e473 100644
---- a/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c
-+++ b/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c
-@@ -44,8 +44,8 @@ static void pf_set_usable_vram(struct xe_device *xe, u64 usable)
- 
- 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, tile);
- 	xe->mem.vram->usable_size = usable;
--	tile->mem.vram->usable_size = usable;
--	KUNIT_ASSERT_EQ(test, usable, xe_vram_region_usable_size(tile->mem.vram));
-+	tile->mem.vram->zone->size = usable;
-+	KUNIT_ASSERT_EQ(test, usable, xe_vram_pool_usable_size(tile->mem.vram));
- }
- 
- static const void *num_vfs_gen_param(struct kunit *test, const void *prev, char *desc)
-@@ -69,6 +69,7 @@ static int pf_gt_config_test_init(struct kunit *test)
- 	};
- 	struct xe_vram_region *vram;
- 	struct xe_guc_id_mgr *idm;
-+	struct xe_vram_pool *pool;
- 	struct xe_device *xe;
- 	struct xe_gt *gt;
- 
-@@ -87,8 +88,14 @@ static int pf_gt_config_test_init(struct kunit *test)
- 	vram = kunit_kzalloc(test, sizeof(*vram), GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, vram);
- 	vram->usable_size = TEST_VRAM;
-+	xe_ttm_vram_mgr_setup_zones(&vram->ttm, TEST_VRAM);
-+	pool = kunit_kzalloc(test, sizeof(*pool), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, pool);
-+	pool->region = vram;
-+	pool->zone = &vram->ttm.zones[0];
-+	pool->purpose = XE_VRAM_POOL_GENERAL;
- 	xe->mem.vram = vram;
--	xe->tiles[0].mem.vram = vram;
-+	xe->tiles[0].mem.vram = pool;
- 
- 	/* pretend we have a valid LMTT */
- 	KUNIT_ASSERT_TRUE(test, xe_device_has_lmtt(xe));
-diff --git a/drivers/gpu/drm/xe/xe_assert.h b/drivers/gpu/drm/xe/xe_assert.h
-index a818eaa05b7dc..1475200751a6b 100644
---- a/drivers/gpu/drm/xe/xe_assert.h
-+++ b/drivers/gpu/drm/xe/xe_assert.h
-@@ -147,7 +147,8 @@
- 	char __buf[10] __maybe_unused;								\
- 	xe_assert_msg(tile_to_xe(__tile), condition, "tile: %u VRAM %s\n" msg,			\
- 		      __tile->id, ({ string_get_size(						\
--				     xe_vram_region_actual_physical_size(__tile->mem.vram), 1,	\
-+				     xe_vram_region_actual_physical_size(__tile->mem.vram ?	\
-+					__tile->mem.vram->region : NULL), 1,			\
- 				     STRING_UNITS_2, __buf, sizeof(__buf)); __buf; }), ## arg);	\
- })
- 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index c89b39b503fe1..ff0ea36bcfeb4 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -227,33 +227,53 @@ static u8 vram_bo_flag_to_tile_id(struct xe_device *xe, u32 vram_bo_flag)
- 	return __ffs(vram_bo_flag >> (__ffs(XE_BO_FLAG_VRAM0) - 1)) - 1;
- }
- 
--static u32 bo_vram_flags_to_vram_placement(struct xe_device *xe, u32 bo_flags, u32 vram_flag,
--					   enum ttm_bo_type type)
-+static enum xe_vram_pool_purpose bo_vram_purpose(u32 bo_flags, enum ttm_bo_type type)
- {
--	u8 tile_id = vram_bo_flag_to_tile_id(xe, vram_flag);
-+	return type == ttm_bo_type_kernel && !(bo_flags & XE_BO_FLAG_FORCE_USER_VRAM) ?
-+		XE_VRAM_POOL_KERNEL : XE_VRAM_POOL_GENERAL;
-+}
- 
--	xe_assert(xe, tile_id < xe->info.tile_count);
-+/* BO creation and BO migration both get the pool for a purpose here */
-+static struct xe_vram_pool *tile_vram_pool(struct xe_tile *tile,
-+					   enum xe_vram_pool_purpose purpose)
-+{
-+	return purpose == XE_VRAM_POOL_KERNEL ? tile->mem.kernel_vram : tile->mem.vram;
-+}
- 
--	if (type == ttm_bo_type_kernel && !(bo_flags & XE_BO_FLAG_FORCE_USER_VRAM))
--		return xe->tiles[tile_id].mem.kernel_vram->placement;
--	else
--		return xe->tiles[tile_id].mem.vram->placement;
-+static struct xe_vram_pool *bo_vram_pool(struct xe_device *xe, u32 bo_flags,
-+					 u32 vram_flag, enum ttm_bo_type type)
-+{
-+	struct xe_tile *tile = &xe->tiles[vram_bo_flag_to_tile_id(xe, vram_flag)];
-+
-+	return tile_vram_pool(tile, bo_vram_purpose(bo_flags, type));
- }
- 
--static void add_vram(struct xe_device *xe, struct xe_bo *bo,
--		     struct ttm_place *places, u32 bo_flags, u32 mem_type, u32 *c)
-+static struct xe_vram_region *ttm_manager_to_vram_region(struct ttm_resource_manager *man)
- {
--	struct ttm_place place = { .mem_type = mem_type };
--	struct ttm_resource_manager *mgr = ttm_manager_type(&xe->ttm, mem_type);
--	struct xe_ttm_vram_mgr *vram_mgr = to_xe_ttm_vram_mgr(mgr);
-+	return container_of(to_xe_ttm_vram_mgr(man), struct xe_vram_region, ttm);
-+}
- 
--	struct xe_vram_region *vram;
-+static struct xe_vram_pool *region_vram_pool(struct xe_vram_region *vram,
-+					     enum xe_vram_pool_purpose purpose)
-+{
-+	struct xe_vram_pool *pool = tile_vram_pool(&vram->xe->tiles[vram->id], purpose);
-+
-+	xe_assert(vram->xe, pool->region == vram);
-+
-+	return pool;
-+}
-+
-+static void add_vram(struct xe_device *xe, struct xe_bo *bo,
-+		     struct ttm_place *places, u32 bo_flags,
-+		     struct xe_vram_pool *pool, u32 *c)
-+{
-+	struct xe_vram_region *vram = pool->region;
-+	struct ttm_place place = {};
- 	u64 io_size;
- 
- 	xe_assert(xe, *c < ARRAY_SIZE(bo->placements));
- 
--	vram = container_of(vram_mgr, struct xe_vram_region, ttm);
--	xe_assert(xe, vram && vram->usable_size);
-+	xe_assert(xe, vram->usable_size);
- 	io_size = vram->io_size;
- 
- 	if (force_contiguous(bo_flags))
-@@ -267,20 +287,31 @@ static void add_vram(struct xe_device *xe, struct xe_bo *bo,
- 			place.flags |= TTM_PL_FLAG_TOPDOWN;
- 		}
- 	}
-+
-+	xe_vram_pool_place(pool, &place);
- 	places[*c] = place;
- 	*c += 1;
- }
- 
-+static void xe_bo_set_vram_place(struct xe_device *xe, struct xe_bo *bo,
-+				 struct ttm_place *place, u32 mem_type)
-+{
-+	struct ttm_resource_manager *man = ttm_manager_type(&xe->ttm, mem_type);
-+	struct xe_vram_region *vram = ttm_manager_to_vram_region(man);
-+	enum xe_vram_pool_purpose purpose = bo_vram_purpose(bo->flags, bo->ttm.type);
-+	u32 c = 0;
-+
-+	add_vram(xe, bo, place, bo->flags, region_vram_pool(vram, purpose), &c);
-+}
-+
- static void try_add_vram(struct xe_device *xe, struct xe_bo *bo,
- 			 u32 bo_flags, enum ttm_bo_type type, u32 *c)
- {
- 	u32 vram_flag;
- 
--	for_each_set_bo_vram_flag(vram_flag, bo_flags) {
--		u32 pl = bo_vram_flags_to_vram_placement(xe, bo_flags, vram_flag, type);
--
--		add_vram(xe, bo, bo->placements, bo_flags, pl, c);
--	}
-+	for_each_set_bo_vram_flag(vram_flag, bo_flags)
-+		add_vram(xe, bo, bo->placements, bo_flags,
-+			 bo_vram_pool(xe, bo_flags, vram_flag, type), c);
- }
- 
- static void try_add_stolen(struct xe_device *xe, struct xe_bo *bo,
-@@ -2759,10 +2790,40 @@ static int __xe_bo_fixed_placement(struct xe_device *xe,
- 	place->fpfn = start >> PAGE_SHIFT;
- 	place->lpfn = end >> PAGE_SHIFT;
- 
--	if (flags & XE_BO_FLAG_STOLEN)
-+	if (flags & XE_BO_FLAG_STOLEN) {
- 		place->mem_type = XE_PL_STOLEN;
--	else
--		place->mem_type = bo_vram_flags_to_vram_placement(xe, flags, vram_flag, type);
-+	} else {
-+		struct xe_vram_pool *pool = bo_vram_pool(xe, flags, vram_flag, type);
-+		struct xe_vram_region *vram = pool->region;
-+		struct xe_ttm_vram_mgr_zone *zone;
-+		u64 zone_end;
-+
-+		if (end <= start)
-+			return -EINVAL;
-+
-+		if (end != ~0ULL && end - start == size) {
-+			/*
-+			 * An exact address is dictated by the owner of that
-+			 * memory (e.g. the BIOS initial plane), not by the
-+			 * purpose of the BO, so use the zone containing it.
-+			 */
-+			zone = xe_ttm_vram_mgr_addr_to_zone(&vram->ttm, start);
-+			if (!zone || end > zone->offset + zone->size)
-+				return -EINVAL;
-+		} else {
-+			/* A range is only narrowed to the zone of the pool */
-+			zone = pool->zone;
-+			zone_end = zone->offset + zone->size;
-+			place->fpfn = max(start, zone->offset) >> PAGE_SHIFT;
-+			place->lpfn = min(end, zone_end) >> PAGE_SHIFT;
-+
-+			if (place->lpfn <= place->fpfn ||
-+			    place->lpfn - place->fpfn < size >> PAGE_SHIFT)
-+				return -EINVAL;
-+		}
-+
-+		place->mem_type = vram->placement;
-+	}
- 
- 	bo->placement = (struct ttm_placement) {
- 		.num_placement = 1,
-@@ -4140,9 +4201,7 @@ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *tctx
- 	drm_WARN_ON(&xe->drm, mem_type == XE_PL_STOLEN);
- 
- 	if (mem_type_is_vram(mem_type)) {
--		u32 c = 0;
--
--		add_vram(xe, bo, &requested, bo->flags, mem_type, &c);
-+		xe_bo_set_vram_place(xe, bo, &requested, mem_type);
- 	}
- 
- 	if (!tctx->no_wait_gpu)
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 6a1ae07d29042..09dd99cf523a5 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -31,7 +31,7 @@
- #define XE_BO_FLAG_STOLEN		BIT(4)
- #define XE_BO_FLAG_VRAM(vram)		(XE_BO_FLAG_VRAM0 << ((vram)->id))
- #define XE_BO_FLAG_VRAM_IF_DGFX(tile)	(IS_DGFX(tile_to_xe(tile)) ? \
--					 XE_BO_FLAG_VRAM((tile)->mem.vram) : \
-+					 XE_BO_FLAG_VRAM((tile)->mem.vram->region) : \
- 					 XE_BO_FLAG_SYSTEM)
- #define XE_BO_FLAG_GGTT			BIT(5)
- #define XE_BO_FLAG_IGNORE_MIN_PAGE_SIZE BIT(6)
-diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
-index 52c50496fa352..036428e45a152 100644
---- a/drivers/gpu/drm/xe/xe_debugfs.c
-+++ b/drivers/gpu/drm/xe/xe_debugfs.c
-@@ -33,6 +33,7 @@
- #include "xe_sriov_vf.h"
- #include "xe_step.h"
- #include "xe_sysctrl_debugfs.h"
-+#include "xe_tile.h"
- #include "xe_tile_debugfs.h"
- #include "xe_ttm_vram_mgr.h"
- #include "xe_vsec.h"
-@@ -102,7 +103,7 @@ static ssize_t inject_mempage_offline_trigger(struct file *f,
- {
- 	struct xe_device *xe = file_inode(f)->i_private;
- 	struct xe_tile *tile = xe_device_get_root_tile(xe);
--	struct xe_vram_region *vr = tile->mem.vram;
-+	struct xe_vram_region *vr = xe_tile_to_vr(tile);
- 	u64 pfn;
- 	int ret;
- 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index d1a6ed2d1500c..30d7f3c28cdcb 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -703,7 +703,7 @@ static int xe_device_vram_alloc(struct xe_device *xe)
- 	if (!IS_DGFX(xe))
- 		return 0;
- 
--	vram = drmm_kzalloc(&xe->drm, sizeof(*vram), GFP_KERNEL);
-+	vram = xe_vram_region_alloc_device(xe);
- 	if (!vram)
- 		return -ENOMEM;
- 
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 62ca5c645179d..f68575b441dcb 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -301,7 +301,7 @@ struct xe_device {
- 
- 	/** @mem: memory info for device */
- 	struct {
--		/** @mem.vram: VRAM info for device */
-+		/** @mem.vram: device level VRAM region aggregating all tiles */
- 		struct xe_vram_region *vram;
- 		/** @mem.sys_mgr: system TTM manager */
- 		struct ttm_resource_manager sys_mgr;
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-index 2a432e52ae5e9..da79e2efcf8cf 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-@@ -1740,7 +1740,7 @@ static int pf_provision_vf_lmem(struct xe_gt *gt, unsigned int vfid, u64 size)
- 	bo = xe_bo_create_pin_range_novm(xe, tile,
- 					 ALIGN(size, PAGE_SIZE), 0, ~0ull,
- 					 ttm_bo_type_kernel,
--					 XE_BO_FLAG_VRAM(tile->mem.vram) |
-+					 XE_BO_FLAG_VRAM(tile->mem.vram->region) |
- 					 (alignment == SZ_2M ? XE_BO_FLAG_NEEDS_2M : 0) |
- 					 XE_BO_FLAG_PINNED |
- 					 XE_BO_FLAG_PINNED_LATE_RESTORE |
-@@ -1951,7 +1951,8 @@ static u64 pf_query_free_lmem(struct xe_gt *gt)
- {
- 	struct xe_tile *tile = gt->tile;
- 
--	return xe_ttm_vram_get_avail(&tile->mem.vram->ttm.manager);
-+	/* Only the general-purpose pool can back VF LMEM, see pf_provision_vf_lmem() */
-+	return xe_ttm_vram_get_pool_avail(tile->mem.vram);
- }
- 
- static u64 pf_query_max_lmem(struct xe_gt *gt)
-@@ -1992,7 +1993,7 @@ static u64 pf_profile_fair_lmem(struct xe_gt *gt, unsigned int num_vfs)
- {
- 	struct xe_tile *tile = gt_to_tile(gt);
- 	bool admin_only_pf = xe_sriov_pf_admin_only(tile->xe);
--	u64 usable = xe_vram_region_usable_size(tile->mem.vram);
-+	u64 usable = xe_vram_pool_usable_size(tile->mem.vram);
- 	u64 spare = pf_get_min_spare_lmem(gt);
- 	u64 available = usable > spare ? usable - spare : 0;
- 	u64 shareable = ALIGN_DOWN(available, SZ_1G);
-diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-index 45096d3db817c..76a75c4450824 100644
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -2881,7 +2881,7 @@ int xe_migrate_debug_ccs_overlap(struct xe_migrate *m,
- 	if (!xe_device_has_flat_ccs(xe))
- 		return -EINVAL;
- 
--	first_page_dpa = xe_vram_region_dpa_base(m->tile->mem.vram);
-+	first_page_dpa = xe_vram_region_dpa_base(m->tile->mem.vram->region);
- 	clear_L0_ofs = xe_migrate_vram_ofs(xe, first_page_dpa, true);
- 
- 	scratch_dpa = xe_bo_addr(scratch_bo, 0, XE_PAGE_SIZE);
-diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
-index fdc20ddfac27f..330a48204d394 100644
---- a/drivers/gpu/drm/xe/xe_pagefault.c
-+++ b/drivers/gpu/drm/xe/xe_pagefault.c
-@@ -19,6 +19,7 @@
- #include "xe_pagefault_types.h"
- #include "xe_pm.h"
- #include "xe_svm.h"
-+#include "xe_tile.h"
- #include "xe_trace_bo.h"
- #include "xe_vm.h"
- 
-@@ -207,7 +208,7 @@ static int xe_pagefault_handle_vma(struct xe_gt *gt, struct xe_vma *vma,
- 		drm_exec_until_all_locked(&exec) {
- 			struct xe_bo *bo = xe_vma_bo(vma);
- 
--			err = xe_pagefault_begin(&exec, vma, tile->mem.vram,
-+			err = xe_pagefault_begin(&exec, vma, xe_tile_to_vr(tile),
- 						 needs_vram == 1);
- 			drm_exec_retry_on_contention(&exec);
- 			xe_validation_retry_on_oom(&ctx, &err);
 diff --git a/drivers/gpu/drm/xe/xe_query.c b/drivers/gpu/drm/xe/xe_query.c
-index 727ccf2b4d22c..231a4bfe6eece 100644
+index 231a4bfe6eece..368cc42515301 100644
 --- a/drivers/gpu/drm/xe/xe_query.c
 +++ b/drivers/gpu/drm/xe/xe_query.c
-@@ -414,12 +414,16 @@ static int query_gt_list(struct xe_device *xe, struct drm_xe_device_query *query
- 		 * However the uAPI is generic and it's userspace's
- 		 * responsibility to check the mem_class, without any
- 		 * assumption.
-+		 *
-+		 * Only the general-purpose VRAM region of a tile is ever
-+		 * exposed, and there is exactly one of them per tile, so its
-+		 * region id doubles as the tile index here.
- 		 */
- 		if (!IS_DGFX(xe))
- 			gt_list->gt_list[iter].near_mem_regions = 0x1;
- 		else
- 			gt_list->gt_list[iter].near_mem_regions =
--				BIT(gt_to_tile(gt)->mem.vram->id) << 1;
-+				BIT(gt_to_tile(gt)->mem.vram->region->id) << 1;
- 		gt_list->gt_list[iter].far_mem_regions = xe->info.mem_region_mask ^
- 			gt_list->gt_list[iter].near_mem_regions;
+@@ -284,6 +284,17 @@ static int query_mem_regions(struct xe_device *xe,
+ 	for (i = XE_PL_VRAM0; i <= XE_PL_VRAM1; ++i) {
+ 		man = ttm_manager_type(&xe->ttm, i);
+ 		if (man) {
++			/* Only the general pool of a tile is available to userspace */
++			struct xe_vram_pool *pool = xe->tiles[i - XE_PL_VRAM0].mem.vram;
++			u64 total_size;
++			u64 visible_size;
++			u64 used_visible;
++			u64 used;
++
++			xe_assert(xe, pool->region->placement == i);
++			xe_ttm_vram_get_pool_sizes(pool, &total_size, &visible_size);
++			xe_ttm_vram_get_pool_used(pool, &used, &used_visible);
++
+ 			mem_regions->mem_regions[mem_regions->num_mem_regions].mem_class =
+ 				DRM_XE_MEM_REGION_CLASS_VRAM;
+ 			mem_regions->mem_regions[mem_regions->num_mem_regions].instance =
+@@ -292,16 +303,13 @@ static int query_mem_regions(struct xe_device *xe,
+ 				xe->info.vram_flags & XE_VRAM_FLAGS_NEED64K ?
+ 				SZ_64K : PAGE_SIZE;
+ 			mem_regions->mem_regions[mem_regions->num_mem_regions].total_size =
+-				man->size;
+-
+-			xe_ttm_vram_get_used(man,
+-					     &mem_regions->mem_regions
+-					     [mem_regions->num_mem_regions].used,
+-					     &mem_regions->mem_regions
+-					     [mem_regions->num_mem_regions].cpu_visible_used);
++				total_size;
  
++			mem_regions->mem_regions[mem_regions->num_mem_regions].used = used;
++			mem_regions->mem_regions[mem_regions->num_mem_regions].cpu_visible_used =
++				used_visible;
+ 			mem_regions->mem_regions[mem_regions->num_mem_regions].cpu_visible_size =
+-				xe_ttm_vram_get_cpu_visible_size(man);
++				visible_size;
+ 			mem_regions->num_mem_regions++;
+ 		}
+ 	}
+diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
+index c3a037e5f34e2..f3f0d8841f4e5 100644
+--- a/drivers/gpu/drm/xe/xe_res_cursor.h
++++ b/drivers/gpu/drm/xe/xe_res_cursor.h
+@@ -57,8 +57,13 @@ struct xe_res_cursor {
+ 	struct scatterlist *sgl;
+ 	/** @dma_addr: Current element in a struct drm_pagemap_addr array */
+ 	const struct drm_pagemap_addr *dma_addr;
+-	/** @mm: Buddy allocator for VRAM cursor */
+-	struct gpu_buddy *mm;
++	/**
++	 * @zone: VRAM zone @node was allocated from
++	 *
++	 * Needed to get the region offset and the size of a buddy block, see
++	 * xe_ttm_vram_mgr_block_offset(). Only valid for the VRAM memory types.
++	 */
++	struct xe_ttm_vram_mgr_zone *zone;
+ 	/**
+ 	 * @dma_start: DMA start address for the current segment.
+ 	 * This may be different to @dma_addr.addr since elements in
+@@ -69,14 +74,6 @@ struct xe_res_cursor {
+ 	u64 dma_seg_size;
+ };
+ 
+-static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
+-{
+-	struct ttm_resource_manager *mgr;
+-
+-	mgr = ttm_manager_type(res->bo->bdev, res->mem_type);
+-	return &to_xe_ttm_vram_mgr(mgr)->mm;
+-}
+-
+ /**
+  * xe_res_first - initialize a xe_res_cursor
+  *
+@@ -107,16 +104,18 @@ static inline void xe_res_first(struct ttm_resource *res,
+ 		cur->size = size;
+ 		cur->remaining = size;
+ 		cur->node = NULL;
+-		cur->mm = NULL;
++		cur->zone = NULL;
+ 		break;
+ 	}
+ 	case XE_PL_VRAM0:
+ 	case XE_PL_VRAM1: {
++		struct xe_ttm_vram_mgr_resource *vres =
++			to_xe_ttm_vram_mgr_resource(res);
++		struct xe_ttm_vram_mgr_zone *zone = vres->zone;
+ 		struct gpu_buddy_block *block;
+ 		struct list_head *head, *next;
+-		struct gpu_buddy *mm = xe_res_get_buddy(res);
+ 
+-		head = &to_xe_ttm_vram_mgr_resource(res)->blocks;
++		head = &vres->blocks;
+ 
+ 		block = list_first_entry_or_null(head,
+ 						 struct gpu_buddy_block,
+@@ -124,8 +123,8 @@ static inline void xe_res_first(struct ttm_resource *res,
+ 		if (!block)
+ 			goto fallback;
+ 
+-		while (start >= gpu_buddy_block_size(mm, block)) {
+-			start -= gpu_buddy_block_size(mm, block);
++		while (start >= xe_ttm_vram_mgr_block_size(zone, block)) {
++			start -= xe_ttm_vram_mgr_block_size(zone, block);
+ 
+ 			next = block->link.next;
+ 			if (next != head)
+@@ -133,9 +132,9 @@ static inline void xe_res_first(struct ttm_resource *res,
+ 						   link);
+ 		}
+ 
+-		cur->mm = mm;
+-		cur->start = gpu_buddy_block_offset(block) + start;
+-		cur->size = min(gpu_buddy_block_size(mm, block) - start,
++		cur->zone = zone;
++		cur->start = xe_ttm_vram_mgr_block_offset(zone, block) + start;
++		cur->size = min(xe_ttm_vram_mgr_block_size(zone, block) - start,
+ 				size);
+ 		cur->remaining = size;
+ 		cur->node = block;
+@@ -152,6 +151,7 @@ static inline void xe_res_first(struct ttm_resource *res,
+ 	cur->size = size;
+ 	cur->remaining = size;
+ 	cur->node = NULL;
++	cur->zone = NULL;
+ 	cur->mem_type = XE_PL_TT;
+ 	XE_WARN_ON(res && start + size > res->size);
+ }
+@@ -311,15 +311,15 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+ 		block = list_entry(next, struct gpu_buddy_block, link);
+ 
+ 
+-		while (start >= gpu_buddy_block_size(cur->mm, block)) {
+-			start -= gpu_buddy_block_size(cur->mm, block);
++		while (start >= xe_ttm_vram_mgr_block_size(cur->zone, block)) {
++			start -= xe_ttm_vram_mgr_block_size(cur->zone, block);
+ 
+ 			next = block->link.next;
+ 			block = list_entry(next, struct gpu_buddy_block, link);
+ 		}
+ 
+-		cur->start = gpu_buddy_block_offset(block) + start;
+-		cur->size = min(gpu_buddy_block_size(cur->mm, block) - start,
++		cur->start = xe_ttm_vram_mgr_block_offset(cur->zone, block) + start;
++		cur->size = min(xe_ttm_vram_mgr_block_size(cur->zone, block) - start,
+ 				cur->remaining);
+ 		cur->node = block;
+ 		break;
 diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index bc6902b5bf57b..1f6159e97d910 100644
+index 1f6159e97d910..aafdbea2ecb74 100644
 --- a/drivers/gpu/drm/xe/xe_svm.c
 +++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -2113,7 +2113,7 @@ int xe_pagemap_cache_create(struct xe_tile *tile)
- 		if (IS_ERR(cache))
- 			return PTR_ERR(cache);
+@@ -804,28 +804,22 @@ static u64 block_offset_to_pfn(struct drm_pagemap *dpagemap, u64 offset)
+ 	return PHYS_PFN(offset + xpagemap->hpa_base);
+ }
  
--		tile->mem.vram->dpagemap_cache = cache;
-+		tile->mem.vram->region->dpagemap_cache = cache;
- 	}
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/xe/xe_tile.c b/drivers/gpu/drm/xe/xe_tile.c
-index 014b5efdb152e..578243e1fd2a3 100644
---- a/drivers/gpu/drm/xe/xe_tile.c
-+++ b/drivers/gpu/drm/xe/xe_tile.c
-@@ -122,20 +122,14 @@ int xe_tile_alloc_vram(struct xe_tile *tile)
- 	if (!IS_DGFX(xe))
- 		return 0;
- 
--	vram = xe_vram_region_alloc(xe, tile->id, XE_PL_VRAM0 + tile->id);
-+	vram = xe_vram_region_alloc_tile(xe, tile->id);
- 	if (!vram)
- 		return -ENOMEM;
--	tile->mem.vram = vram;
+-static struct gpu_buddy *vram_to_buddy(struct xe_vram_region *vram)
+-{
+-	return &vram->ttm.mm;
+-}
 -
--	/*
--	 * If the kernel_vram is not already allocated,
--	 * it means that tile has common VRAM region for
--	 * kernel and user space.
--	 */
--	if (!tile->mem.kernel_vram)
--		tile->mem.kernel_vram = tile->mem.vram;
-+	tile->mem.vram = xe_vram_region_alloc_general_pool(vram);
-+	if (!tile->mem.vram)
-+		return -ENOMEM;
+ static int xe_svm_populate_devmem_pfn(struct drm_pagemap_devmem *devmem_allocation,
+ 				      unsigned long npages, unsigned long *pfn)
+ {
+ 	struct xe_bo *bo = to_xe_bo(devmem_allocation);
+ 	struct ttm_resource *res = bo->ttm.resource;
+-	struct list_head *blocks = &to_xe_ttm_vram_mgr_resource(res)->blocks;
+-	struct xe_vram_region *vr = xe_map_resource_to_region(res);
+-	struct gpu_buddy *buddy = vram_to_buddy(vr);
++	struct xe_ttm_vram_mgr_resource *vres = to_xe_ttm_vram_mgr_resource(res);
+ 	struct gpu_buddy_block *block;
+ 	int j = 0;
  
--	return 0;
-+	return xe_vram_tile_alloc_kernel(tile);
- }
+-	list_for_each_entry(block, blocks, link) {
++	list_for_each_entry(block, &vres->blocks, link) {
++		u64 offset = xe_ttm_vram_mgr_block_offset(vres->zone, block);
+ 		u64 block_pfn = block_offset_to_pfn(devmem_allocation->dpagemap,
+-						    gpu_buddy_block_offset(block));
++						    offset);
+ 		int i;
  
- /**
-@@ -193,12 +187,14 @@ int xe_tile_init_noalloc(struct xe_tile *tile)
- 	if (err)
- 		return err;
- 
--	if (IS_DGFX(xe) && !ttm_resource_manager_used(&tile->mem.vram->ttm.manager)) {
--		err = xe_ttm_vram_mgr_init(xe, tile->mem.vram);
-+	if (IS_DGFX(xe) && !ttm_resource_manager_used(&tile->mem.vram->region->ttm.manager)) {
-+		err = xe_ttm_vram_mgr_init(xe, tile->mem.vram->region);
- 		if (err)
- 			return err;
- 
--		xe->info.mem_region_mask |= BIT(tile->mem.vram->id) << 1;
-+		/* The uAPI indexes the general-purpose region of a tile by tile id */
-+		xe_assert(xe, tile->mem.vram->region->id == tile->id);
-+		xe->info.mem_region_mask |= BIT(tile->mem.vram->region->id) << 1;
+-		for (i = 0; i < gpu_buddy_block_size(buddy, block) >> PAGE_SHIFT; ++i)
++		for (i = 0; i < xe_ttm_vram_mgr_block_size(vres->zone, block) >> PAGE_SHIFT; ++i)
+ 			pfn[j++] = block_pfn + i;
  	}
  
- 	return xe_tile_sysfs_init(tile);
-diff --git a/drivers/gpu/drm/xe/xe_tile.h b/drivers/gpu/drm/xe/xe_tile.h
-index 5ae9f6753f96d..0da6c428a9ab7 100644
---- a/drivers/gpu/drm/xe/xe_tile.h
-+++ b/drivers/gpu/drm/xe/xe_tile.h
-@@ -7,6 +7,7 @@
- #define _XE_TILE_H_
- 
- #include "xe_tile_types.h"
-+#include "xe_vram_types.h"
- 
- struct xe_device;
- struct xe_pagemap;
-@@ -32,11 +33,12 @@ static inline bool xe_tile_is_root(struct xe_tile *tile)
-  * struct xe_tile pointer
-  * @tile: Pointer to the struct xe_tile.
-  *
-- * Return: Pointer to the struct xe_vram_region embedded in *@tile.
-+ * Return: Pointer to the struct xe_vram_region backing *@tile's general
-+ * purpose VRAM pool, or NULL if *@tile has no VRAM.
-  */
- static inline struct xe_vram_region *xe_tile_to_vr(struct xe_tile *tile)
- {
--	return tile->mem.vram;
-+	return tile->mem.vram ? tile->mem.vram->region : NULL;
- }
- 
- #if IS_ENABLED(CONFIG_DRM_XE_PAGEMAP)
-diff --git a/drivers/gpu/drm/xe/xe_tile_debugfs.c b/drivers/gpu/drm/xe/xe_tile_debugfs.c
-index 5df2f461b7b7a..b69f4521eed35 100644
---- a/drivers/gpu/drm/xe/xe_tile_debugfs.c
-+++ b/drivers/gpu/drm/xe/xe_tile_debugfs.c
-@@ -109,8 +109,8 @@ static const struct drm_info_list vf_safe_debugfs_list[] = {
- static void tile_debugfs_create_vram_mm(struct xe_tile *tile)
- {
- 	if (tile->mem.vram)
--		ttm_resource_manager_create_debugfs(&tile->mem.vram->ttm.manager, tile->debugfs,
--						    "vram_mm");
-+		ttm_resource_manager_create_debugfs(&tile->mem.vram->region->ttm.manager,
-+						    tile->debugfs, "vram_mm");
- }
- 
- /**
-diff --git a/drivers/gpu/drm/xe/xe_tile_types.h b/drivers/gpu/drm/xe/xe_tile_types.h
-index dea17282501c6..65ca7aed16e22 100644
---- a/drivers/gpu/drm/xe/xe_tile_types.h
-+++ b/drivers/gpu/drm/xe/xe_tile_types.h
-@@ -66,20 +66,20 @@ struct xe_tile {
- 	/** @mem: memory management info for tile */
- 	struct {
- 		/**
--		 * @mem.kernel_vram: kernel-dedicated VRAM info for tile.
-+		 * @mem.kernel_vram: kernel-dedicated VRAM pool for tile.
- 		 *
- 		 * Although VRAM is associated with a specific tile, it can
- 		 * still be accessed by all tiles' GTs.
- 		 */
--		struct xe_vram_region *kernel_vram;
-+		struct xe_vram_pool *kernel_vram;
- 
- 		/**
--		 * @mem.vram: general purpose VRAM info for tile.
-+		 * @mem.vram: general purpose VRAM pool for tile.
- 		 *
- 		 * Although VRAM is associated with a specific tile, it can
- 		 * still be accessed by all tiles' GTs.
- 		 */
--		struct xe_vram_region *vram;
-+		struct xe_vram_pool *vram;
- 
- 		/** @mem.ggtt: Global graphics translation table */
- 		struct xe_ggtt *ggtt;
-diff --git a/drivers/gpu/drm/xe/xe_ttm_stolen_mgr.c b/drivers/gpu/drm/xe/xe_ttm_stolen_mgr.c
-index 5983b6c0ac3f3..2e4e2f96bd811 100644
---- a/drivers/gpu/drm/xe/xe_ttm_stolen_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_stolen_mgr.c
-@@ -42,7 +42,7 @@ bool xe_ttm_stolen_cpu_access_needs_ggtt(struct xe_device *xe)
- static u64 detect_lmembar_dgfx(struct xe_device *xe, struct xe_ttm_stolen_mgr *mgr)
- {
- 	struct xe_tile *root_tile = xe_device_get_root_tile(xe);
--	struct xe_vram_region *tile_vram = root_tile->mem.vram;
-+	struct xe_vram_region *tile_vram = root_tile->mem.vram->region;
- 	resource_size_t tile_io_start = xe_vram_region_io_start(tile_vram);
- 	struct xe_mmio *mmio = &root_tile->mmio;
- 	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
 diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index 848bbc10d1e20..bc01feb005f29 100644
+index bc01feb005f29..0c7954eaaa4f2 100644
 --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
 +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -28,6 +28,7 @@
- #include "xe_res_cursor.h"
- #include "xe_ttm_stolen_mgr.h"
- #include "xe_ttm_vram_mgr.h"
-+#include "xe_vram.h"
- #include "xe_vram_types.h"
- 
- static inline struct gpu_buddy_block *
-@@ -502,6 +503,45 @@ static void xe_ttm_vram_mgr_fini(struct drm_device *dev, void *arg)
- 	ttm_set_driver_manager(&xe->ttm, mgr->mem_type, NULL);
+@@ -37,8 +37,9 @@ xe_ttm_vram_mgr_first_block(struct list_head *list)
+ 	return list_first_entry_or_null(list, struct gpu_buddy_block, link);
  }
  
-+/**
-+ * xe_ttm_vram_mgr_setup_zones - Set up the default zone layout of a manager
-+ * @mgr: the VRAM manager, not initialized yet
-+ * @size: usable size of the VRAM region
-+ *
-+ * Describe a single zone spanning the whole usable range of the region. The
-+ * region can be split later, as long as the manager is not initialized.
+-static inline bool xe_is_vram_mgr_blocks_contiguous(struct gpu_buddy *mm,
+-						    struct list_head *head)
++static inline bool
++xe_is_vram_mgr_blocks_contiguous(struct xe_ttm_vram_mgr_zone *zone,
++				 struct list_head *head)
+ {
+ 	struct gpu_buddy_block *block;
+ 	u64 start, size;
+@@ -48,28 +49,61 @@ static inline bool xe_is_vram_mgr_blocks_contiguous(struct gpu_buddy *mm,
+ 		return false;
+ 
+ 	while (head != block->link.next) {
+-		start = gpu_buddy_block_offset(block);
+-		size = gpu_buddy_block_size(mm, block);
++		start = xe_ttm_vram_mgr_block_offset(zone, block);
++		size = xe_ttm_vram_mgr_block_size(zone, block);
+ 
+ 		block = list_entry(block->link.next, struct gpu_buddy_block,
+ 				   link);
+-		if (start + size != gpu_buddy_block_offset(block))
++		if (start + size != xe_ttm_vram_mgr_block_offset(zone, block))
+ 			return false;
+ 	}
+ 
+ 	return true;
+ }
+ 
+-static int xe_ttm_vram_buddy_alloc(struct xe_ttm_vram_mgr *mgr, u64 start,
++/*
++ * Find the zone containing the [start, end) range of the VRAM region. Zones
++ * do not overlap, so at most one zone can contain the range. exact is set if
++ * the range covers the whole zone, in which case the caller does not need
++ * GPU_BUDDY_RANGE_ALLOCATION.
 + */
-+void xe_ttm_vram_mgr_setup_zones(struct xe_ttm_vram_mgr *mgr, u64 size)
-+{
-+	mgr->zones[0] = (struct xe_ttm_vram_mgr_zone) {
-+		.offset = 0,
-+		.size = size,
-+	};
-+	mgr->num_zones = 1;
-+}
-+
-+/**
-+ * xe_ttm_vram_mgr_addr_to_zone - Find the zone containing an address
-+ * @mgr: the VRAM manager
-+ * @addr: the offset from the start of the VRAM region
-+ *
-+ * Return: the zone containing @addr, or NULL if no zone contains it.
-+ */
-+struct xe_ttm_vram_mgr_zone *
-+xe_ttm_vram_mgr_addr_to_zone(struct xe_ttm_vram_mgr *mgr, u64 addr)
++static struct xe_ttm_vram_mgr_zone *
++xe_ttm_vram_mgr_select_zone(struct xe_ttm_vram_mgr *mgr, u64 start, u64 end,
++			    bool *exact)
 +{
 +	unsigned int i;
 +
 +	for (i = 0; i < mgr->num_zones; ++i) {
 +		struct xe_ttm_vram_mgr_zone *zone = &mgr->zones[i];
++		u64 zone_end = zone->offset + zone->size;
 +
-+		if (addr >= zone->offset && addr < zone->offset + zone->size)
++		if (start >= zone->offset && end <= zone_end) {
++			*exact = start == zone->offset && end == zone_end;
 +			return zone;
++		}
 +	}
 +
 +	return NULL;
 +}
 +
- int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
- 			   u32 mem_type, u64 size, u64 io_size,
- 			   u64 default_page_size)
-@@ -584,7 +624,7 @@ int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
- 			      enum dma_data_direction dir,
- 			      struct sg_table **sgt)
++/*
++ * Allocate from the [start, end) range of the VRAM region in zone. The range
++ * must be inside the zone and is converted to zone relative offsets for its
++ * buddy allocator.
++ */
++static int xe_ttm_vram_buddy_alloc(struct xe_ttm_vram_mgr *mgr,
++				   struct xe_ttm_vram_mgr_zone *zone, u64 start,
+ 				   u64 end, u64 size, u64 min_page_size,
+ 				   struct list_head *blocks, unsigned long flags,
+ 				   struct ttm_resource *res, u64 *used_visible)
  {
--	struct xe_tile *tile = &xe->tiles[res->mem_type - XE_PL_VRAM0];
-+	struct xe_vram_region *vram = xe_map_resource_to_region(res);
- 	struct xe_ttm_vram_mgr_resource *vres = to_xe_ttm_vram_mgr_resource(res);
- 	struct xe_res_cursor cursor;
- 	struct scatterlist *sg;
-@@ -622,7 +662,7 @@ int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
- 	 */
- 	xe_res_first(res, offset, length, &cursor);
- 	for_each_sgtable_sg((*sgt), sg, i) {
--		phys_addr_t phys = cursor.start + xe_vram_region_io_start(tile->mem.vram);
-+		phys_addr_t phys = cursor.start + xe_vram_region_io_start(vram);
- 		size_t size = min_t(u64, cursor.size, SZ_2G);
- 		dma_addr_t addr;
+-	struct gpu_buddy *mm = &mgr->mm;
+ 	struct gpu_buddy_block *block;
+ 	int err;
  
-@@ -689,13 +729,20 @@ void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
- 	mutex_unlock(&mgr->lock);
+-	err = gpu_buddy_alloc_blocks(mm, start, end, size, min_page_size, blocks, flags);
++	err = gpu_buddy_alloc_blocks(&zone->mm,
++				     start - zone->offset,
++				     end - zone->offset,
++				     size, min_page_size, blocks, flags);
+ 	if (err)
+ 		return err;
+ 
+@@ -88,10 +122,11 @@ static int xe_ttm_vram_buddy_alloc(struct xe_ttm_vram_mgr *mgr, u64 start,
+ 		*used_visible = size;
+ 	} else {
+ 		list_for_each_entry(block, blocks, link) {
+-			u64 blk_start = gpu_buddy_block_offset(block);
++			u64 blk_start = xe_ttm_vram_mgr_block_offset(zone, block);
+ 
+ 			if (blk_start < mgr->visible_size) {
+-				u64 blk_end = blk_start + gpu_buddy_block_size(mm, block);
++				u64 blk_end = blk_start +
++					xe_ttm_vram_mgr_block_size(zone, block);
+ 
+ 				*used_visible += min(blk_end, mgr->visible_size) - blk_start;
+ 			}
+@@ -99,9 +134,20 @@ static int xe_ttm_vram_buddy_alloc(struct xe_ttm_vram_mgr *mgr, u64 start,
+ 	}
+ 
+ 	mgr->visible_avail -= *used_visible;
++	zone->used_visible += *used_visible;
+ 	return 0;
  }
  
--u64 xe_ttm_vram_get_avail(struct ttm_resource_manager *man)
-+/**
-+ * xe_ttm_vram_get_pool_avail - Free memory of a VRAM pool
-+ * @pool: The VRAM pool, its region's TTM manager must be initialized
-+ *
-+ * Return: the number of bytes still available for allocation from @pool.
-+ */
-+u64 xe_ttm_vram_get_pool_avail(struct xe_vram_pool *pool)
- {
--	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
-+	struct xe_ttm_vram_mgr *mgr = &pool->region->ttm;
- 	u64 avail;
- 
-+	/* A pool still spans the whole region of its manager */
- 	mutex_lock(&mgr->lock);
--	avail =  mgr->mm.avail;
-+	avail = mgr->mm.avail;
- 	mutex_unlock(&mgr->lock);
- 
- 	return avail;
-@@ -981,11 +1028,13 @@ static struct xe_vram_region *xe_ttm_vram_addr_to_region(struct xe_device *xe, u
- 	u8 id;
- 
- 	for_each_tile(tile, xe, id) {
--		struct xe_vram_region *vr = tile->mem.vram;
-+		struct xe_vram_region *vr;
- 
--		if (!vr)
-+		if (!tile->mem.vram)
- 			continue;
- 
-+		vr = tile->mem.vram->region;
-+
- 		if (addr >= vr->dpa_base && addr < (vr->dpa_base + vr->usable_size))
- 			return vr;
- 
-@@ -1083,7 +1132,7 @@ EXPORT_SYMBOL(xe_ttm_vram_handle_addr_fault);
- int xe_ttm_vram_inject_fault(struct xe_device *xe)
- {
- 	struct xe_tile *tile = xe_device_get_root_tile(xe);
--	struct xe_vram_region *vr = tile->mem.vram;
-+	struct xe_vram_region *vr = tile->mem.vram->region;
- 	struct xe_ttm_vram_mgr *vram_mgr = &vr->ttm;
- 	struct gpu_buddy *mm = &vram_mgr->mm;
- 	u64 addr;
-@@ -1135,11 +1184,13 @@ static int vram_bad_pages_show(struct seq_file *m, void *unused)
- 	seq_printf(m, "max_pages: %u\n", xe_ras_get_max_pages(xe));
- 
- 	for_each_tile(tile, xe, id) {
--		struct xe_vram_region *vr = tile->mem.vram;
-+		struct xe_vram_region *vr;
- 
- 		man = ttm_manager_type(&xe->ttm, XE_PL_VRAM0 + id);
--		if (!man || !vr)
-+		if (!man || !tile->mem.vram)
- 			continue;
-+
-+		vr = tile->mem.vram->region;
- 		mgr = to_xe_ttm_vram_mgr(man);
- 
- 		mutex_lock(&mgr->lock);
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-index 3c1f1f8b80611..6efed1df5c712 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-@@ -7,6 +7,7 @@
- #define _XE_TTM_VRAM_MGR_H_
- 
- #include "xe_ttm_vram_mgr_types.h"
-+#include "xe_vram_types.h"
- 
- enum dma_data_direction;
- struct xe_device;
-@@ -17,6 +18,9 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
- 			   u32 mem_type, u64 size, u64 io_size,
- 			   u64 default_page_size);
- int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram);
-+void xe_ttm_vram_mgr_setup_zones(struct xe_ttm_vram_mgr *mgr, u64 size);
-+struct xe_ttm_vram_mgr_zone *
-+xe_ttm_vram_mgr_addr_to_zone(struct xe_ttm_vram_mgr *mgr, u64 addr);
- void xe_ttm_vram_debugfs_init(struct xe_device *xe, struct dentry *root);
- int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
- 			      struct ttm_resource *res,
-@@ -27,7 +31,7 @@ int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
- void xe_ttm_vram_mgr_free_sgt(struct device *dev, enum dma_data_direction dir,
- 			      struct sg_table *sgt);
- 
--u64 xe_ttm_vram_get_avail(struct ttm_resource_manager *man);
-+u64 xe_ttm_vram_get_pool_avail(struct xe_vram_pool *pool);
- u64 xe_ttm_vram_get_cpu_visible_size(struct ttm_resource_manager *man);
- void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
- 			  u64 *used, u64 *used_visible);
-diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
-index 9469702362081..e6b64faab824f 100644
---- a/drivers/gpu/drm/xe/xe_vram.c
-+++ b/drivers/gpu/drm/xe/xe_vram.c
-@@ -28,6 +28,20 @@
- #include "xe_vram.h"
- #include "xe_vram_types.h"
- 
-+static const char *stringify_vram_binding(enum xe_vram_binding binding)
++/* The CPU visible range starts at the beginning of the region */
++static u64 zone_visible_size(const struct xe_ttm_vram_mgr *mgr,
++			     const struct xe_ttm_vram_mgr_zone *zone)
 +{
-+	switch (binding) {
-+	case XE_VRAM_BINDING_NONE:
-+		return "None";
-+	case XE_VRAM_BINDING_DEVICE:
-+		return "Device";
-+	case XE_VRAM_BINDING_TILE:
-+		return "Tile";
++	u64 end = zone->offset + zone->size;
++
++	return zone->offset < mgr->visible_size ?
++	       min(end, mgr->visible_size) - zone->offset : 0;
++}
++
+ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
+ 			       struct ttm_buffer_object *tbo,
+ 			       const struct ttm_place *place,
+@@ -109,17 +155,20 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
+ {
+ 	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
+ 	struct xe_ttm_vram_mgr_resource *vres;
+-	struct gpu_buddy *mm = &mgr->mm;
++	struct xe_ttm_vram_mgr_zone *zone;
+ 	u64 size, min_page_size;
+ 	unsigned long lpfn;
++	bool exact;
+ 	int err;
+ 
+ 	lpfn = place->lpfn;
+ 	if (!lpfn || lpfn > man->size >> PAGE_SHIFT)
+ 		lpfn = man->size >> PAGE_SHIFT;
+ 
+-	if (tbo->base.size >> PAGE_SHIFT > (lpfn - place->fpfn))
+-		return -E2BIG; /* don't trigger eviction for the impossible */
++	/* don't trigger eviction for the impossible */
++	if (place->fpfn >= lpfn ||
++	    tbo->base.size >> PAGE_SHIFT > (lpfn - place->fpfn))
++		return -E2BIG;
+ 
+ 	vres = kzalloc_obj(*vres);
+ 	if (!vres)
+@@ -135,13 +184,21 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
+ 
+ 	INIT_LIST_HEAD(&vres->blocks);
+ 
++	zone = xe_ttm_vram_mgr_select_zone(mgr, (u64)place->fpfn << PAGE_SHIFT,
++					   (u64)lpfn << PAGE_SHIFT, &exact);
++	if (!zone) {
++		err = -ENOSPC;
++		goto error_fini;
++	}
++	vres->zone = zone;
++
+ 	if (place->flags & TTM_PL_FLAG_TOPDOWN)
+ 		vres->flags |= GPU_BUDDY_TOPDOWN_ALLOCATION;
+ 
+ 	if (place->flags & TTM_PL_FLAG_CONTIGUOUS)
+ 		vres->flags |= GPU_BUDDY_CONTIGUOUS_ALLOCATION;
+ 
+-	if (place->fpfn || lpfn != man->size >> PAGE_SHIFT)
++	if (!exact)
+ 		vres->flags |= GPU_BUDDY_RANGE_ALLOCATION;
+ 
+ 	if (WARN_ON(!vres->base.size)) {
+@@ -154,23 +211,35 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
+ 	if (tbo->page_alignment)
+ 		min_page_size = (u64)tbo->page_alignment << PAGE_SHIFT;
+ 
+-	if (WARN_ON(min_page_size < mm->chunk_size)) {
++	if (WARN_ON(min_page_size < zone->mm.chunk_size)) {
+ 		err = -EINVAL;
+ 		goto error_fini;
+ 	}
+ 
++	/*
++	 * Buddy offsets are relative to the zone, so an allocation aligned
++	 * within the zone is only aligned in the region if the zone offset is
++	 * aligned too.
++	 */
++	if (!IS_ALIGNED(zone->offset, min_page_size)) {
++		err = -ENOSPC;
++		goto error_fini;
 +	}
 +
-+	return "Unknown";
-+}
-+
- static bool resource_is_valid(struct pci_dev *pdev, int bar)
- {
- 	if (!pci_resource_flags(pdev, bar))
-@@ -200,19 +214,21 @@ static void vram_fini(void *arg)
+ 	if (WARN_ON(!IS_ALIGNED(size, min_page_size))) {
+ 		err = -EINVAL;
+ 		goto error_fini;
+ 	}
  
- 	xe_assert(xe, !xe->mem.vram->mapping);
+ 	mutex_lock(&mgr->lock);
+-	if (lpfn <= mgr->visible_size >> PAGE_SHIFT && size > mgr->visible_avail) {
++	if (size > zone->mm.avail ||
++	    (lpfn <= mgr->visible_size >> PAGE_SHIFT &&
++	     size > zone_visible_size(mgr, zone) - zone->used_visible)) {
+ 		err = -ENOSPC;
+ 		goto error_unlock;
+ 	}
  
--	for_each_tile(tile, xe, id) {
--		tile->mem.vram->mapping = NULL;
--		if (tile->mem.kernel_vram)
--			tile->mem.kernel_vram->mapping = NULL;
--	}
-+	for_each_tile(tile, xe, id)
-+		tile->mem.vram->region->mapping = NULL;
+-	err = xe_ttm_vram_buddy_alloc(mgr, (u64)place->fpfn << PAGE_SHIFT,
++	err = xe_ttm_vram_buddy_alloc(mgr, zone, (u64)place->fpfn << PAGE_SHIFT,
+ 				      (u64)lpfn << PAGE_SHIFT, size,
+ 				      min_page_size, &vres->blocks, vres->flags,
+ 				      &vres->base, &vres->used_visible_size);
+@@ -179,7 +248,7 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
+ 	mutex_unlock(&mgr->lock);
+ 
+ 	if (!(vres->base.placement & TTM_PL_FLAG_CONTIGUOUS) &&
+-	    xe_is_vram_mgr_blocks_contiguous(mm, &vres->blocks))
++	    xe_is_vram_mgr_blocks_contiguous(zone, &vres->blocks))
+ 		vres->base.placement |= TTM_PL_FLAG_CONTIGUOUS;
+ 
+ 	/*
+@@ -191,7 +260,8 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
+ 								 typeof(*block),
+ 								 link);
+ 
+-		vres->base.start = gpu_buddy_block_offset(block) >> PAGE_SHIFT;
++		vres->base.start =
++			xe_ttm_vram_mgr_block_offset(zone, block) >> PAGE_SHIFT;
+ 	} else {
+ 		vres->base.start = XE_BO_INVALID_OFFSET;
+ 	}
+@@ -208,6 +278,7 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
  }
  
--struct xe_vram_region *xe_vram_region_alloc(struct xe_device *xe, u8 id, u32 placement)
-+static struct xe_vram_region *vram_region_alloc(struct xe_device *xe,
-+						enum xe_vram_binding binding,
-+						u8 id, u32 placement)
+ static void xe_ttm_vram_buddy_free(struct xe_ttm_vram_mgr *mgr,
++				   struct xe_ttm_vram_mgr_zone *zone,
+ 				   struct list_head *blocks,
+ 				   u64 used_visible)
  {
- 	struct xe_vram_region *vram;
- 	struct drm_device *drm = &xe->drm;
-+	bool tile_bound = binding != XE_VRAM_BINDING_DEVICE;
+@@ -215,8 +286,9 @@ static void xe_ttm_vram_buddy_free(struct xe_ttm_vram_mgr *mgr,
  
--	xe_assert(xe, id < xe->info.tile_count);
-+	xe_assert(xe, binding != XE_VRAM_BINDING_NONE);
-+	xe_assert(xe, !tile_bound || id < xe->info.tile_count);
-+	xe_assert(xe, !tile_bound || placement >= XE_PL_VRAM0);
- 
- 	vram = drmm_kzalloc(drm, sizeof(*vram), GFP_KERNEL);
- 	if (!vram)
-@@ -221,30 +237,113 @@ struct xe_vram_region *xe_vram_region_alloc(struct xe_device *xe, u8 id, u32 pla
- 	vram->xe = xe;
- 	vram->id = id;
- 	vram->placement = placement;
-+	vram->binding = binding;
- #if defined(CONFIG_DRM_XE_PAGEMAP)
--	vram->migrate = xe->tiles[id].migrate;
-+	if (tile_bound)
-+		vram->migrate = xe->tiles[id].migrate;
- #endif
- 	return vram;
+ 	list_for_each_entry(block, blocks, link)
+ 		block->private = NULL;
+-	gpu_buddy_free_list(&mgr->mm, blocks, 0);
++	gpu_buddy_free_list(&zone->mm, blocks, 0);
+ 	mgr->visible_avail += used_visible;
++	zone->used_visible -= used_visible;
  }
  
-+/**
-+ * xe_vram_region_alloc_device - Allocate the device level VRAM region
-+ * @xe: the &xe_device
-+ *
-+ * The device level region only aggregates the sizes and ranges of all tile
-+ * VRAM regions, it is not backed by any TTM resource manager.
-+ *
-+ * Return: the allocated region, or NULL on failure.
-+ */
-+struct xe_vram_region *xe_vram_region_alloc_device(struct xe_device *xe)
+ /*
+@@ -239,7 +311,8 @@ static void xe_ttm_vram_retry_queued_pages(struct xe_ttm_vram_mgr *mgr)
+ 	lockdep_assert_held(&mgr->lock);
+ 
+ 	list_for_each_entry_safe(pos, n, &mgr->queued_pages, queued_link) {
+-		if (xe_ttm_vram_buddy_alloc(mgr, pos->addr, pos->addr + PAGE_SIZE,
++		if (xe_ttm_vram_buddy_alloc(mgr, pos->zone, pos->addr,
++					    pos->addr + PAGE_SIZE,
+ 					    PAGE_SIZE, PAGE_SIZE, &pos->blocks,
+ 					    GPU_BUDDY_RANGE_ALLOCATION, NULL,
+ 					    &pos->used_visible_size)) {
+@@ -266,7 +339,8 @@ static void xe_ttm_vram_mgr_del(struct ttm_resource_manager *man,
+ 	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
+ 
+ 	mutex_lock(&mgr->lock);
+-	xe_ttm_vram_buddy_free(mgr, &vres->blocks, vres->used_visible_size);
++	xe_ttm_vram_buddy_free(mgr, vres->zone, &vres->blocks,
++			       vres->used_visible_size);
+ 	if (unlikely(!list_empty(&mgr->queued_pages)))
+ 		xe_ttm_vram_retry_queued_pages(mgr);
+ 	mutex_unlock(&mgr->lock);
+@@ -280,7 +354,7 @@ static void xe_ttm_vram_mgr_debug(struct ttm_resource_manager *man,
+ 				  struct drm_printer *printer)
+ {
+ 	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
+-	struct gpu_buddy *mm = &mgr->mm;
++	unsigned int i;
+ 
+ 	mutex_lock(&mgr->lock);
+ 	drm_printf(printer, "default_page_size: %lluKiB\n",
+@@ -290,7 +364,13 @@ static void xe_ttm_vram_mgr_debug(struct ttm_resource_manager *man,
+ 	drm_printf(printer, "visible_size: %lluMiB\n",
+ 		   (u64)mgr->visible_size >> 20);
+ 
+-	drm_buddy_print(mm, printer);
++	for (i = 0; i < mgr->num_zones; ++i) {
++		struct xe_ttm_vram_mgr_zone *zone = &mgr->zones[i];
++
++		drm_printf(printer, "zone %u: offset %lluMiB size %lluMiB\n",
++			   i, zone->offset >> 20, zone->size >> 20);
++		drm_buddy_print(&zone->mm, printer);
++	}
+ 	mutex_unlock(&mgr->lock);
+ 	drm_printf(printer, "man size:%llu\n", man->size);
+ }
+@@ -303,24 +383,32 @@ static bool xe_ttm_vram_mgr_intersects(struct ttm_resource_manager *man,
+ 	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
+ 	struct xe_ttm_vram_mgr_resource *vres =
+ 		to_xe_ttm_vram_mgr_resource(res);
+-	struct gpu_buddy *mm = &mgr->mm;
++	unsigned long zone_fpfn = vres->zone->offset >> PAGE_SHIFT;
++	unsigned long zone_lpfn = zone_fpfn + (vres->zone->size >> PAGE_SHIFT);
+ 	struct gpu_buddy_block *block;
+ 	unsigned long place_lpfn;
+ 
+ 	if (!place->fpfn && !place->lpfn)
+ 		return true;
+ 
+-	if (!place->fpfn && place->lpfn == mgr->visible_size >> PAGE_SHIFT)
+-		return vres->used_visible_size > 0;
+-
+ 	/* A zero lpfn means no upper limit */
+ 	place_lpfn = place->lpfn ? place->lpfn : man->size >> PAGE_SHIFT;
+ 
++	/* The blocks of a resource never leave its zone */
++	if (place->fpfn >= zone_lpfn || place_lpfn <= zone_fpfn)
++		return false;
++
++	if (place->fpfn <= zone_fpfn && place_lpfn >= zone_lpfn)
++		return true;
++
++	if (place->fpfn <= zone_fpfn && place->lpfn == mgr->visible_size >> PAGE_SHIFT)
++		return vres->used_visible_size > 0;
++
+ 	list_for_each_entry(block, &vres->blocks, link) {
+ 		unsigned long fpfn =
+-			gpu_buddy_block_offset(block) >> PAGE_SHIFT;
++			xe_ttm_vram_mgr_block_offset(vres->zone, block) >> PAGE_SHIFT;
+ 		unsigned long lpfn = fpfn +
+-			(gpu_buddy_block_size(mm, block) >> PAGE_SHIFT);
++			(xe_ttm_vram_mgr_block_size(vres->zone, block) >> PAGE_SHIFT);
+ 
+ 		if (place->fpfn < lpfn && place_lpfn > fpfn)
+ 			return true;
+@@ -337,24 +425,32 @@ static bool xe_ttm_vram_mgr_compatible(struct ttm_resource_manager *man,
+ 	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
+ 	struct xe_ttm_vram_mgr_resource *vres =
+ 		to_xe_ttm_vram_mgr_resource(res);
+-	struct gpu_buddy *mm = &mgr->mm;
++	unsigned long zone_fpfn = vres->zone->offset >> PAGE_SHIFT;
++	unsigned long zone_lpfn = zone_fpfn + (vres->zone->size >> PAGE_SHIFT);
+ 	struct gpu_buddy_block *block;
+ 	unsigned long place_lpfn;
+ 
+ 	if (!place->fpfn && !place->lpfn)
+ 		return true;
+ 
+-	if (!place->fpfn && place->lpfn == mgr->visible_size >> PAGE_SHIFT)
+-		return vres->used_visible_size == size;
+-
+ 	/* A zero lpfn means no upper limit */
+ 	place_lpfn = place->lpfn ? place->lpfn : man->size >> PAGE_SHIFT;
+ 
++	/* The blocks of a resource never leave its zone */
++	if (place->fpfn >= zone_lpfn || place_lpfn <= zone_fpfn)
++		return false;
++
++	if (place->fpfn <= zone_fpfn && place_lpfn >= zone_lpfn)
++		return true;
++
++	if (place->fpfn <= zone_fpfn && place->lpfn == mgr->visible_size >> PAGE_SHIFT)
++		return vres->used_visible_size == size;
++
+ 	list_for_each_entry(block, &vres->blocks, link) {
+ 		unsigned long fpfn =
+-			gpu_buddy_block_offset(block) >> PAGE_SHIFT;
++			xe_ttm_vram_mgr_block_offset(vres->zone, block) >> PAGE_SHIFT;
+ 		unsigned long lpfn = fpfn +
+-			(gpu_buddy_block_size(mm, block) >> PAGE_SHIFT);
++			(xe_ttm_vram_mgr_block_size(vres->zone, block) >> PAGE_SHIFT);
+ 
+ 		if (fpfn < place->fpfn || lpfn > place_lpfn)
+ 			return false;
+@@ -408,7 +504,7 @@ static void xe_ttm_vram_decay_gc_worker(struct work_struct *work)
+ 		}
+ 
+ 		list_del(&pos->offlined_link);
+-		xe_ttm_vram_buddy_free(mgr, &pos->blocks, pos->used_visible_size);
++		xe_ttm_vram_buddy_free(mgr, pos->zone, &pos->blocks, pos->used_visible_size);
+ 		--mgr->n_offlined_pages;
+ 		drm_info(&xe->drm,
+ 			 "decay: reinstated soft-offlined page 0x%llx\n",
+@@ -465,19 +561,28 @@ static void xe_ttm_vram_free_bad_pages(struct xe_ttm_vram_mgr *mgr)
+ 
+ 	list_for_each_entry_safe(pos, n, &mgr->offlined_pages, offlined_link) {
+ 		list_del(&pos->offlined_link);
+-		xe_ttm_vram_buddy_free(mgr, &pos->blocks, pos->used_visible_size);
++		xe_ttm_vram_buddy_free(mgr, pos->zone, &pos->blocks,
++				       pos->used_visible_size);
+ 		--mgr->n_offlined_pages;
+ 		kfree(pos);
+ 	}
+ 	list_for_each_entry_safe(pos, n, &mgr->queued_pages, queued_link) {
+ 		list_del(&pos->queued_link);
+ 		/* queued entries have no buddy reservation yet */
+-		xe_ttm_vram_buddy_free(mgr, &pos->blocks, 0);
++		xe_ttm_vram_buddy_free(mgr, pos->zone, &pos->blocks, 0);
+ 		--mgr->n_queued_pages;
+ 		kfree(pos);
+ 	}
+ }
+ 
++/* Tear down the buddy allocators of the first @count zones */
++static void xe_ttm_vram_mgr_fini_zones(struct xe_ttm_vram_mgr *mgr,
++				       unsigned int count)
 +{
-+	return vram_region_alloc(xe, XE_VRAM_BINDING_DEVICE, 0, 0);
++	while (count--)
++		gpu_buddy_fini(&mgr->zones[count].mm);
 +}
 +
-+/**
-+ * xe_vram_region_alloc_tile - Allocate a general-purpose tile VRAM region
-+ * @xe: the &xe_device
-+ * @id: tile id
+ static void xe_ttm_vram_mgr_fini(struct drm_device *dev, void *arg)
+ {
+ 	struct xe_device *xe = to_xe_device(dev);
+@@ -496,7 +601,7 @@ static void xe_ttm_vram_mgr_fini(struct drm_device *dev, void *arg)
+ 
+ 	WARN_ON_ONCE(mgr->visible_avail != mgr->visible_size);
+ 
+-	gpu_buddy_fini(&mgr->mm);
++	xe_ttm_vram_mgr_fini_zones(mgr, mgr->num_zones);
+ 
+ 	ttm_resource_manager_cleanup(&mgr->manager);
+ 
+@@ -542,18 +647,61 @@ xe_ttm_vram_mgr_addr_to_zone(struct xe_ttm_vram_mgr *mgr, u64 addr)
+ 	return NULL;
+ }
+ 
+-int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
+-			   u32 mem_type, u64 size, u64 io_size,
+-			   u64 default_page_size)
++/*
++ * Create a buddy allocator for every zone of the region.
 + *
-+ * Return: the allocated region, or NULL on failure.
++ * Buddy offsets are zone relative, so zone offsets must be aligned to
++ * XE_TTM_VRAM_MGR_ZONE_ALIGN for aligned buddy blocks to stay aligned in the
++ * region. xe_ttm_vram_mgr_new() rejects allocations that need a larger
++ * alignment than the zone offset provides.
 + */
-+struct xe_vram_region *xe_vram_region_alloc_tile(struct xe_device *xe, u8 id)
-+{
-+	return vram_region_alloc(xe, XE_VRAM_BINDING_TILE, id, XE_PL_VRAM0 + id);
-+}
++static int xe_ttm_vram_mgr_init_zones(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
++				      struct xe_vram_region *vram)
+ {
++	unsigned int i;
++	int err;
 +
-+static struct xe_vram_pool *vram_pool_alloc(struct xe_vram_region *vram,
-+					    enum xe_vram_pool_purpose purpose,
-+					    struct xe_ttm_vram_mgr_zone *zone)
-+{
-+	struct xe_vram_pool *pool;
++	xe_assert(xe, mgr->num_zones);
 +
-+	pool = drmm_kzalloc(&vram->xe->drm, sizeof(*pool), GFP_KERNEL);
-+	if (!pool)
-+		return NULL;
++	for (i = 0; i < mgr->num_zones; ++i) {
++		struct xe_ttm_vram_mgr_zone *zone = &mgr->zones[i];
 +
-+	pool->region = vram;
-+	pool->zone = zone;
-+	pool->purpose = purpose;
++		xe_assert(xe, IS_ALIGNED(zone->offset, XE_TTM_VRAM_MGR_ZONE_ALIGN));
++		xe_assert(xe, zone->offset + zone->size <= vram->usable_size);
 +
-+	return pool;
-+}
++		err = gpu_buddy_init(&zone->mm, zone->size, mgr->default_page_size);
++		if (err) {
++			xe_ttm_vram_mgr_fini_zones(mgr, i);
++			return err;
++		}
 +
-+/**
-+ * xe_vram_region_alloc_general_pool - Allocate the general pool of a region
-+ * @vram: the tile VRAM region
-+ *
-+ * The general pool uses zone 0 of the region manager. Until the region is
-+ * split, zone 0 spans the whole usable range of the region.
-+ *
-+ * Return: the new pool, or NULL on failure.
-+ */
-+struct xe_vram_pool *xe_vram_region_alloc_general_pool(struct xe_vram_region *vram)
-+{
-+	xe_assert(vram->xe, vram->binding == XE_VRAM_BINDING_TILE);
-+
-+	return vram_pool_alloc(vram, XE_VRAM_POOL_GENERAL, &vram->ttm.zones[0]);
-+}
-+
-+/**
-+ * xe_vram_tile_alloc_kernel - Initialize the kernel VRAM pool of a tile
-+ * @tile: the &xe_tile, with its general purpose VRAM pool already allocated
-+ *
-+ * Kernel allocations use the general-purpose pool by default.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int xe_vram_tile_alloc_kernel(struct xe_tile *tile)
-+{
-+	if (tile->mem.kernel_vram)
-+		return 0;
-+
-+	tile->mem.kernel_vram = tile->mem.vram;
++		gpu_buddy_driver_set_lock(&zone->mm, &mgr->lock);
++	}
 +
 +	return 0;
 +}
 +
- static void print_vram_region_info(struct xe_device *xe, struct xe_vram_region *vram)
- {
- 	if (vram->io_size < vram->usable_size)
- 		xe_log_info(xe, VRAM, "Small BAR device\n");
- 
- 	xe_log_info(xe, VRAM,
--		    "[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU accessible size %pa\n",
--		    vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->io_size);
--	xe_log_info(xe, VRAM, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
--		    vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_physical_size,
--		    &vram->io_start, vram->io_start + (u64)vram->io_size);
-+		    "%s[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU accessible size %pa\n",
-+		    stringify_vram_binding(vram->binding), vram->id, &vram->actual_physical_size,
-+		    &vram->usable_size, &vram->io_size);
-+	xe_log_info(xe, VRAM, "%s[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
-+		    stringify_vram_binding(vram->binding), vram->id, &vram->dpa_base,
-+		    vram->dpa_base + (u64)vram->actual_physical_size, &vram->io_start,
-+		    vram->io_start + (u64)vram->io_size);
- }
- 
- static int vram_region_init(struct xe_device *xe, struct xe_vram_region *vram,
- 			    struct xe_vram_region *lmem_bar, u64 offset, u64 usable_size,
- 			    u64 region_size, resource_size_t remain_io_size)
- {
--	struct xe_tile *tile = vram != xe->mem.vram ? &xe->tiles[vram->id] : NULL;
-+	struct xe_tile *tile = vram->binding == XE_VRAM_BINDING_TILE ? &xe->tiles[vram->id] : NULL;
-+
-+	xe_assert(xe, vram->binding != XE_VRAM_BINDING_NONE);
- 
- 	/* Check if VRAM region is already initialized */
- 	if (vram->mapping)
-@@ -274,11 +373,60 @@ static int vram_region_init(struct xe_device *xe, struct xe_vram_region *vram,
- 	vram->dpa_base = lmem_bar->dpa_base + offset;
- 	vram->usable_size = usable_size;
- 
-+	/* Nothing is allocated from the device aggregate, so it has no zones */
-+	if (vram->binding == XE_VRAM_BINDING_TILE)
-+		xe_ttm_vram_mgr_setup_zones(&vram->ttm, usable_size);
-+
- 	print_vram_region_info(xe, vram);
- 
- 	return 0;
- }
- 
 +/**
-+ * xe_vram_pool_place - Fill in the TTM placement of a pool
-+ * @pool: the VRAM pool
-+ * @place: the placement to fill in
++ * xe_ttm_vram_mgr_init - initialize TTM VRAM region
++ * @xe: pointer to Xe device
++ * @vram: pointer to xe_vram_region that contains the memory region attributes
 + *
-+ * Set the memory type of the region backing @pool and, if the zone of @pool
-+ * does not span the whole region, clamp fpfn/lpfn to that zone. The range is
-+ * never widened, so a range already set by the caller (e.g. the CPU visible
-+ * range on small BAR) is preserved.
++ * Initialize the Xe TTM manager of @vram, with one buddy allocator per zone
++ * of the region.
++ *
++ * Returns 0 for success, negative error code otherwise.
 + */
-+void xe_vram_pool_place(const struct xe_vram_pool *pool, struct ttm_place *place)
++int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram)
 +{
++	struct xe_ttm_vram_mgr *mgr = &vram->ttm;
+ 	struct ttm_resource_manager *man = &mgr->manager;
++	u64 io_size = xe_vram_region_io_size(vram);
+ 	struct dmem_cgroup_region *cg;
+-	const char *name;
+ 	u32 decay_secs;
+ 	int err;
+ 
+ 	man->func = &xe_ttm_vram_mgr_func;
+-	mgr->mem_type = mem_type;
++	mgr->mem_type = vram->placement;
+ 	err = drmm_mutex_init(&xe->drm, &mgr->lock);
+ 	if (err)
+ 		return err;
+@@ -563,17 +711,17 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
+ 	decay_secs = xe_configfs_get_bad_page_decay_secs(to_pci_dev(xe->drm.dev));
+ 	/* secs_to_jiffies() multiplies in u32 and would overflow */
+ 	mgr->decay_interval_jiffies = (unsigned long)decay_secs * HZ;
+-	mgr->default_page_size = default_page_size;
++	mgr->default_page_size = PAGE_SIZE;
+ 	mgr->visible_size = io_size;
+ 	mgr->visible_avail = io_size;
+ 
+-	ttm_resource_manager_init(man, &xe->ttm, size);
+-	err = gpu_buddy_init(&mgr->mm, man->size, default_page_size);
++	ttm_resource_manager_init(man, &xe->ttm, xe_vram_region_usable_size(vram));
++
++	err = xe_ttm_vram_mgr_init_zones(xe, mgr, vram);
+ 	if (err)
+ 		return err;
+ 
+-	gpu_buddy_driver_set_lock(&mgr->mm, &mgr->lock);
+-	ttm_set_driver_manager(&xe->ttm, mem_type, &mgr->manager);
++	ttm_set_driver_manager(&xe->ttm, mgr->mem_type, man);
+ 
+ 	/*
+ 	 * Register the fini action before the cgroup region so that devres
+@@ -584,10 +732,9 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
+ 	if (err)
+ 		return err;
+ 
+-	name = mem_type == XE_PL_VRAM0 ? "vram0" : "vram1";
+-	cg = drmm_cgroup_register_region(&xe->drm, name,
++	cg = drmm_cgroup_register_region(&xe->drm, xe_mem_type_to_name[mgr->mem_type],
+ 					 &(struct dmem_cgroup_init){
+-						.size = size,
++						.size = man->size,
+ 						.ops = &xe_ttm_vram_mgr_dmem_ops,
+ 						.reclaim_priv = man,
+ 					 });
+@@ -600,23 +747,6 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
+ 	return drmm_add_action_or_reset(&xe->drm, xe_ttm_vram_mgr_set_unused, man);
+ }
+ 
+-/**
+- * xe_ttm_vram_mgr_init - initialize TTM VRAM region
+- * @xe: pointer to Xe device
+- * @vram: pointer to xe_vram_region that contains the memory region attributes
+- *
+- * Initialize the Xe TTM for given @vram region using the given parameters.
+- *
+- * Returns 0 for success, negative error code otherwise.
+- */
+-int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram)
+-{
+-	return __xe_ttm_vram_mgr_init(xe, &vram->ttm, vram->placement,
+-				      xe_vram_region_usable_size(vram),
+-				      xe_vram_region_io_size(vram),
+-				      PAGE_SIZE);
+-}
+-
+ int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
+ 			      struct ttm_resource *res,
+ 			      u64 offset, u64 length,
+@@ -711,38 +841,59 @@ void xe_ttm_vram_mgr_free_sgt(struct device *dev, enum dma_data_direction dir,
+ 	kfree(sgt);
+ }
+ 
+-u64 xe_ttm_vram_get_cpu_visible_size(struct ttm_resource_manager *man)
++/**
++ * xe_ttm_vram_get_pool_sizes - Size of a VRAM pool
++ * @pool: the VRAM pool
++ * @size: returns the size of @pool
++ * @cpu_visible_size: returns the CPU visible part of @size
++ *
++ * The CPU visible range starts at the beginning of the region, so only the
++ * part of the zone of @pool below the end of that range is CPU visible.
++ */
++void xe_ttm_vram_get_pool_sizes(const struct xe_vram_pool *pool,
++				u64 *size, u64 *cpu_visible_size)
+ {
+-	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
++	const struct xe_ttm_vram_mgr *mgr = &pool->region->ttm;
 +	const struct xe_ttm_vram_mgr_zone *zone = pool->zone;
-+	u64 fpfn, lpfn;
-+
-+	place->mem_type = pool->region->placement;
-+
-+	if (zone->offset == 0 && zone->size == pool->region->usable_size)
-+		return;
-+
-+	xe_assert(pool->region->xe, IS_ALIGNED(zone->offset, PAGE_SIZE));
-+	xe_assert(pool->region->xe, IS_ALIGNED(zone->size, PAGE_SIZE));
-+
-+	fpfn = zone->offset >> PAGE_SHIFT;
-+	lpfn = (zone->offset + zone->size) >> PAGE_SHIFT;
-+
-+	place->fpfn = max_t(u64, place->fpfn, fpfn);
-+	place->lpfn = place->lpfn ? min_t(u64, place->lpfn, lpfn) : lpfn;
-+}
-+
+ 
+-	return mgr->visible_size;
++	*size = zone->size;
++	*cpu_visible_size = zone_visible_size(mgr, zone);
+ }
+ 
+-void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
+-			  u64 *used, u64 *used_visible)
 +/**
-+ * xe_vram_pool_usable_size - Usable size of a pool
-+ * @pool: the VRAM pool
++ * xe_ttm_vram_get_pool_used - VRAM allocated from a pool
++ * @pool: the VRAM pool, its region manager must be initialized
++ * @used: returns the number of bytes allocated from @pool
++ * @used_visible: returns the CPU visible part of @used
 + *
-+ * Unlike xe_vram_region_usable_size(), which reports the whole region, this
-+ * reports only the size of the zone serving @pool, e.g. how much VRAM can be
-+ * given to userspace.
-+ *
-+ * Return: the usable size of @pool.
++ * Only the zone of @pool is counted, e.g. VRAM allocated from a zone kept
++ * for the kernel is not counted for the general pool.
 + */
-+resource_size_t xe_vram_pool_usable_size(const struct xe_vram_pool *pool)
-+{
-+	return pool->zone->size;
-+}
-+
++void xe_ttm_vram_get_pool_used(const struct xe_vram_pool *pool,
++			       u64 *used, u64 *used_visible)
+ {
+-	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
++	struct xe_ttm_vram_mgr *mgr = &pool->region->ttm;
++	struct xe_ttm_vram_mgr_zone *zone = pool->zone;
+ 
+ 	mutex_lock(&mgr->lock);
+-	*used = mgr->mm.size - mgr->mm.avail;
+-	*used_visible = mgr->visible_size - mgr->visible_avail;
++	*used = zone->mm.size - zone->mm.avail;
++	*used_visible = zone->used_visible;
+ 	mutex_unlock(&mgr->lock);
+ }
+ 
  /**
-  * xe_map_resource_to_region - Map ttm resource to vram memory region
-  * @res: The ttm resource
-@@ -330,6 +478,7 @@ int xe_vram_probe(struct xe_device *xe)
- 	remain_io_size = lmem_bar.io_size;
+- * xe_ttm_vram_get_pool_avail - Free memory of a VRAM pool
+- * @pool: The VRAM pool, its region's TTM manager must be initialized
++ * xe_ttm_vram_get_pool_avail - Free VRAM of a pool
++ * @pool: the VRAM pool, its region manager must be initialized
+  *
+- * Return: the number of bytes still available for allocation from @pool.
++ * Return: the number of bytes that can still be allocated from @pool.
+  */
+-u64 xe_ttm_vram_get_pool_avail(struct xe_vram_pool *pool)
++u64 xe_ttm_vram_get_pool_avail(const struct xe_vram_pool *pool)
+ {
+ 	struct xe_ttm_vram_mgr *mgr = &pool->region->ttm;
+ 	u64 avail;
  
- 	for_each_tile(tile, xe, id) {
-+		struct xe_vram_region *tile_region;
- 		u64 region_size;
- 		u64 usable_size;
- 		u64 tile_offset;
-@@ -341,7 +490,8 @@ int xe_vram_probe(struct xe_device *xe)
- 		total_size += region_size;
- 		available_size += usable_size;
+-	/* A pool still spans the whole region of its manager */
+ 	mutex_lock(&mgr->lock);
+-	avail = mgr->mm.avail;
++	avail = pool->zone->mm.avail;
+ 	mutex_unlock(&mgr->lock);
  
--		err = vram_region_init(xe, tile->mem.vram, &lmem_bar, tile_offset, usable_size,
-+		tile_region = tile->mem.vram->region;
-+		err = vram_region_init(xe, tile_region, &lmem_bar, tile_offset, usable_size,
- 				       region_size, remain_io_size);
- 		if (err)
- 			return err;
-@@ -352,7 +502,7 @@ int xe_vram_probe(struct xe_device *xe)
- 				    total_size, (u64)lmem_bar.io_size);
- 		}
+ 	return avail;
+@@ -913,10 +1064,10 @@ static struct xe_bo *xe_ttm_vram_block_owner_get(struct xe_device *xe,
+ }
  
--		remain_io_size -= min_t(u64, tile->mem.vram->actual_physical_size, remain_io_size);
-+		remain_io_size -= min_t(u64, tile_region->actual_physical_size, remain_io_size);
+ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+-					    struct xe_ttm_vram_mgr *vram_mgr, struct gpu_buddy *mm,
+-					    bool permanent)
++					    struct xe_ttm_vram_mgr *vram_mgr, bool permanent)
+ {
+ 	struct xe_ttm_vram_offline_resource *nentry;
++	struct xe_ttm_vram_mgr_zone *zone;
+ 	struct xe_bo *pbo_to_put = NULL;
+ 	struct xe_bo *pbo = NULL;
+ 	struct gpu_buddy_block *block;
+@@ -926,7 +1077,11 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+ 	scoped_guard(mutex, &vram_mgr->lock) {
+ 		if (xe_ttm_vram_page_already_processed(vram_mgr, addr))
+ 			return -EEXIST;
+-		block = gpu_buddy_allocated_addr_to_block(mm, addr);
++		zone = xe_ttm_vram_mgr_addr_to_zone(vram_mgr, addr);
++		if (WARN_ON(!zone))
++			return -ENXIO;
++		block = gpu_buddy_allocated_addr_to_block(&zone->mm,
++							  addr - zone->offset);
+ 		if (WARN_ON(IS_ERR(block)))
+ 			return PTR_ERR(block);
+ 
+@@ -936,6 +1091,7 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+ 		INIT_LIST_HEAD(&nentry->blocks);
+ 		nentry->status = XE_PAGE_RESERVE_PENDING;
+ 		nentry->addr = addr;
++		nentry->zone = zone;
+ 		/*
+ 		 * Pages reloaded from firmware's non-volatile permanent list are
+ 		 * already confirmed bad by a prior boot; never let them decay back in.
+@@ -966,7 +1122,8 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+ 		} else {
+ 			/* Immediately offline unoccupied pages */
+ 			/* Queue free(to-be-reserved) pages */
+-			ret = xe_ttm_vram_buddy_alloc(vram_mgr, addr, addr + size,
++			ret = xe_ttm_vram_buddy_alloc(vram_mgr, zone, addr,
++						      addr + size,
+ 						      size, size, &nentry->blocks,
+ 						      GPU_BUDDY_RANGE_ALLOCATION,
+ 						      NULL, &nentry->used_visible_size);
+@@ -1076,7 +1233,6 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
+ {
+ 	struct xe_ttm_vram_mgr *vram_mgr;
+ 	struct xe_vram_region *vr;
+-	struct gpu_buddy *mm;
+ 
+ 	/* Assert that the address is PAGE_SIZE aligned */
+ 	if (WARN_ON_ONCE(!IS_ALIGNED(addr, PAGE_SIZE))) {
+@@ -1100,7 +1256,6 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
+ 		return -EIO;
+ 	}
+ 	vram_mgr = &vr->ttm;
+-	mm = &vram_mgr->mm;
+ 
+ 	if (!xe_ras_get_enable_vram_page_offline(xe)) {
+ 		xe_err(xe, "0x%llx is reported as corrupted address by HW\n",
+@@ -1109,7 +1264,7 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
  	}
  
- 	err = vram_region_init(xe, xe->mem.vram, &lmem_bar, 0, available_size, total_size,
-@@ -441,14 +591,14 @@ int xe_vram_reserve_memtest_bo(struct xe_device *xe)
- 		if (!tile->mem.vram)
- 			continue;
+ 	/* Reserve page at address */
+-	return xe_ttm_vram_reserve_page_at_addr(xe, addr - vr->dpa_base, vram_mgr, mm, permanent);
++	return xe_ttm_vram_reserve_page_at_addr(xe, addr - vr->dpa_base, vram_mgr, permanent);
+ }
+ EXPORT_SYMBOL(xe_ttm_vram_handle_addr_fault);
  
--		if (tile->mem.vram->io_size < tile->mem.vram->usable_size) {
-+		if (tile->mem.vram->region->io_size < tile->mem.vram->region->usable_size) {
- 			drm_info(&xe->drm,
- 				 "Tile %d: Small-BAR system detected, skipping VRAM memtest\n",
- 				 id);
- 			continue;
+@@ -1134,7 +1289,6 @@ int xe_ttm_vram_inject_fault(struct xe_device *xe)
+ 	struct xe_tile *tile = xe_device_get_root_tile(xe);
+ 	struct xe_vram_region *vr = tile->mem.vram->region;
+ 	struct xe_ttm_vram_mgr *vram_mgr = &vr->ttm;
+-	struct gpu_buddy *mm = &vram_mgr->mm;
+ 	u64 addr;
+ 
+ 	/* Stay within the buddy-managed range; CCS/GSM/DSM sit beyond usable_size */
+@@ -1143,13 +1297,19 @@ int xe_ttm_vram_inject_fault(struct xe_device *xe)
+ 
+ 	addr = ALIGN_DOWN(vr->usable_size - PAGE_SIZE, PAGE_SIZE);
+ 	while (addr < vr->usable_size) {
++		struct xe_ttm_vram_mgr_zone *zone;
+ 		struct gpu_buddy_block *block;
+ 		bool found = false;
+ 
+ 		scoped_guard(mutex, &vram_mgr->lock) {
+-			block = gpu_buddy_allocated_addr_to_block(mm, addr);
+-			if (!block)
+-				found = true;
++			zone = xe_ttm_vram_mgr_addr_to_zone(vram_mgr, addr);
++			if (zone) {
++				u64 offset = addr - zone->offset;
++
++				block = gpu_buddy_allocated_addr_to_block(&zone->mm, offset);
++				if (!block)
++					found = true;
++			}
  		}
  
--		vram_size = tile->mem.vram->usable_size;
-+		vram_size = tile->mem.vram->region->usable_size;
+ 		/*
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+index 6efed1df5c712..5d100759a9727 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+@@ -14,9 +14,6 @@ struct xe_device;
+ struct xe_tile;
+ struct xe_vram_region;
  
- 		tile->mem.memtest_bo = xe_bo_create_pin_map_at_novm(xe, tile, SZ_64K,
- 								    vram_size - SZ_64K,
-diff --git a/drivers/gpu/drm/xe/xe_vram.h b/drivers/gpu/drm/xe/xe_vram.h
-index 38425d81f777f..904a52c54d578 100644
---- a/drivers/gpu/drm/xe/xe_vram.h
-+++ b/drivers/gpu/drm/xe/xe_vram.h
-@@ -8,14 +8,23 @@
+-int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
+-			   u32 mem_type, u64 size, u64 io_size,
+-			   u64 default_page_size);
+ int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram);
+ void xe_ttm_vram_mgr_setup_zones(struct xe_ttm_vram_mgr *mgr, u64 size);
+ struct xe_ttm_vram_mgr_zone *
+@@ -31,10 +28,11 @@ int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
+ void xe_ttm_vram_mgr_free_sgt(struct device *dev, enum dma_data_direction dir,
+ 			      struct sg_table *sgt);
  
- #include <linux/types.h>
+-u64 xe_ttm_vram_get_pool_avail(struct xe_vram_pool *pool);
+-u64 xe_ttm_vram_get_cpu_visible_size(struct ttm_resource_manager *man);
+-void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
+-			  u64 *used, u64 *used_visible);
++u64 xe_ttm_vram_get_pool_avail(const struct xe_vram_pool *pool);
++void xe_ttm_vram_get_pool_sizes(const struct xe_vram_pool *pool,
++				u64 *size, u64 *cpu_visible_size);
++void xe_ttm_vram_get_pool_used(const struct xe_vram_pool *pool,
++			       u64 *used, u64 *used_visible);
+ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent);
+ int xe_ttm_vram_inject_fault(struct xe_device *xe);
  
-+#include "xe_vram_types.h"
+@@ -50,4 +48,43 @@ to_xe_ttm_vram_mgr(struct ttm_resource_manager *man)
+ 	return container_of(man, struct xe_ttm_vram_mgr, manager);
+ }
+ 
++/**
++ * xe_ttm_vram_mgr_block_offset - VRAM region relative offset of a block
++ * @zone: Zone @block was allocated from
++ * @block: The buddy block
++ *
++ * The buddy allocator of a zone works with offsets from the start of the
++ * zone, so a &gpu_buddy_block alone does not say where its memory is in the
++ * region. The caller has to pass the zone the block was allocated from,
++ * which is the @zone of the &xe_ttm_vram_mgr_resource owning the block.
++ *
++ * Use this instead of gpu_buddy_block_offset() wherever an offset in the
++ * VRAM region, i.e. a DPA relative to the region base, is needed.
++ *
++ * Return: Offset of @block relative to the start of the VRAM region.
++ */
++static inline u64
++xe_ttm_vram_mgr_block_offset(const struct xe_ttm_vram_mgr_zone *zone,
++			     const struct gpu_buddy_block *block)
++{
++	return zone->offset + gpu_buddy_block_offset(block);
++}
 +
- struct xe_device;
--struct xe_vram_region;
-+struct xe_tile;
- struct ttm_resource;
-+struct ttm_place;
- 
- struct xe_vram_region *xe_map_resource_to_region(struct ttm_resource *res);
- int xe_vram_probe(struct xe_device *xe);
- 
--struct xe_vram_region *xe_vram_region_alloc(struct xe_device *xe, u8 id, u32 placement);
-+struct xe_vram_region *xe_vram_region_alloc_device(struct xe_device *xe);
-+struct xe_vram_region *xe_vram_region_alloc_tile(struct xe_device *xe, u8 id);
-+struct xe_vram_pool *xe_vram_region_alloc_general_pool(struct xe_vram_region *vram);
-+int xe_vram_tile_alloc_kernel(struct xe_tile *tile);
++/**
++ * xe_ttm_vram_mgr_block_size - Size of a buddy block
++ * @zone: Zone @block was allocated from
++ * @block: The buddy block
++ *
++ * Wrapper around gpu_buddy_block_size() taking the zone @block was
++ * allocated from, see xe_ttm_vram_mgr_block_offset().
++ *
++ * Return: Size of @block in bytes.
++ */
++static inline u64
++xe_ttm_vram_mgr_block_size(struct xe_ttm_vram_mgr_zone *zone,
++			   struct gpu_buddy_block *block)
++{
++	return gpu_buddy_block_size(&zone->mm, block);
++}
 +
-+void xe_vram_pool_place(const struct xe_vram_pool *pool, struct ttm_place *place);
-+resource_size_t xe_vram_pool_usable_size(const struct xe_vram_pool *pool);
- 
- resource_size_t xe_vram_region_io_start(const struct xe_vram_region *vram);
- resource_size_t xe_vram_region_io_size(const struct xe_vram_region *vram);
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
+index 73eb05d9ed0df..fda17b74aa3c9 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
+@@ -62,8 +62,6 @@ struct xe_ttm_vram_mgr_zone {
+ struct xe_ttm_vram_mgr {
+ 	/** @manager: Base TTM resource manager */
+ 	struct ttm_resource_manager manager;
+-	/** @mm: DRM buddy allocator which manages the VRAM */
+-	struct gpu_buddy mm;
+ 	/** @zones: Zones the VRAM region is split into */
+ 	struct xe_ttm_vram_mgr_zone zones[XE_TTM_VRAM_MGR_MAX_ZONES];
+ 	/** @num_zones: Number of valid entries in @zones */
 -- 
 2.34.1
 
