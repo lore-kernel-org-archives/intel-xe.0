@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B18606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 19:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740AB606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 19:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XXUnloQx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VsOqyuxm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 355FD10F60A;
-	Mon,  7 Dec 2026 19:24:59 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB8B010F60C;
- Mon,  7 Dec 2026 19:24:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A67310E43D;
+	Mon,  7 Dec 2026 19:25:01 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0968210F60D;
+ Mon,  7 Dec 2026 19:24:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796671493; x=1828207493;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:content-transfer-encoding:mime-version;
- bh=86HFQ4MO+Q1jOUTu/uWm4RQTpUZnQIuXmG88Lbn+wes=;
- b=XXUnloQx98Ofp7DWI5FRqZ1k2r+umznwahLszF4rWCYAIhMOB1zQwh68
- yhpNukyGuECbAV5i1bpN6fXW+4CbPS1AyujpUlD8cXyFEgn1l9jKLZrhx
- +ApyaSu7p2qvK2TO8VXuztn9P6f8opsIsy1V18c09ah6AJjXQifwyRrdP
- gC349oVin7609KzJ/S7CkMUWI8UjTUKdfNO+mW+gC5+FP/MGRVEep/EKv
- 7+0UhVyyfJri3QIi2kkeNc1GnjSnadxvztnz3dlOY0jvQiZzNydZFV6TL
- cPTOCOH6rUxMwl/8K7OPVsBXP1ih298rWGEbAifH521LIEdYzZOLALcyr g==;
-X-CSE-ConnectionGUID: +YxYDQMyQP+9NxRdwNva0w==
-X-CSE-MsgGUID: 4Hx+oKLOTa2n9ulSHr7Mew==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5482973"
+ t=1796671495; x=1828207495;
+ h=from:to:subject:date:message-id:in-reply-to:references:
+ content-transfer-encoding:mime-version;
+ bh=JH36ZQAYcAWASTlMwLnnZMti7iKmf2w3z21Zr28UtGc=;
+ b=VsOqyuxmQq76ELPU3JitCOVbhxzRBDqlKPUZPHxY9x/s+ZaAKIs6BWDT
+ /RRSiZpd3iivY6CSbx465MrOMSPW0ukQUt1eoV+2SDcOMTZ/I40wn366U
+ 9zDJzG2zyNT66CL1HYwbPtgyxYymuhSU/MnVCBUf1gM//ii9ND8ato3BW
+ CjbkO81furhNHK6lQhcak7H+eU9DVy6Kcf1LomI4tJozubnaEK+P9bCMP
+ kLcafYHDrn5WXOWYVJk0ut5qUbhXamEUae06MsfNCDao2HD/2qlzBFsab
+ eYLXCVD9VtSCu/zjnWtd3LuoK379pPGeUespRdQel/MsuMdfLj29q7s7G Q==;
+X-CSE-ConnectionGUID: 14TU4HDETLOry5C18eZ3lQ==
+X-CSE-MsgGUID: QESuTChiRf6XmptTtvTLNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5514132"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5482973"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:51 -0800
-X-CSE-ConnectionGUID: l2x17NTBReaLXt1wjOPhGw==
-X-CSE-MsgGUID: avTrhV9+SmSCBNJPv5CmcQ==
+   d="scan'208";a="5514132"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:24:49 -0800
+X-CSE-ConnectionGUID: khkZ8pSCS2O5ln7D2fX4tQ==
+X-CSE-MsgGUID: 0SkrZlAfQkGdiQx3n4Dygw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14898160"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:51 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+   d="scan'208";a="14571061"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:24:49 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:48 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:50 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:50 -0800
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:48 -0800
 Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.35) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:49 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:48 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LlJkzepzYURYMt26LmuUT3ZN1UN2s+5eP/1zkVs1o8IJhnwb9E6csnpO1Gswuknabmj6spsxrhCM+bW0AvDgbNuz72hSML0BVS9asA8qbyzyS8WJ2AFgEVY5ppN/+OvEPKTtV3w0oe0ugV5OgTifpB7lDzzEx8NO1vbGalcCCVyWb9YuxpYA1LLoPsPTQ7V1t/+I0CD2zbGrzBapIBbThz+qc0t2dKV7M9gUbHiPiMepeNdfiwbv4xKpYAYrjCxpaz4XloCKId3DVoDWbnXFi/dYwVUU1IUGxrf+Ne2m5anpp7e0iNWuHrBxRo6donyDtX9Dz/s7aEwqt58UQb4jRQ==
+ b=a0fLioPTNhCofrIIgzbpcLVlRw63BjsBXRQyluYj/CeF1+W1Qsl/uzyZSaXFQMU2QKsraVCSpTnMG9FUX/l4fW6UBpAy2d/fpiCmYmWz0IdDvNC8l0AcLVGHTTWdIl6cvbFtQxu3b4aBm1Hz0Q9zS8QXNyMDp/LBf9Bln667wgn9GmUXvse+8HC2pRLYkb81f1BshsuBsNMqsAj+ASsjbQ1jq6MgUH0oI0kekWvguAdu85a4VQWRsu626A8+oIRq3rdFeCsqbiOzbi/XscLJaQxfZVQh+JfRULzm2hk+ba7zdClwYqpAQrnplZ9o1ROV0o+K0n5usyjwW9FQi5K6Ew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=86HFQ4MO+Q1jOUTu/uWm4RQTpUZnQIuXmG88Lbn+wes=;
- b=Y/Dvyw2NbrC5NrRuGmlsz9NhH1FbwZUw9WL/zhNou5SHHENWxBHUEzBrKAV0SzSiiYFbKxt+6p5Bzbh3VhO0lTn639PcVMCA0C0nMnN0RIH/SO5TG0gKkQIgB/A0Yeoxs31xFJ8b2qe/yam3LNP4yA47B0KQY+iPPhYWGsPLcF5e0FJRM6Jfc6FE96zXh+cd/F1VmVpbHQ8gLhXVgThRIiEqXgeG2IwGcisDLQPUTekhOPkEMNHxHOWOhCUGDSJLEwwLKG6XOjPJLavKUituCT4tZX8gim6BomBwyeGT0MguB+OKZaYkrP7fjUTyH5fzsB85esaVv9csTB24VXPXSw==
+ bh=JH36ZQAYcAWASTlMwLnnZMti7iKmf2w3z21Zr28UtGc=;
+ b=j605GJ42mvH53rgJabY4VOOL+hX74FxQ5NYy1JRZaElQm+sELdiBfUX7M/QaqEJxLbKCir8hiTDb37FQp2N7dP6bcOVg4TuTeG2c5J32Qh+8URYoh8OGdGOb6SF7H4e0yXpNMbLYx7q8lpHHMGcEg298e6ITh3Zzcn+FvZMzUq9koyZ8jATZyX2TmlnJ1LNNcTKb5k6g7lKiZh4pGuKM+jZrmgXCcuLnxAVnde1QwPWh1FtCvpZdLjdpwIPcPeuDQO0wybgGq+RRQodrtK+h057M/XpPmvk2lem5g4Ap2F5lZc92TfibpNBGUx8TJFdjob2lkhv4VrlBkwEBCI8C1A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,25 +68,24 @@ Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
  by PH7PR11MB6953.namprd11.prod.outlook.com (2603:10b6:510:204::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 19:24:45 +0000
+ 2026 19:24:39 +0000
 Received: from IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 19:24:45 +0000
+ 19:24:38 +0000
 From: Imre Deak <imre.deak@intel.com>
 To: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-CC: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
-Subject: [PATCH v2 07/13] drm/i915/hdmi: Add a proxy DDC/I2C adapter for DDI
- pool connectors
-Date: Mon,  7 Dec 2026 21:24:09 +0200
-Message-ID: <20261207192418.1584765-8-imre.deak@intel.com>
+Subject: [PATCH v2 03/13] drm/i915/nvl+: Add support for remapping logical HPD
+ pins to HW pins
+Date: Mon,  7 Dec 2026 21:24:05 +0200
+Message-ID: <20261207192418.1584765-4-imre.deak@intel.com>
 X-Mailer: git-send-email 2.49.1
 In-Reply-To: <20261207192418.1584765-1-imre.deak@intel.com>
 References: <20261207192418.1584765-1-imre.deak@intel.com>
-Content-Type: text/plain; charset=UTF-8
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: GV3PEPF0001DBC7.SWEP280.PROD.OUTLOOK.COM
  (2603:10a6:158:401::6b3) To IA3PR11MB9273.namprd11.prod.outlook.com
  (2603:10b6:208:573::17)
@@ -94,65 +93,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|PH7PR11MB6953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 26d1b1ca-438c-4f2e-4aef-08df5497bf82
+X-MS-Office365-Filtering-Correlation-Id: 5404bad9-eb74-41c7-6cdd-08df5497bb2f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261021123027099003|261009223027099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: yPMe+oIpT35Ns6AxiJf/1qSLMK5pS3lhTn1gp/yvvUFC1WVRx/UK+Zt8Nx3C75kzDb+AkkK1zwbkpPul5i5mC9cAMnj138Rh0Qw2Fje3tVBfe2dscgzpXG1MnpDXrH4l2iAjUO3NZe5j+LS8GqKdlkaEXs+6wt+JCB/b5CPU4wnOxf8grXruFRzrcCjuqZo/pEDzv2Xozff28J2sISoyAw6B0qw1JBG9W0z3zBLoVIIEau1VeqoiFfCmP6WxkFKViPgtId+6nhG32E8FbsBgQXCC0/bQeStttbIHetBqNeRmeUMiuuHGJotuTe8o5FBNn4ZOd/5lt5Q6zX49eE0HuSxhX0k8J0uOZycaDIEt1lDCxCSm0R4i/t+DDa6nM5RDs8+f0t6/R2nlrefcp8qoVNcyiJNt0eaM544ZDTPeMYrhgP3fH7DJ3UPXruhyjkSPxIyEBoZtLQqsMVg0sa5ImuyzGfRTGRaE7gmniii35hLj5pAjDV9Wl2ENXICMhukaIbPmdS7VerLmLTkWmeDSLy7kGhGEwnBcADxtIga6aA9pubiRCLVN7CjJCDGYNawgntThouqS5iPRLwIIyE8610dMMBamcfl1Pzmz8QIqTM4ykJwdUaenYN3aIqJIHbxMedO1U9GpYD9cAhLPBjekcH7wdQTPSJeolTM6vBDBX4Q=
+ ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021130227099003|261021135927099003|261022115727099003|261021133027099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026130827099003|261026140227099003|261022075727099003|261026135527099003|261022113327099003|261021123027099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: ozr0MoTadt5IJtGlzTox4GBlkxs/YQJuouphXX7M56WIB31xFm7m3YMB24aH9vTjAoQfAio8uqFUiWDwYvuczNRHFUv6DWRhT4r5fvo+itCOIJXDUkgx7l26TrcPlHPHa2k5ppF8r6oCpi2ypoBLbUaYVQBvXTKnqQh93spHvixT80pdAzR14USP5KCAkNUvOYf2f49iETtOkbzWbKwDjDN29igFoIu0mdaWaXCnK6vpd6yf0opwzIwoQX2I23MqEOT9PbSnbZLIJyniu0S3X8dpa3v/yr0oJFNwLd3J4d99mBXY/YgJXn3WxYgD8B2OqB1cWT6ufqeAI4xk9XocEDZtNzDAt9dTj3rQhquBZYzveT16ENEK2cBBynuOzhMHNx4+ut+HdY4QHITexh7Owr1dSEex9EbJLNKO+DZGS9PJbAW9qkKBjtYJJ2g2GjT4Jt/FuZEf9/yPLKYp/BFbQ7LxzLseaJ+7aFK/hi5lVUXw8zTsX+d0XuNIr7yMuziWYKGzg1LpvhUEkyvEfXrs9ZvdpiaodySW4g6TkJEjqX/oSvMkxUX41M8fEznR5GUe1vWEcp11wQNz3zVQCJSMaYWVWxDq6siknW+xCRopyRV8SvTR5U2H7QG8s4MlEn0frfkFgY5Ay3e6eNSNkZseNSQchNGUrMFShej4NuSQ1MM=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021123027099003)(261009223027099003)(11063799006)(3023799007);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021130227099003)(261021135927099003)(261022115727099003)(261021133027099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026130827099003)(261026140227099003)(261022075727099003)(261026135527099003)(261022113327099003)(261021123027099003)(261009223027099003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aTVCVEQvS0lJRzNiTVNlVjV6K3FtWjZ3dGZwSkhDNklaQkVQVjIvTXQ2Z3Fo?=
- =?utf-8?B?d0U4c2VxTTlaVUNheW13ZjJBTkRyWVVlTzg2UDBmVGlCd1J4K215OEtNV252?=
- =?utf-8?B?L2xFUkcvWWZmYThLby9ialhVM2xHTDkxUDRENkNTWWVRZlNlUmNOK1BkWGdw?=
- =?utf-8?B?dDZUU2tXa3MvaXVGWWxQdGZ6WFk0OWlWc0J1L3ltZzZDQUo0aDBrK05OMUFB?=
- =?utf-8?B?L2VOZWtDZEpoRW9LRTBpbVVUOU10N2R3MExSTm5md05EVDBxK1FDUDVDa0hF?=
- =?utf-8?B?TlRZSzNsZVJhOFpLVmNFalZjZ0NmYktkOFIvOG5iazU4ZkRTSVpOSlRiOW5a?=
- =?utf-8?B?UU8yd0dJU0ZaRTZvU0d4ejVLMzNadUcxMHpObGtzSCtsV0x6cW1IZDdJMG1U?=
- =?utf-8?B?QjFKdEJIV01OSVh0UHF4T1k0UDZscnUrRlJrQTdFSnpTZ3UvTFpWYWVSeTZh?=
- =?utf-8?B?cTNPQTVBOWZsZ3JUNEdUa3ZSZ0pxZlcyczY5U05mV3Z5Ti9VZ21qZjUrM0N4?=
- =?utf-8?B?LzArZTgxTk1rSFlIWXRUanNFUUg1THdqNHJhQjFiSkQwcmlPRWZqQVVlNWdD?=
- =?utf-8?B?TmxQbHNWUlBhcWlRems2ZlVYaFI1VmdLYm55K2doOVgzck9TZGxyQzBmNVlI?=
- =?utf-8?B?L29HYlk4cVVscnRFdWxITGhZTzhXd2Z3d080cCt5aHdlSjJVVkVqTHlJdTRS?=
- =?utf-8?B?ekp5dzZoN1NiemphL01ycURXUVFjTGtnazZya2ZBcXNMQ3pkT0txUG1LbzNW?=
- =?utf-8?B?TXJNWVJkYkdLY1VPeEdWelZEMXJsOEx1WVdnOWlUenpOU2w4ZTdZZWw3UVlP?=
- =?utf-8?B?d3R1cG45Tmg5WnBQeFNXNmRZVTZtWldBQ0FCSnc5NjhFUGhjcFZ0N2dCWUl1?=
- =?utf-8?B?dzVENnpFRytPSTNOazZYTzl1YmYwcE45UW8xZVlucjZMeGUrMEZvSHZGeGFT?=
- =?utf-8?B?UE5WNGNHbE1wT3RhREY3WXVCd0R5Y3ZDTk9qeGFjNE5RTFNDUWV4S3NzRWtn?=
- =?utf-8?B?WnBKb1NTaVRBNm1yWUgyeTJLZk1iNVV3ZGVhaXdOM1lVZlQ5cHNrTWZvTk1o?=
- =?utf-8?B?RWVBd0IyeFZ2TGlBR3hmU1BYZEEwRzJSV1JFU0RVUEZ6cWhnU2tIR05VWnRj?=
- =?utf-8?B?cDFoMk52TndtV3YxcENjSkQwOTRwTVRvOU9RbWlCaWNFR3h0cUhzWlVvWUlX?=
- =?utf-8?B?ZCtkaDlaZmpzQlRFMFp4T1hjbWlGVllVYlRnenhDTWs0d3FBR3NFZ0g4WjVY?=
- =?utf-8?B?ZDBuN0Z1NEhKZ093Tk9MT3JZb01lY0JmTHZ5SU8zdS8wa1lDMTFicUJ1U0lF?=
- =?utf-8?B?S2hWOW1YZjlYKzI2NnNSNGpnMThscmxNdFhVcnNUQURRcERzcEI3QTlnU25m?=
- =?utf-8?B?MWZFV0paUVp6UmdrOVdYTFMreFFnR2V3ZnB6VGp6ZEk2cDVYbnZYaTloalpj?=
- =?utf-8?B?eUowWWtiYTVwZnFlcTNJb0hibmdGZ2UrYmhwbXpYcWF5ek42VmVoanFiVFBx?=
- =?utf-8?B?dnNFNjJxQWpSK2pEaHV2ZzhOWHNYaHVUbW10Z3R1UUNKZzhNSVdZamFsVEQv?=
- =?utf-8?B?NS83KzRTdmZrNVhweXBsd2hjUEZNaC83T2JreUtacjExM2ZncWpZWnhPVDhH?=
- =?utf-8?B?bXdjb2Y5bEFON1FKM2Juazc1MjhjYjRSMDFMZDdqOTlRdmZaK21mYUQ0bCts?=
- =?utf-8?B?UmlQaTljTFYwTk5uREVyc1EyRlVPWEdTemZRUjhUMkZYTThNbkRDSnZ4aWRK?=
- =?utf-8?B?aVF3ODVpQkEyNU1nUzhVTkpmM0xlUWVVOWlmeGEwaVlLZC84dndENm9TbUtI?=
- =?utf-8?B?SC9IT1BkY1JZelNwaWdHQXVqdkRhR05GdktOR0N1WkprQkUzMUIwZ0RHakxt?=
- =?utf-8?B?UXRncVlnS1BmSmlMeG9xZWY5ZzFMYVFKcUc1bEMrQmRaMHVwRHg3eTlta2pt?=
- =?utf-8?B?anZlNFVxcDRjRVBhcGY4ZmtCMjFoWnNmYisrZ01wL3pCVzFWSitnWDN5R2Zw?=
- =?utf-8?B?Yk0rVmhITUg5ZEcwOTJzakZWVFpRMWE4Ym5tQmNDS3hqYWJQcGxWWVByY2pS?=
- =?utf-8?B?eGRRWnhDdFBTQTh2bk1rbWE0Y3gvZXpwZWhyY0lrSDhiKysrOXN0amVkUGxt?=
- =?utf-8?B?aWhNOERsSjBlcENKMFdDMzBtSkJiZVlBcVg1eGZQcVJ1ZHdQaytFYlZ0dkU1?=
- =?utf-8?B?cVpZcWpWQmx1VTVheUswZ1gzb2lOakkrQXdCV1dpNWtKVU0wQTVXUWJnbW1j?=
- =?utf-8?B?NjFhQ25YNmc1MjVwTzlPalk5U1dlaURFdWRmak0vcGh3bjhNZS9mRE03dHlm?=
- =?utf-8?B?dmlWUEJ1bWJ2d1dyN011YmtPR2tOSnpEa0Vka1A1RGxoV25haVdaUT09?=
-X-Exchange-RoutingPolicyChecked: TgUvdjK6QYdup62j5NZXyClOMHcXjZ6yvLYRoTAQc5xTafb4251VWvpHsbkcAMgiey8pxTc4Vd4I8Zc0o571DtQB5K/1OpqrSPyjtayk4JplGr0qYy+MucA6xUQt8VOpkWG/kpU1Y0ZUzvSFqJFWHYRWRsSPyeYP2KkEi5PSaLfJ0iBXcMujERB+7fr/IwEg6y6wrhJu2O9Bl6t9STnYo1FoFSpm2FLfCn7fz0o8G6mfUEKMOqjcsNGc8Q2TT2HUg9AxxhVxI3j/F/MH6wEtl/Z7eWZ3rJYNNzIxI06yWv41uSS+rFhXWNz/MeZ80JnpNOviYbim4RpUNUduWa4YnA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 26d1b1ca-438c-4f2e-4aef-08df5497bf82
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?MEz4qOF6zvv/d83k1C45vJnakkNK3InPQFDj24gHCUIh2VU+q1av89MDCfMp?=
+ =?us-ascii?Q?ZSEMjzG865OfBrNW9BEkAx7XAbDRnTS1XBAKUD2wJQsU/0jTTTDdNc6yjXWg?=
+ =?us-ascii?Q?dcbx2c+x2+/CDI0PdxXuntADIW5ep5WZfpRK8O78t8NNaSweiN6xI6236SeW?=
+ =?us-ascii?Q?FrFTV+S5iKLXlBQKvpUyykADqQE2ehlH1zQQ0Ky7ptnaqEQyFhtARGgBe6xp?=
+ =?us-ascii?Q?EBaB9E44ohHuUaCtHmQaH3FumPydh3/9SaVfrFn5n6FMsUgxGyhMAv87pReG?=
+ =?us-ascii?Q?d7W40A8tptwMzfT54VG8tqScGqS+kbj6Umm1YRWDBC2Wk8EijTwp9XmG3cJe?=
+ =?us-ascii?Q?L9T9S4wMrQ2Huf82uCftCMrseERZMpT8/Bl8TATauQHZJyXZa8HcHqf3/TB2?=
+ =?us-ascii?Q?OlNGD6ImYjEeYEyShcXohma/AAZM9O/fJe6aayCMPSLW/RtNc9crzjEssAxs?=
+ =?us-ascii?Q?koROAyRPqcqzaeETGurF53pf7IUJ8DYrE/qWQ1CJIQwYx8ic4a6EP8jP+yzV?=
+ =?us-ascii?Q?3j6Doma05Q6f/rhcGzfvk3OlANa7gKZk2A+AUtj+SyWLxJiu6uH3Xyx6YuPX?=
+ =?us-ascii?Q?BQwoUeNTM8Ybpmsv3ioJwHR/Gti0i66Q84e36TTfa8jGjy7DwXmm2L1TwpDT?=
+ =?us-ascii?Q?9fSqFzlc45xBfj3kTXFBacwGKux+DW3c4VsDy886z+96f/J2fAsICibSpJyb?=
+ =?us-ascii?Q?96Hee74kcWv2Wwg+nGDekvhyvsp3Vm3pGq4GdsUljYBeOh1OaCdgq5SWKrC2?=
+ =?us-ascii?Q?xwxc90zw2esPBYQkyt+qdcoW8WcoyBv8W2OJUSFr6/LBAKdSBJfqdhjzQnMb?=
+ =?us-ascii?Q?a8nvNmZzS5fEZFcqEpfFjW8KlF23SD0Me+IRyOeIJF4SPrjenb4mPi0nhTmQ?=
+ =?us-ascii?Q?sUPP1NjpO3S9wZr5j9VRPZKrGbeKmEmmDwR366vH0t1EukC25HeCEju9oQta?=
+ =?us-ascii?Q?Ih8k0sP7Xsg/08t20EbajJL6U0oheHQM+B91qHyrrxQqV4ThEMfQ45DTnjWU?=
+ =?us-ascii?Q?ISGk/A6WKr+XqgCWK731SD+grvRhA3H0kEJgcduFRjkJxoFJk8hYgYmSSDbO?=
+ =?us-ascii?Q?Q0gAoCCi9HmT76OwVZ6v0wpQbusg4EXUsZ6Q+j2iIHRiY8ll81UD+j4Z+8/O?=
+ =?us-ascii?Q?mzgt3QlzqkdKHoD9ZVxA8Ba6bwqGjzQWm99b9P50fOPXjRucoJA3yTamZLwS?=
+ =?us-ascii?Q?Xd/3E5Ah+oQj3+A8Vxtf1xv8m6gOE4hx0yBZuwqCcxzmm62fxH98B7skdA4J?=
+ =?us-ascii?Q?W5vW3h1MeOUbX8y/99wD+xBvNpVdRS4JBbZecjJJO/M0y5f34cr4gUwlwq8m?=
+ =?us-ascii?Q?zJbJZNSOr7HRbCdZKNOr/lYDddejH8m2PH10qnauobCWc2vLBu8fA/vOzIbw?=
+ =?us-ascii?Q?zxvmhC5fbK2yq3qCV1q0LRPlQePMUmXSUYZx4Vn4RkstOn8tZFR/unkO4vlq?=
+ =?us-ascii?Q?fTjPN00F6/9p8r5ObSEdlziCYi5dnzG7/6wuqJtu+pz2dQvmFaOG9GbG5ay2?=
+ =?us-ascii?Q?XwzDODiAk/XgDW6gXbg+Tyrx4BAMwA76i4VFNSdoE3rYov7hyai6Z3dP5H8S?=
+ =?us-ascii?Q?uSOtVzkUv1LZ1VgqhjtbbHWuPD8dXmD4gDZeHXkDFOgEBBJv4yJWCyQ7QNyL?=
+ =?us-ascii?Q?VZcIumg3hMUzfX6YoyCAceoYPpqeLQy7WFC7yj1EiHk/DVjECSytfa8rNKHk?=
+ =?us-ascii?Q?n14G0GcSTcJT1m1feZeQ4o3veP2HZYm1/dCBrRboyQGrlhAeNZxWhw3xYBJp?=
+ =?us-ascii?Q?/1Df+nCUtg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: QxODvtfCjl8/+ni8UA9+8v8v1tyMPIWTfkeznxoucUQU870GXXZS2C3zA5OS+4wp66LWgir5DOc/rFdOt0Q1FKlrY25OpKzrO2Xwh/OtzWY0Cs4f4XzPlV3fQnfOnsN7/a2oxqnnPln3+z4PvPivWst3u2HBI24HOF35T0zOdi1QTEInttDUfghD2uWWDSHqqUiNV5qDbOclPaMcN+c7Mto2lyicBvL+1xZ2yx0fIEpX8ItEFwkhqgGbJUAoEuIkoqJZUKMdF6Vp/zLGHRHApzwltKPaY+LfK587TWngYsldMBKQenXL5Hlbjg8Lh1z++0d+gzSMBqmCYLQda0gb1A==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5404bad9-eb74-41c7-6cdd-08df5497bb2f
 X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:44.3002 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:37.2063 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zu+c/zguIqyFRMS7ji+yINKOBk/Z8DLBE6f3P7O+RdSt0ScC1B1PUxO61+EGs9qbddfvo3YpCzrQ5+LmMA2ZBg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: JqTrEFyNQCVKRwjoHK+OewXa5xkuFn3NDA6Gs2mZyg4Vnas8A5Fq8iws8s2bUVF9xuoR1c6X1+OhRgnpyQucZg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6953
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -172,406 +162,255 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A pool HDMI connector needs a stable DDC adapter even when its assigned
-legacy PHY changes. The proxy's I2C bus lock protects the backing GMBUS
-pointer during route changes, forwarded transfers and lookups for native
-GMBUS operations.
+Add support for remapping an encoder's logical HPD pin to north and PCH
+HW pins. This prepares for moving a legacy port's handling to another
+encoder, changing a TC encoder's legacy/alt mode role and its
+legacy/DP-alt/TBT-alt HPD sources.
+
+Only the legacy PCH mapping needs to select a different HW pin. North
+pins retain their identity mapping or have their source disabled.
+
+Limit support to NVL+ for now, leaving a unified approach for later.
 
 v2:
-- Replace the per-encoder GMBUS adapters with a DDC proxy for each pool
-  HDMI connector. Forward transfers to the existing GMBUS adapter for
-  the assigned PHY's DDC pin (Ville).
+- Reuse is_xelpdp_pica_hpd_pin() to check the logical and PCH HPD pins.
 
-Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Imre Deak <imre.deak@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_ddi_mgr.c |  22 +++
- drivers/gpu/drm/i915/display/intel_ddi_mgr.h |   1 +
- drivers/gpu/drm/i915/display/intel_gmbus.c   |   4 +-
- drivers/gpu/drm/i915/display/intel_gmbus.h   |   1 +
- drivers/gpu/drm/i915/display/intel_hdmi.c    | 163 +++++++++++++++++--
- drivers/gpu/drm/i915/display/intel_hdmi.h    |   4 +
- 6 files changed, 176 insertions(+), 19 deletions(-)
+ .../gpu/drm/i915/display/intel_display_core.h |   5 +
+ .../gpu/drm/i915/display/intel_hotplug_irq.c  | 117 ++++++++++++++++--
+ .../gpu/drm/i915/display/intel_hotplug_irq.h  |   4 +
+ 3 files changed, 116 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-index ed9d27fbadb4d..dab802536935d 100644
---- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-+++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-@@ -154,6 +154,28 @@ bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display)
- 	return mgr && mgr->pool_ddi_mask && mgr->has_hdmi;
+diff --git a/drivers/gpu/drm/i915/display/intel_display_core.h b/drivers/gpu/drm/i915/display/intel_display_core.h
+index 99fda50b0d1f3..f654349b18c37 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_core.h
++++ b/drivers/gpu/drm/i915/display/intel_display_core.h
+@@ -167,6 +167,11 @@ struct intel_hotplug {
+ 	struct delayed_work hotplug_work;
+ 
+ 	const u32 *hpd, *pch_hpd;
++	/* Mutable hardware sources for stable logical pins on NVL+. */
++	u32 hpd_map[HPD_NUM_PINS];
++	u32 pch_hpd_map[HPD_NUM_PINS];
++	/* Logical to physical PCH pin; HPD_NONE means no south source. */
++	enum hpd_pin pch_pin_map[HPD_NUM_PINS];
+ 
+ 	struct {
+ 		unsigned long last_jiffies;
+diff --git a/drivers/gpu/drm/i915/display/intel_hotplug_irq.c b/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
+index 81aaf38f1b130..9f24d1cdb687b 100644
+--- a/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
++++ b/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
+@@ -136,6 +136,14 @@ static const u32 hpd_mtp[HPD_NUM_PINS] = {
+ static void intel_hpd_init_pins(struct intel_display *display)
+ {
+ 	struct intel_hotplug *hpd = &display->hotplug;
++	enum hpd_pin pin;
++
++	/*
++	 * NOTE: the pin map is only used by MTL+, but for simplicity init it
++	 * for all platforms.
++	 */
++	for (pin = HPD_NONE; pin < HPD_NUM_PINS; pin++)
++		hpd->pch_pin_map[pin] = pin;
+ 
+ 	if (HAS_GMCH(display)) {
+ 		if (display->platform.g4x || display->platform.valleyview ||
+@@ -146,7 +154,14 @@ static void intel_hpd_init_pins(struct intel_display *display)
+ 		return;
+ 	}
+ 
+-	if (DISPLAY_VER(display) >= 14)
++	if (DISPLAY_VER(display) >= 35) {
++		/*
++		 * The (north) HPD map is only used by NVL+.
++		 * TODO: Make the mapping logic platform independent.
++		 */
++		memcpy(hpd->hpd_map, hpd_xelpdp, sizeof(hpd->hpd_map));
++		hpd->hpd = hpd->hpd_map;
++	} else if (DISPLAY_VER(display) >= 14)
+ 		hpd->hpd = hpd_xelpdp;
+ 	else if (DISPLAY_VER(display) >= 11)
+ 		hpd->hpd = hpd_gen11;
+@@ -165,7 +180,14 @@ static void intel_hpd_init_pins(struct intel_display *display)
+ 	    (!HAS_PCH_SPLIT(display) || HAS_PCH_NOP(display)))
+ 		return;
+ 
+-	if (INTEL_PCH_TYPE(display) >= PCH_MTL)
++	if (DISPLAY_VER(display) >= 35) {
++		/*
++		 * The PCH HPD map is only used by NVL+.
++		 * TODO: Make the mapping logic platform independent.
++		 */
++		memcpy(hpd->pch_hpd_map, hpd_mtp, sizeof(hpd->pch_hpd_map));
++		hpd->pch_hpd = hpd->pch_hpd_map;
++	} else if (INTEL_PCH_TYPE(display) >= PCH_MTL)
+ 		hpd->pch_hpd = hpd_mtp;
+ 	else if (INTEL_PCH_TYPE(display) >= PCH_DG1)
+ 		hpd->pch_hpd = hpd_sde_dg1;
+@@ -181,6 +203,40 @@ static void intel_hpd_init_pins(struct intel_display *display)
+ 		MISSING_CASE(INTEL_PCH_TYPE(display));
  }
  
-+static enum tc_port legacy_phy_for_ddi(struct intel_display *display, enum port ddi)
++static bool is_xelpdp_pica_hpd_pin(enum hpd_pin hpd_pin);
++
++/*
++ * Remap an encoder's logical TC HPD pin to separate north and PCH HW HPD
++ * pins. The north mapping must be an identity mapping or disable the
++ * source. The PCH mapping may select any TC HW pin or disable the source.
++ * Either source is disabled by mapping it to HPD_NONE.
++ *
++ * TODO: Make the remapping generic and independent of the platform.
++ */
++void intel_hpd_set_pin_sources(struct intel_display *display, enum
++			       hpd_pin logical_pin, enum hpd_pin hw_pin,
++			       enum hpd_pin pch_hw_pin)
 +{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
++	struct intel_hotplug *hpd = &display->hotplug;
 +
-+	if (!intel_ddi_mgr_is_enabled(mgr) ||
-+	    !intel_ddi_mgr_is_pool_ddi(display, ddi))
-+		return TC_PORT_NONE;
++	if (drm_WARN_ON(display->drm, DISPLAY_VER(display) < 35))
++		return;
 +
-+	return mgr->route[ddi - PORT_TC1].phy;
++	if (drm_WARN_ON(display->drm, !is_xelpdp_pica_hpd_pin(logical_pin)))
++		return;
++
++	if (drm_WARN_ON(display->drm, hw_pin != HPD_NONE && logical_pin != hw_pin))
++		return;
++
++	if (drm_WARN_ON(display->drm, pch_hw_pin != HPD_NONE &&
++				      !is_xelpdp_pica_hpd_pin(pch_hw_pin)))
++		return;
++
++	hpd->hpd_map[logical_pin] = hpd_xelpdp[hw_pin];
++	hpd->pch_pin_map[logical_pin] = pch_hw_pin;
++	hpd->pch_hpd_map[logical_pin] = hpd_mtp[pch_hw_pin];
 +}
 +
-+/* A legacy PHY without HDMI/DVI support has no DDC pin. */
-+u8 intel_ddi_mgr_ddc_pin_for_ddi(struct intel_display *display, enum port ddi)
-+{
-+	enum tc_port phy = legacy_phy_for_ddi(display, ddi);
-+
-+	if (phy == TC_PORT_NONE)
-+		return 0;
-+
-+	return display->ddi_mgr->ddc_pin[phy];
-+}
-+
- static const char *iom_lock_owner(u32 semaphore)
- {
- 	switch (semaphore & IOM_REQUESTOR_ID_MASK) {
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
-index b1793b848c238..0f84c7286dab6 100644
---- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
-+++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
-@@ -14,5 +14,6 @@ void intel_ddi_mgr_init(struct intel_display *display);
- 
- bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi);
- bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display);
-+u8 intel_ddi_mgr_ddc_pin_for_ddi(struct intel_display *display, enum port ddi);
- 
- #endif
-diff --git a/drivers/gpu/drm/i915/display/intel_gmbus.c b/drivers/gpu/drm/i915/display/intel_gmbus.c
-index 4df518884f0e5..bd2fa6888914a 100644
---- a/drivers/gpu/drm/i915/display/intel_gmbus.c
-+++ b/drivers/gpu/drm/i915/display/intel_gmbus.c
-@@ -882,7 +882,7 @@ int intel_gmbus_output_aksv(struct i2c_adapter *adapter)
- 	return ret;
+ /* For display hotplug interrupt */
+ void i915_hotplug_interrupt_update_locked(struct intel_display *display,
+ 					  u32 mask, u32 bits)
+@@ -552,6 +608,28 @@ void xelpdp_pica_irq_handler(struct intel_display *display, u32 iir)
+ 			"Unexpected DE HPD/AUX interrupt 0x%08x\n", iir);
  }
  
--static u32 gmbus_func(struct i2c_adapter *adapter)
-+u32 intel_gmbus_functionality(struct i2c_adapter *adapter)
- {
- 	return i2c_bit_algo.functionality(adapter) &
- 		(I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL |
-@@ -893,7 +893,7 @@ static u32 gmbus_func(struct i2c_adapter *adapter)
- 
- static const struct i2c_algorithm gmbus_algorithm = {
- 	.master_xfer	= gmbus_xfer,
--	.functionality	= gmbus_func
-+	.functionality	= intel_gmbus_functionality
- };
- 
- static void gmbus_lock_bus(struct i2c_adapter *adapter,
-diff --git a/drivers/gpu/drm/i915/display/intel_gmbus.h b/drivers/gpu/drm/i915/display/intel_gmbus.h
-index 6f05456388329..14815ef5ed366 100644
---- a/drivers/gpu/drm/i915/display/intel_gmbus.h
-+++ b/drivers/gpu/drm/i915/display/intel_gmbus.h
-@@ -40,6 +40,7 @@ int intel_gmbus_setup(struct intel_display *display);
- void intel_gmbus_teardown(struct intel_display *display);
- u8 intel_gmbus_tc_port_to_pin(enum tc_port tc_port);
- bool intel_gmbus_is_valid_pin(struct intel_display *display, unsigned int pin);
-+u32 intel_gmbus_functionality(struct i2c_adapter *adapter);
- int intel_gmbus_output_aksv(struct i2c_adapter *adapter);
- 
- struct i2c_adapter *
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
-index 977dba7073adf..d922987433747 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -50,6 +50,7 @@
- #include "intel_connector.h"
- #include "intel_cx0_phy.h"
- #include "intel_ddi.h"
-+#include "intel_ddi_mgr.h"
- #include "intel_de.h"
- #include "intel_display_driver.h"
- #include "intel_display_regs.h"
-@@ -69,6 +70,107 @@
- #include "intel_snps_phy.h"
- #include "intel_vrr.h"
- 
-+struct intel_hdmi_ddc {
-+	/* The proxy adapter's segment lock protects the selected GMBUS. */
-+	struct i2c_adapter *gmbus_ddc;
-+	struct i2c_adapter proxy_ddc;
-+};
-+
-+static struct intel_hdmi_ddc *i2c_to_proxy(struct i2c_adapter *ddc)
++static void xe3plpd_tc_hpd_pins(struct intel_display *display,
++			      u32 *pin_mask, u32 *long_mask,
++			      u32 trigger, u32 hotplug_reg)
 +{
-+	return container_of(ddc, struct intel_hdmi_ddc, proxy_ddc);
-+}
++	enum hpd_pin pin;
 +
-+static int hdmi_ddc_xfer(struct i2c_adapter *ddc, struct i2c_msg *msgs, int num)
-+{
-+	struct i2c_adapter *gmbus = i2c_to_proxy(ddc)->gmbus_ddc;
++	for (pin = HPD_PORT_TC1; pin <= HPD_PORT_TC4; pin++) {
++		enum hpd_pin hw_pin = display->hotplug.pch_pin_map[pin];
 +
-+	return gmbus ? i2c_transfer(gmbus, msgs, num) : -ENXIO;
-+}
++		if (!(display->hotplug.pch_hpd[pin] & trigger))
++			continue;
 +
-+static const struct i2c_algorithm proxy_algo = {
-+	.master_xfer = hdmi_ddc_xfer,
-+	.functionality = intel_gmbus_functionality,
-+};
-+
-+bool intel_hdmi_ddc_is_proxy(struct i2c_adapter *ddc)
-+{
-+	return ddc && ddc->algo == &proxy_algo;
-+}
-+
-+static struct i2c_adapter *hdmi_gmbus_ddc(struct i2c_adapter *ddc)
-+{
-+	struct i2c_adapter *gmbus;
-+
-+	if (!intel_hdmi_ddc_is_proxy(ddc))
-+		return ddc;
-+
-+	i2c_lock_bus(ddc, I2C_LOCK_SEGMENT);
-+	gmbus = i2c_to_proxy(ddc)->gmbus_ddc;
-+	i2c_unlock_bus(ddc, I2C_LOCK_SEGMENT);
-+
-+	return gmbus;
-+}
-+
-+static struct i2c_adapter *register_ddc_proxy(struct intel_display *display, enum port port)
-+{
-+	struct intel_hdmi_ddc *proxy;
-+	u8 pin = intel_ddi_mgr_ddc_pin_for_ddi(display, port);
-+	int ret;
-+
-+	proxy = kzalloc_obj(*proxy);
-+	if (!proxy)
-+		return NULL;
-+
-+	if (pin)
-+		proxy->gmbus_ddc = intel_gmbus_get_adapter(display, pin);
-+
-+	proxy->proxy_ddc.owner = THIS_MODULE;
-+	proxy->proxy_ddc.dev.parent = display->drm->dev;
-+	proxy->proxy_ddc.algo = &proxy_algo;
-+	snprintf(proxy->proxy_ddc.name, sizeof(proxy->proxy_ddc.name),
-+		 "i915 HDMI %s DDC", port_identifier(port));
-+
-+	ret = i2c_add_adapter(&proxy->proxy_ddc);
-+	if (ret) {
-+		drm_err(display->drm, "Failed to register %s: %d\n", proxy->proxy_ddc.name, ret);
-+		kfree(proxy);
-+
-+		return NULL;
++		*pin_mask |= BIT(pin);
++		if (icp_tc_port_hotplug_long_detect(hw_pin, hotplug_reg))
++			*long_mask |= BIT(pin);
 +	}
 +
-+	return &proxy->proxy_ddc;
++	drm_dbg_kms(display->drm,
++		    "hotplug event received, stat 0x%08x, dig 0x%08x, pins 0x%08x, long 0x%08x\n",
++		    trigger, hotplug_reg, *pin_mask, *long_mask);
 +}
 +
-+void intel_hdmi_set_ddc_pin(struct intel_hdmi *hdmi, u8 pin)
-+{
-+	struct intel_display *display = to_intel_display(hdmi);
-+	struct intel_connector *connector = hdmi->attached_connector;
-+	struct intel_hdmi_ddc *proxy;
-+	struct i2c_adapter *ddc;
-+
-+	if (!connector)
-+		return;
-+
-+	ddc = connector->base.ddc;
-+	if (drm_WARN_ON(display->drm, !intel_hdmi_ddc_is_proxy(ddc)))
-+		return;
-+
-+	proxy = i2c_to_proxy(ddc);
-+	i2c_lock_bus(ddc, I2C_LOCK_SEGMENT);
-+	proxy->gmbus_ddc = pin ? intel_gmbus_get_adapter(display, pin) : NULL;
-+	i2c_unlock_bus(ddc, I2C_LOCK_SEGMENT);
-+}
-+
-+static void unregister_ddc_proxy(struct i2c_adapter *ddc)
-+{
-+	if (!intel_hdmi_ddc_is_proxy(ddc))
-+		return;
-+
-+	i2c_del_adapter(ddc);
-+	kfree(i2c_to_proxy(ddc));
-+}
-+
- bool intel_hdmi_is_frl(u32 clock)
+ void icp_irq_handler(struct intel_display *display, u32 pch_iir)
  {
- 	static const u32 rates[] = { 300000, 600000, 800000, 1000000, 1200000 };
-@@ -1384,7 +1486,7 @@ int intel_hdmi_hdcp_write_an_aksv(struct intel_digital_port *dig_port,
- {
- 	struct intel_display *display = to_intel_display(dig_port);
- 	struct intel_hdmi *hdmi = &dig_port->hdmi;
--	struct i2c_adapter *ddc = hdmi->attached_connector->base.ddc;
-+	struct i2c_adapter *ddc;
- 	int ret;
+ 	u32 ddi_hotplug_trigger = pch_iir & SDE_DDI_HOTPLUG_MASK_ICP;
+@@ -577,10 +655,14 @@ void icp_irq_handler(struct intel_display *display, u32 pch_iir)
  
- 	ret = intel_hdmi_hdcp_write(dig_port, DRM_HDCP_DDC_AN, an,
-@@ -1395,6 +1497,10 @@ int intel_hdmi_hdcp_write_an_aksv(struct intel_digital_port *dig_port,
- 		return ret;
+ 		dig_hotplug_reg = intel_de_rmw_fw(display, SHOTPLUG_CTL_TC, 0, 0);
+ 
+-		intel_get_hpd_pins(display, &pin_mask, &long_mask,
+-				   tc_hotplug_trigger, dig_hotplug_reg,
+-				   display->hotplug.pch_hpd,
+-				   icp_tc_port_hotplug_long_detect);
++		if (DISPLAY_VER(display) >= 35)
++			xe3plpd_tc_hpd_pins(display, &pin_mask, &long_mask,
++					   tc_hotplug_trigger, dig_hotplug_reg);
++		else
++			intel_get_hpd_pins(display, &pin_mask, &long_mask,
++					   tc_hotplug_trigger, dig_hotplug_reg,
++					   display->hotplug.pch_hpd,
++					   icp_tc_port_hotplug_long_detect);
  	}
  
-+	ddc = hdmi_gmbus_ddc(hdmi->attached_connector->base.ddc);
-+	if (!ddc)
-+		return -ENXIO;
+ 	if (pin_mask)
+@@ -994,7 +1076,10 @@ static u32 mtp_tc_hotplug_mask(enum hpd_pin hpd_pin)
+ 
+ static u32 mtp_tc_hotplug_enables(struct intel_encoder *encoder)
+ {
+-	return mtp_tc_hotplug_mask(encoder->hpd_pin);
++	struct intel_display *display = to_intel_display(encoder);
++	enum hpd_pin hw_pin = display->hotplug.pch_pin_map[encoder->hpd_pin];
 +
- 	ret = intel_gmbus_output_aksv(ddc);
- 	if (ret < 0) {
- 		drm_dbg_kms(display->drm, "Failed to output aksv (%d)\n", ret);
-@@ -2572,23 +2678,29 @@ intel_hdmi_set_edid(struct drm_connector *_connector)
- 	struct intel_connector *connector = to_intel_connector(_connector);
- 	struct intel_display *display = to_intel_display(connector);
- 	struct intel_hdmi *intel_hdmi = intel_attached_hdmi(connector);
--	struct i2c_adapter *ddc = connector->base.ddc;
-+	struct i2c_adapter *connector_ddc = connector->base.ddc;
-+	struct i2c_adapter *ddc;
- 	struct ref_tracker *wakeref;
--	const struct drm_edid *drm_edid;
-+	const struct drm_edid *drm_edid = NULL;
- 	bool connected = false;
- 
- 	wakeref = intel_display_power_get(display, POWER_DOMAIN_GMBUS);
- 
--	drm_edid = drm_edid_read_ddc(&connector->base, ddc);
-+	ddc = hdmi_gmbus_ddc(connector_ddc);
-+	if (!ddc)
-+		goto update_edid;
-+
-+	drm_edid = drm_edid_read_ddc(&connector->base, connector_ddc);
- 
- 	if (!drm_edid && !intel_gmbus_is_forced_bit(ddc)) {
- 		drm_dbg_kms(display->drm,
- 			    "HDMI GMBUS EDID read failed, retry using GPIO bit-banging\n");
- 		intel_gmbus_force_bit(ddc, true);
--		drm_edid = drm_edid_read_ddc(&connector->base, ddc);
-+		drm_edid = drm_edid_read_ddc(&connector->base, connector_ddc);
- 		intel_gmbus_force_bit(ddc, false);
- 	}
- 
-+update_edid:
- 	/* Below we depend on display info having been updated */
- 	drm_edid_connector_update(&connector->base, drm_edid);
- 
-@@ -2698,6 +2810,14 @@ static void intel_hdmi_connector_unregister(struct drm_connector *_connector)
- 	intel_connector_unregister(&connector->base);
++	return mtp_tc_hotplug_mask(hw_pin);
  }
  
-+static void intel_hdmi_connector_destroy(struct drm_connector *connector)
-+{
-+	struct i2c_adapter *ddc = connector->ddc;
-+
-+	intel_connector_destroy(connector);
-+	unregister_ddc_proxy(ddc);
-+}
-+
- static const struct drm_connector_funcs intel_hdmi_connector_funcs = {
- 	.detect = intel_hdmi_detect,
- 	.force = intel_hdmi_force,
-@@ -2706,7 +2826,7 @@ static const struct drm_connector_funcs intel_hdmi_connector_funcs = {
- 	.atomic_set_property = intel_digital_connector_atomic_set_property,
- 	.late_register = intel_hdmi_connector_register,
- 	.early_unregister = intel_hdmi_connector_unregister,
--	.destroy = intel_connector_destroy,
-+	.destroy = intel_hdmi_connector_destroy,
- 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
- 	.atomic_duplicate_state = intel_digital_connector_duplicate_state,
- };
-@@ -3055,13 +3175,16 @@ get_encoder_by_ddc_pin(struct intel_encoder *encoder, u8 ddc_pin)
- 	return NULL;
- }
+ static void mtp_ddi_hpd_detection_setup(struct intel_display *display)
+@@ -1096,6 +1181,12 @@ static void _xelpdp_pica_hpd_detection_setup(struct intel_display *display,
+ 	u32 mask = XELPDP_TBT_HOTPLUG_ENABLE |
+ 		XELPDP_DP_ALT_HOTPLUG_ENABLE;
  
--static u8 intel_hdmi_ddc_pin(struct intel_encoder *encoder)
-+static struct i2c_adapter *intel_hdmi_init_ddc(struct intel_encoder *encoder)
++	/*
++	 * North HPD mappings are either identity mappings or disabled, so the
++	 * logical pin passed here can also be used as the HW pin.
++	 *
++	 * TODO: Unify north and PCH HPD mapping handling.
++	 */
+ 	if (!is_xelpdp_pica_hpd_pin(hpd_pin))
+ 		return;
+ 
+@@ -1119,7 +1210,8 @@ static void xelpdp_pica_hpd_detection_setup(struct intel_display *display)
+ 	BUILD_BUG_ON(BITS_PER_TYPE(available_pins) < HPD_NUM_PINS);
+ 
+ 	for_each_intel_encoder(display->drm, encoder)
+-		available_pins |= BIT(encoder->hpd_pin);
++		if (display->hotplug.hpd[encoder->hpd_pin])
++			available_pins |= BIT(encoder->hpd_pin);
+ 
+ 	for_each_hpd_pin(pin)
+ 		_xelpdp_pica_hpd_detection_setup(display, pin, available_pins & BIT(pin));
+@@ -1127,8 +1219,13 @@ static void xelpdp_pica_hpd_detection_setup(struct intel_display *display)
+ 
+ static void xelpdp_hpd_enable_detection(struct intel_encoder *encoder)
  {
- 	struct intel_display *display = to_intel_display(encoder);
- 	struct intel_encoder *other;
- 	const char *source;
- 	u8 ddc_pin;
- 
-+	if (intel_ddi_mgr_is_pool_ddi(display, encoder->port))
-+		return register_ddc_proxy(display, encoder->port);
+-	xelpdp_pica_hpd_enable_detection(encoder);
+-	mtp_hpd_enable_detection(encoder);
++	struct intel_display *display = to_intel_display(encoder);
 +
- 	ddc_pin = intel_bios_hdmi_ddc_pin(encoder->devdata);
- 	source = "VBT";
- 
-@@ -3074,7 +3197,8 @@ static u8 intel_hdmi_ddc_pin(struct intel_encoder *encoder)
- 		drm_dbg_kms(display->drm,
- 			    "[ENCODER:%d:%s] Invalid DDC pin %d\n",
- 			    encoder->base.base.id, encoder->base.name, ddc_pin);
--		return 0;
++	if (display->hotplug.hpd[encoder->hpd_pin])
++		xelpdp_pica_hpd_enable_detection(encoder);
 +
-+		return NULL;
- 	}
- 
- 	other = get_encoder_by_ddc_pin(encoder, ddc_pin);
-@@ -3083,7 +3207,8 @@ static u8 intel_hdmi_ddc_pin(struct intel_encoder *encoder)
- 			    "[ENCODER:%d:%s] DDC pin %d already claimed by [ENCODER:%d:%s]\n",
- 			    encoder->base.base.id, encoder->base.name, ddc_pin,
- 			    other->base.base.id, other->base.name);
--		return 0;
-+
-+		return NULL;
- 	}
- 
- 	drm_dbg_kms(display->drm,
-@@ -3091,7 +3216,7 @@ static u8 intel_hdmi_ddc_pin(struct intel_encoder *encoder)
- 		    encoder->base.base.id, encoder->base.name,
- 		    ddc_pin, source);
- 
--	return ddc_pin;
-+	return intel_gmbus_get_adapter(display, ddc_pin);
++	if (display->hotplug.pch_hpd[encoder->hpd_pin])
++		mtp_hpd_enable_detection(encoder);
  }
  
- void intel_infoframe_init(struct intel_digital_port *dig_port)
-@@ -3143,7 +3268,8 @@ bool intel_hdmi_init_connector(struct intel_digital_port *dig_port,
- 	struct drm_device *dev = intel_encoder->base.dev;
- 	enum port port = intel_encoder->port;
- 	struct cec_connector_info conn_info;
--	u8 ddc_pin;
-+	struct i2c_adapter *ddc;
-+	int ret;
+ static void xelpdp_hpd_irq_setup(struct intel_display *display)
+diff --git a/drivers/gpu/drm/i915/display/intel_hotplug_irq.h b/drivers/gpu/drm/i915/display/intel_hotplug_irq.h
+index 9063bb02a2e9a..9bfa446202b69 100644
+--- a/drivers/gpu/drm/i915/display/intel_hotplug_irq.h
++++ b/drivers/gpu/drm/i915/display/intel_hotplug_irq.h
+@@ -8,6 +8,7 @@
  
- 	drm_dbg_kms(display->drm,
- 		    "Adding HDMI connector on [ENCODER:%d:%s]\n",
-@@ -3158,14 +3284,17 @@ bool intel_hdmi_init_connector(struct intel_digital_port *dig_port,
- 		     intel_encoder->base.name))
- 		return false;
+ #include <linux/types.h>
  
--	ddc_pin = intel_hdmi_ddc_pin(intel_encoder);
--	if (!ddc_pin)
-+	ddc = intel_hdmi_init_ddc(intel_encoder);
-+	if (!ddc)
- 		return false;
++enum hpd_pin;
+ struct intel_display;
+ struct intel_encoder;
  
--	drm_connector_init_with_ddc(dev, connector,
--				    &intel_hdmi_connector_funcs,
--				    DRM_MODE_CONNECTOR_HDMIA,
--				    intel_gmbus_get_adapter(display, ddc_pin));
-+	ret = drm_connector_init_with_ddc(dev, connector, &intel_hdmi_connector_funcs,
-+					  DRM_MODE_CONNECTOR_HDMIA, ddc);
-+	if (ret) {
-+		unregister_ddc_proxy(ddc);
+@@ -27,6 +28,9 @@ void i915_hotplug_interrupt_update_locked(struct intel_display *display,
+ void i915_hotplug_interrupt_update(struct intel_display *display,
+ 				   u32 mask, u32 bits);
+ 
++void intel_hpd_set_pin_sources(struct intel_display *display, enum hpd_pin logical_pin,
++			       enum hpd_pin hw_pin, enum hpd_pin pch_hw_pin);
 +
-+		return false;
-+	}
+ void intel_hpd_enable_detection(struct intel_encoder *encoder);
+ void intel_hpd_irq_setup(struct intel_display *display);
  
- 	drm_connector_helper_add(connector, &intel_hdmi_connector_helper_funcs);
- 
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.h b/drivers/gpu/drm/i915/display/intel_hdmi.h
-index 2abea7b8e0c50..9d93bc4dac597 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.h
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.h
-@@ -16,6 +16,7 @@ struct drm_connector_state;
- struct drm_display_mode;
- struct drm_encoder;
- struct intel_atomic_state;
-+struct i2c_adapter;
- struct intel_connector;
- struct intel_crtc_state;
- struct intel_digital_port;
-@@ -23,6 +24,9 @@ struct intel_encoder;
- struct intel_hdmi;
- union hdmi_infoframe;
- 
-+void intel_hdmi_set_ddc_pin(struct intel_hdmi *hdmi, u8 pin);
-+bool intel_hdmi_ddc_is_proxy(struct i2c_adapter *ddc);
-+
- bool intel_hdmi_init_connector(struct intel_digital_port *dig_port,
- 			       struct intel_connector *intel_connector);
- bool intel_hdmi_compute_has_hdmi_sink(struct intel_encoder *encoder,
 -- 
 2.49.1
 
