@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C1C606A31F
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 10:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B4B606A322
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 10:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EBr/Y5AW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O5cwEN/8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B32910E4CA;
-	Mon,  7 Dec 2026 10:47:31 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5579910F206
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 10:47:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8DD9310F1F6;
+	Mon,  7 Dec 2026 10:47:32 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9592010F20D
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 10:47:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796640444; x=1828176444;
+ t=1796640447; x=1828176447;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=G2L8kRJ5doZnCK8p0hWSLU2Z6paadJ0WRXTd1qcfyBI=;
- b=EBr/Y5AWQPiVlLZx7GSRvT+xvLXc/bFI5/cV6nDN2V4qbR/SHYkhJ5tb
- Xxj2WGRwhEHOlvv6hvoI6p7Ez0x71vEW2DnJ5K7X5NCcQCHpQICkS4j8L
- 5x6qZ4IMWaIJV+nGUPFh9JOhWj+cI+adXI6EAr3vk/lk8aKOncl/c+vab
- E69XkryXxzuq/ihiQ1QH6GiEqPhWtq8I1/ed519trQ07CKcx3MbLbNvDo
- rnEn0dCWoyzrSJSOsDY21m+8Sy+B6mHHafufD4w2d/jcjeqmHx93PEna2
- ynCtt1qPq/fCLExrekhHEyw5b6cbYK6QcfuGduqj6uruddlLrDelEfvEb Q==;
-X-CSE-ConnectionGUID: 1HPLjX4fSPWNsIKrlo724g==
-X-CSE-MsgGUID: 8HvTO07NToSzx4YXRtKg4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5565243"
+ bh=fK2E2DjeWgmDBf1BdaK5e99NUkgCuTYDpY6AEfEX0Bk=;
+ b=O5cwEN/817qEMwHlcOJVdATwQ3ncq5MGG1POaROJek56JYzATSBCuwAg
+ cB47Wl0EPvEKdihUkA9qFTXbXsv/NCN3iTTS026mYjk6foSSOLGrMy6Zu
+ c8NWMcm9ZixXFLqW6mL/JbGe6YH+D/wOiTLuPoPIZ5PgT2LeW33WIDLdu
+ z2lyy0MNcj2MMHy0TOsT1fJ3FEPs2rRdu+Cxr3S8rvUrWGhwOJ/tedlHk
+ TcX0i9cFOuyOWSyu5sH8OyQuS6U6GzZSXCjaUmcLJDDd/cVhgsriVfsD0
+ 6XcMqFYjN0+UC0dmsrVj7BUDp9NPfKJhjC+XMwlrseRERhzEDBpfQ7uhI w==;
+X-CSE-ConnectionGUID: 7VfwANvQSm+sORIIbKVCxw==
+X-CSE-MsgGUID: wJLUJ+BhTmCCWWOUALZo5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5559900"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5565243"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 02:47:19 -0800
-X-CSE-ConnectionGUID: Gavoh2PYSWOx/QYGFX73ow==
-X-CSE-MsgGUID: mML+7xx+QhCwvzXL6q/7ug==
+   d="scan'208";a="5559900"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 02:47:25 -0800
+X-CSE-ConnectionGUID: fkqns5FFQTKaAz691duNmw==
+X-CSE-MsgGUID: droKfqAOQkS7Qgg9OujH9Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15255861"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 02:47:19 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+   d="scan'208";a="14788674"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 02:47:24 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 02:47:18 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 02:47:23 -0800
 Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 02:47:18 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.12) by
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 02:47:23 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.26) by
  edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 02:47:18 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 02:47:23 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lFenAZEGR6NokJJyKNC+hOiA4qAhyuHNLQtUmjfJb0GFbGftRo6SuuWvaHu1CPHtRthCPgmNOAxNLGMZ7b4CGSX+4ypypn+S3XmybRA+8CNWjm1WRnexyASpHxagrho7QjXfC/ZMn8C3y8uwi7IZNQVPsp1Qlpaw2QUpsu5nSXbu2TnItSBf1T8nx7dmdzxBfDijdL+SpbIOXScLMJ2KmLJFuWu/2fSzIntylwIFy8IFzkEfTjVXu9hHVaqAS889kZrMhxE0AP/YMGK7aJoichH76/lFDGs8qhieHHEw4S2e9YOON0u6hM5AvkgL+zo8TYN9ow1/z/rh7QQlrVlm5g==
+ b=tNZod8mrGbq+ylVus9kB654+4oyuFTBNnN2c0k3dD3bcRNpPtO8nQgV+gsmS5sosGEJJ4s6vz2ujYkOAuCQl+0PDbeXhqycYOS+RIQB/W2Z3+DYvHbBzBvnpDpo/fdvnNkrBVAoz8/5nh78dBoJ7y4040uswyR7e4iNdILDQMdSkjhXSzjcKgnLpIf2M5JyAnEa93Y3L7ND6VU+mK8GOAlvNbw1gFGvwaOJ3HTLrZKWAZtLvrkqeGpQ5oy9kQHwms8CecbcazoeB9d8cH3XkfWJVKxtwmQVKxkrSYXeRkfFWHEabskxiFKGLgGBFJKnovMzKFew7MoJmlUEsfs03Dw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G2L8kRJ5doZnCK8p0hWSLU2Z6paadJ0WRXTd1qcfyBI=;
- b=nO1PifD3VbUs/4RGE3+8TREekZQyyOEekFQEfXnPSXksaf40UTUrYtmE4KLvXdHt5Ln8w6qbm4WT8rQ4vc6huLUxzaUGwGlwfBcEgUaSmjSvDqWyq0Z9rxqmZ1IX7TITUbcgfbK9nhDfsB+7gD/lIQ8Vc3DigVJzMFaTe72tWSjXAGTsW3OEnlZ2Ray8YPohbkR29DxP1BBM8xrg5wxM9pN7QJr+dR3hvQZNBSY7oeOtSIlXUatWm8l6uY6Gp/FGYZv2JNnjXDh5Wer2shqy0gOiN+Ur0seljWvIgh0Epedg1fK773xx9p5HqUlkjEo2iELSMQfVnscinL5SGnXk/g==
+ bh=fK2E2DjeWgmDBf1BdaK5e99NUkgCuTYDpY6AEfEX0Bk=;
+ b=IkErj8GIQAn0TDys7wSg3+KpddqmvSfncfK5QdltQQbq68N+1LVcIXjUURzaok78wZavv20xiM3eOXpi3ju6GE34Hb+nnzvfqm00sQhhiZeXBuDO64XC9bO0Waov129HQJczvq62NTk91mWnEyQ05t8QYr9fBkahswwaJ0XLfsrQwEKepgd/aZpTGSVsAU01Z35zdUxeA3m7sQ+uSYPwb64LQc8U4shF0Ga6xFZkSdSc1AMgSRv7Ecr0+cpixMBRPcwYuoPUes17Cj3mZXh6sYdWAA83wLD0m1kfvwVAQXAzbK4RoZkJE/0Lp9lSDfFWiLsODhlQn0cT2HMahR4Czw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,91 +68,91 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by LV8PR11MB8698.namprd11.prod.outlook.com (2603:10b6:408:205::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 10:47:16 +0000
+ 2026 10:47:21 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 10:47:16 +0000
+ 10:47:21 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: Michal Wajdeczko <michal.wajdeczko@intel.com>, Rodrigo Vivi
  <rodrigo.vivi@intel.com>, =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?=
  <piotr.piorkowski@intel.com>
-Subject: [PATCH v1 07/12] drm/xe/pf: Define VGPU profile KLVs
-Date: Mon,  7 Dec 2026 11:46:21 +0100
-Message-Id: <20261207104626.649886-8-piotr.piorkowski@intel.com>
+Subject: [PATCH v1 08/12] drm/xe/guc: Update KLV helpers with driver KLVs
+Date: Mon,  7 Dec 2026 11:46:22 +0100
+Message-Id: <20261207104626.649886-9-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207104626.649886-1-piotr.piorkowski@intel.com>
 References: <20261207104626.649886-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TLZP290CA0002.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::8)
- To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: TL2P290CA0018.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::17) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|LV8PR11MB8698:EE_
-X-MS-Office365-Filtering-Correlation-Id: 841228ad-c8c2-434b-7a7c-08df544f757b
+X-MS-Office365-Filtering-Correlation-Id: 101d90c3-b3bb-4e8d-a205-08df544f78bf
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: W2QXbMwwv3a1kgCTgSmyWiomValXwUSZ6MmQg+SKIisPWqwBibFbv2Z6BxZalkWi0RUv7yoZ2wXwuSCvsvagsT1zAfnzXxigr3aYPN2kOyAtWOsoCO8zr/vb/ph19/y+NKmz6gDNJyLLoyFlhX6cNFXnVzUXrRyBsYn0GEsiRbmBoBQ3suqyl8HhtWfEyD+g7ZfhiDNFH5qAWCwXGB71TtGYuWVYZRhkEE7Vof9gnWVAGxhEksxdlTVDGOsZEFi/w5SEvA9FjCxdTlDb4XexRnWWxWDIoERHbOABj13D/+iRs32kEc7FIy1CoDcX0CSNwe/uC9QuKmXjf73xL6BFSaGL7SotpEGSwqWLytSdYTx68H/cxfJLEGkEi4sr+4MMWhuESMGpbXGKjTRce8hL/NIZbX8i+ZI8a8V7JM7m7LDYqlqsg6YPR3dMeiGfuPDlBLPjfW6NBlxcGz9g7kvUb2SzDyNQYSSNn3AAN0Cnoi0Fdmr93kWMzaj6VcMPEgjY2DYQiHcDaPAeSlbcPCwbEHaooZ0lIFKk88TDC1EfDdckvI3OATxcp/vIZwPds3TFVTvBPPy1dorGCT//II+0TW3Wk2uvnOx2CRBVL+LCde7f2fm4fI6iPu9LjZEPKCNbCJkjwl3V9ati/qa1S+kfBAk7tPvKMgV4NOwFFyVejMg=
+ ARA:13230040|366016|23010399003|1800799024|376014|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: 3fA9e61g4qpF+/EfrDS7P4oCIDZd8LwB3rABIj4Iox6zxdE7GIDonCpjZlEqStWRxuHRIaLga8iRu8MK8yvfYqVsTFk+yfVPT4D2doHHun0mp2MvDOyx78fJlX89r/CvCpj4wKoxux76G7dBpFLu9BEvVHkKzkSF8Eo2NzIiqWzJVHv/RyT8gXNVuex5+8N2yO0HksMOyAEC4JbxvL/TJPzXBYwU7jy0fLcI611XBjDhOvG+yBWQoUtNQl9tYtkgkaxQ3bYVTblu+1Qn12WhmZGM0kDEZuxEVLZE9UJczwWudXQDGcFbIbCeTAa264AW0RaLCvYcZLG8a/sY27BZPcq0Jvgf7cDwaX52O5ImZJTm2SVWqQfdDOHp8zb/lyt/BfbxInMuxhszePjojTAe5WA1LAeLULKKpbT6oWmpMEBGPhFt4Fhe1BjtSCuLtbRcBLlvEz4Z8i7V7XGo39PvQo+UxgUIsYpez7zcH3yyqNxV7pizANksTJyHsd74TloEGNnj6BEMExtDZeZFGPiDznjUmdvc7e4tOqF1JOx7E6i2SpS1GOf8m8dXWVN1yQeIHYpUQ+KCpCKr9kNHGdGP2lJ8vRJ9EU3j/qMaRVWWBfE17BxLRe+fanKhcTn/YozGxRfeOYC3Z2uTa2X37hKS0vr9X3aNGoAm/AnzAz3sNaY=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WDNWcjJiTWk1QWNKcXRRUGI4a2RLWjNLVUhrQ1RBKzI2RUtLYXc5Umk5bE4z?=
- =?utf-8?B?dHJsR0RwOXVMaFZteTI1a2ljWElLRjE5b0xwV3h2RXpZcEliUWZYdWNkaGov?=
- =?utf-8?B?SU9BYlc1N0pBMEJtbnNlSXBJT3hEemtQT1Azc1RJSkRZK2tQak5wMTByOStl?=
- =?utf-8?B?KzVvSjNPTWN0bFVKcmtIN0lIYnVSdkRQbEdOTXA0OWlCUnRYWU9lb1dyc3hU?=
- =?utf-8?B?Q2ZwR0NxY2JPSXJyRFJWMnVEaVdmMTMreTJZMENFZlFDNjVXRmt4TG1UM0Ry?=
- =?utf-8?B?eGNwMUVhS1dteUMwSVZhY3k1RndBQ0NieUo2YXQ5WE9VNzNmRzk2THJ1czYw?=
- =?utf-8?B?alB2V3Q0RGdUUXVoSytIYWYveGdXTHloMGZMcDRDWFoxRk9xL2YrNU5iejI1?=
- =?utf-8?B?VVJQSXdyaXhGNTRDbk1BUGFFb3NqYm93VTQ0ZU5CMnQ4QURNSDFDYkFUZFBJ?=
- =?utf-8?B?ODZKM2VGdzBmKzVMUnVnZk5iMkxQT0FrMFhTYTdpNXA3SnFmTlA0L1BSMTY4?=
- =?utf-8?B?TmFoeGRDM0FTc1lWZS8zSGk2VmMrQURqdDBJTWtTWFN1MGhNYXpCQitHTGxM?=
- =?utf-8?B?K0s0cDFkaENBeXhaTWZpWWJSeVZCSmRFSmtGWlNiVElvVXpCVnhIM1N5VUw5?=
- =?utf-8?B?T2Mxem95NEVMOUQ1ZjZ5TG9LM29mU1ZkcnEyYnYvYVNxWkpGRXdpdG5HZzZT?=
- =?utf-8?B?Tm0vQ2FoR3ZSejgxOS9SS1g1RGE2bU52ckNWZ0x1OGllU3RaKzN4MEtNemkr?=
- =?utf-8?B?eVhMc2tuTHppeVlUKzBsR1l4YTI5TjFycm5HMEUxazhieG0vQ0VmNVZBeWlp?=
- =?utf-8?B?Nyt6N0JZYnN3RElJR3dUSlVhMHVyMnNpY1UycFo5UDAwVXp3VjYzTWpPdi9W?=
- =?utf-8?B?VkZpUEdJek9BdkZEekdGOVNja1lJYjE3R01JWUYxUXMzdGdkR3ZIWDVBcjhr?=
- =?utf-8?B?ZUtGSlB5SXhrd3dMWllZVWxONnN3NHAwSEtBOFpCbG1vRjB2RWlPSncyZWZt?=
- =?utf-8?B?V1phN284aDFzdm40YmRTVjY0THJyZlhUZ2o5VHFQSTBQS0QwUy9MenpaNFdN?=
- =?utf-8?B?UmVsVjJjNzBMbHgwcUhpdy9kbWZ5dmxtT1dweGFEMHNycUFPSUhTdmVtQk5q?=
- =?utf-8?B?M3BweU0weDZEWERvcG5JSEw4VTZqTkoweWZmMVdKSFRCcmJaTjN6b2RoalZY?=
- =?utf-8?B?Nnc5K3FPdG5YWkNPZ1NjWDFYQW05SzVoK0NkcnFyZ3VBSnpMejZ5N2s0S041?=
- =?utf-8?B?ZkJVMHI0aEV1Qk15ZXBXTnRsYUJsT0dUY054elU5WEczVGpwcWRzNlFDeEhx?=
- =?utf-8?B?ZVlFNkIrWDEwNXJyVG9QcWVrSzNQNlpOVmJrSTNoT3lEZnVIZmptZWphanU5?=
- =?utf-8?B?RFdPb2RCZkVxVVkzZnVMaXVWWklWb3htMjZnMVBiYkp5ZlRPL1YxQ0ZFL2kr?=
- =?utf-8?B?RHBDWFVUYnVyZVE1UDBwbDJQYlNBcjkrQXBIVXF5ODFZWTcwbEdWc3VTRXl1?=
- =?utf-8?B?WUJVem5NSG00bXo4R3AwMGVxaUo3cWlPVno5SzB4SVBua1dwMWs5aks3N1N2?=
- =?utf-8?B?eGQwNnhSeVRxZHc3YnAzK2tZL0xUVGVFUjY5Z1cyRWFXbFNndmd4TCtIUUlE?=
- =?utf-8?B?M2h3bThIYlhMVEVBREpQTkQwRWV1MXJuLzdjWUh4OFBBR3hqTGNVQ2hVL3Bo?=
- =?utf-8?B?Mk8zQWZQek0yaHQxU2RzejlTSXBvZVZiOTQ0M0c0V21hWHR2T2ZvekVXREI3?=
- =?utf-8?B?Y0NwU0svTU03dFpEVFJRdGZxZ0svYUEyU3ZnQy8yL2ZaMk5PR1hCeCtOQlRi?=
- =?utf-8?B?MUthTkFZYmtHMDB0Nk14cVkvaUlMNXZucXNkdE9lQkxhdUI4bjg4Y2pSV09w?=
- =?utf-8?B?U1BuVHZJcTVXSlRIc2RnK2hTZE0zcE5XUEtQei94aWlHMHZnMytFVkY4VllD?=
- =?utf-8?B?RE1hdXhEQ2NhUUJPb0lmeDN0YkVyUHVLZldWRkl5TFg2cTdKNlBZK25PTEU3?=
- =?utf-8?B?VnplbzhNcUdGcy8vc3UrREZqbXlReVNIelFtazVFWXFnekRqSVFpSytsUWwz?=
- =?utf-8?B?M0ZIUjRJTlBuOHdpZFNKdmRWZWEySWUzT1lnSy9TeDZqSS9EQ0dVTXdVcXBl?=
- =?utf-8?B?Z1huREdaQ0hacFZ2YU91MTgzQU16SFVLMnpTQ3psQlR2R3BHRlFrQnBWWkZB?=
- =?utf-8?B?R1dLY2lleGJvNzBFb2hJM3MwY3NWcjU4cFRzYmVoUjZKNFoyalZSVkpVMjIv?=
- =?utf-8?B?dStFMGhIeXJyUUw4ZVA5bFZyc0VSUUhWbXprODhNb2UrSG04TEx4M3FRM3hU?=
- =?utf-8?B?aGZMRFhnSGFDSnV3cVlHZDh2SU9lMkNhUENpUEwya3AraVVxaHZyMjRNSVp0?=
- =?utf-8?Q?cFCdh5RH7JdIwupY=3D?=
-X-Exchange-RoutingPolicyChecked: Meu5aQb2STc25lWcgy+ka9vJSMRIRyanS6uBtlX4v2tsoNR4S5SSjaOu2fF+5e5aUTva+1rqKR6bpQH/bLn6+f/5d3HWKrDwVNB5VNJTKHXQYHW+TdJG7aRrXTl9PeYkb+APh43pnKD5hCHTavKUPlhAA5aILV+wMwTMqYDvhdtZfic7lYIIwFuP8/pBt5HuI4auXLC7oL+MdbSXZDEWagFdv5rawGAnU44dZDVhamagX4TUOKy7OJvNQl2ByXkYv6ZOYaSh+tEngfSk5KBk+mJbQuq0s2ZjBxN5MoU3/Z4znAEpZYPcrx7gJlENnzKKNYrPrJm2DU6wNNLDh/IALg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 841228ad-c8c2-434b-7a7c-08df544f757b
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YWxTNHYzcUFGRlVZTzFiZEtBSUhLK1Z5UVR3Z3FlMitkL3J3Nks1M2p0cWxL?=
+ =?utf-8?B?UTlEY0tnQ3ZHd0V1RDVyNkErQVQ1a1NCQndSMWUxRCsydUFIdFF1a2NOWGlt?=
+ =?utf-8?B?b2hyWjVyMjNpOFpuc1JrTCtQUDZKWCtlQ2VZNXVNaXFyTnczazREWW9CL1BX?=
+ =?utf-8?B?Tm1KWjQ0SG9CSkkzcmNpMTRZbW5WL0dxalgzWWZscXdQZGtJZFUzTm93VVRN?=
+ =?utf-8?B?QUxGb3REWlBwYW1QNm9MNHVsZ1JuN25TSmRkZnFGbDFDRXRQMkF3N3FVdTIr?=
+ =?utf-8?B?Nm9WY3NpZXVIdVM0emVKTzNNWndUbWhaZU13OStBekl5Y1NxeHNnTGZxeDJ4?=
+ =?utf-8?B?eDBPM2V0bXNjNEYrNUNmVC94eGZzUEZzd1lIRExCL1U0TEc3MVM4QnVmbmdh?=
+ =?utf-8?B?RlBUNjNwZzF1R2dKaVRtYitweW9jYVAySW40RkFUUE1DdVBLN2lVSGN3ZHRU?=
+ =?utf-8?B?SnNvM0tpQ3ZJNFRad3RzeUEwTkkwdkllWXRrbUtMWEhrSXVuZ1N2cUVCTDZB?=
+ =?utf-8?B?NnNxRms5NGZIZWF1N3U4Y0VYTFhoUEZ0RXBpYWxRSFBNRG52cWZGM1JPZXlY?=
+ =?utf-8?B?VllFZmFvaUFlRXRDamt0YmdFa3cxUklPVmRNa3NiM3I5YUxHM2tWK1o4TzZD?=
+ =?utf-8?B?a3JveCthSFp2b1FySGpIMGdkRTB4dG13MkJKOUo3MU5Lbi9HcHRSSWZBc0Ex?=
+ =?utf-8?B?ZElMMUJIMHBpNlFwbHpQbndSNDZTOFA2cnJjWm5STWY2WlYyNkpNNWRnWXVv?=
+ =?utf-8?B?ZEhLcDZreGIwWmhOSlJhRnBsYWdMYWlkMmtQclJvdTZmRXlCVHNXeE1qZHBm?=
+ =?utf-8?B?MHlnOWZuT3BnNlJWbEpiUmFEbDFPMHRxVFhGUzdGaEJvaVlGQ0FwbWd4VC9i?=
+ =?utf-8?B?U0hCZlMwYktUcDI5MERycE5uVkRLZlFrbFdRTHlrOU41MGhoekxIRUFaeHBG?=
+ =?utf-8?B?dkxQU29majViZzM3TSttOWI2c2VpVERybERxYVp6SldyZFI3MkFMeVJMZnVJ?=
+ =?utf-8?B?azMxNTd2RHFXOGd1cVk4aytPYkRRSGM2S3hsSGtRV0hnQTVoMnpyZ2J4MmdP?=
+ =?utf-8?B?OG90UHc3ViszaVMwaDJoSlZmcWI2ZDRHMEcwQjUyaEJHcFVtOUhyd2wxTE1H?=
+ =?utf-8?B?QVdqaUZ6UjlBMFdYQ0g1ODFtVGJvUnNKZmEzUCs0Y1RTMXFVUUNDZWV6R2g3?=
+ =?utf-8?B?MjE2RFJaekhEQ0Z1N25oaVlVUDFqSWJWbkhhVXoycTdqMWVMOHQ0YVlzaXEx?=
+ =?utf-8?B?aGZKTDA5UVQzU0pGL3JnL0hVUUR6RkdYWUdpNGk3S1J5THZBUytqYVpBSVE0?=
+ =?utf-8?B?bVk1VUU2UFZlb0UxWTJuRFpCZWJRSlZ2aWxMTzhYSUQ3SFl2VXQzZ2N3Z1k1?=
+ =?utf-8?B?dnN3RUxDRURzeDVvUjZzV0k3Z1Q4REQxR1A0TFNXVmI3OWU0eDlDR3hQbjAx?=
+ =?utf-8?B?R0FUN0tSZHQwR284Tm5MWjYwcUJpZkw1bWNuUkZhcEVWd3NsdUNZcFF2YlND?=
+ =?utf-8?B?Zm9qaHhMZkljdkIzd01oQnYrcW1BRWVsc0xOSEowWjRmaXFVOTkvV1ZJdSt1?=
+ =?utf-8?B?K1F4UEk0d2JpZGhHMFh0SGJxSHp1ZGFkZmRrWFV2YTZkbVRSSHBMbDB3Z09j?=
+ =?utf-8?B?d1BnOFBTWkkxRDh6bUc4TXBkWWJTMEFjVWkzNFFENnFFTy9aM3VSM2pwS1NC?=
+ =?utf-8?B?UTYxekM4MWxyQ3UzcnlCSmQyL2xkQnp4TG50V1NvZCtuTjluUjBpOW43c2or?=
+ =?utf-8?B?cDJpYUFZL2lsRFM2N09uMHBjTEFFNE5qZXNDakRYakEwUmFzTEJFWnZ1OEha?=
+ =?utf-8?B?VUdoVGZHK0VwNHNMdHV0L29LTVd1ejRlYUhTRzFsVlR5QnlKcVNReEs4TnQy?=
+ =?utf-8?B?ZGlWRmlQNmFOT1pybE9Md3J1OStRLzFhZHF3eVZzcFBuN0lkWElUZm9rd1pR?=
+ =?utf-8?B?L0VvVTZ5cGJCNE9SQ09oUEF0QjdPelRZYVo1cmxQRFEycWIxYkp4VVd3emFa?=
+ =?utf-8?B?TXIrZm9OMXpKV2FIUkIzUDErM3Y5aXp5MDBCaW5JOG5mY1E5UTZFcFRmd3lz?=
+ =?utf-8?B?c2JrQmoraVpRNVJ4Y0lVYm5xK0ZYSmRxZ1ppV3pjd285TDhqM2xjZGgxckc3?=
+ =?utf-8?B?QkhwNE5tUXRIbkYvM3VpWk9rdmREdnRQeTU1VG5WT1FPcjY4QVkvQ01PZWI5?=
+ =?utf-8?B?TEk1ZUNrd095cmV4TWNGd2xQdElON2ptVjlDb2lBc3kwWjdSOEE5Wmdab0Ix?=
+ =?utf-8?B?ZHM1V044b3V5NFlTSXdLUmo3WjArVUJSbDlJd0tuOXpWQ2VrVU0vK1NUcnVJ?=
+ =?utf-8?B?a1FncEppNUlEY2pkMHdiN2JER3lQakRKSUQvazhLNVhRODF6cmd5MUVxRFNx?=
+ =?utf-8?Q?vML6PStLuQ7nTTzY=3D?=
+X-Exchange-RoutingPolicyChecked: NvJJKvs1/XmyDa2d/KoukQGIN6pWGjHsBH7dIrCrRgoeaunFLuDkp+eGmlRpD8XWAP7PBN6JYeghlAba6OwfiTiNFzSrVmg2y1s035gTaiRgZxWZkNFCcbl97iZ52tL3WuhRw0++8zBj7qo/nIE8viaqL4ke6O6dVy8JgKTsSUMKPBGXCZtFYnzwFYFHnz7OlHiLv4Q6jjhgy167L9yap65XX/yAFLzOaegRqctFxh+gBgQkOykaenWjI4PQIE94ZvZErDLvk4QrIcNLYO6FCHbdfPVIO31dReMsyvfBdq0axzCCxOLekE3XBpi6TJvGD+dNodrWvYFTGAIAO0lZNw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 101d90c3-b3bb-4e8d-a205-08df544f78bf
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:47:16.1133 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:47:21.5958 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: w4qrADWlxEPpW2EPpmmgX2FIPyHAHCjlHw88MaOl8ioezTQi0+GHzyvqkOM5jICtyPMCy+e5UVgkOGZglMT8bX0v/g+7lP7grW1xP7Nqruo=
+X-MS-Exchange-CrossTenant-UserPrincipalName: hsS5xmhUfwoT3PvLb1rkte9nnW9DuaGIMH/TVjNCx3dkXBwEfeWOuJKTMmb1ssLsYLO8mTpZy3EaXJoQXkNPPAzn8ldohnimlNJr7Qmtits=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8698
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -174,92 +174,196 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-The VGPU profile defines set of configuration settings for the PF
-and VFs. We want to store those settings as the stream of KLVs as
-most of these settings are already defined as GuC VF config KLVs.
-
-Since the VGPU profiles blob is an ABI between the driver and the
-tools generating it, define also a blob format version, to be able
-to detect incompatible changes, and a list of the PF PCI device IDs
-for which a profile is applicable, so a single blob can describe
-profiles for a whole family of devices.
+Add recently added KLVs to the xe_guc_klv_key_to_string() helper.
+Also treat the VGPU profile KLVs as group keys, so their content is
+printed recursively. Since printed KLVs may come from the user, limit
+the depth of such recursion to not exhaust the kernel stack.
 
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h | 48 ++++++++++++++++++++-
- 1 file changed, 47 insertions(+), 1 deletion(-)
+ .../drm/xe/tests/xe_guc_klv_helpers_kunit.c   | 19 ++++
+ drivers/gpu/drm/xe/xe_guc_klv_helpers.c       | 90 ++++++++++++++-----
+ 2 files changed, 86 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h b/drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h
-index 3b557e56892a5..c58ebb700f24d 100644
---- a/drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h
-+++ b/drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h
-@@ -11,12 +11,40 @@
- /**
-  * DOC: Xe Driver KLVs
-  *
-- * The Xe driver uses the following keys from the `GuC Reserved KLVs`_ range:
-+ * The Xe driver uses the following keys from the GuC Reserved KLVs range,
-+ * starting from GUC_KLV_RESERVED_RANGE_START:
-  *
-  * _`MIGRATION_KLV_DEVICE_DEVID_KEY` :
-  *      PCI device ID of the migrated VF.
-  * _`MIGRATION_KLV_DEVICE_REVID_KEY` :
-  *      PCI device revision ID of the migrated VF.
-+ *
-+ * _`XE_KLV_VGPU_PROFILE_KEY` :
-+ *      Device VGPU profile KLV group key.
-+ * _`XE_KLV_VGPU_NAME_ID_KEY` :
-+ *      Device VGPU profile identifier string KLV key.
-+ *      The name identifier shall be sequence of up to 15 digits, underscores,
-+ *      lowercase and uppercase Latin letters (without the spaces).
-+ * _`XE_KLV_VGPU_NUM_VFS_KEY` :
-+ *      Number of VFs supported by the VGPU profile (at least 1), but not more
-+ *      than the number of VFs supported by the device.
-+ * _`XE_KLV_VGPU_DESCRIPTION_KEY` :
-+ *      Device VGPU profile description string KLV key.
-+ *      The description shall be up to 255 printable ASCII characters.
-+ * _`XE_KLV_VGPU_PF_CONFIG_KEY` :
-+ *      Physical Function (PF) VGPU configuration KLV group key.
-+ * _`XE_KLV_VGPU_VF_CONFIG_KEY` :
-+ *      Virtual Functions (VF) VGPU configuration KLV group key.
-+ *      It contains the GuC VF configuration KLVs, where GUC_KLV_VF_CFG_GGTT_SIZE
-+ *      is the GGTT size on each tile and GUC_KLV_VF_CFG_LMEM_SIZE is the total
-+ *      VRAM size, split evenly between tiles.
-+ * _`XE_KLV_VGPU_BLOB_VERSION_KEY` :
-+ *      Version of the VGPU profiles blob format, with the major version in
-+ *      bits 31:16 and the minor version in bits 15:0.
-+ * _`XE_KLV_VGPU_DEVIDS_KEY` :
-+ *      PCI device IDs of the PF for which the VGPU profile is applicable,
-+ *      one per dword (1 to 64), with the device ID in bits 15:0 and bits
-+ *      31:16 reserved (must be zero).
-  */
+diff --git a/drivers/gpu/drm/xe/tests/xe_guc_klv_helpers_kunit.c b/drivers/gpu/drm/xe/tests/xe_guc_klv_helpers_kunit.c
+index 4f7c81c9ebb8d..35ac759792d4d 100644
+--- a/drivers/gpu/drm/xe/tests/xe_guc_klv_helpers_kunit.c
++++ b/drivers/gpu/drm/xe/tests/xe_guc_klv_helpers_kunit.c
+@@ -707,8 +707,27 @@ static void test_print(struct kunit *test)
+ 	xe_guc_klv_print(klvs, ARRAY_SIZE(klvs), &p);
+ }
  
- #define MIGRATION_KLV_DEVICE_DEVID_KEY		0xf001u
-@@ -24,4 +52,22 @@
- #define MIGRATION_KLV_DEVICE_REVID_KEY		0xf002u
- #define MIGRATION_KLV_DEVICE_REVID_LEN		1u
- 
-+#define XE_KLV_VGPU_PROFILE_KEY			0xf0c0u
-+#define XE_KLV_VGPU_NAME_ID_KEY			0xf0c1u
-+#define XE_KLV_VGPU_NAME_ID_MAX_LEN		4u /* 4 dwords = max 15 chars + \0 */
-+#define XE_KLV_VGPU_NUM_VFS_KEY			0xf0c2u
-+#define XE_KLV_VGPU_NUM_VFS_LEN			1u
-+#define XE_KLV_VGPU_DESCRIPTION_KEY		0xf0c3u
-+#define XE_KLV_VGPU_DESCRIPTION_MAX_LEN		64u /* 64 dwords = max 255 chars + \0 */
-+#define XE_KLV_VGPU_PF_CONFIG_KEY		0xf0c4u
-+#define XE_KLV_VGPU_VF_CONFIG_KEY		0xf0c5u
-+#define XE_KLV_VGPU_BLOB_VERSION_KEY		0xf0c6u
-+#define XE_KLV_VGPU_BLOB_VERSION_LEN		1u
-+#define   XE_KLV_VGPU_BLOB_VERSION_MAJOR	(0xffffu << 16)
-+#define   XE_KLV_VGPU_BLOB_VERSION_MINOR	(0xffffu << 0)
-+#define XE_KLV_VGPU_DEVIDS_KEY			0xf0c7u
-+#define XE_KLV_VGPU_DEVIDS_MAX_LEN		64u
-+#define   XE_KLV_VGPU_DEVIDS_DEVID		(0xffffu << 0)
-+#define   XE_KLV_VGPU_DEVIDS_MBZ		(0xffffu << 16)
++static void test_print_nested(struct kunit *test)
++{
++	struct drm_printer p = drm_kunit_printer();
++	const unsigned int depth = 1000;
++	unsigned int n;
++	u32 *klvs;
 +
- #endif
++	klvs = kunit_kcalloc(test, depth, sizeof(u32), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, klvs);
++
++	/* deeply nested groups must not exhaust the stack */
++	for (n = 0; n < depth; n++)
++		klvs[n] = PREP_GUC_KLV(TEST_GROUP_KEY, depth - n - 1);
++
++	kunit_activate_static_stub(test, is_group_key, fake_is_group_key);
++	xe_guc_klv_print(klvs, depth, &p);
++}
++
+ static struct kunit_case guc_klv_helpers_test_cases[] = {
+ 	KUNIT_CASE(test_count),
++	KUNIT_CASE(test_print_nested),
+ 	KUNIT_CASE(test_encode_u32),
+ 	KUNIT_CASE(test_encode_u64),
+ 	KUNIT_CASE(test_encode_string),
+diff --git a/drivers/gpu/drm/xe/xe_guc_klv_helpers.c b/drivers/gpu/drm/xe/xe_guc_klv_helpers.c
+index dafb5b74e4509..055ff12206458 100644
+--- a/drivers/gpu/drm/xe/xe_guc_klv_helpers.c
++++ b/drivers/gpu/drm/xe/xe_guc_klv_helpers.c
+@@ -17,7 +17,15 @@
+ static bool is_group_key(u16 key)
+ {
+ 	KUNIT_STATIC_STUB_REDIRECT(is_group_key, key);
+-	return false;
++
++	switch (key) {
++	case XE_KLV_VGPU_PROFILE_KEY:
++	case XE_KLV_VGPU_PF_CONFIG_KEY:
++	case XE_KLV_VGPU_VF_CONFIG_KEY:
++		return true;
++	default:
++		return false;
++	}
+ }
+ 
+ static bool is_reserved_key(u16 key)
+@@ -92,6 +100,24 @@ const char *xe_guc_klv_key_to_string(u16 key)
+ 	case MIGRATION_KLV_DEVICE_REVID_KEY:
+ 		return "migration_revid";
+ 
++	/* VGPU profile KLVs */
++	case XE_KLV_VGPU_PROFILE_KEY:
++		return "vgpu_profile";
++	case XE_KLV_VGPU_NAME_ID_KEY:
++		return "vgpu_name_id";
++	case XE_KLV_VGPU_NUM_VFS_KEY:
++		return "vgpu_num_vfs";
++	case XE_KLV_VGPU_DESCRIPTION_KEY:
++		return "vgpu_description";
++	case XE_KLV_VGPU_PF_CONFIG_KEY:
++		return "vgpu_pf_config";
++	case XE_KLV_VGPU_VF_CONFIG_KEY:
++		return "vgpu_vf_config";
++	case XE_KLV_VGPU_BLOB_VERSION_KEY:
++		return "vgpu_blob_version";
++	case XE_KLV_VGPU_DEVIDS_KEY:
++		return "vgpu_devids";
++
+ 	default:
+ 		if (is_reserved_key(key))
+ 			return "(reserved)";
+@@ -99,27 +125,25 @@ const char *xe_guc_klv_key_to_string(u16 key)
+ 	}
+ }
+ 
+-/**
+- * xe_guc_klv_print_one() - Print single `GuC KLV`_.
+- * @key: KLV key
+- * @len: KLV length (in u32 dwords) of the KLV @value
+- * @value: KLV value (as array of @len u32 dwords)
+- * @p: the &drm_printer
+- *
+- * The buffer may contain more than one KLV.
+- */
+-void xe_guc_klv_print_one(u16 key, u16 len, const u32 *value, struct drm_printer *p)
++/* KLVs to print may come from the user, don't let nested groups exhaust the stack */
++#define KLV_PRINT_MAX_DEPTH	4
++
++static void klv_print(const u32 *klvs, u32 num_dwords, struct drm_printer *p,
++		      unsigned int depth);
++
++static void klv_print_one(u16 key, u16 len, const u32 *value, struct drm_printer *p,
++			  unsigned int depth)
+ {
+ 	const char *name = xe_guc_klv_key_to_string(key);
+ 
+-	if (is_group_key(key)) {
++	if (is_group_key(key) && depth < KLV_PRINT_MAX_DEPTH) {
+ 		struct drm_printer gp = drm_line_printer(p, name, 0);
+ 
+ 		drm_printf(p, "{ key %#06x : group %u dwords } # %s\n",
+ 			   key, len, name);
+ 
+ 		/* print group recursively */
+-		xe_guc_klv_print(value, len, &gp);
++		klv_print(value, len, &gp, depth + 1);
+ 		return;
+ 	}
+ 
+@@ -143,15 +167,8 @@ void xe_guc_klv_print_one(u16 key, u16 len, const u32 *value, struct drm_printer
+ 	}
+ }
+ 
+-/**
+- * xe_guc_klv_print - Print content of the buffer with `GuC KLV`_.
+- * @klvs: the buffer with KLVs
+- * @num_dwords: number of dwords (u32) available in the buffer
+- * @p: the &drm_printer
+- *
+- * The buffer may contain more than one KLV.
+- */
+-void xe_guc_klv_print(const u32 *klvs, u32 num_dwords, struct drm_printer *p)
++static void klv_print(const u32 *klvs, u32 num_dwords, struct drm_printer *p,
++		      unsigned int depth)
+ {
+ 	while (num_dwords >= GUC_KLV_LEN_MIN) {
+ 		u32 key = FIELD_GET(GUC_KLV_0_KEY, klvs[0]);
+@@ -168,7 +185,7 @@ void xe_guc_klv_print(const u32 *klvs, u32 num_dwords, struct drm_printer *p)
+ 			return;
+ 		}
+ 
+-		xe_guc_klv_print_one(key, len, klvs, p);
++		klv_print_one(key, len, klvs, p, depth);
+ 
+ 		klvs += len;
+ 		num_dwords -= len;
+@@ -178,6 +195,33 @@ void xe_guc_klv_print(const u32 *klvs, u32 num_dwords, struct drm_printer *p)
+ 	BUILD_BUG_ON(GUC_KLV_LEN_MIN > 1);
+ }
+ 
++/**
++ * xe_guc_klv_print_one() - Print single `GuC KLV`_.
++ * @key: KLV key
++ * @len: KLV length (in u32 dwords) of the KLV @value
++ * @value: KLV value (as array of @len u32 dwords)
++ * @p: the &drm_printer
++ *
++ * The buffer may contain more than one KLV.
++ */
++void xe_guc_klv_print_one(u16 key, u16 len, const u32 *value, struct drm_printer *p)
++{
++	klv_print_one(key, len, value, p, 0);
++}
++
++/**
++ * xe_guc_klv_print - Print content of the buffer with `GuC KLV`_.
++ * @klvs: the buffer with KLVs
++ * @num_dwords: number of dwords (u32) available in the buffer
++ * @p: the &drm_printer
++ *
++ * The buffer may contain more than one KLV.
++ */
++void xe_guc_klv_print(const u32 *klvs, u32 num_dwords, struct drm_printer *p)
++{
++	klv_print(klvs, num_dwords, p, 0);
++}
++
+ /**
+  * xe_guc_klv_count - Count KLVs present in the buffer.
+  * @klvs: the buffer with KLVs
 -- 
 2.34.1
 
