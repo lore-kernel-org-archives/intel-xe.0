@@ -2,42 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C669606A332
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 07:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C37606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 07:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4PKIunW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VIbNr0Dh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2C3D010E950;
-	Mon,  7 Dec 2026 07:01:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D981D10E950;
- Mon,  7 Dec 2026 07:01:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D7B3A61D23;
- Mon,  7 Dec 2026 07:01:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D901F0093B;
- Mon,  7 Dec 2026 07:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796626867;
- bh=2xYD6tcrMuFdoDvww08boDYjdDawUqBbvY6apwINTHE=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Y4PKIunWfM4Zait0SSur3LPhxRgTgQCW7tq2LHYKbJQaHtGhS96JlXhC+K6CvBpSt
- 6U3GRZKHbHaSK49VdvQzLQAtO8UGRLjy3Ps1IC2LkFFIY7uNcDkhzVdnstcZFLDgdO
- OAAR9maOb4A3bWhhUYRedbuHCHLCVOgQVz2unMy2TTqMe3AAsPBcaUoETZocnqs/kK
- 5gl/++STCX7ImaZeH1ek613otUk3qvvolertmYn05GSAaV61nDg3AAUtskRmp5AqqD
- ZswTtxP8KAudTQifRjqYF/B4UN8WAaKBQpv6au5yv3BwC0BgFC9lCsCixPEeyJ65/K
- SbRX/aSj6XwpA==
-Message-ID: <sashiko-outbox-253436@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/i915/backlight: Convert GOP PWM level to nits for
- VESA luminance
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207064102.1508207-1-suraj.kandpal@intel.com>
-References: <20261207064102.1508207-1-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:01:07 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB8AF10E47A;
+	Mon,  7 Dec 2026 07:31:54 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 52A5510F000;
+ Mon,  7 Dec 2026 07:31:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796628709; x=1828164709;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=2J2TkCP5kz5cKq8hGJAHKqdvrysGsG8XR5jC3eSzBeo=;
+ b=VIbNr0Dh9+R+YDCDywRkD7XLk3im4LarHoCDh5ySsbKXt8lYFfBqEgdf
+ zw/nvs9QwTy/k7Avhl6BcAhPJweC468fAA/CM1ffFfHdfzW+7aA1JkU8j
+ X12hAFzrbbB69q2jY4vB/m0d/0kpxQVqLJ/4/YVdvoO/2S5Ks5Io5EkhE
+ +wD5kx6Xe3/nOrb/1G81sa+ymUFSmjOYWHsY0oeKyLWf30dX18mYe6M4V
+ AYoITTaiFLKs7S3bbzoO2V0bbZTuaYotUuLwdKOfgGGJVKkwrkuNr0tiO
+ aCfJhIsaPnMuFK09p1hwaps0AUCZjKjBg2uoEIRmWP3YVZ8IEDO5Ulkbs g==;
+X-CSE-ConnectionGUID: lo5IO/Z+QzGrxTzpKCeA/w==
+X-CSE-MsgGUID: GEmYfw89QHWXy4yrll5Frg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5541619"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5541619"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 06 Dec 2026 23:31:48 -0800
+X-CSE-ConnectionGUID: fie/BAQLRGaFdtWci+ZpRQ==
+X-CSE-MsgGUID: EWWcQr5FSh6ImMVHhGxVPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14670907"
+Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
+ by fmviesa005.fm.intel.com with ESMTP; 06 Dec 2026 23:31:46 -0800
+From: Animesh Manna <animesh.manna@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: jani.nikula@intel.com, uma.shankar@intel.com,
+ dibin.moolakadan.subrahmanian@intel.com,
+ Animesh Manna <animesh.manna@intel.com>
+Subject: [PATCH 1/2] drm/i915/cmtg: Move CMTG disable conditions into
+ intel_cmtg_disable()
+Date: Mon,  7 Dec 2026 13:00:35 +0530
+Message-ID: <20261207073135.2336240-1-animesh.manna@intel.com>
+X-Mailer: git-send-email 2.43.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,122 +62,81 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/i915: pwm_funcs->setup() skipped so PWM-to-nits always
-  falls back to max
-- [Medium] drm/i915: luminance setup ignores
-  DP_EDP_PANEL_LUMINANCE_CONTROL_ENABLE bit
-- [Low] drm/i915: luminance setup reads PWM level in PRESET and PRODUCT
-  modes
---
+The callers of intel_cmtg_disable() open code the checks for whether
+CMTG is enabled and allowed on the CRTC, and also select the CMTG clock
+before disabling it. These are CMTG internals and are better handled
+in intel_cmtg.c, similar to how intel_dpll_disable() hides its own
+conditions from hsw_crtc_disable().
 
-commit de94dd29f8a5be3caee2fa8a0853ebc593edbf05
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+Move the cmtg.enabled and intel_cmtg_is_allowed() checks along with the
+clock selection into intel_cmtg_disable(), and simplify the callers in
+hsw_crtc_disable() and intel_update_crtc() accordingly. The
+intel_crtc_vrr_enabling() check stays with the caller as it decides
+when CMTG should be disabled during a commit.
 
-drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance
+No functional change intended.
 
-This commit changes VESA luminance backlight setup to read the target
-luminance from DPCD only when the panel is in DPCD control mode, and
-otherwise convert the current GOP PWM level to nits.
+Suggested-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Animesh Manna <animesh.manna@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_cmtg.c    |  4 +++-
+ drivers/gpu/drm/i915/display/intel_display.c | 10 ++--------
+ 2 files changed, 5 insertions(+), 9 deletions(-)
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-> index dc2f0f3088a94..2dc30cc96e58b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-> @@ -534,6 +534,20 @@ static void intel_dp_aux_vesa_disable_backlight(cons=
-t struct drm_connector_state
->  						    intel_backlight_invert_pwm_level(connector, 0));
->  }
-> =20
-> +static u32 intel_dp_aux_vesa_level_from_pwm(struct intel_connector *conn=
-ector, enum pipe pipe)
-> +{
-> +	struct intel_panel *panel =3D &connector->panel;
-> +	u32 level;
-> +
-> +	if (!panel->backlight.pwm_enabled)
-> +		return panel->backlight.max;
-> +
-> +	level =3D intel_backlight_level_from_pwm(connector,
-> +					       panel->backlight.pwm_funcs->get(connector, pipe));
-> +
-> +	return level > panel->backlight.min ? level : panel->backlight.max;
-> +}
+diff --git a/drivers/gpu/drm/i915/display/intel_cmtg.c b/drivers/gpu/drm/i915/display/intel_cmtg.c
+index 3c0f5b2fb2e7..b7f4c4755bf0 100644
+--- a/drivers/gpu/drm/i915/display/intel_cmtg.c
++++ b/drivers/gpu/drm/i915/display/intel_cmtg.c
+@@ -180,9 +180,11 @@ void intel_cmtg_disable(const struct intel_crtc_state *crtc_state)
+ 	enum transcoder cmtg_transcoder = to_cmtg_transcoder(crtc_state->cpu_transcoder);
+ 	u32 clk_sel_clr = 0, interrupt_mask = 0;
+ 
+-	if (!crtc->cmtg.enabled)
++	if (!crtc->cmtg.enabled || !intel_cmtg_is_allowed(crtc_state))
+ 		return;
+ 
++	intel_cmtg_set_clk_select(crtc_state);
++
+ 	if (drm_WARN_ON(display->drm, cmtg_transcoder == INVALID_TRANSCODER))
+ 		return;
+ 
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 19caae633d29..6e0330130b7a 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -1830,10 +1830,7 @@ static void hsw_crtc_disable(struct intel_atomic_state *state,
+ 	 * transcoder and port PLL are torn down in
+ 	 * intel_encoders_post_disable()/intel_dpll_disable().
+ 	 */
+-	if (crtc->cmtg.enabled && intel_cmtg_is_allowed(old_crtc_state)) {
+-		intel_cmtg_set_clk_select(old_crtc_state);
+-		intel_cmtg_disable(old_crtc_state);
+-	}
++	intel_cmtg_disable(old_crtc_state);
+ 
+ 	intel_encoders_post_disable(state, crtc);
+ 
+@@ -7106,11 +7103,8 @@ static void intel_update_crtc(struct intel_atomic_state *state,
+ 	    old_crtc_state->inherited)
+ 		intel_crtc_arm_fifo_underrun(crtc, new_crtc_state);
+ 
+-	if (crtc->cmtg.enabled && intel_crtc_vrr_enabling(state, crtc) &&
+-	    intel_cmtg_is_allowed(new_crtc_state)) {
+-		intel_cmtg_set_clk_select(new_crtc_state);
++	if (intel_crtc_vrr_enabling(state, crtc))
+ 		intel_cmtg_disable(new_crtc_state);
+-	}
+ }
+ 
+ static void intel_old_crtc_state_disables(struct intel_atomic_state *state,
+-- 
+2.43.0
 
-[Severity: Medium]
-Will panel->backlight.pwm_enabled always be false here on standard eDP 1.5
-luminance panels?
-
-drm_edp_backlight_init() sets aux_set and aux_enable from static DPCD
-capabilities, so both are true on typical eDP 1.5 luminance panels even in
-PWM mode.  intel_dp_aux_vesa_setup_backlight() skips pwm_funcs->setup()
-when both are set, leaving pwm_enabled false and PWM ranges uninitialized.
-
-As a result, intel_dp_aux_vesa_level_from_pwm() always returns
-panel->backlight.max, jumping the screen to max brightness at boot.
-Calling pwm_funcs->setup() for GOP PWM readout (falling back to
-panel->backlight.max if setup fails) would let the conversion run.
-
-[ ... ]
-
-> @@ -584,8 +598,13 @@ static int intel_dp_aux_vesa_setup_backlight(struct =
-intel_connector *connector,
->  			panel->backlight.max =3D 512;
->  			panel->backlight.min =3D 0;
->  		}
-> -		panel->backlight.level =3D intel_dp_aux_vesa_get_backlight(connector, =
-0);
-> -		panel->backlight.enabled =3D panel->backlight.level !=3D 0;
-> +		if (current_mode =3D=3D DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD) {
-> +			panel->backlight.level =3D intel_dp_aux_vesa_get_backlight(connector,=
- 0);
-> +			panel->backlight.enabled =3D panel->backlight.level !=3D 0;
-
-[Severity: Medium]
-Is checking current_mode =3D=3D DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD enough to
-tell whether target luminance control is active?
-
-drm_edp_backlight_probe_state() masks DP_EDP_BACKLIGHT_MODE_SET_REGISTER
-with DP_EDP_BACKLIGHT_CONTROL_MODE_MASK, discarding bit 7
-(DP_EDP_PANEL_LUMINANCE_CONTROL_ENABLE).
-
-If GOP leaves the panel in standard DPCD brightness mode with bit 7 clear,
-this still reads DP_EDP_PANEL_TARGET_LUMINANCE_VALUE: a 0 value leaves the
-screen black, and a non-zero default sets panel->backlight.enabled so
-fastboot skips enabling luminance mode and later brightness changes fail.
-
-Separately, on panels with luminance_set && !aux_set,
-drm_edp_backlight_enable() programs DP_EDP_BACKLIGHT_CONTROL_MODE_PWM |
-DP_EDP_PANEL_LUMINANCE_CONTROL_ENABLE, so this check misclassifies an
-already-active luminance backlight as PWM mode.
-
-> +		} else {
-> +			panel->backlight.level =3D intel_dp_aux_vesa_level_from_pwm(connector=
-, pipe);
-> +			panel->backlight.enabled =3D false;
-> +		}
-
-[Severity: Low]
-Should this else branch restrict PWM readout to
-DP_EDP_BACKLIGHT_CONTROL_MODE_PWM?
-
-In DP_EDP_BACKLIGHT_CONTROL_MODE_PRESET or
-DP_EDP_BACKLIGHT_CONTROL_MODE_PRODUCT, if the host PWM controller happens to
-be enabled, this converts an unrelated PWM duty cycle into nits instead of
-falling back to panel->backlight.max as the PWM-only branch below does.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207064102.1508=
-207-1-suraj.kandpal@intel.com?part=3D1
