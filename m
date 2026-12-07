@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1981E606A336
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 19:15:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE60606A339
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 19:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fWj522QP
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kkq7IRh7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D3A4B10F5D8;
-	Mon,  7 Dec 2026 19:15:42 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6FEBD10F5D3;
- Mon,  7 Dec 2026 19:15:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD76710F604;
+	Mon,  7 Dec 2026 19:19:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34DDA10F5E7;
+ Mon,  7 Dec 2026 19:18:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796670937; x=1828206937;
+ t=1796671136; x=1828207136;
  h=date:from:to:cc:subject:message-id:reply-to:references:
- in-reply-to:mime-version;
- bh=9UEpExBjmDm83D3fJ+aOoPzSO5N/iJEAKHuw3PK0cTU=;
- b=fWj522QPGI/nY9I+xU1VqTzicxTE9NWL9GWnDZHUwt/evcey2zih9T2Q
- e/2hOWRoqvqfwYYKKcaqq8pee+MEfYPo/oZ2vA+diakI9QgoykCKJVy1T
- IB02Hlarn3DTg1gXdvUhco6a443ogifMsilyl3DytQWgOsLzRasbIMBqr
- 2++qiYi/F+xO4ofbITjUKKACtviJhEN+10584GTPOER+E/cni5rfHF3Bc
- 41FeaYcW6lwxK9NkGdW3IRJGqJ4D0shwyxOfWarEfZrJ8ICyiQkaL4Q1C
- UKCgGGrctSM1uK4UXhYt6zMHujciWrvxyzOgE1Q5HnUhftx62YpxVk3+G A==;
-X-CSE-ConnectionGUID: xXrNeoIbQl+7JmlR9DTZhw==
-X-CSE-MsgGUID: ixsFWTyHQ/KKunnZrnojbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5487957"
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=yFHOwHWjo5kPU26ji3SMKILgF7FMRUBOageC8Eq7I6A=;
+ b=Kkq7IRh7Kpl13fGdUKqWjI4FZofjrRoRnuU1Un+6gF+Ngrf3bIxloNa9
+ z4vDUaodkyVAHzG3iwUaHRZjLobmkF6O3UKLkGjJENLXlpjN7BRG3DMVq
+ SBqrKNMbUlvPeiBCI7cOhsiZrmxpnooVBolkJ4vuLKLn2FzWyfwUlYFre
+ aUw3X39bJi1pMLNejQtp9eATF2vIDp2rS5QVnDvJaBknAGsbvmXsaVi8V
+ wxmigWTVIBPB436Fj4H1L0hZlxFTKBiA3ml+6y9bjxWT6kYJhfWOi0dPL
+ wwIZ7Xm0LyOE93SF+RfaFJ58fVOlBEKw0i4Misk7MbREoJZmX4incf4bD A==;
+X-CSE-ConnectionGUID: 3oEDYchgTSWOKk2+LOmW1A==
+X-CSE-MsgGUID: pCkPDOgUTDeBeNFR3QrzKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="53708"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5487957"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:15:36 -0800
-X-CSE-ConnectionGUID: FIINTtcPTZOwRLzpDOfX0A==
-X-CSE-MsgGUID: gS3e8bp8QOW0t6y5gGyhqw==
+   d="scan'208";a="53708"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:18:56 -0800
+X-CSE-ConnectionGUID: YRN728FHSbaJujb1TznJoA==
+X-CSE-MsgGUID: +r5xV0QmQwakSJ2rUJLAaQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14582892"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:15:35 -0800
+   d="scan'208";a="14793328"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:18:56 -0800
 Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:15:34 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:18:55 -0800
 Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
  FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:15:34 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.52) by
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:18:55 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.15) by
  edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:15:34 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:18:55 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cPJy3D4ErDoFGm0VFkczY+ZBqUTBBWJlZLO1MEfxEHqSnxJIXS+odR+laJ43ZOO1tbLisBQd+770Z+U8kmAcHNPN/0FSZ7J40osvFMG0h5Ao6Y1vvbjOryBKuxQzUo/53WfglWRQpXDlAXRL66HopbgWx5Pwfqgq/I8gKfPT/eICpqiq7nipdYOB35Lr8aWUOE0oh1/pJkNTU59WgQUSKjjE/KdF6eIAiu0OFvPkPPbZ9gIHbQkOr28mgmUwzmG/cNb+6sqyxcG7bB653mUvkUmJfXJTsOOK5WXnQLtjBzrTiDyEiB8MWM04UQs2etWqaDIN9lzLfP9ACPWd6teOdg==
+ b=AGpPwgyQLXuggPWJbc/IxEkfsKm9hZQlVnaF4A8DB6VBiAbaifjkTTMVyKLXwy3xi4YMLIu/HlaumVVLToir6Z08xZ/mk/QSJ/mrXxNZ6TQkyB4ovvvUc8o0p/lQAOHCTQnSBb4dMGsK+Vk3hPhN24yPXXWaZU8pgrJXrppumniVlP3iQuANlcuUJbYfs1OJsrYAeZLK6IJCna6H5Blq5kV6ouuG6f9FA9954NJ2tuZV9SeumCqPbURfJTDzQu7lOTAGJF10UPqPaDGFqBXhKciPuU4mktKntQOx5pgYtkiq0zE5LOpz0BFC/HPl2uMP6sGC7qgH6TzO68AUOA3qsw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9UEpExBjmDm83D3fJ+aOoPzSO5N/iJEAKHuw3PK0cTU=;
- b=wm0YBcTu1ZECP1w53VMNljBifQcnri1MDzrYtIoV+zkB42ZmQECuAtc7Q8qEUO/LcdZ8QevbFlyGdIRwiHM+yH4FV5Bv6Ztv+68iLFp96uJguwGSpgJJOzOpb27bRGGWCLh/y9ROWsko3JeZbjcHzZ4aGejO9vVn7FXyLHsT7dmWNyhRnqnUsYuDrbitJBA6dUWo4WHYACk2Bb8g0k0tm4LfWmefCo3EOWZtAPijWor/Nly+DB5UeNj2/tkvCSod8L+MgtCrRpfHCgO32u2ZVM031eSF6HudDOPkDr1TXEQc+f2Agzoe2drRrgq0O43fhjIhIwbly1VDObhWCvywJQ==
+ bh=cyFDHtAcPpq0VX7TP/3i+sUIaBtP0PCPtK6yBspTyLo=;
+ b=idXB1FqFqpIf1kzBK8e4yJMvJrPFsirl5H/jA0ZawAFknr31q443MuWXAznpvlk6nwesxGRUaLUKhtT35AD9sBxQ/Kc4WONjl96b0Z+N5FZxqWpGP9DPJh0QS6PJdI/DSLzXiGu92Pw9GYLnnaZQiG9cMN1iKVWJTXUjckwcM90jdbuQbf5nbD3MIfrUfUBsTI0AsajbLPKVu1QkahIHd4URyTaC0DYYBxUJ0IFiN1ck+be7goa2jSZg9YrrFGFai1JpyM+L2VRuFM0hbwG7zF5mz6gy2hj8MXoOvhIBq4MBK4F0tqLiuVfUfSEcO9zOuNVctpvbhNwIPIGXikrPpA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,83 +68,85 @@ Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
  by DS7PR11MB6038.namprd11.prod.outlook.com (2603:10b6:8:75::8) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 19:15:29 +0000
+ 15.21.688.15; Mon, 7 Dec 2026 19:18:52 +0000
 Received: from IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 19:15:28 +0000
-Date: Mon, 7 Dec 2026 21:14:52 +0200
+ 19:18:52 +0000
+Date: Mon, 7 Dec 2026 21:18:47 +0200
 From: Imre Deak <imre.deak@intel.com>
 To: Jani Nikula <jani.nikula@linux.intel.com>
 CC: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH 04/13] drm/xe/display: Distinguish failed system suspend
- recovery
-Message-ID: <axcFrAoWJ6xNWpwv@ideak-desk.lan>
+Subject: Re: [PATCH 11/13] drm/i915/ddi_mgr: Verify and restore DDI
+ allocations after runtime resume
+Message-ID: <axcGl-NDTMSqLamR@ideak-desk.lan>
 References: <20261126100755.1252635-1-imre.deak@intel.com>
- <20261126100755.1252635-5-imre.deak@intel.com>
- <6c6693b410e6ea3ff65cc30fb4f373c9301bcc1e@intel.com>
-Content-Type: text/plain; charset=us-ascii
+ <20261126100755.1252635-12-imre.deak@intel.com>
+ <ba22619bb6a72f0148c62f1ce123fc5c67c37f53@intel.com>
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <6c6693b410e6ea3ff65cc30fb4f373c9301bcc1e@intel.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ba22619bb6a72f0148c62f1ce123fc5c67c37f53@intel.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-X-ClientProxiedBy: GV2PEPF0004678B.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:400::246) To IA3PR11MB9273.namprd11.prod.outlook.com
+X-ClientProxiedBy: GVZP280CA0057.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:271::11) To IA3PR11MB9273.namprd11.prod.outlook.com
  (2603:10b6:208:573::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|DS7PR11MB6038:EE_
-X-MS-Office365-Filtering-Correlation-Id: af183901-f9e6-48e7-af56-08df549673de
+X-MS-Office365-Filtering-Correlation-Id: 0f5de1cf-64bb-4364-8565-08df5496edfd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|1800799024|11063799006|4143699003|6133799003|261009221227099003|261021121427099003|261013131602099003|261009223027099003|261021123027099003|261102123227099003|22082099003|18002099003|56012099006|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Gxnnz+5V70OnyfXGq1V7PcdgUleqRxyoHhOcfc66NxQlpBm4FbDdwsefLlDzIeITkKVGNgw6RPiTjcHwg4CSX5nRB+4A0A5HynWsQTvBp5sJ4xA35rcmt5KaIiDOtl3l9YoLz1exxZB0+j7fy8CMUzFsL/9H9Hle96J6oFBh9FXGfOCu1bqzC3E6VtPlyAHZXas8rBFUe/4ZtJ9NH3PG33bg+wVnhWYYPcSocO1QDJ+jyyjFPsgzYGlH+6ikCUG52GhiowfKKR3/QMPvfY4GWVsbidcTlydxfW/GCgDdZJZv1Pk1CfVs99G6rfN1i+gSlwA/b9KTIp77IYss+GD+JF324VXi1qr2o7z+3cZvRjAUK874shKGlkUnCsBdTZntsxVMpbafkBcZGA9aj2vYpjJFxUKxCMda2Wogpun6jkMYbOnd98YMTj605OjDV2CptHU7JG1lrlSyzVsNwjZCZaa3yL5WysEKGxjKPW+IEpfuFlpoB1aj8hn5EhglYIGFyTS6ScYYjYaKJwTecfRnLM4AFhqKfp7jb/jtJAtnS8ijJ0T2eGTJNm8tTPYfxVB9WhHgWnF25GzqD8c2rx8eniJCpF675Uwc3WfHzMU119LXfuyYWVAE5kTA9Yddebkpj2JXae3xZUkgxBWzZRV/yL3Z9ru2NPt0PN7WBHbTEHk=
+ ARA:13230040|366016|23010399003|376014|1800799024|11063799006|4143699003|261009221227099003|261021121427099003|261009223027099003|261021123027099003|261102123227099003|22082099003|18002099003|56012099006|261022113327099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: W0MhsDlevSgSY0K1dMNJsuiaTprUf+i/56wjIBbiSR/IbJ125vF58vp6d1tSplD0s9a61n8GGpCb3Umh+923lgxkmHwj+t/ejaBeRhvQlAr/1ifo7yk7DjCQCIrYzgOBADrEmQ1sV4S4z1a7bSiUn1rP7gYrpOmm6xRYR3Ru37pKp+8NOe+scvt704mbg3+JgBHWX/xJ+Yl5sneIXOqCF1P6cELw5LKdWddIMiXLwNeBv1mL7qxa0XV8kDYAzCT5kMnt4xW9Oza2RipCASuoKJe+2/R0SyW5iolHkct7GZHDb5CplCwhwB0oocInnHBD70VD/vW+mBobapDC9HqlI54gIatSNKOKm0Qt2OfHOcK43XeYM4q0JvMzA0UJnQFPaal8DpSK1G5M/ElLgQ1YZF08uqcQsqllb2YJyO7jxz/WwPgafev3v5YMwyNJXiXqgDL9j2V6cE2UIkhPY8d4xkiHARANmm52T1lm5qlVq2q7ypBHdxbAkvOiIXx1MjdKGa4fKZ3cCW5rBgrJqh7r2ZPVAgDMklxazpiSm3N7Lj/+AknrAbh6sbJaK+YJj9pmMsWARdpJCSsWH6zmcpzAgiQ4lVfE+Y20lWERmE2qMwXF/uwyQrlzOJGXHCVWBt3/0/kf0a6NeT88GmFw0HaaBDjxrX0lSXCqkUkQqTmUioU=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(6133799003)(261009221227099003)(261021121427099003)(261013131602099003)(261009223027099003)(261021123027099003)(261102123227099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(261009221227099003)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(22082099003)(18002099003)(56012099006)(261022113327099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?XiP7czoAzdJLQ7yxErjQCCdPRV5AjFqU71STH8cwvKDuphL6D9V9u8SLH7DC?=
- =?us-ascii?Q?FNcMPqaxzhxN/5e5jHJBAVWobygzkmTQBD5SA3m38rkq9Z2vsS9rO4t6E7uT?=
- =?us-ascii?Q?9GIzD8QGuRg1AKlJdxiGilhrIcOT3vwkq2/rD4YC1KIRMGDgD69rKprvKHRE?=
- =?us-ascii?Q?H5CHF6G67SnofTNQNNXFFykNorf7dgjm2Au71EI7M/dhYIISdFL+F0mxxKYu?=
- =?us-ascii?Q?FjQNf2eBPgLQzytGK5Vwe6hqASuT3lccoZ8LhRZ0pL5gi4ptVgjq015go+2q?=
- =?us-ascii?Q?tXUplW5xjJ1Xyn7M1+E326vJ0GH+i0lvO6q6aLkKHax7iJVBIFsoPULJfvoP?=
- =?us-ascii?Q?ZX0YiCcZtqAetHXkUYfXgcFdc9IjwTao5/lVIa9TLr1qB7CFR5BtCP5yUHV4?=
- =?us-ascii?Q?vQdGZY2pesnk/+/K1IOlI2Y7dpNLPyJymRK72dqh4fF/x4jlQ1WxtyhBk1r/?=
- =?us-ascii?Q?zucMibsGJV/qlBg/Q2z+ANcuILGwkOa88rmFWFE2mGySbuPsMVr+GnQ+A0aG?=
- =?us-ascii?Q?Y7ytSsQhZojM6ZZCF96/jywcEsxEWKqSL0MuRLqztdIN+8KnKSFJeRLlfpvn?=
- =?us-ascii?Q?5mWXFaO6hvIEoPp2xdRsParXxm0zDRxFc4PjXNTn+INpjAoqixZ23VOM4uox?=
- =?us-ascii?Q?VmPFcr2LtQ7y0v9cPvn1IDPkKjUoEsg2hjKvOwrPoiuhACK+bNr285zLdSzw?=
- =?us-ascii?Q?s1G7ilwLArUKl19R+m+zldNHt81PZSjOIheyavPmQwP0xZ3/TciWbQFjPAa7?=
- =?us-ascii?Q?ZTe9DIIPQ4ZyUVHENsu0ysqmiVIraC6SNi3tN6K0t/jeApbERsho6u30Rvsa?=
- =?us-ascii?Q?OaTz+sNNgIo8g0DXWr6CMzATbeaQiKv6xkiociOyLeDMmkKRmblRpQ7QQxfF?=
- =?us-ascii?Q?zeWqPw0evXsYX10x3bFoxfRXu9BDZ/p5bUV9Vbl2YfILQAHmeuk+Cf2mRD4E?=
- =?us-ascii?Q?0urLw2ERYizOoE6JWcwECcxop/Itjrk87ZGGNLVsbbnEFf1OwidBIrQKHy2X?=
- =?us-ascii?Q?8N1QhH1Cig21u1u1ebwkIxSdzbgDsjmfwDS2Nwl3Kf92mUIXSDJJKTbWbugH?=
- =?us-ascii?Q?QaDxSn6R3tr7dVNoPP6KlmmpBhjftGog0THi2hZOA3h6IHpvl/7gTxARFiAq?=
- =?us-ascii?Q?KRKqOOXKDp7S4vOBF9AvOWqsHWgcWDid79zK333HAOv/yNQ6O+ewuOQr+db8?=
- =?us-ascii?Q?z+VYNBTr1j8m8u04SCPLSllaObGwMlS8bGCWxmIcDQHbXoqUEMhqvXgGvSVA?=
- =?us-ascii?Q?8Vkc1aEF0gJGcJJzcapuG+es3uiDfGQEtmb/ToYjvwEJgTiAT1h2M/+hpbkQ?=
- =?us-ascii?Q?DJrJQKYguhB9Zgqx6sre0AwEJGg9+Zl+jYwOPSWeuAxN6CLRN+UZe7AHXtY3?=
- =?us-ascii?Q?a7PIb5gjHjWTDc+GpodqVfhP+FeU9Mv8DMQqzxhLjq3VwfZFv5IZzvf5mS7o?=
- =?us-ascii?Q?bjkJvP97i5GgrHCB/ZJ2GV52c5A5ZgpTFfhAunYPXuHJBPRo+RLeqi1aelmy?=
- =?us-ascii?Q?zVgo0nDybMrt38F/u1WFDFEdwBEtya+RLPf/wLbZZpLMO50Achdc5D1vJpCn?=
- =?us-ascii?Q?ddMAFDeVtQylRsqiCJ/irWTVObqCXImmgetC57QV3JYlH0dqwO8RnIJ1afHf?=
- =?us-ascii?Q?np/xQPU4d0zAWlTzFqA5SkuvDgxYfcz3gKdWjxtAquLYM1mNQYq4zQow13TB?=
- =?us-ascii?Q?l5v9vBW59kL94ZV0SwztuZ+wpT/gZ2u1QHJprU9H7jCi9702TqMrPGLZwv93?=
- =?us-ascii?Q?S7ZSlfgu5A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: CnC2BfAbq6LcMfeCLYfFmqD64no0QL4etCJ5Vv6LHmgxYM3ljVBM0DNVgfdUKZ9vnxMpDUYBk8zYJ4lauwfw0TqgzD1iZOJoQcNSKatrfce7Zdliz8AwuSCLZadtqv4lqPuDNL2dk/jFiEeLsopo/sHgCiimqTbpEcUe6pmn1C3n8zknp0PsjhO3eG4KOikrRPDacnWFAMVwM5HiBbUmNtbLBZzmFUEuTAM4DPeecXa2GGdxjqge91WRZk7+El967BDUP3eygZAy38eESTL5762785XAtiHFmM9toz6SUnYdS8ToXujS7e6arr7MwLof1YaAul1LlmVdmOlWY8J2Kw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: af183901-f9e6-48e7-af56-08df549673de
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?/loGtaSCqze/EvhzqQcHXI3w4gOyck5J4y2r6oWCHsU1qJCAJdsOaGvE3f?=
+ =?iso-8859-1?Q?lJgCm2VMpadcGccd74xO/8XZWl9urwNZ0lDfsIwn0JdL1Led3TOh7DrO7A?=
+ =?iso-8859-1?Q?3TgcdK96hnHBJY5RHvNaOezUJFZnaV/ZH20BdQyksQi+uXZlNpQUiXL7hg?=
+ =?iso-8859-1?Q?0wluHCamd2ldDz158NFMO+jstRNzUBU8oh7lCEAhXq3H7Zl+QZ6RoIwESP?=
+ =?iso-8859-1?Q?9yhGYaREjvbA2VbUbkFcV0QE7oQ+q4cTrgufHDtakYxl2wJbWWKF99aScd?=
+ =?iso-8859-1?Q?YfpsAeiwNfHUEH2+67FdAfIAPz49cGpfDYg+3DvhZMz9o47UKSoeN/6GgT?=
+ =?iso-8859-1?Q?7X4rh0efYV3EGsBqAQAwd5vvB+k0m2Zqznl+F0lJtCLVoEc5td/yAqkjpM?=
+ =?iso-8859-1?Q?743e0xypognFZXXOebJi86vLCRJvksFgU1gqritikfiLujvUkYAnwK2uhr?=
+ =?iso-8859-1?Q?SjHMNuasnhCzYsOasJWCv7PQz+OG6XhWOt3Se7pgktz/R07zM8C1t8HxVm?=
+ =?iso-8859-1?Q?yYwsEW+xAocB0XwD8Ec9+oxzFjGmLEkbwTwqM52auOzy2Umh2deMnkQD+z?=
+ =?iso-8859-1?Q?pRLK9OIUKB2yXWZPxlA4ueGxESU8mTlM/6PdNlKJQzRz7SR33fbULpwgTW?=
+ =?iso-8859-1?Q?R7HiKgmSuU24mBN8K3N3djcizHtq0Ig5XPax2V4QUFnVwNZ1cO0/Da6fNJ?=
+ =?iso-8859-1?Q?TkfdKc9z8MygXz29+Gud7HsC5VyiuWC0MWwanVgoX0HqlYjlOKvfKcJHIx?=
+ =?iso-8859-1?Q?dE9k7jPBth0J0SPkMCh8IbBz1KRXOmJCwYB5bP+m9t7GPH/hD7SB+h1Tsf?=
+ =?iso-8859-1?Q?w8N0b4FgmJDdc9kCh3SnwB8Uw5eXPbycyuJDTdv4cGhb0Mhjh4rMkzYvgV?=
+ =?iso-8859-1?Q?JA9VUb0kcJ7a6+2RhMmlS5czp9pnvOgyDHgKPlOesMDHXUtZcs4Yk/+jfJ?=
+ =?iso-8859-1?Q?sPygk/1/l6E+eymTAgzftVdVu6bjSILBYSiz1S4uVjfEH2w0hR/Nkxxezn?=
+ =?iso-8859-1?Q?nqwjs1PHbIJPD9EX0I98s39dQ7gYUJC1OuYnSfl7UNvcq/L6DiXa9B4+Pk?=
+ =?iso-8859-1?Q?iJdoDf7P6sfVElVeP1fdhB2Xm36wifEPEqrZOZ4E87kpzZpSVYBQE6c+Qn?=
+ =?iso-8859-1?Q?ltTpNqDCJimShTaYzdgg1mxnXXPTuvr5dRcJmUFDcFBuLMNt+jy55e5SpU?=
+ =?iso-8859-1?Q?QMxCjP8dJ6dq6LAsQHff3KywuUtnRCe9wRSt19pjngsawPbEXjOfDxHnDM?=
+ =?iso-8859-1?Q?cDZvJ3v6/1Nn68HqOD11bguoGuySzjT96WIaBSvL9SPrJBf+I1NxY6XJRf?=
+ =?iso-8859-1?Q?L6LXcvY6g/kK6OQ/HLiWKfGH9uGChvY3sJcKKetOwjYpcpAFtn6qyVakrV?=
+ =?iso-8859-1?Q?zl+uftUJl9Psq2OHZ+7yoQGPz5/LaqaZgTROEqsVOI+6HI403BLVTf1ZrD?=
+ =?iso-8859-1?Q?amG0xRe9eEORdUGboc70h0QaUdLTdOHj+2xUke8A33v/MS/z49a5sMyIbe?=
+ =?iso-8859-1?Q?QuuHqC6sDWjG9eeKwzNL8p/PUObRQERUXQ5OqmqOcO2CS8sfRxOAMlG3a9?=
+ =?iso-8859-1?Q?xof0nHJjeWJf9kwp+GPc38aVd0hMvXHfj498wSJmrK91PNuvyHZ9fRlNSN?=
+ =?iso-8859-1?Q?sujGKBAL600OCTmDrxG2pZa/wTPGHhscARtpHu56Ak7ylwzKVWT0ACncNt?=
+ =?iso-8859-1?Q?LMRN62VDf3ncTM58AmLWczY8lP/5mxfzBVWupRFTbI/aSG4kSyYC33IX52?=
+ =?iso-8859-1?Q?AJxoA3QdsxRwqTRDVXX/CdWGLFnjew8IikfK0bdjUlr4P36kh91V9KJBi+?=
+ =?iso-8859-1?Q?c9NJbn8k/w=3D=3D?=
+X-Exchange-RoutingPolicyChecked: oOQ5axHJBQd0yr8Cld7blRj8KBM8siqk9TneLr3rs1b90oRoh/LWlJ4JzLdxEhB6iwjZ2ON3usD3cuOXMtK1YlyN61Qyi2JgSmVOLnafC1VxxACrUaUWsoVk4Vf1DN6oyfvjTSsqbwIydNA3pIRQ0AjRL4qJ752Y5M/LJPwSFNVUDfT6jRJRLrhGJSFUcb4G5xPdDi9aPX+48WItrA5xoqKFLaFkwHCKi8a3PBItWq5IJVYgo0YP2Nmzdb0rJmhA4V2ZFOY3ZOVXUDrZP/IkyBd6l1BQfomIm8SL8oZJNpqBXLhdOJj2nU55twwhwLQBtVt/bfl5Le/LhGXz0RrSoQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f5de1cf-64bb-4364-8565-08df5496edfd
 X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:15:28.4491 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:18:52.7231 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9mZVUkWHuicUAx57Q/OZcdXv2B/OYDNdbG/Y4yVfmvxO7KC53KxKgI5HZiqsYBxABPpUSF9xBeVNUEcEZYkpAg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: bbeza3HMVL9y/mEjSKAF8+YKpFTbcd7IVn3DZNgkMRq72SvJ1FZtE9Xy3hCSI1/q5T4ERjrLz7EqGz6PFS8Mww==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR11MB6038
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -160,114 +162,390 @@ Reply-To: imre.deak@intel.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 03:22:21PM +0200, Jani Nikula wrote:
+On Thu, Nov 26, 2026 at 03:25:16PM +0200, Jani Nikula wrote:
 > On Thu, 26 Nov 2026, Imre Deak <imre.deak@intel.com> wrote:
-> > A suspend failure before xe_irq_suspend() resumes display while its HPD
-> > interrupts are still enabled. Pass that condition to the display resume
-> > path so a later DDI-pool change can preserve its cached assignments and
-> > HPD source tables on recovery.
+> > Check that the IOM resource pool and recorded legacy PHY assignments are
+> > preserved across runtime suspend. Restore missing legacy assignments to
+> > their original DDIs when those DDIs are free and the PHYs have no other
+> > assignment.
 > >
-> > Normal system resume continues after interrupt reset/postinstall, with HPD
-> > masked until display initialization completes. Document replacing this
-> > distinction with display-only interrupt shutdown/reinitialization once
-> > those hooks are available.
-> 
-> This needs to be the same for i915 and xe. No xe specific stuff, please.
-
-There is no difference introduced by this patchset. The difference
-described above is the possibility already now in xe for system suspend
-to fail and hence the suspend handler resuming in case of a failure.
-This xe system resume happens with display HPD interrupts still enabled
-in case of a system suspend failure, but with display HPD interrupts
-disabled in case of a regular system resume. The DDI mgr resume code
-must take into account the difference in the HPD interrupt enabled
-state.
-
-In xe the suspend failure path should be fixed to call
-xe_display_pm_resume() only with all display interrupts disabled - as
-described by the code comment below as well - which would remove the
-need for the suspend_failed parameter added here, but that's out of
-scope for this patchset, as these changes would be probably needed in
-stable as well.
-
-> 
-> BR,
-> Jani.
-> 
+> > Firmware may reuse a legacy DDI while the device is suspended. Track
+> > allocations that could not be restored separately from the saved routes,
+> > and report their connectors as disconnected until the allocations can
+> > be restored. Reject enabling these connectors, including when the loss
+> > is discovered by the commit's runtime resume, while allowing them to be
+> > detached.
 > >
 > > Signed-off-by: Imre Deak <imre.deak@intel.com>
 > > ---
-> >  drivers/gpu/drm/xe/display/xe_display.c | 7 ++++++-
-> >  drivers/gpu/drm/xe/display/xe_display.h | 4 ++--
-> >  drivers/gpu/drm/xe/xe_device.c          | 4 ++--
-> >  3 files changed, 10 insertions(+), 5 deletions(-)
+> >  drivers/gpu/drm/i915/display/intel_ddi_mgr.c  | 123 ++++++++++++++++++
+> >  drivers/gpu/drm/i915/display/intel_ddi_mgr.h  |   2 +
+> >  drivers/gpu/drm/i915/display/intel_display.c  |  12 +-
+> >  .../drm/i915/display/intel_display_driver.c   |   3 +
+> >  drivers/gpu/drm/i915/display/intel_tc.c       |  33 ++++-
+> >  drivers/gpu/drm/xe/display/xe_display.c       |   3 +
+> >  6 files changed, 174 insertions(+), 2 deletions(-)
 > >
+> > diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> > index 236146a37fc34..8f32e7c8dff27 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> > @@ -1,6 +1,7 @@
+> >  // SPDX-License-Identifier: MIT
+> >  /* Copyright © 2026 Intel Corporation */
+> >  
+> > +#include <linux/compiler.h>
+> >  #include <linux/iopoll.h>
+> >  #include <linux/seq_buf.h>
+> >  #include <linux/string.h>
+> > @@ -45,6 +46,7 @@ struct intel_ddi_mgr {
+> >  	struct intel_ddi_route route[INTEL_DDI_MGR_NUM_PORTS];
+> >  	u8 ddc_pin[INTEL_DDI_MGR_NUM_PORTS];
+> >  	u8 pool_ddi_mask;
+> > +	u8 disabled_ddi_mask;
+> >  	u8 legacy_phy_mask;
+> >  	u16 ddc_pins;
+> >  	bool has_hdmi;
+> > @@ -101,6 +103,16 @@ bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi)
+> >  		display->ddi_mgr->pool_ddi_mask & BIT(ddi - PORT_TC1);
+> >  }
+> >  
+> > +bool intel_ddi_mgr_is_ddi_disabled(struct intel_display *display, enum port ddi)
+> > +{
+> > +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+> > +
+> > +	if (!mgr || ddi < PORT_TC1 || ddi > PORT_TC4)
+> > +		return false;
+> > +
+> > +	return READ_ONCE(mgr->disabled_ddi_mask) & BIT(ddi - PORT_TC1);
+> > +}
+> > +
+> >  bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display)
+> >  {
+> >  	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+> > @@ -165,6 +177,9 @@ bool intel_ddi_mgr_aux_available(struct intel_encoder *encoder)
+> >  {
+> >  	struct intel_display *display = to_intel_display(encoder);
+> >  
+> > +	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
+> > +		return false;
+> > +
+> >  	if (!intel_ddi_mgr_is_pool_ddi(display, encoder->port))
+> >  		return true;
+> >  
+> > @@ -193,6 +208,9 @@ bool intel_ddi_mgr_connector_available(struct intel_connector *connector)
+> >  		return true;
+> >  
+> >  	encoder = &dig_port->base;
+> > +	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
+> > +		return false;
+> > +
+> >  	if (connector->base.connector_type == DRM_MODE_CONNECTOR_HDMIA)
+> >  		return intel_ddi_mgr_is_legacy_pool_encoder(encoder) &&
+> >  			(intel_bios_encoder_supports_hdmi(encoder->devdata) ||
+> > @@ -822,6 +840,111 @@ static void update_hpd_sources(struct intel_display *display)
+> >  	}
+> >  }
+> >  
+> > +static u8 legacy_ddi_mismatch_mask(const struct intel_ddi_mgr *mgr, u32 resources)
+> > +{
+> > +	u8 ddi_mask = 0;
+> > +	int ddi;
+> > +
+> > +	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
+> > +		const struct intel_ddi_route *route = &mgr->route[ddi];
+> > +
+> > +		if (!(mgr->pool_ddi_mask & BIT(ddi)) ||
+> > +		    route->mode != INTEL_DDI_ROUTE_LEGACY)
+> > +			continue;
+> > +
+> > +		if (IOM_DDI_CONSUMER_GET(resources, ddi) !=
+> > +		    IOM_DDI_CONSUMER_PHY(route->phy))
+> > +			ddi_mask |= BIT(ddi);
+> > +	}
+> > +
+> > +	return ddi_mask;
+> > +}
+> > +
+> > +static u32 restore_legacy_allocations(struct intel_display *display, u32 resources)
+> > +{
+> > +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+> > +	u32 new_resources = resources;
+> > +	u32 readback;
+> > +	int ddi, slot;
+> > +
+> > +	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
+> > +		const struct intel_ddi_route *route = &mgr->route[ddi];
+> > +		u32 consumer = IOM_DDI_CONSUMER_GET(resources, ddi);
+> > +
+> > +		if (!(mgr->pool_ddi_mask & BIT(ddi)) || route->mode != INTEL_DDI_ROUTE_LEGACY)
+> > +			continue;
+> > +
+> > +		if (consumer != IOM_DDI_CONSUMER_FREE)
+> > +			continue;
+> > +
+> > +		for (slot = 0; slot < IOM_DDI_NUM_SLOTS; slot++)
+> > +			if (IOM_DDI_CONSUMER_GET(resources, slot) ==
+> > +			    IOM_DDI_CONSUMER_PHY(route->phy))
+> > +				break;
+> > +
+> > +		if (slot < IOM_DDI_NUM_SLOTS)
+> > +			continue;
+> > +
+> > +		new_resources |= IOM_DDI_CONSUMER(ddi, IOM_DDI_CONSUMER_PHY(route->phy));
+> > +	}
+> > +
+> > +	if (new_resources == resources)
+> > +		return resources;
+> > +
+> > +	intel_de_write(display, IOM_DP_RESOURCE_MNG, new_resources);
+> > +	readback = intel_de_read(display, IOM_DP_RESOURCE_MNG);
+> > +	if (readback != new_resources)
+> > +		drm_err(display->drm,
+> > +			"DDIMGR: DDI restore mismatch: requested 0x%08x, read 0x%08x\n",
+> > +			new_resources, readback);
+> > +
+> > +	return readback;
+> > +}
+> > +
+> > +void intel_ddi_mgr_verify_state(struct intel_display *display)
+> > +{
+> > +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+> > +	u8 old_disabled_ddi_mask, disabled_ddi_mask;
+> > +	u32 resources;
+> > +	int err;
+> > +
+> > +	if (!intel_ddi_mgr_is_enabled(mgr))
+> > +		return;
+> > +
+> > +	old_disabled_ddi_mask = READ_ONCE(mgr->disabled_ddi_mask);
+> > +
+> > +	err = iom_lock(display);
+> > +	if (err)
+> > +		return;
+> > +
+> > +	resources = intel_de_read(display, IOM_DP_RESOURCE_MNG);
+> > +	verify_ddi_counts(display, resources);
+> > +
+> > +	err = verify_ddi_pool(display, resource_to_pool_ddi_mask(resources));
+> > +	if (err)
+> > +		goto out;
+> > +
+> > +	if (!legacy_ddi_mismatch_mask(mgr, resources))
+> > +		goto out;
+> > +
+> > +	drm_dbg_kms(display->drm,
+> > +		    "DDIMGR: Legacy DDI allocations changed during runtime suspend: 0x%08x\n",
+> > +		    resources);
+> > +
+> > +	resources = restore_legacy_allocations(display, resources);
+> > +
+> > +out:
+> > +	iom_unlock(display);
+> > +
+> > +	disabled_ddi_mask = legacy_ddi_mismatch_mask(mgr, resources);
+> > +	if (disabled_ddi_mask == old_disabled_ddi_mask)
+> > +		return;
+> > +
+> > +	WRITE_ONCE(mgr->disabled_ddi_mask, disabled_ddi_mask);
+> > +	drm_dbg_kms(display->drm, "DDIMGR: Disabled DDIs: 0x%02x -> 0x%02x\n",
+> > +		    old_disabled_ddi_mask, disabled_ddi_mask);
+> > +}
+> > +
+> >  static int init_ddi_resource(struct intel_display *display, int ddi)
+> >  {
+> >  	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+> > diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
+> > index db10d0e8b3a97..fddd69564b84d 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
+> > +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
+> > @@ -14,8 +14,10 @@ struct intel_display;
+> >  struct intel_encoder;
+> >  
+> >  void intel_ddi_mgr_init(struct intel_display *display);
+> > +void intel_ddi_mgr_verify_state(struct intel_display *display);
+> >  
+> >  bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi);
+> > +bool intel_ddi_mgr_is_ddi_disabled(struct intel_display *display, enum port ddi);
+> >  bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display);
+> >  bool intel_ddi_mgr_is_legacy_pool_encoder(struct intel_encoder *encoder);
+> >  bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encoder);
+> > diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+> > index 19caae633d29f..1c03e801e21cd 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_display.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> > @@ -68,6 +68,7 @@
+> >  #include "intel_cursor_regs.h"
+> >  #include "intel_cx0_phy.h"
+> >  #include "intel_ddi.h"
+> > +#include "intel_ddi_mgr.h"
+> >  #include "intel_de.h"
+> >  #include "intel_dip.h"
+> >  #include "intel_display_driver.h"
+> > @@ -6812,7 +6813,16 @@ int intel_atomic_check(struct drm_device *dev,
+> >  
+> >  static int intel_atomic_prepare_commit(struct intel_atomic_state *state)
+> >  {
+> > -	int ret;
+> > +	struct drm_connector *connector;
+> > +	struct drm_connector_state *conn_state;
+> > +	int i, ret;
+> > +
+> > +	/* Runtime resume may have invalidated a DDI after atomic check. */
+> > +	for_each_new_connector_in_state(&state->base, connector, conn_state, i) {
+> > +		if (conn_state->crtc &&
+> > +		    !intel_ddi_mgr_connector_available(to_intel_connector(connector)))
+> > +			return -ENODEV;
+> > +	}
+> >  
+> >  	ret = drm_atomic_helper_prepare_planes(state->base.dev, &state->base);
+> >  	if (ret < 0)
+> > diff --git a/drivers/gpu/drm/i915/display/intel_display_driver.c b/drivers/gpu/drm/i915/display/intel_display_driver.c
+> > index c13471a5a10e7..b018608eae032 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_display_driver.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_display_driver.c
+> > @@ -30,6 +30,7 @@
+> >  #include "intel_crtc.h"
+> >  #include "intel_cursor.h"
+> >  #include "intel_dbuf_bw.h"
+> > +#include "intel_ddi_mgr.h"
+> >  #include "intel_de.h"
+> >  #include "intel_display_clock_gating.h"
+> >  #include "intel_display_core.h"
+> > @@ -962,6 +963,8 @@ void intel_display_driver_pm_runtime_resume_early(struct intel_display *display)
+> >  /* after irq resume */
+> >  void intel_display_driver_pm_runtime_resume(struct intel_display *display)
+> >  {
+> > +	intel_ddi_mgr_verify_state(display);
+> > +
+> >  	/*
+> >  	 * On VLV/CHV display interrupts are part of the display
+> >  	 * power well, so hpd is reinitialized from there. For
+> > diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
+> > index f878494bcb388..e01f367007424 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_tc.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_tc.c
+> > @@ -10,6 +10,7 @@
+> >  #include "intel_atomic.h"
+> >  #include "intel_cx0_phy_regs.h"
+> >  #include "intel_ddi.h"
+> > +#include "intel_ddi_mgr.h"
+> >  #include "intel_de.h"
+> >  #include "intel_display.h"
+> >  #include "intel_display_driver.h"
+> > @@ -1173,6 +1174,17 @@ static void xelpdp_tc_phy_get_hw_state(struct intel_tc_port *tc)
+> >  
+> >  	tc_cold_wref = __tc_cold_block(tc, &domain);
+> >  
+> > +	if (intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port)) {
+> > +		tc->mode = TC_PORT_DISCONNECTED;
+> > +		drm_dbg_kms(display->drm,
+> > +			    "Port %s: skipping PHY readout, legacy DDI allocation unavailable\n",
+> > +			    tc->port_name);
+> > +
+> > +		__tc_cold_unblock(tc, domain, tc_cold_wref);
+> > +
+> > +		return;
+> > +	}
+> > +
+> >  	tc->mode = tc_phy_get_current_mode(tc);
+> >  	if (tc->mode != TC_PORT_DISCONNECTED) {
+> >  		tc->lock_wakeref = tc_cold_block(tc);
+> > @@ -1195,6 +1207,8 @@ static void xelpdp_tc_phy_get_hw_state(struct intel_tc_port *tc)
+> >  
+> >  static bool xelpdp_tc_phy_connect(struct intel_tc_port *tc, int required_lanes)
+> >  {
+> > +	struct intel_display *display = to_intel_display(tc->dig_port);
+> > +
+> >  	tc->lock_wakeref = tc_cold_block(tc);
+> >  
+> >  	if (tc->mode == TC_PORT_TBT_ALT) {
+> > @@ -1203,6 +1217,10 @@ static bool xelpdp_tc_phy_connect(struct intel_tc_port *tc, int required_lanes)
+> >  		return true;
+> >  	}
+> >  
+> > +	/* AUX transfers and modesets reject DDIs without their legacy allocation. */
+> > +	if (intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port))
+> > +		return true;
+> > +
+> >  	if (!xelpdp_tc_phy_enable_tcss_power(tc, true))
+> >  		goto out_unblock_tccold;
+> >  
+> > @@ -1227,6 +1245,14 @@ static bool xelpdp_tc_phy_connect(struct intel_tc_port *tc, int required_lanes)
+> >  
+> >  static void xelpdp_tc_phy_disconnect(struct intel_tc_port *tc)
+> >  {
+> > +	struct intel_display *display = to_intel_display(tc->dig_port);
+> > +
+> > +	if (intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port)) {
+> > +		tc_cold_unblock(tc, fetch_and_zero(&tc->lock_wakeref));
+> > +
+> > +		return;
+> > +	}
+> > +
+> >  	switch (tc->mode) {
+> >  	case TC_PORT_LEGACY:
+> >  	case TC_PORT_DP_ALT:
+> > @@ -1733,6 +1759,9 @@ bool intel_tc_port_connected(struct intel_encoder *encoder)
+> >  
+> >  	drm_WARN_ON(display->drm, !intel_tc_port_ref_held(dig_port));
+> >  
+> > +	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
+> > +		return false;
+> > +
+> >  	if (tc->mode != TC_PORT_DISCONNECTED)
+> >  		mask = BIT(tc->mode);
+> >  
+> > @@ -1880,7 +1909,9 @@ static void __intel_tc_port_lock(struct intel_tc_port *tc,
+> >  					  false);
+> >  
+> >  	drm_WARN_ON(display->drm, tc->mode == TC_PORT_DISCONNECTED);
+> > -	drm_WARN_ON(display->drm, tc->mode != TC_PORT_TBT_ALT && !tc_phy_is_owned(tc));
+> > +	drm_WARN_ON(display->drm,
+> > +		    !intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port) &&
+> > +		    tc->mode != TC_PORT_TBT_ALT && !tc_phy_is_owned(tc));
+> >  }
+> >  
+> >  void intel_tc_port_lock(struct intel_digital_port *dig_port)
 > > diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe/display/xe_display.c
-> > index 0236f69a0f883..f757cfad4bd6e 100644
+> > index f757cfad4bd6e..b36a7cc83420d 100644
 > > --- a/drivers/gpu/drm/xe/display/xe_display.c
 > > +++ b/drivers/gpu/drm/xe/display/xe_display.c
-> > @@ -286,7 +286,12 @@ void xe_display_pm_resume_early(struct xe_device *xe)
-> >  	intel_display_driver_pm_resume_early(display);
-> >  }
+> > @@ -13,6 +13,7 @@
+> >  #include <drm/intel/display_member.h>
+> >  #include <drm/intel/display_parent_interface.h>
 > >  
-> > -void xe_display_pm_resume(struct xe_device *xe)
-> > +/*
-> > + * FIXME: Disable display-only interrupts at the end of xe_display_pm_suspend()
-> > + * and reinitialize them here, including failed-suspend recovery. That would
-> > + * remove the need to distinguish recovery without an interrupt reset.
-> > + */
-> > +void xe_display_pm_resume(struct xe_device *xe, bool suspend_failed)
-> >  {
-> >  	struct intel_display *display = xe->display;
+> > +#include "intel_ddi_mgr.h"
+> >  #include "intel_display.h"
+> >  #include "intel_display_core.h"
+> >  #include "intel_display_device.h"
+> > @@ -340,6 +341,8 @@ static void xe_display_disable_d3cold(struct xe_device *xe)
 > >  
-> > diff --git a/drivers/gpu/drm/xe/display/xe_display.h b/drivers/gpu/drm/xe/display/xe_display.h
-> > index 6c580d9593b03..79f94be0cfb65 100644
-> > --- a/drivers/gpu/drm/xe/display/xe_display.h
-> > +++ b/drivers/gpu/drm/xe/display/xe_display.h
-> > @@ -41,7 +41,7 @@ void xe_display_irq_postinstall(struct xe_device *xe);
-> >  void xe_display_pm_suspend(struct xe_device *xe);
-> >  void xe_display_pm_suspend_late(struct xe_device *xe);
-> >  void xe_display_pm_resume_early(struct xe_device *xe);
-> > -void xe_display_pm_resume(struct xe_device *xe);
-> > +void xe_display_pm_resume(struct xe_device *xe, bool suspend_failed);
-> >  void xe_display_pm_runtime_suspend(struct xe_device *xe);
-> >  void xe_display_pm_runtime_suspend_late(struct xe_device *xe);
-> >  void xe_display_pm_runtime_resume_early(struct xe_device *xe);
-> > @@ -80,7 +80,7 @@ static inline void xe_display_irq_postinstall(struct xe_device *xe) {}
-> >  static inline void xe_display_pm_suspend(struct xe_device *xe) {}
-> >  static inline void xe_display_pm_suspend_late(struct xe_device *xe) {}
-> >  static inline void xe_display_pm_resume_early(struct xe_device *xe) {}
-> > -static inline void xe_display_pm_resume(struct xe_device *xe) {}
-> > +static inline void xe_display_pm_resume(struct xe_device *xe, bool suspend_failed) {}
-> >  static inline void xe_display_pm_runtime_suspend(struct xe_device *xe) {}
-> >  static inline void xe_display_pm_runtime_suspend_late(struct xe_device *xe) {}
-> >  static inline void xe_display_pm_runtime_resume_early(struct xe_device *xe) {}
-> > diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-> > index 36693df655941..884a2be28c17b 100644
-> > --- a/drivers/gpu/drm/xe/xe_device.c
-> > +++ b/drivers/gpu/drm/xe/xe_device.c
-> > @@ -1464,7 +1464,7 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
-> >  	return 0;
+> >  	intel_dmc_resume(display);
 > >  
-> >  err_display:
-> > -	xe_display_pm_resume(xe);
-> > +	xe_display_pm_resume(xe, true);
-> >  	xe_pxp_pm_resume(xe->pxp);
-> >  	return err;
-> >  }
-> > @@ -1543,7 +1543,7 @@ int xe_device_resume(struct xe_device *xe, bool flr)
-> >  		 * Try to bring up display before bailing from GT resume failure,
-> >  		 * so we don't leave the user clueless with a blank screen.
-> >  		 */
-> > -		xe_display_pm_resume(xe);
-> > +		xe_display_pm_resume(xe, false);
-> >  		if (err)
-> >  			return err;
+> > +	intel_ddi_mgr_verify_state(display);
+> 
+> The direction *must* be to add all of this stuff to display, not diverge
+> i915 and xe more.
+
+The reason for keeping it separate is the same as in the next patch.
+There moving the display parts to display code would need to change the
+order of calls wrt. GEM at least, which I consider out-of-scope for this
+patchset; the changes in this patchset may be needed in stable as well.
+
+I added the TODO: code comment based on the above and corresponding to
+the one in the next patch here as well.
+
+> 
+> 
+> > +
+> >  	if (intel_display_device_present(display))
+> >  		drm_mode_config_reset(&xe->drm);
 > 
 > -- 
 > Jani Nikula, Intel
