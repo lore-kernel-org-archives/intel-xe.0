@@ -2,41 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E316606A321
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 09:22:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B2F606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 09:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYRtUtza
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw+EAJj7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FA6610E46A;
-	Mon,  7 Dec 2026 09:22:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A5B810E17E;
+	Mon,  7 Dec 2026 09:37:14 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87E4B10E491
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 09:22:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B66510EAA6
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 09:37:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 43B494444F;
- Mon,  7 Dec 2026 09:22:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A291F0093B;
- Mon,  7 Dec 2026 09:22:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2BE0E419D4;
+ Mon,  7 Dec 2026 09:37:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C4F1F00A12;
+ Mon,  7 Dec 2026 09:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796635325;
- bh=HCb8cDlTcccYJqqhO7DwlsN+tI/37LpLG3k302VH6xo=;
+ s=k20260515; t=1796636227;
+ bh=obkvpQZCrN1ZCx0AW0Qe3x9iKvYCt0gLdGuHNx9a4qY=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=oYRtUtza4yolSH5MZWGn+RV4MabN5HoNnLXlNJEMgDKFH5LZsPreyVGWhUijmoGcY
- c3ql6fr7yVQocI2YWBZt4f7VXv1PI4x0XzgYPKEkBO4cc8aykMWtl6A92qRMgdCnJc
- q5UFWfBiil8mjOk5e7c3bO7Gk5uSPtmgb+1XMjCwLQBHaNtmOHmNWXGTGITEgBEo3X
- Jjc+k+Jx6dhXlQJQeNU/cQJ5vCQoerxdmCkDNc3cc0vT9Bw/5ugxKHvLwREkTNosoQ
- wSCr/19FbJ152PjVLpv0jurqy8ZYTVPr27wL4PIopWI0ruXYqCR+OycSNIOTaOsO3P
- MnxyoR2Ro44LA==
-Message-ID: <sashiko-outbox-253685@kernel.org>
+ b=hw+EAJj7D3Cuxn3wgKk0zkJIhvx6kXqo8oSnjFgk9DhHcW3sbmhWSDMjYVevTJ0WW
+ bKISftDENivtuHl1lcOUan5yRlQ62b9IKcpiRFvFryY3dHcpE26CMksG+FuwhhiES5
+ aOAIn4j3XR/NbPplPia2+HUq3r7l3w3d2nHv9odcpPne/heo9XhsulC0IOY0VCoIIg
+ 8/QMz3ep6xOmQyDHm6F2XlpReWeTGpW85eUB9w9FI4yPLjCfGNhz0ae48KYvZlF09W
+ KPhEZIY+NWgULnHHNPPItsMvdd+Flv0PEKYI2SiRJQI1wrpmBVzeJAfEfphT76Dzhz
+ goB1z2iUhstBA==
+Message-ID: <sashiko-outbox-253704@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe/hwmon: Add temporary workaround for incorrect
- PWM values from PMT
-To: "Karthik Poosa" <karthik.poosa@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207091139.3980515-1-karthik.poosa@intel.com>
-References: <20261207091139.3980515-1-karthik.poosa@intel.com>
+Subject: Re: [PATCH v4 4/4] drm/xe/ras: Skip reports for repeated DB-ECC errors
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261207091620.2425242-10-mallesh.koujalagi@intel.com>
+References: <20261207091620.2425242-6-mallesh.koujalagi@intel.com>
+ <20261207091620.2425242-10-mallesh.koujalagi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:22:04 +0000
+Date: Mon, 07 Dec 2026 09:37:06 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,80 +49,110 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/xe/hwmon: unversioned pwm /=3D 2 workaround in
-  xe_hwmon_get_pwm_from_pmt()
-- [Low] drm/xe/hwmon: undocumented pwm /=3D 2, stale doc, and misleading
-  xe_dbg()
-- [Low] drm/xe/hwmon: missing Fixes trailer for commit 2e62fd3fa53b
+- [Medium] drm/xe/ras: xe_ras_process_errors() prematurely drops DRM-RAS
+  error events
+- [Medium] drm/xe/ras: removing xe_info() leaves default RAS components
+  unlogged
+- [Low] drm/xe: TOCTOU race on offlined_pages in xe_ras_process_errors()
 --
 
-commit e3c1d1a7855ce7b5a35a6c70dfdc8b788864268d
-Author: Karthik Poosa <karthik.poosa@intel.com>
+commit 6dfc73f0ae84bb795edab09088149a8fba3701a8
+Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 
-> drm/xe/hwmon: Add temporary workaround for incorrect PWM values from PMT
->
-> PWM values reported by PMT are currently twice the actual values.
-> Until the issue is fixed in firmware, divide the reported PWM values by 2
-> as a temporary workaround.
->
-> Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
-> Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9884
+drm/xe/ras: Skip reports for repeated DB-ECC errors
 
-[Severity: Low]
-This fixes incorrect Battlemage PWM readings introduced when PMT PWM
-support was added.  Should this include:
+This commit suppresses dmesg logs, CPER records, and DRM-RAS events for
+repeated double-bit ECC errors on VRAM pages that are already
+hard-offlined, while continuing to report failures.
 
-  Fixes: 2e62fd3fa53b ("drm/xe/hwmon: Expose pwm[1-3]")
+> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+> index 9c3768af9317b..292b470c1ecfa 100644
+> --- a/drivers/gpu/drm/xe/xe_ras.c
+> +++ b/drivers/gpu/drm/xe/xe_ras.c
 
-> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-> index 5416eba404a6a..94414900f2f63 100644
-> --- a/drivers/gpu/drm/xe/xe_hwmon.c
-> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-> @@ -2661,6 +2661,7 @@ static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmo=
-n *hwmon, int channel, long *
->  		return -EOPNOTSUPP;
->  	}
+[ ... ]
+
+> @@ -899,11 +918,8 @@ enum xe_ras_recovery_action xe_ras_process_errors(st=
+ruct xe_device *xe)
+>  			if (!ras_counter_is_valid(xe, &arr->counter))
+>  				continue;
 > =20
-> +	pwm /=3D 2;
+> -			xe_info(xe, "[RAS]: %s %s detected\n", comp_to_str(component),
+> -				sev_to_str(severity));
 
 [Severity: Medium]
-Can halving pwm unconditionally for all XE_BATTLEMAGE devices break once
-firmware fixes the 2x reporting bug?
+Does removing this xe_info() drop the only kernel log for
+XE_RAS_COMP_PCIE and XE_RAS_COMP_RESERVED errors?
 
-Because kernels and GPU firmware are updated independently, fixed firmware
-reporting 0..100% will be halved to 0..50%, silently passing the range
-check in xe_hwmon_pwm_read() and reporting half speed (at most 128/255).
+ras_counter_is_valid() accepts both components, and the default branch
+of the switch below returns XE_RAS_RECOVERY_ACTION_RESET without
+logging anything else, so a reset can be requested with no dmesg record
+of which component or severity caused it.  The commit message also does
+not mention removing this log across all components.
 
-Reverting this workaround later will then break older firmware with -ERANGE
-above 50%.  XE_BATTLEMAGE also covers multiple hardware variants under
-INTEL_BMG_IDS that may not all share the firmware bug.
+> -
+>  			/* Send event once per component */
+> -			if (!(sent & BIT(component))) {
+> +			if (!(sent & BIT(component)) && !is_page_hard_offline(xe, arr)) {
+>  				sent |=3D BIT(component);
+>  				ras_send_error_event(xe, severity, component);
+>  			}
 
-Could this workaround be gated on the firmware version from
-xe_get_pcode_version() or the PMT telemetry GUID, or fall back to
-xe_hwmon_get_active_table_pwm() when version detection is unavailable?
+[Severity: Medium]
+As reported by Rodrigo Vivi on v1 [1], can skipping ras_send_error_event()
+here drop DRM-RAS events on failures that wedge the device?
 
->  	xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
+If send_page_offline_cmd() fails in handle_page_offline(), *quiet is
+cleared and handle_device_memory_errors() logs the CPER record and calls
+xe_wedge_declare(xe, DRM_WEDGE_RECOVERY_BUS_RESET), while userspace
+never receives the DRM-RAS event.
+
+is_page_hard_offline() also only checks state->offlined_pages, which
+process_offline_pages() populates even when enable_vram_page_offline is
+false or probe-time soft-offlining fails, so events can be dropped while
+logs and CPER are still emitted.
+
+Sending the event based on the quiet outcome from handle_page_offline(),
+before xe_wedge_declare() causes drm_ras_counter_get() to return
+-ECANCELED, would keep reporting consistent.
 
 [Severity: Low]
-Should this log the raw value before dividing, or note that it is already
-halved, so debug logs can distinguish affected firmware from fixed
-firmware?
+Can concurrent xe_ras_process_errors() calls race on
+state->offlined_pages between is_page_hard_offline() and
+handle_page_offline()?
 
-Adding a brief comment on pwm /=3D 2 explaining the temporary firmware
-workaround, and updating the @val kernel-doc on
-xe_hwmon_get_pwm_from_pmt() which still describes it as the raw PMT
-percentage, would also keep the code and docs consistent.
+For non-internal non-fatal PCIe AER errors, xe_pci_error_detected() does
+not disable hw_error_work, so xe_pci_error_mmio_enabled() and
+hw_error_work() can run xe_ras_process_errors() concurrently:
+
+CPU0 (hw_error_work)              CPU1 (xe_pci_error_mmio_enabled)
+xe_ras_process_errors()           xe_ras_process_errors()
+  is_page_hard_offline() -> false
+  ras_send_error_event()
+                                    handle_page_offline()
+                                      send_page_offline_cmd()
+                                        xa_store(&offlined_pages, ...)
+  handle_page_offline()
+    page_is_hard_offlined() -> true
+    *quiet =3D true  <-- suppresses xe_log_comp() after event was sent
+
+This splits DRM-RAS event delivery from log and CPER reporting, or sends
+duplicate XE_RAS_PAGE_ACTION_OFFLINE commands if both pass
+page_is_hard_offlined() before xa_store().  Serializing
+xe_ras_process_errors() with a mutex would close the race.
+
+[1] https://lore.kernel.org/r/axBhw3UHcIu4IdFb@intel.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091139.3980=
-515-1-karthik.poosa@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091620.2425=
+242-6-mallesh.koujalagi@intel.com?part=3D4
