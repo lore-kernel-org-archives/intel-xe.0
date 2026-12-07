@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B673606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27D5606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4efk0H/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7XcHip
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE29B10F250;
-	Mon,  7 Dec 2026 11:06:47 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C43F410F23C
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:06:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 96F8410F247;
+	Mon,  7 Dec 2026 11:07:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B388210E435
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:07:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E88B660CFB;
- Mon,  7 Dec 2026 11:06:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9304A1F0093B;
- Mon,  7 Dec 2026 11:06:39 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5D9C4438BB;
+ Mon,  7 Dec 2026 11:07:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF9F1F00A07;
+ Mon,  7 Dec 2026 11:07:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796641599;
- bh=pRZwPrT6ZksXYOm43V9xH7RbR5TxOkWOH1gUaU3tdiY=;
+ s=k20260515; t=1796641653;
+ bh=cxDEPl5CK7y7dmIbPLkApq/f6i1Q4STJK6t5ZYZn2tc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Q4efk0H/pFfhOkl64WILWOqmmV4ujt4OFEjeV5sKQv4RrVQt5kSE7ql+8zaQox2Xb
- bCDCaL4/rwNKUXbg6JGKamArxWD2UrT2UoZ52ukNzVn7FJL67FxNRGFTZtRB8auNYh
- P4VYBlpurTMIrcMajs0MFel6gshP+XYOYo7w88qHcJ405vfzQXP3okIKU/IDofiElh
- WvkrhyGgv//6HKkjsNsfTWWU/GInBtRDezOP7DaHXRR5sn982NuTbS7hieO9vTWTmw
- z2ECAxN+nxKq7cdD0wn01Qre4xlSpX3ZHKxx9PhSJYJMj0wpzgR960g0Qy6+Ixitvm
- FXIcQqvj5StQg==
-Message-ID: <sashiko-outbox-253851@kernel.org>
+ b=ko7XcHip0frRBs/52jzwA630BHyJfghsS5biGUPR8kX5tAtcb8S+VORl11lRvqQ3w
+ HbivdK30XcuOPWqyRiHoYmhNjFZc6Coc8hesjUvHvKvkQMjiM+GZtlwOqjgQ+KUynl
+ M5tXSILLi7BcxCDY+I9Hg0k5SFM4hK9aIZpR/BdcbCOAy06j/Eu1AEr5jhy8pCLXK1
+ i85rczH+EnVi02hkbEj7HUDv4KD/C/E+6IS7BGuS1Bvo32FzIcxT3itL9FSfoP6Otr
+ +okjVJc8Nw0E4DJYi2NnBVosTJ4kLzpND+6EpajUQJ/8o4kP0BCCnKLKz84rvaeLy+
+ RtfaX3fKi6Xcw==
+Message-ID: <sashiko-outbox-253854@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 03/12] drm/xe/pf: Add new provisioning mode
+Subject: Re: [PATCH v1 12/12] drm/xe/kunit: Test VGPU profiles import
 To: =?utf-8?b?UGnDs3Jrb3dza2ksIFBpb3Ry?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207104626.649886-4-piotr.piorkowski@intel.com>
+In-Reply-To: <20261207104626.649886-13-piotr.piorkowski@intel.com>
 References: <20261207104626.649886-1-piotr.piorkowski@intel.com>
- <20261207104626.649886-4-piotr.piorkowski@intel.com>
+ <20261207104626.649886-13-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:06:39 +0000
+Date: Mon, 07 Dec 2026 11:07:32 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,43 +59,63 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/xe/pf: stale auto-mode kernel-doc on
-  xe_sriov_pf_reprovision_default()
+- [Low] drm/xe/kunit: import_invalid_description() omits over-length
+  -E2BIG test
 --
 
-commit 019f5287f9e31bd27e9d80169bd9cf2dbeb08e24
-Author: Michal Wajdeczko <michal.wajdeczko@intel.com>
+commit 73beb3df45aa78556431ac7d4c5bb8f8018ecffe
+Author: Piotr Pi=C3=B3rkowski <piotr.piorkowski@intel.com>
 
-drm/xe/pf: Add new provisioning mode
+drm/xe/kunit: Test VGPU profiles import
 
-This commit adds the profile SR-IOV provisioning mode and updates the
-unprovisioning and default reprovisioning paths to run in both auto and
-profile modes.
+This commit adds a KUnit test suite for VGPU profile blob decoding,
+validation, replacement, and deletion in xe_sriov_pf_profiles.c.
 
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm=
-/xe/xe_sriov_pf_provision.c
-> index 0ad1b51142f6b..1d03b2c89694c 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> diff --git a/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c b/driv=
+ers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
+> new file mode 100644
+> index 0000000000000..dd419bb2998dd
+> --- /dev/null
+> +++ b/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
 
 [ ... ]
 
-> @@ -148,7 +157,7 @@ int xe_sriov_pf_reprovision_default(struct xe_device =
-*xe)
-> =20
->  	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> =20
-> -	if (!pf_auto_provisioning_mode(xe))
-> +	if (pf_custom_provisioning_mode(xe))
->  		return 0;
-> =20
->  	return pf_reprovision_default(xe);
+> +static void import_invalid_description(struct kunit *test)
+> +{
+> +	struct test_profile tp =3D TEST_PROFILE("VGPU_1");
+> +	char *desc;
+> +
+> +	tp.desc =3D "tab\tseparated";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EILSEQ);
+> +
+> +	tp.desc =3D "non\xa0space";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EILSEQ);
+> +
+> +	tp.desc =3D NULL;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +	tp.name =3D "VGPU_2";
+> +
+> +	desc =3D kunit_kzalloc(test, sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_=
+LEN, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, desc);
+> +
+> +	memset(desc, 'x', sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN);
+> +	desc[sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN - 1] =3D '\0';
+> +	tp.desc =3D desc;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +}
 
 [Severity: Low]
-Should the kernel-doc summary for xe_sriov_pf_reprovision_default() also be
-updated?  It still says "Reprovision default PF in auto-mode.", while the
-function now runs in both auto and profile modes.
+Should import_invalid_description() also test an over-length description
+against the -E2BIG check in klv_vgpu_profile_decoder()?
+
+Unlike import_invalid_name() and import_invalid_devids(), this allocates
+only sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN bytes and
+NUL-terminates the last byte, leaving the -E2BIG path untested.
+
+Allocating one extra byte would allow testing -E2BIG before truncating
+desc to the maximum valid length.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207104626.6498=
-86-1-piotr.piorkowski@intel.com?part=3D3
+86-1-piotr.piorkowski@intel.com?part=3D12
