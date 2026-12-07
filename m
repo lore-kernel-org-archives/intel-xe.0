@@ -2,162 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4133606A326
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 06:13:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964FB606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 06:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V/7YYeiT
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C85zwpKb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5F7A210E1E7;
-	Mon,  7 Dec 2026 06:13:11 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8C9A610E1E7
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 06:13:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 581FD10E212;
+	Mon,  7 Dec 2026 06:38:01 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B4D910E2CB
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 06:37:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796623986; x=1828159986;
+ t=1796625475; x=1828161475;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=c9czA4sY6v5OXbbBTmN8Ujn/zP2DZRFOlF3r/N/v/cc=;
- b=V/7YYeiTU7+G/dh/9gxW/mucsUAcSvCxH7HujmtrqqCSb4xcP9hWZ7a2
- 9wMKZNG5CVVY3c1v4Tt4WymSnEIl8tpULX98FGQ4DgDOkrBz9EULTrbyp
- itTbHbdiQUu1hCdhHRs0okY+1JGn1dSWKmxCS2BiXxmJitshzeoXL3Q5f
- V6Q+Ok/G1XLXkKswyAmi7OWHZCdNRte3SD9acozcvMQL+fr3bNs7/Sgob
- lEH4fBnHBym8ZsGHvi2wVn8Dm71rV2i1M2TyvtbMwsJb7UkTuw8w6oYKZ
- oISmkZvKvoEk0pyzcnThJauK/nWgVYB613pdh6MvBTkFUDN/V4L6/Hlm0 A==;
-X-CSE-ConnectionGUID: bHSnJv3SRmmfShmUGPwB4g==
-X-CSE-MsgGUID: 1hSqLnOwRHysMKhlX+18Gw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5528219"
+ bh=0Pqtn3bRiI6zNttspwO5zIS8FUzo6WfbZBPXwJNkyCU=;
+ b=C85zwpKbwTHTb8HTnEOh2tPVYPVWy7TxwSWOxwsdrCJMXJXSt/vKz/an
+ /5P6glc7s8aAoPg2HFbhy7HeFVRJOSh0uLMrvLf9jvy6Ye1uQRlZHk3gS
+ /LgUdBRWp+kYD+WpPjAdO2LJ4+Z20Wk8CtvlBkUF7Lp1s2z2+iQDyZbHD
+ WZWTjdLU1pSaAykOT5AcjFru5nmtTPBkKRm14fiwNId+rxJZyz394VDMW
+ /LNe8TYCCPy42o8FYFrLhiEj1N5umQ3M1+jR7r1xy1il/r1vxvMiCgnBh
+ QscZmMLOjoWhLFAgSVA9/yhXG5RZbIPJ86UWeRVtRf/yL4IO0mLD8d+Tv g==;
+X-CSE-ConnectionGUID: Xo0EvAdHRb2XVKoFMeVh9g==
+X-CSE-MsgGUID: xsm2/CGBSe2DpL8+mFuKcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5380341"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5528219"
+   d="scan'208";a="5380341"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 06 Dec 2026 22:13:06 -0800
-X-CSE-ConnectionGUID: SW+gotxbQRiYQEG4VXrpTg==
-X-CSE-MsgGUID: kThJcoHDS4iSX9fswldBQA==
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 06 Dec 2026 22:37:55 -0800
+X-CSE-ConnectionGUID: 6+fbnC4aS3SVgbWdwHNXKQ==
+X-CSE-MsgGUID: YV5tdSDlSkq3DfL/Y3TIwA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14823128"
+   d="scan'208";a="14830315"
 Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 06 Dec 2026 22:13:05 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ 06 Dec 2026 22:37:54 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
  fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 6 Dec 2026 22:13:04 -0800
+ 15.2.2562.57; Sun, 6 Dec 2026 22:37:53 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 22:13:04 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.65) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 22:37:53 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.54)
+ by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 6 Dec 2026 22:13:04 -0800
+ 15.2.2562.57; Sun, 6 Dec 2026 22:37:52 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kJkWU/j0l58a1x6Bp7gd+VNtcFs2fQGJj87lSIh//jNYE4y1GUpuNK/G8ZiZ21whNkQS6CZ8wxbDVxg20a7BAxQNf6aVfy6vXEh/eJ8ldq9Ah97eZzwX0F/g+3mPdq81l7QIqItJyAc4pOlO2rqzC7fA52JspqlnRpq2PRxRvQV/uxwVgtXI7nXr4C7EUMv9mpmCzXG1DqsQ8X0Yw9rlP4DG7ol8lR3JM3Q/Bw+nP2Mlbd5cvONL6xf11hp7d3mhoVxM2p4hjYN6WsN9G2IcQ0hvB2TYGGxFsDxh43vGpf+3O/KXWp7/Nnaxa5mhPNiMiz7IynP5WFfnogUEYlt5Xw==
+ b=G+6NHm5xNBDgz0FAXqY1+rZjQq6vpLemw1OsVXbGP+Wl+Ctk72n4DRxBcuHD63o/I2JwDUV0JUEIEW4mikpX8/P41FBibG1vKBWmneKJGYlQnXxWzT0lYIm+w/msFmKBmrxf17vbvJsObidgOJqec/pkw1FnnBsjhOsB+OFWaZ42P9gJHZhOkmftM2pYmW9DvKNpkzTClBu2OWzRY3ftYm14MeW7YuhhehqQsUDzTNgcG+UTNv+FySz0OqTamIJClYDGdjnrh9+htYBx3GJFqDFAcF3tuo/dk4fRY/OBipMYOy4nZ+ykTwIBDlnuzbWuzKwNwsDhox/Lp5dyfth9+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c9czA4sY6v5OXbbBTmN8Ujn/zP2DZRFOlF3r/N/v/cc=;
- b=xwAz3XojqTl52pKm69oZzOBj250Tr1V4x747jgiyoWAsgMcIwK73aBnb5Vo4WRYjWxbtmeAS5OdbvBSB22XoTkX+iXDHfdfWp9kdST7rNcWi/CShA6Cnuz8gScxYJi5QkYF4yop6lLhuYygYCHDk/rNJD947vwAil2gOZiDmU6JfLV2YhCyJRFTON9DbVhBuYVoK/KmK1OvOvFfXzkiV1axJcNk5DyEV7JJ4TzxXTwu2lcnxoPQdOIZzLKDWTr1BFn/mtoO257qtq/01NEf0ONkAoSstA/tszszRKsXuockxVu8CYFnQWCn8F1Jw1KVmHs5YTteN8akj0rXPnTYoeg==
+ bh=0Pqtn3bRiI6zNttspwO5zIS8FUzo6WfbZBPXwJNkyCU=;
+ b=LrH9aziCIUX2PHHSRp/uh+G08IdJEqbJvFOSXAhlW7elJLSTrpKSfl51fuEWWLeD9jFjxLP1hhGAfhINkVj3txIYvHuxag4W4TlbZZp0RmMMcWXWWs+Nb6xpDMHXFOUOscLJHuq0DlE/D44yYs1w6tJ/G11P0Pp68NW5QRNpAfAvbC/sMWn4X2LIPgZAX0suKRauDyEC2Jg1zwz0LV7GjJGurnZ3KtZHSJOuLL1S5qrqdH2TRBHSvJWtozeAwIn8+0oVrD+lgr8RcTzxtDLV7D2WP6Pr4YBNTTWZXeuXdMfEcgwR05LYAlalj+DG6v98buZC96y0HwKYqbwaoy+mWQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB7958.namprd11.prod.outlook.com (2603:10b6:8:f9::19) by
- CHXPR11MB9626.namprd11.prod.outlook.com (2603:10b6:610:2fa::5) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 06:13:03 +0000
-Received: from DS0PR11MB7958.namprd11.prod.outlook.com
- ([fe80::8cb2:cffc:b684:9a99]) by DS0PR11MB7958.namprd11.prod.outlook.com
- ([fe80::8cb2:cffc:b684:9a99%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 06:13:02 +0000
-Message-ID: <f38dda68-49e7-475a-a68b-405ceaa4410f@intel.com>
-Date: Mon, 7 Dec 2026 11:42:54 +0530
+Received: from IA0PR11MB7862.namprd11.prod.outlook.com (2603:10b6:208:3dc::8)
+ by IA1PR11MB9470.namprd11.prod.outlook.com (2603:10b6:208:5af::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 06:37:45 +0000
+Received: from IA0PR11MB7862.namprd11.prod.outlook.com
+ ([fe80::3b4e:43a6:6e22:22f]) by IA0PR11MB7862.namprd11.prod.outlook.com
+ ([fe80::3b4e:43a6:6e22:22f%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 06:37:45 +0000
+Message-ID: <6b3b4c9c-348e-45c2-8b43-940a544fbe45@intel.com>
+Date: Mon, 7 Dec 2026 12:07:33 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] drm/xe/ras: Wedge device if page offline list is
- full at probe
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>, Soham Purkait
- <soham.purkait@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <anshuman.gupta@intel.com>,
- <aravind.iddamsetty@linux.intel.com>, <badal.nilawar@intel.com>,
- <raag.jadav@intel.com>
-References: <20261203131610.1375755-4-soham.purkait@intel.com>
- <20261203131610.1375755-6-soham.purkait@intel.com>
- <axGGRY3qxNzwtLmz@intel.com>
+Subject: Re: [PATCH v3 3/3] drm/xe/ras: Suppress reports for repeated DB-ECC
+ errors
+To: "Tauro, Riana" <riana.tauro@intel.com>
+CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
+ <badal.nilawar@intel.com>, <karthik.poosa@intel.com>, <sk.anirban@intel.com>, 
+ <raag.jadav@intel.com>, <himal.prasad.ghimiray@intel.com>,
+ <tejas.upadhyay@intel.com>, <aravind.iddamsetty@linux.intel.com>,
+ "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+References: <20261204140748.2397546-5-mallesh.koujalagi@intel.com>
+ <20261204140748.2397546-8-mallesh.koujalagi@intel.com>
+ <65459afd-43c9-482a-bbb2-9d260485cb69@intel.com>
 Content-Language: en-US
-From: "Tauro, Riana" <riana.tauro@intel.com>
-In-Reply-To: <axGGRY3qxNzwtLmz@intel.com>
+From: "Mallesh, Koujalagi" <mallesh.koujalagi@intel.com>
+In-Reply-To: <65459afd-43c9-482a-bbb2-9d260485cb69@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA0PR01CA0102.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:af::18) To DS0PR11MB7958.namprd11.prod.outlook.com
- (2603:10b6:8:f9::19)
+X-ClientProxiedBy: MA0PR01CA0007.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:80::6) To IA0PR11MB7862.namprd11.prod.outlook.com
+ (2603:10b6:208:3dc::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB7958:EE_|CHXPR11MB9626:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4dfd6933-ae70-4e67-bbeb-08df5429260e
+X-MS-TrafficTypeDiagnostic: IA0PR11MB7862:EE_|IA1PR11MB9470:EE_
+X-MS-Office365-Filtering-Correlation-Id: 88895731-59e0-4284-dfca-08df542c99fa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|10067099003|261028144727099003|56012099006|261021121427099003|261022075727099003|261009223027099003|261022105027099003|261026140227099003|261026121527099003|261102123227099003|22082099003|18002099003|4143699003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info: Uzsrh9gVBoVgO0KITd9VLQ4MUHN8iX+nUt1zAF41d5o+VWRSSj9x3vbVFgKsGT/3Qbn9sx3Ko3QaTTZcYeFZ1Vn/PeJx8OwPzlM3+ocvOciI/SRkd5E/s999yWKviQRreqXyfoLqsyCPpI0EO15LuAzsBS5UX2nRAm3aGKkjk393URJBP0RBJDxx7/LIcZTYtmy+adCw6VYxy3/2n8wpWRearRH04DBv/DoOnZkukiYlKHAPH3udyw+pWmFhzyutVVZzSXZ9X9aciuf8wChnp3TTNUe2AUp5Ql3WGwUPoKCx6/QDmoIUoIVSjtnRByrIA5eEP/DLvcOHWdWKEnSnM4351HdnR1JpTTA5alwBndJAT/us53KfsrK1AXmWRnGOgpsMUNsZ0KLOz4I3pQXu7NR5MVv+m8J9OvoNX2WAO93e4zjuuLKr1vNsQkEhKPYgzx5zVEcgdQ+1lyBRCOiH+YGHD6xn55GnMsQoqA68xTlqILdFQeQyWXp2b/GYELY2L4P0eDBwOle9KJ9i0UoVUlMMuwdy1knDGqMG2xmHjsCgpWzEpc6OXtH6Qv2fJLbIIkzLngkLePn/R5oHT/pFdOGLTVKFMguSLUcowEPooqm/6hhzimCiDmz6bLyLzbHet7OtcCEe4q8+lxl78ydbZlHmeijabWyFc0fYO6XaPU0=
+ ARA:13230040|1800799024|366016|23010399003|376014|11063799006|4143699003|6133799003|261009223027099003|261009221227099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: eHmyTrwBg+WuPTiuwHCjqEqCow7t2ogub23mo/EDXv44eyUL4RDItG0JO0R1wQoT3Rc973/WV7Vw9o51nmFabOY4XD3oUSy0byP9hBy/yrmtUF/jtOtH8nnOf9ZfguRt0MgfOyHC9kmn7j0ohEflqHwx94bmtl46NB12SOz5z9BJH/g1EoeRIPC+OBl2b+fC+1L2Ix44a/DsJuRxfaiuYuh9h/qnl5Du+EFTHl0eVMWphZ3JSIfkmnpzrSryiYzrZ7WFDwHS26qqeGZkf0rBDygEM0AJUcctyrr5ge4e0+DPq80a/mL9NsgWrHgvb4KCOuI0/VrJ4eR+l5cYQ5PhnPJkddd4ENfVkzfZXJcMJFpHdWO/qnqObJZe2rPIe4gdmeMdz+hDumTlvFrxc0lYpVhPv2GW36oFXMaCt7QRTiGFepLE6pihoWnOtKyPKqW8/VE2PhwQ6hDpJHBx6Wzc6BrahWWT1fLOQOn5bGqk1GGuVRnhG9lHDa52Zn/kfUGIMPhByjKaukPVhYc0Mn7hmh2sGUdOxnXztUkh+FdkRmrrbFCnjGYOutn8sHcUrAa1mvkBURJsCBzOgrtqK9AdzKmTZUNOwBhLJmMYeVmEjPGiTLi3qd/F4vAq/bz7nvwO
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR11MB7958.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(10067099003)(261028144727099003)(56012099006)(261021121427099003)(261022075727099003)(261009223027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(5023799004)(11063799006);
+ IPV:NLI; SFV:NSPM; H:IA0PR11MB7862.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(4143699003)(6133799003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eld0UU42dHdXVXdOTjF0cmJmbWpIdlB3NnFZMi9rWW1ONjhsNlFqRnljQ0tS?=
- =?utf-8?B?WHkxenVpNzRaT2psTGllUWxscG1lYVdLQWM2OENPZkJlZEFoYkhwR3VJb0lx?=
- =?utf-8?B?ZjlXcUVBY0xqbG5XM0J6VEFrcnpmdWlEdmQwbnFjRm9XTHB6NFgralptdVFM?=
- =?utf-8?B?bTVaM2VERkdiL1Exdkd0YTBrOUFDOTlyTkJaaEZCaTg1ZFpJbDUxcHcyTzhM?=
- =?utf-8?B?cDRqVUUraC80RDBpSHlDZ3UxL1VIUlFoQ1A4YlgzR2lLT0xCZTFpeHgrcExo?=
- =?utf-8?B?OXJlbXN5VTJTUkxycnNaK1M1RFhscUp3L1VzZFJRU2hsNVlFa0pyaW95ZWxZ?=
- =?utf-8?B?MHVxK085ZHp5aWorSGNicWExWVVDSytEVEx2MzFxYk1YRmlaYnRXc3NuMzIy?=
- =?utf-8?B?eTFIektnVjJlVWJCUkRNYWIwNHkvRnloWmlKZXJySWE0T3dBVldHdEp0bEhF?=
- =?utf-8?B?Zlh1b05zU3lROWJ0SHZoSndxNnN3eklJSzRwM1ArNzlrZGxEMzUxUHhCWGhy?=
- =?utf-8?B?UjBpZW5JOWZiUU9wK2laK1ZRc2ZGbjF2TUhlTHZ4MUlZYzV4UjRpazVvTWRz?=
- =?utf-8?B?TlAva2cvaXBtU2JhNCtMbVQrdVAwY1F5dTBPV2lCa29nQTErS0w1SHJzOEkz?=
- =?utf-8?B?RzlvRExkMWFUZ0ZVQ1JnNDBCNVNwclVpd0NBNkQ2a2ZqeTZrVG1vQThCSi9G?=
- =?utf-8?B?RE5VcXQrL2wzQVlPV3pEOW9tKytxS2l4bzFRSEp0Q0lad2p6N3Rib2lZVndE?=
- =?utf-8?B?THordnVLUWJpY0FKd2JMTmg1SzI1WTJ5d3VJU2doVVh0V2N3SFhxcnZXVCs0?=
- =?utf-8?B?M2d3cEVBSUZ5aVBiNFAyeE1uK2ZROHRrNWMvWDhZZitlWWhBZTVmQ1h6Z2tP?=
- =?utf-8?B?SXlDbFZBNE1McjcrTGNQUXpDbkthZTkzd2JHWWMvaVdtTjlFNEM4ZGNqcEUz?=
- =?utf-8?B?dHBwaS9hbmk0VFl3L1o2aXFQM2dKRlpnZExaYXkwMzU3U0N0cWZJU0laV3dM?=
- =?utf-8?B?bkpTYWlZMzAvTkZjQTdoVHQvUTJpU0ZZdU05Yk5IcTZOUWtPMGFiN1dIeSt2?=
- =?utf-8?B?c3d2QXQyQ21qcUdwckV4cnRnSU11cnNGZ1NUYXhVUUNoNkJmZmhyelVzUTZH?=
- =?utf-8?B?c3FxaXRBMWxUQmx3Q2JhR0JmVmk2TnpIQmdtc0hMU1J3TDBEZTNVWmxteUNR?=
- =?utf-8?B?NjRpSFZLbGNzUGZvYzkydml3SktuOHFEd2FkUnFXS0FkZFIybW9SUkhQbWRL?=
- =?utf-8?B?OTdRS1BRUmFoemc3T3N5TEVzYk5FWUZZUE95WkZUbmliVG1CdkZ4Ri9MaGhZ?=
- =?utf-8?B?MDdBR0JjTWhLS1pFckZxREpCUDEzeVl0b3hOLy9jQW1VUkVSM1ZvSHpNN3BW?=
- =?utf-8?B?bGszeTFxT3Azekp1REowK1F6U010TVd4RDk1c0Jzc3NCK3c1dm9IU0lRSVZK?=
- =?utf-8?B?NU1nQUV2SlNoSnRuTlZzZGNsK0FuYWRBWFJyT2JsWjQvOUFJNkR0anJucWxB?=
- =?utf-8?B?MDNpbS8xdWJIR2hWRG9YSGU3NnNoaTMxbnMyVFhzdXFGVWNJWDVlNkFTbm55?=
- =?utf-8?B?QmZzV3huaVhHcEt0QVlxOU45MnJLYlk2VTFDU3ZsL2F1MXJZSmc2ZmRzekFX?=
- =?utf-8?B?QlhYT1FwL09LRW13UEFmWWF4S21YWjNSNGowbnYzNVFIb1o1RWlma2ZEVS9k?=
- =?utf-8?B?Mm0wZkxtc3FxUHAwRUxaSzdyZ080T2wya0RaanBlVWNHelVhM3dNaUpWRDhX?=
- =?utf-8?B?Uld0Y3FuckZpUFBpTFI5R2NHVVR1M1gvcm5lek5TOEJkMjRiUCs1RzJTNlRL?=
- =?utf-8?B?SlpuYmlpYXFHWmFGY1dzNmtkTC9iUktIQ2RxVlJHQmRsUVAwZ2gyNDM3UFVh?=
- =?utf-8?B?a1ozc05HV0JPMXBlcGl5TWUzaWRMTUdSOHFXYXY4dEkvS0VBTXZyRHR5K2VK?=
- =?utf-8?B?OUpJUXA1ZnBEVElXRUxBVkMxaXVlK2RDRTJnckNCWldCbmlSR0Rwb2tzelkx?=
- =?utf-8?B?YktxOGFxeHhFL2t3NHQyaUw3eS9EWkRHQ3MraGhqdldPU1htSGdCYVV2ekNz?=
- =?utf-8?B?eEZhSjh6Zjl4cjZFY1YwSWNlbDU0bWlWUlNvNG91ZVE0MExZVmU4SXRIblFK?=
- =?utf-8?B?SWxJZkFvRk5ZQ2J5aFcxcC81dGp0WXZ4TzNPNTFueVppQXZXa0JMWXBNT3Nr?=
- =?utf-8?B?cklhNm9yMTQrWUpYL1RTNHoxMitiTE5FM2Mwbm5YbWhuS2d4TWMxYUJQQmd6?=
- =?utf-8?B?ZmZNQ0VKUUhuQmZVTno3NStBUU9DMTJMNFZBeGRWNTl5K0Z2VDBLSHNvL2Zh?=
- =?utf-8?B?T0V1TGRyRHJPdFE5YWJ0SUY3QzIwRVRGL1gvclhTaGI5OS9pMHBIZz09?=
-X-Exchange-RoutingPolicyChecked: jVaGdxIts5Bld5Ip10tA0fe23gpx2cYJCUOm/JnqP6paj0s23Dth/7JAHmN45gxcnnPJBhV6NXh0NuPMYMZTEUsMb8lJtXEFoLsLXdk6gAD/DqvoFwlH5xaIeq5iA2W7qf1mszyn9GjE7J5HX9tnbYZcJVjppfW4PGSHEt+j07DFNScBp1/Im2XkfJid52BDqDUCNR5GQQbgBOgWa3VqhXrJfyQVOXZEyEP47awTwIWaM1vb5ih4MySrcvDKR5Y2U3YAzKY2qasTbCPhhftR1h8DM1N/NVWLk7vPqqHvRWhg2SdjBECdBaJoCyli/y2IZzKvpx9/GZq3zA68P+Jv2A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4dfd6933-ae70-4e67-bbeb-08df5429260e
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7958.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Wk5OVnprSnBoMTd0N1NXSVB5cDNzSGo5eDBmdG9PZUczRXNZOWo5eWhJUlZ3?=
+ =?utf-8?B?QW1XRjM1L1JjVjJCNlJ6djNDVVhUM2w3Zkc0T25XVXVEWjdjazRWM3Z5WDhO?=
+ =?utf-8?B?YlNhUW9lNDVPRXoxUktZVTRqenNNR25PdkRaZHpXOTBpSHNYZUhJQnRiNFIv?=
+ =?utf-8?B?ajVwMFhwWmdUMk1vUWZPSms0NmZHSm9yRlFPa200SjNhSllOd0s5VG1QZ3F3?=
+ =?utf-8?B?UXRNcFkzSk5TbEd0NlMrTVRUY1V0OEJBcmttVG5KRzVPSXVEQmQ5N3hrVjdR?=
+ =?utf-8?B?WTJoQzBSTFJyNjZYMDVkMUNmTU56SzZreHFkaVhzYWVXMzIxZ1BFdEt1VW5q?=
+ =?utf-8?B?KzBGeWVkT0ZrL2pvenZlOUc5eFdQdHlWaGFTL081VTVKNHkrUy85dXpmdktF?=
+ =?utf-8?B?QklzME40K00zSDAxbm8vM2cvYjc1YkpaVG9md1N0bEpJS3ZpdUJ4Zk44a0pB?=
+ =?utf-8?B?REdDdmlsalk5T0hOWnl3UEYxSjlUc2lBVVM1T2hIMllScGFuTlFTN0l4QkZC?=
+ =?utf-8?B?K0pwY3F0cSs3c2E1VFBmeVRBMGhvQXpXdXFOQmN3VXM3SHROQm9TNk5FNm5J?=
+ =?utf-8?B?QzB3VFBtU1lFdERPdUxvemNwem9XZWJEYTg2Ti9NNk93eHdxWWwvZENOUi9S?=
+ =?utf-8?B?KzRNS0tIQmxTTFE0KzloR28vQjFUYjdTeUtqTVlnbEFlVXNFRS80d2F1QnJU?=
+ =?utf-8?B?eFF2MjJWOWI1UExrWHRDQ1RQYlpIeFd1cldkYkk5RFJXOHNhN2llNzVRbkRF?=
+ =?utf-8?B?OWJPdTNuREVNVjNicDhsb1hUM1pPUW1oRUdseFRkSUdjeFoxbnQwTW43NE9F?=
+ =?utf-8?B?d2R4cmxnSmxEc3F3d3RRMFMzb0Vvd0p4a2R0Q3B5aWtNNmZYUlMvS1N4R3N4?=
+ =?utf-8?B?RjNza1FQK3M1WmxSejFuaVhQODVCbCtlcmVZT3RBV2E4S1V4Tmg5djBTZjdP?=
+ =?utf-8?B?eVFPdG9PRlQwd0NkRGlGd1RycklCVXNjcHUvUDFYc2R3QXMxMUI0a3c5ZVJV?=
+ =?utf-8?B?RWxPaHBuWjdhR1UwMjkyc05KRlMrVE1XSnN2bnQ0UjJQTHlQQVRvLy93aXVV?=
+ =?utf-8?B?TVl2UlJncERPc2NtbXNVZnFGN2dDTStrODdRVFJGYWo3SFY4ZUNha3FFemoz?=
+ =?utf-8?B?cWtYU0Z3U0VCVk1tNjhkbmJnUlVvQ2Q3RVFwdHhWYnJYSjN3WlVJMm03R0Js?=
+ =?utf-8?B?S0RNVm9tVklab1BkdDdRZ29kZ1oxc3lGS0lQSGtmVS9xUUkxVy93dk9jS0VK?=
+ =?utf-8?B?QWFuc0l5K2U0MkZIdU8vU3l4dm9IdjJJeFpZU3gwZDY4RjBOaWRtWGZHYWRH?=
+ =?utf-8?B?TW9GMGMwb0FocHZ2czM1VEM1eUZxRHQwbitoeVhnTVZ0ZHJ1YjROS0RkODNJ?=
+ =?utf-8?B?aVZJVE0wN25OMnRQb1B1RE9xdW1LZUhQSVRLclJUM0tTYkZmS0U3aE1IMGpz?=
+ =?utf-8?B?clU2Vy9pVmgxRGkxblBqWEIrVWk1SjFwdURXSElJdk5nVXFMWHloSUd0QnJl?=
+ =?utf-8?B?ZkxVcytSWlU5RnNZenI4NGJhYXhNYlJ2M3lGWWxaNTVadG1jeU9KNC9MNXZO?=
+ =?utf-8?B?UjlJOGJjQVdzVVpJcjcxcUsyd1ZyTGluZW5hYXF5TGJrRHV3L3BybGRHbk5L?=
+ =?utf-8?B?QjhzNlkvblVmUEVhQ1k3L3NrOVUzVEUrT3dNT0YyQjg4eEc0azFGWU4rdFRB?=
+ =?utf-8?B?RjU1V2FVa0loMEl4a2EwVzV3dE5uOFZMVHR5a2hsOXg2QnpxQStycmxXZ3Uy?=
+ =?utf-8?B?d0MrWDltNGVZQ1o4VjR4amhVRi93UnFWaFJQTHp0UzkzclZra1lXbUNHVktL?=
+ =?utf-8?B?MjZpeXlIb2JnTFFEbmJJWUdOSjFvQjdOSmVTb2Y4aEdudWdGYnhBU2x0L0th?=
+ =?utf-8?B?bDRvQSsvcmt5MWdrR05XWDlkQUxwdkRTY3A5Qk5CVjMyblFvQUJ6cXB1ZW5t?=
+ =?utf-8?B?WFVHTjRBcitDM2xLeHowYUtsTEFYK1hwQ05SbWduNXpweDRXZ2FqQ3FkNHNv?=
+ =?utf-8?B?SFNKRWtkZXRtcVIrL3ZUM0VzRzlGSnJZYUdpZTFnNjFQYTY0SUgxdFhhT2Yy?=
+ =?utf-8?B?Ky9qMUlSOXVJNGQzS1hrajlFS01wVWdMT2RCUVpKdmV5eENoeWdNK1E0cWNN?=
+ =?utf-8?B?T3J4Z3pOb3lUaXljU204RFlsU0lCdVg2R2QwbWhvVU9yc0YrVVFsRHFGTFo1?=
+ =?utf-8?B?WDhSVDFBaDd0czBXUTFnN25UUU8rUkc2U0ppSDB2bXFic1NwdHZqYVBTaW5y?=
+ =?utf-8?B?dHBLYjBrYVQwbjBwc2QxY2pieGZBNEwrb0ZtTStLZGp3NlJuUUhEeDNrcWNK?=
+ =?utf-8?B?SnVqNjdaSXBVRTZDdzFuUHRGSEl6WUVpR2szVTc2b3I0NXBlYXFCTm5lVG44?=
+ =?utf-8?Q?p3/DkcbxprAWT1NA=3D?=
+X-Exchange-RoutingPolicyChecked: FyVYTjuJPDW8EZVnnIwyJ7id26BDO/IPwSV2ltrRpa+d+3U7UF7HOQ2pHyGfBEpjgUpMgTEKT8UY2L/QWzo3kj7AqV95A6WZnlQyNF4DnGNrXobV/ZVvp/HThiSo14CVpOlAsbIHwWv2bMJQBaLUvT/JALYltd18b6AqttUYRXRXX4TPqOSBc5THbYw10pHkMr9BRXPfazMyfsldp7PvQ6soc8DWyskdKaVy9AhiKb8BlhaLDbnEiuql+JefrT96nyL2JJQooPr7tuWT3hVeSqVQEbmQSH/Gn4HYKx8P14stB4xxlzicMtNJvsKd8yn8Z78y86Y1yWGk0EcsZelEIQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 88895731-59e0-4284-dfca-08df542c99fa
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB7862.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 06:13:02.3760 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 06:37:45.2484 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kASbDdY6mNQmbz6KuDNGSQ6RTTyWSYBQpMMomANlur22+ZNgbiSnvRb4zjksHV+eTQM5Gf3Yik5hmKW+Eos5tw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHXPR11MB9626
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2MBtIuK3vTuQjY7jlRcnYQe5cfKyr35LnVazGCmlzjoE6JxTkSJJnUW0euuNglw49IIZNIe6rKCBPg8beNOmLE+VoEp2ogGaxLNpfLyqTeg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB9470
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -178,75 +180,294 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On 03-12-2026 20:39, Rodrigo Vivi wrote:
-> On Thu, Dec 03, 2026 at 06:46:13PM +0530, Soham Purkait wrote:
->> During probe, the driver reads the permanently offlined pages from the
->> firmware's offline list. If the list has reached its maximum number of
->> entries, the firmware cannot offline any more pages, so further memory
->> errors cannot be contained by page offlining.
+On 07-12-2026 11:25 am, Tauro, Riana wrote:
+>
+> On 04-12-2026 19:37, Mallesh Koujalagi wrote:
+>> Repeated DB-ECC errors can be reported for pages that have already been
+>> hard-offlined. Such errors are not actionable, but they still generate
+>> log messages, error events, and CPER records.
 >>
->> Wedge the device with an unknown recovery method and fail probe in
->> this case, as manual intervention is required.
+>> Skip reporting when a repeated error on a hard-offlined page is handled
+>> successfully. Continue reporting error handling fails.
 >>
->> Signed-off-by: Soham Purkait <soham.purkait@intel.com>
+>> Cc: Raag Jadav <raag.jadav@intel.com>
+>> Cc: Riana Tauro <riana.tauro@intel.com>
+>> Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+>> Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
+>> Suggested-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+>> Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 >> ---
->> v1:
->>   - Add consistent dmesg. (Riana)
+>> v2:
+>> - Let the memory handler decide whether to skip the reports and send the
+>>    event after the handler. (Rodrigo)
+>> - Remove info log from xe_ras_process_errors(). (Riana)
+>>
+>> v3:
+>> - Set quiet flag in handle_page_offline(). (Riana)
+>> - Change xe_info to xe_dbg.
+>> - Handle DRM-RAS event properly. (Sashiko)
 >> ---
->>   drivers/gpu/drm/xe/xe_ras.c | 8 ++++++++
->>   1 file changed, 8 insertions(+)
+>>   drivers/gpu/drm/xe/xe_ras.c | 70 ++++++++++++++++++++++++-------------
+>>   1 file changed, 45 insertions(+), 25 deletions(-)
 >>
 >> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
->> index a934ba7f66d8..8b1c2777adb5 100644
+>> index df1e3901b4e0..b91ea158879a 100644
 >> --- a/drivers/gpu/drm/xe/xe_ras.c
 >> +++ b/drivers/gpu/drm/xe/xe_ras.c
->> @@ -467,6 +467,11 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
->>   			return;
->>   		}
->>   	} while (common->additional_data);
+>> @@ -301,7 +301,7 @@ static int send_page_offline_cmd(struct xe_device 
+>> *xe, u64 page_address,
+>>       }
+>>         if (action == XE_RAS_PAGE_ACTION_OFFLINE) {
+>> -        xe_info(xe, "[RAS]: Page address 0x%llx offlined\n", 
+>> page_address);
+>> +        xe_dbg(xe, "[RAS]: Page address 0x%llx offlined\n", 
+>> page_address);
+>>           ret = xa_err(xa_store(&state->offlined_pages,
+>>                         page_address >> XE_PTE_SHIFT,
+>>                         XE_RAS_PAGE_OFFLINED, GFP_KERNEL));
+>> @@ -312,13 +312,14 @@ static int send_page_offline_cmd(struct 
+>> xe_device *xe, u64 page_address,
+>>           xe_dbg(xe, "[RAS]: Page address 0x%llx already offlined, 
+>> removed from queue\n",
+>>                  page_address);
+>>       } else {
+>> -        xe_info(xe, "[RAS]: Page address 0x%llx removed from 
+>> queue\n", page_address);
+>> +        xe_dbg(xe, "[RAS]: Page address 0x%llx removed from 
+>> queue\n", page_address);
+>>       }
+>>         return 0;
+>>   }
+>>   -static int handle_page_offline(struct xe_device *xe, u64 
+>> page_address, bool notify_fw)
+>> +static int handle_page_offline(struct xe_device *xe, u64 
+>> page_address, bool notify_fw,
+>> +                   bool *quiet)
+>>   {
+>>       enum xe_ras_page_action action;
+>>       u64 addr;
+>> @@ -364,10 +365,12 @@ static int handle_page_offline(struct xe_device 
+>> *xe, u64 page_address, bool noti
+>>       case -EEXIST:
+>>           xe_dbg(xe, "[RAS]: Repeated error on already soft-offlined 
+>> page address 0x%llx\n",
+>>                  page_address);
+>> -        if (page_is_hard_offlined(xe, page_address))
+>> +        if (page_is_hard_offlined(xe, page_address)) {
+>>               action = XE_RAS_PAGE_ACTION_REMOVE;
+>> -        else
+>> +            *quiet = true;
+>> +        } else {
+>>               action = XE_RAS_PAGE_ACTION_OFFLINE;
+>> +        }
+>>           break;
+>>       case -ENOMEM:
+>>       default:
+>> @@ -379,8 +382,10 @@ static int handle_page_offline(struct xe_device 
+>> *xe, u64 page_address, bool noti
+>>    notify:
+>>       if (notify_fw) {
+>>           ret = send_page_offline_cmd(xe, page_address, action);
+>> -        if (ret)
+>> +        if (ret) {
+>> +            *quiet = false;
+>>               return ret;
+>> +        }
+>>       }
+>>         return 0;
+>> @@ -451,7 +456,9 @@ static void process_offline_pages(struct 
+>> xe_device *xe, u32 cmd, void *req, size
+>>                   ((struct xe_ras_offline_list_response 
+>> *)resp)->max_entries;
+>>             for (i = 0; i < common->pages_returned && i < 
+>> XE_RAS_NUM_PAGES; i++) {
+>> -            handle_page_offline(xe, common->page_addresses[i], 
+>> notify_fw);
+>> +            bool quiet = false;
 >> +
->> +	if (!xe_wedged(xe) && list_req && state->max_pages && total_pages >= state->max_pages) {
->> +		xe_err(xe, "[RAS]: page offline list is full\n");
->> +		xe_wedge_declare(xe, 0);
->> +	}
-
-Why are we processing the errors if total pages >= max pages.
-Please add this check inside loop.
-
-
->>   }
->>   
->>   /*
->> @@ -1538,5 +1543,8 @@ int xe_ras_init(struct xe_device *xe)
->>   	if (ret)
->>   		return ret;
->>   
->> +	if (xe_wedged(xe))
->> +		return -ECANCELED;
-> Wedging and then failing the probe don't go together. A wedged device
-> is supposed to stay bound, so userspace gets the uevent. Here we unbind
-> right away, and the uevent is sent before the device is even
-> registered.
-
-We do want to notify userspace for this error. If the firmware flash is 
-full, the page offline queue and the error
-processing that follow can report faulty pages.  We would not be able to 
-offline those pages in firmware,
-so the KMD and firmware page lists would go out of sync.
-
-Riana
-
->
-> But do we need to wedge at probe at all? The device works fine; a full
-> list only means that a future error can't be offlined. I'd just report
-> it at probe, and let 1/2 wedge when an error actually comes and we
-> can't offline the page.
->
-> Also, nothing to do here if page offlining is disabled via configfs.
->
+>> +            handle_page_offline(xe, common->page_addresses[i], 
+>> notify_fw, &quiet);
+>>               /* The pages are already offlined by firmware */
+>>               if (!notify_fw) {
+>>                   index = common->page_addresses[i] >> XE_PTE_SHIFT;
+>> @@ -569,6 +576,18 @@ static void ras_send_error_event(struct 
+>> xe_device *xe, u8 severity, u8 component
+>>       xe_drm_ras_event(xe, drm_component, drm_severity, value);
+>>   }
+>>   +static void ras_send_error_event_once(struct xe_device *xe, struct 
+>> xe_ras_error_class *counter,
+>> +                      u8 *sent)
+>> +{
+>> +    u8 component = counter->common.component;
 >> +
->>   	return xe_cper_sysfs_init(xe);
->>   }
->> -- 
->> 2.43.0
->>
+>> +    if (*sent & BIT(component))
+>> +        return;
+>> +
+>> +    *sent |= BIT(component);
+>> +    ras_send_error_event(xe, counter->common.severity, component);
+>> +}
+>> +
+>>   static inline bool is_local_sw_error(u8 uncorr_type, u8 fault_code)
+>>   {
+>>       return uncorr_type == LOCAL_UNCORR_ERROR &&
+>> @@ -609,7 +628,8 @@ static void punit_error_handler(struct xe_device 
+>> *xe)
+>>       xe_wedge_declare(xe, DRM_WEDGE_RECOVERY_COLD_RESET);
+>>   }
+>>   -static u8 handle_soc_internal_errors(struct xe_device *xe, struct 
+>> xe_ras_error_array *arr)
+>> +static u8 handle_soc_internal_errors(struct xe_device *xe, struct 
+>> xe_ras_error_array *arr,
+>> +                     u8 *sent)
+>>   {
+>>       struct xe_ras_soc_error *info = (void *)arr->details;
+>>       struct xe_ras_soc_error_source *source = &info->source;
+>> @@ -631,6 +651,7 @@ static u8 handle_soc_internal_errors(struct 
+>> xe_device *xe, struct xe_ras_error_a
+>>           if (csc_error->hec_fw_error) {
+>>               xe_log_comp_fatal(xe, SOC_INTERNAL, &arr->counter, 
+>> sizeof(arr->counter),
+>>                         "CSC error detected: 0x%08x\n", 
+>> csc_error->hec_fw_error);
+>> +            ras_send_error_event_once(xe, &arr->counter, sent);
+>>               xe_survivability_mode_runtime_enable(xe);
+>>               return XE_RAS_RECOVERY_ACTION_DISCONNECT;
+>>           }
+>> @@ -641,6 +662,7 @@ static u8 handle_soc_internal_errors(struct 
+>> xe_device *xe, struct xe_ras_error_a
+>>               xe_log_comp_fatal(xe, SOC_INTERNAL, &arr->counter, 
+>> sizeof(arr->counter),
+>>                         "PUNIT error detected: 0x%08x\n",
+>>                         ieh_error->global_error_status);
+>> +            ras_send_error_event_once(xe, &arr->counter, sent);
+>>               punit_error_handler(xe);
+>>               return XE_RAS_RECOVERY_ACTION_DISCONNECT;
+>>           }
+>> @@ -654,7 +676,8 @@ static u8 handle_soc_internal_errors(struct 
+>> xe_device *xe, struct xe_ras_error_a
+>>       return XE_RAS_RECOVERY_ACTION_RESET;
+>>   }
+>>   -static u8 handle_device_memory_errors(struct xe_device *xe, struct 
+>> xe_ras_error_array *arr)
+>> +static u8 handle_device_memory_errors(struct xe_device *xe, struct 
+>> xe_ras_error_array *arr,
+>> +                      bool *quiet, u8 *sent)
+>>   {
+>>       struct xe_ras_memory_error *info = (void *)arr->details;
+>>       u8 cper_sev = ras_sev_to_cper_sev(arr->counter.common.severity);
+>> @@ -694,16 +717,18 @@ static u8 handle_device_memory_errors(struct 
+>> xe_device *xe, struct xe_ras_error_
+>>               break;
+>>           }
+>>   -        ret = handle_page_offline(xe, info->sw_address, true);
+>> -        xe_log_comp(xe, ret ? cper_sev : CPER_SEV_INFORMATIONAL,
+>> -                DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
+>> -                "Double-bit ECC error detected at sw address 0x%llx\n",
+>> -                info->sw_address);
+>> +        ret = handle_page_offline(xe, info->sw_address, true, quiet);
+>> +        if (!*quiet)
+>> +            xe_log_comp(xe, ret ? cper_sev : CPER_SEV_INFORMATIONAL,
+>> +                    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
+>> +                    "Double-bit ECC error detected at sw address 
+>> 0x%llx\n",
+>> +                    info->sw_address);
+>>           /*
+>>            * Wedge the device with a bus reset for errors that 
+>> require SBR to recover.
+>>            * TODO: Trigger SBR using pci_reset_bus
+>>            */
+>>           if (ret) {
+>> +            ras_send_error_event_once(xe, &arr->counter, sent);
+>>               xe_wedge_declare(xe, DRM_WEDGE_RECOVERY_BUS_RESET);
+>>               return XE_RAS_RECOVERY_ACTION_RESET;
+>>           }
+>> @@ -892,6 +917,7 @@ enum xe_ras_recovery_action 
+>> xe_ras_process_errors(struct xe_device *xe)
+>>               struct xe_ras_error_array *arr = &response.arr[i];
+>>               enum xe_ras_recovery_action action;
+>>               u8 component, severity;
+>> +            bool quiet = false;
+>>                 component = arr->counter.common.component;
+>>               severity = arr->counter.common.severity;
+>> @@ -899,24 +925,15 @@ enum xe_ras_recovery_action 
+>> xe_ras_process_errors(struct xe_device *xe)
+>>               if (!ras_counter_is_valid(xe, &arr->counter))
+>>                   continue;
+>>   -            xe_info(xe, "[RAS]: %s %s detected\n", 
+>> comp_to_str(component),
+>> -                sev_to_str(severity));
+>> -
+>> -            /* Send event once per component */
+>> -            if (!(sent & BIT(component))) {
+>> -                sent |= BIT(component);
+>> -                ras_send_error_event(xe, severity, component);
+>> -            }
+>> -
+>>               switch (component) {
+>>               case XE_RAS_COMP_CORE_COMPUTE:
+>>                   action = handle_core_compute_errors(xe, arr);
+>>                   break;
+>>               case XE_RAS_COMP_SOC_INTERNAL:
+>> -                action = handle_soc_internal_errors(xe, arr);
+>> +                action = handle_soc_internal_errors(xe, arr, &sent);
+>
+> No.. Please keep it consistent.
+Sure, will make it consistent..
+>
+> Why can't we keep it at the start and add a check in the starting for 
+> hard_page_offline?
+>
+> if (!is_page_hard_offline(xe, arr))
+>             //send event
+>
+hmm, already I did if for 
+https://patchwork.freedesktop.org/patch/775459/?series=180294&rev=1
+
+So now I'll make it like
+
++static bool is_page_hard_offline(struct xe_device *xe, const struct 
+xe_ras_error_array *arr)
++{
++       const struct xe_ras_memory_error *info = (const void *)arr->details;
++
++       return arr->counter.common.component == XE_RAS_COMP_DEVICE_MEMORY &&
++              info->category == XE_RAS_MEMORY_DB_ECC &&
++              IS_ALIGNED(info->sw_address, XE_PAGE_SIZE) &&
++              page_is_hard_offlined(xe, info->sw_address);
++}
+
+and use that directly in xe_ras_process_errors() function,
+
+/* Send event once per component */
++ if (!(sent & BIT(component)) && !is_page_hard_offline(xe, arr)) {
+         sent |= BIT(component);
+         ras_send_error_event(xe, severity, component);
+}
+
+is it fine? Any other thoughts? let me know.
+
+Thanks,
+
+-/Mallesh
+
+> Riana
+>
+>>                   break;
+>>               case XE_RAS_COMP_DEVICE_MEMORY:
+>> -                action = handle_device_memory_errors(xe, arr);
+>> +                action = handle_device_memory_errors(xe, arr, 
+>> &quiet, &sent);
+>>                   break;
+>>               case XE_RAS_COMP_FABRIC:
+>>                   xe_log_comp(xe, ras_sev_to_cper_sev(severity), FABRIC,
+>> @@ -929,6 +946,9 @@ enum xe_ras_recovery_action 
+>> xe_ras_process_errors(struct xe_device *xe)
+>>                   break;
+>>               }
+>>   +            if (!quiet)
+>> +                ras_send_error_event_once(xe, &arr->counter, &sent);
+>> +
+>>               /* Process and log all errors and then trigger highest 
+>> recovery action */
+>>               if (action > final_action)
+>>                   final_action = action;
