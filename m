@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80822606A687
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 17:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9189606A326
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 17:15:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JI0cAkAw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDxsTyXq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B5B210F4D3;
-	Mon,  7 Dec 2026 17:11:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AFBA010E5D0;
+	Mon,  7 Dec 2026 17:15:29 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0108610E196
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 17:11:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCE4E10E602;
+ Mon,  7 Dec 2026 17:15:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A53DA45443;
- Mon,  7 Dec 2026 17:11:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7348A1F00A21;
- Mon,  7 Dec 2026 17:11:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 86FEC42E0D;
+ Mon,  7 Dec 2026 17:15:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CF321F0093B;
+ Mon,  7 Dec 2026 17:15:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796663478;
- bh=/AUnBFOQXjbGS+rJodbQbo3+ShSjMfqCZKG3mtP7e7g=;
+ s=k20260515; t=1796663723;
+ bh=QsHMI5IXcOZXb/OKUutVgskGKnguYMgg/JSubdgih94=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=JI0cAkAwNl+lksiWcsTAvFyfwwtmF71H337q601l2TpXOGWfze5yONliDQul1zNsK
- iKo3KIP1HaoqzrQfQHphSkUwzWJtyHhYqcTejYsE6k15r3wIr7jRN+HTD4ZmNjvTHp
- 377olqKIU7iJU8OAAchY5N/n0hNBKj8bkosA9fvrqmk6C4GS3FzUDPyFeSkKVd5NCD
- /fnXBzdZ8K7q9qzItuvKMmlnlIC/O/WnetT/uj+hMSetvugmWK/mp9DsNshIKkoKJH
- Q5qXBbO6/N67kjooT/SdhvcBTjBDkm3SY17VLeXAxRakSK0yjJmONckIA+7ofqo6nc
- PiOUcbygExEtw==
-Message-ID: <sashiko-outbox-254556@kernel.org>
+ b=QDxsTyXqbN6dvoXbPfK7uvrt+lRkmqoCf5eOcvfQn4mAufjznYMw9+ub+ctB4Ls5Z
+ pdx6uqo+xv8o6MpwnB9rwdWJTRtaIZ5HTVDP52Xxx30K6gPogrd3yxtXT3hFbQgDfz
+ JdxcAn8QAIcod7oo1V13IR8q+z9znrtRjilRflS7qWf2WqDtgAdCQHO4Mn4qNzkggB
+ ZY5c55usXuUBqcmbHiUtwOTZKcRDBgaDIhVRbGHevLGq/1uXouWbfBuWydAMGu9nQu
+ N9Z2mAV4GDPUin2RdAqZEoRvJlxYN0Ei+iFzCjCZwzjw3CXoT4X8V/yq4xab0NYt/Y
+ /ahaW7bqgjUag==
+Message-ID: <sashiko-outbox-254567@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] drm/xe/hw_engine_group: Fix resume racing a pending
- suspend
-To: "Bommu Krishnaiah" <krishnaiah.bommu@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207161215.452222-1-krishnaiah.bommu@intel.com>
-References: <20261207161215.452222-1-krishnaiah.bommu@intel.com>
+Subject: Re: [PATCH v3 3/3] drm/i915/display: Wait for the ddb update after
+ the joiner primary commits
+To: "Mika Kahola" <mika.kahola@intel.com>, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261207145541.1667401-4-mika.kahola@intel.com>
+References: <20261203084518.179927-1-mika.kahola@intel.com>
+ <20261207145541.1667401-1-mika.kahola@intel.com>
+ <20261207145541.1667401-4-mika.kahola@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:11:18 +0000
+Date: Mon, 07 Dec 2026 17:15:22 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,104 +59,129 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: incomplete SUSPEND cancellation in
-  __guc_exec_queue_resume()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915/display: deferred joiner DDB wait races with primary
+  DSB push
+- [Medium] drm/i915/display: skl_joiner_defer_ddb_wait() restricts
+  deferral to PSR push
 --
 
-commit 3bc2cac20c563c04eb88b00fc96fbcdfb287f721
-Author: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+commit d349b66ede46eee104eddae3a4927cab72252e14
+Author: Mika Kahola <mika.kahola@intel.com>
 
-drm/xe/hw_engine_group: Fix resume racing a pending suspend
+drm/i915/display: Wait for the ddb update after the joiner primary commits
 
-This commit makes hw_engine_group_resume_lr_jobs_func() wait for any
-in-flight suspend before resuming, extends suspend_wait_blocking() to
-sit out GT resets with a bounded wait, and cancels an unrun SUSPEND in
-__guc_exec_queue_resume() when an earlier RESUME is still queued.
+This patch adds skl_joiner_defer_ddb_wait() to defer a joiner secondary's
+DDB vblank wait until after the joiner primary commits when PSR trans push
+is used.
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 2eb2e9ca34641..ef006024dbc31 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 5ca0929c63f15..cd7f5c9ee641e 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -7249,6 +7249,44 @@ static void intel_commit_modeset_enables(struct in=
+tel_atomic_state *state)
+[ ... ]
+> +/* Can the ddb wait of @crtc_state be left to its joiner primary's commi=
+t? */
+> +static bool skl_joiner_defer_ddb_wait(struct intel_atomic_state *state,
+> +				      const struct intel_crtc_state *crtc_state,
+> +				      const struct skl_ddb_entry *entries,
+> +				      u8 update_pipes)
+> +{
+[ ... ]
+> +	/* Without the trans push each pipe sends its own frame change */
+> +	if (!intel_psr_use_trans_push(crtc_state))
+> +		return false;
+
+[Severity: Medium]
+Does restricting skl_joiner_defer_ddb_wait() to
+intel_psr_use_trans_push() cause a vblank stall regression on non-PSR
+and pre-DISPLAY_VER 20 PSR joined displays?
+
+Commit "drm/i915/wm: Keep joined pipes together when the ddb changes"
+now adds the unchanged joiner primary to update_pipes whenever a
+secondary's DDB changes.  When disabling a third pipe whose DBUF slice
+is shared with the secondary, returning false here leaves the primary
+in update_pipes, so skl_commit_modeset_enables() stalls on
+intel_crtc_wait_for_next_vblank() between the secondary and primary
+commits.
+
+That adds an extra frame of latency (~16.7 ms at 60 Hz) and commits the
+joined pipes a frame apart, even though joined pipes share one timing
+generator and skl_joiner_defer_ddb_wait() already checks the primary's
+DDB against both entries and the secondaries' old DDB.
 
 [ ... ]
 
-> @@ -2473,10 +2475,25 @@ static bool __guc_exec_queue_resume(struct xe_exe=
-c_queue *q)
->  	xe_gt_assert(guc_to_gt(guc), ge->suspend_count > 0);
->  	last =3D (--ge->suspend_count =3D=3D 0);
->  	if (last) {
-> -		bool added =3D guc_exec_queue_try_add_msg(q, msg, RESUME);
-> +		struct xe_sched_msg *smsg =3D ge->static_msgs + STATIC_MSG_SUSPEND;
+> @@ -7312,16 +7352,26 @@ static void skl_commit_modeset_enables(struct int=
+el_atomic_state *state)
 > =20
-> -		/* slot must be free at 1->0 */
-> -		xe_gt_assert(guc_to_gt(guc), added);
-> +		/*
-> +		 * A GT reset can leave an earlier RESUME and this cycle's SUSPEND
-> +		 * queued. A second RESUME would not fit and the SUSPEND would run
-> +		 * last, so cancel the SUSPEND that never ran instead.
-> +		 */
-> +		if (!list_empty(&msg->link) && !list_empty(&smsg->link)) {
-> +			list_del_init(&smsg->link);
-> +			if (smsg->opcode & MSG_PM_REF)
-> +				xe_pm_runtime_put(guc_to_xe(guc));
-> +			WRITE_ONCE(ge->suspend_pending, false);
-> +			suspend_wait_wake(q);
-> +		} else {
-> +			bool added =3D guc_exec_queue_try_add_msg(q, msg, RESUME);
+>  			intel_update_crtc(state, crtc);
+> =20
+> +			if (!skl_ddb_entry_equal(&new_crtc_state->wm.skl.ddb,
+> +						 &old_crtc_state->wm.skl.ddb))
+> +				wait_pipes |=3D BIT(pipe);
 > +
-> +			/* slot must be free at 1->0 */
-> +			xe_gt_assert(guc_to_gt(guc), added);
-> +		}
+> +			/* The joiner primary sends the PSR frame change for the secondaries =
+too */
+> +			if (skl_joiner_defer_ddb_wait(state, new_crtc_state,
+> +						      entries, update_pipes))
+> +				continue;
+> +
+>  			/*
+>  			 * If this is an already active pipe, it's DDB changed,
+>  			 * and this isn't the last pipe that needs updating
+>  			 * then we need to wait for a vblank to pass for the
+>  			 * new ddb allocation to take effect.
+>  			 */
+> -			if (!skl_ddb_entry_equal(&new_crtc_state->wm.skl.ddb,
+> -						 &old_crtc_state->wm.skl.ddb) &&
+> +			if ((wait_pipes & joined_pipes) &&
+>  			    (update_pipes | modeset_pipes))
+>  				intel_crtc_wait_for_next_vblank(crtc);
+> +
+> +			wait_pipes &=3D ~joined_pipes;
+>  		}
 >  	}
->  	xe_sched_msg_unlock(sched);
 
 [Severity: Medium]
-Can gating the SUSPEND cancellation on !list_empty(&msg->link) leave a
-stale STATIC_MSG_SUSPEND queued ahead of STATIC_MSG_RESUME?
+Can deferring the secondary's DDB wait let a subsequent pipe overlap
+the secondary's still-active old DDB under INTEL_COMMIT_DSB?
 
-During a GT reset, guc_exec_queue_stop() stops the scheduler and calls
-suspend_fence_signal(q), which clears suspend_pending without unlinking
-STATIC_MSG_SUSPEND from sched->msgs.  Because suspend_pending is now
-false, guc_exec_queue_wait_suspend_unstopped() returns immediately even
-while the GuC is still stopped:
+On DISPLAY_VER >=3D 20, intel_atomic_commit_type() selects
+INTEL_COMMIT_DSB for active non-modeset PSR pipes.  intel_update_crtc()
+starts each pipe's DSB asynchronously and returns immediately, while
+intel_atomic_dsb_wait_commit() does not run until
+intel_atomic_commit_tail(), after skl_commit_modeset_enables() has
+finished all update_pipes and modeset_pipes.
 
-GT reset                            hw_engine_group
-                                    suspend():
-                                      suspend_count 0->1
-                                      queue STATIC_MSG_SUSPEND
-                                      suspend_pending =3D true
-guc_exec_queue_stop()
-  xe_sched_submission_stop(sched)
-  suspend_fence_signal(q)
-    suspend_pending =3D false
-    (smsg stays in sched->msgs)
-                                    hw_engine_group_resume_lr_jobs_func()
-                                      suspend_wait_blocking() -> 1
-                                      __guc_exec_queue_resume()
-                                        list_empty(&msg->link) is true
-                                        queue STATIC_MSG_RESUME
-                                        (msgs: [SUSPEND, RESUME])
-                                    next suspend():
-                                      suspend_count 0->1
-                                      try_add_msg(SUSPEND) -> false
-                                        <-- trips xe_gt_assert(..., added)
+When PIPE_C is enabled or grows into joiner secondary PIPE_B's old DDB
+on DBUF_S3|S4 while primary PIPE_A stays on DBUF_S1|S2, PIPE_B's DSB
+writes all plane DDB and arming registers whereas PIPE_A's DSB has no
+plane writes.  Because the two DSBs run without synchronization,
+PIPE_A's DSB can send TRANS_PUSH and latch on vblank N before PIPE_B's
+DSB finishes arming:
 
-In debug builds, the second suspend trips xe_gt_assert(..., added) in
-__guc_exec_queue_suspend() because smsg->link is still non-empty.
-Without debug assertions, sched->msgs stays inverted as [SUSPEND, RESUME]
-with suspend_count =3D=3D 1, so once xe_guc_submit_start() restarts the
-scheduler, the stale RESUME runs last and clears
-EXEC_QUEUE_STATE_SUSPENDED while the engine group is in
-EXEC_MODE_DMA_FENCE (or races with the next resume and trips the added
-assert in __guc_exec_queue_resume()).
+CPU                        PIPE_B DSB              PIPE_A DSB
+entries[B] =3D new_ddb
+intel_dsb_commit(B)  --->  write plane DDBs
+wait_pipes |=3D BIT(B)         ...
+defer wait                   ...
+intel_dsb_commit(A)  ----------------------------> intel_vrr_send_push()
+wait_for_next_vblank(A)                              [latches vblank N]
+  [returns on vblank N]    (stalls to vblank N+1)
+wait_pipes &=3D ~joined
+enable/update PIPE_C   <-- overlaps PIPE_B's still-active old DDB
 
-Unconditionally cancelling smsg whenever !list_empty(&smsg->link) at the
-1->0 transition (or unlinking smsg in guc_exec_queue_stop() when calling
-suspend_fence_signal(q)) would prevent leaving a stale SUSPEND queued.
+skl_joiner_defer_ddb_wait() only checks the primary's new DDB against
+old_entries, and entries[PIPE_B] was already overwritten with PIPE_B's
+new DDB.  Once PIPE_A's vblank wait returns and clears wait_pipes,
+PIPE_C can be committed or enabled into DDB blocks PIPE_B is still
+scanning out, risking FIFO underruns or visual corruption.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207161215.4522=
-22-1-krishnaiah.bommu@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207145541.1667=
+401-1-mika.kahola@intel.com?part=3D3
