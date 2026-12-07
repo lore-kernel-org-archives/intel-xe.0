@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27D5606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF4F606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7XcHip
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMedUH3Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 96F8410F247;
-	Mon,  7 Dec 2026 11:07:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B388210E435
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:07:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C78E310F252;
+	Mon,  7 Dec 2026 11:10:03 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 329E910E515
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:09:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5D9C4438BB;
- Mon,  7 Dec 2026 11:07:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF9F1F00A07;
- Mon,  7 Dec 2026 11:07:32 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9C96B61252;
+ Mon,  7 Dec 2026 11:09:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404701F0093B;
+ Mon,  7 Dec 2026 11:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796641653;
- bh=cxDEPl5CK7y7dmIbPLkApq/f6i1Q4STJK6t5ZYZn2tc=;
+ s=k20260515; t=1796641796;
+ bh=vvwL7/o7XMQBqZI7ONQVD16PA60VkbjwNhBLVK9Kxio=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ko7XcHip0frRBs/52jzwA630BHyJfghsS5biGUPR8kX5tAtcb8S+VORl11lRvqQ3w
- HbivdK30XcuOPWqyRiHoYmhNjFZc6Coc8hesjUvHvKvkQMjiM+GZtlwOqjgQ+KUynl
- M5tXSILLi7BcxCDY+I9Hg0k5SFM4hK9aIZpR/BdcbCOAy06j/Eu1AEr5jhy8pCLXK1
- i85rczH+EnVi02hkbEj7HUDv4KD/C/E+6IS7BGuS1Bvo32FzIcxT3itL9FSfoP6Otr
- +okjVJc8Nw0E4DJYi2NnBVosTJ4kLzpND+6EpajUQJ/8o4kP0BCCnKLKz84rvaeLy+
- RtfaX3fKi6Xcw==
-Message-ID: <sashiko-outbox-253854@kernel.org>
+ b=SMedUH3ZehTXd4FUSrmOLbDZGo5/4scRMhVOdjb6RrKT67MbmIyjiE78caW+EVXiP
+ tXr++j4Wx0No7z7dZBTo+KlOOAd/QaPE07WlT0vXYxwOlBTCO5b3YazLmujWpD8IWX
+ RQWNWyBdZRpl35P1F+KdNTLlOJp6S0GaTSrGxLJ9VaUmF1EytmiKit970w5imsm5Do
+ KFQOKvUU3cnts1PuNEuhQ7cV2Gr7Acrs6bdCU/tZ1P0z5z7UWMpnrzlRFZE9yf+QgA
+ 0SwSQxuPkHI9PdNGhHHIb/9VD5K4WlNhaa4lrNmkd+f7q3IO/z0+8kHGe/eN/Etp5y
+ RGUqjBsHcgqxg==
+Message-ID: <sashiko-outbox-253864@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 12/12] drm/xe/kunit: Test VGPU profiles import
+Subject: Re: [PATCH v1 10/12] drm/xe/pf: Import VGPU profiles using debugfs
 To: =?utf-8?b?UGnDs3Jrb3dza2ksIFBpb3Ry?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207104626.649886-13-piotr.piorkowski@intel.com>
+In-Reply-To: <20261207104626.649886-11-piotr.piorkowski@intel.com>
 References: <20261207104626.649886-1-piotr.piorkowski@intel.com>
- <20261207104626.649886-13-piotr.piorkowski@intel.com>
+ <20261207104626.649886-11-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:07:32 +0000
+Date: Mon, 07 Dec 2026 11:09:55 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,65 +57,119 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe/kunit: import_invalid_description() omits over-length
-  -E2BIG test
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/xe/pf: failed open() with O_TRUNC deletes all VGPU
+  profiles on release
+- [Medium] drm/xe/pf: write errors in profiles_import do not abort
+  pending replace/import
 --
 
-commit 73beb3df45aa78556431ac7d4c5bb8f8018ecffe
-Author: Piotr Pi=C3=B3rkowski <piotr.piorkowski@intel.com>
+commit 757b3ec964e121a479c88aee13a107ef6f7ced05
+Author: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-drm/xe/kunit: Test VGPU profiles import
+drm/xe/pf: Import VGPU profiles using debugfs
 
-This commit adds a KUnit test suite for VGPU profile blob decoding,
-validation, replacement, and deletion in xe_sriov_pf_profiles.c.
+This commit adds a write-only debugfs file profiles_import for SR-IOV PFs to
+collect VGPU profile blobs across writes and import or replace them when the
+last file descriptor is closed.
 
-> diff --git a/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c b/driv=
-ers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
-> new file mode 100644
-> index 0000000000000..dd419bb2998dd
-> --- /dev/null
-> +++ b/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c b/drivers/gpu/drm/x=
+e/xe_sriov_pf_debugfs.c
+> index e9a295e6e85a3..1d59b5826b0ea 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_debugfs.c
 
 [ ... ]
 
-> +static void import_invalid_description(struct kunit *test)
+> +static ssize_t pf_profiles_import_write_locked(struct profiles_import *p=
+i, loff_t *pos,
+> +					       const char __user *buf, size_t count)
 > +{
-> +	struct test_profile tp =3D TEST_PROFILE("VGPU_1");
-> +	char *desc;
+> +	ssize_t ret;
 > +
-> +	tp.desc =3D "tab\tseparated";
-> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EILSEQ);
+> +	lockdep_assert_held(&pi->lock);
 > +
-> +	tp.desc =3D "non\xa0space";
-> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EILSEQ);
+> +	/* only append */
+> +	if (*pos !=3D pi->used)
+> +		return -EINVAL;
 > +
-> +	tp.desc =3D NULL;
-> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
-> +	tp.name =3D "VGPU_2";
+> +	if (*pos + count > XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE)
+> +		return -EFBIG;
 > +
-> +	desc =3D kunit_kzalloc(test, sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_=
-LEN, GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, desc);
+> +	if (pi->used + count > pi->size) {
+> +		size_t size =3D min_t(size_t, round_up(pi->used + count, SZ_4K),
+> +				    XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE);
+> +		u8 *blob;
 > +
-> +	memset(desc, 'x', sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN);
-> +	desc[sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN - 1] =3D '\0';
-> +	tp.desc =3D desc;
-> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +		blob =3D kvrealloc(pi->blob, size, GFP_KERNEL | __GFP_ZERO);
+> +		if (!blob)
+> +			return -ENOMEM;
+> +
+> +		pi->blob =3D blob;
+> +		pi->size =3D size;
+> +	}
+> +
+> +	ret =3D simple_write_to_buffer(pi->blob, pi->size, pos, buf, count);
+> +	if (ret < 0)
+> +		return ret;
+> +	pi->used +=3D ret;
+> +
+> +	return ret;
 > +}
 
-[Severity: Low]
-Should import_invalid_description() also test an over-length description
-against the -E2BIG check in klv_vgpu_profile_decoder()?
+[Severity: Medium]
+Can a failed write() leave a pending replace or partial blob that close()
+still commits?
 
-Unlike import_invalid_name() and import_invalid_devids(), this allocates
-only sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN bytes and
-NUL-terminates the last byte, leaving the -E2BIG path untested.
+When pf_profiles_import_write_locked() fails with -EFBIG (such as "cat
+oversized.bin > profiles_import" on a file larger than 64 KiB), nothing
+records the error or clears pi->replace.
 
-Allocating one extra byte would allow testing -E2BIG before truncating
-desc to the maximum valid length.
+When userspace closes the fd, profiles_import_flush() runs
+pf_profiles_import_pending() with pi->replace true and pi->used =3D=3D 0,
+silently deleting all existing VGPU profiles and returning 0.
+
+If an earlier write succeeded before a later write failed, close() commits
+that truncated prefix instead.  Recording a sticky write error in struct
+profiles_import and aborting the pending import in
+pf_profiles_import_pending() would avoid both outcomes.
+
+[ ... ]
+
+> +static int profiles_import_release(struct inode *inode, struct file *fil=
+e)
+> +{
+> +	struct profiles_import *pi =3D file->private_data;
+> +
+> +	/* in case the last flush was skipped due to a transient file reference=
+ */
+> +	pf_profiles_import_pending(file);
+> +
+> +	mutex_destroy(&pi->lock);
+> +	kvfree(pi->blob);
+> +	kfree(pi);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does profiles_import_release() delete all VGPU profiles if open() fails
+after profiles_import_open() succeeds?
+
+In do_dentry_open(), FMODE_OPENED is set once profiles_import_open() returns
+0 (with pi->replace set for O_TRUNC).  If a later check fails, such as
+O_DIRECT rejection in do_dentry_open() or an LSM denial in do_open(),
+path_openat() calls fput_close() -> __fput() -> profiles_import_release().
+
+Because profiles_import_release() unconditionally calls
+pf_profiles_import_pending(), it runs xe_sriov_pf_profiles_replace() with a
+zero-length blob and wipes all available VGPU profiles even though open()
+failed without ever returning an fd.
+
+Skipping pf_profiles_import_pending() in profiles_import_release() unless
+profiles_import_flush() was entered would prevent a failed open() from
+modifying profiles.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207104626.6498=
-86-1-piotr.piorkowski@intel.com?part=3D12
+86-1-piotr.piorkowski@intel.com?part=3D10
