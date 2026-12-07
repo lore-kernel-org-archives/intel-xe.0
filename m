@@ -2,42 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F15E606A333
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 05:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D10B606A31F
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 05:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAB4pW8G
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I6FyJlE5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2510A10E39F;
-	Mon,  7 Dec 2026 05:18:00 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D93F10E39F
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 05:17:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7CF6161B4A;
- Mon,  7 Dec 2026 05:17:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246C41F00A17;
- Mon,  7 Dec 2026 05:17:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796620672;
- bh=VkhMFYzxdZ3nuZFLhv3DHPm90JRD9AFNURKatsRjDEQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=oAB4pW8GCiPaDIDexRFmqfpKPqvRckBY1dOQMUyVyKPn8h7NbeXPuiy/FGtQ+yEIw
- KjIVkW6B3V02nf6Z7/xI/WKbH8+dYk3JJUyG/L8IBonScw5MwLOFk/bMrGlWomeomx
- EnOZh0nWnLsE+RzyWvp9hecOUe4ticbWGk9ebDynKjNkHzEHq/IErby/cNfyTvEZ5m
- fbcMpWyFMD7yaVvUdQTTunjIgEm3qKvMAIqJD9apRf6MgaisJ98jyqyz3KbhrVH/KK
- rLaGen0rYARVAO0zKCSeOu1wYGjp7ltTZThllZQUvyVkK/EQTxRnxXcPptVtJ33qs/
- XCNeOIgNFfJMg==
-Message-ID: <sashiko-outbox-253334@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/xe/hw_engine_group: Fix resume racing a pending
- suspend
-To: "Bommu Krishnaiah" <krishnaiah.bommu@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207045630.313395-1-krishnaiah.bommu@intel.com>
-References: <20261207045630.313395-1-krishnaiah.bommu@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:17:51 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 100EF10EFD6;
+	Mon,  7 Dec 2026 05:32:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D6D110EFD6
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 05:32:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796621573; x=1828157573;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=rzVKwq6dJr+dy43R9s0yZ/BjMCLh6JyLqr86Tf/OxNw=;
+ b=I6FyJlE5LtkgW3qhoDpIbnAuxITdRbQ4e3g1HkZG3SivdMVoQ7pC/w3M
+ TR3AUmQrmDlsa/w2aQWR8Jy8lUbsKwWC5JuTuEfUedKKwFZVD+x/sjq32
+ ftn0VxlOjnHvw+C7Buzl0r3rO3Xnbtv3+M5003OUxybN1j8TyH/siot7O
+ fhAjBrOUV75kc/ZiK0UM3yjJrrfemqKn3WY3oGky3/SiAxKFwAJXLUA1G
+ dP3myKAag9UOSL1XCc1xAn+UPnkQ74kpeTzuQmpoinKPwbimh3fdQWgzK
+ Qhlc2xGnEqJYaNGsoaILzgM6XN7W590SamSAdzj8wEu/0TsJKqhnLkui7 g==;
+X-CSE-ConnectionGUID: bYFXOmQyQImuFzUbgDI3UA==
+X-CSE-MsgGUID: 3ApcNB8PS4iR+H3TilhZ0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5533046"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5533046"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 06 Dec 2026 21:32:52 -0800
+X-CSE-ConnectionGUID: qL1Ldev8THaorVJQykoHkw==
+X-CSE-MsgGUID: 9d1JuVDdQaKLioc5cileJA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14943570"
+Received: from rtauro-desk.iind.intel.com ([10.190.238.50])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 06 Dec 2026 21:32:48 -0800
+From: Riana Tauro <riana.tauro@intel.com>
+To: linux-pci@vger.kernel.org, helgaas@kernel.org, lukas@wunner.de,
+ dave.jiang@intel.com
+Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
+ aravind.iddamsetty@linux.intel.com, mattc@purestorage.com,
+ sathyanarayanan.kuppuswamy@linux.intel.com, yurypm@arista.com,
+ terry.bowman@amd.com, intel-xe@lists.freedesktop.org, raag.jadav@intel.com,
+ badal.nilawar@intel.com, soham.purkait@intel.com
+Subject: [PATCH] PCI/AER: Make pcie_aer_is_native() a static inline helper
+Date: Mon,  7 Dec 2026 11:02:37 +0530
+Message-ID: <20261207053236.250114-2-riana.tauro@intel.com>
+X-Mailer: git-send-email 2.47.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,154 +64,93 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: infinite retry and deadlock in
-  guc_exec_queue_wait_suspend_done()
-- [Medium] drm/xe: VF suspend_wait_blocking() still returns early when
-  GuC is stopped
-- [Medium] drm/xe: spurious queue ban in
-  guc_exec_queue_wait_suspend_done() after reset
-- [Medium] drm/xe: unbounded stopped retry loop in
-  guc_exec_queue_wait_suspend_done()
---
+Commit 49f776724e64 ("PCI/AER: Export pcie_aer_is_native()") exported
+pcie_aer_is_native() to the "CXL" symbol namespace so that the CXL
+driver could check whether the operating system owns AER.
 
-commit 467117ea052a753f923ecdf92916f5c2878b87fd
-Author: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+After the rework in [1], the helper is a trivial wrapper around the
+native_aer flag of the host bridge. There is now a use case outside of
+CXL: Xe driver needs to check whether the OS owns AER before programming
+the AER registers of a device directly [2].  Requiring such drivers to
+import the CXL symbol namespace for a generic PCI check is not
+appropriate.
 
-drm/xe/hw_engine_group: Fix resume racing a pending suspend
+As suggested by Lukas Wunner in [1], move the helper to <linux/aer.h> as a
+static inline bool function so that any driver can use it without a
+namespaced export.
 
-This commit makes hw_engine_group_resume_lr_jobs_func() wait for pending
-suspends with suspend_wait_blocking() before resuming each queue, and
-updates bare-metal blocking waits in guc_exec_queue_wait_suspend_done()
-to keep waiting while the GuC is stopped during a GT reset.
+[1] https://lore.kernel.org/r/6a21637111397810d75679d1ca597766f3bf5605.1790531238.git.lukas@wunner.de/
+[2] https://lore.kernel.org/intel-xe/20261203174452.1398280-5-soham.purkait@intel.com/
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 2eb2e9ca34641..d40ff6e7f9b2f 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+Suggested-by: Lukas Wunner <lukas@wunner.de>
+Signed-off-by: Riana Tauro <riana.tauro@intel.com>
+---
+ drivers/pci/pcie/aer.c |  8 --------
+ include/linux/aer.h    | 10 ++++++++--
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-[ ... ]
+diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+index 1973b6eba6b3..28c2abc024e9 100644
+--- a/drivers/pci/pcie/aer.c
++++ b/drivers/pci/pcie/aer.c
+@@ -259,14 +259,6 @@ void pcie_ecrc_get_policy(char *str)
+ }
+ #endif	/* CONFIG_PCIE_ECRC */
+ 
+-int pcie_aer_is_native(struct pci_dev *dev)
+-{
+-	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
+-
+-	return host->native_aer;
+-}
+-EXPORT_SYMBOL_NS_GPL(pcie_aer_is_native, "CXL");
+-
+ static int pci_enable_pcie_error_reporting(struct pci_dev *dev)
+ {
+ 	int rc;
+diff --git a/include/linux/aer.h b/include/linux/aer.h
+index 043ee76b6f53..ae9c57706026 100644
+--- a/include/linux/aer.h
++++ b/include/linux/aer.h
+@@ -9,6 +9,7 @@
+ #define _AER_H_
+ 
+ #include <linux/errno.h>
++#include <linux/pci.h>
+ #include <linux/types.h>
+ 
+ #define AER_NONFATAL			0
+@@ -62,14 +63,19 @@ struct aer_capability_regs {
+ 
+ #if defined(CONFIG_PCIEAER)
+ int pci_aer_clear_nonfatal_status(struct pci_dev *dev);
+-int pcie_aer_is_native(struct pci_dev *dev);
++static inline bool pcie_aer_is_native(struct pci_dev *dev)
++{
++	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
++
++	return host->native_aer;
++}
+ void pci_aer_unmask_internal_errors(struct pci_dev *dev);
+ #else
+ static inline int pci_aer_clear_nonfatal_status(struct pci_dev *dev)
+ {
+ 	return -EINVAL;
+ }
+-static inline int pcie_aer_is_native(struct pci_dev *dev) { return 0; }
++static inline bool pcie_aer_is_native(struct pci_dev *dev) { return false; }
+ static inline void pci_aer_unmask_internal_errors(struct pci_dev *dev) { }
+ #endif
+ 
+-- 
+2.47.1
 
-> @@ -2592,16 +2594,16 @@ static int guc_exec_queue_wait_suspend_done(struc=
-t xe_exec_queue *q, bool blocki
->  	 * on the hardware, so exec_queue_killed() is what ends the wait in that
->  	 * case and the queue is torn down asynchronously.
->  	 */
-> -#define WAIT_COND \
-> -	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q) || \
-> -	 xe_guc_read_stopped(guc))
-> +#define WAIT_DONE \
-> +	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q))
-> +#define WAIT_COND (WAIT_DONE || xe_guc_read_stopped(guc))
-> =20
->  retry:
->  	if (blocking) {
->  		if (IS_SRIOV_VF(xe))
->  			ret =3D wait_event_timeout(guc->ct.wq, WAIT_COND, timeout);
-
-[Severity: Medium]
-Does suspend_wait_blocking() still return early on SR-IOV VFs while the
-GuC is stopped for a GT reset?
-
-SR-IOV VFs run GT resets through gt_reset_worker() -> do_gt_reset() ->
-xe_gt_sriov_vf_reset(), leaving guc->submission_state.stopped set until
-xe_uc_start().  Because the blocking VF branch still waits on WAIT_COND,
-it returns 0 while suspend_pending is still set.
-
-hw_engine_group_resume_lr_jobs_func() then calls resume() prematurely,
-tripping the !ge->suspend_pending assertion in __guc_exec_queue_resume()
-and contradicting the updated xe_exec_queue_ops kernel-doc.
-
-Since suspend_wait_wake() already wakes guc->ct.wq on VF, the blocking VF
-branch could wait on WAIT_DONE and share the stopped-retry path.
-
->  		else
-> -			ret =3D wait_event_timeout(q->guc->suspend_wait, WAIT_COND,
-> +			ret =3D wait_event_timeout(q->guc->suspend_wait, WAIT_DONE,
->  						 timeout);
-
-[ ... ]
-
-> @@ -2614,6 +2616,10 @@ static int guc_exec_queue_wait_suspend_done(struct=
- xe_exec_queue *q, bool blocki
->  	if (!blocking && vf_recovery(guc) && !xe_wedged(xe))
->  		return -EAGAIN;
-> =20
-> +	/* A GT reset in progress is not a suspend failure, keep waiting. */
-> +	if (!ret && blocking && !IS_SRIOV_VF(xe) && xe_guc_read_stopped(guc))
-> +		goto retry;
-> +
->  	if (!ret)
->  		return -ETIME;
-
-[Severity: High]
-Can guc_exec_queue_wait_suspend_done() loop forever and deadlock
-group->mode_sem if the device is wedged?
-
-When xe_gt_wedge_declare() runs, xe_uc_reset_prepare() sets
-guc->submission_state.stopped permanently.  In no-reset wedge mode
-(xe.wedged=3D2), xe_guc_submit_wedge() only marks queues wedged without
-clearing suspend_pending or setting exec_queue_killed(q).
-
-Because neither WAIT_DONE nor the retry check tests xe_wedged(xe) or
-exec_queue_wedged(q), suspend_wait_blocking() retries forever.  When
-called from hw_engine_group_resume_lr_jobs_func(), this deadlocks with
-xe_file_close() and prevents exec_queue_killed(q) from ever being set:
-
-kworker (resume_work)             userspace (xe_file_close)
-----                              ----
-down_read(&group->mode_sem)
-  suspend_wait_blocking(q)
-    wait_event_timeout()
-    goto retry;  <-- loops forever
-                                  xe_hw_engine_group_del_exec_queue()
-                                    down_write(&group->mode_sem)  <-- blocks
-                                  xe_exec_queue_kill(q)  <-- never reached
-
-Breaking out of the wait and retry loop when xe_wedged(xe) is true
-(as in xe_guc_submit_reset_wait()) would avoid the hang.
-
-[Severity: Medium]
-Can the unbounded retry on xe_guc_read_stopped(guc) also hang permanently
-after an aborted system suspend, even when the device is not wedged?
-
-In xe_device_suspend(), xe_gt_suspend() sets guc->submission_state.stopped
-and stops queue schedulers.  If xe_guc_softreset() or a later GT fails,
-xe_device_suspend() returns via err_display without restarting stopped
-GTs, leaving submission_state.stopped set after userspace is thawed.
-
-A subsequent DMA-fence exec on that GT's hw_engine_group then suspends a
-faulting LR queue whose scheduler is stopped, so
-hw_engine_group_resume_lr_jobs_func() loops forever in
-suspend_wait_blocking() holding group->mode_sem and deadlocks fd close.
-
-[Severity: Medium]
-Can a GT reset finishing just before wait_event_timeout() expires cause
-guc_exec_queue_wait_suspend_done() to return -ETIME and spuriously ban a
-healthy queue?
-
-Time spent with the GuC stopped counts against timeout, and the retry
-only triggers if xe_guc_read_stopped(guc) is still non-zero at expiry.
-If xe_guc_submit_start() clears stopped shortly before timeout elapses,
-STATIC_MSG_SUSPEND only gets the tiny remaining fraction of the budget.
-
-wait_event_timeout() then returns 0 with xe_guc_read_stopped(guc) =3D=3D 0,
-returning -ETIME and banning the queue via
-guc_exec_queue_suspend_timeout_ban().  Waiting for the GuC to restart
-before starting the suspend timeout would preserve the full budget.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207045630.3133=
-95-1-krishnaiah.bommu@intel.com?part=3D1
