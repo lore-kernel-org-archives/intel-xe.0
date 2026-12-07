@@ -2,148 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EEF606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:16:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152F8606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 11:19:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JmoshpyR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYYe6cNy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DDEE210F25C;
-	Mon,  7 Dec 2026 11:15:58 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010004.outbound.protection.outlook.com [52.101.46.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B39F210E850;
- Mon,  7 Dec 2026 11:15:52 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WK0/RuQY7Tys2nQEl71KoqeRw3YlS6wAgqz2Adt1pqNKgogYWzHD0LLNOUVjTraygQfeqimgH/jk5cbKk5jGv5Vb4NHgGNete/sI4pQujjQCnn55+vdNQcK5tRqXWPHPOCb/Og9bqtJTRp/C4XlCOFg4tatkJbU+EiMa/M4TW+S5OQLrkvZ6Yu2ANZqDJWkH0qHor2VVdA3sHAbOKUVS2PIJCplokECeoxOaMCI+7u5dgEhezETSiUSUTifi2sc8az7+qUYlXb2xHvWRIevq66y7Isc8Q8JMOq7v40H2GtSBqzck4bK5QYcRRv3eddG0EqT8W6fLb+Oyyi/OZ9PwcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v7Z5CcV7+nVfxFjrdN00m7O7MKBahWZi6McXvRuVMOk=;
- b=mkkbHpjCx3midh/C2RpgaGze1+jWdJTWIvq8xFjeQ25fiicTHxcfC6Kwn1JI0/ix0SB+nnRP5qrV5G0GsGiTgaAYqL25Dd1pTllVPqmwUcCrQjL3uyZZrfmujSDrRI/URXDI03wU+ZitdSKGENnsoEJKoTv2zajWdJFJ0tWDK3D6CoKANQBfzbvvBD/2PQttLsU8pnE55XUfRCYHaZpeNQGgL8YnZdBWAyMcvPaJUu5neFY7BB/dLmxggU0BqFIVU1ECcqx6ePLSeK5j6Yq2zNbcu2AtIAIxPNOlcIt0hjNonwIBZsErZKYzdrDFPH6PMi1q2JbleAaS3MFYvkDfpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v7Z5CcV7+nVfxFjrdN00m7O7MKBahWZi6McXvRuVMOk=;
- b=JmoshpyRMhkai6J8U8aVg00LPTIeGWUqkIJbB12QTrzTJSOK5mOYHGvLFFqvR2/mIzPtXEIn1uqlekypHZp8J9LJsCQ8JgCKHAxAODUfKmJHjWAijk8bfs5cp8BT/b0SRFAgQZwpAbE1LinDG7jSNr5iOEkQsHfdW0NZpxhr1jqFTaAqzl7KbhxNbyeJvgGNJ4/Yx9el9+mH9fCpQzvBmKM5i9D6Ea0Em12mOCILktzpiauTd0BqzmSt1pgdNyMU0qjnbSwmi3ehAy+hd2X68UfgyonW/+FoDtSfGIQv/VkPy7eFiFA88iFDV4OPfKrQ3EmLYtXgCiahf47wBsctig==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by DS2PR12MB425616.namprd12.prod.outlook.com
- (2603:10b6:8:401::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 11:15:39 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 11:15:39 +0000
-Date: Mon, 7 Dec 2026 22:15:33 +1100
-From: Alistair Popple <apopple@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- Matthew Brost <matthew.brost@intel.com>, Dave Airlie <airlied@gmail.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, 
- Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, 
- amd-gfx@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, 
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, 
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, 
- zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com,
- chaitanyak@nvidia.com, 
- Leon Romanovsky <leon@kernel.org>, dkrummrich@nvidia.com
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <axaQtmrJfVrVCQsJ@nvdebian.thelocal>
-References: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
- <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
- <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
- <20261204130114.GI1074888@ziepe.ca>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204130114.GI1074888@ziepe.ca>
-X-ClientProxiedBy: SY5P282CA0053.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:20a::12) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS2PR12MB425616:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5cff45cd-38f7-428d-0672-08df54536cf6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|7416014|366016|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261102130727099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021135927099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: Vm418dVlB4ea0kRjN7CinSTx/CfEB/iLwz89HMcKbiHIaIKXQQQq/CkdGnHij3MHlAOlDAak/U5UEANzSOMpoG39Omu86LwPPgCGAOgv7+XFpWNUhXPyVSovWOaFZRmpVcoC9+55oq9oDuIRzloJKgTU99XtTCy5BqPQpo4zLjC/9wrgFXhnfRnyWNRAsQElFEg4TP4dxc/wJGXyCC7fi8QT9gPO8DYPdCR93Jn9zDSh6PfvlOGTHFRYlmBIVYlwcCNn+8AqvNeq56nyQpqcLP0YtfBYYe4n1NCMYtwz5JJTiprtbHWBYBE+cbRUqjD9ZZZKTL6NOFJ9q6Xd94BXKVDjH1XmNsuRw4r1FGyCc5IXIEMeefHw+/KFMntMp7Vp0REeJ3F1oNHLw6nVGHZRTcw5ZeGFdCSt8xAae3Yl5fSB4Qb6+hU9+amtxHhRY0kXrY1XKbayUysUQloS27YmSPa+rceyLRj8bzh78J8Hbo5I8baHcN47BnzHMEuOMV6QOfozpE6ao3dVdrN3WtvT2vNpRtkQo5PEzGbN+hXDNzkW25HowyGJ5le6BbnqX77Z0EgOrw0KlOWKnouRlj6EO4qU/zTl/93cwQsfjiaIZGny9ffrq5ZKvMwRZ5MRsU8f/mkZGUqSxbZjhCHBCFfl4WMT84DOMWhmxfts8xwKULc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261102130727099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021135927099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?VfBNB8guDUlASduvoEDr7aIooYiPRZxmuSBlnVlzhzULUV4rBMqOo/zlNA?=
- =?iso-8859-1?Q?x+Cx1KXvGuPYFYIenRhdJvHoZ51SZNgKszRULTphpHcEIXZc33KkecZ2J6?=
- =?iso-8859-1?Q?HdLPalrabIvYhmr67rouqM7vjVDmlCo1cFITB7OpCYFvoabvxUJ+H/4oI8?=
- =?iso-8859-1?Q?kEC5ibTaia+W9aQlzqN8PWQ9aURqK8P/qt6OM+H8vqUgrzcheQttwCIAP1?=
- =?iso-8859-1?Q?KPu3fbrtDXYfuXWteKv/nRgRbiEmME5uLHlJR+0bZRxYa/Yx0gYpYxZA7Y?=
- =?iso-8859-1?Q?1ZTc8rwAuNSPdJAKMtuHD08c9I1x0Jclf7Yy1Pgog0XV9T3setKZIQg9xs?=
- =?iso-8859-1?Q?GyBLLYB3MfQHRfXgrxKJHi7dKaMasnnUBfrbNgW0Z3E0m4QnZyt1RcsRKB?=
- =?iso-8859-1?Q?m3E9AwAwWX1rczMNzd5YlkVsTPZ6tuu0iUDHTNCOruTHqnkoCD0cDrCA5B?=
- =?iso-8859-1?Q?gIXGIPsNtgfegaXuzR3BseCWuLR3GJWK5JjuSFCuFLeHRgjifNz76daX6e?=
- =?iso-8859-1?Q?M3xfs1cX4AMPpS1d5UbHCj63FSA7D1P5rJLe6rGmE50+A57RQ1b0jsUe5R?=
- =?iso-8859-1?Q?kn/KTywc/4+GKyxRcvOMWZQLTdczvMmlIuMipgOecSp654ihAy+ASBo0iU?=
- =?iso-8859-1?Q?JjmCpHUfNfmk7QQ3s8ooj8LDeJDkpbGYkK8HH/zhMTpdSew2Oyg05R9dwj?=
- =?iso-8859-1?Q?k5Pzm5cOSgTFqj8hNRHdamI3XDdVWglcS23JyTc4tzctwztCOaNvtDFdcT?=
- =?iso-8859-1?Q?vavT0lCnuCTXoldSQqgM1mvdRAoMND1fLpYZyoqqfCgWkcaxq2qy68Z5mu?=
- =?iso-8859-1?Q?uh/qMUt4aLAORWayPipg6boqiIhxMdZjDPm7pt5VRcoU8SwSOsqNxPtpjF?=
- =?iso-8859-1?Q?5jMO/btDUrO8kE1kEpJZXhp+0TRUEiSa0xo1kgdsjop9regWcOxXFky2Jj?=
- =?iso-8859-1?Q?BEKoY2NY76Prv9avwGFBo5Wxkowuod8QihQFzYe233DOg6jiaLA95SuCDs?=
- =?iso-8859-1?Q?KsQG9GOePixVht6flBv0ms/74IH8GlealISQSeYLm1ARz5wdWTUy7yYb5Z?=
- =?iso-8859-1?Q?7YrAufuXUR1QpYDejt8D26H6VI0wWc5pRo7iGGycrPlKMaxtXtTDKtuMIQ?=
- =?iso-8859-1?Q?KYmLHfD8gQ8RVBaGi/eDL9ol2t6+PFHUzdwQE0OHGLNtQEZoB7Gn66dbXf?=
- =?iso-8859-1?Q?DO+/H/Dt4+P8om6lKgwAFirsn8JkPyR5pVE/ZV+kYf73JzJVbmFmfP3e0b?=
- =?iso-8859-1?Q?DkZajGwjW1tb84PLcZ8Ga2D/OzQipoozHN542fKK7xPZUFBECqV10YEwlY?=
- =?iso-8859-1?Q?PqjLxXIfwEz4fW4QIA9nEpajI85rjgQeLzweIM7Q4gAJY7KO+eRipejpqD?=
- =?iso-8859-1?Q?CPBPM/E8TE3aFaSV1++qlxfHDga7LEZWsSzz39cnT6LmRNZODL12O0A2DV?=
- =?iso-8859-1?Q?ExQkNEEIygCEyXR4isIiiXql/DN+ubrcTV5lpYb2E+3n0hZOT+biLqSUXF?=
- =?iso-8859-1?Q?CXf0DtsiPkwCX7VNWgpeon7BhdttiCTUtxkLeSn9NHLSK/CPl6WCMjijlv?=
- =?iso-8859-1?Q?9cr3aHK+yov2F1+BFdepL8D+efosdFoSnVgYXqko6gQpCOvSGUWIjlbl+g?=
- =?iso-8859-1?Q?DdDZ0bQt1U2aQw1O4pkbEPBYlePQUqTb2HYwDwoCIoJBXD/FdGGnF+B0xn?=
- =?iso-8859-1?Q?tK3SDqW2MC38tY4kCKm8vzv0+ou3yxYNNUIgoCovBhZHszAVZSUaVxFtUw?=
- =?iso-8859-1?Q?AMYDWCxidLZo8SfkmtRv28TOvk8subeCymrDZg/DueF0gtXq5TQoscAGUL?=
- =?iso-8859-1?Q?AQ2Y11B0Yg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5cff45cd-38f7-428d-0672-08df54536cf6
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:15:39.8113 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ro3Ep1kudDo9vzoNzE/5ntN8oBidatHoHg/nH02yEIXwZ0/X1tPe6xeUC96XhELCReyCfc2hYoEWzeZK40ZL7Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB425616
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE24D10F247;
+	Mon,  7 Dec 2026 11:19:18 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6156B10F247
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 11:19:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 013A340DFD;
+ Mon,  7 Dec 2026 11:19:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48351F0093B;
+ Mon,  7 Dec 2026 11:19:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796642352;
+ bh=wu+LYSQMMBa7PIqcSIgUNvveSiOQuhVtJhih3OZ1PD4=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=nYYe6cNywXXCtK0GgDy6RPfvkO947wAZDfwbTN0Qk5xXXRRBNNcNYAnJJSoke37w6
+ 4mk713CLBw9+GZh7KX6FVyYHgDFUBdccPbUk1CuZr/BbbJwtulNefvJwzNUu4MO1EC
+ mCncYo9UUYxv+19nQWZpx6o4i1iE9/qaAn/oZHyCEPdi2uYMBJzBGW3a6VrLMEvwtW
+ FZBoCE5MPowAtA4ZyBrEIc0rU00qBQ9FI1dHwvOx32tJJWikEYhMsVQzl+K4B4desd
+ LdKP28RTqakf85VDnS24kuNklY2jYYvll15MB1QxZnBQ3VXZRnEkRqrZcFJO5Mv1Xa
+ YkQyfY6Hfp/Wg==
+Message-ID: <sashiko-outbox-253883@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 06/12] drm/xe/pf: Reconfigure VFs using VGPU profile
+To: =?utf-8?b?UGnDs3Jrb3dza2ksIFBpb3Ry?= <piotr.piorkowski@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261207104626.649886-7-piotr.piorkowski@intel.com>
+References: <20261207104626.649886-1-piotr.piorkowski@intel.com>
+ <20261207104626.649886-7-piotr.piorkowski@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 11:19:12 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -153,48 +47,194 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 2026-12-05 at 00:01 +1100, Jason Gunthorpe <jgg@ziepe.ca> wrote...
-> On Fri, Dec 04, 2026 at 11:29:13AM +0100, Christian König wrote:
-> 
-> > In the meantime we had a call with a couple of people and that
-> > helped quite a bit to exchange the different views.
-> 
-> Personally I hope we are close to a breakthrough, everyone has put in
-> a lot of effort to understand each position in this last few weeks, so
-> thanks to all for that
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/xe/pf: AB-BA deadlock between device_lock and
+  pci_rescan_remove_lock
+- [Medium] drm/xe/pf: race wiping VF provisioning during
+  pf_enable_profile()
+- [Medium] drm/xe/pf: failed pf_provision_profile() rollback can leave
+  PROFILE mode set
+- [Low] drm/xe/pf: mix of goto unwinding and scoped_guard() in
+  reconfigure
+--
 
-Appreciate the effort from everyone over the last few weeks. I think we figured
-out a path forward. In the end I think most of the issues revolved around code
-organisation and what bit of the stack does what.
+commit 65cee45aae9d877ce6a8049db983f6886efcbcd6
+Author: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-Specifically Dave and Christian wanted to avoid any middle layers as this has
-been problematic for DRM previously. So this will require helper libraries to
-be called by exporters to decode an opaque importer context/type and map it.
-Exporters will need to be updated to support each specific type, but this was
-largely seen as a feature.
+drm/xe/pf: Reconfigure VFs using VGPU profile
 
-Things like physical addresses and IOMMU domains will be isolated from
-importers/exporters by way of the helper libraries.
+This commit adds xe_pci_sriov_reconfigure() and pf_enable_profile() to
+disable existing VFs, provision the PF and VFs from a named VGPU profile,
+and re-enable the VFs, while holding the profile list against replacement.
 
-In terms of where the helpers live this wasn't fully settled, although Christian
-indicated he'd be willing to consider putting them in drivers/dma-buf so long as the
-appropriate experts for each type were listed in MAINTAINERS.
+> diff --git a/drivers/gpu/drm/xe/xe_pci_sriov.c b/drivers/gpu/drm/xe/xe_pc=
+i_sriov.c
+> index b0cfa6e46d8b1..661b00a552b60 100644
+> --- a/drivers/gpu/drm/xe/xe_pci_sriov.c
+> +++ b/drivers/gpu/drm/xe/xe_pci_sriov.c
 
-> Waiting to hear the readout from the call..
+[ ... ]
 
-Hopefully I captured everything accurately, but Dave/Christian if I didn't or if
-I missed something please don't hesitate to add corrections. The next steps are
-for me to post a new revision of the series that implements what was discussed.
+> @@ -221,6 +224,41 @@ static int pf_enable_vfs(struct xe_device *xe, int n=
+um_vfs)
+>  	return ret;
+>  }
+> =20
+> +static int pf_enable_profile(struct xe_device *xe, const char *profile_n=
+ame)
+> +{
+> +	int name_len =3D strchrnul(profile_name, '\n') - profile_name;
+> +	int num_vfs, ret;
+> +
+> +	xe_sriov_dbg(xe, "enabling VGPU profile %.*s\n", name_len, profile_name=
+);
+> +
+> +	ret =3D pf_enable_vfs_prepare(xe);
+> +	if (ret < 0)
+> +		goto failed;
+> +
+> +	ret =3D xe_sriov_pf_provision_profile(xe, profile_name);
+> +	if (ret < 0)
+> +		goto revert;
 
-Thanks.
+[Severity: Medium]
+Can a failed xe_sriov_pf_provision_profile() leave provision.mode stuck in
+XE_SRIOV_PROVISIONING_MODE_PROFILE with provision.profile still set?
 
- - Alistair
+xe_sriov_pf_provision_profile() switches to profile mode and sets
+provision.profile before calling pf_provision_profile(), then discards the
+return value of pf_change_mode(xe, XE_SRIOV_PROVISIONING_MODE_AUTO, ...)
+on error.
 
-> Jason
+If pf_reset_provisioning() -> pf_reprovision_default() also fails to push
+default PF KLVs to GuC, pf_change_mode() returns early without clearing
+provision.mode or provision.profile, and the jump to revert here skips
+xe_sriov_pf_unprovision_vfs().
+
+Subsequent VF enabling via sriov_numvfs then skips auto-provisioning in
+xe_sriov_pf_provision_vfs() and enables unprovisioned VFs.  Setting profile
+mode and provision.profile only after pf_provision_profile() succeeds would
+avoid leaving stale state on rollback.
+
+> +	num_vfs =3D ret;
+> +
+> +	ret =3D pf_enable_vfs_commit(xe, num_vfs);
+
+[Severity: Medium]
+Can a concurrent debugfs mode change wipe VF provisioning while
+pf_enable_vfs_commit() is enabling VFs?
+
+xe_sriov_pf_provision_profile() switches to profile mode and releases
+master_lock before pci_enable_sriov() runs.  Inside sriov_enable(),
+iov->num_VFs stays 0 across msleep(100) and sriov_add_vfs() until the final
+assignment, and pf_reset_provisioning() only checks xe_sriov_pf_num_vfs(xe)
+without checking guard_vfs_enabling:
+
+CPU0                                CPU1
+pf_enable_profile()
+  xe_sriov_pf_provision_profile()
+    set profile mode
+    pf_provision_profile()
+  pf_enable_vfs_commit()
+    pci_enable_sriov()
+      sriov_enable()
+        msleep(100) (num_VFs =3D=3D 0)
+                                    xe_sriov_pf_restore_auto_provisioning()
+                                      pf_change_mode(auto)
+                                        pf_reset_provisioning()
+                                          xe_sriov_pf_num_vfs() =3D=3D 0
+                                          pf_unprovision_all_vfs() <-- wipes
+        iov->num_VFs =3D nr_virtfn
+
+This leaves the newly enabled VFs unprovisioned while pf_enable_profile()
+returns 0.  A concurrent switch to custom mode in the same window also
+causes the unprovision error path to skip releasing VF resources if
+pf_enable_vfs_commit() fails.
+
+[ ... ]
+
+> +int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_n=
+ame)
+> +{
+> +	struct xe_device *xe =3D pdev_to_xe_device(pdev);
+
+[ ... ]
+
+> +	if (!device_trylock(&pdev->dev)) {
+> +		xe_sriov_pf_profiles_release(xe);
+> +		usleep_range(5000, 10000);
+> +		return restart_syscall();
+> +	}
+> +
+> +	if (pci_vfs_assigned(pdev)) {
+> +		err =3D -EBUSY;
+> +		goto out;
+> +	}
+> +
+> +	pci_lock_rescan_remove();
+
+[Severity: High]
+Does acquiring device_lock(&pdev->dev) before pci_lock_rescan_remove()
+cause an ABBA deadlock with PCI device removal and hot-unplug?
+
+PCI removal paths take pci_rescan_remove_lock first and then acquire
+&pdev->dev.mutex in device_release_driver():
+
+CPU0                              CPU1
+----                              ----
+lock(&pdev->dev.mutex)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  lock(&pdev->dev.mutex)
+
+ *** DEADLOCK ***
+
+CPU0: xe_pci_sriov_reconfigure() -> device_trylock() ->
+      pci_lock_rescan_remove()
+CPU1: pci_stop_and_remove_bus_device_locked() -> pci_lock_rescan_remove()
+      -> pci_stop_dev() -> device_release_driver() -> device_lock()
+
+When VFs are enabled, pf_link_vfs() links each VF as a consumer of the PF,
+so __device_release_driver() drops and re-acquires &pdev->dev.mutex around
+device_links_unbind_consumers() while holding pci_rescan_remove_lock.  Both
+threads then hang forever, wedging all PCI hotplug and rescan host-wide.
+
+Lockdep hides this because device_initialize() disables validation on
+&dev->mutex.  A blocking pci_lock_rescan_remove() before device_trylock()
+would still deadlock with attribute removal on unbind, so non-blocking
+acquisition in pci_rescan_remove_lock -> device_lock order is needed.
+
+> +	scoped_guard(xe_pm_runtime, xe) {
+> +		err =3D pf_disable_vfs(xe);
+> +		if (err)
+> +			break;
+> +		err =3D pf_enable_profile(xe, profile_name);
+> +	}
+> +	pci_unlock_rescan_remove();
+> +
+> +out:
+> +	device_unlock(&pdev->dev);
+> +	xe_sriov_pf_profiles_release(xe);
+> +	return err;
+> +}
+
+[Severity: Low]
+This isn't a bug, but xe_pci_sriov_reconfigure() mixes goto-based unwinding
+(goto out) with scoped_guard(xe_pm_runtime, xe).  Replacing the single
+goto out with an if/else branch would keep the function consistent with the
+Cleanup API conventions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207104626.6498=
+86-1-piotr.piorkowski@intel.com?part=3D6
