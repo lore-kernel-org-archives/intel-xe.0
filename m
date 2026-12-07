@@ -2,161 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BF3606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 22:19:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226F8606A334
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 22:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3BsaNbZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fglCx5LZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46D0210F6E3;
-	Mon,  7 Dec 2026 22:19:18 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A6A5610F6E3
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 22:19:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D873110F6EB;
+	Mon,  7 Dec 2026 22:22:32 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 722BE10F6EB
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 22:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796681952; x=1828217952;
+ t=1796682147; x=1828218147;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=2tarqbtkswxhBMSUCmqOMA23c++HypVJiLvsWpZzPKA=;
- b=J3BsaNbZ9zdCcgwW3Bp9nPfwXLU0FblhASkt0GyKIU7uJwHNABeceuEy
- 3EoFRBwXcjtkVD0QW36j0ORjuN5mtyOT7C0A6Nv4g/Boxn9/rQ3wa5WJy
- pS31z71D6JSp4nbH9N4U26oe7/j7WzABK9xPG0RNXVChSnEZNuaJuvwa7
- bL2gX/w+NTSea3hQhkxbi3AyvgjYEfnYe0h44z5PVMhcqigfiJd9Rrg6W
- NvKSjcF6gGFRr7cON6UGz4Z6OSkxzfSznRU6GqGx2TTbxOs6z44Wx2UUb
- 0QhFanPyJAEO9QShWRk1/DyjQK3qx+IkB2ryFQRXGMwQeLzDKJ0mwGM6p Q==;
-X-CSE-ConnectionGUID: qnX6eXojQV6bzCmSsCfKLg==
-X-CSE-MsgGUID: JCBxlpV0R3iR319BlVdQvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5518226"
+ bh=5Cth0dliYtrwukC7dKDbsig+tlNClBAxkLSI/QUvZZ8=;
+ b=fglCx5LZdpJHgzLUgVlpf4oQwFEnElQgqr1xC2l129llp87fqAPyKLQF
+ jbUx4b424kMO8eTbiBIbMJ6T7+tL7/JHpOWToSFinSajPKZoVDEG5TeTJ
+ /Bk6QVucrvZpAW6A9YuFDnOpFcD0hGMjuK4IzhgLqn4/qZ9ueivafu57t
+ RFatiSb5Q7gzNlsmNUP5S0HXNPJh1aa1BktDQaoWDfwDDBJPkE39Gbh5k
+ 0eyOY97XlAzdHSiIPqemcIvnnb/9vXwX+IZXwSKx9bjDIpo8eYSwJCRMU
+ iOQE0figsGEEWubwhiRjy74qmn+SE/M2L7KrLDEnl2CBA7ZvFKjaZb40/ A==;
+X-CSE-ConnectionGUID: WniLJdq8Sya8yVAANCeYJg==
+X-CSE-MsgGUID: 4FFw0MY5Sk+9+POa3QozOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5620955"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5518226"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 14:19:12 -0800
-X-CSE-ConnectionGUID: 29BOMwAQR5y0Vfa4uftYBQ==
-X-CSE-MsgGUID: RBC/ua/ARm+96M+1whB4mw==
+   d="scan'208";a="5620955"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 14:22:26 -0800
+X-CSE-ConnectionGUID: D8SuJV8tTumg4Ms4hP2ChA==
+X-CSE-MsgGUID: Bdc7u/qrRkOgblZgzW3SKA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14674795"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 14:19:11 -0800
+   d="scan'208";a="14691773"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 14:22:26 -0800
 Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 14:19:10 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ 15.2.2562.57; Mon, 7 Dec 2026 14:22:25 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
  FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 14:19:10 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.27) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 14:22:25 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.46) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 14:19:10 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 14:22:24 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YtJ/kcM0YuymPfMMRy5rNtBxgKH6WJ5NxxjKLPIUUWwTXvI9ssYjQxK6KNERy8L6NcBo+JwC1XR2x5ucCJxgiwlZc97k1kzXWUv/SKh7az/bA+86jJ42dlzvQO9bTayc9aquNrxgpdlHT6pz/znWvFn74PG3W9yvEbV1zh8GpSaxxxh+gnw9+mxd/w5INmc2VB5WveTboEU4wKBKezSxMcFIipXK2HkXeItivTY6CXQGg2eND6xMt5MDgVwtLzf6I+Wxf3UVu1md0WaITTdDsthfS7rPB6ZK7fggDo/H6ZfauLk12ndO80KPechEr1YuwrWeIKV0UQWoZmAqN/6tAg==
+ b=uttzdBQl19Uq6BqaYtBjoEBsLOc7MRaHeMEn6XXqL25NuKrP9f6gI2qqOWiEYILbVSYeiU24PwJZENV9sJQb5N3WXL6vmWkqbCGoS+op6Z52MGQwJL/Fr9YMTucJ35fBWHbf8fVqJVUrTAgMMETB2ky9AxRdAi6YhBREy8BiGvoJ36topu6TmHBCKQFRknAikRG2/ClNqMco/UeCAQQyqyED7gD2U4RuzqzC67PxsGBL2Im6U8PU24qVcdzjrN4CV83qhcJdMb5c/W1OOpJGgNBUtTiTCP6w4m/oAY/lYKUA74wSSALUnhWa6rYawQ2ejm3xgZ+mrpQ2gE4n7nYI5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2tarqbtkswxhBMSUCmqOMA23c++HypVJiLvsWpZzPKA=;
- b=zGPdc2vTlIKWkMZAjciRPVtNyt0Eniqa4MwCttQzjyJn2liB+SjjEHhL0FlvuLYyCSL52kDcUEi1o72nVc+I7TVOhTJZonJSEUoBmd9UGRdpactUDKlYZFE5HwewvoN9Nguj1ooNffBH9gDQ1k0uuwnWqw1/vYOGHJIvD6pxCRuSfMSd1t4iFJndk9vAgOevfOeaE6Br5Efny3KLjtYAkLfS+AEEfuiwA/kDro7WQWItluQGFwD98Pb9BAcIg/f2i5cei4Ju4oiksFrqEO69fSC0Jj2F6pIcFgrjuIXcs1LzAkqr5qaLUA+2pgp7f+W8fir+Dh3dgm6GZpK0I50YuA==
+ bh=5Cth0dliYtrwukC7dKDbsig+tlNClBAxkLSI/QUvZZ8=;
+ b=enaUmG4KJy9qEdvI9/EClIdCGh1o3MmqVBxiQ5WhIq+P5wehQXGa5aGnO9rh2Yczq/0Bd3w4bIXb6EvsT0tSD93YvyVH2YEAgTym72YXkEH1idgvo6D0nVLmT3DTQNn6WYTg1r87VTusqDfnXIFNnDGzogxTXEZWu1WQndTaPpjTxPt8I5shCdUHYr0GVJEhvnS0rrj+I2rrfNv6uOfeSb4BpJU7ug+1lvT8qNe4GX1DDmGnIiXc0XzPUGX8JpQHdS17SS2Y5MPwWDtIehkubvEJn9vbkolZpnwHj+vaPDHWYNG5y5P0eDve5OiY+be/E8GHlLvJueD0eJTfMKNs6g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4979.namprd11.prod.outlook.com (2603:10b6:303:99::16)
- by BL1PR11MB5240.namprd11.prod.outlook.com (2603:10b6:208:30a::24)
- with Microsoft SMTP Server (version=TLS1_2,
+Received: from IA1PR11MB6195.namprd11.prod.outlook.com (2603:10b6:208:3e9::8)
+ by SJ5PPF16CC3A048.namprd11.prod.outlook.com
+ (2603:10b6:a0f:fc02::814) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 22:19:08 +0000
-Received: from CO1PR11MB4979.namprd11.prod.outlook.com
- ([fe80::ed0a:e4ab:fde6:edcc]) by CO1PR11MB4979.namprd11.prod.outlook.com
- ([fe80::ed0a:e4ab:fde6:edcc%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 22:19:08 +0000
-Message-ID: <afde92be-5599-4461-b3a6-f8a9dd22e545@intel.com>
-Date: Mon, 7 Dec 2026 14:19:05 -0800
+ 2026 22:22:22 +0000
+Received: from IA1PR11MB6195.namprd11.prod.outlook.com
+ ([fe80::9ca6:19ac:7036:d391]) by IA1PR11MB6195.namprd11.prod.outlook.com
+ ([fe80::9ca6:19ac:7036:d391%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 22:22:21 +0000
+Message-ID: <9c426679-3960-4a2d-a9e0-bf2c8d42ec91@intel.com>
+Date: Mon, 7 Dec 2026 23:22:16 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC 02/11] drm/xe/vf: Enable VF debug logging only on supported
- GUC versions
-To: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
- <intel-xe@lists.freedesktop.org>
-CC: =?UTF-8?Q?Piotr_Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
- =?UTF-8?Q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>
-References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
- <20261204144712.3520695-15-satyanarayana.k.v.p@intel.com>
+Subject: Re: [RFC 6/6] drm/xe/pf: Notify VFs about new bad pages in their LMEM
+To: Tejas Upadhyay <tejas.upadhyay@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: <himal.prasad.ghimiray@intel.com>, <matthew.brost@intel.com>
+References: <20261206102648.274371-8-tejas.upadhyay@intel.com>
+ <20261206102648.274371-14-tejas.upadhyay@intel.com>
 Content-Language: en-US
-From: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-In-Reply-To: <20261204144712.3520695-15-satyanarayana.k.v.p@intel.com>
+From: "Laguna, Lukasz" <lukasz.laguna@intel.com>
+In-Reply-To: <20261206102648.274371-14-tejas.upadhyay@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SJ0PR03CA0297.namprd03.prod.outlook.com
- (2603:10b6:a03:39e::32) To CO1PR11MB4979.namprd11.prod.outlook.com
- (2603:10b6:303:99::16)
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: VI5PEPF0000090A.AUTP296.PROD.OUTLOOK.COM
+ (2603:10a6:808:1::93c) To IA1PR11MB6195.namprd11.prod.outlook.com
+ (2603:10b6:208:3e9::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|BL1PR11MB5240:EE_
-X-MS-Office365-Filtering-Correlation-Id: a85e541a-cd7d-40aa-deeb-08df54b01cb0
+X-MS-TrafficTypeDiagnostic: IA1PR11MB6195:EE_|SJ5PPF16CC3A048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d1d0558-7ff7-448d-33d5-08df54b08fe9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261022075727099003|261021135927099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: 0tfauto075CDnInZDfVNawdC58Il/st/fvBwx0j58N2QzrinHaYfPHgb3JOoTxhZAogBai/iPQhhZ1XHkfAzVOXtd9twKK2yfGDMOWlm+po8qtiTYMefr6fovb7FQv65JlSVuOhne1eaqntD423H9V6LqOQPRnJxNFKYvJg5mcCcRYpUS/s+4/bhcEk3JhfOpOQYsjrl/X4UPCL9NsZjmig8v6P8sP4FzAsS7LmWgnPlbKUlZ4f8dmS1B0Yi7IqIOdKaSGGtmox7XUktOaWwlGJeRb7c0/c+WwrdeqUjHwcm9ToQUYDK68lQu2QruPnnkQZL6aU7QUHkVrTiXZyWqZoPYVAKzdreSfWfwJPG7qTZlWfJz5n21vC43mH3mO1xhMkK/YuL8h5YGm418dnUq1S0LZ7BnO+3hKLrFSEUyuMMyOIwTSu7RlhBO7ki8c4b9/eX9aB1WV+3QSzWmmShan0EK4V8v7ciSDxsNlMQFFaWeFewRA98N+HSytAbMiJqoRx2kgNgcT7rUDSdYqyYF5Jt1QaQRXvIeEDRm7Zv4WhPKHcVQsL0fCuaKiNubPy9Jb2U4lwi0t1iejNDztzW/JCwOpMoKQRUwZACqm9/eLvm5FRF0hOzjo5vYRtosFCtKqsyCMsgDI1xI1LXr0yGgpMIDOVGomCoLoPGyg7iaPs=
+ ARA:13230040|366016|1800799024|376014|23010399003|10067099003|56012099006|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: JKsG7kk/pz4DJcGpVxkxbrJn10W4HSPq7kym8YDQ1A/q+NIAYGRafZEDayE3YJV98UvBcEYCWPy83B6AZH190wZ6X6bH/hVG87ZQbEH93JZfQqJ3fjnE1RgGiCb4lBg9rxNT4PAzeJCa+ZXClXxs9HAaHzK3Ptv7oBmCyKRe1F0hz6dgfaTQTMVj9i7ASWOLdBfJ9jwy6xEW4TFCxOclQ/NUMAjQscFH9XVJ0dikApkumwV/wMxKf/tk1C8sHrQhPlfKs7cL910CHPkuuzWkTvoZWyeuRpEtwkdxRCwC9rilqpwHT2QaStOvfiSOCHlXMlPQLT4pymebfV6NsTLy9k0ZFzB3XT9stNrT0h8tQwoppcGSI1JK26hk6GZ1InmIW+wElmLbaHHae2XBhqTZxKAytvOv74iRcT15pNTHbs9XWGp7r4LtH8p7cQ5Z2uVH3iyea38V/dIj0vHaGDw/GVBOK+M2nJKxFAe3IRQ+LaNxOxVwjEfcqSqa9i+grb0EF4iYKsmAH84NyTAbqSCajkrhapgb3aEJzq+h3BPjNTTVLN3yXY5jSKDKMzWMQrfFbZ0llPeBTi+QVp3L9b5XF7Qe991Zv/iLc9vuaYUGOZLBTonUFCMJE6l/AiDFYInGWChG1/7D2antTJ0riRm1uNsGO49yYlS/3E+IV7dauAQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4979.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261021135927099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(4143699003)(11063799006)(6133799003);
+ IPV:NLI; SFV:NSPM; H:IA1PR11MB6195.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QjJFUWtTcjVVNjdvM0R3a21aTzhzaVQraDFvSHptTkNNdjk5d0hpSVlXdmtz?=
- =?utf-8?B?aUg3ZThOaHMzZWFlMTZPaU41TE1QSTVyTUk1S0p1S1I3Rm9PUGZBVFNxZ2hH?=
- =?utf-8?B?VlJrM3JGNVgzUUpWdnFDb1haQTJDa0pDN3Fic2J3My9CNElmUWdNeUtHQktw?=
- =?utf-8?B?RTJkV2NZM0FYVkhWWTd1ZVorcnlTMGg0cGRTcnFlU3RGWk01TUZLdXZsdlFs?=
- =?utf-8?B?M3FKNEJ2N1BFRHhRQjM1cmtGeFJyWHZlRWtVVVNuR0Q3aXdGZjBhMnBORXJT?=
- =?utf-8?B?K2g1ZUJNMFlmWGZhbjNCUldwdFlxQTRuaEFZREFSdUtHOXVGY2N2bXJRZExG?=
- =?utf-8?B?S3I4SzJBRmplbzAyRzJWZDZsTWFZYVV3Z3dNT1lUbW5UQmhXWmZqZ0owUWFv?=
- =?utf-8?B?MnJ3RC9VTHpQNDNRYk1hMFhySEtqejM0bmVOMDk5NGNQS3dyNFB5L0Rabzh5?=
- =?utf-8?B?SVlKSjJOcVFFVWNMTklsUUJaZEFRUDN0c0REMmpRS1ZISE8yYmw2KzlqUVRu?=
- =?utf-8?B?ZG5jN0xjSSt1dXRoZENMTjVTR3hrcmpmUk0yUm4wSDZiSENnaFU1YXh3MkZv?=
- =?utf-8?B?MEVSY3BRakROM2twOFJOc1VZcDMzaUtWOUIrbWZTUk1Lb25sY0xWQlpvVkY1?=
- =?utf-8?B?c0twNkd4VndUZW9DTWtIOUFIc2MxU0lhYmYwTG5WMXZrSHdJMGZxakVsRm1p?=
- =?utf-8?B?QTBJL3BOcFFBVlVzUEl4OHJVK2dVRjRpS0tObEZlSUUxZWhpUy9uUU9wS28w?=
- =?utf-8?B?MmhxRmJWSzdldjh6eFFGOXJpRndpcjFUSXJxS0paRXJRMTEzQ2czdTRXT3hM?=
- =?utf-8?B?a2w2VnJ6VkZhbXlXTE5KL0ZIa092NUtOOG1xRzFMekdZMnNDY2lmZ3lvbXpm?=
- =?utf-8?B?R2VuaXNEaDFKT2NlNk9BMWJQNjA4UUl6VFNWRUdjVVVxWmRNU21xOXdCK1Jn?=
- =?utf-8?B?Q2RKcnRCbE5WVExiTVFjTkJFQ0RvWUJBc1ZrMGxYU2ZiMzBBeXZ0SWM3eUhU?=
- =?utf-8?B?QUlwMk1JbU5tcjBwdFpEYlJEM2Nhc29XOENmeTJ6ZFBGMS9tMXlHY3lPT1hw?=
- =?utf-8?B?L1NxdXc1MkNuZ2ltekpQRjRoRWNEdkRHSFdudzdmTmFNZGlCdXhwL0VaZGZT?=
- =?utf-8?B?WEhHeElmbm1tcm1KOTVTUXA1Q3BqSlRtOTV2aXE3TTA3dHpGUDhqdkxGQkJD?=
- =?utf-8?B?eEI0WVVYZlRoSE1PMmEyT2hiZGJpOWJxK1VZNGFwaTRrUUsvSG5KcjRQZ1h5?=
- =?utf-8?B?Z1hGcDNRRDAxTzJCMU93aVlabHY5RnA4NUlhNy9yaDNwWjFuYjhHYWpaWThC?=
- =?utf-8?B?MHIrUThuUWdTTWsvNnNWUzRiV1F1cllFUUVRSG1MUGhYQmVCNjI5WmlLM2x5?=
- =?utf-8?B?N21ubXV3YzFVdElEMmZQRzZMeHU3eG43YlhqMWNvUGJrN0ZtN1V6Z3I1YXFz?=
- =?utf-8?B?aU5hb0diQm0wMVdBUFRoK29DOHd6ZFIzUjJmdERrVThaaWtLcDBUcUpTL0tx?=
- =?utf-8?B?MHBUUTZOYnQ4Mm52L1dqUXlvejVNT0RqdHJBTjRxaEJuSXp1VzIraU5XTUpG?=
- =?utf-8?B?TlBVOFlOL01hTzloZER5bk81NXgzWU5WTi9zU1MyVVlrY1ZmR2J0Uyt4QnFQ?=
- =?utf-8?B?amdGUDk3Nzd2WnZGTGZadm1DejhBZmZHZFVySmZyQ1Rsd05TelpTSUpJaC82?=
- =?utf-8?B?clhpdmQ4ZWIyOGs5OExJc0U2VVcvbFlOTm9sdWVobmZZM29jaFVrVllHaHpI?=
- =?utf-8?B?Z0JXMERHbGEvY3lWcnhPRTFkWVJiTHNqVEI0bC9yL0syOXBNZW9ocFA4L0ps?=
- =?utf-8?B?aU5kc3lCRWJublV1VXg3RVFLRUVROHFCNTZOK2tTNE5lZ0NyNE1OT1M2Qlho?=
- =?utf-8?B?dDJTeEplSUZ5UloyZEtWNCtRZDdJRlE5ekVQbjZBMjJUbm1yS2pkZlNwbFBn?=
- =?utf-8?B?aTRXMXk1S0FScVBxTmE4c0tGby9GaFNmNGdsaFgzZ0VrSnRTcHdRS1ZjZGVN?=
- =?utf-8?B?SEhyQzhNb3dlTVJtb1l0b0hlak9zYm5iZnErWklKNGxwR3A0cTlrVEZQTTRi?=
- =?utf-8?B?TnlyYTFCd0RaOS9ydjN5cW9yUEk0d1IwbFJzdVgvWDZtcGpCanZ5aWt0Mm5k?=
- =?utf-8?B?NFFyTllEWlRVQmVaQlZmcHZPYUR1eW01NVpKdEdzQWRsUGllWDNJcWhaNkVt?=
- =?utf-8?B?QlBCRVlKV2hkak16UVY3NjgvcVdiU3NzUkpKM2M1OXQ3dnJJbVhrc09CZ0JJ?=
- =?utf-8?B?M1E3N3B4VlNSWHFuN0wyem9rSkU4TmFEbWwrbVh3RzNpN0lORWZUSlo4S0c1?=
- =?utf-8?B?MUdNcW5ZZllwOTRaeWNrekpVeTMxQXp4Z3NhS0JYa2ZDQTlwT0pNYWFVU3lU?=
- =?utf-8?Q?+tiBhsyL6NFal3LY=3D?=
-X-Exchange-RoutingPolicyChecked: jhDHGcAk4CMD9UlxzcqCmfNn/diwXgDnWSXwOJcdxXRVtR+sJww0xNrf7s4PWcnEV1MpLaolkAH0dAPKs2vxX0W4gbKGBYTj/T1/cT7gZYtaXh53Y7aDw852eUIGXTJ9sVuDPjN6DLf9tRaaR5SJz6yrbBQHETvbwXFn4o516RbG6oMKJDsU9YS5DKy8di4KKSeLG3SzafhIcQpKJdT7+0Y9mOZBiAaBTXldomWX15mxe508CisraesI+u98TdLqIJNS0iR5/KSfW0LkZHHxO6Ff6xdFqLQ4msnuoRTFer2XUD/xthZTOgQZe4xjtDOleSyBcLZjNHL80m6TrDXkHg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a85e541a-cd7d-40aa-deeb-08df54b01cb0
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4979.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SXBraStzVE1vRkJhTVdGSkp2ODlzTUhDbll3Q1NvTUs5WWtMSG5POUtMdEJZ?=
+ =?utf-8?B?N0xJZ0dDUnBoQnRVQ1NqcExpQm1WRlRMOGduSjdTTDJ6N2hVMFg0RUlRUWN5?=
+ =?utf-8?B?VGhJQ2dvNkV5Y0pZdC9qeUk0VkZCSENXUml4RXFpVndCOXF2cUwzQjgweUg4?=
+ =?utf-8?B?T25NV2RsLzJxSzNzTWFUNnZPRXdpWGtoMjQ5OTZnalpuOVAyUThNandlT01i?=
+ =?utf-8?B?QkQvTkIvTkVaanp3U2RNMGQ2ekRiN1EvbENzamNKRHVKeEZLNXJrRk5BVjBw?=
+ =?utf-8?B?ckY2WnRFUVJINGVYNHVyQnh6UVNxM3d2by9QSXQrNkhKdllrVWNSdTBOekl5?=
+ =?utf-8?B?QlVzT1BSanhxa3dBaDU4YVhWWGhyaGRnNFQwVlpDVjhLeW9JYnpDbmh5U1pt?=
+ =?utf-8?B?cGhPeVBZenVOTUVEWHpSUzNTb2xmdjhjU3pGL29GazVIdk1GWGxOYU80bUF3?=
+ =?utf-8?B?WS9pajQ0QlpnN2M0TXZ5cEdHaW8rTVdOc1hqNCs1TXJiOU5hdzByTTlvdzJ0?=
+ =?utf-8?B?TkNITUlKMVl0ckxWbzlYclA0KzNya2ZVMEUrMktlSkJpZ2h6T2FCYmhuVFls?=
+ =?utf-8?B?U3JBbEU5TGNMZVdvQ3RDYmVsaUVsL1RoUEdiempYcUE1TVFwL0NFN0M0S0FO?=
+ =?utf-8?B?V0lTYTBNelF4Q3plMkxNMVFnRWhlV09nbFhhUTZZL3RYUkVnYjRleUF4VDhq?=
+ =?utf-8?B?SlV2Zkp1QU4rU1YzSm5TZ3VYTnRVYnZqM2VaU1lLQmdJS0h1a3gxVVd6Mmps?=
+ =?utf-8?B?ZnRCRm04aXh4VGU4ekwxaXJKL1htMTlJVXVENEx6ZXNrRmtOK2VBWlBob1Bw?=
+ =?utf-8?B?L0lnMG9UMjJUVTlORDVBVEl6RURsREIwUEhMbE1ydzBreTFpcVBFWnFwVWhi?=
+ =?utf-8?B?QXpxcXRXT09iRGEzWlpYdWs3Y3hPcStLSURkWnk3eENQY05TNmk0YnlNYnlj?=
+ =?utf-8?B?MVp3YTg4cXpvQVBhd2h5cysyeFdOUksyMVV4RkYzWEcrY09rV3lNUnhJS3Z4?=
+ =?utf-8?B?ZzAzWktKRWp3OHl0VVFOQjBVVVh3a3Q0UzhCRWtTcEtHejdvK3orNUVVdld0?=
+ =?utf-8?B?VzFwTDNqK1FySTBJUjBjVFpLb0tnMlBUUjJPbnpYM0Y0cTB6d2J2bXBQZnpk?=
+ =?utf-8?B?UmsrQW9FSFd5cWVvYXI2ak5rOExtQjVuSmFjMlBkZENCa1VpbVVKNlVzZW9J?=
+ =?utf-8?B?QzRmQ21pUjRtQ3NlSEd6WW00M0ZTTGtqZHJ0SytZWHgxZnFXcGIrUjBLalU0?=
+ =?utf-8?B?eGliWkU0UFRCd1oxQTdDOUFGTldENnJPclREdVFGamJLZzVDU0pyUmdjOGRW?=
+ =?utf-8?B?NTFBQlhLbnI0eWJRUUUrbnc4bEMxalVJN2FOZEwxK0RzWmNuTlFEenRTREVG?=
+ =?utf-8?B?Q3A4Y2p2bnFBaEJUZjltYkVYNkVwTmp6ZWUvcjZVOXJIRUw2MmFGZ1F6cGxt?=
+ =?utf-8?B?R2NwRGIvVmJEaW9JTnNLOEJpMm5qemRqVVMxdElJMFYydnpIMUdIVENlNlFP?=
+ =?utf-8?B?OFZYQ21TOThDOElPRTNlUzdaZE9xNkIzY3c5ZGx5SFQ2Z2RvaVF0bUh5YjlB?=
+ =?utf-8?B?YTZod0trU2ZhV1orc0dhZFZPdUZRbFN0YlNiMGYxTVpSRHc0SGdHdWtscGF2?=
+ =?utf-8?B?QUd6VHhaK0NUeHdKVTJScVlQYXJNeWUwWkpFWjNRMDJ4WnBETE13VWhHUGVN?=
+ =?utf-8?B?dml1NlZrTXk5L1RZK0dpMXhQOXB6cjRtVE9KbUIrOWFjdEZMYjFIdmZKU1pp?=
+ =?utf-8?B?Vkd5M3grTlRNYkM1RmU0OHloWTllU3puVmNaMm9vekxCR2xjSW5rQnZNWm13?=
+ =?utf-8?B?ay8vamRCSDFac3JJMEtmVzdVRHNYazh0M25wTml2VkhNNVZtMEZrTFRURzZi?=
+ =?utf-8?B?OG1tOERsRmNzK0JoempmOUMrdTNzbHQ3RlBGRVhoUkRrdkhaR3I4UGl3RHND?=
+ =?utf-8?B?c3JETEJHb3U4bXFYSDFZRWN0U0oycWVyUU5kTGI5aURWNlhMYzNidFR3KzJ2?=
+ =?utf-8?B?UmxxUVRiNkw2ZERMT0RlK0pMSUswMkdlL2xZU3JwNWkrZVFnZDhaWElGSzQw?=
+ =?utf-8?B?ZFd3cktMUTc2MDdiemxya3paRjJLODN0cVo2TFo3M2txQ0NDcUFMVktMUS9x?=
+ =?utf-8?B?WDRraXVzWXZJbkV2aU5YWmkxTnRmQTJVdFBCOVRZQXFvTWxtaWpVcllRNFhu?=
+ =?utf-8?B?eVA2WFcwRndCRm56QjFzMEp5UDY4WFJYMjRLWXlob29pVEZ1ZmFrSkh2WHRt?=
+ =?utf-8?B?b0I0emg0MngxMWRnVWswMnlYWVNWcnM2cGhVT015bEIwOUtHR3Zad0ZqTXVH?=
+ =?utf-8?B?NVp4bEhQb3Q3Z2YraWloeGhiQzFDQkh3cVp3dmJxZTJyU1U2T2hVUT09?=
+X-Exchange-RoutingPolicyChecked: ZgYV129P51LklxhhJbpd2kO6EEcfC5H4ly8v4Fh0mS9f5+xLXGyK2L1st1Y+NLul3kcMKitTI3BrZxnJrOLg7jUuexqiMGZpZmRtFz4my4PsVL3Kl/L52j87MWLJwLmO5D9qD72Q31rLlr7G4djeWjQfKhPt0OwGyO9WQ2QbV93iAtCJvLuxFUWEF/TnDMxCF36z2wOsuPibfsNLlkpcmQ6tlmKzydhYWzQSzTcCZoY+TyBenIDY6Mx6cS6C9wGVaMseJWHZGZ+VQIohd+CyL0OQIyfYmt2ZOBX0uAMCvSfs6Ua/9W/cSuB5XxrB1WTxsa2x7WOmBriHiacvcm85Lg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d1d0558-7ff7-448d-33d5-08df54b08fe9
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB6195.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:19:08.4249 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:22:21.8475 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5nvQAdoZ5S/o220cSWQKF84vMRgW5w3cGYvNZynX3kBeAnPE76kMRACilu1OXeosRvIjImY1c8Zx5vZVuY8nEDft2D2BT5XLJieFj4RgvQE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB5240
+X-MS-Exchange-CrossTenant-UserPrincipalName: W2jlaLfHG8cpwgcPeryf3iga/GG61Wt3WBJv03i1U6ucD1O2A4VxTlu9pw0ubKg4dZSVOaWrbuRVOetfAlK4LA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF16CC3A048
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -177,144 +173,422 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-
-On 12/4/2026 6:47 AM, Satyanarayana K V P wrote:
-> VF debug logging is supported starting with GuC 70.84.0 (compatibility
-> version 1.47.0). Gate the feature on the GuC firmware version and keep it
-> disabled on older or unsupported versions.
+On 12/6/2026 11:26, Tejas Upadhyay wrote:
+> VF2PF_QUERY_BAD_PAGES only lets a VF learn about bad pages when it
+> initializes. A page that goes bad while the VF is running stays in use
+> by the VF until its next probe, reset or FLR.
 >
-> Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-> Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
-> Cc: Michał Winiarski <michal.winiarski@intel.com>
+> Push newly recorded bad pages to the owning VF with PF2VF_OFFLINE_PAGE
+> from a worker, outside of the RAS path, and record the immediate status
+> the VF replies with. Only VFs that negotiated ABI 1.1 are notified;
+> others pick the page up from VF2PF_QUERY_BAD_PAGES on their next init.
+>
+> Also handle VF2PF_PAGE_OFFLINE_DONE, sent by the VF once a page it had
+> reported as pending is finally retired or failed, which requires the PF
+> to dispatch relay events coming from VFs.
+>
+> The status reported by the VF is used for telemetry only; the PF takes
+> no policy decision based on it, as the VF is not trusted.
+>
+> Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 > ---
->   drivers/gpu/drm/xe/xe_guc.c            |  3 +++
->   drivers/gpu/drm/xe/xe_sriov_vf.c       | 31 ++++++++++++++++++++++++++
->   drivers/gpu/drm/xe/xe_sriov_vf.h       |  2 ++
->   drivers/gpu/drm/xe/xe_sriov_vf_types.h |  9 ++++++++
->   4 files changed, 45 insertions(+)
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf.c           |   2 +
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c | 183 +++++++++++++++++-
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h |   3 +
+>   .../drm/xe/xe_gt_sriov_pf_bad_pages_types.h   |   5 +
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c   |  36 ++++
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h   |   9 +
+>   drivers/gpu/drm/xe/xe_guc_relay.c             |   2 +
+>   7 files changed, 239 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
-> index fe3381602a82..b0d8cc35de62 100644
-> --- a/drivers/gpu/drm/xe/xe_guc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc.c
-> @@ -47,6 +47,7 @@
->   #include "xe_sleep.h"
->   #include "xe_sriov.h"
->   #include "xe_sriov_pf_migration.h"
-> +#include "xe_sriov_vf.h"
->   #include "xe_tile.h"
->   #include "xe_uc.h"
->   #include "xe_uc_fw.h"
-> @@ -830,6 +831,8 @@ int xe_guc_init(struct xe_guc *guc)
->   		if (ret)
->   			goto out;
->   
-> +		xe_sriov_vf_debug_log_init_early(xe);
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf.c
+> index 4652cb51d8df..ba5b00cb2176 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf.c
+> @@ -63,6 +63,8 @@ static void pf_fini_workers(struct xe_gt *gt)
+>   		/* release an rpm reference taken on the worker's behalf */
+>   		xe_pm_runtime_put(gt_to_xe(gt));
+>   	}
 > +
->   		ret = xe_guc_ct_init(&guc->ct);
->   		if (ret)
->   			goto out;
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_vf.c b/drivers/gpu/drm/xe/xe_sriov_vf.c
-> index 29894bd081c0..f2e519327f76 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_vf.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_vf.c
-> @@ -216,6 +216,37 @@ static void vf_migration_init_early(struct xe_device *xe)
->   
+> +	xe_gt_sriov_pf_bad_pages_stop(gt);
 >   }
 >   
-> +/**
-> + * xe_sriov_vf_debug_log_supported - Report whether SR-IOV VF debug logging
-> + * is supported or not.
-> + * @xe: the &xe_device to check
-> + *
-> + * Returns: true if VF debug logging is supported, false otherwise.
-> + */
-> +bool xe_sriov_vf_debug_log_supported(struct xe_device *xe)
+>   /**
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
+> index df915fbb6d83..c0d225e54e20 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
+> @@ -14,8 +14,25 @@
+>   #include "xe_device.h"
+>   #include "xe_gt_sriov_pf_bad_pages.h"
+>   #include "xe_gt_sriov_printk.h"
+> +#include "xe_guc_relay.h"
+> +#include "xe_pm.h"
+>   #include "xe_res_cursor.h"
+>   #include "xe_sriov_pf_helpers.h"
+> +#include "xe_sriov_pf_service.h"
+> +
+> +static const char *status_to_string(u32 status)
 > +{
-> +	xe_assert(xe, IS_SRIOV_VF(xe));
-> +	return !xe->sriov.vf.debug.disabled;
+> +	switch (status) {
+> +	case VFPF_PAGE_STATUS_RETIRED:
+> +		return "retired";
+> +	case VFPF_PAGE_STATUS_PENDING:
+> +		return "pending";
+> +	case VFPF_PAGE_STATUS_FAILED:
+> +		return "failed";
+> +	default:
+> +		return "<invalid>";
+> +	}
+> +}
+>   
+>   /* Lockless: @bo is a referenced BO, only its identity is compared. */
+>   static struct xe_gt *pf_lmem_owner(struct xe_device *xe, struct xe_bo *bo,
+> @@ -89,7 +106,7 @@ bool xe_sriov_pf_bo_is_vf_lmem(struct xe_device *xe, struct xe_bo *bo)
+>    * @addr: bad page address, relative to the tile's VRAM region
+>    *
+>    * The PF never purges or reserves VF LMEM, it only records the page and
+> - * reports it to the owning VF, which retires the page on its own.
+> + * relays it to the owning VF, which retires the page on its own.
+>    *
+>    * Return: 0 if the page was recorded for the first time, -EEXIST if the page
+>    * was already recorded (it's now permanently bad), or a negative error code.
+> @@ -136,10 +153,162 @@ int xe_sriov_pf_handle_vf_bad_page(struct xe_device *xe, struct xe_bo *bo, u64 a
+>   	}
+>   
+>   	xe_gt_sriov_notice(gt, "VF%u bad page %#x at %#llx\n", vfid, new->vf_pfn, addr);
+> +	queue_work(xe->sriov.wq, &bp->notify_worker);
+>   
+>   	return 0;
+>   }
+>   
+> +/* Return: page status reported by the VF or a negative error code on failure. */
+> +static int pf_send_offline_page(struct xe_gt *gt, u32 vfid, u32 vf_pfn)
+> +{
+> +	u32 request[PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN];
+> +	u32 response[PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN];
+> +	struct xe_device *xe = gt_to_xe(gt);
+> +	u32 status;
+> +	int ret;
+> +
+> +	/* VF is not running or doesn't support it, it will query us at init */
+
+Just "VF is not running or doesn't support it".
+If it doesn't support it, it won't query.
+
+
+> +	if (!xe_sriov_pf_service_is_negotiated(xe, vfid, 1, 1))
+> +		return -ENODEV;
+> +
+> +	request[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
+> +		     FIELD_PREP(GUC_HXG_MSG_0_TYPE, GUC_HXG_TYPE_REQUEST) |
+> +		     FIELD_PREP(GUC_HXG_REQUEST_MSG_0_ACTION,
+> +				GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE) |
+> +		     FIELD_PREP(PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS, 0);
+> +	request[1] = FIELD_PREP(PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_TILE, gt_to_tile(gt)->id);
+> +	request[2] = FIELD_PREP(PF2VF_OFFLINE_PAGE_REQUEST_MSG_2_VF_PFN, vf_pfn);
+> +
+> +	ret = xe_guc_relay_send_to_vf(&gt->uc.guc.relay, vfid,
+> +				      request, ARRAY_SIZE(request),
+> +				      response, ARRAY_SIZE(response));
+> +	if (ret < 0)
+> +		return ret;
+> +	if (ret != PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN)
+> +		return -EPROTO;
+> +
+> +	status = FIELD_GET(PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS, response[0]);
+> +	if (status > VFPF_PAGE_STATUS_FAILED)
+> +		return -EPROTO;
+> +
+> +	return status;
 > +}
 > +
-> +/**
-> + * xe_sriov_vf_debug_log_init_early - Detects VF debug logging support
-> + * @xe: the &xe_device instance.
-> + */
-> +void xe_sriov_vf_debug_log_init_early(struct xe_device *xe)
+> +static struct xe_gt_sriov_pf_bad_page *pf_next_to_notify(struct xe_gt_sriov_pf_bad_pages *bp)
 > +{
-> +	struct xe_gt *gt = xe_root_mmio_gt(xe);
-
-It is technically possible for primary and media GT to run different GuC 
-version, so this should be a per-gt check.
-
-> +	struct xe_uc_fw_version guc_version;
+> +	struct xe_gt_sriov_pf_bad_page *page;
 > +
-> +	xe_gt_sriov_vf_guc_versions(gt, NULL, &guc_version);
-> +	if (MAKE_GUC_VER_STRUCT(guc_version) < MAKE_GUC_VER(1, 47, 0)) {
-> +		xe_sriov_notice(xe, "requires GuC ABI >= 1.47.0, but only %u.%u.%u found",
-> +				guc_version.major, guc_version.minor, guc_version.patch);
+> +	guard(mutex)(&bp->lock);
+> +	list_for_each_entry(page, &bp->list, link) {
+> +		if (page->notified)
+> +			continue;
+> +		page->notified = true;
 
-I don't think this should be a notice-level message. VF has no control 
-over which GuC version is being executed, so using a relatively high 
-verbosity to signal that the GuC is too old is not going to help.
+We mark it true even when notification fails. Is it expected?
 
-> +		xe->sriov.vf.debug.disabled = true;
+> +		return page;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+> +static void pf_bad_pages_notify_func(struct work_struct *w)
+> +{
+> +	struct xe_gt *gt = container_of(w, typeof(*gt), sriov.pf.bad_pages.notify_worker);
+> +	struct xe_gt_sriov_pf_bad_pages *bp = &gt->sriov.pf.bad_pages;
+> +	struct xe_gt_sriov_pf_bad_page *page;
+> +	int ret;
+> +
+> +	guard(xe_pm_runtime)(gt_to_xe(gt));
+> +
+> +	/* entries are never removed before the worker is disabled */
+> +	while ((page = pf_next_to_notify(bp))) {
+> +		ret = pf_send_offline_page(gt, page->vfid, page->vf_pfn);
+> +		if (ret < 0) {
+> +			xe_gt_sriov_dbg(gt, "VF%u not notified about bad page %#x (%pe)\n",
 
-xe_sriov_vf_debug_log_supported() seems to only be used in a couple of 
-places, so do we really need to stash this? We usually only stash info 
-that the GuC returns from a query so that we can avoid the H2G, which 
-isn't the case here. Can't we just have:
+Maybe: "Failed to notify ... "?
 
-bool xe_sriov_vf_debug_log_supported(struct xe_gt *gt)
-{
-         struct xe_uc_fw_version guc_version;
-
-         xe_gt_sriov_vf_guc_versions(gt, NULL, &guc_version);
-         return MAKE_GUC_VER_STRUCT(guc_version) >= MAKE_GUC_VER(...));
-}
-
-Daniele
-
-> +		return;
+> +					page->vfid, page->vf_pfn, ERR_PTR(ret));
+> +			continue;
+> +		}
+> +
+> +		scoped_guard(mutex, &bp->lock) {
+> +			if (page->status == VFPF_PAGE_STATUS_PENDING)
+> +				page->status = ret;
+> +		}
+> +
+> +		xe_gt_sriov_info(gt, "VF%u bad page %#x %s\n",
+> +				 page->vfid, page->vf_pfn, status_to_string(ret));
 > +	}
 > +}
 > +
+> +static struct xe_gt_sriov_pf_bad_pages *pf_pick_tile_bad_pages(struct xe_gt *gt, u32 tile_id)
+> +{
+> +	struct xe_device *xe = gt_to_xe(gt);
+> +	struct xe_tile *tile;
+> +
+> +	if (tile_id >= xe->info.tile_count)
+> +		return NULL;
+> +
+> +	tile = &xe->tiles[tile_id];
+> +	if (!tile->primary_gt)
+> +		return NULL;
+> +
+> +	return &tile->primary_gt->sriov.pf.bad_pages;
+> +}
+> +
+> +/**
+> + * xe_gt_sriov_pf_bad_pages_process_done() - Handle VF2PF_PAGE_OFFLINE_DONE.
+> + * @gt: the &xe_gt that received the event
+> + * @origin: VF number that sent the event
+> + * @msg: event message
+> + * @msg_len: length of the event message (in dwords)
+> + *
+> + * The reported status is used for telemetry only, as the VF is not trusted.
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int xe_gt_sriov_pf_bad_pages_process_done(struct xe_gt *gt, u32 origin,
+> +					  const u32 *msg, u32 msg_len)
+> +{
+> +	struct xe_gt_sriov_pf_bad_pages *bp;
+> +	struct xe_gt_sriov_pf_bad_page *page;
+> +	u32 status, tile_id, vf_pfn;
+> +
+> +	if (!xe_sriov_pf_service_is_negotiated(gt_to_xe(gt), origin, 1, 1))
+> +		return -EACCES;
+> +
+> +	if (unlikely(msg_len != VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_LEN))
+> +		return -EPROTO;
+> +	if (unlikely(FIELD_GET(VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_1_MBZ, msg[1])))
+> +		return -EPFNOSUPPORT;
+> +
+> +	status = FIELD_GET(VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_0_STATUS, msg[0]);
+> +	tile_id = FIELD_GET(VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_1_TILE, msg[1]);
+> +	vf_pfn = FIELD_GET(VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_2_VF_PFN, msg[2]);
+> +
+> +	if (status != VFPF_PAGE_STATUS_RETIRED && status != VFPF_PAGE_STATUS_FAILED)
+> +		return -EINVAL;
+> +
+> +	bp = pf_pick_tile_bad_pages(gt, tile_id);
+> +	if (!bp)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&bp->lock);
+> +	list_for_each_entry(page, &bp->list, link) {
+> +		if (page->vfid != origin || page->vf_pfn != vf_pfn)
+> +			continue;
+> +
+> +		/* only a pending page can become retired, any page can fail */
+> +		if (status == VFPF_PAGE_STATUS_RETIRED &&
+> +		    page->status != VFPF_PAGE_STATUS_PENDING)
+
+xe_ttm_vram_handle_addr_fault() returns 0 both when the page is reserved 
+and when it is only queued.
+VF will follow the same flow, so with current implementation VF can't 
+reply PENDING.
+
+> +			return 0;
+> +
+> +		page->status = status;
+> +		xe_gt_sriov_info(gt, "VF%u bad page %#x %s\n",
+> +				 origin, vf_pfn, status_to_string(status));
+> +		return 0;
+> +	}
+> +
+> +	xe_gt_sriov_dbg(gt, "VF%u reported unknown bad page %#x\n", origin, vf_pfn);
+> +	return 0;
+> +}
+> +
 >   /**
->    * xe_sriov_vf_init_early - Initialize SR-IOV VF specific data.
->    * @xe: the &xe_device to initialize
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_vf.h b/drivers/gpu/drm/xe/xe_sriov_vf.h
-> index e967d4166a43..284929d942ad 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_vf.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_vf.h
-> @@ -12,9 +12,11 @@ struct dentry;
->   struct xe_device;
+>    * xe_gt_sriov_pf_bad_pages_query() - Get bad pages in the VF's LMEM.
+>    * @gt: the primary &xe_gt of the tile
+> @@ -210,6 +379,18 @@ int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt)
+>   		return err;
 >   
->   void xe_sriov_vf_init_early(struct xe_device *xe);
-> +void xe_sriov_vf_debug_log_init_early(struct xe_device *xe);
->   int xe_sriov_vf_init_late(struct xe_device *xe);
->   bool xe_sriov_vf_migration_supported(struct xe_device *xe);
->   void xe_sriov_vf_migration_disable(struct xe_device *xe, const char *fmt, ...);
->   void xe_sriov_vf_debugfs_register(struct xe_device *xe, struct dentry *root);
-> +bool xe_sriov_vf_debug_log_supported(struct xe_device *xe);
+>   	INIT_LIST_HEAD(&bp->list);
+> +	INIT_WORK(&bp->notify_worker, pf_bad_pages_notify_func);
+>   
+>   	return drmm_add_action_or_reset(&xe->drm, pf_bad_pages_fini, bp);
+>   }
+> +
+> +/**
+> + * xe_gt_sriov_pf_bad_pages_stop() - Stop pushing bad pages to VFs.
+> + * @gt: the &xe_gt
+> + *
+> + * This function can only be called on PF.
+> + */
+> +void xe_gt_sriov_pf_bad_pages_stop(struct xe_gt *gt)
+> +{
+> +	disable_work_sync(&gt->sriov.pf.bad_pages.notify_worker);
+> +}
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
+> index 28166553e981..4ceb913ed197 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
+> @@ -15,8 +15,11 @@ struct xe_gt;
+>   
+>   #ifdef CONFIG_PCI_IOV
+>   int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt);
+> +void xe_gt_sriov_pf_bad_pages_stop(struct xe_gt *gt);
+>   int xe_gt_sriov_pf_bad_pages_query(struct xe_gt *gt, unsigned int vfid,
+>   				   u32 start, u32 limit, u32 *pfns, u32 *remaining);
+> +int xe_gt_sriov_pf_bad_pages_process_done(struct xe_gt *gt, u32 origin,
+> +					  const u32 *msg, u32 msg_len);
+>   
+>   bool xe_sriov_pf_bo_is_vf_lmem(struct xe_device *xe, struct xe_bo *bo);
+>   int xe_sriov_pf_handle_vf_bad_page(struct xe_device *xe, struct xe_bo *bo, u64 addr);
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
+> index 466c46205ee9..788ecddd73df 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
+> @@ -9,6 +9,7 @@
+>   #include <linux/list.h>
+>   #include <linux/mutex.h>
+>   #include <linux/types.h>
+> +#include <linux/workqueue.h>
+>   
+>   /**
+>    * struct xe_gt_sriov_pf_bad_page - VF-owned bad page tracked by the PF.
+> @@ -29,6 +30,8 @@ struct xe_gt_sriov_pf_bad_page {
+>   	u32 status;
+>   	/** @permanent: page was reported again and is permanently offlined */
+>   	bool permanent;
+> +	/** @notified: runtime notification to the VF was already attempted */
+> +	bool notified;
+>   };
+>   
+>   /**
+> @@ -39,6 +42,8 @@ struct xe_gt_sriov_pf_bad_pages {
+>   	struct mutex lock;
+>   	/** @list: list of &xe_gt_sriov_pf_bad_page */
+>   	struct list_head list;
+> +	/** @notify_worker: pushes new bad pages to the owning VFs */
+> +	struct work_struct notify_worker;
+>   };
 >   
 >   #endif
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_types.h b/drivers/gpu/drm/xe/xe_sriov_vf_types.h
-> index d5f72d667817..da802abd3000 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_vf_types.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_vf_types.h
-> @@ -40,6 +40,15 @@ struct xe_device_vf {
->   		bool disabled;
->   	} migration;
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
+> index 8df1aade44a4..595c6b7f4357 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
+> @@ -12,6 +12,7 @@
 >   
-> +	/** @debug: VF debug log capture support */
-> +	struct {
-> +		/**
-> +		 * @debug.disabled : flag indicating if debug logging support
-> +		 * was turned off due to missing prerequisites
-> +		 */
-> +		bool disabled;
-> +	} debug;
+>   #include "xe_assert.h"
+>   #include "xe_mmio.h"
+> +#include "xe_gt_sriov_pf_bad_pages.h"
+>   #include "xe_gt_sriov_printk.h"
+>   #include "xe_gt_sriov_pf_config.h"
+>   #include "xe_gt_sriov_pf_service.h"
+> @@ -452,6 +453,41 @@ int xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+>   	return ret;
+>   }
+>   
+> +/**
+> + * xe_gt_sriov_pf_service_process_event - Service GT level SR-IOV event message from the VF.
+> + * @gt: the &xe_gt that provides the service
+> + * @origin: VF number that sent the event
+> + * @msg: event message
+> + * @msg_len: length of the event message (in dwords)
+> + *
+> + * This function processes `Relay Message`_ event from the VF.
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int xe_gt_sriov_pf_service_process_event(struct xe_gt *gt, u32 origin,
+> +					 const u32 *msg, u32 msg_len)
+> +{
+> +	u32 action;
+> +	int ret;
 > +
->   	/** @ccs: VF CCS state data */
->   	struct xe_sriov_vf_ccs ccs;
->   };
-
+> +	xe_gt_assert(gt, msg_len >= GUC_HXG_MSG_MIN_LEN);
+> +	xe_gt_assert(gt, FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0]) == GUC_HXG_TYPE_EVENT);
+> +
+> +	action = FIELD_GET(GUC_HXG_EVENT_MSG_0_ACTION, msg[0]);
+> +	xe_gt_sriov_dbg_verbose(gt, "service event %#x from VF%u\n", action, origin);
+> +
+> +	switch (action) {
+> +	case GUC_RELAY_ACTION_VF2PF_PAGE_OFFLINE_DONE:
+> +		ret = xe_gt_sriov_pf_bad_pages_process_done(gt, origin, msg, msg_len);
+> +		break;
+> +	default:
+> +		ret = -EOPNOTSUPP;
+> +		break;
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+>   /**
+>    * xe_gt_sriov_pf_service_print_runtime - Print PF runtime data shared with VFs.
+>    * @gt: the &xe_gt
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h
+> index 10b02c9b651c..394dc42075b6 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h
+> @@ -21,6 +21,8 @@ int xe_gt_sriov_pf_service_print_runtime(struct xe_gt *gt, struct drm_printer *p
+>   int xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+>   					   const u32 *msg, u32 msg_len,
+>   					   u32 *response, u32 resp_size);
+> +int xe_gt_sriov_pf_service_process_event(struct xe_gt *gt, u32 origin,
+> +					 const u32 *msg, u32 msg_len);
+>   #else
+>   static inline int
+>   xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+> @@ -29,6 +31,13 @@ xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+>   {
+>   	return -EPROTO;
+>   }
+> +
+> +static inline int
+> +xe_gt_sriov_pf_service_process_event(struct xe_gt *gt, u32 origin,
+> +				     const u32 *msg, u32 msg_len)
+> +{
+> +	return -EPROTO;
+> +}
+>   #endif
+>   
+>   #endif
+> diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
+> index e528d95ba7fe..41ea9dc630ac 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_relay.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+> @@ -695,6 +695,8 @@ static int relay_action_handler(struct xe_guc_relay *relay, u32 origin,
+>   		if (type == GUC_HXG_TYPE_REQUEST)
+>   			ret = xe_gt_sriov_pf_service_process_request(gt, origin, msg, len,
+>   								     response, size);
+> +		else if (type == GUC_HXG_TYPE_EVENT)
+> +			ret = xe_gt_sriov_pf_service_process_event(gt, origin, msg, len);
+>   		else
+>   			ret = -EOPNOTSUPP;
+>   	} else {
