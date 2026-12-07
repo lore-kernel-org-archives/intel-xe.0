@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECABD606A31D
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 07:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1AA606A31D
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 07:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anqbb5jQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahvG6pVQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B133E10F03C;
-	Mon,  7 Dec 2026 07:52:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5F99C10E24A;
+	Mon,  7 Dec 2026 07:55:53 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E963110F03A;
- Mon,  7 Dec 2026 07:52:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 709CF10E24A
+ for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 07:55:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E6C7461D2F;
- Mon,  7 Dec 2026 07:52:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840C61F00936;
- Mon,  7 Dec 2026 07:52:40 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7E6EF61D73;
+ Mon,  7 Dec 2026 07:55:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246011F00936;
+ Mon,  7 Dec 2026 07:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796629960;
- bh=poiUa5bqUTVqfHhRqArzLh/v7U5qiHZ8Gyfba4lKNG0=;
+ s=k20260515; t=1796630145;
+ bh=I43Hv0hgyLJe+aduEhyHzPZKZrf9rZj5lsvS+tZgm3c=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=anqbb5jQrJvWKWaejf2NagtSpiM5fHLSELcvev+E4snsnO2zojNrUS7ojkIPq2qZs
- HG0folhuGY5Kz1gUUDHnrRC9HFHwZ1kxdqbQPTWUW4SeuOrK0YBpMSyEHpChWgz2qq
- EOJIlqbgJM54O71rALDy+NNslrh6RfPgAhiMKQEHeUwVlaU8guTd0wk8vz5MfioaXE
- oarU1LeZeCH/g2sev/pYEFoyTbNabqfEDFOn7yI8xMKxW3g/aO9tNP8dW2lFYmV2Ym
- LaojBAC0C1lUAE1+o1eTmTsNTlVb97AIX3WGP1duyLn80tgOy4flezmN5Ylwt8WZRi
- ggIoI31lB4l3w==
-Message-ID: <sashiko-outbox-253514@kernel.org>
+ b=ahvG6pVQqdsDCGdqv5KWghJVCi7q+BIre6Gw0q23Jl7TyO2nFFqh1CT03tBdynrtX
+ N9ho1Exku6rigXt3mySBRARxfYTrzkB7H248pH2cQmsq6+J8dIsb8N0vgdgVaovNTc
+ VVPepq9X6e3jjG2AIzoxTnkoKBxaAeRUPlf58TEyS4F7HmURkLo5sgCEkJ8+wc7PC7
+ 5onkA08VxgKnpx/cdNTgIUfxGbufExs+xbH0IqCYVMGOEw56tPX9aKftJm3IfWOXXd
+ 50YdpboeLIDJJIZdSD2hKYBY54/ZQBEKGLpt5Pm4RSUAxFRBdlVzGyC5LvQU04nALC
+ ds9D9FyXGy4KA==
+Message-ID: <sashiko-outbox-253519@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/i915/cmtg: Increase CMTG disable timeout to 100ms
-To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
+Subject: Re: [PATCH v1] drm/xe: Drop unused wedge initialization helper
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207073135.2336240-2-animesh.manna@intel.com>
-References: <20261207073135.2336240-1-animesh.manna@intel.com>
- <20261207073135.2336240-2-animesh.manna@intel.com>
+In-Reply-To: <20261207073956.2420635-2-mallesh.koujalagi@intel.com>
+References: <20261207073956.2420635-2-mallesh.koujalagi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:52:40 +0000
+Date: Mon, 07 Dec 2026 07:55:44 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,74 +48,75 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/i915/cmtg: CI-only timeout bump in intel_cmtg_disable()
-  lacks root cause
-- [Low] drm/i915/cmtg: missing Fixes trailer referencing commit
-  3bb44e8d421a
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/xe: removing active xe_device_wedged_init() breaks build
 --
 
-commit b4fabff0f1488cdcbb09e6d87153b06fae586b4a
-Author: Animesh Manna <animesh.manna@intel.com>
+commit 585cf2c30da2e1b7e99ab047360690eaaaf79af1
+Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 
-> drm/i915/cmtg: Increase CMTG disable timeout to 100ms
->
-> CI intermittently reports "CMTG: <transcoder> disable timeout" warnings
-> from intel_cmtg_disable(), where CMTG_STATE in TRANS_CMTG_CTL does not
-> clear within 50ms after CMTG_ENABLE is cleared. The issue is not
-> reproducible locally. This is an initial test patch for CI validation onl=
-y.
->
-> Signed-off-by: Animesh Manna <animesh.manna@intel.com>
+drm/xe: Drop unused wedge initialization helper
 
-[Severity: Low]
-Once the fix is finalized for upstream merge, should this include a Fixes
-tag for the commit that introduced intel_cmtg_disable() and its 50ms
-timeout?
+This commit removes xe_device_wedged_init() and updates the comment in
+xe_device_probe() to reference xe_wedge_fini().
 
-  Fixes: 3bb44e8d421a ("drm/i915/cmtg: Modify existing hook to disable CMTG=
-")
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_cmtg.c b/drivers/gpu/drm/=
-i915/display/intel_cmtg.c
-> index b7f4c4755bf0b..4b4ed4b48435e 100644
-> --- a/drivers/gpu/drm/i915/display/intel_cmtg.c
-> +++ b/drivers/gpu/drm/i915/display/intel_cmtg.c
-> @@ -206,7 +206,7 @@ void intel_cmtg_disable(const struct intel_crtc_state=
- *crtc_state)
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index 7f655f824db54..8bcf1051f2670 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+> @@ -690,16 +690,6 @@ static int xe_device_vram_alloc(struct xe_device *xe)
+>  	return 0;
+>  }
 > =20
->  	intel_de_rmw(display, TRANS_CMTG_CTL(cpu_transcoder), CMTG_ENABLE, 0);
-> =20
-> -	if (intel_de_wait_for_clear_ms(display, TRANS_CMTG_CTL(cpu_transcoder),=
- CMTG_STATE, 50)) {
-> +	if (intel_de_wait_for_clear_ms(display, TRANS_CMTG_CTL(cpu_transcoder),=
- CMTG_STATE, 100)) {
->  		drm_WARN(display->drm, 1, "CMTG: %s disable timeout\n",
->  			 transcoder_name(cpu_transcoder));
->  		return;
+> -static void wedged_work(struct work_struct *work);
+> -static void xe_device_wedged_fini(struct drm_device *drm, void *arg);
+> -
+> -static int xe_device_wedged_init(struct xe_device *xe)
+> -{
+> -	INIT_WORK(&xe->wedged.work, wedged_work);
+> -
+> -	return drmm_add_action_or_reset(&xe->drm, xe_device_wedged_fini, xe);
+> -}
+> -
+>  /**
+>   * xe_device_probe_early: Device early probe
+>   * @xe: xe device instance
+> @@ -1107,7 +1097,7 @@ int xe_device_probe(struct xe_device *xe)
+>  	/*
+>  	 * Process and log any errors detected by hardware. Possible results can
+>  	 * include declaring the device as wedged, which must be done only after
+> -	 * xe_device_wedged_fini() is registered.
+> +	 * xe_wedge_fini() is registered.
+>  	 */
+>  	xe_ras_process_errors(xe);
 
-[Severity: Medium]
-Is this patch ready for upstream merge while it is still an unverified CI
-experiment without a root cause?
+[Severity: High]
+Does removing xe_device_wedged_init() break the build?
+xe_device_probe_early() still calls xe_device_wedged_init(xe), so deleting =
+it
+causes a compilation failure.
 
-Doubling the CMTG_STATE timeout from 50ms to 100ms without hardware timing
-justification risks masking an underlying CMTG disable sequencing bug and
-doubles the synchronous stall when CMTG_STATE is genuinely stuck.
+Both wedged_work() and xe_device_wedged_fini() are defined in xe_device.c, =
+so
+removing their only reference leaves them as unused static functions and dr=
+ops
+the only INIT_WORK() for xe->wedged.work while xe_device_declare_wedged()
+still schedules it.
 
-In addition, intel_cmtg_enable_sync() still uses a 50ms timeout while
-waiting for CMTG_SYNC_TO_PORT to clear on a frame boundary.  If long frame
-durations are causing the disable timeout, the enable path shares the same
-exposure and this change leaves an unexplained asymmetry between the two.
+Neither xe_wedge_init() nor xe_wedge_fini() exists in this tree, so the
+updated comment in xe_device_probe() also references a nonexistent symbol.
+Does this patch depend on an unmerged prerequisite series?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207073135.2336=
-240-1-animesh.manna@intel.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207073956.2420=
+635-2-mallesh.koujalagi@intel.com?part=3D1
