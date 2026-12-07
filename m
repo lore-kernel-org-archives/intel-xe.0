@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E12606A68C
-	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 14:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD26606A689
+	for <intel-xe@archiver.kernel.org>; Mon,  7 Dec 2026 14:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hUSA6Ysp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LFPKWDub
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 11E1610EC2D;
-	Mon,  7 Dec 2026 14:56:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E5BD810EF8F;
+	Mon,  7 Dec 2026 14:56:19 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3568A10EC2D;
- Mon,  7 Dec 2026 14:56:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 77AEA10EF44;
+ Mon,  7 Dec 2026 14:56:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796655365; x=1828191365;
+ t=1796655373; x=1828191373;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=EGgA/zoU/OlslqelgF81SCXF2aZsRaHEx7UpLbfMqUY=;
- b=hUSA6Yspsm9IbThjWD2jEVQ+m90zifbldmKYuKu93nYGydVz3oqOXsgU
- VzGElxHLj18yqVju0tabF5sXoPeYBUssYXx1IxE9H3w5HeAsyGxmkTMlD
- Ov6ZTPih2SWLOTRr9vtr9f3JqCIKZ5t7SzqopAPR3WukfwmKXtI+jRdD1
- 5g+VqJhxRuLzVad7JIfJIYV42ce5XtFOtWANGnsPQL4W58QVn8NOnHoYo
- eWvBuzRRKPhtE5RQ0Xnb4C/3Jhx9NjVzo90DNrzvNYTIvfBdHcli0yi76
- Wim/DLGvh6UnRuuqglVVc8vw2rB1LSE9Qj3r6GdpF/SI79xUfau265KOi g==;
-X-CSE-ConnectionGUID: 44WsGAsQT+OtCnIcBGmLiA==
-X-CSE-MsgGUID: aA5WPu/pRDu6upKYqDvXQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5612015"
+ bh=eTeghb3m5LMvWhBTcZgGLq2N4cGRzEVxUmicJt0qi/k=;
+ b=LFPKWDubED7lm1JpPHx6iu2MQ2mmDjQp1SquceVVadyPmZ7ZVUf9QxDk
+ 1CJ8UgVixEqM/It/ll+9knSxAFUqcgDyZeCkCHGbGPAdhW8c5hDO+4Lon
+ Uwn/yUeJ6jHid4parD7ShKuixfqdGq0MmRh8otVg3LluIcd3txZ3oQafC
+ haEv33u5G0/O2gs40v+rkp73szx3J8e/sF81SJN7cav6fOwuKHXjn7Eo5
+ QEaTVHYeqlyQvkT7fWHF0SOA5m1qC12/ttT04kEPs1txqYNtkf4Kzn3Pn
+ Y1ML9Kj6fh+eyewEH8J8nXAaeER9PHQDsZDS3V1HthDGr/YZHTaJlmV9/ A==;
+X-CSE-ConnectionGUID: y9mPwYYSROe24CSUxysB2Q==
+X-CSE-MsgGUID: PTCk8XKeTme4WcFrJzppEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5612039"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5612015"
+   d="scan'208";a="5612039"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 06:56:05 -0800
-X-CSE-ConnectionGUID: GuV7BnIiRXKz8Dkh7ajhww==
-X-CSE-MsgGUID: ZJp++Bx7Q8WCJJYaY3Ik0w==
+ 07 Dec 2026 06:56:13 -0800
+X-CSE-ConnectionGUID: 71kNrICoSoSFAivCIWtpFw==
+X-CSE-MsgGUID: yRchDVGbSsK7+ckoL+VMxQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15189002"
+   d="scan'208";a="15189024"
 Received: from display-adls.igk.intel.com ([10.211.131.198])
- by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 06:56:04 -0800
+ by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 06:56:12 -0800
 From: Mika Kahola <mika.kahola@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
 Cc: Mika Kahola <mika.kahola@intel.com>
-Subject: [PATCH v3 1/3] drm/i915/wm: Keep joined pipes together when the ddb
- changes
-Date: Mon,  7 Dec 2026 14:55:39 +0000
-Message-ID: <20261207145541.1667401-2-mika.kahola@intel.com>
+Subject: [PATCH v3 2/3] drm/i915/display: Leave the PSR frame change to the
+ joiner primary
+Date: Mon,  7 Dec 2026 14:55:40 +0000
+Message-ID: <20261207145541.1667401-3-mika.kahola@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207145541.1667401-1-mika.kahola@intel.com>
 References: <20261203084518.179927-1-mika.kahola@intel.com>
@@ -72,106 +72,75 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A ddb reallocation adds only the pipes whose allocation changes to the
-atomic state. That can add a joiner secondary without its primary. Only
-the primary has a uapi event, so the commit does not wait for the
-secondary's DSB to finish:
+With PSR2 on joined pipes the secondary's DSB also sends the trans push
+and polls the PSR2 status of the primary's transcoder. The poll gets no
+response and the DSB times out:
 
- [CRTC:690:pipe D] DSB 0 timed out waiting for idle
+ [CRTC:354:pipe B] DSB 0 response timeout
+ [CRTC:354:pipe B] DSB 0 timed out waiting for idle
 
-Add all the joined pipes when the ddb code adds one of them.
+Both are per transcoder and the primary already does them. Skip them
+on the secondary. Do it in intel_vrr_send_push() and
+intel_psr_wait_for_idle_dsb() so that the color DSB and the MMIO commit
+are covered too. The color DSB of the secondary fails the same way:
 
-Fixes: 45c548642b56 ("drm/i915/dsb: Use DSB for plane/color management updates")
+ [CRTC:354:pipe B] DSB 1 response timeout
+
+The DSBs of the joined pipes are not synchronised with each other, so
+nothing guarantees that the secondary has armed its update before the
+primary pushes. That is not changed here.
+
+v2: Use intel_crtc_is_joiner_secondary() (Ville)
+    Check inside intel_vrr_send_push() and
+    intel_psr_wait_for_idle_dsb() (Sashiko)
+v3: Add the Fixes tag (Sashiko)
+    Note that the DSBs are not synchronised (Sashiko)
+
+Fixes: 82a273802e29 ("drm/i915/psr: Allow Panel Replay and PSR2 with joiner")
 Signed-off-by: Mika Kahola <mika.kahola@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display.c | 28 ++++++++++++++------
- drivers/gpu/drm/i915/display/intel_display.h |  1 +
- drivers/gpu/drm/i915/display/skl_watermark.c |  5 ++++
- 3 files changed, 26 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/i915/display/intel_psr.c | 4 ++++
+ drivers/gpu/drm/i915/display/intel_vrr.c | 5 +++++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 19caae633d29..5ca0929c63f1 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -6437,6 +6437,22 @@ static int intel_async_flip_check_hw(struct intel_atomic_state *state, struct in
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index d3c7d18feff4..7576017ec57d 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -3514,6 +3514,10 @@ void intel_psr_wait_for_idle_dsb(struct intel_dsb *dsb,
+ 	if (!new_crtc_state->has_psr || new_crtc_state->has_panel_replay)
+ 		return;
  
-+int intel_joiner_add_crtcs(struct intel_atomic_state *state, u8 joiner_pipes)
-+{
-+	struct intel_display *display = to_intel_display(state);
-+	struct intel_crtc *crtc;
++	/* The joined pipes drive one transcoder, so wait once from the primary. */
++	if (intel_crtc_is_joiner_secondary(new_crtc_state))
++		return;
 +
-+	for_each_intel_crtc_in_pipe_mask(display, crtc, joiner_pipes) {
-+		struct intel_crtc_state *crtc_state =
-+			intel_atomic_get_crtc_state(&state->base, crtc);
+ 	if (new_crtc_state->has_sel_update)
+ 		_psr2_ready_for_pipe_update_locked(new_crtc_state, dsb);
+ 	else
+diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
+index e59345bd1d33..349bd3220186 100644
+--- a/drivers/gpu/drm/i915/display/intel_vrr.c
++++ b/drivers/gpu/drm/i915/display/intel_vrr.c
+@@ -19,6 +19,7 @@
+ #include "intel_de.h"
+ #include "intel_dip.h"
+ #include "intel_dip_regs.h"
++#include "intel_display.h"
+ #include "intel_display_limits.h"
+ #include "intel_display_regs.h"
+ #include "intel_display_types.h"
+@@ -773,6 +774,10 @@ void intel_vrr_send_push(struct intel_dsb *dsb,
+ 	if (!crtc_state->vrr.enable && !intel_psr_use_trans_push(crtc_state))
+ 		return;
+ 
++	/* The joined pipes drive one transcoder, so push once from the primary. */
++	if (intel_crtc_is_joiner_secondary(crtc_state))
++		return;
 +
-+		if (IS_ERR(crtc_state))
-+			return PTR_ERR(crtc_state);
-+	}
-+
-+	return 0;
-+}
-+
- static int intel_joiner_add_affected_crtcs(struct intel_atomic_state *state)
- {
- 	struct intel_display *display = to_intel_display(state);
-@@ -6446,7 +6462,7 @@ static int intel_joiner_add_affected_crtcs(struct intel_atomic_state *state)
- 	struct intel_crtc *crtc;
- 	u8 affected_pipes = 0;
- 	u8 modeset_pipes = 0;
--	int i;
-+	int i, ret;
+ 	if (dsb)
+ 		intel_dsb_nonpost_start(dsb);
  
- 	/*
- 	 * Any plane which is in use by the joiner needs its crtc.
-@@ -6470,15 +6486,11 @@ static int intel_joiner_add_affected_crtcs(struct intel_atomic_state *state)
- 			modeset_pipes |= crtc_state->joiner_pipes;
- 	}
- 
--	for_each_intel_crtc_in_pipe_mask(display, crtc, affected_pipes) {
--		crtc_state = intel_atomic_get_crtc_state(&state->base, crtc);
--		if (IS_ERR(crtc_state))
--			return PTR_ERR(crtc_state);
--	}
-+	ret = intel_joiner_add_crtcs(state, affected_pipes);
-+	if (ret)
-+		return ret;
- 
- 	for_each_intel_crtc_in_pipe_mask(display, crtc, modeset_pipes) {
--		int ret;
--
- 		crtc_state = intel_atomic_get_new_crtc_state(state, crtc);
- 
- 		crtc_state->uapi.mode_changed = true;
-diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
-index 8bb37dfe47fc..cf78ebed2e4d 100644
---- a/drivers/gpu/drm/i915/display/intel_display.h
-+++ b/drivers/gpu/drm/i915/display/intel_display.h
-@@ -379,6 +379,7 @@ u8 intel_crtc_joiner_secondary_pipes(const struct intel_crtc_state *crtc_state);
- u8 _intel_modeset_primary_pipes(const struct intel_crtc_state *crtc_state);
- u8 _intel_modeset_secondary_pipes(const struct intel_crtc_state *crtc_state);
- struct intel_crtc *intel_primary_crtc(const struct intel_crtc_state *crtc_state);
-+int intel_joiner_add_crtcs(struct intel_atomic_state *state, u8 joiner_pipes);
- bool intel_crtc_get_pipe_config(struct intel_crtc_state *crtc_state);
- bool intel_pipe_config_compare(const struct intel_crtc_state *current_config,
- 			       const struct intel_crtc_state *pipe_config,
-diff --git a/drivers/gpu/drm/i915/display/skl_watermark.c b/drivers/gpu/drm/i915/display/skl_watermark.c
-index b8ed1101261c..0012e1f3e1e0 100644
---- a/drivers/gpu/drm/i915/display/skl_watermark.c
-+++ b/drivers/gpu/drm/i915/display/skl_watermark.c
-@@ -577,6 +577,11 @@ skl_crtc_allocate_ddb(struct intel_atomic_state *state, struct intel_crtc *crtc)
- 	if (IS_ERR(crtc_state))
- 		return PTR_ERR(crtc_state);
- 
-+	/* Joined pipes are committed as one unit */
-+	ret = intel_joiner_add_crtcs(state, crtc_state->joiner_pipes);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * Used for checking overlaps, so we need absolute
- 	 * offsets instead of MBUS relative offsets.
 -- 
 2.43.0
 
