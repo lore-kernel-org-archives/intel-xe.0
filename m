@@ -2,85 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C270606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82290606A31D
 	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 13:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G40diKGh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xu7/ToIB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF0D910E70B;
-	Tue,  8 Dec 2026 13:41:12 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 22A0910F739
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 00:11:12 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4a214c5c4c0so39087705e9.3
- for <intel-xe@lists.freedesktop.org>; Mon, 07 Dec 2026 16:11:12 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3CDDA10F960;
+	Tue,  8 Dec 2026 13:41:13 +0000 (UTC)
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
+ [209.85.128.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EAD3B10EAFF
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:50:04 +0000 (UTC)
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bbd2c5931bso4178495e9.2
+ for <intel-xe@lists.freedesktop.org>; Tue, 08 Dec 2026 02:50:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796688670; x=1797293470; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=FfPgydQE4+XgBwDb4PGlPNw47egRHpQbE2AJ8X4jrH8=;
- b=G40diKGhheUEt7VU4uWG2GpfF/yKiUV6qqqj4nA7+wQMWNvNoSOWGTW2xVBModM1U3
- +pU3xMCqTYJcUojyAfHXosI7WjQ5mKvzVmFRqA45//BWIuftfKkMzKI0CPIoGBpEdYKE
- bXHpPnUccIGNr/DBnDiMq2EZX3oaorPJ4nT1TaqCmSnda28aGfoLLCCHTmy7EqCny+c4
- 0v8koZPZ6B9c+Lpw21/zM3nia/YPo7WWuZn2TEwKDUN6nP+IB/JU/u6Vgw5a9Y8gw/wy
- +Cc9IND0RvyFTZV46vQzC0mXBYz9ensYtOh/GtuHbNyPDFy3LSnroLgkPW3MQRK5A4cy
- F9wg==
+ d=gmail.com; s=20260707; t=1796727003; x=1797331803; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:subject:references:cc:to:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1+NQ/rGWMiTdExNIhHH6U4Y694MuUW+3gV6UoIQlYEs=;
+ b=Xu7/ToIByv3adGbiqwVybUwkgV7c+ztS6souOWUlZMWTPHrdxxD1m2Qn+soYLK3Hk4
+ nEA7idkxmPHkYw712JoTQeMjWTnol8wHW2jIC8Yn2wb1NCSzF5ztnY5mdpeuRjYfZ0wJ
+ XvrFvr7vvy8phmULKY2Ig1RC58jTslV2C/8Qw6gK4rUk9AuOIQZrlhlOKcyE/njLcTH6
+ 6bvb/ZuYwx3q7+OcFLNGfOqmEuKJI/qTW1dzGWUhlrD7uqypm11HuS74MHlg9J3Ov6p9
+ BEVSVB4TGa5VdhJX/U6Km2NsmFx0Efr0gETcskrNMQgnX4G9luXQsFD2hb5JOE5L6eTw
+ 5fww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796688670; x=1797293470;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=FfPgydQE4+XgBwDb4PGlPNw47egRHpQbE2AJ8X4jrH8=;
- b=1yLHpyqxF/hO4AtuTvZpln+4SbF32zVygiF7TSgoMzZeqmCrrhupflZ9/JZcuZirzF
- 6vXx2zwjCXyXm20/9Vq0ugehFO8giJCfZKQ2Z55biqndO5MExCnawQ7VvtTteP7ytt5k
- 84UoeCRztTer5B6nGxF+PGOOjMWIz3xyEcvDNcctrMFSta/0cxjFSEFT8PCjnbWqCEYQ
- KuRZ6FTr2x4Tp1IztDY3VspTuVAiCBQfSxPRzaOsFSu2zVpXxVs+dbtx55wO+yciW/+x
- 4ReVQx2/C0wJVcO1kEM5wM3ySldyrr5EOgax69J0ONS1RLqwZb+Pe+btMbXwIN7fYDBk
- DAGw==
+ d=1e100.net; s=20260707; t=1796727003; x=1797331803;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:subject:references:cc:to:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1+NQ/rGWMiTdExNIhHH6U4Y694MuUW+3gV6UoIQlYEs=;
+ b=2n11cq8LsKK3ot4tO8C7StBTJUfA2nfpv6m662/0sPHP2NQWFXse+Pu0aqpxM/mYfw
+ PoEGa9RqNaJCmlkh+PrTKZeNACDa92bqH8hjyKuUFr/viG7YEju8XVKcN8C6jjooYHqI
+ lSP7cePky3aElU5XqPFwpI07Mq5B8BTzHONoy74s8etNIUPOXNkwCZThQf5as40ZPgCj
+ CvsOWYdpF/BAEJMkVTLFy0uSTb53vHsrmGM6tw/I6kOQG02Z38izaBEl7TmlBKcN3v6G
+ FM0sv/sJIMSEggSmixmXSfFHr6IZPCRTZiljbw3b/KylxfR0zWYHDub1QVLq0DTvsKCo
+ gSpA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEgoFRr54JWpLWxVxhZGNY2uvBvPJg5OsAP2t0goR1bwPiHSvasDavp1HUsqnxvnkOHrLmMhgQLyA==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9+j/EeCCRQzmpNr8VRtwBd0pLvQKHAxh0TRQiwQEWS2+d9Izlm
- P4WPm/YfrH02hclIQSR8gPhdaNkIORW+4DQVhLAWVJqitnsPp9pkC7QZ
-X-Gm-Gg: AZFdTZev2BjCZYXhm6VY7G98GSh+DK8RH/03fHLqzOMjhzl7b7HkD8gV1lcnyLdz4Ol
- SwKj1E8SAKCryv53z6tclBlJdWkh0/+tOXabGvf6dTGeWbq9u+WLdlE1tMJ9KTvFqz6HHd+lAvQ
- mXw/WE6YOZ9KsNeKzCAG8ON5k5ARK+6k4pfZ6K/miuiNW4jZ21BZ1HoBXLDnXB2xn6GgkvqeHET
- TPO+tCboPIj5WGHkyznP3L9XyYPrBA2hKOwwi7j3KwNdga3RW00XVEDP4koJdWGquIFci9lUQJU
- sPZ9ntTdtbnG6Y7gURdx/J2fGdzPhKuaZ5DwkfkZQosGkODS0li5duIlBEKXjNJIAuwaFx1/Iut
- R6YkBfcl9v47Al1TfS0mNLS+/MRQVrC4Y+5VkRkbRhZmJt5KZssgyrxMoX0+tzWCISTv5wpaOJ6
- Zt8MAxORfqV6gXMJn9jSv6lnkhIUmFFBi1Ffy/JvKIbpHCHegID0an3xOMHWA55cdam1Tcjxw+O
- rUI0YW2zyXt9pNrsVBbKuaFDNMT2ymXuaYWiY6XzrAHA18EWQp/30eNC9CYWZNqTzKHSG3G2VTR
- M0tm9sevFNoZZ/m0pHrOJJEUdPjrTqdjli41UJAY3RuIWYSEuZ8Lq820e9U=
-X-Received: by 2002:a05:600c:1384:b0:4bb:e25c:e9f6 with SMTP id
- 5b1f17b1804b1-4bbeb8eed24mr258104305e9.30.1796688670074; 
- Mon, 07 Dec 2026 16:11:10 -0800 (PST)
-Received: from gandalf.magpie-herring.ts.net ([87.74.73.69])
+ AL+hErFK3OS667EeGDCO/p/3GwGc/8uzaopYJCJFUJfQfr9//WVm8roMbe2EHlmckIStH/n6bNCOT34t6Q==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/smBPPXqarziQ9All6xmqaAM1G5xCe2BDSDcxyYtZMKbijz7pu
+ ndBdAHDZEnCvfwO/JcyjfVjaLDHKuw0Q06iIQrGLxGCN/94tslKsfMKl
+X-Gm-Gg: AZFdTZeglKKfnWsL7iAy7+ywngnLn91q7WVlPd/w1R36Gv4NHbfaXvlTSGJH6OxPv17
+ EMN+uAOnYzVCam2McwjG0+ed//73b1gggszq8c+8XQM08W/qudkPgnXiUU3LBdF1lEWompjLXhk
+ DxD7dzctB3wmbqCIWebSQ1x8XghGoK4BwCibGzv5/sFziy40P6zsnYMTiB+A0XW6XwjxSqOUKwM
+ uNAVptbnj3AwgSrRKXFENExPX3mln2jquynVOrnrRx0xDJSyAMJbHpFH9qbFFVseQIro7FSinq/
+ BiJf33QbmMoZ8gn8iPlP7gRiu++bl22xJMbVa02qZLf3KLE49xfOoB9Tg01fK0xOsXhEuenZ1QT
+ RYDkOaVcGn1gMdNolnNBfUJvZAxxoYe5FKpeIUHShgfeMj5kzSFJYhTwahyg1meldKwRKxZcs/v
+ xbzevd9SsHyDFHaamlRe+injCsuigzmtEEHeUL/X5VVO61aPcX6oH2+cX2ex34CxJ3pBu7Gy2x7
+ zvxRAbszonDcVT/s6qjw1IXTS+5c6TdlC6EcoPdt3qDdCiNsXv4IBDUbr9ordBGagkNJDQ/XMD1
+ D6CJIEwkeny+TlctLuSO5IOBYDfWxiXXRfbD0A/MfbJJ3bGfKw==
+X-Received: by 2002:a05:600c:a4b:b0:4a7:8fe8:130c with SMTP id
+ 5b1f17b1804b1-4bbeb8d0de5mr250691995e9.28.1796727003078; 
+ Tue, 08 Dec 2026 02:50:03 -0800 (PST)
+Received: from [10.21.229.134] ([57.133.151.69])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06bf478bsm24686515e9.11.2026.12.07.16.11.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 16:11:09 -0800 (PST)
-From: Zak Brighton Knight <zakbrightonknight@gmail.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org,
- Zak Brighton Knight <zakbrightonknight@gmail.com>
-Subject: [PATCH v2] drm/i915/backlight: Keep ACPI backlight requests while the
- panel is off
-Date: Tue,  8 Dec 2026 00:10:32 +0000
-Message-ID: <20261208001032.2762766-1-zakbrightonknight@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261103140235.1032320-1-zakbrightonknight@gmail.com>
-References: <20261103140235.1032320-1-zakbrightonknight@gmail.com>
+ ffacd0b85a97d-4d1724ad349sm29195239f8f.16.2026.12.08.02.50.02
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 02:50:02 -0800 (PST)
+Message-ID: <591ab5a5-53e1-4ece-a470-a7b578214cb0@gmail.com>
+Date: Tue, 8 Dec 2026 11:50:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: xiaolu.xie@intel.com
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, jani.nikula@linux.intel.com,
+ ville.syrjala@linux.intel.com, imre.deak@intel.com,
+ Marco Nenciarini <mnencia@kcore.it>
+References: <20261020021714.62573-1-xiaolu.xie@intel.com>
+ <20261020110418.1272170-1-xiaolu.xie@intel.com>
+ <20261020110418.1272170-1-xiaolu.xie@intel.com>
+Subject: Re: [PATCH v3] drm/i915/dp: clear and restore MSTM_CTRL around MST
+ DPMS off/on
+From: Janick Martinez Esturo <janick.martinez.esturo@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261020110418.1272170-1-xiaolu.xie@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 13:41:11 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -92,96 +93,31 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_backlight_set_acpi() drops brightness requests from the ACPI
-video driver when the connector has no crtc. Mutter detaches the
-connector from its crtc when it turns the screen off, so a request
-made then is lost. The ACPI video driver still reports the new level,
-but the panel comes back on at the old one.
+Tested v3 on a Dell Pro Precision 7 16 (Panther Lake, xe) with a Dell
+Pro Thunderbolt 4 Smart Dock SD25TB4 (Synaptics VMM9430 MST hub, branch
+OUI 90:cc:24, dock firmware 01.01.17.01, MST 09.04.03), three monitors
+behind the hub (Dell P2722H 1920x1080@60, Lenovo LT2452pwC 1920x1200@60,
+iiyama PL2770QS 2560x1440@165). Kernel 7.3.6 (xanmod) with v3 applied.
+The only change needed for 7.3.6 was the context of the
+intel_dp_mst_verify_dpcd_state() hunk, which still uses
+drm_dp_dpcd_readb().
 
-GNOME's login screen dims the screen and turns it off. On the next key
-press it restores the brightness before the screen is back on. A
-ThinkPad T520 came back dim this way.
+Without the patch all three monitors stay black after a 15 s DPMS off,
+on both the old (01.01.04.01) and the current dock firmware; only
+replugging the dock's Thunderbolt cable recovers them. With v3, 15 s and
+60 s DPMS off both recover all three monitors. The log shows
+0x111 <- 04 after the last stream is disabled, and 0x111 <- 07,
+POWER_UP_PHY and a LINK_ADDRESS re-probe on wake, with no link retrains.
 
-Keep the level as intel_panel_set_backlight() does, so it is applied
-at the next backlight enable. Skip only the hardware write when there
-is no crtc. Some platforms need the crtc for that write. That is why
-commit 260d8f98ef9d ("drm/i915: Remove most INVALID_PIPE checks from
-the backlight code") kept the check for the driver init race.
+Details and logs: 
+https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9915
 
-Fixes: 752aa88a1e78 ("drm/i915: make backlight functions take a connector")
-Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
----
-v2:
-- Shorter commit message. No code change.
-- The AI note moved below the cut.
-
-v1: https://lore.kernel.org/all/20261103140235.1032320-1-zakbrightonknight@gmail.com/
-
-Intel CI didn't run on v1 because my address isn't on its allowlist.
-Could someone trigger it for this version please?
-
-Tested on the T520 with v7.4-rc1 plus this patch and lockdep on. A level
-set while the screen is off is now kept, also across a suspend. v1 has
-the details, including one corner case that changes.
-
-I couldn't test the case the check was kept for. That is a BIOS request
-during driver init, before the modeset readout has set the crtc. The
-driver used to ignore such a request. Now it saves the level and applies
-it at the next backlight enable.
-
-An AI coding assistant (Claude by Anthropic) helped find the cause and
-draft this patch.
-
- drivers/gpu/drm/i915/display/intel_backlight.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/i915/display/intel_backlight.c b/drivers/gpu/drm/i915/display/intel_backlight.c
-index b128896cb1c2..2310a9258b1b 100644
---- a/drivers/gpu/drm/i915/display/intel_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_backlight.c
-@@ -310,13 +310,7 @@ void intel_backlight_set_acpi(const struct drm_connector_state *conn_state,
- 	struct intel_panel *panel = &connector->panel;
- 	u32 hw_level;
- 
--	/*
--	 * Lack of crtc may occur during driver init because
--	 * connection_mutex isn't held across the entire backlight
--	 * setup + modeset readout, and the BIOS can issue the
--	 * requests at any time.
--	 */
--	if (!panel->backlight.present || !conn_state->crtc)
-+	if (!panel->backlight.present)
- 		return;
- 
- 	mutex_lock(&display->backlight.lock);
-@@ -332,7 +326,15 @@ void intel_backlight_set_acpi(const struct drm_connector_state *conn_state,
- 					 panel->backlight.level,
- 					 panel->backlight.device->props.max_brightness);
- 
--	if (panel->backlight.enabled)
-+	/*
-+	 * Lack of crtc may occur during driver init because
-+	 * connection_mutex isn't held across the entire backlight
-+	 * setup + modeset readout, and the BIOS can issue the
-+	 * requests at any time. There's no crtc either while
-+	 * userspace has the panel turned off. Keep the level
-+	 * anyway, it's applied when the backlight is next enabled.
-+	 */
-+	if (panel->backlight.enabled && conn_state->crtc)
- 		intel_panel_actually_set_backlight(conn_state, hw_level);
- 
- 	mutex_unlock(&display->backlight.lock);
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.56.0
-
+Tested-by: Janick Martinez Esturo <janick.martinez.esturo@gmail.com>
