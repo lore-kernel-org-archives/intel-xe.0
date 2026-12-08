@@ -2,28 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8F8606A330
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 14:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F42F606A32F
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 14:12:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFQ2IKo2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 60C1210FA7D;
-	Tue,  8 Dec 2026 14:05:19 +0000 (UTC)
-Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58DC310FA7D;
- Tue,  8 Dec 2026 14:05:18 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2162210E693;
+	Tue,  8 Dec 2026 14:12:00 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA0BE10E693
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 14:11:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796739114; x=1828275114;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=ex9OFbv4HCppv4j9kqLS5mbjsfHAcwHDG4UXNt8JeiA=;
+ b=WFQ2IKo2V9lm5umEMucKU2HCVKTEsYPbjquhA9dXOMHop1EgXNgHCZ8N
+ du0KE6bJ+xcxZPE+4VF0JGAeSvYJDf/U2Wde1cmZ8E1B694gRSHk+/GRV
+ h0zuB2SI6ku988EtmZJHnaFIdMw5shUfw0YWO/l9ia9m2lNXk34efADo0
+ nz+EOtPtyErgFiFgMGr55ZBpg8wgtNoBc/Hz7mzUzMqrHOnfFZjP+oOZC
+ X/Q19Vgt1W71NN7vvl3JqJeymRcy/h5QEBbEs1XlZJHSBw4kz9WE5p67+
+ lv86xj/G+X1K6OqrW5Xrwq+n65Q8lX1hlQLnzQmreNNq8KP+wI4RoTAmB Q==;
+X-CSE-ConnectionGUID: ic9xBudySm+zgRyYyBKYtQ==
+X-CSE-MsgGUID: hxUkAqC/R3SfQxeb7E1rvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5665545"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5665545"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 06:11:53 -0800
+X-CSE-ConnectionGUID: zWnaT/veT4qNKIbSZ5lvYw==
+X-CSE-MsgGUID: GxPi9Xm2SDa6jj+45F0AFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14931630"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 06:11:53 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 06:11:52 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 06:11:52 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.62) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 06:11:52 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=j1s9zWSyWeILGq/bJRD3Jm6cBGcf4EnOjkROPdfRtIgdhC92uLgkeov5DazXVZaiZNJj7LPj0gL/PKttU6P+F5kEciL5dC7/zSp2OSA7w6bFgmCHz55e542Ni/gw0oOjdRXYgpM6foRW1K87CgZ3frPF3LBpDQePBE5X14v5G2I6a1DG3Yeq5UCF6mKgu4OWV+KZBSODcjveGPEkP0umky3ecd7l36nWJzTRVpGRj/mEEd7vVc6zR0vLcP0CdtMpU5in25mKz9qrGSNIgUHpG5g9rK+lv62yk+UtlsWK+glf3KpdI8/zVM2Kxfd5BNryx69h8G2UkmM1eWp+PI/yzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ex9OFbv4HCppv4j9kqLS5mbjsfHAcwHDG4UXNt8JeiA=;
+ b=exPG6jgwX0wWsMVJTeijg0fmMMyTTLGVeRNA9qwX/CCJrw0DHMcAI+duunzTKWdaPYUp7suPKtlhkze9W8Wq5eUbibgbh4fKxiHeE9GEF70IM3igwzPaCd4OcQv30sVKF269y4OMnu6lkGbT+U0B/yYu0qQJTEYhUxybMgCWgtajwotpeAvpyhz3UOF/XEOK5KknMLw7BqZ7CEad58781n+ntB20GIxrgrDBqzpyJa2zCCQZZRDpoJtPAXILTUKl+paKBjcTbxIUe6lB6hkSXRD7EgKYyhnNqfFF8Ppb7bTrOYvLRnwqMR1k1Q4m4FVClUMKRtttC9PyALve20f/zQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by DS0PR11MB6374.namprd11.prod.outlook.com
+ (2603:10b6:8:ca::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
+ 2026 14:11:48 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:11:48 +0000
+Message-ID: <38728c55-5ab2-400c-a3f5-534416108ce2@intel.com>
+Date: Tue, 8 Dec 2026 19:41:40 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/15] drm/xe/hwmon: Read the BMG energy and fan PWM as
+ PMT samples
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: <anshuman.gupta@intel.com>, <michael.j.ruhl@intel.com>
+References: <20261203201003.2301159-17-rodrigo.vivi@intel.com>
+ <20261203201003.2301159-25-rodrigo.vivi@intel.com>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <20261203201003.2301159-25-rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0140.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1b9::9) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=93_CI=2EKUnit=3A_success_for_drm/xe=3A_GPU_clflush_for_non-?=
- =?utf-8?q?coherent_access_=28squashed=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 08 Dec 2026 14:05:18 -0000
-Message-ID: <179673871835.4287.11683617937502119809@cb49ba711c45>
-X-Patchwork-Hint: ignore
-References: <20261208135432.43958-1-thomas.hellstrom@linux.intel.com>
-In-Reply-To: <20261208135432.43958-1-thomas.hellstrom@linux.intel.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|DS0PR11MB6374:EE_
+X-MS-Office365-Filtering-Correlation-Id: fea020de-5858-40ac-a215-08df553532c5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|11063799006|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261021123027099003|261022115727099003;
+X-Microsoft-Antispam-Message-Info: zTIgVQxhSn0hjpT/7NWARGpuMYGvYa4ICu/93uUQ8EVuxv0kc+3TvKyRD+7q7rHf1P9Y1+p+zRTG+P7tB25/+dIuTufNBBIEabYMsu04mOuxUMsUJt65p4S5tJKkKlv5HIacqzvP6BlMjuYZjlp1j00PgezOb7jKl4odyQAgbQTc1WHUzolvblQY/LftY5vDs9L/LHW8iNui2Guvt0zdiKDk7HNKJymIBxHvYFFw2ky8jeeSTrCVQ6XZHoTb018yOcIpwbrX0SIll67cpJ2iiXYXq1cqa8Lo9ZIbcq4sZeoQSPat/QoPfwf15wjjWdvvs/rO24y6ERsi0g/n4vlRJtrkUgod5/AHgO5XJDh0mwgaBtLd1aHccyAXxXSfsDBfc8nyV9D/BSppcyiUA6geVA0ynQL4vVswl2iAjxNp6Hn9uE05Z9kj04GPI/ajKpm9KzCknSB+te3Tla9UZtdw0X3PTL1PHiiwi6iafKSvIrzPva5aklltFs+kUmcZbt1zybM8RxhVBIGAcX9CsVEtGnMa14VUo0RxjPcj1CtWQ5KT4QokfKwjOtq6r8xzhp5KcyzFG7SA007qeZ+oOW3xiMInY5WNmDjH5l9Kep+G7pyplmFRPX0oe1G/2ImeD4B9+ABV4XT2wCZIvgZkf1VvKhq2a9P7YT0TPvmWaotzNmQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:FT1PR11MB960200.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261022115727099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dDZPWld4YTJuYVpCeVNNeTYwcEpzOUxGNXVTa1BZUnovQ0tJd3BOaTZDbWNa?=
+ =?utf-8?B?cng3TUVFeW5jZEJWQWsyM29pUXkyU24vQVkwVGpobTF6S1JqM0djR0tkWU1L?=
+ =?utf-8?B?SW5HTUtVUk0wNnkyUHFsSU5Va3k3OVF0dXkrc2d5SDNxaE02Ukx0WkpiaU9L?=
+ =?utf-8?B?RkV5dHFQc245NGdJeWQ4WThhQm5YQ1hnbUZCSmY5R1p6Tmp6SDN0S0t1eWU0?=
+ =?utf-8?B?azgvZFNQT3pDcytVcUNhajFUTUs0bytSektBS1YyZ2QxbHRQeVNkK2lCU3Y5?=
+ =?utf-8?B?UnN2bkRPajBrUE1oR1hYQjFIY3pONEFTZi9qK1NubCtaejlnYit4M3NwSTB1?=
+ =?utf-8?B?OFg0Qi9neWpaaFhoNi9qcFhudGpJOWFYZklsTEJTRXYreG8yVGErV0o5NHo2?=
+ =?utf-8?B?bk9Da3h1OGREdHdyK3FRbXZ1Y0lwWG1wbnVzclViTTFkd1IrSmV2a09IRTFT?=
+ =?utf-8?B?Mm1YTThHeEkxbWErQXArbW9rN1o5Yi9HcTlLYVF3YUhyM0FXY1RUc1VzU00w?=
+ =?utf-8?B?Smw1cVpTek9aUThpMjkwSXMySUU3ajdwNG9vTi8yQ1pheVdRUFZZdzR0VS9O?=
+ =?utf-8?B?MWlQUTZGZnFnV2NGLzNVYlVtcEJiL2p6bVNLbzhIRHlyeDFoNEE1YkRaZDlr?=
+ =?utf-8?B?M3k3cEpKbGRpdXpsZ1ZTa3NmaUU3bUdncWNuSVNvZi9wZkpCSXhpYVFHVWJ6?=
+ =?utf-8?B?MGJEWmFNd09ZRVZycmMveS95WDdpK3F2UGdKYTNtSW5scG5RQ1RtemtoSlNO?=
+ =?utf-8?B?aDNjWVNxZVh2M2FlTDlVU2psOU1PdGRjWW5uV0psRzNNTUxpU2N2SC85WkNV?=
+ =?utf-8?B?M214WURoMzU3Vk1aelY1cHZReEF2RUU1YnpsTDlPOGFoSkdyQS82dldzZ011?=
+ =?utf-8?B?T0ZIdk5YNmx3enFkR2ZYMVJLeTdZOXo3SzJJWStablhiNTdFWmNUdjVXbGxX?=
+ =?utf-8?B?SGhHSXkrcW9peDdyeTlmaXJQeGMxS1ppRXVwSjFjTi9rUmxwNGFFSnM2c2dt?=
+ =?utf-8?B?Y0xBcVI3RGVsaWxtUGxZVG5QUXNKL0hhc3ZwTjErV1g0Mi8weWZUY2ZOekhs?=
+ =?utf-8?B?ejFFR3g3b0UwbVc0ejY5QittMUgwOTlXYnF6S21EcnNYb2poMFJhL1MxK0FD?=
+ =?utf-8?B?cHQzc0QrYWhKbDBjcGZWSHRUcDhGOGpzSnd4MC9IbkFwMm1WVVBBMzhnWXM2?=
+ =?utf-8?B?TGMwT2dKZjZoZ29QS3dib2hQL0lMODJZWFBVbVFPUjNFbFlFTmc0Q3BjRXdO?=
+ =?utf-8?B?bmtUR1p2ZUNTMjZLRnJOdExiSGFzQWRweTVaYlpaK3NxZ1RQVk12dXpvMzI1?=
+ =?utf-8?B?ZFdVOGh2b1pUNU9DQWpzUXZsSlhYSEUwTTE1dStPUlZxVWlWR2lUU0FvdUN0?=
+ =?utf-8?B?ZElrYit5SDBQSlA1em4yK2dYYVh5SDJtUzVWcG9nYi9aanJJdFpVYWlOYm5Q?=
+ =?utf-8?B?TEQ0RitqTkhqUzBxYkVHT0ZkdGhZMTdqVGgrVlpVZ1B2bm5Mdk5Gb2thQUQv?=
+ =?utf-8?B?aEhiYmxnRFZlWFZDMW4zOTlYdi9wUW5oSHFveEFNUFE1bVBuZGE1UXJlOEEv?=
+ =?utf-8?B?dm94N0ljaSsyTEFQTXVzWVFWaURMeU8yNnE3YTdveDFqQ1FyTXlKRW1wN1py?=
+ =?utf-8?B?bDVLTHBScmx0M2Rna2ZKTTRHQzR2eEN0OWw5YWpXelBDMlRXZUZkbkxqTkR2?=
+ =?utf-8?B?dzUwOStPWHdPT0MvaWFGYnZlYXZOU3B3djRtK3BRMzUvdDE3aW1HaUorVVMw?=
+ =?utf-8?B?Q0Q5VmRLd2JkZ2luMkVUeUFNZ0FSS25HWVR5V0F3dVFURHBCdjEzSWFobWJ1?=
+ =?utf-8?B?U09rYnk1UGwxRUN6KzV5WE1jM2ZGTTlkUkF2SlF4a0Y3dFIxN29sb1g0SDZV?=
+ =?utf-8?B?eHBiTU5mUkxqcmNUMjM1RVJzVjlScFk0ZVZFenJORHozSlcwQTlIUTY3Sm5q?=
+ =?utf-8?B?cEhQTTc2NmVVandOR0xQZllVQzc2RXJCMzFDMmlHSXllSkdLWUpCTTFyL3Rl?=
+ =?utf-8?B?RHZVb0ZxM0tqSm9QUzBaS0E0eWtsSXRyMlg5cnVwbnlZS25kbVhyTktCZytm?=
+ =?utf-8?B?OXlaVkFMMG9rcE4xZGo0L1RVQXpyS3dNTTZST1A5VklOT2dwQ3BTZGhtallQ?=
+ =?utf-8?B?NEF6d0pZaTVZdTZTS0NaeXhYMmdZV0ZjR2I1M2RtakxSRERNSGVQcTBrRzhH?=
+ =?utf-8?B?MWxMbGozd3lNWHNNR2EreVpKWGRaTS9kdHozbEF5UHhDWUR1QVdkcG5UZ241?=
+ =?utf-8?B?aTVobGI0TUlpSkx5bDcxVnFwZ0xYUlNpRk9TOWJoZ2dXM1c1RXQ1NytiQ0dV?=
+ =?utf-8?B?WVdCSGVGdXViUWRFdUdRWmhIRTFzVGpGMW5IRU9Bd2NhZHNYWWZTdz09?=
+X-Exchange-RoutingPolicyChecked: HfeB7YxFBxKgstfnvaQOsAIMojwpUnEOi/G3xLotBy/rfMYalKG47qHyrextnhTSWugrP1qZWVoxatJUKeTcRSjWzSB6TzPsKkpstgJNEonyeW7ajYvugnlwe+iKLkOS7yBzH9PMcQ+wnRSMnmYFYXCSGnBC8fzk2Nb8rwOwZSxccHPKPKc5kdMW1tyrVZKrGOC3hQpIKI/HrJPPMMF97FD8GlBkLR3xqteYOTGojIfD4RY5qd2D+4IrZ0H+myGS9OdMrikgenfMKM7nJBMjm6sxmcKV5Wp3OBzxEW5Y4PgLeY3PrgCxjiJPVc4egnXAZrY9Zj6F5ySSqabwLtomGw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: fea020de-5858-40ac-a215-08df553532c5
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:11:48.6599 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3XObbR6nH3hc/YjvL9zvKI+m+Oc8LxnAl3in49flUgUHom5r9uNw9MfusvUu1Dlu1Q1kFLip58R1V6/vJFaTkA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB6374
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,2201 +164,190 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
 
-Series: drm/xe: GPU clflush for non-coherent access (squashed)
-URL   : https://patchwork.freedesktop.org/series/180798/
-State : success
-
-== Summary ==
-
-+ trap cleanup EXIT
-+ kunitconfigs=('/kernel/drivers/gpu/tests/.kunitconfig' '/kernel/drivers/gpu/drm/xe/.kunitconfig' '/kernel/drivers/gpu/drm/tests/.kunitconfig' '/kernel/drivers/gpu/drm/ttm/tests/.kunitconfig' '/kernel/drivers/dma-buf/.kunitconfig')
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/tests/.kunitconfig
-[14:03:03] Configuring KUnit Kernel ...
-Generating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[14:03:08] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[14:03:29] Starting KUnit Kernel (1/1)...
-[14:03:29] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[14:03:29] ================= gpu_buddy (15 subtests) ==================
-[14:03:29] [PASSED] gpu_test_buddy_alloc_limit
-[14:03:29] [PASSED] gpu_test_buddy_alloc_optimistic
-[14:03:29] [PASSED] gpu_test_buddy_alloc_pessimistic
-[14:03:29] [PASSED] gpu_test_buddy_alloc_pathological
-[14:03:29] [PASSED] gpu_test_buddy_alloc_contiguous
-[14:03:29] [PASSED] gpu_test_buddy_alloc_clear
-[14:03:29] [PASSED] gpu_test_buddy_alloc_range
-[14:03:29] [PASSED] gpu_test_buddy_alloc_range_bias
-[14:03:29] [PASSED] gpu_test_buddy_alloc_range_clear_guard
-[14:03:30] [PASSED] gpu_test_buddy_fragmentation_performance
-[14:03:31] [PASSED] gpu_test_buddy_dirty_tracker_performance
-[14:03:31] [PASSED] gpu_test_buddy_alloc_exceeds_max_order
-[14:03:31] [PASSED] gpu_test_buddy_offset_aligned_allocation
-[14:03:31] [PASSED] gpu_test_buddy_subtree_offset_alignment_stress
-[14:03:31] [PASSED] gpu_test_buddy_addr_to_block
-[14:03:31] ==================== [PASSED] gpu_buddy ====================
-[14:03:31] ============================================================
-[14:03:31] Testing complete. Ran 15 tests: passed: 15
-[14:03:31] Elapsed time: 28.280s total, 5.108s configuring, 20.853s building, 2.267s running
-
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/xe/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/xe/.kunitconfig
-[14:03:31] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[14:03:34] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[14:04:13] Starting KUnit Kernel (1/1)...
-[14:04:13] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[14:04:14] ================ xe_ggtt_iov (10 subtests) =================
-[14:04:14] [PASSED] init_shared_pf
-[14:04:14] [PASSED] init_partial_overlap
-[14:04:14] [PASSED] alloc_usable_pool_low
-[14:04:14] [PASSED] alloc_shareable_pool_high
-[14:04:14] [PASSED] alloc_partial_overlap
-[14:04:14] [PASSED] alloc_partial_overlap_usable_full
-[14:04:14] [PASSED] alloc_partial_overlap_shareable_full
-[14:04:14] [PASSED] alloc_shareable_pool_unavailable
-[14:04:14] [PASSED] alloc_shareable_pool_oversized
-[14:04:14] [PASSED] alloc_shareable_aligned_addr
-[14:04:14] =================== [PASSED] xe_ggtt_iov ===================
-[14:04:14] =================== xe_ggtt (3 subtests) ===================
-[14:04:14] [PASSED] init_native
-[14:04:14] [PASSED] alloc_usable_pool_native
-[14:04:14] [PASSED] alloc_usable_pool_oversized
-[14:04:14] ===================== [PASSED] xe_ggtt =====================
-[14:04:14] ================== guc_buf (11 subtests) ===================
-[14:04:14] [PASSED] test_smallest
-[14:04:14] [PASSED] test_largest
-[14:04:14] [PASSED] test_granular
-[14:04:14] [PASSED] test_unique
-[14:04:14] [PASSED] test_overlap
-[14:04:14] [PASSED] test_reusable
-[14:04:14] [PASSED] test_too_big
-[14:04:14] [PASSED] test_flush
-[14:04:14] [PASSED] test_lookup
-[14:04:14] [PASSED] test_data
-[14:04:14] [PASSED] test_class
-[14:04:14] ===================== [PASSED] guc_buf =====================
-[14:04:14] =================== guc_dbm (7 subtests) ===================
-[14:04:14] [PASSED] test_empty
-[14:04:14] [PASSED] test_default
-[14:04:14] ======================== test_size  ========================
-[14:04:14] [PASSED] 4
-[14:04:14] [PASSED] 8
-[14:04:14] [PASSED] 32
-[14:04:14] [PASSED] 256
-[14:04:14] ==================== [PASSED] test_size ====================
-[14:04:14] ======================= test_reuse  ========================
-[14:04:14] [PASSED] 4
-[14:04:14] [PASSED] 8
-[14:04:14] [PASSED] 32
-[14:04:14] [PASSED] 256
-[14:04:14] =================== [PASSED] test_reuse ====================
-[14:04:14] =================== test_range_overlap  ====================
-[14:04:14] [PASSED] 4
-[14:04:14] [PASSED] 8
-[14:04:14] [PASSED] 32
-[14:04:14] [PASSED] 256
-[14:04:14] =============== [PASSED] test_range_overlap ================
-[14:04:14] =================== test_range_compact  ====================
-[14:04:14] [PASSED] 4
-[14:04:14] [PASSED] 8
-[14:04:14] [PASSED] 32
-[14:04:14] [PASSED] 256
-[14:04:14] =============== [PASSED] test_range_compact ================
-[14:04:14] ==================== test_range_spare  =====================
-[14:04:14] [PASSED] 4
-[14:04:14] [PASSED] 8
-[14:04:14] [PASSED] 32
-[14:04:14] [PASSED] 256
-[14:04:14] ================ [PASSED] test_range_spare =================
-[14:04:14] ===================== [PASSED] guc_dbm =====================
-[14:04:14] ================== guc_idm (22 subtests) ===================
-[14:04:14] [PASSED] bad_init
-[14:04:14] [PASSED] no_init
-[14:04:14] [PASSED] init_fini
-[14:04:14] [PASSED] check_init_small
-[14:04:14] [PASSED] check_init_shared
-[14:04:14] [PASSED] check_used
-[14:04:14] [PASSED] check_quota
-[14:04:14] [PASSED] check_all
-[14:04:14] [PASSED] check_limits
-[14:04:14] [PASSED] check_overlap
-[14:04:14] [PASSED] check_overlap_alloc
-[14:04:14] [PASSED] check_overlap_release
-[14:04:14] [PASSED] check_overlap_partial_init
-[14:04:14] [PASSED] check_overlap_partial_shared_range_blocking
-[14:04:14] [PASSED] check_used_usable
-[14:04:14] [PASSED] check_used_shareable
-[14:04:14] [PASSED] check_used_mixed
-[14:04:14] [PASSED] check_release_usable_range
-[14:04:14] [PASSED] check_release_shareable_range
-[14:04:14] [PASSED] check_split_boundaries
-[14:04:14] [PASSED] check_shareable_spare
-[14:04:14] [PASSED] check_shareable_spare_fragmented_tail
-[14:04:14] ===================== [PASSED] guc_idm =====================
-[14:04:14] ============== guc_klv_helpers (13 subtests) ===============
-[14:04:14] [PASSED] test_count
-[14:04:14] [PASSED] test_encode_u32
-[14:04:14] [PASSED] test_encode_u64
-[14:04:14] [PASSED] test_encode_string
-[14:04:14] [PASSED] test_encode_object_raw
-[14:04:14] [PASSED] test_encode_object_klv
-[14:04:14] [PASSED] test_encode_object_nested
-[14:04:14] [PASSED] test_encode_object_basic
-[14:04:14] ===================== test_decode_u16  =====================
-[14:04:14] [PASSED] empty
-[14:04:14] [PASSED] valid
-[14:04:14] [PASSED] max
-[14:04:14] [PASSED] big
-[14:04:14] [PASSED] long
-[14:04:14] ================= [PASSED] test_decode_u16 =================
-[14:04:14] ===================== test_decode_u32  =====================
-[14:04:14] [PASSED] empty
-[14:04:14] [PASSED] valid
-[14:04:14] [PASSED] max
-[14:04:14] [PASSED] long
-[14:04:14] ================= [PASSED] test_decode_u32 =================
-[14:04:14] ===================== test_decode_u64  =====================
-[14:04:14] [PASSED] empty
-[14:04:14] [PASSED] short
-[14:04:14] [PASSED] valid
-[14:04:14] [PASSED] max
-[14:04:14] [PASSED] long
-[14:04:14] ================= [PASSED] test_decode_u64 =================
-[14:04:14] ===================== test_decode_str  =====================
-[14:04:14] [PASSED] empty
-[14:04:14] [PASSED] one
-[14:04:14] [PASSED] one_trash
-[14:04:14] [PASSED] two
-[14:04:14] [PASSED] two_trash
-[14:04:14] [PASSED] three
-[14:04:14] [PASSED] dword
-[14:04:14] [PASSED] four
-[14:04:14] [PASSED] five
-[14:04:14] [PASSED] six
-[14:04:14] [PASSED] seven
-[14:04:14] [PASSED] qword
-[14:04:14] ================= [PASSED] test_decode_str =================
-[14:04:14] [PASSED] test_print
-[14:04:14] ================= [PASSED] guc_klv_helpers =================
-[14:04:14] =================== xe_log (6 subtests) ====================
-[14:04:14] [PASSED] demo_cper
-[14:04:14] [PASSED] demo_dmesg
-[14:04:14] [PASSED] test_cper_null_xe
-[14:04:14] ======================= test_dmesg  ========================
-[14:04:14] [PASSED] test_fatal
-[14:04:14] [PASSED] test_fatal_tile
-[14:04:14] [PASSED] test_fatal_gt
-[14:04:14] [PASSED] test_fatal_comp
-[14:04:14] [PASSED] test_fatal_comp_tile
-[14:04:14] [PASSED] test_fatal_comp_gt
-[14:04:14] [PASSED] test_fatal_all
-[14:04:14] [PASSED] test_recoverable
-[14:04:14] [PASSED] test_recoverable_tile
-[14:04:14] [PASSED] test_recoverable_gt
-[14:04:14] [PASSED] test_recoverable_comp
-[14:04:14] [PASSED] test_recoverable_comp_tile
-[14:04:14] [PASSED] test_recoverable_comp_gt
-[14:04:14] [PASSED] test_recoverable_all
-[14:04:14] [PASSED] test_info
-[14:04:14] [PASSED] test_info_tile
-[14:04:14] [PASSED] test_info_gt
-[14:04:14] [PASSED] test_info_err
-[14:04:14] [PASSED] test_info_comp
-[14:04:14] [PASSED] test_info_comp_tile
-[14:04:14] [PASSED] test_info_comp_gt
-[14:04:14] [PASSED] test_info_all
-[14:04:14] [PASSED] test_hw_fatal
-[14:04:14] [PASSED] test_hw_recoverable
-[14:04:14] [PASSED] test_hw_corrected
-[14:04:14] [PASSED] test_hw_informational
-[14:04:14] =================== [PASSED] test_dmesg ====================
-[14:04:14] ====================== test_sw_cper  =======================
-[14:04:14] [PASSED] sw-fatal-errno
-[14:04:14] [PASSED] sw-recoverable-errno
-[14:04:14] [PASSED] sw-corrected
-[14:04:14] [PASSED] sw-informational
-[14:04:14] [PASSED] sw-with-error-class
-[14:04:14] ================== [PASSED] test_sw_cper ===================
-[14:04:14] ====================== test_invalid  =======================
-[14:04:14] [SKIPPED] no-component no-location no-warn (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] reserved location (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] unknown location (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] nonzero-device-id location (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] invalid-tile-id location (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] invalid-gt-id location (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] unknown component class (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] unknown system component (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] unknown hardware component (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] [SKIPPED] unknown component and location (requires CONFIG_DRM_XE_DEBUG)
-[14:04:14] ================== [SKIPPED] test_invalid ==================
-[14:04:14] ===================== [PASSED] xe_log ======================
-[14:04:14] ================== no_relay (3 subtests) ===================
-[14:04:14] [PASSED] xe_drops_guc2pf_if_not_ready
-[14:04:14] [PASSED] xe_drops_guc2vf_if_not_ready
-[14:04:14] [PASSED] xe_rejects_send_if_not_ready
-[14:04:14] ==================== [PASSED] no_relay =====================
-[14:04:14] ================== pf_relay (14 subtests) ==================
-[14:04:14] [PASSED] pf_rejects_guc2pf_too_short
-[14:04:14] [PASSED] pf_rejects_guc2pf_too_long
-[14:04:14] [PASSED] pf_rejects_guc2pf_no_payload
-[14:04:14] [PASSED] pf_fails_no_payload
-[14:04:14] [PASSED] pf_fails_bad_origin
-[14:04:14] [PASSED] pf_fails_bad_type
-[14:04:14] [PASSED] pf_txn_reports_error
-[14:04:14] [PASSED] pf_txn_sends_pf2guc
-[14:04:14] [PASSED] pf_sends_pf2guc
-[14:04:14] [SKIPPED] pf_loopback_nop (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[14:04:14] [SKIPPED] pf_loopback_echo (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[14:04:14] [SKIPPED] pf_loopback_fail (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[14:04:14] [SKIPPED] pf_loopback_busy (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[14:04:14] [SKIPPED] pf_loopback_retry (requires CONFIG_DRM_XE_DEBUG_SRIOV)
-[14:04:14] ==================== [PASSED] pf_relay =====================
-[14:04:14] ================== vf_relay (3 subtests) ===================
-[14:04:14] [PASSED] vf_rejects_guc2vf_too_short
-[14:04:14] [PASSED] vf_rejects_guc2vf_too_long
-[14:04:14] [PASSED] vf_rejects_guc2vf_no_payload
-[14:04:14] ==================== [PASSED] vf_relay =====================
-[14:04:14] ================ pf_gt_config (9 subtests) =================
-[14:04:14] [PASSED] fair_contexts_1vf
-[14:04:14] [PASSED] fair_doorbells_1vf
-[14:04:14] [PASSED] fair_ggtt_1vf
-[14:04:14] ====================== fair_vram_1vf  ======================
-[14:04:14] [PASSED] 3.50 GiB
-[14:04:14] [PASSED] 11.5 GiB
-[14:04:14] [PASSED] 15.5 GiB
-[14:04:14] [PASSED] 31.5 GiB
-[14:04:14] [PASSED] 63.5 GiB
-[14:04:14] [PASSED] 1.91 GiB
-[14:04:14] ================== [PASSED] fair_vram_1vf ==================
-[14:04:14] ================ fair_vram_1vf_admin_only  =================
-[14:04:14] [PASSED] 3.50 GiB
-[14:04:14] [PASSED] 11.5 GiB
-[14:04:14] [PASSED] 15.5 GiB
-[14:04:14] [PASSED] 31.5 GiB
-[14:04:14] [PASSED] 63.5 GiB
-[14:04:14] [PASSED] 1.91 GiB
-[14:04:14] ============ [PASSED] fair_vram_1vf_admin_only =============
-[14:04:14] ====================== fair_contexts  ======================
-[14:04:14] [PASSED] 1 VF
-[14:04:14] [PASSED] 2 VFs
-[14:04:14] [PASSED] 3 VFs
-[14:04:14] [PASSED] 4 VFs
-[14:04:14] [PASSED] 5 VFs
-[14:04:14] [PASSED] 6 VFs
-[14:04:14] [PASSED] 7 VFs
-[14:04:14] [PASSED] 8 VFs
-[14:04:14] [PASSED] 9 VFs
-[14:04:14] [PASSED] 10 VFs
-[14:04:14] [PASSED] 11 VFs
-[14:04:14] [PASSED] 12 VFs
-[14:04:14] [PASSED] 13 VFs
-[14:04:14] [PASSED] 14 VFs
-[14:04:14] [PASSED] 15 VFs
-[14:04:14] [PASSED] 16 VFs
-[14:04:14] [PASSED] 17 VFs
-[14:04:14] [PASSED] 18 VFs
-[14:04:14] [PASSED] 19 VFs
-[14:04:14] [PASSED] 20 VFs
-[14:04:14] [PASSED] 21 VFs
-[14:04:14] [PASSED] 22 VFs
-[14:04:14] [PASSED] 23 VFs
-[14:04:14] [PASSED] 24 VFs
-[14:04:14] [PASSED] 25 VFs
-[14:04:14] [PASSED] 26 VFs
-[14:04:14] [PASSED] 27 VFs
-[14:04:14] [PASSED] 28 VFs
-[14:04:14] [PASSED] 29 VFs
-[14:04:14] [PASSED] 30 VFs
-[14:04:14] [PASSED] 31 VFs
-[14:04:14] [PASSED] 32 VFs
-[14:04:14] [PASSED] 33 VFs
-[14:04:14] [PASSED] 34 VFs
-[14:04:14] [PASSED] 35 VFs
-[14:04:14] [PASSED] 36 VFs
-[14:04:14] [PASSED] 37 VFs
-[14:04:14] [PASSED] 38 VFs
-[14:04:14] [PASSED] 39 VFs
-[14:04:14] [PASSED] 40 VFs
-[14:04:14] [PASSED] 41 VFs
-[14:04:14] [PASSED] 42 VFs
-[14:04:14] [PASSED] 43 VFs
-[14:04:14] [PASSED] 44 VFs
-[14:04:14] [PASSED] 45 VFs
-[14:04:14] [PASSED] 46 VFs
-[14:04:14] [PASSED] 47 VFs
-[14:04:14] [PASSED] 48 VFs
-[14:04:14] [PASSED] 49 VFs
-[14:04:14] [PASSED] 50 VFs
-[14:04:14] [PASSED] 51 VFs
-[14:04:14] [PASSED] 52 VFs
-[14:04:14] [PASSED] 53 VFs
-[14:04:14] [PASSED] 54 VFs
-[14:04:14] [PASSED] 55 VFs
-[14:04:14] [PASSED] 56 VFs
-[14:04:14] [PASSED] 57 VFs
-[14:04:14] [PASSED] 58 VFs
-[14:04:14] [PASSED] 59 VFs
-[14:04:14] [PASSED] 60 VFs
-[14:04:14] [PASSED] 61 VFs
-[14:04:14] [PASSED] 62 VFs
-[14:04:14] [PASSED] 63 VFs
-[14:04:14] ================== [PASSED] fair_contexts ==================
-[14:04:14] ===================== fair_doorbells  ======================
-[14:04:14] [PASSED] 1 VF
-[14:04:14] [PASSED] 2 VFs
-[14:04:14] [PASSED] 3 VFs
-[14:04:14] [PASSED] 4 VFs
-[14:04:14] [PASSED] 5 VFs
-[14:04:14] [PASSED] 6 VFs
-[14:04:14] [PASSED] 7 VFs
-[14:04:14] [PASSED] 8 VFs
-[14:04:14] [PASSED] 9 VFs
-[14:04:14] [PASSED] 10 VFs
-[14:04:14] [PASSED] 11 VFs
-[14:04:14] [PASSED] 12 VFs
-[14:04:14] [PASSED] 13 VFs
-[14:04:14] [PASSED] 14 VFs
-[14:04:14] [PASSED] 15 VFs
-[14:04:14] [PASSED] 16 VFs
-[14:04:14] [PASSED] 17 VFs
-[14:04:14] [PASSED] 18 VFs
-[14:04:14] [PASSED] 19 VFs
-[14:04:14] [PASSED] 20 VFs
-[14:04:14] [PASSED] 21 VFs
-[14:04:14] [PASSED] 22 VFs
-[14:04:14] [PASSED] 23 VFs
-[14:04:14] [PASSED] 24 VFs
-[14:04:14] [PASSED] 25 VFs
-[14:04:14] [PASSED] 26 VFs
-[14:04:14] [PASSED] 27 VFs
-[14:04:14] [PASSED] 28 VFs
-[14:04:14] [PASSED] 29 VFs
-[14:04:14] [PASSED] 30 VFs
-[14:04:14] [PASSED] 31 VFs
-[14:04:14] [PASSED] 32 VFs
-[14:04:14] [PASSED] 33 VFs
-[14:04:14] [PASSED] 34 VFs
-[14:04:14] [PASSED] 35 VFs
-[14:04:14] [PASSED] 36 VFs
-[14:04:14] [PASSED] 37 VFs
-[14:04:14] [PASSED] 38 VFs
-[14:04:14] [PASSED] 39 VFs
-[14:04:14] [PASSED] 40 VFs
-[14:04:14] [PASSED] 41 VFs
-[14:04:14] [PASSED] 42 VFs
-[14:04:14] [PASSED] 43 VFs
-[14:04:14] [PASSED] 44 VFs
-[14:04:14] [PASSED] 45 VFs
-[14:04:14] [PASSED] 46 VFs
-[14:04:14] [PASSED] 47 VFs
-[14:04:14] [PASSED] 48 VFs
-[14:04:14] [PASSED] 49 VFs
-[14:04:14] [PASSED] 50 VFs
-[14:04:14] [PASSED] 51 VFs
-[14:04:14] [PASSED] 52 VFs
-[14:04:14] [PASSED] 53 VFs
-[14:04:14] [PASSED] 54 VFs
-[14:04:14] [PASSED] 55 VFs
-[14:04:14] [PASSED] 56 VFs
-[14:04:14] [PASSED] 57 VFs
-[14:04:14] [PASSED] 58 VFs
-[14:04:14] [PASSED] 59 VFs
-[14:04:14] [PASSED] 60 VFs
-[14:04:14] [PASSED] 61 VFs
-[14:04:14] [PASSED] 62 VFs
-[14:04:14] [PASSED] 63 VFs
-[14:04:14] ================= [PASSED] fair_doorbells ==================
-[14:04:14] ======================== fair_ggtt  ========================
-[14:04:14] [PASSED] 1 VF
-[14:04:14] [PASSED] 2 VFs
-[14:04:14] [PASSED] 3 VFs
-[14:04:14] [PASSED] 4 VFs
-[14:04:14] [PASSED] 5 VFs
-[14:04:14] [PASSED] 6 VFs
-[14:04:14] [PASSED] 7 VFs
-[14:04:14] [PASSED] 8 VFs
-[14:04:14] [PASSED] 9 VFs
-[14:04:14] [PASSED] 10 VFs
-[14:04:14] [PASSED] 11 VFs
-[14:04:14] [PASSED] 12 VFs
-[14:04:14] [PASSED] 13 VFs
-[14:04:14] [PASSED] 14 VFs
-[14:04:14] [PASSED] 15 VFs
-[14:04:14] [PASSED] 16 VFs
-[14:04:14] [PASSED] 17 VFs
-[14:04:14] [PASSED] 18 VFs
-[14:04:14] [PASSED] 19 VFs
-[14:04:14] [PASSED] 20 VFs
-[14:04:14] [PASSED] 21 VFs
-[14:04:14] [PASSED] 22 VFs
-[14:04:14] [PASSED] 23 VFs
-[14:04:14] [PASSED] 24 VFs
-[14:04:14] [PASSED] 25 VFs
-[14:04:14] [PASSED] 26 VFs
-[14:04:14] [PASSED] 27 VFs
-[14:04:14] [PASSED] 28 VFs
-[14:04:14] [PASSED] 29 VFs
-[14:04:14] [PASSED] 30 VFs
-[14:04:14] [PASSED] 31 VFs
-[14:04:14] [PASSED] 32 VFs
-[14:04:14] [PASSED] 33 VFs
-[14:04:14] [PASSED] 34 VFs
-[14:04:14] [PASSED] 35 VFs
-[14:04:14] [PASSED] 36 VFs
-[14:04:14] [PASSED] 37 VFs
-[14:04:14] [PASSED] 38 VFs
-[14:04:14] [PASSED] 39 VFs
-[14:04:14] [PASSED] 40 VFs
-[14:04:14] [PASSED] 41 VFs
-[14:04:14] [PASSED] 42 VFs
-[14:04:14] [PASSED] 43 VFs
-[14:04:14] [PASSED] 44 VFs
-[14:04:14] [PASSED] 45 VFs
-[14:04:14] [PASSED] 46 VFs
-[14:04:14] [PASSED] 47 VFs
-[14:04:14] [PASSED] 48 VFs
-[14:04:14] [PASSED] 49 VFs
-[14:04:14] [PASSED] 50 VFs
-[14:04:14] [PASSED] 51 VFs
-[14:04:14] [PASSED] 52 VFs
-[14:04:14] [PASSED] 53 VFs
-[14:04:14] [PASSED] 54 VFs
-[14:04:14] [PASSED] 55 VFs
-[14:04:14] [PASSED] 56 VFs
-[14:04:14] [PASSED] 57 VFs
-[14:04:14] [PASSED] 58 VFs
-[14:04:14] [PASSED] 59 VFs
-[14:04:14] [PASSED] 60 VFs
-[14:04:14] [PASSED] 61 VFs
-[14:04:14] [PASSED] 62 VFs
-[14:04:14] [PASSED] 63 VFs
-[14:04:14] ==================== [PASSED] fair_ggtt ====================
-[14:04:14] ======================== fair_vram  ========================
-[14:04:14] [PASSED] 1 VF
-[14:04:14] [PASSED] 2 VFs
-[14:04:14] [PASSED] 3 VFs
-[14:04:14] [PASSED] 4 VFs
-[14:04:14] [PASSED] 5 VFs
-[14:04:14] [PASSED] 6 VFs
-[14:04:14] [PASSED] 7 VFs
-[14:04:14] [PASSED] 8 VFs
-[14:04:14] [PASSED] 9 VFs
-[14:04:14] [PASSED] 10 VFs
-[14:04:14] [PASSED] 11 VFs
-[14:04:14] [PASSED] 12 VFs
-[14:04:14] [PASSED] 13 VFs
-[14:04:14] [PASSED] 14 VFs
-[14:04:14] [PASSED] 15 VFs
-[14:04:14] [PASSED] 16 VFs
-[14:04:14] [PASSED] 17 VFs
-[14:04:14] [PASSED] 18 VFs
-[14:04:14] [PASSED] 19 VFs
-[14:04:14] [PASSED] 20 VFs
-[14:04:14] [PASSED] 21 VFs
-[14:04:14] [PASSED] 22 VFs
-[14:04:14] [PASSED] 23 VFs
-[14:04:14] [PASSED] 24 VFs
-[14:04:14] [PASSED] 25 VFs
-[14:04:14] [PASSED] 26 VFs
-[14:04:14] [PASSED] 27 VFs
-[14:04:14] [PASSED] 28 VFs
-[14:04:14] [PASSED] 29 VFs
-[14:04:14] [PASSED] 30 VFs
-[14:04:14] [PASSED] 31 VFs
-[14:04:14] [PASSED] 32 VFs
-[14:04:14] [PASSED] 33 VFs
-[14:04:14] [PASSED] 34 VFs
-[14:04:14] [PASSED] 35 VFs
-[14:04:14] [PASSED] 36 VFs
-[14:04:14] [PASSED] 37 VFs
-[14:04:14] [PASSED] 38 VFs
-[14:04:14] [PASSED] 39 VFs
-[14:04:14] [PASSED] 40 VFs
-[14:04:14] [PASSED] 41 VFs
-[14:04:14] [PASSED] 42 VFs
-[14:04:14] [PASSED] 43 VFs
-[14:04:14] [PASSED] 44 VFs
-[14:04:14] [PASSED] 45 VFs
-[14:04:14] [PASSED] 46 VFs
-[14:04:14] [PASSED] 47 VFs
-[14:04:14] [PASSED] 48 VFs
-[14:04:14] [PASSED] 49 VFs
-[14:04:14] [PASSED] 50 VFs
-[14:04:14] [PASSED] 51 VFs
-[14:04:14] [PASSED] 52 VFs
-[14:04:14] [PASSED] 53 VFs
-[14:04:14] [PASSED] 54 VFs
-[14:04:14] [PASSED] 55 VFs
-[14:04:14] [PASSED] 56 VFs
-[14:04:14] [PASSED] 57 VFs
-[14:04:14] [PASSED] 58 VFs
-[14:04:14] [PASSED] 59 VFs
-[14:04:14] [PASSED] 60 VFs
-[14:04:14] [PASSED] 61 VFs
-[14:04:14] [PASSED] 62 VFs
-[14:04:14] [PASSED] 63 VFs
-[14:04:14] ==================== [PASSED] fair_vram ====================
-[14:04:14] ================== [PASSED] pf_gt_config ===================
-[14:04:14] ===================== lmtt (1 subtest) =====================
-[14:04:14] ======================== test_ops  =========================
-[14:04:14] [PASSED] 2-level
-[14:04:14] [PASSED] multi-level
-[14:04:14] ==================== [PASSED] test_ops =====================
-[14:04:14] ====================== [PASSED] lmtt =======================
-[14:04:14] ================= sriov_packet (1 subtest) =================
-[14:04:14] [PASSED] test_descriptor_init
-[14:04:14] ================== [PASSED] sriov_packet ===================
-[14:04:14] ================= pf_service (11 subtests) =================
-[14:04:14] [PASSED] pf_negotiate_any
-[14:04:14] [PASSED] pf_negotiate_base_match
-[14:04:14] [PASSED] pf_negotiate_base_newer
-[14:04:14] [PASSED] pf_negotiate_base_next
-[14:04:14] [SKIPPED] pf_negotiate_base_older (no older minor)
-[14:04:14] [PASSED] pf_negotiate_base_prev
-[14:04:14] [PASSED] pf_negotiate_latest_match
-[14:04:14] [PASSED] pf_negotiate_latest_newer
-[14:04:14] [PASSED] pf_negotiate_latest_next
-[14:04:14] [SKIPPED] pf_negotiate_latest_older (no older minor)
-[14:04:14] [SKIPPED] pf_negotiate_latest_prev (no prev major)
-[14:04:14] =================== [PASSED] pf_service ====================
-[14:04:14] ================= xe_guc_g2g (2 subtests) ==================
-[14:04:14] ============== xe_live_guc_g2g_kunit_default  ==============
-[14:04:14] ========= [SKIPPED] xe_live_guc_g2g_kunit_default ==========
-[14:04:14] ============== xe_live_guc_g2g_kunit_allmem  ===============
-[14:04:14] ========== [SKIPPED] xe_live_guc_g2g_kunit_allmem ==========
-[14:04:14] =================== [SKIPPED] xe_guc_g2g ===================
-[14:04:14] =================== xe_mocs (2 subtests) ===================
-[14:04:14] ================ xe_live_mocs_kernel_kunit  ================
-[14:04:14] =========== [SKIPPED] xe_live_mocs_kernel_kunit ============
-[14:04:14] ================ xe_live_mocs_reset_kunit  =================
-[14:04:14] ============ [SKIPPED] xe_live_mocs_reset_kunit ============
-[14:04:14] ==================== [SKIPPED] xe_mocs =====================
-[14:04:14] ================= xe_migrate (5 subtests) ==================
-[14:04:14] ================= xe_migrate_sanity_kunit  =================
-[14:04:14] ============ [SKIPPED] xe_migrate_sanity_kunit =============
-[14:04:14] ================== xe_validate_ccs_kunit  ==================
-[14:04:14] ============= [SKIPPED] xe_validate_ccs_kunit ==============
-[14:04:14] ============= xe_migrate_access_memory_kunit  ==============
-[14:04:14] ========= [SKIPPED] xe_migrate_access_memory_kunit =========
-[14:04:14] ================ xe_migrate_clflush_kunit  =================
-[14:04:14] ============ [SKIPPED] xe_migrate_clflush_kunit ============
-[14:04:14] =========== xe_migrate_clflush_coherency_kunit  ============
-[14:04:14] ======= [SKIPPED] xe_migrate_clflush_coherency_kunit =======
-[14:04:14] =================== [SKIPPED] xe_migrate ===================
-[14:04:14] ================== xe_dma_buf (1 subtest) ==================
-[14:04:14] ==================== xe_dma_buf_kunit  =====================
-[14:04:14] ================ [SKIPPED] xe_dma_buf_kunit ================
-[14:04:14] =================== [SKIPPED] xe_dma_buf ===================
-[14:04:14] ================= xe_bo_shrink (1 subtest) =================
-[14:04:14] =================== xe_bo_shrink_kunit  ====================
-[14:04:14] =============== [SKIPPED] xe_bo_shrink_kunit ===============
-[14:04:14] ================== [SKIPPED] xe_bo_shrink ==================
-[14:04:14] ==================== xe_bo (3 subtests) ====================
-[14:04:14] ================== xe_ccs_migrate_kunit  ===================
-[14:04:14] ============== [SKIPPED] xe_ccs_migrate_kunit ==============
-[14:04:14] ==================== xe_bo_evict_kunit  ====================
-[14:04:14] =============== [SKIPPED] xe_bo_evict_kunit ================
-[14:04:14] =============== xe_bo_noncoh_clflush_kunit  ================
-[14:04:14] =========== [SKIPPED] xe_bo_noncoh_clflush_kunit ===========
-[14:04:14] ===================== [SKIPPED] xe_bo ======================
-[14:04:14] =================== xe_any (9 subtests) ====================
-[14:04:14] [PASSED] test_to_xe
-[14:04:14] [PASSED] test_to_dev
-[14:04:14] [PASSED] test_to_pdev
-[14:04:14] [PASSED] test_to_drm
-[14:04:14] [PASSED] test_if_pdev
-[14:04:14] [PASSED] test_if_xe
-[14:04:14] [PASSED] test_if_tile
-[14:04:14] [PASSED] test_if_gt
-[14:04:14] [PASSED] test_to_id
-[14:04:14] ===================== [PASSED] xe_any ======================
-[14:04:14] ==================== args (13 subtests) ====================
-[14:04:14] [PASSED] count_args_test
-[14:04:14] [PASSED] call_args_example
-[14:04:14] [PASSED] call_args_test
-[14:04:14] [PASSED] drop_first_arg_example
-[14:04:14] [PASSED] drop_first_arg_test
-[14:04:14] [PASSED] first_arg_example
-[14:04:14] [PASSED] first_arg_test
-[14:04:14] [PASSED] last_arg_example
-[14:04:14] [PASSED] last_arg_test
-[14:04:14] [PASSED] pick_arg_example
-[14:04:14] [PASSED] if_args_example
-[14:04:14] [PASSED] if_args_test
-[14:04:14] [PASSED] sep_comma_example
-[14:04:14] ====================== [PASSED] args =======================
-[14:04:14] =================== xe_pci (3 subtests) ====================
-[14:04:14] ==================== check_graphics_ip  ====================
-[14:04:14] [PASSED] 12.00 Xe_LP
-[14:04:14] [PASSED] 12.10 Xe_LP+
-[14:04:14] [PASSED] 12.55 Xe_HPG
-[14:04:14] [PASSED] 12.60 Xe_HPC
-[14:04:14] [PASSED] 12.70 Xe_LPG
-[14:04:14] [PASSED] 12.71 Xe_LPG
-[14:04:14] [PASSED] 12.74 Xe_LPG+
-[14:04:14] [PASSED] 20.01 Xe2_HPG
-[14:04:14] [PASSED] 20.02 Xe2_HPG
-[14:04:14] [PASSED] 20.04 Xe2_LPG
-[14:04:14] [PASSED] 30.00 Xe3_LPG
-[14:04:14] [PASSED] 30.01 Xe3_LPG
-[14:04:14] [PASSED] 30.03 Xe3_LPG
-[14:04:14] [PASSED] 30.04 Xe3_LPG
-[14:04:14] [PASSED] 30.05 Xe3_LPG
-[14:04:14] [PASSED] 35.10 Xe3p_LPG
-[14:04:14] [PASSED] 35.11 Xe3p_XPC
-[14:04:14] ================ [PASSED] check_graphics_ip ================
-[14:04:14] ===================== check_media_ip  ======================
-[14:04:14] [PASSED] 12.00 Xe_M
-[14:04:14] [PASSED] 12.55 Xe_HPM
-[14:04:14] [PASSED] 13.00 Xe_LPM+
-[14:04:14] [PASSED] 13.01 Xe2_HPM
-[14:04:14] [PASSED] 20.00 Xe2_LPM
-[14:04:14] [PASSED] 30.00 Xe3_LPM
-[14:04:14] [PASSED] 30.02 Xe3_LPM
-[14:04:14] [PASSED] 35.00 Xe3p_LPM
-[14:04:14] [PASSED] 35.03 Xe3p_HPM
-[14:04:14] ================= [PASSED] check_media_ip ==================
-[14:04:14] =================== check_platform_desc  ===================
-[14:04:14] [PASSED] 0x9A60 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9A68 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9A70 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9A40 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9A49 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9A59 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9A78 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9AC0 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9AC9 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9AD9 (TIGERLAKE)
-[14:04:14] [PASSED] 0x9AF8 (TIGERLAKE)
-[14:04:14] [PASSED] 0x4C80 (ROCKETLAKE)
-[14:04:14] [PASSED] 0x4C8A (ROCKETLAKE)
-[14:04:14] [PASSED] 0x4C8B (ROCKETLAKE)
-[14:04:14] [PASSED] 0x4C8C (ROCKETLAKE)
-[14:04:14] [PASSED] 0x4C90 (ROCKETLAKE)
-[14:04:14] [PASSED] 0x4C9A (ROCKETLAKE)
-[14:04:14] [PASSED] 0x4680 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x4682 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x4688 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x468A (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x468B (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x4690 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x4692 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x4693 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x46A0 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46A1 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46A2 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46A3 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46A6 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46A8 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46AA (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x462A (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x4626 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x4628 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46B0 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46B1 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46B2 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46B3 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46C0 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46C1 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46C2 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46C3 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0x46D0 (ALDERLAKE_N)
-[14:04:14] [PASSED] 0x46D1 (ALDERLAKE_N)
-[14:04:14] [PASSED] 0x46D2 (ALDERLAKE_N)
-[14:04:14] [PASSED] 0x46D3 (ALDERLAKE_N)
-[14:04:14] [PASSED] 0x46D4 (ALDERLAKE_N)
-[14:04:14] [PASSED] 0xA721 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7A1 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7A9 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7AC (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7AD (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA720 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7A0 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7A8 (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7AA (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA7AB (ALDERLAKE_P)
-[14:04:14] [PASSED] 0xA780 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA781 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA782 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA783 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA788 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA789 (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA78A (ALDERLAKE_S)
-[14:04:14] [PASSED] 0xA78B (ALDERLAKE_S)
-[14:04:14] [PASSED] 0x4905 (DG1)
-[14:04:14] [PASSED] 0x4906 (DG1)
-[14:04:14] [PASSED] 0x4907 (DG1)
-[14:04:14] [PASSED] 0x4908 (DG1)
-[14:04:14] [PASSED] 0x4909 (DG1)
-[14:04:14] [PASSED] 0x56C0 (DG2)
-[14:04:14] [PASSED] 0x56C2 (DG2)
-[14:04:14] [PASSED] 0x56C1 (DG2)
-[14:04:14] [PASSED] 0x7D51 (METEORLAKE)
-[14:04:14] [PASSED] 0x7DD1 (METEORLAKE)
-[14:04:14] [PASSED] 0x7D41 (METEORLAKE)
-[14:04:14] [PASSED] 0x7D67 (METEORLAKE)
-[14:04:14] [PASSED] 0xB640 (METEORLAKE)
-[14:04:14] [PASSED] 0x56A0 (DG2)
-[14:04:14] [PASSED] 0x56A1 (DG2)
-[14:04:14] [PASSED] 0x56A2 (DG2)
-[14:04:14] [PASSED] 0x56BE (DG2)
-[14:04:14] [PASSED] 0x56BF (DG2)
-[14:04:14] [PASSED] 0x5690 (DG2)
-[14:04:14] [PASSED] 0x5691 (DG2)
-[14:04:14] [PASSED] 0x5692 (DG2)
-[14:04:14] [PASSED] 0x56A5 (DG2)
-[14:04:14] [PASSED] 0x56A6 (DG2)
-[14:04:14] [PASSED] 0x56B0 (DG2)
-[14:04:14] [PASSED] 0x56B1 (DG2)
-[14:04:14] [PASSED] 0x56BA (DG2)
-[14:04:14] [PASSED] 0x56BB (DG2)
-[14:04:14] [PASSED] 0x56BC (DG2)
-[14:04:14] [PASSED] 0x56BD (DG2)
-[14:04:14] [PASSED] 0x5693 (DG2)
-[14:04:14] [PASSED] 0x5694 (DG2)
-[14:04:14] [PASSED] 0x5695 (DG2)
-[14:04:14] [PASSED] 0x56A3 (DG2)
-[14:04:14] [PASSED] 0x56A4 (DG2)
-[14:04:14] [PASSED] 0x56B2 (DG2)
-[14:04:14] [PASSED] 0x56B3 (DG2)
-[14:04:14] [PASSED] 0x5696 (DG2)
-[14:04:14] [PASSED] 0x5697 (DG2)
-[14:04:14] [PASSED] 0xB69 (PVC)
-[14:04:14] [PASSED] 0xB6E (PVC)
-[14:04:14] [PASSED] 0xBD4 (PVC)
-[14:04:14] [PASSED] 0xBD5 (PVC)
-[14:04:14] [PASSED] 0xBD6 (PVC)
-[14:04:14] [PASSED] 0xBD7 (PVC)
-[14:04:14] [PASSED] 0xBD8 (PVC)
-[14:04:14] [PASSED] 0xBD9 (PVC)
-[14:04:14] [PASSED] 0xBDA (PVC)
-[14:04:14] [PASSED] 0xBDB (PVC)
-[14:04:14] [PASSED] 0xBE0 (PVC)
-[14:04:14] [PASSED] 0xBE1 (PVC)
-[14:04:14] [PASSED] 0xBE5 (PVC)
-[14:04:14] [PASSED] 0x7D40 (METEORLAKE)
-[14:04:14] [PASSED] 0x7D45 (METEORLAKE)
-[14:04:14] [PASSED] 0x7D55 (METEORLAKE)
-[14:04:14] [PASSED] 0x7D60 (METEORLAKE)
-[14:04:14] [PASSED] 0x7DD5 (METEORLAKE)
-[14:04:14] [PASSED] 0x6420 (LUNARLAKE)
-[14:04:14] [PASSED] 0x64A0 (LUNARLAKE)
-[14:04:14] [PASSED] 0x64B0 (LUNARLAKE)
-[14:04:14] [PASSED] 0xE202 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE209 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE20B (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE20C (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE20D (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE210 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE211 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE212 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE216 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE220 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE221 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE222 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xE223 (BATTLEMAGE)
-[14:04:14] [PASSED] 0xB080 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB081 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB082 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB083 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB084 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB085 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB086 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB087 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB08F (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB090 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB0A0 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB0A1 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xB0B0 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xFD80 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xFD81 (PANTHERLAKE)
-[14:04:14] [PASSED] 0xD740 (NOVALAKE_S)
-[14:04:14] [PASSED] 0xD741 (NOVALAKE_S)
-[14:04:14] [PASSED] 0xD742 (NOVALAKE_S)
-[14:04:14] [PASSED] 0xD743 (NOVALAKE_S)
-[14:04:14] [PASSED] 0xD745 (NOVALAKE_S)
-[14:04:14] [PASSED] 0xD74A (NOVALAKE_S)
-[14:04:14] [PASSED] 0xD74B (NOVALAKE_S)
-[14:04:14] [PASSED] 0x674C (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x674D (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x674E (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x674F (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6750 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6751 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6752 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6753 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6754 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6755 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0x6756 (CRESCENTISLAND)
-[14:04:14] [PASSED] 0xD74F (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD750 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD751 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD752 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD753 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD754 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD755 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD756 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD757 (NOVALAKE_P)
-[14:04:14] [PASSED] 0xD75F (NOVALAKE_P)
-[14:04:14] =============== [PASSED] check_platform_desc ===============
-[14:04:14] ===================== [PASSED] xe_pci ======================
-[14:04:14] ============= xe_rtp_tables_test (5 subtests) ==============
-[14:04:14] ================== xe_rtp_table_gt_test  ===================
-[14:04:14] [PASSED] gt_was/14011060649
-[14:04:14] [PASSED] gt_was/14011059788
-[14:04:14] [PASSED] gt_was/14015795083
-[14:04:14] [PASSED] gt_was/16021867713
-[14:04:14] [PASSED] gt_was/14019449301
-[14:04:14] [PASSED] gt_was/16028005424
-[14:04:14] [PASSED] gt_was/14026578760
-[14:04:14] [PASSED] gt_was/1409420604
-[14:04:14] [PASSED] gt_was/1408615072
-[14:04:14] [PASSED] gt_was/22010523718
-[14:04:14] [PASSED] gt_was/14011006942
-[14:04:14] [PASSED] gt_was/14014830051
-[14:04:14] [PASSED] gt_was/18018781329
-[14:04:14] [PASSED] gt_was/1509235366
-[14:04:14] [PASSED] gt_was/18018781329
-[14:04:14] [PASSED] gt_was/16016694945
-[14:04:14] [PASSED] gt_was/14018575942
-[14:04:14] [PASSED] gt_was/22016670082
-[14:04:14] [PASSED] gt_was/22016670082
-[14:04:14] [PASSED] gt_was/14017421178
-[14:04:14] [PASSED] gt_was/16025250150
-[14:04:14] [PASSED] gt_was/14021871409
-[14:04:14] [PASSED] gt_was/16021865536
-[14:04:14] [PASSED] gt_was/14021486841
-[14:04:14] [PASSED] gt_was/14025160223
-[14:04:14] [PASSED] gt_was/14026144927, 16029437861, 14026127056
-[14:04:14] [PASSED] gt_was/14025635424
-[14:04:14] [PASSED] gt_was/16028005424
-[14:04:14] ============== [PASSED] xe_rtp_table_gt_test ===============
-[14:04:14] ================== xe_rtp_table_gt_test  ===================
-[14:04:14] [PASSED] gt_tunings/Tuning: Blend Fill Caching Optimization Disable
-[14:04:14] [PASSED] gt_tunings/Tuning: 32B Access Enable
-[14:04:14] [PASSED] gt_tunings/Tuning: L3 cache
-[14:04:14] [PASSED] gt_tunings/Tuning: L3 cache - media
-[14:04:14] [PASSED] gt_tunings/Tuning: Compression Overfetch
-[14:04:14] [PASSED] gt_tunings/Tuning: Compression Overfetch - media
-[14:04:14] [PASSED] gt_tunings/Tuning: Enable compressible partial write overfetch in L3
-[14:04:14] [PASSED] gt_tunings/Tuning: Enable compressible partial write overfetch in L3 - media
-[14:04:14] [PASSED] gt_tunings/Tuning: L2 Overfetch Compressible Only
-[14:04:14] [PASSED] gt_tunings/Tuning: L2 Overfetch Compressible Only - media
-[14:04:14] [PASSED] gt_tunings/Tuning: Stateless compression control
-[14:04:14] [PASSED] gt_tunings/Tuning: Stateless compression control - media
-[14:04:14] [PASSED] gt_tunings/Tuning: L3 RW flush all Cache
-[14:04:14] [PASSED] gt_tunings/Tuning: L3 RW flush all cache - media
-[14:04:14] [PASSED] gt_tunings/Tuning: Set STLB Bank Hash Mode to 4KB
-[14:04:14] [PASSED] gt_tunings/Tuning: Force All Non-Compressible Memory Reads to be 256B Overfetches
-[14:04:14] ============== [PASSED] xe_rtp_table_gt_test ===============
-[14:04:14] ================== xe_rtp_table_oob_test  ==================
-[14:04:14] [PASSED] oob_was/1607983814
-[14:04:14] [PASSED] oob_was/16010904313
-[14:04:14] [PASSED] oob_was/18022495364
-[14:04:14] [PASSED] oob_was/22012773006
-[14:04:14] [PASSED] oob_was/14014475959
-[14:04:14] [PASSED] oob_was/22011391025
-[14:04:14] [PASSED] oob_was/22012727170
-[14:04:14] [PASSED] oob_was/22012727685
-[14:04:14] [PASSED] oob_was/22016596838
-[14:04:14] [PASSED] oob_was/18020744125
-[14:04:14] [PASSED] oob_was/1409600907
-[14:04:14] [PASSED] oob_was/22014953428
-[14:04:14] [PASSED] oob_was/16017236439
-[14:04:14] [PASSED] oob_was/14019821291
-[14:04:14] [PASSED] oob_was/14015076503
-[14:04:14] [PASSED] oob_was/22016122933
-[14:04:14] [PASSED] oob_was/14018913170
-[14:04:14] [PASSED] oob_was/14018094691
-[14:04:14] [PASSED] oob_was/18024947630
-[14:04:14] [PASSED] oob_was/16022287689
-[14:04:14] [PASSED] oob_was/13011645652
-[14:04:14] [PASSED] oob_was/14022293748
-[14:04:14] [PASSED] oob_was/22019794406
-[14:04:14] [PASSED] oob_was/22019338487
-[14:04:14] [PASSED] oob_was/16023588340
-[14:04:14] [PASSED] oob_was/14019789679
-[14:04:14] [PASSED] oob_was/14022866841
-[14:04:14] [PASSED] oob_was/16021333562
-[14:04:14] [PASSED] oob_was/14016712196
-[14:04:14] [PASSED] oob_was/14015568240
-[14:04:14] [PASSED] oob_was/18013179988
-[14:04:14] [PASSED] oob_was/1508761755
-[14:04:14] [PASSED] oob_was/16023105232
-[14:04:14] [PASSED] oob_was/16026508708
-[14:04:14] [PASSED] oob_was/14020001231
-[14:04:14] [PASSED] oob_was/16023683509
-[14:04:14] [PASSED] oob_was/14025515070
-[14:04:14] [PASSED] oob_was/15015404425_disable
-[14:04:14] [PASSED] oob_was/16026007364
-[14:04:14] [PASSED] oob_was/14020316580
-[14:04:14] [PASSED] oob_was/14025883347
-[14:04:14] [PASSED] oob_was/16029380221
-[14:04:14] [PASSED] oob_was/22022079272
-[14:04:14] [PASSED] oob_was/16029897822
-[14:04:14] [PASSED] oob_was/14026539277
-[14:04:14] [PASSED] oob_was/14028564128
-[14:04:14] [PASSED] oob_was/14027054324
-[14:04:14] [PASSED] oob_was/14025941587
-[14:04:14] [PASSED] oob_was/16030224309
-[14:04:14] [PASSED] oob_was/14028709524
-[14:04:14] [PASSED] oob_was/14028250015
-[14:04:14] [PASSED] oob_was/16031259911
-[14:04:14] [PASSED] oob_was/14028597154
-[14:04:14] ============== [PASSED] xe_rtp_table_oob_test ==============
-[14:04:14] ================ xe_rtp_table_dev_oob_test  ================
-[14:04:14] [PASSED] device_oob_was/22010954014
-[14:04:14] [PASSED] device_oob_was/15015404425
-[14:04:14] [PASSED] device_oob_was/22019338487_display
-[14:04:14] [PASSED] device_oob_was/14022085890
-[14:04:14] [PASSED] device_oob_was/14026633728
-[14:04:14] [PASSED] device_oob_was/14026746987
-[14:04:14] [PASSED] device_oob_was/14026779378
-[14:04:14] [PASSED] device_oob_was/14028586678
-[14:04:14] [PASSED] device_oob_was/14028434957
-[14:04:14] ============ [PASSED] xe_rtp_table_dev_oob_test ============
-[14:04:14] ========== xe_rtp_table_missing_upper_bound_test  ==========
-[14:04:14] [PASSED] register_whitelist/WaAllowPMDepthAndInvocationCountAccessFromUMD, 1408556865
-[14:04:14] [PASSED] register_whitelist/1508744258, 14012131227, 1808121037
-[14:04:14] [PASSED] register_whitelist/1806527549
-[14:04:14] [PASSED] register_whitelist/allow_read_ctx_timestamp
-[14:04:14] [PASSED] register_whitelist/allow_read_queue_timestamp
-[14:04:14] [PASSED] register_whitelist/16014440446
-[14:04:14] [PASSED] register_whitelist/16017236439
-[14:04:14] [PASSED] register_whitelist/16020183090
-[14:04:14] [PASSED] register_whitelist/14024997852
-[14:04:14] [PASSED] register_whitelist/14024997852
-[14:04:14] ====== [PASSED] xe_rtp_table_missing_upper_bound_test ======
-[14:04:14] =============== [PASSED] xe_rtp_tables_test ================
-[14:04:14] =================== xe_rtp (3 subtests) ====================
-[14:04:14] =================== xe_rtp_rules_tests  ====================
-[14:04:14] [PASSED] no
-[14:04:14] [PASSED] yes
-[14:04:14] [PASSED] no-and-no
-[14:04:14] [PASSED] no-and-yes
-[14:04:14] [PASSED] yes-and-no
-[14:04:14] [PASSED] yes-and-yes
-[14:04:14] [PASSED] no-or-no
-[14:04:14] [PASSED] no-or-yes
-[14:04:14] [PASSED] yes-or-no
-[14:04:14] [PASSED] yes-or-yes
-[14:04:14] [PASSED] no-yes-or-yes-no
-[14:04:14] [PASSED] no-yes-or-yes-yes
-[14:04:14] [PASSED] yes-yes-or-no-yes
-[14:04:14] [PASSED] yes-yes-or-yes-yes
-[14:04:14] [PASSED] no-no-or-yes-or-no
-[14:04:14] [PASSED] or
-[14:04:14] [PASSED] or-yes
-[14:04:14] [PASSED] or-no
-[14:04:14] [PASSED] yes-or
-[14:04:14] [PASSED] no-or
-[14:04:14] [PASSED] no-or-or-yes
-[14:04:14] [PASSED] yes-or-or-no
-[14:04:14] [PASSED] no-or-or-no
-[14:04:14] [PASSED] missing-context-engine-class
-[14:04:14] [PASSED] missing-context-engine-class-or-yes
-[14:04:14] [PASSED] missing-context-engine-class-or-or-yes
-[14:04:14] =============== [PASSED] xe_rtp_rules_tests ================
-[14:04:14] =============== xe_rtp_process_to_sr_tests  ================
-[14:04:14] [PASSED] coalesce-same-reg
-[14:04:14] [PASSED] coalesce-same-reg-literal-and-func
-[14:04:14] [PASSED] no-match-no-add
-[14:04:14] [PASSED] two-regs-two-entries
-[14:04:14] [PASSED] clr-one-set-other
-[14:04:14] [PASSED] set-field
-[14:04:14] [PASSED] conflict-duplicate
-[14:04:14] [PASSED] conflict-not-disjoint
-[14:04:14] [PASSED] conflict-not-disjoint-literal-and-func
-[14:04:14] [PASSED] conflict-reg-type
-[14:04:14] [PASSED] bad-mcr-reg-forced-to-regular
-[14:04:14] [PASSED] bad-regular-reg-forced-to-mcr
-[14:04:14] =========== [PASSED] xe_rtp_process_to_sr_tests ============
-[14:04:14] ================== xe_rtp_process_tests  ===================
-[14:04:14] [PASSED] active1
-[14:04:14] [PASSED] active2
-[14:04:14] [PASSED] active-inactive
-[14:04:14] [PASSED] inactive-active
-[14:04:14] [PASSED] inactive-active-inactive
-[14:04:14] [PASSED] inactive-inactive-inactive
-[14:04:14] ============== [PASSED] xe_rtp_process_tests ===============
-[14:04:14] ===================== [PASSED] xe_rtp ======================
-[14:04:14] ==================== xe_wa (1 subtest) =====================
-[14:04:14] ======================== xe_wa_gt  =========================
-[14:04:14] [PASSED] TIGERLAKE B0
-[14:04:14] [PASSED] DG1 A0
-[14:04:14] [PASSED] DG1 B0
-[14:04:14] [PASSED] ALDERLAKE_S A0
-[14:04:14] [PASSED] ALDERLAKE_S B0
-[14:04:14] [PASSED] ALDERLAKE_S C0
-[14:04:14] [PASSED] ALDERLAKE_S D0
-[14:04:14] [PASSED] ALDERLAKE_P A0
-[14:04:14] [PASSED] ALDERLAKE_P B0
-[14:04:14] [PASSED] ALDERLAKE_P C0
-[14:04:14] [PASSED] ALDERLAKE_S RPLS D0
-[14:04:14] [PASSED] ALDERLAKE_P RPLU E0
-[14:04:14] [PASSED] DG2 G10 C0
-[14:04:14] [PASSED] DG2 G11 B1
-[14:04:14] [PASSED] DG2 G12 A1
-[14:04:14] [PASSED] METEORLAKE 12.70(Xe_LPG) A0 13.00(Xe_LPM+) A0
-[14:04:14] [PASSED] METEORLAKE 12.71(Xe_LPG) A0 13.00(Xe_LPM+) A0
-[14:04:14] [PASSED] METEORLAKE 12.74(Xe_LPG+) A0 13.00(Xe_LPM+) A0
-[14:04:14] [PASSED] LUNARLAKE 20.04(Xe2_LPG) A0 20.00(Xe2_LPM) A0
-[14:04:14] [PASSED] LUNARLAKE 20.04(Xe2_LPG) B0 20.00(Xe2_LPM) A0
-[14:04:14] [PASSED] BATTLEMAGE 20.01(Xe2_HPG) A0 13.01(Xe2_HPM) A1
-[14:04:14] [PASSED] PANTHERLAKE 30.00(Xe3_LPG) A0 30.00(Xe3_LPM) A0
-[14:04:14] ==================== [PASSED] xe_wa_gt =====================
-[14:04:14] ====================== [PASSED] xe_wa ======================
-[14:04:14] ============================================================
-[14:04:14] Testing complete. Ran 873 tests: passed: 841, skipped: 32
-[14:04:14] Elapsed time: 42.678s total, 2.629s configuring, 39.282s building, 0.753s running
-
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/tests/.kunitconfig
-[14:04:14] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[14:04:17] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[14:04:42] Starting KUnit Kernel (1/1)...
-[14:04:42] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[14:04:43] ============ drm_test_pick_cmdline (2 subtests) ============
-[14:04:43] [PASSED] drm_test_pick_cmdline_res_1920_1080_60
-[14:04:43] =============== drm_test_pick_cmdline_named  ===============
-[14:04:43] [PASSED] NTSC
-[14:04:43] [PASSED] NTSC-J
-[14:04:43] [PASSED] PAL
-[14:04:43] [PASSED] PAL-M
-[14:04:43] =========== [PASSED] drm_test_pick_cmdline_named ===========
-[14:04:43] ============== [PASSED] drm_test_pick_cmdline ==============
-[14:04:43] == drm_test_atomic_get_connector_for_encoder (1 subtest) ===
-[14:04:43] [PASSED] drm_test_drm_atomic_get_connector_for_encoder
-[14:04:43] ==== [PASSED] drm_test_atomic_get_connector_for_encoder ====
-[14:04:43] =========== drm_validate_clone_mode (2 subtests) ===========
-[14:04:43] ============== drm_test_check_in_clone_mode  ===============
-[14:04:43] [PASSED] in_clone_mode
-[14:04:43] [PASSED] not_in_clone_mode
-[14:04:43] ========== [PASSED] drm_test_check_in_clone_mode ===========
-[14:04:43] =============== drm_test_check_valid_clones  ===============
-[14:04:43] [PASSED] not_in_clone_mode
-[14:04:43] [PASSED] valid_clone
-[14:04:43] [PASSED] invalid_clone
-[14:04:43] =========== [PASSED] drm_test_check_valid_clones ===========
-[14:04:43] ============= [PASSED] drm_validate_clone_mode =============
-[14:04:43] ============= drm_validate_modeset (1 subtest) =============
-[14:04:43] [PASSED] drm_test_check_connector_changed_modeset
-[14:04:43] ============== [PASSED] drm_validate_modeset ===============
-[14:04:43] ====== drm_test_bridge_get_current_state (1 subtest) =======
-[14:04:43] [PASSED] drm_test_drm_bridge_get_current_state_atomic
-[14:04:43] ======== [PASSED] drm_test_bridge_get_current_state ========
-[14:04:43] ====== drm_test_bridge_helper_reset_crtc (3 subtests) ======
-[14:04:43] [PASSED] drm_test_drm_bridge_helper_reset_crtc_atomic
-[14:04:43] [PASSED] drm_test_drm_bridge_helper_reset_crtc_atomic_disabled
-[14:04:43] [PASSED] drm_test_drm_bridge_helper_hdmi_output_bus_fmts
-[14:04:43] ======== [PASSED] drm_test_bridge_helper_reset_crtc ========
-[14:04:43] ============== drm_bridge_alloc (2 subtests) ===============
-[14:04:43] [PASSED] drm_test_drm_bridge_alloc_basic
-[14:04:43] [PASSED] drm_test_drm_bridge_alloc_get_put
-[14:04:43] ================ [PASSED] drm_bridge_alloc =================
-[14:04:43] ============= drm_bridge_bus_fmt (5 subtests) ==============
-[14:04:43] [PASSED] drm_test_bridge_rgb_yuv_rgb
-[14:04:43] [PASSED] drm_test_bridge_must_convert_to_yuv444
-[14:04:43] [PASSED] drm_test_bridge_hdmi_auto_rgb
-[14:04:43] [PASSED] drm_test_bridge_auto_first
-[14:04:43] [PASSED] drm_test_bridge_rgb_yuv_no_path
-[14:04:43] =============== [PASSED] drm_bridge_bus_fmt ================
-[14:04:43] ============= drm_cmdline_parser (40 subtests) =============
-[14:04:43] [PASSED] drm_test_cmdline_force_d_only
-[14:04:43] [PASSED] drm_test_cmdline_force_D_only_dvi
-[14:04:43] [PASSED] drm_test_cmdline_force_D_only_hdmi
-[14:04:43] [PASSED] drm_test_cmdline_force_D_only_not_digital
-[14:04:43] [PASSED] drm_test_cmdline_force_e_only
-[14:04:43] [PASSED] drm_test_cmdline_res
-[14:04:43] [PASSED] drm_test_cmdline_res_vesa
-[14:04:43] [PASSED] drm_test_cmdline_res_vesa_rblank
-[14:04:43] [PASSED] drm_test_cmdline_res_rblank
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp
-[14:04:43] [PASSED] drm_test_cmdline_res_refresh
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_interlaced
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_margins
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_force_off
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_force_on
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_force_on_analog
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_force_on_digital
-[14:04:43] [PASSED] drm_test_cmdline_res_bpp_refresh_interlaced_margins_force_on
-[14:04:43] [PASSED] drm_test_cmdline_res_margins_force_on
-[14:04:43] [PASSED] drm_test_cmdline_res_vesa_margins
-[14:04:43] [PASSED] drm_test_cmdline_name
-[14:04:43] [PASSED] drm_test_cmdline_name_bpp
-[14:04:43] [PASSED] drm_test_cmdline_name_option
-[14:04:43] [PASSED] drm_test_cmdline_name_bpp_option
-[14:04:43] [PASSED] drm_test_cmdline_rotate_0
-[14:04:43] [PASSED] drm_test_cmdline_rotate_90
-[14:04:43] [PASSED] drm_test_cmdline_rotate_180
-[14:04:43] [PASSED] drm_test_cmdline_rotate_270
-[14:04:43] [PASSED] drm_test_cmdline_hmirror
-[14:04:43] [PASSED] drm_test_cmdline_vmirror
-[14:04:43] [PASSED] drm_test_cmdline_margin_options
-[14:04:43] [PASSED] drm_test_cmdline_multiple_options
-[14:04:43] [PASSED] drm_test_cmdline_bpp_extra_and_option
-[14:04:43] [PASSED] drm_test_cmdline_extra_and_option
-[14:04:43] [PASSED] drm_test_cmdline_freestanding_options
-[14:04:43] [PASSED] drm_test_cmdline_freestanding_force_e_and_options
-[14:04:43] [PASSED] drm_test_cmdline_panel_orientation
-[14:04:43] ================ drm_test_cmdline_invalid  =================
-[14:04:43] [PASSED] margin_only
-[14:04:43] [PASSED] interlace_only
-[14:04:43] [PASSED] res_missing_x
-[14:04:43] [PASSED] res_missing_y
-[14:04:43] [PASSED] res_bad_y
-[14:04:43] [PASSED] res_missing_y_bpp
-[14:04:43] [PASSED] res_bad_bpp
-[14:04:43] [PASSED] res_bad_refresh
-[14:04:43] [PASSED] res_bpp_refresh_force_on_off
-[14:04:43] [PASSED] res_invalid_mode
-[14:04:43] [PASSED] res_bpp_wrong_place_mode
-[14:04:43] [PASSED] name_bpp_refresh
-[14:04:43] [PASSED] name_refresh
-[14:04:43] [PASSED] name_refresh_wrong_mode
-[14:04:43] [PASSED] name_refresh_invalid_mode
-[14:04:43] [PASSED] rotate_multiple
-[14:04:43] [PASSED] rotate_invalid_val
-[14:04:43] [PASSED] rotate_truncated
-[14:04:43] [PASSED] invalid_option
-[14:04:43] [PASSED] invalid_tv_option
-[14:04:43] [PASSED] truncated_tv_option
-[14:04:43] ============ [PASSED] drm_test_cmdline_invalid =============
-[14:04:43] =============== drm_test_cmdline_tv_options  ===============
-[14:04:43] [PASSED] NTSC
-[14:04:43] [PASSED] NTSC_443
-[14:04:43] [PASSED] NTSC_J
-[14:04:43] [PASSED] PAL
-[14:04:43] [PASSED] PAL_M
-[14:04:43] [PASSED] PAL_N
-[14:04:43] [PASSED] SECAM
-[14:04:43] [PASSED] MONO_525
-[14:04:43] [PASSED] MONO_625
-[14:04:43] =========== [PASSED] drm_test_cmdline_tv_options ===========
-[14:04:43] =============== [PASSED] drm_cmdline_parser ================
-[14:04:43] ========== drmm_connector_hdmi_init (20 subtests) ==========
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_valid
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_bpc_8
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_bpc_10
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_bpc_12
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_bpc_invalid
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_bpc_null
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_formats_empty
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_formats_no_rgb
-[14:04:43] === drm_test_connector_hdmi_init_formats_yuv420_allowed  ===
-[14:04:43] [PASSED] supported_formats=0x9 yuv420_allowed=1
-[14:04:43] [PASSED] supported_formats=0x9 yuv420_allowed=0
-[14:04:43] [PASSED] supported_formats=0x5 yuv420_allowed=1
-[14:04:43] [PASSED] supported_formats=0x5 yuv420_allowed=0
-[14:04:43] === [PASSED] drm_test_connector_hdmi_init_formats_yuv420_allowed ===
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_null_ddc
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_null_product
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_null_vendor
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_product_length_exact
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_product_length_too_long
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_product_valid
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_vendor_length_exact
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_vendor_length_too_long
-[14:04:43] [PASSED] drm_test_connector_hdmi_init_vendor_valid
-[14:04:43] ========= drm_test_connector_hdmi_init_type_valid  =========
-[14:04:43] [PASSED] HDMI-A
-[14:04:43] [PASSED] HDMI-B
-[14:04:43] ===== [PASSED] drm_test_connector_hdmi_init_type_valid =====
-[14:04:43] ======== drm_test_connector_hdmi_init_type_invalid  ========
-[14:04:43] [PASSED] Unknown
-[14:04:43] [PASSED] VGA
-[14:04:43] [PASSED] DVI-I
-[14:04:43] [PASSED] DVI-D
-[14:04:43] [PASSED] DVI-A
-[14:04:43] [PASSED] Composite
-[14:04:43] [PASSED] SVIDEO
-[14:04:43] [PASSED] LVDS
-[14:04:43] [PASSED] Component
-[14:04:43] [PASSED] DIN
-[14:04:43] [PASSED] DP
-[14:04:43] [PASSED] TV
-[14:04:43] [PASSED] eDP
-[14:04:43] [PASSED] Virtual
-[14:04:43] [PASSED] DSI
-[14:04:43] [PASSED] DPI
-[14:04:43] [PASSED] Writeback
-[14:04:43] [PASSED] SPI
-[14:04:43] [PASSED] USB
-[14:04:43] ==== [PASSED] drm_test_connector_hdmi_init_type_invalid ====
-[14:04:43] ============ [PASSED] drmm_connector_hdmi_init =============
-[14:04:43] ============= drmm_connector_init (3 subtests) =============
-[14:04:43] [PASSED] drm_test_drmm_connector_init
-[14:04:43] [PASSED] drm_test_drmm_connector_init_null_ddc
-[14:04:43] ========= drm_test_drmm_connector_init_type_valid  =========
-[14:04:43] [PASSED] Unknown
-[14:04:43] [PASSED] VGA
-[14:04:43] [PASSED] DVI-I
-[14:04:43] [PASSED] DVI-D
-[14:04:43] [PASSED] DVI-A
-[14:04:43] [PASSED] Composite
-[14:04:43] [PASSED] SVIDEO
-[14:04:43] [PASSED] LVDS
-[14:04:43] [PASSED] Component
-[14:04:43] [PASSED] DIN
-[14:04:43] [PASSED] DP
-[14:04:43] [PASSED] HDMI-A
-[14:04:43] [PASSED] HDMI-B
-[14:04:43] [PASSED] TV
-[14:04:43] [PASSED] eDP
-[14:04:43] [PASSED] Virtual
-[14:04:43] [PASSED] DSI
-[14:04:43] [PASSED] DPI
-[14:04:43] [PASSED] Writeback
-[14:04:43] [PASSED] SPI
-[14:04:43] [PASSED] USB
-[14:04:43] ===== [PASSED] drm_test_drmm_connector_init_type_valid =====
-[14:04:43] =============== [PASSED] drmm_connector_init ===============
-[14:04:43] ========= drm_connector_dynamic_init (6 subtests) ==========
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_init
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_init_null_ddc
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_init_not_added
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_init_properties
-[14:04:43] ===== drm_test_drm_connector_dynamic_init_type_valid  ======
-[14:04:43] [PASSED] Unknown
-[14:04:43] [PASSED] VGA
-[14:04:43] [PASSED] DVI-I
-[14:04:43] [PASSED] DVI-D
-[14:04:43] [PASSED] DVI-A
-[14:04:43] [PASSED] Composite
-[14:04:43] [PASSED] SVIDEO
-[14:04:43] [PASSED] LVDS
-[14:04:43] [PASSED] Component
-[14:04:43] [PASSED] DIN
-[14:04:43] [PASSED] DP
-[14:04:43] [PASSED] HDMI-A
-[14:04:43] [PASSED] HDMI-B
-[14:04:43] [PASSED] TV
-[14:04:43] [PASSED] eDP
-[14:04:43] [PASSED] Virtual
-[14:04:43] [PASSED] DSI
-[14:04:43] [PASSED] DPI
-[14:04:43] [PASSED] Writeback
-[14:04:43] [PASSED] SPI
-[14:04:43] [PASSED] USB
-[14:04:43] = [PASSED] drm_test_drm_connector_dynamic_init_type_valid ==
-[14:04:43] ======== drm_test_drm_connector_dynamic_init_name  =========
-[14:04:43] [PASSED] Unknown
-[14:04:43] [PASSED] VGA
-[14:04:43] [PASSED] DVI-I
-[14:04:43] [PASSED] DVI-D
-[14:04:43] [PASSED] DVI-A
-[14:04:43] [PASSED] Composite
-[14:04:43] [PASSED] SVIDEO
-[14:04:43] [PASSED] LVDS
-[14:04:43] [PASSED] Component
-[14:04:43] [PASSED] DIN
-[14:04:43] [PASSED] DP
-[14:04:43] [PASSED] HDMI-A
-[14:04:43] [PASSED] HDMI-B
-[14:04:43] [PASSED] TV
-[14:04:43] [PASSED] eDP
-[14:04:43] [PASSED] Virtual
-[14:04:43] [PASSED] DSI
-[14:04:43] [PASSED] DPI
-[14:04:43] [PASSED] Writeback
-[14:04:43] [PASSED] SPI
-[14:04:43] [PASSED] USB
-[14:04:43] ==== [PASSED] drm_test_drm_connector_dynamic_init_name =====
-[14:04:43] =========== [PASSED] drm_connector_dynamic_init ============
-[14:04:43] ==== drm_connector_dynamic_register_early (4 subtests) =====
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_early_on_list
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_early_defer
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_early_no_init
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_early_no_mode_object
-[14:04:43] ====== [PASSED] drm_connector_dynamic_register_early =======
-[14:04:43] ======= drm_connector_dynamic_register (7 subtests) ========
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_on_list
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_no_defer
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_no_init
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_mode_object
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_sysfs
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_sysfs_name
-[14:04:43] [PASSED] drm_test_drm_connector_dynamic_register_debugfs
-[14:04:43] ========= [PASSED] drm_connector_dynamic_register ==========
-[14:04:43] = drm_connector_attach_broadcast_rgb_property (2 subtests) =
-[14:04:43] [PASSED] drm_test_drm_connector_attach_broadcast_rgb_property
-[14:04:43] [PASSED] drm_test_drm_connector_attach_broadcast_rgb_property_hdmi_connector
-[14:04:43] === [PASSED] drm_connector_attach_broadcast_rgb_property ===
-[14:04:43] ========== drm_get_tv_mode_from_name (2 subtests) ==========
-[14:04:43] ========== drm_test_get_tv_mode_from_name_valid  ===========
-[14:04:43] [PASSED] NTSC
-[14:04:43] [PASSED] NTSC-443
-[14:04:43] [PASSED] NTSC-J
-[14:04:43] [PASSED] PAL
-[14:04:43] [PASSED] PAL-M
-[14:04:43] [PASSED] PAL-N
-[14:04:43] [PASSED] SECAM
-[14:04:43] [PASSED] Mono
-[14:04:43] ====== [PASSED] drm_test_get_tv_mode_from_name_valid =======
-[14:04:43] [PASSED] drm_test_get_tv_mode_from_name_truncated
-[14:04:43] ============ [PASSED] drm_get_tv_mode_from_name ============
-[14:04:43] = drm_test_connector_hdmi_compute_mode_clock (12 subtests) =
-[14:04:43] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb
-[14:04:43] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_10bpc
-[14:04:43] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_10bpc_vic_1
-[14:04:43] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_12bpc
-[14:04:43] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_12bpc_vic_1
-[14:04:43] [PASSED] drm_test_drm_hdmi_compute_mode_clock_rgb_double
-[14:04:43] = drm_test_connector_hdmi_compute_mode_clock_yuv420_valid  =
-[14:04:43] [PASSED] VIC 96
-[14:04:43] [PASSED] VIC 97
-[14:04:43] [PASSED] VIC 101
-[14:04:43] [PASSED] VIC 102
-[14:04:43] [PASSED] VIC 106
-[14:04:43] [PASSED] VIC 107
-[14:04:43] === [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv420_valid ===
-[14:04:43] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv420_10_bpc
-[14:04:43] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv420_12_bpc
-[14:04:43] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv422_8_bpc
-[14:04:43] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv422_10_bpc
-[14:04:43] [PASSED] drm_test_connector_hdmi_compute_mode_clock_yuv422_12_bpc
-[14:04:43] === [PASSED] drm_test_connector_hdmi_compute_mode_clock ====
-[14:04:43] == drm_hdmi_connector_get_broadcast_rgb_name (2 subtests) ==
-[14:04:43] === drm_test_drm_hdmi_connector_get_broadcast_rgb_name  ====
-[14:04:43] [PASSED] Automatic
-[14:04:43] [PASSED] Full
-[14:04:43] [PASSED] Limited 16:235
-[14:04:43] === [PASSED] drm_test_drm_hdmi_connector_get_broadcast_rgb_name ===
-[14:04:43] [PASSED] drm_test_drm_hdmi_connector_get_broadcast_rgb_name_invalid
-[14:04:43] ==== [PASSED] drm_hdmi_connector_get_broadcast_rgb_name ====
-[14:04:43] == drm_hdmi_connector_get_output_format_name (2 subtests) ==
-[14:04:43] === drm_test_drm_hdmi_connector_get_output_format_name  ====
-[14:04:43] [PASSED] RGB
-[14:04:43] [PASSED] YUV 4:2:0
-[14:04:43] [PASSED] YUV 4:2:2
-[14:04:43] [PASSED] YUV 4:4:4
-[14:04:43] === [PASSED] drm_test_drm_hdmi_connector_get_output_format_name ===
-[14:04:43] [PASSED] drm_test_drm_hdmi_connector_get_output_format_name_invalid
-[14:04:43] ==== [PASSED] drm_hdmi_connector_get_output_format_name ====
-[14:04:43] ============= drm_damage_helper (21 subtests) ==============
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage_fractional_src
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage_src_moved
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage_fractional_src_moved
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage_not_visible
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage_no_crtc
-[14:04:43] [PASSED] drm_test_damage_iter_no_damage_no_fb
-[14:04:43] [PASSED] drm_test_damage_iter_simple_damage
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_intersect_src
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_outside_src
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_fractional_src
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_intersect_fractional_src
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_outside_fractional_src
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_src_moved
-[14:04:43] [PASSED] drm_test_damage_iter_single_damage_fractional_src_moved
-[14:04:43] [PASSED] drm_test_damage_iter_damage
-[14:04:43] [PASSED] drm_test_damage_iter_damage_one_intersect
-[14:04:43] [PASSED] drm_test_damage_iter_damage_one_outside
-[14:04:43] [PASSED] drm_test_damage_iter_damage_src_moved
-[14:04:43] [PASSED] drm_test_damage_iter_damage_not_visible
-[14:04:43] ================ [PASSED] drm_damage_helper ================
-[14:04:43] ============== drm_dp_mst_helper (3 subtests) ==============
-[14:04:43] ============== drm_test_dp_mst_calc_pbn_mode  ==============
-[14:04:43] [PASSED] Clock 154000 BPP 30 DSC disabled
-[14:04:43] [PASSED] Clock 234000 BPP 30 DSC disabled
-[14:04:43] [PASSED] Clock 297000 BPP 24 DSC disabled
-[14:04:43] [PASSED] Clock 332880 BPP 24 DSC enabled
-[14:04:43] [PASSED] Clock 324540 BPP 24 DSC enabled
-[14:04:43] ========== [PASSED] drm_test_dp_mst_calc_pbn_mode ==========
-[14:04:43] ============== drm_test_dp_mst_calc_pbn_div  ===============
-[14:04:43] [PASSED] Link rate 2000000 lane count 4
-[14:04:43] [PASSED] Link rate 2000000 lane count 2
-[14:04:43] [PASSED] Link rate 2000000 lane count 1
-[14:04:43] [PASSED] Link rate 1350000 lane count 4
-[14:04:43] [PASSED] Link rate 1350000 lane count 2
-[14:04:43] [PASSED] Link rate 1350000 lane count 1
-[14:04:43] [PASSED] Link rate 1000000 lane count 4
-[14:04:43] [PASSED] Link rate 1000000 lane count 2
-[14:04:43] [PASSED] Link rate 1000000 lane count 1
-[14:04:43] [PASSED] Link rate 810000 lane count 4
-[14:04:43] [PASSED] Link rate 810000 lane count 2
-[14:04:43] [PASSED] Link rate 810000 lane count 1
-[14:04:43] [PASSED] Link rate 540000 lane count 4
-[14:04:43] [PASSED] Link rate 540000 lane count 2
-[14:04:43] [PASSED] Link rate 540000 lane count 1
-[14:04:43] [PASSED] Link rate 270000 lane count 4
-[14:04:43] [PASSED] Link rate 270000 lane count 2
-[14:04:43] [PASSED] Link rate 270000 lane count 1
-[14:04:43] [PASSED] Link rate 162000 lane count 4
-[14:04:43] [PASSED] Link rate 162000 lane count 2
-[14:04:43] [PASSED] Link rate 162000 lane count 1
-[14:04:43] ========== [PASSED] drm_test_dp_mst_calc_pbn_div ===========
-[14:04:43] ========= drm_test_dp_mst_sideband_msg_req_decode  =========
-[14:04:43] [PASSED] DP_ENUM_PATH_RESOURCES with port number
-[14:04:43] [PASSED] DP_POWER_UP_PHY with port number
-[14:04:43] [PASSED] DP_POWER_DOWN_PHY with port number
-[14:04:43] [PASSED] DP_ALLOCATE_PAYLOAD with SDP stream sinks
-[14:04:43] [PASSED] DP_ALLOCATE_PAYLOAD with port number
-[14:04:43] [PASSED] DP_ALLOCATE_PAYLOAD with VCPI
-[14:04:43] [PASSED] DP_ALLOCATE_PAYLOAD with PBN
-[14:04:43] [PASSED] DP_QUERY_PAYLOAD with port number
-[14:04:43] [PASSED] DP_QUERY_PAYLOAD with VCPI
-[14:04:43] [PASSED] DP_REMOTE_DPCD_READ with port number
-[14:04:43] [PASSED] DP_REMOTE_DPCD_READ with DPCD address
-[14:04:43] [PASSED] DP_REMOTE_DPCD_READ with max number of bytes
-[14:04:43] [PASSED] DP_REMOTE_DPCD_WRITE with port number
-[14:04:43] [PASSED] DP_REMOTE_DPCD_WRITE with DPCD address
-[14:04:43] [PASSED] DP_REMOTE_DPCD_WRITE with data array
-[14:04:43] [PASSED] DP_REMOTE_I2C_READ with port number
-[14:04:43] [PASSED] DP_REMOTE_I2C_READ with I2C device ID
-[14:04:43] [PASSED] DP_REMOTE_I2C_READ with transactions array
-[14:04:43] [PASSED] DP_REMOTE_I2C_WRITE with port number
-[14:04:43] [PASSED] DP_REMOTE_I2C_WRITE with I2C device ID
-[14:04:43] [PASSED] DP_REMOTE_I2C_WRITE with data array
-[14:04:43] [PASSED] DP_QUERY_STREAM_ENC_STATUS with stream ID
-[14:04:43] [PASSED] DP_QUERY_STREAM_ENC_STATUS with client ID
-[14:04:43] [PASSED] DP_QUERY_STREAM_ENC_STATUS with stream event
-[14:04:43] [PASSED] DP_QUERY_STREAM_ENC_STATUS with valid stream event
-[14:04:43] [PASSED] DP_QUERY_STREAM_ENC_STATUS with stream behavior
-[14:04:43] [PASSED] DP_QUERY_STREAM_ENC_STATUS with a valid stream behavior
-[14:04:43] ===== [PASSED] drm_test_dp_mst_sideband_msg_req_decode =====
-[14:04:43] ================ [PASSED] drm_dp_mst_helper ================
-[14:04:43] ================== drm_exec (7 subtests) ===================
-[14:04:43] [PASSED] sanitycheck
-[14:04:43] [PASSED] test_lock
-[14:04:43] [PASSED] test_lock_unlock
-[14:04:43] [PASSED] test_duplicates
-[14:04:43] [PASSED] test_prepare
-[14:04:43] [PASSED] test_prepare_array
-[14:04:43] [PASSED] test_multiple_loops
-[14:04:43] ==================== [PASSED] drm_exec =====================
-[14:04:43] =========== drm_format_helper_test (17 subtests) ===========
-[14:04:43] ============== drm_test_fb_xrgb8888_to_gray8  ==============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ========== [PASSED] drm_test_fb_xrgb8888_to_gray8 ==========
-[14:04:43] ============= drm_test_fb_xrgb8888_to_rgb332  ==============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ========= [PASSED] drm_test_fb_xrgb8888_to_rgb332 ==========
-[14:04:43] ============= drm_test_fb_xrgb8888_to_rgb565  ==============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ========= [PASSED] drm_test_fb_xrgb8888_to_rgb565 ==========
-[14:04:43] ============ drm_test_fb_xrgb8888_to_xrgb1555  =============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======== [PASSED] drm_test_fb_xrgb8888_to_xrgb1555 =========
-[14:04:43] ============ drm_test_fb_xrgb8888_to_argb1555  =============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======== [PASSED] drm_test_fb_xrgb8888_to_argb1555 =========
-[14:04:43] ============ drm_test_fb_xrgb8888_to_rgba5551  =============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======== [PASSED] drm_test_fb_xrgb8888_to_rgba5551 =========
-[14:04:43] ============= drm_test_fb_xrgb8888_to_rgb888  ==============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ========= [PASSED] drm_test_fb_xrgb8888_to_rgb888 ==========
-[14:04:43] ============= drm_test_fb_xrgb8888_to_bgr888  ==============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ========= [PASSED] drm_test_fb_xrgb8888_to_bgr888 ==========
-[14:04:43] ============ drm_test_fb_xrgb8888_to_argb8888  =============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======== [PASSED] drm_test_fb_xrgb8888_to_argb8888 =========
-[14:04:43] =========== drm_test_fb_xrgb8888_to_xrgb2101010  ===========
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======= [PASSED] drm_test_fb_xrgb8888_to_xrgb2101010 =======
-[14:04:43] =========== drm_test_fb_xrgb8888_to_argb2101010  ===========
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======= [PASSED] drm_test_fb_xrgb8888_to_argb2101010 =======
-[14:04:43] ============== drm_test_fb_xrgb8888_to_mono  ===============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ========== [PASSED] drm_test_fb_xrgb8888_to_mono ===========
-[14:04:43] ==================== drm_test_fb_swab  =====================
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ================ [PASSED] drm_test_fb_swab =================
-[14:04:43] ============ drm_test_fb_xrgb8888_to_xbgr8888  =============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======== [PASSED] drm_test_fb_xrgb8888_to_xbgr8888 =========
-[14:04:43] ============ drm_test_fb_xrgb8888_to_abgr8888  =============
-[14:04:43] [PASSED] single_pixel_source_buffer
-[14:04:43] [PASSED] single_pixel_clip_rectangle
-[14:04:43] [PASSED] well_known_colors
-[14:04:43] [PASSED] destination_pitch
-[14:04:43] ======== [PASSED] drm_test_fb_xrgb8888_to_abgr8888 =========
-[14:04:43] ================= drm_test_fb_clip_offset  =================
-[14:04:43] [PASSED] pass through
-[14:04:43] [PASSED] horizontal offset
-[14:04:43] [PASSED] vertical offset
-[14:04:43] [PASSED] horizontal and vertical offset
-[14:04:43] [PASSED] horizontal offset (custom pitch)
-[14:04:43] [PASSED] vertical offset (custom pitch)
-[14:04:43] [PASSED] horizontal and vertical offset (custom pitch)
-[14:04:43] ============= [PASSED] drm_test_fb_clip_offset =============
-[14:04:43] =================== drm_test_fb_memcpy  ====================
-[14:04:43] [PASSED] single_pixel_source_buffer: XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] single_pixel_source_buffer: XRA8 little-endian (0x38415258)
-[14:04:43] [PASSED] single_pixel_source_buffer: YU24 little-endian (0x34325559)
-[14:04:43] [PASSED] single_pixel_clip_rectangle: XB24 little-endian (0x34324258)
-[14:04:43] [PASSED] single_pixel_clip_rectangle: XRA8 little-endian (0x38415258)
-[14:04:43] [PASSED] single_pixel_clip_rectangle: YU24 little-endian (0x34325559)
-[14:04:43] [PASSED] well_known_colors: XB24 little-endian (0x34324258)
-[14:04:43] [PASSED] well_known_colors: XRA8 little-endian (0x38415258)
-[14:04:43] [PASSED] well_known_colors: YU24 little-endian (0x34325559)
-[14:04:43] [PASSED] destination_pitch: XB24 little-endian (0x34324258)
-[14:04:43] [PASSED] destination_pitch: XRA8 little-endian (0x38415258)
-[14:04:43] [PASSED] destination_pitch: YU24 little-endian (0x34325559)
-[14:04:43] =============== [PASSED] drm_test_fb_memcpy ================
-[14:04:43] ============= [PASSED] drm_format_helper_test ==============
-[14:04:43] ================= drm_format (18 subtests) =================
-[14:04:43] [PASSED] drm_test_format_block_width_invalid
-[14:04:43] [PASSED] drm_test_format_block_width_one_plane
-[14:04:43] [PASSED] drm_test_format_block_width_two_plane
-[14:04:43] [PASSED] drm_test_format_block_width_three_plane
-[14:04:43] [PASSED] drm_test_format_block_width_tiled
-[14:04:43] [PASSED] drm_test_format_block_height_invalid
-[14:04:43] [PASSED] drm_test_format_block_height_one_plane
-[14:04:43] [PASSED] drm_test_format_block_height_two_plane
-[14:04:43] [PASSED] drm_test_format_block_height_three_plane
-[14:04:43] [PASSED] drm_test_format_block_height_tiled
-[14:04:43] [PASSED] drm_test_format_min_pitch_invalid
-[14:04:43] [PASSED] drm_test_format_min_pitch_one_plane_8bpp
-[14:04:43] [PASSED] drm_test_format_min_pitch_one_plane_16bpp
-[14:04:43] [PASSED] drm_test_format_min_pitch_one_plane_24bpp
-[14:04:43] [PASSED] drm_test_format_min_pitch_one_plane_32bpp
-[14:04:43] [PASSED] drm_test_format_min_pitch_two_plane
-[14:04:43] [PASSED] drm_test_format_min_pitch_three_plane_8bpp
-[14:04:43] [PASSED] drm_test_format_min_pitch_tiled
-[14:04:43] =================== [PASSED] drm_format ====================
-[14:04:43] ============== drm_framebuffer (10 subtests) ===============
-[14:04:43] ========== drm_test_framebuffer_check_src_coords  ==========
-[14:04:43] [PASSED] Success: source fits into fb
-[14:04:43] [PASSED] Fail: overflowing fb with x-axis coordinate
-[14:04:43] [PASSED] Fail: overflowing fb with y-axis coordinate
-[14:04:43] [PASSED] Fail: overflowing fb with source width
-[14:04:43] [PASSED] Fail: overflowing fb with source height
-[14:04:43] ====== [PASSED] drm_test_framebuffer_check_src_coords ======
-[14:04:43] [PASSED] drm_test_framebuffer_cleanup
-[14:04:43] =============== drm_test_framebuffer_create  ===============
-[14:04:43] [PASSED] ABGR8888 normal sizes
-[14:04:43] [PASSED] ABGR8888 max sizes
-[14:04:43] [PASSED] ABGR8888 pitch greater than min required
-[14:04:43] [PASSED] ABGR8888 pitch less than min required
-[14:04:43] [PASSED] ABGR8888 Invalid width
-[14:04:43] [PASSED] ABGR8888 Invalid buffer handle
-[14:04:43] [PASSED] No pixel format
-[14:04:43] [PASSED] ABGR8888 Width 0
-[14:04:43] [PASSED] ABGR8888 Height 0
-[14:04:43] [PASSED] ABGR8888 Out of bound height * pitch combination
-[14:04:43] [PASSED] ABGR8888 Large buffer offset
-[14:04:43] [PASSED] ABGR8888 Buffer offset for inexistent plane
-[14:04:43] [PASSED] ABGR8888 Invalid flag
-[14:04:43] [PASSED] ABGR8888 Set DRM_MODE_FB_MODIFIERS without modifiers
-[14:04:43] [PASSED] ABGR8888 Valid buffer modifier
-[14:04:43] [PASSED] ABGR8888 Invalid buffer modifier(DRM_FORMAT_MOD_SAMSUNG_64_32_TILE)
-[14:04:43] [PASSED] ABGR8888 Extra pitches without DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] ABGR8888 Extra pitches with DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] NV12 Normal sizes
-[14:04:43] [PASSED] NV12 Max sizes
-[14:04:43] [PASSED] NV12 Invalid pitch
-[14:04:43] [PASSED] NV12 Invalid modifier/missing DRM_MODE_FB_MODIFIERS flag
-[14:04:43] [PASSED] NV12 different  modifier per-plane
-[14:04:43] [PASSED] NV12 with DRM_FORMAT_MOD_SAMSUNG_64_32_TILE
-[14:04:43] [PASSED] NV12 Valid modifiers without DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] NV12 Modifier for inexistent plane
-[14:04:43] [PASSED] NV12 Handle for inexistent plane
-[14:04:43] [PASSED] NV12 Handle for inexistent plane without DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] YVU420 DRM_MODE_FB_MODIFIERS set without modifier
-[14:04:43] [PASSED] YVU420 Normal sizes
-[14:04:43] [PASSED] YVU420 Max sizes
-[14:04:43] [PASSED] YVU420 Invalid pitch
-[14:04:43] [PASSED] YVU420 Different pitches
-[14:04:43] [PASSED] YVU420 Different buffer offsets/pitches
-[14:04:43] [PASSED] YVU420 Modifier set just for plane 0, without DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] YVU420 Modifier set just for planes 0, 1, without DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] YVU420 Modifier set just for plane 0, 1, with DRM_MODE_FB_MODIFIERS
-[14:04:43] [PASSED] YVU420 Valid modifier
-[14:04:43] [PASSED] YVU420 Different modifiers per plane
-[14:04:43] [PASSED] YVU420 Modifier for inexistent plane
-[14:04:43] [PASSED] YUV420_10BIT Invalid modifier(DRM_FORMAT_MOD_LINEAR)
-[14:04:43] [PASSED] X0L2 Normal sizes
-[14:04:43] [PASSED] X0L2 Max sizes
-[14:04:43] [PASSED] X0L2 Invalid pitch
-[14:04:43] [PASSED] X0L2 Pitch greater than minimum required
-[14:04:43] [PASSED] X0L2 Handle for inexistent plane
-[14:04:43] [PASSED] X0L2 Offset for inexistent plane, without DRM_MODE_FB_MODIFIERS set
-[14:04:43] [PASSED] X0L2 Modifier without DRM_MODE_FB_MODIFIERS set
-[14:04:43] [PASSED] X0L2 Valid modifier
-[14:04:43] [PASSED] X0L2 Modifier for inexistent plane
-[14:04:43] =========== [PASSED] drm_test_framebuffer_create ===========
-[14:04:43] [PASSED] drm_test_framebuffer_free
-[14:04:43] [PASSED] drm_test_framebuffer_init
-[14:04:43] [PASSED] drm_test_framebuffer_init_bad_format
-[14:04:43] [PASSED] drm_test_framebuffer_init_dev_mismatch
-[14:04:43] [PASSED] drm_test_framebuffer_lookup
-[14:04:43] [PASSED] drm_test_framebuffer_lookup_inexistent
-[14:04:43] [PASSED] drm_test_framebuffer_modifiers_not_supported
-[14:04:43] ================= [PASSED] drm_framebuffer =================
-[14:04:43] ================ drm_gem_shmem (8 subtests) ================
-[14:04:43] [PASSED] drm_gem_shmem_test_obj_create
-[14:04:43] [PASSED] drm_gem_shmem_test_obj_create_private
-[14:04:43] [PASSED] drm_gem_shmem_test_pin_pages
-[14:04:43] [PASSED] drm_gem_shmem_test_vmap
-[14:04:43] [PASSED] drm_gem_shmem_test_get_sg_table
-[14:04:43] [PASSED] drm_gem_shmem_test_get_pages_sgt
-[14:04:43] [PASSED] drm_gem_shmem_test_madvise
-[14:04:43] [PASSED] drm_gem_shmem_test_purge
-[14:04:43] ================== [PASSED] drm_gem_shmem ==================
-[14:04:43] === drm_atomic_helper_connector_hdmi_check (29 subtests) ===
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_auto_cea_mode
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_auto_cea_mode_vic_1
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_full_cea_mode
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_full_cea_mode_vic_1
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_limited_cea_mode
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_limited_cea_mode_vic_1
-[14:04:43] ====== drm_test_check_broadcast_rgb_cea_mode_yuv420  =======
-[14:04:43] [PASSED] Automatic
-[14:04:43] [PASSED] Full
-[14:04:43] [PASSED] Limited 16:235
-[14:04:43] == [PASSED] drm_test_check_broadcast_rgb_cea_mode_yuv420 ===
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_crtc_mode_changed
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_crtc_mode_not_changed
-[14:04:43] [PASSED] drm_test_check_disable_connector
-[14:04:43] [PASSED] drm_test_check_hdmi_funcs_reject_rate
-[14:04:43] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_rgb
-[14:04:43] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_yuv420
-[14:04:43] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422
-[14:04:43] [PASSED] drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420
-[14:04:43] [PASSED] drm_test_check_driver_unsupported_fallback_yuv420
-[14:04:43] [PASSED] drm_test_check_output_bpc_crtc_mode_changed
-[14:04:43] [PASSED] drm_test_check_output_bpc_crtc_mode_not_changed
-[14:04:43] [PASSED] drm_test_check_output_bpc_dvi
-[14:04:43] [PASSED] drm_test_check_output_bpc_format_vic_1
-[14:04:43] [PASSED] drm_test_check_output_bpc_format_display_8bpc_only
-[14:04:43] [PASSED] drm_test_check_output_bpc_format_display_rgb_only
-[14:04:43] [PASSED] drm_test_check_output_bpc_format_driver_8bpc_only
-[14:04:43] [PASSED] drm_test_check_output_bpc_format_driver_rgb_only
-[14:04:43] [PASSED] drm_test_check_tmds_char_rate_rgb_8bpc
-[14:04:43] [PASSED] drm_test_check_tmds_char_rate_rgb_10bpc
-[14:04:43] [PASSED] drm_test_check_tmds_char_rate_rgb_12bpc
-[14:04:43] ============ drm_test_check_hdmi_color_format  =============
-[14:04:43] [PASSED] AUTO -> RGB
-[14:04:43] [PASSED] YCBCR422 -> YUV422
-[14:04:43] [PASSED] YCBCR420 -> YUV420
-[14:04:43] [PASSED] YCBCR444 -> YUV444
-[14:04:43] [PASSED] RGB -> RGB
-[14:04:43] ======== [PASSED] drm_test_check_hdmi_color_format =========
-[14:04:43] ======== drm_test_check_hdmi_color_format_420_only  ========
-[14:04:43] [PASSED] RGB should fail
-[14:04:43] [PASSED] YUV444 should fail
-[14:04:43] [PASSED] YUV422 should fail
-[14:04:43] [PASSED] YUV420 should work
-[14:04:43] ==== [PASSED] drm_test_check_hdmi_color_format_420_only ====
-[14:04:43] ===== [PASSED] drm_atomic_helper_connector_hdmi_check ======
-[14:04:43] === drm_atomic_helper_connector_hdmi_reset (6 subtests) ====
-[14:04:43] [PASSED] drm_test_check_broadcast_rgb_value
-[14:04:43] [PASSED] drm_test_check_bpc_8_value
-[14:04:43] [PASSED] drm_test_check_bpc_10_value
-[14:04:43] [PASSED] drm_test_check_bpc_12_value
-[14:04:43] [PASSED] drm_test_check_format_value
-[14:04:43] [PASSED] drm_test_check_tmds_char_value
-[14:04:43] ===== [PASSED] drm_atomic_helper_connector_hdmi_reset ======
-[14:04:43] = drm_atomic_helper_connector_hdmi_mode_valid (7 subtests) =
-[14:04:43] [PASSED] drm_test_check_mode_valid
-[14:04:43] [PASSED] drm_test_check_mode_valid_reject
-[14:04:43] [PASSED] drm_test_check_mode_valid_reject_rate
-[14:04:43] [PASSED] drm_test_check_mode_valid_reject_max_clock
-[14:04:43] [PASSED] drm_test_check_mode_valid_yuv420_only_max_clock
-[14:04:43] [PASSED] drm_test_check_mode_valid_reject_yuv420_only_connector
-[14:04:43] [PASSED] drm_test_check_mode_valid_accept_yuv420_also_connector_rgb
-[14:04:43] === [PASSED] drm_atomic_helper_connector_hdmi_mode_valid ===
-[14:04:43] = drm_atomic_helper_connector_hdmi_infoframes (5 subtests) =
-[14:04:43] [PASSED] drm_test_check_infoframes
-[14:04:43] [PASSED] drm_test_check_reject_avi_infoframe
-[14:04:43] [PASSED] drm_test_check_reject_hdr_infoframe_bpc_8
-[14:04:43] [PASSED] drm_test_check_reject_hdr_infoframe_bpc_10
-[14:04:43] [PASSED] drm_test_check_reject_audio_infoframe
-[14:04:43] === [PASSED] drm_atomic_helper_connector_hdmi_infoframes ===
-[14:04:43] ================= drm_managed (2 subtests) =================
-[14:04:43] [PASSED] drm_test_managed_release_action
-[14:04:43] [PASSED] drm_test_managed_run_action
-[14:04:43] =================== [PASSED] drm_managed ===================
-[14:04:43] =================== drm_mm (6 subtests) ====================
-[14:04:43] [PASSED] drm_test_mm_init
-[14:04:43] [PASSED] drm_test_mm_debug
-[14:04:43] [PASSED] drm_test_mm_align32
-[14:04:43] [PASSED] drm_test_mm_align64
-[14:04:43] [PASSED] drm_test_mm_lowest
-[14:04:43] [PASSED] drm_test_mm_highest
-[14:04:43] ===================== [PASSED] drm_mm ======================
-[14:04:43] ============= drm_modes_analog_tv (5 subtests) =============
-[14:04:43] [PASSED] drm_test_modes_analog_tv_mono_576i
-[14:04:43] [PASSED] drm_test_modes_analog_tv_ntsc_480i
-[14:04:43] [PASSED] drm_test_modes_analog_tv_ntsc_480i_inlined
-[14:04:43] [PASSED] drm_test_modes_analog_tv_pal_576i
-[14:04:43] [PASSED] drm_test_modes_analog_tv_pal_576i_inlined
-[14:04:43] =============== [PASSED] drm_modes_analog_tv ===============
-[14:04:43] ============== drm_panic_helper (3 subtests) ===============
-[14:04:43] ============= drm_test_panic_screen_user_map  ==============
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[14:04:43] ========= [PASSED] drm_test_panic_screen_user_map ==========
-[14:04:43] ============= drm_test_panic_screen_user_page  =============
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[14:04:43] ========= [PASSED] drm_test_panic_screen_user_page =========
-[14:04:43] ========== drm_test_panic_screen_user_set_pixel  ===========
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[14:04:43] [PASSED] Panic screen user, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 494 x 494 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1920 x 1080 	XR24 little-endian (0x34325258)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG16 little-endian (0x36314752)
-[14:04:43] [PASSED] Panic screen kmsg, mode: 1024 x 768 	RG24 little-endian (0x34324752)
-[14:04:43] ====== [PASSED] drm_test_panic_screen_user_set_pixel =======
-[14:04:43] ================ [PASSED] drm_panic_helper =================
-[14:04:43] ============== drm_plane_helper (2 subtests) ===============
-[14:04:43] =============== drm_test_check_plane_state  ================
-[14:04:43] [PASSED] clipping_simple
-[14:04:43] [PASSED] clipping_rotate_reflect
-[14:04:43] [PASSED] positioning_simple
-[14:04:43] [PASSED] upscaling
-[14:04:43] [PASSED] downscaling
-[14:04:43] [PASSED] rounding1
-[14:04:43] [PASSED] rounding2
-[14:04:43] [PASSED] rounding3
-[14:04:43] [PASSED] rounding4
-[14:04:43] =========== [PASSED] drm_test_check_plane_state ============
-[14:04:43] =========== drm_test_check_invalid_plane_state  ============
-[14:04:43] [PASSED] positioning_invalid
-[14:04:43] [PASSED] upscaling_invalid
-[14:04:43] [PASSED] downscaling_invalid
-[14:04:43] ======= [PASSED] drm_test_check_invalid_plane_state ========
-[14:04:43] ================ [PASSED] drm_plane_helper =================
-[14:04:43] ====== drm_connector_helper_tv_get_modes (1 subtest) =======
-[14:04:43] ====== drm_test_connector_helper_tv_get_modes_check  =======
-[14:04:43] [PASSED] None
-[14:04:43] [PASSED] PAL
-[14:04:43] [PASSED] NTSC
-[14:04:43] [PASSED] Both, NTSC Default
-[14:04:43] [PASSED] Both, PAL Default
-[14:04:43] [PASSED] Both, NTSC Default, with PAL on command-line
-[14:04:43] [PASSED] Both, PAL Default, with NTSC on command-line
-[14:04:43] == [PASSED] drm_test_connector_helper_tv_get_modes_check ===
-[14:04:43] ======== [PASSED] drm_connector_helper_tv_get_modes ========
-[14:04:43] ================== drm_rect (9 subtests) ===================
-[14:04:43] [PASSED] drm_test_rect_clip_scaled_div_by_zero
-[14:04:43] [PASSED] drm_test_rect_clip_scaled_not_clipped
-[14:04:43] [PASSED] drm_test_rect_clip_scaled_clipped
-[14:04:43] [PASSED] drm_test_rect_clip_scaled_signed_vs_unsigned
-[14:04:43] ================= drm_test_rect_intersect  =================
-[14:04:43] [PASSED] top-left x bottom-right: 2x2+1+1 x 2x2+0+0
-[14:04:43] [PASSED] top-right x bottom-left: 2x2+0+0 x 2x2+1-1
-[14:04:43] [PASSED] bottom-left x top-right: 2x2+1-1 x 2x2+0+0
-[14:04:43] [PASSED] bottom-right x top-left: 2x2+0+0 x 2x2+1+1
-[14:04:43] [PASSED] right x left: 2x1+0+0 x 3x1+1+0
-[14:04:43] [PASSED] left x right: 3x1+1+0 x 2x1+0+0
-[14:04:43] [PASSED] up x bottom: 1x2+0+0 x 1x3+0-1
-[14:04:43] [PASSED] bottom x up: 1x3+0-1 x 1x2+0+0
-[14:04:43] [PASSED] touching corner: 1x1+0+0 x 2x2+1+1
-[14:04:43] [PASSED] touching side: 1x1+0+0 x 1x1+1+0
-[14:04:43] [PASSED] equal rects: 2x2+0+0 x 2x2+0+0
-[14:04:43] [PASSED] inside another: 2x2+0+0 x 1x1+1+1
-[14:04:43] [PASSED] far away: 1x1+0+0 x 1x1+3+6
-[14:04:43] [PASSED] points intersecting: 0x0+5+10 x 0x0+5+10
-[14:04:43] [PASSED] points not intersecting: 0x0+0+0 x 0x0+5+10
-[14:04:43] ============= [PASSED] drm_test_rect_intersect =============
-[14:04:43] ================ drm_test_rect_calc_hscale  ================
-[14:04:43] [PASSED] normal use
-[14:04:43] [PASSED] out of max range
-[14:04:43] [PASSED] out of min range
-[14:04:43] [PASSED] zero dst
-[14:04:43] [PASSED] negative src
-[14:04:43] [PASSED] negative dst
-[14:04:43] ============ [PASSED] drm_test_rect_calc_hscale ============
-[14:04:43] ================ drm_test_rect_calc_vscale  ================
-[14:04:43] [PASSED] normal use
-[14:04:43] [PASSED] out of max range
-[14:04:43] [PASSED] out of min range
-[14:04:43] [PASSED] zero dst
-[14:04:43] [PASSED] negative src
-[14:04:43] [PASSED] negative dst
-[14:04:43] ============ [PASSED] drm_test_rect_calc_vscale ============
-[14:04:43] ================== drm_test_rect_rotate  ===================
-[14:04:43] [PASSED] reflect-x
-[14:04:43] [PASSED] reflect-y
-[14:04:43] [PASSED] rotate-0
-[14:04:43] [PASSED] rotate-90
-[14:04:43] [PASSED] rotate-180
-[14:04:43] [PASSED] rotate-270
-[14:04:43] ============== [PASSED] drm_test_rect_rotate ===============
-[14:04:43] ================ drm_test_rect_rotate_inv  =================
-[14:04:43] [PASSED] reflect-x
-[14:04:43] [PASSED] reflect-y
-[14:04:43] [PASSED] rotate-0
-[14:04:43] [PASSED] rotate-90
-[14:04:43] [PASSED] rotate-180
-[14:04:43] [PASSED] rotate-270
-[14:04:43] ============ [PASSED] drm_test_rect_rotate_inv =============
-[14:04:43] ==================== [PASSED] drm_rect =====================
-[14:04:43] ============ drm_sysfb_modeset_test (1 subtest) ============
-[14:04:43] ============ drm_test_sysfb_build_fourcc_list  =============
-[14:04:43] [PASSED] no native formats
-[14:04:43] [PASSED] XRGB8888 as native format
-[14:04:43] [PASSED] remove duplicates
-[14:04:43] [PASSED] convert alpha formats
-[14:04:43] [PASSED] random formats
-[14:04:43] ======== [PASSED] drm_test_sysfb_build_fourcc_list =========
-[14:04:43] ============= [PASSED] drm_sysfb_modeset_test ==============
-[14:04:43] ================== drm_fixp (2 subtests) ===================
-[14:04:43] [PASSED] drm_test_int2fixp
-[14:04:43] [PASSED] drm_test_sm2fixp
-[14:04:43] ==================== [PASSED] drm_fixp =====================
-[14:04:43] ============================================================
-[14:04:43] Testing complete. Ran 667 tests: passed: 667
-[14:04:43] Elapsed time: 28.584s total, 2.567s configuring, 25.697s building, 0.293s running
-
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/ttm/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/ttm/tests/.kunitconfig
-[14:04:43] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[14:04:45] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[14:04:56] Starting KUnit Kernel (1/1)...
-[14:04:56] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[14:04:56] ================= ttm_device (5 subtests) ==================
-[14:04:56] [PASSED] ttm_device_init_basic
-[14:04:56] [PASSED] ttm_device_init_multiple
-[14:04:56] [PASSED] ttm_device_fini_basic
-[14:04:56] [PASSED] ttm_device_init_no_vma_man
-[14:04:56] ================== ttm_device_init_pools  ==================
-[14:04:56] [PASSED] No DMA allocations, no DMA32 required
-[14:04:56] [PASSED] DMA allocations, DMA32 required
-[14:04:56] [PASSED] No DMA allocations, DMA32 required
-[14:04:56] [PASSED] DMA allocations, no DMA32 required
-[14:04:56] ============== [PASSED] ttm_device_init_pools ==============
-[14:04:56] =================== [PASSED] ttm_device ====================
-[14:04:56] ================== ttm_pool (8 subtests) ===================
-[14:04:56] ================== ttm_pool_alloc_basic  ===================
-[14:04:56] [PASSED] One page
-[14:04:56] [PASSED] More than one page
-[14:04:56] [PASSED] Above the allocation limit
-[14:04:56] [PASSED] One page, with coherent DMA mappings enabled
-[14:04:56] [PASSED] Above the allocation limit, with coherent DMA mappings enabled
-[14:04:56] ============== [PASSED] ttm_pool_alloc_basic ===============
-[14:04:56] ============== ttm_pool_alloc_basic_dma_addr  ==============
-[14:04:56] [PASSED] One page
-[14:04:56] [PASSED] More than one page
-[14:04:56] [PASSED] Above the allocation limit
-[14:04:56] [PASSED] One page, with coherent DMA mappings enabled
-[14:04:56] [PASSED] Above the allocation limit, with coherent DMA mappings enabled
-[14:04:56] ========== [PASSED] ttm_pool_alloc_basic_dma_addr ==========
-[14:04:56] [PASSED] ttm_pool_alloc_order_caching_match
-[14:04:56] [PASSED] ttm_pool_alloc_caching_mismatch
-[14:04:56] [PASSED] ttm_pool_alloc_order_mismatch
-[14:04:56] [PASSED] ttm_pool_free_dma_alloc
-[14:04:56] [PASSED] ttm_pool_free_no_dma_alloc
-[14:04:56] [PASSED] ttm_pool_fini_basic
-[14:04:56] ==================== [PASSED] ttm_pool =====================
-[14:04:56] ================ ttm_resource (8 subtests) =================
-[14:04:56] ================= ttm_resource_init_basic  =================
-[14:04:56] [PASSED] Init resource in TTM_PL_SYSTEM
-[14:04:56] [PASSED] Init resource in TTM_PL_VRAM
-[14:04:56] [PASSED] Init resource in a private placement
-[14:04:56] [PASSED] Init resource in TTM_PL_SYSTEM, set placement flags
-[14:04:56] ============= [PASSED] ttm_resource_init_basic =============
-[14:04:56] [PASSED] ttm_resource_init_pinned
-[14:04:56] [PASSED] ttm_resource_fini_basic
-[14:04:56] [PASSED] ttm_resource_manager_init_basic
-[14:04:56] [PASSED] ttm_resource_manager_usage_basic
-[14:04:56] [PASSED] ttm_resource_manager_set_used_basic
-[14:04:56] [PASSED] ttm_sys_man_alloc_basic
-[14:04:56] [PASSED] ttm_sys_man_free_basic
-[14:04:56] ================== [PASSED] ttm_resource ===================
-[14:04:56] =================== ttm_tt (15 subtests) ===================
-[14:04:56] ==================== ttm_tt_init_basic  ====================
-[14:04:56] [PASSED] Page-aligned size
-[14:04:56] [PASSED] Extra pages requested
-[14:04:56] ================ [PASSED] ttm_tt_init_basic ================
-[14:04:56] [PASSED] ttm_tt_init_misaligned
-[14:04:56] [PASSED] ttm_tt_fini_basic
-[14:04:56] [PASSED] ttm_tt_fini_sg
-[14:04:56] [PASSED] ttm_tt_fini_shmem
-[14:04:56] [PASSED] ttm_tt_create_basic
-[14:04:56] [PASSED] ttm_tt_create_invalid_bo_type
-[14:04:56] [PASSED] ttm_tt_create_ttm_exists
-[14:04:56] [PASSED] ttm_tt_create_failed
-[14:04:56] [PASSED] ttm_tt_destroy_basic
-[14:04:56] [PASSED] ttm_tt_populate_null_ttm
-[14:04:56] [PASSED] ttm_tt_populate_populated_ttm
-[14:04:56] [PASSED] ttm_tt_unpopulate_basic
-[14:04:56] [PASSED] ttm_tt_unpopulate_empty_ttm
-[14:04:56] [PASSED] ttm_tt_swapin_basic
-[14:04:56] ===================== [PASSED] ttm_tt ======================
-[14:04:56] =================== ttm_bo (14 subtests) ===================
-[14:04:56] =========== ttm_bo_reserve_optimistic_no_ticket  ===========
-[14:04:56] [PASSED] Cannot be interrupted and sleeps
-[14:04:56] [PASSED] Cannot be interrupted, locks straight away
-[14:04:56] [PASSED] Can be interrupted, sleeps
-[14:04:56] ======= [PASSED] ttm_bo_reserve_optimistic_no_ticket =======
-[14:04:56] [PASSED] ttm_bo_reserve_locked_no_sleep
-[14:04:56] [PASSED] ttm_bo_reserve_no_wait_ticket
-[14:04:56] [PASSED] ttm_bo_reserve_double_resv
-[14:04:56] [PASSED] ttm_bo_reserve_interrupted
-[14:04:56] [PASSED] ttm_bo_reserve_deadlock
-[14:04:56] [PASSED] ttm_bo_unreserve_basic
-[14:04:56] [PASSED] ttm_bo_unreserve_pinned
-[14:04:56] [PASSED] ttm_bo_unreserve_bulk
-[14:04:56] [PASSED] ttm_bo_fini_basic
-[14:04:56] [PASSED] ttm_bo_fini_shared_resv
-[14:04:56] [PASSED] ttm_bo_pin_basic
-[14:04:56] [PASSED] ttm_bo_pin_unpin_resource
-[14:04:56] [PASSED] ttm_bo_multiple_pin_one_unpin
-[14:04:56] ===================== [PASSED] ttm_bo ======================
-[14:04:56] ============== ttm_bo_validate (22 subtests) ===============
-[14:04:56] ============== ttm_bo_init_reserved_sys_man  ===============
-[14:04:56] [PASSED] Buffer object for userspace
-[14:04:56] [PASSED] Kernel buffer object
-[14:04:56] [PASSED] Shared buffer object
-[14:04:56] ========== [PASSED] ttm_bo_init_reserved_sys_man ===========
-[14:04:56] ============== ttm_bo_init_reserved_mock_man  ==============
-[14:04:56] [PASSED] Buffer object for userspace
-[14:04:56] [PASSED] Kernel buffer object
-[14:04:56] [PASSED] Shared buffer object
-[14:04:56] ========== [PASSED] ttm_bo_init_reserved_mock_man ==========
-[14:04:56] [PASSED] ttm_bo_init_reserved_resv
-[14:04:56] ================== ttm_bo_validate_basic  ==================
-[14:04:56] [PASSED] Buffer object for userspace
-[14:04:56] [PASSED] Kernel buffer object
-[14:04:56] [PASSED] Shared buffer object
-[14:04:56] ============== [PASSED] ttm_bo_validate_basic ==============
-[14:04:56] [PASSED] ttm_bo_validate_invalid_placement
-[14:04:56] ============= ttm_bo_validate_same_placement  ==============
-[14:04:56] [PASSED] System manager
-[14:04:56] [PASSED] VRAM manager
-[14:04:56] ========= [PASSED] ttm_bo_validate_same_placement ==========
-[14:04:56] [PASSED] ttm_bo_validate_failed_alloc
-[14:04:56] [PASSED] ttm_bo_validate_pinned
-[14:04:56] [PASSED] ttm_bo_validate_busy_placement
-[14:04:56] ================ ttm_bo_validate_multihop  =================
-[14:04:56] [PASSED] Buffer object for userspace
-[14:04:56] [PASSED] Kernel buffer object
-[14:04:56] [PASSED] Shared buffer object
-[14:04:56] ============ [PASSED] ttm_bo_validate_multihop =============
-[14:04:56] ========== ttm_bo_validate_no_placement_signaled  ==========
-[14:04:56] [PASSED] Buffer object in system domain, no page vector
-[14:04:56] [PASSED] Buffer object in system domain with an existing page vector
-[14:04:56] ====== [PASSED] ttm_bo_validate_no_placement_signaled ======
-[14:04:56] ======== ttm_bo_validate_no_placement_not_signaled  ========
-[14:04:56] [PASSED] Buffer object for userspace
-[14:04:56] [PASSED] Kernel buffer object
-[14:04:56] [PASSED] Shared buffer object
-[14:04:56] ==== [PASSED] ttm_bo_validate_no_placement_not_signaled ====
-[14:04:56] [PASSED] ttm_bo_validate_move_fence_signaled
-[14:04:56] ========= ttm_bo_validate_move_fence_not_signaled  =========
-[14:04:56] [PASSED] Waits for GPU
-[14:04:56] [PASSED] Tries to lock straight away
-[14:04:56] ===== [PASSED] ttm_bo_validate_move_fence_not_signaled =====
-[14:04:56] [PASSED] ttm_bo_validate_swapout
-[14:04:56] [PASSED] ttm_bo_validate_happy_evict
-[14:04:56] [PASSED] ttm_bo_validate_all_pinned_evict
-[14:04:56] [PASSED] ttm_bo_validate_allowed_only_evict
-[14:04:56] [PASSED] ttm_bo_validate_deleted_evict
-[14:04:56] [PASSED] ttm_bo_validate_busy_domain_evict
-[14:04:56] [PASSED] ttm_bo_validate_evict_gutting
-[14:04:56] [PASSED] ttm_bo_validate_recursive_evict
-[14:04:56] ================= [PASSED] ttm_bo_validate =================
-[14:04:56] ============================================================
-[14:04:56] Testing complete. Ran 102 tests: passed: 102
-[14:04:56] Elapsed time: 13.122s total, 2.555s configuring, 10.302s building, 0.223s running
-
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/dma-buf/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/dma-buf/.kunitconfig
-[14:04:56] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[14:04:59] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[14:05:08] Starting KUnit Kernel (1/1)...
-[14:05:08] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[14:05:08] =============== dma-buf-fence (12 subtests) ================
-[14:05:08] [PASSED] test_sanitycheck
-[14:05:08] [PASSED] test_signaling
-[14:05:08] [PASSED] test_add_callback
-[14:05:08] [PASSED] test_late_add_callback
-[14:05:08] [PASSED] test_rm_callback
-[14:05:08] [PASSED] test_late_rm_callback
-[14:05:08] [PASSED] test_status
-[14:05:08] [PASSED] test_error
-[14:05:08] [PASSED] test_wait
-[14:05:08] [PASSED] test_wait_timeout
-[14:05:08] [PASSED] test_stub
-[14:05:08] [SKIPPED] test_race_signal_callback (requires at least 2 CPUs)
-[14:05:08] ================== [PASSED] dma-buf-fence ==================
-[14:05:08] ============ dma-buf-fence-chain (11 subtests) =============
-[14:05:08] [PASSED] test_sanitycheck
-[14:05:08] [PASSED] test_find_seqno
-[14:05:08] [PASSED] test_find_signaled
-[14:05:08] [PASSED] test_find_out_of_order
-[14:05:13] [PASSED] test_find_gap
-[14:05:13] [PASSED] test_find_race
-[14:05:13] [PASSED] test_signal_forward
-[14:05:13] [PASSED] test_signal_backward
-[14:05:13] [PASSED] test_wait_forward
-[14:05:13] [PASSED] test_wait_backward
-[14:05:13] [PASSED] test_wait_random
-[14:05:13] =============== [PASSED] dma-buf-fence-chain ===============
-[14:05:13] ============ dma-buf-fence-unwrap (11 subtests) ============
-[14:05:13] [PASSED] test_sanitycheck
-[14:05:13] [PASSED] test_unwrap_array
-[14:05:13] [PASSED] test_unwrap_chain
-[14:05:13] [PASSED] test_unwrap_chain_array
-[14:05:13] [PASSED] test_unwrap_merge
-[14:05:13] [PASSED] test_unwrap_merge_duplicate
-[14:05:13] [PASSED] test_unwrap_merge_seqno
-[14:05:13] [PASSED] test_unwrap_merge_order
-[14:05:13] [PASSED] test_unwrap_merge_complex
-[14:05:13] [PASSED] test_unwrap_merge_complex_seqno
-[14:05:13] [PASSED] test_dedup_empty
-[14:05:13] ============== [PASSED] dma-buf-fence-unwrap ===============
-[14:05:13] ================ dma-buf-resv (5 subtests) =================
-[14:05:13] [PASSED] test_sanitycheck
-[14:05:13] ===================== test_signaling  ======================
-[14:05:13] [PASSED] kernel
-[14:05:13] [PASSED] write
-[14:05:13] [PASSED] read
-[14:05:13] [PASSED] bookkeep
-[14:05:13] ================= [PASSED] test_signaling ==================
-[14:05:13] ====================== test_for_each  ======================
-[14:05:13] [PASSED] kernel
-[14:05:13] [PASSED] write
-[14:05:13] [PASSED] read
-[14:05:13] [PASSED] bookkeep
-[14:05:13] ================== [PASSED] test_for_each ==================
-[14:05:13] ================= test_for_each_unlocked  ==================
-[14:05:13] [PASSED] kernel
-[14:05:13] [PASSED] write
-[14:05:13] [PASSED] read
-[14:05:13] [PASSED] bookkeep
-[14:05:13] ============= [PASSED] test_for_each_unlocked ==============
-[14:05:13] ===================== test_get_fences  =====================
-[14:05:13] [PASSED] kernel
-[14:05:13] [PASSED] write
-[14:05:13] [PASSED] read
-[14:05:13] [PASSED] bookkeep
-[14:05:13] ================= [PASSED] test_get_fences =================
-[14:05:13] ================== [PASSED] dma-buf-resv ===================
-[14:05:13] ============================================================
-[14:05:13] Testing complete. Ran 51 tests: passed: 50, skipped: 1
-[14:05:13] Elapsed time: 16.857s total, 2.583s configuring, 9.002s building, 5.253s running
-
-+ cleanup
-++ stat -c %u:%g /kernel
-+ chown -R 1003:1003 /kernel
-
-
+On 04-12-2026 01:40, Rodrigo Vivi wrote:
+> Read the energy and fan PWM with xe_pmt_read_sample() instead of reading
+> the qword at a fixed offset and masking it. Add their definitions to the
+> BMG PUNIT GUIDs, at the offsets read today, and remove the fixed offsets
+> and masks.
+>
+> No functional change.
+>
+> Cc: Karthik Poosa <karthik.poosa@intel.com>
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> ---
+>   drivers/gpu/drm/xe/regs/xe_pmt.h |  9 --------
+>   drivers/gpu/drm/xe/xe_hwmon.c    | 35 ++++++++++++++++----------------
+>   drivers/gpu/drm/xe/xe_vsec.c     | 16 +++++++++++++++
+>   drivers/gpu/drm/xe/xe_vsec.h     | 10 +++++++++
+>   4 files changed, 43 insertions(+), 27 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/xe/regs/xe_pmt.h b/drivers/gpu/drm/xe/regs/xe_pmt.h
+> index bf4c3959a91f..4e6f659150b1 100644
+> --- a/drivers/gpu/drm/xe/regs/xe_pmt.h
+> +++ b/drivers/gpu/drm/xe/regs/xe_pmt.h
+> @@ -11,15 +11,6 @@
+>   #define BMG_DISCOVERY_OFFSET		(SOC_BASE + BMG_PMT_BASE_OFFSET)
+>   
+>   /* PMT telemetry sample offsets, see xe_pmt_read() */
+> -#define BMG_ENERGY_STATUS_PMT_OFFSET	(0x30)
+> -#define	ENERGY_PKG			REG_GENMASK64(31, 0)
+> -#define	ENERGY_CARD			REG_GENMASK64(63, 32)
+> -
+> -#define BMG_FAN_PWM_PMT_OFFSET		(0x58)
+> -#define BMG_FAN1_PWM			REG_GENMASK64(15, 0)
+> -#define BMG_FAN2_PWM			REG_GENMASK64(31, 16)
+> -#define BMG_FAN3_PWM			REG_GENMASK64(47, 32)
+> -
+>   #define PUNIT_VERSION_OFFSET		0xA0
+>   
+>   #define XE_PMT_BASE_OFFSET		0xE0000
+> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+> index e7406337e39e..620e1c59c55b 100644
+> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> @@ -806,18 +806,16 @@ xe_hwmon_energy_get(struct xe_hwmon *hwmon, int channel, long *energy)
+>   	if (hwmon->xe->info.platform == XE_BATTLEMAGE) {
+>   		u64 pmt_val;
+>   
+> -		ret = xe_pmt_read(hwmon->xe, XE_PMT_PUNIT, 0, BMG_ENERGY_STATUS_PMT_OFFSET,
+> -				  &pmt_val, sizeof(pmt_val));
+> -		if (ret != sizeof(pmt_val)) {
+> +		ret = xe_pmt_read_sample(hwmon->xe, channel == CHANNEL_PKG ?
+> +					 XE_PMT_ACCUM_PACKAGE_ENERGY :
+> +					 XE_PMT_ACCUM_PSYS_ENERGY, &pmt_val);
+> +		if (ret) {
+>   			drm_warn(&hwmon->xe->drm, "energy read from pmt failed, ret %d\n", ret);
+>   			*energy = 0;
+> -			return ret < 0 ? ret : -EIO;
+> +			return ret;
+>   		}
+>   
+> -		if (channel == CHANNEL_PKG)
+> -			reg_val = REG_FIELD_GET64(ENERGY_PKG, pmt_val);
+> -		else
+> -			reg_val = REG_FIELD_GET64(ENERGY_CARD, pmt_val);
+> +		reg_val = pmt_val;
+>   	} else {
+>   		reg_val = xe_mmio_read32(mmio, xe_hwmon_get_reg(hwmon, REG_PKG_ENERGY_STATUS,
+>   								channel));
+> @@ -2625,6 +2623,7 @@ static int xe_hwmon_get_active_table_pwm(struct xe_hwmon *hwmon, int channel, lo
+>    */
+>   static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *val)
+>   {
+> +	enum xe_pmt_sample sample;
+>   	u64 pmt_val;
+>   	u32 pwm;
+>   	int ret;
+> @@ -2634,27 +2633,27 @@ static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *
+>   	if (hwmon->xe->info.platform != XE_BATTLEMAGE)
+>   		return -EOPNOTSUPP;
+>   
+> -	ret = xe_pmt_read(hwmon->xe, XE_PMT_PUNIT, 0, BMG_FAN_PWM_PMT_OFFSET,
+> -			  &pmt_val, sizeof(pmt_val));
+> -	if (ret != sizeof(pmt_val)) {
+> -		xe_warn(hwmon->xe, "pwm read from PMT failed: %d\n", ret);
+> -		return ret < 0 ? ret : -EIO;
+> -	}
+> -
+>   	switch (channel) {
+>   	case FAN_1:
+> -		pwm = REG_FIELD_GET64(BMG_FAN1_PWM, pmt_val);
+> +		sample = XE_PMT_FAN1_PWM;
+>   		break;
+>   	case FAN_2:
+> -		pwm = REG_FIELD_GET64(BMG_FAN2_PWM, pmt_val);
+> +		sample = XE_PMT_FAN2_PWM;
+>   		break;
+>   	case FAN_3:
+> -		pwm = REG_FIELD_GET64(BMG_FAN3_PWM, pmt_val);
+> +		sample = XE_PMT_FAN3_PWM;
+>   		break;
+>   	default:
+>   		return -EOPNOTSUPP;
+>   	}
+>   
+> +	ret = xe_pmt_read_sample(hwmon->xe, sample, &pmt_val);
+> +	if (ret) {
+> +		xe_warn(hwmon->xe, "pwm read from PMT failed: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	pwm = pmt_val;
+>   	xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
+>   
+>   	*val = pwm;
+> diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
+> index 136622c2501d..7ff64fee320d 100644
+> --- a/drivers/gpu/drm/xe/xe_vsec.c
+> +++ b/drivers/gpu/drm/xe/xe_vsec.c
+> @@ -788,14 +788,30 @@ struct xe_pmt_sample_def {
+>   
+>   /* BMG G21 and G31 PUNIT rev1: BMG/PUNIT/BMG_G2{1,3}/rev1/bmg_punit_aggregator.xml */
+>   static const struct xe_pmt_sample_def bmg_punit_rev1[XE_PMT_SAMPLE_COUNT] = {
+> +	/* Not in this revision, which has the ADM_* samples there */
+> +	[XE_PMT_ACCUM_PACKAGE_ENERGY]		= XE_PMT_SAMPLE(6, 32, 0, 31),
+> +	[XE_PMT_ACCUM_PSYS_ENERGY]		= XE_PMT_SAMPLE(6, 32, 32, 63),
+> +	[XE_PMT_FAN1_PWM]			= XE_PMT_SAMPLE(11, 16, 0, 15),
+> +	[XE_PMT_FAN2_PWM]			= XE_PMT_SAMPLE(11, 16, 16, 31),
+> +	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
+>   };
+>   
+>   /* BMG G21 and G31 PUNIT rev2: BMG/PUNIT/BMG_G2{1,3}/rev2/bmg_punit_aggregator.xml */
+>   static const struct xe_pmt_sample_def bmg_punit_rev2[XE_PMT_SAMPLE_COUNT] = {
+> +	[XE_PMT_ACCUM_PACKAGE_ENERGY]		= XE_PMT_SAMPLE(6, 32, 0, 31),
+> +	[XE_PMT_ACCUM_PSYS_ENERGY]		= XE_PMT_SAMPLE(6, 32, 32, 63),
+> +	[XE_PMT_FAN1_PWM]			= XE_PMT_SAMPLE(11, 16, 0, 15),
+> +	[XE_PMT_FAN2_PWM]			= XE_PMT_SAMPLE(11, 16, 16, 31),
+> +	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
+>   };
+>   
+>   /* BMG G21 and G31 PUNIT rev3: BMG/PUNIT/BMG_G2{1,3}/rev3/bmg_punit_aggregator.xml */
+>   static const struct xe_pmt_sample_def bmg_punit_rev3[XE_PMT_SAMPLE_COUNT] = {
+> +	[XE_PMT_ACCUM_PACKAGE_ENERGY]		= XE_PMT_SAMPLE(6, 32, 0, 31),
+> +	[XE_PMT_ACCUM_PSYS_ENERGY]		= XE_PMT_SAMPLE(6, 32, 32, 63),
+> +	[XE_PMT_FAN1_PWM]			= XE_PMT_SAMPLE(11, 16, 0, 15),
+> +	[XE_PMT_FAN2_PWM]			= XE_PMT_SAMPLE(11, 16, 16, 31),
+> +	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
+>   };
+>   
+>   /* CRI PUNIT rev0 and rev1: CRI/CRI_X2_PUNIT/rev{0,1}/cri_punit_aggregator.xml */
+> diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
+> index 82f1ccacc89f..68ceb804096f 100644
+> --- a/drivers/gpu/drm/xe/xe_vsec.h
+> +++ b/drivers/gpu/drm/xe/xe_vsec.h
+> @@ -11,6 +11,11 @@ struct xe_device;
+>   
+>   /**
+>    * enum xe_pmt_sample - PMT telemetry samples read by xe
+> + * @XE_PMT_ACCUM_PACKAGE_ENERGY: package energy
+> + * @XE_PMT_ACCUM_PSYS_ENERGY: card energy
+> + * @XE_PMT_FAN1_PWM: PWM of fan 1
+> + * @XE_PMT_FAN2_PWM: PWM of fan 2
+> + * @XE_PMT_FAN3_PWM: PWM of fan 3
+>    * @XE_PMT_SAMPLE_COUNT: number of samples
+>    *
+>    * Each sample is XE_PMT_ and its name in the PMT definition of the PUNIT
+> @@ -18,6 +23,11 @@ struct xe_device;
+>    * read with xe_pmt_read_sample().
+>    */
+>   enum xe_pmt_sample {
+> +	XE_PMT_ACCUM_PACKAGE_ENERGY,
+> +	XE_PMT_ACCUM_PSYS_ENERGY,
+> +	XE_PMT_FAN1_PWM,
+> +	XE_PMT_FAN2_PWM,
+> +	XE_PMT_FAN3_PWM,
+>   	XE_PMT_SAMPLE_COUNT,
+>   };
+>   
+LGTM.
+Reviewed-by: Karthik Poosa <karthik.poosa@intel.com>
