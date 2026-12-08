@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979CE606A32D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 10:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F9D606A338
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 10:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eb3eoHpJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sv4TZqwT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 57D1610F8F1;
-	Tue,  8 Dec 2026 10:07:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E10210F8F1
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:07:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 640C010F8E1;
+	Tue,  8 Dec 2026 10:08:01 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C1B610F8EE
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796724471; x=1828260471;
+ t=1796724475; x=1828260475;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=lVbGPAy21wCPGiqq6iPuXkJlc/j1Rdu0GtcvP+xw9YY=;
- b=eb3eoHpJR0G6/nKPx2lipVvEn5GJ97wU6V7dVyRzPXm8dzA9QS/wkIox
- l3e0LSIEdRMz43dX4+Mx3PoUmWxYyRHrfWX7sWceo+JjSWwgBJC3zqxCb
- iBtLmdPzF21oGE6SI/RX7B080CJTbSCmVkGTKpAMDrU3vsjGH2u9E3EZt
- SvY7LMlBec/DNsJakQ39q45b73wZboCv0EYQSppGb2gP74Lx9eem/4pva
- yvSWnDFykr8EBjKQdELrHE1wC0a6tY6u6LB+PKbmZ6zc/ln9Y/CfZW+OH
- uBO3RVUc7Vs9+mfL45KUhQyi+h8U3MzzMwZTolz+LY1v6OFFb1D7GKiBB A==;
-X-CSE-ConnectionGUID: 4f6awDNcS6ugeJzonneqDA==
-X-CSE-MsgGUID: CreRfwXjQ0mOa0Br8rCV8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5516778"
+ bh=QwmqLOgFfN69og2q98tqnmVVnLjcTsZ2+izvTMzrhBw=;
+ b=Sv4TZqwTQhk4Gz9dfq5wv/riyPmtV5w66rZp9lVt7x/ZJRNFf2a//vlx
+ 3HeQNZjGvyi8l+wlWJxqgyko20ZDnOcyWd+TLdHvEUd4Ravym+UUSIh4Q
+ VEupDsD46TKBnkjsBZQUTiiToxVB/XHW65X3I5FKmFa7N1PrYsSNBZ16T
+ BhJzv/yQo+9RDYI8DhOUkd/FkcRTSYwCO8XwXQa72d+Qz0OWURT6yFMzE
+ IonPoNprcyQ708ytq6vsDMa9iZ+Hlu8D3B0+AwGkDKpkmiQ8p7XqX71Xg
+ MC+s2IshOb4jnm7uVLqNVF5jaVo/p8U0BFy2+Go7KefSb7sYLV2RJa50c g==;
+X-CSE-ConnectionGUID: RJ06+UeSTT+Nhjxdbj9wHg==
+X-CSE-MsgGUID: tuSidyhQSNa54cFUMCjNoQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5739292"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5516778"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 02:07:50 -0800
-X-CSE-ConnectionGUID: v0lSRsl+TD+9WU3zdl3hkA==
-X-CSE-MsgGUID: Li02ygZjSrWohoaeE6FI3A==
+   d="scan'208";a="5739292"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 02:07:55 -0800
+X-CSE-ConnectionGUID: +jnOeHHwQISUkAa6DVoqmw==
+X-CSE-MsgGUID: ISRA+UplS1y4OlogQVJTFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15187623"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 02:07:50 -0800
+   d="scan'208";a="6406387"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 02:07:55 -0800
 Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 02:07:49 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 02:07:54 -0800
 Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
  FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 02:07:49 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.28) by
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 02:07:54 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.47) by
  edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 02:07:49 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 02:07:52 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gXpwX5+D1bErNhqKMtTof/ZOjC32/k6JRFxPxrjDvVPqHZg/cSto+H0IKtyTxBIUC5+DUrDJ8mmI9mRxHE7sKYi1esAO5zUhVv7ntuWdAWCgNCY+v3mKuChR5qndxA8f4O8xRiaXkGjJIV8phL2hXKQY2+vYlYvx0NTVkfXM8aY3V06apuT/bf8be2RfSzOcyFw5vy7EwfmX0rdetBE8xYwd1rI1OIc0xi2BTYigS5c5BGkAWZCc+Om9esjpdVut36abcYWm4I6kGgNu0yepXVZbtUdXtm6HGacUcSD7h4T92Hnkxgj74TnMFhgw4tuJ4IlCvo8+K9eUavAYC9yYGQ==
+ b=knFMTAGzXc0s1haN08RMxh2uObL7YavRCFfip3d2SDrfYDEc22ikTCnnnNczcAwQZqMZ2a2y/b52lamOHui/luApdjHy3ZqIqRPj+o7pCEBWCAJZ7HL+iiZl58qv6MJ29drEQLK6dPYfmGmCH3NDs9N6wz7YQL7lmABySgO1uBgPLBojfTzbo3/SBEizAmeRCjTlXdTlrOg8UOJYBsJcbIH0UsVQu2XN9IxsiGMTMSJIwDXRsAhUNVOq19x2KxJnn80Nc0XFwbF3495Rh7cMqAMIge9uNzlc/StW5RG/dLpPhmUVNIJzkYD/oyOmeZCQ3yK3r7xygN14tI/TjwEmXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lVbGPAy21wCPGiqq6iPuXkJlc/j1Rdu0GtcvP+xw9YY=;
- b=IwH3wSkDvQ5DicKnazqxedhobGhs0JvuPl2J8ugflN99nD5Yfnl6oLvY3wZB7o7qEmN+BBmK5x2bdTq32xY/HFVWVcWlvjlWZWQJOK0OzwfVrttSycvHADBLcIc24k4i919FXeOjxMaL9rSziMqhcxRwZEqMbR+H0os7kB4UPrIc4kPDJB9I4BT/v8neYBFxMqsTYulEY4pyAS6o6YuQrslggLbPdmBIw5bxh5q3JPBTYiZvFpssUXPMXyfS+x+Z2Jc8kYWBypm6ouPlkBCIyMu07Dsip3emR3pN0tGQx4jYDbE1GRiE/bkMlXSciVqPrndvh7TgXABs6hu46MHZNA==
+ bh=QwmqLOgFfN69og2q98tqnmVVnLjcTsZ2+izvTMzrhBw=;
+ b=LE0el62I9tb5RnqDBDFR7UTw7miPgPQ1IRz5mO9EyY6BubZONMoCvqHQKAHWqcxTiGMSZ1x+R288XOhp3LzzZsQ2kN6Xdym8EdeiJo5xJyJlNVIFWC1NxDc49YDE3q09d80IOAk0s1h/k5UIIWR3GvKIdwlLAxsNmh/POpCfB/e73Yk1Fwo4gsl4hj3EJ1LXABHB9xj/a02d+Qhrb4uEzkppNFZ8SHvN1iDSQ60JBodfDGcvCvwawmUodobBhiIdjeTM8oH5JPcHV/yOmdWt7LE5XuGKf32jibTuTbgjahOnAoESeT1ztu5c5S9zIGFIzHkh5Y4RssN8Y+woA0DrgQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,91 +68,91 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by IA3PR11MB452602.namprd11.prod.outlook.com (2603:10b6:208:54a::7)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 10:07:47 +0000
+ 2026 10:07:51 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 10:07:47 +0000
+ 10:07:51 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: Michal Wajdeczko <michal.wajdeczko@intel.com>, Rodrigo Vivi
  <rodrigo.vivi@intel.com>, =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?=
  <piotr.piorkowski@intel.com>
-Subject: [PATCH v2 05/12] drm/xe/pf: Provision VFs using VGPU profile
-Date: Tue,  8 Dec 2026 11:07:08 +0100
-Message-Id: <20261208100715.967706-6-piotr.piorkowski@intel.com>
+Subject: [PATCH v2 06/12] drm/xe/pf: Reconfigure VFs using VGPU profile
+Date: Tue,  8 Dec 2026 11:07:09 +0100
+Message-Id: <20261208100715.967706-7-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208100715.967706-1-piotr.piorkowski@intel.com>
 References: <20261208100715.967706-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0097.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bb::10) To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: DU2PR04CA0044.eurprd04.prod.outlook.com
+ (2603:10a6:10:234::19) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|IA3PR11MB452602:EE_
-X-MS-Office365-Filtering-Correlation-Id: ca197c3c-3117-4229-dd20-08df55131c25
+X-MS-Office365-Filtering-Correlation-Id: 9e5d05a8-a934-4c57-41b1-08df55131e82
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|11063799006|261009223027099003|18092099006|18002099003|22082099003|260925022911599003|260925021311599003|260925021911599003|56012099006|261021123027099003|261022113327099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 2i/cxVkodW+2yoJE3WRFt/ScD+vMIZSE45L9yMLuTrMIlFwPfL9GGDq5P0LvnEbt/pZtggYXhv9n9eqXWMTdgGXdLMRS0sUSbfeQVae4zukli01T6eJwKriF2cfUWAEGV2vrkNzD/lNqeCxod9FVvkKiix1y0JUPgTiLBiADIQ4KY8gMT+5YExBodn1DvZDzsBqULsHBRMdE+0AzoYLfSSX8BSTyE53OUjCoy7bRqZwB/5VReg+ZAXKLgBykSuU8yGgVLM6FCrpb4boTZrc1KWLKofmcbnYmhse4CcduOapnGXWVSRsEKWQrI5Jd+ZKEfbVrTYOGJwFrjPbB/uOdcEuzRGOIE8xX7X/Y6ezif+ILEhgBPl9rlFO7/NJdHblu4WLbnxeLR8R4wsomDoWtSoPh61aInPhKoSjTsqjZB52+fG0FyvPb8g0nRZQoCPCZEu8yNHvqcG1Yz8Ko07bYqz8BYoJXjZTptZrJZT8dl7YmAprEommu5atfkxQJjFK+5VULlJVO14HE8oHrSkryKAJ+VjCSTCAD/UwNHVQTiNuhmnKWqm+332UnTzR8vwslgi+sugHN4rv4eXpCNjCMn3fWDhIRo5RjgQ5UNMtndVXDNtRnNLYmR3CRVwl2bN14VPgmtQxp8TlqNt1NNr+g0hYkr6lLzUyx+XdXDtPA9+Y=
+ ARA:13230040|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261021123027099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: QcxrTyNUgRu0ufNv0xvUdkWeK8KTvnwWfak46Ccp1EBvTbiIA5HE7NqIjqK0bA9INQUuc+sP+FALiU7BRJcpr/38yDEt8S9WEAhqrmh5IVydlJwe5KwVRbUMh9QOjNeUQkNnUfywf/1kzV+VB6CfzbSa4BJ26YJbwDID3rBgemZW+XFLYcr/ejV9i4hXib84Wi/+dtv8r5y+8S0AL3x66nHdUqVu/YDYlmMM8AATBbv+xxA7Y8dh1YJsGtjlt8JmRM+joZRDDwyy/G1V5baVUFJBxeRKnCvdjE+VsePEE5RtlNpWml3JA8nWrJKOHWEKD8g6xp2pyezVHSga8Z5UUbxsmq5nAZbu9KE9CWLZeWw5dQjgVtg/lqzkWTRi0W6bzHU6H6AjKJl815ICQhAHNLKAQ2R717qm26fdSOn4Nz0dpXLRA/ePfTO23Kk1vil5+DaotMFnl8WlEyk7CDt+J0jk7+DYU8ZS2FPDQesfJXN1n3Ob5F6aFzbJtdi8i3ivMRs0HEq2kj2kDYPmg3S47+uQ8d4s+Ud3TsLfn2vjVYiTda090g2ylWevOYxJ8Ee53zAtF/w+NLoICMvT+KOEfKXg3X8vEmZwMJA9aMGe5iUh0w1f36qGqRPqfvFgR1l1Uy2wCp2mt//hZWEVaefUSSSIeeIa0S18f+M60ZtgQ3U=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18092099006)(18002099003)(22082099003)(260925022911599003)(260925021311599003)(260925021911599003)(56012099006)(261021123027099003)(261022113327099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(10067099003);
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RXJjY0ZBMnZjUVlhckZGWTNXT3V1WTZ5S0Rxbjl6SmJjMW5nc1ZsVmlKMEVE?=
- =?utf-8?B?bWZTNzFCSW9LYW5lblNmZjhCOWI4NDdyVlZGZFMwclZnRTJ1VjZtTW5YRjIy?=
- =?utf-8?B?L3JJWTg4aDlXNW5mUFBTeWl3Y1VtdnIxWThRMGlzL2dLd2czWGo2SlhQZFh1?=
- =?utf-8?B?NCtsT0hGMGg3Wi9CUEdoa2JaaXBlT3VvNHB5ZjdXSFFXdXZZZTBBSzQ5UWRj?=
- =?utf-8?B?N24zLzNBb2YycnM0dE9oY3hoTkhZZkdmMmZEL3FxTEVZSHR4em82RjdYTEty?=
- =?utf-8?B?dy9KQVFoMlptdU8zNVZPL3d6Q3BKQThBc2JvU0ZmanFUTmxkUm9PaEpBNHNr?=
- =?utf-8?B?UDlJcnF5OUFZSG0vaG9sS2dkU01OL20vbmhtc0FodkI4RnR1RUJxa0c2LzhL?=
- =?utf-8?B?cVRia291TTd1bEdDaUkrTEpwcWF5QmlDR3VCcFJWN2o3S09jYXMwS3g4ajND?=
- =?utf-8?B?VkowREJ1Ync4bHMzRmFsL2VYNEVHRCs4VDB5YkM5RVVHNC84dmlSN2dyWXMz?=
- =?utf-8?B?aEl1MkJtRHlBK3JFVmRVeTdGMkdOMVgzZnU4dFBYajdIYXpWZ3ZwdWdodWxN?=
- =?utf-8?B?RnZZL1o5QUowNStZK3hhVUdPd29pVTFwWkZsOFk3OVZ4cU12eEtscERjc3E0?=
- =?utf-8?B?WHAwc2FMWEJqUGxCZUxNb3hNTDlEOXJrajJTSFVScmNlWUxBWituSjBvNE1Y?=
- =?utf-8?B?YTZnQUZNOVlLeExtNzdNYUIzSGtKNW95RjNpeVZHcmFTU0pnSjB6bmY4b1JS?=
- =?utf-8?B?R0xiYytUL0hlM2plN2xGZ1RnMDk2dk9MRUNTWnp5LzM0NFBSeXZDMVNHRWVl?=
- =?utf-8?B?ZmQ0emtYMGUrdkV4RnBvZUNDK2t6TXpUKzBFZGZsOGFqSGw1bHJNRzdENkFl?=
- =?utf-8?B?Qi9MWXZnc0VVQldpbmh5bjNkU0xmdzhNaVh1QjNwbnJjbW5nQUplb1hPcW03?=
- =?utf-8?B?eTg5TUpaWUgwaDZrc3kva3lkVHdRTG0ySjFteXdXUFZGNUsyNDRZK240TE15?=
- =?utf-8?B?S2RNMFJpSmVoN2FnSDNQYVI0eW9HRldYR1ZuY0QrTXduLzArZHBsclcxREdW?=
- =?utf-8?B?M3g1VnRmMmNLZWhsT3hZNmRsdkNZYnNGbGJvcWkwOGxnY0tEQS8xQUlUTFBB?=
- =?utf-8?B?R1U3c3JjbUIyMlhETWNPL3pZNkplSHVmblB0UmM2NThBQTZyR2JrSVhoZFlS?=
- =?utf-8?B?U0x0b1JCS1kvRDZKTklONnhSWCtsRUZ4UzQ1VldmVSt3M0xpNjdheUh1VVhD?=
- =?utf-8?B?bWVkTkpFUjlMRHFWVGRqVFhYd0ZBUFNzTzFHaktnZU5tdm5YanRJeWFCOVFq?=
- =?utf-8?B?MHR2WmoxQzRQdzFYcFEzY2FDYmovd3lvVkJGbzhjbVZubDBQR0ZuRzVtV3BQ?=
- =?utf-8?B?b0JkSTdzczFPVVRhOGlxRHRyR2xZc3RhalY0N2RUVHVsWWE1TGNLem1GZ2Np?=
- =?utf-8?B?di9NTkhJRmdJTnV0cTRuZHBzL1ZReWtnNWN6Nit4aUZUNXQvWlVwSzVqWWQ1?=
- =?utf-8?B?cjQyVmZQTnQ2amlsTmhhMHE5bVhDRFdZL2l5Vm9NT1g3REx5TlJ3dWtQb0g1?=
- =?utf-8?B?U24zN0pNQTcxa0VOZUZzS25RWjVzYVFsY0hhUGkvc2gvUkVXUS9ITWVUUURS?=
- =?utf-8?B?TmFuSk0xd3JnM2IzendDcFlySVFRUjB1b2xROUVIcW41Um9wL201U1dZZ3Rz?=
- =?utf-8?B?eHpEVDBVcldaaUlLZWtwZjdZc2hIQ0ZRaVpzWmU2WkZGOFhpVk9SK2t3U0ZC?=
- =?utf-8?B?Qk5MZVRINlR5Q29YeWF3aTZKc091bmJFR1RrUVZMRzd0VUFmOEptOFo1S0xh?=
- =?utf-8?B?cThremd2cWtEbndiS1hhV1NoMEtteXN6NWxWbEp1MGV3VUJkTTRlemhBeVlQ?=
- =?utf-8?B?eUJWMHFJUWZSd1pwdWpvSlZvak03RytuK2cwY0ZDOXpOSlRUMzFkVWpmOFVY?=
- =?utf-8?B?bTFpN0IvRGtFSi81WmREQlFZTE1lb1J6dklvaVFhRXpYVENSVFMrOWxoWEtP?=
- =?utf-8?B?WDFTS2drSXZNUWZ0eGQ1cUNtYnhlaDBZeW11WDhtTVdSOHR3eitrUVZwSzdY?=
- =?utf-8?B?Zk9TcEY3ZzAydDFGdDEvaDVrL2tCNEZ4N3R4NitzQkpmQm9EYSsxaHREcjRF?=
- =?utf-8?B?OTdCM29MWVEzRk82WGxseE5GTkVENHk0YXpRc1lwQzAwc2ZBM1hiV2s5dmZT?=
- =?utf-8?B?RWk2cUpJWmtvdXRTQStqcmJxSWNUb2NqNjRKUlVoQzFBR2xVZTl0R05OTkVR?=
- =?utf-8?B?TDZyRXB2blJzRG9Pd2hMZElhUVRXUDY4bndQQ3VzWnovOHBoTGp4dFpFNEwz?=
- =?utf-8?B?d1l1bmQ3djc1dzlnMVYvRFlzTnJHaXNzN0xtU0pFY0xOSk5HYTQ5K1NnTWll?=
- =?utf-8?Q?XfvdTCQ53fdw/z4g=3D?=
-X-Exchange-RoutingPolicyChecked: a8a8sdwCqImRg7QiyvLIJvQ58Uw0oSZ5AXm8JTnax2R9lZrABlvEs4JGqBoJDb5rFYrv2qemgJUlHyzK4uNKFkOm+/vLfhsjJ6Ifq7CrDegdv6gT6OA7TUcvSzGC68bvB96Y8LjxUfsSjJwGNZFxkK7n/DvTKRj8mhKAN3jHuaMHMgfDo7cIbTpCBK40GxIsyp0nq+WPyWm+IwDCMYC5y3GpTCzDoe+IEGoMzFeZLczZurphRMM9g7gGpXdzTVs7Ua4+at08s0cuhSkeH5IgiOQaNiyXD6RfHnqjnFBbYJ8QjXjx+3pFqDtG0bjmm4whjpK8DylEXCua3ty0XXUENQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca197c3c-3117-4229-dd20-08df55131c25
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?M3h4OWZyaytUMDNyd21uTXNRZS8zaHhtSGZVWFc2REVSWUkrVzZiaTcveWhW?=
+ =?utf-8?B?S0YrVEExNWFJamNGVktsMGVGa0ptWHg4R3JKYW9MTWlBWHRmRDVJZEZ6YjFY?=
+ =?utf-8?B?UGswcWtHbVZYZWQvQ1lST1FrbmtOMDVseS9Gay8vTjJnMmVvcEU2cCtLK2xl?=
+ =?utf-8?B?ZGZxUmNlbUN5NGxBYlE0SFhpeFkvNjZuejB2NnV0VXg3TmtqMG55Z25TdVVK?=
+ =?utf-8?B?cnAxZ2wrLzViTEs5aEQyd05FbHpXdjNKZklQeDVhQ0RaSU84OVppcHdGZTkr?=
+ =?utf-8?B?U1pOVGhDaWdRaFBCMXQxL2VTTUFpbVRUclVwdHYwaUdkT2c0VmZYeWQvRmYr?=
+ =?utf-8?B?My9qbmsxU3dkM0FiT3N0ZVQ0TlllOFM1ZFdhQW9aeUdmWkNDc29rOHRlSEF3?=
+ =?utf-8?B?SVF6SGdxaXRZVUZQcG1zRXE1dEpVOHpQSVUxdnllcDVNWG5saWtOMHI2Ynpz?=
+ =?utf-8?B?dXllMDNrOTBTbThhVlJIK0JHTytpU2h2cDJzWWluY09IU2xIZm9yL0szZzVG?=
+ =?utf-8?B?SHBaRDZpUlFFK0h3eXBOb1JLS2k3YVQrdnlmNGR4MkN6RG5NdDdza0ZlUVlW?=
+ =?utf-8?B?VlhEbjNjRnFhdUpKaEVsOTZYdzV1SEdUZG4yWisyS2JDY25wVUN0czl2NXlG?=
+ =?utf-8?B?MGR4R3VIbG1oLzJJQWJjZHVMQk8zdVpGTFo4SEljU240YUkrTG0rcUJYVmtw?=
+ =?utf-8?B?T0w3cUlabmg2dE5ROFVFZld0OVJnM29RbHl5SDY5Y1FrSFlRaFhvWS93WnFa?=
+ =?utf-8?B?a3IrUGpqOTh0cnhlL3JGaEswTkpoQ2szajFvZ3JoaHYrUFUyNy91K1hSWkpy?=
+ =?utf-8?B?TXhDOTg5ZnUwVWpQUjBrMnRBejFGSnRHekQ2R2pDTEhOSjF5RHZSYVh3WDhM?=
+ =?utf-8?B?eHZsUFYyYTFvQlA5cC96N3JsSnpqdGFLSjB4eVlqQ1YvRXJuaVgrWmc1a1BU?=
+ =?utf-8?B?SHJod1JtcDAzbG9yNFRsdGo4em56ek5lQ0FGZG80MktaeHF5NEdBMEdyU0RM?=
+ =?utf-8?B?cXdkaTdYd1pubkpQTTJXeUNXMkZlaXo3OFBmZThnNFpUZU9EVTJ3S2pPRnJB?=
+ =?utf-8?B?UnMycWh6VDBtNHNKV08zOVVKUVdZTWRBRENTbUdpQ2ptL2d0UnZ4cUFHR2VY?=
+ =?utf-8?B?SVVhemxhRkRQdnRwLzBuWXp6ZENqZkorQmJ4SFlucTJVRHZHSlJxbkJpakV4?=
+ =?utf-8?B?QURnaXRyTEZSOVBaYVpCeE5jejhsTkxXYnpUbHZxQjRvWWd4bmxMWGlzejhG?=
+ =?utf-8?B?ZXVjQnZBejJncldjVFc0VmJSSXNOYmUwZ1M1VEZWWDdTa1czQkM4Skx4WDYy?=
+ =?utf-8?B?STZmVkN5UGQvMEFqK2tSaUtUOFFRYk90NDhwOWQ0Y3hNUkppZGZvenhPZjJp?=
+ =?utf-8?B?dVJPQ2RnckZuT2hJbTBVQVFpSTFKV2x0SGkyRXVmRi9ENnRkN3NER0VFSVJ5?=
+ =?utf-8?B?THVQaGU3MkVSeW5XTTJZSG1yMkt6VXA3czJ0UUtuUEpaZUxicFI5cm9CMG5k?=
+ =?utf-8?B?dVZZTHBHTXVnMys4NEdJS2hSRlV1NmpldEgrbjkxZiszUy83KzdwcVJQZHBY?=
+ =?utf-8?B?YlpMbEJDeHE1aElXYXBJdEFFTWQxc2VOekFlVEtkK3FpYjEwSmY1UDMvVGMz?=
+ =?utf-8?B?b0s4MG5qanhsQTBGUjFHMGxJY2NWd3FVOE93V3JGWVNpVGpIQVllYTdVMXh6?=
+ =?utf-8?B?RW5BTGt0cVFVRWJoNjlraGUrMUN6a2s4SFJKMDFxWmVrWmQ1bEZwaU5OeUNy?=
+ =?utf-8?B?VVJqOEpiTjJ2RUw1YlE2ZngwS1UwVmhtaDFEcFFKTWo0c2lwT2MzVE50emlt?=
+ =?utf-8?B?TUxYRTQ3blpBWTBDbzFEUzhJdlh2RHBZWlByVW9kRDU0dGRHZTFVYkpQdFZz?=
+ =?utf-8?B?RUZndFFZbUU0VENZUGpsZ0RIVDgvMFp5b3hwNkhMSXFSUmY1enJPYVcvZGJv?=
+ =?utf-8?B?VENRUE5LbFJFOWNrdFdhREg0dU5aamcvL0t0d0ozMFpscDZmSVhMVHd3UVR5?=
+ =?utf-8?B?WTVoQWgycmtRczF1TXoxcGxEeDZsZ0pjVWVoK2ZDaHlNamRFUW96RlRYdnRV?=
+ =?utf-8?B?K2xSMGpDazI1ang0RUhQUnJHckFSUXBvNzVPTTltRW9lLzRab2xBWldGUWd3?=
+ =?utf-8?B?KzZkTUFESCtXMTRaU1AyeEJrdkFLRGttSUJQcGJWb1Ivdm5JY0lIbWVHS3Bi?=
+ =?utf-8?B?YWYyd3ltcWhlcmxsNFh2SkUvbitnMkhXS00wOFpkdmNIdWs5ekl1VUFST2V3?=
+ =?utf-8?B?NTY1UjhYaTZOMndyY1FHMGNnWjk5TTZMKzdublRXcmlnQVo2Yzg5dXd0S082?=
+ =?utf-8?B?Z3NZWGlpM00wcXh1UGdFT0xWeDV2aG5uZG10OExpczJsTDNHM2E0a1JTT1FX?=
+ =?utf-8?Q?0aLwBpO8+IlIsDGI=3D?=
+X-Exchange-RoutingPolicyChecked: iacCQ16EGDSjEDZKf7tN3DD7nDVx1w/oAyTO0RcoFjz2E73ylRjg9HMWJVgKcCaxJFLmra0Ttjen9Y53hmptmeh6ObUXM6fp+McR/go7aFMrLuHuoQmZf9bBEnubpW86vFWl5PsmTmXHKABAXJgsccwABoh1kh+eibUwiUU+jHX0/Ar4fNPRHl/GNZPK6awh5P/DpxgvoZrCf4hFL4xDHDwFZJ6FABqWV6xI+R0kquADdUgrylpQIeVN59RCPcK+G09rtwZga9o120DkxQzizo/Ffeo0wKZvpQIPha9aadvCG59Cc8xHjtz7R7/DeUa9HBmeyC6+arKPzjY4JPZzBA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9e5d05a8-a934-4c57-41b1-08df55131e82
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 10:07:47.7080 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 10:07:51.5661 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BwAPwBn4rUz8QM7U/ikjviGlv6XMm49bLVSRHtsbPWT7a6OpX1TUwHQQmL3/OudBn13xmOKoZb501OMVkVq1bIKPqxPnDRNQJgMI70ESb20=
+X-MS-Exchange-CrossTenant-UserPrincipalName: uHMWskUwboNoC00MmsHEkjEsy6A6DcazVXhRg99YBlj8iOXj7o8Zp3SPSiBAnXEQ/H15/B68RdVvPuwUlb2W+/8histWBLcuJJaW+L8Dke8=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB452602
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -174,344 +174,366 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-Based on the VGPU Profile name we can find full profile definition
-and use it to reprovision PF and VFs.
+Add a function that replaces the current SR-IOV configuration with
+the one from the VGPU profile: it disables already enabled VFs,
+provisions the PF and VFs using the profile and enables as many VFs
+as the profile defines.
 
-The selected profile is remembered while in the profile mode. Once
-the VFs are unprovisioned, either after disabling them or after a
-failed enabling, the mode changes back to the auto mode, so that VFs
-enabled later using sriov_numvfs are fairly provisioned again.
+The reconfiguration is rejected before disabling any VFs if the VGPU
+profile is unknown, or if any of the VFs is assigned, as we must not
+disable VFs that are in use. If enabling the profile fails, the VFs
+provisioning is reverted the same way as in the case of a failed VFs
+enabling using sriov_numvfs. The profiles are held from the initial
+check until the profile is used, so that they can't be replaced in
+the meantime, once replacing them will be possible.
 
-Only the VFs from the profile are provisioned, including their
-execution quantum and preemption timeout, as otherwise the remaining
-VFs would keep these values and block the fair provisioning. The GGTT
-and VRAM sizes larger than available for all VFs are rejected upfront,
-as they would also overflow when aligned and be treated as no
-allocation.
+This function will be called from the sysfs and debugfs attributes,
+which are removed during the driver unbind with the device lock held,
+so like lock_device_hotplug_sysfs(), restart the syscall instead of
+waiting for the device lock to avoid a deadlock.
 
-v2: - kernel-doc summary update of xe_sriov_pf_unprovision_vfs() moved
-      to the "Add new provisioning mode" patch (Sashiko)
-    - set the profile mode only after successful provisioning and always
-      fall back to the auto mode on failure (Sashiko)
+v2: - don't allow switching to the auto mode while VFs are being enabled,
+      as it would release just provisioned VFs resources (Sashiko)
+    - don't mix goto with scoped_guard() in xe_pci_sriov_reconfigure()
+      (Sashiko)
+    - comment that the locking is the same as in sriov_numvfs_store()
+      (Sashiko)
 
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c    | 194 +++++++++++++++++-
- drivers/gpu/drm/xe/xe_sriov_pf_provision.h    |   1 +
- .../gpu/drm/xe/xe_sriov_pf_provision_types.h  |   4 +
- 3 files changed, 194 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/xe/xe_pci_sriov.c             | 102 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_pci_sriov.h             |   8 ++
+ drivers/gpu/drm/xe/xe_sriov_pf_helpers.h      |  14 +++
+ drivers/gpu/drm/xe/xe_sriov_pf_profiles.c     |  37 +++++++
+ drivers/gpu/drm/xe/xe_sriov_pf_profiles.h     |   2 +
+ .../gpu/drm/xe/xe_sriov_pf_profiles_types.h   |   3 +
+ drivers/gpu/drm/xe/xe_sriov_pf_provision.c    |  22 +++-
+ 7 files changed, 184 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-index 7645151b944e4..03e62f6b10500 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-@@ -3,6 +3,8 @@
-  * Copyright © 2025 Intel Corporation
+diff --git a/drivers/gpu/drm/xe/xe_pci_sriov.c b/drivers/gpu/drm/xe/xe_pci_sriov.c
+index b0cfa6e46d8b1..dd5dd89dfbd95 100644
+--- a/drivers/gpu/drm/xe/xe_pci_sriov.c
++++ b/drivers/gpu/drm/xe/xe_pci_sriov.c
+@@ -4,7 +4,9 @@
   */
  
-+#include "regs/xe_gtt_defs.h"
-+
+ #include <linux/bitops.h>
++#include <linux/delay.h>
+ #include <linux/pci.h>
++#include <linux/sched/signal.h>
+ 
+ #include "regs/xe_bars.h"
  #include "xe_assert.h"
- #include "xe_device.h"
- #include "xe_gt_sriov_pf_config.h"
-@@ -14,6 +16,7 @@
+@@ -19,6 +21,7 @@
+ #include "xe_sriov_pf.h"
+ #include "xe_sriov_pf_control.h"
+ #include "xe_sriov_pf_helpers.h"
++#include "xe_sriov_pf_profiles.h"
  #include "xe_sriov_pf_provision.h"
- #include "xe_sriov_pf_provision_types.h"
+ #include "xe_sriov_pf_sysfs.h"
  #include "xe_sriov_printk.h"
-+#include "xe_vram.h"
- 
- static const char *mode_to_string(enum xe_sriov_provisioning_mode mode)
- {
-@@ -43,6 +46,13 @@ static bool pf_custom_provisioning_mode(struct xe_device *xe)
- 	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_CUSTOM;
+@@ -221,6 +224,41 @@ static int pf_enable_vfs(struct xe_device *xe, int num_vfs)
+ 	return ret;
  }
  
-+static bool pf_profile_provisioning_mode(struct xe_device *xe)
++static int pf_enable_profile(struct xe_device *xe, const char *profile_name)
 +{
-+	xe_assert(xe, IS_SRIOV_PF(xe));
++	int name_len = strchrnul(profile_name, '\n') - profile_name;
++	int num_vfs, ret;
 +
-+	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_PROFILE;
-+}
++	xe_sriov_dbg(xe, "enabling VGPU profile %.*s\n", name_len, profile_name);
 +
- static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
- {
- 	struct xe_gt *gt;
-@@ -106,6 +116,7 @@ int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
-  * @xe: the PF &xe_device
-  * @num_vfs: the number of VFs to unprovision
-  *
-+ * In the profile mode, this also changes the mode back to the auto mode.
-  * This function can only be called on PF.
-  *
-  * Return: 0 on success or a negative error code on failure.
-@@ -120,6 +131,20 @@ int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs)
- 		return 0;
- 
- 	pf_unprovision_vfs(xe, num_vfs);
++	ret = pf_enable_vfs_prepare(xe);
++	if (ret < 0)
++		goto failed;
 +
-+	/*
-+	 * The VGPU profile only lasts until its VFs are unprovisioned.
-+	 * The PF EQ, PT and scheduling priority are expected to be already
-+	 * restored to defaults by the xe_sriov_pf_reprovision_default().
-+	 */
-+	if (pf_profile_provisioning_mode(xe)) {
-+		xe_sriov_dbg(xe, "mode %s changed to %s\n",
-+			     mode_to_string(XE_SRIOV_PROVISIONING_MODE_PROFILE),
-+			     mode_to_string(XE_SRIOV_PROVISIONING_MODE_AUTO));
-+		xe->sriov.pf.provision.mode = XE_SRIOV_PROVISIONING_MODE_AUTO;
-+		xe->sriov.pf.provision.profile = NULL;
-+	}
++	ret = xe_sriov_pf_provision_profile(xe, profile_name);
++	if (ret < 0)
++		goto revert;
++	num_vfs = ret;
 +
- 	return 0;
- }
- 
-@@ -178,6 +203,18 @@ static int pf_reset_provisioning(struct xe_device *xe)
- 	return pf_reprovision_default(xe);
- }
- 
-+static void pf_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
-+{
-+	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
++	ret = pf_enable_vfs_commit(xe, num_vfs);
++	if (ret < 0)
++		goto unprovision;
 +
-+	if (mode != xe->sriov.pf.provision.mode)
-+		xe_sriov_dbg(xe, "mode %s changed to %s by %ps\n",
-+			     mode_to_string(xe->sriov.pf.provision.mode),
-+			     mode_to_string(mode), who);
-+	xe->sriov.pf.provision.mode = mode;
-+	xe->sriov.pf.provision.profile = NULL;
-+}
-+
- static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
- {
- 	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-@@ -193,10 +230,7 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
- 			return err;
- 	}
- 
--	xe_sriov_dbg(xe, "mode %s changed to %s by %ps\n",
--		     mode_to_string(xe->sriov.pf.provision.mode),
--		     mode_to_string(mode), who);
--	xe->sriov.pf.provision.mode = mode;
-+	pf_set_mode(xe, mode, who);
- 	return 0;
- }
- 
-@@ -212,6 +246,8 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
-  * VFs resources will be immediately released. If VFs are still enabled, such
-  * mode change is rejected.
-  *
-+ * The PROFILE mode can't be selected here, use xe_sriov_pf_provision_profile().
-+ *
-  * This function can only be called on PF.
-  *
-  * Return: 0 on success or a negative error code on failure.
-@@ -219,6 +255,7 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
- int xe_sriov_pf_provision_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode)
- {
- 	xe_assert(xe, IS_SRIOV_PF(xe));
-+	xe_assert(xe, mode != XE_SRIOV_PROVISIONING_MODE_PROFILE);
- 
- 	guard(mutex)(xe_sriov_pf_master_mutex(xe));
- 
-@@ -276,7 +313,10 @@ int xe_sriov_pf_provision_query_modes(struct xe_device *xe, const char ***names,
- 		return -ENOMEM;
- 	pf_enum_modes(xe, array, count);
- 
--	active_name = mode_to_string(xe->sriov.pf.provision.mode);
-+	xe_assert(xe, !pf_profile_provisioning_mode(xe) || xe->sriov.pf.provision.profile);
-+	active_name = pf_profile_provisioning_mode(xe) ?
-+		      xe->sriov.pf.provision.profile->name :
-+		      mode_to_string(xe->sriov.pf.provision.mode);
- 
- 	*active = match_string(array, count, active_name);
- 	*names = array;
-@@ -585,6 +625,150 @@ static u64 vram_per_tile(struct xe_tile *tile, u64 total)
- 	return div_u64(total, tcount);
- }
- 
-+static int pf_check_profile_sizes(struct xe_device *xe, const struct xe_vgpu_profile *profile)
-+{
-+	struct xe_tile *tile;
-+	u64 vram = 0;
-+	unsigned int id;
-+
-+	if (profile->vf.ggtt_size > div_u64(GUC_GGTT_TOP, profile->num_vfs))
-+		return -E2BIG;
-+
-+	if (!xe_device_has_lmtt(xe))
-+		return 0;
-+
-+	for_each_tile(tile, xe, id)
-+		vram += xe_vram_region_usable_size(tile->mem.vram);
-+	if (profile->vf.vram_size > div_u64(vram, profile->num_vfs))
-+		return -E2BIG;
-+
++	xe_sriov_info(xe, "Enabled profile %.*s with %d VF%s\n",
++		      name_len, profile_name, ret, str_plural(ret));
 +	return 0;
-+}
 +
-+static int pf_provision_profile(struct xe_device *xe, const struct xe_vgpu_profile *profile)
-+{
-+	struct xe_gt *gt;
-+	unsigned int id;
-+	u64 vram;
-+	int result = 0;
-+	int err;
-+
-+	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-+	xe_sriov_dbg(xe, "provisioning %u VF%s using profile %s\n",
-+		     profile->num_vfs, str_plural(profile->num_vfs), profile->name);
-+
-+	err = pf_check_profile_sizes(xe, profile);
-+	if (err)
-+		return err;
-+
-+	for_each_gt_with_type(gt, xe, id, BIT(XE_GT_TYPE_MAIN)) {
-+		err = xe_gt_sriov_pf_config_bulk_set_ggtt_locked(gt, VFID(1), profile->num_vfs,
-+								 profile->vf.ggtt_size);
-+		result = result ?: err;
-+
-+		if (!xe_device_has_lmtt(xe))
-+			continue;
-+
-+		/* the profile VRAM size is the total size, split between tiles */
-+		vram = vram_per_tile(gt->tile, profile->vf.vram_size);
-+		err = xe_gt_sriov_pf_config_bulk_set_lmem_locked(gt, VFID(1), profile->num_vfs,
-+								 vram);
-+		result = result ?: err;
-+	}
-+
-+	for_each_gt(gt, xe, id) {
-+		err = xe_gt_sriov_pf_config_bulk_set_ctxs_locked(gt, VFID(1), profile->num_vfs,
-+								 profile->vf.num_ctxs);
-+		result = result ?: err;
-+		err = xe_gt_sriov_pf_config_bulk_set_dbs_locked(gt, VFID(1), profile->num_vfs,
-+								profile->vf.num_dbs);
-+		result = result ?: err;
-+		err = xe_gt_sriov_pf_config_bulk_set_vfs_exec_quantum_locked(gt, VFID(1),
-+									     profile->num_vfs,
-+									     profile->vf.eq);
-+		result = result ?: err;
-+		err = xe_gt_sriov_pf_config_bulk_set_vfs_preempt_timeout_locked(gt, VFID(1),
-+										profile->num_vfs,
-+										profile->vf.pt);
-+		result = result ?: err;
-+	}
-+
-+	/*
-+	 * As of today, this is the only way to change the VFs priority.
-+	 * It also impacts the PF priority, but it is set right below.
-+	 */
-+	err = pf_bulk_apply_priority(xe, profile->vf.priority);
-+	result = result ?: err;
-+
-+	for_each_gt(gt, xe, id) {
-+		err = xe_gt_sriov_pf_config_set_sched_priority_locked(gt, PFID,
-+								      profile->pf.priority);
-+		result = result ?: err;
-+		err = xe_gt_sriov_pf_config_set_exec_quantum_locked(gt, PFID, profile->pf.eq);
-+		result = result ?: err;
-+		err = xe_gt_sriov_pf_config_set_preempt_timeout_locked(gt, PFID, profile->pf.pt);
-+		result = result ?: err;
-+	}
-+
-+	if (result) {
-+		xe_assert(xe, result < 0);
-+		return result;
-+	}
-+
-+	return profile->num_vfs;
-+}
-+
-+/**
-+ * xe_sriov_pf_provision_profile() - Provision VFs using a VGPU profile.
-+ * @xe: the PF &xe_device
-+ * @name: name of the VGPU profile to apply
-+ *
-+ * The VFs must be disabled. Any existing VFs provisioning is released and the
-+ * provisioning mode is changed to the profile mode. It is changed back to the
-+ * auto mode once VFs are unprovisioned, see xe_sriov_pf_unprovision_vfs(),
-+ * or if the provisioning using the profile fails.
-+ *
-+ * Return: number of the VFs in the profile on success,
-+ *         -EBUSY if VFs are enabled, or other negative error code on failure.
-+ */
-+int xe_sriov_pf_provision_profile(struct xe_device *xe, const char *name)
-+{
-+	const struct xe_vgpu_profile *profile;
-+	int ret;
-+
-+	xe_assert(xe, IS_SRIOV_PF(xe));
-+
-+	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-+
-+	profile = xe_sriov_pf_profiles_find_locked(xe, name);
-+	if (!profile)
-+		return -EINVAL;
-+
-+	/*
-+	 * Start from a clean state, even if we are already in the auto mode,
-+	 * as VFs could be provisioned using sysfs.
-+	 */
-+	ret = pf_reset_provisioning(xe);
-+	if (ret)
-+		return ret;
-+
-+	ret = pf_provision_profile(xe, profile);
-+	if (ret < 0) {
-+		/*
-+		 * Don't leave partially applied profile, VFs are still disabled.
-+		 * Even if the reset fails, VFs resources are already released,
-+		 * so switch to the auto mode anyway.
-+		 */
-+		pf_reset_provisioning(xe);
-+		pf_set_mode(xe, XE_SRIOV_PROVISIONING_MODE_AUTO, __builtin_return_address(0));
-+		return ret;
-+	}
-+
-+	pf_set_mode(xe, XE_SRIOV_PROVISIONING_MODE_PROFILE, __builtin_return_address(0));
-+	xe->sriov.pf.provision.profile = profile;
++unprovision:
++	xe_sriov_pf_reprovision_default(xe);
++	xe_sriov_pf_unprovision_vfs(xe, num_vfs);
++revert:
++	pf_enable_vfs_revert(xe);
++failed:
++	xe_sriov_notice(xe, "Failed to enable profile %.*s (%pe)\n",
++			name_len, profile_name, ERR_PTR(ret));
 +	return ret;
 +}
 +
- /**
-  * xe_sriov_pf_provision_bulk_apply_vram() - Change VRAM provisioning for all VFs.
-  * @xe: the PF &xe_device
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-index 19af49798515f..5d59d27404542 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-@@ -28,6 +28,7 @@ int xe_sriov_pf_provision_bulk_apply_vram(struct xe_device *xe, u64 size);
- int xe_sriov_pf_provision_apply_vf_vram(struct xe_device *xe, unsigned int vfid, u64 size);
- int xe_sriov_pf_provision_query_vf_vram(struct xe_device *xe, unsigned int vfid, u64 *size);
+ static int pf_disable_vfs(struct xe_device *xe)
+ {
+ 	struct device *dev = xe->drm.dev;
+@@ -286,6 +324,70 @@ int xe_pci_sriov_configure(struct pci_dev *pdev, int num_vfs)
+ 		return pf_disable_vfs(xe);
+ }
  
-+int xe_sriov_pf_provision_profile(struct xe_device *xe, const char *name);
- int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs);
- int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs);
- int xe_sriov_pf_reprovision_default(struct xe_device *xe);
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-index c8882474068bd..6ea36e82fb9f4 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-@@ -8,6 +8,8 @@
- 
- #include <linux/build_bug.h>
- 
-+struct xe_vgpu_profile;
++/**
++ * xe_pci_sriov_reconfigure() - Configure SR-IOV using a VGPU profile name.
++ * @pdev: the Xe PF &pci_dev
++ * @profile_name: the VGPU profile name to use
++ *
++ * Replace any current SR-IOV configuration with the VGPU profile settings.
++ * Any already enabled VFs will be disabled first, unless they are assigned
++ * or the VGPU profile is unknown.
++ *
++ * This function is intended to be called from the sysfs or debugfs attributes,
++ * as it may restart the syscall if the device lock is contended.
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_name)
++{
++	struct xe_device *xe = pdev_to_xe_device(pdev);
++	int err;
++
++	xe_assert(xe, IS_SRIOV_PF(xe));
++	xe_assert(xe, profile_name);
++
++	/*
++	 * Don't disable the VFs if we can't enable them using the profile,
++	 * and don't let the profile go away until we use it.
++	 */
++	err = xe_sriov_pf_profiles_hold(xe, profile_name);
++	if (err)
++		return err;
++
++	/*
++	 * We are called from sysfs and debugfs attributes, which are removed
++	 * during the driver unbind with the device lock held, and that removal
++	 * waits for us to complete. Like lock_device_hotplug_sysfs() does, don't
++	 * wait for the device lock, but restart the syscall instead.
++	 */
++	if (!device_trylock(&pdev->dev)) {
++		xe_sriov_pf_profiles_release(xe);
++		usleep_range(5000, 10000);
++		return restart_syscall();
++	}
++
++	if (pci_vfs_assigned(pdev)) {
++		err = -EBUSY;
++	} else {
++		/*
++		 * Same locking as in sriov_numvfs_store(): the device lock first,
++		 * then the PCI rescan/remove lock around the VFs (re)configuration.
++		 */
++		pci_lock_rescan_remove();
++		scoped_guard(xe_pm_runtime, xe) {
++			err = pf_disable_vfs(xe);
++			if (err)
++				break;
++			err = pf_enable_profile(xe, profile_name);
++		}
++		pci_unlock_rescan_remove();
++	}
++
++	device_unlock(&pdev->dev);
++	xe_sriov_pf_profiles_release(xe);
++	return err;
++}
 +
  /**
-  * enum xe_sriov_provisioning_mode - SR-IOV provisioning mode.
-  *
-@@ -35,6 +37,8 @@ static_assert(XE_SRIOV_PROVISIONING_MODE_AUTO == 0);
- struct xe_sriov_pf_provision {
- 	/** @mode: selected provisioning mode. */
- 	enum xe_sriov_provisioning_mode mode;
-+	/** @profile: VGPU profile used in the profile mode, NULL otherwise. */
-+	const struct xe_vgpu_profile *profile;
+  * xe_pci_sriov_get_vf_pdev() - Lookup the VF's PCI device using the VF identifier.
+  * @pdev: the PF's &pci_dev
+diff --git a/drivers/gpu/drm/xe/xe_pci_sriov.h b/drivers/gpu/drm/xe/xe_pci_sriov.h
+index b9105d71dbb1e..00957f10dda0b 100644
+--- a/drivers/gpu/drm/xe/xe_pci_sriov.h
++++ b/drivers/gpu/drm/xe/xe_pci_sriov.h
+@@ -6,16 +6,24 @@
+ #ifndef _XE_PCI_SRIOV_H_
+ #define _XE_PCI_SRIOV_H_
+ 
++#include <linux/errno.h>
++
+ struct pci_dev;
+ 
+ #ifdef CONFIG_PCI_IOV
+ int xe_pci_sriov_configure(struct pci_dev *pdev, int num_vfs);
++int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_name);
+ struct pci_dev *xe_pci_sriov_get_vf_pdev(struct pci_dev *pdev, unsigned int vfid);
+ #else
+ static inline int xe_pci_sriov_configure(struct pci_dev *pdev, int num_vfs)
+ {
+ 	return 0;
+ }
++
++static inline int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_name)
++{
++	return -ENODEV;
++}
+ #endif
+ 
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+index edee89cd823fa..2e563d695b1f3 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+@@ -10,6 +10,7 @@
+ #include "xe_assert.h"
+ #include "xe_device.h"
+ #include "xe_device_types.h"
++#include "xe_pci_sriov.h"
+ #include "xe_sriov.h"
+ #include "xe_sriov_types.h"
+ 
+@@ -98,6 +99,19 @@ static inline const char *xe_sriov_pf_sched_priority_unit(u32 priority)
+ 		"(?)";
+ }
+ 
++/**
++ * xe_sriov_pf_reconfigure() - Configure SR-IOV using a VGPU profile name.
++ * @xe: the PF &xe_device
++ * @profile_name: the VGPU profile name to use
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++static inline int xe_sriov_pf_reconfigure(struct xe_device *xe, const char *profile_name)
++{
++	xe_assert(xe, IS_SRIOV_PF(xe));
++	return xe_pci_sriov_reconfigure(to_pci_dev(xe->drm.dev), profile_name);
++}
++
+ static inline struct mutex *xe_sriov_pf_master_mutex(struct xe_device *xe)
+ {
+ 	xe_assert(xe, IS_SRIOV_PF(xe));
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+index 60df62f299bcf..7dfe28589fd11 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+@@ -91,6 +91,43 @@ static unsigned int pf_num_profiles(struct xe_device *xe)
+ 	return list_count_nodes(&xe->sriov.pf.profiles.profiles);
+ }
+ 
++/**
++ * xe_sriov_pf_profiles_hold() - Hold VGPU profiles if the profile is available.
++ * @xe: the PF &xe_device
++ * @name: name of the VGPU profile that must be available
++ *
++ * Prevent VGPU profiles from being replaced or deleted, until released by
++ * xe_sriov_pf_profiles_release(), so the profile can be used later.
++ *
++ * Return: 0 on success or -EINVAL if the profile is not available.
++ */
++int xe_sriov_pf_profiles_hold(struct xe_device *xe, const char *name)
++{
++	xe_assert(xe, IS_SRIOV_PF(xe));
++	guard(mutex)(xe_sriov_pf_master_mutex(xe));
++
++	if (!find_profile(&xe->sriov.pf.profiles.profiles, name))
++		return -EINVAL;
++
++	xe->sriov.pf.profiles.holds++;
++	return 0;
++}
++
++/**
++ * xe_sriov_pf_profiles_release() - Release VGPU profiles.
++ * @xe: the PF &xe_device
++ *
++ * Release VGPU profiles held by xe_sriov_pf_profiles_hold().
++ */
++void xe_sriov_pf_profiles_release(struct xe_device *xe)
++{
++	xe_assert(xe, IS_SRIOV_PF(xe));
++	guard(mutex)(xe_sriov_pf_master_mutex(xe));
++
++	xe_assert(xe, xe->sriov.pf.profiles.holds);
++	xe->sriov.pf.profiles.holds--;
++}
++
+ static void pf_delete_profiles(struct xe_device *xe)
+ {
+ 	xe_assert(xe, IS_SRIOV_PF(xe));
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
+index 680c584f9ff4d..f917aaad93c15 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
+@@ -13,6 +13,8 @@ struct xe_device;
+ struct xe_vgpu_profile;
+ 
+ int xe_sriov_pf_profiles_init(struct xe_device *xe);
++int xe_sriov_pf_profiles_hold(struct xe_device *xe, const char *name);
++void xe_sriov_pf_profiles_release(struct xe_device *xe);
+ void xe_sriov_pf_profiles_print(struct xe_device *xe, struct drm_printer *p);
+ 
+ size_t xe_sriov_pf_profiles_enum_locked(struct xe_device *xe, const char *names[], size_t size);
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
+index 77cdcf85e5222..63e9ccd13ec86 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
+@@ -68,6 +68,9 @@ struct xe_vgpu_profile {
+ struct xe_sriov_pf_profiles {
+ 	/** @profiles: list of known VGPU profiles */
+ 	struct list_head profiles;
++
++	/** @holds: number of holds preventing @profiles from being replaced */
++	unsigned int holds;
  };
  
  #endif
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+index 03e62f6b10500..9aff4ca5401e6 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+@@ -11,6 +11,7 @@
+ #include "xe_gt_sriov_pf_policy.h"
+ #include "xe_lmtt.h"
+ #include "xe_sriov.h"
++#include "xe_sriov_pf.h"
+ #include "xe_sriov_pf_helpers.h"
+ #include "xe_sriov_pf_profiles.h"
+ #include "xe_sriov_pf_provision.h"
+@@ -243,8 +244,8 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
+  * will remain allocated and will not be released upon VFs disabling.
+  *
+  * When changing back to AUTO mode, if VFs are not enabled, already allocated
+- * VFs resources will be immediately released. If VFs are still enabled, such
+- * mode change is rejected.
++ * VFs resources will be immediately released. If VFs are still enabled, or
++ * are being enabled, such mode change is rejected.
+  *
+  * The PROFILE mode can't be selected here, use xe_sriov_pf_provision_profile().
+  *
+@@ -254,12 +255,25 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
+  */
+ int xe_sriov_pf_provision_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode)
+ {
++	int err;
++
+ 	xe_assert(xe, IS_SRIOV_PF(xe));
+ 	xe_assert(xe, mode != XE_SRIOV_PROVISIONING_MODE_PROFILE);
+ 
+-	guard(mutex)(xe_sriov_pf_master_mutex(xe));
++	/* switching to auto releases VFs resources, don't race with VFs enabling */
++	if (mode == XE_SRIOV_PROVISIONING_MODE_AUTO) {
++		err = xe_sriov_pf_lockdown(xe);
++		if (err)
++			return err;
++	}
++
++	scoped_guard(mutex, xe_sriov_pf_master_mutex(xe))
++		err = pf_change_mode(xe, mode, __builtin_return_address(0));
++
++	if (mode == XE_SRIOV_PROVISIONING_MODE_AUTO)
++		xe_sriov_pf_end_lockdown(xe);
+ 
+-	return pf_change_mode(xe, mode, __builtin_return_address(0));
++	return err;
+ }
+ 
+ static size_t pf_enum_modes(struct xe_device *xe, const char *names[], size_t size)
 -- 
 2.34.1
 
