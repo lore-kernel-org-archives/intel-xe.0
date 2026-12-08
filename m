@@ -2,94 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E00606A687
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92778606A68B
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKXB7qnc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQT5UqZQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 336D210E7FB;
-	Wed,  9 Dec 2026 12:51:54 +0000 (UTC)
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com
- [209.85.208.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 589D110FCBF
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 16:18:25 +0000 (UTC)
-Received: by mail-lj1-f177.google.com with SMTP id
- 38308e7fff4ca-3acef9307c7so10257621fa.2
- for <intel-xe@lists.freedesktop.org>; Tue, 08 Dec 2026 08:18:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796746703; cv=none;
- d=google.com; s=arc-20260327;
- b=QmN/KnXXi4sI5j+tLPPcNl1hu2uHmZflxo9xG81FFL1/V8WVYt4o9txzuDAD+8i4hQ
- Djg+HeeUu4PDxojsHzHBEu8wyt21M08vIh7ghjvN/72Z+W7JxYaSzOvhdKOjrX9spwwB
- qJNcvzXgAsKhJS0xn337/bTwbTvNTKQeCfNU7c1f2w+WAEqVSV/zNOgtxMPV00nfdAuK
- 5H9m8n7yWEweI4wKdDj/ngyBafua4M1fL7MXcQej7rfYLs1tb2qWUYNk90VBObh08Qj0
- gun7xgnn3EBumjFWSn0vGrvM1oD3+6MFDoVZR0WeotOT84rmesAwolqbIbPsXA7Kv5gF
- 7WaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :mime-version:dkim-signature;
- bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
- fh=m7k0GKCKzHmiFq/Tibm21iER1ITUIIYcxb1H52xOwz0=;
- b=ofY8esARazgz/Su94knYOHPZlMFb4trHmbxVmMS0rra+SBj6DvfOyAPS/oWOfFRyre
- kxnK442ZsiESlQELSLuxNTd2B/297f+PMSMxIpdvu9j1vy8kAgfTEFXymU3z9yehb7O5
- oX3wE+8Dn/lkHvXC1dquyAkXDifoXfgNfqeJ3W+s89OLRgYtvPQzMhqThNvqUFejxdZh
- X0tO2IoS2O4qUlx5xs0Z169SVD+LDPFzAuToWRIs/ArGiIGiMb1Upr4Rd4ZNe2NbAl0z
- RVGVLIq8lNtle6dR/Cc+kwPqhRRtEhi+vezwxAeCOLo412XAbBgYOr+ZYeYifVEjkKgU
- fbdA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796746703; x=1797351503; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
- b=HKXB7qnckmlshO8EjbCFU52Mj8n9vT0jRG6+xCfR2ZSbG7N2WJS83ehxA9CWD9ACh6
- KNo646PowMRoDr3VJu6GDUCeNN/zZZ+tIUditE+FlS0un7wI7DwlbNvyhuqPdEMRaPe1
- fnrhozuyjME6HhQLUGfue3sgbwBIk6DC01QpJlaxXFtrVWDkGzAGhbUw89iBl3azAZ40
- SI00u0JFUgV6ul8/sRWeJ8UxTjR6rLxmZwWJNnnhIrx+iopl9oUOqUPrr4xNQUeGGvpW
- zmNDBiw5YmWzMyT1jKYkbYGjWpeKqkdTf90/69cQaOTw8cNQuQf0IHaIuTFXmPfZHhg8
- hruQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796746703; x=1797351503;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
- b=vPbB9x90w3jlcPGFJ9bY7+y2QWWX+70NXiPpWF87GmV5+e61U1Fp0GkwMHFFX4DFy6
- l99+xdJPkwT/EXKgy8e1bk2GclOGkunNzXGckztf8a8BZdhZ7jIHvSm96TRd77QRJshP
- aPYbX4IaRqMTQ5sk6JRsKb6VfqlrMrzC50W+CPEVWgfmGOKlSIejs0bpcUzMQQihW0ze
- 1WymePaHDX9a5EMO6mqhA1pcpFi8duuAoI+wiMiqc2zXC5jvxiGWihRS2LQ5FFz6joxy
- D5pCk+Z/WFi9NjjDxz25yJjQOnnGIAi6k5Y++UrPb/3LCcrq25qagcvtfcuMkTfJzQn6
- /lpg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEk5hy2MxGYrv6jkfPkAcG8M6tK3vPvspceuvilNOK9YbzTNEblICNwDxQ2CcRBR6EZU73O6634Lw==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG8uR/Um0XOT29JiifZWCoKJnnKa3n1KitjNBlstisRwdG6Crw/
- CInAipLf2PNbwO9NIhYI9V7IZIUK1zwlaKn8M6kmS26IDN+yZT1h1t47jf+9kbxejn+e+D5OC8I
- oB8Twx104hK9vzgm2f2+Z2Yh14OoKpdnYlQKg
-X-Gm-Gg: AZFdTZfwV2s2bWXEVJou9tL3cpuiG3IJ/1BCobOO1V5vKi5f/C1B1s27RzryHu4TLoK
- pPA+hSRtgo5euUuH/jEWebDPDFoXPmgwOvbV9YzfOTWQ1Vtm7xLQ5g6G1+tYg+IejqD0lWlRT6y
- pBNd3mxCImWetFU8pwLafz5x/Sg+8SThCu+/f+M7mOF8xL/ISFUpiq0uIEKakSjJGYsgsvV+NDs
- MBmhIIKFjLrTcgazTO7FB5eTZkIqAb3I3dKou1DFA56qNn2lq4Zn4HmiVqsFYAKDybza2Yy833/
- xIEDSppUVjGc78BU/zyrPvdR3R02hvDoEg9WALpAlLlfd+8wU6ZwFF0N9/deq8gdvqwddl+vxOG
- a40pItgwfR3V1lr0rJL+Wk0XULezVieobyvhz4fFPIr8m0+ZQUkjcAWt+ItSpufWVkjNQDRnB1C
- HDaRopJGphoDGScp1Memp+cOPXdIs1p4K6RtuTzExMB7+aVZm6YPP9OEURXVwVsNywIDGzYn6Kl
- 8NoO2/Sys8kSyO6E1NTziP3SbF2WD/5Zj/9PQ==
-X-Received: by 2002:a05:6512:3047:b0:5bf:b90a:62de with SMTP id
- 2adb3069b0e04-5c385f41d1amr3380956e87.5.1796746701673; Tue, 08 Dec 2026
- 08:18:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A607810EAFC;
+	Wed,  9 Dec 2026 12:51:49 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 76D3610FDB2;
+ Tue,  8 Dec 2026 19:55:34 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 79F53612DD;
+ Tue,  8 Dec 2026 19:55:33 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796759733;
+ b=WA1RMkXc22Cpewqo2QCOrR1sZ/4T4z1tKZthUkf5+Mldca4wMuet63Esq13xqTCi5noJ
+ /A+Au5lv9ubxffZr6P3gvKP36kFXt9Kn6vgL0CPrfwOhDelRhRuOv9zGGDZGiXSJyKT84
+ DgiIJz1Iwj6D0NaGYnmHwQJZrBeAjg5xqmABYE55PAUUnJzl4woYOkb83du1lMHUR07BY
+ DRN1ki6SMfLtUogViuUmJAxFtXnhAUlI40u3DqFhP8j20+CCFznsVgK1o0PBrJgPsdaTv
+ nSEkRZOQ7XmfsxYdk98xuRDC/ohrXB63TNDZik+Ask7xyxquOZKVrAdokyVR6o7xp9A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796759733;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=pRXdyT52wwV3OJRxA48B/g5IFsPThURJSpyA4r35e9g=;
+ b=MDLA3ImHeMWF2GXRRZRC19Y5NZDBsCRYoSL3cmi4yZz1MuZZ4KWoQi3/vH0rZx98mHq8
+ vgBg01ecp4/n2NKGwUbz7Fu3kSBKbDIX8f+hfizWXAMszrFtBBAFWCCMMzXgOcm9z2PxF
+ oNPceuMa4Ueucn7l8qtLGAsAe+aIlhdAhpHu/PM68BH/3d+lymI6sthIo31kDAaFGQGUf
+ Rfh4gzmHCFNOUqsC4zD90Ddjb/UlV/ggDNzSklYhrtqraC5HDlOkHfAAlfsVV5YGQ60Jb
+ P4MGPJbE20Onx58Iy2lBrJe0cROVEAFEyKC37Wl7q8goB13RNSRBwSLRL0slQ/6QAbg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id B53791F0092B;
+ Tue,  8 Dec 2026 19:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796759733;
+ bh=pRXdyT52wwV3OJRxA48B/g5IFsPThURJSpyA4r35e9g=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=YQT5UqZQoTXAKnMb/4s4TrUshmNRFZOWfdNf/YxmFk1LJ7bHhbfmhldMBGqYFjDeQ
+ otbe1k/FnsfvJMhURv1+0MbHTd3keLyjevMIQBusPf00122L34JsnDP2GP4BM8/6XC
+ /AKG3y5gOTCss2ArC0oKWrRYvkI3b7hUbvGQF2XyyZ7gF9NgPbRFIwfpjsi7TK1zWY
+ wmifkuEXs9KTMp8sYN8mfjZ4ODesCt/u9UI7fRll05ncV5jOv2yuKohmcWR/juNiAR
+ wqrlmw4RaKPniP9hgX82xZT3SG8c+V7UKhpmFXoOkXQIkX4TFD7Z4+DeOmxR5ou8Wi
+ 2grysGVoLEh1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 3F62351521;
+ Tue,  8 Dec 2026 19:55:32 +0000 (UTC)
+From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
+Subject: [PATCH 0/2] drm/xe: Fix dma-buf import of large system-memory BOs
+ behind an IOMMU
+Date: Tue, 08 Dec 2026 19:55:23 +0000
+Message-Id: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Jesus Gonzalez <jesusglezasenjo@gmail.com>
-Date: Tue, 8 Dec 2026 17:17:45 +0100
-X-Gm-Features: Aa3M54rXPFhiOjSJPc0pws5q0HS4QtJrrSZZOnsrVKeKJmUxXi0X8SAoIokQhY4
-Message-ID: <CANvK7tD1_LCtbT0UETa=nbKokSKPj+eDouwpq3=-pRtcTXoMZA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
- reclaim
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: Neil Zhong <neil.zhong@ugreen.com>, 
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKtgGGsC/yXMSwqDMBRG4a3IHRswEUS7Fekgjz96C7UlV0UU9
+ 95Yh9/gnIMEiSH0KA5KWFn4M2XosiA/2mmA4pBNpjKNNlWrNqjwtm6JSjAI75ld8LaO8I2uKXf
+ fhMjb/9k/b8viXvDzNaLz/AEPTIVedQAAAA==
+X-Change-ID: 20261208-xe-dmabuf-segsize-d9dca3fec613
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796759732; l=2333;
+ i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
+ bh=0BU9DCzRJOOjDOH5aQKmLTr29/vX5gON1HhUgh5D/Gc=;
+ b=s5TDJHkWXUdlNhuYbWWuArK08NIQGeO1g4q8GMRyYC6wD/CKb/2O2TA8qkTMemnEZ0dbyYXfV
+ aGRrhacsHefDCEnp6V2bcwCKrRiaU4YQEb0m9xAi+dwvMnIU5dWX02c
+X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
+ pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
+X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
+ auth_id=1807
+X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:51:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -100,55 +97,63 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hanindhito@bagus.my.id
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Matt,
+With two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation mode,
+an 8 GiB host USM allocation in a Level Zero context that spans both
+GPUs cannot be used from the second GPU. The first GPU exports the BO
+and the second imports it; xe_dma_buf_map() builds the sg table with
+drm_prime_pages_to_sg(), whose segments can come close to 4 GiB, and the
+boundary padding in iommu_dma_map_sg() overflows sg->length.
 
-This is another reproducer of the problem in this thread, on a
-different platform (Lunar Lake, 32 GiB, Wayland/niri, no video
-playback). Full logs are attached to
-https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9943.
+On 6.17 this leaks IOMMU PTEs and floods the log with "DMA PTE ...
+already set" (the IOMMU side is fixed by commit 1c8f6308e557
+("iommu/dma: Catch scatterlist length overflows"), which turns it into
+-EINVAL). xe then returns -EBUSY from VM_BIND, which the compute runtime
+retries forever. On drm-tip (7.4.0-rc5) there is no leak, but the
+process still spins in VM_BIND -> xe_dma_buf_map() until it is killed
+(56 minutes in one run).
 
-Machine: Lenovo Yoga Slim 7 14ILL10, LNL Arc 130V/140V (8086:64a0),
-32 GiB, 8 GiB zram swap, vm.swappiness=3D10. Fedora 45 kernel
-7.3.8-300.fc45, niri 26.04, Firefox 161.0, Mesa 26.2.8.
+Patch 1 caps the segment size with xe_sg_segment_size() of the
+importer, as xe already does for its own TT sg tables. Patch 2 returns
+the real mapping error instead of -EBUSY, so that a mapping failure is
+reported instead of retried.
 
-Reproducer (fresh boot, idle desktop, Firefox open):
+Bug report: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
 
-1. drop_caches, then dd ~28 GiB of files until MemFree < 1.5 GiB.
-2. Run an anonymous memory hog (every page touched) until
-   MemAvailable is about 2.7 GiB; keep it alive.
-3. Run "btrfs filesystem du -s /.snapshots/*/snapshot" (28 snapshots,
-   about 110 s).
-4. Stop the hog.
+The fix is in xe only. An alternative is to cap the segment size in
+drm_prime_pages_to_sg() for all drivers, but that function only knows
+the exporting device, while the boundary that matters is the
+importer's.
 
-Steps 1 and 3 alone do not reproduce it. 3 of 3 runs on stock.
+Tested on drm-tip 7.4.0-rc5 (64148b3cf): with the series, host buffers
+of 1 GiB to 24 GiB (17 runs, including 3 rounds of 8/12/16/24 GiB)
+copy correctly to and from the second GPU with no DMAR errors or
+warnings, and host<->GPU bandwidth is unchanged from 1 to 12 GiB on
+both GPUs. Without it, the second 8 GiB run after boot hung as above.
+Patch 1 was also tested backported to Ubuntu 6.17.0-41. The series
+builds on drm-xe-next with W=1 and CONFIG_DRM_XE_WERROR.
 
-A/B, 3 runs each, stock ttm vs ttm_backup_bytes_avail() returning 0.
-Swap-out (~1.9-2.1M pages) and kswapd scan (~8.7-9.6M) are the same
-in both sets.
+---
+Bagus Hanindhito (2):
+      drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
+      drm/xe: Return the mapping error from xe_dma_buf_map()
 
-                              stock             no backup
-  kswapd xe_bo_move           796/708/1067      0/0/0
-  stalls >=3D 100 ms            5/6/6 (17)        1/0/1 (2)
+ drivers/gpu/drm/xe/xe_dma_buf.c | 33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
+---
+base-commit: 56925d330c59897ce5b2e17d1b958f6dcedd4e23
+change-id: 20261208-xe-dmabuf-segsize-d9dca3fec613
 
-The 2 remaining stalls are the Quickshell bar re-reading its text
-pages from disk, not GPU related. With stock, niri waited 240 ms in
-drm_exec_lock_contended and a Firefox render thread 165 ms in
-drm_exec_lock_obj.
+Best regards,
+--  
+Bagus Hanindhito <hanindhito@bagus.my.id>
 
-kswapd is woken at order 9 from ttm_pool_alloc_page() by the render
-threads themselves (QSGRenderThread, Firefox Renderer), with only 1-67
-free order-9 blocks in the Normal zone and ~20 GiB available. This
-matches your fragmentation-driven reclaim analysis.
 
-I am willing to test the priority series and the fragmentation series
-(or drm-tip) on this machine.
-
-Jes=C3=BAs
