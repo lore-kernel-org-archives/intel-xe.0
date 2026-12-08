@@ -2,86 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82290606A31D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 13:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C47606A682
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 13:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xu7/ToIB
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSuHAidZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3CDDA10F960;
-	Tue,  8 Dec 2026 13:41:13 +0000 (UTC)
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
- [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EAD3B10EAFF
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:50:04 +0000 (UTC)
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bbd2c5931bso4178495e9.2
- for <intel-xe@lists.freedesktop.org>; Tue, 08 Dec 2026 02:50:04 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CAAC110FA55;
+	Tue,  8 Dec 2026 13:41:18 +0000 (UTC)
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com
+ [209.85.221.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 223D510F8F1
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:24:23 +0000 (UTC)
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4a5024b3c28so441386f8f.0
+ for <intel-xe@lists.freedesktop.org>; Tue, 08 Dec 2026 02:24:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796727003; x=1797331803; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:subject:references:cc:to:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=1+NQ/rGWMiTdExNIhHH6U4Y694MuUW+3gV6UoIQlYEs=;
- b=Xu7/ToIByv3adGbiqwVybUwkgV7c+ztS6souOWUlZMWTPHrdxxD1m2Qn+soYLK3Hk4
- nEA7idkxmPHkYw712JoTQeMjWTnol8wHW2jIC8Yn2wb1NCSzF5ztnY5mdpeuRjYfZ0wJ
- XvrFvr7vvy8phmULKY2Ig1RC58jTslV2C/8Qw6gK4rUk9AuOIQZrlhlOKcyE/njLcTH6
- 6bvb/ZuYwx3q7+OcFLNGfOqmEuKJI/qTW1dzGWUhlrD7uqypm11HuS74MHlg9J3Ov6p9
- BEVSVB4TGa5VdhJX/U6Km2NsmFx0Efr0gETcskrNMQgnX4G9luXQsFD2hb5JOE5L6eTw
- 5fww==
+ d=gmail.com; s=20260707; t=1796725461; x=1797330261; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Ye+nTJVyL9ByUUCQIRErWaXdFszm8dzDLCpFr8xWG0I=;
+ b=lSuHAidZiEMuuKBlBYgX5edBVfs7zPSipQpsbY0ULkl6U5Kz0edSBS0LCw7wVHmIOf
+ t79HPaTC/Z7C6kOzt7flPwyFrdgrOWgEAtm7/TyfLmkFluNCe7h3kENKsB651NRlvOr2
+ VrFWBFWlLnl5IPLsyzBYawBBr7y0adC9MACI8121gmWWcVCt0DRUSxkVsv+ZYBaidkmH
+ r8lg5EJjzivg1dHqu/MVvlwnKkmtSjnf0DUXkWOd2YfmqnV5UgwUoajxKluCS5Wusdvo
+ aDejNJfGLbJBkpU2dIiRbGbs7fdZEalQTWgRH8+BF5dmo9Chc6jkKYPtpeZ8UDWBCbEB
+ nBgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796727003; x=1797331803;
- h=content-transfer-encoding:content-type:in-reply-to:content-language
- :from:subject:references:cc:to:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1+NQ/rGWMiTdExNIhHH6U4Y694MuUW+3gV6UoIQlYEs=;
- b=2n11cq8LsKK3ot4tO8C7StBTJUfA2nfpv6m662/0sPHP2NQWFXse+Pu0aqpxM/mYfw
- PoEGa9RqNaJCmlkh+PrTKZeNACDa92bqH8hjyKuUFr/viG7YEju8XVKcN8C6jjooYHqI
- lSP7cePky3aElU5XqPFwpI07Mq5B8BTzHONoy74s8etNIUPOXNkwCZThQf5as40ZPgCj
- CvsOWYdpF/BAEJMkVTLFy0uSTb53vHsrmGM6tw/I6kOQG02Z38izaBEl7TmlBKcN3v6G
- FM0sv/sJIMSEggSmixmXSfFHr6IZPCRTZiljbw3b/KylxfR0zWYHDub1QVLq0DTvsKCo
- gSpA==
+ d=1e100.net; s=20260707; t=1796725461; x=1797330261;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Ye+nTJVyL9ByUUCQIRErWaXdFszm8dzDLCpFr8xWG0I=;
+ b=0Nex7I0OnWIBXV8P+T2fb1qPS+nr3qJkuO4K1JXrdDYu0SrCykfSxwadQKdu9aRf/o
+ dg6HAi45lnF22aSIOavEGOFJOsPt1UQQJ1PMrL8HxOxaiFIDUnhPzuE9iEBtn9ZC2jJj
+ u8K0bMHT9Kxl2ceyGdvEKMueqQsYkA+7aDyDCKN2nEidd/fIoGOVP8wqZ1SCzgHfjQGW
+ u1Gt4AWZn5Vn6HBRxhR9IeyI+eDQm9sujY0J47MS5kzXvZXZcSRs4Rvs/RfidB+C7dHe
+ xjGueHiqL5U6yMWlbEHPoZcX3ylJQc0PXRpqAK4b/e4lTQ0+bZnINxj1EQdyfwFJ41u0
+ 02GQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFK3OS667EeGDCO/p/3GwGc/8uzaopYJCJFUJfQfr9//WVm8roMbe2EHlmckIStH/n6bNCOT34t6Q==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/smBPPXqarziQ9All6xmqaAM1G5xCe2BDSDcxyYtZMKbijz7pu
- ndBdAHDZEnCvfwO/JcyjfVjaLDHKuw0Q06iIQrGLxGCN/94tslKsfMKl
-X-Gm-Gg: AZFdTZeglKKfnWsL7iAy7+ywngnLn91q7WVlPd/w1R36Gv4NHbfaXvlTSGJH6OxPv17
- EMN+uAOnYzVCam2McwjG0+ed//73b1gggszq8c+8XQM08W/qudkPgnXiUU3LBdF1lEWompjLXhk
- DxD7dzctB3wmbqCIWebSQ1x8XghGoK4BwCibGzv5/sFziy40P6zsnYMTiB+A0XW6XwjxSqOUKwM
- uNAVptbnj3AwgSrRKXFENExPX3mln2jquynVOrnrRx0xDJSyAMJbHpFH9qbFFVseQIro7FSinq/
- BiJf33QbmMoZ8gn8iPlP7gRiu++bl22xJMbVa02qZLf3KLE49xfOoB9Tg01fK0xOsXhEuenZ1QT
- RYDkOaVcGn1gMdNolnNBfUJvZAxxoYe5FKpeIUHShgfeMj5kzSFJYhTwahyg1meldKwRKxZcs/v
- xbzevd9SsHyDFHaamlRe+injCsuigzmtEEHeUL/X5VVO61aPcX6oH2+cX2ex34CxJ3pBu7Gy2x7
- zvxRAbszonDcVT/s6qjw1IXTS+5c6TdlC6EcoPdt3qDdCiNsXv4IBDUbr9ordBGagkNJDQ/XMD1
- D6CJIEwkeny+TlctLuSO5IOBYDfWxiXXRfbD0A/MfbJJ3bGfKw==
-X-Received: by 2002:a05:600c:a4b:b0:4a7:8fe8:130c with SMTP id
- 5b1f17b1804b1-4bbeb8d0de5mr250691995e9.28.1796727003078; 
- Tue, 08 Dec 2026 02:50:03 -0800 (PST)
-Received: from [10.21.229.134] ([57.133.151.69])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ad349sm29195239f8f.16.2026.12.08.02.50.02
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2026 02:50:02 -0800 (PST)
-Message-ID: <591ab5a5-53e1-4ece-a470-a7b578214cb0@gmail.com>
-Date: Tue, 8 Dec 2026 11:50:02 +0100
+ AL+hErH9z/fi6yG2K2s2iOFHqMD+3OUcFEETcXRDANF8x4mi/9/2cU5TgoyhS//52WKIsNvHtJMaZtB5Vg==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8BDtghUP6eLrUcXFTTjbjVAOhBSbNS9utUiQOd0z1dz3yy5FNX
+ HcSmYpy/hLg5Pt3nmUWfjmDOLx7+TemdylHZWvHSYl5FuJB7jmg4mBIv
+X-Gm-Gg: AZFdTZfBZOy/cVrC/zFGKBI1nQCnCkuaNPYk/Rmoj1vHt7Avr0ZO+Hy3iYPW5In4dId
+ tP2ecHgD4nTSNHrFVEntR/Ovpu3NOmm/n/WSYuP37UH9om6wxBeuv3cMBoj0bIOX1wAhuJecF4q
+ Ckku0fmiyTQiAA5EDBBKeSBzIrdGYj3JPWl/dyvYCrFfhfFYnIV99LlFTmX0HZqcTi/xj1jEO78
+ jPxe+01F4SvjcMIcckdnR8a7AIeSZ3TwmuLcW5OSwzR/O5h9u2Oj/VJ/l5z5zQPPRT6DiLsGCzt
+ na9JAuLUK4D+2m/PCjucxxcYML9LhAvKeQkeFU6U+IPZgZ1yIS9nbWabm8s07S82lZWlxMG9kcx
+ Z9ZtYuT2zr/xd5uN7BmphDvTFvAZgZNXSBHxHcpWE6EPV/AUh5F36oT8VsM7hfUbhYpZ3wPvRbz
+ lk2T03r6RppCLvX+0CRO0kBgcepjhwAQr4UM3752tu814Hpk5eMNSybMeTqpSeRc6pp7P9vgHsS
+ z2Jf9w80RZqs85TYuky4td/2g0zBa2RLlGdHqrs4TErJpG9dF9dmSV4uFHruKfYIs36LppELVVV
+ a5ftJMPs08mNbJrWUqkKt7JFJqT7ZBC5D1Gf5TP5r9gW903F50dha+P2uQAW
+X-Received: by 2002:a05:600c:4848:b0:4bb:7f4a:63eb with SMTP id
+ 5b1f17b1804b1-4bc06d7f306mr30757685e9.9.1796725461055; 
+ Tue, 08 Dec 2026 02:24:21 -0800 (PST)
+Received: from SheldonCooper ([185.4.35.110]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d172e41d6asm30668196f8f.25.2026.12.08.02.24.20
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 02:24:20 -0800 (PST)
+From: Victor Carreras <vicajilau@gmail.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: Arun R Murthy <arun.r.murthy@intel.com>,
+ Uma Shankar <uma.shankar@intel.com>, imre.deak@intel.com
+Subject: Re: [PATCH 0/3] drm/i915/tc: Ignore a legacy TC port whose PHY never
+ becomes ready
+Date: Tue,  8 Dec 2026 11:24:18 +0100
+Message-ID: <20261208102418.14235-1-vicajilau@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261208-b4-tc_legacy_phy-v1-0-fc9c413a28ed@intel.com>
+References: <20261208-b4-tc_legacy_phy-v1-0-fc9c413a28ed@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: xiaolu.xie@intel.com
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, jani.nikula@linux.intel.com,
- ville.syrjala@linux.intel.com, imre.deak@intel.com,
- Marco Nenciarini <mnencia@kcore.it>
-References: <20261020021714.62573-1-xiaolu.xie@intel.com>
- <20261020110418.1272170-1-xiaolu.xie@intel.com>
- <20261020110418.1272170-1-xiaolu.xie@intel.com>
-Subject: Re: [PATCH v3] drm/i915/dp: clear and restore MSTM_CTRL around MST
- DPMS off/on
-From: Janick Martinez Esturo <janick.martinez.esturo@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261020110418.1272170-1-xiaolu.xie@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 13:41:11 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,31 +88,32 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested v3 on a Dell Pro Precision 7 16 (Panther Lake, xe) with a Dell
-Pro Thunderbolt 4 Smart Dock SD25TB4 (Synaptics VMM9430 MST hub, branch
-OUI 90:cc:24, dock firmware 01.01.17.01, MST 09.04.03), three monitors
-behind the hub (Dell P2722H 1920x1080@60, Lenovo LT2452pwC 1920x1200@60,
-iiyama PL2770QS 2560x1440@165). Kernel 7.3.6 (xanmod) with v3 applied.
-The only change needed for 7.3.6 was the context of the
-intel_dp_mst_verify_dpcd_state() hunk, which still uses
-drm_dp_dpcd_readb().
+On Tue, Dec 08, 2026 at 11:44:49AM +0530, Arun R Murthy wrote:
+> This series marks such a port as having an unavailable PHY, so it is
+> reported as disconnected and no further connect attempts are made:
 
-Without the patch all three monitors stay black after a 15 s DPMS off,
-on both the old (01.01.04.01) and the current dock firmware; only
-replugging the dock's Thunderbolt cable recovers them. With v3, 15 s and
-60 s DPMS off both recover all three monitors. The log shows
-0x111 <- 04 after the last stream is disabled, and 0x111 <- 07,
-POWER_UP_PHY and a LINK_ADDRESS re-probe on wake, with no link retrains.
+Tested the whole series on the MSI Prestige 16 Studio A13VE (RPL-P) from
+the issue, on a 7.3.0 tree with only i915.ko rebuilt, booted with
+drm.debug=0xe and two s2idle suspend/resume cycles:
 
-Details and logs: 
-https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9915
+- At boot, a single "Port G/TC#4: legacy PHY never became ready,
+  ignoring the port (wrong VBT?)" at info level, and no *ERROR*.
+- On each resume, only the debug "timeout waiting for legacy PHY ready".
+- No WARNING, no unclaimed register access, no AUX_USBC4 power well
+  timeout and no TC#4 mode resets.
+- card1-DP-2 stays disconnected.
+- An external monitor on Port D/TC#1 (1920x1200) keeps working across
+  both resumes.
 
-Tested-by: Janick Martinez Esturo <janick.martinez.esturo@gmail.com>
+Tested-by: Victor Carreras <vicajilau@gmail.com>
+
+Thanks,
+Victor
