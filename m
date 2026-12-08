@@ -2,160 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2450B606A330
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 01:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08056606A31D
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 01:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tsr8Bki1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUUz9ajN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD9D310F790;
-	Tue,  8 Dec 2026 01:00:10 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AAFC910F764
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 01:00:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BFDF010EB11;
+	Tue,  8 Dec 2026 01:05:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 192BC10F6E7
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 01:05:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796691605; x=1828227605;
+ t=1796691946; x=1828227946;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=xFu4WgzuNRZMXo8rEbYvf/bxArHeGgft9nsbBA76vj8=;
- b=Tsr8Bki15FiylIDAz98uiMb+/nfXuZ2CvKrAmTyK0pUgTnjPTEtQlQlR
- vxKyunJHPIIu4eCMX41oxjgPSpP6KaL+vEh4+F1hfhRSpIBnoAndNV2qi
- RdbqlTzCrMekqMnbW9qv5HiMg+6mkyIk9XmujgfQwrRj/A9OcysHw932p
- 69o6F74G8UnYHWaTrIFz0wqRU9wSnZAhoC7jVffelrAZU17ZL7wL/Z+y9
- GnEJaEUh/nTJnkNheNgvaHbcJiyI27LUjjKYsUX7FXZRUjgWmWjbSzdQX
- ivG6BwFKKznNvHkzpJBmwMESJ1d37FjQhJso6JCJdGrir35Um7FjBB5ru w==;
-X-CSE-ConnectionGUID: kwrIsH8ZRXa1HvOGyTBJxQ==
-X-CSE-MsgGUID: nMM+nOFBRGWVfKJu/XWk6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5668272"
+ bh=cG16PjhxdZdIL0q88LI1T1VZ0jzZzSBXtlumi+ZV/vA=;
+ b=VUUz9ajNKG8r6CLzdIAZjI4Bz4o8wEQUcpPnhRX7CHfV3vcTRM+opFvF
+ ecF20pdmY2ULjDY7XebK5Lf0F1Va7cEMdc6N9UGoEAsjrpPSbUVlVcZTf
+ +D/Hbtj5HFfmIC+dM9oufs5kJjNjR3CGqzHrqnjaq1B3ihu40dSo8dsDF
+ DY+8iFAn/N/bIQ7tJJDfHr4rmaPiFWCE51FND1YNFwz0SrNkTM7h9warP
+ j9PVMpWpbLmKsk+wJF8yNXAFP1JXIHIJ1hm0y5NX8aq7xaC3R2nAOAJmX
+ vNMSFstns1IIGGbEtGo2Wm8icgab8iS8b4ZN84Tv3ZLirFztMOM3X5NUc w==;
+X-CSE-ConnectionGUID: rQdISV4lSVGAU/maC9+XCw==
+X-CSE-MsgGUID: b6bAB+M5RzGCVxAe0b7/0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5533142"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5668272"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 17:00:04 -0800
-X-CSE-ConnectionGUID: YzovEJT0QWaibHqPP+f7YA==
-X-CSE-MsgGUID: 5U9YeUqXT9yhgs+SiE9QFg==
+   d="scan'208";a="5533142"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 17:05:44 -0800
+X-CSE-ConnectionGUID: 5J1j9DykQLmVyQK7Mqo58Q==
+X-CSE-MsgGUID: 4eoQiURBTVKoF3kKj7NDtQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15363237"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 17:00:04 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+   d="scan'208";a="16813666"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 17:05:43 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 17:00:03 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 7 Dec 2026 17:05:43 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 17:00:03 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.25)
- by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 17:05:43 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.26) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 17:00:03 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 17:05:42 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tBzKx+vX5wGP3rg1nyLo2c4zR0fraVCY0H5a8A+HpO/b/kGEM0OPqlinmKcB7K+3Va/CWLuvgu20aCcwuhT+aI2GQWuHBC/taD+FbBcBvlB3TJtFdxtQHogu979yjDuRailfvCOJ7HWqQgqyaJMRM60E8tnPCWTRwRPu/jfQThbUMTnqMDYxRhWxQFArO9Qea4xtJt2/0+AR+dfl3Umy2aVfPORhMKQmJQgB94D6hnSBNoNJN3gfPTWSmFX2zIzj0IfExWknQdAG+V2MJiKohfT4issdOEQPMcJOOmHe8JL1SIccK5z1WpXlkwaR57cN0UyTcR2eiKX4derdQ8AKsg==
+ b=k42xO2Z8OUnjUaJRVl4SLFjvDfB7fjYEqfCIAWqFhEVnRaoxo1k+iRkgKQ32oLAI3APuzucUy0lC9jH/UVItQR6WwTYmevYuP6QJaQNIwObH8TkmjCxYOszoEaEeI19QR875g8G+xqGpaBQ2h7yn5ixT/6actucQBT1QhwOFwtPtRYKz0I3JuRUnDwv/V5vWS2Cn9UmteECZTtlvk+7m+bY11yeJ1pkEKXXpFjdms9xw9JTsYSIv3q6I4h7Vs1MKIiasnZnkMaGmiSA+Nrjtk+9aulhqzYvIH6m177eFaMQAwvEYUquuX1f+dKXpFYPQErNDWXzL2YlZ/nBGiEOO+g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xFu4WgzuNRZMXo8rEbYvf/bxArHeGgft9nsbBA76vj8=;
- b=eow4ifN2CiKyEpLa7I+5VLZQYa6HZN1VkjfZjq0GgsYX2NWusBdLKd6geCd8NrvA7CuTcHGkUT0VOWVTI0xHDIZtfWyRBqZaBWOqfzxpQZyaucdi56QtDLPHStm309AwnOPypj9BnYd43EFvTuwGNcqJuDa2vBR1mNfImkGToYHvpqcvnP3XHpW0h1/Bpx2S2VfCkjMGmer1xafjGkz1xIrkdoDK+KzhK9VhMgMaL1Bb9sERtdVD8+MEaSMStRlBql1j2E3r8jfIOmA8UwncXoOmo044oRRc4kyNDM8WagVoZ1xEOmHgl1BFqYhCw6IZhkPMJkQDlRjQNddVTiQoBA==
+ bh=cG16PjhxdZdIL0q88LI1T1VZ0jzZzSBXtlumi+ZV/vA=;
+ b=W10PioX+lYXeZAzi++fHsLxJEq9+4VZQYvFwjZh3s+VYJ2cFUidxfhReucDRMRwvLuLigosrSqUip+Yu93UQQ7GBhNHY7RuCeZ1AoBSdCEAfPtMF+52NwowzAfumj8s904L+n2nYpyhFxldhpnpihSow81WE/VNlb4BnJipBH9Fl5Ey4/BRdcKhxyg0/u4aA0GZopLoPZxXYzFg40hIdWkfRiYkcgxeT2m076bgN/iy+L7LYBWLc74oWKHF9F+042te2ym1VaM/Xj0KRB5QiYXtDIDWcbyOmgot9DYK25p22X7jO7orQ6wm4d8NFyJzc29bjgKMG5E+kdgsrwdHoeg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from CO1PR11MB4979.namprd11.prod.outlook.com (2603:10b6:303:99::16)
- by DS0PR11MB7787.namprd11.prod.outlook.com (2603:10b6:8:de::17) with
- Microsoft SMTP Server (version=TLS1_2,
+ by BN9PR11MB5290.namprd11.prod.outlook.com (2603:10b6:408:137::5)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:59:59 +0000
+ 2026 01:05:40 +0000
 Received: from CO1PR11MB4979.namprd11.prod.outlook.com
  ([fe80::ed0a:e4ab:fde6:edcc]) by CO1PR11MB4979.namprd11.prod.outlook.com
  ([fe80::ed0a:e4ab:fde6:edcc%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:59:59 +0000
-Message-ID: <9ce7e56a-5a22-4d85-9127-c8de4709d203@intel.com>
-Date: Mon, 7 Dec 2026 16:59:58 -0800
+ 01:05:40 +0000
+Message-ID: <09158dad-ee71-47e1-9457-93ee0d3ea531@intel.com>
+Date: Mon, 7 Dec 2026 17:05:38 -0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC 11/11] drm/xe/guc: Process VF GuC error state captures
+Subject: Re: [RFC 00/11] Enable GuC log and debug error state capture for VF
 To: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
  <intel-xe@lists.freedesktop.org>
 CC: =?UTF-8?Q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
  =?UTF-8?Q?Piotr_Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 References: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
- <20261204144712.3520695-24-satyanarayana.k.v.p@intel.com>
 Content-Language: en-US
 From: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-In-Reply-To: <20261204144712.3520695-24-satyanarayana.k.v.p@intel.com>
+In-Reply-To: <20261204144712.3520695-13-satyanarayana.k.v.p@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BY3PR05CA0010.namprd05.prod.outlook.com
- (2603:10b6:a03:254::15) To CO1PR11MB4979.namprd11.prod.outlook.com
+X-ClientProxiedBy: BY3PR05CA0004.namprd05.prod.outlook.com
+ (2603:10b6:a03:254::9) To CO1PR11MB4979.namprd11.prod.outlook.com
  (2603:10b6:303:99::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|DS0PR11MB7787:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89b524f1-43d2-4427-6b88-08df54c69550
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|BN9PR11MB5290:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1f6e9a61-8791-4c7a-ecad-08df54c76051
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|22082099003|18002099003|10067099003|261026135527099003|261026121527099003|56012099006|261026130827099003|261026140227099003|261028144727099003|261022115727099003|261021123027099003|261022113327099003|261022105027099003|261022075727099003|261021130227099003|261021121427099003|261021135927099003|261021133027099003|261102123227099003|261009223027099003|261009221727099003|261009223327099003|261009221227099003|261009220027099003|4143699003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: qEq97iO70ccExkqVT26FUA28V+VhovSosgXFhFF9Lk0K04Lniutk3y7+hGaF/zCkwVYgmw+LmiKxo8P6qWE1PdE7EaVxTVIqp9cPvIIAEYPW8oZwu6eeor43VzdIWrTN8lVWRG/TSVmcLonhMAu4GsXsO7rLyUYDjzkF7fmNsPjCEAUutjvOngX5xgHzEu39Gw8DDucD0ALL2o760se741goMdC6WSui0M0vmaXk7drrK8E+K3grv4jMrBrZnNKN9z63WF45N81taw3iIZF1kh/DtV+BOj+qL2S5usMt7n/hz/QXn2Iol+bhlwRIabcN/ejQky8Vm+OUvJ3EW4v95svAdXnY36vh6l1ORywBTKMNpHmIcZmEjKPVV1+WSZy1QXPyb9WI3tWPKspYk8WZbs54NJSIGQwyFHgY/BIIp5LxD6L6YxKpNPV1o1+MkUQ0z47yClo7a2hWhxVGI7ZxE2QAZ2NwnkmabuRkmvvWrdIuwHD1f2s6rqIMOJElvIF1nrcLU5hT48mLdR9AT92v7RKnSgSbbtVHIk6f64SnhUcRXFMUV0RRSZK+aB7YD2SbojFLIByJxv4GjzSKL4WqMnSk0GnX6xx4hVXNdJSDJ2+EwYk3F+xuIhENgWl+4B9YqjkO/FP7nnFalqq7wIRlDyHIXK13qpCQcGux+pDyXTk=
+ ARA:13230040|376014|366016|23010399003|1800799024|5023799004|11063799006|6133799003|22082099003|18002099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|261009221227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 3rB5uSNqFOdGQDmNmVTF35w57jGv7zoVxYjdPzpMqnG+P6oIwUCgPB9qKy0ZnPtkv1yPsoAVt3poLdVoXROEwuHyNu/8zkXEdFKnL8rEC2WGieCrl4kmlvzG0deQ7aFfp/Tn8Rc7eiQwLFfAPwcNKKn1YAbLoMjIc8KSr/LoGIS0RLsW2dskX0PUQvfhiifjVMlzEfmboWMjIl7vzOHThnBz1nDGeYV+tJf67k6lxOzptzi9RClU5O7Luf2HAx15iAWnU++90oCqMUcuJbQ0/Yx5FheGihGA5L1Em7zu1g5lnjebwX5hxfN3ah6SRDmeG7cBmiL1B3MOHG1yWe1d/ithquH87uTN7vX5MdRRZySMUiRCwVfNOea9m4ckmNglMhW5eFfK6zdFBZEyuyJOmXrnKpnReL0ysMCeI2eRi929n+ruxeSYdkCcEViSlNQrhJr9TjCDWxOw/NBUXcmGsbjNcbLJQNBFR5EFnuvrGfHWJUWCFJV+CKvk667v745ImGIVJwFpcpaky9A/jzgdYXUMh8gG56ligl1YDwS242cSoKkt5AJ587icKj1DQwyz8eIqol5OqG61Iq7oysqm/pmwqmsLnqpV0HjWz7w4zCe7yraBjOKhZCFG66rRIamWqovWFDsxeXoalm8kib0TBmMp9YdVbmtkowe0T31PHs8=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4979.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(10067099003)(261026135527099003)(261026121527099003)(56012099006)(261026130827099003)(261026140227099003)(261028144727099003)(261022115727099003)(261021123027099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021130227099003)(261021121427099003)(261021135927099003)(261021133027099003)(261102123227099003)(261009223027099003)(261009221727099003)(261009223327099003)(261009221227099003)(261009220027099003)(4143699003)(11063799006)(6133799003)(3023799007);
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(5023799004)(11063799006)(6133799003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(261009221227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cjVTaXBVTTMzQklnUTVMQjl4K0dKRmdkeTZBdVMvSkY1MlQvMXVaU1o3YmZV?=
- =?utf-8?B?V3ZFTnBqU0hXTVZUN0xuemxRRHZlK0Joa0REd3Z6cVVHc1JmK0FPZlVKSW9E?=
- =?utf-8?B?aVBzUE9jRXdBNkYrY2JMckJsWmNBUys0MjVEUm10UVZSZFZDSS9CMXpFM0d2?=
- =?utf-8?B?aHNuK1VaK3lNV2FKNjdabFpQaE1vSW5zVm04TG1WaVlzTmgyNUJ1Z0hmb00v?=
- =?utf-8?B?cFpJUklFUWJiNWs2K21lelFnRmFhQ3hVZ0lFNzVFOFNlMzU3b1JSM1ZFd1lv?=
- =?utf-8?B?SFlQQVRROHFDYlBvT256c0hFVEhsVERYWnFkYVRqL2F1a0FOQ0ZWUEt0dTVp?=
- =?utf-8?B?Znl3N0EzcjJlSUo1K2cvanpjR0JzN0VRSXVpZFRscjJHUFk2UkRuRk5vY1dP?=
- =?utf-8?B?SzYyZnpSaWFpWEp3ZUxyRUNIVEdJTTBrRmcrYnllZEpyK1UzODhZTTNyMzNi?=
- =?utf-8?B?WHdMa0xwcllETjJBKzZjc0xrV2dtM0p6OE15d1k0VURVK1ZYUG8rMktoU3dj?=
- =?utf-8?B?N2FaaVhMNmNoeWtoWXo4T2E2bTJScHB2aVYrd0RiQi9DcG9EdjNhMDlxZHRl?=
- =?utf-8?B?Nng4VkRSK3ozekl0Y3YyZHBEOEsvalN6c1l3TmszU0dEZXZVWXlNSE45aEFt?=
- =?utf-8?B?bElqaVFSdW5EY0ZVOWlka01PMFZjZXRrNWhQZGc4QTBhaU03RThKK0ZMVExK?=
- =?utf-8?B?S2ljMmovektHZTJwa1RIUFVhZmh1bXFSVzZScTRkZDZZcFhocDZicVkvaUdH?=
- =?utf-8?B?SGFBRTZZbHdUM3pXeFZhRVhPZy9rbGtRM3hvQnF6eUFPOTl0NHZMTWNadkRR?=
- =?utf-8?B?NlZwVWtwNFc4a0Z3UzIxL3J5SHpxYzBpNm9hSWZKT3dWVmE4anhPcWxnY0l6?=
- =?utf-8?B?VDd5M2pzS0JCRlU0UWxySTNReTN0WlQxMDBKa1Q2RldqVnNoOUdMOFY0SXhh?=
- =?utf-8?B?VWEvS0FtcC8vNDZMeTNraHlkaXJUaUFJbnZCaVR6YmRDWjRXTzRXaWFtZno0?=
- =?utf-8?B?OHFaazhOMmZxb3dVZ1ZncmU1RldlZFFMM3dlNEJvWnFFTTVWdTFXR3NkdmNW?=
- =?utf-8?B?dEZhSVllYnBkSUpRcjJtU2lJL2FFQ0p3WWlaTjJRU1JDbEJBZnB2d2E0WitB?=
- =?utf-8?B?ay9HQ3VCdUNQSFNGbXlBUUtLbnZwZllsY3lzclNCSlVwT2xBaS9FUlRteEc1?=
- =?utf-8?B?WjdaZVREclgvcWdGZENHejNRM0k3RXFPTHNrMVNLL09RUU8zcVh2QjRWWkhG?=
- =?utf-8?B?bW1EdnJLbHJVcXFOY3hPZklpMEcrUXFmWHY3bWZwWWg1L1pYU2p1eGxpZ1l5?=
- =?utf-8?B?ejlIL1BsOWxZdVhzNXY1RG03MVVtc2FoTVpzSUZQdGMxS2hSVjlVb3JzRTFF?=
- =?utf-8?B?K2swc0tsVk9sOUZVS3pVUDVCTWpTNnZ6SkVLSWFwdjgwSUVZUm1hZFlLRERy?=
- =?utf-8?B?RnhESlA2U1ExNk5JdGpoVUpScjA3VVZGakZaWVllTDNJa0xpZ1ZBY3U5WWtj?=
- =?utf-8?B?SU1VYWxqcHZNeE1XWXlsY0Q1RG9mWjdKYWE4d01VeVFEOGRvaC9qMkVEQlZy?=
- =?utf-8?B?Y3QxL1NpRldpWTJmTSt6OHJOUlY3bTg1SzFGeVhVeVM3VTNwZFF0YVBMNnZ2?=
- =?utf-8?B?a3AvcGVpbjZoTHBnU3p6eGd3MnZIQUdwbkxveVY1OElOT0ZQbGFCYmFjUTg0?=
- =?utf-8?B?djdvU3orVkdleXVsQWFONm9vdUxvUGJLRml5N1E3YjVQTzU4cWdhbHVyZms3?=
- =?utf-8?B?T3BmVGhqK0VqczJXWHppQVYwd2QzRG5qSExsZzFTN0JBS0VIVWx2RXB3RVM4?=
- =?utf-8?B?Uzk4eitKMGFyVmdQbUdkalJyL3ZWUS9ySEdDZTZPaEVwdXZDWjYybSttYnR4?=
- =?utf-8?B?bUZVeC9yUGJ5em1tWUNsNzdUdS9EdkMvclZVOWFFVERvSUZXUHptZkcvYlJM?=
- =?utf-8?B?NzRKU2xsbUFkZWszVXRCa1d1dnlsY0lzOGJkR1piMitmTkpZcy9XOGVSNHNU?=
- =?utf-8?B?emxTZUJvZlRYRHVDUGg0a1dhV3V2L2F6WURENlpoZFRtV2ZXUGgvQytNek9O?=
- =?utf-8?B?QWVhUXo4R0s5ZDBNTW12ZGhrRisxYXdtSFQ1c0FUSEorSGFiR1VjS3hRTmdQ?=
- =?utf-8?B?a3JNSVlsd1NvNUtIc3pwWXVEOUNSSlFLZ3NTNFFyZE5OR29sZFhwNytIay81?=
- =?utf-8?B?YlRqd29FdXREQk5wZlp2TitjNWNKS3pydER6amQwWXMwVi9VVDFJZ2J0UmxB?=
- =?utf-8?B?YnVUdW43UDM1WjJZa3ZuOEVpVTZTTXNYdmo2algxRDl6UzJ2YTI2c2lVc04r?=
- =?utf-8?B?RDQrSUJEU3hWOXdpRVhmTHFVVXpwMXc3V2xZMyt4dzh3OStxNWg4ckR5dzlN?=
- =?utf-8?Q?lk7bIAiuwDMtYkh0=3D?=
-X-Exchange-RoutingPolicyChecked: P2CLG4D1enGeLX7liciekGabRFCulfbzbA3mTbKMwA9juK/qc9WBvb3QQuTBlOlQTjHZgsjWXO346rayN9vO1Ay7uPZw+Y0y1vO/QsxLtSbYxL8pKvjNO9Dx+tl5+LKr2L1KFkfjZM9b4KRokbR/CfEslsHFmMUw0bNRRUj7je2Ia1QmmHyupkM1NNpKtglvxdhvzPPYBf3wgaLl7KMyGOMqMBCgnvX6K9Xiei1BUuUlJFh7VYpN2xQTNSK3apYBMMHPqI0H/8YO+c64RcbP/N11MdD9ktpuq4qkJCAzQkbk2HP+eDXZGFMZmgTpLyX5mY6qa+dt39kffxUOIf6bAQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89b524f1-43d2-4427-6b88-08df54c69550
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z0xWbmRzSjJNN3dUYzlKZFdKdEdoMXI0SmNWN3kybDUyY0w2NEVmWkh2d3BF?=
+ =?utf-8?B?REIyN1U3by96V2xBWnh2bjRLeGhOT2VCaHMwUnJ4RzV4Z1NPY2ZXdllKV1E0?=
+ =?utf-8?B?c25pVFVYdnRXTmNSaWhNSks2T0ZkMEJiYWEvY2Z0OUxWRHd6VHVYUkdESlpr?=
+ =?utf-8?B?b0lZcit4TFI2RU9oYUJvZ0dkWTN6WVdud0FORTdDUVZOdFRQMnZkeWpyUlNM?=
+ =?utf-8?B?N0pmUXhzemJuckorOHZMVzl0T3BhT0xnems0WUlCNStUdWFxWXlqZ3lQVEFi?=
+ =?utf-8?B?azVJcmRBcjJUVVlhRXF0dVZmbzdZM0tBc3NhV2FXQ3ZjNHFqSElFZ0pOK21x?=
+ =?utf-8?B?SDQzN09QV0htbGJ4MlltZjdmMXNGOXdLYU85eEVTZitZOXdQNzl0dWJtL29o?=
+ =?utf-8?B?V3BoUUlQSE4vbGJRcFB0ZUdqNXhWQTRlRkVLRVZPTjZ1ZHp4UHJlZG5zb01E?=
+ =?utf-8?B?MmxQRU9ZUlBLbG9LQkhxaTArOFlERllXcmZHaGtaWlB3cHhXSktwelRZeXVW?=
+ =?utf-8?B?djZURnN4R2hnVEJuS1dWeUFOV3JyZ0ZkVlRYUmx4ckNLTStLUFVCeW4vNks3?=
+ =?utf-8?B?dFVGVWJERmhoU1kvaUZ1OHBYZlpQRU5QamJyTloxWHpkQnJtdE93SlpIRUZI?=
+ =?utf-8?B?UEVrcDZnZTdYanI2YlIzOFZrakgyT0k5M1RhcFpKY3h3NFlkNk9DeDlqZmRa?=
+ =?utf-8?B?ODFuNXIxc2ZJMHBieG12VnFIOWJhY21XK3Uwc21razlwaVZKQXVRSkJ6Vmty?=
+ =?utf-8?B?eU5MYi94WDlPc1FXNm5zSk5Qd0V2cHVReDloOWVuTEtmcGVXRXVrVkFnUVQr?=
+ =?utf-8?B?QUFDcnA3RE45WllUV3FvcmxwWWJMTmE4Tkc4aFdQOUZraldpTnRFMDQ0R0ZZ?=
+ =?utf-8?B?bC94bHZ2aTlKRUI3cUswVGxkUlQxOEpJL1Z1RHJNVjNTNmp2dEZ6RFhhSFZC?=
+ =?utf-8?B?a3ZFSG5UUkxXbzhvOW9XaUZCcm1TWFRldHhHYjBKaFcwOVord2xzNUxIT3V4?=
+ =?utf-8?B?TWt4c0tzK1ltU3F3d2cwY0NlVG5uOHZjVkN3L2VIRFRLSjJBdXJQaG1uYk0v?=
+ =?utf-8?B?UklsSmwyS0FKaWxneHU3Um9wRkQvT3hxa0lSeGM2WjhoaUdMWUxTdkhJaUQ4?=
+ =?utf-8?B?VWdCRkVkOHd1eWJROUdIUHdvQ0xIVVdkV3RZQ2hpU1JMeDQxZlNEM01nSk42?=
+ =?utf-8?B?TytoYVdHS1pFU3VMSUowakdWaFJJQlE1UUhYODZwblYzYWcvUnNFVmpRV1BX?=
+ =?utf-8?B?Wm11OHZjZ01iZWFKSXNMaTVhRllGR2NLVWRsWFZURkpVc0JGUVdrMVBrNTkv?=
+ =?utf-8?B?WDRyRjkxT1F4SlBFSnlRelRaQ0hPakZPUUxOanppek91VGFPMWtQU3Q1NHBX?=
+ =?utf-8?B?SWZuRVFJYWVnTXFHZG03V2xQcUdDSHFMdERlRmRkWnFKbVFmdk5rbFd1T1E4?=
+ =?utf-8?B?UVFVb3JNU3ptSzR6NTJHbW16bTZteWUwQVRtSDJ5UUhpbUpJdjZzY2EvWnF0?=
+ =?utf-8?B?VEVkUDRPY0xzRUthWHVGV0xSVTYxTmMyVGZiSXhMWE9ZcGtIc01nZjdaMCtH?=
+ =?utf-8?B?K1BsamhUTHNtOFBwa3pIbFJvNWViMVRHQTRlWGJFc2ZkYVBnRUh3SHk5bVY5?=
+ =?utf-8?B?ditKcVdYYmJuZzh5Slg4eWg3eTdEa0hDZFN0bFBCOWVJa2YvSHVvdFg5TFpY?=
+ =?utf-8?B?RzBSK3NlTkFwY0dVNXhSejVwZGRrdHZYejZuZE9obUFEczR0bzZkRm8zKy94?=
+ =?utf-8?B?R0dRelM2RkYvVk1BTVNHSkNJR3lPNXJjaE1oT0srY0JGT3lROTh1c3ZFeEVy?=
+ =?utf-8?B?bGpCRnNacnVhanFVVzU2TDdQcm1GbUc0ZnN5UEc0TnhCUURMWmtyLzhOR0lz?=
+ =?utf-8?B?NTdMeTZFdmpIR3RTanQ4Y0VwSkNiVjFoa2FHTTh6WXkrcWNYUmVmeEt6L0V4?=
+ =?utf-8?B?T0p2cUZvR21IS2RIZ0dLL01Eeno2ZDNubHZ4bUE1SVdqNSsvTlhFaG13OFBV?=
+ =?utf-8?B?dXRTQmR0ZUZubzJ1YndEeS9tNkpWOStXUGhEbCtBWCtsOURodGloaWhkbXN2?=
+ =?utf-8?B?K2pQZXBDdlRheW5UR25HaEFkdi9IKzdmekNWTTVqY3VTUFFTcjdhSWgvd0dX?=
+ =?utf-8?B?bkpLT2Y5WTY1ZTErUFdnaG4yUEUxUVlxQVVHc0F2anRGY3lZQVVPYzhmNFBR?=
+ =?utf-8?B?V2VpZ0hFN3NhU1ZpTGlRRzFOMHdQRUpuSzVVeHQ2a0h5MjUxRzBKazAwdWpU?=
+ =?utf-8?B?NzJZWHB5OVlsK3JrNEhEdFRnK2JBdkZkeTNhbDcxQWJ5bldxTDZMaER1clV4?=
+ =?utf-8?B?WDdmZDdoMmc3amprTXpiYUh6SmpkQW5XaUVzVFpuQ2ZwS1dMWkxabStsZm5Q?=
+ =?utf-8?Q?T5/B3Kmfv56JD2FY=3D?=
+X-Exchange-RoutingPolicyChecked: EjxDtPGauVq0XhbQmOoMsvAiQjybht4nsHh+GG53nSFQ6yCnp2JJ9vUg7kc4fQJQdiilGC/l/DyUHr9wIOJchnOM3/SfqILyi2IgFin6EJJ/xTa1yzEtkYMfFYd0TkbmbpkpVbvGqZX4E3XoFcbZoti0yp8v97PDUa1gC5BYRkNH7pGXLdoaK3Zv9mNR7hbKguvuu26IavFZpTEH6khRgMJdbovb0NfutwMPVWTZYyF1pOiRq5pr3Im2g4iBDFyI4B4q1PRNwzM4fRj3OH4iWkfguWp0nIjl59FeeFMddU0T2qI7KU+yaKbQQgEZTt6vqy7CYmCudn+Yxpn/pKt1Cw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1f6e9a61-8791-4c7a-ecad-08df54c76051
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4979.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:59:59.6307 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 01:05:40.2336 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: I7y6sxOohEO96xKq1nMyQKy2S10mopprucAwki+g8OUflmZbncW3PYGbOxUx/rKO9J3o08u6GhMdFijaXTtZvRFz8bnXfxdBD17Y/BhKoIY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7787
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1hLMqgGGP/jyxnUU5xKQNgAjRpwe0jTYDc7/Jk/AIebiZIZfVLJMyB8LSlraKDjN9w7lvPOs4ZXwZ/uS7vr6tXQt7FwK4ig+N8EfHTls6qA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN9PR11MB5290
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -178,299 +177,85 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 12/4/2026 6:47 AM, Satyanarayana K V P wrote:
-> Process the debug error state capture snapshot received from GuC for a VF.
-> Initialize the capture preallocated nodes for VFs and allow coredump
-> matching and engine snapshot collection to consume captures reported
-> for VF queues.
+> We do not have any infrastructure to debug critical isues from VF. This
+> series adds support to capture guc log and debug error state capture from
+> VF.
+>
+> VF KMD queries sizes of BOs required for GuC log and debug state capture
+> and allocates them accordingly. Then it registers these BOs with the GuC
+> so that the GuC can write log and debug state information into them.
+>
+> GuC log can be queried by user on demand, but debug state capture is
+> typically triggered by specific error events.
+>
+> The GuC version is still unknown where this support will be available but,
+> for now it is assumed the Guc version 70.84.0 supports it which is not
+> correct. The version will be updated once the correct GuC version supporting
+> this feature is known.
+>
+> This series is sent for early review comments and for pre-merge results.
+
+I've left a bunch of high-level comments across the patches, but overall 
+I think that the series could use a bit of shuffling, because there is a 
+decent amount of code added in the early patches without it being used 
+and without any explanation on how it's expected to be used.
+As an example, the init code is added early but only activated in in 
+patch 8 when guc_init_vf is introduced; for this specific case, I'd 
+suggest to rework the order so that guc_init_vf is introduced first 
+without doing anything new and then when VF support is added for the new 
+features you can add the call to guc_init_vf  in that same patch. More 
+generally, I'd suggest to either add the code when it is used or to add 
+better explanations on how it is expected to be used.
+
+Daniele
+
 >
 > Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 > Cc: Michał Winiarski <michal.winiarski@intel.com>
 > Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 > Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-> ---
->   drivers/gpu/drm/xe/abi/guc_log_abi.h | 97 +++++++++++++++++++++++++++-
->   drivers/gpu/drm/xe/xe_devcoredump.c  |  4 ++
->   drivers/gpu/drm/xe/xe_guc_capture.c  | 76 +++++++++++++++++++---
->   3 files changed, 168 insertions(+), 9 deletions(-)
 >
-> diff --git a/drivers/gpu/drm/xe/abi/guc_log_abi.h b/drivers/gpu/drm/xe/abi/guc_log_abi.h
-> index fbf212d59a40..58706b0e80c4 100644
-> --- a/drivers/gpu/drm/xe/abi/guc_log_abi.h
-> +++ b/drivers/gpu/drm/xe/abi/guc_log_abi.h
-> @@ -9,7 +9,7 @@
->   #include <linux/types.h>
->   
->   /**
-> - * DOC: GuC Log buffer Layout
-> + * DOC: GuC Log buffer Layout for native / PF
->    *
->    * The in-memory log buffer layout is as follows::
->    *
-> @@ -42,6 +42,44 @@
->    *  +===============================+ Total: GUC_LOG_SIZE
->    */
->   
-> +/**
-> + * DOC: GuC Log buffer and capture dump state Layout for VF
-> + *
-> + * The in-memory log buffer layout is as follows::
-> + *
-> + *  +===============================+	      0000h
-> + *  |       Debug state header      |		^
-> + *  +-------------------------------+ 32B	|
-> + *  |                               |           |
-> + *  |           Reserved            |		4KB
-> + *  |                               |           |
-> + *  |                               |		v
-> + *  +===============================+ <--- EVENT_DATA_OFFSET
-> + *  |                               |		^
-> + *  |                               |		|
-> + *  |                               |		|
-> + *  |     Event logs(raw data)      | EVENT_DATA_BUFFER_SIZE
-> + *  |                               |		|
-> + *  |                               |		|
-> + *  |                               |		v
-> + *  +===============================+ Total: GUC_LOG_SIZE
-> + *
-> + *  +===============================+	      0000h
-> + *  |    Crash dump state header    |		^
-> + *  +-------------------------------+ 32B	|
-> + *  |                               |		|
-> + *  |            Reserved           |		4KB
-> + *  |                               |		|
-> + *  |                               |		v
-> + *  +===============================+ <--- STATE_CAPTURE_OFFSET
-> + *  |                               |		^
-> + *  |                               |		|
-> + *  | Error state capture(raw data) | STATE_CAPTURE_BUFFER_SIZE
-> + *  |                               |		|
-> + *  |                               |		v
-> + *  +===============================+ Total: STATE_CAPTURE_SIZE
-> + */
-> +
->   /* GuC logging buffer types */
->   enum guc_log_type {
->   	GUC_LOG_TYPE_EVENT_DATA,
-> @@ -106,4 +144,61 @@ struct guc_log_buffer_state {
->   	u32 version;
->   } __packed;
->   
-> +/**
-> + * struct guc_debug_snapshot_buffer_state_vf - guc debug capture snapshot
-> + *
-> + * Below state structure is used for coordination of retrieval of debug state
-> + * capture of debug state from GuC firmware. This is a circular buffer where
-> + * start_ptr points to the oldest valid byte and end_ptr points to one past
-> + * the newest valid byte. In case if the buffer has wrapped around, wrap_offset
-> + * indicates the byte offset one past the last valid byte before the wraparound.
-> + * The flags field indicates whether the buffer is full or if an overflow has
-> + * occurred. The log_entry_version field indicates the version of the log entry
-> + * format.
-> + */
-> +struct guc_debug_snapshot_buffer_state_vf {
-> +	/** @marker: buffer state start marker */
-> +	u32 marker[2];
-> +	/** @version: The version of the this structure */
-> +	struct version {
-> +		/** @version.minor: Minor version number  */
-> +		u32 minor:8;
-> +		/** @version.major: Major version number */
-> +		u32 major:8;
-> +		/** @version.reserved: Reserved for future use */
-> +		u32 reserved:16;
-> +	} __packed version;
-> +	/**
-> +	 * @start_ptr: Byte offset of the first (oldest) valid byte of data
-> +	 * in the data region.
-> +	 */
-> +	u32 start_ptr;
-> +	/**
-> +	 * @end_ptr: Byte offset one past the last (newest) valid byte of data
-> +	 * in the data region.
-> +	 */
-> +	u32 end_ptr;
-> +	/** @size: Log buffer size in bytes */
-> +	u32 size;
-> +	/**
-> +	 * @wrap_offset: wraparound offset.
-> +	 * Byte offset one past the last valid byte of data before a wraparound.
-> +	 * If start_ptr >= end_ptr, the valid data is [start_ptr, wrap_offset)
-> +	 * followed by [0, end_ptr).
-> +	 */
-> +	u32 wrap_offset;
-> +	/**
-> +	 * @flags: Buffer full or overflow.
-> +	 * full: When set, start_ptr == end_ptr means the region is full.
-> +	 * When clear, start_ptr == end_ptr means the region is empty.
-> +	 * overflow: When set, unread data was overwritten before the snapshot
-> +	 * was taken, so data has been lost.
-> +	 */
-> +	u32 flags;
-> +#define	GUC_LOG_BUFFER_STATE_FULL	BIT(0)
-> +#define	GUC_LOG_BUFFER_STATE_OVERFLOW	BIT(1)
-> +	/** @log_entry_version: The Guc-Log-Entry format version */
-> +	u32 log_entry_version;
-> +} __packed;
-> +
->   #endif
-> diff --git a/drivers/gpu/drm/xe/xe_devcoredump.c b/drivers/gpu/drm/xe/xe_devcoredump.c
-> index 7634246d7725..c9768842c643 100644
-> --- a/drivers/gpu/drm/xe/xe_devcoredump.c
-> +++ b/drivers/gpu/drm/xe/xe_devcoredump.c
-> @@ -678,6 +678,10 @@ static void devcoredump_snapshot(struct xe_devcoredump *coredump,
->   
->   	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FORCEWAKE_ALL);
->   
-> +	/* We need request GuC log and keep it ready in the buffer */
-> +	if (xe_guc_log_vf_supported(&guc->log))
-> +		xe_guc_log_vf_request_snapshot(&guc->log);
-
-What happens if a user dumps the debugfs after this completes? If the 
-GuC starts overwriting the buffer we might get inconsistent data.
-
-> +
->   	cookie = dma_fence_begin_signalling();
->   
->   	other_gt = gt->tile->media_gt == gt ? gt->tile->primary_gt
-> diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_guc_capture.c
-> index 7e3b1bb23433..45bbc7cd4893 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_capture.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
-> @@ -1151,6 +1151,8 @@ guc_capture_log_remove_bytes(struct xe_guc *guc, struct __guc_capture_bufstate *
->   {
->   #define GUC_CAPTURE_LOG_BUF_COPY_RETRY_MAX	3
->   
-> +	struct iosys_map *src = IS_SRIOV_VF(guc_to_xe(guc)) ?
-> +		&guc->ads.bo->vmap : &guc->log.bo->vmap;
->   	int fill_size = 0, tries = GUC_CAPTURE_LOG_BUF_COPY_RETRY_MAX;
->   	int copy_size, avail;
->   
-> @@ -1175,7 +1177,7 @@ guc_capture_log_remove_bytes(struct xe_guc *guc, struct __guc_capture_bufstate *
->   
->   		/* Only copy to u32 aligned data */
->   		copy_size = avail < bytes_needed ? avail - misaligned : bytes_needed;
-> -		xe_map_memcpy_from(guc_to_xe(guc), out + fill_size, &guc->log.bo->vmap,
-> +		xe_map_memcpy_from(guc_to_xe(guc), out + fill_size, src,
->   				   buf->data_offset + buf->rd, copy_size);
->   		buf->rd += copy_size;
->   		fill_size += copy_size;
-> @@ -1581,6 +1583,60 @@ static void __guc_capture_process_output(struct xe_guc *guc)
->   	__guc_capture_flushlog_complete(guc);
->   }
->   
-> +static void guc_capture_process_output_vf(struct xe_guc *guc)
-> +{
-> +	struct guc_debug_snapshot_buffer_state_vf log_buf_state_local;
-> +	struct xe_uc *uc = container_of(guc, typeof(*uc), guc);
-> +	struct __guc_capture_bufstate buf;
-> +	u32 log_buf_state_offset;
-> +	u32 src_data_offset;
-> +	int ret;
-> +
-> +	log_buf_state_offset = 0;
-
-This is set to zero and never changed. Do we actually need a variable 
-for it?
-
-> +	src_data_offset = XE_GUC_LOG_EVENT_DATA_OFFSET;
-> +
-> +	/*
-> +	 * Make a copy of the state structure, inside GuC log buffer
-> +	 * (which is uncached mapped), on the stack to avoid reading
-> +	 * from it multiple times.
-> +	 */
-> +	xe_map_memcpy_from(guc_to_xe(guc), &log_buf_state_local, &guc->ads.bo->vmap,
-> +			   log_buf_state_offset, sizeof(struct guc_debug_snapshot_buffer_state_vf));
-> +
-> +	xe_gt_dbg(guc_to_gt(guc),
-> +		  "vf log-state: markers = 0x%08x,0x%08x ver = %u.%u start = 0x%08x end = 0x%08x\n",
-> +		  log_buf_state_local.marker[0], log_buf_state_local.marker[1],
-> +		  log_buf_state_local.version.major, log_buf_state_local.version.minor,
-> +		  log_buf_state_local.start_ptr, log_buf_state_local.end_ptr);
-> +	xe_gt_dbg(guc_to_gt(guc),
-> +		  "size = 0x%08x wrap = 0x%08x flags = 0x%08x logver = 0x%08x\n",
-> +		  log_buf_state_local.size, log_buf_state_local.wrap_offset,
-> +		  log_buf_state_local.flags, log_buf_state_local.log_entry_version);
-
-This seems a bit too much debug info
-
-> +
-> +	/* Overflow and full count are for the dump parser. */
-> +	xe_gt_dbg(guc_to_gt(guc), "vf log-state: overflow = %lu full = %lu\n",
-> +		  FIELD_GET(GUC_LOG_BUFFER_STATE_FULL, log_buf_state_local.flags),
-> +		  FIELD_GET(GUC_LOG_BUFFER_STATE_OVERFLOW, log_buf_state_local.flags));
-> +
-> +	buf.size = log_buf_state_local.size;
-> +	buf.rd = log_buf_state_local.start_ptr;
-> +	buf.wr = log_buf_state_local.end_ptr;
-> +	buf.data_offset = src_data_offset;
-> +
-> +	if (!xe_guc_read_stopped(guc)) {
-> +		do {
-> +			ret = guc_capture_extract_reglists(guc, &buf);
-> +			if (ret && ret != -ENODATA)
-> +				xe_gt_dbg(guc_to_gt(guc), "Capture extraction failed:%d\n", ret);
-> +		} while (ret >= 0);
-> +	}
-> +
-> +	/* Make start_ptr same as end_ptr */
-> +	xe_map_wr(guc_to_xe(guc), &guc->ads.bo->vmap,
-> +		  log_buf_state_offset + offsetof(struct guc_debug_snapshot_buffer_state_vf,
-> +						  start_ptr), u32, log_buf_state_local.end_ptr);
-> +}
-> +
->   /*
->    * xe_guc_capture_process - Process GuC register captured data
->    * @guc: The GuC object
-> @@ -1593,7 +1649,14 @@ static void __guc_capture_process_output(struct xe_guc *guc)
->    */
->   void xe_guc_capture_process(struct xe_guc *guc)
->   {
-> -	if (guc->capture)
-> +	if (!guc->capture) {
-> +		xe_gt_warn(guc_to_gt(guc), "GuC capture not initialized\n");
-> +		return;
-> +	}
-> +
-> +	if (IS_SRIOV_VF(guc_to_xe(guc)))
-> +		guc_capture_process_output_vf(guc);
-> +	else
->   		__guc_capture_process_output(guc);
->   }
->   
-> @@ -2024,9 +2087,6 @@ xe_guc_capture_get_matching_and_lock(struct xe_exec_queue *q)
->   	if (!xe_device_uc_enabled(xe))
->   		return NULL;
->   
-> -	if (IS_SRIOV_VF(xe))
-> -		return NULL;
-> -
->   	ss = &xe->devcoredump.snapshot;
->   	if (ss->matched_node && ss->matched_node->source == XE_ENGINE_CAPTURE_SOURCE_GUC)
->   		return ss->matched_node;
-> @@ -2079,9 +2139,6 @@ xe_engine_snapshot_capture_for_queue(struct xe_exec_queue *q)
->   	enum xe_hw_engine_id id;
->   	u32 adj_logical_mask = q->logical_mask;
->   
-> -	if (IS_SRIOV_VF(xe))
-> -		return;
-> -
->   	for_each_hw_engine(hwe, q->gt, id) {
->   		if (hwe->class != q->hwe->class ||
->   		    !(BIT(hwe->logical_instance) & adj_logical_mask)) {
-> @@ -2175,6 +2232,9 @@ int xe_guc_capture_init(struct xe_guc *guc)
->   	INIT_LIST_HEAD(&guc->capture->outlist);
->   	INIT_LIST_HEAD(&guc->capture->cachelist);
->   
-> +	if (IS_SRIOV_VF(guc_to_xe(guc)))
-> +		guc_capture_create_prealloc_nodes(guc);
-
-This could use a comment to explain why we're doing this here.
-
-Daniele
-
-> +
->   	return 0;
->   }
->   
+> Satyanarayana K V P (11):
+>    drm/xe/pf: Allow VF access to GuC timestamp registers
+>    drm/xe/vf: Enable VF debug logging only on supported GUC versions
+>    drm/xe/guc: Add KLV definitions for GuC log and debug state capture
+>    drm/xe/pf: Enable VF debug logging only on supported GUC versions
+>    drm/xe/pf: Enable VF Guc log and debug state capture
+>    drm/xe/vf: Query and allocate VF GuC log and debug capture buffers
+>    drm/xe/vf: Register VF GuC log and debug state capture buffers
+>    drm/xe/vf: Initialize GuC logging buffers during GuC setup
+>    drm/xe/guc: Register VF-accessible registers for error capture
+>    drm/xe/guc: Handle GuC debug state capture notifications for VF
+>    drm/xe/guc: Process VF GuC error state captures
+>
+>   drivers/gpu/drm/xe/abi/guc_actions_abi.h    |   4 +
+>   drivers/gpu/drm/xe/abi/guc_klvs_abi.h       |  56 +++++-
+>   drivers/gpu/drm/xe/abi/guc_log_abi.h        |  97 ++++++++-
+>   drivers/gpu/drm/xe/xe_devcoredump.c         |   4 +
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf.c         |  15 ++
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c  |  30 +++
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h  |   4 +
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_helpers.h |  15 ++
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c |   2 +
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h   |  11 ++
+>   drivers/gpu/drm/xe/xe_gt_sriov_vf.c         |  72 +++++++
+>   drivers/gpu/drm/xe/xe_gt_sriov_vf.h         |   7 +
+>   drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h   |  12 ++
+>   drivers/gpu/drm/xe/xe_guc.c                 |  72 ++++++-
+>   drivers/gpu/drm/xe/xe_guc_ads.c             |  71 ++++++-
+>   drivers/gpu/drm/xe/xe_guc_ads.h             |   2 +
+>   drivers/gpu/drm/xe/xe_guc_capture.c         | 162 ++++++++++++++--
+>   drivers/gpu/drm/xe/xe_guc_capture.h         |   1 +
+>   drivers/gpu/drm/xe/xe_guc_ct.c              |   7 +
+>   drivers/gpu/drm/xe/xe_guc_debugfs.c         |  35 ++++
+>   drivers/gpu/drm/xe/xe_guc_log.c             | 205 +++++++++++++++++++-
+>   drivers/gpu/drm/xe/xe_guc_log.h             |   6 +
+>   drivers/gpu/drm/xe/xe_guc_log_types.h       |   6 +
+>   drivers/gpu/drm/xe/xe_sriov_pf_provision.c  |  22 +++
+>   drivers/gpu/drm/xe/xe_sriov_vf.c            |  31 +++
+>   drivers/gpu/drm/xe/xe_sriov_vf.h            |   2 +
+>   drivers/gpu/drm/xe/xe_sriov_vf_types.h      |   9 +
+>   drivers/gpu/drm/xe/xe_uc.c                  |  10 +
+>   28 files changed, 939 insertions(+), 31 deletions(-)
+>
 
