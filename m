@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB58606A32F
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 18:18:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkaOSyX6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EB2606A32F
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 18:25:52 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF90710E2F0;
-	Tue,  8 Dec 2026 18:18:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6AA5E10E2F0
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 18:18:23 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 14A97400D2;
- Tue,  8 Dec 2026 18:18:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6C61F0092B;
- Tue,  8 Dec 2026 18:18:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796753903;
- bh=in1/wzoVKlr1EYNl4bPu+hSSydwW81/VMvgpATbQErw=;
- h=Date:From:To:Cc:Subject:In-Reply-To;
- b=IkaOSyX6bpC1vNk2C/c2DqN/kBzZH266F0OVcdFhpkdzIwb+vpvmo7NXi8m6C6qml
- v6m9qO+DWH76dhykq72+qPhRo3hIUHlJgBxdKWZSBftKK5NhEfooBNwXMui8Ok6oBQ
- 6p1ZcY4W3z5SAR7/otq4eDRztTvQ2qD3P7OKz6WFMTmFJVsZy4DdjFQLEIxYo2rjwG
- PGs0wLUwofxDvzp2zh2qA2S9R1GW6hCDP1DB8wgdp/gN0UIyJbXT1dTUshuTB7c2Qo
- uu98XgI6AJsBu5G9PA1H2nhpWVXbab/Rlb020fldo8iWg2OTu6t31GSD8J0xxQGs2R
- bBaU+vr51z9LQ==
-Date: Tue, 8 Dec 2026 12:18:21 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Soham Purkait <soham.purkait@intel.com>
-Cc: intel-xe@lists.freedesktop.org, riana.tauro@intel.com,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1710D10FD73;
+	Tue,  8 Dec 2026 18:25:52 +0000 (UTC)
+X-Greylist: delayed 500 seconds by postgrey-1.36 at gabe;
+ Tue, 08 Dec 2026 18:25:50 UTC
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net
+ [144.76.133.104])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC03810FD89
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 18:25:50 +0000 (UTC)
+Received: from h08.hostsharing.net (h08.hostsharing.net
+ [IPv6:2a01:37:1000::53df:5f1c:0])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+ client-signature ECDSA (secp384r1) client-digest SHA384)
+ (Client CN "*.hostsharing.net",
+ Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+ by mailout3.hostsharing.net (Postfix) with ESMTPS id DF948E98;
+ Tue, 08 Dec 2026 19:17:28 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+ id 9888060B481A; Tue,  8 Dec 2026 19:17:28 +0100 (CET)
+Date: Tue, 8 Dec 2026 19:17:28 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Riana Tauro <riana.tauro@intel.com>
+Cc: linux-pci@vger.kernel.org, helgaas@kernel.org, dave.jiang@intel.com,
  anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
- badal.nilawar@intel.com, raag.jadav@intel.com, rodrigo.vivi@intel.com
-Subject: Re: [PATCH 1/2] drm/xe/ras: Add RAS config command to downgrade AER
- uncorrectable internal error
-Message-ID: <20261208181821.GA1574150@bhelgaas>
+ mattc@purestorage.com, sathyanarayanan.kuppuswamy@linux.intel.com,
+ yurypm@arista.com, terry.bowman@amd.com,
+ intel-xe@lists.freedesktop.org, raag.jadav@intel.com,
+ badal.nilawar@intel.com, soham.purkait@intel.com
+Subject: Re: [PATCH] PCI/AER: Make pcie_aer_is_native() a static inline helper
+Message-ID: <axhJuHMLe_0HH_1v@wunner.de>
+References: <20261207053236.250114-2-riana.tauro@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261203174452.1398280-5-soham.purkait@intel.com>
+In-Reply-To: <20261207053236.250114-2-riana.tauro@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,258 +51,55 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 11:14:51PM +0530, Soham Purkait wrote:
-> From: Riana Tauro <riana.tauro@intel.com>
+On Mon, Dec 07, 2026 at 11:02:37AM +0530, Riana Tauro wrote:
+> Commit 49f776724e64 ("PCI/AER: Export pcie_aer_is_native()") exported
+> pcie_aer_is_native() to the "CXL" symbol namespace so that the CXL
+> driver could check whether the operating system owns AER.
 > 
-> The driver downgrades the AER uncorrectable internal error severity of the
-> upstream switch port (USP) to non-fatal, so that errors can be handled
-> by the driver. This is done by writing the AER registers of the USP
-> directly, which is only allowed when the OS has native control of AER.
+> After the rework in [1], the helper is a trivial wrapper around the
+> native_aer flag of the host bridge. There is now a use case outside of
+> CXL: Xe driver needs to check whether the OS owns AER before programming
+> the AER registers of a device directly [2].  Requiring such drivers to
+> import the CXL symbol namespace for a generic PCI check is not
+> appropriate.
 > 
-> The OS does not have native control of AER when the platform uses firmware
-> first error handling or when native AER is disabled (pcie_ports=compat).
-> In these cases the driver cannot program the USP AER registers, so request
-> the firmware to downgrade the error instead.
+> As suggested by Lukas Wunner in [1], move the helper to <linux/aer.h> as a
+> static inline bool function so that any driver can use it without a
+> namespaced export.
 
-IIUC the first "firmware" refers to platform firmware (doing
-firmware-first error handling), while the second "firmware" refers to
-something on the GPU itself, which is a little bit confusing.
+Code change itself looks fine to me, but commit message could be
+a little more precise:
 
-> The firmware provides a generic configuration command to get or set
-> firmware owned RAS configuration settings. Add support for this
-> configuration command and use it to request the firmware to downgrade the
-> severity when the OS does not have native control of AER.
+It refers to a pending series to explain that the xe driver needs to
+modify AER registers, but more relevant than the pending series is
+upstream commit 7d8c45885481.  So linking to that pending series seems
+confusing.  Also, instead of references in square brackets, just
+add a Link: tag at the bottom of the commit message.
 
-I guess the *GPU* firmware provides the configuration command
-(XE_SYSCTRL_CMD_RAS_CONFIG) and does the downgrade?
+How about something like the below?
 
-In "firmware owned RAS settings", I don't know if that's platform
-firmware like BIOS or the GPU firmware.
+-- >8 --
 
-In the "!pcie_aer_is_native()" case (e.g., firmware-first handling),
-does XE_SYSCTRL_CMD_RAS_CONFIG change the architected AER
-PCI_ERR_UNCOR_SEVER and PCI_ERR_UNCOR_MASK registers internally?  If
-we read them later with lspci, do we see them changed?  If so, it
-sounds like this breaks the _OSC-based BIOS expectation that it should
-be able to see and log all errors.
+Commit 7d8c45885481 ("drm/xe/xe_ras: Initialize Uncorrectable AER
+Registers") amended the xe driver to unmask Uncorrectable Internal Errors
+in the AER Extended Capability and change their severity.
 
-If XE_SYSCTRL_CMD_RAS_CONFIG *doesn't* change the AER registers but
-instead prevents internal errors from ever being reported as AER
-errors and generating ERR_FATAL or ERR_NONFATAL Messages, I don't
-understand why you would need to check pcie_aer_is_native().  It seems
-like you would just do that unconditionally.
+The driver should only do that if the platform has granted AER control to
+the operating system (PCI Firmware r3.3 sec 4.5.1 table 4-6 bit 3).  But
+the helper to check for AER control, pcie_aer_is_native(), is confined to
+the CXL namespace and thus unusable by the xe driver.
 
-> Signed-off-by: Riana Tauro <riana.tauro@intel.com>
-> ---
->  drivers/gpu/drm/xe/xe_ras.c                   | 65 +++++++++++++++++++
->  drivers/gpu/drm/xe/xe_ras_types.h             | 58 +++++++++++++++++
->  drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  2 +
->  3 files changed, 125 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index 9415e4f45b80..a4bdd6f8125f 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
-> @@ -3,6 +3,7 @@
->   * Copyright © 2026 Intel Corporation
->   */
->  
-> +#include <linux/aer.h>
->  #include <linux/bitfield.h>
->  
->  #include <generated/xe_device_wa_oob.h>
-> @@ -496,17 +497,80 @@ static void get_offline_list(struct xe_device *xe)
->  			      &response, sizeof(response), &response.common, false);
->  }
->  
-> +static inline const char *action_to_str(enum xe_ras_config_action action)
-> +{
-> +	return action == XE_RAS_CONFIG_ACTION_GET ? "get" : "set";
-> +}
-> +
-> +static int ras_config(struct xe_device *xe, enum xe_ras_config config,
-> +		      enum xe_ras_config_action action)
-> +{
-> +	struct xe_sysctrl_mailbox_command command = {0};
-> +	struct xe_ras_config_response response = {0};
-> +	struct xe_ras_config_request request = {0};
-> +	size_t len;
-> +	int ret;
-> +
-> +	request.config = config;
-> +	request.action = action;
-> +
-> +	xe_sysctrl_create_command(&command, XE_SYSCTRL_GROUP_GFSP, XE_SYSCTRL_CMD_RAS_CONFIG,
-> +				  &request, sizeof(request), &response, sizeof(response));
-> +
-> +	guard(xe_pm_runtime)(xe);
-> +	ret = xe_sysctrl_send_command(&xe->sc, &command, &len);
-> +	if (ret) {
-> +		xe_err(xe, "sysctrl: failed to %s config %u: %d\n", action_to_str(action), config,
-> +		       ret);
-> +		return ret;
-> +	}
-> +
-> +	if (len != sizeof(response)) {
-> +		xe_err(xe, "sysctrl: unexpected %s config response length %zu (expected %zu)\n",
-> +		       action_to_str(action), len, sizeof(response));
-> +		return -EIO;
-> +	}
-> +
-> +	ret = ras_status_to_errno(response.status);
-> +	if (ret) {
-> +		xe_err(xe, "sysctrl: %s config command failed with status %#x\n",
-> +		       action_to_str(action), response.status);
-> +		return ret;
-> +	}
-> +
-> +	if (response.size)
-> +		xe_dbg(xe, "[RAS]: %s config %u, data (%u bytes): %*ph\n",
-> +		       action_to_str(response.action), response.config, response.size,
-> +		       (int)min(response.size, sizeof(response.data)), response.data);
-> +
-> +	return 0;
-> +}
-> +
->  static void ras_usp_aer_init(struct xe_device *xe)
->  {
->  	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
-> +	enum xe_ras_config config;
->  	struct pci_dev *usp;
->  	u16 aer_cap;
->  	u32 status;
-> +	int ret;
->  
->  	usp = xe_pci_get_usp_dev(pdev);
->  	if (!usp)
->  		return;
->  
-> +	if (!pcie_aer_is_native(usp)) {
-> +		config = XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL;
-> +
-> +		ret = ras_config(xe, config, XE_RAS_CONFIG_ACTION_SET);
-> +		if (ret)
-> +			return;
-> +
-> +		/* Read the configuration */
-> +		ras_config(xe, config, XE_RAS_CONFIG_ACTION_GET);
-> +		return;
-> +	}
-> +
->  	aer_cap = pci_find_ext_capability(usp, PCI_EXT_CAP_ID_ERR);
->  	if (!aer_cap) {
->  		dev_warn(&usp->dev, "AER capability unavailable\n");
-> @@ -541,6 +605,7 @@ static void ras_usp_aer_init(struct xe_device *xe)
->  	pci_save_state(usp);
->  	dev_dbg(&usp->dev, "Uncorrectable Internal Errors downgraded and unmasked\n");
->  }
-> +MODULE_IMPORT_NS("CXL");
->  
->  static void ras_send_error_event(struct xe_device *xe, u8 severity, u8 component)
->  {
-> diff --git a/drivers/gpu/drm/xe/xe_ras_types.h b/drivers/gpu/drm/xe/xe_ras_types.h
-> index 02d5a15f8c16..d8bd6592e19a 100644
-> --- a/drivers/gpu/drm/xe/xe_ras_types.h
-> +++ b/drivers/gpu/drm/xe/xe_ras_types.h
-> @@ -60,6 +60,30 @@ enum xe_ras_recovery_action {
->  	XE_RAS_RECOVERY_ACTION_MAX
->  };
->  
-> +/**
-> + * enum xe_ras_config_action - Action requested for a config
-> + *
-> + * @XE_RAS_CONFIG_ACTION_GET: Get the current state of the config
-> + * @XE_RAS_CONFIG_ACTION_SET: Set the config
-> + * @XE_RAS_CONFIG_ACTION_MAX: Max action value
-> + */
-> +enum xe_ras_config_action {
-> +	XE_RAS_CONFIG_ACTION_GET = 0,
-> +	XE_RAS_CONFIG_ACTION_SET,
-> +	XE_RAS_CONFIG_ACTION_MAX
-> +};
-> +
-> +/**
-> + * enum xe_ras_config - RAS configuration options
-> + *
-> + * @XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL: Downgrade USP AER Uncorrectable Internal Error
-> + * @XE_RAS_CONFIG_MAX: Max config value
-> + */
-> +enum xe_ras_config {
-> +	XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL = 0x01,
-> +	XE_RAS_CONFIG_MAX
-> +};
-> +
->  /**
->   * struct xe_ras_error_common - Error fields that are common across all products
->   */
-> @@ -526,6 +550,40 @@ struct xe_ras_set_health_response {
->  	u32 reserved1[2];
->  } __packed;
->  
-> +/**
-> + * struct xe_ras_config_request - Request structure for RAS configuration
-> + */
-> +struct xe_ras_config_request {
-> +	/** @config: Config id, see &enum xe_ras_config */
-> +	u16 config;
-> +	/** @action: Action to perform, see &enum xe_ras_config_action */
-> +	u8 action;
-> +	/** @reserved: Reserved for future use */
-> +	u8 reserved;
-> +	/** @size: Bytes valid in the payload */
-> +	u32 size;
-> +	/** @data: Payload */
-> +	u32 data[16];
-> +} __packed;
-> +
-> +/**
-> + * struct xe_ras_config_response - Response structure for RAS configuration
-> + */
-> +struct xe_ras_config_response {
-> +	/** @status: Status of config operation */
-> +	u32 status;
-> +	/** @config: Config id from request, see &enum xe_ras_config */
-> +	u16 config;
-> +	/** @action: Action that was performed, see &enum xe_ras_config_action */
-> +	u8 action;
-> +	/** @reserved: Reserved for future use */
-> +	u8 reserved;
-> +	/** @size: Bytes valid in the payload */
-> +	u32 size;
-> +	/** @data: Payload */
-> +	u32 data[16];
-> +} __packed;
-> +
->  /* Device structures */
->  
->  /**
-> diff --git a/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h b/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h
-> index 50b1d9abaf1f..cf75c21fffa1 100644
-> --- a/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h
-> +++ b/drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h
-> @@ -38,6 +38,7 @@ enum xe_sysctrl_group {
->   * @XE_SYSCTRL_CMD_GET_HEALTH: Retrieve gpu health
->   * @XE_SYSCTRL_CMD_SET_HEALTH: Set gpu health
->   * @XE_SYSCTRL_CMD_GET_INFO_QUEUE: Retrieve a chunk of info queue data
-> + * @XE_SYSCTRL_CMD_RAS_CONFIG: Get or set FW RAS configuration
->   */
->  enum xe_sysctrl_gfsp_cmd {
->  	XE_SYSCTRL_CMD_GET_SOC_ERROR		= 0x01,
-> @@ -52,6 +53,7 @@ enum xe_sysctrl_gfsp_cmd {
->  	XE_SYSCTRL_CMD_GET_HEALTH		= 0x0B,
->  	XE_SYSCTRL_CMD_SET_HEALTH		= 0x0C,
->  	XE_SYSCTRL_CMD_GET_INFO_QUEUE		= 0x0D,
-> +	XE_SYSCTRL_CMD_RAS_CONFIG		= 0x0E,
->  };
->  
->  /**
-> -- 
-> 2.43.0
-> 
+Move the helper to <linux/aer.h> and turn it into a static inline.  This
+is more appropriate than changing its namespace because its size has
+shrunk to a two-liner with commit d1073f5e3fa3 ("PCI/AER: Move AER
+capability check out of pcie_aer_is_native()").
+
+Link: https://lore.kernel.org/r/avs1MPhrZtf7u_uB@wunner.de/
+Suggested-by: Lukas Wunner <lukas@wunner.de>
+Signed-off-by: Riana Tauro <riana.tauro@intel.com>
