@@ -2,46 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48740606A31D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 21:59:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1674606A31D
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 22:06:06 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07AB710E3E3;
-	Tue,  8 Dec 2026 21:59:32 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 17FDE10E3E3;
- Tue,  8 Dec 2026 21:59:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BC10D44755;
- Tue,  8 Dec 2026 21:59:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B191F0092B;
- Tue,  8 Dec 2026 21:59:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796767165;
- bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=dAwEjlHe1CMFGIk44ZnQFBCDrarayWx34xP6SNCGgnJzO0kL/lMdAkf3LMlODR8wB
- w4PUtJuUSVXXxBfyqe0ONJyQkZOoJS8gqvO1o5u/hWtMbppniiSS7rtLUSH7E8oaIs
- 0DD0ePwc2IXthr/yFbfkpezX4Mc2i/uYFwgmENzWD1zhkQQKESsk9geYRfRthv3DZ1
- CE0LhUavvUv93S231rlmOhpcLCAn+c+N/DcaNB/4Oaq2SsCX0vxeNp3Hv9V5KHpgI2
- JXQ6nrNIIlXcyAzR+LAk9gVHu7dvCpiuoRvEg7Kh+otPWSomamqW5cjjVGursutheq
- Zn9rdsEt91oNA==
-Date: Tue, 8 Dec 2026 14:59:20 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
- linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, Julian Braha <julianbraha@gmail.com>
-Subject: Re: kconfig transitional symbol woes
-Message-ID: <20261208215920.GA858219@ax162>
-References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id BDA7E10E7AE;
+	Tue,  8 Dec 2026 22:06:06 +0000 (UTC)
+Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E097610E581;
+ Tue,  8 Dec 2026 22:06:05 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============2592870792939401192=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Work_around_52-bit_limitati?=
+ =?utf-8?q?on_in_CRI_media_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Summers, Stuart" <stuart.summers@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 08 Dec 2026 22:06:05 -0000
+Message-ID: <179676756591.7535.3273914027930688173@cb49ba711c45>
+X-Patchwork-Hint: ignore
+References: <20261208203850.236315-4-stuart.summers@intel.com>
+In-Reply-To: <20261208203850.236315-4-stuart.summers@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,54 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jani,
+--===============2592870792939401192==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-+ Julian, in case he has some thoughts
+== Series Details ==
 
-On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
-> 
-> I'm trying to use the "transitional" kconfig symbols, seems like a
-> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
-> and drivers/gpu/drm/xe/Kconfig.
-> 
-> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
-> block, and that is in turn included from drivers/video/Kconfig inside an
-> "if HAS_IOMEM" block.
-> 
-> It took me a while to realize those if clauses were the cause for the
-> "error: transitional symbols can only have help sections"
-> messages. Apparently they effectively turn into dependencies for the
-> transitional symbols which you can't have. The error messages weren't
-> really helpful at all, but I figured it out.
+Series: Work around 52-bit limitation in CRI media (rev3)
+URL   : https://patchwork.freedesktop.org/series/180461/
+State : success
 
-Thanks for trying to use this and reporting the poor experience. It
-definitely seems like we should do better here. I am not sure how
-quickly I will be able to look into this though.
+== Summary ==
 
-> The bigger problem is that I'd have to move the relevant kconfig symbols
-> somewhere pretty detached from the driver Kconfig files to not have the
-> dependency. It's ugly, and I fear they'll also be forgotten there.
-> 
-> Is there a way to ignore the dependencies for transitional symbols that
-> are not immediately in the kconfig description itself? I think we'd want
-> to use the feature all over the place in the drm subsystem, but as it
-> is, this requires a separate "Kconfig.transitional" dumping ground
-> Kconfig files included somewhere high up or similar.
+CI Bug Log - changes from xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2_BAT -> xe-pw-180461v3_BAT
+====================================================
 
-It is possible that we may want a Kconfig.transitional file anyways if
-we want to clean these symbols up periodically. We had briefly talked
-about  letting them proliferate to a certain number of LTS releases so
-that configs could get updated then removing them at some point upstream
-but it has not been long enough to actually consider doing that yet.
+Summary
+-------
 
--- 
-Cheers,
-Nathan
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (14 -> 14)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2 -> xe-pw-180461v3
+
+  IGT_9230: 9230
+  xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2: 8619e57e096e7b8a811045e25d7c244d49dfc8a2
+  xe-pw-180461v3: 180461v3
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180461v3/index.html
+
+--===============2592870792939401192==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Work around 52-bit limitation in CRI media (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180461/">https://patchwork.freedesktop.org/series/180461/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180461v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180461v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2_BAT -&gt; xe-pw-180461v3_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 14)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2 -&gt; xe-pw-180461v3</li>
+</ul>
+<p>IGT_9230: 9230<br />
+  xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2: 8619e57e096e7b8a811045e25d7c244d49dfc8a2<br />
+  xe-pw-180461v3: 180461v3</p>
+
+</body>
+</html>
+
+--===============2592870792939401192==--
