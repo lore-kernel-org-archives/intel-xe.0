@@ -2,45 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C99606A31D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 20:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F685606A31D
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 20:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSSmMwiH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U+vy5ECL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A31610FDD8;
-	Tue,  8 Dec 2026 20:15:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A951610EB20;
- Tue,  8 Dec 2026 20:15:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5CEBC44F30;
- Tue,  8 Dec 2026 20:15:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249091F0092B;
- Tue,  8 Dec 2026 20:15:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796760940;
- bh=+WyMg8OKe71/JKH3Wh3RMoYvsYaJNu8a2WhIhod1ifU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gSSmMwiHMnJ25t10TVJt2leDItRMMQRACuvrJZ0XVVs/oJcssKLg/QtQxCQ6JLHv9
- BO6f6M6/8vJuCDk/HG9sLij0OlbAnH2BJdpE1op7bBCZY4ba72p9G0XiPfy1U7pD52
- t9x70sfCarwPSEscVNsTo5+zRVb+Jnsr47VTFvLpDTJWUKEjMRisrKMvn/hhNWyF2R
- yoVQ3LzQd0FihiYMvBnNHXbbK2q0awVpiZMZ97wsMmsdmd7dGZv8s3xl0GIDmWthfJ
- 992L7Mm1areqIKnp9PbRwUGR/w29OqXYqmE/W3rkCpeYBqVjg4EI15cfK+/Wk6oF1M
- 3hAg3f9QFdqxA==
-Message-ID: <sashiko-outbox-257397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/xe: Limit the sg segment size of dma-buf
- mappings of TT BOs
-To: "Bagus Hanindhito" <hanindhito@bagus.my.id>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
-References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
- <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id CA87F10FDE3;
+	Tue,  8 Dec 2026 20:16:42 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 56AEC10FDD8
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 20:16:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796760997; x=1828296997;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=DrYb9dvsDKvI9Ijn3Tmd0dlssIgKT1JFpEmk9z1psCk=;
+ b=U+vy5ECLNJ7ds6RgDu1RCurdYR2XB8Uq83zue4vBx6fjp7BAGBlpveiD
+ 6a63rCwZoZl5jEBbYQgFt2uyxUtJ24Vs1zCba5PnpE2YpQiTAF3cL2r8q
+ wN9nkVPkxVj5a4eJsPWeX0CW7O149uHY0+uCuK0fswKGqY4Pknx8Qe7V4
+ 019RzY7AvL+l9sp98zIKrhw3f6lV3W4B5LvBd27iraWnX5gH5kpJGbM7g
+ Pw48jjdumHLZwhSLPIGk7VLeyXGzxaKou3/4Os1Ddw2QRjzms8csNfrRl
+ 29H4DLiecDp7YAZOfg5yxZVTzoU84P55RfkeTaRwv0U+oRFgXpr54kkIX w==;
+X-CSE-ConnectionGUID: vPmpT2aCRvatb6MkheJ+4Q==
+X-CSE-MsgGUID: UTwz496cR6+RDItxaOcYXg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5739105"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5739105"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 12:16:36 -0800
+X-CSE-ConnectionGUID: h+kUG6r3TyavEruHwpZ0Hw==
+X-CSE-MsgGUID: sHTC6VzmTjC8rA9LAJWm3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14968404"
+Received: from pallavi-cyp07.fm.intel.com ([10.36.54.237])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 12:16:35 -0800
+From: Pallavi Mishra <pallavi.mishra@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: gustavo.sousa@intel.com
+Subject: [PATCH v5 0/1] drm/xe: Store GMD_ID subunit during GT init
+Date: Tue,  8 Dec 2026 12:16:18 -0800
+Message-ID: <20261208201619.168159-1-pallavi.mishra@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:15:39 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,101 +59,47 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: 0x7ffff000 sg cap in xe_dma_buf_map() demotes huge
-  pages to 4 KiB
-- [Low] drm/xe: commit message misstates 1c8f6308e557 error code as
-  -EINVAL
---
+GMD_ID is already read while probing IP versions.
+Keep that raw value and copy it into gt->info.gmdid when the GT is
+created. Callers that need the subunit decode it with REG_FIELD_GET().
 
-commit 6c3bddd11bf01e22769503713fc684a633928553
-Author: Bagus Hanindhito <hanindhito@bagus.my.id>
+This is v5 of:
 
-drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
+https://patchwork.freedesktop.org/series/176997/
 
-This commit replaces drm_prime_pages_to_sg() in xe_dma_buf_map() with
-sg_alloc_table_from_pages_segment() using xe_sg_segment_size(attach->dev)
-to bound scatterlist segment sizes for exported XE_PL_TT BOs.
+v2:(Gustavo)
+- Store GMD_ID in struct xe_gmdid instead of a u32 plus a separate subip field.
+- Initialize the struct from xe_probed_info in xe_info_init() instead of reading GMD_ID again during GT init.
 
-> "DMAR: ERROR: DMA PTE for vPFN 0x... already set" once per page. With
-> that commit the mapping fails with -EINVAL. Either way a second GPU
-> cannot import the BO.
+v3:
+- Rebase.
 
-[Severity: Low]
-Does the mapping actually fail with -EINVAL?  Commit 1c8f6308e557
-("iommu/dma: Catch scatterlist length overflows") returns -EOVERFLOW
-from iommu_dma_map_sg(), which __dma_map_sg_attrs() converts to -EIO
-after a WARN_ON_ONCE(), and xe_dma_buf_map() turns any dma_map_sgtable()
-failure into -EBUSY.
+v4:
+- Rebase.
 
-> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_=
-buf.c
-> index 90c9b90de552c..1339b0b488343 100644
-> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
-> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-> @@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct dma_b=
-uf_attachment *attach,
-> =20
->  	switch (bo->ttm.resource->mem_type) {
->  	case XE_PL_TT:
-> -		sgt =3D drm_prime_pages_to_sg(obj->dev,
-> -					    bo->ttm.ttm->pages,
-> -					    obj->size >> PAGE_SHIFT);
-> -		if (IS_ERR(sgt))
-> -			return sgt;
-> +		sgt =3D kmalloc_obj(*sgt);
-> +		if (!sgt)
-> +			return ERR_PTR(-ENOMEM);
-> +
-> +		/*
-> +		 * Limit the segment size for the importer: iommu_dma_map_sg()
-> +		 * pads segments so that none of them crosses the importer's DMA
-> +		 * segment boundary, and the padding of a segment close to 4 GiB
-> +		 * overflows sg->length. See xe_sg_segment_size().
-> +		 */
-> +		r =3D sg_alloc_table_from_pages_segment(sgt, bo->ttm.ttm->pages,
-> +						      obj->size >> PAGE_SHIFT, 0,
-> +						      obj->size,
-> +						      xe_sg_segment_size(attach->dev),
-> +						      GFP_KERNEL);
+v5:(Gustavo)
+- Drop struct xe_gmdid and keep gt->info.gmdid as a u32.
+- Read GMD_ID only once during IP version probing and copy that value into the GT.
+- Decode the subunit with REG_FIELD_GET() from the stored value.
 
-[Severity: Medium]
-Can passing xe_sg_segment_size(attach->dev) here demote IOMMU and GPU
-huge pages to 4 KiB on multi-GiB contiguous TT BOs?
+Pallavi Mishra (1):
+  drm/xe: Read GMD_ID only once
 
-xe_sg_segment_size() returns round_down(0xffffffff / 2, PAGE_SIZE) =3D
-0x7ffff000 (4 KiB short of 2 GiB).  For a >4 GiB contiguous BO under an
-IOMMU, two 0x7ffff000 segments span 0xffffe000, so iommu_dma_map_sg()
-inserts 8 KiB of IOVA padding at the 4 GiB PCI segment boundary.
+ drivers/gpu/drm/xe/xe_gt.c  |  6 ------
+ drivers/gpu/drm/xe/xe_guc.c |  6 +++---
+ drivers/gpu/drm/xe/xe_pci.c | 35 +++++++++++++++++++++++++----------
+ 3 files changed, 28 insertions(+), 19 deletions(-)
 
-That +8 KiB shift misaligns IOVA against physical address and GPU VA
-across the next 4 GiB, so iommu_pgsize() falls back to 4 KiB IOMMU PTEs
-and xe_pt_hugepte_possible() / xe_pt_scan_64K() on an importing xe GPU
-reject 1 GiB, 2 MiB, and 64 KiB PTEs.
 
-On 2 GiB to <4 GiB contiguous BOs, splitting at 0x7ffff000 also blocks
-1 GiB huge PTEs on the second gigabyte because xe_set_dma_info() caps
-max_segment_size at 0x7ffff000, preventing __finalise_sg() from
-re-merging the segments.
+base-commit: d52bbaad80e189ccef72ab1af00dd7187078d48b
+-- 
+2.43.0
 
-xe_sg_segment_size() also halves smaller dma_max_mapping_size() limits
-such as SWIOTLB's 256 KiB.
-
-Capping at round_down(min_t(size_t, SZ_2G, dma_max_mapping_size(dev)),
-PAGE_SIZE) (as xe_ttm_vram_mgr_alloc_sgt() does) still avoids 32-bit
-sg->length overflow while aligning two segments cleanly to 4 GiB with no
-padding.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-xe-dmabuf-=
-segsize-v1-0-e2c3d54001b5@bagus.my.id?part=3D1
