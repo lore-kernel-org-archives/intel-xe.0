@@ -2,91 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8B4606A689
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E00606A687
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUJY+AOh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKXB7qnc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89ED210EACF;
-	Wed,  9 Dec 2026 12:51:49 +0000 (UTC)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
- [209.85.128.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B59C11223B
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 11:38:12 +0000 (UTC)
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a00so4308915e9.3
- for <intel-xe@lists.freedesktop.org>; Wed, 09 Dec 2026 03:38:11 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 336D210E7FB;
+	Wed,  9 Dec 2026 12:51:54 +0000 (UTC)
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com
+ [209.85.208.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 589D110FCBF
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 16:18:25 +0000 (UTC)
+Received: by mail-lj1-f177.google.com with SMTP id
+ 38308e7fff4ca-3acef9307c7so10257621fa.2
+ for <intel-xe@lists.freedesktop.org>; Tue, 08 Dec 2026 08:18:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746703; cv=none;
+ d=google.com; s=arc-20260327;
+ b=QmN/KnXXi4sI5j+tLPPcNl1hu2uHmZflxo9xG81FFL1/V8WVYt4o9txzuDAD+8i4hQ
+ Djg+HeeUu4PDxojsHzHBEu8wyt21M08vIh7ghjvN/72Z+W7JxYaSzOvhdKOjrX9spwwB
+ qJNcvzXgAsKhJS0xn337/bTwbTvNTKQeCfNU7c1f2w+WAEqVSV/zNOgtxMPV00nfdAuK
+ 5H9m8n7yWEweI4wKdDj/ngyBafua4M1fL7MXcQej7rfYLs1tb2qWUYNk90VBObh08Qj0
+ gun7xgnn3EBumjFWSn0vGrvM1oD3+6MFDoVZR0WeotOT84rmesAwolqbIbPsXA7Kv5gF
+ 7WaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :mime-version:dkim-signature;
+ bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
+ fh=m7k0GKCKzHmiFq/Tibm21iER1ITUIIYcxb1H52xOwz0=;
+ b=ofY8esARazgz/Su94knYOHPZlMFb4trHmbxVmMS0rra+SBj6DvfOyAPS/oWOfFRyre
+ kxnK442ZsiESlQELSLuxNTd2B/297f+PMSMxIpdvu9j1vy8kAgfTEFXymU3z9yehb7O5
+ oX3wE+8Dn/lkHvXC1dquyAkXDifoXfgNfqeJ3W+s89OLRgYtvPQzMhqThNvqUFejxdZh
+ X0tO2IoS2O4qUlx5xs0Z169SVD+LDPFzAuToWRIs/ArGiIGiMb1Upr4Rd4ZNe2NbAl0z
+ RVGVLIq8lNtle6dR/Cc+kwPqhRRtEhi+vezwxAeCOLo412XAbBgYOr+ZYeYifVEjkKgU
+ fbdA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796816290; x=1797421090; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
- b=fUJY+AOh5cs2V5Zecl38qFdemis6T+hEPi3ZiOoD2raivw/S8QqXBIeaqSiJqCLPd7
- gEULPLEtLLmsSxrqTrikkfwrLJWMW+pOrhYJgXruIOkFchZ9S981Q6Ikz0OTLeg6cllT
- xfbaGsLSnCWmOo0Awx5YOSmHTWYPGRCdqB5n2stPk5/PMYK3IoPXgicAixRg7AILHGGZ
- hy96pouusGgtfI3wvY9LYT0Bk97pPuPyKloWBzBhX6igRFApUnlMipJk1N52fsLDiLk1
- pIKDMwb1pVcsUART1Gj96cAGJAYjrJRzXFMqnU1OWCQeIT14rXgV7zqnZ15PTNM6SkuB
- hVOg==
+ d=gmail.com; s=20260707; t=1796746703; x=1797351503; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
+ b=HKXB7qnckmlshO8EjbCFU52Mj8n9vT0jRG6+xCfR2ZSbG7N2WJS83ehxA9CWD9ACh6
+ KNo646PowMRoDr3VJu6GDUCeNN/zZZ+tIUditE+FlS0un7wI7DwlbNvyhuqPdEMRaPe1
+ fnrhozuyjME6HhQLUGfue3sgbwBIk6DC01QpJlaxXFtrVWDkGzAGhbUw89iBl3azAZ40
+ SI00u0JFUgV6ul8/sRWeJ8UxTjR6rLxmZwWJNnnhIrx+iopl9oUOqUPrr4xNQUeGGvpW
+ zmNDBiw5YmWzMyT1jKYkbYGjWpeKqkdTf90/69cQaOTw8cNQuQf0IHaIuTFXmPfZHhg8
+ hruQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796816290; x=1797421090;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
- b=IcBF8cTWhCoK341FiW2Xa6u10Yqj+yF04eB9OG/g6rLqz2r77nD/AD4bROnIEk34dM
- thB0OoMzJt80lIleaJ48Qxh2dnsO6XePcq8RXXkQw+bh0AfL4ZuA7i71T9wihmdZLN82
- 7WYwjwMMjAJgPhAWYnOGPhjz5ujU3fRuO5i+q72UF7KxzLIv2zXAW7hdAfopQe3g6YRh
- Zq61gZDPDBCepTkupeWQRpDPkLcp0Zrlck13CP+eK6rz7amhQrlE9zbMsixYZAm6vTmZ
- DmXDnpTnQKCNAdYcXQ5LqPsoeIsX4bebJKNB83MS0TP1yiTS1PfkofN4SUrBCSr+A5HA
- yKQg==
+ d=1e100.net; s=20260707; t=1796746703; x=1797351503;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=x/hERlwZKIGlfctZGLx7Up7zHcOYiopyO8IZ8WPLRRg=;
+ b=vPbB9x90w3jlcPGFJ9bY7+y2QWWX+70NXiPpWF87GmV5+e61U1Fp0GkwMHFFX4DFy6
+ l99+xdJPkwT/EXKgy8e1bk2GclOGkunNzXGckztf8a8BZdhZ7jIHvSm96TRd77QRJshP
+ aPYbX4IaRqMTQ5sk6JRsKb6VfqlrMrzC50W+CPEVWgfmGOKlSIejs0bpcUzMQQihW0ze
+ 1WymePaHDX9a5EMO6mqhA1pcpFi8duuAoI+wiMiqc2zXC5jvxiGWihRS2LQ5FFz6joxy
+ D5pCk+Z/WFi9NjjDxz25yJjQOnnGIAi6k5Y++UrPb/3LCcrq25qagcvtfcuMkTfJzQn6
+ /lpg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEkb71irsO2agvRMfri2Lj20s2cPxtgkmXkb6FNQI5pthrAfU6gaKRZydu4CWfQyVPs6dyaeGLjjw==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8JCkWk0Mjc8qWXAbfTCHuP8DVh1G8Fbf2rEl0Z2OHo9HbE7RyN
- fex7HQLCxIJ2s3iUMLwSTzNmqNYKRUHVueZ/OMqeEPzw/fRRNqS+ck1XG3WBRInb
-X-Gm-Gg: AZFdTZedoYucx8uZLy6Eo+1I6Lk6+SgLqIF09vCvhTXgsa4k9ue0JJQq9iyvKG+3lAf
- gTYPKw5ThKso1fzRDgHnrQTpmc4mSf3c8utAd/v5zqQcUf9FZ2g+ND0DYE+sZyQ5hIbGEJ5GgcM
- LBkX6ErZBvf3QKIaWYB2Dx5JdIgMVFL/r7vqEYDkecanz6sK5TUD5DDlpjc6iGCR8fbt9zNCYGs
- gbM3a5Q/KWXyArNBJOC3nt3EhhNbvxxT326SXGMkUdLx6Fw+b5nBockoUjXhO9175hd9l4t8vQx
- ykozNWDLWJft9Z+Sm+L2unLTGcVH7jcQwCSO94W0juyQE9QgECIGOlagXf86rDqd0/J56yVxsr7
- 5R+UieiIM0CJGIv/PQkCiaMNA0vw2He3SIJ5Isz/ysWFrKe0hGBguuvTiRHRVXCqyX8GgdAwwob
- 3FEptzoSG6louttaJ0tKc9/8SsZ6vHSeyR1WTFrf6a9NbNT9JAPnuv/YRgzwf4cwZL8OSG+wEm+
- lnvjjl9EjNf0LMB7m2NQ39RdqgzJJhmVYKawbdSv4L0Etkm0DwMMM6Acvg3gYbwuMmiX+zBf5CE
- jkT40VtxzrwGR7vyKBQC+H/tLTY=
-X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id
- 5b1f17b1804b1-4bc0ecc557dmr39210505e9.2.1796816290087; 
- Wed, 09 Dec 2026 03:38:10 -0800 (PST)
-Received: from Fedora ([2a03:32c0:f001:923d:922b:1921:2b81:8045])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc11dad090sm25950545e9.14.2026.12.09.03.38.04
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 03:38:09 -0800 (PST)
-From: Yuri <urad3010@gmail.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>
-Cc: Arun R Murthy <arun.r.murthy@intel.com>, amd-gfx@lists.freedesktop.org,
- andrealmeid@igalia.com, aot.lerwin@gmail.com, bbrezillon@kernel.org,
- chenhuacai@kernel.org, chris@kode54.net, contact@emersion.fr,
- dave.stevenson@raspberrypi.com, dharma.b@microchip.com,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- gustavo.padovan@collabora.com, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, jeffbai@aosc.io,
- kernel-list@raspberrypi.com, linux-arm-msm@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-tegra@vger.kernel.org, liviu.dudau@arm.com, lumag@kernel.org,
- lvjianmin@loongson.cn, manikandan.m@microchip.com, mcanal@igalia.com,
- mripard@kernel.org, nouveau@lists.freedesktop.org,
- wayland-devel@lists.freedesktop.org, wuqianhai@loongson.cn,
- xaver.hugl@kde.org, xry111@xry111.site, zhengxingda@iscas.ac.cn
-Subject: Re: [PATCH 00/12] drm/atomic: Try to make atomic+async usable,
- and clear up the "async update" helper confusion
-Date: Wed,  9 Dec 2026 16:36:51 +0500
-Message-ID: <20261209113651.30246-1-urad3010@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
-References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+ AL+hErEk5hy2MxGYrv6jkfPkAcG8M6tK3vPvspceuvilNOK9YbzTNEblICNwDxQ2CcRBR6EZU73O6634Lw==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG8uR/Um0XOT29JiifZWCoKJnnKa3n1KitjNBlstisRwdG6Crw/
+ CInAipLf2PNbwO9NIhYI9V7IZIUK1zwlaKn8M6kmS26IDN+yZT1h1t47jf+9kbxejn+e+D5OC8I
+ oB8Twx104hK9vzgm2f2+Z2Yh14OoKpdnYlQKg
+X-Gm-Gg: AZFdTZfwV2s2bWXEVJou9tL3cpuiG3IJ/1BCobOO1V5vKi5f/C1B1s27RzryHu4TLoK
+ pPA+hSRtgo5euUuH/jEWebDPDFoXPmgwOvbV9YzfOTWQ1Vtm7xLQ5g6G1+tYg+IejqD0lWlRT6y
+ pBNd3mxCImWetFU8pwLafz5x/Sg+8SThCu+/f+M7mOF8xL/ISFUpiq0uIEKakSjJGYsgsvV+NDs
+ MBmhIIKFjLrTcgazTO7FB5eTZkIqAb3I3dKou1DFA56qNn2lq4Zn4HmiVqsFYAKDybza2Yy833/
+ xIEDSppUVjGc78BU/zyrPvdR3R02hvDoEg9WALpAlLlfd+8wU6ZwFF0N9/deq8gdvqwddl+vxOG
+ a40pItgwfR3V1lr0rJL+Wk0XULezVieobyvhz4fFPIr8m0+ZQUkjcAWt+ItSpufWVkjNQDRnB1C
+ HDaRopJGphoDGScp1Memp+cOPXdIs1p4K6RtuTzExMB7+aVZm6YPP9OEURXVwVsNywIDGzYn6Kl
+ 8NoO2/Sys8kSyO6E1NTziP3SbF2WD/5Zj/9PQ==
+X-Received: by 2002:a05:6512:3047:b0:5bf:b90a:62de with SMTP id
+ 2adb3069b0e04-5c385f41d1amr3380956e87.5.1796746701673; Tue, 08 Dec 2026
+ 08:18:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Jesus Gonzalez <jesusglezasenjo@gmail.com>
+Date: Tue, 8 Dec 2026 17:17:45 +0100
+X-Gm-Features: Aa3M54rXPFhiOjSJPc0pws5q0HS4QtJrrSZZOnsrVKeKJmUxXi0X8SAoIokQhY4
+Message-ID: <CANvK7tD1_LCtbT0UETa=nbKokSKPj+eDouwpq3=-pRtcTXoMZA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 1/1] drm/xe: keep VM-bound WC BOs resident during
+ reclaim
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: Neil Zhong <neil.zhong@ugreen.com>, 
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:51:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,44 +101,54 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 16, 2026 at 11:11:18AM +0200, Ville Syrjala wrote:
-> The weird uapi semantics of the atomic async flip support make it
-> really hard for drivers to implement. Try to fix that by filtering
-> out the no-op junk from the commit that userspace likes to put there.
+Hi Matt,
 
-Tested the whole series on top of 7.3.8 (a linux-tkg build: Fedora config,
-BORE scheduler and tkg's misc patches; in drm those only touch amdgpu and
-add an eDP sink wake-up in intel_dp.c, nothing in the atomic/async paths)
-with KWin 6.8.4 on Tiger Lake-H (i5-11400H), eDP 1920x1080@144. This is
-the KWin case from
-https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13834 (KWin puts
-already disabled overlay/cursor planes into the async commit, i915 rejected
-it, KWin fell back to vsync). Arun pointed me to this series there.
+This is another reproducer of the problem in this thread, on a
+different platform (Lunar Lake, 32 GiB, Wayland/niri, no video
+playback). Full logs are attached to
+https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9943.
 
-Result: tearing works. Async flips from KWin are accepted (1809 async flips
-in an 8 s fullscreen mpv test; 0 with the stock Fedora 7.3.7 kernel, where
-every frame fell back to vsync). No problems in normal desktop use.
+Machine: Lenovo Yoga Slim 7 14ILL10, LNL Arc 130V/140V (8086:64a0),
+32 GiB, 8 GiB zram swap, vm.swappiness=3D10. Fedora 45 kernel
+7.3.8-300.fc45, niri 26.04, Firefox 161.0, Mesa 26.2.8.
 
-Backport notes, the series did not apply cleanly on 7.3.8 in 2 places:
-- 02/12: the amdgpu_dm_plane.c/.h and tests/amdgpu_dm_plane_test.c hunks
-  failed, in 7.3.8 amdgpu_dm_plane_atomic_async_update() is still static
-  and has no KUnit test. Did the same rename by hand (no AMD hw here).
-- 11/12: the hunk adding __drm_atomic_get_current_plane_state() to
-  drm_atomic.c failed on context only, inserted it unchanged after
-  drm_atomic_get_plane_state().
-The rest applied cleanly, full build without warnings.
+Reproducer (fresh boot, idle desktop, Firefox open):
 
-Not caused by this series, but noticed while testing: with VRR enabled
-(KWin adaptive sync "Automatic") the panel drops to ~48 Hz during async
-flips (vblank counter, panel VRR range 48-144 Hz), with VRR off it stays
-at 143.7 Hz. Reported separately: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18051
+1. drop_caches, then dd ~28 GiB of files until MemFree < 1.5 GiB.
+2. Run an anonymous memory hog (every page touched) until
+   MemAvailable is about 2.7 GiB; keep it alive.
+3. Run "btrfs filesystem du -s /.snapshots/*/snapshot" (28 snapshots,
+   about 110 s).
+4. Stop the hog.
 
-Tested-by: Yuri <urad3010@gmail.com>
+Steps 1 and 3 alone do not reproduce it. 3 of 3 runs on stock.
+
+A/B, 3 runs each, stock ttm vs ttm_backup_bytes_avail() returning 0.
+Swap-out (~1.9-2.1M pages) and kswapd scan (~8.7-9.6M) are the same
+in both sets.
+
+                              stock             no backup
+  kswapd xe_bo_move           796/708/1067      0/0/0
+  stalls >=3D 100 ms            5/6/6 (17)        1/0/1 (2)
+
+The 2 remaining stalls are the Quickshell bar re-reading its text
+pages from disk, not GPU related. With stock, niri waited 240 ms in
+drm_exec_lock_contended and a Firefox render thread 165 ms in
+drm_exec_lock_obj.
+
+kswapd is woken at order 9 from ttm_pool_alloc_page() by the render
+threads themselves (QSGRenderThread, Firefox Renderer), with only 1-67
+free order-9 blocks in the Normal zone and ~20 GiB available. This
+matches your fragmentation-driven reclaim analysis.
+
+I am willing to test the priority series and the fragmentation series
+(or drm-tip) on this machine.
+
+Jes=C3=BAs
