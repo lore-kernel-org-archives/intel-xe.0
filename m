@@ -2,46 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FE0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C270606A334
 	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 13:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=telenet.be header.i=@telenet.be header.a=rsa-sha256 header.s=r26 header.b=Ke3IZjoi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G40diKGh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6E7910E703;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BF0D910E70B;
 	Tue,  8 Dec 2026 13:41:12 +0000 (UTC)
-X-Greylist: delayed 301 seconds by postgrey-1.36 at gabe;
- Mon, 07 Dec 2026 21:10:29 UTC
-Received: from andre.telenet-ops.be (andre.telenet-ops.be [195.130.132.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 609E010F688
- for <intel-xe@lists.freedesktop.org>; Mon,  7 Dec 2026 21:10:29 +0000 (UTC)
-Received: from smtpclient.apple ([94.224.4.152])
- by andre.telenet-ops.be with cmsmtp
- id dx5R2J00A3Gng6u01x5RTf; Mon, 07 Dec 2026 22:05:26 +0100
-From: Jef ibens <jef.ibens@telenet.be>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [RFC] drm/i915/display: Allow per-connector HDMI SPD source
- identification
-Message-Id: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
-Date: Mon, 7 Dec 2026 22:05:15 +0100
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com,
- dri-devel@lists.freedesktop.org
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
+ [209.85.128.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 22A0910F739
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 00:11:12 +0000 (UTC)
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4a214c5c4c0so39087705e9.3
+ for <intel-xe@lists.freedesktop.org>; Mon, 07 Dec 2026 16:11:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796688670; x=1797293470; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=FfPgydQE4+XgBwDb4PGlPNw47egRHpQbE2AJ8X4jrH8=;
+ b=G40diKGhheUEt7VU4uWG2GpfF/yKiUV6qqqj4nA7+wQMWNvNoSOWGTW2xVBModM1U3
+ +pU3xMCqTYJcUojyAfHXosI7WjQ5mKvzVmFRqA45//BWIuftfKkMzKI0CPIoGBpEdYKE
+ bXHpPnUccIGNr/DBnDiMq2EZX3oaorPJ4nT1TaqCmSnda28aGfoLLCCHTmy7EqCny+c4
+ 0v8koZPZ6B9c+Lpw21/zM3nia/YPo7WWuZn2TEwKDUN6nP+IB/JU/u6Vgw5a9Y8gw/wy
+ +Cc9IND0RvyFTZV46vQzC0mXBYz9ensYtOh/GtuHbNyPDFy3LSnroLgkPW3MQRK5A4cy
+ F9wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796688670; x=1797293470;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=FfPgydQE4+XgBwDb4PGlPNw47egRHpQbE2AJ8X4jrH8=;
+ b=1yLHpyqxF/hO4AtuTvZpln+4SbF32zVygiF7TSgoMzZeqmCrrhupflZ9/JZcuZirzF
+ 6vXx2zwjCXyXm20/9Vq0ugehFO8giJCfZKQ2Z55biqndO5MExCnawQ7VvtTteP7ytt5k
+ 84UoeCRztTer5B6nGxF+PGOOjMWIz3xyEcvDNcctrMFSta/0cxjFSEFT8PCjnbWqCEYQ
+ KuRZ6FTr2x4Tp1IztDY3VspTuVAiCBQfSxPRzaOsFSu2zVpXxVs+dbtx55wO+yciW/+x
+ 4ReVQx2/C0wJVcO1kEM5wM3ySldyrr5EOgax69J0ONS1RLqwZb+Pe+btMbXwIN7fYDBk
+ DAGw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEgoFRr54JWpLWxVxhZGNY2uvBvPJg5OsAP2t0goR1bwPiHSvasDavp1HUsqnxvnkOHrLmMhgQLyA==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9+j/EeCCRQzmpNr8VRtwBd0pLvQKHAxh0TRQiwQEWS2+d9Izlm
+ P4WPm/YfrH02hclIQSR8gPhdaNkIORW+4DQVhLAWVJqitnsPp9pkC7QZ
+X-Gm-Gg: AZFdTZev2BjCZYXhm6VY7G98GSh+DK8RH/03fHLqzOMjhzl7b7HkD8gV1lcnyLdz4Ol
+ SwKj1E8SAKCryv53z6tclBlJdWkh0/+tOXabGvf6dTGeWbq9u+WLdlE1tMJ9KTvFqz6HHd+lAvQ
+ mXw/WE6YOZ9KsNeKzCAG8ON5k5ARK+6k4pfZ6K/miuiNW4jZ21BZ1HoBXLDnXB2xn6GgkvqeHET
+ TPO+tCboPIj5WGHkyznP3L9XyYPrBA2hKOwwi7j3KwNdga3RW00XVEDP4koJdWGquIFci9lUQJU
+ sPZ9ntTdtbnG6Y7gURdx/J2fGdzPhKuaZ5DwkfkZQosGkODS0li5duIlBEKXjNJIAuwaFx1/Iut
+ R6YkBfcl9v47Al1TfS0mNLS+/MRQVrC4Y+5VkRkbRhZmJt5KZssgyrxMoX0+tzWCISTv5wpaOJ6
+ Zt8MAxORfqV6gXMJn9jSv6lnkhIUmFFBi1Ffy/JvKIbpHCHegID0an3xOMHWA55cdam1Tcjxw+O
+ rUI0YW2zyXt9pNrsVBbKuaFDNMT2ymXuaYWiY6XzrAHA18EWQp/30eNC9CYWZNqTzKHSG3G2VTR
+ M0tm9sevFNoZZ/m0pHrOJJEUdPjrTqdjli41UJAY3RuIWYSEuZ8Lq820e9U=
+X-Received: by 2002:a05:600c:1384:b0:4bb:e25c:e9f6 with SMTP id
+ 5b1f17b1804b1-4bbeb8eed24mr258104305e9.30.1796688670074; 
+ Mon, 07 Dec 2026 16:11:10 -0800 (PST)
+Received: from gandalf.magpie-herring.ts.net ([87.74.73.69])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc06bf478bsm24686515e9.11.2026.12.07.16.11.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2026 16:11:09 -0800 (PST)
+From: Zak Brighton Knight <zakbrightonknight@gmail.com>
 To: intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=telenet.be; s=r26;
- t=1796677526; bh=CjCgXGhK/cLw7lbZIHYbwjZjPzeOjwsvRni7UVZnSKY=;
- h=From:Content-Type:Content-Transfer-Encoding:Mime-Version:Subject:
- Message-Id:Date:Cc:To:From;
- b=Ke3IZjoiAY/NTeb1+cOPIFxdXFNGU0z/3gJ+Zqdh2xIGS1H6aQiEn9MQv/lGKciQq
- qbdjS0wV0EKfDRgNg6053edsJVrm6sy7YOnur+VyA4xscj4f8D4iME/JOhxFeqOSLN
- Xdceq3EG5Lr7DAAlIh9pz0eKR82yG2wfwsgOx20L8QCNno9LbJW2f+JXMrIxSoKxBm
- wiZtheeZPmGfjs5moFyAjBr4008pk+l1hxersowe4ZiN6oVO8qpYuo/xsnKwhWECcm
- U+orIAeJ33p+1Tas+xzSkPZjziriSgjBRn7DakV392RqotrFT9V3m5up3hOEmcJv0F
- 98NPYS2kwT5YA==
+	intel-xe@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org,
+ Zak Brighton Knight <zakbrightonknight@gmail.com>
+Subject: [PATCH v2] drm/i915/backlight: Keep ACPI backlight requests while the
+ panel is off
+Date: Tue,  8 Dec 2026 00:10:32 +0000
+Message-ID: <20261208001032.2762766-1-zakbrightonknight@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261103140235.1032320-1-zakbrightonknight@gmail.com>
+References: <20261103140235.1032320-1-zakbrightonknight@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 08 Dec 2026 13:41:11 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -53,104 +92,96 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On an LG G4, the Source Device Information (SDI) byte in the HDMI Source
-Product Description (SPD) InfoFrame affects which picture controls the
-TV offers. Native Intel HDMI sets this byte to HDMI_SPD_SDI_PC in
-intel_hdmi_compute_spd_infoframe(). A PC running a TV playback
-application can consequently lose access to the TV's motion processing.
+intel_backlight_set_acpi() drops brightness requests from the ACPI
+video driver when the connector has no crtc. Mutter detaches the
+connector from its crtc when it turns the screen off, so a request
+made then is lost. The ACPI video driver still reports the new level,
+but the panel comes back on at the old one.
 
-The source is an ASUS NUC 15 Pro NUC15CRKU5 with an Intel Core Ultra 5
-225H processor and Intel Arc graphics (8086:7d51), connected directly
-to HDMI1 on an LG OLED83G45LW (G4 series). The comparison used i915 on
-Ubuntu 7.0.0-44-generic. The LG's own HDMI diagnostics showed:
+GNOME's login screen dims the screen and turns it off. On the next key
+press it restores the brightness before the screen is back on. A
+ThinkPad T520 came back dim this way.
 
-                        Stock i915          One-line experiment
-SPD Source Info        PC                  UNKNOWN
-AVI Content Type       GRAPHICS            GRAPHICS
-Automatic input label  PC                  HDMI1
-TruMotion control      Unavailable         Available immediately
+Keep the level as intel_panel_set_backlight() does, so it is applied
+at the next backlight enable. Skip only the hardware write when there
+is no crtc. Some platforms need the crtc for that write. That is why
+commit 260d8f98ef9d ("drm/i915: Remove most INVALID_PIPE checks from
+the backlight code") kept the check for the driver init race.
 
-I have repeatedly observed that manually reclassifying the LG input
-as a non-PC source works only until the next reboot. With the stock
-Intel driver, every reboot of the ASUS NUC causes the LG to classify
-HDMI1 as PC again. The picture-processing restrictions return,
-including the loss of TruMotion.
+Fixes: 752aa88a1e78 ("drm/i915: make backlight functions take a connector")
+Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
+Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
+---
+v2:
+- Shorter commit message. No code change.
+- The AI note moved below the cut.
 
-The system is intended to operate as a dedicated, unattended photo
-and video playback appliance, rather than as a conventional desktop
-PC. Having to manually reclassify the HDMI input after every reboot
-makes this configuration unnecessarily difficult to maintain.
+v1: https://lore.kernel.org/all/20261103140235.1032320-1-zakbrightonknight@gmail.com/
 
-With the experimental module, the TV offered TruMotion without manual
-input reclassification. The source-side i915 InfoFrame dumps =
-corroborated
-the SPD and AVI fields. The only driver edit changed the SPD SDI byte
-from PC (9) to UNKNOWN (0). The SPD vendor and product strings remained
-"Intel" and "Integrated gfx".
+Intel CI didn't run on v1 because my address isn't on its allowlist.
+Could someone trigger it for this version please?
 
-The signed module ran with Secure Boot and integrity lockdown enabled.
-Physical playback completed at 3840x2160 progressive at 50, 60000/1001
-and 60 Hz. At each timing, i915 reported SPD UNKNOWN and AVI GRAPHICS,
-KMS reported HLG/BT.2020, and the 48 kHz stereo HDMI PCM hardware
-pointer advanced. After playback the PCM closed, DRM release completed
-and the SDR idle console returned. The input label and TruMotion results
-above were observed on the TV.
+Tested on the T520 with v7.4-rc1 plus this patch and lockdep on. A level
+set while the screen is off is now kept, also across a suspend. v1 has
+the details, including one corner case that changes.
 
-Would you accept an opt-in, per-connector choice of PC or UNKNOWN for
-native HDMI outputs where the driver generates the SPD InfoFrame? PC
-would remain the initial value and preserve the output seen by existing
-userspace. The appliance could select UNKNOWN for its TV connector
-without affecting another attached display.
+I couldn't test the case the check was kept for. That is a BIOS request
+during driver init, before the modeset readout has set the crtc. The
+driver used to ignore such a request. Now it saves the level and applies
+it at the next backlight enable.
 
-The proposed setting would change only the SPD SDI byte. The existing
-InfoFrame path would program the selected value when the connector
-state changes and reprogram it when the connector is enabled again.
-The vendor and product strings and the separate AVI content-type control
-would keep their current semantics. Regression coverage should check
-the default, opt-in and return to PC, independent connectors, and
-reprogramming after disable/re-enable.
+An AI coding assistant (Claude by Anthropic) helped find the cause and
+draft this patch.
 
-Ideally the selected SPD identification would take effect at the first
-HDMI activation after boot. By the time the playback application starts,
-the TV may already have classified the input as PC. Could a DRM
-connector property be set early enough for the first driver-generated
-SPD InfoFrame, including when the boot console enables the output?
-Would an additional boot-time configuration mechanism be appropriate?
-Which approach would maintainers prefer?
+ drivers/gpu/drm/i915/display/intel_backlight.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Thank you for considering this use case. I would be happy to provide
-additional diagnostic information or test a proposed implementation
-on this hardware.
+diff --git a/drivers/gpu/drm/i915/display/intel_backlight.c b/drivers/gpu/drm/i915/display/intel_backlight.c
+index b128896cb1c2..2310a9258b1b 100644
+--- a/drivers/gpu/drm/i915/display/intel_backlight.c
++++ b/drivers/gpu/drm/i915/display/intel_backlight.c
+@@ -310,13 +310,7 @@ void intel_backlight_set_acpi(const struct drm_connector_state *conn_state,
+ 	struct intel_panel *panel = &connector->panel;
+ 	u32 hw_level;
+ 
+-	/*
+-	 * Lack of crtc may occur during driver init because
+-	 * connection_mutex isn't held across the entire backlight
+-	 * setup + modeset readout, and the BIOS can issue the
+-	 * requests at any time.
+-	 */
+-	if (!panel->backlight.present || !conn_state->crtc)
++	if (!panel->backlight.present)
+ 		return;
+ 
+ 	mutex_lock(&display->backlight.lock);
+@@ -332,7 +326,15 @@ void intel_backlight_set_acpi(const struct drm_connector_state *conn_state,
+ 					 panel->backlight.level,
+ 					 panel->backlight.device->props.max_brightness);
+ 
+-	if (panel->backlight.enabled)
++	/*
++	 * Lack of crtc may occur during driver init because
++	 * connection_mutex isn't held across the entire backlight
++	 * setup + modeset readout, and the BIOS can issue the
++	 * requests at any time. There's no crtc either while
++	 * userspace has the panel turned off. Keep the level
++	 * anyway, it's applied when the backlight is next enabled.
++	 */
++	if (panel->backlight.enabled && conn_state->crtc)
+ 		intel_panel_actually_set_backlight(conn_state, hw_level);
+ 
+ 	mutex_unlock(&display->backlight.lock);
 
-Kind regards,
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.56.0
 
-Jef ibens
-
-
-
-Reproducer only, for discussion. This is the complete one-line code
-change used for the physical comparison, shown against the Intel
-drm-intel-next-2026-12-04 tag. It forces UNKNOWN on native HDMI.
-The proposed upstream interface would retain PC by default.
-
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c =
-b/drivers/gpu/drm/i915/display/intel_hdmi.c
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -813,7 +813,7 @@ intel_hdmi_compute_spd_infoframe(struct =
-intel_encoder *encoder,
-	if (drm_WARN_ON(encoder->base.dev, ret))
-		return false;
-
--	frame->sdi =3D HDMI_SPD_SDI_PC;
-+	frame->sdi =3D HDMI_SPD_SDI_UNKNOWN;
-
-	ret =3D hdmi_spd_infoframe_check(frame);
-	if (drm_WARN_ON(encoder->base.dev, ret))=
