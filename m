@@ -2,161 +2,154 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA9E606A32D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 12:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9902C606A68A
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 12:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N38LZ7mb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lRlMNwDd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 52FC410E059;
-	Tue,  8 Dec 2026 12:08:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D0F810FA1B;
+	Tue,  8 Dec 2026 12:09:02 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5853010E6CF;
- Tue,  8 Dec 2026 12:08:07 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4F47610E6C0
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 12:08:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796731688; x=1828267688;
- h=from:to:subject:date:message-id:references:in-reply-to:
+ t=1796731737; x=1828267737;
+ h=from:to:cc:subject:date:message-id:
  content-transfer-encoding:mime-version;
- bh=aBiJeZ4/DBBEh/Y1lj/aKbPNGhoJMeAVmAsWOY1EUQ8=;
- b=N38LZ7mbDT+gP7lC3VvbQ3SPEFyyyJXQPVUTClLuMx20CnaAYhhV/1Y2
- UVbR4swEJZq6v9DRyBK5cRbNZWuc5Sa7XQD/sT19GqLbSKecqMFrWZVBs
- FlTbiGs535Wz+RDnB2F4N2HU5WrvOAZJQs/7WawkBJ697fuGU2s0xSB5u
- vWIIwi4tyQzCMFhfHulG/iAvzh1QAwoyTN/QwXaMF50K/LqZJPmzd7Yxl
- JiAYjBhNAck2exVHNlVJkgdfmbsgjNQDK61Wfcfp7KOgJuTT1U2zWop4W
- 2uLO6CbCtxXyH0oCoI+3f2Q+aGfnzuWTNoC6ifdQUFQcuqOtPetdhUN0h A==;
-X-CSE-ConnectionGUID: Smkn+StVRY2kpFhqKLQkLA==
-X-CSE-MsgGUID: 4TKcMZtxT1WgraXP2GraWQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5596707"
+ bh=7lTfq8hJa8J9GbcG9KjPJGG+iAcDIuwqJk0UDCPtPT0=;
+ b=lRlMNwDdGeq3FilKl6oKBB1KtnYjwYPIjvd9qeoe3vUXWiR5vCey2AAJ
+ NL4LrzAjb6plsvfiqaOJIAFrHLfH28tzYB2TXSR3LeRU4N2/fzASUgkmG
+ Mmi+963k9MLaGx8q4Snz+jmjCQ/yaOjX4p7CG/KaYkpX3DA7JZQ1NlQ6B
+ 4qLes8EEs6Mto3Fh64dCiWtXDoHkn4Mz/9aHiFyivRqAOwrBhdccM2iyE
+ RDIHtlE/QZ+UWDQjbgIgdPP/LzPbts4T6KtzyUyBB2vlNdWcX9PWdlG20
+ v7NednXDEaYFTYJPDcKbAWu54q/zYXfjy75GWC4KMopEUXWNcahX+YxwH Q==;
+X-CSE-ConnectionGUID: qkgmQk77SXmpMJsRIteBXQ==
+X-CSE-MsgGUID: vBNkC4KXR86DyklTXssHQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5596805"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5596707"
+   d="scan'208";a="5596805"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 04:08:08 -0800
-X-CSE-ConnectionGUID: rcBBvu+vQ0uyTgAiUVyqYw==
-X-CSE-MsgGUID: HTwLKyznTPCVB9IZc2ZWWg==
+ 08 Dec 2026 04:08:57 -0800
+X-CSE-ConnectionGUID: ju7juOtpT7KB/lAtyESOPw==
+X-CSE-MsgGUID: elT74cNQQ3+6FlWISGwTUw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14905914"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+   d="scan'208";a="14906178"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 04:08:07 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ 08 Dec 2026 04:08:56 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 04:08:55 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
  ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 04:08:06 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 04:08:06 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.44) by
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 04:08:55 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.61) by
  edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 04:08:06 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 04:08:55 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Dt7WZSCIvACTmzgbT7A+k9auIms1lX1rJLOiUiMWw3KJltQBn8mgAQtPrFi4bTt9ItALl9Vq9sP4mV3Gqj55PK0dnBKBEbIGTdlS6ln2VoCRA8RtLGcYUN909kMkDuhzattneMvqK8Uy/Tcp5ZtZjNTUSjoQz9kKEEVs5r7619jsGDMmQ9FjFyDjdEmllnfbMU82zJ7nmjRrHy5UyuKqeYsX/gP+Iy5YXkbXaEIf98RdIV0OJDHy0RGEXrMXHMcRbbmOFRqqzK1DF8BRXkx5BBAfl1SnOkE9euxYZjF8tNegVtHJuohxa0SpNPxjQOoXIm0tOr5cdRh6xUsVSLyrqg==
+ b=Z+9tESctXbrrNfAxnQ+auRi4wDYHpsPG1WWqg2WFuC0dw+eJX+qnisKqcI3F0+48LmEspQ6AObkKSXT+diGhG7SpmvLnLhYgG14YGHagS8zFnfSJxw+RxImKoCCwFy6+Ao+ql5wpT5elFWlGUCjjp+EsTSRmaOIoOlhSdc97ezkKBZe7MT10M5SsQOTaT/oBvj5rilDYQog6EvBfd+/sJQpZzSwz9mV3hpMk1aprGKc3aQY/xl6SiO3Jnh0QuAfj9vkex5LIlZNMbqqSpMuAKeH0pIrII+afRsWzxyf9nqZ5irJ7tLzscTFdn/eM5spmOyM54Ia5DirQM1qUOYO7uA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aBiJeZ4/DBBEh/Y1lj/aKbPNGhoJMeAVmAsWOY1EUQ8=;
- b=gjYdmutQeLgxR6Dz/vupHaOnQY1j1kL4wTEgebKQeYwNl6Jag9QnasRp33fdPDXWeaoUupTospASBPG6kZ0agchZ1NUFOd0MAGagws7wF+HXEuWITu5FXjdiiDOGb25JxaSXQFQsjudDym/IFC/Yi7bc9qNePFmYlHCsLs968XP124PkLIT1K+MpHXY/F9WsMn+tJI/Ecs/MH8FLTBeYpuHrpsv4qIEcpiikZcokoyFJxN6Qx3gE5cpKiNa0F2S7H3Fdjws7fu5jwdqtGZijcazoqwTHY2C8ZyGI2lLypWb6HqQR75jfdBxE4/JfskVOn1/Nel23DtupRrSBARoaHw==
+ bh=7lTfq8hJa8J9GbcG9KjPJGG+iAcDIuwqJk0UDCPtPT0=;
+ b=FvLRqp72J/B0aJglJpR+nId9X+r01doJie9j9em+AS5O2C3Fn9gDLRYn76/hP6XW3/nXWBQXtkF+NguEHH8sqVQBz+kzyQBTEI+/fVSCzBMt8FEWyRJpinLs4qs57GjsVtwk2Hd+jKUOxZgyNFakx+hMeP5nwgE19jXQhp7bDSBhMH75u8p8Ui3ZDnoSteSw0LbOWyBeZAg/PK5oZTwFp+U7MWUuQeI+kbJGF3pRCZWNZjkJejSdjG+nI6v42O1cS69j4f729lswA4Y675I+9yt+ry5+ePnOC0oRGDPODSVs/+x9dodPap00tx/8TTQJJrbbnecRE0ToYl33/qWtRg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
-Received: from MW4PR11MB6570.namprd11.prod.outlook.com (2603:10b6:303:1e3::6)
- by IA1PR11MB7175.namprd11.prod.outlook.com (2603:10b6:208:419::5)
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
+ by PH0PR11MB5949.namprd11.prod.outlook.com (2603:10b6:510:144::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 12:08:03 +0000
-Received: from MW4PR11MB6570.namprd11.prod.outlook.com
- ([fe80::63e8:6dc8:402b:36d1]) by MW4PR11MB6570.namprd11.prod.outlook.com
- ([fe80::63e8:6dc8:402b:36d1%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 12:08:03 +0000
-From: "Kahola, Mika" <mika.kahola@intel.com>
-To: "Deak, Imre" <imre.deak@intel.com>, "intel-gfx@lists.freedesktop.org"
- <intel-gfx@lists.freedesktop.org>, "intel-xe@lists.freedesktop.org"
- <intel-xe@lists.freedesktop.org>
-Subject: RE: [PATCH v2 02/13] drm/i915/hotplug: Set detector enable bits
- without a clear mask
-Thread-Topic: [PATCH v2 02/13] drm/i915/hotplug: Set detector enable bits
- without a clear mask
-Thread-Index: AQHdhoC4XVPuvjLEV0KBafUuJMLB/7dTDHCA
-Date: Tue, 8 Dec 2026 12:08:02 +0000
-Message-ID: <MW4PR11MB657089E33BA9D661CADF24F7EF562@MW4PR11MB6570.namprd11.prod.outlook.com>
-References: <20261207192418.1584765-1-imre.deak@intel.com>
- <20261207192418.1584765-3-imre.deak@intel.com>
-In-Reply-To: <20261207192418.1584765-3-imre.deak@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4PR11MB6570:EE_|IA1PR11MB7175:EE_
-x-ms-office365-filtering-correlation-id: 7435f754-8601-4a51-c94b-08df5523e8e9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|366016|376014|23010399003|22082099003|18002099003|38070700021|10067099003|261102123227099003|56012099006|261022075727099003|261009223027099003|261021121427099003|261021123027099003|11063799006|4143699003;
-x-microsoft-antispam-message-info: 1wrCR+Lkf0C5M0WQj4kcN5JzOuJJxWwAy4FRXFZa5YwG+rW85gekIsOruvAxGLqvkhfB4GQMK3V23w1v/1N/n//z9u0iqigfvMvp6Iq8yzl6utOZHawI7SOYeBNJH+VgGx4JObgAM5Byrg7HMOgT3xguv5Wfj4Lnx3mrb/smhsPE+1NBp85bH6+dynUQ0hkc8RqxsFANpasf1zGqUU9VMT6Khcfn0BBQOPX3HdW4cBXhDgBSy2XJmPi5y3Uwj5mbyyIyvk4R5pXgIT9q0PLbGOB7bRkH8fEw3fBVOvD94BuVU6IRYVxtZoFgQij0N2bQSSxwnwnmT6dVCYEJOdKIPFh24Yo8EuIK6GLF7j6mi4whBJXNPXhfoik3CnbqXXPrJH8aIC+Op2zBJBQlJ/bY6Ei3Tc32au8BOqYGNT94DziNoc5500/K+0MtmRv2tfiLaiT7aqjp6mH03KarrUTzYcVcxKrNLnwuBop7gZsCPghV1bOWygggg8QuGbIcRyBRtLyI0ztmzyI740A9gyuy+xC4gvFyqPvAeOT38p9E9kFBJUVUx30CrffEOrngsnqIs2hmI1NqchEqao7VIQKZFngP/HLkXChvQIa5JIC34qkggYtulhhrAgJ/9FqzLUbxJO5Wj7s40mvBFXV221sAw1SP7/nMYOdkqeifAgAVmIr/k8zfA2OVwl9cHBZNOTx+Fme4ec0zonzXMd+MhLxljFi3//Rxgd0sMr6/7xUWXSg=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW4PR11MB6570.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(22082099003)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261022075727099003)(261009223027099003)(261021121427099003)(261021123027099003)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MU5VdGV6SjA1QWh0YnduNkZQSWNmVytUMG83aXltcW9JRlFZZ09jTTZxMVhL?=
- =?utf-8?B?S0tYUTNYZW9IaW9SaGIzdnJmdjBOS25MdERhK2hvNmhFVmhWTWJMN0JOK1JL?=
- =?utf-8?B?QUJQK2wxRHQ3S2FtTnZxQkoramZ0ZlpJdkluVEVwQlc2ZXo2dkp3dWVNVFVJ?=
- =?utf-8?B?dnhyY0FRWmg0aEl4eHhuVUlFSnppUjF4ajVyR2JrYUhSTGl5S3V3SExYWjhZ?=
- =?utf-8?B?enlmYnhXRXplTUJEeXkyYVFlZzlYdlV1U3dVOGNEV2JuejQ1TnBlUGZZZ0pX?=
- =?utf-8?B?VmlWQkVCNGgweG9WQ3BTQ1E3RFZJeVVNSjdqUk11N0ovTjE5UW9YWW9VNGx4?=
- =?utf-8?B?L0lmMHV5c1MxTzFNdnpWMVlvdHFHTnVVK29rd2lGcTZHRkZBOEthT3p4Q2lR?=
- =?utf-8?B?aHNrWDFmTTJoWUJIaFVuc3doWEdwRGNnbUh6SlZpb1daZ0taTHVHQi9VN1F1?=
- =?utf-8?B?MjFrQVlTZDdXZXl2SHB3dFRXTVFQMEhFMU9CTzM2VnlmVDhLMitwMU1McFBH?=
- =?utf-8?B?VGI3bzVnZVJ0elJtSXM0bDlIK0RyUnRidTNacU02TTJ0QjVGQk9HQi9Ka0NS?=
- =?utf-8?B?VEVGU1JnM094ZE9FNWs1ZEFPWWNtb3RVZDU1YWhEUUZrQzZvbDJlT3FSZlpD?=
- =?utf-8?B?dkRzN2NpMm5oNVM2VElwcVpTald2MSsva3prQ1JCUXJCdnlFekpDRWFNY05P?=
- =?utf-8?B?ZzByQnIvMzk0bHk5OEtSV29ka2lrRDNpeGlZY2x1TldXWHlRZytLY2FFMjdX?=
- =?utf-8?B?NGpBYnhvcEtWbmZXY3lieVNhMlNyQWxyR2pHVWlib3Q4ZEVJa0RFamVSbCtj?=
- =?utf-8?B?YjF1d1F6WWN4WUszS2FYWHk5c1M2VVphc09lN25yNTNGNVQ0aGgrVU5pVlU2?=
- =?utf-8?B?UUdVTFJhWDBCNWhTV3kxZmdkcmk2Rk9ZSlRDQm9pQzc4M1lsOXpWeUF1ZTdF?=
- =?utf-8?B?NTUrT3NCVFJLQmVBRHlHWDhVMzdJejZjekNWdWxUWGF2WlB5NEp1YXdvM0xZ?=
- =?utf-8?B?TGMvMDZjcWQzbU50MTlsdGVLSHBIa1FpRDhldHdkdWlRZnl2SUxxWFQyN0Ev?=
- =?utf-8?B?cTFsSTA4Z0xUUlUzS1ZpaXpyNkxYMzJRYUFHbVdCT21pV0NPTFJoZU1jaUZm?=
- =?utf-8?B?UmtsZi9PK2NJdzRQN2pDQWJMd0c0Q0YwTjRtZlBHdXVYdEdXZHlscjJtUTg0?=
- =?utf-8?B?U1VrYVBlVmhhc2xOR1RHZ3dPZVpwV1E5Z0c0aTVxRlk5bEJPY0FrN3pWejhY?=
- =?utf-8?B?alFadnZRTjBxclVGWFEwNEJyNzArc1JpYWI5U3hBU3dxdjFtblp3YWRxaEpY?=
- =?utf-8?B?YkZCNEJSZExPR1pTUzd3SEl0aHdLUHdnd3JETVBTK1IvaVkrMEozRUkyQjJa?=
- =?utf-8?B?MVhrNHpQcVYzejR0Ry9ZWDd6WWo2dmYxaWQwaTVhK3pMajQrd24ybGZaYXFG?=
- =?utf-8?B?aTVIUE5zQlQ2UC9Rci90TnpBbEtLYTViYTkxNENINjg1cnd0OHp1VERPTGRX?=
- =?utf-8?B?NUh2RjJPdlFpM3BYUyt2TXhxQ0doR3pYWldDbUVZQjZMVk9BOTloZHZKZ1Vx?=
- =?utf-8?B?S29IbzdkVkNLRm9ZQnVRcWdmSUR4VVJ5Z3VpR2ZmM1Zqa0dGZXE3bnVjaVNk?=
- =?utf-8?B?RVZROWxrOFlMN3NIcUgzR0JycnBYckpiVWVZYWtJM0pYbDV6eHJuSjEvWVVH?=
- =?utf-8?B?bjN6dEE5S1NHWGlaYUh2OUhNRDZpY0JselZDc0JCYkhGNXIzY0hZYnU3TGVQ?=
- =?utf-8?B?NTFTSDk3cTI5dmlGK0FxYmtDU0k4TEdOVzZ1L3Y5ZkxzbGtLS2VMa210Smcz?=
- =?utf-8?B?ZE4wdnQ2dktKcisxaHJxOFpmWTdaZnJhRTVWOXlQVVdzcVZtWFI0d2ZTTHho?=
- =?utf-8?B?Y01INlo3MFY3SEtuODRDMlNCbVpCRmpzVEtWeXV3VkJ0LzV6d0dNME85RGVy?=
- =?utf-8?B?U3ZxWUZKYXNETDBNRm5XcEZOVkI2ci9qcHgvV2prME5FUnBmVEhTNU9PejZP?=
- =?utf-8?B?dWRTaDIxcmRQeXhuWUhzMWhIWTFaZENlcU1tVHNqeFJJUlZ6Nlo2MjNUN3dW?=
- =?utf-8?B?Ukp2amYrNG13TFpVNUFhUEM1dmNTQmRybDFUMnN2ZFJrVzBlZXd0c1NLVkdp?=
- =?utf-8?B?NHYvZG9Hem5YaUJCb3krYXJZY2ZsOWRCNCtwbTVqV3dld1phUUYxMHRabU90?=
- =?utf-8?B?aGZjdGxJQWpEMGtDWlV4aU15aU4vSUp0MGEwRlNzN3VZRVFlMTVrTlNxUjl1?=
- =?utf-8?B?YnI4dHo5blI3WjNJU1E2NDBwcTcwYWNydUNwTU9maXB4cjJ6M2pEQ1M4YXFO?=
- =?utf-8?B?QnhJWnJJNS9jSW9TbzZDT1lnMTVNNVhZL0FtWXcvL0FzdkpDbkU5QT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ 2026 12:08:47 +0000
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 12:08:47 +0000
+From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
+To: <intel-xe@lists.freedesktop.org>
+CC: =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
+Subject: [PATCH v6 0/8] Introduce purpose-specific VRAM pools
+Date: Tue,  8 Dec 2026 13:08:30 +0100
+Message-Id: <20261208120838.1094716-1-piotr.piorkowski@intel.com>
+X-Mailer: git-send-email 2.34.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: VI1PR07CA0255.eurprd07.prod.outlook.com
+ (2603:10a6:803:b4::22) To PH8PR11MB8039.namprd11.prod.outlook.com
+ (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Pe9qWeSWyMS1dYdHU9wXid9/R4GD4OG15Sa8WHlVC0BerwRRy1G+nBF0cTRfAN5/XNxHgCMB2x8+qLmG/HUkRZxOgz8NSMcFuZ2VUrBFJMD5RbSzrwR9Qj2R1FT0p9VrlTx5u5Xg5lpH7fSFTLOhzjI1jeKYPA0C8d7MOF8Jnt6Aj5XWgeBS3CotfYiXhNGzT2+2PVHAua36hNp1hA+UukCQfM2oNrosWUZPudAZfMM1H3FXqaszIZIi6OKmCKogpo2NHYihGkioM/UVaNWuQzD9iyMYonNBbgaXOC29p+OEjLY6HKyT7p8M2DZKO244DfSiOjDWRIUQq62V1qDMrQ==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|PH0PR11MB5949:EE_
+X-MS-Office365-Filtering-Correlation-Id: f101c613-ee76-4433-a348-08df55240315
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|376014|23010399003|18002099003|10067099003|261102123227099003|56012099006|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261009223027099003|261021121427099003|261021123027099003|261021135927099003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: RtWFy+CZTP45IweRO9O5er6VjCFJc+4B5CbKqnz8JAM5x4HfrUnNfIZf3qz0JK301pxJNALpiWG1ef2axeeZBzH+FwBbDZodtCbX8NXGrpzFLXqpZnkv1IM5PCd7SIDFJEFzLSCKMJ+5eaGD6R92MCLyDS7NXA9c6Ir46h3acyjNks8qnFY3LrV9OtCMqzXo4QVj5Xcyd12ybeLo0hIf5+UlNBG3Pwrdi6adq15n5hs1zYSsne1APnaBfl7pDOwGWM5U8BgYqUUzWJU8doEmi1nl1TWjmSBZ7VXVzmAlDk2GGUMQXpdjuVDdy0xHzYr9ccgzf7kuO2EmN5cmnX4mVWBcnqExlNxXdAzcmuc6Oqtm1yVV5rK+64jKGmF4ehGjsoVxVe5u3PqM8jYkN7smVzD9Gv21ilK9DwyUHExG4phwTBagTjeVqECurHjd9KbtmyZuLr/7eghLNqBL6Ji9XZ6Lu13TKH5P8LKqtDh5p2WdG6P88CITF0KC8DnvTpAbJSdMKOvK5wRFzWgEAQdKgsySfppC9L+3sbjRHp1O3qlvWAW2Tf3rbyLDE/47NKzVPwowd/YUou41HUmJz8GjQSwmBr1CZBpsln4j5kRs2JR+YvN+ImxSQKDNOqMG25hpe5OgfJoN2kPZgdmNEaTuQyq9dHRAamEcJsz1raWAGQI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261021135927099003)(11063799006)(5023799004)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SlllZWN6UHNuVG5uNGFnK0pjZHM3ajJMSE01L3I2SlczeWh6N1gzQlVyMTBB?=
+ =?utf-8?B?UDhzUlBkZERZTFArUFI2NWg2MGphbmFuTCs1eWJmZXE2K0E2cUNDcHdnYjYr?=
+ =?utf-8?B?WEVBblg2OC9jdTRpQnJjZlB4RTNna0dyNkQrZWZXdWdJMzZWUlBZb0tNUXE0?=
+ =?utf-8?B?SldTYTlBcTQ1dGJ4c0phRExOMm9WYkxrdXZ4V242QzRaZXdRVUs5dlpuRXM2?=
+ =?utf-8?B?Q0JTcjFHdWpSR1VUUUJxRTV6VDR4clgxTlhDQmpFT0c5VUduaW94TmgxdzdL?=
+ =?utf-8?B?STZ2SVdWd2xLL0N5WmJNSTJXaE9LNmNlbTBoSkpwZ3lYbEN6eWlLNG8yRWtk?=
+ =?utf-8?B?ZE5qQjlUM3NjNnBYZW1RbDEvbzF0S3VSRW1oeXBUaXNsbDloTUEwWTg2aEJs?=
+ =?utf-8?B?YzNDY29CbkZ1ZG5JakhDbERlZlgyL3lYQXY1UzlCSm5nZFJGOWd0U29LNkdZ?=
+ =?utf-8?B?ajVESnhSeHV6ZjcxcW5QcGFudW9lRS9NZEJZM2VhaVQxNDQ5eTFoYnJlWjNH?=
+ =?utf-8?B?S2h1RFhmaUhURXcydVhEZ3RsTTBWek80V1RocldXSERKYWs1UDZBTUVxbm0x?=
+ =?utf-8?B?OVA2OEk2b2F1NlIzUnlQUTlYbHlJaWM2K2lwWHpEVjZzVUlzaytTbjk4eVF4?=
+ =?utf-8?B?Tlcydkxpb1huSWt4NStoejVSbGJ1aGl5UGt4U3QwTG00RzU0T1ZuLy9aVmhL?=
+ =?utf-8?B?eU13akpUVFNIRXhaWVRGNFp1ZlZzMEFYZkdDakRnZC8wYzF6b0s4VncrTVhx?=
+ =?utf-8?B?RTloMUxKN1d2TzJzazcyVlR4Q1p5aWgrRmJHcit5Vmk0ZUJZZVM2Y1pCVVI2?=
+ =?utf-8?B?bjZJNnRWR0xyRk80aXdWWmdxYVVpWGtyaFgxaDhBM09QUkhlZWhYZml1Sk5k?=
+ =?utf-8?B?dlRySWpSR1hCajQ4eFVNdHVBOFRSQy8zTk1tU1g4Ry9pUDh3V2xOUEJabkZE?=
+ =?utf-8?B?TXpzNjZSdm81VlVLZDJpc0VDRU1nZG50VDRvVzA1MHdOZFBkUTQyZktuQ3NI?=
+ =?utf-8?B?UERTWGZGK1NYSlpIblZwUFhrQ2g2UGtXMEhjTFNURE51Zk94YjBveW0xS09O?=
+ =?utf-8?B?Zk9vVFZZS1UvVElKNERHazljSDRmSG1tVVpBSVNqNHZNN1ArM0piUSt1ZXRJ?=
+ =?utf-8?B?TUFSVWkyM1ZER21xbHlwYVN1emdkdzRVNnlUTVdWbEEzeE44Ump3VEJCZ1Nj?=
+ =?utf-8?B?dDJnUVdLc253VmIxMWd6UmRLTytwSVFtZ0lWRE1pbEw4QlpZMDVrcXFwTW9l?=
+ =?utf-8?B?dUE2VS9DY21TL3BVajlWK1NWTWc3bDhlWmtHbUNGUGtsSXBMaWRGZk1WelRo?=
+ =?utf-8?B?aU5lVjU4Ukt6MElnYW5OeTErM3ArOGoyMkRqUWJJOHdOREkzQmhGRE9TQnN6?=
+ =?utf-8?B?SENIS0xON0RmUHlvS1dGclgyV0lPMllDVHh0UDh4c3lrTmQ1OEY5ZkNSY0pL?=
+ =?utf-8?B?R2NRVkFuTTg0QUJkZGRDSUNSU3F3NmlUK1ZGUUZHMVJCeW5vY1k3OUpQaWls?=
+ =?utf-8?B?WVJackg3R1NXanNFM3AvUitxRVRNejRscVNGMU5YL2xPN0ErenVDdFVGOUhK?=
+ =?utf-8?B?QjZqd0ZGUm1tNWowYk5JL0EvVm5xd1RSWDFIWnQwREdnZTBnRkxVMXQyZFUy?=
+ =?utf-8?B?NXZuWWx5OHU5ZHZTeDhiZUZLdDNPd3hjVFJpWkZ5N3d6OGsraThsbngxbmFY?=
+ =?utf-8?B?VC8xWThxL3F4WUphLzVkMUJBekljQm53UjdpM1NSTURvcFJqZUtJWDJTZHMv?=
+ =?utf-8?B?eFZWSTBsS2JPdUFuNEt3NXZuSXJCNjVwN0JFaEtXaTNkSzVrRmdqQmVDMENh?=
+ =?utf-8?B?YXRlZStjT0FiNy93QXliTjVyK3dDaFF0QzE3K25XYnd6M002MlRXRTZtckpq?=
+ =?utf-8?B?VkN2Y0xVRFcvWGU2dzkyVHZoYUhKWkl5ZUt5eTdDUEpkMFM0eis4UmV5U0lU?=
+ =?utf-8?B?RnlWYkU5bTYvTnFVMTBac0NqbHFtcnBFb2xSR2E1RXZ2S3dVUVEvNDJHYlYw?=
+ =?utf-8?B?R3dDTHI1NklsdFVURXltMTZBRFk4eXhTSndVcUFBdGVoS0RXVmtRM2FEcGlZ?=
+ =?utf-8?B?S2haeDJJUVdLSUlCSFZheTVwMjArd0R1VDRWNnFNZ0wra1lLSTEzUnRCRnpO?=
+ =?utf-8?B?UFpwN3crT1ZLOEZWTW83N1Y3V20yQW1qbThZdGRRWnI2eDNQYjVFVmZGZW1n?=
+ =?utf-8?B?N0RnRWdQOU9SdU1SRy8xWVhYT2FwSHk3UzlkL2k3cDdBRDBmS2gyL3RDVVZQ?=
+ =?utf-8?B?TFVYd2hxcXJYMTVnR0syL0NWVytSVXZiUjlJYkplRFQ4SHRsUDdRTFBnT1Yx?=
+ =?utf-8?B?Q1ZMc3NuT3g0SVpmWkwyOW9PWDJDUk5pbUI3WHBxODZWVHVMbW9zY3p1RWJu?=
+ =?utf-8?Q?vudP7tfhSIpbNbSU=3D?=
+X-Exchange-RoutingPolicyChecked: TNcnaOw2Bzd1RS7buIsZbGP+Se+s4qiL5vSd70mQqH/pAirtktQfARuigeYgn0kV8E7BPwhlZeTRiyUpELG+T7TdAN3cAWlW+J4wrom+Y8YbF1RbMQBqJN1W1GTwKXUNZAcx4kYq4tFTHkm8SN8JobZTYk9dTtbpLNjsBIq1CHMZzdpfyqlHGsqfiRGxvMewEgjDJn+aYY+v1+bJMUR3uEQsP7beyxqVxbz9+gdG/98X7tnjKM2IE9QCJlY1hED6RUK+QgB4BpbGdQSq37spHKyofCAX2mbvf82g2+kexaGn+spwDeM0cvy63vY7qKeX7Y0TlvXTN/E/eXMnlZMWvw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: f101c613-ee76-4433-a348-08df55240315
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR11MB6570.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7435f754-8601-4a51-c94b-08df5523e8e9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 12:08:02.9684 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: lnm8aJxThCAsESyZn8VbKHgFafxc2qWf3cvlkHYprRMl2T7fLnKrNruYffbDO+V9rrb1GGojAGroyRi/FlrMgw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7175
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 12:08:47.0217 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: R4+xGVEwTuOERIlm3NF1bbh7MD/j/uJbRjpWmO+stIN3c6zpPyHtEMdK0ToPjvFMKYijWeXYHk60nI7tZTKHCG9NEmTzUfResUQ208TQzvw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5949
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -168,52 +161,146 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBJbnRlbC14ZSA8aW50ZWwteGUt
-Ym91bmNlc0BsaXN0cy5mcmVlZGVza3RvcC5vcmc+IE9uIEJlaGFsZiBPZiBJbXJlIERlYWsNCj4g
-U2VudDogTW9uZGF5LCA3IERlY2VtYmVyIDIwMjYgMjEuMjQNCj4gVG86IGludGVsLWdmeEBsaXN0
-cy5mcmVlZGVza3RvcC5vcmc7IGludGVsLXhlQGxpc3RzLmZyZWVkZXNrdG9wLm9yZw0KPiBTdWJq
-ZWN0OiBbUEFUQ0ggdjIgMDIvMTNdIGRybS9pOTE1L2hvdHBsdWc6IFNldCBkZXRlY3RvciBlbmFi
-bGUgYml0cyB3aXRob3V0IGEgY2xlYXIgbWFzaw0KPiANCj4gVGhlIE1UUCBEREkgYW5kIFRDIEhQ
-RCBkZXRlY3Rpb24gZW5hYmxlIGZpZWxkcyBhcmUgc2luZ2xlIGJpdHMsIHNvIHNldA0KPiB0aGVt
-IHdpdGhvdXQgY2xlYXJpbmcgdGhlbSBmaXJzdC4gVGhpcyBzaW1wbGlmaWVzIGEgZm9sbG93LXVw
-IGNoYW5nZQ0KPiB0aGF0IHJlbWFwcyBhbiBlbmNvZGVyJ3MgbG9naWNhbCBIUEQgcGluIHRvIGEg
-aGFyZHdhcmUgcGluLg0KPiANCg0KUmV2aWV3ZWQtYnk6IE1pa2EgS2Fob2xhIDxtaWthLmthaG9s
-YUBpbnRlbC5jb20+DQoNCj4gU2lnbmVkLW9mZi1ieTogSW1yZSBEZWFrIDxpbXJlLmRlYWtAaW50
-ZWwuY29tPg0KPiAtLS0NCj4gIGRyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfaG90
-cGx1Z19pcnEuYyB8IDEyICsrKysrKy0tLS0tLQ0KPiAgMSBmaWxlIGNoYW5nZWQsIDYgaW5zZXJ0
-aW9ucygrKSwgNiBkZWxldGlvbnMoLSkNCj4gDQo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9k
-cm0vaTkxNS9kaXNwbGF5L2ludGVsX2hvdHBsdWdfaXJxLmMgYi9kcml2ZXJzL2dwdS9kcm0vaTkx
-NS9kaXNwbGF5L2ludGVsX2hvdHBsdWdfaXJxLmMNCj4gaW5kZXggY2UwYzhmNTYxMDZhOS4uODFh
-YWYzOGYxYjEzMCAxMDA2NDQNCj4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9p
-bnRlbF9ob3RwbHVnX2lycS5jDQo+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkv
-aW50ZWxfaG90cGx1Z19pcnEuYw0KPiBAQCAtMTAwNywxMCArMTAwNywxMCBAQCBzdGF0aWMgdm9p
-ZCBtdHBfZGRpX2hwZF9kZXRlY3Rpb25fc2V0dXAoc3RydWN0IGludGVsX2Rpc3BsYXkgKmRpc3Bs
-YXkpDQo+ICBzdGF0aWMgdm9pZCBtdHBfZGRpX2hwZF9lbmFibGVfZGV0ZWN0aW9uKHN0cnVjdCBp
-bnRlbF9lbmNvZGVyICplbmNvZGVyKQ0KPiAgew0KPiAgCXN0cnVjdCBpbnRlbF9kaXNwbGF5ICpk
-aXNwbGF5ID0gdG9faW50ZWxfZGlzcGxheShlbmNvZGVyKTsNCj4gKwl1MzIgZW5hYmxlcyA9IG10
-cF9kZGlfaG90cGx1Z19lbmFibGVzKGVuY29kZXIpOw0KPiANCj4gLQlpbnRlbF9kZV9ybXcoZGlz
-cGxheSwgU0hPVFBMVUdfQ1RMX0RESSwNCj4gLQkJICAgICBtdHBfZGRpX2hvdHBsdWdfbWFzayhl
-bmNvZGVyLT5ocGRfcGluKSwNCj4gLQkJICAgICBtdHBfZGRpX2hvdHBsdWdfZW5hYmxlcyhlbmNv
-ZGVyKSk7DQo+ICsJLyogT25seSBzZXQgdGhlIGVuYWJsZSBiaXQ7IG5vIGNsZWFyIG1hc2sgaXMg
-bmVlZGVkLiAqLw0KPiArCWludGVsX2RlX3JtdyhkaXNwbGF5LCBTSE9UUExVR19DVExfRERJLCAw
-LCBlbmFibGVzKTsNCj4gIH0NCj4gDQo+ICBzdGF0aWMgdm9pZCBtdHBfdGNfaHBkX2RldGVjdGlv
-bl9zZXR1cChzdHJ1Y3QgaW50ZWxfZGlzcGxheSAqZGlzcGxheSkNCj4gQEAgLTEwMjMsMTAgKzEw
-MjMsMTAgQEAgc3RhdGljIHZvaWQgbXRwX3RjX2hwZF9kZXRlY3Rpb25fc2V0dXAoc3RydWN0IGlu
-dGVsX2Rpc3BsYXkgKmRpc3BsYXkpDQo+ICBzdGF0aWMgdm9pZCBtdHBfdGNfaHBkX2VuYWJsZV9k
-ZXRlY3Rpb24oc3RydWN0IGludGVsX2VuY29kZXIgKmVuY29kZXIpDQo+ICB7DQo+ICAJc3RydWN0
-IGludGVsX2Rpc3BsYXkgKmRpc3BsYXkgPSB0b19pbnRlbF9kaXNwbGF5KGVuY29kZXIpOw0KPiAr
-CXUzMiBlbmFibGVzID0gbXRwX3RjX2hvdHBsdWdfZW5hYmxlcyhlbmNvZGVyKTsNCj4gDQo+IC0J
-aW50ZWxfZGVfcm13KGRpc3BsYXksIFNIT1RQTFVHX0NUTF9UQywNCj4gLQkJICAgICBtdHBfdGNf
-aG90cGx1Z19tYXNrKGVuY29kZXItPmhwZF9waW4pLA0KPiAtCQkgICAgIG10cF90Y19ob3RwbHVn
-X2VuYWJsZXMoZW5jb2RlcikpOw0KPiArCS8qIE9ubHkgc2V0IHRoZSBlbmFibGUgYml0OyBubyBj
-bGVhciBtYXNrIGlzIG5lZWRlZC4gKi8NCj4gKwlpbnRlbF9kZV9ybXcoZGlzcGxheSwgU0hPVFBM
-VUdfQ1RMX1RDLCAwLCBlbmFibGVzKTsNCj4gIH0NCj4gDQo+ICBzdGF0aWMgdm9pZCBtdHBfaHBk
-X2ludmVydChzdHJ1Y3QgaW50ZWxfZGlzcGxheSAqZGlzcGxheSkNCj4gLS0NCj4gMi40OS4xDQoN
-Cg==
+From: Piotr Piórkowski <piotr.piorkowski@intel.com>
+
+This series separates VRAM regions, which own the physical memory, from
+VRAM pools, which are the allocation handles used by BO placement.
+A region can then be split into fixed parts for different purposes,
+without each allocation path having to manage the physical range itself.
+
+The layout of a region is kept in its VRAM manager as zones. Each zone
+has its own buddy allocator, so an allocation always comes from a single
+zone and never crosses a zone boundary. A pool is a small handle that
+points to one zone. zones[0] always backs the general pool, and the
+tile kernel pool aliases it until a dedicated zone is carved out.
+
+BO creation and migration resolve the pool for an allocation the same
+way, and the placement is narrowed to the zone of that pool. A fixed
+placement at an exact address, such as the BIOS framebuffer, uses the
+zone containing that address. A fixed range is narrowed to the zone of
+the pool. VRAM usage and CPU visible usage are reported per pool.
+DRM_XE_DEVICE_QUERY_MEM_REGIONS and the PF free LMEM accounting use the
+general pool.
+
+xe_vram_pool_create() can carve a kernel pool out of the bottom of a
+tile region before its manager is initialized. On small BAR the BAR maps
+VRAM from offset 0, so the new zone has to fit in the CPU visible range
+and leave some of it to the general pool. Only the general pool can
+cross the end of the CPU visible range.
+
+Nothing calls xe_vram_pool_create() yet. A follow-up series will use it
+to reserve kernel-only VRAM. Without that, every tile still has a single
+zone spanning its usable range, so no functional change is expected.
+
+The series also makes xe_ttm_vram_mgr_intersects() and
+xe_ttm_vram_mgr_compatible() treat lpfn == 0 as unbounded, as TTM
+defines it. It adds KUnit coverage for zone setup, zone lookup,
+intersects/compatible, per-pool accounting, pool creation and pool
+placement.
+
+v5 -> v6:
+ - carve the kernel zone out of the top of the region, unless on small
+   BAR, so the general pool keeps starting at 0 and can use 1G pages
+   (Sashiko)
+ - document that a zone with an offset not aligned to 1G can't use 1G
+   pages, which is the case for the general pool on small BAR (Sashiko)
+ - don't trigger eviction when a placement can't fit in a single zone or
+   needs a larger alignment than the zone offset provides, return -E2BIG
+   instead of -ENOSPC (Sashiko)
+ - test carving a zone out of the top of a region, and expect the kernel
+   pool at the top unless on small BAR (Sashiko)
+v4 -> v5:
+ - Keep the zone layout in the VRAM manager and make the pool a small
+   handle pointing to a zone. Drop the pool array from the region
+   and the copy of the range in the pool (Matthew Auld).
+ - Rename partitions to zones (Matthew Auld).
+ - Reword the documentation and the commit messages (Matthew Auld).
+ - Split the lpfn == 0 fix in intersects/compatible into its own patch.
+ - In intersects/compatible, compare the place with the zone of the resource
+   before walking its blocks.
+ - Fail an allocation early when its zone does not have enough free space, or
+  enough free CPU visible space.
+ - Look up the zone by address only for an exact fixed placement, and narrow
+   a fixed range to the zone of the pool. Reject a range that does not fit in that zone,
+   or that ends before it starts, with -EINVAL.
+ - Drop the assert on kernel BOs with a fixed address outside the kernel pool, it could never fail.
+ - Drop xe_vram_region_addr_to_pool(), the zone of an address is now found through
+   the VRAM manager.
+ - Only allow creating a kernel pool, and require a new zone to fit in the CPU visible range.
+ - Log a new pool with xe_log_info().
+ - Include the VRAM DOC section in xe_mm.rst.
+ - Rename the KUnit test files to tests/xe_ttm_vram_mgr_kunit.c and tests/xe_vram_kunit.c.
+   Release KUnit resources with KUnit actions, and add tests for intersects/compatible and
+   small BAR.
+v3 -> v4:
+ - Guard the KUnit test includes with IS_BUILTIN() instead of
+   IS_ENABLED(), so that the test suites are not built into xe.ko when
+   the KUnit tests are built as a module (Sashiko).
+ - Rebase on current drm-tip
+v2 -> v3:
+ - Place fixed placements in the pool covering their address instead of
+   the pool serving their purpose, so that e.g. the BIOS framebuffer
+   takeover keeps working once a kernel pool is carved out (Sashiko).
+ - Assert that a kernel BO with a fixed address does not land outside
+   the kernel pool on a PF without LMTT, where VFs could reach it.
+ - Add xe_vram_region_addr_to_pool() and KUnit coverage for it.
+ - Rebase on current drm-tip
+v1 -> v2:
+ - Fix NULL pointer dereferences of the tile VRAM pool on integrated
+   GPUs in the page fault path, tile asserts and debugfs (Sashiko).
+
+
+Piotr Piórkowski (8):
+  drm/xe/ttm: Treat zero lpfn as unbounded in intersects/compatible
+  drm/xe: Define zoned VRAM manager types
+  drm/xe: Define VRAM regions and pools
+  drm/xe/vram: Make VRAM pools the allocation handle
+  drm/xe/ttm: Back each VRAM zone with its own buddy allocator
+  drm/xe/vram: Allow splitting a region into pools
+  drm/xe/kunit: Test zoned VRAM manager
+  drm/xe/kunit: Test VRAM pool allocation
+
+ Documentation/gpu/xe/xe_mm.rst                |   6 +
+ drivers/gpu/drm/xe/display/xe_fb_pin.c        |   2 +-
+ drivers/gpu/drm/xe/display/xe_initial_plane.c |   2 +-
+ drivers/gpu/drm/xe/display/xe_panic.c         |   4 +-
+ .../xe/tests/xe_gt_sriov_pf_config_kunit.c    |  13 +-
+ .../gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c  | 351 +++++++++++++
+ drivers/gpu/drm/xe/tests/xe_vram_kunit.c      | 204 ++++++++
+ drivers/gpu/drm/xe/xe_assert.h                |   3 +-
+ drivers/gpu/drm/xe/xe_bo.c                    | 113 ++++-
+ drivers/gpu/drm/xe/xe_bo.h                    |   2 +-
+ drivers/gpu/drm/xe/xe_debugfs.c               |   3 +-
+ drivers/gpu/drm/xe/xe_device.c                |   2 +-
+ drivers/gpu/drm/xe/xe_device_types.h          |   2 +-
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    |   7 +-
+ drivers/gpu/drm/xe/xe_migrate.c               |   2 +-
+ drivers/gpu/drm/xe/xe_pagefault.c             |   3 +-
+ drivers/gpu/drm/xe/xe_query.c                 |  30 +-
+ drivers/gpu/drm/xe/xe_res_cursor.h            |  44 +-
+ drivers/gpu/drm/xe/xe_svm.c                   |  18 +-
+ drivers/gpu/drm/xe/xe_tile.c                  |  24 +-
+ drivers/gpu/drm/xe/xe_tile.h                  |   6 +-
+ drivers/gpu/drm/xe/xe_tile_debugfs.c          |   4 +-
+ drivers/gpu/drm/xe/xe_tile_types.h            |   8 +-
+ drivers/gpu/drm/xe/xe_ttm_stolen_mgr.c        |   2 +-
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c          | 477 ++++++++++++++----
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.h          |  57 ++-
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h    |  54 +-
+ drivers/gpu/drm/xe/xe_vram.c                  | 285 ++++++++++-
+ drivers/gpu/drm/xe/xe_vram.h                  |  15 +-
+ drivers/gpu/drm/xe/xe_vram_types.h            | 139 ++++-
+ 30 files changed, 1645 insertions(+), 237 deletions(-)
+ create mode 100644 drivers/gpu/drm/xe/tests/xe_ttm_vram_mgr_kunit.c
+ create mode 100644 drivers/gpu/drm/xe/tests/xe_vram_kunit.c
+
+-- 
+2.34.1
+
