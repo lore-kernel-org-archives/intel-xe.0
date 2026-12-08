@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461C9606A31D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 20:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146A4606A32D
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 21:06:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpWmzF0h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PU4iOHlM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C4A210FE40;
-	Tue,  8 Dec 2026 20:59:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD86A10E7E1;
+	Tue,  8 Dec 2026 21:06:08 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 985DF10E343
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 20:59:26 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AF13410FE2C
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 21:06:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E9CC3612B8;
- Tue,  8 Dec 2026 20:59:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909481F0092B;
- Tue,  8 Dec 2026 20:59:25 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E21B9612B8;
+ Tue,  8 Dec 2026 21:06:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838D61F00936;
+ Tue,  8 Dec 2026 21:06:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796763565;
- bh=ZQndFQtFP6yCl8F9sAkGrQ6e/JM+uKjwuBk+KzraIyI=;
+ s=k20260515; t=1796763961;
+ bh=inebgAUYtN8DUiVppQ6dbr8wT+FFUC0LNP+vrXdcRD0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=EpWmzF0h8/8qZhFT3j4RXG5qqclbURixP4++FxgCyv7901kG2C5OuGOSmkfQd2VFi
- bD3o6AyEMQh+zj0CJeKbbFvPUNilkgYLySOjkCvMOz/wlQZ0nblXZ2lTPeggMrkQcs
- 8vCvTvh7MswHGK4EdxB2JmipsbNd3gP3rvfJk4SixRxQYZaVVTUyj6OR5eoJx7B366
- G4R0RuFr8Ge4vBPYXX6LYguHVwGp2nYBvL6p6IWt+l+mEwXMFqVoZVw5GDOttZWu/R
- N/BXtEaRCpL+jT9PRf26MFUbSt/GYiRUIXJuANNo6G+lJWLtXBDaraCVqNuWGLKcSe
- nVMeYujAUqdSA==
-Message-ID: <sashiko-outbox-257462@kernel.org>
+ b=PU4iOHlM8gWPEXawZ652OYl4t0y5Hdw5cr8YD8IlExNXJo5GqORDCFhAsH+ILko9A
+ lfjpx+147VYXE/zGzd22zkYjcdoRTml0UA7/s6/1PqD+5VGgDjRHF5nXXO3vHD/tVj
+ pNAk0CmM6pGA94bJdhbplrGp5T+Pm2S7cLb4DkKsGCX3/QWOd4FqhNrCBIqsjop748
+ FfDeb4YlellzfJcgLTWS6BI70nFopls7mPuGi8uytGZIKf2aOAV0HOYsFuMEjJrzd2
+ APo3A0aWQ3OJEPLGgARpBNr44xQqwjDFvU9DUiPzDqlHQ2+iz4LnAmQhpVrDjD1/MJ
+ v8pucDnKzuwJg==
+Message-ID: <sashiko-outbox-257473@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/xe: Add enable_media module parameter
+Subject: Re: [PATCH 2/2] drm/xe: Work around media 52-bit limitation on CRI
 To: "Stuart Summers" <stuart.summers@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261208203850.236315-5-stuart.summers@intel.com>
+In-Reply-To: <20261208203850.236315-6-stuart.summers@intel.com>
 References: <20261208203850.236315-4-stuart.summers@intel.com>
- <20261208203850.236315-5-stuart.summers@intel.com>
+ <20261208203850.236315-6-stuart.summers@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:59:25 +0000
+Date: Tue, 08 Dec 2026 21:06:01 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,130 +58,259 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] drm/xe: enable_media=3D0 causes primary GT GSC init crash or
-  -ENODEV failure
-- [Medium] drm/xe: read_gmdid() swallows all VF media bootstrap errors
-  and stalls probe
-- [Low] drm/xe: alloc_media_gt() check order skips VF Media GT disabled
-  log
+- [Medium] drm/xe: device_iommu_iova_backed() misclassifies non-DMA
+  IOMMU domains
+- [Medium] drm/xe: xe_sysctrl_media_probe() skips media ATS disable for
+  SR-IOV VFs
+- [Medium] drm/xe: sticky media defeature in xe_sysctrl_media_probe()
+  breaks CRI reload
+- [Medium] drm/xe: xe_sysctrl_media_resume() skips media disable on
+  power-loss resume
+- [Low] drm/xe: xe_sysctrl_media_probe() misassumes native read_gmdid()
+  skips media
+- [Low] drm/xe: cri_media_addressable() assumes x86-specific
+  iomem_resource.end
 --
 
-commit ad02215e4b3214c4ccf75be6bdbffcbf208e52ca
+commit 5bd4271004b2a026cf26dd7b645f84da2a66ecd7
 Author: Stuart Summers <stuart.summers@intel.com>
 
-drm/xe: Add enable_media module parameter
+drm/xe: Work around media 52-bit limitation on CRI
 
-This commit adds a tri-state enable_media module parameter to allow
-disabling the standalone media GT, overriding configfs, and falls back to
-disabling media on SR-IOV VFs when media GuC bootstrap fails.
+This commit works around the 46-bit GPA limitation in CRI media by
+disabling media by default, clamping the DMA mask to 46 bits when media
+is enabled, and adding System Controller mailbox commands to defeature
+media or media ATS.
 
 > diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-> index 9622d7e5ff1c5..0fca25b653c40 100644
+> index 0fca25b653c40..2e0e1e1584058 100644
 > --- a/drivers/gpu/drm/xe/xe_pci.c
 > +++ b/drivers/gpu/drm/xe/xe_pci.c
 
 [ ... ]
 
-> @@ -674,8 +674,21 @@ static int read_gmdid(struct xe_device *xe, enum xe_=
-gmdid_type type, u32 *ver, u
->  		xe_guc_comm_init_early(&gt->uc.guc);
+> @@ -802,6 +805,55 @@ static int xe_probe_info_early(struct xe_device *xe,
+>  	return 0;
+>  }
 > =20
->  		err =3D xe_gt_sriov_vf_bootstrap(gt);
-> -		if (err)
-> +		if (err) {
-> +			/*
-> +			 * The PF may have disabled media independently of this
-> +			 * VF's own decision, leaving no media GuC to talk to.
-> +			 */
-> +			if (type =3D=3D GMDID_MEDIA) {
-> +				drm_info(&xe->drm,
-> +					 "media not available from PF (%pe), continuing without media\n",
-> +					 ERR_PTR(err));
-> +				xe->info.media_allowed =3D false;
-> +				*ver =3D *revid =3D 0;
-> +				return 0;
-> +			}
->  			return err;
-> +		}
+> +/*
+> + * Number of address bits media is able to reach on CRI, where it has no
+> + * address translation of its own.
+> + */
+> +#define XE_CRI_MEDIA_ADDR_BITS	46
+> +
+> +static bool device_iommu_iova_backed(struct device *dev)
+> +{
+> +	struct iommu_domain *domain =3D iommu_get_domain_for_dev(dev);
+> +
+> +	return domain && domain->type !=3D IOMMU_DOMAIN_IDENTITY;
+> +}
 
 [Severity: Medium]
-Should read_gmdid() treat every error from xe_gt_sriov_vf_bootstrap() as
-media being unavailable from the PF?
+Can device_iommu_iova_backed() misclassify devices that are not using
+the dma-iommu IOVA allocator?
 
-An active media GuC on the PF can fail bootstrap with ABI or protocol
-errors such as -EPROTO, -ENOPKG, or -ENOKEY from vf_handshake_with_guc(),
-or -EREMCHG and -ENXIO from xe_guc_mmio_send_recv().  Catching every error
-masks those failures and silently brings the VF up without media, even
-when enable_media=3D1 was requested.
+Checking domain->type !=3D IOMMU_DOMAIN_IDENTITY returns true for
+non-DMA-API domains (such as IOMMU_DOMAIN_PLATFORM or
+IOMMU_DOMAIN_UNMANAGED), when CONFIG_IOMMU_DMA is disabled, and after
+iommu_setup_dma_ops() fails iommu_dma_init_domain() and falls back to
+direct DMA while leaving group->domain attached.  In those cases
+cri_media_addressable() skips the 46-bit host physical address and SME
+checks even though DMA addresses are not bounded by an IOVA allocator.
 
-When the PF actually disables media, relying on xe_gt_sriov_vf_bootstrap()
-to fail runs vf_reset_guc_state()'s full timeout retry loop (at least
-500 ms per VF, scaling with num_vfs during sequential sriov_add_vfs()
-bringup) and logs error-level GuC MMIO timeouts before the drm_info().
+Could this use use_dma_iommu(dev) from include/linux/iommu-dma.h
+instead?
 
-This new SR-IOV VF fallback behavior is also not mentioned in the commit
-message.
+> +static bool cri_media_addressable(struct xe_device *xe)
+> +{
+> +	u64 host_max_addr =3D iomem_resource.end;
+> +
+> +	if (device_iommu_iova_backed(xe->drm.dev))
+> +		return true;
+> +
+> +	/*
+> +	 * With SME, DMA addresses carry the encryption bit, which sits above
+> +	 * the CPU physical address width.
+> +	 */
+> +	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT)) {
+> +		drm_info(&xe->drm,
+> +			 "IOMMU is not translating device DMA and host memory encryption is a=
+ctive, media is limited to %u bits\n",
+> +			 XE_CRI_MEDIA_ADDR_BITS);
+> +		return false;
+> +	}
+> +
+> +	if (host_max_addr <=3D DMA_BIT_MASK(XE_CRI_MEDIA_ADDR_BITS))
+> +		return true;
+> +
+> +	drm_info(&xe->drm,
+> +		 "IOMMU is not translating device DMA and the host can produce %u bit =
+physical addresses, media is limited to %u\n",
+> +		 fls64(host_max_addr), XE_CRI_MEDIA_ADDR_BITS);
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Is iomem_resource.end reliable as the CPU physical address width on
+non-x86 hosts?
+
+DRM_XE is not restricted to x86, and architectures such as arm64, riscv,
+and powerpc leave iomem_resource.end at its default -1 (~0ULL).  On
+those hosts without IOMMU translation, cri_media_addressable() always
+rejects media even if the physical address space fits in 46 bits, and
+logs a misleading 64-bit physical address width.
 
 [ ... ]
 
-> @@ -963,13 +991,13 @@ static struct xe_gt *alloc_media_gt(struct xe_tile =
-*tile,
->  	struct xe_device *xe =3D tile_to_xe(tile);
->  	struct xe_gt *gt;
-> =20
-> -	if (!xe_configfs_media_gt_allowed(to_pci_dev(xe->drm.dev))) {
-> -		xe_tile_info(tile, "Media GT disabled via configfs\n");
-> +	if (MEDIA_VER(xe) < 13 || !media_desc)
->  		return NULL;
-> -	}
-> =20
-> -	if (MEDIA_VER(xe) < 13 || !media_desc)
+> diff --git a/drivers/gpu/drm/xe/xe_sysctrl.c b/drivers/gpu/drm/xe/xe_sysc=
+trl.c
+> index d362e8156fca2..bd2e15efcc4c0 100644
+> --- a/drivers/gpu/drm/xe/xe_sysctrl.c
+> +++ b/drivers/gpu/drm/xe/xe_sysctrl.c
+
+[ ... ]
+
+> +/* Check whether the ATS Enable bit is set in the PCI ATS Control regist=
+er */
+> +static bool sysctrl_ats_enabled(struct xe_device *xe)
+> +{
+> +	struct pci_dev *pdev =3D to_pci_dev(xe->drm.dev);
+> +	int ats_cap;
+> +	u16 ctrl;
+> +
+> +	ats_cap =3D pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_ATS);
+> +	if (!ats_cap)
+> +		return false;
+> +
+> +	if (pci_read_config_word(pdev, ats_cap + PCI_ATS_CTRL, &ctrl))
+> +		return false;
+> +
+> +	return ctrl & PCI_ATS_CTRL_ENABLE;
+> +}
+
+[Severity: Medium]
+Does checking PCI_ATS_CTRL_ENABLE on the PF miss SR-IOV VFs that enable
+ATS later?
+
+When the PF uses an identity IOMMU domain (for example iommu=3Dpt under
+Intel VT-d legacy mode), intel_iommu_probe_device() calls
+pci_prepare_ats() on the PF, which sets ats_stu while leaving
+PCI_ATS_CTRL_ENABLE clear.  xe_sysctrl_media_probe() and
+xe_sysctrl_media_resume() then skip
+XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE.
+
+When SR-IOV VFs are later attached to translating IOMMU domains,
+pci_enable_ats() enables ATS on the VF because it only checks
+pci_physfn(dev)->ats_stu.  Since xe_info_init() clears has_sysctrl on
+VFs, VFs cannot issue the defeature command themselves and run with
+media address translation still active, exposing VF media workloads to
+ATS translation errors and media GuC load failures.
+
+[ ... ]
+
+> +int xe_sysctrl_media_resume(struct xe_device *xe, bool reset)
+> +{
+> +	if (!sysctrl_media_defeature_needed(xe))
+> +		return 0;
+> +
 > +	if (!xe_device_media_allowed(xe)) {
-> +		xe_tile_info(tile, "Media GT disabled\n");
->  		return NULL;
+> +		/* Failure only costs power, so don't fail the reset over it */
+> +		if (reset)
+> +			sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE);
+> +		return 0;
 > +	}
+> +
+> +	if (!xe->info.media_verx100 || !sysctrl_ats_enabled(xe))
+> +		return 0;
+> +
+> +	return sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_ATS_=
+DISABLE);
+> +}
 
-[Severity: High]
-Does disabling the media GT here cause GSC initialization to run on the
-primary GT and crash or fail probe on GSC-capable platforms?
+[Severity: Medium]
+As reported by Rodrigo Vivi on v1 [1], can skipping
+XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE when reset is false leave media
+powered on after S4 hibernation, S3 suspend, or runtime D3cold?
 
-When alloc_media_gt() returns NULL, tile->media_gt stays NULL and the guard
-in xe_gsc_init() evaluates to false on tile->primary_gt:
+Only xe_pci_reset_done() passes flr=3Dtrue to xe_device_resume(); S4
+hibernation restore (xe_pm_ops.restore -> xe_device_resume(xe, false)),
+S3 resume, and xe_pm_runtime_resume() all pass reset=3Dfalse.  Volatile
+defeature state that does not survive a secondary bus reset will be lost
+across a full S4 power-off and cold boot (or PCIe D3cold PERST#),
+defeating the power-saving half of the workaround on the default CRI
+configuration.
 
-drivers/gpu/drm/xe/xe_gsc.c:xe_gsc_init() {
-    ...
-	/* The GSC uC is only available on the media GT */
-	if (tile->media_gt && (gt !=3D tile->media_gt)) {
-		xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_NOT_SUPPORTED);
-		return 0;
-	}
-    ...
-}
+Since XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE is already safe to re-send
+after an FLR, could it be sent unconditionally here when
+!xe_device_media_allowed(xe)?
 
-Because XE_GSC_FIRMWARE_DEFS entries use GT_TYPE_ANY, xe_gsc_init() loads
-GSC firmware on primary_gt and registers the MEI GSC proxy component.
-When xe_gsc_proxy_component_bind() runs, it dereferences
-xe->tiles[0].media_gt (NULL) and hits a NULL pointer dereference.
+[ ... ]
 
-Even without MEI proxy binding, xe_gsc_init_post_hwconfig() returns
--ENODEV because primary_gt has no GSCCS engine.  Checking
-!xe_gt_is_media_type(gt) in xe_gsc_init() would avoid this.
+> +void xe_sysctrl_media_probe(struct xe_device *xe)
+> +{
+> +	bool media_allowed =3D xe_device_media_allowed(xe);
+> +	int ret;
+> +
+> +	if (!sysctrl_media_defeature_needed(xe))
+> +		return;
+> +
+> +	/*
+> +	 * The media GMD_ID is not read when media is not allowed, so
+> +	 * media_verx100 only tells whether media is fused off when it is.
+> +	 */
+> +	if (media_allowed && !xe->info.media_verx100)
+> +		return;
 
 [Severity: Low]
-Does moving the MEDIA_VER(xe) < 13 || !media_desc check ahead of
-!xe_device_media_allowed(xe) suppress the "Media GT disabled" log on
-SR-IOV VFs?
+Does this comment and check match read_gmdid() on native/PF devices?
 
-When a VF disables media locally via enable_media=3D0 or configfs,
-read_gmdid() returns early with ver =3D 0 without logging, leaving
-MEDIA_VER(xe) =3D=3D 0 and media_desc =3D=3D NULL.
+xe_sysctrl_media_probe() only runs on native/PF because xe_info_init()
+clears has_sysctrl on VFs.  In drivers/gpu/drm/xe/xe_pci.c:read_gmdid(),
+the !xe_device_media_allowed(xe) guard is only inside the
+IS_SRIOV_VF(xe) branch; native/PF still reads GMD_ID +
+MEDIA_GT_GSI_OFFSET unconditionally.
 
-alloc_media_gt() then returns NULL on the first check and never prints the
-info message, so VF logs cannot distinguish policy-disabled media from
-absent media hardware.
+As a result, gating !xe->info.media_verx100 on media_allowed sends
+XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE even on SKUs with fused-off media.
+Conversely, if the intent is to avoid touching defeatured/powered-down
+media on reload, native read_gmdid() still performs that MMIO read and
+can trigger an unknown media version error in handle_gmdid().
+
+[ ... ]
+
+> +	ret =3D sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_DIS=
+ABLE);
+> +	if (ret)
+> +		xe->sc.has_media_feature_disable =3D false;
+> +	else
+> +		xe_dbg(xe, "sysctrl: media defeatured\n");
+
+[Severity: Medium]
+As reported by Rodrigo Vivi on v1 [1], does sending sticky
+XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE by default break reloading xe with
+enable_media=3D1 or rebinding via configfs with media enabled?
+
+Neither xe_pci_remove() nor xe_driver_flr_fini() issues a secondary bus
+reset, and there is no re-enable command.  On reload with enable_media=3D1
+without a manual SBR, if media GMD_ID still reports a version on
+defeatured hardware, xe_gt_init_early() fails probe of the entire GPU in
+XE_FW_GT forcewake before xe_sysctrl_media_probe() runs; if read_gmdid()
+returns 0, probe silently skips allocating tile->media_gt with no
+warning or SBR hint (and neither enable_media nor gt_types_allowed
+documents the SBR requirement).
+
+In addition, xe_info_init_early() clamps xe->info.dma_mask_size to 46
+bits before xe_probe_info() discovers whether media is present, fused
+off, defeatured, or unavailable from the PF on an SR-IOV VF, even though
+xe_set_dma_info() does not consume dma_mask_size until
+xe_device_probe().  That leaves the device restricted to a 46-bit DMA
+mask even when no media GT exists.
+
+[1] https://lore.kernel.org/r/axLSDIQjgXhLMb79@intel.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208203850.2363=
-15-4-stuart.summers@intel.com?part=3D1
+15-4-stuart.summers@intel.com?part=3D2
