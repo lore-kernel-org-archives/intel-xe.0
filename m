@@ -2,158 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803E5606A32D
-	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 10:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1C0606A338
+	for <intel-xe@archiver.kernel.org>; Tue,  8 Dec 2026 10:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wans8vgq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YP0UYSXk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 43B3C10F8EB;
-	Tue,  8 Dec 2026 10:07:48 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 22E1E10F8EB
- for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:07:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 72B1710E497;
+	Tue,  8 Dec 2026 10:07:54 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97F9910F8EE
+ for <intel-xe@lists.freedesktop.org>; Tue,  8 Dec 2026 10:07:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796724462; x=1828260462;
+ t=1796724469; x=1828260469;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=UXIORFVvfj1BxhqxFZxb0IZh7npEJ3bRZVuMEd/NYG4=;
- b=Wans8vgqNtJeqbFhq8KLgG5grNMHsEdJqX33B6JuOSqhYrg+MApg1y0U
- 4tR7YhqSNRCSte3cL0hD0bD46g68bZBSv32Q9ErwQTP89iwioVWN/PuWf
- SiTSb5mneVnwdFl4mx5XmGCW2TT3I8vICVyyqv2Q0Lfnft2y/T9ZuJfrp
- PXfnGLl6dnS6NJVrhfvTvd3GXnCc8AwLJRK31PN6LYAmy/Z/EpklctVST
- UZ7mEcKXs2cs3r8KmejN5FVXu+oAgaBsiUnY0WejEXYJvoyRRgYcDxp41
- v+yTjv9mu77+Ij6jBzYzeF7pwugPu+6mrancyRGkfbHe8+WIsze7t/CcZ w==;
-X-CSE-ConnectionGUID: YTjM7np5T8eLLw0SxCv8IQ==
-X-CSE-MsgGUID: a5CL5vsuQcC6c/3GcNpl7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5540921"
+ bh=G+szBzOCr16PFiYZhRdA44jPZIKk2Dc3XPkVDIqjBRY=;
+ b=YP0UYSXkjogReh4qPg/akrCs939EeBIUin4Daoa6W5lVSftVjhOHYKFr
+ f4xwYz2CimnYidTIOseUMlaTwR8rSMf/pww0GcdMQKguvNmOxNgR7qN9w
+ ZwmltGHBk563HGCtisBWYg8xp7sX8hNFQvvzn0ZXsJcPnKXJUrzAIfc+p
+ c3zNk5NNCtDo0JSUrO4lw6Qp7J+sb1xpjAG6Wwv7Ui8Q7fSBPZvRiKdjf
+ 01In4wlNNElYVIxLWN0qaFFSwBSQ7aBr0EC74G/dDB/eGORxGYTjlUSn6
+ vF4TUcihwPHnUp2NrE9agDCzkmjK2uKMG9w3+khbMlxJnai6CVi8AZFLi A==;
+X-CSE-ConnectionGUID: dB0IJfi5RY2+Ahrul5N7Dw==
+X-CSE-MsgGUID: aXxd2WU+SGGZpcH2GEiezA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5516775"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5540921"
+   d="scan'208";a="5516775"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 02:07:42 -0800
-X-CSE-ConnectionGUID: J9X/ymu3Qq23Q+NsCbfGyQ==
-X-CSE-MsgGUID: CjX26MvuTteU/B9xJMkmSg==
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 02:07:48 -0800
+X-CSE-ConnectionGUID: XUQBLpFISr6RJAQzgQ3mNg==
+X-CSE-MsgGUID: DUA9ChLDTz685nf1trUwmQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15187601"
+   d="scan'208";a="15187620"
 Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 02:07:41 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ 08 Dec 2026 02:07:48 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
  fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 02:07:41 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 02:07:47 -0800
 Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 02:07:41 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.64) by
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 02:07:47 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.39) by
  edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 02:07:41 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 02:07:47 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aakgWBT38U3Ji2sqZs0VIb5qRKrmFLNi6O8BtZZq9Cemrejwo3pddjx0srMAhFJ9Su4J3N2UbfR/wqiNaFd4gOUmZy6WJI+P7ro/LETXvKdqPHMsdoyQw+DzUzCDJ7qKcs3W2iIJ9ToUQYnRUHmUfWsBRPtFZpl0wc/xMkVa/s4UQ1UtKpWqQaYzAcbvRiRdNed3Kb8MZjchzdME/wR5bhlQDW0LhoSSzLLasgQBAq1jPvDqF54uCE6xXqIdfYPVvLda2gaunUBdiGlk+LZs99AlQezd8LKl5tj6au9e86IXjlLSmxzfJmx4GksAQlHS57iBKSd12TkBl+qmCTQo1w==
+ b=xeTkHMJzmHsj9oDJEzzDxyk42vpoZc5+7HFHQEXsO4qOd1wYh3cksu8EKnmvyf9OyKUiucHeEDJ9hR7zXbCq5EuVSExS4IoG7Ou+s0VJvn/+MietphWnsaeVNyrVniNiqbqkty2F6szoLxJP3fEWLIAqeSf3yvbMqDWiEQNPGs/IslAgwc6q0LW4ez2rznxTg361SCFl3FKTwtKLArrNBHmLJy69dX/BAge60j3Ug1XUPfcmMdUDWrB46MG+sd++f4W0PoTmPCIJjZNv+yOtFmZuILF4ZSmBbQDvQwr4ogfXS175ma88XDtfMxTata83Zv9QHa7IzPA/RV47pix6LQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UXIORFVvfj1BxhqxFZxb0IZh7npEJ3bRZVuMEd/NYG4=;
- b=myvzu532YeC3C9ikz5UWhS/pY7m9XNV9/JCQb6cQ4llYg+eoTAkE79fH9fZ+PZHA1InKZRrItbH6xesGaZ8zHzrYa7/ZZP8JweNinSNgRTskCQabD+3AKZzlBvL9vFS4GxjrmR/HbdwU9Li/YgtsafOolsET06lXPNW9M3+9wSADCXue/zti7dYR06YDaIDKzE6ivmZf9fwJNCbIl2d8zHGok/Ng+TOgtILwiU/3ire6mEdWPUvH6v6BIPoEcC1I4hPtTR+mnPMpFm/ivoWoH657qWerrJwMnz7IRd3feayF1qcaZB8KEW6ABS4qxHBJPVum5srICJcPm/oSPwYPcA==
+ bh=G+szBzOCr16PFiYZhRdA44jPZIKk2Dc3XPkVDIqjBRY=;
+ b=Axs+adS0O4swa9DNl/csXOKGlpuPtOl7vgZ+uPn+xaqN8MbqB6RhDR2Nqh7qQpihD+vNseRfQsR052P9scIFm5Hm+1kV+uyRfxmca65PYRL7tWuUeBosPQ2uoouYpyTPof5wLE6tnJ7xYs7sukzCsFA8UWS+X5NQWbUohs+yiTPIC1qD6jOaiOAy+GR3Nlk/HfMe3ENAtt8+kJk6BKV4NIamS7OEfRMIbQ2Ek65eIX1HH5lFkUgfsSuvSEHY1LMbp8nP5GVaa4g3UsKEltNIjWZ5+8bgXjH+lQQsCTDHky1oe9jxjIwPBdLZaOFCUXW3B2XV5q93B1hiMopJ2l8A/Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by IA3PR11MB452602.namprd11.prod.outlook.com (2603:10b6:208:54a::7)
+ by MW4PR11MB6691.namprd11.prod.outlook.com (2603:10b6:303:20f::18)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 10:07:39 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 10:07:44 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 10:07:39 +0000
+ 10:07:43 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: Michal Wajdeczko <michal.wajdeczko@intel.com>, Rodrigo Vivi
  <rodrigo.vivi@intel.com>, =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?=
  <piotr.piorkowski@intel.com>
-Subject: [PATCH v2 03/12] drm/xe/pf: Add new provisioning mode
-Date: Tue,  8 Dec 2026 11:07:06 +0100
-Message-Id: <20261208100715.967706-4-piotr.piorkowski@intel.com>
+Subject: [PATCH v2 04/12] drm/xe/pf: Enumerate provisioning modes
+Date: Tue,  8 Dec 2026 11:07:07 +0100
+Message-Id: <20261208100715.967706-5-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208100715.967706-1-piotr.piorkowski@intel.com>
 References: <20261208100715.967706-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DU2PR04CA0210.eurprd04.prod.outlook.com
- (2603:10a6:10:28d::35) To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: DUZPR01CA0194.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b6::19) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|IA3PR11MB452602:EE_
-X-MS-Office365-Filtering-Correlation-Id: 428dd9be-d34b-464d-ae92-08df55131768
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|MW4PR11MB6691:EE_
+X-MS-Office365-Filtering-Correlation-Id: dabbf686-065d-4abb-9ddc-08df551319b6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|260925022911599003|260925021311599003|260925021911599003|56012099006|261021123027099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: svohxI8IQXNU5UbSa0xa7XKpEOjup9Wm34zemS+L8KIcOTZzK+ydUvvCdKoS9vZiBNWLyxotyDa535tEzz0j1jjj1FWB2TQzO8rDjsQcyvQtNygjr7vjPX87ySyqNx9UPqOpO40MDnSPbbDUR7VhoZVZJcN6qj2G9HMTBlLlPzibPQ/81sNV40qOMLWCU1Ff3Ww4UkrQP6Focvu/EgvBTOoWW3Atjp8DSkIIOza5gI5PsF61ktjSOZCa/Vc7+jrjH8Fm7vHiOMvHL14zydCmtAwFS+D9O7UPjGCSWrAAZ6viiletQ8jhGnebPi75ZiQvNwHk2My+0ksqDbz6THUfvNgr4k+wdjcN6Tn76+3FBdweTR2JhH1/u1srBtEzQoM4oFV1PiXv2fofhnQGtndVVhAix4gIsdPL6QpGqrnmyYXXY0YHHOGA5EOhbuC5OXlQL1pwar0NgshuLlpAG2009lh5WLP0SjdBIvE9c0M8eHY/JrTtRfcvZ48k76aZOXjQDNpMfnKt/VhI63Kkwbp8fbQIS0faX1brdCtMMPg+QBQlM/wp1rcgqBVv/7YbeZrgz0RrnhogFsK/vePlvs9ROhCUlB0BnpZy0WzrCKoqGzP0n005YuJDSdZCvGLKBWmfg6hyZ+f+PmldS2AjAGnHOxpzHiWbgQW8iJdSx+23Pw0=
+ ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006;
+X-Microsoft-Antispam-Message-Info: iWEjkH0japNxhZlusMez+b/DPXxyTpLYWUeuRGNICh1MhLHxypCAsBzr7ynPjBEZ/jWczX2f+o/p3+MBj5vy7qGVAwYf9sBffsvzjq1FJnQxSIWkVIu8Ph6CHUpujaQ8lu88Rslpogjyj28rixhsmu0vb85cWJWg/ljI4EBn3u3m8oB/FVOB8fYNWG95VBR5A07SF/yghvkVkvM5Gtxf3hWvf04m1IA2jYnj882Evln/kJuNklWEVlY+ORvitUdv9HtUjZbyJBrXZ1R8hBDqCrxl22fsZbUdAI6f+tkjwy8THsMCyHA+RnnTSARsKNKD6aTmQYz3J7zuVE0GVAjEZjvIhmOnqLDUauMgVlXu6igkbiVkP3E6FplaLIe7OITfrMa6OdwG8i6GmYtbt/n2T+qYkQz7eyN+EFAJc5OxKXPoz9dHfzQXiqWvQ4QJckL7ZGwEfYexe4W1bvTl9Y4ReGyx7CSfTVXuU9t8FYbS59KTs39+NTTyyt4WhdMOa0c7SSgklWDlfcA8UebUC3FCkvC8/3I/0UXauW9g/acknmTvKEiLGvlKHAGePeFTbv50DNqqNXm6tVOBscFr30JhHpevjeNF8e/g3kksByShUsznDi/302z8D6Xw/M/Y3IPLpS2lykXn4yg9RVi4T6ZETwI7olLOVzVS4oOVZO50vqQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(260925022911599003)(260925021311599003)(260925021911599003)(56012099006)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(10067099003);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TmFCbVl4T0pnV082SEVDUDFTcStyU2xZd2h5MmF6dkdqUU9ZOGtqankrMnlr?=
- =?utf-8?B?RStmLzAxRzlGa0ZLRmp3TFM3K1VZUXZrRDNZdFRSeGQwdll2ZWFmRVMxdXhR?=
- =?utf-8?B?Wnh3M1ZreThJd3htMG5Kc3k5bGtnWlk0MVlNZFNsUmZCWUpmbWg0c1hsOHJD?=
- =?utf-8?B?dmVrTys4ZlBReHBJb2t5QTBnUnJEVTdPd0hGamRMc2toZWJ1Yi9qT25udVB3?=
- =?utf-8?B?Smt0bWsva1pMeHRuZGs3ZFk5dkNkTjZ2em9VMU10dmo3M2tKNjdJaXRWcUVL?=
- =?utf-8?B?czRXUU5IclkxVEZIdGJwemUraHdBeGVPbUZiSGpVdFdTSTlSd09QM21lQzBR?=
- =?utf-8?B?YmFrRXM3M1JKc3gzU1JoRXg1RXNpSWQ4VG9GTWRSQmMwcGowVUxtUmR4Mm9C?=
- =?utf-8?B?Y1o4RXVjNWhyckQ5bEZXeTNHcjVDTlRrSkhmQ1VuQkdSNTNraUVSYWg4TE04?=
- =?utf-8?B?T0E0Q3Z1MWVSeVdiT1kwSGM3c0hoM0xEK0s5Wk9ZTFFyVStjR0JxSWkrZXNk?=
- =?utf-8?B?bGtWUjYxWkhWNEMyVStvQTJ4aWRTa2xMZ0JEUno1SUQyQkh1dXVJTnlaMFlC?=
- =?utf-8?B?bnNZOTRmSVFIbHR2TjZkSlpQdFZNaExraXN2czhHeTZlNGZaR1NJajh3ZTN6?=
- =?utf-8?B?MG9MdzFSRTUwd3hrY1NrRkpXay9mWXh6MW5VQ0I2YzFzb3NXdm9DcEtUdldi?=
- =?utf-8?B?ZDhyaFFKRjdiZjFZRHJHaElnQ1pPR1pDZW96Nmw5c2FjNU5LSTJ2R2UxMWph?=
- =?utf-8?B?c2FCU2JaSmhFYjYrN2VWU0lHdG1ITXNEcGdBUy9KUGtCcUw3NlN3Nm5XRGhS?=
- =?utf-8?B?ZXZLYy9YZlovZ2REVDBsTmJKSkNIek5ORjFsT2VvYmYwdGNCNk8yN1IvNGk5?=
- =?utf-8?B?YUxsaW1HQVJhTGh2bHpmSk9NSGo3R1llMzJBNGNVNmREcTMraE0wTTJ2L3o2?=
- =?utf-8?B?RFpiQWNBci9udU9pc1dRZ2xLLzc5b1ZUdHUrV0xIVXI2Z2QxcXV3UmpGWHlY?=
- =?utf-8?B?SWc4T2hWaHBEQ0lPRmRoQVV5YU1PcDdkb0xXTnp0MnpYRGVWMzU0SDBKbzQw?=
- =?utf-8?B?RW1VZGJZU3d2TURkbk9xdXkxZHhZZlAyREFVQVMwcHQvWkgyQlFwRVd6Wk1L?=
- =?utf-8?B?VUcvd2Q5TVhwMVdtbWN6Y2dHcC9kalhHT3dJUWtWK2dQZ1lEWlptMWZDbTMx?=
- =?utf-8?B?RDJidVVKeDZDT1ZvbEhVRzdpZS9RNFNKakRBUnM3V2U3b1o0WXdlMkU3ZTVO?=
- =?utf-8?B?eFZVQmNYa1JSUldGWHF3aGU2ZWRVZ0ZxV1VZVnJCOEUvZXJNaStuUzErMVlL?=
- =?utf-8?B?YXBQcDJrRWVhdllseFR3aHJpditQYm9TclpBSEx6R2dnSkpuU1kzekFDN3kv?=
- =?utf-8?B?TXQwZExmMytFOElZMktOUzl5Z01LTDQybTN2N1ByLzIyRnpjOWpGUUFVWWVs?=
- =?utf-8?B?ekN4em9yNjFDcEdQTGpkeEVrcGxmazZ3dGlMeVhyNmJCSzBKQ1d1UklxRTZx?=
- =?utf-8?B?WldwTDhYdjNpYmpzRXZ3MG1VN2U2OGFYdlRYbmEvblhNNVhVMVZzRXZObWo2?=
- =?utf-8?B?amJVeGFPeW1TRk93dWY2dHRUWXFzcGQ2bitKMm93cHpFTXFkU3RwRHdqUDdS?=
- =?utf-8?B?TU5qWS84VTV0cDByc040TnJ4YXFZZDlHMlJmOTJWK3VrYmNHZVJKeVJEYit0?=
- =?utf-8?B?eEM3TUlCYXg4V250UmRWQWdwaElxZkJpdEt6dDBoT1VWWEcwWDEyVXFuUFpS?=
- =?utf-8?B?OTZxdHlPTThWV3ZPUjF1Y0VISW5yeDRwYU81ZFNBWjNjdko5dkdWVVFrYytK?=
- =?utf-8?B?eXV6MDRRb0wzM1lEWUt3bS96cExISzFzdjhlMkVXSm1rVDh3S0NxQ0l3a3kr?=
- =?utf-8?B?V3dnZ1k1U1ZyQXVtaTh3amVqekRKQmRua0RCNlpjNy9BTnNUcVZCa25IR0s2?=
- =?utf-8?B?SnlsMTQxN1lwaldXYk1JRVhtdzFVSjF0empsR1VTOUI2R29FSlYwOTZjSStC?=
- =?utf-8?B?OXVXYUk4NG9FVDhaYnBaeGl4NmRDTkJjejNtSmIrRVhsSnlFSW80UjJTTC9w?=
- =?utf-8?B?VFRLMzQrRjl6eTB5Y2tBSmlLMXNGd0RCa3J3cnNHWjU3MDVJUndCbUhGQXJj?=
- =?utf-8?B?TTNoUml5bmI1RHhoemRyVmRNN3c5TnRzdjJnM3g3Y3lnaXFXMHF1ZHVlRlhP?=
- =?utf-8?B?V1kzaTlOd3RqbFNzNkpHSXNqakh4ZFhXQVF2dUxRVktFQ2Y1ZWhkbUFYSDgy?=
- =?utf-8?B?Ny90Mm5UeVRaSnJwY0NPQ3JSdDZJZnpnWGIwRndJamhWUVNtZlJRSTcrWmlu?=
- =?utf-8?B?bVVwbmpGVlMxUy9QZ2xRYlh1ZmFGRXlnc29iUEJQRm9UNUI4UzRIajlBejlL?=
- =?utf-8?Q?Hq3r0qFvcDHzlyNA=3D?=
-X-Exchange-RoutingPolicyChecked: jUWrX7Pvxc8fjue1r0xVxf1piUszs4Vxtq5PxWzFjf0ZjiebDMk/jbh+9h96sBpIa3bLuYAQI2srDBpR2CFhg65TuJOYlWdUoM5SLP5Rl5b5j6DvASaF0dsIpLLbAcUruPfromY52Gnv5ee9V8RpN153M5RHAYEb0N1awKdacR1RlCe4skN/Y2R26P+qr97IQt99mGW8R5fMi1mMoNJf8Plymg2fJl1ZFVx9ulrDumIDjqtKLTKWYR6DWv+wuRz6jRfwFZFBVJFayhXNsHQYvX5git2AXlk/OjaKD9+ATBA6wG4X2B3rflGbYCGMDr2nDggW2eGRZIqCrH0lBVdEZg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 428dd9be-d34b-464d-ae92-08df55131768
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?czhpaFk3SDltek1kUmtzZGZCMVpDZGpWVlBsbnQrTEk0RFl3ZWdSckVraXFT?=
+ =?utf-8?B?eXQ1MjZ3ZEwyOUtGd1hXekhhNUJDN0Fzck92Y1hJM1NURHRRa0JRZFVCMXVH?=
+ =?utf-8?B?N0FLd3NxV0tGbUo3TUswWS81Zlp2dHl3aS9UK2c1bXA3dWczN3U2bHdUdEZt?=
+ =?utf-8?B?S1BOaDlPdGZzK1dUVVBlMkdwR3c0R0VZTTh5VE15WHZhSzF6c01ieWxQd3VR?=
+ =?utf-8?B?NlpnVnBzRlNuMW0rQkxiNUsvNDEyVUo3QmhaVTVzT3hQNUxQN0s2TzZUejhs?=
+ =?utf-8?B?R0JUWVJqQTFYeWI5ZEFtZDRhbzBhNVJCRG5Cam5Ld3FUZlpiZThCck5vNDdh?=
+ =?utf-8?B?L0YzczkxY3kzam1QV1NqRUd3ekk3T21MT2VidE80Q3duZ1dvdEtaL3YvcjRS?=
+ =?utf-8?B?L2pSME5jZG9XM3pQOEp0b2YxOENiekdrdllBdW50TFVOWWhkcUFjdzZXZDU4?=
+ =?utf-8?B?UGJJMzVTZUR6Y3RNRDRLQjE1SzRhdVlzWnZZUUtWQVNDV0NwTnlKUE1yVkla?=
+ =?utf-8?B?OVpKSnZuK3lOSXh5RVZrN0lsOGJQMGtJeU1TUkUyN0RscjVmcWNna1Jwa2I5?=
+ =?utf-8?B?Qk96QXB4ZWpQYXozMWtsT1lzNDdiS3poeDZTMXYvcm5PVTNWeFViUjdnVysz?=
+ =?utf-8?B?TUVlT1ZJTWh0c2hqR0Q2dzdUMUluTDJLVjBYbWsrZGU0YVVrR05zNzdUd09n?=
+ =?utf-8?B?ZE0yWlhWOTRWay91MVRLZE01MFRpTm1hMzFqK0VIVStESlVsT2FSYk5SSkUr?=
+ =?utf-8?B?REMxT1BKeUlNUWhndTdiNnFFUkVCeEpHQlhuemYzUDBYZ3kxZ2JDaGF6UWlX?=
+ =?utf-8?B?WkRmWEtZVXd2cE9XTlZJZ2tnRzhMbEwyeWZYcEdPTURSR01HMkZzSTdrb2lS?=
+ =?utf-8?B?dE5ING51SlMrWXBZSS9nVU13cHNSVEZQaEx6RUV6UXBzYmNjSm0wVGpMb2Fu?=
+ =?utf-8?B?bGJxTW8xUWJJc0NZbEp6T1JMMDZQcHdpWWF2L0sreUU1OExJZlNieWdmZE0z?=
+ =?utf-8?B?ZE9ZSHZNZDlYN1pTbHBVbER2d0hTVmtpM3J5cDgvWWZ4THIwd21JTjVEaWN0?=
+ =?utf-8?B?TFdlenRnQlpqRUZuUktFKzkrQ1pVbDhCRVFlNW00Y3V5QnNvUnhJWkxodkg2?=
+ =?utf-8?B?MUYxTWRwcjNJNEpXSk9wRjMyc0pHRU5MVUR3SjdvQkxWRXpzMHgwMGV3S3Rm?=
+ =?utf-8?B?eDNYOVlkZ1h1bTVmYUNCSElZcHZPaUNyWG9NblhNWmp5TUxzWWNldk5CTXY4?=
+ =?utf-8?B?WU9JejlMSHdmSFhvTFNCSzM2OTV3MG9BQkNwNUVrWDFBK0F0aTFYeWN4Tndy?=
+ =?utf-8?B?Ykd2dkhwYUVIZTVWdnRhWkZ2UE1keDE2OUJnOUhZNEgvQVAxR2FZTjh6OCsr?=
+ =?utf-8?B?OUtveHZNTUlROWtDUlRrc0xEVGdRd1NkTDlvc2pHSTdGaDJJVlNwQW9qMC9U?=
+ =?utf-8?B?b0xwZGlpSGJHWmFwbFQ5SHNyWVJaa0dOM3FiNE5GZUF0WDEyUG9JTmZRYS9H?=
+ =?utf-8?B?c1krV0ZETHVRTzlQdXlERjJEYUx5OXlSTktxZ29keEVwTTZYM0JERlRGSmUx?=
+ =?utf-8?B?Mi9hZzdPdzN4ZFpRZkd3U08vYUxXRUd2Z2xKejBDMzRnWVZFN2RQU1MvaFIy?=
+ =?utf-8?B?SEFXRTZoa05mY0YyQ29tdTMxMGdzODQ1MXR6S1l0ZzBIMUJFenVmUDZlRVJk?=
+ =?utf-8?B?bU5DWldXVUN2V1pqR25RYTBVbnMzcEtKNytXQTZxT2JTT2w2czQxd3F5R3Jl?=
+ =?utf-8?B?bVpRNXYzSk1xSzcvZHVNOHlVa3dYaGFhanpnOHhEREFwTE9pNVBvTFZNaUx4?=
+ =?utf-8?B?MVhlak5mYWowSDA4cW5qSmxtQmw5NlhmK3ZLUHIzMGt3ZWg2UHlNa2JJTXI0?=
+ =?utf-8?B?Z3h3aCtzcUM3dytESThwUXRTVXlVYytFOHFVa0l3M21rT090eW42RWU4ekpy?=
+ =?utf-8?B?OWdROG11RVY2Qmx4WVc2ZXY5RndwRTIvVURJaTc1WGZYNmRseEwxQVFaOTBw?=
+ =?utf-8?B?L3dNcUROT1RDUU9ScnJGZEN6M1NHWjdpMkhjRWRPOGNNUER4SHI3TjRYa1hm?=
+ =?utf-8?B?MVE2eDZNeGlHYXkwOWpZa2NXUE9Tcmt3RUdqVlJFT2RWYXhIZllWZmtEZ1do?=
+ =?utf-8?B?S3RuMmIzRnZiVFljbFltY2JRNXliZkxBU0Z2cHdCMCt2TC9wbFg1NU5vR0tw?=
+ =?utf-8?B?K050UkZrMllEdDJVWXJWUWE0dDhQTEVWdlkzaTFiajZ1cmNHZ0RjQXFORWNE?=
+ =?utf-8?B?TndRd25MdmozYzZ3bEhObnlkR2ZmeFZIcnVuM1ZNWkNiV1RUaU1xVGZZekVj?=
+ =?utf-8?B?QzN2NmVlWkR2UlkxRkk4MjlkV2xMSitPQmhCTWFQMmZoZjZjbkYxK1FCQ0RL?=
+ =?utf-8?Q?0z8rFZjZ9wHUkfPI=3D?=
+X-Exchange-RoutingPolicyChecked: fzEECMp3QOikoPNonvUu+3fFim/hNlRyLKz5qqMRa4yM+DBUBK2bsG/GqN/IbbepGABRv43AJ0Cu3J2cRhbzKuOQv1YWMHCzq7pW1NlB6m+WFrXHFP2OcP8xaC8FRaCqUdsbLRHcHWRemVptC8//PuakJBla4CX3N29UfS6kEdkYChehooNbxYEIS6ZsIRLWNUuagfsJVLmbSfhc01XDK9wGw/rmOAgsN+MQtbgWPC2O1fnw8p/KBkts5EbVvEresjXJdfctTrewxvq8769B1ofkSk5Z5IdlAM3YsOzA3sqW/dE0ADtmS99uPg1auyaOeKeYwwVDoAnZQtSerb0ayQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: dabbf686-065d-4abb-9ddc-08df551319b6
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 10:07:39.6491 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 10:07:43.5333 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Eg3By/7LP5nPDfjoiOTLoTz49Qwi4IIVgKOb2YFOPVGaxTaYK8iVrrLccaIAxuRdaNhXmb5UsH0SKCLR1ZXaEECpO+jP2zHpfUcakwcqLI4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB452602
+X-MS-Exchange-CrossTenant-UserPrincipalName: L4XEO7AnuKe5cYYTXdulMMFxl5WJiL7Fh8gMB3YnHRdQxfNzbuv8CbexelEvIiFDapuk+4GXmlVgiGOMjJXNCkkriu4jVf+sRIehd1CB/jY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6691
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -174,113 +174,107 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-In addition to existing AUTO and CUSTOM modes, define PROFILE mode,
-which will be used to indicate that VFs provisioning was based on
-the data from the VGPU profile. In this mode, during VFs disabling,
-VFs will be unprovisioned, same as in the AUTO mode.
-
-v2: update kernel-doc of xe_sriov_pf_unprovision_vfs() and
-    xe_sriov_pf_reprovision_default() to mention profile mode (Sashiko)
+We will want to expose the list of provisioning modes to the user,
+together with the currently active mode. Add component level function
+to avoid cross-component data access.
 
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c    | 19 ++++++++++++++-----
- .../gpu/drm/xe/xe_sriov_pf_provision_types.h  |  4 ++++
- 2 files changed, 18 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/xe/xe_sriov_pf_provision.c | 59 ++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sriov_pf_provision.h |  1 +
+ 2 files changed, 60 insertions(+)
 
 diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-index 0ad1b51142f6b..b04b3a788152b 100644
+index b04b3a788152b..7645151b944e4 100644
 --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
 +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-@@ -21,6 +21,8 @@ static const char *mode_to_string(enum xe_sriov_provisioning_mode mode)
- 		return "auto";
- 	case XE_SRIOV_PROVISIONING_MODE_CUSTOM:
- 		return "custom";
-+	case XE_SRIOV_PROVISIONING_MODE_PROFILE:
-+		return "profile";
- 	default:
- 		return "<invalid>";
- 	}
-@@ -33,6 +35,13 @@ static bool pf_auto_provisioning_mode(struct xe_device *xe)
- 	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_AUTO;
+@@ -10,6 +10,7 @@
+ #include "xe_lmtt.h"
+ #include "xe_sriov.h"
+ #include "xe_sriov_pf_helpers.h"
++#include "xe_sriov_pf_profiles.h"
+ #include "xe_sriov_pf_provision.h"
+ #include "xe_sriov_pf_provision_types.h"
+ #include "xe_sriov_printk.h"
+@@ -224,6 +225,64 @@ int xe_sriov_pf_provision_set_mode(struct xe_device *xe, enum xe_sriov_provision
+ 	return pf_change_mode(xe, mode, __builtin_return_address(0));
  }
  
-+static bool pf_custom_provisioning_mode(struct xe_device *xe)
++static size_t pf_enum_modes(struct xe_device *xe, const char *names[], size_t size)
 +{
-+	xe_assert(xe, IS_SRIOV_PF(xe));
++	size_t count = 0;
 +
-+	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_CUSTOM;
++	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
++
++	/* auto is always available */
++	if (count < size)
++		names[count] = mode_to_string(XE_SRIOV_PROVISIONING_MODE_AUTO);
++	count++;
++
++	/* custom is always available, as it can be selected explicitly */
++	if (count < size)
++		names[count] = mode_to_string(XE_SRIOV_PROVISIONING_MODE_CUSTOM);
++	count++;
++
++	count += xe_sriov_pf_profiles_enum_locked(xe, names ? names + count : NULL,
++						  size > count ? size - count : 0);
++
++	return count;
 +}
 +
- static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
- {
- 	struct xe_gt *gt;
-@@ -92,7 +101,7 @@ int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
- }
++/**
++ * xe_sriov_pf_provision_query_modes() - Query available and active provisioning modes.
++ * @xe: the PF &xe_device
++ * @names: where to store the allocated array with the provisioning mode names
++ * @active: where to store the index of the active mode in the @names array
++ *
++ * The provisioning mode names include the names of the available VGPU profiles,
++ * which remain valid as long as the device is alive.
++ * The caller must release the @names array using kfree().
++ * This function can only be called on PF.
++ *
++ * Return: number of the provisioning modes in @names or a negative error code.
++ */
++int xe_sriov_pf_provision_query_modes(struct xe_device *xe, const char ***names, int *active)
++{
++	const char *active_name;
++	const char **array;
++	size_t count;
++
++	xe_assert(xe, IS_SRIOV_PF(xe));
++
++	guard(mutex)(xe_sriov_pf_master_mutex(xe));
++
++	count = pf_enum_modes(xe, NULL, 0);
++	array = kcalloc(count, sizeof(*array), GFP_KERNEL);
++	if (!array)
++		return -ENOMEM;
++	pf_enum_modes(xe, array, count);
++
++	active_name = mode_to_string(xe->sriov.pf.provision.mode);
++
++	*active = match_string(array, count, active_name);
++	*names = array;
++	return count;
++}
++
+ /**
+  * xe_sriov_pf_provision_bulk_apply_eq() - Change execution quantum for all VFs and PF.
+  * @xe: the PF &xe_device
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
+index b15e4d7ad9404..19af49798515f 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
+@@ -33,6 +33,7 @@ int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs);
+ int xe_sriov_pf_reprovision_default(struct xe_device *xe);
+ 
+ int xe_sriov_pf_provision_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode);
++int xe_sriov_pf_provision_query_modes(struct xe_device *xe, const char ***names, int *active);
  
  /**
-- * xe_sriov_pf_unprovision_vfs() - Unprovision VFs in auto-mode.
-+ * xe_sriov_pf_unprovision_vfs() - Unprovision VFs in auto or profile mode.
-  * @xe: the PF &xe_device
-  * @num_vfs: the number of VFs to unprovision
-  *
-@@ -106,7 +115,7 @@ int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs)
- 
- 	guard(mutex)(xe_sriov_pf_master_mutex(xe));
- 
--	if (!pf_auto_provisioning_mode(xe))
-+	if (pf_custom_provisioning_mode(xe))
- 		return 0;
- 
- 	pf_unprovision_vfs(xe, num_vfs);
-@@ -135,7 +144,7 @@ static int pf_reprovision_default(struct xe_device *xe)
- }
- 
- /**
-- * xe_sriov_pf_reprovision_default() - Reprovision default PF in auto-mode.
-+ * xe_sriov_pf_reprovision_default() - Reprovision default PF in auto or profile mode.
-  * @xe: the PF &xe_device
-  *
-  * This function can only be called on PF.
-@@ -148,7 +157,7 @@ int xe_sriov_pf_reprovision_default(struct xe_device *xe)
- 
- 	guard(mutex)(xe_sriov_pf_master_mutex(xe));
- 
--	if (!pf_auto_provisioning_mode(xe))
-+	if (pf_custom_provisioning_mode(xe))
- 		return 0;
- 
- 	return pf_reprovision_default(xe);
-@@ -195,7 +204,7 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
-  * @xe: the PF &xe_device
-  * @mode: the new VFs provisioning mode
-  *
-- * When changing from AUTO to CUSTOM mode, any already allocated VFs resources
-+ * When changing to CUSTOM mode, any already allocated VFs resources
-  * will remain allocated and will not be released upon VFs disabling.
-  *
-  * When changing back to AUTO mode, if VFs are not enabled, already allocated
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-index a847b8a4c4da0..c8882474068bd 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-@@ -18,10 +18,14 @@
-  * @XE_SRIOV_PROVISIONING_MODE_CUSTOM: Explicit VFs provisioning using uABI interfaces.
-  *                                     VFs resources remains allocated regardless if
-  *                                     VFs are enabled or not.
-+ * @XE_SRIOV_PROVISIONING_MODE_PROFILE: VFs provisioned using predefined VGPU profile.
-+ *                                      All VFs resources will be released when disabling VFs
-+ *                                      and the mode will change back to the auto mode.
-  */
- enum xe_sriov_provisioning_mode {
- 	XE_SRIOV_PROVISIONING_MODE_AUTO,
- 	XE_SRIOV_PROVISIONING_MODE_CUSTOM,
-+	XE_SRIOV_PROVISIONING_MODE_PROFILE,
- };
- static_assert(XE_SRIOV_PROVISIONING_MODE_AUTO == 0);
- 
+  * xe_sriov_pf_provision_set_custom_mode() - Change VFs provision mode to custom.
 -- 
 2.34.1
 
