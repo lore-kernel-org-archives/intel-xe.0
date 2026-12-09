@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F37606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 21:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF5B606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 21:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nmnqr8pm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fnpyWs2w
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C3F5610E186;
-	Wed,  9 Dec 2026 21:20:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24B6910E683;
+	Wed,  9 Dec 2026 21:23:30 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5741A10E186
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 21:20:31 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 77A9110E88A;
+ Wed,  9 Dec 2026 21:23:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796851231; x=1828387231;
+ t=1796851404; x=1828387404;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=eGv+YAGti5c5Sp9ZtOYCFVgAnp34rVy3S86GvDtMguE=;
- b=Nmnqr8pms763t0HcIPuQE38er0FU3qMZ4mfKmfaly7PjIfZlI7Ha2aen
- LLXi+rx+oaWz29V57puAXa4APFxbZZlo+6a1XDHT8QeoMaoR8TVCYvR/K
- D98B2i/Mmwo2rM5obCAxpS9O1PoRq2BQenUoPet9pErgjK1E7TdDfX78Q
- xrwY2UmvX/59aS1+lavYI8fmeDebOREjBu/t9mgIzClAKXJ2onrMqi/4z
- HIR4TCeT4DOo6QPPj8oNWzqNDbTi5/4EzHX+ADhl2PyfxLt5byHkAVS3k
- 5CX9xvirl2ugfn+GzZxoglGWLyZ5P7uw7Jtl5g22Z5+m/O9klqOpyHwph g==;
-X-CSE-ConnectionGUID: 8a4b6/2/SxWOiJ4PZCwrLw==
-X-CSE-MsgGUID: vm39BNUlSqqAYGFcrcFDcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="87919"
+ bh=iph7flE6BxKLxFu4OWFH6Qzlib1/5vHk70nEux3vXVM=;
+ b=fnpyWs2wHVjtIKdT9G9Ujnl1s3Qr9kiCTEWYbxEFZKnYDcm1Rbstuaze
+ C7ILyipMVYvH89251NUh83MMXhv/xz1dwZ7eip5AI91Y7JR7402nNKiPl
+ w7rSOzlOab6lJTOCZrz+yFh6jQYpmj8zvrLGhYVwA49rP0vNkS18Kx89A
+ Owr+IfcnX+VSOmOde2s2ZR3l58p+vXbCestJiH5Q5wFZJvVJoPG3V1W2A
+ VqF3KP9w1xbhVcxzVu6gCfQ+yPAsSjYF0rvPFcAB9BGs3SDCwhh396tPH
+ +/6Q7hAJDwiYJWwapEqnFn7VNbaDfeNLM2K0RtTRjVQnWbv3x7bSXynCy Q==;
+X-CSE-ConnectionGUID: wV5xUo18Sb+H6w0/7AOGdg==
+X-CSE-MsgGUID: vkdHPHRYSBSFswEdOocWUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="87980"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="87919"
+   d="scan'208";a="87980"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 13:20:31 -0800
-X-CSE-ConnectionGUID: qYqNSjgFQK6RePJg5Byi+w==
-X-CSE-MsgGUID: 9MVnan4MRn67PQ/Oux21gA==
+ 09 Dec 2026 13:23:23 -0800
+X-CSE-ConnectionGUID: wInXD/sDRxidPJt56xVVlA==
+X-CSE-MsgGUID: zw21sfXSRtOjWafaBRsc9g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15422704"
+   d="scan'208";a="15423462"
 Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 13:20:31 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ 09 Dec 2026 13:23:23 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
  fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 13:20:30 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 9 Dec 2026 13:23:22 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 13:20:30 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.71) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 13:23:22 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.60) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 13:20:30 -0800
+ 15.2.2562.57; Wed, 9 Dec 2026 13:23:21 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iXeWtzdHruOVnBcouShSnIFsDSWwzarRLdZx478tD+dpN3F2m+U6SbwgpwvVuwOX632Urd89VLgS46Rt8c4/hJQhoxElZ+I9CU8Gtb/x4wPzHmEMLrqShFy2qxyL5JpfMBCVN8Uw7cRYvAirC5WVO8kha3cC4vxqEa44cUzLSTrydblpHi6N8U6VLAmg063p4RL7iEdP/tcBSyIRZqV95j1zlxDrUsEhS39GKZDC4bM2wAvuOUaxEk4qexRJfwB7Plx0KqRhsDL3ANAAnlYhX6Mgdpbdz+b1KGvr/fyqwQpoyAu7vOQte8wC7+TKA6BPNnOsYAGXXx0/cLAyK8s5xQ==
+ b=krUbkIZ4vn0aXzu3RwwmxY30GSVXKSQHiSlXldGPrlEVc0cjUMYpvvFkN1/+1dEegX9dbM2zjOIWabOQ1KA/s8H7CJ4g/Bvin3JXLXiojIcuKweRVZcnYGLG/yOVybKvx84YM/wD80ymjARC9Vey1keJI1oQyR9ZqYkh/9avKjHQAp0sy5cIT3oG9XgT4L//DKIBeK5oMVifWE/sr3G2p5AxkPh5QQXOjvXmYKi5Hlce53jt9HtnVBz+qGITDi9V8Nz0KrLT+OZmYJYMtKI3cZVvEQgEucDiBSXnuvmfaWK83oObKq99Q5GbdGvbAlObxLtZM7BroR/CNPGGCltztw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ks11r/NH+snMi5WTaQuk93ijPvyTB0CIb5CTzSmm+I0=;
- b=jTnqlkLS7lD4B1Tt4piw8FcrpqQnaBUqii6BV+k4k7a9P01fR6T0zhrLrxgKPSFCFpqgSZcKnzASAgHllHSOfTMPzJyMBe5DKb5s9TOQ2mPzCOq2MKEN+Eu3dQ7or10xy40StTTEnhDpjHF2kUAq7huwGloxpzxKAiffauGhRBpONaSJ6cGukIrK7wbiB6iMT34OLl3k6iQu8dKOs9cZZ9ge3Doyr1KTE+fw6TGgmFG1zpBJ31elrcAbW7QMw6GXWEXskBGU7nXAp09aXFjwXJKws4ubPUx8YDGECUDb4eRIGQYEbCP0ZPf2ElotiYC7XCeQg0Y5ijA4XIBWKOV++Q==
+ bh=v60ETFkTHRNsRm3m+qvTxBbNizKev71XyKk0RtVLHXc=;
+ b=jKP7MKbc/Lq473xEYZJifi79qZ2bLvFx0OGUZnMKv+f0YAuY2Qy0/xQ4nXgpFu++qt7tDi4e+EWwLxS+WcU9qaPfROs6Cs/GGJbLFWf/PwHoWZrdzFlw+ZGjVB2rWJN9sTOPdRnwS4kRXGq8Qg66Y3v3z17iIIm/mh26CzbT3KZzDY6Wxs/ICp5E1UI/xaiArF+uELMUTvimyq+6/ClRYUKJ9nt0bSB++nfVSkJbU2nCvX2J7nU/ry+Ab3B7Vtd3AnDz5yEIldnSzAtQ8G1ODbvdH4bbLMifBu3usWdDXNhG/Kq82lRtgTD/7nPXKO/tcyum+AxfhucDqmsScnFs+A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,80 +68,90 @@ Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
  by SJ0PR11MB5917.namprd11.prod.outlook.com (2603:10b6:a03:42b::11)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 21:20:26 +0000
+ 2026 21:23:13 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 21:20:26 +0000
-Date: Wed, 9 Dec 2026 13:20:24 -0800
+ 21:23:12 +0000
+Date: Wed, 9 Dec 2026 13:23:10 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, Niranjana Vishwanathapura
- <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v7] drm/xe/hw_engine_group: Fix resume racing a pending
- suspend
-Message-ID: <axnGGC+ZbZc3qM5/@gsse-cloud1.jf.intel.com>
-References: <20261208092705.530717-1-krishnaiah.bommu@intel.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
+ <alexander.deucher@amd.com>, Christian =?iso-8859-1?Q?K=F6nig?=
+ <christian.koenig@amd.com>, Jani Nikula <jani.nikula@linux.intel.com>,
+ "Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
+ <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, Lyude Paul
+ <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ <amd-gfx@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+ <intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>
+Subject: Re: [PATCH v2 4/6] drm/xe: report the GPU type
+Message-ID: <axnGvuHHEADEz+wH@gsse-cloud1.jf.intel.com>
+References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
+ <20261209-amd-staging-drm-next-v2-4-8d301401c16b@amd.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208092705.530717-1-krishnaiah.bommu@intel.com>
-X-ClientProxiedBy: MW4PR04CA0162.namprd04.prod.outlook.com
- (2603:10b6:303:85::17) To CO1PR11MB4787.namprd11.prod.outlook.com
+In-Reply-To: <20261209-amd-staging-drm-next-v2-4-8d301401c16b@amd.com>
+X-ClientProxiedBy: MW4PR04CA0351.namprd04.prod.outlook.com
+ (2603:10b6:303:8a::26) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ0PR11MB5917:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e1fb1f8-e097-4d3b-21fb-08df563a3e66
+X-MS-Office365-Filtering-Correlation-Id: 42f9fb56-6381-4c9b-e1e3-08df563aa17a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|56012099006|10067099003|261022075727099003|261102123227099003|261021123027099003|261022105027099003|261009223027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|22082099003|18002099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: RU7mTjn5qVhWtYwakeRQ24bChw7+B+O/CRTYKpiBEFQeBApZJ3jy5W45qjAv8BA65N6PuBNb6BPEcWSM7RZaxa9RWgmV3duFqJC1BAMhg96LRK5VH0XvSTq9oen0v9TqngouCSElXdDugxJXxT5FN9JFloMS6ktMVuH0WxOfu1X1X7DR0fDqQgzFkWiAK53LjbGhljygPwuboOkyv9+lo/3DUjR7Fkz0/uCM/OytbGEv9nHKTeCQ0q24AH6uXfLPsP17t5Xgk2WUJulh9GJ55pGVS0shktCVOf0ideyMbFhYfYZSU3o1B9ZuuGPM+ZvqijMXj3d0z+xoyBGK0XcRPkVR2QdY0qagIO8EitQUKmbU2SqSSiGIsHpQ1EiJzH14ONws4r2H/6UhEukbovFUy+sQl3sFWt9sHeU7lL68qcSFAVbAYMBnaX6LIJgriK5Q1y9Ua4bw0RsfPoQFVtgZhCN71Jeh5aiElRODxSs5xlYafZgEg4kRAG9tCVCtKiP3XTTmezZk4Ac6K4exJ71/R4f/lX0fhs8+7BV0CeZmfqZjGLQ2+/DDqw9sEwAMx+lKX/eFBqDoKZbqN+Me7zRgHTnMxK3TVTz0Szv5PtZbKlFk8o5V6MFyDfdCR+wgNC+7Oms5PUZ1VBv1sgvo/Tx79/IZZ5XWtGxONXSr5MgiWkg=
+ ARA:13230040|366016|376014|1800799024|23010399003|7416014|56012099006|10067099003|261102123227099003|261009223027099003|261021121427099003|22082099003|18002099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: V6H4Qx7NC32C3xiCldTDfgtWMl1LBQtKSRfVU0r4k9T6IoiZC8n7I4252GNbUzqlnQRWwdzuVZdG/RW/zqGRBaIHeHnOAQ4+afoC6GgCcByc9DC0q/yBfko9dIhQrJJ5X0a/8FbH1AYYCGRCJ0iWV+SvaFsXeynmvzTAtPw8AvlxcSw7VbIS3ajQxDY4JWIV/adVhwD4EED3Kj6dBYu3WPdQ8Npp+S94m1xfFc81csp7an13hDWpWx6JaurJRpG/tT3cLfxYfwK8yCoJDHFFChZhXvmz/L/AYFufBjZrkg9OsayvCmW0rR0cttqCM7Ju19jWD4MyfZgVtsUcESzdsOI48I2NBwhwbj6PQm2GBIrS5bnT8+VjaGtMXP5L7Sngep43UvUwSx/vJ0XEYLIbPjveVZrywOuhqc+jedRWwkOz9asqckzERha8EDKV2F0MIlOv3qN6d/srQWYXql/EFSzQw/eddJgzjXplwLdAZ290yuoSKh0RaeuqTVAGPbN+jcPiGbLS7mSCzgG7CzufX04li+N2KJkdzCvqZ/e7feuGvIPIZJ06NBzGAKQAHkRVdJ8YNVBb2oUVVaG4r40QK/FwsnLGX3uyNB+xYtZLQP9qYYxxhZtHtVZisZIqP0r+uwLfAekBVDuQqdgzDwZki+QW8QOKQDfi0MWBYgw1Ahw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(56012099006)(10067099003)(261022075727099003)(261102123227099003)(261021123027099003)(261022105027099003)(261009223027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(6133799003);
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(7416014)(56012099006)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003)(22082099003)(18002099003)(4143699003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jSVQpqRU6uFXsEltKbg+h2AcXQLGV4U/XL5nBynUFUJw2x9FRlLzk7l8FKzR?=
- =?us-ascii?Q?58g36uQF38kUkpF4AivHA11kz0Ph8O51QkBUg8kl+xTamcFcSw7PG084ph7j?=
- =?us-ascii?Q?OFBmDfIZjd0FyPsG9ysFu0LrnwQAR05jMeu9ES4u7qu0qQ3XHVY6MIgszJMn?=
- =?us-ascii?Q?6ugXyYj7x85z/NsLiD4uM1TG4ABRrgJ6V01BTYe/7n34KDKUa4nxgjB3Oy1u?=
- =?us-ascii?Q?7qBjEo6L6JxHAndU4uK/uXksasTme6OvqVXdQxnFQi86sZqF7DoY2G5F0cV8?=
- =?us-ascii?Q?V6YsUo8ZPIBgLpYHFghfjeuECL5xQXx8cYD91/1N5dUMjmx/T7AbAZkRi3VL?=
- =?us-ascii?Q?R/OG/pvhq4zXNDBsxF7vSzy/0yT4ZRwznSHLpUKeCkoz2LS1Jczgc5eb67il?=
- =?us-ascii?Q?xsKNC2bsqep1T3i7biRsxVgajdGPkKI3H5ZOtgCjGkbJ0wYXeCBPYrXI2XK+?=
- =?us-ascii?Q?IP++Vy8w9+c2hcOreQrH2/zqJSOcpCPLIa1c9ZSEz+OetdWQ5yWtPSxh7F4Q?=
- =?us-ascii?Q?/Ph42o3R/CfzMpuYh3HhTBOL3IudJmYkNNWyW+65v432jnuAjHLSjGRCOfva?=
- =?us-ascii?Q?L+6wz+chOuDdzS5uGCd59ZcH8EoXSSegsdz/aFboAOowm4C4kudFR/zypzcV?=
- =?us-ascii?Q?1QyjT7wXgB37YE41p44VhndUFWc5iMVHA9HrIKlwqw2Ti4bbp7V2snZ2ssTh?=
- =?us-ascii?Q?7UzSIVvp+YJNmhghDdB0bJyAqQvxtHyuIehEvd83x4OkzuY/JUpqhH5i9/xZ?=
- =?us-ascii?Q?rbiSKRtRZd7LaDRBvFBXcZI0ANqgnWIS+AyTOxMQwSREtkbU5Oau3rPdMKrr?=
- =?us-ascii?Q?XY6HJ3eEFeRwaTPGm29Cypj5OLu/AyJq0cH4zKhcwi0z2eC69VZGFOiD18iT?=
- =?us-ascii?Q?4NkZcPbrCkN/UlIRaTqj1FGevhS+ESlZjOjRV6a7NHiki5qK5NMQ3aHotHH0?=
- =?us-ascii?Q?uBeBq9S4GjXt8XQ2sVHe/XnRyaQtc4ik1h5fXcCjkpOOsSFKBH9HfyQVp86+?=
- =?us-ascii?Q?dJNgCiburq/o7yTaHDfbu2hDpDP0le+0D7ZZBhrY3Zu5/qh8fNLME5QjbOmT?=
- =?us-ascii?Q?oXOaPrcbvXsun45OzhkOeai9JU7vG9wmxhnVTvBKXJjER96l/A/8NTbJm1+1?=
- =?us-ascii?Q?icnldVVuI4hCCRZJ/gwLpCF4tlplachASXmJz7uWo36JCt5sYES2SzgwojRA?=
- =?us-ascii?Q?aOx48ldVls4HVb+VS8q2LVwdBTMfIEn0tpJPy9rLNxm0Cz8DQD5gRIUw+nQt?=
- =?us-ascii?Q?ttHreVkBik0xohQMcIXdOC7PVGAQZADvTtjdYUyqU9ix3qWANu5FuFlRnbjG?=
- =?us-ascii?Q?c/Hr+aO5hQkY1u5EMdOZT6CYp0OUdlZOHU9s189pq8MvVOeC36aayoWKmxY/?=
- =?us-ascii?Q?2jtCIoBkjt7pHZ6tKlzJUQesg1LTg5RIqS55q1ttNncbgr4NOzQsjeWE9b1b?=
- =?us-ascii?Q?qWZRtDFxFJgqwkgnL3oMGBfuW1lKuL245ApRNIZEemTrLhHP68Dao0ntb9V5?=
- =?us-ascii?Q?uRpKqAH48KiIO36TWEs9cOC6+YTXaGYIg3GlhRX5cHpUItvFzPbGUaiYfhyr?=
- =?us-ascii?Q?Wi0V5yLU9KMnPkHnGOfsWtrLPk7qdIUQJ8hRCafE72GPT9GWAgsks6/Ru2jh?=
- =?us-ascii?Q?F8XSYBQnhWROIBJkFdef+1HUvpHRb+ghSivJG2ys21dLkRQjGfqUalM7LA+9?=
- =?us-ascii?Q?wMzBk6vHcv/eb6pb3dcPj2TujwdCxmZD4r76L+De9mwBvXMgVzG1AHKlPas1?=
- =?us-ascii?Q?i2d+ifuxjA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: CyjoqMFG30eQhQd8Moy8S7jBGiX7OQMIVtafEtNdTQlBGG1ndUMP5rLtUj19uXucV8T07uqR7jzUzxq4bytHnQdxWT29AJZPbcrrAJMEtua3fNV9nlYzDxqi5xfC821seu0oMmb+LPwI3EzmwyQzP+Ha9eD2XjWQJGljKpS7bY9XIQLDxaVd0YuJnetb23ENzgKHf2HyoIYT+YroIlja2F81SctR7Tac7ed/GLKwJAQiVqkI/qIjSCAZTSJdfwM8/KzP6hfj62Tr1wdl28n6dw8kN8HUuLu10iWzEFLXwc5TlMKNsAdMk3g3GwwblvaHmNSUX92FZfBbeHFvbriTZA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e1fb1f8-e097-4d3b-21fb-08df563a3e66
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?bGirFcJVp/+wBguo1u9cixI8aA95n5QmBoHEOwFvtnsMP67Otf70mvuEeXQD?=
+ =?us-ascii?Q?el2QqIbN2WKQmATZ8ZTvg0/SMRlz88zaSO7o2qWYl9QDja1zOYitt42H00sT?=
+ =?us-ascii?Q?qHUZ4ayxILjNadtRJ3+YxX0UbinA3cMJPde14GqtwfP13EIkbcDcP8VVPTGq?=
+ =?us-ascii?Q?y7Oz3Q1mop6uKbQfWrdf5X5HHJ4aFTmTOyq5z8luwogZsUfOaaVSzaMr/nFQ?=
+ =?us-ascii?Q?mMjWnGcOjiWehJ0UanZxogO+Y4yks1zW9L0oiYXKxDOOhngWA/4M7iY6iXqb?=
+ =?us-ascii?Q?M5yur13e47fEN0iHrxqSuli/vRLKcFMd9IDAau/4D7VDy9bSO/gs2PhocGlc?=
+ =?us-ascii?Q?BwqCF7kvrytl75kNlBTVShnHXLRJlvmcTQ3BqImpnWwEZ7IQ+FVwsItu67eK?=
+ =?us-ascii?Q?5bqc/sRyVU4Wjljz2jle7GhIFrIe4uTdE1r8HzdNGrI4EV+6Dp1DOYOulwlU?=
+ =?us-ascii?Q?vzCWcWOeKvlOreAeIQpRJydE+gfM/e4WELftSxTh5xKE3EhD1W2p4tCSdM15?=
+ =?us-ascii?Q?ZyhQHIbBuwG/UGp8umLeOGYqJUYu5OXfqr46DYNlkiyg/pgd4mdnLOc+vrxF?=
+ =?us-ascii?Q?wbug1yBFhl5xSk4SVykZhsjfoB8VRbK6G0T5BM+6VrJJUh0qSHLOhHK3MiBM?=
+ =?us-ascii?Q?wLfBz5lclyyk/0S1rVsd+r8a25RHXNG7M9TW55SIEgX6JiblDd8yEzqiQ6pE?=
+ =?us-ascii?Q?JskPQx9UZFD+wpmyxr7iDBZVFWCu3aqKkGTcXwFqka1hpFQo6R03fBt6DM/w?=
+ =?us-ascii?Q?waE5yBv1t1Zy26z7yLkSRXRnbg9OapSb/GM2Vpw9ZD1WmdqgD74DCurRH7QU?=
+ =?us-ascii?Q?VMJGmjlsCNPFe8swZZfN2/uXMSkveVMSZh/x0kbJdHuxn8yDxUeRnglIBPUd?=
+ =?us-ascii?Q?Rv+5g7771hw3bDkzg3fuF8T3j1Z+HSvq2bQtHorsKWu7ATQJZzgd3JdA852V?=
+ =?us-ascii?Q?qZ7/b3jcAkW1YyiL7C1YoLqic9/fckXQNguyRlGELlIssxlCu2mBGRMyOs+E?=
+ =?us-ascii?Q?kQf6b6ZKyQtdgEOD2ZvsBEq7Z1oqUQS5C5VS5VIOy2OV5Ly05nXaw1z8bKvd?=
+ =?us-ascii?Q?Effwvsm+vXyATuv8B6PVAQyXg2SYFomsxf2/bOvuLabxin8ykzRzUhBPi1/B?=
+ =?us-ascii?Q?4QQeclOHbQlrckOwOF4Jy/+uGLwWvSno73Vh43XwlfX5tJ2sG7VFq/iXCf3E?=
+ =?us-ascii?Q?5FF7mVXTVRPsX/KQ5M4HfSi1Bffmtcv+lkAMA8q+xorLuUbvTW0xeodjtmA0?=
+ =?us-ascii?Q?KETrcpMl4vj6vJcob8SnNtGG69nVFsZW+bg1MvgcUnq2kvzeUtcKKfahcwNx?=
+ =?us-ascii?Q?Qf+ASkbi0XIyEPxrA198SqZySnvNlhOLWJZ0viCr+V39JucLnzr3O6SbzFCQ?=
+ =?us-ascii?Q?W8XdfEs5JgYRgeIMc8MXNVsdhcx5MzIpugWllGu4QI3A8JvvmQv80aAtyNdj?=
+ =?us-ascii?Q?xlYruqsoxHckAo/CAYrvGYWT4F1Y9LT8RaZuWLg7SbMPER89aqatKZ7SZFrQ?=
+ =?us-ascii?Q?7BCzhHFCyip62O3xl/kBR/Kfy4ubCcufXG5O3jP3f+q/8h63gqDbjZWDwfj2?=
+ =?us-ascii?Q?jJ/Hesbs+ZCgigpBl84nuOsJdY3kCy2bTA1SUx1Dll55snV10dqRpDfPDZJn?=
+ =?us-ascii?Q?icVODt9MH/BuYVRLcQf0SayMyFN9lUxbgYoVR2qDJfMUD+O07lxtl9El+4rg?=
+ =?us-ascii?Q?rsy5IRiKTD0gemp2ed63aUG/aaf3eNP389LlpuAfjZmicyruN9ihZ4+PS0C7?=
+ =?us-ascii?Q?gDEwJlbRuIWQdcRTD/vsRReQDSaUrgY=3D?=
+X-Exchange-RoutingPolicyChecked: XtgpysD/pINZeSx0W/tNAxW5ilIZ29Kli4kS9bMbuT2sgu6eMBrCYmGwNIVBoBsp1n5JirVeFRrE5QXylFzW9nX0V2OKWOf0fDChbdQfT/EV9/Ia0wd+d8HzbxYnKQj+IlA9BkFNDcNB71FCBpOnk/8epy3RYx4VZh47QAjAiZValo88TlQQOay4weKH/VQjkPsCgsU8HHqiy6T6OYR0Y2SRA5QPqPv8AgMb9QwhHyObxEvAGfgsJ30RaEuc1+V7nurygywUGAn0w6kpms43zkqdAo8cR6jOWuFUKpmyAOdnljA4yCb7RJvIAzVu/u2U4O8yDVzHlq+Q4cDxjl90OA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 42f9fb56-6381-4c9b-e1e3-08df563aa17a
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:20:26.7192 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:23:12.8905 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KnbnsJ+NOofzrvOL0XTbPkvq2jH7V7Abi+9aPQxztF83ukXv0KB8mcplXecibYL14oWEuYRIfIKTu7nzJQ+ARQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: d/kbnKBuVA/4x2By204PpPyRb93gQNi8DgW82pmS5716s3JfiuMgSOcqLNWsdWHbpLuZYGLLkrzcxQEuu9D9LQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5917
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -157,375 +167,41 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 02:57:05PM +0530, Bommu Krishnaiah wrote:
-> hw_engine_group_resume_lr_jobs_func() calls resume() on every queue with
-> lr.suspended set without checking that the queue's suspend has
-> completed. resume() requires the suspend to be done and asserts that
-> suspend_pending is clear unless the queue is killed, banned or wedged,
-> so a queue that still has a suspend in flight when the worker runs trips
-> it:
+On Wed, Dec 09, 2026 at 02:45:19PM -0600, Mario Limonciello wrote:
+> Set drm_device->gpu_type so that the generic gpu_type sysfs attribute
+> reports whether the device is discrete or integrated.  The type comes
+> from IS_DGFX().
 > 
->   Assertion `!ge->suspend_pending || exec_queue_killed_or_banned_or_wedged(q)' failed!
->   WARNING: drivers/gpu/drm/xe/xe_guc_submit.c at __guc_exec_queue_resume
->   Workqueue: xe-resume-lr-jobs-wq hw_engine_group_resume_lr_jobs_func
-> 
-> This is hit around a GT reset: a SUSPEND queued while GuC submission is
-> stopped cannot run, yet the wait for it returns early.
-
-I do seee the problem but I don't think 100+ lines is the right fix. How
-about this?
-
-This should make the 'suspend_wait_*' calls wait for the GT reset to
-stop the queue + remove pending suspend message.
-
-Can you give this a try?
-
-Matt
-
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 179e1657a0fe..a45230516e83 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -2549,8 +2549,7 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
-         * case and the queue is torn down asynchronously.
-         */
- #define WAIT_COND \
--       (!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q) || \
--        xe_guc_read_stopped(guc))
-+       (!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q))
-
- retry:
-        if (blocking) {
-@@ -2745,6 +2744,7 @@ static const struct xe_exec_queue_ops guc_exec_queue_ops = {
- static void guc_exec_queue_stop(struct xe_guc *guc, struct xe_exec_queue *q)
- {
-        struct xe_gpu_scheduler *sched = &q->guc->sched;
-+       struct xe_sched_msg *msg = q->guc->static_msgs + STATIC_MSG_SUSPEND;
-        bool do_destroy = false;
-
-        /* Stop scheduling + flush any DRM scheduler operations */
-@@ -2756,6 +2756,11 @@ static void guc_exec_queue_stop(struct xe_guc *guc, struct xe_exec_queue *q)
-                        do_destroy = true;
-        }
-        xe_sched_msg_lock(sched);
-+       if (!list_empty(&msg->link)) {
-+               list_del_init(&msg->link);
-+               if (msg->opcode & MSG_PM_REF)
-+                       xe_pm_runtime_put(guc_to_xe(guc));
-+       }
-        if (q->guc->suspend_pending) {
-                set_exec_queue_suspended(q);
-                suspend_fence_signal(q);
-
-
-> 
-> Make the worker wait for the suspend, sitting out the reset with a
-> bounded wait, then always resume. If a reset left an earlier RESUME
-> queued, cancel the SUSPEND that never ran instead of queueing a second
-> RESUME.
-> 
-> Fixes: d16ef1a18e39 ("drm/xe/exec: Switch hw engine group execution mode upon job submission")
-> Assisted-by: LLM
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-> Signed-off-by: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 > ---
->  drivers/gpu/drm/xe/xe_exec_queue_types.h |   4 +
->  drivers/gpu/drm/xe/xe_guc_submit.c       | 136 ++++++++++++++++++-----
->  drivers/gpu/drm/xe/xe_guc_types.h        |   7 ++
->  drivers/gpu/drm/xe/xe_hw_engine_group.c  |  11 +-
->  4 files changed, 131 insertions(+), 27 deletions(-)
+>  drivers/gpu/drm/xe/xe_device.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue_types.h b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> index 44a41ddc7a05..601b11617510 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-> @@ -337,6 +337,10 @@ struct xe_exec_queue_ops {
->  	 * different process than the caller: a signal to the caller must not
->  	 * abandon the wait, which would leave the other process's queue
->  	 * suspended forever (cross-process DoS). A timeout bans like suspend_wait.
-> +	 * Unlike @suspend_wait it does not return early while the GuC is stopped
-> +	 * for a GT reset, as the suspend has not run yet in that case. The wait
-> +	 * gives up, banning the queue, if the device is wedged or the GuC stays
-> +	 * stopped for too long, and returns once the queue is banned or wedged.
->  	 */
->  	int (*suspend_wait_blocking)(struct xe_exec_queue *q);
->  	/**
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-> index 2eb2e9ca3464..86eccc9f46c5 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-> @@ -319,6 +319,8 @@ int xe_guc_submit_init(struct xe_guc *guc)
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+> index 7e6027f49a4ca..5235eaee5dc91 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+> @@ -1049,6 +1049,8 @@ int xe_device_probe(struct xe_device *xe)
 >  	if (err)
 >  		return err;
 >  
-> +	spin_lock_init(&guc->submission_state.stopped_lock);
+> +	xe->drm.gpu_type = IS_DGFX(xe) ? DRM_GPU_DISCRETE : DRM_GPU_INTEGRATED;
+
+No opinion on if DRM_GPU_* is needed but should DRM provide an inline
+helper to set the gpu_type field?
+
+Either way, if this series lands:
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+
 > +
->  	err = guc_id_mgr_init(guc);
+>  	err = drm_dev_register(&xe->drm, 0);
 >  	if (err)
 >  		return err;
-> @@ -2473,10 +2475,26 @@ static bool __guc_exec_queue_resume(struct xe_exec_queue *q)
->  	xe_gt_assert(guc_to_gt(guc), ge->suspend_count > 0);
->  	last = (--ge->suspend_count == 0);
->  	if (last) {
-> -		bool added = guc_exec_queue_try_add_msg(q, msg, RESUME);
-> +		struct xe_sched_msg *smsg = ge->static_msgs + STATIC_MSG_SUSPEND;
-> +		bool cancelled = false;
-> +
-> +		/* A SUSPEND trapped by a GT reset stop never ran, so cancel it. */
-> +		if (!list_empty(&smsg->link)) {
-> +			list_del_init(&smsg->link);
-> +			if (smsg->opcode & MSG_PM_REF)
-> +				xe_pm_runtime_put(guc_to_xe(guc));
-> +			WRITE_ONCE(ge->suspend_pending, false);
-> +			suspend_wait_wake(q);
-> +			cancelled = true;
-> +		}
-> +
-> +		/* The stop left the queue suspended, so a RESUME must still run. */
-> +		if (!cancelled || list_empty(&msg->link)) {
-> +			bool added = guc_exec_queue_try_add_msg(q, msg, RESUME);
->  
-> -		/* slot must be free at 1->0 */
-> -		xe_gt_assert(guc_to_gt(guc), added);
-> +			/* slot must be free at 1->0 */
-> +			xe_gt_assert(guc_to_gt(guc), added);
-> +		}
->  	}
->  	xe_sched_msg_unlock(sched);
->  
-> @@ -2544,12 +2562,13 @@ static void guc_exec_queue_suspend_timeout_ban(struct xe_exec_queue *q)
->  	 * so suspend_pending stays set until teardown. The waiter that timed
->  	 * out is the caller, so no wake up is needed either.
->  	 *
-> -	 * @q is the primary here; it owns the group's GuC context, so a failure
-> -	 * to suspend it wedges the whole group. Ban and tear down the entire
-> -	 * group in the multi-queue case.
-> +	 * A failure to suspend a multi-queue queue wedges the whole group, so
-> +	 * ban and tear down the entire group.
->  	 */
->  	if (xe_exec_queue_is_multi_queue(q)) {
->  		set_exec_queue_group_banned(q);
-> +		/* @q may be off the group list while TDR stops its scheduler. */
-> +		set_exec_queue_banned(q);
->  		xe_guc_exec_queue_group_trigger_cleanup(q);
->  	} else {
->  		set_exec_queue_banned(q);
-> @@ -2557,11 +2576,81 @@ static void guc_exec_queue_suspend_timeout_ban(struct xe_exec_queue *q)
->  	}
->  }
->  
-> +/*
-> + * A kill does not clear suspend_pending, the queue may still be running on the
-> + * hardware, so exec_queue_killed() is what ends the wait in that case and the
-> + * queue is torn down asynchronously.
-> + */
-> +#define WAIT_DONE \
-> +	(!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q))
-> +#define WAIT_COND (WAIT_DONE || xe_guc_read_stopped(guc))
-> +
-> +/*
-> + * A banned or wedged queue is being torn down and resume() tolerates it with a
-> + * pending suspend, so the blocking wait need not sit on it either.
-> + */
-> +#define WAIT_DONE_BLOCKING \
-> +	(WAIT_DONE || exec_queue_banned(q) || exec_queue_wedged(q))
-> +
-> +/* Longest a blocking suspend wait sits out a GuC stopped for a reset. */
-> +#define GUC_SUSPEND_STOPPED_MAX	(HZ * 30)
-> +
-> +/*
-> + * Blocking wait that rides out GT resets. A SUSPEND queued while GuC submission
-> + * is stopped cannot run, so a stop must not count as completion, and the time
-> + * spent stopped is not charged against @timeout. Returns 0, so that the caller
-> + * bans @q, if the device is wedged or the GuC has been stopped for
-> + * GUC_SUSPEND_STOPPED_MAX since the reset began; that limit is per reset, not
-> + * per queue.
-> + */
-> +static long guc_exec_queue_wait_suspend_unstopped(struct xe_exec_queue *q,
-> +						  long timeout)
-> +{
-> +	struct xe_guc *guc = exec_queue_to_guc(q);
-> +	struct xe_device *xe = guc_to_xe(guc);
-> +	wait_queue_head_t *wq = IS_SRIOV_VF(xe) ? &guc->ct.wq : &q->guc->suspend_wait;
-> +	long slice, ret;
-> +
-> +	while (timeout > 0) {
-> +		unsigned long flags, since = 0;
-> +		long left = 0;
-> +		bool stopped;
-> +
-> +		/* Don't ban a queue that is already done or being torn down. */
-> +		if (WAIT_DONE_BLOCKING)
-> +			return 1;
-> +
-> +		spin_lock_irqsave(&guc->submission_state.stopped_lock, flags);
-> +		stopped = xe_guc_read_stopped(guc);
-> +		if (stopped)
-> +			since = guc->submission_state.stopped_since;
-> +		spin_unlock_irqrestore(&guc->submission_state.stopped_lock, flags);
-> +
-> +		slice = min_t(long, timeout, HZ / 4);
-> +		if (stopped) {
-> +			left = (long)(since + GUC_SUSPEND_STOPPED_MAX - jiffies);
-> +			if (xe_wedged(xe) || left <= 0)
-> +				return 0;
-> +			slice = min_t(long, slice, left);
-> +		}
-> +
-> +		ret = wait_event_timeout(*wq, WAIT_DONE_BLOCKING, slice);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (!stopped)
-> +			timeout -= slice;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  /*
->   * Wait for @q's own suspend to complete: suspend_pending cleared, or the queue
-> - * killed / GuC stopped. With @blocking, wait uninterruptibly and do not handle
-> - * VF recovery (for callers that must complete on behalf of a possibly
-> - * cross-process queue); otherwise wait interruptibly.
-> + * killed / GuC stopped. With @blocking, wait uninterruptibly, do not handle VF
-> + * recovery (for callers that must complete on behalf of a possibly
-> + * cross-process queue) and do not treat a GuC stop as completion, see
-> + * guc_exec_queue_wait_suspend_unstopped(). Otherwise wait interruptibly.
->   *
->   * Returns 0 on completion or -ETIME on timeout. Interruptible waits may also
->   * return -EAGAIN (VF recovery in progress, retry) or -ERESTARTSYS (aborted by a
-> @@ -2587,22 +2676,9 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
->  	if (q->vm)
->  		timeout += msecs_to_jiffies(q->vm->preempt.min_run_period_ms);
->  
-> -	/*
-> -	 * A kill does not clear suspend_pending, the queue may still be running
-> -	 * on the hardware, so exec_queue_killed() is what ends the wait in that
-> -	 * case and the queue is torn down asynchronously.
-> -	 */
-> -#define WAIT_COND \
-> -	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q) || \
-> -	 xe_guc_read_stopped(guc))
-> -
->  retry:
->  	if (blocking) {
-> -		if (IS_SRIOV_VF(xe))
-> -			ret = wait_event_timeout(guc->ct.wq, WAIT_COND, timeout);
-> -		else
-> -			ret = wait_event_timeout(q->guc->suspend_wait, WAIT_COND,
-> -						 timeout);
-> +		ret = guc_exec_queue_wait_suspend_unstopped(q, timeout);
->  	} else if (IS_SRIOV_VF(xe)) {
->  		ret = wait_event_interruptible_timeout(guc->ct.wq, WAIT_COND ||
->  						       vf_recovery(guc), timeout);
-> @@ -2621,6 +2697,8 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
->  		goto retry;
->  
->  #undef WAIT_COND
-> +#undef WAIT_DONE
-> +#undef WAIT_DONE_BLOCKING
->  
->  	return ret < 0 ? ret : 0;
->  }
-> @@ -2675,7 +2753,8 @@ static int guc_exec_queue_suspend_wait(struct xe_exec_queue *q)
->   * process (e.g. cleanup/undo paths). An interruptible wait could return
->   * -ERESTARTSYS if the calling task is signalled, leaving that queue suspended
->   * forever (cross-process DoS). VF recovery is deliberately not handled (no
-> - * -EAGAIN) since a blocking caller cannot retry.
-> + * -EAGAIN) since a blocking caller cannot retry. It also keeps waiting while
-> + * the GuC is stopped, as the suspend has not run yet.
->   */
->  static int guc_exec_queue_suspend_wait_blocking(struct xe_exec_queue *q)
->  {
-> @@ -2843,6 +2922,7 @@ static void guc_exec_queue_stop(struct xe_guc *guc, struct xe_exec_queue *q)
->  
->  static int guc_submit_reset_prepare(struct xe_guc *guc)
->  {
-> +	unsigned long flags;
->  	int ret;
->  
->  	/*
-> @@ -2852,7 +2932,11 @@ static int guc_submit_reset_prepare(struct xe_guc *guc)
->  	 * Atomic is not ideal, but it works to prevent against concurrent reset
->  	 * and releasing any TDRs waiting on guc->submission_state.stopped.
->  	 */
-> +	spin_lock_irqsave(&guc->submission_state.stopped_lock, flags);
->  	ret = atomic_fetch_or(1, &guc->submission_state.stopped);
-> +	if (!ret)
-> +		guc->submission_state.stopped_since = jiffies;
-> +	spin_unlock_irqrestore(&guc->submission_state.stopped_lock, flags);
->  	smp_wmb();
->  	wake_up_all(&guc->ct.wq);
->  
-> @@ -3167,12 +3251,14 @@ static void guc_exec_queue_start(struct xe_exec_queue *q)
->  int xe_guc_submit_start(struct xe_guc *guc)
->  {
->  	struct xe_exec_queue *q;
-> -	unsigned long index;
-> +	unsigned long index, flags;
->  
->  	xe_gt_assert(guc_to_gt(guc), xe_guc_read_stopped(guc) == 1);
->  
->  	mutex_lock(&guc->submission_state.lock);
-> +	spin_lock_irqsave(&guc->submission_state.stopped_lock, flags);
->  	atomic_dec(&guc->submission_state.stopped);
-> +	spin_unlock_irqrestore(&guc->submission_state.stopped_lock, flags);
->  	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
->  		/* Prevent redundant attempts to start parallel queues */
->  		if (q->guc->id != index)
-> diff --git a/drivers/gpu/drm/xe/xe_guc_types.h b/drivers/gpu/drm/xe/xe_guc_types.h
-> index 6da43691e54c..9e179f8a4598 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_types.h
-> +++ b/drivers/gpu/drm/xe/xe_guc_types.h
-> @@ -85,6 +85,13 @@ struct xe_guc {
->  		struct xarray exec_queue_lookup;
->  		/** @submission_state.stopped: submissions are stopped */
->  		atomic_t stopped;
-> +		/**
-> +		 * @submission_state.stopped_lock: serializes changes of @stopped with
-> +		 * @stopped_since, so that readers see a matching pair
-> +		 */
-> +		spinlock_t stopped_lock;
-> +		/** @submission_state.stopped_since: jiffies when @stopped was set */
-> +		unsigned long stopped_since;
->  		/**
->  		 * @submission_state.reset_blocked: reset attempts are blocked;
->  		 * blocking reset in order to delay it may be required if running
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> index 418ff427ae30..fdbbd80a16e0 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
-> @@ -44,6 +44,13 @@ hw_engine_group_resume_lr_jobs_func(struct work_struct *w)
->  		if (!READ_ONCE(q->lr.suspended))
->  			continue;
->  
-> +		/*
-> +		 * resume() needs the suspend to have completed. A failed wait
-> +		 * bans the queue, which resume() tolerates, so ignore the result
-> +		 * and always resume to keep the suspend counts balanced.
-> +		 */
-> +		q->ops->suspend_wait_blocking(q);
-> +
->  		WRITE_ONCE(q->lr.suspended, false);
->  		q->ops->resume(q);
->  	}
-> @@ -293,8 +300,8 @@ static int xe_hw_engine_group_suspend_faulting_lr_jobs(struct xe_hw_engine_group
->  	 *  - suspend_wait_blocking() fails: on a GuC timeout it bans the queue
->  	 *    and triggers cleanup, so the queue is being torn down; or
->  	 *  - reset_status() is true: the queue was reset/killed/banned/wedged.
-> -	 *    suspend_wait() can return success in this case via its killed/
-> -	 *    stopped wait condition while suspend_pending is still set, and the
-> +	 *    suspend_wait_blocking() can return success in this case via its
-> +	 *    killed wait condition while suspend_pending is still set, and the
->  	 *    queue is being torn down anyway, so its state is resolved by
->  	 *    teardown rather than by a resume here.
->  	 * In either case leave the queue marked suspended.
+> 
 > -- 
 > 2.43.0
 > 
