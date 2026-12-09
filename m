@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57567606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE75A606A330
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRqgRV1b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2OezzGf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E78510ECB2;
-	Wed,  9 Dec 2026 22:55:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 83E1E10E300;
+	Wed,  9 Dec 2026 22:57:09 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46DF910EC52;
- Wed,  9 Dec 2026 22:55:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44FB510E300
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 22:57:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2800C4341B;
- Wed,  9 Dec 2026 22:55:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7941F0092B;
- Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 145D140286;
+ Wed,  9 Dec 2026 22:57:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3571F0092B;
+ Wed,  9 Dec 2026 22:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796856902;
- bh=av8nFGRbWPalGv4tnj8vZOcz+QRwWdh4OPSlP8a+uwg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FRqgRV1bAppe8S/VxRla0nVrJxQ6W1m3L/bxG5SmhcXESH4LqTJ8k26tcjQ9Bhlp5
- GYmO+ak1KvC9LjQpIeCsfituVEmlT6IpiefGFUQNJ4JFuQZQdHZEqn6/6GZ+e0Ecu6
- 6A+nRj5W2tfRl5/9V7jsQFXRC6YrHk3FZ9Z8roO0HAaPslSZjUNxNRS+C7e42ecpLG
- ep/RxiMOXTfeSJ0OWtJSVc4TISmJRTlgui6ojCxN2nbGy8M6nTcmSrvHMEJ8GGzi5p
- YJ7pPiiDJ9ka4x5DAykkdLaJDlxJr9WwWGd8FbY3iNgvineuITyxfwSbiUHigK+FNU
- vSwPu+ArTBoWA==
-Message-ID: <sashiko-outbox-259830@kernel.org>
+ s=k20260515; t=1796857023;
+ bh=XxA1FgdxnsiDzi3/G07Aqww2fIvcTqqTOFfEWni6+1I=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Q2OezzGfjm9sPCT02Ua3QKK7r+r2Fw//b41yXeja09Vhnlc6jxty0U+0HMhuu9/Ts
+ ei0k73QNriw0bIEEBwYaSXjlAs89+DtDs1xKjbMm/hi69h6S6Kijr5I5csb6wkzT/2
+ xewK2DdHPDFnDCc+FjrawMQtaFE1wGtufMZyb9wzfEGzrL07lDGZSguSpTWwgAweIr
+ xMN3ri4VBgw9p0k9AP679nBQGODUkY+VHjGlp6Qb4NErzuoYnPvgwlxFS+asN54Xpg
+ vtyFhN4VSMoqRaTXz7hkJj7OeW2bNP5eL2PnnVdeC5DZHNbTqKmjllRt96DUlOusSp
+ AJtLrGOKvI9dA==
+Message-ID: <sashiko-outbox-259833@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] drm/xe/tests: Check the workaround names
+Subject: Re: [PATCH v2 07/14] drm/xe/vsec: Add the PMT telemetry samples per
+ GUID
 To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <d771e3cc92e5eb5f2d55af2053a8270a377bf7b5.1796855765.git.rodrigo.vivi@intel.com>
-References: <cover.1796855765.git.rodrigo.vivi@intel.com>
- <d771e3cc92e5eb5f2d55af2053a8270a377bf7b5.1796855765.git.rodrigo.vivi@intel.com>
+In-Reply-To: <20261209224247.164784-23-rodrigo.vivi@intel.com>
+References: <20261209224247.164784-16-rodrigo.vivi@intel.com>
+ <20261209224247.164784-23-rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 22:55:01 +0000
+Date: Wed, 09 Dec 2026 22:57:02 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,111 +53,73 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] drm/xe/tests: check_wa_name() parser is more permissive than
-  add_ids()
-- [Low] drm/xe/tests: check_wa_name() silently passes on NULL workaround
-  name
-- [Low] drm/xe: guard engine_was/lrc_was extern decls with CONFIG_KUNIT
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe/vsec: xe_pmt_read_sample() repeats PMT GUID discovery
+  lookup
 --
 
-commit c9e0701d05f215a417dec0ff8bdf269680cf2d76
+commit 895eb86326d76c067506b85c52e835350419085c
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/xe/tests: Check the workaround names
+drm/xe/vsec: Add the PMT telemetry samples per GUID
 
-This commit exports the engine_was and lrc_was tables to KUnit and adds
-KUnit test cases to verify that workaround table names parse as numeric
-IDs or match a list of known exceptions.
+This commit adds per-GUID PMT telemetry sample tables for Battlemage and
+Crescent Island PUNIT records along with xe_pmt_read_sample() to look up
+and read a sample for the device's GUID.
 
-> diff --git a/drivers/gpu/drm/xe/tests/xe_rtp_tables_test.c b/drivers/gpu/=
-drm/xe/tests/xe_rtp_tables_test.c
-> index 7e2fc39ac62cd..46ec4595159be 100644
-> --- a/drivers/gpu/drm/xe/tests/xe_rtp_tables_test.c
-> +++ b/drivers/gpu/drm/xe/tests/xe_rtp_tables_test.c
-> @@ -94,6 +94,53 @@ static void xe_rtp_table_missing_upper_bound_test(stru=
-ct kunit *test)
+> diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
+> index e558f635bbf5c..49005d5de67b8 100644
+> --- a/drivers/gpu/drm/xe/xe_vsec.c
+> +++ b/drivers/gpu/drm/xe/xe_vsec.c
+> @@ -774,6 +774,152 @@ int xe_pmt_read(struct xe_device *xe, u32 record, u=
+32 offset, u64 *data, u32 cou
+
 [ ... ]
-> +static void check_wa_name(struct kunit *test, const char *name)
+
+> +int xe_pmt_read_sample(struct xe_device *xe, enum xe_pmt_sample sample, =
+u64 *val)
 > +{
-> +	char *s, *tok;
-> +	u64 id;
+> +	u32 record =3D xe->info.platform =3D=3D XE_CRESCENTISLAND ? XE_PMT_CRI_=
+PUNIT :
+> +							       XE_PMT_BMG_PUNIT;
+> +	const struct xe_pmt_sample_def *def;
+> +	u64 data;
+> +	u32 guid;
+> +	int ret;
 > +
-> +	if (!name)
-> +		return;
-
-[Severity: Low]
-Should check_wa_name() fail when entry->name is NULL?
-
-Omitting XE_RTP_NAME() on a table entry compiles with a NULL name, and
-add_ids() in xe_wa.c skips NULL names, so an unnamed workaround would
-silently go missing from DRM_XE_DEVICE_QUERY_WORKAROUNDS while still
-passing this test.  KUNIT_ASSERT_NOT_NULL(test, name) would catch it.
-
+> +	if (sample >=3D XE_PMT_SAMPLE_COUNT)
+> +		return -EINVAL;
 > +
-> +	s =3D kunit_kstrdup(test, name, GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, s);
+> +	ret =3D xe_pmt_get_telem_guid(xe, record, &guid);
+> +	if (ret)
+> +		return ret;
 > +
-> +	while ((tok =3D strsep(&s, ","))) {
-> +		tok =3D strim(tok);
-> +		KUNIT_EXPECT_TRUE_MSG(test, !kstrtou64(tok, 10, &id) ||
-> +				      match_string(names_without_id,
-> +						   ARRAY_SIZE(names_without_id), tok) >=3D 0,
-> +				      "\"%s\" is not a workaround id", tok);
-> +	}
+> +	def =3D xe_pmt_sample_def(xe, guid, sample);
+> +	if (!def)
+> +		return -ENOENT;
+> +
+> +	ret =3D xe_pmt_read(xe, record, def->sample_id * sizeof(u64), &data, si=
+zeof(data));
 
-[Severity: Low]
-Can check_wa_name() accept malformed workaround names that add_ids()
-silently drops?
+[Severity: Medium]
+Should this call xe_pmt_telem_read() directly with guid instead of
+xe_pmt_read()?
 
-drivers/gpu/drm/xe/xe_wa.c:add_ids() {
-	...
-	for (; name && *name; name +=3D strcspn(name, ",")) {
-		name +=3D strspn(name, ", ");
-		if (sscanf(name, "%llu%n", &id, &len) !=3D 1 ||
-		    (name[len] && name[len] !=3D ','))
-			continue;
-	...
-}
+xe_pmt_read() only calls xe_pmt_get_telem_guid() again before forwarding
+to xe_pmt_telem_read(), so every sample read repeats the runtime PM cycle,
+wait_for_fw(), xe->pmt.lock acquisition, and MMIO discovery scan.
 
-Because strim() strips trailing whitespace, a name like
-"14012345 , 16012345" passes kstrtou64(), whereas add_ids() sees
-name[len] =3D=3D ' ' and skips the ID.  kstrtou64() also accepts a leading
-'+' that kernel sscanf() with %llu rejects.
-
-Sharing a parsing helper with add_ids() would keep both in sync.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_wa.h b/drivers/gpu/drm/xe/xe_wa.h
-> index 1ab96c69cf72c..58d0345e18c7a 100644
-> --- a/drivers/gpu/drm/xe/xe_wa.h
-> +++ b/drivers/gpu/drm/xe/xe_wa.h
-> @@ -28,6 +28,8 @@ int xe_wa_init_ids(struct xe_device *xe);
-> =20
->  #if IS_ENABLED(CONFIG_DRM_XE_KUNIT_TEST)
->  extern const struct xe_rtp_table_sr gt_was;
-> +extern const struct xe_rtp_table_sr engine_was;
-> +extern const struct xe_rtp_table_sr lrc_was;
->  extern __maybe_unused const struct xe_rtp_table oob_was;
->  extern __maybe_unused const struct xe_rtp_table device_oob_was;
->  #endif
-
-[Severity: Low]
-Will guarding these extern declarations with CONFIG_DRM_XE_KUNIT_TEST
-trigger sparse warnings?
-
-In xe_wa.c, engine_was and lrc_was use VISIBLE_IF_KUNIT, giving them
-external linkage whenever CONFIG_KUNIT is enabled.  With CONFIG_KUNIT=3Dy
-or m and CONFIG_DRM_XE_KUNIT_TEST=3Dn, sparse (make C=3D1) warns that both
-symbols are undeclared; using IS_ENABLED(CONFIG_KUNIT) fixes this.
+On Crescent Island, wait_for_fw() also runs a synchronous firmware mailbox
+round-trip via xe_sysctrl_is_oobmsm_fw_ready() -> xe_sysctrl_send_command()
+under sc->cmd_lock.  Calling xe_pmt_telem_read() directly avoids the
+duplicate lookup and guarantees the read uses the GUID matched above.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796855765.gi=
-t.rodrigo.vivi@intel.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209224247.1647=
+84-16-rodrigo.vivi@intel.com?part=3D7
