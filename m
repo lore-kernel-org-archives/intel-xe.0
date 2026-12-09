@@ -2,57 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A55B8606A320
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 02:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D01A606A339
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 02:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XOpKcoQY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnSAPcpT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 53CB310EBC9;
-	Wed,  9 Dec 2026 02:55:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EF83910E71E;
+	Wed,  9 Dec 2026 02:55:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9A1110EAF5;
- Wed,  9 Dec 2026 02:54:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8799B10EBC9;
+ Wed,  9 Dec 2026 02:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796784893; x=1828320893;
+ t=1796784896; x=1828320896;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=dHB4sEghLOcBBiUFai2meoY40ge1rs27JbPY+wm3SCk=;
- b=XOpKcoQYFiFKJ0Kv6IEeP//SBg6S//da550AGV/6quJTLM6rtdNPbm3U
- cSjmAxmLinD4IR39JzbmWMfK9KoxWFGRhOYeys7Okm5k1QLEsN/LdMt2a
- Ogp8tPf92wYlSuZgjNnPI3ynxT3KzcKMCGCQhvNayarMscuqkyVaLQcPW
- TzimODeySrAdOJO5Wr6M7tAoOdrl8CJ7Lap7OShhIuMv4qiWXNaWg68ef
- pe8LlI1K+MAUP5ItBa4reAwVvLC50+b7c8qmBS0bC0xpnmEYcqVffZHQ3
- NBpdDiL4xpjJ0si2c9Jjbg1/Z6DQwla0NvaJQMw4PKO10/spj7abRl3IM A==;
-X-CSE-ConnectionGUID: smt4E4uJSiaaxCty5UN6Dw==
-X-CSE-MsgGUID: 8qIGuoDtTsqc2t3s3i1sjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5790866"
+ bh=wAjBx22xxHly1hz17gFGfrCLkk0hZoI2MLWyRm/DCDs=;
+ b=PnSAPcpTpM8de2Ml9NC7UZUK+dzYNy5jyx+Mz09gA/H6p31Swge7U/5F
+ yWsiGyG+4/0EJQ1mYQqAeaNYJDZA25QyPl+WCyty78NXtlfD4th9kZa3r
+ 5njQmgS7q03v6PKryy13Qui58njFfuDHKd4yVvljc1GdfCRgEgci8KfvJ
+ QYu2bxaNsuqsCfCVhhvtpY9dUd2NWrAMJFYBKObhJOM/Lk8QBsVFWclTI
+ kD7hBnRljabuysJ8syCXX0KSOYemfD3KB5oWFWuXku7/qDwZ1AK7AdVt3
+ e7eGImKyvdJiGeZyh5fkE8ARwu2QUOVHCvt5trDF2eSKSPtFjbpam0Q3c A==;
+X-CSE-ConnectionGUID: q7RaL/nGQ1KzFIxUH2Dt3g==
+X-CSE-MsgGUID: /IXg03M0SbetOmJxeEFxdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5790871"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5790866"
+   d="scan'208";a="5790871"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 18:54:52 -0800
-X-CSE-ConnectionGUID: E+T8W99rRoqBJTIbKofceQ==
-X-CSE-MsgGUID: odE9XzXxQV25MXXAIPEcAQ==
+ 08 Dec 2026 18:54:56 -0800
+X-CSE-ConnectionGUID: f3u+Q/Y8TNSwDE5P2SozfA==
+X-CSE-MsgGUID: g81QW0mBR86MZwJZE/mPSw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15753642"
+   d="scan'208";a="15753651"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 18:54:49 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 18:54:53 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
  Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v3 09/17] drm/i915/pipelock: Document pipelock
-Date: Wed,  9 Dec 2026 08:24:21 +0530
-Message-Id: <20261209025429.2998691-10-suraj.kandpal@intel.com>
+Subject: [PATCH v3 11/17] drm/i915/ddi: Rename the port sync transcoders to
+ transcoder_mask
+Date: Wed,  9 Dec 2026 08:24:23 +0530
+Message-Id: <20261209025429.2998691-12-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261209025429.2998691-1-suraj.kandpal@intel.com>
 References: <20261209025429.2998691-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -72,107 +72,91 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a DOC comment to intel_pipelock.c describing what pipelock is, the
-terms used for it, and how the driver sets up a pipelock group, and add
-it to the display documentation.
+intel_ddi_port_sync_transcoders() returns a bitmask of transcoders.
+Rename it to intel_ddi_port_sync_transcoder_mask(), and the variables
+holding the mask to match.
+
+No functional change.
 
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
-v2 -> v3:
-- Document turning off PSR, panel replay and LOBF in a group (Ankit)
+ drivers/gpu/drm/i915/display/intel_ddi.c | 25 ++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
- Documentation/gpu/intel-display/index.rst     |  1 +
- Documentation/gpu/intel-display/pipelock.rst  |  8 ++++
- drivers/gpu/drm/i915/display/intel_pipelock.c | 48 +++++++++++++++++++
- 3 files changed, 57 insertions(+)
- create mode 100644 Documentation/gpu/intel-display/pipelock.rst
-
-diff --git a/Documentation/gpu/intel-display/index.rst b/Documentation/gpu/intel-display/index.rst
-index e81f49bf20df..7fcff798548a 100644
---- a/Documentation/gpu/intel-display/index.rst
-+++ b/Documentation/gpu/intel-display/index.rst
-@@ -40,6 +40,7 @@ driver. The display driver isn't an independent driver in that sense.
-    hotplug
-    dp-link-training
-    dp-link-capabilities
-+   pipelock
-    plane
-    psr
-    snps-phy
-diff --git a/Documentation/gpu/intel-display/pipelock.rst b/Documentation/gpu/intel-display/pipelock.rst
-new file mode 100644
-index 000000000000..309cffbe6984
---- /dev/null
-+++ b/Documentation/gpu/intel-display/pipelock.rst
-@@ -0,0 +1,8 @@
-+.. SPDX-License-Identifier: MIT
-+.. Copyright © 2026 Intel Corporation
-+
-+Transcoder Pipelock
-+===================
-+
-+.. kernel-doc:: drivers/gpu/drm/i915/display/intel_pipelock.c
-+   :doc: Transcoder Pipelock
-diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/drm/i915/display/intel_pipelock.c
-index 67c643b6626c..51dca712c04a 100644
---- a/drivers/gpu/drm/i915/display/intel_pipelock.c
-+++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-@@ -7,6 +7,54 @@
- #include "intel_display_types.h"
- #include "intel_pipelock.h"
+diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
+index c1d920b7c502..393a3ed79160 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi.c
++++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+@@ -4661,14 +4661,14 @@ static bool crtcs_port_sync_compatible(const struct intel_crtc_state *crtc_state
+ }
  
-+/**
-+ * DOC: Transcoder Pipelock
-+ *
-+ * Pipelock is a local variant of Genlock. It locks the timing generators (TG)
-+ * of several transcoders in the same display engine together, so that they
-+ * run at the same frequency and phase. The driver uses it to keep the tiles
-+ * of a tiled display in sync, in place of transcoder port sync, which is
-+ * defeatured from Xe3 onwards. Pipelock is used on platforms where
-+ * HAS_PIPELOCK() is true, older platforms keep using port sync.
-+ *
-+ * One transcoder in a group is the primary, the others are secondaries. The
-+ * TG of every running transcoder sends out a frame sync event every frame,
-+ * at the start of its set context latency (SCL) window, or at the start of
-+ * the VRR guardband if there is no SCL window. A secondary is set up in
-+ * TRANS_DDI_FUNC_CTL2 as a local genlock secondary of its primary. Once it
-+ * sees a frame sync from the primary, it starts its own TG after a
-+ * programmable start delay. It either syncs just once, at modeset, or on
-+ * every frame, which also allows a variable refresh rate. The primary needs
-+ * no programming.
-+ *
-+ * The driver reuses the port sync primary/secondary state of the CRTCs for
-+ * the pipelock group. A group is currently only formed from DP SST tiles
-+ * that can be locked together (Though homogenous interfaces can theoretically
-+ * also be pipelocked together) :
-+ *
-+ * - The transcoders must have the same timings, link configuration, PLL
-+ *   state, bpp, SCL, VRR timings and SDPs. The VRR guardband must match too,
-+ *   so the guardband of each tile is raised to the largest one in its group.
-+ *
-+ * - Spread spectrum clocking (SSC), content match refresh rate (CMRR) and
-+ *   DC balance can't be used on pipelocked transcoders. They are computed
-+ *   before the group is known, so they are kept off for every DP SST tile on
-+ *   platforms with pipelock. PSR, panel replay and LOBF can't be used either,
-+ *   they are turned off once the group is known.
-+ *
-+ * - DP to HDMI protocol converters retime the signal, so they can't be
-+ *   locked.
-+ *
-+ * - Syncing every frame needs the start delay to fit in a line. If it
-+ *   doesn't, the tiles only sync once, which requires a fixed refresh rate.
-+ *
-+ * A secondary raises no vblank interrupts until it has synced, so the
-+ * primary is enabled first and the secondaries after it. On disable the
-+ * secondaries still go first. A link training fallback on one tile is
-+ * applied to all the tiles of the group, so that they keep the same link
-+ * configuration.
-+ */
-+
- bool intel_pipelock_connector_possible(const struct intel_connector *connector)
+ static u16
+-intel_ddi_port_sync_transcoders(struct intel_atomic_state *state,
+-				const struct intel_crtc_state *ref_crtc_state,
+-				int tile_group_id)
++intel_ddi_port_sync_transcoder_mask(struct intel_atomic_state *state,
++				    const struct intel_crtc_state *ref_crtc_state,
++				    int tile_group_id)
  {
- 	struct intel_display *display = to_intel_display(connector);
+ 	struct intel_display *display = to_intel_display(ref_crtc_state);
+ 	struct drm_connector *connector;
+ 	const struct drm_connector_state *conn_state;
+-	u16 transcoders = 0;
++	u16 transcoder_mask = 0;
+ 	int i;
+ 
+ 	/*
+@@ -4699,10 +4699,10 @@ intel_ddi_port_sync_transcoders(struct intel_atomic_state *state,
+ 		if (!crtcs_port_sync_compatible(ref_crtc_state,
+ 						crtc_state))
+ 			continue;
+-		transcoders |= BIT(crtc_state->cpu_transcoder);
++		transcoder_mask |= BIT(crtc_state->cpu_transcoder);
+ 	}
+ 
+-	return transcoders;
++	return transcoder_mask;
+ }
+ 
+ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
+@@ -4712,7 +4712,7 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
+ {
+ 	struct intel_display *display = to_intel_display(encoder);
+ 	struct drm_connector *connector = conn_state->connector;
+-	u16 port_sync_transcoders = 0;
++	u16 port_sync_transcoder_mask = 0;
+ 	int ret = 0;
+ 
+ 	if (intel_crtc_has_dp_encoder(crtc_state))
+@@ -4726,21 +4726,22 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
+ 		    crtc_state->uapi.crtc->base.id, crtc_state->uapi.crtc->name);
+ 
+ 	if (connector->has_tile)
+-		port_sync_transcoders = intel_ddi_port_sync_transcoders(state, crtc_state,
+-									connector->tile_group->id);
++		port_sync_transcoder_mask =
++			intel_ddi_port_sync_transcoder_mask(state, crtc_state,
++							    connector->tile_group->id);
+ 
+ 	/*
+ 	 * EDP Transcoders cannot be secondaries
+ 	 * make them the primary always when present
+ 	 */
+-	if (port_sync_transcoders & BIT(TRANSCODER_EDP))
++	if (port_sync_transcoder_mask & BIT(TRANSCODER_EDP))
+ 		crtc_state->sync_primary_transcoder = TRANSCODER_EDP;
+ 	else
+-		crtc_state->sync_primary_transcoder = ffs(port_sync_transcoders) - 1;
++		crtc_state->sync_primary_transcoder = ffs(port_sync_transcoder_mask) - 1;
+ 
+ 	if (crtc_state->sync_primary_transcoder == crtc_state->cpu_transcoder) {
+ 		crtc_state->sync_primary_transcoder = INVALID_TRANSCODER;
+-		crtc_state->sync_secondaries_mask = port_sync_transcoders &
++		crtc_state->sync_secondaries_mask = port_sync_transcoder_mask &
+ 			~REG_BIT(crtc_state->cpu_transcoder);
+ 	}
+ 
 -- 
 2.34.1
 
