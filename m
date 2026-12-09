@@ -2,53 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C06606A690
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 13:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A93F606A334
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 13:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e/HtTUsy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QvYeSfHP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F95E10EBC0;
-	Wed,  9 Dec 2026 13:43:08 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0931210E344;
- Wed,  9 Dec 2026 13:43:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4BBB010EBDD;
+	Wed,  9 Dec 2026 13:43:13 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C95C10E81D;
+ Wed,  9 Dec 2026 13:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796823782; x=1828359782;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=lMaKXebvVtSC1O3/5/WQRWZAlNwO7CtQjwI0zhIdPXs=;
- b=e/HtTUsy8GmffOpTqn2IVGOr252BzMQhRXCbc+ShisFbi/oO/s28HakI
- +pXwfDcLkvyeTfAT5l6g7eGCVlUmZHH8yH1nmGfYA9S2NElTvm04uwWUY
- /LIzecGi6C8yc5T+LAwlbAblVeheySl07OzVCb6Q6pc0b2ksNI6N6XsxC
- AHS6Eg+UDf7lTkeE5dxAVGv6LoNvF6C8/bmWtDH7jeAVqxrwAY9IfFAM+
- V+yPPhyrX/jTef3j609okoSZOAe9SajMIf+kh2ayO60sSirW4z7F7Cjew
- FxsxFsku4rxMpoZyhDGO0F8HBwpLcYDeP1L7h6hLHDldxboa0kO569Irg A==;
-X-CSE-ConnectionGUID: A84lZDlHQK+1XyExZ5VutQ==
-X-CSE-MsgGUID: 192UtfW9QsWaCod9aBwSLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="310238"
+ t=1796823787; x=1828359787;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=q5Cc02pMHIxVin/aMfKPobTmTCGiNWbFNln3sKnyZ24=;
+ b=QvYeSfHPVPnfb1wCARpDo+0/Kz7Q37fQHTnnYH0WLMiD1WHHD+Rh8EPd
+ SFu30G3QX4O/OBHVZu2oHaIWHCF3Imcb0figG8Bj/OeNYu6xsyUwIszkh
+ Iva/1ZfQpJyPJCiGaYrY6GdZ60m4j8K7UXQv844s+O6wwqgCJ0Ox7nkrY
+ sj2ShpLGXgUp7+2driPVRF+O2T7ldHslvFyxaulUMFuRFqr8nNglFV06y
+ c9/+vJemZydoCvzI3jwvyvBwF+7qAM2D54EXayM6JIu6GlhNYIsAzM6Qr
+ oMf/IfA2KE4evSxzUuuASIU1W2yHkT/1kM4lZHXQHCgl2shAtiI9GZ44z g==;
+X-CSE-ConnectionGUID: tNvvHhTxRJqC8dsyqb/62A==
+X-CSE-MsgGUID: 1SnjnfPATbmiv4GDPBAw5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5777087"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="310238"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 05:43:01 -0800
-X-CSE-ConnectionGUID: zML/lDi+SNiGAaypSjJq8g==
-X-CSE-MsgGUID: 4/wcMsKRQJ6wCVELATWVyw==
+   d="scan'208";a="5777087"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 05:43:07 -0800
+X-CSE-ConnectionGUID: Iei+Ae6uTjiBnr9+nzf+3A==
+X-CSE-MsgGUID: F4cEXXkkQbuoUDj3F0hXlA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15796853"
+   d="scan'208";a="16894539"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.245.42])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 05:43:00 -0800
+ 09 Dec 2026 05:43:05 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: jani.nikula@intel.com
-Subject: [PATCH v2 1/2] drm/i915: add shared register definition file
-Date: Wed,  9 Dec 2026 15:42:54 +0200
-Message-ID: <20261209134255.1713973-1-jani.nikula@intel.com>
+Subject: [PATCH v2 2/2] drm/xe: remove final compat i915 header
+Date: Wed,  9 Dec 2026 15:42:55 +0200
+Message-ID: <20261209134255.1713973-2-jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209134255.1713973-1-jani.nikula@intel.com>
+References: <20261209134255.1713973-1-jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
@@ -72,84 +74,67 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The last direct i915 core file include from display is i915_reg_defs.h
-for the i915_reg_t type and _MMIO() macro. Add a shared reg_type.h file
-for them. Call the type __intel_reg_t, and typedef in each user to avoid
-using the wrong types.
+Now that the last compat header user has been removed, remove the final
+i915_reg_defs.h compat header, and all references to the subdirectory.
 
-It would be preferrable for i915 and display each have their own types
-and macros, but due to the GVT display register usage and all the
-includes, it gets a bit complicated. This is the easiest way out for the
-time being.
+This is a small victory in the long saga of making display independent
+of the i915 and xe core drivers. Yay! \o/
+
+v2: Also remove compat-i915-headers from MAINTAINERS (Sashiko)
 
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- .../gpu/drm/i915/display/intel_display_reg_defs.h |  7 +++++--
- drivers/gpu/drm/i915/i915_reg_defs.h              |  8 +++-----
- include/drm/intel/reg_type.h                      | 15 +++++++++++++++
- 3 files changed, 23 insertions(+), 7 deletions(-)
- create mode 100644 include/drm/intel/reg_type.h
+ MAINTAINERS                                            | 1 -
+ drivers/gpu/drm/xe/Makefile                            | 3 +--
+ drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h | 6 ------
+ 3 files changed, 1 insertion(+), 9 deletions(-)
+ delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_reg_defs.h b/drivers/gpu/drm/i915/display/intel_display_reg_defs.h
-index d50bcebd58e5..e9bb3966c70b 100644
---- a/drivers/gpu/drm/i915/display/intel_display_reg_defs.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_reg_defs.h
-@@ -6,9 +6,12 @@
- #ifndef __INTEL_DISPLAY_REG_DEFS_H__
- #define __INTEL_DISPLAY_REG_DEFS_H__
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0c117eac98c5..dd13a1e16ab3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13390,7 +13390,6 @@ L:	intel-xe@lists.freedesktop.org
+ S:	Supported
+ F:	drivers/gpu/drm/i915/display/
+ F:	drivers/gpu/drm/xe/display/
+-F:	drivers/gpu/drm/xe/compat-i915-headers
+ F:	include/drm/intel/
  
--#include "i915_reg_defs.h"
-+#include <drm/intel/pick.h>
-+#include <drm/intel/reg_bits.h>
-+#include <drm/intel/reg_type.h>
+ INTEL DRM I915 DRIVER (Meteor Lake, DG2 and older excluding Poulsbo, Moorestown and derivative)
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index acd32476356c..3bfffdf5cbf6 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -216,7 +216,6 @@ endif
  
--typedef i915_reg_t intel_reg_t;
-+/* FIXME: drop the dependency on reg_type.h */
-+typedef __intel_reg_t intel_reg_t;
+ # i915 Display compat #defines and #includes
+ subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
+-	-I$(src)/compat-i915-headers \
+ 	-I$(srctree)/drivers/gpu/drm/i915/display/
  
- #define INTEL_REG_INVALID _MMIO(0)
+ # Rule to build display code shared with i915
+@@ -391,7 +390,7 @@ endif
+ # header test
+ hdrtest_find_args := -not -path xe_rtp_helpers.h
+ ifneq ($(CONFIG_DRM_XE_DISPLAY),y)
+-	hdrtest_find_args += -not -path display/\* -not -path compat-i915-headers/\* -not -path xe_display.h
++	hdrtest_find_args += -not -path display/\* -not -path xe_display.h
+ endif
  
-diff --git a/drivers/gpu/drm/i915/i915_reg_defs.h b/drivers/gpu/drm/i915/i915_reg_defs.h
-index e897d3ccbf9e..2885a7d65d14 100644
---- a/drivers/gpu/drm/i915/i915_reg_defs.h
-+++ b/drivers/gpu/drm/i915/i915_reg_defs.h
-@@ -8,12 +8,10 @@
- 
- #include <drm/intel/pick.h>
- #include <drm/intel/reg_bits.h>
-+#include <drm/intel/reg_type.h>
- 
--typedef struct {
--	u32 reg;
--} i915_reg_t;
+ always-$(CONFIG_DRM_XE_WERROR) += \
+diff --git a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h b/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
+deleted file mode 100644
+index 723279c975b1..000000000000
+--- a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
++++ /dev/null
+@@ -1,6 +0,0 @@
+-/* SPDX-License-Identifier: MIT */
+-/*
+- * Copyright © 2023 Intel Corporation
+- */
 -
--#define _MMIO(r) ((const i915_reg_t){ .reg = (r) })
-+/* FIXME: drop the dependency on reg_type.h */
-+typedef __intel_reg_t i915_reg_t;
- 
- typedef struct {
- 	u32 reg;
-diff --git a/include/drm/intel/reg_type.h b/include/drm/intel/reg_type.h
-new file mode 100644
-index 000000000000..784b81af76bf
---- /dev/null
-+++ b/include/drm/intel/reg_type.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: MIT */
-+/* Copyright © 2026 Intel Corporation */
-+
-+#ifndef __DRM_INTEL_REG_TYPE_H__
-+#define __DRM_INTEL_REG_TYPE_H__
-+
-+#include <linux/types.h>
-+
-+typedef struct {
-+	u32 reg;
-+} __intel_reg_t;
-+
-+#define _MMIO(r) ((const __intel_reg_t){ .reg = (r) })
-+
-+#endif
+-#include "../../i915/i915_reg_defs.h"
 -- 
 2.47.3
 
