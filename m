@@ -2,43 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363CB606A334
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 09:59:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D41D606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 10:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlqtCWea
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HvLg813I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0253E1120B8;
-	Wed,  9 Dec 2026 09:59:48 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 401B51120B8
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 09:59:41 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 68653613AA;
- Wed,  9 Dec 2026 09:59:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2001F0092B;
- Wed,  9 Dec 2026 09:59:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796810380;
- bh=Spx4d2vUKTZ+iEphtffWgc57eo3rM7P4gFmhDrcRjzY=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=AlqtCWeaAHhWv/mQgFVU2C1KrJVly4qfpOVRkBKKEGLnuwBHNBb74QjEL0NSP5TxZ
- xSo8OCVzbnkiAoSSeN5zuGmKSX3RMICYQrPm1oXBkjbHMrTZt5eVx6C/zvxzLM9A6+
- JIEpX4wjGhxeo8tsZYHptNJGASJWsfHn0pNenRzeraHYzAgId4evt0wTYr6pCOe8mF
- bkkioEjHRYfxXxHD28lwUof6WGc9Y9Y5MhANNIjDsNHA5OTmsKfwQeCMlg7XOt6ksM
- Q6tfR8ePyRDRaKI72cvTjCTHWUYyKbjjcmiDEkH1jB4NoLlvsGl5G3qgLZS/qHKp8d
- UKf/H6ePtknOQ==
-Message-ID: <sashiko-outbox-258450@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] [CI] drm/i915/dmc: Test Xe3LPD_3002 DMC v2.33
-To: "Dibin Moolakadan Subrahmanian" <dibin.moolakadan.subrahmanian@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209095308.1361504-1-dibin.moolakadan.subrahmanian@intel.com>
-References: <20261209095308.1361504-1-dibin.moolakadan.subrahmanian@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 549221120EF;
+	Wed,  9 Dec 2026 10:03:55 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E451210E4C3
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 10:03:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796810629; x=1828346629;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=6Uai5WCT5EyUVYCvhQ0DLU2qEx3NIPyxeKTgOIsqe3U=;
+ b=HvLg813ICWiphGg4+LYjyZXSo2NcIT8wowZUm+zOywdB2G6iMJIkqHn/
+ lqwnrNdxIL4RZdlZJUZfZkyDvZgiW8uYYxqKsTGefhfcJrRmfNed91c5x
+ PiluJMwXTdqm1ov5YK2ziEUgziDRUSIpzsTTqV+DCoBb2tvbd9sC0fRU2
+ CrCUIs+FnG8mEu1gTw8wwQtfD94j+1S4wPzqML+nB6jFCFVClanj8wWwv
+ 523ft8iCYNJQc/GhDVk3dk6wTFTn1fIAn4/JWDJ9BL2rsz4ofxLfEmKM4
+ 4EBujleqiY/v8siMWKeE0vSL+3LrN3ln6WrJfxlbzUhSbJub1ClJIp4Sl A==;
+X-CSE-ConnectionGUID: /6X+wUxPRT2dCg80gs872Q==
+X-CSE-MsgGUID: y97/N7btTdiJ9EjSyKYvfA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5793264"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5793264"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 02:03:48 -0800
+X-CSE-ConnectionGUID: kiAxO6WpSO21eQcB5lDsCw==
+X-CSE-MsgGUID: 1ElO8JkfSnqJymdtWWggbA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15446318"
+Received: from jraag-z790m-itx-wifi.iind.intel.com ([10.190.239.23])
+ by orviesa001.jf.intel.com with ESMTP; 09 Dec 2026 02:03:46 -0800
+From: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
+ riana.tauro@intel.com, karthik.poosa@intel.com, sk.anirban@intel.com,
+ raag.jadav@intel.com, himal.prasad.ghimiray@intel.com,
+ tejas.upadhyay@intel.com, aravind.iddamsetty@linux.intel.com,
+ Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+Subject: [PATCH v5 0/2] drm/xe/ras: Suppress repeated DB-ECC reports
+Date: Wed,  9 Dec 2026 15:33:00 +0530
+Message-ID: <20261209100259.2440988-4-mallesh.koujalagi@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:59:39 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,61 +62,51 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/i915/dmc: hardcoded Xe3LPD 30.02 DMC path breaks firmware
-  loading
---
+Firmware can repeatedly report DB-ECC errors for pages that have already
+been hard-offlined. These reports are not actionable, but they still
+generate logs, events, and CPER records.
 
-commit 3a84182b3295b4e33fb03240ac102157828b1ca1
-Author: Dibin Moolakadan Subrahmanian <dibin.moolakadan.subrahmanian@intel.=
-com>
+The patch series suppresses the duplicate reporting while keeping the
+existing page offline handling unchanged.
 
-drm/i915/dmc: Test Xe3LPD_3002 DMC v2.33
+v2:
+- Let the memory handler decide whether to skip the reports and send the
+  event after the handler. (Rodrigo)
+- Remove info log from xe_ras_process_errors(). (Riana)
 
-This commit changes XE3LPD_3002_DMC_PATH from the unversioned
-DMC_PATH(xe3lpd_3002) macro to the hardcoded path
-"i915/xe3lpd_3002_dmc_ver2_33.bin" for CI testing.
+v3:
+- Set quiet flag in handle_page_offline(). (Riana)
+- Change xe_info to xe_dbg.
+- Handle DRM-RAS event properly. (Sashiko)
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dmc.c b/drivers/gpu/drm/i=
-915/display/intel_dmc.c
-> index 4f07201fc334c..a36b8b1ce7db8 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dmc.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dmc.c
-> @@ -129,7 +129,7 @@ static bool dmc_firmware_param_disabled(struct intel_=
-display *display)
->  #define XE3P_LPD_DMC_PATH		DMC_PATH(xe3p_lpd)
->  MODULE_FIRMWARE(XE3P_LPD_DMC_PATH);
-> =20
-> -#define XE3LPD_3002_DMC_PATH		DMC_PATH(xe3lpd_3002)
-> +#define XE3LPD_3002_DMC_PATH		"i915/xe3lpd_3002_dmc_ver2_33.bin"
->  MODULE_FIRMWARE(XE3LPD_3002_DMC_PATH);
+v4:
+- Rebase.
+- Use is_page_hard_offline() in xe_ras_process_errors(). (Riana)
 
-[Severity: High]
-Does hardcoding a versioned filename in XE3LPD_3002_DMC_PATH break DMC
-firmware loading on standard Xe3_LPD 30.02 systems?
+v5:
+- Add is_page_hard_offlined() function and remove first patch. (Riana)
+- Move xe_log_comp() CPER emit function in handle_page_offline().
 
-On systems with the unversioned i915/xe3lpd_3002_dmc.bin blob,
-request_firmware() in dmc_load_work_fn() fails with -ENOENT and
-dmc_fallback_path() returns NULL.  dmc_load_work_fn() then returns early
-without releasing the runtime PM wakeref, disabling DC states.
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Riana Tauro <riana.tauro@intel.com>
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
 
-This change also updates MODULE_FIRMWARE() metadata to the versioned
-filename, breaking initramfs packaging for the standard unversioned blob.
+Mallesh Koujalagi (2):
+  drm/xe/ras: Downgrade repeated page removal message to debug
+  drm/xe/ras: Skip reports for repeated DB-ECC errors
 
-For testing a specific firmware binary in CI, the existing
-dmc_firmware_path module parameter overrides dmc->fw_path in
-intel_dmc_init() without modifying the default path.
+ drivers/gpu/drm/xe/xe_ras.c | 36 +++++++++++++++++++++++++-----------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209095308.1361=
-504-1-dibin.moolakadan.subrahmanian@intel.com?part=3D1
+-- 
+2.48.1
+
