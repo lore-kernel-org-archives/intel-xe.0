@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4551F606A31A
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57567606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:55:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbXn1ZIA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRqgRV1b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 10D3110E300;
-	Wed,  9 Dec 2026 22:55:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E78510ECB2;
+	Wed,  9 Dec 2026 22:55:09 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9833C10E300
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46DF910EC52;
+ Wed,  9 Dec 2026 22:55:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7D8D44235D;
- Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA001F0092B;
+ by sea.source.kernel.org (Postfix) with ESMTP id 2800C4341B;
+ Wed,  9 Dec 2026 22:55:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7941F0092B;
  Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796856901;
- bh=hTXnUSPD1NksE5uJjcLntxkw1roPivJZul9HR+yOvQA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=FbXn1ZIAGmPjMFC4OrVp+fuuuGFJJC0xO20sEtkmS7pcik2QFJ4/YzZlBD5fO7TZ7
- W7gjAmr02H114iKiPtsgaWE9C3XY+WJsWpAanVb1lNcm0YhpIf1qh/A3OwFVMGBZL+
- g5d4gE0PnFYuuU1GEco/Y3Ti92zWxvfWuHgOKd2JSXLjpCAE+PSigcrjSl1d2GX+fL
- KvkzSzPlsW7E9irDPY0DCtro9crhuvl1nmOWGehiBvxSCGa/+exe/oryoG/I4B1zTV
- bAe/zfiLu3f4aUTfEpFqP+R8ox2291SY1FUy2bV8nmB9q/84IPasqRMwqukI8mqyXY
- YR1zqRI2M774Q==
-Message-ID: <sashiko-outbox-259829@kernel.org>
+ s=k20260515; t=1796856902;
+ bh=av8nFGRbWPalGv4tnj8vZOcz+QRwWdh4OPSlP8a+uwg=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=FRqgRV1bAppe8S/VxRla0nVrJxQ6W1m3L/bxG5SmhcXESH4LqTJ8k26tcjQ9Bhlp5
+ GYmO+ak1KvC9LjQpIeCsfituVEmlT6IpiefGFUQNJ4JFuQZQdHZEqn6/6GZ+e0Ecu6
+ 6A+nRj5W2tfRl5/9V7jsQFXRC6YrHk3FZ9Z8roO0HAaPslSZjUNxNRS+C7e42ecpLG
+ ep/RxiMOXTfeSJ0OWtJSVc4TISmJRTlgui6ojCxN2nbGy8M6nTcmSrvHMEJ8GGzi5p
+ YJ7pPiiDJ9ka4x5DAykkdLaJDlxJr9WwWGd8FbY3iNgvineuITyxfwSbiUHigK+FNU
+ vSwPu+ArTBoWA==
+Message-ID: <sashiko-outbox-259830@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/14] drm/xe/hwmon: Read the BMG energy and fan PWM
- as PMT samples
+Subject: Re: [PATCH 3/3] drm/xe/tests: Check the workaround names
 To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209224247.164784-24-rodrigo.vivi@intel.com>
-References: <20261209224247.164784-16-rodrigo.vivi@intel.com>
- <20261209224247.164784-24-rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <d771e3cc92e5eb5f2d55af2053a8270a377bf7b5.1796855765.git.rodrigo.vivi@intel.com>
+References: <cover.1796855765.git.rodrigo.vivi@intel.com>
+ <d771e3cc92e5eb5f2d55af2053a8270a377bf7b5.1796855765.git.rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 22:55:00 +0000
+Date: Wed, 09 Dec 2026 22:55:01 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,93 +53,111 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] drm/xe/hwmon: remove unused regs/xe_pmt.h include
-- [Low] drm/xe/vsec: redundant xe_pmt_get_telem_guid() call in
-  xe_pmt_read_sample()
+- [Low] drm/xe/tests: check_wa_name() parser is more permissive than
+  add_ids()
+- [Low] drm/xe/tests: check_wa_name() silently passes on NULL workaround
+  name
+- [Low] drm/xe: guard engine_was/lrc_was extern decls with CONFIG_KUNIT
 --
 
-commit f08012526022cbd6b449e1c95910fda8c0c7650d
+commit c9e0701d05f215a417dec0ff8bdf269680cf2d76
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/xe/hwmon: Read the BMG energy and fan PWM as PMT samples
+drm/xe/tests: Check the workaround names
 
-This commit converts BMG energy and fan PWM reads in xe_hwmon from
-xe_pmt_read() with hardcoded offsets and masks to xe_pmt_read_sample(),
-moving those definitions into the BMG PUNIT sample tables in xe_vsec.c.
+This commit exports the engine_was and lrc_was tables to KUnit and adds
+KUnit test cases to verify that workaround table names parse as numeric
+IDs or match a list of known exceptions.
 
-> diff --git a/drivers/gpu/drm/xe/regs/xe_pmt.h b/drivers/gpu/drm/xe/regs/x=
-e_pmt.h
-> index bf4c3959a91f9..4e6f659150b15 100644
-> --- a/drivers/gpu/drm/xe/regs/xe_pmt.h
-> +++ b/drivers/gpu/drm/xe/regs/xe_pmt.h
-> @@ -11,15 +11,6 @@
->  #define BMG_DISCOVERY_OFFSET		(SOC_BASE + BMG_PMT_BASE_OFFSET)
-> =20
->  /* PMT telemetry sample offsets, see xe_pmt_read() */
-> -#define BMG_ENERGY_STATUS_PMT_OFFSET	(0x30)
-> -#define	ENERGY_PKG			REG_GENMASK64(31, 0)
-> -#define	ENERGY_CARD			REG_GENMASK64(63, 32)
-> -
-> -#define BMG_FAN_PWM_PMT_OFFSET		(0x58)
-> -#define BMG_FAN1_PWM			REG_GENMASK64(15, 0)
-> -#define BMG_FAN2_PWM			REG_GENMASK64(31, 16)
-> -#define BMG_FAN3_PWM			REG_GENMASK64(47, 32)
-> -
->  #define PUNIT_VERSION_OFFSET		0xA0
+> diff --git a/drivers/gpu/drm/xe/tests/xe_rtp_tables_test.c b/drivers/gpu/=
+drm/xe/tests/xe_rtp_tables_test.c
+> index 7e2fc39ac62cd..46ec4595159be 100644
+> --- a/drivers/gpu/drm/xe/tests/xe_rtp_tables_test.c
+> +++ b/drivers/gpu/drm/xe/tests/xe_rtp_tables_test.c
+> @@ -94,6 +94,53 @@ static void xe_rtp_table_missing_upper_bound_test(stru=
+ct kunit *test)
+[ ... ]
+> +static void check_wa_name(struct kunit *test, const char *name)
+> +{
+> +	char *s, *tok;
+> +	u64 id;
+> +
+> +	if (!name)
+> +		return;
 
 [Severity: Low]
-Can the #include "regs/xe_pmt.h" in drivers/gpu/drm/xe/xe_hwmon.c be removed
-now?  Those macros were the only symbols xe_hwmon.c used from regs/xe_pmt.h.
+Should check_wa_name() fail when entry->name is NULL?
 
-> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-> index 5f926e7684601..971fdff0a58b3 100644
-> --- a/drivers/gpu/drm/xe/xe_hwmon.c
-> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-> @@ -799,18 +799,16 @@ xe_hwmon_energy_get(struct xe_hwmon *hwmon, int cha=
-nnel, long *energy)
->  	if (hwmon->xe->info.platform =3D=3D XE_BATTLEMAGE) {
->  		u64 pmt_val;
-> =20
-> -		ret =3D xe_pmt_read(hwmon->xe, XE_PMT_BMG_PUNIT, BMG_ENERGY_STATUS_PMT=
-_OFFSET,
-> -				  &pmt_val, sizeof(pmt_val));
-> -		if (ret !=3D sizeof(pmt_val)) {
-> +		ret =3D xe_pmt_read_sample(hwmon->xe, channel =3D=3D CHANNEL_PKG ?
-> +					 XE_PMT_ACCUM_PACKAGE_ENERGY :
-> +					 XE_PMT_ACCUM_PSYS_ENERGY, &pmt_val);
+Omitting XE_RTP_NAME() on a table entry compiles with a NULL name, and
+add_ids() in xe_wa.c skips NULL names, so an unnamed workaround would
+silently go missing from DRM_XE_DEVICE_QUERY_WORKAROUNDS while still
+passing this test.  KUNIT_ASSERT_NOT_NULL(test, name) would catch it.
+
+> +
+> +	s =3D kunit_kstrdup(test, name, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, s);
+> +
+> +	while ((tok =3D strsep(&s, ","))) {
+> +		tok =3D strim(tok);
+> +		KUNIT_EXPECT_TRUE_MSG(test, !kstrtou64(tok, 10, &id) ||
+> +				      match_string(names_without_id,
+> +						   ARRAY_SIZE(names_without_id), tok) >=3D 0,
+> +				      "\"%s\" is not a workaround id", tok);
+> +	}
 
 [Severity: Low]
-Does switching to xe_pmt_read_sample() double the PMT discovery lookup on
-every energy and fan PWM read?
+Can check_wa_name() accept malformed workaround names that add_ids()
+silently drops?
 
-drivers/gpu/drm/xe/xe_vsec.c:xe_pmt_read_sample() {
-    ...
-	ret =3D xe_pmt_get_telem_guid(xe, record, &guid);
-	if (ret)
-		return ret;
-
-	def =3D xe_pmt_sample_def(xe, guid, sample);
-	if (!def)
-		return -ENOENT;
-
-	ret =3D xe_pmt_read(xe, record, def->sample_id * sizeof(u64), &data, sizeo=
-f(data));
-    ...
+drivers/gpu/drm/xe/xe_wa.c:add_ids() {
+	...
+	for (; name && *name; name +=3D strcspn(name, ",")) {
+		name +=3D strspn(name, ", ");
+		if (sscanf(name, "%llu%n", &id, &len) !=3D 1 ||
+		    (name[len] && name[len] !=3D ','))
+			continue;
+	...
 }
 
-xe_pmt_read() calls xe_pmt_get_telem_guid() a second time immediately after,
-repeating the runtime PM refcount cycle, xe->pmt.lock acquisition, and
-uncached PCIe MMIO discovery scan on every hwmon energy and fan PWM sysfs
-read.  Calling xe_pmt_telem_read() directly with the already-resolved guid
-would avoid the duplicate lookup.
+Because strim() strips trailing whitespace, a name like
+"14012345 , 16012345" passes kstrtou64(), whereas add_ids() sees
+name[len] =3D=3D ' ' and skips the ID.  kstrtou64() also accepts a leading
+'+' that kernel sscanf() with %llu rejects.
+
+Sharing a parsing helper with add_ids() would keep both in sync.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wa.h b/drivers/gpu/drm/xe/xe_wa.h
+> index 1ab96c69cf72c..58d0345e18c7a 100644
+> --- a/drivers/gpu/drm/xe/xe_wa.h
+> +++ b/drivers/gpu/drm/xe/xe_wa.h
+> @@ -28,6 +28,8 @@ int xe_wa_init_ids(struct xe_device *xe);
+> =20
+>  #if IS_ENABLED(CONFIG_DRM_XE_KUNIT_TEST)
+>  extern const struct xe_rtp_table_sr gt_was;
+> +extern const struct xe_rtp_table_sr engine_was;
+> +extern const struct xe_rtp_table_sr lrc_was;
+>  extern __maybe_unused const struct xe_rtp_table oob_was;
+>  extern __maybe_unused const struct xe_rtp_table device_oob_was;
+>  #endif
+
+[Severity: Low]
+Will guarding these extern declarations with CONFIG_DRM_XE_KUNIT_TEST
+trigger sparse warnings?
+
+In xe_wa.c, engine_was and lrc_was use VISIBLE_IF_KUNIT, giving them
+external linkage whenever CONFIG_KUNIT is enabled.  With CONFIG_KUNIT=3Dy
+or m and CONFIG_DRM_XE_KUNIT_TEST=3Dn, sparse (make C=3D1) warns that both
+symbols are undeclared; using IS_ENABLED(CONFIG_KUNIT) fixes this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209224247.1647=
-84-16-rodrigo.vivi@intel.com?part=3D8
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796855765.gi=
+t.rodrigo.vivi@intel.com?part=3D3
