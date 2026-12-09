@@ -2,53 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8D3606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 11:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F352606A32D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 11:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lkyINUkX
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T7l1JKkd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B8FC21121DB;
-	Wed,  9 Dec 2026 11:19:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E25A1121E0;
+	Wed,  9 Dec 2026 11:19:40 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 507B71121E9;
- Wed,  9 Dec 2026 11:19:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4898F1121D0;
+ Wed,  9 Dec 2026 11:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796815169; x=1828351169;
+ t=1796815173; x=1828351173;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=LWBh/01gHTEf0QV/3NaeNGkd/ydnfSOoKqi1mBstPgU=;
- b=lkyINUkXHFMqfszP2jQvb5Ds3in0fRUHtKAgXtBTViLVhiNX+61Jb3oF
- YoQ375xEh+UN9Vy0BYdV//q1Sd3Dm1Q+CVc2Uht33BD1N+PQDKzF+zxu1
- W7LvjwbwRBser2FRZHzEZmQw1VGIygFgsgUkWPTFYbbvlUDao4imPBLzU
- LseDIKm2LhZCLuB6ebjbdYXhq0Hr85n2c5unCvqsn32/qoFBMDSAttxFn
- V1hsUAuuH4Lyz54BHIq/RVyPrWdS2anyiPsSP/X1JCiNar/BDHmm4Audp
- 5d5k9AAhQwA2XxAlmUu0St5z6VyKVEUsZ3vP+n9tnrBCkJJeLPuCFfmgT w==;
-X-CSE-ConnectionGUID: txgs5cLiTDS+ySQhm9LI7g==
-X-CSE-MsgGUID: /e7ZKINFSjKtfNQYL/0nOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687708"
+ bh=z6pUjaEbprmXKKg/6PyaCdXgX27wfNeJUHRJK1hoaNE=;
+ b=T7l1JKkdj0rG9bjBIkfI8Bj0kmVZVh8xWEzpGqTmj2DCO+aPmEq3+HVa
+ 9DjtsrNTgAN93ll1DthJA5SlKMZ4L+OxfvNCMKB1MizSZr2D4GR8FN6HX
+ 4nSzHts5jf3CLs9bqSDLRBBnYadFbk0LkiAcOmmTK6snLqUNpgtQSogGJ
+ k6EiLEl0x3QqiixNiKx7kP2hDiwEdMqhxaKGi3LlJngawKmSa8MzX4GIc
+ 0SfwCSIsQlP0Zl2WXc6iQmRIJAD4cYQt22RYejqUspiEYhmP0dMXJxsWG
+ WraTPX0eC7BNtohWzmi5u9HUv8Z6Q4ktRV4JZo8yT1BQlO0K36icFFZdD g==;
+X-CSE-ConnectionGUID: SHWtMnyOTdCW/r+YOV7csw==
+X-CSE-MsgGUID: WVIjkG/CStSQX0o3rOsyIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687711"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5687708"
+   d="scan'208";a="5687711"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:19:29 -0800
-X-CSE-ConnectionGUID: 8XIkMeozSw22uHjuBWWLRw==
-X-CSE-MsgGUID: H3mAXRweRi62K3ILoA5s2A==
+ 09 Dec 2026 03:19:33 -0800
+X-CSE-ConnectionGUID: DXKHSF7oQY6EeEJhOBR4ng==
+X-CSE-MsgGUID: 85sagaBKTn68W9IxWYGpJQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15054111"
+   d="scan'208";a="15054118"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.245.42])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:19:27 -0800
+ 09 Dec 2026 03:19:31 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org,
 	jani.nikula@intel.com
-Subject: [PATCH 5/9] drm/xe/display: remove xe display kunit tests
-Date: Wed,  9 Dec 2026 13:18:56 +0200
-Message-ID: <6b4b8d386338c07d0dc0ae46b32c1efdc7dcd80a.1796814624.git.jani.nikula@intel.com>
+Subject: [PATCH 6/9] drm: Add Kconfig.transitional for transitional Kconfig
+ symbols
+Date: Wed,  9 Dec 2026 13:18:57 +0200
+Message-ID: <ab44dd150ed3bb5c45e19bc55cc1886683b23e9e.1796814624.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796814624.git.jani.nikula@intel.com>
 References: <cover.1796814624.git.jani.nikula@intel.com>
@@ -75,89 +76,56 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation for creating a dedicated display module, remove the
-display kunit tests from xe. They were duplicated between i915 and xe,
-and still remain in i915 after this, and will be migrated from i915 to
-the dedicated module in subsequent changes.
+Transitional Kconfig symbols are useful for migrating configuration
+options. Such symbols can't have dependencies, only type and help.
+
+Unfortunately, conditional sourcing of a Kconfig file turns into
+dependencies for the symbols contained in the file. With the drm
+subsystem being included from drivers/video/Kconfig within "if
+HAS_IOMEM", and almost everything in drivers/gpu/drm/Kconfig being
+within "if DRM", basically all the drm symbols have dependencies. And
+thus can't be transitional.
+
+As a workaround, add a Kconfig.transitional file for drm subsystem
+transitional symbols, included unconditionally from
+drivers/video/Kconfig.
+
+It's an empty file for starters, to not conflate the workaround with the
+symbols being added.
 
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp_link_caps.c   |  7 -------
- .../gpu/drm/i915/display/intel_dp_link_training.c   |  7 -------
- drivers/gpu/drm/xe/Makefile                         |  3 ---
- drivers/gpu/drm/xe/display/tests/Makefile           | 13 -------------
- 4 files changed, 30 deletions(-)
- delete mode 100644 drivers/gpu/drm/xe/display/tests/Makefile
+ drivers/gpu/drm/Kconfig.transitional | 6 ++++++
+ drivers/video/Kconfig                | 3 +++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 drivers/gpu/drm/Kconfig.transitional
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
-index abec3e2519ca..f8b7a23987b7 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_caps.c
-@@ -1306,13 +1306,6 @@ const struct intel_dp_link_caps_test_ops i915_display_dp_link_caps_test_ops = {
- };
- EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_caps_test_ops);
+diff --git a/drivers/gpu/drm/Kconfig.transitional b/drivers/gpu/drm/Kconfig.transitional
+new file mode 100644
+index 000000000000..b332010ca4ec
+--- /dev/null
++++ b/drivers/gpu/drm/Kconfig.transitional
+@@ -0,0 +1,6 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++# Kconfig file for storing temporary and transitional drm subsystem Kconfig
++# symbols. Sourced unconditionally from drivers/video/Kconfig, because
++# conditional sourcing turns into dependencies, which transitional symbols can't
++# have.
+diff --git a/drivers/video/Kconfig b/drivers/video/Kconfig
+index a7144d275f54..2272890b09a6 100644
+--- a/drivers/video/Kconfig
++++ b/drivers/video/Kconfig
+@@ -62,6 +62,9 @@ config HDMI
  
--#else
--
--const struct intel_dp_link_caps_test_ops intel_display_dp_link_caps_test_ops = {
--	INTEL_DP_LINK_CAPS_TEST_OPS_INIT
--};
--EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_caps_test_ops);
--
- #endif	/* I915 */
+ endif # HAS_IOMEM
  
- #undef INTEL_DP_LINK_CAPS_TEST_OPS_INIT
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 1efc78b329a6..5b84694f7f82 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -2841,13 +2841,6 @@ const struct intel_dp_link_training_test_ops i915_display_dp_link_training_test_
- };
- EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_link_training_test_ops);
- 
--#else
--
--const struct intel_dp_link_training_test_ops intel_display_dp_link_training_test_ops = {
--	INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
--};
--EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_link_training_test_ops);
--
- #endif	/* I915 */
- 
- #undef INTEL_DP_LINK_TRAINING_TEST_OPS_INIT
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index 3bfffdf5cbf6..1350e28ff05b 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -383,9 +383,6 @@ xe-$(CONFIG_DRM_XE_DP_TUNNEL) += \
- 
- obj-$(CONFIG_DRM_XE) += xe.o
- obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
--ifeq ($(CONFIG_DRM_XE_DISPLAY),y)
--	obj-$(CONFIG_DRM_XE_KUNIT_TEST) += display/tests/
--endif
- 
- # header test
- hdrtest_find_args := -not -path xe_rtp_helpers.h
-diff --git a/drivers/gpu/drm/xe/display/tests/Makefile b/drivers/gpu/drm/xe/display/tests/Makefile
-deleted file mode 100644
-index c71686458072..000000000000
---- a/drivers/gpu/drm/xe/display/tests/Makefile
-+++ /dev/null
-@@ -1,13 +0,0 @@
--# SPDX-License-Identifier: GPL-2.0
--
--subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
--	-I$(srctree)/drivers/gpu/drm/i915/display/
--
--# Rule to build display code shared with i915
--$(obj)/i915-display/tests/%.o: $(srctree)/drivers/gpu/drm/i915/display/tests/%.c FORCE
--	$(call cmd,force_checksrc)
--	$(call if_changed_rule,cc_o_c)
--
--obj-$(CONFIG_DRM_XE_KUNIT_TEST) += xe_display_test.o
--xe_display_test-y = \
--		i915-display/tests/intel_dp_link_test.o
++# Deliberately outside of if HAS_IOMEM to not generate dependencies
++source "drivers/gpu/drm/Kconfig.transitional"
++
+ config FIRMWARE_EDID
+ 	bool "Enable firmware EDID"
+ 	depends on EFI_GENERIC_STUB || X86
 -- 
 2.47.3
 
