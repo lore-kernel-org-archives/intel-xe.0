@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976B5606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 03:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B046606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 03:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZc6+daP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d91ShM/y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4EA0710E109;
-	Wed,  9 Dec 2026 03:19:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0035710E32F;
+	Wed,  9 Dec 2026 03:25:25 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2E3D10E109;
- Wed,  9 Dec 2026 03:19:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A76B610E109;
+ Wed,  9 Dec 2026 03:25:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F24D460229;
- Wed,  9 Dec 2026 03:19:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8690B1F00936;
- Wed,  9 Dec 2026 03:19:51 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B9D5361197;
+ Wed,  9 Dec 2026 03:25:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540E71F0092B;
+ Wed,  9 Dec 2026 03:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796786391;
- bh=gxfMqkBQFRJAyAmebLXl5XCZWhubIXyR5ujyGBScjBY=;
+ s=k20260515; t=1796786718;
+ bh=BqNaiWCKsVKjJVnjY27NGHf4cpO8dpLZ2oUJKPnBDaI=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=VZc6+daPAfbDg44UrHDoXUJYhXuLsE1sSy/OEAv14S8RXGcN2UC37ijfAqTtFoFXY
- SIeqrQ2C0NgVfd1wvgd8/zmYRcufGiJuVSIhzeaLFIGRtzgxD59QIWK8Hj1AIfWkA1
- vuYntsq1ANT58bctht08HEWqufgCUaQbSNwyOdvvNvFPmMtSqGh9XD+A113hPmgH4W
- RG26oeZjWYXdVS7RzhELQ9LkCWThACCnElM5Ml9Jk7cuG2DVVTIlgGnSyVR5Oy6Bsf
- cNwmj4K4PjGsjjJlt660dWcWSr3yu6bUdguccfM/+GtbE813Eiuj4OaAhe1payu45S
- 8iUeogSjjeDGg==
-Message-ID: <sashiko-outbox-257968@kernel.org>
+ b=d91ShM/yj4llzzU/tVWIVS97rZ8tUPtUxrS4K9CcHtubpPA485coPcUDhqDiFnZ8F
+ sQzsfcazk5zNwpFamXrmiFwD2fB1EK9MK8M8puzB7rZvhXGPkscBHHu32zhmyrM9zZ
+ g8GZJULjr5QLd/YSp70BS+8wkRH5TiHl1DiOOKNwglLHYFykxqEtEWSrrsKydLeInO
+ dpWVcIjtdqtXfYTCVFJVtR3YuWVN8o48a3DpUhc82SjIRFw28LxChYhtQEdqr4/tgd
+ 7AMvN7UFMps0z9sfXWNUjImI5cH0eEu1aJC8ZxCoxRtbTxZgEZ6Eo1EdcmzNEkRSTP
+ D+BmETi2aUMZA==
+Message-ID: <sashiko-outbox-257972@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 12/17] drm/i915/pipelock: Compute pipelock groups for
- DP tiled displays
+Subject: Re: [PATCH v3 17/17] drm/i915/display: Use pipelock & disable Port
+ Sync PTL
 To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209025429.2998691-13-suraj.kandpal@intel.com>
+In-Reply-To: <20261209025429.2998691-18-suraj.kandpal@intel.com>
 References: <20261209025429.2998691-1-suraj.kandpal@intel.com>
- <20261209025429.2998691-13-suraj.kandpal@intel.com>
+ <20261209025429.2998691-18-suraj.kandpal@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 03:19:51 +0000
+Date: Wed, 09 Dec 2026 03:25:17 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,130 +54,141 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/i915/pipelock: intel_pipelock_compatible() misses TBT PLL
-  mismatch
-- [Medium] drm/i915/psr: disabling Panel Replay for pipelock leaves
-  stale VSC SDP
+- [Medium] drm/i915/display: pipelock can group mismatched TBT and PHY
+  PLLs on PTL/WCL
+- [Medium] drm/i915: intel_cx0pll_update_ssc() checks root SST connector
+  for DP MST
+- [Medium] drm/i915/display: intel_cx0pll_compare_hw_state() breaks
+  C10/C20 tile sync
 --
 
-commit f252aacc1171d1325b2dfd09f3dee7b224e24e44
+commit da822bc57d128183625f44c605f14fa8998906f4
 Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+drm/i915/display: Use pipelock & disable Port Sync PTL
 
-This commit enables pipelock sync group computation for tiled DP displays on
-platforms with HAS_PIPELOCK(), adding compatibility checks and timing
-generator start delay calculation.  It also moves DP late config after sync
-group computation so PSR, Panel Replay, and LOBF can be disabled for
-pipelocked CRTCs.
+This commit enables pipelock and disables port sync on DISPLAY_VER =3D=3D 30
+platforms, and skips enabling SSC on CX0 PHYs when pipelock is possible for
+the attached connector.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
-drm/i915/display/intel_pipelock.c
-> index 51dca712c04aa..f584a5996f558 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
+> diff --git a/drivers/gpu/drm/i915/display/intel_cx0_phy.c b/drivers/gpu/d=
+rm/i915/display/intel_cx0_phy.c
+> index d13bb3b2750a8..1d8906b5bcdfd 100644
+> --- a/drivers/gpu/drm/i915/display/intel_cx0_phy.c
+> +++ b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
 
 [ ... ]
 
-> +bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state=
-1,
-> +			       const struct intel_crtc_state *crtc_state2)
-> +{
-> +	struct intel_display *display =3D to_intel_display(crtc_state1);
+> @@ -1992,6 +1993,11 @@ static void intel_cx0pll_update_ssc(struct intel_e=
+ncoder *encoder,
+>  	if (is_dp) {
+>  		if (intel_panel_use_ssc(display)) {
+>  			struct intel_dp *intel_dp =3D enc_to_intel_dp(encoder);
 > +
-> +	return crtc_state1->pipe_bpp =3D=3D crtc_state2->pipe_bpp &&
-> +		crtc_state1->set_context_latency =3D=3D crtc_state2->set_context_laten=
-cy &&
-> +		crtc_state1->vrr.enable =3D=3D crtc_state2->vrr.enable &&
-> +		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
-> +		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
-> +		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
-> +		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
-> +		crtc_state1->infoframes.enable =3D=3D crtc_state2->infoframes.enable &&
-> +		intel_dpll_compare_hw_state(display, &crtc_state1->dpll_hw_state,
-> +					    &crtc_state2->dpll_hw_state);
-> +}
-
-[Severity: High]
-Can intel_dpll_compare_hw_state() miss a Thunderbolt vs native/DP-alt PLL
-mismatch between tiles?
-
-On Xe3p_LPD, xe3plpd_compare_hw_state() delegates to
-intel_lt_phy_pll_compare_hw_state(), which treats tbt_mode as a wildcard:
-
-drivers/gpu/drm/i915/display/intel_lt_phy.c:intel_lt_phy_pll_compare_hw_sta=
-te() {
-	if (a->tbt_mode || b->tbt_mode)
-		return true;
-    ...
-}
-
-Comparing a TBT-mode tile against a native or DP-alt LT PHY tile therefore
-returns true and places them in the same pipelock group despite using
-different PLLs, risking timing generator lock failure or vblank timeouts.
-
-With three or more tiles where a TBT tile matches two incompatible non-TBT
-tiles, this wildcard also breaks transitivity and produces asymmetric
-sync_primary_transcoder and sync_secondaries_mask assignments.
-
-In addition, intel_pipelock_compatible() runs before
-intel_ddi_update_active_dpll() selects the live Type-C DPLL at commit time.
-On an initial modeset from off, xe3plpd_compute_tc_phy_dplls() provisionally
-loads ICL_PORT_DPLL_MG_PHY, so a TBT tile joins the group before switching.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
-915/display/intel_psr.c
-> index d3c7d18feff46..483a4bd29d4b6 100644
-> --- a/drivers/gpu/drm/i915/display/intel_psr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
-
-[ ... ]
-
-> @@ -4726,6 +4727,16 @@ void intel_psr_compute_config_late(struct intel_dp=
- *intel_dp,
->  	int vblank =3D intel_crtc_vblank_length(crtc_state);
->  	int wake_lines;
-> =20
-> +	if (intel_pipelock_enabled(crtc_state) &&
-> +	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
-> +		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pi=
-pelock\n");
-> +		crtc_state->has_psr =3D false;
-> +		crtc_state->has_panel_replay =3D false;
-> +		crtc_state->has_sel_update =3D false;
-> +		crtc_state->enable_psr2_su_region_et =3D false;
-> +		crtc_state->enable_psr2_sel_fetch =3D false;
-> +	}
+> +			if (intel_dp->attached_connector &&
+> +			    intel_pipelock_connector_possible(intel_dp->attached_connector))
+> +				return;
 > +
->  	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
+>  			pll_state->ssc_enabled =3D
+>  				(intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
+>  		}
 
 [Severity: Medium]
-Does disabling Panel Replay here leave stale VSC SDP state in
-crtc_state->infoframes?
+Can this falsely disable SSC on DP MST streams after a tiled SST monitor was
+unplugged from the same port?
 
-On a DP 2.0 Panel Replay-capable tiled display, intel_dp_compute_vsc_sdp()
-already set DP_SDP_VSC in crtc_state->infoframes.enable with Panel Replay
-VSC revision 0x6 (or 0x7 with colorimetry).  Without clearing or recomputing
-it, intel_dp_set_infoframes() still enables VIDEO_DIP_ENABLE_VSC_HSW.
+For an MST stream encoder, enc_to_intel_dp(encoder) returns the primary
+digital port's intel_dp, whose attached_connector is always the root SST
+connector (so !connector->mst.dp inside intel_pipelock_connector_possible()
+never filters out MST).  On unplug or SST-to-MST switch, intel_dp_detect()
+does not clear attached_connector->base.has_tile until a full fill_modes()
+probe runs on the disconnected root connector.
 
-Immediately afterward, intel_dp_sdp_compute_config_late() still enforces VSC
-SDP guardband lines for the stale DP_SDP_VSC bit and can spuriously reject
-valid modes with -EINVAL.
+On a C20 Type-C MST port, if stream 1 is enabled while has_tile is still
+stale (recording ssc_enabled =3D false) and a later probe clears has_tile
+before stream 2 is enabled, stream 1 passes fastset because
+mtl_compare_hw_state_c20() ignores ssc_enabled.  Stream 2 then computes
+ssc_enabled =3D true, intel_find_dpll() rejects DPLL sharing via memcmp(),
+and the second stream's modeset fails with -EINVAL.
 
-Because intel_pipelock_compatible() compares infoframes.enable before this
-runs, Panel Replay enabled on only one tile blocks pipelock over a VSC SDP
-that would be disabled anyway.  Clearing infoframes.enable here would also
-mutate one CRTC before the next CRTC checks intel_pipelock_compatible().
+Checking !intel_encoder_is_mst(encoder) before calling
+intel_pipelock_connector_possible() would avoid inspecting the root SST
+connector for MST streams.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/driver=
+s/gpu/drm/i915/display/intel_display_device.h
+> index 769a634f5a7e4..34aee9a779100 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display_device.h
+> +++ b/drivers/gpu/drm/i915/display/intel_display_device.h
+> @@ -193,10 +193,10 @@ struct intel_display_platforms {
+>  #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
+>  #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >=3D 30)
+>  #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >=3D 12)
+> -#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >=3D 35)
+> +#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >=3D 30)
+
+[Severity: Medium]
+Could enabling pipelock here group a Thunderbolt TBT PLL tile with a C10 or
+C20 PHY PLL tile into the same sync group?
+
+intel_pipelock_compatible() checks PLL compatibility through
+intel_dpll_compare_hw_state() -> intel_cx0pll_compare_hw_state(), which
+returns true whenever either state has tbt_mode set:
+
+drivers/gpu/drm/i915/display/intel_cx0_phy.c:intel_cx0pll_compare_hw_state(=
+) {
+	if (a->tbt_mode || b->tbt_mode)
+		return true;
+
+	if (a->use_c10 !=3D b->use_c10)
+		return false;
+	...
+}
+
+If one tile is on an active Type-C TBT-alt port and the other is on a C10
+or DP-alt C20 port, this shortcut accepts the pair despite independent
+clock sources.
+
+The same mismatch happens on a cold modeset from off:
+mtl_compute_tc_phy_dplls() provisionally stores ICL_PORT_DPLL_MG_PHY
+(tbt_mode =3D false) even for a TBT-alt port, so
+intel_modeset_pipe_config_late() approves pipelock before
+intel_crtc_atomic_check() -> intel_dpll_crtc_get_dpll() switches that port
+to DPLL_ID_ICL_TBTPLL.  Programming GENLOCK_ENABLE in TRANS_DDI_FUNC_CTL2
+across independent PLLs violates the frequency-lock requirement and can
+cause tiled display sync loss or visual corruption.
+
+>  #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >=3D 35)
+>  #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >=3D 14)
+> -#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 30))
+> +#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 20))
+
+[Severity: Medium]
+Does dropping port sync across all DISPLAY_VER =3D=3D 30 platforms break ti=
+le
+sync when a dual-SST tiled display spans a C10 PHY port and a C20 PHY port?
+
+Both PTL (PORT_A on C10, Type-C on C20) and WCL (PORT_A/PORT_B on C10,
+TC1/TC2 on C20) mix C10 and C20 PHYs across external DP ports.  With
+HAS_PIPELOCK() replacing HAS_PORT_SYNC(), intel_pipelock_compatible() calls
+intel_cx0pll_compare_hw_state(), which rejects the pair whenever
+a->use_c10 !=3D b->use_c10.
+
+Previously HAS_PORT_SYNC() matched mixed C10/C20 ports, so this regression
+leaves those tiled displays unsynchronized and re-exposes the per-tile
+vertical shift/wrapping fixed by 7b308d9d496d ("drm/i915/display: Allow
+port sync on PTL").  For matching DP 1.4 rates with SSC off, C10 and C20
+derive identical clocks from the 38.4 MHz refclk, so either the comparison
+is too strict for pipelock or mixed C10/C20 layouts still need handling
+before port sync is disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209025429.2998=
-691-1-suraj.kandpal@intel.com?part=3D12
+691-1-suraj.kandpal@intel.com?part=3D17
