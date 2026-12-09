@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84240606A32D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 07:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74604606A32D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 07:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/5sIZEv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSoeJXAq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 48C4810E18B;
-	Wed,  9 Dec 2026 07:25:47 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A6C3E10E18B
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 07:25:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3807F10E8DB;
+	Wed,  9 Dec 2026 07:35:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6FBF710E8DB
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 07:35:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5CF4A4023C;
- Wed,  9 Dec 2026 07:25:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E5FE1F0092B;
- Wed,  9 Dec 2026 07:25:41 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 6986461F2C;
+ Wed,  9 Dec 2026 07:35:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101181F0092B;
+ Wed,  9 Dec 2026 07:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796801141;
- bh=2gYJLLM9jleTo6nNxX1nLLBgltG7nOiGVIOzznDV1Jg=;
+ s=k20260515; t=1796801718;
+ bh=hPkbJFkcakU+S2wa9RTNNrcRyR7xyaBxgKEGuGeCrG8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=f/5sIZEvcFlz+14zqHS42VOeJWzBZGKq/NDelpEumiaoLB/SPvleh7JtGzDx5mtWz
- uJYq+BKzM67rMXl90xJt6G67xJDLzBATOdhQKXNgfCmCMS3mTx7sPnkpEkpbQy0I/G
- B70cXQf+kxtFeOp5044EDRPNHgTGiZtd/3co6DYR6QOP7/LXBZSRiMTrCYNyzM76Ox
- qBxTFT/mzdmpMuKFiiFx/XYR1GthTVpHg4gpSv/ILMFycwVIqk84pzc3SQ17RPVJdb
- vFsSTFv8b9VsGQpNTRCgUjYXwKO18+7D9F+xgE5ga6FLICw8W0VlOpdRVUGF/zSAIY
- b0+fZEtk4bBWw==
-Message-ID: <sashiko-outbox-258243@kernel.org>
+ b=BSoeJXAqjeQYzGKwbR8PsZsfTGOTB5iC7SYMH03ZnuQxooGxnHM32/7Hx0awKoAkH
+ 2iwpp+YdJpkmxFJ8h7/hpnA3yKhi1LFnk8Tmdh5jrrpTfrrQWuDWE+9LHfplyF8GiR
+ RGH0Au+8ZAaFAd+zVmplo8moaueNquBzGFPmbUBCppoF9nGgRORUTSmWKQnXPt3UON
+ KsjM6CIxczStwRoZAedc98xEvBOBoWuauA3IbsGMbpDl1WnP3rcyzvuEDX06a66aTF
+ +f/nTGYWpLROp22aj388Vzp2NbPFnSjHyYdURqXLZiq6OybetPgGbbqbQs8b5k0irG
+ NohJbRhCbKG9Q==
+Message-ID: <sashiko-outbox-258256@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] drm/xe/eu_stall: Disable TDL clk gating during
- EU stall sampling
+Subject: Re: [PATCH v3 3/3] drm/xe/eu_stall: Don't clear the buffer address
+ when disabling EU stall
 To: "Harish Chegondi" <harish.chegondi@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <1fc239c78f9427b6bcbf95cbb3a6852f8097e196.1796799920.git.harish.chegondi@intel.com>
+In-Reply-To: <59c1207793a02c23650008efa10375aab37695de.1796799920.git.harish.chegondi@intel.com>
 References: <4e8b63b35b64c226ca7057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com>
- <1fc239c78f9427b6bcbf95cbb3a6852f8097e196.1796799920.git.harish.chegondi@intel.com>
+ <59c1207793a02c23650008efa10375aab37695de.1796799920.git.harish.chegondi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:25:40 +0000
+Date: Wed, 09 Dec 2026 07:35:17 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,125 +61,106 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/xe: missing runtime PM in xe_eu_stall_stream_close() MMIO
-  path
-- [Medium] drm/xe: TDL clock gating setting lost across suspend/reset in
-  EU stall
-- [Medium] drm/xe: MCR RMW runs after forcewake failure in
+- [High] drm/xe/eu_stall: missing RPM and forcewake check in
   toggle_tdl_clk_gating()
+- [Medium] drm/xe/eu_stall: stream->bo freed on close without draining
+  in-flight writes
+- [Medium] drm/xe/eu_stall: TDLUNIT_CLKGATE_DIS lost across reset or
+  suspend on open fd
 --
 
-commit a0d126be46f0a4fbb728bc1500ef90b8ef3464a9
+commit 4355cf0cf44d1ea6d7c377af9f0ed890019c8aab
 Author: Harish Chegondi <harish.chegondi@intel.com>
 
-drm/xe/eu_stall: Disable TDL clk gating during EU stall sampling
+drm/xe/eu_stall: Don't clear the buffer address when disabling EU stall
 
-This commit defines TDLUNIT_CLKGATE_DIS in SUBSLICE_UNIT_LEVEL_CLKGATE2
-and adds toggle_tdl_clk_gating() to disable TDL clock gating when an EU
-stall stream is opened and re-enable it when the stream is closed.
+This commit updates xe_eu_stall_disable_locked() to use
+xe_gt_mcr_multicast_rmw() so only XEHPC_EUSTALL_BASE_ENABLE_SAMPLING is
+cleared when disabling EU stall sampling, preserving the buffer base
+address in XEHPC_EUSTALL_BASE.
 
 > diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_=
 stall.c
-> index c918fe3851c47..4ebfc0b270259 100644
+> index 4ebfc0b270259..fa4fd9949acd1 100644
 > --- a/drivers/gpu/drm/xe/xe_eu_stall.c
 > +++ b/drivers/gpu/drm/xe/xe_eu_stall.c
-
-[ ... ]
-
-> @@ -686,6 +689,18 @@ static int xe_eu_stall_data_buf_alloc(struct xe_eu_s=
-tall_data_stream *stream,
->  	return 0;
->  }
+> @@ -886,7 +886,7 @@ static int xe_eu_stall_disable_locked(struct xe_eu_st=
+all_data_stream *stream)
 > =20
-> +static void toggle_tdl_clk_gating(struct xe_gt *gt, bool enable)
-> +{
-> +	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FW_RENDER);
-> +	if (!xe_force_wake_ref_has_domain(fw_ref.domains, XE_FW_RENDER))
-> +		xe_gt_err(gt, "Failed to acquire render forcewake.\n");
-> +
-> +	if (enable)
-> +		xe_gt_mcr_multicast_rmw(gt, SUBSLICE_UNIT_LEVEL_CLKGATE2, TDLUNIT_CLKG=
-ATE_DIS, 0);
-> +	else
-> +		xe_gt_mcr_multicast_rmw(gt, SUBSLICE_UNIT_LEVEL_CLKGATE2, 0, TDLUNIT_C=
-LKGATE_DIS);
-> +}
-> +
->  static int xe_eu_stall_stream_enable(struct xe_eu_stall_data_stream *str=
-eam)
->  {
->  	u32 write_ptr_reg, write_ptr, read_ptr_reg, reg_value;
+>  	stream->enabled =3D false;
+> =20
+> -	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
+> +	xe_gt_mcr_multicast_rmw(gt, XEHPC_EUSTALL_BASE, XEHPC_EUSTALL_BASE_ENAB=
+LE_SAMPLING, 0);
+> =20
+>  	cancel_delayed_work_sync(&stream->buf_poll_work);
 
 [Severity: Medium]
-Should toggle_tdl_clk_gating() return early when acquiring XE_FW_RENDER
-forcewake fails?
+Can in-flight EU stall writes still target stream->bo after
+xe_eu_stall_stream_close() frees it?
 
-Right now it logs an error and still calls xe_gt_mcr_multicast_rmw(),
-which requires forcewake to be held.  Reading the non-masked register
-without forcewake can return 0 or 0xFFFFFFFF, letting the multicast
-write clobber unrelated clock-gating bits across all DSS instances.
+xe_eu_stall_disable_locked() leaves stream->bo's GGTT base address in
+XEHPC_EUSTALL_BASE so in-progress writes can complete, but finishes with
+a posted write and does not drain those writes before returning.
+xe_eu_stall_stream_close() then immediately calls
+xe_eu_stall_data_buf_destroy() -> xe_bo_unpin_map_no_vm(stream->bo),
+which synchronously DMA-unmaps and frees the backing pages via
+xe_ttm_tt_unpopulate() and removes the GGTT mapping without TLB
+invalidation (xe_eu_stall_data_buf_alloc() omits
+XE_BO_FLAG_GGTT_INVALIDATE).
 
-Because toggle_tdl_clk_gating() returns void and runs after
-anon_inode_getfd() in xe_eu_stall_stream_open_locked(), open-time
-failures to disable TDL clock gating are also silently ignored.
-
-[ ... ]
-
-> @@ -928,6 +943,7 @@ static int xe_eu_stall_stream_close(struct inode *ino=
-de, struct file *file)
->  	xe_eu_stall_disable_locked(stream);
->  	xe_eu_stall_data_buf_destroy(stream);
->  	xe_eu_stall_stream_free(stream);
-> +	toggle_tdl_clk_gating(gt, ENABLE_TDL_CLK_GATING);
->  	mutex_unlock(&gt->eu_stall->stream_lock);
-> =20
->  	drm_dev_put(&gt->tile->xe->drm);
+If hardware writes are still in flight across close(), they can trigger
+IOMMU/GGTT write faults or DMA use-after-free into reused memory.
+Should xe_eu_stall_disable_locked() wait for in-progress writes to drain
+and allocate stream->bo with XE_BO_FLAG_GGTT_INVALIDATE?
 
 [Severity: High]
-Can toggle_tdl_clk_gating() run here without a runtime PM reference?
+In the earlier patch in this series, commit "drm/xe/eu_stall: Disable
+TDL clk gating during EU stall sampling", can
+xe_eu_stall_stream_close() call toggle_tdl_clk_gating() while the device
+is runtime-suspended?
 
-xe_eu_stall_stream_close() is a file release callback and enters without
-runtime PM held.  When the stream was never enabled or was already
-disabled, xe_eu_stall_disable_locked() returns immediately; even for an
-active stream, it calls xe_pm_runtime_put() before returning.
+xe_eu_stall_stream_close() holds no runtime PM reference, and
+xe_eu_stall_disable_locked() either returns early when the stream is
+disabled or drops its reference via xe_pm_runtime_put().  Closing a
+stream fd that was never enabled or was already disabled reaches
+toggle_tdl_clk_gating() with the device suspended:
 
-Issuing XE_FW_RENDER forcewake and MCR MMIO on a suspended or suspending
-device can spin with IRQs disabled for up to 50 ms in __domain_wait(),
-trigger forcewake warnings in xe_pm_runtime_suspend(), and fail to
-re-enable TDL clock gating.
+drivers/gpu/drm/xe/xe_eu_stall.c:toggle_tdl_clk_gating() {
+	CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FW_RENDER);
+	if (!xe_force_wake_ref_has_domain(fw_ref.domains, XE_FW_RENDER))
+		xe_gt_err(gt, "Failed to acquire render forcewake.\n");
 
-Acquiring runtime PM here like xe_oa_release() does, or moving the RMW
-into xe_eu_stall_stream_enable() and xe_eu_stall_disable_locked() where
-runtime PM and XE_FW_RENDER are already held, would avoid this.
+	if (enable)
+		xe_gt_mcr_multicast_rmw(gt, SUBSLICE_UNIT_LEVEL_CLKGATE2, TDLUNIT_CLKGATE=
+_DIS, 0);
+	else
+		xe_gt_mcr_multicast_rmw(gt, SUBSLICE_UNIT_LEVEL_CLKGATE2, 0, TDLUNIT_CLKG=
+ATE_DIS);
+}
 
-[ ... ]
-
-> @@ -980,6 +996,7 @@ static int xe_eu_stall_stream_open_locked(struct drm_=
-device *dev,
->  		goto err_destroy;
->  	}
-> =20
-> +	toggle_tdl_clk_gating(gt, DISABLE_TDL_CLK_GATING);
->  	/* Take a reference on the driver that will be kept with stream_fd
->  	 * until its release.
->  	 */
+This issues forcewake and MCR MMIO against a suspended device, causing
+forcewake timeouts and warnings.  In addition, toggle_tdl_clk_gating()
+does not return early when XE_FW_RENDER forcewake fails, so
+xe_gt_mcr_multicast_rmw() reads invalid data and writes corrupted bits
+back to SUBSLICE_UNIT_LEVEL_CLKGATE2.
 
 [Severity: Medium]
-Will TDLUNIT_CLKGATE_DIS be lost across a GT reset or suspend while the
-stream fd stays open?
+Also in commit "drm/xe/eu_stall: Disable TDL clk gating during EU stall
+sampling", can TDLUNIT_CLKGATE_DIS in SUBSLICE_UNIT_LEVEL_CLKGATE2 be
+lost across a GT reset or D3cold suspend while the stream fd stays open?
 
-If a GT reset or D3cold suspend happens before enable, or during
-disable/enable reset recovery on the same fd, do_gt_restart() only
-restores gt->reg_sr and wipes TDLUNIT_CLKGATE_DIS.  Subsequent sampling
-then runs with TDL clock gating enabled.
+toggle_tdl_clk_gating(gt, DISABLE_TDL_CLK_GATING) is only called in
+xe_eu_stall_stream_open_locked(), and SUBSLICE_UNIT_LEVEL_CLKGATE2 is
+not saved in gt->reg_sr.  If a GT reset or D3cold suspend/resume occurs
+while the stream fd is open and disabled, xe_eu_stall_stream_enable()
+later re-applies DISABLE_DOP_GATING but does not set
+TDLUNIT_CLKGATE_DIS, leaving TDL clock gating enabled during sampling.
 
-Disabling it at open also wastes power while the stream is idle and adds
-extra XE_FW_RENDER forcewake cycles on open and close.
-
-Applying and reverting TDLUNIT_CLKGATE_DIS in
-xe_eu_stall_stream_enable() and xe_eu_stall_disable_locked() alongside
-the other EU stall workarounds would keep it intact on every enable.
+Moving the TDL clock gating toggle into xe_eu_stall_stream_enable() and
+xe_eu_stall_disable_locked(), where runtime PM and XE_FW_RENDER
+forcewake are already held, would address both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/4e8b63b35b64c226ca7=
-057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com?part=3D2
+057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com?part=3D3
