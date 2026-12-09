@@ -2,54 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05C6606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:04:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnJoEeQP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACA1606A334
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:20:16 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 093151121F9;
-	Wed,  9 Dec 2026 12:04:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 60F4911220B;
- Wed,  9 Dec 2026 12:03:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796817835; x=1828353835;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=NUjBbeQykF/dVnRqckiwO8LyOBjPS2Zj6MLJ5d1rUOU=;
- b=PnJoEeQPX86gKB0G6QM2+s5TF/mwj5QmLxck5cKGh+zolFN3n6nKjq07
- MvAiIBld6g58Lta/zAK5Qi9YPbJSXpBEOr49UVR/j/owlj5j7bKBHhlV6
- yyAvhtoZbSPeJ/1hKRjq//ETSoG342sCCr/9/GBDvytYDEePNcvWYY0qv
- qASgfHHx4oHrhQO172n8I2/jbeY1+f/fLbS/oKYECxJxqOHaXkMPofqtN
- twl+KEd8m1BY+vmWmXPAq3wcIthqOyDr1jF74q+brhKYQpY/DrSkw8wUC
- EUeAXIYWqA588bDtyGEl7CU0eWjlL9AthoSlxKdWjbFZ7jmdq5kaSczI4 g==;
-X-CSE-ConnectionGUID: HUlsSgkhSjiaSinhanPT1A==
-X-CSE-MsgGUID: AFTYt6vHRV6fOHXBXgrltg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5691025"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5691025"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 04:03:54 -0800
-X-CSE-ConnectionGUID: o1zQWcDNSoiY44juOODMWw==
-X-CSE-MsgGUID: DJcOH92qSnKhDwN5DMBSDQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15777293"
-Received: from display-adls.igk.intel.com ([10.211.131.198])
- by orviesa009.jf.intel.com with ESMTP; 09 Dec 2026 04:03:53 -0800
-From: Mika Kahola <mika.kahola@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: Mika Kahola <mika.kahola@intel.com>
-Subject: [PATCH] drm/i915/dsi: Allow 5 ms for link readiness
-Date: Wed,  9 Dec 2026 12:03:41 +0000
-Message-ID: <20261209120341.2026634-1-mika.kahola@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 210D910E21D;
+	Wed,  9 Dec 2026 12:20:16 +0000 (UTC)
+Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2BE7C10E21D;
+ Wed,  9 Dec 2026 12:20:14 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0510765173172534566=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/dmc=3A_Test_Xe3LPD?=
+ =?utf-8?q?=5F3002_DMC_v2=2E33?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Dibin Moolakadan Subrahmanian" <dibin.moolakadan.subrahmanian@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 09 Dec 2026 12:20:14 -0000
+Message-ID: <179681881417.11444.18351894204173957237@cb49ba711c45>
+X-Patchwork-Hint: ignore
+References: <20261209095308.1361504-1-dibin.moolakadan.subrahmanian@intel.com>
+In-Reply-To: <20261209095308.1361504-1-dibin.moolakadan.subrahmanian@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,36 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some DSI panels take longer than 2.5 ms to assert LINK_READY.
-Increase the wait timeout to 5 ms to accommodate them.
+--===============0510765173172534566==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Signed-off-by: Mika Kahola <mika.kahola@intel.com>
----
- drivers/gpu/drm/i915/display/icl_dsi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+== Series Details ==
 
-diff --git a/drivers/gpu/drm/i915/display/icl_dsi.c b/drivers/gpu/drm/i915/display/icl_dsi.c
-index ea0cdb7822f39..921939ffa7ea8 100644
---- a/drivers/gpu/drm/i915/display/icl_dsi.c
-+++ b/drivers/gpu/drm/i915/display/icl_dsi.c
-@@ -864,7 +864,7 @@ gen11_dsi_configure_transcoder(struct intel_encoder *encoder,
- 
- 		ret = intel_de_wait_for_set_us(display,
- 					       DSI_TRANS_FUNC_CONF(dsi_trans),
--					       LINK_READY, 2500);
-+					       LINK_READY, 5000);
- 		if (ret)
- 			drm_err(display->drm, "DSI link not ready\n");
- 	}
--- 
-2.43.0
+Series: drm/i915/dmc: Test Xe3LPD_3002 DMC v2.33
+URL   : https://patchwork.freedesktop.org/series/180970/
+State : success
 
+== Summary ==
+
+CI Bug Log - changes from xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b_BAT -> xe-pw-180970v1_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9230 -> IGT_9231
+  * Linux: xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b -> xe-pw-180970v1
+
+  IGT_9230: 9230
+  IGT_9231: 9231
+  xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b: f6ba808c16e4df404be444015ea0f8496c2f749b
+  xe-pw-180970v1: 180970v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180970v1/index.html
+
+--===============0510765173172534566==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/dmc: Test Xe3LPD_3002 DMC v2.33</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180970/">https://patchwork.freedesktop.org/series/180970/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180970v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180970v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b_BAT -&gt; xe-pw-180970v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9230 -&gt; IGT_9231</li>
+<li>Linux: xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b -&gt; xe-pw-180970v1</li>
+</ul>
+<p>IGT_9230: 9230<br />
+  IGT_9231: 9231<br />
+  xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b: f6ba808c16e4df404be444015ea0f8496c2f749b<br />
+  xe-pw-180970v1: 180970v1</p>
+
+</body>
+</html>
+
+--===============0510765173172534566==--
