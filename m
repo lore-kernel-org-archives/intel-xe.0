@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA67606A320
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 03:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976B5606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 03:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofzedyNe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZc6+daP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C87B210E32F;
-	Wed,  9 Dec 2026 03:15:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4EA0710E109;
+	Wed,  9 Dec 2026 03:19:58 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6502E10E53A
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 03:15:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E2E3D10E109;
+ Wed,  9 Dec 2026 03:19:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D43DB61217;
- Wed,  9 Dec 2026 03:15:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782901F0092B;
- Wed,  9 Dec 2026 03:15:26 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id F24D460229;
+ Wed,  9 Dec 2026 03:19:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8690B1F00936;
+ Wed,  9 Dec 2026 03:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796786126;
- bh=ADXxA6I/nuqsFNQXvSCifZy/o6q/8s8JWDjZXTQUoVs=;
+ s=k20260515; t=1796786391;
+ bh=gxfMqkBQFRJAyAmebLXl5XCZWhubIXyR5ujyGBScjBY=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ofzedyNelLhzI1jNz5BPjHcK/owKWa0sZYwBoQjq75Xs+Cw9g6EjzIsyvwXa1rzzN
- hqblq41GNsUeYVMA/nlPE6s5qhd39EoRgTUngkmZaNCeJ9KINVeqrltH4Fcun6fWra
- SCn2POnvoXC/blvBe0eSnNGoSiqpTFP+IfqSclq8bUeRJG02SpzGEnn70QUp32S0g1
- gX/o02YMs5r0maskQ24ULBghqv46Zjk/9/lIoTegfqP5cDlnlif6Hg9Uj/e+tuVSee
- OHxT+ernpisvwz+kUeBk0HPa51Y4zDvpaggLs4fjQ43SfWCZuS8+ello25ic/w3w1M
- y4moSZxOe3X2A==
-Message-ID: <sashiko-outbox-257966@kernel.org>
+ b=VZc6+daPAfbDg44UrHDoXUJYhXuLsE1sSy/OEAv14S8RXGcN2UC37ijfAqTtFoFXY
+ SIeqrQ2C0NgVfd1wvgd8/zmYRcufGiJuVSIhzeaLFIGRtzgxD59QIWK8Hj1AIfWkA1
+ vuYntsq1ANT58bctht08HEWqufgCUaQbSNwyOdvvNvFPmMtSqGh9XD+A113hPmgH4W
+ RG26oeZjWYXdVS7RzhELQ9LkCWThACCnElM5Ml9Jk7cuG2DVVTIlgGnSyVR5Oy6Bsf
+ cNwmj4K4PjGsjjJlt660dWcWSr3yu6bUdguccfM/+GtbE813Eiuj4OaAhe1payu45S
+ 8iUeogSjjeDGg==
+Message-ID: <sashiko-outbox-257968@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/2] drm/xe: Disallow freq changes while mert cap is
- active
-To: "Vinay Belgaumkar" <vinay.belgaumkar@intel.com>,
+Subject: Re: [PATCH v3 12/17] drm/i915/pipelock: Compute pipelock groups for
+ DP tiled displays
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209024923.3219499-3-vinay.belgaumkar@intel.com>
-References: <20261209024923.3219499-3-vinay.belgaumkar@intel.com>
+In-Reply-To: <20261209025429.2998691-13-suraj.kandpal@intel.com>
+References: <20261209025429.2998691-1-suraj.kandpal@intel.com>
+ <20261209025429.2998691-13-suraj.kandpal@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 03:15:26 +0000
+Date: Wed, 09 Dec 2026 03:19:51 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,168 +59,125 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/xe: xe_guc_pc_restore_stashed_freq() leaves cap flag
-  stuck on error
-- [Medium] drm/xe: moving xe_gt_sanitize_freq() delays uncapping across
-  proxy wait
-- [Medium] drm/xe: xe_guc_pc_start() leaves mert_freq_cap_active set on
-  error
+- [High] drm/i915/pipelock: intel_pipelock_compatible() misses TBT PLL
+  mismatch
+- [Medium] drm/i915/psr: disabling Panel Replay for pipelock leaves
+  stale VSC SDP
 --
 
-commit 35e7437611632ec9a3235763550798c44adb6cc4
-Author: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+commit f252aacc1171d1325b2dfd09f3dee7b224e24e44
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/xe: Disallow freq changes while mert cap is active
+drm/i915/pipelock: Compute pipelock groups for DP tiled displays
 
-This commit adds a mert_freq_cap_active flag to defer sysfs min/max frequen=
-cy
-changes while Wa_22019338487 is active, and moves xe_gt_sanitize_freq() into
-gsc_work() so the cap is also lifted when GSC load fails.
+This commit enables pipelock sync group computation for tiled DP displays on
+platforms with HAS_PIPELOCK(), adding compatibility checks and timing
+generator start delay calculation.  It also moves DP late config after sync
+group computation so PSR, Panel Replay, and LOBF can be disabled for
+pipelocked CRTCs.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-> index 8edb8cee3cbd8..c818a4e7863ef 100644
-> --- a/drivers/gpu/drm/xe/xe_gsc.c
-> +++ b/drivers/gpu/drm/xe/xe_gsc.c
-> @@ -290,9 +290,6 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
-> =20
->  	xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_TRANSFERRED);
-> =20
-> -	/* GSC load is done, restore expected GT frequencies */
-> -	xe_gt_sanitize_freq(gt);
-> -
->  	xe_gt_dbg(gt, "GSC FW async load completed\n");
-> =20
->  	/* HuC auth failure is not fatal */
-> @@ -376,6 +373,9 @@ static void gsc_work(struct work_struct *work)
->  			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_LOAD_FAIL);
->  		else
->  			xe_uc_fw_change_status(&gsc->fw, XE_UC_FIRMWARE_RUNNING);
-> +
-> +		/* Undo the mert cap now that GSC load was attempted */
-> +		xe_gt_sanitize_freq(gt);
->  	}
-> =20
->  	if (actions & GSC_ACTION_SW_PROXY)
-
-[Severity: Medium]
-Does moving xe_gt_sanitize_freq() out of gsc_upload_and_init() keep the med=
-ia
-GT frequency cap active across HuC authentication and GSC proxy startup?
-
-xe_gsc_proxy_start() calls xe_gsc_proxy_request_handler(), which polls for =
-up
-to GSC_PROXY_INIT_TIMEOUT_MS (20 seconds) waiting for the mei_gsc_proxy
-component to bind before running the proxy handshake.  During that window,
-the media GT stays capped at 800 MHz and sysfs min_freq/max_freq updates
-remain deferred, even though xe_gt_sanitize_freq() already treats
-XE_UC_FIRMWARE_TRANSFERRED as sufficient to remove the cap.
-
-Keeping xe_gt_sanitize_freq() after XE_UC_FIRMWARE_TRANSFERRED while also
-calling it in gsc_work() (now idempotent via mert_freq_cap_active) would
-handle failed GSC loads without delaying uncapping on the normal path.
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_p=
-c.c
-> index 9558d7196a51a..5efd5aa786c21 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index 51dca712c04aa..f584a5996f558 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
 
 [ ... ]
 
-> @@ -1094,11 +1125,14 @@ static int pc_set_mert_freq_cap(struct xe_guc_pc =
-*pc)
->  	if (!ret)
->  		ret =3D pc_set_max_freq(pc, min(pc->rp0_freq, pc_max_freq_cap(pc)));
-> =20
-> +	if (!ret)
-> +		pc->mert_freq_cap_active =3D true;
+> +bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state=
+1,
+> +			       const struct intel_crtc_state *crtc_state2)
+> +{
+> +	struct intel_display *display =3D to_intel_display(crtc_state1);
 > +
->  	return ret;
->  }
+> +	return crtc_state1->pipe_bpp =3D=3D crtc_state2->pipe_bpp &&
+> +		crtc_state1->set_context_latency =3D=3D crtc_state2->set_context_laten=
+cy &&
+> +		crtc_state1->vrr.enable =3D=3D crtc_state2->vrr.enable &&
+> +		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
+> +		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
+> +		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
+> +		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
+> +		crtc_state1->infoframes.enable =3D=3D crtc_state2->infoframes.enable &&
+> +		intel_dpll_compare_hw_state(display, &crtc_state1->dpll_hw_state,
+> +					    &crtc_state2->dpll_hw_state);
+> +}
 
-[Severity: Medium]
-Can pc->mert_freq_cap_active remain stuck true if xe_guc_pc_start() or
-xe_uc_load_hw() fails after pc_set_mert_freq_cap() succeeds?
+[Severity: High]
+Can intel_dpll_compare_hw_state() miss a Thunderbolt vs native/DP-alt PLL
+mismatch between tiles?
 
-In xe_guc_pc_start(), xe_guc_pc_set_power_profile() runs after
-pc_set_mert_freq_cap() and returns on error without calling xe_guc_pc_stop(=
-);
-the same happens if xe_guc_rc_enable() fails in xe_uc_load_hw().  When
-do_gt_restart() aborts on that error during resume or GT reset, neither
-xe_gsc_load_start() nor xe_gt_sanitize_freq() runs, and xe_wedge_declare()
-does not call xe_guc_pc_stop().
+On Xe3p_LPD, xe3plpd_compare_hw_state() delegates to
+intel_lt_phy_pll_compare_hw_state(), which treats tbt_mode as a wildcard:
 
-With both pc->freq_ready and pc->mert_freq_cap_active left true, subsequent
-sysfs min_freq/max_freq reads return stale cached values and writes silently
-return 0 while deferring to a restore that will never run, rather than
-returning -EAGAIN or an error.
+drivers/gpu/drm/i915/display/intel_lt_phy.c:intel_lt_phy_pll_compare_hw_sta=
+te() {
+	if (a->tbt_mode || b->tbt_mode)
+		return true;
+    ...
+}
 
-Calling xe_guc_pc_stop() on the error paths after pc_init_freqs() in
-xe_guc_pc_start() and after xe_guc_pc_start() in xe_uc_load_hw() would clear
-both flags.
+Comparing a TBT-mode tile against a native or DP-alt LT PHY tile therefore
+returns true and places them in the same pipelock group despite using
+different PLLs, risking timing generator lock failure or vblank timeouts.
+
+With three or more tiles where a TBT tile matches two incompatible non-TBT
+tiles, this wildcard also breaks transitivity and produces asymmetric
+sync_primary_transcoder and sync_secondaries_mask assignments.
+
+In addition, intel_pipelock_compatible() runs before
+intel_ddi_update_active_dpll() selects the live Type-C DPLL at commit time.
+On an initial modeset from off, xe3plpd_compute_tc_phy_dplls() provisionally
+loads ICL_PORT_DPLL_MG_PHY, so a TBT tile joins the group before switching.
 
 [ ... ]
 
-> @@ -1112,11 +1146,27 @@ int xe_guc_pc_restore_stashed_freq(struct xe_guc_=
-pc *pc)
->  		return 0;
+> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
+915/display/intel_psr.c
+> index d3c7d18feff46..483a4bd29d4b6 100644
+> --- a/drivers/gpu/drm/i915/display/intel_psr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
+
+[ ... ]
+
+> @@ -4726,6 +4727,16 @@ void intel_psr_compute_config_late(struct intel_dp=
+ *intel_dp,
+>  	int vblank =3D intel_crtc_vblank_length(crtc_state);
+>  	int wake_lines;
 > =20
->  	mutex_lock(&pc->freq_lock);
-> -	ret =3D pc_set_max_freq(pc, pc->stashed_max_freq);
-> +
-> +	/* Restore not needed any more */
-> +	if (!pc->freq_ready || !pc->mert_freq_cap_active)
-> +		goto done;
-> +
-> +	/* Apply any user min/max request made while the cap was active, else t=
-he stash. */
-> +	ret =3D pc_set_max_freq(pc, pc->user_requested_max ?: pc->stashed_max_f=
-req);
-> +	if (ret) {
-> +		xe_gt_err_once(pc_to_gt(pc), "Failed to restore stashed max freq %u:%d=
-",
-> +			       pc->user_requested_max ?: pc->stashed_max_freq, ret);
-> +	} else {
-> +		ret =3D pc_set_min_freq(pc, pc->user_requested_min ?: pc->stashed_min_=
-freq);
-> +		if (ret)
-> +			xe_gt_err_once(pc_to_gt(pc), "Failed to restore stashed min freq %u:%=
-d",
-> +				       pc->user_requested_min ?: pc->stashed_min_freq, ret);
+> +	if (intel_pipelock_enabled(crtc_state) &&
+> +	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
+> +		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pi=
+pelock\n");
+> +		crtc_state->has_psr =3D false;
+> +		crtc_state->has_panel_replay =3D false;
+> +		crtc_state->has_sel_update =3D false;
+> +		crtc_state->enable_psr2_su_region_et =3D false;
+> +		crtc_state->enable_psr2_sel_fetch =3D false;
 > +	}
 > +
->  	if (!ret)
-> -		ret =3D pc_set_min_freq(pc, pc->stashed_min_freq);
-> +		pc->mert_freq_cap_active =3D false;
-> +done:
->  	mutex_unlock(&pc->freq_lock);
-> -
->  	return ret;
->  }
+>  	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
 
 [Severity: Medium]
-Does gating pc->mert_freq_cap_active =3D false on !ret leave the cap flag s=
-tuck
-true permanently when restoring either frequency fails?
+Does disabling Panel Replay here leave stale VSC SDP state in
+crtc_state->infoframes?
 
-All callers of xe_gt_sanitize_freq() (xe_device_probe(), do_gt_restart(), a=
-nd
-gsc_work()) are one-shot and discard the return value.  If pc_set_max_freq()
-or pc_set_min_freq() fails transiently (for example, -EAGAIN from
-wait_for_pc_state()), mert_freq_cap_active stays true until a GT reset or
-D3Cold/S3 cycle; meanwhile sysfs min_freq/max_freq writes silently return 0
-without programming GuC and reads return cached values, preventing recovery
-via sysfs.
+On a DP 2.0 Panel Replay-capable tiled display, intel_dp_compute_vsc_sdp()
+already set DP_SDP_VSC in crtc_state->infoframes.enable with Panel Replay
+VSC revision 0x6 (or 0x7 with colorimetry).  Without clearing or recomputing
+it, intel_dp_set_infoframes() still enables VIDEO_DIP_ENABLE_VSC_HSW.
 
-Putting pc_set_min_freq() inside the else branch also skips restoring the
-minimum frequency whenever pc_set_max_freq() fails.
+Immediately afterward, intel_dp_sdp_compute_config_late() still enforces VSC
+SDP guardband lines for the stale DP_SDP_VSC bit and can spuriously reject
+valid modes with -EINVAL.
 
-Restoring min and max independently and clearing pc->mert_freq_cap_active
-unconditionally, matching xe_guc_pc_remove_flush_freq_limit(), would avoid
-wedging sysfs frequency control.
+Because intel_pipelock_compatible() compares infoframes.enable before this
+runs, Panel Replay enabled on only one tile blocks pipelock over a VSC SDP
+that would be disabled anyway.  Clearing infoframes.enable here would also
+mutate one CRTC before the next CRTC checks intel_pipelock_compatible().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209024923.3219=
-499-3-vinay.belgaumkar@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209025429.2998=
+691-1-suraj.kandpal@intel.com?part=3D12
