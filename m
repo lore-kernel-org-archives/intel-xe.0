@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59975606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 07:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8AE606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 07:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1PPnuJ7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E8dJgeFy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 20D0F10FFAF;
-	Wed,  9 Dec 2026 07:14:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2CCE910FF99;
+	Wed,  9 Dec 2026 07:14:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9A2110FF99
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 07:14:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4043310FF99
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 07:14:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796800487; x=1828336487;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=pr0+6bAPiBPWUooKtzFPZbZawVXdIzuT1Vzhz8OQIIs=;
- b=E1PPnuJ7ydAY2+7k2hTPmASk4dw4UUZUqKZ8ZkPJhUe+y4DjGc7FE7bP
- 9MqINC9B6jVfM880p0FTCF7skhZWIjvcc9eNqMFwpLObyEvP3kbnK26zr
- 70sGH7MIcuL9sBJ50VD12pUDPWtxmRh2NCIiHmoSqrNypCOzdMBPBvxko
- mCd9Jqt8CO9uVTvDxUphP2onVeeBQf0VTq20xhXw4co9es/BkP4mjmIw6
- rkTLNK43iQ7/MsW7zYDwsZ/swCWvoWNT5dJfbGFY4Xx5m11kuBcRxFCoJ
- ObXZtbk+gNcu8dLJoZkmMkW6R1UqvZ0+vbrKqUsoXvVfsqv1gSkII0CGS g==;
-X-CSE-ConnectionGUID: oS0CSjFTT2SpI9U1P/tGpw==
-X-CSE-MsgGUID: rZyG8GxpQMKhDv+QcUdchg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5805345"
+ t=1796800492; x=1828336492;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=c1kqNr/BF499115dQ0JLJUwNNFK0vdSbIrNBYHO49E0=;
+ b=E8dJgeFyVHJq4FkSaVLBBNT6q86Oh66gNPlHOT6E1/e7r+yuev+6Oxd8
+ 0k4pQJctTGs+k5he2BUlK1utB2440MgEUx5Dr8n54FdfRcVcg0DV3tfJw
+ UJ8dZ3tVK29s8XNlPcsEga73wWHgWX30sPBIF5egMxXmPseV7Lwfl+8ps
+ fqdqVnsTtX+Dz3RR6tAIjvqgjjOFJH73P/80TcB3wF/H9nvoZlW9uEYyF
+ +InbHIfJvjWFSdBcQDdTGpZyYuZBQIdiA2fdEmhTs5XOO2eNKhssXv8Ma
+ auOK8it+0NAsHjwW4hort7+wUazs2aVPDzr3FC7lofCZo4rvzz7LnnQJP Q==;
+X-CSE-ConnectionGUID: UsXW8SUQQPC8C1HJKQnHXw==
+X-CSE-MsgGUID: EorQ7cIBS4G7O744Vvgk4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5805347"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5805345"
+   d="scan'208";a="5805347"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  08 Dec 2026 23:14:47 -0800
-X-CSE-ConnectionGUID: ztHX9ax0ReGXzjUm5oZ8qA==
-X-CSE-MsgGUID: izEgKHcbSYeNrxA5nECGXQ==
+X-CSE-ConnectionGUID: 1W4HgCDCT6Sg4B6BwaxDlA==
+X-CSE-MsgGUID: dd+5TAWBQ16ftikMeNOpCQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="14987132"
+   d="scan'208";a="14987138"
 Received: from hchegond-desk.jf.intel.com ([10.24.80.219])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  08 Dec 2026 23:14:46 -0800
@@ -45,11 +45,13 @@ To: intel-xe@lists.freedesktop.org
 Cc: balasubramani.vivekanandan@intel.com, gustavo.sousa@intel.com,
  matthew.d.roper@intel.com, umesh.nerlige.ramappa@intel.com,
  Harish Chegondi <harish.chegondi@intel.com>
-Subject: [PATCH v3 1/3] drm/xe/mcr: Add a function for multicast
- Read-Modify-Write
-Date: Tue,  8 Dec 2026 23:14:33 -0800
-Message-ID: <4e8b63b35b64c226ca7057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com>
+Subject: [PATCH v3 3/3] drm/xe/eu_stall: Don't clear the buffer address when
+ disabling EU stall
+Date: Tue,  8 Dec 2026 23:14:35 -0800
+Message-ID: <59c1207793a02c23650008efa10375aab37695de.1796799920.git.harish.chegondi@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <4e8b63b35b64c226ca7057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com>
+References: <4e8b63b35b64c226ca7057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -70,81 +72,32 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a function xe_gt_mcr_multicast_rmw() to support reading
-from a non-terminated instance of an MCR register, update the
-value and write the updated value to all instances of the
-MCR register while MCR lock is held. This function should be
-used to prevent race conditions in the driver when RMW
-operations are performed on a register.
+Do not clear the EU stall data buffer base address when disabling
+EU stall sampling. There can be memory writes to the EU stall buffer
+in progress when EU stall is disabled. Clearing the buffer address in
+the register can cause any in progress memory writes to error.
+Use xe_gt_mcr_multicast_rmw() to clear just the enable bit.
 
+Bspec: 60997
 Signed-off-by: Harish Chegondi <harish.chegondi@intel.com>
+Fixes: 9a0b11d4cf3b ("drm/xe/eustall: Add support to init, enable and disable EU stall sampling")
 ---
- drivers/gpu/drm/xe/xe_gt_mcr.c | 37 ++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_gt_mcr.h |  3 +++
- 2 files changed, 40 insertions(+)
+ drivers/gpu/drm/xe/xe_eu_stall.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_gt_mcr.c b/drivers/gpu/drm/xe/xe_gt_mcr.c
-index 1949bf7d370a..ff2586922656 100644
---- a/drivers/gpu/drm/xe/xe_gt_mcr.c
-+++ b/drivers/gpu/drm/xe/xe_gt_mcr.c
-@@ -894,6 +894,43 @@ void xe_gt_mcr_multicast_write(struct xe_gt *gt, struct xe_reg_mcr reg_mcr,
- 	mcr_unlock(gt);
- }
+diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_stall.c
+index 4ebfc0b27025..fa4fd9949acd 100644
+--- a/drivers/gpu/drm/xe/xe_eu_stall.c
++++ b/drivers/gpu/drm/xe/xe_eu_stall.c
+@@ -886,7 +886,7 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
  
-+/**
-+ * xe_gt_mcr_multicast_rmw - read a non-terminated instance of an MCR register,
-+ *			     update the value based on the @set and @clr masks,
-+ *			     and write the updated value to all instances of
-+ *			     the MCR register.
-+ * @gt: GT structure
-+ * @reg_mcr: register to modify
-+ * @clr: mask of bits to clear
-+ * @set: mask of bits to set
-+ *
-+ * This function should be used only for those registers for which all the
-+ * instances have the same value. This function assumes the caller is already
-+ * holding any necessary forcewake domains.
-+ */
-+void xe_gt_mcr_multicast_rmw(struct xe_gt *gt, struct xe_reg_mcr reg_mcr,
-+			     u32 clr, u32 set)
-+{
-+	const struct xe_reg reg = to_xe_reg(reg_mcr);
-+	u8 group, instance;
-+	bool steer;
-+	u32 val;
-+
-+	xe_gt_assert(gt, !IS_SRIOV_VF(gt_to_xe(gt)));
-+
-+	steer = xe_gt_mcr_get_nonterminated_steering(gt, reg_mcr,
-+						     &group, &instance);
-+	mcr_lock(gt);
-+	if (steer)
-+		val = rw_with_mcr_steering(gt, reg_mcr, MCR_OP_READ,
-+					   group, instance, 0);
-+	else
-+		val = xe_mmio_read32(&gt->mmio, reg);
-+	val = (val & ~clr) | set;
-+	xe_mmio_write32(&gt->mmio, reg, val);
-+	mcr_unlock(gt);
-+}
-+
- void xe_gt_mcr_steering_dump(struct xe_gt *gt, struct drm_printer *p)
- {
- 	for (int i = 0; i < NUM_STEERING_TYPES; i++) {
-diff --git a/drivers/gpu/drm/xe/xe_gt_mcr.h b/drivers/gpu/drm/xe/xe_gt_mcr.h
-index 75374662f10d..a8eaa8748b87 100644
---- a/drivers/gpu/drm/xe/xe_gt_mcr.h
-+++ b/drivers/gpu/drm/xe/xe_gt_mcr.h
-@@ -26,6 +26,9 @@ void xe_gt_mcr_unicast_write(struct xe_gt *gt, struct xe_reg_mcr mcr_reg,
- void xe_gt_mcr_multicast_write(struct xe_gt *gt, struct xe_reg_mcr mcr_reg,
- 			       u32 value);
+ 	stream->enabled = false;
  
-+void xe_gt_mcr_multicast_rmw(struct xe_gt *gt, struct xe_reg_mcr reg_mcr,
-+			     u32 clr, u32 set);
-+
- bool xe_gt_mcr_check_reg(struct xe_gt *gt, struct xe_reg reg);
- bool xe_gt_mcr_get_nonterminated_steering(struct xe_gt *gt,
- 					  struct xe_reg_mcr reg_mcr,
+-	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
++	xe_gt_mcr_multicast_rmw(gt, XEHPC_EUSTALL_BASE, XEHPC_EUSTALL_BASE_ENABLE_SAMPLING, 0);
+ 
+ 	cancel_delayed_work_sync(&stream->buf_poll_work);
+ 
 -- 
 2.43.0
 
