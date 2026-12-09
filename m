@@ -2,58 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE89606A320
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 02:55:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdbXRldh
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C095606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 02:58:43 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77F3210F4B7;
-	Wed,  9 Dec 2026 02:55:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A05610EBDA;
- Wed,  9 Dec 2026 02:55:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796784908; x=1828320908;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=Ai2bJI7p4r+Wb79KQb9o0O88nXufzcwGRa0+dp1B654=;
- b=SdbXRldhJNhnq2B8JagKSwpQGcO1LylGZHRO4JvoM29aDmxWn8BWdape
- G07m6urSUpAIsn6XpLQTE3JBmTIzju2/mGKBqyifAtQgPN0kuYz94jJ+Q
- Xc9eb/JYz+PD2u5cX1seCZaFCrDd7uKdp32S9V7AXNRudQpzEs7wpcDtC
- xUSPAvhjTaQPKeRpxTAbYzgambessaVmA1z3WHtkOTfw/+OKNXXfVLSnk
- pGPaC9ZFZiuB1hoZAZLjCTvO/f8oRF0lPJ++wcz7YuLbIJuPkdTtz6m3n
- kyfY9Xa/uqQ7mqIoC1MQr3CqTpjw3x6ZO1ssjK9Y/FDr+tunCP1zmSki3 g==;
-X-CSE-ConnectionGUID: H+s/mD12RzOS9oQvSH2TJA==
-X-CSE-MsgGUID: MjBJLanwQPCO0BPHZaaqFg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5790885"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5790885"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 18:55:08 -0800
-X-CSE-ConnectionGUID: kb4Lf6PHQfOFV2TIovDRpw==
-X-CSE-MsgGUID: R6jM6GQtRGaUR/TF1ok71w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15753706"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 18:55:05 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
- Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v3 17/17] drm/i915/display: Use pipelock & disable Port Sync
- PTL
-Date: Wed,  9 Dec 2026 08:24:29 +0530
-Message-Id: <20261209025429.2998691-18-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209025429.2998691-1-suraj.kandpal@intel.com>
-References: <20261209025429.2998691-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE59E10E112;
+	Wed,  9 Dec 2026 02:58:42 +0000 (UTC)
+Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8882C10E085;
+ Wed,  9 Dec 2026 02:58:42 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============3141895293106855689=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_FD_close_cleanup_for_XE_=28?=
+ =?utf-8?q?rev7=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Daniel Charles" <daniel.charles@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 09 Dec 2026 02:58:42 -0000
+Message-ID: <179678512255.8297.13789096301436086052@cb49ba711c45>
+X-Patchwork-Hint: ignore
+References: <20261209015854.144585-1-daniel.charles@intel.com>
+In-Reply-To: <20261209015854.144585-1-daniel.charles@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,77 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pipelock fields of TRANS_DDI_FUNC_CTL2 are there since Xe3, so PTL
-can sync the tiles of a tiled display with pipelock, the same way as
-NVL. Enable it on PTL as well, which replaces port sync there.
-PTL uses the C10/C20 PHYs, so also keep SSC off for pipelock tiles in
-the CX0 PLL code.
-Now that Pipelock is present on PTL we can go ahead and disable
-Port Sync on PTL.
+--===============3141895293106855689==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Bspec: 69965, 73521
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
-v2 -> v3:
-- Squash using pipelock and disabling port sync on PTL into one commit (Ankit)
+== Series Details ==
 
-v1 -> v2:
-- Check for a DP connector before the pipelock check (Sashiko)
-- Narrow HAS_PORT_SYNC() instead of the version check (Jani)
+Series: FD close cleanup for XE (rev7)
+URL   : https://patchwork.freedesktop.org/series/175996/
+State : success
 
- drivers/gpu/drm/i915/display/intel_cx0_phy.c        | 6 ++++++
- drivers/gpu/drm/i915/display/intel_display_device.h | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+== Summary ==
 
-diff --git a/drivers/gpu/drm/i915/display/intel_cx0_phy.c b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-index d13bb3b2750a..1d8906b5bcdf 100644
---- a/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-+++ b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-@@ -25,6 +25,7 @@
- #include "intel_hdmi.h"
- #include "intel_lt_phy.h"
- #include "intel_panel.h"
-+#include "intel_pipelock.h"
- #include "intel_psr.h"
- #include "intel_snps_hdmi_pll.h"
- #include "intel_tc.h"
-@@ -1992,6 +1993,11 @@ static void intel_cx0pll_update_ssc(struct intel_encoder *encoder,
- 	if (is_dp) {
- 		if (intel_panel_use_ssc(display)) {
- 			struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-+
-+			if (intel_dp->attached_connector &&
-+			    intel_pipelock_connector_possible(intel_dp->attached_connector))
-+				return;
-+
- 			pll_state->ssc_enabled =
- 				(intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
- 		}
-diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/drivers/gpu/drm/i915/display/intel_display_device.h
-index 769a634f5a7e..34aee9a77910 100644
---- a/drivers/gpu/drm/i915/display/intel_display_device.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_device.h
-@@ -193,10 +193,10 @@ struct intel_display_platforms {
- #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
- #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >= 30)
- #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >= 12)
--#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 35)
-+#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 30)
- #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >= 35)
- #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >= 14)
--#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 30))
-+#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 20))
- #define HAS_PSR(__display)		(DISPLAY_INFO(__display)->has_psr)
- #define HAS_PSR_HW_TRACKING(__display)	(DISPLAY_INFO(__display)->has_psr_hw_tracking)
- #define HAS_PSR2_SEL_FETCH(__display)	(DISPLAY_VER(__display) >= 12)
--- 
-2.34.1
+CI Bug Log - changes from xe-6326-9a127e5ca2e96a49838dc1ee8fd35f65976f4a97_BAT -> xe-pw-175996v7_BAT
+====================================================
 
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (14 -> 14)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6326-9a127e5ca2e96a49838dc1ee8fd35f65976f4a97 -> xe-pw-175996v7
+
+  IGT_9230: 9230
+  xe-6326-9a127e5ca2e96a49838dc1ee8fd35f65976f4a97: 9a127e5ca2e96a49838dc1ee8fd35f65976f4a97
+  xe-pw-175996v7: 175996v7
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-175996v7/index.html
+
+--===============3141895293106855689==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>FD close cleanup for XE (rev7)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/175996/">https://patchwork.freedesktop.org/series/175996/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-175996v7/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-175996v7/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6326-9a127e5ca2e96a49838dc1ee8fd35f65976f4a97_BAT -&gt; xe-pw-175996v7_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 14)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6326-9a127e5ca2e96a49838dc1ee8fd35f65976f4a97 -&gt; xe-pw-175996v7</li>
+</ul>
+<p>IGT_9230: 9230<br />
+  xe-6326-9a127e5ca2e96a49838dc1ee8fd35f65976f4a97: 9a127e5ca2e96a49838dc1ee8fd35f65976f4a97<br />
+  xe-pw-175996v7: 175996v7</p>
+
+</body>
+</html>
+
+--===============3141895293106855689==--
