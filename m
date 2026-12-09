@@ -2,63 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FF1606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 23:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4EF606A331
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 23:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AebuQ7jm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ODvLQury
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06FA8112765;
-	Wed,  9 Dec 2026 23:50:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8E8B112766
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 23:50:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF12A10ECFF;
+	Wed,  9 Dec 2026 23:52:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA84E10E74A
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 23:52:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796860244; x=1828396244;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=xHiILfb5Y6FtivadTknBygumMB4+MMuKqvWZlHzJhT4=;
- b=AebuQ7jm0/vZ5JcowPZQCmuynUKkNitNo55wBRw7FKySTQerL0IQGVyH
- VXmPCFrHPqG66Ccjj+gQC+sJ4V2ogHVZDxEzdVCyatFXue6xN/t3zsGcV
- AXFUtPqKESH1b9Tu33CWqKL4sZYb50ZxJS3LsUBzHFML08x+/L/YyW5K8
- cfCT5yM7YMHdRxk7tEO3e2RQbf7VsYB4PjQM+EMLlqlcAC8xjeGdbx3X2
- iqPdhAh5x3spk4HKyL9C/V8ssDXn3MVt5MXCnA/F6Tuy40lbVxGg0zrSv
- XvzjJeXsK3u5MS/lx9Yvaxuhl9ODtSSq8iHf4BjAlsZ6wsGbWY33OtOLD w==;
-X-CSE-ConnectionGUID: nE7V8kZ5SyiGMHC014n6sQ==
-X-CSE-MsgGUID: hmYDMVyTQrqmPrFQRh1Mhw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5834073"
+ t=1796860373; x=1828396373;
+ h=from:subject:date:message-id:mime-version:
+ content-transfer-encoding:to:cc;
+ bh=FZlIyxGy03JRG5o5Sud8JzNVLL2ea8H7qVtDGVK4CV8=;
+ b=ODvLQuryIlJ8EHz+nyoU+DrPiWhWV/zBWj5D+Ix9y8SF7hy3unbTnBjs
+ FxNIxQkfFyVMC+mBm+mxViUECQcZv6DsKs3zytfiqkDljVOpyWHOrxkvp
+ Vdq+G5iEtNWIwxjmqkZs2tolBiVK2p5TqzewcT7B65SX7a9NrxHKpVDku
+ vR0On2PNhib/DOTuUZGX+kVgUpUUsf//qH9Tbpx7gusUJZp3mzLATH47a
+ JcdGHBsgxRxwDabjs3wylwPtQm11TdF9iuih6qxF58p1KuyTjVJthpbDy
+ jH6ey4hD1tb6x8qijd1JbfmFWSjcfkfwq4NRug/yNK/mO5rSbYqrw7zmE g==;
+X-CSE-ConnectionGUID: 3bPMpNPoR+atTmC0S2ABMg==
+X-CSE-MsgGUID: +g0bi03CS9yiMMsgSvsXWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5861374"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5834073"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 15:50:44 -0800
-X-CSE-ConnectionGUID: 3UDvvjPvRr6tu5OlaF7rsA==
-X-CSE-MsgGUID: 05l6QVCjQVmjYj1P60JLkw==
+   d="scan'208";a="5861374"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 15:52:52 -0800
+X-CSE-ConnectionGUID: 44lPa1q0StCVQC82MSP+dQ==
+X-CSE-MsgGUID: Sq240hCaSt2WdotABTJ78Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15604719"
-Received: from dmeriin-vm-u24.iil.labsad.intel.com ([10.111.56.86])
- by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 15:50:41 -0800
-From: David Meriin <david.meriin@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
- Robert Zmuda Trzebiatowski <robert.zmuda.trzebiatowski@intel.com>
-Subject: [PATCH 2/2] drm/xe/vram: Check the last page of each usable VRAM
- region
-Date: Thu, 10 Dec 2026 01:50:15 +0200
-Message-ID: <20261209235015.638254-3-david.meriin@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209235015.638254-1-david.meriin@intel.com>
-References: <20261209235015.638254-1-david.meriin@intel.com>
+   d="scan'208";a="15219242"
+Received: from mdroper-desk1.fm.intel.com (HELO [127.0.1.1]) ([10.121.64.167])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 15:52:52 -0800
+From: Matt Roper <matthew.d.roper@intel.com>
+Subject: [PATCH 0/5] Handle media engine <-> scmi relationship more clearly
+Date: Wed, 09 Dec 2026 15:52:40 -0800
+Message-Id: <20261209-engines_per_scmi-v1-0-727f612b7bc0@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMjpGWsC/x3MwQpAQBRG4VfRXZsal4RXkTT4cReG5paU5t1Nl
+ t/inJcUQaDUZS8F3KJy+oQiz2jend9gZEkmtlwXbCsDv4mHjhfCqPMhBhbTws6V3LSUsitgled
+ f9kOMHwXpZlBiAAAA
+To: intel-xe@lists.freedesktop.org
+Cc: Matt Roper <matthew.d.roper@intel.com>, 
+ Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>, 
+ Shekhar Chauhan <shekhar.chauhan@intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2206;
+ i=matthew.d.roper@intel.com; h=from:subject:message-id;
+ bh=U62MnOIzyliHnf+PpvvffX9riAYYMwvDUgUfn53KRvU=;
+ b=owEBbQKS/ZANAwAKAU15JAXIcpAEAcsmYgBrGenSiPMoo+x22okXAXmFCZr+H3ov9MLDG3fV7
+ AXoRwMvvN2JAjMEAAEKAB0WIQTCZ8MJRH/rTz8hbaxNeSQFyHKQBAUCaxnp0gAKCRBNeSQFyHKQ
+ BLKfD/96HYDV1r8dT3lEl2Rnsj3oFr+vCNUpVgigYhEgHJl8iTFkCsSH6k+xIWAbz3wp2uEjseb
+ l8tA3/187cvgj0Iuyl51czQSHufWL/FmPp+nfnEPgtcJcrECEoDngaPYRaRThXs9BSD225Y4Pbw
+ 9x8PahTcDqYCA7kvxHG5jHv/UsgPvUUE4yyqgV2XSX9BDVqFBq9SZs7eqi/gIxfHfrxojzlThLK
+ w07Vem5iN5lZWFRfsf5rvJ7s5pMe+DeL8VJpk7kOTd1aG4z84o7DPJMhth9NTxd+xF2auj1rncF
+ tQsPNYdwTOUxYUkqWs2H4DG3kX/WhA0i4XCVJnite86Uq0ugHnzc7a2Ef7CX3W/RejA58XwsfjU
+ 9YCMHJxGOkdODcQ9lMbtb40tGxUClcQTVyZ3URkyquaRa30Bk+LCDjB/5/zdAPwuvWaWQp5OCO4
+ gratiSCHyLuQzOclmYK000sfOx1Sjytl7DKGMhsVFliLPm/o1b/RxLJcYv3mtVDyHVDadVzQKcc
+ a8FG2HY/lHu6AUiDJyIFcgv8pB3YA+EkV/1tYiwZbBrYZH17SSqW3wQ4w6PTG37kfVrqVfLl5Hz
+ cid4X72mnUWRrqsQuLzkvXtYXnpMx2GtXigt7iERLmsjpJIXEBwE/wev4Z2n6UOrLxApYjqPgSj
+ rWxvj//WZgBZ1UQ==
+X-Developer-Key: i=matthew.d.roper@intel.com; a=openpgp;
+ fpr=C267C309447FEB4F3F216DAC4D792405C8729004
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,257 +91,50 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Run the VRAM memtest on the last page of each usable VRAM region,
-including a separate kernel VRAM region, and keep the memtest BO in the
-region instead of the tile.
+Intel media IP is composed of building blocks called SCMIs ("scalable
+media IP"), where each SCMI groups some number of VD & VE engines
+together with some other common media facilities (OA, SFC, power
+management, etc.).  There are a number of places in the driver where
+programming or logic needs to determine which SCMI an engine belongs to,
+or which SCMIs are present; currently those places are using if/else
+version ladders to try to handle the different engine to SCMI grouping
+sizes (and in many places the logic used is incorrect, but happens to
+work for the time being due to the specific fusing configurations that
+have appeared in production hardware so far).  Overall the code can be
+simplified if we update the media IP descriptors to track how engines
+are grouped into SCMIs.
 
-The memtest reserves a kernel BO at the end of the main VRAM region of
-each tile. When the tile has a separate kernel VRAM region, kernel BOs
-are placed there, the reservation at that offset fails and the memtest
-does not run.
+Note that the specific term "SCMI" first came into official use in specs
+and architecture documents with Xe2, but the grouping of engines into
+higher level units existed even on the Xe1 days (sometimes referred to
+as "media slices").
 
-Reserve the BO in the main region with XE_BO_FLAG_FORCE_USER_VRAM and
-keep the CCS overlap check on the main VRAM of tile 0. Also skip regions
-smaller than the 64K BO, and check the last byte of the BO after the GPU
-clear.
-
-Cc: Matthew Auld <matthew.auld@intel.com>
-Signed-off-by: David Meriin <david.meriin@intel.com>
+Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
 ---
- drivers/gpu/drm/xe/xe_tile_types.h |  4 --
- drivers/gpu/drm/xe/xe_vram.c       | 97 ++++++++++++++++++------------
- drivers/gpu/drm/xe/xe_vram_types.h |  5 ++
- 3 files changed, 62 insertions(+), 44 deletions(-)
+Matt Roper (5):
+      drm/xe: Track # of media engines per SCMI in IP descriptor
+      drm/xe/oa: Assign OAM unit according to SCMI
+      drm/xe/gt_idle: Don't hardcode SCMI engines
+      drm/xe/mcr: Determine OADDRM steering from first engine's SCMI
+      drm/xe: Assign media engine logical IDs by SCMI
 
-diff --git a/drivers/gpu/drm/xe/xe_tile_types.h b/drivers/gpu/drm/xe/xe_tile_types.h
-index dea17282501c..8a077f259be3 100644
---- a/drivers/gpu/drm/xe/xe_tile_types.h
-+++ b/drivers/gpu/drm/xe/xe_tile_types.h
-@@ -100,10 +100,6 @@ struct xe_tile {
- 		 * Only main GT has page reclaim list allocations.
- 		 */
- 		struct xe_sa_manager *reclaim_pool;
--#if IS_ENABLED(CONFIG_DRM_XE_DEBUG_MEM)
--		/** @mem.memtest_bo: VRAM overlap check BO */
--		struct xe_bo *memtest_bo;
--#endif
- 	} mem;
- 
- 	/** @sriov: tile level virtualization data */
-diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
-index 66b02a73b885..e26a7c592ef9 100644
---- a/drivers/gpu/drm/xe/xe_vram.c
-+++ b/drivers/gpu/drm/xe/xe_vram.c
-@@ -471,40 +471,47 @@ static void memtest_bo_cleanup(void *arg)
- 
- int xe_vram_reserve_memtest_bo(struct xe_device *xe)
- {
--	struct xe_tile *tile;
--	u8 id;
-+	struct xe_vram_region *vram;
-+	unsigned int index;
- 
- 	if (IS_SRIOV_VF(xe))
- 		return 0;
- 
--	for_each_tile(tile, xe, id) {
--		u64 vram_size;
-+	for_each_vram_region(vram, xe, index) {
-+		struct xe_tile *tile = &xe->tiles[vram->id];
-+		const char *region = vram == tile->mem.vram ? "" : " kernel VRAM";
-+		u32 flags = XE_BO_FLAG_VRAM_IF_DGFX(tile);
-+		struct xe_bo *bo;
- 
--		if (!tile->mem.vram)
-+		if (vram->usable_size < SZ_64K) {
-+			drm_info(&xe->drm, "Tile %d%s: Too small, skipping VRAM memtest\n",
-+				 tile->id, region);
- 			continue;
-+		}
- 
--		if (tile->mem.vram->io_size < tile->mem.vram->usable_size) {
-+		if (vram->io_size < vram->usable_size) {
- 			drm_info(&xe->drm,
--				 "Tile %d: Small-BAR system detected, skipping VRAM memtest\n",
--				 id);
-+				 "Tile %d%s: Small-BAR system detected, skipping VRAM memtest\n",
-+				 tile->id, region);
- 			continue;
- 		}
- 
--		vram_size = tile->mem.vram->usable_size;
-+		/* Place this kernel BO in mem.vram, not in kernel_vram */
-+		if (vram == tile->mem.vram)
-+			flags |= XE_BO_FLAG_FORCE_USER_VRAM;
- 
--		tile->mem.memtest_bo = xe_bo_create_pin_map_at_novm(xe, tile, SZ_64K,
--								    vram_size - SZ_64K,
--								    ttm_bo_type_kernel,
--								    XE_BO_FLAG_VRAM_IF_DGFX(tile),
--								    0, false);
--		if (IS_ERR(tile->mem.memtest_bo)) {
--			drm_warn(&xe->drm, "Tile %d: Failed to reserve memtest BO\n", id);
--			tile->mem.memtest_bo = NULL;
-+		bo = xe_bo_create_pin_map_at_novm(xe, tile, SZ_64K,
-+						  vram->usable_size - SZ_64K,
-+						  ttm_bo_type_kernel, flags, 0, false);
-+		if (IS_ERR(bo)) {
-+			drm_warn(&xe->drm, "Tile %d%s: Failed to reserve memtest BO\n",
-+				 tile->id, region);
- 			continue;
- 		}
- 
--		drm_info(&xe->drm, "Tile %d: Reserved memtest BO at offset 0x%llx\n",
--			 id, vram_size - SZ_64K);
-+		vram->memtest_bo = bo;
-+		drm_info(&xe->drm, "Tile %d%s: Reserved memtest BO at offset 0x%llx\n",
-+			 tile->id, region, (u64)vram->usable_size - SZ_64K);
- 	}
- 
- 	return devm_add_action_or_reset(xe->drm.dev, memtest_bo_cleanup, xe);
-@@ -512,28 +519,30 @@ int xe_vram_reserve_memtest_bo(struct xe_device *xe)
- 
- void xe_vram_free_memtest_bos(struct xe_device *xe)
- {
--	struct xe_tile *tile;
--	u8 id;
-+	struct xe_vram_region *vram;
-+	unsigned int index;
- 
--	for_each_tile(tile, xe, id) {
--		if (tile->mem.memtest_bo) {
--			xe_bo_unpin_map_no_vm(tile->mem.memtest_bo);
--			tile->mem.memtest_bo = NULL;
-+	for_each_vram_region(vram, xe, index) {
-+		if (vram->memtest_bo) {
-+			xe_bo_unpin_map_no_vm(vram->memtest_bo);
-+			vram->memtest_bo = NULL;
- 		}
- 	}
- }
- 
- int xe_vram_memtest(struct xe_device *xe)
- {
--	struct xe_tile *tile;
--	u8 id;
-+	struct xe_vram_region *vram;
-+	unsigned int index;
- 	int err = 0;
- 
- 	if (IS_SRIOV_VF(xe))
- 		return 0;
- 
--	for_each_tile(tile, xe, id) {
--		struct xe_bo *last_page_bo = tile->mem.memtest_bo;
-+	for_each_vram_region(vram, xe, index) {
-+		struct xe_tile *tile = &xe->tiles[vram->id];
-+		struct xe_bo *last_page_bo = vram->memtest_bo;
-+		const char *region = vram == tile->mem.vram ? "" : " kernel VRAM";
- 		struct dma_fence *fence;
- 		bool overlap = false;
- 		int i;
-@@ -542,7 +551,7 @@ int xe_vram_memtest(struct xe_device *xe)
- 		if (!last_page_bo || !tile->migrate)
- 			continue;
- 
--		drm_info(&xe->drm, "Tile %d: Running VRAM memtest...\n", id);
-+		drm_info(&xe->drm, "Tile %d%s: Running VRAM memtest...\n", tile->id, region);
- 
- 		/* CPU write and readback first and last byte of the last page */
- 		xe_map_wr(xe, &last_page_bo->vmap, 0, u8, 0xA5);
-@@ -550,16 +559,16 @@ int xe_vram_memtest(struct xe_device *xe)
- 
- 		val = xe_map_rd(xe, &last_page_bo->vmap, 0, u8);
- 		if (drm_WARN(&xe->drm, val != 0xA5,
--			     "Tile %d: CPU memtest failed at offset 0 (expected 0xA5, got 0x%02x)\n",
--			     id, val)) {
-+			     "Tile %d%s: CPU memtest failed at offset 0 (expected 0xA5, got 0x%02x)\n",
-+			     tile->id, region, val)) {
- 			err = -EIO;
- 			goto unpin;
- 		}
- 
- 		val = xe_map_rd(xe, &last_page_bo->vmap, SZ_64K - 1, u8);
- 		if (drm_WARN(&xe->drm, val != 0x5A,
--			     "Tile %d: CPU memtest failed at offset 65535 (expected 0x5A, got 0x%02x)\n",
--			     id, val)) {
-+			     "Tile %d%s: CPU memtest failed at offset 65535 (expected 0x5A, got 0x%02x)\n",
-+			     tile->id, region, val)) {
- 			err = -EIO;
- 			goto unpin;
- 		}
-@@ -581,8 +590,16 @@ int xe_vram_memtest(struct xe_device *xe)
- 
- 		val = xe_map_rd(xe, &last_page_bo->vmap, 0, u8);
- 		if (drm_WARN(&xe->drm, val != 0x00,
--			     "Tile %d: GPU memtest clear failed at offset 0 (expected 0x00, got 0x%02x)\n",
--			     id, val)) {
-+			     "Tile %d%s: GPU memtest clear failed at offset 0 (expected 0x00, got 0x%02x)\n",
-+			     tile->id, region, val)) {
-+			err = -EIO;
-+			goto unpin;
-+		}
-+
-+		val = xe_map_rd(xe, &last_page_bo->vmap, SZ_64K - 1, u8);
-+		if (drm_WARN(&xe->drm, val != 0x00,
-+			     "Tile %d%s: GPU memtest clear failed at offset 65535 (expected 0x00, got 0x%02x)\n",
-+			     tile->id, region, val)) {
- 			err = -EIO;
- 			goto unpin;
- 		}
-@@ -594,7 +611,7 @@ int xe_vram_memtest(struct xe_device *xe)
- 		 * special attention to the l2 flush below. Currently that is
- 		 * hard coded to the root tile.
- 		 */
--		if (!id && xe_device_has_flat_ccs(xe) &&
-+		if (vram == xe->tiles[0].mem.vram && xe_device_has_flat_ccs(xe) &&
- 		    GRAPHICS_VERx100(xe) >= 2000) {
- 			struct xe_bo *scratch_bo_before;
- 			struct xe_bo *scratch_bo_after;
-@@ -680,13 +697,13 @@ int xe_vram_memtest(struct xe_device *xe)
- 		}
- 
- 		if (drm_WARN(&xe->drm, overlap,
--			     "Tile %d: VRAM bounds overlap CCS region! VRAM sizing is incorrect.\n",
--			     id)) {
-+			     "Tile %d%s: VRAM bounds overlap CCS region! VRAM sizing is incorrect.\n",
-+			     tile->id, region)) {
- 			err = -EINVAL;
- 			goto unpin;
- 		}
- 
--		drm_info(&xe->drm, "Tile %d: VRAM memtest completed.\n", id);
-+		drm_info(&xe->drm, "Tile %d%s: VRAM memtest completed.\n", tile->id, region);
- 
- unpin:
- 		if (err)
-diff --git a/drivers/gpu/drm/xe/xe_vram_types.h b/drivers/gpu/drm/xe/xe_vram_types.h
-index 646e3c12ae9f..3a54d6a47e35 100644
---- a/drivers/gpu/drm/xe/xe_vram_types.h
-+++ b/drivers/gpu/drm/xe/xe_vram_types.h
-@@ -12,6 +12,7 @@
- 
- #include "xe_ttm_vram_mgr_types.h"
- 
-+struct xe_bo;
- struct xe_device;
- struct xe_migrate;
- 
-@@ -63,6 +64,10 @@ struct xe_vram_region {
- 	struct xe_ttm_vram_mgr ttm;
- 	/** @placement: TTM placement dedicated for this region */
- 	u32 placement;
-+#if IS_ENABLED(CONFIG_DRM_XE_DEBUG_MEM)
-+	/** @memtest_bo: Temporary BO at the end of the usable region */
-+	struct xe_bo *memtest_bo;
-+#endif
- #if IS_ENABLED(CONFIG_DRM_XE_PAGEMAP)
- 	/** @migrate: Back pointer to migrate */
- 	struct xe_migrate *migrate;
+ drivers/gpu/drm/xe/tests/xe_pci_test.c | 11 +++++++
+ drivers/gpu/drm/xe/xe_gt_idle.c        | 60 ++++++++--------------------------
+ drivers/gpu/drm/xe/xe_gt_mcr.c         | 24 ++++++++------
+ drivers/gpu/drm/xe/xe_gt_types.h       | 10 ++++++
+ drivers/gpu/drm/xe/xe_hw_engine.c      | 43 ++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_oa.c             | 58 ++++++++++++++++++++++++--------
+ drivers/gpu/drm/xe/xe_pci.c            | 29 +++++++++++++---
+ drivers/gpu/drm/xe/xe_pci_types.h      |  7 ++++
+ 8 files changed, 168 insertions(+), 74 deletions(-)
+---
+base-commit: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0
+change-id: 20261204-engines_per_scmi-e0ebd2aa3289
+
+Best regards,
 -- 
-2.43.0
-
-Intel Semiconductor AG
-Registered No. 020.30.913.786-7
-Registered Office: Kanzleistrasse 18 , 8004 Zurich, Switzerland
+Matt Roper
+Graphics Software Engineer
+Linux GPU Platform Enablement
+Intel Corporation
 
