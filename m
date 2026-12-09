@@ -2,152 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AC1606A325
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 17:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB0D606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 17:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hC1VtMTO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kIwv6Jg7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B089810EC45;
-	Wed,  9 Dec 2026 17:48:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1F1710EC47;
+	Wed,  9 Dec 2026 17:48:26 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 18B0310E962;
- Wed,  9 Dec 2026 17:48:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38BA410EC3D
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 17:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796838495; x=1828374495;
- h=date:from:to:cc:subject:message-id:reply-to:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=hdZ0DEzqu62Rpjrjh2E4I6PWBFcZclKvEknu45gcduk=;
- b=hC1VtMTOPoxsXA1hkORD5/7T5AFbgjgGDxwf0k28w+J8GMGon4u7fB2E
- 7MS/wN0Eo+KzVKxMiQhbZ1MmsI7SBhz6j+g+LyFDQGjjbhhIkujPDxxXK
- 9/euvgE1iNEuFJ4IB06SHBckzxq/AJBh6n497W+MdhMhALBdUQwWjRizX
- N1IFw/by41gY0U0oF7tHWBf0qQnn3slZfA6bt0NIttWX9FGftss0uE67K
- Q/TGgt7kW/OHQED/X6NQAxBAAh/P/Cor+Mr90cSk+MA2m6rUUDdo5x/TY
- CBIaONlVjXMv9EE8wrMnm2UfyAH3gjxAfhhF2K2PO8E78PA6YVHOTJ66/ A==;
-X-CSE-ConnectionGUID: 2dLRIjn6QWurBreeZJ+BQw==
-X-CSE-MsgGUID: HHfgWBiGRjWht1AOOx0LVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="325405"
+ t=1796838500; x=1828374500;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=q/TPr8HlGDiKmaxQp74AMy1XJZLki74qIhDZpTV70eU=;
+ b=kIwv6Jg7auIN4oFQoJXk5Agzp3eaB3H0URs2WNKpQb2XQqGCN8q2nIQ/
+ AOYi6c9dtn+pFv1zG55Mhhxz9OS7r1s7Zdr17fI2U+QJaYPmksPbTeVJY
+ OANp8hAowynDzBcITmkzLIX5REaIR/zjIH3660RAYieyN/GTjhFcYOsHL
+ g1DU3EAi1uOLrhPK5XKD34OKulc4EhMtiu7tlglnLvniM11EDistdCOKJ
+ 57TLWaF26yOqgqMzQU4Q7HW4q0iWzlH14lThW+M7+Gb8O7K55pd9fA5Fo
+ iyzHaRPxk3CFZn7/5STo4zijnwrKE9Q7iIW5c6v6AaY0EsNh0YN6bZ4/U A==;
+X-CSE-ConnectionGUID: NfNWSbjWQMODy0n5BXSBVQ==
+X-CSE-MsgGUID: QrX1n9xDSUmibhd094/HRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="325407"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="325405"
+   d="scan'208";a="325407"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  09 Dec 2026 09:48:15 -0800
-X-CSE-ConnectionGUID: ui/hhyrgTrOdWSpo3Ke3ow==
-X-CSE-MsgGUID: Tr0phCl3Qn21Maaga/5n+g==
+X-CSE-ConnectionGUID: HDxFd2PSR6i+ANaw7NNPIg==
+X-CSE-MsgGUID: 8IHkEJY/ThGgBpSfryhrCQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15495417"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+   d="scan'208";a="15495418"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 09:48:14 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 09 Dec 2026 09:48:15 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 09:48:14 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.57; Wed, 9 Dec 2026 09:48:15 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 09:48:14 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.37) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 09:48:15 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.23) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.57; Wed, 9 Dec 2026 09:48:14 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=giEVJN1TNUinW6R/XkAn1BxtLlhhChQeRqWuo+i6fyrvzRtMxy8Vh8XsZY6EUXAvqc0zhVBwcduTU2i4gBhyP9fXHAmhaC8ZIHvVpCtX3gE4NMO6BauBIKVGz5fEdl10KsKBja2NqzxaIz4zigJ/P2gk2qz64a8/wGkXeQSb+o6ElEkff83BymJu1FTfudCxP0hnk/G8xK7hLuwmoFh0Qmc3wpq0MRoBvcnNqv1WIfIiKIzUKVG5Cr0m/T5MpdFvRl/CCfGCekXYKLjtsffarnVcJj6lvRQyzSVxUtjavz1Wi7CF+pdXy/o91UHZqfKIsWvKGA364VPOEje4XMXF/g==
+ b=R0fdKlYdgqjKiT6HCiw8jEHn2Uo3pmUPCJXi3dXW1OCAARXht+cXnb+np98y3xTX+Z7h4Y4gkLKbe5Qt9lPlgVh7k8GkX8/Es6zyOeWvd4Uxd/Yr0Fz2YWoAO0y5EdyaNImpL8qJSJNX4CFTEWNMfnn0/yefLb+Xuw7Mf4uoOKcO3YcxTMgZ/zNnJUo9pd6j3uYrxhKCokITeo32N64unfitKjXQljxfTSRfxsEDYx8LGmnTJUrb18ndKP72/Z68UNom/FMxLseDpPZLLHuRLe3Vxa1B3LrxufsU3aP3R7YR+lZoOGBYW1sJ76h9ZpRHa9dMLbvZyx6DFDWNTQsvnA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rKy8ayCku6/aK4X/f5mx4yqLFW5YM46ziyfglNySQ+8=;
- b=TLDw8T+yQ5ZTskivObQ05AZozRcaOh1+V6C8AQtuIS+Fy7IlM36RII0HFK2bbxtv/wUxys6Ixn53qlJGEXmmTdIjxmVrfv4yaDWS58IzbaYGll8ComKHSpEFMfW+MMNTeyuEinqtCmAa6EO0pBBGDFCwP8LqlUAj3ls1MUw5wccFchyW8ViTZguPXvatJeuEcuk4z1KUUxfee1NcBKiVo2IIOkChTlsG/Y+qvwOn45A2q42N2U5fgWx4YGDmfBhBfDR6iuZ/ZXCaAyouEISbqH/Uv+xil8GsNNV8VQQG0Qbbg9WAFk2MeaufqU190TKilh5UZNM71q2d7mfjmqK/PA==
+ bh=uwBTZ1lCRAo5JRsUJ4doMTYLxWlvXuFLqA6DrHvQ/l8=;
+ b=THg4ql2ASWwPKXqdWLpd6tGa8udQCvg8TxhvP3v+yc/0/qbys2twg4IPbuQCcJWsP68hRIcaSfriucazDDLuFDSVmnSJeObXENJakqmkXLZsS8Kocb19+ZtREMSQjSLmEGKQuQxXLnwWyWJC+y6tfc9YNVPbxJCd+FxwcuH0eNo4bmZ4NVkQEYJhmKLtlDNPl50FuZJ0Yb8WQyilx7ZBs+FfORM50Z1t72aQqptbSghJdfgnMa3Q8rF7OtmClcMMbGoPJpqtzgj6tgVoqv0ruZ5BzoO0tUYudFCwALxEshfrJnt9Al23YSJ9WW4DanhOkC52zmcn5DLHk5/zPQgV5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
- by BL1PR11MB6001.namprd11.prod.outlook.com (2603:10b6:208:385::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by CH3PR11MB7844.namprd11.prod.outlook.com
+ (2603:10b6:610:12a::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
  2026 17:48:10 +0000
-Received: from IA3PR11MB9273.namprd11.prod.outlook.com
- ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
- ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%4]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
  17:48:10 +0000
-Date: Wed, 9 Dec 2026 19:48:04 +0200
-From: Imre Deak <imre.deak@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH v2 12/13] drm/i915/ddi_mgr: Handle DDI pool system
- suspend and resume
-Message-ID: <axmUVFjj4m9VFxOR@ideak-desk.lan>
-References: <20261207192418.1584765-1-imre.deak@intel.com>
- <20261207192418.1584765-13-imre.deak@intel.com>
- <sashiko-outbox-255394@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-255394@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-X-ClientProxiedBy: GVZP280CA0018.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:150:272::10) To IA3PR11MB9273.namprd11.prod.outlook.com
- (2603:10b6:208:573::17)
+Message-ID: <cc6af85c-d36c-4664-9c55-2084d0ac14b0@intel.com>
+Date: Wed, 9 Dec 2026 23:18:02 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 14/15] drm/xe/pcode: Read the pcode version as defined in
+ the PMT telemetry
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: <anshuman.gupta@intel.com>, <michael.j.ruhl@intel.com>
+References: <20261203201003.2301159-17-rodrigo.vivi@intel.com>
+ <20261203201003.2301159-31-rodrigo.vivi@intel.com>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <20261203201003.2301159-31-rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0302.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:21e::19) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|BL1PR11MB6001:EE_
-X-MS-Office365-Filtering-Correlation-Id: e2cb3dc2-5d0f-43e3-8edb-08df561c96c7
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|CH3PR11MB7844:EE_
+X-MS-Office365-Filtering-Correlation-Id: 78d4a8d0-98b2-4acd-0970-08df561c970e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|366016|1800799024|11063799006|5023799004|4143699003|261009223027099003|3023799007|13003099007|18002099003|22082099003|261026121527099003|261021121427099003|56012099006|261102123227099003|261026135527099003|261022105027099003|261026140227099003|261026130827099003|261021135927099003|261022115727099003|261028144727099003|261022113327099003|261021133027099003|261022075727099003|10067099003|261021130227099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: Km/R24y8KFn+FRU/TPhgMaeCv67PUhAqXyLih/AmU4W4srCjQVbBzHFPu2x8pcmzpjx0yJuzzQATKKDASA5yHTl65rr8pSYtsSKuBYmDSY1Dux/IXVTCa8DHm6hOqR9cil6OS2r8kcr++753CDRUCmbfUu+fl3+JbfldPfUgAwwHNmxrF6C26X7XBM24BIUe+Nz0NzqehSp5zjM4fJrYxao4erdfDJiJTDffWih7nIjILny/P6cVPqXAejciVGcfmPQ6Wvk6ioOd4k0byQ6uIxcu75aCi0dhLRAdLN7UO+/99KR4M4xHHZbIQi+yjsyi39Cc1ijE5SJu76NJQpwf0eYM0cMYYfqZp4oGP4EpdN/SnSND2imKD3EwWkEuW4rxNA/4VmoQjf6BYZYNR2Nwp3Noa0PQEOxKLwnP4+NbCmGF7xmtnYFAjvrsLSJ8CY+NVBPhu7ay/tP3fju+fs2xwL9eEzo437UVvTrGlhN6l8UrHlDV5gqadhU/YSiDoknbQjNrDE4omKp3NaflNg3uxqXR/rY0143y3+ZWsLHUmDTlPrr1rgR50HVC0T+3AcdYvd9FIJhmb2IYYUjDPbbUficWMQuQ0AHP158Vih00yc8=
+ ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|56012099006|261026140227099003|261022075727099003|261021121427099003|261022113327099003|261028144727099003|261022105027099003|261022115727099003|10067099003|261026121527099003|261021130227099003|261021135927099003|261026135527099003|261021133027099003|261026130827099003|261021123027099003|261102123227099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: ePQ6fr8FJJWbJnKzN3HHJ+zbLw5r7kSJDzAH9LYv4CTLKMlywecl2mFrA5B6srvN2boiB3hqITZ/C1QR6jFw12XgoE8OlAspxl+uJPmDVfCQwveHIvaSQeb6AU66yYGaO30O2p2SOSUr4LJvlLuffsB961e+qsU2DooMJI8bdL0VNXrahrBfn36fYHcMc4O+YJTQa4bfmZWFwTu7llc5XzFx9xBeaRy65LK6vimFj4kOBTZpqdwl+pKzvxwyP5fCcCH1H56+mXwQ56fnR8pdNru+rM1rbZpq1+9hoynAjaC2EQkQMgsL8oNqi263SAC9C7kUNqAW7Cb5JDtrXs36v7pbMFcRsmjAWM9HyqYu2h+T6JGFdI3tZwjQA/cJ1njFU6eUjeNuOcazWp2S8/SUUso8n0KKY9/YAbqJ6WFdnzDmSNlpVZS2QAthJFIWWUQC4e8aNo+qe4ertoFfNg8GYxZnwT2pPnCdcfB/jj3ffNn+b4zub4HE9XYvBHGtt4OcxkHXRtldjzM/zol5y+xbS1GFcp/J+/CowEQFMPh+3zKe3FGTovp14CCMrNqYx43w/+wbQEFZ5MkhomQXA93YNrQqAhOgjMKIiKtFXGY1A+ngxzNsEV2JKS8Ia5RD9ZWAAx3Tmk3UaYEqFdYUr38VNxS9YrOiPk9PsaS4AaBIi/Q=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(11063799006)(5023799004)(4143699003)(261009223027099003)(3023799007)(13003099007)(18002099003)(22082099003)(261026121527099003)(261021121427099003)(56012099006)(261102123227099003)(261026135527099003)(261022105027099003)(261026140227099003)(261026130827099003)(261021135927099003)(261022115727099003)(261028144727099003)(261022113327099003)(261021133027099003)(261022075727099003)(10067099003)(261021130227099003)(261021123027099003);
+ IPV:NLI; SFV:NSPM; H:FT1PR11MB960200.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(56012099006)(261026140227099003)(261022075727099003)(261021121427099003)(261022113327099003)(261028144727099003)(261022105027099003)(261022115727099003)(10067099003)(261026121527099003)(261021130227099003)(261021135927099003)(261026135527099003)(261021133027099003)(261026130827099003)(261021123027099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?mWkhYiKq3x4F1RUIFiXhEH9KkcTiVlNDHiEI8sPXyn8SPPSagwc3Qaggud?=
- =?iso-8859-1?Q?ir5uiaF9yNtPBGs/KPfQBLDs1gtMS04xL55tx1VLV0yxBi0c1crDnVIWo5?=
- =?iso-8859-1?Q?p0qNRA/SxOpaCPTx4MNw1jno3IAlgROJII0jsHeTmVt+ZdDddExb0tHmKR?=
- =?iso-8859-1?Q?kOk6SSkg+UkPLL8yGuLspfcspnNJvPo+5r1Pcsxoz3T5IR4QX6ergYkNEv?=
- =?iso-8859-1?Q?L8tuBunc/Kux3D4xNmtyZCfU9EXpGnAaQo8C04ck+GkbtM/RlqKoMeXWTx?=
- =?iso-8859-1?Q?osx6Brcqz/c4knt5MFRVgxhsPqOCFVuoit7bzB2sWCDWXI3Z+/jMaMFLbJ?=
- =?iso-8859-1?Q?Ao6kWCwo3yzHY4ReJhFQSjbNdxER2+r5UNDM/LoKaMdYufLqfeoFLvTW7o?=
- =?iso-8859-1?Q?0JYHjSyTWvnopdQxBlNV1KH9AVOf8TK7QlcnhsiZqE5hvR1QCElF2eNRwo?=
- =?iso-8859-1?Q?r5U43DdHUZcwLBrnKrIJ6I4EtVAqbYUzecc1mdjI83iVujNpvtuyVf+g4C?=
- =?iso-8859-1?Q?XogoDUd17JqLdPieQ0CXowgEZBIUjDTZAqXMPSvQKWj3t+3VNuXjjkfZBC?=
- =?iso-8859-1?Q?/Zm8EnmqIEK6YyraFPz3IXn+7kP1YyckL8H9UPL5zFAcroBuOM2fNlozd0?=
- =?iso-8859-1?Q?Np/XmiVqnevJ5nsYn0cEUDxoXHOltJsNSQOMLLFIjHYmKKCWbXweRs9BDx?=
- =?iso-8859-1?Q?ixBxjvjQorlRL7z2EXWcCUiCl4q2O2VLN2SAaLEl/wgEdHXz7m97FkiVmR?=
- =?iso-8859-1?Q?uAe8oY1T9niw0Gs2yoNJjemV1okllq92MAOvrUeFr1BVXNIxtndaiGxLK4?=
- =?iso-8859-1?Q?J2/V4wrs3FtUx3kDUpDKtphLRmb1chvam6MR6VMYdwh2LmqDFxYEL/FdSY?=
- =?iso-8859-1?Q?g/ixQQVV09OuPdSMHyGfGT/pq+FE2WM1t8hfBy09UO4JYnAle+mztJEvBD?=
- =?iso-8859-1?Q?BcG9c0fpyfRUrSB/zY+4583+qSC+hipdiwPlbiCrOng6s4lLmF+/x4w54x?=
- =?iso-8859-1?Q?IQijM1W5qBzsVImk3qWd4H9yASKOUaJz+JYSwxet54gYtgOf2jqk617crD?=
- =?iso-8859-1?Q?7BLuba1yGjZIoME3DuEpd8xSWYGWvPpzGav/Dw4PqjHUm0MnOAelqjJd8O?=
- =?iso-8859-1?Q?uZlWeqAdcSnCsk0aMeVUbG2CJu2Pf5SqBsWGdUGI40K7IDez+OKBoCQJ6o?=
- =?iso-8859-1?Q?mWA6Coea/AvZsapXYO966Y3wNu2DtXuijZqRlGsOSHXSlwHoEuiKVepdYX?=
- =?iso-8859-1?Q?zBH48tlM65uQHyTqmiJxCWhqunQEbiigyqWPewlJQ+Ki8mJLwPQ0tN8PMV?=
- =?iso-8859-1?Q?2Oyh9EYTpxtgm4F6KmLVIcSC6aNTdxVrP11v6XfdINwF9EjgLf5WbNuyy7?=
- =?iso-8859-1?Q?MZXUlk4neQ550lvTGfLPd82F0zNZ1R0OHgtNNiyK76FJd0NiIfYjnLilCT?=
- =?iso-8859-1?Q?MnCagErwGdx/h09Pp2lipCFQB2mqZK4UrnPJII5rAzW45OVaRhXMRcucc6?=
- =?iso-8859-1?Q?az8Mpiem5GhQzp1CtOjn7nsgrCNTVQD6Vxlm8ZiDAnZDjCfT9VdqOzF5SP?=
- =?iso-8859-1?Q?LIJOqET3X04KWfShm6QhzLU7uSHVntOmW3bL48ploKLN5lmhKKKGsr6pzj?=
- =?iso-8859-1?Q?5ppIgvhdVhtldYSLv313juuTJoAKCtYsAb7uqDSrvMgwVS23fk1CTKJ3Cf?=
- =?iso-8859-1?Q?sjPtG9XbhaZL0hYGwsi05+4SvaeXitWrcoMgDlykCW1+iehRc8SnkG9Ys5?=
- =?iso-8859-1?Q?Z9XoS7cgx02P+Ltdq22eUsfxgjnwDkK5V9PqWZjTHH65t3Qz1OHDJI9Sxn?=
- =?iso-8859-1?Q?pGq5JZS7Bg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: kM1aip/CeAkNua6THMdfhdkeW0+pW6Q1kTOfWV8gFGOragdp1Egub5gQlhPfO2Pa3/hsTePdqTZhhqY5TF4v39zQupth75nHIUOQQ9hi0UjOEkPFcDEbiboDKWdiD2Ks3CSCks1Ko7VZbay8jR46vfr9kEElVj1APUXNvQfialOncXZ26IlxwWc0eUNt61GfLUNK7lpmmcsDRzGqrwlJiEFIPlBGk1BoX982HMe7HMDp8B05AU+vxixoFowtNrk7VQAKNqDHrT4/yPxjLXDRJaB/otUJsMFq8hq3gMyrB8AEpmqaWkKPpocLuea0Wt+VeLTkZNj0bWnn7lCmsCGrzg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e2cb3dc2-5d0f-43e3-8edb-08df561c96c7
-X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZGdsQ1ZhOHFMQ0FUMGVHVGQ5dW9xM3ZXZW56ZzJQTlhmcHI1VkQxVjRtZDBK?=
+ =?utf-8?B?cXBkYjlNMzN4VUV1dzl3THdSV1hVVDZxRE9iN0E3U3lQUVFyZ2h4MzI2KzQ4?=
+ =?utf-8?B?UlF1bmFBdGg1azRpZS8vS1o1eHJka2czL3JKczNlcXV2RDVtYXhnOFFJMEpj?=
+ =?utf-8?B?a0ZVanBtTlhsNW1EUXdVNUlIVWc1RzJzSGJpN1hiTHpHcGtGNnpBRjYwcU9T?=
+ =?utf-8?B?MGpOSWFDL1ltRWNHcUExR1ZpdFo5MjQyNHBJUThqV01Dd0JpVVJFY002R2lY?=
+ =?utf-8?B?L2M0bGdkM0tvVU5xK3NvUnBiYkVmNTFDRnRvVVpIcmh6Y3UwVlNwdHV3SWY2?=
+ =?utf-8?B?T1hxbm5kYVY0NHZsSkhjY1hMVXVmVkp5cnZwZDJqRHh4U00yN1FpTldUOThR?=
+ =?utf-8?B?blRRNnFSc1FzU0VBdUU2NHNpejVwTnZSckxLNW1vZ3piTllYUlk1WGF5OW1S?=
+ =?utf-8?B?OWpraHlPYytRN3kxQXduNW1pZTRIY3h3cTdtMGtaOWJJbDJBTWY5U3luaVVt?=
+ =?utf-8?B?bjFscHJjMG1YdmFGMzBsclB6cENaeTE0ekw0UWxSZ0V6Qm9oRUtrcTN3M08v?=
+ =?utf-8?B?UE1GS0ZTWnorN1YwbGZScEhUUXpQb2NoY1ZpdlNuSVZYMTJ0aFc2ajNqQloz?=
+ =?utf-8?B?RU9GVHZ2S2srTzdGYVBGS1ViZGtmZmwzVjdoRW1VSkx0T1JPU25MT0hHeVc4?=
+ =?utf-8?B?OGoxdmc4RXJwWEs4VWJFZExyUCtybjRVL25WQ1ZqdFczZmMvbnE3TjliMlFV?=
+ =?utf-8?B?bC9sdHhOc1QyYlkwY21DVXdGTm9rd3ZVZnpFWWI1OGxLUVJCVjI5TGhMQnFY?=
+ =?utf-8?B?RW5Vdi90aWpYV0wwbmhLRWJQOUJmamRMcnhQN2tJZFVuQ0xQS2piclBmd1FP?=
+ =?utf-8?B?MDJHTnNodjhQT3R2ZjBzT2hCbExzSFRoYnE2MWYxdXR6YmdZZ0lFZThiWXR1?=
+ =?utf-8?B?MFpZTFN0cXBPWHJuTWgyWU5MZ3lYcmRMNFc4NWJteTh6ZHZCUXQ2b2ZLVVZ4?=
+ =?utf-8?B?M2ZwL1Q4aXBHYS9leXo5eFpGTityVGhxT3FiNXJvSGcwa1VicTcwUWJtNlhn?=
+ =?utf-8?B?Nm1TR1ZndEdNcWhmTllFRzVRQm1TemZzNGZXVVVTMzVPYTNBeW1PMVpoemNQ?=
+ =?utf-8?B?bG96V3JYdjgyclFyRmI3bGp3aUNxMHM3YjRIUDZLNmJ5aS91SytiZFJ0Q2VH?=
+ =?utf-8?B?dVdUaWVjcTlERnZESGQwM1c1SjFGdXJZUUlIeFhwbllUZ0FNV3VQeWUxN3lw?=
+ =?utf-8?B?Mis1RjM1NEQ1V3pYMkhMYW9GTjB2djM2SkhkVU82Q29aWFhrNXo1T0FUVjdu?=
+ =?utf-8?B?cE1OODBwdUpqejZ4bTRZVXlETHN0NlFoenF2emhxcmtWdGsxVzJuby96WG1K?=
+ =?utf-8?B?RzRON2FybEVyNGVKTFQ0K0ZIYTNabGxja24vSE84aHlrVlFSdWN6cG5kMVk0?=
+ =?utf-8?B?dlMvNnBsQTN3L1QzdEtPMFBrajkzd1kwR0RQby9zbG5EMkxQZXNid1Qzcnlq?=
+ =?utf-8?B?VCtDSm1WbWpJUUhYY1ovV2wvUUFqK0E2eEc0cnZuTExBWm9SM1Y5QjZJbUlT?=
+ =?utf-8?B?cTBuMVZ6SXVhemZlaUNaaVIvSm5QZWo3eGF6bzFjUnRGWUVWbDdXbUhmanE4?=
+ =?utf-8?B?YXFBVTl0UmNQb1doZ3hUOExjMXN0SGFnWWh1Z1NZOXFaY2drWVd2TUQ0UFg2?=
+ =?utf-8?B?aE4yU1hQKzU3dGN1bFBYc1Z5bEdtdk9qZC9LbnQ3QzZqUE5jR1Z4QVRCK1Ex?=
+ =?utf-8?B?WC9MeUJvSlFqWEx6My8weHJsSkZUTWVXY3dQYlo1WDgzRTlTQlhOaHE3Wnp6?=
+ =?utf-8?B?T0hGRzQxZHF6T0NmKzBtbVFLMUM4SitCQncwemR1VWVnamxnUlgyUVVENSta?=
+ =?utf-8?B?bTFOWkZxbWVRRmFDTkx6Z1k3emlmcERrckVWZ2hoRFRkUXFEQ1NUeTZiYzVJ?=
+ =?utf-8?B?bXFHQTVXZ0pFYnlBMExFK0pRQXhTUkY0aTh0QW1pSFBmNzFnQXBmWVZGZm9S?=
+ =?utf-8?B?L3VzWVdMYzByejZUaEpucUVDM2JYa2ZuMmJ0WUJJWS81aTlzamtrVW44VG5p?=
+ =?utf-8?B?RmVXWTEwdlE1Z00vS08zSzVRZUt2NHJCbC9UK2ZIbzJKbHpKM3hmdmtwL0k1?=
+ =?utf-8?B?NklFcHVIRTVaZ3kzQjJsYVRuMzVRK0l2QmdnMnJuV0VXdEFNd0ZmZExPWU9i?=
+ =?utf-8?B?eDRkeE53M2l1Um1GRzUyZ1NSNFE1YmpKTWVxN09KdFV0WVZLRzZWcExzUmM0?=
+ =?utf-8?B?bXdnZ3gzWTB2NEMzMlRvOUpBSWxBNVZZc0RKZ0xXNUFjczV1ekp5TXRORXg5?=
+ =?utf-8?B?WlNKekxkVVdTWS9tU2NHYndlcDhIR1l5azZmUzdSdmxFM3g4aEpydz09?=
+X-Exchange-RoutingPolicyChecked: jPSh8PD8zIrSgj9FP4F4vPQWkN9F8JOl8qFACzGN+lYJhWML77xMahnPmcYiGgfWDg4mPxvsQ+SlHKs3427SRBxWPBvUmWOx/Y1CI1xNUxxQl8TaTMm7pLnLrpEOsIWMEn83VJ/dBZBKVg3vJzk3kX2Z5/7ZyflG7IWbyfEV/qc2ymQ95Oqyd4aRBgcfGfST0u3h7YwNkzZNmAz3Mnl0j5l6YQHmx/0Yuee8E6TpUhW5GqV4YN9t9vjMGQ32HaDIhEOEgoQsb5XeX+NFdgVh0LzVR1Naug+1yG3JcSpnqLYP7Opa46WF2IFT03L2wEXLJkmSyuliPwrKBX7n6ZygnQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 78d4a8d0-98b2-4acd-0970-08df561c970e
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:48:10.0523 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:48:10.6214 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8JtiZPK8s9nR2BX4Lr4Jc/ltIe/gk3xtr9UGqfageCNXzT5GZsWEG8ZOXXFWMqDbJZPdtpPtSn6tgLrFZ/3G0Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB6001
+X-MS-Exchange-CrossTenant-UserPrincipalName: mF/TlIhwoPWDo5rjbo5fQzMnE34BgwmUOCkkuhLI9CvTS+hIULkGHuNMcRzcxcO68IT97whq/zuyCeNY8yb+dw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7844
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -158,195 +164,149 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: imre.deak@intel.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 11:35:34PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] drm/i915: unavailable DDI connector aborts
->   __intel_display_driver_resume()
-> - [Medium] drm/i915: stale or clobbered lane_reversal in
->   resume_ddi_resource()
-> - [Medium] drm/xe/pm: direct_complete skips intel_ddi_mgr_resume() on
->   integrated GPUs
-> - [Low] drm/i915: intel_ddi_mgr_resume() called directly outside display
->   code
-> --
-> 
-> commit c61dd74e3d1a175533ff3203fabe1b253c8e30d5
-> Author: Imre Deak <imre.deak@intel.com>
-> 
-> drm/i915/ddi_mgr: Handle DDI pool system suspend and resume
-> 
-> This commit adds system suspend and resume handling for the dynamic DDI
-> pool, disconnecting HDMI DDC proxies on suspend and rebuilding legacy DDI
-> routes, HPD sources, and encoder state on resume.
-> 
-> > diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-> > index 5c8f985ff3a60..35924f8facfdb 100644
-> > --- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-> > +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-> 
-> [ ... ]
-> 
-> > +static void resume_ddi_resource(struct intel_display *display,
-> > +				struct intel_encoder *encoder,
-> > +				const struct intel_ddi_route *old_route)
-> > +{
-> > +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-> > +	struct intel_digital_port *dig_port = enc_to_dig_port(encoder);
-> > +	const struct intel_ddi_route *new_route = &mgr->route[encoder->port - PORT_TC1];
-> > +
-> > +	encoder->devdata = intel_ddi_mgr_get_devdata_for_ddi(display, encoder->port);
-> > +	dig_port->lane_reversal = intel_ddi_mgr_encoder_has_lane_reversal(encoder);
-> > +
-> > +	if (mgr->enabled && old_route->mode == new_route->mode &&
-> > +	    old_route->phy == new_route->phy)
-> > +		return;
-> 
-> [Severity: Medium]
-> Can this set a stale dig_port->lane_reversal on a reassigned DDI, or clear
-> boot-detected lane reversal after S3/S4?
-> 
-> intel_ddi_buf_disable() clears only DDI_BUF_CTL_ENABLE during suspend,
-> leaving DDI_BUF_PORT_REVERSAL latched in DDI_BUF_CTL(port).  On s2idle
-> without DC9, intel_power_domains_suspend() skips display core uninit so
-> that bit survives suspend.
-> 
-> If configure_ddi_resources() then reassigns the disabled DDI to a legacy
-> PHY whose VBT has lane_reversal cleared,
-> intel_ddi_mgr_encoder_has_lane_reversal() still reads DDI_BUF_PORT_REVERSAL
-> without checking DDI_BUF_CTL_ENABLE, breaking DP/HDMI link training.
-> 
-> Updating dig_port->lane_reversal before the unchanged-route early return
-> also clobbers boot-detected lane_reversal with false after S3/S4 resets
-> DDI_BUF_CTL to 0 when VBT omits the flag, even if the DDI stays on the
-> same legacy PHY.
 
-This will be fixed already according to the fix for the lane-reversal
-related issue described in
-https://lore.kernel.org/intel-gfx/axl9_-v7_wFF_sd7@ideak-desk.lan
-
-> 
-> [ ... ]
-> 
-> > +static void resume_ddi_resources(struct intel_display *display)
-> > +{
-> > +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-> > +	struct intel_ddi_route old_route[INTEL_DDI_MGR_NUM_PORTS];
-> > +	struct intel_encoder *encoder;
-> > +	int err;
-> > +
-> > +	/* Only normal resume gets here, with HPD masked by IRQ postinstall. */
-> > +	memcpy(old_route, mgr->route, sizeof(old_route));
-> > +
-> > +	err = configure_ddi_resources(display, old_route);
-> > +	WRITE_ONCE(mgr->disabled_ddi_mask, 0);
-> > +	if (err)
-> > +		fallback_to_alt(mgr);
-> > +	else
-> > +		mgr->enabled = true;
-> 
-> [Severity: High]
-> Does rejecting an unavailable pool connector here abort
-> __intel_display_driver_resume() for all displays?
-> 
-> When a route changes or fallback_to_alt() runs, a previously active pool
-> connector (such as HDMI) fails intel_ddi_mgr_connector_available().
-> __intel_display_driver_resume() restores all pre-suspend CRTCs in one
-> atomic commit, and intel_digital_connector_atomic_check() returns -ENODEV.
-> 
-> Because that commit fails as a whole, intel_display_driver_pm_resume() only
-> logs the error and drops the duplicated state, leaving every CRTC disabled
-> after resume, including unaffected outputs like an internal eDP panel or
-> working DP display.
-> 
-> Detaching unavailable connectors (and disabling CRTCs left without
-> connectors) from the duplicated state before committing would let the
-> remaining displays restore.
-
-See the initial and restore modeset related parts in
-https://lore.kernel.org/intel-gfx/axl9_-v7_wFF_sd7@ideak-desk.lan
-
-> [ ... ]
-> 
-> > diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
-> > index 017871b9aaa2d..fb78a743fb633 100644
-> > --- a/drivers/gpu/drm/i915/i915_driver.c
-> > +++ b/drivers/gpu/drm/i915/i915_driver.c
-> > @@ -54,6 +54,7 @@
-> >  #include "display/i9xx_display_sr.h"
-> >  #include "display/intel_cdclk.h"
-> >  #include "display/intel_crtc.h"
-> > +#include "display/intel_ddi_mgr.h"
-> >  #include "display/intel_display_device.h"
-> >  #include "display/intel_display_driver.h"
-> >  #include "display/intel_display_power.h"
-> > @@ -1243,6 +1244,12 @@ static int i915_drm_resume(struct drm_device *dev)
-> >  	 */
-> >  	intel_irq_resume(dev_priv);
-> >  
-> > +	/*
-> > +	 * TODO: Move this to display code, keeping it before
-> > +	 * drm_mode_config_reset().
-> > +	 */
-> > +	intel_ddi_mgr_resume(display, false);
-> > +
-> >  	if (intel_display_device_present(display))
-> >  		drm_mode_config_reset(dev);
-> 
-> [Severity: Low]
-> This isn't a bug, but calling intel_ddi_mgr_resume() directly here and in
-> xe_display_pm_resume() pulls display/intel_ddi_mgr.h into core i915 code
-> and duplicates the intel_ddi_mgr_resume() plus drm_mode_config_reset() pair.
-> 
-> Both callers already run those two calls back to back at this site, so
-> wrapping them in a shared display driver helper in intel_display_driver.h
-> would keep intel_ddi_mgr.h internal to display code and avoid the TODO
-> without changing the resume order relative to i915_gem_resume().
-> 
-> > diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe/display/xe_display.c
-> > index 795eee2537b9d..590a6617a0933 100644
-> > --- a/drivers/gpu/drm/xe/display/xe_display.c
-> > +++ b/drivers/gpu/drm/xe/display/xe_display.c
-> > @@ -298,6 +298,12 @@ void xe_display_pm_resume(struct xe_device *xe, bool suspend_failed)
-> >  
-> >  	intel_dmc_resume(display);
-> >  
-> > +	/*
-> > +	 * TODO: Move this to display code, keeping it before
-> > +	 * drm_mode_config_reset().
-> > +	 */
-> > +	intel_ddi_mgr_resume(display, suspend_failed);
-> > +
-> >  	if (intel_display_device_present(display))
-> >  		drm_mode_config_reset(&xe->drm);
-> 
-> [Severity: Medium]
-> Can PCI direct_complete skip intel_ddi_mgr_resume() on Xe integrated GPUs?
-> 
-> xe_pm_runtime_init() only sets DPM_FLAG_NO_DIRECT_COMPLETE for IS_DGFX(xe),
-> and xe_pm_ops has no .prepare callback.  If a runtime-suspended integrated
-> DISPLAY_VER >= 35 GPU enters suspend in PCI_D3hot with device_may_wakeup()
-> false and no backlight child, direct_complete skips xe_pci_resume().
-> 
-> If firmware changes DDI assignments during suspend, the next runtime resume
-> only calls intel_ddi_mgr_verify_state(), which cannot adopt reassigned DDIs
-> or refresh HPD/DDC/TC/VBT routes.  Those DDIs are marked in
-> mgr->disabled_ddi_mask, leaving the legacy ports disabled.
-
-I don't think firmware can reassign a DDI already allocated to a legacy
-PHY while the GPU is in D3hot. If it does and the assignment can't be
-restored, the driver disables that PHY's connector on the next actual
-runtime resume.
-
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261207192418.1584765-1-imre.deak@intel.com?part=12
+On 04-12-2026 01:40, Rodrigo Vivi wrote:
+> The pcode version is read by copying its whole SampleGroup into struct
+> xe_pcode_version, which takes bits 31:16 as the major version. In the PMT
+> telemetry, those bits have PLATFORM_VERSION and STEPPING_VERSION, and only
+> bits 31:24 are MAJOR_VERSION.
+>
+> Read the MINOR_VERSION, MAJOR_VERSION and ENGINEERING_VERSION samples
+> instead.
+>
+> Behavior change: the major version in debugfs pcode_info and in the pcode
+> version debug message is now MAJOR_VERSION, like 1 where it showed 273,
+> 0x111, with PLATFORM_VERSION and STEPPING_VERSION 1. The minor and
+> engineering versions do not change.
+Previous pversion of pcode_info was aligned with GfxFwInfo output.
+Do you want to retain that or we can retain both ?
+>
+> Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> ---
+>   drivers/gpu/drm/xe/xe_pcode.c | 15 ++++++++++-----
+>   drivers/gpu/drm/xe/xe_vsec.c  | 20 ++++++++++++--------
+>   drivers/gpu/drm/xe/xe_vsec.h  |  8 ++++++--
+>   3 files changed, 28 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/xe/xe_pcode.c b/drivers/gpu/drm/xe/xe_pcode.c
+> index 58f9044ab1e8..29d0ba3232ba 100644
+> --- a/drivers/gpu/drm/xe/xe_pcode.c
+> +++ b/drivers/gpu/drm/xe/xe_pcode.c
+> @@ -413,19 +413,24 @@ ALLOW_ERROR_INJECTION(xe_pcode_probe_early, ERRNO); /* See xe_pci_probe */
+>    */
+>   int xe_get_pcode_version(struct xe_device *xe, struct xe_pcode_version *version)
+>   {
+> -	u64 val;
+> +	u64 minor, major, engg;
+>   	int ret;
+>   
+> -	BUILD_BUG_ON(sizeof(*version) != sizeof(val));
+> -
+>   	guard(xe_pm_runtime)(xe);
+>   
+> -	ret = xe_pmt_read_sample(xe, XE_PMT_PUNIT_VERSION, &val);
+> +	ret = xe_pmt_read_sample(xe, XE_PMT_MINOR_VERSION, &minor);
+> +	if (!ret)
+> +		ret = xe_pmt_read_sample(xe, XE_PMT_MAJOR_VERSION, &major);
+> +	if (!ret)
+> +		ret = xe_pmt_read_sample(xe, XE_PMT_ENGINEERING_VERSION, &engg);
+>   	if (ret) {
+>   		xe_warn(xe, "pcode version read from PMT failed, ret %pe\n", ERR_PTR(ret));
+>   		return ret;
+>   	}
+> -	memcpy(version, &val, sizeof(*version));
+> +
+> +	version->minor = minor;
+> +	version->major = major;
+> +	version->engg = engg;
+>   	xe_dbg(xe, "pcode version major %u minor %u engg %u\n", version->major,
+>   	       version->minor, version->engg);
+>   	return 0;
+> diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
+> index 6db8733bef83..485cdc625517 100644
+> --- a/drivers/gpu/drm/xe/xe_vsec.c
+> +++ b/drivers/gpu/drm/xe/xe_vsec.c
+> @@ -791,8 +791,9 @@ static const struct xe_pmt_sample_def bmg_punit_rev1[XE_PMT_SAMPLE_COUNT] = {
+>   	[XE_PMT_FAN1_PWM]			= XE_PMT_SAMPLE(11, 16, 0, 15),
+>   	[XE_PMT_FAN2_PWM]			= XE_PMT_SAMPLE(11, 16, 16, 31),
+>   	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
+> -	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
+> -	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
+> +	[XE_PMT_MINOR_VERSION]			= XE_PMT_SAMPLE(20, 16, 0, 15),
+> +	[XE_PMT_MAJOR_VERSION]			= XE_PMT_SAMPLE(20, 8, 24, 31),
+> +	[XE_PMT_ENGINEERING_VERSION]		= XE_PMT_SAMPLE(20, 32, 32, 63),
+>   	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
+>   	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
+>   	[XE_PMT_G8_RESIDENCY]			= XE_PMT_SAMPLE(168, 64, 0, 63),
+> @@ -810,8 +811,9 @@ static const struct xe_pmt_sample_def bmg_punit_rev2[XE_PMT_SAMPLE_COUNT] = {
+>   	[XE_PMT_FAN1_PWM]			= XE_PMT_SAMPLE(11, 16, 0, 15),
+>   	[XE_PMT_FAN2_PWM]			= XE_PMT_SAMPLE(11, 16, 16, 31),
+>   	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
+> -	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
+> -	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
+> +	[XE_PMT_MINOR_VERSION]			= XE_PMT_SAMPLE(20, 16, 0, 15),
+> +	[XE_PMT_MAJOR_VERSION]			= XE_PMT_SAMPLE(20, 8, 24, 31),
+> +	[XE_PMT_ENGINEERING_VERSION]		= XE_PMT_SAMPLE(20, 32, 32, 63),
+>   	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
+>   	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
+>   	[XE_PMT_G8_RESIDENCY]			= XE_PMT_SAMPLE(168, 64, 0, 63),
+> @@ -829,8 +831,9 @@ static const struct xe_pmt_sample_def bmg_punit_rev3[XE_PMT_SAMPLE_COUNT] = {
+>   	[XE_PMT_FAN1_PWM]			= XE_PMT_SAMPLE(11, 16, 0, 15),
+>   	[XE_PMT_FAN2_PWM]			= XE_PMT_SAMPLE(11, 16, 16, 31),
+>   	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
+> -	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
+> -	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
+> +	[XE_PMT_MINOR_VERSION]			= XE_PMT_SAMPLE(20, 16, 0, 15),
+> +	[XE_PMT_MAJOR_VERSION]			= XE_PMT_SAMPLE(20, 8, 24, 31),
+> +	[XE_PMT_ENGINEERING_VERSION]		= XE_PMT_SAMPLE(20, 32, 32, 63),
+>   	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
+>   	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
+>   	[XE_PMT_G7_RESIDENCY]			= XE_PMT_SAMPLE(150, 64, 0, 63),
+> @@ -844,8 +847,9 @@ static const struct xe_pmt_sample_def bmg_punit_rev3[XE_PMT_SAMPLE_COUNT] = {
+>   
+>   /* CRI PUNIT rev0 and rev1: CRI/CRI_X2_PUNIT/rev{0,1}/cri_punit_aggregator.xml */
+>   static const struct xe_pmt_sample_def cri_punit[XE_PMT_SAMPLE_COUNT] = {
+> -	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
+> -	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
+> +	[XE_PMT_MINOR_VERSION]			= XE_PMT_SAMPLE(20, 16, 0, 15),
+> +	[XE_PMT_MAJOR_VERSION]			= XE_PMT_SAMPLE(20, 8, 24, 31),
+> +	[XE_PMT_ENGINEERING_VERSION]		= XE_PMT_SAMPLE(20, 32, 32, 63),
+>   	/* The BMG offsets, not the ones of this revision */
+>   	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
+>   	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
+> diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
+> index dea53a646bfd..f761f3a37eb3 100644
+> --- a/drivers/gpu/drm/xe/xe_vsec.h
+> +++ b/drivers/gpu/drm/xe/xe_vsec.h
+> @@ -16,7 +16,9 @@ struct xe_device;
+>    * @XE_PMT_FAN1_PWM: PWM of fan 1
+>    * @XE_PMT_FAN2_PWM: PWM of fan 2
+>    * @XE_PMT_FAN3_PWM: PWM of fan 3
+> - * @XE_PMT_PUNIT_VERSION: PUNIT firmware version, as struct xe_pcode_version
+> + * @XE_PMT_MINOR_VERSION: PUNIT firmware minor version
+> + * @XE_PMT_MAJOR_VERSION: PUNIT firmware major version
+> + * @XE_PMT_ENGINEERING_VERSION: PUNIT firmware engineering version
+>    * @XE_PMT_G2_RESIDENCY: package G2 residency
+>    * @XE_PMT_G6_RESIDENCY: package G6 residency
+>    * @XE_PMT_G7_RESIDENCY: package G7 residency
+> @@ -38,7 +40,9 @@ enum xe_pmt_sample {
+>   	XE_PMT_FAN1_PWM,
+>   	XE_PMT_FAN2_PWM,
+>   	XE_PMT_FAN3_PWM,
+> -	XE_PMT_PUNIT_VERSION,
+> +	XE_PMT_MINOR_VERSION,
+> +	XE_PMT_MAJOR_VERSION,
+> +	XE_PMT_ENGINEERING_VERSION,
+>   	XE_PMT_G2_RESIDENCY,
+>   	XE_PMT_G6_RESIDENCY,
+>   	XE_PMT_G7_RESIDENCY,
