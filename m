@@ -2,45 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B56606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 06:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59975606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 07:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Clczkq7E
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1PPnuJ7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 663CA10FC77;
-	Wed,  9 Dec 2026 06:43:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E607410FCA9;
- Wed,  9 Dec 2026 06:43:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B5AEF4163F;
- Wed,  9 Dec 2026 06:43:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8861F0092B;
- Wed,  9 Dec 2026 06:43:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796798624;
- bh=S6atY5opiNvre37owm829Lm7rC7W2IFkYmG02yxn4Kw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Clczkq7EsTyJVR+9Yy532rg8C5+hVMovJTEQ52z02ap53zh/5xpkA6Ro+slGsGOHx
- cAh+XF4d3o/HA95WJoPMFqqZ64y2m3WT8xqQNRkMW+1NxjL1MUUdgoecE8u5LYBktQ
- qXrZthtLtcmZ/k7/t+7O2pEJ6ti3153/BsZT6EyOYPR45DUOa5A3ERepPgrcXaN5Li
- mn7Es5sSicFNSTZBu/sq2yV67NWZyob7aO3wtCI4GPBi1JXjXo5Omajg7EbIK21OhZ
- oe2NqiNbLFDHYLgpX+A4+CQsQJEb1RUPMYOLGpFLB6SRi16N0BFqQFbRx1lhBJcper
- etJA4PzQHY1fQ==
-Message-ID: <sashiko-outbox-258154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 15/17] drm/i915/dp: Apply link training fallback to
- the whole tile group
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209061353.3253273-16-suraj.kandpal@intel.com>
-References: <20261209061353.3253273-1-suraj.kandpal@intel.com>
- <20261209061353.3253273-16-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 20D0F10FFAF;
+	Wed,  9 Dec 2026 07:14:53 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E9A2110FF99
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 07:14:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796800487; x=1828336487;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=pr0+6bAPiBPWUooKtzFPZbZawVXdIzuT1Vzhz8OQIIs=;
+ b=E1PPnuJ7ydAY2+7k2hTPmASk4dw4UUZUqKZ8ZkPJhUe+y4DjGc7FE7bP
+ 9MqINC9B6jVfM880p0FTCF7skhZWIjvcc9eNqMFwpLObyEvP3kbnK26zr
+ 70sGH7MIcuL9sBJ50VD12pUDPWtxmRh2NCIiHmoSqrNypCOzdMBPBvxko
+ mCd9Jqt8CO9uVTvDxUphP2onVeeBQf0VTq20xhXw4co9es/BkP4mjmIw6
+ rkTLNK43iQ7/MsW7zYDwsZ/swCWvoWNT5dJfbGFY4Xx5m11kuBcRxFCoJ
+ ObXZtbk+gNcu8dLJoZkmMkW6R1UqvZ0+vbrKqUsoXvVfsqv1gSkII0CGS g==;
+X-CSE-ConnectionGUID: oS0CSjFTT2SpI9U1P/tGpw==
+X-CSE-MsgGUID: rZyG8GxpQMKhDv+QcUdchg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5805345"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5805345"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 23:14:47 -0800
+X-CSE-ConnectionGUID: ztHX9ax0ReGXzjUm5oZ8qA==
+X-CSE-MsgGUID: izEgKHcbSYeNrxA5nECGXQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="14987132"
+Received: from hchegond-desk.jf.intel.com ([10.24.80.219])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 23:14:46 -0800
+From: Harish Chegondi <harish.chegondi@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: balasubramani.vivekanandan@intel.com, gustavo.sousa@intel.com,
+ matthew.d.roper@intel.com, umesh.nerlige.ramappa@intel.com,
+ Harish Chegondi <harish.chegondi@intel.com>
+Subject: [PATCH v3 1/3] drm/xe/mcr: Add a function for multicast
+ Read-Modify-Write
+Date: Tue,  8 Dec 2026 23:14:33 -0800
+Message-ID: <4e8b63b35b64c226ca7057a7b4b3e36f68b6487c.1796799920.git.harish.chegondi@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:43:44 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,116 +62,89 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/i915/dp: tile fallback hits stale or clobbered
-  needs_modeset_retry
-- [Medium] drm/i915/dp: intel_dp_tile_group_fallback() overwrites peer
-  max_limits
---
+Add a function xe_gt_mcr_multicast_rmw() to support reading
+from a non-terminated instance of an MCR register, update the
+value and write the updated value to all instances of the
+MCR register while MCR lock is held. This function should be
+used to prevent race conditions in the driver when RMW
+operations are performed on a register.
 
-commit e2db0bd1baee7b6dc017884eea8b4088f79ed4e0
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+Signed-off-by: Harish Chegondi <harish.chegondi@intel.com>
+---
+ drivers/gpu/drm/xe/xe_gt_mcr.c | 37 ++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_gt_mcr.h |  3 +++
+ 2 files changed, 40 insertions(+)
 
-drm/i915/dp: Apply link training fallback to the whole tile group
+diff --git a/drivers/gpu/drm/xe/xe_gt_mcr.c b/drivers/gpu/drm/xe/xe_gt_mcr.c
+index 1949bf7d370a..ff2586922656 100644
+--- a/drivers/gpu/drm/xe/xe_gt_mcr.c
++++ b/drivers/gpu/drm/xe/xe_gt_mcr.c
+@@ -894,6 +894,43 @@ void xe_gt_mcr_multicast_write(struct xe_gt *gt, struct xe_reg_mcr reg_mcr,
+ 	mcr_unlock(gt);
+ }
+ 
++/**
++ * xe_gt_mcr_multicast_rmw - read a non-terminated instance of an MCR register,
++ *			     update the value based on the @set and @clr masks,
++ *			     and write the updated value to all instances of
++ *			     the MCR register.
++ * @gt: GT structure
++ * @reg_mcr: register to modify
++ * @clr: mask of bits to clear
++ * @set: mask of bits to set
++ *
++ * This function should be used only for those registers for which all the
++ * instances have the same value. This function assumes the caller is already
++ * holding any necessary forcewake domains.
++ */
++void xe_gt_mcr_multicast_rmw(struct xe_gt *gt, struct xe_reg_mcr reg_mcr,
++			     u32 clr, u32 set)
++{
++	const struct xe_reg reg = to_xe_reg(reg_mcr);
++	u8 group, instance;
++	bool steer;
++	u32 val;
++
++	xe_gt_assert(gt, !IS_SRIOV_VF(gt_to_xe(gt)));
++
++	steer = xe_gt_mcr_get_nonterminated_steering(gt, reg_mcr,
++						     &group, &instance);
++	mcr_lock(gt);
++	if (steer)
++		val = rw_with_mcr_steering(gt, reg_mcr, MCR_OP_READ,
++					   group, instance, 0);
++	else
++		val = xe_mmio_read32(&gt->mmio, reg);
++	val = (val & ~clr) | set;
++	xe_mmio_write32(&gt->mmio, reg, val);
++	mcr_unlock(gt);
++}
++
+ void xe_gt_mcr_steering_dump(struct xe_gt *gt, struct drm_printer *p)
+ {
+ 	for (int i = 0; i < NUM_STEERING_TYPES; i++) {
+diff --git a/drivers/gpu/drm/xe/xe_gt_mcr.h b/drivers/gpu/drm/xe/xe_gt_mcr.h
+index 75374662f10d..a8eaa8748b87 100644
+--- a/drivers/gpu/drm/xe/xe_gt_mcr.h
++++ b/drivers/gpu/drm/xe/xe_gt_mcr.h
+@@ -26,6 +26,9 @@ void xe_gt_mcr_unicast_write(struct xe_gt *gt, struct xe_reg_mcr mcr_reg,
+ void xe_gt_mcr_multicast_write(struct xe_gt *gt, struct xe_reg_mcr mcr_reg,
+ 			       u32 value);
+ 
++void xe_gt_mcr_multicast_rmw(struct xe_gt *gt, struct xe_reg_mcr reg_mcr,
++			     u32 clr, u32 set);
++
+ bool xe_gt_mcr_check_reg(struct xe_gt *gt, struct xe_reg reg);
+ bool xe_gt_mcr_get_nonterminated_steering(struct xe_gt *gt,
+ 					  struct xe_reg_mcr reg_mcr,
+-- 
+2.43.0
 
-When a tile in a port-sync or pipelock group falls back during link
-training, this commit copies its new max link limits to the other tiles
-in the same sync group within the atomic state and queues a modeset
-retry for them.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b329a69..9e0519c0eda02 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -1984,6 +1984,60 @@ int intel_dp_get_link_train_fallback_values(struct=
- intel_dp *intel_dp,
-
-[ ... ]
-
-> +static void intel_dp_tile_group_fallback(struct intel_atomic_state *stat=
-e,
-> +					 struct intel_dp *intel_dp,
-> +					 const struct intel_crtc_state *crtc_state)
-> +{
-
-[ ... ]
-
-> +	intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits=
-);
-> +
-> +	for_each_new_intel_connector_in_state(state, iter, conn_state, i) {
-
-[ ... ]
-
-> +		iter_dp =3D intel_attached_dp(iter);
-> +
-> +		if (!intel_dp_link_caps_set_max_limits(iter_dp->link.caps, &max_link_l=
-imits)) {
-> +			drm_dbg_kms(display->drm,
-> +				    "[CONNECTOR:%d:%s] Can't limit link to match sync group\n",
-> +				    iter->base.base.id, iter->base.name);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can this overwrite a peer tile's max_limits with a higher or unsupported
-configuration?
-
-Synced tiles can have asymmetric enabled_configs, such as when
-intel_dp_tunnel_uhbr_lanes_wa_setup() disables 1-lane and 2-lane UHBR on
-one port.  If both tiles fail link training in the same commit, the first
-tile lowers the peer's max_limits.
-
-When the second tile then runs intel_dp_get_link_train_fallback_values(),
-it calls intel_dp_link_caps_reset_max_limits(), picks a higher fallback
-tuple, and overwrites the first tile's max_limits back upwards.  The tiles
-can then pick mismatched link configs on the retry modeset and fail to sync.
-
-Also, on a lane-count step-down that raises the rate, copying max_link_limi=
-ts
-can set max_limits.rate above the peer's intel_dp_max_common_rate() because
-max_link_limits_valid() does not check supported rates.  That exposes an
-unsupported rate in debugfs and makes DP CTS autotest return DP_TEST_ACK.
-
-> +
-> +		intel_dp_queue_modeset_retry_for_link(state, &dp_to_dig_port(iter_dp)-=
->base,
-> +						      iter_crtc_state);
-
-[Severity: Medium]
-Can this hit a stale needs_modeset_retry flag on a peer tile, or have the
-freshly set flag cleared before the peer finishes enabling?
-
-skl_commit_modeset_enables() enables sync-group pipes in two passes,
-skipping intel_display_sync_enable_late() pipes in pass 1, and
-intel_dp->needs_modeset_retry is only cleared per-encoder in
-intel_dp_set_link_params() during pre_enable.
-
-On a multi-step fallback, if a pass-2 tile failed in commit 1 (leaving
-needs_modeset_retry true) and a pass-1 tile fails in commit 2,
-intel_dp_queue_modeset_retry_for_link() returns early on the stale flag
-and drops the peer's modeset_retry_work despite lowering its max_limits.
-
-Pass 2 then clears needs_modeset_retry in intel_dp_set_link_params().  If
-the peer trains at commit 2's rate, its link status stays
-DRM_MODE_LINK_STATUS_GOOD and userspace never revalidates its mode.
-
-Conversely, when needs_modeset_retry starts false and pass 1 sets it true
-for a pass-2 peer, pass 2's intel_dp_set_link_params() immediately clears
-it, so a pass-2 failure on that peer bypasses the deduplication check and
-queues a duplicate modeset_retry_work and hotplug uevent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209061353.3253=
-273-1-suraj.kandpal@intel.com?part=3D15
