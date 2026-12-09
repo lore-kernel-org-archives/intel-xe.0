@@ -2,28 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1CA606A330
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 11:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017BD606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 11:35:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEgCSWpm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5548E11221D;
-	Wed,  9 Dec 2026 11:35:16 +0000 (UTC)
-Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA40611221D;
- Wed,  9 Dec 2026 11:35:14 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============2190562928072225407=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id B270611222D;
+	Wed,  9 Dec 2026 11:35:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0276111222D;
+ Wed,  9 Dec 2026 11:35:43 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id D993F43260;
+ Wed,  9 Dec 2026 11:35:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946991F0092B;
+ Wed,  9 Dec 2026 11:35:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796816142;
+ bh=baUJHOTfHLXCamJS8u3SHwgEHYtWGzl3GCpER+A1oqE=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=ZEgCSWpmpQnh5QloxYcHLT9xiPmR7IZVzdZWSoE6zVTLUVM1ZBiVKSbEwrLkRm+Fr
+ zURqOXddEmyjlFeCRgMWp50MjMV060cjlAi+Cx87qVAx9aefvxba2nflxF7uAjhu5v
+ P/uXLJQhlTvFowsl0C07kSJMbAtLL1gRZItS39EfSnfNIjbtPPR+jLcGNxiPvVERV7
+ K5M17F0EOqAWev7PQkap8XcPYweGkUW0eoaxQQytOGqQzUYPBbWeEM1Itg9BZGJv6w
+ LQtho9w+ehBsbnHPBg+1cXqlfVs6aHuf1Cv4ZK0tCvqhf2pifz+f1pkF4/OYILcp8Q
+ j43a4ivZ48NMw==
+Message-ID: <sashiko-outbox-258597@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 9/9] drm/i915/display: remove ifdef I915
+To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <580238e764b1eb864c8277b0a874dc82ad26582a.1796814624.git.jani.nikula@intel.com>
+References: <cover.1796814624.git.jani.nikula@intel.com>
+ <580238e764b1eb864c8277b0a874dc82ad26582a.1796814624.git.jani.nikula@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Revert_=22drm/xe/Kconfig=2E?=
- =?utf-8?q?debug=3A_select_DEBUG=5FFS_for_KUnit_runs=22?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jani Nikula" <jani.nikula@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Wed, 09 Dec 2026 11:35:14 -0000
-Message-ID: <179681611482.11184.17258372064037232213@cb49ba711c45>
-X-Patchwork-Hint: ignore
-References: <20261209090956.1370947-1-jani.nikula@intel.com>
-In-Reply-To: <20261209090956.1370947-1-jani.nikula@intel.com>
+Date: Wed, 09 Dec 2026 11:35:42 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +50,93 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2190562928072225407==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/i915/display: RT sleeping spinlock in
+  intel_vblank_section_enter()
+- [Medium] drm/i915/display: unneeded mmio.lock in
+  intel_vblank_section_enter()
+--
 
-== Series Details ==
+commit 9a641090902fe4d2bf00fada4f059885ed0b4b48
+Author: Jani Nikula <jani.nikula@intel.com>
 
-Series: Revert "drm/xe/Kconfig.debug: select DEBUG_FS for KUnit runs"
-URL   : https://patchwork.freedesktop.org/series/180966/
-State : success
+drm/i915/display: remove ifdef I915
 
-== Summary ==
+This commit removes the -DI915 build flag along with all #ifdef I915
+conditionals and their !I915 fallback stubs across the display code now that
+it is built into the intel-display.ko module.
 
-CI Bug Log - changes from xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b_BAT -> xe-pw-180966v1_BAT
-====================================================
+> diff --git a/drivers/gpu/drm/i915/display/intel_vblank.c b/drivers/gpu/dr=
+m/i915/display/intel_vblank.c
+> index 114ff43381b53..4a994396de4cf 100644
+> --- a/drivers/gpu/drm/i915/display/intel_vblank.c
+> +++ b/drivers/gpu/drm/i915/display/intel_vblank.c
+> @@ -286,7 +286,6 @@ static int __intel_get_crtc_scanline(struct intel_crt=
+c *crtc)
+>   * all register accesses to the same cacheline to be serialized,
+>   * otherwise they may hang.
+>   */
+> -#ifdef I915
+>  static void intel_vblank_section_enter(struct intel_display *display)
+>  	__acquires(display->mmio.lock)
+>  {
+> @@ -298,15 +297,6 @@ static void intel_vblank_section_exit(struct intel_d=
+isplay *display)
+>  {
+>  	spin_unlock(&display->mmio.lock);
+>  }
+> -#else
+> -static void intel_vblank_section_enter(struct intel_display *display)
+> -{
+> -}
+> -
+> -static void intel_vblank_section_exit(struct intel_display *display)
+> -{
+> -}
+> -#endif
 
-Summary
--------
+[Severity: High]
+Can removing #ifdef I915 cause sleeping in atomic context on Xe under
+CONFIG_PREEMPT_RT by acquiring display->mmio.lock with hard IRQs disabled?
 
-  **SUCCESS**
+Unlike DRM_I915, DRM_INTEL_DISPLAY and DRM_XE do not depend on !PREEMPT_RT.
+display->mmio.lock is a regular spinlock_t (sleeping under PREEMPT_RT),
+while i915_get_crtc_scanoutpos() and intel_get_crtc_scanline() disable hard
+IRQs with local_irq_save() right before calling intel_vblank_section_enter(=
+).
 
-  No regressions found.
+Every vblank timestamp query or scanline readout on Xe with CONFIG_PREEMPT_=
+RT
+will hit a sleeping-in-atomic-context splat and can schedule or deadlock
+under contention.  Gating the locking on platforms that actually require MM=
+IO
+lock serialization would avoid this regression.
 
-  
+[Severity: Medium]
+Does unconditionally taking display->mmio.lock in
+intel_vblank_section_enter() introduce unnecessary cross-pipe stalls on Xe?
 
-Participating hosts (15 -> 15)
-------------------------------
+Platforms with DISPLAY_VER >=3D 12 (all Xe platforms) never use
+display->mmio.lock for MMIO serialization in intel_de.c.  Inside this
+device-wide lock, __intel_get_crtc_scanline() can busy-wait for up to 100
+udelay(1) iterations when HAS_DDI(display) is true and PIPEDSL reads 0.
 
-  No changes in participating hosts
+On multi-display Xe setups, holding display->mmio.lock across that wait can
+stall concurrent pipes past the 100 us VBLANK_EVASION_TIME_US budget during
+vblank evasion, in addition to adding lock contention on every vblank IRQ a=
+nd
+MMIO atomic commit.
 
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b -> xe-pw-180966v1
-
-  IGT_9230: 9230
-  xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b: f6ba808c16e4df404be444015ea0f8496c2f749b
-  xe-pw-180966v1: 180966v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180966v1/index.html
-
---===============2190562928072225407==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>Revert &quot;drm/xe/Kconfig.debug: select DEBUG_FS for KUnit runs&quot;</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180966/">https://patchwork.freedesktop.org/series/180966/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180966v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180966v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b_BAT -&gt; xe-pw-180966v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b -&gt; xe-pw-180966v1</li>
-</ul>
-<p>IGT_9230: 9230<br />
-  xe-6330-f6ba808c16e4df404be444015ea0f8496c2f749b: f6ba808c16e4df404be444015ea0f8496c2f749b<br />
-  xe-pw-180966v1: 180966v1</p>
-
-</body>
-</html>
-
---===============2190562928072225407==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796814624.gi=
+t.jani.nikula@intel.com?part=3D9
