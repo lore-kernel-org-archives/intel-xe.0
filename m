@@ -2,53 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4786A606A32D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 14:36:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468E0606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 14:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dcUwJwxb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A3xTEa+M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0D0EB112309;
-	Wed,  9 Dec 2026 14:36:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A9A51122E8;
+	Wed,  9 Dec 2026 14:36:25 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B51B1112308
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 14:36:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF9BD1122E8
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 14:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796826974; x=1828362974;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=pYpMVEPkDFPyC9OBqPsDJooUemp0jCI800S4DDibTiU=;
- b=dcUwJwxb5HWWfiedtF2H+9ykpXY/9yNyGMhB4LOnQeyrAKURpT+7m+OY
- THCw4hRmMiI5Ex3Xn1ELT5Gup07PloVwromrFxn6GJzkhycdwc8I5baZ1
- bldshtBG8quqadK26+3YyNMdfRzRl7cMhKGmXPQ+/JOQlbp4qQQk3CWIw
- fkHqbl7aakB3zIb1ByNHbseummELRW23NSakCP7rnTCADMUoRyZORhLFi
- 8AdBuuZFsqtoDn7epuYSqvn8YMW+lXMwfiDAe9+BaTCVpG1e0FuwY3yY+
- NGfCuKVzuW+ol21AwG2AvqygphGZnYX7mDa6ClHBhyISDMdhac2v7a/Rw w==;
-X-CSE-ConnectionGUID: HTj8YfLMRXO/3Pr+nNwjLQ==
-X-CSE-MsgGUID: CwCRpg8uT1KNthTtWY20uA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5667590"
+ t=1796826980; x=1828362980;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=VD7T5dJ2TeKRnXPUBUbKtmaoFjcbwowA6TPQBUfbQFA=;
+ b=A3xTEa+MNkyy50u2sQhO1rAV8+U3b0wUtJYl256FTJ0RAJoQKGha4eN+
+ nHqIIyKEXmZhEjxCNMMXw9ArQ5rnoiNdySGhpy8Wa2Y+G5H9470GBOrSn
+ zh8OpBQEwTzcUj+McucvFeWLXnl5fdnWSTS4TPiFMaZktaayx5d/uySSm
+ dSASKlJkEJjFsDeBOvYI1uP58Ib4gPUwKtUlp3ZLsI6gEJkT34lwYItCE
+ idEpL9ty2pSYrmVTvbHWEBR3/trfVIwR50KM1f2kANsK/hXRls+2tE6MZ
+ izz/h/+aBvT7JQ6kfVzlVvnq1Rma2KGJy3fgX7sB3f8ikeWjM4kRz96lD g==;
+X-CSE-ConnectionGUID: ul9EJSK4S3CxvyrYMl1dBQ==
+X-CSE-MsgGUID: mlSN5pc7T5+naWLUnVnFDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5667592"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5667590"
+   d="scan'208";a="5667592"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  09 Dec 2026 06:36:14 -0800
-X-CSE-ConnectionGUID: PfGknlb0TzWs0Ryp/jPP+Q==
-X-CSE-MsgGUID: kC2iVp9mToOXEea48riVgg==
+X-CSE-ConnectionGUID: C1JGN8aOQOuR0+co5IFnKA==
+X-CSE-MsgGUID: w/G8Tl2VTGObzyQ5TpPQgw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15601086"
+   d="scan'208";a="15601090"
 Received: from mbernato-desk2.igk.intel.com (HELO localhost) ([172.28.180.49])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 06:17:55 -0800
+ 09 Dec 2026 06:18:04 -0800
 From: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: riana.tauro@intel.com,
 	umesh.nerlige.ramappa@intel.com
-Subject: [PATCH v2 0/3] drm/xe/guc: Fix engine activity counters across VF
- mode switches
-Date: Wed,  9 Dec 2026 15:17:42 +0100
-Message-ID: <20261209141748.3248864-1-marcin.bernatowicz@linux.intel.com>
+Subject: [PATCH v2 2/3] drm/xe/guc: Use separate engine activity caches per
+ counter source
+Date: Wed,  9 Dec 2026 15:17:44 +0100
+Message-ID: <20261209141748.3248864-3-marcin.bernatowicz@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209141748.3248864-1-marcin.bernatowicz@linux.intel.com>
+References: <20261209141748.3248864-1-marcin.bernatowicz@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -62,73 +64,297 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
 
-Engine active/total ticks are exposed through the Xe PMU. With no VFs
-enabled, function 0 reads the device-wide GuC activity buffer. With VFs
-enabled, it reads the PF entry of the per-function buffer. These are
-independent cumulative counters, but both are cached in the same
-software slot, so a delta can be computed across the two sources. On
-PTL, a cached device count of 38515173 ticks followed by a PF count of
-42394497 ticks produced a delta of 3879324 ticks, and a PF active/total
-ratio of 0.0909 despite equal throughput.
+Function 0 reads the device-wide GuC activity buffer when no VFs are
+enabled and the PF entry of the per-function buffer once VFs are
+enabled. These are independent cumulative counters, but both are cached
+in the same software slot. After a switch, the delta is computed between
+values from different sources. On PTL, a cached device count of
+38515173 ticks followed by a PF count of 42394497 ticks produced a
+bogus delta of 3879324 ticks, and a PF active/total ratio of 0.0909
+despite equal throughput. Newly opened events are affected too, as the
+cache is shared.
 
-The series is split in three:
+Give the device-wide source its own cache and select the cache and the
+buffer with a single helper, so they can never disagree.
 
- 1. Serialize reads with function buffer changes. This is independent
-    of the cache problem and fixes existing races: num_functions is
-    published before the buffer is allocated (NULL bo for a concurrent
-    read), the buffer is freed before num_functions is cleared (use
-    after free), and a VF id read with VFs disabled goes through the
-    device buffer.
+The function buffer is freed when VFs are disabled and a later
+registration is a new counter epoch. Reset the raw caches of all
+functions (cached GuC records, change numbers, running state, quanta
+remainder and CPU timestamp) when the buffer is registered, before it
+is published. Stale change numbers could otherwise match the new
+buffer's and suppress updates. The accumulated total and quanta are
+kept so they stay monotonic, and an in-flight estimate already reported
+is folded into them. Only the GT's hardware engines are reset. Refresh
+the device cache CPU timestamp when switching back, so the VF period is
+not accounted as one large quanta delta.
 
- 2. Give the device-wide source its own cache and reset the function
-    caches whenever the function buffer is registered, as that starts a
-    new counter epoch.
+This makes events opened after a VF configuration change report correct
+deltas. Events that stay open across such a change still mix counters
+from different sources; they should be closed before reconfiguring VFs
+and reopened afterwards.
 
- 3. KUnit tests for the source/cache selection and the cache reset.
-
-Limitation: an event that stays open across a VF configuration change
-still holds a prev_count from the other source and reports a bogus delta.
-The driver does not enforce this, the events have to be closed before
-reconfiguring VFs and reopened afterwards. Enforcing it (e.g. an epoch
-re-baseline in xe_pmu_event_update(), or refusing VF enable with open
-engine events) is left for a follow-up.
-
-Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9771
-
+Fixes: 2de3f38fbf89 ("drm/xe: Add support for per-function engine activity")
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9771
+Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
+Cc: Riana Tauro <riana.tauro@intel.com>
+Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+---
 v2:
- - Do not read the function buffer for a VF that has no entry in it,
-   also when only some of the VFs are enabled (patch 1, regression of
-   the v1 bound check; patch 3 test covers a partial VF count).
- - Make the lock a raw spinlock, as the PMU read callbacks can run from
-   perf's IPI context with a raw spinlock held (patch 1).
- - Initialize and reset only the GT's hardware engines under the lock
-   instead of whole activity groups (patches 1 and 2).
- - Fold the in-flight active estimate into the total when the caches are
-   reset, so VF counters do not step back (patch 2).
- - Allocate the extra device activity group only on a PF (patch 2).
- - Use a vmalloc based allocation for the KUnit test groups (patch 3).
+ - Fold the in-flight active estimate into the total when resetting
+ - Reset only the GT's hardware engines
+ - Allocate the extra device activity group only on a PF
 
-Marcin Bernatowicz (3):
-  drm/xe/guc: Serialize engine activity reads with function buffer
-    changes
-  drm/xe/guc: Use separate engine activity caches per counter source
-  drm/xe/guc: Test engine activity source selection and cache reset
+ drivers/gpu/drm/xe/xe_guc_engine_activity.c   | 111 ++++++++++++++----
+ .../gpu/drm/xe/xe_guc_engine_activity_types.h |   9 +-
+ 2 files changed, 92 insertions(+), 28 deletions(-)
 
- .../xe/tests/xe_guc_engine_activity_kunit.c   | 134 ++++++++++++
- drivers/gpu/drm/xe/xe_guc_engine_activity.c   | 202 ++++++++++++++----
- .../gpu/drm/xe/xe_guc_engine_activity_types.h |  13 +-
- 3 files changed, 301 insertions(+), 48 deletions(-)
- create mode 100644 drivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c
-
+diff --git a/drivers/gpu/drm/xe/xe_guc_engine_activity.c b/drivers/gpu/drm/xe/xe_guc_engine_activity.c
+index 30f0257e4e19..ff0159308ff5 100644
+--- a/drivers/gpu/drm/xe/xe_guc_engine_activity.c
++++ b/drivers/gpu/drm/xe/xe_guc_engine_activity.c
+@@ -22,6 +22,18 @@
+ 
+ #define TOTAL_QUANTA 0x8000
+ 
++/*
++ * With no VFs, function 0 reads the device-wide buffer. With VFs enabled, it
++ * reads the PF entry of the function buffer. These are independent counters, so
++ * each source has its own software cache. Always select buffer and cache with
++ * this helper, under engine_activity->lock.
++ */
++static bool use_device_source(struct xe_guc_engine_activity *engine_activity,
++			      unsigned int index)
++{
++	return !index && !engine_activity->num_functions;
++}
++
+ static struct iosys_map engine_activity_map(struct xe_guc *guc, struct xe_hw_engine *hwe,
+ 					    unsigned int index)
+ {
+@@ -31,12 +43,12 @@ static struct iosys_map engine_activity_map(struct xe_guc *guc, struct xe_hw_eng
+ 	u16 guc_logical_instance = xe_hwe_guc_logical_instance(hwe);
+ 	size_t offset;
+ 
+-	if (engine_activity->num_functions) {
+-		buffer = &engine_activity->function_buffer;
+-		offset = sizeof(struct guc_engine_activity_data) * index;
+-	} else {
++	if (use_device_source(engine_activity, index)) {
+ 		buffer = &engine_activity->device_buffer;
+ 		offset = 0;
++	} else {
++		buffer = &engine_activity->function_buffer;
++		offset = sizeof(struct guc_engine_activity_data) * index;
+ 	}
+ 
+ 	offset += offsetof(struct guc_engine_activity_data,
+@@ -52,12 +64,12 @@ static struct iosys_map engine_metadata_map(struct xe_guc *guc,
+ 	struct engine_activity_buffer *buffer;
+ 	size_t offset;
+ 
+-	if (engine_activity->num_functions) {
+-		buffer = &engine_activity->function_buffer;
+-		offset = sizeof(struct guc_engine_activity_metadata) * index;
+-	} else {
++	if (use_device_source(engine_activity, index)) {
+ 		buffer = &engine_activity->device_buffer;
+ 		offset = 0;
++	} else {
++		buffer = &engine_activity->function_buffer;
++		offset = sizeof(struct guc_engine_activity_metadata) * index;
+ 	}
+ 
+ 	return IOSYS_MAP_INIT_OFFSET(&buffer->metadata_bo->vmap, offset);
+@@ -67,20 +79,27 @@ static int allocate_engine_activity_group(struct xe_guc *guc)
+ {
+ 	struct xe_guc_engine_activity *engine_activity = &guc->engine_activity;
+ 	struct xe_device *xe = guc_to_xe(guc);
+-	u32 num_activity_group;
++	u32 num_activity_group, num_groups;
+ 
+ 	/*
+ 	 * An additional activity group is allocated for PF
+ 	 */
+ 	num_activity_group = IS_SRIOV_PF(xe) ? xe_sriov_pf_get_totalvfs(xe) + 1 : 1;
+ 
+-	engine_activity->eag  = drmm_kcalloc(&xe->drm, num_activity_group,
++	/*
++	 * On a PF one more trailing group holds the device-wide source, independent
++	 * of the function ones. Otherwise group 0 is only ever used for it.
++	 */
++	num_groups = IS_SRIOV_PF(xe) ? num_activity_group + 1 : 1;
++
++	engine_activity->eag  = drmm_kcalloc(&xe->drm, num_groups,
+ 					     sizeof(struct engine_activity_group), GFP_KERNEL);
+ 
+ 	if (!engine_activity->eag)
+ 		return -ENOMEM;
+ 
+ 	engine_activity->num_activity_group = num_activity_group;
++	engine_activity->device_eag = &engine_activity->eag[num_groups - 1];
+ 
+ 	return 0;
+ }
+@@ -148,17 +167,31 @@ static bool is_engine_activity_supported(struct xe_guc *guc)
+ 	return true;
+ }
+ 
+-static struct engine_activity *hw_engine_to_engine_activity(struct xe_hw_engine *hwe,
+-							    unsigned int index)
++static struct engine_activity_group *
++engine_activity_group(struct xe_guc_engine_activity *engine_activity, unsigned int index)
++{
++	return use_device_source(engine_activity, index) ?
++		engine_activity->device_eag : &engine_activity->eag[index];
++}
++
++static struct engine_activity *engine_activity_get(struct engine_activity_group *eag,
++						   struct xe_hw_engine *hwe)
+ {
+-	struct xe_guc *guc = &hwe->gt->uc.guc;
+-	struct engine_activity_group *eag = &guc->engine_activity.eag[index];
+ 	u16 guc_class = xe_hwe_to_guc_class(hwe);
+ 	u16 guc_logical_instance = xe_hwe_guc_logical_instance(hwe);
+ 
+ 	return &eag->engine[guc_class][guc_logical_instance];
+ }
+ 
++static struct engine_activity *hw_engine_to_engine_activity(struct xe_hw_engine *hwe,
++							    unsigned int index)
++{
++	struct engine_activity_group *eag =
++		engine_activity_group(&hwe->gt->uc.guc.engine_activity, index);
++
++	return engine_activity_get(eag, hwe);
++}
++
+ static u64 cpu_ns_to_guc_tsc_tick(ktime_t ns, u32 freq)
+ {
+ 	return mul_u64_u32_div(ns, freq, NSEC_PER_SEC);
+@@ -302,17 +335,46 @@ static int enable_function_engine_activity_stats(struct xe_guc *guc, u32 num_fun
+ 	return xe_guc_ct_send_block(&guc->ct, action, ARRAY_SIZE(action));
+ }
+ 
+-static void engine_activity_set_cpu_ts(struct xe_guc *guc, unsigned int index)
++static void engine_activity_set_cpu_ts(struct xe_guc *guc, struct engine_activity_group *eag)
+ {
+-	struct xe_guc_engine_activity *engine_activity = &guc->engine_activity;
+ 	struct xe_hw_engine *hwe;
+ 	enum xe_hw_engine_id id;
+ 	ktime_t now = ktime_get();
+ 
+-	xe_gt_assert(guc_to_gt(guc), index < engine_activity->num_activity_group);
+-
+ 	for_each_hw_engine(hwe, guc_to_gt(guc), id)
+-		hw_engine_to_engine_activity(hwe, index)->last_cpu_ts = now;
++		engine_activity_get(eag, hwe)->last_cpu_ts = now;
++}
++
++/*
++ * A newly registered function buffer is a new counter epoch: drop everything
++ * cached from the previous one, otherwise stale change numbers can suppress
++ * updates and stale counters produce bogus deltas. What was already reported
++ * (the in-flight estimate included) is folded into the software accumulators,
++ * which are kept so they stay monotonic.
++ */
++static void engine_activity_reset(struct engine_activity *ea)
++{
++	ea->total += ea->active;
++	ea->active = 0;
++	ea->running = false;
++	ea->quanta_remainder_ns = 0;
++	ea->last_cpu_ts = ktime_get();
++	memset(&ea->activity, 0, sizeof(ea->activity));
++	memset(&ea->metadata, 0, sizeof(ea->metadata));
++}
++
++static void engine_activity_reset_function_caches(struct xe_guc *guc, unsigned int count)
++{
++	struct xe_guc_engine_activity *engine_activity = &guc->engine_activity;
++	struct xe_hw_engine *hwe;
++	enum xe_hw_engine_id id;
++	unsigned int n;
++
++	xe_gt_assert(guc_to_gt(guc), count <= engine_activity->num_activity_group);
++
++	for (n = 0; n < count; n++)
++		for_each_hw_engine(hwe, guc_to_gt(guc), id)
++			engine_activity_reset(engine_activity_get(&engine_activity->eag[n], hwe));
+ }
+ 
+ static u32 gpm_timestamp_shift(struct xe_gt *gt)
+@@ -361,6 +423,7 @@ static int engine_activity_disable_function_stats(struct xe_guc *guc)
+ 	/* Unpublish before freeing: readers map the buffers only under the lock */
+ 	raw_spin_lock_irqsave(&engine_activity->lock, flags);
+ 	engine_activity->num_functions = 0;
++	engine_activity_set_cpu_ts(guc, engine_activity->device_eag);
+ 	raw_spin_unlock_irqrestore(&engine_activity->lock, flags);
+ 
+ 	free_engine_activity_buffers(buffer);
+@@ -374,7 +437,7 @@ static int engine_activity_enable_function_stats(struct xe_guc *guc, int num_vfs
+ 	struct engine_activity_buffer *buffer = &engine_activity->function_buffer;
+ 	unsigned int num_functions;
+ 	unsigned long flags;
+-	int ret, i;
++	int ret;
+ 
+ 	if (!num_vfs)
+ 		return 0;
+@@ -395,11 +458,9 @@ static int engine_activity_enable_function_stats(struct xe_guc *guc, int num_vfs
+ 		return ret;
+ 	}
+ 
+-	/* Publish the buffer only once it is allocated and registered */
++	/* Start a fresh epoch for all functions, then publish the buffer */
+ 	raw_spin_lock_irqsave(&engine_activity->lock, flags);
+-	/* skip PF as it was already setup */
+-	for (i = 1; i < num_functions; i++)
+-		engine_activity_set_cpu_ts(guc, i);
++	engine_activity_reset_function_caches(guc, num_functions);
+ 	engine_activity->num_functions = num_functions;
+ 	raw_spin_unlock_irqrestore(&engine_activity->lock, flags);
+ 
+@@ -522,7 +583,7 @@ void xe_guc_engine_activity_enable_stats(struct xe_guc *guc)
+ 		xe_gt_err(guc_to_gt(guc), "failed to enable activity stats: %pe\n", ERR_PTR(ret));
+ 	} else {
+ 		raw_spin_lock_irqsave(&guc->engine_activity.lock, flags);
+-		engine_activity_set_cpu_ts(guc, 0);
++		engine_activity_set_cpu_ts(guc, guc->engine_activity.device_eag);
+ 		raw_spin_unlock_irqrestore(&guc->engine_activity.lock, flags);
+ 	}
+ }
+diff --git a/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h b/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h
+index add38842ab3b..e2d3d900144e 100644
+--- a/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h
++++ b/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h
+@@ -90,12 +90,15 @@ struct xe_guc_engine_activity {
+ 	bool supported;
+ 
+ 	/**
+-	 * @eag: holds the device level engine activity data in native mode.
+-	 * In SRIOV mode, points to an array with entries which holds the engine
+-	 * activity data for PF and VF's
++	 * @eag: per-function engine activity caches (index 0 is the PF)
++	 * while the function buffer is registered. On a PF one extra trailing
++	 * group backs @device_eag, otherwise group 0 does.
+ 	 */
+ 	struct engine_activity_group *eag;
+ 
++	/** @device_eag: cache for the device-wide source, used by function 0 without VFs */
++	struct engine_activity_group *device_eag;
++
+ 	/** @device_buffer: buffer object for global engine activity */
+ 	struct engine_activity_buffer device_buffer;
+ 
 -- 
 2.53.0
 
