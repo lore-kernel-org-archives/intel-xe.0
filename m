@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3937606A32D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 09:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBECC606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 09:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K8v+zQzJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eXG1EYNT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 73DB5112096;
-	Wed,  9 Dec 2026 09:07:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A4A72112086;
+	Wed,  9 Dec 2026 09:07:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BFDE1112087;
- Wed,  9 Dec 2026 09:06:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C51310F424;
+ Wed,  9 Dec 2026 09:06:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796807215; x=1828343215;
+ t=1796807216; x=1828343216;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=x1hgX2sSTzoLP4egA015/vuqgNT724iHG/ajymforsA=;
- b=K8v+zQzJud5bp+sDXxR0sLFkvvEf0CfdSI5HnMxpzx8Cg10FWUltnev+
- xOC3fAaSlk9Wat6CCfamdgq0JqnkG0phjuc/QfMv8ZpnzJlK9/giOea9m
- /yRf6IHzHdnJK0VQX5UOqEKciy9x2r/mCM8XeyGWrF9FBE4tAqEfoz8Ij
- PovFcgIsKSQbKkIifRGfWQ0wj4DKEtg5fZm7GfmW3rw11ZG46P9G9rel4
- mSw7QIdtBtkt/RSVuu9VvFpmQIzADxo92eciv8KYUI5/odXEu6LqDUKEY
- p7PSxDhAiXbfphIvfR7BzUCA0j3BOGJ3flXKlM+xH0JgxxXIxwtae8TuB w==;
-X-CSE-ConnectionGUID: QduQr+joT7uq054K7VKyjg==
-X-CSE-MsgGUID: bmTXOcGgQ4aXxil9KeT0bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5793487"
+ bh=oMERB6l+zRdt5i8dyGLU6UX4bESmkjFE5NCKZfEfdkQ=;
+ b=eXG1EYNTlAppH0ApCqt42NNDD61wqxj9bSXR3DRRCzKHfiDDraNH8FlT
+ 3bwLpsZBE0UZsATpiYbLHziyx5lIaxME0DWyg/m42LkFDbDvb0cE/gHiT
+ FDErTXdAO7GeNJi75DQeBRFqCjVlIUYG0S0p2oLSjKa9Yts5KEKHzHPLM
+ tGTcLoyHyxI4H0nZFTSKmcrK6TlHnYsT+qnnwSCBGGJnLifRoxUnovEBn
+ 2IovCAnrmHP4B4fy6P208C+Oblvkl4CwilFswg0Ahp1lYZUABy+50hxfk
+ SrgHcUJBaLGIhQDvyq45kfG+YSk0ZtF4UvpTnGtZ5n6hkTV8YSrCVVhDL w==;
+X-CSE-ConnectionGUID: M0KTukn/RJC5cQ+3auf7mg==
+X-CSE-MsgGUID: gkufN+dFSwSYBl+kwJlB9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5793489"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5793487"
+   d="scan'208";a="5793489"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 01:06:55 -0800
-X-CSE-ConnectionGUID: +/BtdZyDTha53eTw87YB0g==
-X-CSE-MsgGUID: ekNFY6utSQqF7HNuAU60Ag==
+ 09 Dec 2026 01:06:56 -0800
+X-CSE-ConnectionGUID: oJSr2XHyS9G9s3iw6T7KIg==
+X-CSE-MsgGUID: yBTHFOZ4TqOZYoBWix7E6A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15626944"
+   d="scan'208";a="15626949"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 01:06:53 -0800
+ by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 01:06:54 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
  Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v5 02/17] drm/i915/display: Add HAS_PIPELOCK()
-Date: Wed,  9 Dec 2026 14:36:30 +0530
-Message-Id: <20261209090645.3316236-3-suraj.kandpal@intel.com>
+Subject: [PATCH v5 03/17] drm/i915/display: Add pipelock bits to
+ TRANS_DDI_FUNC_CTL2
+Date: Wed,  9 Dec 2026 14:36:31 +0530
+Message-Id: <20261209090645.3316236-4-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261209090645.3316236-1-suraj.kandpal@intel.com>
 References: <20261209090645.3316236-1-suraj.kandpal@intel.com>
@@ -70,27 +71,37 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Starting with NVL, port sync is gone and transcoders are synchronized
-with pipelock instead. Add a macro to check for it.
+Add the genlock enable, genlock mode, per-frame sync and timing
+generator start delay fields used to set up a pipelock secondary.
+The primary select field is shared with port sync.
 
+Bspec: 73521, 69965
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display_device.h | 1 +
- 1 file changed, 1 insertion(+)
+v1 -> v2:
+- Annotate the new bits with xe3+ (Jani)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/drivers/gpu/drm/i915/display/intel_display_device.h
-index 4f82520ef960..c6a5409e2db0 100644
---- a/drivers/gpu/drm/i915/display/intel_display_device.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_device.h
-@@ -193,6 +193,7 @@ struct intel_display_platforms {
- #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
- #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >= 30)
- #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >= 12)
-+#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 35)
- #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >= 35)
- #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >= 14)
- #define HAS_PSR(__display)		(DISPLAY_INFO(__display)->has_psr)
+ drivers/gpu/drm/i915/display/intel_display_regs.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_display_regs.h b/drivers/gpu/drm/i915/display/intel_display_regs.h
+index f213bdffcc8d..679ec7bb595a 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_display_regs.h
+@@ -2558,6 +2558,12 @@ enum skl_power_gate {
+ #define _TRANS_DDI_FUNC_CTL2_DSI0	0x6b404
+ #define _TRANS_DDI_FUNC_CTL2_DSI1	0x6bc04
+ #define TRANS_DDI_FUNC_CTL2(dev_priv, tran)	_MMIO_TRANS2(dev_priv, tran, _TRANS_DDI_FUNC_CTL2_A)
++#define  GENLOCK_ENABLE				REG_BIT(31) /* xe3+ */
++#define  GENLOCK_MODE_MASK			REG_GENMASK(30, 29) /* xe3+ */
++#define  GENLOCK_MODE_LOCAL_SECONDARY		REG_FIELD_PREP(GENLOCK_MODE_MASK, 0) /* xe3+ */
++#define  PIPELOCK_PER_FRAME_SYNC		REG_BIT(28) /* xe3+ */
++#define  TG_START_DELAY_MASK			REG_GENMASK(27, 16) /* xe3+ */
++#define  TG_START_DELAY(x)			REG_FIELD_PREP(TG_START_DELAY_MASK, (x)) /* xe3+ */
+ #define  PORT_SYNC_MODE_ENABLE			REG_BIT(4)
+ #define  CMTG_SECONDARY_MODE			REG_BIT(3)
+ #define  PORT_SYNC_MODE_MASTER_SELECT_MASK	REG_GENMASK(2, 0)
 -- 
 2.34.1
 
