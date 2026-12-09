@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A15606A32F
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 11:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CFC606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 11:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEOr+m5l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiTjQUmF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 584821121AF;
-	Wed,  9 Dec 2026 11:04:28 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0FFE11121A6
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 11:04:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 103B31121A6;
+	Wed,  9 Dec 2026 11:04:43 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC8DD1121A6
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 11:04:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0D8EE6222A;
- Wed,  9 Dec 2026 11:04:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7D611F0092B;
- Wed,  9 Dec 2026 11:04:20 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6C13D40BFD;
+ Wed,  9 Dec 2026 11:04:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4E91F0092B;
+ Wed,  9 Dec 2026 11:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796814260;
- bh=CutgDwMkskCSR5FvJGdYLIvGgL5a1P1+IkoRKlxFEDI=;
+ s=k20260515; t=1796814276;
+ bh=6Ab8M7EQYxNeFWQF6Gb0q18VgEtt/DSpGvgvVkLCjQY=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=fEOr+m5l1vVvUphEibMPSvNvbuWXKPRT8AMzV1bX9IAiD5Vir9pS6hyfVvPnTrKgh
- AmhFdokTsJ8BSCAcZEYOFjXm4klqz5ZzSEm61J9ErO6XEGRvlIziGsHGRHyyk/dua6
- cDeFJqFzxiXYxXV0gqkR7pZ64Ac9Ag2bcG2s2tCZH8it2bMJCGlLZuqnymWbGPG+HY
- bmDy6TzAEnhRqwNNUa632L07XXD7RiVv4vhjH+59Hx/EjMzeQWpDAgkdsSqVPkO4kH
- 7/bn1iCNXmcZ2GZI8E5G6cua4eoYIEd8Ows8B7k4VJoq8vwvkL7tMBuGta2fVGAi7r
- D5wjgs50acq8g==
-Message-ID: <sashiko-outbox-258563@kernel.org>
+ b=MiTjQUmFtnQkAbApHi9eV96421WR3amBJ2EW88YKuVN5UoQT3yj9m9+nnQncFHDUi
+ wdkxuJIP82vnv+gdx7yWaBwRZNKuvt8VSy4zzMwxoZBu5+WvtqdDSTNAVKpuqhIeP8
+ X40FHintDXZs7TdqNFXkbe2WkTjyCoxwOTUmbS1oefRhqtPZYS/EpcXof3/EaVVA4L
+ 3o+K5M3EnkGStIpoBExoL7ccob3a5qBAfKcIihao4qEHfuR8JJfydF6nhjJZ8qsl21
+ haA6VL6sbxZPrAHa24jAy1mCrLFgAtivttH6LaGJ1f7gf6bzDmOnAAsdZFe0H9tPFn
+ K125sk0XbWzDA==
+Message-ID: <sashiko-outbox-258564@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] drm/xe/guc: Serialize engine activity reads with
- function buffer changes
+Subject: Re: [PATCH 3/3] drm/xe/guc: Test engine activity source selection
+ and cache reset
 To: "Marcin Bernatowicz" <marcin.bernatowicz@linux.intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209104837.3165248-2-marcin.bernatowicz@linux.intel.com>
+In-Reply-To: <20261209104837.3165248-4-marcin.bernatowicz@linux.intel.com>
 References: <20261209104837.3165248-1-marcin.bernatowicz@linux.intel.com>
- <20261209104837.3165248-2-marcin.bernatowicz@linux.intel.com>
+ <20261209104837.3165248-4-marcin.bernatowicz@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:04:20 +0000
+Date: Wed, 09 Dec 2026 11:04:35 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,159 +59,169 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/xe/guc: OOB read past function_buffer for inactive VFs
-- [High] drm/xe/guc: spinlock_t acquired in perf PMU callbacks under
-  raw_spinlock_t
-- [Medium] drm/xe/guc: hold spin_lock_irqsave across O(num_vfs * 512)
-  init loop
+- [High] drm/xe: OOB read past function_buffer for inactive VF in engine
+  activity
+- [High] drm/xe: spinlock_t engine_activity->lock nested under
+  raw_spinlock_t in PMU
+- [Medium] drm/xe: active ticks rollback in
+  engine_activity_reset_function_caches()
+- [Low] drm/xe/tests: high-order kunit_kcalloc() in
+  engine_activity_test_init()
 --
 
-commit 36df29ef83e7194701083cfb3ec40b685403daa4
+commit 419024cd020e24c08d3f6b531aa22ba0a3e5590e
 Author: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
 
-drm/xe/guc: Serialize engine activity reads with function buffer changes
+drm/xe/guc: Test engine activity source selection and cache reset
 
-This commit adds a spinlock to serialize per-function engine activity buffer
-allocations and frees with PMU reads, and returns the cached activity counts
-for VF IDs when VFs are disabled.
+This commit adds KUnit tests for GuC engine activity source selection and
+function cache reset, and includes the test file from
+xe_guc_engine_activity.c when CONFIG_DRM_XE_KUNIT_TEST is built in.
+
+> diff --git a/drivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c b/dr=
+ivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c
+> new file mode 100644
+> index 0000000000000..00848d39c0dba
+> --- /dev/null
+> +++ b/drivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c
+> @@ -0,0 +1,109 @@
+> +// SPDX-License-Identifier: GPL-2.0 AND MIT
+> +/*
+> + * Copyright =C2=A9 2025 Intel Corporation
+> + */
+> +
+> +#include <kunit/test.h>
+> +
+> +#define TEST_VFS	2
+> +
+> +static void engine_activity_test_init(struct kunit *test, struct xe_guc_=
+engine_activity *ea)
+> +{
+> +	struct engine_activity_group *eag;
+> +
+> +	eag =3D kunit_kcalloc(test, TEST_VFS + 2, sizeof(*eag), GFP_KERNEL);
+
+[Severity: Low]
+Can this high-order kunit_kcalloc() fail spuriously on fragmented memory?
+
+struct engine_activity_group is ~44 KiB (16 * 32 entries), so allocating
+TEST_VFS + 2 groups asks kmalloc_array() for ~176 KiB of physically
+contiguous memory (order-6 on 4 KiB pages, above PAGE_ALLOC_COSTLY_ORDER)
+with no vmalloc fallback.  Since eag is CPU-only test state, kvcalloc()
+paired with a kvfree cleanup action would avoid fragmentation-induced
+test failures.
+
+[ ... ]
+
+> +	/* VFs enabled: function 0 switches to its own cache */
+> +	ea.num_functions =3D TEST_VFS + 1;
+> +	KUNIT_EXPECT_FALSE(test, use_device_source(&ea, 0));
+> +	KUNIT_EXPECT_PTR_EQ(test, engine_activity_group(&ea, 0), &ea.eag[0]);
+> +	KUNIT_EXPECT_PTR_NE(test, engine_activity_group(&ea, 0), ea.device_eag);
+
+[Severity: High]
+Can reading engine activity for an inactive VF read past
+function_buffer.activity_bo when only a subset of VFs is enabled?
+
+In commit "drm/xe/guc: Serialize engine activity reads with function buffer
+changes", is_function_valid() was changed to accept any fn_id up to
+num_activity_group (totalvfs), and xe_pmu.c:event_param_valid() allows
+opening PMU events for any function_id up to totalvfs.  When fewer VFs than
+totalvfs are enabled (0 < num_functions <=3D fn_id < num_activity_group),
+function_buffer.activity_bo is sized to num_functions entries (8192 bytes
+each), yet both tick readers only guard against !num_functions:
+
+drivers/gpu/drm/xe/xe_guc_engine_activity.c:xe_guc_engine_activity_total_ti=
+cks() {
+	...
+	if (is_function_valid(guc, fn_id)) {
+		if (fn_id && !engine_activity->num_functions)
+			ticks =3D hw_engine_to_engine_activity(hwe, fn_id)->quanta;
+		else
+			ticks =3D get_engine_total_ticks(guc, hwe, fn_id);
+	}
+	...
+}
+
+For an inactive VF, execution falls through to get_engine_total_ticks() ->
+engine_activity_map(), indexing past the end of function_buffer.activity_bo
+vmap and causing an out-of-bounds kernel read (and a page fault on the vmap
+guard page on integrated GPUs).  Both xe_guc_engine_activity_active_ticks()
+and xe_guc_engine_activity_total_ticks() should check
+"if (fn_id && fn_id >=3D engine_activity->num_functions)", and this test
+could also cover a partial VF count.
+
+[ ... ]
+
+> +	/* Stale state from a previous function-buffer epoch */
+> +	pf->total =3D 1000;
+> +	pf->active =3D 50;
+> +	pf->running =3D true;
+> +	pf->quanta_remainder_ns =3D 99;
+
+[ ... ]
+
+> +	engine_activity_reset_function_caches(&ea, TEST_VFS + 1);
+
+[ ... ]
+
+> +	KUNIT_EXPECT_FALSE(test, pf->running);
+> +	KUNIT_EXPECT_EQ(test, pf->active, 0);
+> +	KUNIT_EXPECT_EQ(test, pf->quanta_remainder_ns, 0);
+> +	KUNIT_EXPECT_NE(test, pf->last_cpu_ts, 0);
+> +
+> +	/* Accumulators stay monotonic */
+> +	KUNIT_EXPECT_EQ(test, pf->total, 1000);
+
+[Severity: Medium]
+Does zeroing ea->active without folding it into ea->total cause reported
+active ticks to step backwards?
+
+xe_guc_engine_activity_active_ticks() reports ea->total + ea->active both
+while active and while VFs are disabled, so a caller observing this engine
+before reset sees 1050.  When VFs are re-enabled with a new function
+buffer, engine_activity_reset_function_caches() clears ea->active to 0 and
+leaves ea->total at 1000, so the next read drops back to 1000.
+
+xe_pmu_event_update() computes local64_add(new - prev, &event->count), so
+the 1050-to-1000 drop causes an unsigned 64-bit underflow spike in
+event->count.  Folding ea->total +=3D ea->active before clearing ea->active
+(and expecting 1050 here) would keep the counter monotonic.
 
 > diff --git a/drivers/gpu/drm/xe/xe_guc_engine_activity.c b/drivers/gpu/dr=
 m/xe/xe_guc_engine_activity.c
-> index 729ce8ac140b6..cfef5d0073b1a 100644
+> index 92e2ddde69371..2456570e759d3 100644
 > --- a/drivers/gpu/drm/xe/xe_guc_engine_activity.c
 > +++ b/drivers/gpu/drm/xe/xe_guc_engine_activity.c
-
-[ ... ]
-
-> @@ -362,28 +367,36 @@ static int engine_activity_enable_function_stats(st=
-ruct xe_guc *guc, int num_vfs
-
-[ ... ]
-
-> +	/* Publish the buffer only once it is allocated and registered */
-> +	spin_lock_irqsave(&engine_activity->lock, flags);
->  	/* skip PF as it was already setup */
-> -	for (i =3D 1; i < engine_activity->num_functions; i++)
-> +	for (i =3D 1; i < num_functions; i++)
->  		engine_activity_set_cpu_ts(guc, i);
-> +	engine_activity->num_functions =3D num_functions;
-> +	spin_unlock_irqrestore(&engine_activity->lock, flags);
-
-[Severity: Medium]
-Can holding this IRQ-off spinlock across the engine_activity_set_cpu_ts()
-loop cause a noticeable interrupt latency spike when enabling VFs?
-
-Each call loops over all GUC_MAX_ENGINE_CLASSES * GUC_MAX_INSTANCES_PER_CLA=
-SS
-(512) entries and calls ktime_get() per entry.  On a 63-VF PF, that is up to
-32,256 ktime_get() calls and ~2.8 MB of writes with local interrupts disabl=
-ed
-(xe_guc_engine_activity_enable_stats() also runs 512 ktime_get() calls under
-the lock).
-
-Follow-up commit "drm/xe/guc: Use separate engine activity caches per count=
-er
-source" hoists ktime_get() out of the inner loop, but still resets all
-num_functions * 512 entries under the IRQ-off lock.  Since inactive VF
-timestamps are not read while num_functions is 0, could the initialization
-run before taking the lock, or only cover the GT's actual hardware engines?
-
-[ ... ]
-
-> @@ -399,13 +412,27 @@ static int engine_activity_enable_function_stats(st=
-ruct xe_guc *guc, int num_vfs
->  u64 xe_guc_engine_activity_active_ticks(struct xe_guc *guc, struct xe_hw=
-_engine *hwe,
->  					unsigned int fn_id)
->  {
-> +	struct xe_guc_engine_activity *engine_activity =3D &guc->engine_activit=
-y;
-> +	unsigned long flags;
-> +	u64 ticks =3D 0;
-> +
->  	if (!xe_guc_engine_activity_supported(guc))
->  		return 0;
-> =20
-> -	if (!is_function_valid(guc, fn_id))
-> -		return 0;
-> +	spin_lock_irqsave(&engine_activity->lock, flags);
-> +	if (is_function_valid(guc, fn_id)) {
-> +		if (fn_id && !engine_activity->num_functions) {
-> +			/* VFs disabled: report the last value, don't touch any buffer */
-> +			struct engine_activity *ea =3D hw_engine_to_engine_activity(hwe, fn_i=
-d);
-> +
-> +			ticks =3D ea->total + ea->active;
-> +		} else {
-> +			ticks =3D get_engine_active_ticks(guc, hwe, fn_id);
-> +		}
-> +	}
-> +	spin_unlock_irqrestore(&engine_activity->lock, flags);
-> =20
-> -	return get_engine_active_ticks(guc, hwe, fn_id);
-> +	return ticks;
+> @@ -609,3 +609,7 @@ int xe_guc_engine_activity_init(struct xe_guc *guc)
+>  	return devm_add_action_or_reset(gt_to_xe(gt)->drm.dev, engine_activity_=
+fini,
+>  					engine_activity);
 >  }
-
-[Severity: High]
-Can this read past the end of function_buffer.activity_bo when fewer than
-totalvfs VFs are enabled?
-
-is_function_valid() now accepts any fn_id < num_activity_group (totalvfs + =
-1),
-and xe_pmu.c allows opening PMU events for any function_id <=3D totalvfs.  =
-When
-0 < num_vfs < totalvfs, function_buffer.activity_bo is sized for exactly
-num_functions (num_vfs + 1) entries of 8192 bytes with no trailing slack.
-
-For an inactive VF with num_functions <=3D fn_id < num_activity_group,
-fn_id && !engine_activity->num_functions is false, so both this function and
-xe_guc_engine_activity_total_ticks() index function_buffer by fn_id.
-get_engine_total_ticks() then unconditionally reads quanta_ratio out of
-bounds, causing a page fault on integrated GPUs or reading adjacent VRAM on
-discrete GPUs.
-
-Checking (fn_id && fn_id >=3D engine_activity->num_functions) instead in bo=
-th
-tick readers would keep inactive VFs off the function buffer.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h b/drivers/=
-gpu/drm/xe/xe_guc_engine_activity_types.h
-> index 48f69ddefa365..6b73fb8161674 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h
-> +++ b/drivers/gpu/drm/xe/xe_guc_engine_activity_types.h
-
-[ ... ]
-
-> @@ -73,6 +74,9 @@ struct engine_activity_buffer {
->   * struct xe_guc_engine_activity - Data used by engine activity implemen=
-tation
->   */
->  struct xe_guc_engine_activity {
-> +	/** @lock: serializes buffer selection and software cache updates with =
-transitions */
-> +	spinlock_t lock;
 > +
+> +#if IS_BUILTIN(CONFIG_DRM_XE_KUNIT_TEST)
+> +#include "tests/xe_guc_engine_activity_kunit.c"
+> +#endif
 
 [Severity: High]
-Should engine_activity->lock be a raw_spinlock_t?
+Should engine_activity->lock be a raw_spinlock_t instead of a spinlock_t?
 
-xe_guc_engine_activity_active_ticks() and xe_guc_engine_activity_total_tick=
-s()
-acquire it from Xe PMU callbacks (__xe_pmu_event_read() -> read_engine_even=
-ts()),
-which perf core invokes while holding raw_spinlock_t perf_event_context::lo=
-ck
-and in hardirq context (for example __perf_event_read() -> perf_pmu_read()).
+Commit "drm/xe/guc: Serialize engine activity reads with function buffer
+changes" added spinlock_t lock to struct xe_guc_engine_activity and
+acquires it in xe_guc_engine_activity_active_ticks() and
+xe_guc_engine_activity_total_ticks().  Perf PMU callbacks reach both via
+xe_pmu.c:read_engine_events() while perf core holds raw_spinlock_t
+ctx->lock in __perf_event_read() inside smp_call_function_single() hardirq
+IPI context.
 
-Taking a spinlock_t there triggers a lockdep invalid-wait-context warning
-under CONFIG_PROVE_RAW_LOCK_NESTING and sleeps in atomic context on
-CONFIG_PREEMPT_RT kernels, which is why xe_gt_idle::lock uses raw_spinlock_=
-t.
+Nesting a non-raw spinlock_t inside raw_spinlock_t triggers a lockdep
+invalid wait context warning under CONFIG_PROVE_RAW_LOCK_NESTING and sleeps
+in atomic context on CONFIG_PREEMPT_RT.  Converting engine_activity->lock
+to raw_spinlock_t, matching gtidle->lock in xe_gt_idle_residency_msec(),
+would avoid the nesting violation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209104837.3165=
-248-1-marcin.bernatowicz@linux.intel.com?part=3D1
+248-1-marcin.bernatowicz@linux.intel.com?part=3D3
