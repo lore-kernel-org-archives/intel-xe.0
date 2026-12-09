@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900F1606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 10:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF42E606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 10:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9Y+Djf+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7ie9YoV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4C46710E671;
-	Wed,  9 Dec 2026 10:47:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7006210E689;
+	Wed,  9 Dec 2026 10:47:37 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69BD710E671
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 10:47:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A1BE810E689
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 10:47:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9187A60D4A;
- Wed,  9 Dec 2026 10:47:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386D01F00936;
- Wed,  9 Dec 2026 10:47:15 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2601960E03;
+ Wed,  9 Dec 2026 10:47:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C083C1F0092B;
+ Wed,  9 Dec 2026 10:47:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796813235;
- bh=nnEtmvO01vaGNUw8Bi/SRPwajWz/5PlAuzaMHhlpSjM=;
+ s=k20260515; t=1796813250;
+ bh=2s7iuETB63V/SibKitCR3hWQpNrSnPfz2rz+k4I0rwA=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=g9Y+Djf+GgWmRbqFB0VKmbLMTTULHA0nGAgO3fUUg6o3+l8iHeJv5/mTz72YoA4ZD
- TIy5VFTvEWS9VjoDs1yN5kHesM4frUnQb1PecHk168Q+32l2JicFP2nNeU6kwvdPjr
- ztgg0fKMHxMwqXCV0voo2JiV9UCcqsOFz0wtomMm/WkXfEdZi9iu7Qm6HBm63WhJAX
- TyH4UYfDtI1fwCy4bFhVbD1IPdqY1er1DUzSt/4Rm3TIMZV2brY1w229A0wWaKuYrK
- nLwj/OJboitQzqJaylSazcb21xGAE76WEIYPaVeKUDVUBKWem4HTrORPitkRmUe7p8
- 1gqHrOI5NTqrw==
-Message-ID: <sashiko-outbox-258543@kernel.org>
+ b=d7ie9YoVbNLiDcAxMrQCty9nJIIyx6hozDYutNgZM4oR8dgNvzN1J0koeRDgKWxgn
+ ax9FtITkXcjDfLZb8iar/5jWQ8gDGlIFDu+OLrsoaupweJBPMP2z2gxtZ4kLvj1eIj
+ iNqpqwMySGFLpMa9I+K46C4wyB19o9Eq3JktZaylxnE5/5qV/xh2eTaCefu3AcHMP1
+ y5flxT2xk2bfFexEoKQELmlGIV3qBtOwLTOqIpsYIC7tKW9hK8fx+httKLDwGMINSo
+ OoPLF+HxPgEeRsJVgvd/XGAEhndvMgN/nAYmHw0Zct12rapJraS7NcBOiecCquKd+w
+ NjRl9tELJri4Q==
+Message-ID: <sashiko-outbox-258545@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] drm/xe: Clamp preempt timeout to job timeout for
- non-LR exec queues
+Subject: Re: [PATCH 4/4] drm/xe: Add a Kconfig default preempt timeout for
+ compute engines
 To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209103750.3701714-7-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261209103750.3701714-10-himal.prasad.ghimiray@intel.com>
 References: <20261209103750.3701714-6-himal.prasad.ghimiray@intel.com>
- <20261209103750.3701714-7-himal.prasad.ghimiray@intel.com>
+ <20261209103750.3701714-10-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:47:14 +0000
+Date: Wed, 09 Dec 2026 10:47:30 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,119 +61,162 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/xe: xe_oa_enable_preempt_timeslice() bypasses non-LR
-  preempt clamp
-- [Low] drm/xe: __xe_exec_queue_alloc() mishandles zero GuC preempt
-  timeout clamp
-- [Low] drm/xe: missing READ_ONCE() on timeouts in
-  __xe_exec_queue_alloc()
-- [Low] drm/xe: commit log omits __xe_exec_queue_alloc() preempt clamp
-  margin
+- [High] drm/xe: 7.5s CCS preempt timeout exceeds 5s TDR wait causing GT
+  resets
+- [Medium] drm/xe: missing Kconfig range on DRM_XE_PREEMPT_TIMEOUT_CCS
+  breaks build
+- [Low] drm/xe: Kconfig.profile job timeout help text contradicts CCS
+  default
+- [Low] drm/xe: truncating division in hw_engine_init_early() clamps CCS
+  queues
 --
 
-commit c8b336857cdaeb7a087f0901dc1bd86cb0510705
+commit 009bc30ab2fbfb22b761563692d7f9935bab8a79
 Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-drm/xe: Clamp preempt timeout to job timeout for non-LR exec queues
+drm/xe: Add a Kconfig default preempt timeout for compute engines
 
-This commit clamps the per-queue preemption timeout of non-LR exec queues
-in __xe_exec_queue_alloc() based on job_timeout_ms minus a slack margin,
-logging once when clamping occurs.
+This commit adds a Kconfig option DRM_XE_PREEMPT_TIMEOUT_CCS defaulting to
+7.5 seconds for the compute engine class on all platforms, and scales the
+default compute job timeout to the preempt timeout plus one second capped at
+DRM_XE_JOB_TIMEOUT_MAX.
 
-> A dma-fence job is killed by its TDR once it runs for job_timeout_ms, so
-> a longer preempt timeout is never used by such a context. Clamp the
-> per-queue preempt timeout of non-LR exec queues to the job timeout and
-> notify once when this happens.
-
-[Severity: Low]
-Is the commit message accurate about what gets clamped?
-
-__xe_exec_queue_alloc() subtracts min(1000 ms, job_timeout_ms / 2) from
-job_timeout_ms before clamping, so preempt_timeout_us values shorter than
-job_timeout_ms are also clamped downward on non-LR queues (for example,
-values above 4000000 us under the default 5000 ms job_timeout_ms).
-
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_e=
-xec_queue.c
-> index b1a8ef66ea474..2163713beee1c 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-
-[ ... ]
-
-> @@ -240,6 +243,20 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(s=
-truct xe_device *xe,
->  				hwe->eclass->sched_props.preempt_timeout_us;
->  	q->sched_props.job_timeout_ms =3D
->  				hwe->eclass->sched_props.job_timeout_ms;
-> +	if (!(vm && xe_vm_in_lr_mode(vm))) {
-> +		u32 job_timeout_ms =3D q->sched_props.job_timeout_ms;
-> +		u32 margin_ms =3D min_t(u32, XE_PREEMPT_TIMEOUT_MARGIN_MS,
-> +				      job_timeout_ms / 2);
-> +		u64 max_preempt_us =3D (u64)(job_timeout_ms - margin_ms) * USEC_PER_MS=
-EC;
-
-[Severity: Low]
-Can plain reads of hwe->eclass->sched_props.job_timeout_ms and
-preempt_timeout_us race with sysfs updates and underflow max_preempt_us?
-
-job_timeout_store() and preempt_timeout_store() update these fields
-locklessly with WRITE_ONCE().  Without READ_ONCE(), the compiler can
-reload job_timeout_ms across the margin calculation:
-
-CPU0 (__xe_exec_queue_alloc)       CPU1 (job_timeout_store)
-read job_timeout_ms -> 5000
-margin_ms =3D 1000
-                                   WRITE_ONCE(..., 500)
-reload job_timeout_ms -> 500
-500 - 1000                         <-- u32 underflow, defeats clamp
-
-Using READ_ONCE() when copying both properties from hwe->eclass prevents
-the data race and guarantees a single snapshot for the clamp arithmetic.
-
-> +
-> +		if (q->sched_props.preempt_timeout_us > max_preempt_us) {
-> +			drm_notice_once(&xe->drm,
-> +					"%s: preempt_timeout_us %u too close to job_timeout_ms %u, clamping=
- to %llu for non-LR exec queues\n",
-> +					hwe->name, q->sched_props.preempt_timeout_us,
-> +					job_timeout_ms, max_preempt_us);
-> +			q->sched_props.preempt_timeout_us =3D max_preempt_us;
-> +		}
-> +	}
-
-[Severity: Low]
-Does this clamp handle a zero timeout safely for GuC?
-
-In GuC, preempt_timeout_us =3D=3D 0 disables the preemption timeout
-completely (as used in xe_oa_disable_preempt_timeslice()), while 1 us is
-the minimum finite timeout (as in set_min_preemption_timeout()).  Because
-DRM_XE_JOB_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MIN have no Kconfig
-range directive preventing 0, a job_timeout_ms of 0 yields
-max_preempt_us =3D 0 and overwrites a positive preempt_timeout_us with 0,
-turning the clamp into an infinite timeout.
-
-Conversely, a configured preempt_timeout_us of 0 fails the >
-max_preempt_us check and leaves an infinite preemption timeout unclamped
-on non-LR exec queues.
+> diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kcon=
+fig.profile
+> index dd3985e502b8a..4e3c27a37085a 100644
+> --- a/drivers/gpu/drm/xe/Kconfig.profile
+> +++ b/drivers/gpu/drm/xe/Kconfig.profile
+> @@ -52,6 +52,20 @@ config DRM_XE_PREEMPT_TIMEOUT
+> =20
+>  	  The range userspace may write via sysfs is bounded by
+>  	  DRM_XE_PREEMPT_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MAX.
+> +config DRM_XE_PREEMPT_TIMEOUT_CCS
+> +	int "Default preempt timeout for compute engines (us, jiffy granularity=
+)"
+> +	default 7500000 # microseconds
 
 [Severity: Medium]
-Can xe_oa_enable_preempt_timeslice() overwrite this clamped timeout with
-the unclamped engine-class value?
+Does omitting a Kconfig range directive here break builds for existing
+configs?
 
-When an OA stream with DRM_XE_OA_PROPERTY_NO_PREEMPT is opened on a
-non-LR render or compute exec queue and later disabled or closed,
-xe_oa_enable_preempt_timeslice() restores
-stream->hwe->eclass->sched_props.preempt_timeout_us via
-q->ops->set_preempt_timeout().  guc_exec_queue_set_preempt_timeout()
-writes that unclamped value straight to q->sched_props.preempt_timeout_us
-and reprograms GuC, re-exposing waiting non-LR workloads to premature TDR
-timeouts.
+If a CONFIG_EXPERT=3Dy config already sets DRM_XE_PREEMPT_TIMEOUT_MAX below
+7500000 (for example 1000000), make olddefconfig assigns the 7500000 default
+unclamped and compilation fails at the new BUILD_BUG_ON() in
+xe_hw_engines_init_early().
 
-Either saving and restoring the queue's original preempt_timeout_us in OA
-or applying the non-LR clamp in set_preempt_timeout() would preserve the
-clamp.
+Adding "range DRM_XE_PREEMPT_TIMEOUT_MIN DRM_XE_PREEMPT_TIMEOUT_MAX" lets
+Kconfig clamp out-of-range defaults automatically and reject invalid
+interactive input.
+
+> +	help
+> +	  Initial preemption timeout (in microseconds) for the compute engine
+> +	  class, used instead of DRM_XE_PREEMPT_TIMEOUT.
+> +
+> +	  Compute contexts using thread-group preemption can only be
+> +	  preempted once the dispatched thread groups complete, so a short
+> +	  timeout resets well behaved compute work under concurrency.
+> +
+> +	  It can be changed at runtime via the sysfs preempt_timeout_us knob
+> +	  and must be within DRM_XE_PREEMPT_TIMEOUT_MIN and
+> +	  DRM_XE_PREEMPT_TIMEOUT_MAX.
+
+[Severity: Low]
+Should this help text and the DRM_XE_JOB_TIMEOUT_MIN help text above be
+updated to stay consistent?
+
+DRM_XE_JOB_TIMEOUT_MIN still states that the job timeout default (5000 ms)
+is hardcoded in the driver and not configurable via Kconfig, while this
+commit derives the compute default job_timeout_ms (8500 ms with defaults)
+from DRM_XE_PREEMPT_TIMEOUT_CCS without mentioning that effect here.
+
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw=
+_engine.c
+> index 7f304b9fe0e1c..5cff35a47e704 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+> @@ -546,13 +546,21 @@ static void hw_engine_init_early(struct xe_gt *gt, =
+struct xe_hw_engine *hwe,
+> =20
+>  	hwe->eclass =3D &gt->eclass[hwe->class];
+>  	if (!hwe->eclass->sched_props.job_timeout_ms) {
+> -		hwe->eclass->sched_props.job_timeout_ms =3D 5 * 1000;
+> +		/* A CCS job may wait out another context's preempt timeout before run=
+ning */
+> +		hwe->eclass->sched_props.job_timeout_ms =3D
+> +			hwe->class =3D=3D XE_ENGINE_CLASS_COMPUTE ?
+> +			min_t(u32, XE_HW_ENGINE_JOB_TIMEOUT_MAX,
+> +			      max_t(u32, 5 * 1000,
+> +				    XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS / USEC_PER_MSEC + 1000)) :
+> +			5 * 1000;
+
+[Severity: Low]
+Can truncating division by USEC_PER_MSEC cause __xe_exec_queue_alloc() to
+warn and clamp non-LR compute queues?
+
+If CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS is a non-multiple of 1000 us above
+4000000 us (for example 7500500), integer division drops the remainder and
+leaves less than the 1000 ms margin checked in __xe_exec_queue_alloc(),
+triggering drm_notice_once() and clamping preempt_timeout_us down.
+
+Using DIV_ROUND_UP(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC) +
+XE_PREEMPT_TIMEOUT_MARGIN_MS (matching job_held_off_by_preemption()) avoids
+the truncation and keeps the margin constant in one place.
+
+>  		hwe->eclass->sched_props.job_timeout_min =3D XE_HW_ENGINE_JOB_TIMEOUT_=
+MIN;
+>  		hwe->eclass->sched_props.job_timeout_max =3D XE_HW_ENGINE_JOB_TIMEOUT_=
+MAX;
+>  		hwe->eclass->sched_props.timeslice_us =3D 1 * 1000;
+>  		hwe->eclass->sched_props.timeslice_min =3D XE_HW_ENGINE_TIMESLICE_MIN;
+>  		hwe->eclass->sched_props.timeslice_max =3D XE_HW_ENGINE_TIMESLICE_MAX;
+> -		hwe->eclass->sched_props.preempt_timeout_us =3D XE_HW_ENGINE_PREEMPT_T=
+IMEOUT;
+> +		hwe->eclass->sched_props.preempt_timeout_us =3D
+> +			hwe->class =3D=3D XE_ENGINE_CLASS_COMPUTE ?
+> +			XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS : XE_HW_ENGINE_PREEMPT_TIMEOUT;
+
+[Severity: High]
+Does raising the default CCS preempt_timeout_us to 7.5 seconds alongside an
+8.5 second job_timeout_ms cause every hung non-LR compute job to escalate
+into a full GT reset?
+
+With job_timeout_ms at 8500 ms, __xe_exec_queue_alloc() no longer clamps
+non-LR CCS queues below 7.5s, so GuC uses the full 7.5s preemption timeout.
+When a non-preemptible compute job hits its job timeout,
+guc_exec_queue_timedout_job() enters with skip_timeout_check set to false:
+
+drivers/gpu/drm/xe/xe_guc_submit.c:guc_exec_queue_timedout_job() {
+	...
+			disable_scheduling(primary, skip_timeout_check);
+		}
+	...
+		ret =3D wait_event_timeout(guc->ct.wq,
+					 !xe_uc_fw_is_running(&guc->fw) ||
+					 !exec_queue_pending_disable(primary) ||
+					 xe_guc_read_stopped(guc) ||
+					 vf_recovery(guc), HZ * 5);
+		if (vf_recovery(guc))
+			goto handle_vf_resume;
+		if (!ret || xe_guc_read_stopped(guc)) {
+trigger_reset:
+			...
+			xe_gt_reset_async(primary->gt);
+	...
+}
+
+Because disable_scheduling() only calls set_min_preemption_timeout() when
+immediate is true, GuC keeps the 7.5s preemption timeout.  The HZ * 5 wait
+expires first, so every hung CCS job stalls for 5 extra seconds and triggers
+xe_gt_reset_async(), disrupting all other workloads on the GT.
+
+The earlier HZ * 5 wait in guc_exec_queue_timedout_job() and the HZ * 5
+wait in disable_scheduling_deregister() can also expire early if a
+non-immediate disable is already pending with the 7.5s timeout.
+
+Passing immediate =3D true to disable_scheduling() on timeout and scaling
+pending-disable waits with preempt_timeout_us (as
+guc_exec_queue_wait_suspend_done() does) would avoid this regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209103750.3701=
-714-6-himal.prasad.ghimiray@intel.com?part=3D1
+714-6-himal.prasad.ghimiray@intel.com?part=3D4
