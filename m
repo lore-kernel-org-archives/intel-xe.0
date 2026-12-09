@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67194606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 17:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8581606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TMQT8PrN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bYCuq/xb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 302ED1124D4;
-	Wed,  9 Dec 2026 17:12:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C0A861124D4;
- Wed,  9 Dec 2026 17:12:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 930F71124DB;
+	Wed,  9 Dec 2026 17:13:04 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 491461124DB;
+ Wed,  9 Dec 2026 17:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796836369; x=1828372369;
+ t=1796836378; x=1828372378;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=XAm7WDxm+jHhOZ+8ykCmXcqzI2c6wboKUmm62f9Sk+c=;
- b=TMQT8PrN45KOZ9qaTiHUv6B1tsAdjPCl/sYG3mnRkq8xZy+QxeeYSE6K
- DndCtYbNZ19QduDGjLd+9GafoOfv5vtiSXj7zPmeiaIMxrjjCwiI1MpiX
- +E67JWKliqtdAWWXWN84xFsluqFmUQ9E4htHlS5Aj/R99rfapFoHfls29
- /slRps+ReOGlDyNYVGMeID4iFFn9I+oVEtsy15e6kZz/DyuQaKlQPQIAK
- YeChdZwv9td0tS4pnNRrCrJna7+9wYCxB+MywnpYeNeGjHwlX65n+o7ut
- uDHRzS1W2DU71klEeruB467G09nos4m0XEIm6OMDegFe937lhgXPokKeq w==;
-X-CSE-ConnectionGUID: G3QeAfK+TVGEqjQYNBt6iQ==
-X-CSE-MsgGUID: 1LlFEZtUTICdh3jDI8CRcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5802257"
+ bh=b+nYsjdbGHcDi3otFkysL2JkdSk7NP7u3S2fAUJ6zpw=;
+ b=bYCuq/xbDxRj8zH9JHv9PNN09mmtrIgnoiVUqHw2YCwNO6qBrAvZkMo+
+ NVMijjKwxYil6qb96h7TG/P1cFlE1ullNl2GfcNBNkVenbXzuSPoSBtQT
+ 6EOzv7wNCkgt0ePjzUDxZnU9+Erz8sMKSK6IMkLwLJ6cPcQIyeHDOEnra
+ IIEKQjnmwxCyA0ebitMtaGaOU8w9MHbPxAAdeBXhhZDidhBu/eF4REQNw
+ bvp/Nt/X9+BYFppuApb2yGRhs1ql3f9Uj7o4nWGsBRh4Jt1R/brjIZrYv
+ 1tKvsXOsXP8Uq+6IQTzu9EbHZdzXZRmqbroLjk+Yf8aDgW3LU005vYxu/ Q==;
+X-CSE-ConnectionGUID: iWs+4349TCWP/QcN/izjyg==
+X-CSE-MsgGUID: DizQSLkhQo26CFmLB2yntw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5732652"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5802257"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 09:12:49 -0800
-X-CSE-ConnectionGUID: EofvEa6pSL+tKrvSU8m43g==
-X-CSE-MsgGUID: dCeh/rx4RBW8m+MAM1xXkQ==
+   d="scan'208";a="5732652"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 09:12:58 -0800
+X-CSE-ConnectionGUID: TZH7fIyuTm65JTPWlAO8Zg==
+X-CSE-MsgGUID: vRE4HKRsQ5eh8xeQYIDA0A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15336821"
+   d="scan'208";a="15348687"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.245.42])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 09:12:48 -0800
+ 09 Dec 2026 09:12:56 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: jani.nikula@intel.com
-Subject: [PATCH 3/6] drm/i915/dsi: stop including <drm/drm_crtc.h> from
- intel_dsi.h
-Date: Wed,  9 Dec 2026 19:12:29 +0200
-Message-ID: <62a5bc04a7762eff96242e69627b5fe9d4c4d5e5.1796836312.git.jani.nikula@intel.com>
+Subject: [PATCH 5/6] drm/i915/dvo: reduce includes in intel_dvo_dev.h
+Date: Wed,  9 Dec 2026 19:12:31 +0200
+Message-ID: <6d285c8d28179a20b07c1092df584ec8fb588bbd.1796836312.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796836312.git.jani.nikula@intel.com>
 References: <cover.1796836312.git.jani.nikula@intel.com>
@@ -74,27 +73,26 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dsi.h doesn't need anything from <drm/drm_crtc.h>. Remove it,
-although this doesn't really make a difference, as it does still get
-included via intel_display_types.h.
+Replace intel_display_ref_defs.h with <linux/types.h>.
 
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dsi.h | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_dvo_dev.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dsi.h b/drivers/gpu/drm/i915/display/intel_dsi.h
-index 9fcdabbf3740..83ef30306121 100644
---- a/drivers/gpu/drm/i915/display/intel_dsi.h
-+++ b/drivers/gpu/drm/i915/display/intel_dsi.h
-@@ -24,7 +24,6 @@
- #ifndef _INTEL_DSI_H
- #define _INTEL_DSI_H
+diff --git a/drivers/gpu/drm/i915/display/intel_dvo_dev.h b/drivers/gpu/drm/i915/display/intel_dvo_dev.h
+index 1f049f79a534..3fa52a1b77f6 100644
+--- a/drivers/gpu/drm/i915/display/intel_dvo_dev.h
++++ b/drivers/gpu/drm/i915/display/intel_dvo_dev.h
+@@ -23,7 +23,7 @@
+ #ifndef __INTEL_DVO_DEV_H__
+ #define __INTEL_DVO_DEV_H__
  
--#include <drm/drm_crtc.h>
- #include <drm/drm_mipi_dsi.h>
+-#include "intel_display_reg_defs.h"
++#include <linux/types.h>
  
- #include "intel_display_types.h"
+ #include "intel_display_limits.h"
+ 
 -- 
 2.47.3
 
