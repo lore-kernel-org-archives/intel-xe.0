@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C3C606A334
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 08:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AE1606A33C
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 08:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SaN4opfi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JSdYwjRP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B526112018;
-	Wed,  9 Dec 2026 08:29:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A904D11204A;
+	Wed,  9 Dec 2026 08:29:50 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B00E611203A;
- Wed,  9 Dec 2026 08:29:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F36F112018;
+ Wed,  9 Dec 2026 08:29:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796804983; x=1828340983;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=mnstTpRjGxF/N6dy+7bcABHDlsWtivhydLPSgtAcYjU=;
- b=SaN4opfiWVCZdGlCatMDTjOyvD/fQFJTL8Pu2cW7HoC1v/TPbQTB8I6E
- gKU6YIRoSz7YN0+U3p548/f+Z76JX6/7W+x37HX+sFhlbB0X0SUv683QN
- KBm/fpPkkmkgEpkn/w4DC7cR++oEkzOLR6lNDEg7C4PyQqPv1wniShPJN
- pLEpW/YurQUE+G2vDyyorOWTFGt90j3sTy++3l3aTSaPuQSXa0sekTO87
- yAqS8gN6GrqAy21q8Fjfd/QV3h206viuvMrFM6i7lvR4v7YfPemHzDR8d
- wOePh0Q8P+bDTgT7dLdZH3SlRTsBOij4SyOd3dUumGwasf4sP2pBI7i0M Q==;
-X-CSE-ConnectionGUID: WeECgLgXSmWuGvfszPQong==
-X-CSE-MsgGUID: 7PpJQhIkQTCZVIDHm52qAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687227"
+ bh=PNIDsa49D6VjZs2qcZSS2Lgz2WRYdpqGDeho847l5es=;
+ b=JSdYwjRPclQn04mBsAk8me2wMacjzd8Dv80QvYIzZQvgQ9lUCZyUjXoO
+ wPULyQJ9D9jlRTqSIFN+5rZpZwLCVu94frR8zxvwe06VbnmMswqRTozso
+ n4zFUyemFr5l5dkx2ejPsViJh1OFYpmJjmcGHreI/Gx/MbwVIVwzQ1HBs
+ +1cGR6GFJFlQl1YFbmjrFUBwLxhBGfag5QU3lDtN9tmExogKoFxtTpICi
+ h2E4wYUrLd5Lf6yLHXPxpRyHJcyJtW7T4TDGgEBnEHg1M2bbMOyoxwl3W
+ 35iM8SodIw4eZhr4hO3mTXrGfWD6hD8fehOuYsodABA+7XUn99ACE9LU0 w==;
+X-CSE-ConnectionGUID: ZENUPVroQcaSxa9D2PZbuA==
+X-CSE-MsgGUID: liGo5QhcTw6RNp9s8q78vw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687232"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5687227"
+   d="scan'208";a="5687232"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:29:39 -0800
-X-CSE-ConnectionGUID: 9KrmosMOQpOHxsrWZtICmA==
-X-CSE-MsgGUID: O/u/hJ6mToaCrbDi3uryPQ==
+ 09 Dec 2026 00:29:41 -0800
+X-CSE-ConnectionGUID: +u+gheFIRluC3A0pf57Khg==
+X-CSE-MsgGUID: /Uwkf6PXSzmfmiKu9Edp8Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15230051"
+   d="scan'208";a="15230059"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by orviesa002.jf.intel.com with ESMTP; 09 Dec 2026 00:29:39 -0800
+ by orviesa002.jf.intel.com with ESMTP; 09 Dec 2026 00:29:40 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
-Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v2 4/5] drm/i915/color: Don't skip 3D LUT programming on a
- stale READY bit
-Date: Wed,  9 Dec 2026 13:36:41 +0530
-Message-ID: <20261209080642.370926-5-chaitanya.kumar.borah@intel.com>
+Cc: Swati Sharma <swati2.sharma@intel.com>,
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v2 5/5] drm/i915/color: Disable 3D LUT when its plane is
+ disabled
+Date: Wed,  9 Dec 2026 13:36:42 +0530
+Message-ID: <20261209080642.370926-6-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
 References: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
@@ -66,62 +67,90 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MMIO path skips loading the 3D LUT values and writing LUT_3D_CTL
-while LUT_3D_READY is set, whereas the DSB path programs the LUT
-regardless. READY is only cleared by hardware, so if the load from the
-previous commit has not completed, the MMIO path would carry that over
-and skip programming the LUT until hardware clears it.
+From: Swati Sharma <swati2.sharma@intel.com>
 
-Log an error but program the LUT anyway, as the DSB path does, so that
-a problem with the previous commit's load does not stop the current
-commit from programming the LUT. If that load is still copying, a frame
-can use a mix of the previous and current commit's LUT values until the
-next load completes. Vblank evasion should avoid this situation by
-keeping a commit's writes within one frame.
+LUT_3D_CTL is only written from the update path of the plane bound to
+the 3D LUT, so disabling that plane leaves the LUT enabled. That has no
+visible effect, since the LUT only applies to that plane's pixels and
+the next update of the plane rewrites LUT_3D_CTL from its new state,
+but it leaves the LUT enabled with no plane to drive it.
+
+Clear the 3D LUT control register when the plane bound to it is
+disabled.
+
+v2:
+- Drop intel_crtc_for_pipe() and the intel_crtc.h include (Jani)
 
 Fixes: 65db7a1f9cf7 ("drm/i915/color: Add 3D LUT to color pipeline")
+Signed-off-by: Swati Sharma <swati2.sharma@intel.com>
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_color.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/i915/display/intel_color.c         | 11 +++++++++++
+ drivers/gpu/drm/i915/display/intel_color.h         |  4 ++++
+ drivers/gpu/drm/i915/display/skl_universal_plane.c |  2 ++
+ 3 files changed, 17 insertions(+)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
-index f1d9b5572049..4c4bf595d7c4 100644
+index 4c4bf595d7c4..b40175436b1e 100644
 --- a/drivers/gpu/drm/i915/display/intel_color.c
 +++ b/drivers/gpu/drm/i915/display/intel_color.c
-@@ -4119,11 +4119,9 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
- 			LUT_3D_SIZE * LUT_3D_SIZE * LUT_3D_SIZE))
- 		return;
+@@ -4297,6 +4297,17 @@ void intel_color_plane_commit_arm(struct intel_dsb *dsb,
+ 		glk_lut_3d_commit(dsb, crtc, !!plane_state->hw.lut_3d);
+ }
  
--	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
--		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not loading LUTs\n",
-+	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY)
-+		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, loading LUTs anyway\n",
- 			crtc->base.base.id, crtc->base.name);
--		return;
--	}
++void intel_color_plane_disable_arm(struct intel_dsb *dsb,
++				   struct intel_plane *plane,
++				   const struct intel_crtc_state *crtc_state)
++{
++	struct intel_display *display = to_intel_display(plane);
++	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
++
++	if (intel_color_plane_has_3dlut(display, plane->pipe, plane->id))
++		glk_lut_3d_commit(dsb, crtc, false);
++}
++
+ static void
+ intel_color_load_plane_csc_matrix(struct intel_dsb *dsb,
+ 				  const struct intel_plane_state *plane_state)
+diff --git a/drivers/gpu/drm/i915/display/intel_color.h b/drivers/gpu/drm/i915/display/intel_color.h
+index 02ef30390558..9c7da2d2d77b 100644
+--- a/drivers/gpu/drm/i915/display/intel_color.h
++++ b/drivers/gpu/drm/i915/display/intel_color.h
+@@ -13,6 +13,7 @@ struct intel_crtc_state;
+ struct intel_crtc;
+ struct intel_display;
+ struct intel_dsb;
++struct intel_plane;
+ struct intel_plane_state;
+ struct drm_property_blob;
+ enum pipe;
+@@ -49,6 +50,9 @@ void intel_color_plane_program_pipeline(struct intel_dsb *dsb,
+ 					const struct intel_plane_state *plane_state);
+ void intel_color_plane_commit_arm(struct intel_dsb *dsb,
+ 				  const struct intel_plane_state *plane_state);
++void intel_color_plane_disable_arm(struct intel_dsb *dsb,
++				   struct intel_plane *plane,
++				   const struct intel_crtc_state *crtc_state);
+ bool intel_color_crtc_has_3dlut(struct intel_display *display, enum pipe pipe);
+ bool intel_color_plane_has_3dlut(struct intel_display *display,
+ 				 enum pipe pipe, enum plane_id plane_id);
+diff --git a/drivers/gpu/drm/i915/display/skl_universal_plane.c b/drivers/gpu/drm/i915/display/skl_universal_plane.c
+index def4798f8502..e4f720569ca6 100644
+--- a/drivers/gpu/drm/i915/display/skl_universal_plane.c
++++ b/drivers/gpu/drm/i915/display/skl_universal_plane.c
+@@ -925,6 +925,8 @@ icl_plane_disable_arm(struct intel_dsb *dsb,
  
- 	/*
- 	 * The hardware walks the table with blue as the fastest axis, the
-@@ -4149,11 +4147,9 @@ static void glk_lut_3d_commit(struct intel_dsb *dsb, struct intel_crtc *crtc, bo
- 	enum pipe pipe = crtc->pipe;
- 	u32 val = 0;
+ 	icl_plane_disable_sel_fetch_arm(dsb, plane, crtc_state);
  
--	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
--		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not committing change\n",
-+	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY)
-+		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, committing change anyway\n",
- 			crtc->base.base.id, crtc->base.name);
--		return;
--	}
- 
- 	if (enable)
- 		val = LUT_3D_ENABLE | LUT_3D_READY | LUT_3D_BIND_PLANE_1;
++	intel_color_plane_disable_arm(dsb, plane, crtc_state);
++
+ 	if (plane_has_normalizer(plane))
+ 		intel_de_write_dsb(display, dsb,
+ 				   PLANE_PIXEL_NORMALIZE(plane->pipe, plane->id), 0);
 -- 
 2.50.1
 
