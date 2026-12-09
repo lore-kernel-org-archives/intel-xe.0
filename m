@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AD4606A31D
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4551F606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5bi6nzU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbXn1ZIA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 55A8F10E300;
-	Wed,  9 Dec 2026 22:53:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 10D3110E300;
+	Wed,  9 Dec 2026 22:55:07 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D96BD10E300;
- Wed,  9 Dec 2026 22:53:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9833C10E300
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 92E9640C29;
- Wed,  9 Dec 2026 22:53:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 220751F0092B;
- Wed,  9 Dec 2026 22:53:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7D8D44235D;
+ Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA001F0092B;
+ Wed,  9 Dec 2026 22:55:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796856828;
- bh=OmO72CJUawtHHSORGfwOV76mC9KzubCA2JuPQit8QJA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=R5bi6nzUA/PbzJq+pLIufc7qlTQKqGQnL/Z+sOY/rRbPrSF+HMBskuMyiJrXh/nij
- Vbc0IhiyE3IudYbLkqMURs5fftV3fQ7/q3djUojlVmU/CBfhv2pBsCnlKb6MaP9kfN
- TStzaOWs37y7fMsz1isUK+rWnBrqw3ECuHsbAPfIQ9ph3Uj1/6MjzHccQpcDVh+fMm
- 0D9yXMIUXSlRa5urfTIBbhHWy3cFqE/ePjmmhNKUvP0dAt86ozqW2iqae7EO7YLBhw
- cOuwUchILEBKgc1xFFvzU4R+8DG4/G8FoWqYxCQGW4b4EBYintbj0wAYTy+449izRj
- G25Zk4LSOY5mA==
-Message-ID: <sashiko-outbox-259827@kernel.org>
+ s=k20260515; t=1796856901;
+ bh=hTXnUSPD1NksE5uJjcLntxkw1roPivJZul9HR+yOvQA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=FbXn1ZIAGmPjMFC4OrVp+fuuuGFJJC0xO20sEtkmS7pcik2QFJ4/YzZlBD5fO7TZ7
+ W7gjAmr02H114iKiPtsgaWE9C3XY+WJsWpAanVb1lNcm0YhpIf1qh/A3OwFVMGBZL+
+ g5d4gE0PnFYuuU1GEco/Y3Ti92zWxvfWuHgOKd2JSXLjpCAE+PSigcrjSl1d2GX+fL
+ KvkzSzPlsW7E9irDPY0DCtro9crhuvl1nmOWGehiBvxSCGa/+exe/oryoG/I4B1zTV
+ bAe/zfiLu3f4aUTfEpFqP+R8ox2291SY1FUy2bV8nmB9q/84IPasqRMwqukI8mqyXY
+ YR1zqRI2M774Q==
+Message-ID: <sashiko-outbox-259829@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] drm/xe: Add query for the applied workarounds
+Subject: Re: [PATCH v2 08/14] drm/xe/hwmon: Read the BMG energy and fan PWM
+ as PMT samples
 To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <b6933d465869f7d6b6d989dd801eaad7492a7ecb.1796855765.git.rodrigo.vivi@intel.com>
-References: <cover.1796855765.git.rodrigo.vivi@intel.com>
- <b6933d465869f7d6b6d989dd801eaad7492a7ecb.1796855765.git.rodrigo.vivi@intel.com>
+In-Reply-To: <20261209224247.164784-24-rodrigo.vivi@intel.com>
+References: <20261209224247.164784-16-rodrigo.vivi@intel.com>
+ <20261209224247.164784-24-rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 22:53:46 +0000
+Date: Wed, 09 Dec 2026 22:55:00 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,119 +60,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/xe: collect_ids() reports skipped runtime-gated OOB WAs
-  as applied
-- [Medium] drm/xe: collect_ids() reports PF-only OOB workarounds on
-  SR-IOV VFs
+- [Low] drm/xe/hwmon: remove unused regs/xe_pmt.h include
+- [Low] drm/xe/vsec: redundant xe_pmt_get_telem_guid() call in
+  xe_pmt_read_sample()
 --
 
-commit 01e15b06cbfb39828808165e6b974d2add68117a
+commit f08012526022cbd6b449e1c95910fda8c0c7650d
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/xe: Add query for the applied workarounds
+drm/xe/hwmon: Read the BMG energy and fan PWM as PMT samples
 
-This commit adds the DRM_XE_DEVICE_QUERY_WORKAROUNDS device query to
-expose sorted workaround IDs collected at probe time from the active
-workaround bitmaps.
+This commit converts BMG energy and fan PWM reads in xe_hwmon from
+xe_pmt_read() with hardcoded offsets and masks to xe_pmt_read_sample(),
+moving those definitions into the BMG PUNIT sample tables in xe_vsec.c.
 
-> diff --git a/drivers/gpu/drm/xe/xe_wa.c b/drivers/gpu/drm/xe/xe_wa.c
-> index ff0d976afcb88..cf55ce8fc52b1 100644
-> --- a/drivers/gpu/drm/xe/xe_wa.c
-> +++ b/drivers/gpu/drm/xe/xe_wa.c
+> diff --git a/drivers/gpu/drm/xe/regs/xe_pmt.h b/drivers/gpu/drm/xe/regs/x=
+e_pmt.h
+> index bf4c3959a91f9..4e6f659150b15 100644
+> --- a/drivers/gpu/drm/xe/regs/xe_pmt.h
+> +++ b/drivers/gpu/drm/xe/regs/xe_pmt.h
+> @@ -11,15 +11,6 @@
+>  #define BMG_DISCOVERY_OFFSET		(SOC_BASE + BMG_PMT_BASE_OFFSET)
+> =20
+>  /* PMT telemetry sample offsets, see xe_pmt_read() */
+> -#define BMG_ENERGY_STATUS_PMT_OFFSET	(0x30)
+> -#define	ENERGY_PKG			REG_GENMASK64(31, 0)
+> -#define	ENERGY_CARD			REG_GENMASK64(63, 32)
+> -
+> -#define BMG_FAN_PWM_PMT_OFFSET		(0x58)
+> -#define BMG_FAN1_PWM			REG_GENMASK64(15, 0)
+> -#define BMG_FAN2_PWM			REG_GENMASK64(31, 16)
+> -#define BMG_FAN3_PWM			REG_GENMASK64(47, 32)
+> -
+>  #define PUNIT_VERSION_OFFSET		0xA0
 
-[ ... ]
+[Severity: Low]
+Can the #include "regs/xe_pmt.h" in drivers/gpu/drm/xe/xe_hwmon.c be removed
+now?  Those macros were the only symbols xe_hwmon.c used from regs/xe_pmt.h.
 
-> @@ -1021,6 +1023,88 @@ int xe_wa_gt_dump(struct xe_gt *gt, struct drm_pri=
-nter *p)
+> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+> index 5f926e7684601..971fdff0a58b3 100644
+> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> @@ -799,18 +799,16 @@ xe_hwmon_energy_get(struct xe_hwmon *hwmon, int cha=
+nnel, long *energy)
+>  	if (hwmon->xe->info.platform =3D=3D XE_BATTLEMAGE) {
+>  		u64 pmt_val;
+> =20
+> -		ret =3D xe_pmt_read(hwmon->xe, XE_PMT_BMG_PUNIT, BMG_ENERGY_STATUS_PMT=
+_OFFSET,
+> -				  &pmt_val, sizeof(pmt_val));
+> -		if (ret !=3D sizeof(pmt_val)) {
+> +		ret =3D xe_pmt_read_sample(hwmon->xe, channel =3D=3D CHANNEL_PKG ?
+> +					 XE_PMT_ACCUM_PACKAGE_ENERGY :
+> +					 XE_PMT_ACCUM_PSYS_ENERGY, &pmt_val);
 
-[ ... ]
+[Severity: Low]
+Does switching to xe_pmt_read_sample() double the PMT discovery lookup on
+every energy and fan PWM read?
 
-> +static size_t collect_ids(struct xe_device *xe, u64 *ids)
-> +{
-> +	struct xe_gt *gt;
-> +	size_t idx, n =3D 0;
-> +	u8 id;
-> +
-> +	for_each_set_bit(idx, xe->wa_active.oob, device_oob_was.n_entries)
-> +		n =3D add_ids(ids, n, device_oob_was.entries[idx].name);
-> +
-> +	for_each_gt(gt, xe, id) {
-> +		for_each_set_bit(idx, gt->wa_active.gt, gt_was.n_entries)
-> +			n =3D add_ids(ids, n, gt_was.entries[idx].name);
-> +		for_each_set_bit(idx, gt->wa_active.engine, engine_was.n_entries)
-> +			n =3D add_ids(ids, n, engine_was.entries[idx].name);
-> +		for_each_set_bit(idx, gt->wa_active.lrc, lrc_was.n_entries)
-> +			n =3D add_ids(ids, n, lrc_was.entries[idx].name);
-> +		for_each_set_bit(idx, gt->wa_active.oob, oob_was.n_entries)
-> +			n =3D add_ids(ids, n, oob_was.entries[idx].name);
-> +		for_each_set_bit(idx, gt->wa_active.whitelist, register_whitelist.n_en=
-tries)
-> +			n =3D add_ids(ids, n, register_whitelist.entries[idx].name);
-> +	}
-> +
-> +	return n;
-> +}
+drivers/gpu/drm/xe/xe_vsec.c:xe_pmt_read_sample() {
+    ...
+	ret =3D xe_pmt_get_telem_guid(xe, record, &guid);
+	if (ret)
+		return ret;
 
-[Severity: Medium]
-Does collect_ids() report OOB workarounds that were skipped at runtime?
+	def =3D xe_pmt_sample_def(xe, guid, sample);
+	if (!def)
+		return -ENOENT;
 
-xe_wa_oob.rules only evaluates static IP and stepping rules, while call
-sites gate application on runtime checks without clearing
-gt->wa_active.oob.  For example, guc_waklv_init() skips eight OOB
-workarounds when GuC firmware is too old (e.g. 14028597154 needs 70.81).
+	ret =3D xe_pmt_read(xe, record, def->sample_id * sizeof(u64), &data, sizeo=
+f(data));
+    ...
+}
 
-Similarly, xe_guc_init() only applies 14028709524 on SR-IOV VFs even
-though the rule matches bare-metal and PF devices too.  Userspace
-querying DRM_XE_DEVICE_QUERY_WORKAROUNDS therefore receives false
-positives marked DRM_XE_WORKAROUND_FLAG_KMD, including GuC WA KLVs.
-
-[ ... ]
-
-> diff --git a/include/uapi/drm/xe_drm.h b/include/uapi/drm/xe_drm.h
-> index 578f0c1eb43e8..1eab7f5e2cc7d 100644
-> --- a/include/uapi/drm/xe_drm.h
-> +++ b/include/uapi/drm/xe_drm.h
-
-[ ... ]
-
-> @@ -2182,6 +2184,49 @@ struct drm_xe_query_eu_stall {
-
-[ ... ]
-
-> +/**
-> + * struct drm_xe_query_workarounds - List of workarounds applied on the =
-device
-> + *
-> + * If a query is made with a struct drm_xe_device_query where .query
-> + * is equal to %DRM_XE_DEVICE_QUERY_WORKAROUNDS, then the reply uses
-> + * struct drm_xe_query_workarounds in .data.
-> + *
-> + * Some workarounds are split between the kernel and userspace. This lis=
-ts
-> + * the workarounds applied below userspace and who applies each of them.
-> + *
-> + * On a SR-IOV VF, the workarounds applied by the PF driver are not list=
-ed.
-> + */
-
-[Severity: Medium]
-Does this hold for device and GT OOB workarounds on an SR-IOV VF?
-
-Unlike xe_rtp_process_to_sr(), xe_wa_process_device_oob() and
-xe_wa_process_gt_oob() call xe_rtp_process() without checking
-IS_SRIOV_VF(), and xe_wa_process_device_oob() runs in
-xe_info_init_early() before xe_sriov_probe_early() detects VF mode.
-
-PF-only OOB workarounds are instead skipped at their call sites while
-their bits remain set in wa_active.oob, such as 22010954014 and
-14028586678 in xe_wa_apply_tile_workarounds() or the GuC ADS workarounds
-skipped when xe_guc_init() returns early on VFs.
-
-Because collect_ids() includes every set bit in xe->wa_active.oob and
-gt->wa_active.oob, DRM_XE_DEVICE_QUERY_WORKAROUNDS reports these
-unapplied PF-only workarounds to VF userspace with
-DRM_XE_WORKAROUND_FLAG_KMD.
+xe_pmt_read() calls xe_pmt_get_telem_guid() a second time immediately after,
+repeating the runtime PM refcount cycle, xe->pmt.lock acquisition, and
+uncached PCIe MMIO discovery scan on every hwmon energy and fan PWM sysfs
+read.  Calling xe_pmt_telem_read() directly with the already-resolved guid
+would avoid the duplicate lookup.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796855765.gi=
-t.rodrigo.vivi@intel.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209224247.1647=
+84-16-rodrigo.vivi@intel.com?part=3D8
