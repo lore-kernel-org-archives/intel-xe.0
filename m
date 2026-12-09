@@ -2,86 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C56D606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8B4606A689
 	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqEJ1nLJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUJY+AOh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D16410E847;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 89ED210EACF;
 	Wed,  9 Dec 2026 12:51:49 +0000 (UTC)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
- [209.85.221.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C8BB112293
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 12:45:17 +0000 (UTC)
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so760679f8f.1
- for <intel-xe@lists.freedesktop.org>; Wed, 09 Dec 2026 04:45:17 -0800 (PST)
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B59C11223B
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 11:38:12 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a00so4308915e9.3
+ for <intel-xe@lists.freedesktop.org>; Wed, 09 Dec 2026 03:38:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796820315; x=1797425115; darn=lists.freedesktop.org;
- h=content-type:in-reply-to:content-language:references:cc:to:subject
- :from:user-agent:mime-version:date:message-id:sender:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=go90XyMqfB5pWbzbOJWEP0yqkU3uPBvP1XY0HaIB+ts=;
- b=nqEJ1nLJFBX/hk0zxsZ1G6GkjU8AfWxUgm4Q68GfJEL+sCm4BChAjyGEiyeU8Xuj4h
- kuh3Qp3vO+6SBXiCQvwrkjzIsBkNJmtQmFZB06YAlk4kn4y3V98gMYjV77iG19+Y3n8a
- 8OK0Eq1nZDgNVKrsmvbdOublm7unbTGrIT8UtpOVz6DEUu6AUSeo6dO47ItKvV6FDQML
- kvN0doJvC9IR3i0vBQLnFwWuzujIYYYTptBBsvVRMV6PlM1tXE0zvf3hvC4gnUGoaZpm
- Eku7LaSqm1qz7B+XyoN/dUZ+IKVkFuXCWkktIwHf6PJsSHiLf+Z49C3XGw14UOnp9+5y
- 4zBw==
+ d=gmail.com; s=20260707; t=1796816290; x=1797421090; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+ b=fUJY+AOh5cs2V5Zecl38qFdemis6T+hEPi3ZiOoD2raivw/S8QqXBIeaqSiJqCLPd7
+ gEULPLEtLLmsSxrqTrikkfwrLJWMW+pOrhYJgXruIOkFchZ9S981Q6Ikz0OTLeg6cllT
+ xfbaGsLSnCWmOo0Awx5YOSmHTWYPGRCdqB5n2stPk5/PMYK3IoPXgicAixRg7AILHGGZ
+ hy96pouusGgtfI3wvY9LYT0Bk97pPuPyKloWBzBhX6igRFApUnlMipJk1N52fsLDiLk1
+ pIKDMwb1pVcsUART1Gj96cAGJAYjrJRzXFMqnU1OWCQeIT14rXgV7zqnZ15PTNM6SkuB
+ hVOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796820315; x=1797425115;
- h=content-type:in-reply-to:content-language:references:cc:to:subject
- :from:user-agent:mime-version:date:message-id:sender:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=go90XyMqfB5pWbzbOJWEP0yqkU3uPBvP1XY0HaIB+ts=;
- b=Nj1HX9WwLwflG3NbjfvgJJQnjYPm0YuTdKXY36CcCgzfghWYb0TeioMLaHtQxybAKY
- /sJjJnvBTzaF+/OP9beDCodyGRJmQHNBOqQTuEFw29I7Csozbet0y1f1f9UEOpJqNk1c
- R7dCc+5fKyrrz/+26OmGDKKElKEPUfisqCz50w6oMYSMNqlMqVQD0Y8Ka4+HYyyI4HQn
- wDGiGHM7W7xa950HQHeIUTRcU2uuiy/RooCNf2/y1QwqwhCI2Ez9a4trGK6pBqUaArXk
- zMcbD1q5Xnrg1WWY4iH8gZ1yWf8xqHHO23wxAXex626RJLXPWoD/ayFBXmCaTXYzpqrO
- frYw==
+ d=1e100.net; s=20260707; t=1796816290; x=1797421090;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+ b=IcBF8cTWhCoK341FiW2Xa6u10Yqj+yF04eB9OG/g6rLqz2r77nD/AD4bROnIEk34dM
+ thB0OoMzJt80lIleaJ48Qxh2dnsO6XePcq8RXXkQw+bh0AfL4ZuA7i71T9wihmdZLN82
+ 7WYwjwMMjAJgPhAWYnOGPhjz5ujU3fRuO5i+q72UF7KxzLIv2zXAW7hdAfopQe3g6YRh
+ Zq61gZDPDBCepTkupeWQRpDPkLcp0Zrlck13CP+eK6rz7amhQrlE9zbMsixYZAm6vTmZ
+ DmXDnpTnQKCNAdYcXQ5LqPsoeIsX4bebJKNB83MS0TP1yiTS1PfkofN4SUrBCSr+A5HA
+ yKQg==
 X-Forwarded-Encrypted: i=1;
- AL+hErF/DdOfMjKY8Jf0COjz0EF2RNEZXznbLH6VITLSjrhIep9u3qEmkdiugepC+EHAh9kfhLrZk8AOwA==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFtjEFxmxPb5GufjCI69SmiD18sJTSDa0lL4yt3uXN1unoABjpK
- 4ko8s22VMqtv1KTD48OmXJ4DvsrWlkYhyD6MS+H8j5W2IxSocc32PI9R
-X-Gm-Gg: AZFdTZeYP5bNLRz6XfL/x2mkeM+J07hujNflqObpWxVq0WLWS9UDh3BZGgcU4D+xV2M
- EBkmmvUeycDABz8z5l61w3YRs7iSqE6IuxdXxz98Wb9Hws+7TOdSQCodObgxHRlhg7OyJGjbKsG
- ff+PLP/nsoa5rffKpHcbxyhxSMxYn+XjVxnQRn8i3mFtPGp6b74o+ZP6cKzClMQbdd93oqvWVPp
- qZRvsTUJpDWjR6tilUfc6gICQBgcH06hPjgyBkKMP+gkSpnlY4KxfqTGFJwvbkPiXpfVyd5uVMA
- xuNIVRBq2+C1YlHYj2EDq0ZYZnVSByQm0LpQaK3h5RBtwqCNFtn1XCjjwMDWKUd2vzptKqohtXu
- NuVGisPEpS6IionWZTuagBw/b7kChTmQebaUdJ0i7cpAO/a95kfWwbsyEANieWHh0+D1XKCb7ji
- bwGx8pS6Hp6wVzf8PNv3Huus1/pTe+tC+G2NyB2T2m3kaV8BDgaS+fovxah6wRcIGZYStf6Um31
- jANL0Bf6qLLDrxtndiJN4ICpQgQddbvz0xbOXmco50TUHwFDeL+NETmUmke5DjXfM+8zSAlXDAY
- 6GemBNb11daEKayUB+EZuThin4lIcdt41BTPPueUkZDZxdb1T2juNlQ0A5MYs6jyANw2HevM59F
- 9IUDCp4lS2IDZEutc
-X-Received: by 2002:a05:6000:1aca:b0:48f:d7cd:a5af with SMTP id
- ffacd0b85a97d-4e03cb9e859mr5469333f8f.0.1796820315267; 
- Wed, 09 Dec 2026 04:45:15 -0800 (PST)
-Received: from [192.168.0.41] (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
+ AL+hErEkb71irsO2agvRMfri2Lj20s2cPxtgkmXkb6FNQI5pthrAfU6gaKRZydu4CWfQyVPs6dyaeGLjjw==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8JCkWk0Mjc8qWXAbfTCHuP8DVh1G8Fbf2rEl0Z2OHo9HbE7RyN
+ fex7HQLCxIJ2s3iUMLwSTzNmqNYKRUHVueZ/OMqeEPzw/fRRNqS+ck1XG3WBRInb
+X-Gm-Gg: AZFdTZedoYucx8uZLy6Eo+1I6Lk6+SgLqIF09vCvhTXgsa4k9ue0JJQq9iyvKG+3lAf
+ gTYPKw5ThKso1fzRDgHnrQTpmc4mSf3c8utAd/v5zqQcUf9FZ2g+ND0DYE+sZyQ5hIbGEJ5GgcM
+ LBkX6ErZBvf3QKIaWYB2Dx5JdIgMVFL/r7vqEYDkecanz6sK5TUD5DDlpjc6iGCR8fbt9zNCYGs
+ gbM3a5Q/KWXyArNBJOC3nt3EhhNbvxxT326SXGMkUdLx6Fw+b5nBockoUjXhO9175hd9l4t8vQx
+ ykozNWDLWJft9Z+Sm+L2unLTGcVH7jcQwCSO94W0juyQE9QgECIGOlagXf86rDqd0/J56yVxsr7
+ 5R+UieiIM0CJGIv/PQkCiaMNA0vw2He3SIJ5Isz/ysWFrKe0hGBguuvTiRHRVXCqyX8GgdAwwob
+ 3FEptzoSG6louttaJ0tKc9/8SsZ6vHSeyR1WTFrf6a9NbNT9JAPnuv/YRgzwf4cwZL8OSG+wEm+
+ lnvjjl9EjNf0LMB7m2NQ39RdqgzJJhmVYKawbdSv4L0Etkm0DwMMM6Acvg3gYbwuMmiX+zBf5CE
+ jkT40VtxzrwGR7vyKBQC+H/tLTY=
+X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id
+ 5b1f17b1804b1-4bc0ecc557dmr39210505e9.2.1796816290087; 
+ Wed, 09 Dec 2026 03:38:10 -0800 (PST)
+Received: from Fedora ([2a03:32c0:f001:923d:922b:1921:2b81:8045])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e023ca6c20sm6688709f8f.6.2026.12.09.04.45.13
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 04:45:14 -0800 (PST)
-Message-ID: <b5b55c7c-198c-4e8d-a3d7-c8c0151d26e7@gmail.com>
-Date: Wed, 9 Dec 2026 12:45:12 +0000
+ 5b1f17b1804b1-4bc11dad090sm25950545e9.14.2026.12.09.03.38.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 03:38:09 -0800 (PST)
+From: Yuri <urad3010@gmail.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>
+Cc: Arun R Murthy <arun.r.murthy@intel.com>, amd-gfx@lists.freedesktop.org,
+ andrealmeid@igalia.com, aot.lerwin@gmail.com, bbrezillon@kernel.org,
+ chenhuacai@kernel.org, chris@kode54.net, contact@emersion.fr,
+ dave.stevenson@raspberrypi.com, dharma.b@microchip.com,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ gustavo.padovan@collabora.com, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, jeffbai@aosc.io,
+ kernel-list@raspberrypi.com, linux-arm-msm@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-tegra@vger.kernel.org, liviu.dudau@arm.com, lumag@kernel.org,
+ lvjianmin@loongson.cn, manikandan.m@microchip.com, mcanal@igalia.com,
+ mripard@kernel.org, nouveau@lists.freedesktop.org,
+ wayland-devel@lists.freedesktop.org, wuqianhai@loongson.cn,
+ xaver.hugl@kde.org, xry111@xry111.site, zhengxingda@iscas.ac.cn
+Subject: Re: [PATCH 00/12] drm/atomic: Try to make atomic+async usable,
+ and clear up the "async update" helper confusion
+Date: Wed,  9 Dec 2026 16:36:51 +0500
+Message-ID: <20261209113651.30246-1-urad3010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Julian Braha <julianbraha@gmail.com>
-Subject: Re: kconfig transitional symbol woes
-To: Nathan Chancellor <nathan@kernel.org>, Jani Nikula <jani.nikula@intel.com>
-Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
- linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
- <20261208215920.GA858219@ax162>
-Content-Language: en-US
-In-Reply-To: <20261208215920.GA858219@ax162>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------VzdfgdyrvrcVoJm0wARDB4fc"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:51:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,132 +98,44 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------VzdfgdyrvrcVoJm0wARDB4fc
-Content-Type: multipart/mixed; boundary="------------pktOFxhE50Udl4fV048yBPZ0";
- protected-headers="v1"; hp="clear"
-Message-ID: <b5b55c7c-198c-4e8d-a3d7-c8c0151d26e7@gmail.com>
-Date: Wed, 9 Dec 2026 12:45:12 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Julian Braha <julianbraha@gmail.com>
-Subject: Re: kconfig transitional symbol woes
-To: Nathan Chancellor <nathan@kernel.org>, Jani Nikula <jani.nikula@intel.com>
-Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
- linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
- <20261208215920.GA858219@ax162>
-Content-Language: en-US
-In-Reply-To: <20261208215920.GA858219@ax162>
+On Mon, Nov 16, 2026 at 11:11:18AM +0200, Ville Syrjala wrote:
+> The weird uapi semantics of the atomic async flip support make it
+> really hard for drivers to implement. Try to fix that by filtering
+> out the no-op junk from the commit that userspace likes to put there.
 
---------------pktOFxhE50Udl4fV048yBPZ0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Tested the whole series on top of 7.3.8 (a linux-tkg build: Fedora config,
+BORE scheduler and tkg's misc patches; in drm those only touch amdgpu and
+add an eDP sink wake-up in intel_dp.c, nothing in the atomic/async paths)
+with KWin 6.8.4 on Tiger Lake-H (i5-11400H), eDP 1920x1080@144. This is
+the KWin case from
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13834 (KWin puts
+already disabled overlay/cursor planes into the async commit, i915 rejected
+it, KWin fell back to vsync). Arun pointed me to this series there.
 
-On 12/8/26 21:59, Nathan Chancellor wrote:
-> Hi Jani,
->=20
-> + Julian, in case he has some thoughts
+Result: tearing works. Async flips from KWin are accepted (1809 async flips
+in an 8 s fullscreen mpv test; 0 with the stock Fedora 7.3.7 kernel, where
+every frame fell back to vsync). No problems in normal desktop use.
 
-Thanks for the CC -- I have many thoughts, as usual:
+Backport notes, the series did not apply cleanly on 7.3.8 in 2 places:
+- 02/12: the amdgpu_dm_plane.c/.h and tests/amdgpu_dm_plane_test.c hunks
+  failed, in 7.3.8 amdgpu_dm_plane_atomic_async_update() is still static
+  and has no KUnit test. Did the same rename by hand (no AMD hw here).
+- 11/12: the hunk adding __drm_atomic_get_current_plane_state() to
+  drm_atomic.c failed on context only, inserted it unchanged after
+  drm_atomic_get_plane_state().
+The rest applied cleanly, full build without warnings.
 
->=20
-> On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
->> I'm trying to use the "transitional" kconfig symbols, seems like a
->> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfi=
-g
->> and drivers/gpu/drm/xe/Kconfig.
->>
->> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
->> block, and that is in turn included from drivers/video/Kconfig inside =
-an
->> "if HAS_IOMEM" block.
->>
->> It took me a while to realize those if clauses were the cause for the
->> "error: transitional symbols can only have help sections"
->> messages. Apparently they effectively turn into dependencies for the
->> transitional symbols which you can't have. The error messages weren't
->> really helpful at all, but I figured it out.
-> Thanks for trying to use this and reporting the poor experience. It
-> definitely seems like we should do better here. I am not sure how
-> quickly I will be able to look into this though.
+Not caused by this series, but noticed while testing: with VRR enabled
+(KWin adaptive sync "Automatic") the panel drops to ~48 Hz during async
+flips (vblank counter, panel VRR range 48-144 Hz), with VRR off it stays
+at 143.7 Hz. Reported separately: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18051
 
-I've got this one, will send something soon
-
->=20
->> The bigger problem is that I'd have to move the relevant kconfig symbo=
-ls
->> somewhere pretty detached from the driver Kconfig files to not have th=
-e
->> dependency. It's ugly, and I fear they'll also be forgotten there.
-
-Yeah... it doesn't make sense that 'transitional' simply can't be used
-in drm
-
->>
->> Is there a way to ignore the dependencies for transitional symbols tha=
-t
->> are not immediately in the kconfig description itself? I think we'd wa=
-nt
-
-Kconfig is already full of hidden complications so I'd be afraid to add
-a caveat to 'if..endif' being syntactic sugar for repeated 'depends on'.
-
-But, I think we could effectively reach the same UX result by making
-'transitional' simply *ignore dependencies*.
-
-And then add a (more helpful) warning message if the user adds an
-explicit 'depends on' to a 'transitional' option.
-
->> to use the feature all over the place in the drm subsystem, but as it
->> is, this requires a separate "Kconfig.transitional" dumping ground
->> Kconfig files included somewhere high up or similar.
-> It is possible that we may want a Kconfig.transitional file anyways if
-> we want to clean these symbols up periodically. We had briefly talked
-> about  letting them proliferate to a certain number of LTS releases so
-> that configs could get updated then removing them at some point upstrea=
-m
-> but it has not been long enough to actually consider doing that yet.
-
-Another workaround: the drm subsystem currently has 100+ duplicate
-dependencies on DRM. I sent a cleanup patch earlier this year, but the
-maintainer would prefer to get rid of the 'if..endif' rather than the
-explicit 'depends on' lines. [1]
-
-The maintainer's approach would also resolve Jani's issue.
-
-[1]
-https://lore.kernel.org/all/9937cd6d-7724-47bf-8bf6-a5d0580bdd60@suse.de/=
-
-
-- Julian Braha
-
-
-
-
---------------pktOFxhE50Udl4fV048yBPZ0--
-
---------------VzdfgdyrvrcVoJm0wARDB4fc
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxlNWAUDAAAAAAAKCRDElYPCBXNxIDdw
-AP4+pL6CqgJEwaHiauSKUC5leEnnEq/BcqZl/VydwwqdTQD+NmMUMXY7HTio3W4K3Xka8GY0taAT
-nM9HwsPTPf3cEwA=
-=Qswa
------END PGP SIGNATURE-----
-
---------------VzdfgdyrvrcVoJm0wARDB4fc--
+Tested-by: Yuri <urad3010@gmail.com>
