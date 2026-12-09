@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C3F606A334
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 15:19:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DF8606A31D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 15:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZHybflW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IP3Br6R0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2F2AA112361;
-	Wed,  9 Dec 2026 15:18:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B55CE10E596;
+	Wed,  9 Dec 2026 15:20:42 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ACAF0112361;
- Wed,  9 Dec 2026 15:18:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BFF27112362
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 15:20:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7CB64452FD;
- Wed,  9 Dec 2026 15:18:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481701F00A1C;
- Wed,  9 Dec 2026 15:18:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8BF4A43B4C;
+ Wed,  9 Dec 2026 15:20:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5BC1F00A06;
+ Wed,  9 Dec 2026 15:20:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796829532;
- bh=MhsnVw42IdYuwAx3YgXtn2J4WqeojB7YQdxZjCeQSmA=;
+ s=k20260515; t=1796829636;
+ bh=LRA7eHzpGHP74mcCUT1KVM6dIUFrEVpQAHaeK3qnxps=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=DZHybflW8IEMPA59zKhwueffc26tqhP5r9IierpFs4xfymk9hKORloXITR6CE+nnq
- yRPjpKZWl7nkKU1fNw069C/5pOtYB4kMTuxRqB8z8W2sswdBIu64qXHuUvjnXdTZwj
- 7BeUnNO0vLtEECLP/oNX9Sb97JW/5JVQ4pAlDWzsieqOa7VW9IMtGmgxDfv0hewv8u
- /fxwqfu/pxwEe4X/aXm8+QyXh2QeA54D3tR22xWiAej6gUH0VDsfjXL/UaBvPGMuEr
- EcIs2WzkT5x6PoU+fbUaUl5Guy25O8Orc4UVBMOdEhWji96UMe7CMdqZ9tceT8imzr
- Z7zQ1vqPS9HCg==
-Message-ID: <sashiko-outbox-259024@kernel.org>
+ b=IP3Br6R0pTIMYitOv/1R8e8TZfMR2Y21UgWh6GHhos5lakYLrGlkI/qdV60y6ObAR
+ bPJI/qbl00U6YgBmVIWrpPkwenvjA29uAN5o94KAOEVOSknqnaF/xlytqGlYRcr4Hi
+ pBQx2u3DuAUWGeHbLsZnNosQjaCwhpPxeXcdBLqI4y9i7gfszRSoNcF6+ZS3VZgS0+
+ rXUU/N5oUN/d+84NiG+s8mqs1/dmSQAAdfBIijz2gTfQHBIWh2mMPGpcdsA0rjI9MS
+ A+NMwK1Aebsga2s09AeKLP9lFKr2I1hvrM44w4RS3B2YN9GZkfxKX+sxkLe+oI4dMc
+ EkKOZsQV5OWxg==
+Message-ID: <sashiko-outbox-259031@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/4] drm/i915/display: Wait for the ddb update after
- the joiner primary commits
-To: "Mika Kahola" <mika.kahola@intel.com>, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org
-In-Reply-To: <6118500b7db864aab6a028df417792235b74c5ee.1796827660.git.mika.kahola@intel.com>
-References: <20261207145541.1667401-1-mika.kahola@intel.com>
- <cover.1796827660.git.mika.kahola@intel.com>
- <6118500b7db864aab6a028df417792235b74c5ee.1796827660.git.mika.kahola@intel.com>
+Subject: Re: [PATCH v2 3/3] drm/xe/guc: Test engine activity source
+ selection and cache reset
+To: "Marcin Bernatowicz" <marcin.bernatowicz@linux.intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261209141748.3248864-4-marcin.bernatowicz@linux.intel.com>
+References: <20261209141748.3248864-1-marcin.bernatowicz@linux.intel.com>
+ <20261209141748.3248864-4-marcin.bernatowicz@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:18:51 +0000
+Date: Wed, 09 Dec 2026 15:20:35 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,155 +59,97 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/i915/display: deferred joiner DDB wait races with primary
-  DSB commit
-- [Low] drm/i915/display: skl_joiner_defer_ddb_wait() checks retired
-  secondary DDBs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe/guc: engine_activity_reset_epoch_test() skips
+  multi-function reset
 --
 
-commit bfa3222421666b959a2362b8cc4ca451c2260b7d
-Author: Mika Kahola <mika.kahola@intel.com>
+commit 484c04136c25f5057418bf4bbc581f3516c811c1
+Author: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
 
-drm/i915/display: Wait for the ddb update after the joiner primary commits
+drm/xe/guc: Test engine activity source selection and cache reset
 
-This commit defers the vblank wait after a joiner secondary pipe's DDB
-update in skl_commit_modeset_enables() until the joiner primary commits,
-provided the primary is updated in the same pass and its new DDB does not
-overlap any secondary's old DDB.
+This commit adds KUnit tests for per-source GuC engine activity cache
+selection, inactive function checks, and engine activity cache reset.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
-rm/i915/display/intel_display.c
-> index 5ca0929c63f15..e4ca0afb2bfde 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-> @@ -7249,6 +7249,40 @@ static void intel_commit_modeset_enables(struct in=
-tel_atomic_state *state)
->  	}
->  }
-> =20
-> +/* Can the ddb wait of @crtc_state be left to its joiner primary's commi=
-t? */
-> +static bool skl_joiner_defer_ddb_wait(struct intel_atomic_state *state,
-> +				      const struct intel_crtc_state *crtc_state,
-> +				      const struct skl_ddb_entry *entries,
-> +				      u8 update_pipes)
-> +{
-> +	struct intel_crtc *primary_crtc =3D intel_primary_crtc(crtc_state);
-> +	u8 secondary_pipes =3D intel_crtc_joiner_secondary_pipes(crtc_state);
-> +	const struct intel_crtc_state *primary_crtc_state, *old_crtc_state;
-> +	struct skl_ddb_entry old_entries[I915_MAX_PIPES] =3D {};
-> +	const struct skl_ddb_entry *ddb;
-> +	struct intel_crtc *crtc;
-> +
-> +	if (!intel_crtc_is_joiner_secondary(crtc_state))
-> +		return false;
-> +
-> +	if ((update_pipes & BIT(primary_crtc->pipe)) =3D=3D 0)
-> +		return false;
-> +
-> +	primary_crtc_state =3D intel_atomic_get_new_crtc_state(state, primary_c=
-rtc);
-> +	ddb =3D &primary_crtc_state->wm.skl.ddb;
-> +
-> +	/* A secondary may still use its old ddb when the primary's update latc=
-hes */
-> +	for_each_old_intel_crtc_in_state(state, crtc, old_crtc_state) {
-> +		if (secondary_pipes & BIT(crtc->pipe))
-> +			old_entries[crtc->pipe] =3D old_crtc_state->wm.skl.ddb;
-> +	}
-> +
-> +	return !skl_ddb_allocation_overlaps(ddb, entries, I915_MAX_PIPES,
-> +					    primary_crtc->pipe) &&
-> +		!skl_ddb_allocation_overlaps(ddb, old_entries, I915_MAX_PIPES,
-> +					     primary_crtc->pipe);
-> +}
-
-[Severity: Low]
-Can skl_joiner_defer_ddb_wait() end up testing against a secondary pipe's
-already-retired old DDB on 4-pipe ultrajoiner commits?
-
-On a BIOS-inherited fastset where old PIPE_D overlaps new PIPE_A, PIPE_D
-commits first in reverse order, fails deferral, waits a vblank (retiring
-old PIPE_D in hardware), and clears wait_pipes.
-
-When PIPE_C and PIPE_B commit next, old_entries[] still copies
-old_crtc_state->wm.skl.ddb for every pipe in secondary_pipes, so PIPE_D's
-retired old DDB forces up to two unnecessary vblank waits and splits
-PIPE_C, PIPE_B, and PIPE_A across separate frames.
-
-Passing wait_pipes into skl_joiner_defer_ddb_wait() and filtering
-old_entries[] by wait_pipes & secondary_pipes would skip retired
-secondaries while entries[] still covers uncommitted ones.
+> diff --git a/drivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c b/dr=
+ivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c
+> new file mode 100644
+> index 0000000000000..53cbeda39e7e7
+> --- /dev/null
+> +++ b/drivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c
 
 [ ... ]
 
-> @@ -7312,16 +7348,26 @@ static void skl_commit_modeset_enables(struct int=
-el_atomic_state *state)
-> =20
->  			intel_update_crtc(state, crtc);
-> =20
-> +			if (!skl_ddb_entry_equal(&new_crtc_state->wm.skl.ddb,
-> +						 &old_crtc_state->wm.skl.ddb))
-> +				wait_pipes |=3D BIT(pipe);
+> +static void engine_activity_reset_epoch_test(struct kunit *test)
+> +{
+> +	struct engine_activity *pf, *dev;
+> +	struct xe_guc_engine_activity ea =3D {};
 > +
-> +			/* Don't split the joined pipes across frames */
-> +			if (skl_joiner_defer_ddb_wait(state, new_crtc_state,
-> +						      entries, update_pipes))
-> +				continue;
+> +	engine_activity_test_init(test, &ea);
 > +
->  			/*
->  			 * If this is an already active pipe, it's DDB changed,
->  			 * and this isn't the last pipe that needs updating
->  			 * then we need to wait for a vblank to pass for the
->  			 * new ddb allocation to take effect.
->  			 */
-> -			if (!skl_ddb_entry_equal(&new_crtc_state->wm.skl.ddb,
-> -						 &old_crtc_state->wm.skl.ddb) &&
-> +			if ((wait_pipes & joined_pipes) &&
->  			    (update_pipes | modeset_pipes))
->  				intel_crtc_wait_for_next_vblank(crtc);
+> +	dev =3D &ea.device_eag->engine[0][0];
+> +	pf =3D &ea.eag[0].engine[0][0];
 > +
-> +			wait_pipes &=3D ~joined_pipes;
->  		}
->  	}
+> +	/* Device cache holds the pre-switch count from the reported trace */
+> +	dev->total =3D 38515173;
+> +	dev->activity.active_ticks =3D 38515173;
+> +	dev->activity.change_num =3D 7;
+> +	dev->metadata.global_change_num =3D 7;
+> +
+> +	/* Stale state from a previous function-buffer epoch */
+> +	pf->total =3D 1000;
+> +	pf->active =3D 50;
+> +	pf->running =3D true;
+> +	pf->quanta_remainder_ns =3D 99;
+> +	pf->activity.change_num =3D 5;
+> +	pf->activity.active_ticks =3D 42394497;
+> +	pf->metadata.global_change_num =3D 5;
+> +	pf->metadata.guc_tsc_frequency_hz =3D 19200000;
+> +
+> +	engine_activity_reset(pf);
+> +
+> +	/* Raw cache cleared so a recycled change number cannot hide an update =
+*/
+> +	KUNIT_EXPECT_EQ(test, pf->activity.change_num, 0);
+> +	KUNIT_EXPECT_EQ(test, pf->activity.active_ticks, 0);
+> +	KUNIT_EXPECT_EQ(test, pf->metadata.global_change_num, 0);
+> +	KUNIT_EXPECT_EQ(test, pf->metadata.guc_tsc_frequency_hz, 0);
+> +	KUNIT_EXPECT_FALSE(test, pf->running);
+> +	KUNIT_EXPECT_EQ(test, pf->active, 0);
+> +	KUNIT_EXPECT_EQ(test, pf->quanta_remainder_ns, 0);
+> +	KUNIT_EXPECT_NE(test, pf->last_cpu_ts, 0);
+> +
+> +	/* What was already reported, in-flight estimate included, is not lost =
+*/
+> +	KUNIT_EXPECT_EQ(test, pf->total, 1050);
+> +
+> +	/* The device source is not touched by the function reset */
+> +	KUNIT_EXPECT_EQ(test, dev->total, 38515173);
+> +	KUNIT_EXPECT_EQ(test, dev->activity.active_ticks, 38515173);
+> +	KUNIT_EXPECT_EQ(test, dev->activity.change_num, 7);
+> +	KUNIT_EXPECT_EQ(test, dev->metadata.global_change_num, 7);
+> +}
 
 [Severity: Medium]
-Does deferring the vblank wait allow a joiner primary's DSB to race ahead
-of its secondary's DSB and expose a live DDB overlap to a third pipe?
+Does engine_activity_reset_epoch_test() actually verify multi-function cache
+reset or device-cache isolation?
 
-Consider joined PIPE_A (DBUF_S1|DBUF_S2) and PIPE_B (DBUF_S3|DBUF_S4) on
-DISPLAY_VER >=3D 13 when PIPE_C is enabled or grows into PIPE_B's old DDB
-range.  PIPE_B's DDB shrinks so its planes all need noarm DDB/watermark
-updates, while PIPE_A's DDB is unchanged and has no plane updates.
+engine_activity_reset(pf) only sees the single engine_activity pointer, not
+ea, VF groups in eag[1..TEST_VFS], or device_eag.  The assertions on dev are
+tautological and would still pass if engine_activity_reset_function_caches()
+clobbered device_eag or skipped VF entries with a bad loop bound.
 
-Under INTEL_COMMIT_DSB, intel_update_crtc() starts each DSB asynchronously
-and returns before intel_atomic_dsb_wait_commit() runs later in
-intel_atomic_commit_tail().  With PSR2 trans-push, dsb_chicken() sets
-DSB_SKIP_WAITS_EN, letting PIPE_A push TRANS_PUSH before PIPE_B finishes:
+This also contradicts the commit message, which says the test verifies
+resetting all functions while leaving the device cache alone.  In addition,
+the accumulated pf->quanta and pf->quanta_ns fields are never populated or
+checked for preservation across the reset.
 
-CPU                       PIPE_B DSB                PIPE_A DSB
-intel_update_crtc(B)
-  intel_dsb_commit(B) --> plane noarm DDB writes
-  defer vblank wait
-intel_update_crtc(A)
-  intel_dsb_commit(A) ----------------------------> skips vblank evade
-                                                    TRANS_PUSH (wakes PSR)
-                          (still writing / evades;
-                           keeps old DDB at vbl N)  vblank N latches A
-wait_for_next_vblank(A)
-  wait_pipes &=3D ~joined
-commit PIPE_C into old B DDB  <-- live DDB overlap
-
-When vblank N completes, intel_crtc_wait_for_next_vblank() returns and
-clears wait_pipes for all joined pipes even though PIPE_B still scans out
-its old DDB until vblank N+1.
-
-Because entries[PIPE_B] already holds PIPE_B's shrunk DDB, PIPE_C is then
-committed into PIPE_B's active old DDB blocks, which can cause FIFO
-underruns, visual corruption, or DSB idle timeouts.
+Consider exercising engine_activity_reset_function_caches() over PF and VF
+groups with a minimal xe_gt setup, or narrowing the test and commit message
+to single-engine reset coverage.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796827660.gi=
-t.mika.kahola@intel.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209141748.3248=
+864-1-marcin.bernatowicz@linux.intel.com?part=3D3
