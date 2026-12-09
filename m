@@ -2,168 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C767606A330
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 16:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7333E606A32D
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 16:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JFMm0TIc
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jt+29/7g
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C5462112411;
-	Wed,  9 Dec 2026 16:13:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3906B11240C;
+	Wed,  9 Dec 2026 16:13:20 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 60F8310EB9B
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 16:13:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C905211240C;
+ Wed,  9 Dec 2026 16:13:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796832790; x=1828368790;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-id:content-transfer-encoding: mime-version;
- bh=J12nF0SKkJdOR1VbDTQoZDjUBdWOFi1TQ1MHs6tn2Ac=;
- b=JFMm0TIcTF9ERqvLpDFbwKgcukM6qZ2UIWtruTW17w84PRMLi1RD2u1i
- mcxJuLmvc83IcGh+tgiE+jTtE8LB7iJznknFBRYjjRlX7etlq37xTIZNb
- f8JXsMA7VO/GiAuu0EXYzgCP2cp45arbS7SCkds9YMPFmOK+qO2qRoWto
- F6eO0BI3Lmo6JZaQWe5u1PwZOyIibXeemcQw7oBQSFeJg73hDZj80du0z
- z5TQvQN+hIrcGch9JbRHutEcbLCc31JbGqU5IBSRu0yO5uvhRSVdV7afB
- CBMcc8A+3/81/LL1IHWB9zth9f1Jbpn/dADM32mDcjM3vfu45a46wbF1Q A==;
-X-CSE-ConnectionGUID: WROfb3anQFCCtCnAJuVoNw==
-X-CSE-MsgGUID: Xccb/xD3SjuWvNTm1aQIZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5918616"
+ t=1796832793; x=1828368793;
+ h=date:from:to:cc:subject:message-id:reply-to:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=ThTrDqxvO4tRVE0HTTPy8rHZgxBD7mCf6T4y9ca3sbA=;
+ b=Jt+29/7g5UuYvgYyJaPjhKz5sRiWNIWRyz/1s5g3iBr33LuOjjJZgDqZ
+ nNKNyq3/LNSq0HOE+mZS/SbxIv5L/8TrovoQPYZpNG6OxGOVhUPjAmRn+
+ eDLNKMUptFzX2/7Eo93ZnJMcbYy+qeL0mB0kzu3bazIEviU+2Tux0i+Lv
+ D1vzLsjqDaNrTqbhOkUCqx4pL59pPUZj3Cn8+07p2u/VLl4sjXdWixCzj
+ GQiMdvm7135rCWmlWbfZiwSqbFrGyrtqE8axmdw+edamF5Om6/mUqOwJ1
+ FXIBvhk/K8UCxP286nxXltvMr4X/h+xsCB7TDleaO2WrHF8N0HHEJTgQp Q==;
+X-CSE-ConnectionGUID: w+SrEtsSRcihMxGhT26nIw==
+X-CSE-MsgGUID: N3HPVUxXRESF9BB+DtpGbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5918621"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5918616"
+   d="scan'208";a="5918621"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 08:13:09 -0800
-X-CSE-ConnectionGUID: 6vMZtuu1QqiQ2E45GhwgbA==
-X-CSE-MsgGUID: WnVA++zrT+2yxomq8fKqIw==
+ 09 Dec 2026 08:13:13 -0800
+X-CSE-ConnectionGUID: h1Fjx7H2R5yNvV+tlOq1sQ==
+X-CSE-MsgGUID: sVAsNuXaReehWN/ReaJWyQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15318069"
+   d="scan'208";a="15318076"
 Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 08:13:08 -0800
+ 09 Dec 2026 08:13:11 -0800
 Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
  ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 08:13:08 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ 15.2.2562.57; Wed, 9 Dec 2026 08:13:10 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 08:13:08 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.28) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 08:13:10 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.45) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 08:13:08 -0800
+ 15.2.2562.57; Wed, 9 Dec 2026 08:13:10 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gWcHNArUgANUZezap7PvtXMc5xGf8RvWmP03CBjyBKX9VRRiBeFHH2jeis3iW2/yb06r99QyGMRJNMsilu7qwTBNtr70VLB53NuUrPjzvKtEeItQDGveuBKzwinXSJZFBzQcPWAN5U0T/f6zL7VnDvoBlmKyiCP1d/c19a3QHlR02IX8i7XraQHibraHLm6C8vxD2zDtVl7gN3Izlni+t/WXEU2zG4byrPpzPR3SuY4EFlCAfVKQotsnHWxmPX1UE3CU41iUHIxh4BnmEeqyO09TZgu0VqS4HB/RdFX6hoX5tiX9XLh/3w5vq7Pvt4pf/OevNKgsrSw0FCboOyYfwQ==
+ b=XnH47KFx5iu9ynk/nRpYWZxeNWboCuAx4oKvi4xYFt8jRyidx8nbpIqYVXfr2EfCvllwGCKpB9TqvB15Y6Iz8aLxlV5VcGLT98L2yFQMzuCChPVRCePUlaGivFzydYm/RkvuOSF9d3Ez11DWuyxRfCwDZ61ZDEfsyahT8XVRxeP7gPr87wibVBse1sW2b7UwIFZSXOnVXRLmyhoyGzDyC70VEJNmymHeEpwHLCLzNoyWafQhEbefRtFChh4LMsKD3NBcTb0WPVuld7WRjO7IKV5Eo0FugknBOMgADqLe+aZXQEx2ZnwIvlCzVHSDFK54EA80xcEMUJcnvdL5ZYDhPg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J12nF0SKkJdOR1VbDTQoZDjUBdWOFi1TQ1MHs6tn2Ac=;
- b=oixZNiuLJgU2rpYqDF+7PQ3ga3yeglGDtjNCOlToQHakI+PW5FBkkwnpBavxEsIXMvNpJQGkTkagL4x6IaKSKVg/dmDNQEZU/Pz16prlXRLULspCAeRKAcsEFiKdBGB/rtwJJ9sRmz59DWKnez7EfqP1+cwV4qlHoyAgVsg9aBy+XGZa4/x/qSEZJ8OlTJTmLstmdLmOOQXVqLZ70asW5H8rEu/rQ16QU71/xoreqMrn5CXUhdLrzYY99AfKzcjVY4HTMq8laG0IsrtdMBNA172hxchznojHIiHw8i7cACYJX8ZoLfEWDMzMHVgESYq/E4ffhT3URjwIN7Yi5ahDyQ==
+ bh=ThTrDqxvO4tRVE0HTTPy8rHZgxBD7mCf6T4y9ca3sbA=;
+ b=icxgZJAhnKYFeKWNa/F4pvGFHhzMcTMKwMizgnk4ujZ8HFIjk5O0lic/1AmOgQhULDiSO4HnwVsr+jLE0XoGHLGxZfz8sPRXF08ciOY1ajCtwgLWytICygv/WFIKbS5v1LA4ADKW56msO/wiRK2LRzumphr/01ioFf+z4IlT7JyluCZVnUdn4+pmmuGh555HnKbolMJZ0LL/SOsg18N2XICgzClY+a+CgrNBy5D2CPH6WjDDIslcZdKWooo+RHRk7+lgq3Rsin5DZ3U7fzIbWfwE/km45rTvhBN2xPe+3ZB7KF2bm3suIGDlZkRALnq+3/wocAkgDxavkUvEYNV+FA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- (2603:10b6:170:10a::16) by CY5PR11MB6187.namprd11.prod.outlook.com
- (2603:10b6:930:25::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
- 2026 16:13:05 +0000
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b%3]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 16:13:05 +0000
-From: "Summers, Stuart" <stuart.summers@intel.com>
-To: "thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>
-CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Lin,
- Shuicheng" <shuicheng.lin@intel.com>, "Vivi, Rodrigo"
- <rodrigo.vivi@intel.com>, "Roper, Matthew D" <matthew.d.roper@intel.com>,
- "Brost, Matthew" <matthew.brost@intel.com>, "Sousa, Gustavo"
- <gustavo.sousa@intel.com>, "Ceraolo Spurio, Daniele"
- <daniele.ceraolospurio@intel.com>, "Nerlige Ramappa, Umesh"
- <umesh.nerlige.ramappa@intel.com>
-Subject: Re: [PATCH 1/2] drm/xe: Add enable_media module parameter
-Thread-Topic: [PATCH 1/2] drm/xe: Add enable_media module parameter
-Thread-Index: AQHdh1QrNfZdvDqs40aj0KIFCeBElrdUYTiAgACAcwA=
-Date: Wed, 9 Dec 2026 16:13:04 +0000
-Message-ID: <43fa4e6bc821d57c57c29ad4fa6a0d1f3789800b.camel@intel.com>
-References: <20261208203850.236315-4-stuart.summers@intel.com>
- <20261208203850.236315-5-stuart.summers@intel.com>
- <8db2b33a9e2193697311d33fa88509a61c8457be.camel@linux.intel.com>
-In-Reply-To: <8db2b33a9e2193697311d33fa88509a61c8457be.camel@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-user-agent: Evolution 3.44.4-0ubuntu2 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|CY5PR11MB6187:EE_
-x-ms-office365-filtering-correlation-id: 0240a772-610e-4b84-ecd4-08df560f4e68
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|1800799024|11063799006|56012099006|4143699003|3023799007|22082099003|18002099003|10067099003|261022113327099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|38070700021;
-x-microsoft-antispam-message-info: UE7xariA1n4mxJ3lDQ7uqAYG7uQ6z261gl4TrkoSSsK/6vi7cPR2zqB31sVAEGx9K1vUuLXB6Ycn6y57C9iyGe6T/BTIkfetSH5wH6bTqoK6YEef/1/OJIPj/3gwrQsAdS78a/Lb5NtGfpSlddAA4rOx035uXuSi3Ejlp6qxoqh9DO2/r5Xp1VNiQ3UJhSNgeSf73WRxSjiDtsszLxmNBCctTa2PN4hpDiYN3Vh6UzTObebssTLMvmH1+CnRKBVGuLKIxwClHOnYqsAVRpcng2b4mr96BCqFbW8o2brM8Yqu3BDpPhqUFRJcaRO99q607SToQdZmbjM4WL55OU9S5L9wnolMZ6bYv+bDNRACt9nvyYTgqtWTa1VZUYIpbrdD1+n0GXw2EL3zbM5PfupKLcsfHAPBJLYNN/5AS7tMMEnZqbRr/cyYRf+TuJJ3OJyKZCSEVgl4E4tW8oSNg//4ROinhDsB3kgCKUuGFM2ISH3VeajAy/vTS9S2a2P+//VgG37YcAHXbsvIrLch6rORLVKKVyTOPtvOShJjIkDa3niIFwc+BJ/NsjB+CLR9s182/2Iba+/3BTtdOfesoh8LWQ6bJA1/8/ZKDnOONcppBxZVd7ixqmiRLbVC6IU9HY47X1Kt3yrL7BJAtuiWER1BaAcrBL+F6cs/y6xDtyIK3tw=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:AT6PR11MB072844.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(3023799007)(22082099003)(18002099003)(10067099003)(261022113327099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(38070700021);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?V2MrcUVxaG5JT08zbGlCN2MxTGtvdytOZEFkSm4zU2dUWCs5R3FqTFVENEpP?=
- =?utf-8?B?YzJkYVExTTBoRzV0RGhxUWt3RnNWQW5PRU8xSkc2Q05FMnR1b28zYjllZmpJ?=
- =?utf-8?B?TmZzVmxhMTNRTkxIVU5WS0tDV3JNQU1DVTF2WFhEUUpNK2FVSlNFR2dxbXZF?=
- =?utf-8?B?azVaMVl2ZmxiTmcvS1hmNmdqc0hSUERiNWlzZ0dvN2IycmF2SWRydnFvNjJh?=
- =?utf-8?B?S0s3T0NOVVpTYjdsTWxHaWc1YVZ6WFBjZi9PYjUvMkV6U2VaZmVUbHVuMUZB?=
- =?utf-8?B?dEludlM3Rk1XdTlycXdJaytLMTVPak5UeEdwakU2RWpNV255Zk51b09xaGp0?=
- =?utf-8?B?Z3hyUlVFVjhxK0x2TXh5WjBCYm5ETXdsVUFrTG01QTZ2TkFzVi91Ny9JbmZG?=
- =?utf-8?B?aGVWTTd6RXFPdWNaUEJsY1NxZzN1YXNKUjhZMzNQT2d5d1NkcEpGdFI2Nm51?=
- =?utf-8?B?Y0lZcUZ4bXFRdmU2SERUS2RlNWFqNFJrbGQreHkxZUora0NkSGtrMmpodDJs?=
- =?utf-8?B?MTNxRlJYMEpNQW5LZW1RN205RGNsYUdIWWE3RTkxNzdtd1MyYXhLZ05SU1lL?=
- =?utf-8?B?NjNEMmZGM1AyZmtRYm14bjR4amFrL1FGekdrK2pMc2NmcEhhMlhDZVEwcm5E?=
- =?utf-8?B?MmN5dllBdWZpUGFBVmZ1UkZ4T2dxampwYkxIZkhyOU1VWGkxaWZuV1FPN3RQ?=
- =?utf-8?B?TkJ0OGYzRXVuOERFclRrdm9makNabTAzUis3dkdvMzBjVytxOWhMUTRocXFP?=
- =?utf-8?B?SU5vMEN2WldBcExkeDgya2w4bittcC9ncmpHbm9VSW1VSmN2Y1hLTHhWUGRO?=
- =?utf-8?B?KzNKRUR1S21nTmtrZkxuZmNqMXZ2VSttek5zb25CMnZSYVR1MzQySGNiLy9G?=
- =?utf-8?B?QktyTERvMDdZcWVmZlc5N2VMQ2RxVVFraXBTdHRIakRwYWdCdlV1VnJPMFVM?=
- =?utf-8?B?dS9aTzdFUXdGMU9ncVRzb25JR3o2eDVzZCtBQlRvdFhQdWd3MzREdXhhbDMy?=
- =?utf-8?B?V045WW9YVndQMFJ6Z09PeVZOc21rTFRhUjNMaXhEdjVUd0RxTVJzZ3NlNENh?=
- =?utf-8?B?V3NSVzFzNTlSeEwwN2VkNVZaSHMrczI5Tkd2RWdLM3VNYy9jZG9DMlNJdkZa?=
- =?utf-8?B?Z3llaHFHS2EyMFVCUU40akNUT3FXMk1kanQ4SVMxTE5VTlFMS01SQ2NBVUZq?=
- =?utf-8?B?djR3WkplaTFxMXpzZmIzRnJ0UzEwcW42UnYvZCtlbWNuQ0NuQS9WUlA4clI1?=
- =?utf-8?B?WngzcEMyTnVzVWh5cnYzYjUvczVKOGlVSVlPMHJ2K1NySkJXTUVWR09hRkZF?=
- =?utf-8?B?cWc4MGFwa3Y5bGU4dUZNbWhaT3dUb2FRQnlLVmdWcVFUeXJGUm1uaS9UYldv?=
- =?utf-8?B?ZUU3a0R2Yys2QkszSkd5NGY5WHNSSVdpcE9lR2FpcmpGN2VqK1pTbG5UNlNK?=
- =?utf-8?B?YmxZTTJyTjNFa09lVDY5QWNncWVCSkoxbHhMWG1nYjltQlBTRFlDeFd6dzJa?=
- =?utf-8?B?bkVWeEI5VlJIaTJxTjZHZk9WSFRjeEljYzJlZ1JWbXMyMjBCN0JUWGh1M05O?=
- =?utf-8?B?VUdWRC9RVER0RFBwL1crYXIzODVHTWVXR1hDYk1HQzIvZS9SUWorRXY0SzR0?=
- =?utf-8?B?U2hCTlNzOTBDOC93UjRQSndZRm02M09mckduOGFZb1c5RC8yVCtKdklhZHZ6?=
- =?utf-8?B?dGY2eTJHWFVLakxuR0o0a21VU0R3TXBNbUgxUUZ5TkhTREJZMEtMUU5HZ1Fo?=
- =?utf-8?B?N05vd1RzQktsRFU4a1hQVzBKRlg0NXh2OTJvMUNoQ2g4ZlhrT01DVnRTZkc0?=
- =?utf-8?B?T25kVzR0dmpvNk5XaTRPRlljUXFoS3hhRENuckFCY1V4YUF6bEZqbVZ3Y3ZJ?=
- =?utf-8?B?dmNyaE01Wk9wai9mMmJxS2NSZFZaOVdjV25xcU1ab1hvakxOS2U2bWo4Q3Vk?=
- =?utf-8?B?RFNhN2tYU0RjL2J2bVFqTGpJUDhoMlY3M3lyaDhNb1p1UnN3UmI5eXdtZURi?=
- =?utf-8?B?WW5malJzZGdXUEFVMFBjamdmbXF2aVo5SmQxSDQ1WFlpTml1Yk0xU3p3RHZB?=
- =?utf-8?B?aTB5ZkR4c3FJeXBpYUJIQklQMVA3VFRDUEJwNmY1ekplQXVPcE5nN0QzdDdz?=
- =?utf-8?B?SGlWY0R2UlE5NFVVUTNUMGhWWWtSS1FyMm9qMTlESm1VSDUveTJwMzFyKzVm?=
- =?utf-8?B?TzRxMDdjRlc4SmxPK2dUQmY1VFljT0xFd1AwMWRUaStrckRURU5PTG8vZ3d0?=
- =?utf-8?B?d2xhVTNHOWtmbFhDcjYrVkRTS0dxR2Q2UmFCcWFFNVAwbXF0bmt5cjFKa2Fh?=
- =?utf-8?B?RXhLSUpuRGJPRkthUERwZkpQYzdrbkg1VG8yL0Y2OVpoeHV2cVAzUjNKMDRx?=
- =?utf-8?Q?1eZ25chkRmyd/h/g=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <A5913F741F3E4141B1ECA9AEB1D96FFF@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
+ by SA3PR11MB8046.namprd11.prod.outlook.com (2603:10b6:806:2fb::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 16:12:56 +0000
+Received: from IA3PR11MB9273.namprd11.prod.outlook.com
+ ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
+ ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 16:12:56 +0000
+Date: Wed, 9 Dec 2026 18:12:47 +0200
+From: Imre Deak <imre.deak@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH v2 09/13] drm/i915/ddi_mgr: Register encoders with
+ dynamic DDI support
+Message-ID: <axl9_-v7_wFF_sd7@ideak-desk.lan>
+References: <20261207192418.1584765-1-imre.deak@intel.com>
+ <20261207192418.1584765-10-imre.deak@intel.com>
+ <sashiko-outbox-255313@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-255313@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+X-ClientProxiedBy: GV3PEPF0001DC16.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:158:400::270) To IA3PR11MB9273.namprd11.prod.outlook.com
+ (2603:10b6:208:573::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: EjDsUZHfiyaRVO/wFd56XSS0MbFZ6yQrlCMaWjy5VfGce6HBHeZWqzTKA1/cVOF30o/8pCJ5NkGKPybfp6ebdoX5CidKW9DAs12QcJekeuH8FoxMWepRhATA9Xmub/S9CGd6eFYjy50kayakuAcwyrKpuBG9ic2z1daHTBt8/bYl3zP0mjqiMqmgtm6mJcMBAgOROZniVqwamjlfEb9ovOd9i3aYOlZDjj7+AC5J8Mdm9ARmsQRWOR2oIw/Xd1by6duXtxc+H/2Y/gSN6V5n4QghXZVq6B+O12Bx4YmLs+aVXrKT9cbKcq/imx2SSBoMgl+cAlWUbB4FT00WZm7ewg==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|SA3PR11MB8046:EE_
+X-MS-Office365-Filtering-Correlation-Id: 09ea0bfc-e8bb-42db-04e4-08df560f4903
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|261021121427099003|10067099003|260925022911599003|56012099006|260925021311599003|260925021911599003|261102123227099003|261026140227099003|261028144727099003|261022075727099003|261026121527099003|261022105027099003|261021123027099003|261009223027099003|4143699003|5023799004|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: UI2eAu4yNnmuDKTxrqifHl9SiPM+6qnFQ0JgaZszx79lqox821pDEsoW5WTMn4S0sJdHjvylqOEjMFsBumixoPl5WRDZPaQ9r3lmFLxtctqvctmSaytQ2Kyunh3mIc2yH2layLnXKpmKdSV7fk63c7mK+PPo1UF6oher2o36RIRWEVNPveRDUsaAUhh35hp/gUO835w6ndIR+jY/WCfSwN7WwmZ0X6a5ay7Pu7a3X824ZxCtJUYbLcBllTjCUvP1seC08G8DFZplcfLphcvyIV2cOvKbHt1+t+XjgCmB+O2ZiP+e8H98GHPyaW8MDaumX0qmQ58ANo5qHddK83lptTnhNljcx/qFP+nj4tdSxJePx8AYCLNKl0MEW8Z+O1oBT3FXNb0sCm6MYMNvXIlHlvFtLlPbqY8sCnvK16lN/BsAoSYgMe9ykzT9Ki8KNjgXzz2CEB4lbDzsyfF0rH9khBGi5olVnwdqOwNkjx6pgkjhwwQWT9e5xcJf2jY58gNyA8H8nucaZPlWu5Fr/cN8SmoMwTzLIxLeMCPvU/auByBbXZwpd7XgAy/XWeqf4kHTVD0ep2pjLmb50fiQYRWcjdQtaUYm4QbW3Q97zwFuSgY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(261021121427099003)(10067099003)(260925022911599003)(56012099006)(260925021311599003)(260925021911599003)(261102123227099003)(261026140227099003)(261028144727099003)(261022075727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(6133799003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NDl5RHRRUVN3SlIrRS83eXpiaTJiTTNEZmtlZWVsKzVSZDRpMDhySU1BUHNx?=
+ =?utf-8?B?a1lteDl1UWc0a1J5OHU4RXJUSGhjdlFZdUtBaFJrRElSK3FvdVEzeXltMHEr?=
+ =?utf-8?B?WmphSE5SRzNKSnNmQlZsWXZnRG1VZDNEK1lad0dKZExteEFyd1dwUy9mZXZo?=
+ =?utf-8?B?K0NabXFUdVR3R3hqU051NXNIYTNMRk9hc0hrMFJuVTV4MDRPY1VwdjNGRkNR?=
+ =?utf-8?B?Z3NiLzh1RzNIQk9uY1NFMlpJNVRIbEo1c0wvYjR6ZmNNWngvaGQ4dithR1h2?=
+ =?utf-8?B?RXdMYkRsTGpvU3laYjAxa29xRzUvTnlQQlF4TEhsU2hjM3N5WEw4bEoxTnZi?=
+ =?utf-8?B?bVhHeG5BVk00dTVCSDIyQnVyeG1jYU1VZ0JPNVJjOUxYeWt1eHh4VTIrcDNk?=
+ =?utf-8?B?VjMrQ3R2NVh2bDN1YStROHpLUzdXdlJHZ2xwOGZVQ2NJUnJFdi8yTWpucjJK?=
+ =?utf-8?B?Uzh6VmRPRmZvOGpIV1ZLMDZvVVVSS0hqZE53WEIvM3FNclNnNEUzNkRGR3ll?=
+ =?utf-8?B?OEFiMGczZFZRUUVLSGJvbUI0ZEZmV1oyYXpndGsrMXoycjF5SW1RRlBGeStR?=
+ =?utf-8?B?RVhITDBvMHViYlNySk1jWml1dFlySkJzeElwb21LME4yNWFIRXNzTFZvbG12?=
+ =?utf-8?B?UTJCK1ZkSXhLNEZqU3hDKzNhMUJ5N3Nobnd2WGt1MkZpVGJVeU5HamdJQzUy?=
+ =?utf-8?B?QXE0UDYxTjBKOWtnVHlQOHhsb0VYQmxQWnlXRlMrN2x4a0pMUkRSUE9rQ2dV?=
+ =?utf-8?B?Z2ZVV3V2dGRPS3VBMVdNREhCNVZEcnR4RE94dktoRDZSOU9LMjlVenBGZVVC?=
+ =?utf-8?B?Y25vZy9mQWxYUHRMdElOTThVRUEzN0pzY0Z1MThPK3hkSUFxYngrSWRySTBF?=
+ =?utf-8?B?VFR6eXcrZHpncXkySVI2bWNMcFVTT0FDZHduSlVKUDliTUVWWFIvMmY2dWlQ?=
+ =?utf-8?B?ZVkwZ1R1SjZUZ3B6R3lBUGFoTDRDUkVIcTRFZU1EYnlzOTNoNHltN2xSQzBW?=
+ =?utf-8?B?OUYydlFaQk91UHhQYUpIYStKZ1NzT0o5b1JlQ0lMOFJmQ0RDNVZHdTQ0cVN4?=
+ =?utf-8?B?em5qQ1k3VEdaUmRkZmZoNzNwelE5TExmc3diMDNGS243SHBQSW5iMlcxSTJp?=
+ =?utf-8?B?dFhjQldKUVhjSVJHdTNzWFBRZTB1WU96TWJ1RTd5WWJUSG5oQ3RUcFU5SUta?=
+ =?utf-8?B?dVhOeW9iWEVibWszY1BvR2daRFFIVlVGc3p3cEJsdVp3VWhhSXNFdjcyZWNJ?=
+ =?utf-8?B?ZlI0c3QrNlljcGx5b0RncHAzOGJTUWRwSVZrNHZPZUY0RTVrTUhwZ0ZMOUto?=
+ =?utf-8?B?KzlGVVllSWdnVmtzdElZMWtTUWhWS0RLSFBtQVdjcXlVM3JkMDFsdXFEd1NV?=
+ =?utf-8?B?SzJUakNkTnpJeS9XdkVFZWZSTHJIOHQ0TzJMYnliQ1d0QXB0T3Q3eUdpbUV5?=
+ =?utf-8?B?M0piQk5YcVMvMHpYcDF6a0FjNlVyZHJuUzZKTU1wQVIxSWt4dG15dXJ4WjlP?=
+ =?utf-8?B?V2M4bE1HUUlJOC8xOW5qbDVDSDhUSncxYTk4K0VQU3pLN05SRzRSNloyYTFy?=
+ =?utf-8?B?UkZSQ010WEtHem5RUlNCMFgxQlJOa00vVlRRSlA4RElKUGdXZWN3US9oUHRW?=
+ =?utf-8?B?UTIvU2VackZTUktIWjN0WkwxZlQ5dWVUNmpCRjFCSW9Qb3pKZ0U3ZjBja1JZ?=
+ =?utf-8?B?Zk0wQ3N3dUNaVUVybFZFY2lGT3U5OVNzSk9vWXRoM2RLbDdpYWx3UnpFSk1U?=
+ =?utf-8?B?YmlyZUpuTTBZeVVEcDFXeDVjRUVmNDdOM0tKT1RPMmNIV3B6RDh4TStmbng2?=
+ =?utf-8?B?WVlMRStuVkJFMVhKUHFoOEhqSzhhQ1pwQlgxamF0TGVPSW5xQzNjNWxIQkZN?=
+ =?utf-8?B?cGY5VXpVMXAxbUFnbG9GYkRSVytaL09mMVJubDl2ZzIwYk8yamU2THVmSjhi?=
+ =?utf-8?B?QW9xaVkyZGV2T29hVHdHSjRUSTlPczZPVDkwcnQ0a2UyYnU1azBrcFBTU1Ez?=
+ =?utf-8?B?TC8wOUQ5RGFNdWlKazc3L2hFbnROelA4b0VkZ3RaUFF6MldqaFRzb25QNi8r?=
+ =?utf-8?B?N3I5RFRNNVBsWHREa3lYOExzSlBOZUF6Z1VoUytmUCtaOHRIVFFOb1VaT2VD?=
+ =?utf-8?B?UjBLbG84QlNkV2IrU3pCOVRTazlzVDJOQ2VqVzYySjVOdnVEKzlEaUJ5bzU2?=
+ =?utf-8?B?UGJLTnVGUW9SVEdYSkF3bmdoR1BwYVcwZ2dDS0c1eUNWYjkyRkQ3MWRMUndm?=
+ =?utf-8?B?YVcrbzA1Vml2ZXZ4VmFUL2dkUVVEcHIxcE45U0R6MHRXZ2J5T3JHQmVqaUc5?=
+ =?utf-8?B?WTVoWjBENFFaZjBONkhnclAzTVpzWjhMS3pweDVkL3JkMW9LZEpMdz09?=
+X-Exchange-RoutingPolicyChecked: Fvm10IxWxQort1MUAMFO955d4ehwWi48lAdTOXH7AecOcnxPAwRyb1uhAzud0vURyYD6OGOi+7UepaE+J1iOL4YipoSer0EBpUi/SNSwIFvMzL3IYrwbn14REa2GoMt8VbzAkCjsFTkf84RtJUHq4tqvVwva5Q9wjNI9BGa0qpxlVM4LWilVbeQemJ1o+T3TDqtzBDxIg02Gk9CyiT+hAUBniXitP6Etn06MfkzrIUOE8vSw1EjIUzSJtHjQETEFBiqO8Y20TPVaPqN1kVsnSEb9+PXEzKwxUvy13lxJNsUtrnHST2JActXjSXT+wkdoy5WWMdq1VLrIEV+lPbSzPg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09ea0bfc-e8bb-42db-04e4-08df560f4903
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0240a772-610e-4b84-ecd4-08df560f4e68
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 16:13:04.9717 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Rr6e0eCR7EnhgokjCfuzJjOkOly4wbciUclRqdLzxJYFZy9F/ehE6oXe1VW4H2kf24M/EToTSN204qG8Ob64CWgwFJ9ZO4ti4/Coiy8NNNg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR11MB6187
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:12:56.1746 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mmlCHEOpLp/pX3Vl4qzn3P7yOV6j3KOGDMFed4XEVp1snYOx2Q54d9gZcG1e4I3bvXaPR2XfOkYu5Vbu6oQ/uA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB8046
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -174,227 +166,324 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: imre.deak@intel.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCAyMDI2LTEyLTA5IGF0IDA5OjMzICswMTAwLCBUaG9tYXMgSGVsbHN0csO2bSB3cm90
-ZToKPiBPbiBUdWUsIDIwMjYtMTItMDggYXQgMjA6MzggKzAwMDAsIFN0dWFydCBTdW1tZXJzIHdy
-b3RlOgo+ID4gVGhlIGd0X3R5cGVzX2FsbG93ZWQgY29uZmlnZnMgYXR0cmlidXRlIGlzIGludGVu
-ZGVkIGZvciBkZWJ1ZyBvbmx5LAo+ID4gc28gcHJvdmlkZSBhIHN1cHBvcnRlZCB3YXkgdG8gZGlz
-YWJsZSB0aGUgbWVkaWEgR1QgaW4gcHJvZHVjdGlvbi4KPiA+IERpc2FibGluZyBtZWRpYSB0aHJv
-dWdoIHRoZSBtb2RwYXJhbSB0YWtlcyBwcmVjZWRlbmNlIG92ZXIKPiA+IGNvbmZpZ2ZzLAo+ID4g
-c28gYSBzaW5nbGUga25vYiBpcyBlbm91Z2ggdG8gZ3VhcmFudGVlIHRoZSBtZWRpYSBHVCBpcyBs
-ZWZ0IGFsb25lLgo+ID4gCj4gPiBUaGUgcGFyYW1ldGVyIGlzIHRyaS1zdGF0ZSBzbyB0aGF0IC0x
-IGNhbiBsZWF2ZSB0aGUgZGVjaXNpb24gdG8gdGhlCj4gPiBkcml2ZXIsIHdoaWNoIGN1cnJlbnRs
-eSBlbmFibGVzIG1lZGlhIHdoZXJldmVyIGl0IGlzIHByZXNlbnQuIEl0Cj4gPiBvbmx5Cj4gPiBh
-cHBsaWVzIHRvIHBsYXRmb3JtcyB3aXRoIGEgc3RhbmRhbG9uZSBtZWRpYSBHVC4KPiAKPiBEaWQg
-d2UgcmVhY2ggYW55IGNvbnNlbnN1cyBpbiB3aGV0aGVyIHRoaXMgc2hvdWxkIGJlIHNlbGVjdGFi
-bGUgcGVyCj4gZGV2aWNlPyBJJ20gbWlzc2luZyB0aGF0IGZyb20gdGhlIGNvbW1pdCBtZXNzYWdl
-Pwo+IAo+IEkgd2FzIHRoaW5raW5nIGFib3V0IGEgY2FzZSB3aGVyZSB0aGUgc3lzYWRtaW4gbWln
-aHQgd2FudCB0byB3YXRjaAo+IHlvdXR1YmUgb24gYW4gaW50ZWdyYXRlZCBncHUgd2hpbGUgYSBD
-UkkgaXMgY2h1cm5pbmcgYXdheSB3aXRoCj4gY29tcHV0YXRpb25zLi4uCgpEaXNjdXNzaW9ucyBh
-cmUgc3RpbGwgb25nb2luZyBoZXJlLiBXZSdyZSBhbHNvIGZvbGxvd2luZyB1cCB3aXRoIHRoZQpj
-dXN0b21lciB0byBzZWUgaWYgd2UgaGF2ZSBzb21lIGxlZXdheSB0aGVyZS4gSSdtIGhvcGluZyB3
-ZSdsbCBoYXZlCnRoaXMgY2xvc2VkIG91dCB0b2RheSBhbmQgSSdsbCB1cGRhdGUuCgpGb3IgdGhl
-IGNhc2UgeW91IG1lbnRpb25lZCwgd2UgZG8gc3RpbGwgaGF2ZSB0aGUgY29uZmlnZnMsIGFsdGhv
-dWdoIHRoZQpwbGFuIGluIFsxXSBpcyB0byBtb3ZlIHRoZSBhc3NvY2lhdGVkIGNvbmZpZ2ZzIHRv
-IGEgZGVidWctb25seSBjb25maWcsCm1lYW5pbmcgYSBzeXNhZG1pbiBtYW5hZ2luZyBhIGxhcmdl
-ciBjbHVzdGVyIChsaWtlbHkgZG9lc24ndCBoYXZlCkRFQlVHX1hFIGtjb25maWcgc2V0KSB3b3Vs
-ZG4ndCBnZXQgdGhpcy4gV2UgY2FuIHJldmVydCBvbiB0aGF0IG9mCmNvdXJzZSBhbmQgbWFrZSB0
-aGlzIG1vcmUgQUJJLCBidXQgdGhhdCdzIHRoZSBwbGFuIHRvZGF5IGF0IGxlYXN0LgoKWzFdOgpo
-dHRwczovL3BhdGNod29yay5mcmVlZGVza3RvcC5vcmcvcGF0Y2gvNzc3MjMxLz9zZXJpZXM9MTY1
-ODc5JnJldj0xMQoKVGhhbmtzLApTdHVhcnQKCj4gCj4gL1Rob21hcwo+IAo+IAo+IAo+ID4gCj4g
-PiBTaWduZWQtb2ZmLWJ5OiBTdHVhcnQgU3VtbWVycyA8c3R1YXJ0LnN1bW1lcnNAaW50ZWwuY29t
-Pgo+ID4gLS0tCj4gPiDCoGRyaXZlcnMvZ3B1L2RybS94ZS94ZV9jb25maWdmcy5jwqDCoMKgwqAg
-fMKgIDMgKysrCj4gPiDCoGRyaXZlcnMvZ3B1L2RybS94ZS94ZV9kZWZhdWx0cy5owqDCoMKgwqAg
-fMKgIDEgKwo+ID4gwqBkcml2ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlLmPCoMKgwqDCoMKgwqAg
-fCAxNCArKysrKysrKysrCj4gPiDCoGRyaXZlcnMvZ3B1L2RybS94ZS94ZV9kZXZpY2UuaMKgwqDC
-oMKgwqDCoCB8wqAgMSArCj4gPiDCoGRyaXZlcnMvZ3B1L2RybS94ZS94ZV9kZXZpY2VfdHlwZXMu
-aCB8wqAgMiArKwo+ID4gwqBkcml2ZXJzL2dwdS9kcm0veGUveGVfbW9kdWxlLmPCoMKgwqDCoMKg
-wqAgfMKgIDcgKysrKysKPiA+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX21vZHVsZS5owqDCoMKg
-wqDCoMKgIHzCoCAxICsKPiA+IMKgZHJpdmVycy9ncHUvZHJtL3hlL3hlX3BjaS5jwqDCoMKgwqDC
-oMKgwqDCoMKgIHwgNDAgKysrKysrKysrKysrKysrKysrKysrKystCj4gPiAtLQo+ID4gLS0KPiA+
-IMKgOCBmaWxlcyBjaGFuZ2VkLCA2MyBpbnNlcnRpb25zKCspLCA2IGRlbGV0aW9ucygtKQo+ID4g
-Cj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2NvbmZpZ2ZzLmMKPiA+IGIv
-ZHJpdmVycy9ncHUvZHJtL3hlL3hlX2NvbmZpZ2ZzLmMKPiA+IGluZGV4IDNhMDVlMWNkOWRkYS4u
-N2YxYTgwOWIwOTk5IDEwMDY0NAo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2NvbmZp
-Z2ZzLmMKPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9jb25maWdmcy5jCj4gPiBAQCAt
-MjIwLDYgKzIyMCw5IEBACj4gPiDCoCAqIHdpbGwgYWx3YXlzIHJldHVybiBvbmUgR1QgdHlwZSBw
-ZXIgbGluZS4gInByaW1hcnkiIGFuZCAibWVkaWEiCj4gPiBhcmUgdGhlCj4gPiDCoCAqIEdUIHR5
-cGUgbmFtZXMgc3VwcG9ydGVkIGJ5IHRoaXMgaW50ZXJmYWNlLgo+ID4gwqAgKgo+ID4gKyAqIE5v
-dGUgdGhhdCB0aGUgYGBlbmFibGVfbWVkaWE9MGBgIG1vZHVsZSBwYXJhbWV0ZXIgdGFrZXMKPiA+
-IHByZWNlZGVuY2Ugb3Zlcgo+ID4gKyAqIHRoaXMgYXR0cmlidXRlOiBpdCBkaXNhYmxlcyB0aGUg
-bWVkaWEgR1QgZXZlbiBpZiAibWVkaWEiIGlzCj4gPiBsaXN0ZWQgaGVyZS4KPiA+ICsgKgo+ID4g
-wqAgKiBUaGlzIGF0dHJpYnV0ZSBjYW4gb25seSBiZSBzZXQgYmVmb3JlIGJpbmRpbmcgdG8gdGhl
-IGRldmljZS4KPiA+IMKgICoKPiA+IMKgICogRXhhbXBsZXM6Cj4gPiBkaWZmIC0tZ2l0IGEvZHJp
-dmVycy9ncHUvZHJtL3hlL3hlX2RlZmF1bHRzLmgKPiA+IGIvZHJpdmVycy9ncHUvZHJtL3hlL3hl
-X2RlZmF1bHRzLmgKPiA+IGluZGV4IDA4ODQyMjRlZjdjNy4uOGQ2OWRmNzJmZTRlIDEwMDY0NAo+
-ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2RlZmF1bHRzLmgKPiA+ICsrKyBiL2RyaXZl
-cnMvZ3B1L2RybS94ZS94ZV9kZWZhdWx0cy5oCj4gPiBAQCAtMTMsNiArMTMsNyBAQAo+ID4gwqAj
-ZGVmaW5lIFhFX0RFRkFVTFRfR1VDX0xPR19MRVZFTMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoDEKPiA+IMKgI2VuZGlmCj4gPiDCoAo+ID4gKyNkZWZpbmUgWEVfREVGQVVMVF9FTkFCTEVf
-TUVESUHCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAtMQo+
-ID4gwqAjZGVmaW5lCj4gPiBYRV9ERUZBVUxUX1BST0JFX0RJU1BMQVnCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoElTX0VOQUJMRUQoQ09ORklHX0RSTV9YRV9ESQo+ID4gU1BMQVkpCj4g
-PiDCoCNkZWZpbmUgWEVfREVGQVVMVF9WUkFNX0JBUl9TSVpFwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgMAo+ID4gwqAjZGVmaW5lCj4gPiBYRV9ERUZBVUxUX0ZPUkNFX1BST0JFwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgQ09ORklHX0RSTV9YRV9GT1JDRV9QUk9CRQo+
-ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9kZXZpY2UuYwo+ID4gYi9kcml2
-ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlLmMKPiA+IGluZGV4IGQxYTZlZDJkMTUwMC4uZGI2OGNj
-YWFkOWExIDEwMDY0NAo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2RldmljZS5jCj4g
-PiArKysgYi9kcml2ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlLmMKPiA+IEBAIC0zNzksNiArMzc5
-LDIwIEBAIGJvb2wgeGVfZGV2aWNlX2lzX2FkbWluX29ubHkoY29uc3Qgc3RydWN0Cj4gPiB4ZV9k
-ZXZpY2UgKnhlKQo+ID4gwqB9Cj4gPiDCoCNlbmRpZgo+ID4gwqAKPiA+ICsvKioKPiA+ICsgKiB4
-ZV9kZXZpY2VfbWVkaWFfYWxsb3dlZCgpIC0gQ2hlY2sgd2hldGhlciB0aGUgbWVkaWEgSVAgbWF5
-IGJlCj4gPiB1c2VkLgo+ID4gKyAqIEB4ZTogdGhlICZ4ZV9kZXZpY2UgdG8gY2hlY2sKPiA+ICsg
-Kgo+ID4gKyAqIFJldHVybnMgdGhlIGRlY2lzaW9uIGxhdGNoZWQgZHVyaW5nIGVhcmx5IHByb2Jl
-LCBzZWUKPiA+ICsgKiAmeGVfZGV2aWNlLmluZm8ubWVkaWFfYWxsb3dlZC4KPiA+ICsgKgo+ID4g
-KyAqIFJldHVybjogdHJ1ZSBpZiB0aGUgbWVkaWEgR1QgbWF5IGJlIHVzZWQsIGZhbHNlIG90aGVy
-d2lzZS4KPiA+ICsgKi8KPiA+ICtib29sIHhlX2RldmljZV9tZWRpYV9hbGxvd2VkKGNvbnN0IHN0
-cnVjdCB4ZV9kZXZpY2UgKnhlKQo+ID4gK3sKPiA+ICvCoMKgwqDCoMKgwqDCoHJldHVybiB4ZS0+
-aW5mby5tZWRpYV9hbGxvd2VkOwo+ID4gK30KPiA+ICsKPiA+IMKgLyogTnVtYmVyIG9mIGFsbG9j
-YXRlZCBzdHJ1Y3QgeGVfZGV2aWNlICovCj4gPiDCoHN0YXRpYyBhdG9taWNfdCB4ZV9kZXZpY2Vf
-Y291bnQ7Cj4gPiDCoAo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9kZXZp
-Y2UuaAo+ID4gYi9kcml2ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlLmgKPiA+IGluZGV4IDZiMWU0
-ODM2OWJkZC4uMTliODkxNGNkMDQ3IDEwMDY0NAo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL3hl
-L3hlX2RldmljZS5oCj4gPiArKysgYi9kcml2ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNlLmgKPiA+
-IEBAIC0yODIsNiArMjgyLDcgQEAgc3RhdGljIGlubGluZSBib29sCj4gPiB4ZV9kZXZpY2VfaXNf
-YWRtaW5fb25seShjb25zdAo+ID4gc3RydWN0IHhlX2RldmljZSAqeGUpCj4gPiDCoH0KPiA+IMKg
-I2VuZGlmCj4gPiDCoAo+ID4gK2Jvb2wgeGVfZGV2aWNlX21lZGlhX2FsbG93ZWQoY29uc3Qgc3Ry
-dWN0IHhlX2RldmljZSAqeGUpOwo+ID4gwqB2b2lkIHhlX2RldmljZV9leGl0KHZvaWQpOwo+ID4g
-wqAKPiA+IMKgLyoKPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9kcm0veGUveGVfZGV2aWNl
-X3R5cGVzLmgKPiA+IGIvZHJpdmVycy9ncHUvZHJtL3hlL3hlX2RldmljZV90eXBlcy5oCj4gPiBp
-bmRleCBiMTY3NGE5ZTZjOGMuLjU5NGJlYzM5NDU5NyAxMDA2NDQKPiA+IC0tLSBhL2RyaXZlcnMv
-Z3B1L2RybS94ZS94ZV9kZXZpY2VfdHlwZXMuaAo+ID4gKysrIGIvZHJpdmVycy9ncHUvZHJtL3hl
-L3hlX2RldmljZV90eXBlcy5oCj4gPiBAQCAtMjMzLDYgKzIzMyw4IEBAIHN0cnVjdCB4ZV9kZXZp
-Y2Ugewo+ID4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1OCBoYXNfcHRfbWlycm9y
-OjE7Cj4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoC8qKiBAaW5mby5pc19kZ2Z4
-OiBpcyBkaXNjcmV0ZSBkZXZpY2UgKi8KPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgdTggaXNfZGdmeDoxOwo+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoC8qKiBA
-aW5mby5tZWRpYV9hbGxvd2VkOiBNZWRpYSBJUCBtYXkgYmUgdXNlZCAqLwo+ID4gK8KgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoHU4IG1lZGlhX2FsbG93ZWQ6MTsKPiA+IMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgLyoqIEBpbmZvLm5lZWRzX3NjcmF0Y2g6IG5lZWRzIHNjcmF0
-Y2ggcGFnZSBmb3Igb29iCj4gPiBwcmVmZXRjaCB0byB3b3JrICovCj4gPiDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoHU4IG5lZWRzX3NjcmF0Y2g6MTsKPiA+IMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgLyoqCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL3hl
-L3hlX21vZHVsZS5jCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9tb2R1bGUuYwo+ID4gaW5k
-ZXggODk3NzI0Y2I1Y2ZiLi4wMjk0NDNlYzI1MmEgMTAwNjQ0Cj4gPiAtLS0gYS9kcml2ZXJzL2dw
-dS9kcm0veGUveGVfbW9kdWxlLmMKPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9tb2R1
-bGUuYwo+ID4gQEAgLTIyLDYgKzIyLDcgQEAKPiA+IMKgI2luY2x1ZGUgInhlX3NjaGVkX2pvYi5o
-Igo+ID4gwqAKPiA+IMKgc3RydWN0IHhlX21vZHBhcmFtIHhlX21vZHBhcmFtID0gewo+ID4gK8Kg
-wqDCoMKgwqDCoMKgLmVuYWJsZV9tZWRpYSA9wqDCoMKgwqDCoMKgwqDCoMKgWEVfREVGQVVMVF9F
-TkFCTEVfTUVESUEsCj4gPiDCoMKgwqDCoMKgwqDCoMKgLnByb2JlX2Rpc3BsYXkgPcKgwqDCoMKg
-wqDCoMKgwqBYRV9ERUZBVUxUX1BST0JFX0RJU1BMQVksCj4gPiDCoMKgwqDCoMKgwqDCoMKgLmd1
-Y19sb2dfbGV2ZWwgPcKgwqDCoMKgwqDCoMKgwqBYRV9ERUZBVUxUX0dVQ19MT0dfTEVWRUwsCj4g
-PiDCoMKgwqDCoMKgwqDCoMKgLmZvcmNlX3Byb2JlID3CoMKgwqDCoMKgwqDCoMKgwqDCoFhFX0RF
-RkFVTFRfRk9SQ0VfUFJPQkUsCj4gPiBAQCAtMzgsNiArMzksMTIgQEAgbW9kdWxlX3BhcmFtX25h
-bWVkKHN2bV9ub3RpZmllcl9zaXplLAo+ID4geGVfbW9kcGFyYW0uc3ZtX25vdGlmaWVyX3NpemUs
-IHVpbnQsIDA2MDApCj4gPiDCoE1PRFVMRV9QQVJNX0RFU0Moc3ZtX25vdGlmaWVyX3NpemUsICJT
-ZXQgdGhlIHN2bSBub3RpZmllciBzaXplIGluCj4gPiBNaUIsIG11c3QgYmUgcG93ZXIgb2YgMiAi
-Cj4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAiW2RlZmF1bHQ9Igo+ID4gX19z
-dHJpbmdpZnkoWEVfREVGQVVMVF9TVk1fTk9USUZJRVJfU0laRSkgIl0iKTsKPiA+IMKgCj4gPiAr
-bW9kdWxlX3BhcmFtX25hbWVkKGVuYWJsZV9tZWRpYSwgeGVfbW9kcGFyYW0uZW5hYmxlX21lZGlh
-LCBpbnQsCj4gPiAwNDQ0KTsKPiA+ICtNT0RVTEVfUEFSTV9ERVNDKGVuYWJsZV9tZWRpYSwgIkVu
-YWJsZSB0aGUgc3RhbmRhbG9uZSBtZWRpYSBHVCwKPiA+IHdoZW4KPiA+IHByZXNlbnQgKC0xPWF1
-dG8sIDA9ZGlzYWJsZSwgMT1lbmFibGUpLiAiCj4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgICJEaXNhYmxpbmcgb3ZlcnJpZGVzIGFueSBtZWRpYSBHVCBzZWxlY3RlZCB2aWEgdGhl
-Cj4gPiBndF90eXBlc19hbGxvd2VkICIKPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqAgImNvbmZpZ2ZzIGF0dHJpYnV0ZSAiCj4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgICJbZGVmYXVsdD0iIF9fc3RyaW5naWZ5KFhFX0RFRkFVTFRfRU5BQkxFX01FRElBKQo+ID4g
-Il0iKTsKPiA+ICsKPiA+IMKgI2lmIElTX0VOQUJMRUQoQ09ORklHX0RSTV9YRV9ESVNQTEFZKQo+
-ID4gwqBtb2R1bGVfcGFyYW1fbmFtZWQocHJvYmVfZGlzcGxheSwgeGVfbW9kcGFyYW0ucHJvYmVf
-ZGlzcGxheSwgYm9vbCwKPiA+IDA0NDQpOwo+ID4gwqBNT0RVTEVfUEFSTV9ERVNDKHByb2JlX2Rp
-c3BsYXksICJQcm9iZSBkaXNwbGF5IEhXLCBvdGhlcndpc2UgaXQncwo+ID4gbGVmdCB1bnRvdWNo
-ZWQgIgo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS94ZV9tb2R1bGUuaAo+ID4g
-Yi9kcml2ZXJzL2dwdS9kcm0veGUveGVfbW9kdWxlLmgKPiA+IGluZGV4IDYyNzJkOWU0MTIwNy4u
-ZmZhNWNhNDYyMjA3IDEwMDY0NAo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL3hlL3hlX21vZHVs
-ZS5oCj4gPiArKysgYi9kcml2ZXJzL2dwdS9kcm0veGUveGVfbW9kdWxlLmgKPiA+IEBAIC0xMiw2
-ICsxMiw3IEBAIHN0cnVjdCB3b3JrX3N0cnVjdDsKPiA+IMKgCj4gPiDCoC8qIE1vZHVsZSBtb2Rw
-cm9iZSB2YXJpYWJsZXMgKi8KPiA+IMKgc3RydWN0IHhlX21vZHBhcmFtIHsKPiA+ICvCoMKgwqDC
-oMKgwqDCoGludCBlbmFibGVfbWVkaWE7Cj4gPiDCoMKgwqDCoMKgwqDCoMKgYm9vbCBwcm9iZV9k
-aXNwbGF5Owo+ID4gwqDCoMKgwqDCoMKgwqDCoGludCBmb3JjZV92cmFtX2Jhcl9zaXplOwo+ID4g
-wqDCoMKgwqDCoMKgwqDCoGludCBndWNfbG9nX2xldmVsOwo+ID4gZGlmZiAtLWdpdCBhL2RyaXZl
-cnMvZ3B1L2RybS94ZS94ZV9wY2kuYwo+ID4gYi9kcml2ZXJzL2dwdS9kcm0veGUveGVfcGNpLmMK
-PiA+IGluZGV4IDJhZjkyNThmNzRiMS4uMzM5YzhhZjg1NzFjIDEwMDY0NAo+ID4gLS0tIGEvZHJp
-dmVycy9ncHUvZHJtL3hlL3hlX3BjaS5jCj4gPiArKysgYi9kcml2ZXJzL2dwdS9kcm0veGUveGVf
-cGNpLmMKPiA+IEBAIC02NTQsNyArNjU0LDcgQEAgc3RhdGljIGludCByZWFkX2dtZGlkKHN0cnVj
-dCB4ZV9kZXZpY2UgKnhlLAo+ID4gZW51bQo+ID4geGVfZ21kaWRfdHlwZSB0eXBlLCB1MzIgKnZl
-ciwgdQo+ID4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBpbnQgZXJyOwo+ID4gwqAK
-PiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLyogRG9uJ3QgdHJ5IHRvIHJlYWQg
-bWVkaWEgdmVyIGlmIG1lZGlhIEdUIGlzIG5vdAo+ID4gYWxsb3dlZCAqLwo+ID4gLcKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoGlmICh0eXBlID09IEdNRElEX01FRElBICYmCj4gPiAheGVf
-Y29uZmlnZnNfbWVkaWFfZ3RfYWxsb3dlZCh0b19wY2lfZGV2KHhlLT5kcm0uZGV2KSkpIHsKPiA+
-ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBpZiAodHlwZSA9PSBHTURJRF9NRURJQSAm
-Jgo+ID4gIXhlX2RldmljZV9tZWRpYV9hbGxvd2VkKHhlKSkgewo+ID4gwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgKnZlciA9ICpyZXZpZCA9IDA7Cj4gPiDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gMDsK
-PiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgfQo+ID4gQEAgLTY3Niw4ICs2NzYs
-MjEgQEAgc3RhdGljIGludCByZWFkX2dtZGlkKHN0cnVjdCB4ZV9kZXZpY2UgKnhlLAo+ID4gZW51
-bQo+ID4geGVfZ21kaWRfdHlwZSB0eXBlLCB1MzIgKnZlciwgdQo+ID4gwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqB4ZV9ndWNfY29tbV9pbml0X2Vhcmx5KCZndC0+dWMuZ3VjKTsKPiA+
-IMKgCj4gPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGVyciA9IHhlX2d0X3NyaW92
-X3ZmX2Jvb3RzdHJhcChndCk7Cj4gPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgaWYg
-KGVycikKPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBpZiAoZXJyKSB7Cj4gPiAr
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoC8qCj4gPiArwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAqIFRoZSBQRiBtYXkg
-aGF2ZSBkaXNhYmxlZCBtZWRpYQo+ID4gaW5kZXBlbmRlbnRseSBvZiB0aGlzCj4gPiArwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAqIFZGJ3Mgb3duIGRlY2lz
-aW9uLCBsZWF2aW5nIG5vIG1lZGlhIEd1Qwo+ID4gdG8gdGFsayB0by4KPiA+ICvCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgICovCj4gPiArwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGlmICh0eXBlID09IEdNRElEX01FRElB
-KSB7Cj4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqBkcm1faW5mbygmeGUtPmRybSwKPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqAgIm1lZGlhIG5vdCBhdmFpbGFibGUgZnJvbQo+ID4gUEYgKCVwZSksIGNvbnRpbnVpbmcgd2l0
-aG91dCBtZWRpYVxuIiwKPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgRVJSX1BUUihlcnIpKTsK
-PiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoHhlLT5pbmZvLm1lZGlhX2FsbG93ZWQgPSBmYWxzZTsKPiA+ICvCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCp2ZXIg
-PSAqcmV2aWQgPSAwOwo+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIDA7Cj4gPiArwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoH0KPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHJldHVybiBlcnI7Cj4gPiArwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgfQo+ID4gwqAKPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgdmFsID0geGVfZ3Rfc3Jpb3ZfdmZfZ21kaWQoZ3QpOwo+ID4gwqDCoMKgwqDCoMKgwqDCoH0g
-ZWxzZSB7Cj4gPiBAQCAtNzkxLDYgKzgwNCwxOCBAQCBzdGF0aWMgaW50IHhlX3Byb2JlX2luZm9f
-ZWFybHkoc3RydWN0Cj4gPiB4ZV9kZXZpY2UKPiA+ICp4ZSwKPiA+IMKgwqDCoMKgwqDCoMKgwqBy
-ZXR1cm4gMDsKPiA+IMKgfQo+ID4gwqAKPiA+ICsvKgo+ID4gKyAqIFdoZXRoZXIgdGhlIHVzZXIg
-d2FudHMgbWVkaWEgYXQgYWxsLsKgIFRoZSBkZWZhdWx0ICgtMSkgbGVhdmVzCj4gPiB0aGUKPiA+
-IGRlY2lzaW9uCj4gPiArICogdG8gdGhlIGRyaXZlci4KPiA+ICsgKi8KPiA+ICtzdGF0aWMgYm9v
-bCBtZWRpYV93YW50ZWQoc3RydWN0IHhlX2RldmljZSAqeGUpCj4gPiArewo+ID4gK8KgwqDCoMKg
-wqDCoMKgaWYgKHhlX21vZHBhcmFtLmVuYWJsZV9tZWRpYSA8IDApCj4gPiArwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIHRydWU7Cj4gPiArCj4gPiArwqDCoMKgwqDCoMKgwqBy
-ZXR1cm4geGVfbW9kcGFyYW0uZW5hYmxlX21lZGlhOwo+ID4gK30KPiA+ICsKPiA+IMKgLyoKPiA+
-IMKgICogSW5pdGlhbGl6ZSBkZXZpY2UgaW5mbyBjb250ZW50IHRoYXQgb25seSBkZXBlbmRzIG9u
-IHN0YXRpYwo+ID4gZHJpdmVyX2RhdGEKPiA+IMKgICogcGFzc2VkIHRvIHRoZSBkcml2ZXIgYXQg
-cHJvYmUgdGltZSBmcm9tIFBDSSBJRCB0YWJsZS4KPiA+IEBAIC04MTcsNiArODQyLDkgQEAgc3Rh
-dGljIGludCB4ZV9pbmZvX2luaXRfZWFybHkoc3RydWN0IHhlX2RldmljZQo+ID4gKnhlLAo+ID4g
-wqAKPiA+IMKgwqDCoMKgwqDCoMKgwqB4ZV93YV9wcm9jZXNzX2RldmljZV9vb2IoeGUpOwo+ID4g
-wqAKPiA+ICvCoMKgwqDCoMKgwqDCoHhlLT5pbmZvLm1lZGlhX2FsbG93ZWQgPSBtZWRpYV93YW50
-ZWQoeGUpICYmCj4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgeGVfY29uZmlnZnNf
-bWVkaWFfZ3RfYWxsb3dlZCh0b19wY2lfZGV2KHhlLQo+ID4gPiBkcm0uZGV2KSk7Cj4gPiArCj4g
-PiDCoMKgwqDCoMKgwqDCoMKgeGUtPmluZm8uZG1hX21hc2tfc2l6ZSA9IGRlc2MtPmRtYV9tYXNr
-X3NpemU7Cj4gPiDCoMKgwqDCoMKgwqDCoMKgeGUtPmluZm8udmFfYml0cyA9IGRlc2MtPnZhX2Jp
-dHM7Cj4gPiDCoMKgwqDCoMKgwqDCoMKgeGUtPmluZm8udm1fbWF4X2xldmVsID0gZGVzYy0+dm1f
-bWF4X2xldmVsOwo+ID4gQEAgLTk2NiwxMyArOTk0LDEzIEBAIHN0YXRpYyBzdHJ1Y3QgeGVfZ3Qg
-KmFsbG9jX21lZGlhX2d0KHN0cnVjdAo+ID4geGVfdGlsZSAqdGlsZSwKPiA+IMKgwqDCoMKgwqDC
-oMKgwqBzdHJ1Y3QgeGVfZGV2aWNlICp4ZSA9IHRpbGVfdG9feGUodGlsZSk7Cj4gPiDCoMKgwqDC
-oMKgwqDCoMKgc3RydWN0IHhlX2d0ICpndDsKPiA+IMKgCj4gPiAtwqDCoMKgwqDCoMKgwqBpZiAo
-IXhlX2NvbmZpZ2ZzX21lZGlhX2d0X2FsbG93ZWQodG9fcGNpX2Rldih4ZS0+ZHJtLmRldikpKQo+
-ID4gewo+ID4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHhlX3RpbGVfaW5mbyh0aWxl
-LCAiTWVkaWEgR1QgZGlzYWJsZWQgdmlhCj4gPiBjb25maWdmc1xuIik7Cj4gPiArwqDCoMKgwqDC
-oMKgwqBpZiAoTUVESUFfVkVSKHhlKSA8IDEzIHx8ICFtZWRpYV9kZXNjKQo+ID4gwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gTlVMTDsKPiA+IC3CoMKgwqDCoMKgwqDCoH0K
-PiA+IMKgCj4gPiAtwqDCoMKgwqDCoMKgwqBpZiAoTUVESUFfVkVSKHhlKSA8IDEzIHx8ICFtZWRp
-YV9kZXNjKQo+ID4gK8KgwqDCoMKgwqDCoMKgaWYgKCF4ZV9kZXZpY2VfbWVkaWFfYWxsb3dlZCh4
-ZSkpIHsKPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB4ZV90aWxlX2luZm8odGls
-ZSwgIk1lZGlhIEdUIGRpc2FibGVkXG4iKTsKPiA+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgcmV0dXJuIE5VTEw7Cj4gPiArwqDCoMKgwqDCoMKgwqB9Cj4gPiDCoAo+ID4gwqDCoMKg
-wqDCoMKgwqDCoGd0ID0geGVfZ3RfYWxsb2ModGlsZSk7Cj4gPiDCoMKgwqDCoMKgwqDCoMKgaWYg
-KElTX0VSUihndCkpCgo=
+On Mon, Dec 07, 2026 at 10:38:18PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issues to consider:
+> - [High] drm/i915/ddi_mgr: HDMI init overwrites shared HDCP protocol on
+>   pool DDIs
+> - [Medium] drm/i915/ddi_mgr: data race on connector->encoder in
+>   connector_dig_port()
+
+Will fix this, see below.
+
+> - [Medium] drm/i915/ddi_mgr: -ENODEV in connector atomic check aborts
+>   init/resume commits
+> - [Medium] drm/i915/ddi_mgr: ALT fallback uses non-DP VBT entry, capping
+>   DP to 1 lane
+> - [Medium] drm/i915/ddi_mgr: stale DDI_BUF_PORT_REVERSAL inherited on
+>   reallocated DDI
+
+Will fix this too, see below.
+
+> - [Medium] drm/i915/ddi_mgr: find_alt_devdata() may pick eDP VBT entry
+>   outside pool
+> - [Low] drm/i915/ddi_mgr: unavailable DP connectors run 32-retry DPCD
+>   probes
+> --
+> 
+> commit 443f0c8f3c1f58de4ef8511480002c872b0d7cb7
+> Author: Imre Deak <imre.deak@intel.com>
+> 
+> drm/i915/ddi_mgr: Register encoders with dynamic DDI support
+> 
+> This commit registers DP and, when needed, HDMI connectors for encoders in
+> the dynamic DDI pool, selects their VBT devdata, lane reversal, and legacy
+> Type-C mode from the active allocation, and rejects modesets on unavailable
+> pool connectors.
+> 
+> > diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
+> > index 8badcd4c04aea..874df5e60cedc 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_atomic.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+> 
+> [ ... ]
+> 
+> > @@ -129,6 +130,9 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
+> >  	if (!new_state->crtc)
+> >  		return 0;
+> >  
+> > +	if (!intel_ddi_mgr_connector_available(to_intel_connector(conn)))
+> > +		return -ENODEV;
+> > +
+> >  	crtc_state = drm_atomic_get_new_crtc_state(state, new_state->crtc);
+> 
+> [Severity: Medium]
+> Can returning -ENODEV here abort the entire restore commit on system resume
+> and leave unaffected displays like eDP blank?
+> 
+> If a system suspends with an active legacy HDMI output on a pool DDI and
+> firmware reallocates that DDI to a DP-alt sink during suspend,
+> intel_ddi_mgr_resume() updates the route before
+> __intel_display_driver_resume() commits the saved state in one
+> drm_atomic_helper_commit_duplicated_state() call.  Because the unavailable
+> connector is still attached to its CRTC, this check fails the whole commit
+> instead of letting unaffected CRTCs restore.
+> 
+> The same failure can hit intel_initial_commit() at boot if
+> intel_ddi_mgr_init() falls back to ALT mode while BIOS left a legacy HDMI
+> output active without PHY ownership set.  Detaching or disabling unavailable
+> pool connectors before committing during resume and initial sanitization
+> would avoid aborting the other CRTCs.
+
+Both the initial modeset at probe and the restore modeset on resume
+could already fail for other reasons before this patchset.
+
+The purpose of this patchset is to make outputs that need a DDI
+allocation work during normal use. A missing or incorrect DDI assignment
+can also affect other outputs in the same modeset in normal, not-failing
+scenarios. That's why I want to keep this patchset focused on DDI
+allocation and leave addressing the above pre-existing issue of failure
+cases for the initial and recovery modesets out of scope.
+
+> > diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
+> > index 25e8dedd17093..c8af8417a45b6 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_ddi.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+> 
+> [ ... ]
+> 
+> > @@ -5297,6 +5298,12 @@ void intel_ddi_init(struct intel_display *display,
+> >  		intel_bios_encoder_supports_hdmi(devdata);
+> >  	init_dp = intel_bios_encoder_supports_dp(devdata);
+> >  
+> > +	if (intel_ddi_mgr_is_pool_ddi(display, port)) {
+> > +		init_dp = true;
+> > +		init_hdmi = intel_ddi_mgr_pool_supports_hdmi(display);
+> > +		devdata = intel_ddi_mgr_get_devdata_for_ddi(display, port);
+> > +	}
+> > +
+> >  	if (intel_bios_encoder_is_lspcon(devdata)) {
+> 
+> [Severity: High]
+> Does initializing both DP and HDMI connectors on every pool DDI clobber the
+> shared HDCP protocol on dig_port and break HDCP 2.2 on DP links?
+> 
+> When any dynamic legacy port in the pool supports HDMI, intel_ddi_init()
+> registers the DP connector first and the HDMI connector second.  In
+> intel_hdmi_init_connector() -> intel_hdcp_init() ->
+> initialize_hdcp_port_data(), the shared dig_port->hdcp.port_data.protocol is
+> overwritten with HDCP_PROTOCOL_HDMI.  _intel_hdcp_enable() never refreshes
+> data->protocol from hdcp->shim->protocol before
+> intel_hdcp_gsc_initiate_session(), so GSC firmware receives
+> HDCP_PROTOCOL_HDMI for DP-alt, TBT-alt, and legacy DP SST sessions.
+> 
+> Updating dig_port->hdcp.port_data.protocol from hdcp->shim->protocol in
+> _intel_hdcp_enable() under dig_port->hdcp.mutex would prevent the clobber.
+
+Even before this patchset, a DDI supporting both DP and HDMI initializes
+HDMI second, overwriting the shared HDCP protocol. Setting the protocol
+from the connector starting authentication belongs in a separate HDCP
+fix.
+
+> [Severity: Low]
+> Will registering a DP connector on an HDMI-only legacy pool DDI cause
+> 32-retry DPCD probe sleeps whenever an HDMI monitor is connected?
+> 
+> Because the legacy TC PHY asserts live HPD for the HDMI sink,
+> intel_digital_port_connected() returns true.  Even with AUX access gated to
+> return -ENXIO in commit "drm/i915/ddi_mgr: Keep AUX access consistent with
+> DDI pool routes", drm_dp_dpcd_access() does not stop on -ENXIO and sleeps
+> 500-600 us across 31 retries (~15.5-18.6 ms) on every long HPD in
+> intel_dp_hpd_pulse() and on every intel_dp_detect() probe while holding
+> mode_config.mutex and connection_mutex.
+> 
+> Bailing out early in intel_dp_detect() and intel_dp_hpd_pulse() when the DP
+> connector or its AUX channel is unavailable would avoid these stalls.
+
+Even before this patchset, plugging an HDMI sink into a port with both
+DP and HDMI connectors can trigger a DPCD probe and retries on the DP
+side. Avoiding that delay is outside the scope of this patchset.
+
+> > diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> > index dab802536935d..9c9e3ad6d0027 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+> 
+> [ ... ]
+> 
+> > +bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encoder)
+> > +{
+> > +	struct intel_display *display = to_intel_display(encoder);
+> > +
+> > +	if (!intel_ddi_mgr_is_legacy_pool_encoder(encoder))
+> > +		return false;
+> > +
+> > +	return intel_bios_encoder_lane_reversal(encoder->devdata) ||
+> > +		intel_de_read(display, DDI_BUF_CTL(encoder->port)) & DDI_BUF_PORT_REVERSAL;
+> > +}
+> 
+> [Severity: Medium]
+> Can reading DDI_BUF_PORT_REVERSAL here without checking DDI_BUF_CTL_ENABLE
+> inherit stale lane reversal from a different legacy PHY?
+> 
+> intel_ddi_buf_disable() clears only DDI_BUF_CTL_ENABLE and leaves
+> DDI_BUF_PORT_REVERSAL latched in DDI_BUF_CTL(port).  Across driver reload,
+> kexec, or BIOS handoff while PW_2 stays powered, a disabled DDI is not in
+> busy_ddi_mask and can be reallocated to a non-reversed legacy PHY.
+> ORing in the stale DDI_BUF_PORT_REVERSAL bit then sets
+> dig_port->lane_reversal on the new PHY and programs reversed lanes,
+> breaking output on that port.
+> 
+> Only consulting DDI_BUF_PORT_REVERSAL when DDI_BUF_CTL_ENABLE is set would
+> limit hardware readout to active inherited routes.
+
+Yes, the lane reversal flag should should be read out only from an
+enabled port (DDI)'s DDI_BUF_CTL register and the setting should be
+tracked for the corresponding PHY. Will fix this.
+
+> > +const struct intel_bios_encoder_data *
+> > +intel_ddi_mgr_get_devdata_for_ddi(struct intel_display *display, enum port ddi)
+> > +{
+> > +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+> > +	enum tc_port phy = legacy_phy_for_ddi(display, ddi);
+> > +
+> > +	if (phy != TC_PORT_NONE)
+> > +		return intel_bios_encoder_data_lookup(display, tc_to_port(phy));
+> > +
+> > +	/*
+> > +	 * Routes are all ALT if the manager fell back to ALT mode, in which
+> > +	 * case DDIs with a legacy VBT entry can also serve alt-mode sinks.
+> > +	 */
+> > +	if (intel_ddi_mgr_is_pool_ddi(display, ddi) && mgr->alt_devdata)
+> > +		return mgr->alt_devdata;
+> > +
+> > +	return intel_bios_encoder_data_lookup(display, ddi);
+> > +}
+> 
+> [Severity: Medium]
+> If mgr->alt_devdata is NULL and a pool DDI whose own VBT entry is HDMI-only
+> operates in ALT mode, does falling back to intel_bios_encoder_data_lookup()
+> clamp its DP link to 1 lane?
+> 
+> intel_ddi_mgr only activates on VBT version >= 264, so
+> intel_bios_dp_max_lane_count() unconditionally returns
+> devdata->child.dp_max_lane_count + 1 without checking
+> intel_bios_encoder_supports_dp().  On an HDMI-only entry where
+> dp_max_lane_count is zero, that returns 1, and
+> intel_dp_max_source_lane_count() caps the alt-mode DP link to a single lane.
+> 
+> Checking intel_bios_encoder_supports_dp() in intel_bios_dp_max_lane_count()
+> (or not applying non-DP VBT entries to DP link limits) would avoid this cap.
+
+So the VBT contains an HDMI-only entry for a dynamic legacy port but
+doesn't contain any DP-alt or TBT-alt entries for TC1–TC4, yet firmware
+somehow assigns a DDI to a DP-alt or TBT-alt sink? That would be a
+broken VBT regardless of dynamic DDI allocation. Working around it is
+outside the scope of this patchset.
+
+> > +static struct intel_digital_port *connector_dig_port(struct intel_connector *connector)
+> > +{
+> > +	if (intel_attached_encoder(connector))
+> > +		return intel_attached_dig_port(connector);
+> > +
+> > +	if (connector->mst.dp)
+> > +		return dp_to_dig_port(connector->mst.dp);
+> > +
+> > +	return NULL;
+> > +}
+> 
+> [Severity: Medium]
+> Is there a data race on connector->encoder for DP MST connectors here?
+> 
+> For MST connectors, connector->encoder is initialized to NULL and written
+> without modeset locks in mst_stream_pre_enable() during an asynchronous
+> non-blocking commit.  A concurrent atomic check (such as
+> DRM_MODE_ATOMIC_TEST_ONLY) reaches connector_dig_port() under
+> connection_mutex and performs two plain reads of connector->encoder before
+> checking the immutable connector->mst.dp:
+> 
+> CPU0 (atomic_check)              CPU1 (commit_work)
+> mst_connector_atomic_check()
+>   ...
+>     connector_dig_port()
+>       intel_attached_encoder()   mst_stream_pre_enable()
+>         read conn->encoder         conn->encoder = encoder  <-- data race
+> 
+> Checking connector->mst.dp before intel_attached_encoder(connector), as
+> intel_attached_dp() does, avoids reading the mutable connector->encoder
+> field on MST connectors altogether.
+
+Yes, connector->mst.dp should be checked first to avoid the above race,
+will fix it.
+
+> [ ... ]
+> 
+> > +static bool is_alt_devdata(const struct intel_bios_encoder_data *vbt)
+> > +{
+> > +	return vbt && (intel_bios_encoder_supports_typec_usb(vbt) ||
+> > +		       intel_bios_encoder_supports_tbt(vbt));
+> > +}
+> > +
+> > +/*
+> > + * Prefer an alt-mode VBT entry for a DDI in the pool. Firmware can
+> > + * assign a pool DDI to an alt-mode sink even when all in-pool VBT
+> > + * entries describe legacy ports. In that case, use the link limits
+> > + * from an alt-mode VBT entry for a DDI outside the pool, if available.
+> > + */
+> > +static const struct intel_bios_encoder_data *
+> > +find_alt_devdata(struct intel_display *display, u8 pool_ddi_mask)
+> > +{
+> > +	const struct intel_bios_encoder_data *in_pool_vbt = NULL;
+> > +	const struct intel_bios_encoder_data *out_of_pool_vbt = NULL;
+> > +	int ddi;
+> > +
+> > +	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
+> > +		const struct intel_bios_encoder_data *vbt;
+> > +
+> > +		vbt = intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
+> > +		if (!is_alt_devdata(vbt))
+> > +			continue;
+> > +
+> > +		if (pool_ddi_mask & BIT(ddi)) {
+> > +			if (!in_pool_vbt)
+> > +				in_pool_vbt = vbt;
+> > +		} else if (!out_of_pool_vbt) {
+> > +			out_of_pool_vbt = vbt;
+> > +		}
+> > +	}
+> 
+> [Severity: Medium]
+> Can find_alt_devdata() pick an out-of-pool eDP VBT entry when no in-pool
+> alt-mode entry exists, causing alt-mode pool encoders to be misclassified as
+> eDP?
+> 
+> verify_ddi_pool() rejects eDP entries only for in-pool DDIs, and
+> is_alt_devdata() does not exclude eDP or require DP support.  On
+> DISPLAY_VER >= 30, eDP-on-TC is supported outside the pool and intel_bios.c
+> does not clear stray dp_usb_type_c or tbt bits on eDP entries.  If such an
+> entry is selected as mgr->alt_devdata, _intel_dp_is_port_edp() matches it in
+> intel_dp_init_connector(), turning the alt-mode pool encoder into
+> INTEL_OUTPUT_EDP and tearing it down when eDP PPS/DPCD initialization fails.
+> 
+> Rejecting eDP entries and requiring intel_bios_encoder_supports_dp() in
+> is_alt_devdata() would keep out-of-pool candidates consistent with
+> verify_ddi_pool().
+
+This requires an eDP VBT entry with a stray dp_usb_type_c or tbt flag.
+Even before this patchset, either flag can cause intel_ddi_init() to
+initialize the eDP panel's Type-C port as non-legacy. A workaround for
+such broken VBT belongs to the VBT sanitization code, where the flags
+can be cleared for all VBT info users, but that is outside the scope of
+this patchset.
+
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261207192418.1584765-1-imre.deak@intel.com?part=9
