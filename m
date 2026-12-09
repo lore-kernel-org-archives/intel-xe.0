@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE75A606A330
-	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72483606A31A
+	for <intel-xe@archiver.kernel.org>; Wed,  9 Dec 2026 22:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2OezzGf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEnl9Hn8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83E1E10E300;
-	Wed,  9 Dec 2026 22:57:09 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44FB510E300
- for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 22:57:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 35BD110E89F;
+	Wed,  9 Dec 2026 22:57:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C3E310E9DA
+ for <intel-xe@lists.freedesktop.org>; Wed,  9 Dec 2026 22:57:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 145D140286;
- Wed,  9 Dec 2026 22:57:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3571F0092B;
- Wed,  9 Dec 2026 22:57:02 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C3480609E4;
+ Wed,  9 Dec 2026 22:57:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4751F0092B;
+ Wed,  9 Dec 2026 22:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796857023;
- bh=XxA1FgdxnsiDzi3/G07Aqww2fIvcTqqTOFfEWni6+1I=;
+ s=k20260515; t=1796857028;
+ bh=wQOI9nY3Svjux1UCY2mM4cQoFZ+al/PBoi5ZcssbYUw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Q2OezzGfjm9sPCT02Ua3QKK7r+r2Fw//b41yXeja09Vhnlc6jxty0U+0HMhuu9/Ts
- ei0k73QNriw0bIEEBwYaSXjlAs89+DtDs1xKjbMm/hi69h6S6Kijr5I5csb6wkzT/2
- xewK2DdHPDFnDCc+FjrawMQtaFE1wGtufMZyb9wzfEGzrL07lDGZSguSpTWwgAweIr
- xMN3ri4VBgw9p0k9AP679nBQGODUkY+VHjGlp6Qb4NErzuoYnPvgwlxFS+asN54Xpg
- vtyFhN4VSMoqRaTXz7hkJj7OeW2bNP5eL2PnnVdeC5DZHNbTqKmjllRt96DUlOusSp
- AJtLrGOKvI9dA==
-Message-ID: <sashiko-outbox-259833@kernel.org>
+ b=nEnl9Hn8zpbYVL9hGfzHlONF/HVszs5Ccp9NVzpQwpCmr9j4/X1Wn/GUr8SZoTY0X
+ pNlCHzhUWl5Lt2Ga//wX2e39bwZl4eEPJVfvDGj/o59UMJw33QgKngtENTDKoAN2eR
+ ygNbxKCVltVuFpzvluhEHJi6ijZGx+xa0IJGhiUSbJyShyXtIegHRc1Tj8enAeux5m
+ 7Ubuxl6OhlFQiV8IdKD5vqwQdS9ZnK6PR1jhpp+Ap1YTW1Tay13rqfTe7V3pUyvPok
+ ja8TFM9ldh9dIhNije1VFFaKJqPZbmQ4+Rts84IoWYTeOZDZ5IMvg8s2Yvu4T+/AZP
+ FkgPj+zH56MNg==
+Message-ID: <sashiko-outbox-259834@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/14] drm/xe/vsec: Add the PMT telemetry samples per
- GUID
+Subject: Re: [PATCH v2 05/14] drm/xe/debugfs: Use xe_pmt_read() for the
+ residencies
 To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209224247.164784-23-rodrigo.vivi@intel.com>
+In-Reply-To: <20261209224247.164784-21-rodrigo.vivi@intel.com>
 References: <20261209224247.164784-16-rodrigo.vivi@intel.com>
- <20261209224247.164784-23-rodrigo.vivi@intel.com>
+ <20261209224247.164784-21-rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 22:57:02 +0000
+Date: Wed, 09 Dec 2026 22:57:08 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,66 +60,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/xe/vsec: xe_pmt_read_sample() repeats PMT GUID discovery
-  lookup
+- [Low] drm/xe: mixed enum types in ternary in read_residency_counter()
 --
 
-commit 895eb86326d76c067506b85c52e835350419085c
+commit 09b6b2bf622a048409fee545fdff6ea1d14db224
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/xe/vsec: Add the PMT telemetry samples per GUID
+drm/xe/debugfs: Use xe_pmt_read() for the residencies
 
-This commit adds per-GUID PMT telemetry sample tables for Battlemage and
-Crescent Island PUNIT records along with xe_pmt_read_sample() to look up
-and read a sample for the device's GUID.
+This commit replaces the xe_vsec_get_guid() and xe_pmt_telem_read() calls
+in read_residency_counter() with a single xe_pmt_read() call, selecting the
+platform-specific PUNIT telemetry record.
 
-> diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
-> index e558f635bbf5c..49005d5de67b8 100644
-> --- a/drivers/gpu/drm/xe/xe_vsec.c
-> +++ b/drivers/gpu/drm/xe/xe_vsec.c
-> @@ -774,6 +774,152 @@ int xe_pmt_read(struct xe_device *xe, u32 record, u=
-32 offset, u64 *data, u32 cou
-
-[ ... ]
-
-> +int xe_pmt_read_sample(struct xe_device *xe, enum xe_pmt_sample sample, =
-u64 *val)
-> +{
+> diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debu=
+gfs.c
+> index 52c50496fa352..4ca53b0b5e806 100644
+> --- a/drivers/gpu/drm/xe/xe_debugfs.c
+> +++ b/drivers/gpu/drm/xe/xe_debugfs.c
+> @@ -152,17 +152,12 @@ static void xe_fault_inject_debugfs_register(struct=
+ xe_device *xe,
+>  static void read_residency_counter(struct xe_device *xe, u32 offset, con=
+st char *name,
+>  				   struct drm_printer *p)
+>  {
 > +	u32 record =3D xe->info.platform =3D=3D XE_CRESCENTISLAND ? XE_PMT_CRI_=
 PUNIT :
 > +							       XE_PMT_BMG_PUNIT;
-> +	const struct xe_pmt_sample_def *def;
-> +	u64 data;
-> +	u32 guid;
-> +	int ret;
-> +
-> +	if (sample >=3D XE_PMT_SAMPLE_COUNT)
-> +		return -EINVAL;
-> +
-> +	ret =3D xe_pmt_get_telem_guid(xe, record, &guid);
-> +	if (ret)
-> +		return ret;
-> +
-> +	def =3D xe_pmt_sample_def(xe, guid, sample);
-> +	if (!def)
-> +		return -ENOENT;
-> +
-> +	ret =3D xe_pmt_read(xe, record, def->sample_id * sizeof(u64), &data, si=
-zeof(data));
 
-[Severity: Medium]
-Should this call xe_pmt_telem_read() directly with guid instead of
-xe_pmt_read()?
+[Severity: Low]
+Does this ternary trigger a Clang -Wenum-compare-conditional warning under
+W=3D1 builds?  XE_PMT_CRI_PUNIT (enum xe_pmt_cri_record) and XE_PMT_BMG_PUN=
+IT
+(enum xe_pmt_bmg_record) belong to different enum types, and
+scripts/Makefile.warn does not suppress that warning when W=3D1 is set.
 
-xe_pmt_read() only calls xe_pmt_get_telem_guid() again before forwarding
-to xe_pmt_telem_read(), so every sample read repeats the runtime PM cycle,
-wait_for_fw(), xe->pmt.lock acquisition, and MMIO discovery scan.
-
-On Crescent Island, wait_for_fw() also runs a synchronous firmware mailbox
-round-trip via xe_sysctrl_is_oobmsm_fw_ready() -> xe_sysctrl_send_command()
-under sc->cmd_lock.  Calling xe_pmt_telem_read() directly avoids the
-duplicate lookup and guarantees the read uses the GUID matched above.
+With -Werror enabled (for example via CONFIG_DRM_XE_WERROR), this fails the
+build.  Commit "drm/xe/debugfs: Read the residencies as PMT samples" later
+removes this ternary, so intermediate commits break bisecting under Clang
+W=3D1 with -Werror; assigning record with an if/else avoids the warning.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209224247.1647=
-84-16-rodrigo.vivi@intel.com?part=3D7
+84-16-rodrigo.vivi@intel.com?part=3D5
