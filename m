@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD3D606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 00:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4066D606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 00:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mELfs0sz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDB22Jc+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 73D1D10ECFA;
-	Thu, 10 Dec 2026 00:05:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F1E7C10ED0E;
+	Thu, 10 Dec 2026 00:10:53 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 977BD10ED01
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 00:04:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8BA3410ED0E
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 00:10:47 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8125B42A0C;
- Thu, 10 Dec 2026 00:04:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5308D1F0092B;
- Thu, 10 Dec 2026 00:04:55 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4F93340A03;
+ Thu, 10 Dec 2026 00:10:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20ACB1F0092B;
+ Thu, 10 Dec 2026 00:10:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796861095;
- bh=ZK89/lPh6tZdEhl7e+yRZaeHaARvhXSs0Z8VUZUw3hA=;
+ s=k20260515; t=1796861447;
+ bh=PAe1wNfZbHYsM0atrcJECWgaLZtT8l3u/sk/uK9XZyU=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=mELfs0szWmd0G5QvjGeGIkODBUHli3XLnREpvm83Hn2/OnCdJfNMFBdz2mtoiSQSZ
- qbVzzAIUq1KZQzoBOQYvi37Ynr3wx8wv1sd0we9RSrQzoHscHsxquwNsQfPGOxkmIv
- INdiMVC6HF3CsPgv+J9bVeaVKD4XUPpVnzgqeQ+5aYRE63NfVABZA1o5zNRQB7h+go
- Zu8j63n/qWglyGJQd85nhLaqCWAipwm11duStGbcO8n0qaXYsnjMdZ+BwWgYu8Ea1O
- TaWwwsXXPONtnsMvxc4x+I2d/XWTLjOPRWFA8bBny5wctU2IBnjm8ybmYZg6Ot1Xhu
- hyOKP6YjEt4Wg==
-Message-ID: <sashiko-outbox-259892@kernel.org>
+ b=iDB22Jc+i0ct4HPGfuZGFallcqQhMTKecsSQoIBnzJMgzl+61kerisB6dN+nGyvdV
+ Cuqva8WZDLIZ4KGr/yK6Px5HBtnRx5xgw7mu8X6u+pg+FP0wlfzmeKrNzUty7kTNr0
+ rJyvDtmrRLI+b0Lnvj9jH7wvIqKp6rgzCBQ6ognkugOzFrdnXAcYShpoZ1M8Hrb0Cg
+ eD5Mw//vvYJBg/k0JokDIJrQYJv64CkNtn2ewxsYZzDTstLIm7gFWfO4/QgoGI0gTr
+ YH8ZxpxLc0RaAvHybxFtNC58fgLgD+hwu168/gWmfEsGjVYusuLwjGRuDbcettV7GI
+ aGhaY380kQPug==
+Message-ID: <sashiko-outbox-259899@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] drm/xe/gt_idle: Don't hardcode SCMI engines
-To: "Matt Roper" <matthew.d.roper@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209-engines_per_scmi-v1-3-727f612b7bc0@intel.com>
-References: <20261209-engines_per_scmi-v1-0-727f612b7bc0@intel.com>
- <20261209-engines_per_scmi-v1-3-727f612b7bc0@intel.com>
+Subject: Re: [PATCH 1/2] drm/xe/migrate: Identity map each usable VRAM region
+To: "David Meriin" <david.meriin@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261209235015.638254-2-david.meriin@intel.com>
+References: <20261209235015.638254-1-david.meriin@intel.com>
+ <20261209235015.638254-2-david.meriin@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 00:04:54 +0000
+Date: Thu, 10 Dec 2026 00:10:46 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,75 +59,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] drm/xe: media_xe3 omits BIT(XE_HW_ENGINE_GSCCS0), breaking
-  Xe3_LPM GSC
+- [Low] drm/xe/migrate: u64 overflow in DIV_ROUND_UP_ULL() bypasses
+  -E2BIG guard
 --
 
-commit c554c80a80a0f586aa79375e5f8349a1a8264b79
-Author: Matt Roper <matthew.d.roper@intel.com>
+commit 2c8dfeb761f616011d41d64f19e132de76b41758
+Author: David Meriin <david.meriin@intel.com>
 
-drm/xe/gt_idle: Don't hardcode SCMI engines
+drm/xe/migrate: Identity map each usable VRAM region
 
-This commit replaces the hardcoded media slice engine tables in
-xe_gt_idle_pg_print() with a programmatic calculation based on
-gt->info.physical_vd_per_scmi and gt->info.physical_ve_per_scmi.
+This commit updates the migration VM identity map to map each usable VRAM
+region individually at its own DPA, leaving reserved gaps unmapped and
+sizing the page-table BO via a dry-run walk.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gt_idle.c b/drivers/gpu/drm/xe/xe_gt_i=
-dle.c
-> index 2eefd62f8d592..2af9dfb0031e8 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_idle.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_idle.c
+> diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migr=
+ate.c
+> index 45096d3db817c..849a985769cfe 100644
+> --- a/drivers/gpu/drm/xe/xe_migrate.c
+> +++ b/drivers/gpu/drm/xe/xe_migrate.c
 
 [ ... ]
 
-> @@ -272,24 +247,17 @@ int xe_gt_idle_pg_print(struct xe_gt *gt, struct dr=
-m_printer *p)
+> @@ -367,94 +407,151 @@ static u64 xe_migrate_vram_ofs(struct xe_device *x=
+e, u64 addr, bool is_comp_pte)
+
+[ ... ]
+
+> -static u32 xe_migrate_identity_num_l2_pts(struct xe_device *xe)
+> +static u32 xe_migrate_identity_num_l2_pts(struct xe_migrate *m)
+>  {
+> +	struct xe_device *xe =3D tile_to_xe(m->tile);
+>  	u64 num_gb;
 > =20
->  	/* Print media CPG status only if media is present */
->  	if (vcs_mask || vecs_mask) {
-> -		const struct media_slice *media_slices;
-> -		int num_media_slices;
-> -
-> -		if (MEDIA_VERx100(gt_to_xe(gt)) < 3500) {
-> -			media_slices =3D media_slices_pre_35;
-> -			num_media_slices =3D ARRAY_SIZE(media_slices_pre_35);
-> -		} else {
-> -			media_slices =3D media_slices_post_35;
-> -			num_media_slices =3D ARRAY_SIZE(media_slices_post_35);
-> -		}
-> -
->  		drm_printf(p, "Media Power Gating Enabled: %s\n",
->  			   str_yes_no(pg_enabled & MEDIA_POWERGATE_ENABLE));
+>  	if (!IS_DGFX(xe))
+>  		return 0;
 > =20
-> -		for (n =3D 0; n < num_media_slices; n++)
-> -			if (gt->info.engine_mask & media_slices[n].engines)
-> -				drm_printf(p, "Media Slice%d Power Gate Status: %s\n", n,
-> -					   str_up_down(pg_status & media_slices[n].status_bit));
-> +		for_each_set_bit(n, &vcs_mask, XE_NUM_HW_ENGINES)
-> +			set_bit(n / gt->info.physical_vd_per_scmi, &scmi_mask);
-> +		for_each_set_bit(n, &vecs_mask, XE_NUM_HW_ENGINES)
-> +			set_bit(n / gt->info.physical_ve_per_scmi, &scmi_mask);
-> +
-> +		for_each_set_bit(n, &scmi_mask, ARRAY_SIZE(scmi_to_status_bit))
-> +			drm_printf(p, "Media Slice%d Power Gate Status: %s\n", n,
-> +				   str_up_down(pg_status & scmi_to_status_bit[n]));
->  	}
+> -	num_gb =3D DIV_ROUND_UP_ULL(xe_vram_region_actual_physical_size(xe->mem=
+.vram),
+> -				  SZ_1G);
+> -	if (GRAPHICS_VER(xe) >=3D 20 && xe_device_has_flat_ccs(xe))
+> +	num_gb =3D DIV_ROUND_UP_ULL(m->identity.size, SZ_1G);
+> +	if (xe_migrate_has_comp_identity(xe))
+>  		num_gb *=3D 2;
+> =20
+>  	return DIV_ROUND_UP_ULL(num_gb, MAX_NUM_PTE);
+>  }
 
-[Severity: High]
-Does media_xe3 in drivers/gpu/drm/xe/xe_pci.c omit BIT(XE_HW_ENGINE_GSCCS0)?
+[Severity: Low]
+Can DIV_ROUND_UP_ULL(m->identity.size, SZ_1G) overflow u64 and bypass the
+-E2BIG check in xe_migrate_pt_bo_alloc()?
 
-Earlier in this series, commit "drm/xe: Track # of media engines per SCMI in
-IP descriptor" moved media IP versions 3000 and 3002 (Xe3_LPM on Panther La=
-ke
-and Wildcat Lake) from media_xelpmp to a new media_xe3 descriptor without
-BIT(XE_HW_ENGINE_GSCCS0) in hw_engine_mask.
+On an SR-IOV VF, vf_get_lmem_info() can report a 4K-aligned LMEM size in
+[0xffffffffc0001000, 0xfffffffffffff000] without an upper bound, which
+xe_migrate_identity_init() accepts.  Adding SZ_1G - 1 in DIV_ROUND_UP_ULL()
+wraps to less than SZ_1G and returns 0.
 
-Without that bit in gt->info.engine_mask, xe_gsc_init_post_hwconfig() gets
-NULL from xe_gt_hw_engine() and fails probe with -ENODEV whenever Panther
-Lake GSC firmware is present.  Even without firmware, it suppresses GSC Pow=
-er
-Gate Status here in xe_gt_idle_pg_print() and breaks GSC forcewake and PXP.
+With num_identity_pts =3D=3D 0, the dry-run xe_migrate_program_identity() w=
+alk
+runs and wraps pos_1g +=3D SZ_1G back to 0, hanging probe in an infinite lo=
+op.
+Bounding identity->size against the maximum identity-map span in
+xe_migrate_identity_init() would prevent the wraparound.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-engines_pe=
-r_scmi-v1-0-727f612b7bc0@intel.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209235015.6382=
+54-1-david.meriin@intel.com?part=3D1
