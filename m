@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61BA606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 01:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924AC606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 01:50:05 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 607B410E094;
-	Thu, 10 Dec 2026 01:49:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5580210E094;
+	Thu, 10 Dec 2026 01:50:05 +0000 (UTC)
 Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B41310E094;
- Thu, 10 Dec 2026 01:49:11 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============6543719109221468757=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA4FA10E094;
+ Thu, 10 Dec 2026 01:50:03 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Identity_map_and_?=
- =?utf-8?q?memtest_each_usable_VRAM_region?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Handle_media_engine_=3C-?=
+ =?utf-8?q?=3E_scmi_relationship_more_clearly?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "David Meriin" <david.meriin@intel.com>
+To: "Matt Roper" <matthew.d.roper@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 01:49:11 -0000
-Message-ID: <179686735162.4732.12028818231238179531@a7b790ad6564>
+Date: Thu, 10 Dec 2026 01:50:03 -0000
+Message-ID: <179686740382.4732.4985670587997192167@a7b790ad6564>
 X-Patchwork-Hint: ignore
-References: <20261209235015.638254-1-david.meriin@intel.com>
-In-Reply-To: <20261209235015.638254-1-david.meriin@intel.com>
+References: <20261209-engines_per_scmi-v1-0-727f612b7bc0@intel.com>
+In-Reply-To: <20261209-engines_per_scmi-v1-0-727f612b7bc0@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,108 +35,58 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6543719109221468757==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/xe: Identity map and memtest each usable VRAM region
-URL   : https://patchwork.freedesktop.org/series/181064/
-State : success
+Series: Handle media engine <-> scmi relationship more clearly
+URL   : https://patchwork.freedesktop.org/series/181065/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6333-38eb46389c41a656dff1f406132a8d377b9b9828_BAT -> xe-pw-181064v1_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+c593932d3e7102ad0c425e48a633ca82ece28500
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 737752835874b90fdd88a23542fdc785609ffe51
+Author: Matt Roper <matthew.d.roper@intel.com>
+Date:   Wed Dec 9 15:52:45 2026 -0800
 
-Summary
--------
+    drm/xe: Assign media engine logical IDs by SCMI
+    
+    Media engine multi-lrc operation (i.e., parallel exec_queues with
+    width > 1) requires that the engines involved be logically contiguous.
+    Apparently there's also a requirement (undocumented?) that the engines
+    come from separate SCMIs.  Xe's current assigns logical IDs in a
+    depth-first manner; change this assignment to a breadth-first assignment
+    so that consecutive logical IDs are more likely to be suitable partners
+    for multi-lrc execution.
+    
+    Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+    Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
++ /mt/dim checkpatch 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 drm-intel
+48fb4c98c30c drm/xe: Track # of media engines per SCMI in IP descriptor
+d6b8458d1cd9 drm/xe/oa: Assign OAM unit according to SCMI
+c2e3c049abcd drm/xe/gt_idle: Don't hardcode SCMI engines
+6afb6399ca31 drm/xe/mcr: Determine OADDRM steering from first engine's SCMI
+737752835874 drm/xe: Assign media engine logical IDs by SCMI
+-:54: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'gt' - possible side-effects?
+#54: FILE: drivers/gpu/drm/xe/xe_hw_engine.c:774:
++#define SETUP_MEDIA_LOGICAL_ORDER(gt, type, num_per_scmi) \
++	__setup_media_logical_order(gt, XE_HW_ENGINE_##type##_MASK, \
++				    type##_INSTANCES(gt), \
++				    num_per_scmi)
 
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6333-38eb46389c41a656dff1f406132a8d377b9b9828 -> xe-pw-181064v1
-
-  IGT_9232: 9232
-  xe-6333-38eb46389c41a656dff1f406132a8d377b9b9828: 38eb46389c41a656dff1f406132a8d377b9b9828
-  xe-pw-181064v1: 181064v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181064v1/index.html
-
---===============6543719109221468757==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+total: 0 errors, 0 warnings, 1 checks, 59 lines checked
 
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Identity map and memtest each usable VRAM region</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181064/">https://patchwork.freedesktop.org/series/181064/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181064v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181064v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6333-38eb46389c41a656dff1f406132a8d377b9b9828_BAT -&gt; xe-pw-181064v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6333-38eb46389c41a656dff1f406132a8d377b9b9828 -&gt; xe-pw-181064v1</li>
-</ul>
-<p>IGT_9232: 9232<br />
-  xe-6333-38eb46389c41a656dff1f406132a8d377b9b9828: 38eb46389c41a656dff1f406132a8d377b9b9828<br />
-  xe-pw-181064v1: 181064v1</p>
-
-</body>
-</html>
-
---===============6543719109221468757==--
