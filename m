@@ -2,45 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A9F606A696
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:16:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQcnLI/B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58779606A32D
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:20:28 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 571F610E227;
-	Thu, 10 Dec 2026 10:16:35 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 84F3410E227
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:16:28 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8390061195;
- Thu, 10 Dec 2026 10:16:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FFAA1F00A15;
- Thu, 10 Dec 2026 10:16:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796897787;
- bh=l6Tissl/KuORqC2YE+xIw8reNUsgw04S8LD5uISogNw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=lQcnLI/BxTGTICFOqHjWnPlU/gdOq+FBrVCx66wJBnjas83SOCSvErn7YW7/pWpW7
- +xhIcKrmBepi8Z8X7GlS4yfdvZoVh5vQVcvzlufTJn/QWJQfi0VChZPMazJvZHSzuc
- QHoKLuM4ZR6ZUZSPoZY55jifQACq3jOlE/RfZylybe1Qnsr/VlOP83z7VU7ZQ+dvpS
- Wl6Kr03dxKsVKQjmZeGjuo41oVzhoufTpX3vS3LUu1NXnoXBB9mQXcx0WLUjq6iBRv
- Homw9gCRjgaDIIpVaaD1w5Tq+XDOQ5a8foFNFxy/ggBDlviohcxE1Mjs8T4ERASQm/
- qgpNywM6hZf7w==
-Message-ID: <sashiko-outbox-260768@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] drm/xe/log: Add xe_log_* logging helpers for
- atomic context
-To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210100520.2552419-8-mallesh.koujalagi@intel.com>
-References: <20261210100520.2552419-7-mallesh.koujalagi@intel.com>
- <20261210100520.2552419-8-mallesh.koujalagi@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C5CA112225;
+	Thu, 10 Dec 2026 10:20:28 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2CDA7112225;
+ Thu, 10 Dec 2026 10:20:27 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6078013218436090574=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:16:26 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/sysctrl=3A_Add_debug?=
+ =?utf-8?q?fs_to_read_OCODE_status?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Hiresh Kumar Yadav" <hiresh.kumar.yadav@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 10:20:27 -0000
+Message-ID: <179689802717.7748.4788843209783916345@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261210084114.784237-1-hiresh.kumar.yadav@intel.com>
+In-Reply-To: <20261210084114.784237-1-hiresh.kumar.yadav@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,102 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe: duplicate __xe_log_emit() and log_emit_cper() for atomic
-  logging
---
+--===============6078013218436090574==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit b559b4efe689159759aa49372967a37a9bd7e718
-Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+== Series Details ==
 
-drm/xe/log: Add xe_log_* logging helpers for atomic context
+Series: drm/xe/sysctrl: Add debugfs to read OCODE status
+URL   : https://patchwork.freedesktop.org/series/181095/
+State : success
 
-This commit adds __xe_log_emit_atomic() and atomic-context xe_log_* wrapper
-macros in xe_log.c and xe_log.h.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_log.c b/drivers/gpu/drm/xe/xe_log.c
-> index 80e2b1724cebc..78c114754daa2 100644
-> --- a/drivers/gpu/drm/xe/xe_log.c
-> +++ b/drivers/gpu/drm/xe/xe_log.c
-> @@ -25,6 +25,17 @@ static void log_emit_cper(struct pci_dev *pdev, int cp=
-er_sev, enum xe_sigid sigi
->  		     component, location, data, len, vaf);
->  }
-> =20
-> +static void log_emit_cper_atomic(struct pci_dev *pdev, int cper_sev, enu=
-m xe_sigid sigid,
-> +				 u32 component, u32 location, const void *data, size_t len,
-> +				 struct va_format *vaf)
-> +{
-> +	KUNIT_STATIC_STUB_REDIRECT(log_emit_cper_atomic, pdev, cper_sev, sigid,
-> +				   component, location, data, len, vaf);
-> +
-> +	xe_cper_emit(xe_any_to_xe(pdev), cper_sev, sigid,
-> +		     component, location, data, len, vaf);
-> +}
-> +
->  static const char *log_unknown_component_prefix(u32 component)
->  {
->  	u32 class =3D FIELD_GET(XE_LOG_COMPONENT_CLASS_MASK, component);
+CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -> xe-pw-181095v1_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -245,6 +256,23 @@ void __xe_log_emit(struct pci_dev *pdev, int cper_se=
-v, enum xe_sigid sigid,
->  	va_end(args);
->  }
-> =20
-> +void __xe_log_emit_atomic(struct pci_dev *pdev, int cper_sev, enum xe_si=
-gid sigid,
-> +			  u32 component, u32 location, const void *data, size_t len,
-> +			  const char *fmt, ...)
-> +{
-> +	struct va_format vaf;
-> +	va_list args;
-> +
-> +	va_start(args, fmt);
-> +	vaf.fmt =3D fmt;
-> +	vaf.va =3D &args;
-> +
-> +	log_emit_dmesg(pdev, cper_sev, sigid, component, location, data, len, &=
-vaf);
-> +	log_emit_cper_atomic(pdev, cper_sev, sigid, component, location, data, =
-len, &vaf);
-> +
-> +	va_end(args);
-> +}
-> +
->  #if IS_BUILTIN(CONFIG_DRM_XE_KUNIT_TEST)
->  #include "tests/xe_log_kunit.c"
->  #endif
+  **SUCCESS**
 
-[Severity: Low]
-Can __xe_log_emit() and log_emit_cper() take a gfp_t argument instead of
-duplicating both functions for atomic context?
+  No regressions found.
 
-log_emit_cper_atomic() and __xe_log_emit_atomic() duplicate log_emit_cper()
-and __xe_log_emit() verbatim; even after commit "drm/xe/cper: Add gfp
-argument to xe_cper_emit()", the only difference is GFP_KERNEL vs
-GFP_ATOMIC.
+  
 
-Splitting log_emit_cper() also splits the KUnit static-stub hook, preventing
-tests that stub log_emit_cper() from intercepting atomic calls or verifying
-the gfp_t flag passed to xe_cper_emit().
+Participating hosts (15 -> 15)
+------------------------------
 
-Since xe_log_emit() and xe_log_emit_atomic() are the only callers, passing
-gfp_t into a single __xe_log_emit() and log_emit_cper() avoids both
-duplicates and keeps one KUnit stub point.
+  No changes in participating hosts
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100520.2552=
-419-7-mallesh.koujalagi@intel.com?part=3D1
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -> xe-pw-181095v1
+
+  IGT_9232: 9232
+  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80
+  xe-pw-181095v1: 181095v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181095v1/index.html
+
+--===============6078013218436090574==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/sysctrl: Add debugfs to read OCODE status</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181095/">https://patchwork.freedesktop.org/series/181095/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181095v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181095v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -&gt; xe-pw-181095v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -&gt; xe-pw-181095v1</li>
+</ul>
+<p>IGT_9232: 9232<br />
+  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80<br />
+  xe-pw-181095v1: 181095v1</p>
+
+</body>
+</html>
+
+--===============6078013218436090574==--
