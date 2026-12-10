@@ -2,61 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15836606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 05:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A75F606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 05:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCzXuZfj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLBBpa/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B994710ED08;
-	Thu, 10 Dec 2026 05:37:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44B2210E287;
- Thu, 10 Dec 2026 05:37:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3401A10E4D3;
+	Thu, 10 Dec 2026 05:38:46 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8138410E4D3;
+ Thu, 10 Dec 2026 05:38:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AD7314490D;
- Thu, 10 Dec 2026 05:37:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9531A1F0092B;
- Thu, 10 Dec 2026 05:37:37 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A68DF605C9;
+ Thu, 10 Dec 2026 05:38:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FE951F00A04;
+ Thu, 10 Dec 2026 05:38:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796881059;
- bh=9ProfJQIDV+pyZB7D4hD40LXna7X36p194FvMaAP2FE=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=jCzXuZfjU3eBe/rq7lT7vsYElsJRfv5qcb9k6A0OzD+ucmB1G1VlvIedU9Aw9+93B
- a0EoCUd5qZ9wZq1ggEGWISyIwJr6LemF/hiuXY/r4yZhPkEejIemKFtiE6Wv2e3Xk4
- m8KaC6XRqBrk/ZT3nQICHIOOjcwrCFJVgislun1nATU/cfpDpeeuN91UbUhvYhvCIt
- lQ4kCeV/XnCNOqGRCrb/BaEA8cF+TTyoUEdVFRGYaobNTJYmqiq28fQLWvG0CdlyfA
- 4D3LO9sNITtiRoL3jrBFI1mZO3i5PDLXyBt+V4HOaQHa4J/1Ez3X0Jv/SDIMbupxtj
- q4USLU4YlhYtQ==
-Message-ID: <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
-Date: Wed, 9 Dec 2026 23:37:36 -0600
+ s=k20260515; t=1796881119;
+ bh=OmU46maltd2b58vsQR8tlqIlXaH+0lr/MJpkytKO6Z4=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=PQLBBpa/N+YFnhXUS+GONhdauIN6WakxFyNoKaVdODz48Qg7sS6ek7gF1qvDWbIg0
+ LrkZReoDCp7Ob+Ib4hA2x+93NHIRMoaYDTpBtNvhpuposC669M1ouvoHseYZfcCvS0
+ 0sa7ZZQ7XrjtxILaxrK2s3+7H87tmc6g4YQRUVlv9k5giO2MndaoTqeWdugC2FQICL
+ eACMNxa5MT7BpApNmMrhFgljygj8Q0UhD++gekhuojRYn4xfxtfCzos/cJy2is7DPh
+ rnm+IWd1G3ALC66DEDG6kJtFb7tgRwLCgqm44YCxMVUbymSGY/MT+0THkrWHhXwg8V
+ +dZUtN3J5aSbw==
+Message-ID: <sashiko-outbox-260254@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 14/17] drm/i915/pipelock: Equalize the guardband
+ across a pipelock group
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261210051705.3694851-15-suraj.kandpal@intel.com>
+References: <20261210051705.3694851-1-suraj.kandpal@intel.com>
+ <20261210051705.3694851-15-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-To: "Lazar, Lijo" <lijo.lazar@amd.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
- <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 05:38:38 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,164 +50,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/pipelock: Non-modesetting peer tile skips guardband
+  equalization
+--
 
+commit 8c8b03dfdc129182103755c17a36d06c72b67190
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> 
-> 
-> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
->> Userspace has no generic way to tell whether a DRM device is a
->> discrete or an integrated GPU.  A sysfs file can be read directly by
->> scripts and udev rules, while an IOCTL needs a program to open the
->> device and issue it.
->>
->> Add a gpu_type enum to struct drm_device that drivers can set before
->> registering the device, and expose it as a read-only gpu_type file on
->> the card and render nodes.  It reads "integrated" or "discrete".
->>
->> The file is only present when a driver sets the type, so a driver that
->> has not been converted does not report a wrong answer.
->>
->> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
->> ---
->>   Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
->>   drivers/gpu/drm/drm_sysfs.c               | 38 +++++++++++++++++++++ 
->> ++++++++++
->>   include/drm/drm_device.h                  | 25 ++++++++++++++++++++
->>   3 files changed, 72 insertions(+)
->>
->> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/ 
->> Documentation/ABI/testing/sysfs-class-drm
->> index d23fed5e29a74..fc28b32357293 100644
->> --- a/Documentation/ABI/testing/sysfs-class-drm
->> +++ b/Documentation/ABI/testing/sysfs-class-drm
->> @@ -6,3 +6,12 @@ Description:
->>           used to display the boot sequence.  If a display connected to
->>           the device was used to display the boot sequence the file will
->>           be present and contain "1".
->> +
->> +What:        /sys/class/drm/.../gpu_type
-> 
-> Can this be made as a generic dev_type?
-> 
-> Thanks,
-> Lijo
-> 
+drm/i915/pipelock: Equalize the guardband across a pipelock group
 
-Yeah of course.  Where are you going with this?  I wonder is the enum 
-sufficient enough when making this generic?
+This commit removes the VRR guardband equality check from
+intel_pipelock_compatible() and raises each modesetting tile's guardband
+to the maximum in its pipelock group during intel_pipelock_compute_config().
 
->> +Date:        December 2026
->> +Contact:    Linux DRI developers <dri-devel@vger.kernel.org>
->> +Description:
->> +        This file indicates whether the device is an integrated or a
->> +        discrete GPU.  It contains "integrated" or "discrete".  The
->> +        file is not present if the driver does not report the GPU
->> +        type.
->> diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
->> index 7b16d32b6ff65..5307c251981ba 100644
->> --- a/drivers/gpu/drm/drm_sysfs.c
->> +++ b/drivers/gpu/drm/drm_sysfs.c
->> @@ -543,8 +543,46 @@ static const struct attribute_group 
->> display_attr_group = {
->>       .is_visible = boot_display_visible,
->>   };
->> +static ssize_t gpu_type_show(struct device *dev, struct 
->> device_attribute *attr,
->> +                 char *buf)
->> +{
->> +    struct drm_minor *minor = dev_get_drvdata(dev);
->> +
->> +    switch (minor->dev->gpu_type) {
->> +    case DRM_GPU_INTEGRATED:
->> +        return sysfs_emit(buf, "integrated\n");
->> +    case DRM_GPU_DISCRETE:
->> +        return sysfs_emit(buf, "discrete\n");
->> +    default:
->> +        return -ENODEV;
->> +    }
->> +}
->> +static DEVICE_ATTR_RO(gpu_type);
->> +
->> +static struct attribute *gpu_type_attrs[] = {
->> +    &dev_attr_gpu_type.attr,
->> +    NULL
->> +};
->> +
->> +static umode_t gpu_type_visible(struct kobject *kobj, struct 
->> attribute *a,
->> +                int n)
->> +{
->> +    struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
->> +
->> +    if (minor->dev->gpu_type == DRM_GPU_UNKNOWN)
->> +        return 0;
->> +
->> +    return a->mode;
->> +}
->> +
->> +static const struct attribute_group gpu_type_attr_group = {
->> +    .attrs = gpu_type_attrs,
->> +    .is_visible = gpu_type_visible,
->> +};
->> +
->>   static const struct attribute_group *card_dev_groups[] = {
->>       &display_attr_group,
->> +    &gpu_type_attr_group,
->>       NULL
->>   };
->> diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
->> index 75f030d027ee4..bae2acfd51d4f 100644
->> --- a/include/drm/drm_device.h
->> +++ b/include/drm/drm_device.h
->> @@ -67,6 +67,21 @@ enum switch_power_state {
->>       DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
->>   };
->> +/**
->> + * enum drm_gpu_type - kind of GPU a &drm_device drives
->> + */
->> +enum drm_gpu_type {
->> +    /** @DRM_GPU_UNKNOWN: The driver does not report the GPU type. */
->> +    DRM_GPU_UNKNOWN = 0,
->> +    /**
->> +     * @DRM_GPU_INTEGRATED: An integrated GPU, for example an APU or SoC
->> +     * GPU sharing system memory.
->> +     */
->> +    DRM_GPU_INTEGRATED,
->> +    /** @DRM_GPU_DISCRETE: A discrete GPU. */
->> +    DRM_GPU_DISCRETE,
->> +};
->> +
->>   /**
->>    * struct drm_device - DRM device structure
->>    *
->> @@ -105,6 +120,16 @@ struct drm_device {
->>        */
->>       struct device *dma_dev;
->> +    /**
->> +     * @gpu_type:
->> +     *
->> +     * Whether the device is a discrete or an integrated GPU. Drivers 
->> that
->> +     * know should set this before calling drm_dev_register(). It is
->> +     * exposed to userspace through the "gpu_type" sysfs attribute, 
->> which
->> +     * is hidden while this is %DRM_GPU_UNKNOWN.
->> +     */
->> +    enum drm_gpu_type gpu_type;
->> +
->>       /**
->>        * @managed:
->>        *
->>
-> 
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index 6edd26117b530..8ee3ac93e2776 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
 
+[ ... ]
+
+> @@ -167,7 +168,6 @@ bool intel_pipelock_compatible(const struct intel_crt=
+c_state *crtc_state1,
+>  		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
+>  		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
+>  		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
+> -		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
+>  		(crtc_state1->infoframes.enable & infoframes_mask) =3D=3D
+>  		(crtc_state2->infoframes.enable & infoframes_mask) &&
+>  		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state=
+1),
+> @@ -181,8 +181,34 @@ bool intel_pipelock_enabled(const struct intel_crtc_=
+state *crtc_state)
+>  	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
+>  }
+> =20
+> -void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state)
+> +static int pipelock_group_guardband(struct intel_atomic_state *state, u1=
+6 transcoder_mask)
+>  {
+> +	const struct intel_crtc_state *crtc_state;
+> +	struct intel_crtc *crtc;
+> +	int guardband =3D 0;
+> +
+> +	for_each_new_intel_crtc_in_state(state, crtc, crtc_state) {
+> +		if (crtc_state->hw.enable &&
+> +		    transcoder_mask & BIT(crtc_state->cpu_transcoder))
+> +			guardband =3D max_t(int, guardband, crtc_state->vrr.guardband);
+> +	}
+> +
+> +	return guardband;
+> +}
+> +
+> +void intel_pipelock_compute_config(struct intel_atomic_state *state,
+> +				   struct intel_crtc_state *crtc_state,
+> +				   u16 transcoder_mask)
+> +{
+> +	int guardband;
+> +
+> +	if (!transcoder_mask)
+> +		return;
+> +
+> +	guardband =3D pipelock_group_guardband(state, transcoder_mask);
+> +	if (guardband !=3D crtc_state->vrr.guardband)
+> +		intel_vrr_set_guardband(crtc_state, guardband);
+
+[Severity: Medium]
+Can a peer tile CRTC in transcoder_mask skip guardband equalization if it
+does not have intel_crtc_needs_modeset() set?
+
+intel_atomic_check_config() only calls intel_modeset_pipe_config_late() on
+CRTCs that need a modeset, whereas intel_ddi_port_sync_transcoder_mask()
+adds any compatible peer tile in state without checking
+intel_crtc_needs_modeset().
+
+This can happen after drm_atomic_helper_check_modeset() finishes when
+__intel_link_bw_reduce_bpp() forces a modeset on a single DP-tunneled tile
+pipe via intel_modeset_pipes_in_mask_early() and retries without calling
+intel_modeset_tile_group().
+
+If a peer tile is in the atomic state without a modeset and its pipe_bpp
+now matches while their guardbands differ, both tiles enter
+transcoder_mask, but only the modesetting tile runs
+intel_pipelock_compute_config().
+
+The non-modesetting peer keeps its smaller vrr.guardband, stale SDP lines,
+and unsynced pipelock state.  Depending on which tile becomes primary, this
+either trips a sync_secondaries_mask mismatch in intel_modeset_verify_crtc()
+or locks a secondary to a primary with a different guardband.
+
+Should intel_ddi_port_sync_transcoder_mask() require
+intel_crtc_needs_modeset() on peer tiles?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210051705.3694=
+851-1-suraj.kandpal@intel.com?part=3D14
