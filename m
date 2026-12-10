@@ -2,153 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96706606A327
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 03:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FEB606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 03:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n1w/f6SZ
+	dkim=pass (1024-bit key, unprotected) header.d=bagus.my.id header.i=@bagus.my.id header.a=rsa-sha256 header.s=google header.b=CgjcaSLk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 36F7410E10E;
-	Fri, 11 Dec 2026 03:31:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D029D10E00A;
- Fri, 11 Dec 2026 03:30:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B823F10E046;
+	Fri, 11 Dec 2026 03:34:37 +0000 (UTC)
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com
+ [209.85.208.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B5D010E2D9
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 21:05:57 +0000 (UTC)
+Received: by mail-lj1-f180.google.com with SMTP id
+ 38308e7fff4ca-3b2069b8551so408871fa.1
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 13:05:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796936755; cv=none;
+ d=google.com; s=arc-20260327;
+ b=QDO3P/JPgVtXmzfjAwN3iNnpq38j4Btj11zgR8yFAG2nYqC5YB7AzrDKgGSyg7hF6R
+ RJk41OQVtf7aqOmMrf/tGK65B0GGSc6jhIs7WgzSoigbrXy3O7I7nCQncOd3jKLDJqgy
+ VAFPb77P/qGjxP2crE7RqEgn9EC1pcCkUEEH9zpTTkIXvdLIjiVJCYvsoDSYC+OSwiaz
+ LrknHoCLY1enV9n1yQKlmRgExAZswP9oT8bOtdnvNvzbQcBaJRSgGVn2uObOcxjF++sF
+ AyeYDcXNZ/VsoDg7VDH4RFkRxf4H/1qfNxK0tQwvE0UkH/GeJ60S8ZqvVBgraLbdLTXD
+ yvOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=K2s3f8UGV5Alcgrw+62WTEf2Ha1qiAehI2lqsbylVvY=;
+ fh=E63uirRz3iqmXsb8Ta2pIZOxBXDVHd6eYHVjaH6voV4=;
+ b=CXzYm3K1gV9cYa3xHhcn6TC72XiJ5gMP7Ego99oNlNYLRLmipzrPKCfMmR1LTS9whU
+ gmaGEWNrwNF4PD97w3YF4fRZnI1aI1iM1celmKPYnsmpLF5tC7XmOOYM58o7teW6fyHK
+ VebooLqw/gYQy2HIOpOiwX8zEMJzJIjhfYOwOMkS2VpqxJV4VhGmwDkvLMhIltto7X3H
+ HRz1ZEou9IhECTv7J1Z2kN+3zLxp+SOs3mdeUtK8FQqw5rO+65JquaEW+RUo29J4ATaC
+ 1rOE4UDseHw4y0Q9MgQaOE8QCS3MJeb7jrdL35FIlUgycb2UEnNirKFjH/bWIT5eQI2F
+ EpxA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796959854; x=1828495854;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=9cHMtvKMwUp+AT6JmA5ZPBj+qXI9+d26ICIcz6P55e8=;
- b=n1w/f6SZaY04eXJoHEn4Pp+oInt7P/ksZ+Oe3LFygUlndOuUWhEyZIeo
- 5xSki3a2MOEbxy432Fsz+UJL4Cwx1wO+I3iWa7n/8ZJCR0QyVCh5sbgwH
- b+LRyLChLCj4jsSjKqupICExCMs4kesyCqEU5ZMj2UKQohG+Bznrw2HZQ
- g+uucJPpCtSVUP3qGbX/pEfZKiOyosywyNbHCv8ZvK1aoCzGuUxSbOvpI
- KY+dht2KEgt4Vv7WPdm7u3ulPTruqsUeEDoYrWcoICp1/gVcjNkIz3y88
- n8Ip0mG1c6+wVaV+h+uBOeLzBiqldRfadkQkIQTlpOwlZTCCuem6DDQWO g==;
-X-CSE-ConnectionGUID: 7cLEKiX7TrWGGYhDKZmmZw==
-X-CSE-MsgGUID: Z1OCCC+eRTezlP/37KkzZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5976367"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5976367"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 19:30:53 -0800
-X-CSE-ConnectionGUID: seqY8SqHRkKRT3mMg1K7Fw==
-X-CSE-MsgGUID: e2NgE2mAQ/e2mbQr+gsxiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15529685"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 19:30:53 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:30:52 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 19:30:52 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.67) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:30:49 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=joW7sIuiUGCTBbAgxWN/C4BVicZOgSAh2pOh47Be3KQKu/XWBffHD96Eb7zmsot2Ka/Sd7K+FvOibzHoZUHX/+zgWHkJqsVaygW9+iab1O8RHCWfs8SE5HkC/LsSGUrfjJW0ixZPoAmGG7QRdhfNt64LVPbiQEagQcLr4ot94WhNGcyudkd8crXKSqKcksbewnsQhDJ2hri/xbGdWEj+0eyPbZKrDSJkzA3W7m1SUJyBeUXGcP7qWK87P3w5jpOyJfBPBnX+B3wE1oGA+v3HrDSlqnNj+e1ABFF+yvOSYK7YVtqcAo4G7lCUlGGwF3Azfxi9bdcgCHnWsGADoAujqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tyDYEgk73uLRRfjjPLUHpJu6rvFf10u5yUqSGd22WFc=;
- b=ktJ4Nzz5AV2mTySUAGpdykt4qQLXy8wtvDO7ao37tLiAI11197op9JEkNOSYLlk7EjlBWMJFCTugiAcCVwtsMlwY+ajMCkf/9FU0DCPV1Ep/fKKPX5Oq7hAPgv7NeWkkI7OS9kHcpif5/NhB53p494gu8RvaHpoCavKqnzKRvRrYyBgHRKDrJlS9/4TBhq9fKSJVEESlnp4EtyfGUYmF/H0uPiKKToLcEE2I6Sw7gsIIK7R+5vXTU0wItYVe95zRbyM03E8DS4aIgqKoVSyFPQoXSCSA3wB8Wy98Jo6lzgYNsJR16gYAlJdL8ziXfWvyo68I3d1W0XGkCkjUgl5vKA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- PH0PR11MB7472.namprd11.prod.outlook.com (2603:10b6:510:28c::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 03:30:46 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 03:30:46 +0000
-Date: Thu, 10 Dec 2026 22:30:42 -0500
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: Randy Dunlap <rdunlap@infradead.org>
-CC: <patches@lists.linux.dev>, Anshuman Gupta <anshuman.gupta@intel.com>,
- Badal Nilawar <badal.nilawar@intel.com>, Uma Shankar <uma.shankar@intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>, <intel-gfx@lists.freedesktop.org>,
- <intel-xe@lists.freedesktop.org>, Jonathan Corbet <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>
-Subject: Re: [PATCH] Docs/ABI: drm/xe/i2c: repair amc_alert_reason list
-Message-ID: <axtuYoGfWc8pETr_@intel.com>
-References: <20261204200709.1834690-1-rdunlap@infradead.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204200709.1834690-1-rdunlap@infradead.org>
-X-ClientProxiedBy: BY5PR17CA0057.namprd17.prod.outlook.com
- (2603:10b6:a03:1b8::38) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+ d=bagus.my.id; s=google; t=1796936755; x=1797541555; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=K2s3f8UGV5Alcgrw+62WTEf2Ha1qiAehI2lqsbylVvY=;
+ b=CgjcaSLklK042AsDBfQT3JWOwsmpkDLeUceyVYyQaLOpPrgBZdRWEv9vH2g983XkpI
+ CtLEplsEqqew5uShcd3XCS4njNMZ4yF2JCjuFrAucGhX+03B6CB2QYO/hCwInFs9L9Bg
+ 9Hlb7aFlbZNGWVh7fuTq8v24uOUdV+GjllIiQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796936755; x=1797541555;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=K2s3f8UGV5Alcgrw+62WTEf2Ha1qiAehI2lqsbylVvY=;
+ b=QV8NsJqt2EvyQXoPmWfsUwlKmHwZ5hviQaNg+Taq4qRvbg+X3PcKcAAWG/JmnCwAv2
+ aUEbMWUAZUJrrAkZ20+LalXd7u6xzafUq/6jzEuoDwPQWyKdEA6XCRPILL68jmjNLhqu
+ 6fkUBPyBGBiHNd50TGFkQRURwuCGsMY9ZxbAowZKI0EItNFBqGj+X+oasjOFM0R0etAv
+ ogdEaPUWSADWnpXtCmnKT9+5a6XbfThFD8IEJfDLw4BYwBgrluJBDhAFxKZzhpRJAX0H
+ wdXqCU2rJ2u8K0r5tSyqCckriFLNCv6g7Zdt0S0yIugxi6sNPlc0w417Bx6DAkBdH4RH
+ zAuQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG/UmcOTQB2zM13Tctvu8z4aKT+L5htHVFigX4GP4WSatDQcPhGDQmH6qhzseD8TeAStG8P5fBq0A==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFcuECHHv8Qc+zp4YNabQbwC4yJgGr1rRseBpUpEI0euR+gg4vv
+ 9nQPX0K5XlvrAXMEfpSd5e9pqzR6+zOE9hGQm53NNmWl3R+r39sEiKheSNC0WorFbqSZTAsxYbJ
+ RXNESrXkMHso3X3x8jO0EPYlxbEKm0zqg7tvi/h8f3A==
+X-Gm-Gg: AZFdTZeK9kNzbrvX6WmkbbDgbIwliebVj03zkeb24H1iBI+r+qOW2hXRI+9MlmVHwms
+ 4EdlPZzuvxNF2csQB2JHlGdd2IVw/QowGla6sr29JQFj1UVGYl7lT/PbJw3gBzEwxyfksWh00l7
+ OFAM1majmqvjdLqtrkqVXXXs2y92dKUSFFbCxMVklH9YJyxLjpJ2vmkylO6LMIwFvBQt4bLPVuG
+ Y/1o7l2YMtcOep9WZum5aAM/AMBcPzLBYglgqzW96r4awzxuWe3Fm19nKHZepTpil6wfPhi3/dC
+ fE23dllS3bVieptOIs1ezC446mxVEI3XXHDgtp9jX8zdpsluOFud0U9SpdXsxBIEv/Fg25A64xs
+ zSz5BgHMjOJSQLtu9Kx4w/G+Tkd5qogozmhGbintykyFqUAGsEzlSUflyjhbZ/DmifXht0NE=
+X-Received: by 2002:a05:651c:a183:b0:3ab:3f1c:c2c9 with SMTP id
+ 38308e7fff4ca-3b2a6a901b5mr1266001fa.0.1796936755156; Thu, 10 Dec 2026
+ 13:05:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|PH0PR11MB7472:EE_
-X-MS-Office365-Filtering-Correlation-Id: 556d38e1-4e8c-4eab-fa47-08df573724d3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|11063799006|261009223027099003|6133799003|18002099003|22082099003|56012099006|261026140227099003|10067099003|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261022113327099003|261021121427099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: 11Rf6+Nly5t4QFmUmU9uRBJBoQHHlyIo6HoIWyJKqCSISFSYHnUtQrH7pnMSwqn8IzoadeNqxkRJZAxgLx4PxDP1JoHPB/aInybrt3kQH1sFPmMmzC3z2c3d5SEv4WjCHWV1m4ZYOCQOOfkeNhocdVKy1rvgEQglG5mHVtY5BH4TS5e7Qx1MGl9AqybiCsLN8TRn7a7R2DpEEMfe9rIyncADW6Nt0pwWO/Zs6xjfNNK2womg+RTRs9ossuBW+j8Q15VWMNkEwj1K3tE7cIVYVaB5zqRU6xGI+ciOjTLG9NMsbpA54njxFpMFilpTOypv2E4eKI9vVKBkfKSRgznNy0EQjO2q8E9taDv39/pYNqwGUi24l+j0L+KF+f5bX4JyeAd8Ospfe7KEqbFSqmIepY5429O9QOZYFXfSwD1OEdpfRAhe8afUW+GdOBQsDtuR2SHqnNesaKgeCQUod2nGInAQoxLz00ShnWY4LVX5iWL64JoHKvZzDjxNC05TUW1F5caMj+tGFUjZnum93yO1K9Qoyz1xkDV0fFDrEUtE6pv+QtE9fxSKb7VDp6PGqiwR0TCPpzgVAaTO55SUGCU8zTsmECbcjZwKhd8Fbd2vKFl0g++6GGpbDZDu2Sk75ySx
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(11063799006)(261009223027099003)(6133799003)(18002099003)(22082099003)(56012099006)(261026140227099003)(10067099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261022113327099003)(261021121427099003)(261022075727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?5H4fvOTrDELOPYPoPjnoxjpZtTOlvL0RzwTBzyW6N8/VGghM2aYsnAEhvj?=
- =?iso-8859-1?Q?PHymxOZzvjaF73XVB2ZdZbAxFzUBK9427p+BGPYxbb9KxkEznHf6Ar22Zm?=
- =?iso-8859-1?Q?aLHy1w0wxsi2htfH2g/2zwjN4UxeRGS0n1ya7yS19ENXRa3k+ukvZGtGvY?=
- =?iso-8859-1?Q?gvfiUXz6RHaEo1biJDSKNOFE5LdS6TpQKlQF1kdsETS/WyztcnRoTIkbgF?=
- =?iso-8859-1?Q?u4rJaferPQDMK+21iApPMKgoGMqWpRzgIqd/iJ9CU9mvb4tFt9ZVTX33Vc?=
- =?iso-8859-1?Q?ejgFCkCNgYizR8AnkeCjUCpgaBooVMbZhMwbhUpdLn6gMjmeeYaeLALcNG?=
- =?iso-8859-1?Q?jVOLIwiu0Nc4KACMTIgbngqTp4qoj56f1DW+NwVJjZuuiivaXZW3mnPnWx?=
- =?iso-8859-1?Q?Ks3dVAXwNgBUCX3+sdK85gfk9FEbRb+A5VmslJZZyhzeUrSQxYChMz7Li5?=
- =?iso-8859-1?Q?MI6Y9Wokfu/XFYIKKEQmgO4vpSNUKs2VZHhlV1ZPMbRiqN+krQTNmPy/3x?=
- =?iso-8859-1?Q?a0CStYLXiZvmaxlz8Mf0YnY2mSTXfwSCERCtJQzL2KAAKPHP571l2fe0WU?=
- =?iso-8859-1?Q?AbvwMd4700gqnXrrM+UMpQzZvPY4s+ABmyidI19CIDgYQtEzxjYAopeu+H?=
- =?iso-8859-1?Q?7XHlTkqudTcrLfVgBDqXCpBRaW8C/ZK8F5Z3edIR04E93BO0fo6ezRmZ/c?=
- =?iso-8859-1?Q?b/N/d7HRIu1F5JsahArpNczQ0yUinfilioJw07FY7jhyTQ6Nqh5i7FI4we?=
- =?iso-8859-1?Q?Pwc3Pv7cPhCnl35BdEtcnQd0+m1CO3AZUosYoP+UIeTBsnOat0xpd4D6dD?=
- =?iso-8859-1?Q?cIQdNlRIsGeeDTi2JFAduDrk4VTlWq+muVkzl9W+GFBSIkg57IuZfw+pIx?=
- =?iso-8859-1?Q?Dd2zfZ4vZlkdNWOrLHH7/P08WsD85IkJ8VehVVhLE3llBvuUQzI53hnwX+?=
- =?iso-8859-1?Q?7EhwhM6gOadpIvcmXyk3tpo0aSXwCF171VnrV+9rbN0vqLigAKwDHZy9fl?=
- =?iso-8859-1?Q?0Q+Zobp5fHFHuL73MG/F3D0FypVnahxw2qaWjJD9VOjpai1TfUk2wH50lh?=
- =?iso-8859-1?Q?Jxdfu7twEI9Dz5dGvNHR98j5E6otZLBL40eCIx1kLgYTNK2BeAN344QYbo?=
- =?iso-8859-1?Q?hqQmHPEG9Bw8m6YFlqa581RkSVCD4bhPVvBvCBu9l1+bRtDrfBBuHdC2yl?=
- =?iso-8859-1?Q?9G4HyLqTonjYnj7V4JxIHVjpL+032lJxtB+zWbegw0EDoKtjSObzdRrL54?=
- =?iso-8859-1?Q?KKg1Bi1pW89KOp9/GwtmNXxPVo/hSyZIPZt8+sdf+3JaZy6s9LDDkS1epc?=
- =?iso-8859-1?Q?elN/CrT8hxIxRRlQ7FktKUUuthFH7gTiGY/zLs5Lftqq6XaYTkigCbPe84?=
- =?iso-8859-1?Q?PCEVacM68DMyKIAhozFdPpT4e93FgwPIW7UaXrRsJx1BWnTY4C7jvnQiR+?=
- =?iso-8859-1?Q?hLhUWyuVO6Wu9HIxXaVjSS4Zi8S/Hdt8z7r8PoWjIFe7/0tsZQXH1/GOQv?=
- =?iso-8859-1?Q?ofGP0YIzM79bRXoS62ofIT7EK/rDZ+CFSneXKCPqxeJA+UvTROiT3ayoqs?=
- =?iso-8859-1?Q?XcqX2HZE1wAmr4/bBCYEE4ccra3iHrgk/J7rKjImxcMD+SdfmJNoM9o5hU?=
- =?iso-8859-1?Q?jWAo/NdkS6uumvPM+K/U7WHPzzxOUeToc5ZFQq+tQJHYC0a1cVDzlBGEmp?=
- =?iso-8859-1?Q?3D6FoTUAiqDWlnQzcsBr01mjZwTTiJrpvSzsimrhpsg7rCCjNuKlDiFn0v?=
- =?iso-8859-1?Q?1yMe8djq0ARhgoX1TSjm4iXKuXaf+GKh7Mu9ZjqYxKDXXl6vQwQd4J4X41?=
- =?iso-8859-1?Q?VnHZ8jXUWg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: oeQYNjF4h98T5fmXMy7/T2VNwI3FOZecGXnAaiJkxoC69ElUrRu8/2UxvChCt6LzmYV9JeeMP0mDKfwxEcd2lo7sJR1zhu+g7aeJzJfe959jg/Kmjy07zE3xqeVwpFBPvEW0n4wkm8pTF9teyJJx5DfCmm6br5TkcVQlGmjSR+keQ6sl5R498fKPPC+su73vjWYeipr/BvPWlZETHIMVY6vycVySz2gVtLq1Assl5WNXIKikx0RHjYsa7Irjf2KLBhD6pFlQp4CKjYnB4Fx8ct6AqLp4eriLZlH56yryq6VWSwv3cZaqjmkdtlf509xGni5aIW3tK6GCHv91hfx5UQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 556d38e1-4e8c-4eab-fa47-08df573724d3
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 03:30:46.6343 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MoEOA0Vxbb0xQfK3COaXLNPV1HJjN84MW6e2DhzM7j6k1UHKqopEFJGR0au/XHGdXmBOcH8vbxEVa6l+xYoGcA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB7472
-X-OriginatorOrg: intel.com
+References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
+ <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
+ <axonTU2xuyd+3fW/@gsse-cloud1.jf.intel.com>
+In-Reply-To: <axonTU2xuyd+3fW/@gsse-cloud1.jf.intel.com>
+From: Bagus Hanindhito <hanindhito@bagus.my.id>
+Date: Thu, 10 Dec 2026 13:05:43 -0800
+X-Gm-Features: Aa3M54pAU8LH0RT6CnI_xgJmRfHyz2i5uMWSsj_rBvHjzVIWxDcDgNOL9_nyNBU
+Message-ID: <CAPAXV5=sFOTj4io347L-Vvd856AqMmBSfp_0Vn6nNX-8RuBjiA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] drm/xe: Limit the sg segment size of dma-buf mappings
+ of TT BOs
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Content-Type: multipart/alternative; boundary="000000000000f9a49406624df0d8"
+X-Mailman-Approved-At: Fri, 11 Dec 2026 03:34:37 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -159,63 +101,711 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 12:07:08PM -0800, Randy Dunlap wrote:
-> Make a proper list of the alert reasons so that they are presented
-> correctly instead of being merged into one line (for "Firmware
-> Download" thru the end of the list).
-> 
-> Fixes: a7203f33910e ("drm/xe/i2c: Expose AMC alert reason through sysfs")
-> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+--000000000000f9a49406624df0d8
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261203160326.de2YUA8C-lkp@intel.com/
+Hi Matt,
 
-and pushed to drm-xe-next.
+Thank you for the review, and for the Reviewed-by on patch 2.
 
-Thank you
+On Wed, Dec 09, 2026 at 08:15:09PM -0800, Matthew Brost wrote:
+> On Tue, Dec 08, 2026 at 07:55:24PM +0000, Bagus Hanindhito via B4 Relay
+wrote:
 
-> ---
-> Cc: Anshuman Gupta <anshuman.gupta@intel.com>
-> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Cc: Badal Nilawar <badal.nilawar@intel.com>
-> Cc: Uma Shankar <uma.shankar@intel.com>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Cc: intel-gfx@lists.freedesktop.org
-> Cc: intel-xe@lists.freedesktop.org
-> Cc: Jonathan Corbet <corbet@lwn.net>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: linux-doc@vger.kernel.org
-> 
->  Documentation/ABI/testing/sysfs-driver-intel-xe-amc |   14 +++++-----
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> --- linux-next-20261204.orig/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
-> +++ linux-next-20261204/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
-> @@ -13,12 +13,12 @@ Description:
->  		Read returns a single line containing one of the following
->  		alert reasons:
->  
-> -			"none"
-> +			- "none"
->  				No AMC alert has been received
-> -			"unknown"
-> +			- "unknown"
->  				AMC alert received but with unknown reason
-> -			"Firmware Download"
-> -			"Thermal Trip"
-> -			"OOB Request"
-> -			"OOB Reset"
-> -			"Catastrophic"
-> +			- "Firmware Download"
-> +			- "Thermal Trip"
-> +			- "OOB Request"
-> +			- "OOB Reset"
-> +			- "Catastrophic"
+[commit message and diff trimmed]
+
+> I'm little confused by the problem here.
+>
+> Xe set dma-segment size here:
+>
+> 677 static int xe_set_dma_info(struct xe_device *xe)
+> 678 {
+> 679 unsigned int mask_size =3D xe->info.dma_mask_size;
+> 680 int err;
+> 681
+> 682 dma_set_max_seg_size(xe->drm.dev, xe_sg_segment_size(xe->drm.dev));
+
+Yes, and that part works: dma_set_max_seg_size() stores the value in
+dev->dma_parms->max_segment_size, and dma_get_max_seg_size() reads it
+back (include/linux/dma-mapping.h). On this machine it is 0x7ffff000
+for both GPUs.
+
+> And drm_prime_pages_to_sg should fish out this value, right?
+>
+[...]
+> 861 if (dev)
+> 862 max_segment =3D dma_max_mapping_size(drm_dev_dma_dev(dev));
+> 863 if (max_segment =3D=3D 0)
+> 864 max_segment =3D UINT_MAX;
+> 865 err =3D sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
+> 866 (unsigned long)nr_pages << PAGE_SHIFT,
+> 867 max_segment, GFP_KERNEL);
+[...]
+>
+> i.e., after Xe calls dma_set_max_seg_size, shouldn't
+> dma_max_mapping_size return the same value as xe_sg_segment_size?
+
+Good question. The short answer is no: they are two separate limits,
+and drm_prime_pages_to_sg() only looks at the one that xe does not
+set.
+
+dma_max_mapping_size() never looks at dma_parms. It asks the DMA
+backend instead (kernel/dma/mapping.c):
+
+        if (dma_map_direct(dev, ops))
+                size =3D dma_direct_max_mapping_size(dev);
+        else if (use_dma_iommu(dev))
+                size =3D iommu_dma_max_mapping_size(dev);
+
+This is the largest single mapping the backend can handle. In the
+direct and IOMMU backends it is only limited when swiotlb bounce
+buffering is involved: iommu_dma_max_mapping_size() returns SIZE_MAX
+unless the device is untrusted, and dma_direct_max_mapping_size()
+returns SIZE_MAX unless swiotlb bounces for the device.
+
+On this machine, the IOMMU is in DMA translation mode and both GPUs
+are trusted, so dma_max_mapping_size() returns SIZE_MAX. At line 865,
+that is passed to sg_alloc_table_from_pages_segment(), whose
+max_segment argument is an unsigned int. That truncates it to
+UINT_MAX, and sg_alloc_append_table_from_pages() aligns it down to
+0xfffff000. So a single segment can be up to 4 GiB - 4 KiB long.
+
+I also checked this on the running kernel. A bpftrace probe on
+dma_max_mapping_size() shows both values for the same device: it
+returns SIZE_MAX, while dma_parms->max_segment_size is 0x7ffff000. The
+result is the same for both GPUs.
+
+xe_sg_segment_size() itself shows that the two limits differ. It
+starts from min(UINT_MAX, dma_max_mapping_size(dev)) and then halves
+the result, to 0x7ffff000 here. The comment in xe_bo.h gives the
+reason: the padding in iommu_dma_map_sg() can overflow sg->length. xe
+passes that halved value to dma_set_max_seg_size() at line 682 above,
+but drm_prime_pages_to_sg() never reads it. So the TT dma-buf export
+path does not get the cap that xe applies to its own TT sg tables.
+
+Why the size matters: iommu_dma_map_sg() makes sure that no segment
+crosses the importer's segment boundary, which is 4 GiB here (the PCI
+default). When a segment would cross it, the IOVA of that segment is
+moved up to the boundary, and the gap is added to the previous
+segment's 32-bit sg->length. With segments of up to 2 GiB - 4 KiB, a
+segment plus its padding stays below 4 GiB. With segments close to
+4 GiB, the sum can overflow.
+
+Two more details:
+
+- The limit has to come from the importer. drm_prime_pages_to_sg()
+  takes it from the exporter's device, drm_dev_dma_dev(obj->dev), but
+  the table is mapped with dma_map_sgtable(attach->dev, ...), and the
+  padding follows the importer's dma_get_seg_boundary(). That is why
+  the patch uses xe_sg_segment_size(attach->dev). With the two B70s
+  here, both devices give the same value, so either would work on this
+  machine, but they need not be the same in general.
+
+- The IOMMU code does not fix this later. iommu_dma_map_sg() does
+  consult max_segment_size, in __finalise_sg(): it checks the limit
+  before merging segments. But it has no step that splits a segment
+  that is already too long. And the overflow happens before that, in
+  the padding loop, where the overflows_type() and check_add_overflow()
+  checks added by 1c8f6308e557 catch it.
+
+These are the symptoms we saw in issue 9944 without the patch:
+
+- On 6.17 (without 1c8f6308e557), the hung process was in
+  xe_vm_bind_ioctl -> ... -> xe_dma_buf_map -> iommu_dma_map_sg ->
+  intel_iommu_map_pages, and the log was flooded with "DMA PTE ...
+  already set" warnings.
+
+- On drm-tip, the process was killed after 56 minutes. A stack sample
+  showed VM_BIND in xe_dma_buf_map(), building the sg table in
+  drm_prime_pages_to_sg().
+
+With the patches applied, the same tests pass (patch 1 on 6.17,
+patches 1 and 2 on drm-tip).
+
+One change for v2: I will round the limit down to a multiple of 2 MiB.
+Sashiko pointed out a side effect of the v1 cap of 0x7ffff000, and I
+was able to confirm it:
+
+- The v1 cap can cause padding at a 4 GiB boundary that is not a
+  multiple of 2 MiB. That padding shifts the DMA address relative to
+  the offset in the BO, modulo 2 MiB.
+
+- For a BO bound at a 2 MiB-aligned GPU VA, the shifted ranges cannot
+  use 2 MiB GPU pages, because xe_pt_hugepte_possible() needs the DMA
+  address to be aligned where the VA is.
+
+To check this, I traced the sg tables returned by xe_dma_buf_map() in
+two tests on the second GPU: a probe that maps a 12 GiB host USM buffer
+(run three times), and a copy test that copies 4 GiB + 4 MiB, 8 GiB and
+12 GiB between host USM buffers and a device buffer:
+
+- With v1, in one of the three 12 GiB probe runs, there was 8 KiB of
+  padding after two consecutive 0x7ffff000 segments, and the last
+  5.04 GiB of that buffer was shifted.
+
+- With v2, TT input segments are capped at 0x7fe00000 on these GPUs. I
+  checked all 12 traced tables of 4 GiB or more from the two tests. In
+  every one of them, the DMA address minus the BO offset stayed
+  constant modulo 2 MiB.
+
+- The copy test passes at all three sizes with both versions.
+
+In v2 I will also add the dma_max_mapping_size() versus
+max_segment_size explanation to the commit message of patch 1, and
+carry your Reviewed-by on patch 2.
+
+Thanks again,
+Bagus
+
+Bagus sent from smartphone; apologize for brevity.
+
+On Wed, Dec 9, 2026, 8:15=E2=80=AFPM Matthew Brost <matthew.brost@intel.com=
+> wrote:
+
+> On Tue, Dec 08, 2026 at 07:55:24PM +0000, Bagus Hanindhito via B4 Relay
+> wrote:
+> > From: Bagus Hanindhito <hanindhito@bagus.my.id>
+> >
+> > xe_dma_buf_map() builds the sg table of a BO in XE_PL_TT with
+> > drm_prime_pages_to_sg(), which merges physically contiguous pages into
+> > segments of up to UINT_MAX & PAGE_MASK bytes. When the importer is
+> > behind an IOMMU, iommu_dma_map_sg() pads segments so that none of them
+> > crosses the importer's DMA segment boundary (4 GiB for PCI devices) and
+> > adds the padding to the length of the previous segment. With segments
+> > larger than 2 GiB this overflows the 32-bit sg->length.
+> >
+> > Without commit 1c8f6308e557 ("iommu/dma: Catch scatterlist length
+> > overflows") the length wraps, iommu_map_sg() maps less than the
+> > allocated IOVA range and the error path frees the IOVA range without
+> > unmapping it. Every retry of the mapping then logs
+> > "DMAR: ERROR: DMA PTE for vPFN 0x... already set" once per page. With
+> > that commit the mapping fails with -EINVAL. Either way a second GPU
+> > cannot import the BO.
+> >
+> > This is the overflow that xe_sg_segment_size() already avoids for the
+> > sg tables of xe's own TT mappings. Build the dma-buf sg table with
+> > sg_alloc_table_from_pages_segment() and the segment size limit of the
+> > importing device.
+> >
+> > Seen with two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation
+> > mode: an 8 GiB host USM allocation in a Level Zero context spanning bot=
+h
+> > GPUs, used from the second GPU, made VM_BIND on that GPU fail. With thi=
+s
+> > patch, host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy correctly t=
+o
+> > and from the second GPU, with no DMAR errors.
+> >
+> > Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs=
+")
+> > Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
+>
+> I'm little confused by the problem here.
+>
+> Xe set dma-segment size here:
+>
+>  677 static int xe_set_dma_info(struct xe_device *xe)
+>  678 {
+>  679         unsigned int mask_size =3D xe->info.dma_mask_size;
+>  680         int err;
+>  681
+>  682         dma_set_max_seg_size(xe->drm.dev, xe_sg_segment_size(xe->
+> drm.dev));
+>  683
+>  684         err =3D dma_set_mask(xe->drm.dev, DMA_BIT_MASK(mask_size));
+>  685         if (err)
+>  686                 goto mask_err;
+>  687
+>  688         err =3D dma_set_coherent_mask(xe->drm.dev,
+> DMA_BIT_MASK(mask_size));
+>  689         if (err)
+>  690                 goto mask_err;
+>  691
+>  692         return 0;
+>  693
+>  694 mask_err:
+>  695         drm_err(&xe->drm, "Can't set DMA mask/consistent mask
+> (%d)\n", err);
+>  696         return err;
+>  697 }
+>
+> And drm_prime_pages_to_sg should fish out this value, right?
+>
+>  850 struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
+>  851                                        struct page **pages, unsigned
+> int nr_pages)
+>  852 {
+>  853         struct sg_table *sg;
+>  854         size_t max_segment =3D 0;
+>  855         int err;
+>  856
+>  857         sg =3D kmalloc_obj(struct sg_table);
+>  858         if (!sg)
+>  859                 return ERR_PTR(-ENOMEM);
+>  860
+>  861         if (dev)
+>  862                 max_segment =3D
+> dma_max_mapping_size(drm_dev_dma_dev(dev));
+>  863         if (max_segment =3D=3D 0)
+>  864                 max_segment =3D UINT_MAX;
+>  865         err =3D sg_alloc_table_from_pages_segment(sg, pages, nr_page=
+s,
+> 0,
+>  866                                                 (unsigned
+> long)nr_pages << PAGE_SHIFT,
+>  867                                                 max_segment,
+> GFP_KERNEL);
+>  868         if (err) {
+>  869                 kfree(sg);
+>  870                 sg =3D ERR_PTR(err);
+>  871         }
+>  872         return sg;
+>  873 }
+>  874 EXPORT_SYMBOL(drm_prime_pages_to_sg);
+>
+> i.e., after Xe calls dma_set_max_seg_size, shouldn't
+> dma_max_mapping_size return the same value as xe_sg_segment_size?
+>
+> Matt
+>
+> > ---
+> >  drivers/gpu/drm/xe/xe_dma_buf.c | 24 +++++++++++++++++++-----
+> >  1 file changed, 19 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c
+> b/drivers/gpu/drm/xe/xe_dma_buf.c
+> > index 90c9b90de..1339b0b48 100644
+> > --- a/drivers/gpu/drm/xe/xe_dma_buf.c
+> > +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+> > @@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct
+> dma_buf_attachment *attach,
+> >
+> >       switch (bo->ttm.resource->mem_type) {
+> >       case XE_PL_TT:
+> > -             sgt =3D drm_prime_pages_to_sg(obj->dev,
+> > -                                         bo->ttm.ttm->pages,
+> > -                                         obj->size >> PAGE_SHIFT);
+> > -             if (IS_ERR(sgt))
+> > -                     return sgt;
+> > +             sgt =3D kmalloc_obj(*sgt);
+> > +             if (!sgt)
+> > +                     return ERR_PTR(-ENOMEM);
+> > +
+> > +             /*
+> > +              * Limit the segment size for the importer:
+> iommu_dma_map_sg()
+> > +              * pads segments so that none of them crosses the
+> importer's DMA
+> > +              * segment boundary, and the padding of a segment close t=
+o
+> 4 GiB
+> > +              * overflows sg->length. See xe_sg_segment_size().
+> > +              */
+> > +             r =3D sg_alloc_table_from_pages_segment(sgt,
+> bo->ttm.ttm->pages,
+> > +                                                   obj->size >>
+> PAGE_SHIFT, 0,
+> > +                                                   obj->size,
+> > +
+>  xe_sg_segment_size(attach->dev),
+> > +                                                   GFP_KERNEL);
+> > +             if (r) {
+> > +                     kfree(sgt);
+> > +                     return ERR_PTR(r);
+> > +             }
+> >
+> >               if (dma_map_sgtable(attach->dev, sgt, dir,
+> >                                   DMA_ATTR_SKIP_CPU_SYNC))
+> >
+> > --
+> > 2.51.0
+> >
+> >
+>
+
+--000000000000f9a49406624df0d8
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><div>Hi Matt,</div><div dir=3D"auto"><br></div><div =
+dir=3D"auto">Thank you for the review, and for the Reviewed-by on patch 2.<=
+/div><div dir=3D"auto"><br></div><div dir=3D"auto">On Wed, Dec 09, 2026 at =
+08:15:09PM -0800, Matthew Brost wrote:</div><div dir=3D"auto">&gt; On Tue, =
+Dec 08, 2026 at 07:55:24PM +0000, Bagus Hanindhito via B4 Relay wrote:</div=
+><div dir=3D"auto"><br></div><div dir=3D"auto">[commit message and diff tri=
+mmed]</div><div dir=3D"auto"><br></div><div dir=3D"auto">&gt; I&#39;m littl=
+e confused by the problem here.</div><div dir=3D"auto">&gt;</div><div dir=
+=3D"auto">&gt; Xe set dma-segment size here:</div><div dir=3D"auto">&gt;</d=
+iv><div dir=3D"auto">&gt;  677 static int xe_set_dma_info(struct xe_device =
+*xe)</div><div dir=3D"auto">&gt;  678 {</div><div dir=3D"auto">&gt;  679   =
+      unsigned int mask_size =3D xe-&gt;info.dma_mask_size;</div><div dir=
+=3D"auto">&gt;  680         int err;</div><div dir=3D"auto">&gt;  681</div>=
+<div dir=3D"auto">&gt;  682         dma_set_max_seg_size(xe-&gt;<a href=3D"=
+http://drm.dev">drm.dev</a>, xe_sg_segment_size(xe-&gt;<a href=3D"http://dr=
+m.dev">drm.dev</a>));</div><div dir=3D"auto"><br></div><div dir=3D"auto">Ye=
+s, and that part works: dma_set_max_seg_size() stores the value in</div><di=
+v dir=3D"auto">dev-&gt;dma_parms-&gt;max_segment_size, and dma_get_max_seg_=
+size() reads it</div><div dir=3D"auto">back (include/linux/dma-mapping.h). =
+On this machine it is 0x7ffff000</div><div dir=3D"auto">for both GPUs.</div=
+><div dir=3D"auto"><br></div><div dir=3D"auto">&gt; And drm_prime_pages_to_=
+sg should fish out this value, right?</div><div dir=3D"auto">&gt;</div><div=
+ dir=3D"auto">[...]</div><div dir=3D"auto">&gt;  861         if (dev)</div>=
+<div dir=3D"auto">&gt;  862                 max_segment =3D dma_max_mapping=
+_size(drm_dev_dma_dev(dev));</div><div dir=3D"auto">&gt;  863         if (m=
+ax_segment =3D=3D 0)</div><div dir=3D"auto">&gt;  864                 max_s=
+egment =3D UINT_MAX;</div><div dir=3D"auto">&gt;  865         err =3D sg_al=
+loc_table_from_pages_segment(sg, pages, nr_pages, 0,</div><div dir=3D"auto"=
+>&gt;  866                                                 (unsigned long)n=
+r_pages &lt;&lt; PAGE_SHIFT,</div><div dir=3D"auto">&gt;  867              =
+                                   max_segment, GFP_KERNEL);</div><div dir=
+=3D"auto">[...]</div><div dir=3D"auto">&gt;</div><div dir=3D"auto">&gt; i.e=
+., after Xe calls dma_set_max_seg_size, shouldn&#39;t</div><div dir=3D"auto=
+">&gt; dma_max_mapping_size return the same value as xe_sg_segment_size?</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto">Good question. The short a=
+nswer is no: they are two separate limits,</div><div dir=3D"auto">and drm_p=
+rime_pages_to_sg() only looks at the one that xe does not</div><div dir=3D"=
+auto">set.</div><div dir=3D"auto"><br></div><div dir=3D"auto">dma_max_mappi=
+ng_size() never looks at dma_parms. It asks the DMA</div><div dir=3D"auto">=
+backend instead (kernel/dma/mapping.c):</div><div dir=3D"auto"><br></div><d=
+iv dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (dma_map_direct(dev, ops))</=
+div><div dir=3D"auto">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 size =3D dma_direct_max_mapping_size(dev);</div><div dir=3D"auto">=C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 else if (use_dma_iommu(dev))</div><div dir=3D"auto=
+">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 size =3D iommu_dm=
+a_max_mapping_size(dev);</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>This is the largest single mapping the backend can handle. In the</div><di=
+v dir=3D"auto">direct and IOMMU backends it is only limited when swiotlb bo=
+unce</div><div dir=3D"auto">buffering is involved: iommu_dma_max_mapping_si=
+ze() returns SIZE_MAX</div><div dir=3D"auto">unless the device is untrusted=
+, and dma_direct_max_mapping_size()</div><div dir=3D"auto">returns SIZE_MAX=
+ unless swiotlb bounces for the device.</div><div dir=3D"auto"><br></div><d=
+iv dir=3D"auto">On this machine, the IOMMU is in DMA translation mode and b=
+oth GPUs</div><div dir=3D"auto">are trusted, so dma_max_mapping_size() retu=
+rns SIZE_MAX. At line 865,</div><div dir=3D"auto">that is passed to sg_allo=
+c_table_from_pages_segment(), whose</div><div dir=3D"auto">max_segment argu=
+ment is an unsigned int. That truncates it to</div><div dir=3D"auto">UINT_M=
+AX, and sg_alloc_append_table_from_pages() aligns it down to</div><div dir=
+=3D"auto">0xfffff000. So a single segment can be up to 4 GiB - 4 KiB long.<=
+/div><div dir=3D"auto"><br></div><div dir=3D"auto">I also checked this on t=
+he running kernel. A bpftrace probe on</div><div dir=3D"auto">dma_max_mappi=
+ng_size() shows both values for the same device: it</div><div dir=3D"auto">=
+returns SIZE_MAX, while dma_parms-&gt;max_segment_size is 0x7ffff000. The</=
+div><div dir=3D"auto">result is the same for both GPUs.</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">xe_sg_segment_size() itself shows that the =
+two limits differ. It</div><div dir=3D"auto">starts from min(UINT_MAX, dma_=
+max_mapping_size(dev)) and then halves</div><div dir=3D"auto">the result, t=
+o 0x7ffff000 here. The comment in xe_bo.h gives the</div><div dir=3D"auto">=
+reason: the padding in iommu_dma_map_sg() can overflow sg-&gt;length. xe</d=
+iv><div dir=3D"auto">passes that halved value to dma_set_max_seg_size() at =
+line 682 above,</div><div dir=3D"auto">but drm_prime_pages_to_sg() never re=
+ads it. So the TT dma-buf export</div><div dir=3D"auto">path does not get t=
+he cap that xe applies to its own TT sg tables.</div><div dir=3D"auto"><br>=
+</div><div dir=3D"auto">Why the size matters: iommu_dma_map_sg() makes sure=
+ that no segment</div><div dir=3D"auto">crosses the importer&#39;s segment =
+boundary, which is 4 GiB here (the PCI</div><div dir=3D"auto">default). Whe=
+n a segment would cross it, the IOVA of that segment is</div><div dir=3D"au=
+to">moved up to the boundary, and the gap is added to the previous</div><di=
+v dir=3D"auto">segment&#39;s 32-bit sg-&gt;length. With segments of up to 2=
+ GiB - 4 KiB, a</div><div dir=3D"auto">segment plus its padding stays below=
+ 4 GiB. With segments close to</div><div dir=3D"auto">4 GiB, the sum can ov=
+erflow.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Two more details=
+:</div><div dir=3D"auto"><br></div><div dir=3D"auto">- The limit has to com=
+e from the importer. drm_prime_pages_to_sg()</div><div dir=3D"auto">=C2=A0 =
+takes it from the exporter&#39;s device, drm_dev_dma_dev(obj-&gt;dev), but<=
+/div><div dir=3D"auto">=C2=A0 the table is mapped with dma_map_sgtable(atta=
+ch-&gt;dev, ...), and the</div><div dir=3D"auto">=C2=A0 padding follows the=
+ importer&#39;s dma_get_seg_boundary(). That is why</div><div dir=3D"auto">=
+=C2=A0 the patch uses xe_sg_segment_size(attach-&gt;dev). With the two B70s=
+</div><div dir=3D"auto">=C2=A0 here, both devices give the same value, so e=
+ither would work on this</div><div dir=3D"auto">=C2=A0 machine, but they ne=
+ed not be the same in general.</div><div dir=3D"auto"><br></div><div dir=3D=
+"auto">- The IOMMU code does not fix this later. iommu_dma_map_sg() does</d=
+iv><div dir=3D"auto">=C2=A0 consult max_segment_size, in __finalise_sg(): i=
+t checks the limit</div><div dir=3D"auto">=C2=A0 before merging segments. B=
+ut it has no step that splits a segment</div><div dir=3D"auto">=C2=A0 that =
+is already too long. And the overflow happens before that, in</div><div dir=
+=3D"auto">=C2=A0 the padding loop, where the overflows_type() and check_add=
+_overflow()</div><div dir=3D"auto">=C2=A0 checks added by 1c8f6308e557 catc=
+h it.</div><div dir=3D"auto"><br></div><div dir=3D"auto">These are the symp=
+toms we saw in issue 9944 without the patch:</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">- On 6.17 (without 1c8f6308e557), the hung process was=
+ in</div><div dir=3D"auto">=C2=A0 xe_vm_bind_ioctl -&gt; ... -&gt; xe_dma_b=
+uf_map -&gt; iommu_dma_map_sg -&gt;</div><div dir=3D"auto">=C2=A0 intel_iom=
+mu_map_pages, and the log was flooded with &quot;DMA PTE ...</div><div dir=
+=3D"auto">=C2=A0 already set&quot; warnings.</div><div dir=3D"auto"><br></d=
+iv><div dir=3D"auto">- On drm-tip, the process was killed after 56 minutes.=
+ A stack sample</div><div dir=3D"auto">=C2=A0 showed VM_BIND in xe_dma_buf_=
+map(), building the sg table in</div><div dir=3D"auto">=C2=A0 drm_prime_pag=
+es_to_sg().</div><div dir=3D"auto"><br></div><div dir=3D"auto">With the pat=
+ches applied, the same tests pass (patch 1 on 6.17,</div><div dir=3D"auto">=
+patches 1 and 2 on drm-tip).</div><div dir=3D"auto"><br></div><div dir=3D"a=
+uto">One change for v2: I will round the limit down to a multiple of 2 MiB.=
+</div><div dir=3D"auto">Sashiko pointed out a side effect of the v1 cap of =
+0x7ffff000, and I</div><div dir=3D"auto">was able to confirm it:</div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">- The v1 cap can cause padding at =
+a 4 GiB boundary that is not a</div><div dir=3D"auto">=C2=A0 multiple of 2 =
+MiB. That padding shifts the DMA address relative to</div><div dir=3D"auto"=
+>=C2=A0 the offset in the BO, modulo 2 MiB.</div><div dir=3D"auto"><br></di=
+v><div dir=3D"auto">- For a BO bound at a 2 MiB-aligned GPU VA, the shifted=
+ ranges cannot</div><div dir=3D"auto">=C2=A0 use 2 MiB GPU pages, because x=
+e_pt_hugepte_possible() needs the DMA</div><div dir=3D"auto">=C2=A0 address=
+ to be aligned where the VA is.</div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">To check this, I traced the sg tables returned by xe_dma_buf_map(=
+) in</div><div dir=3D"auto">two tests on the second GPU: a probe that maps =
+a 12 GiB host USM buffer</div><div dir=3D"auto">(run three times), and a co=
+py test that copies 4 GiB + 4 MiB, 8 GiB and</div><div dir=3D"auto">12 GiB =
+between host USM buffers and a device buffer:</div><div dir=3D"auto"><br></=
+div><div dir=3D"auto">- With v1, in one of the three 12 GiB probe runs, the=
+re was 8 KiB of</div><div dir=3D"auto">=C2=A0 padding after two consecutive=
+ 0x7ffff000 segments, and the last</div><div dir=3D"auto">=C2=A0 5.04 GiB o=
+f that buffer was shifted.</div><div dir=3D"auto"><br></div><div dir=3D"aut=
+o">- With v2, TT input segments are capped at 0x7fe00000 on these GPUs. I</=
+div><div dir=3D"auto">=C2=A0 checked all 12 traced tables of 4 GiB or more =
+from the two tests. In</div><div dir=3D"auto">=C2=A0 every one of them, the=
+ DMA address minus the BO offset stayed</div><div dir=3D"auto">=C2=A0 const=
+ant modulo 2 MiB.</div><div dir=3D"auto"><br></div><div dir=3D"auto">- The =
+copy test passes at all three sizes with both versions.</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">In v2 I will also add the dma_max_mapping_s=
+ize() versus</div><div dir=3D"auto">max_segment_size explanation to the com=
+mit message of patch 1, and</div><div dir=3D"auto">carry your Reviewed-by o=
+n patch 2.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Thanks again,=
+</div><div dir=3D"auto">Bagus</div><div><br></div><div data-smartmail=3D"gm=
+ail_signature">Bagus sent from smartphone; apologize for brevity.</div><br>=
+<div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"=
+gmail_attr">On Wed, Dec 9, 2026, 8:15=E2=80=AFPM Matthew Brost &lt;<a href=
+=3D"mailto:matthew.brost@intel.com">matthew.brost@intel.com</a>&gt; wrote:<=
+br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
+r-left:1px #ccc solid;padding-left:1ex">On Tue, Dec 08, 2026 at 07:55:24PM =
++0000, Bagus Hanindhito via B4 Relay wrote:<br>
+&gt; From: Bagus Hanindhito &lt;<a href=3D"mailto:hanindhito@bagus.my.id" t=
+arget=3D"_blank" rel=3D"noreferrer">hanindhito@bagus.my.id</a>&gt;<br>
+&gt; <br>
+&gt; xe_dma_buf_map() builds the sg table of a BO in XE_PL_TT with<br>
+&gt; drm_prime_pages_to_sg(), which merges physically contiguous pages into=
+<br>
+&gt; segments of up to UINT_MAX &amp; PAGE_MASK bytes. When the importer is=
+<br>
+&gt; behind an IOMMU, iommu_dma_map_sg() pads segments so that none of them=
+<br>
+&gt; crosses the importer&#39;s DMA segment boundary (4 GiB for PCI devices=
+) and<br>
+&gt; adds the padding to the length of the previous segment. With segments<=
+br>
+&gt; larger than 2 GiB this overflows the 32-bit sg-&gt;length.<br>
+&gt; <br>
+&gt; Without commit 1c8f6308e557 (&quot;iommu/dma: Catch scatterlist length=
+<br>
+&gt; overflows&quot;) the length wraps, iommu_map_sg() maps less than the<b=
+r>
+&gt; allocated IOVA range and the error path frees the IOVA range without<b=
+r>
+&gt; unmapping it. Every retry of the mapping then logs<br>
+&gt; &quot;DMAR: ERROR: DMA PTE for vPFN 0x... already set&quot; once per p=
+age. With<br>
+&gt; that commit the mapping fails with -EINVAL. Either way a second GPU<br=
+>
+&gt; cannot import the BO.<br>
+&gt; <br>
+&gt; This is the overflow that xe_sg_segment_size() already avoids for the<=
+br>
+&gt; sg tables of xe&#39;s own TT mappings. Build the dma-buf sg table with=
+<br>
+&gt; sg_alloc_table_from_pages_segment() and the segment size limit of the<=
+br>
+&gt; importing device.<br>
+&gt; <br>
+&gt; Seen with two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation<=
+br>
+&gt; mode: an 8 GiB host USM allocation in a Level Zero context spanning bo=
+th<br>
+&gt; GPUs, used from the second GPU, made VM_BIND on that GPU fail. With th=
+is<br>
+&gt; patch, host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy correctly =
+to<br>
+&gt; and from the second GPU, with no DMAR errors.<br>
+&gt; <br>
+&gt; Fixes: dd08ebf6c352 (&quot;drm/xe: Introduce a new DRM driver for Inte=
+l GPUs&quot;)<br>
+&gt; Closes: <a href=3D"https://gitlab.freedesktop.org/drm/xe/kernel/-/issu=
+es/9944" rel=3D"noreferrer noreferrer" target=3D"_blank">https://gitlab.fre=
+edesktop.org/drm/xe/kernel/-/issues/9944</a><br>
+&gt; Cc: <a href=3D"mailto:stable@vger.kernel.org" target=3D"_blank" rel=3D=
+"noreferrer">stable@vger.kernel.org</a><br>
+&gt; Signed-off-by: Bagus Hanindhito &lt;<a href=3D"mailto:hanindhito@bagus=
+.my.id" target=3D"_blank" rel=3D"noreferrer">hanindhito@bagus.my.id</a>&gt;=
+<br>
+<br>
+I&#39;m little confused by the problem here.<br>
+<br>
+Xe set dma-segment size here:<br>
+<br>
+=C2=A0677 static int xe_set_dma_info(struct xe_device *xe)<br>
+=C2=A0678 {<br>
+=C2=A0679=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int mask_size =3D xe-&g=
+t;info.dma_mask_size;<br>
+=C2=A0680=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0int err;<br>
+=C2=A0681<br>
+=C2=A0682=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dma_set_max_seg_size(xe-&gt;<a h=
+ref=3D"http://drm.dev" rel=3D"noreferrer noreferrer" target=3D"_blank">drm.=
+dev</a>, xe_sg_segment_size(xe-&gt;<a href=3D"http://drm.dev" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">drm.dev</a>));<br>
+=C2=A0683<br>
+=C2=A0684=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0err =3D dma_set_mask(xe-&gt;<a h=
+ref=3D"http://drm.dev" rel=3D"noreferrer noreferrer" target=3D"_blank">drm.=
+dev</a>, DMA_BIT_MASK(mask_size));<br>
+=C2=A0685=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (err)<br>
+=C2=A0686=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto=
+ mask_err;<br>
+=C2=A0687<br>
+=C2=A0688=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0err =3D dma_set_coherent_mask(xe=
+-&gt;<a href=3D"http://drm.dev" rel=3D"noreferrer noreferrer" target=3D"_bl=
+ank">drm.dev</a>, DMA_BIT_MASK(mask_size));<br>
+=C2=A0689=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (err)<br>
+=C2=A0690=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto=
+ mask_err;<br>
+=C2=A0691<br>
+=C2=A0692=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
+=C2=A0693<br>
+=C2=A0694 mask_err:<br>
+=C2=A0695=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0drm_err(&amp;xe-&gt;drm, &quot;C=
+an&#39;t set DMA mask/consistent mask (%d)\n&quot;, err);<br>
+=C2=A0696=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return err;<br>
+=C2=A0697 }<br>
+<br>
+And drm_prime_pages_to_sg should fish out this value, right?<br>
+<br>
+=C2=A0850 struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,<br=
+>
+=C2=A0851=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 s=
+truct page **pages, unsigned int nr_pages)<br>
+=C2=A0852 {<br>
+=C2=A0853=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct sg_table *sg;<br>
+=C2=A0854=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0size_t max_segment =3D 0;<br>
+=C2=A0855=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0int err;<br>
+=C2=A0856<br>
+=C2=A0857=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sg =3D kmalloc_obj(struct sg_tab=
+le);<br>
+=C2=A0858=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!sg)<br>
+=C2=A0859=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0retu=
+rn ERR_PTR(-ENOMEM);<br>
+=C2=A0860<br>
+=C2=A0861=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dev)<br>
+=C2=A0862=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0max_=
+segment =3D dma_max_mapping_size(drm_dev_dma_dev(dev));<br>
+=C2=A0863=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (max_segment =3D=3D 0)<br>
+=C2=A0864=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0max_=
+segment =3D UINT_MAX;<br>
+=C2=A0865=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0err =3D sg_alloc_table_from_page=
+s_segment(sg, pages, nr_pages, 0,<br>
+=C2=A0866=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned long)nr_pages &lt;&lt; PAGE_SHI=
+FT,<br>
+=C2=A0867=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0max_segment, GFP_KERNEL);<br>
+=C2=A0868=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (err) {<br>
+=C2=A0869=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kfre=
+e(sg);<br>
+=C2=A0870=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sg =
+=3D ERR_PTR(err);<br>
+=C2=A0871=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0872=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return sg;<br>
+=C2=A0873 }<br>
+=C2=A0874 EXPORT_SYMBOL(drm_prime_pages_to_sg);<br>
+<br>
+i.e., after Xe calls dma_set_max_seg_size, shouldn&#39;t<br>
+dma_max_mapping_size return the same value as xe_sg_segment_size?<br>
+<br>
+Matt<br>
+<br>
+&gt; ---<br>
+&gt;=C2=A0 drivers/gpu/drm/xe/xe_dma_buf.c | 24 +++++++++++++++++++-----<br=
+>
+&gt;=C2=A0 1 file changed, 19 insertions(+), 5 deletions(-)<br>
+&gt; <br>
+&gt; diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_d=
+ma_buf.c<br>
+&gt; index 90c9b90de..1339b0b48 100644<br>
+&gt; --- a/drivers/gpu/drm/xe/xe_dma_buf.c<br>
+&gt; +++ b/drivers/gpu/drm/xe/xe_dma_buf.c<br>
+&gt; @@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct dm=
+a_buf_attachment *attach,<br>
+&gt;=C2=A0 <br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0switch (bo-&gt;ttm.resource-&gt;mem_type) {<=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0case XE_PL_TT:<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sgt =3D drm_prime_pag=
+es_to_sg(obj-&gt;dev,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0bo-&gt;ttm.ttm-&gt;pages,<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0obj-&gt;size &gt;&gt; PAGE_SHIFT);<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (IS_ERR(sgt))<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0return sgt;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sgt =3D kmalloc_obj(*=
+sgt);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!sgt)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0return ERR_PTR(-ENOMEM);<br>
+&gt; +<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/*<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * Limit the segment =
+size for the importer: iommu_dma_map_sg()<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * pads segments so t=
+hat none of them crosses the importer&#39;s DMA<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * segment boundary, =
+and the padding of a segment close to 4 GiB<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * overflows sg-&gt;l=
+ength. See xe_sg_segment_size().<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0r =3D sg_alloc_table_=
+from_pages_segment(sgt, bo-&gt;ttm.ttm-&gt;pages,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0obj-&gt;size &gt;&gt; PAGE_SHIFT, 0,<=
+br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0obj-&gt;size,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0xe_sg_segment_size(attach-&gt;dev),<b=
+r>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0GFP_KERNEL);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (r) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0kfree(sgt);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0return ERR_PTR(r);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 <br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dma_map_sgta=
+ble(attach-&gt;dev, sgt, dir,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0DMA_ATTR_SKIP_CPU_SY=
+NC))<br>
+&gt; <br>
+&gt; -- <br>
+&gt; 2.51.0<br>
+&gt; <br>
+&gt; <br>
+</blockquote></div></div></div>
+
+--000000000000f9a49406624df0d8--
