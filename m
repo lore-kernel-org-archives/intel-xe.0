@@ -2,58 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6682C606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 06:42:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SXYUHz63
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33ABF606A32F
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 06:49:26 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 24849112803;
-	Thu, 10 Dec 2026 06:42:45 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A7C8C1127FD;
- Thu, 10 Dec 2026 06:42:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796884952; x=1828420952;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=zL/NRBYK5ZdNXrmaOV5GKkWdOSzY2/cabafhOBF4IXE=;
- b=SXYUHz63Qt8IGAzJU9dpw2QFS/ZsAe0AzzWU2ZLIJyAmOdRBAvZB3he3
- dG0hAb7vFpOXMna27xJNOPxLrwxWtAYX6khyd0DdVPXqCSg48bbLQ/JZG
- 2Au9bKzF8IQeUOVL3swBL8op2xLuBt5pqe2mD9Yzv3Xo6TvChQZmLmGij
- 0K+OHtw1wPq/MDMNo/FeQe9vI6tbXv+N41ihqWfxxjp+u3E6eOswbRLvu
- rH1brxEiVXOcORYZhigrQqt/Y8dckyOXbom6UHdQd+a7E1hVGLB7TcG/v
- BQakluIx39qy+V0DAL6tWNaIkk2TgLJF/XJH/ngZY1wUNQc+unLlYo3NM g==;
-X-CSE-ConnectionGUID: uA/ZxBawSMy9qVCI4202hQ==
-X-CSE-MsgGUID: X0pPpSBuSga6BITnAILdDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5950014"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5950014"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 22:42:28 -0800
-X-CSE-ConnectionGUID: a0wIdBjFTHCtgZExiaXRiA==
-X-CSE-MsgGUID: 4ym2INGKRB+kl5ZkwgjmUA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15619869"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa007.fm.intel.com with ESMTP; 09 Dec 2026 22:42:27 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com,
-	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v8 17/17] drm/i915/display: Use pipelock & disable Port Sync
- PTL
-Date: Thu, 10 Dec 2026 12:11:58 +0530
-Message-Id: <20261210064158.3725998-18-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210064158.3725998-1-suraj.kandpal@intel.com>
-References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED9B010E18D;
+	Thu, 10 Dec 2026 06:49:25 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E096710E18D;
+ Thu, 10 Dec 2026 06:49:24 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/display=3A_Sync_?=
+ =?utf-8?q?tiled_displays_with_pipelock_=28rev8=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 06:49:24 -0000
+Message-ID: <179688536491.6071.13351839147905500223@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261210064158.3725998-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,81 +33,74 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pipelock fields of TRANS_DDI_FUNC_CTL2 are there since Xe3, so PTL
-can sync the tiles of a tiled display with pipelock, the same way as
-NVL. Enable it on PTL as well, which replaces port sync there.
-PTL uses the C10/C20 PHYs, so also keep SSC off for pipelock tiles in
-the CX0 PLL code.
-Now that Pipelock is present on PTL we can go ahead and disable
-Port Sync on PTL.
+== Series Details ==
 
-Bspec: 69965, 73521
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
-v3 -> v4:
-- Skip the pipelock check for MST encoders (Sashiko)
+Series: drm/i915/display: Sync tiled displays with pipelock (rev8)
+URL   : https://patchwork.freedesktop.org/series/179688/
+State : warning
 
-v2 -> v3:
-- Squash using pipelock and disabling port sync on PTL into one commit (Ankit)
+== Summary ==
 
-v1 -> v2:
-- Check for a DP connector before the pipelock check (Sashiko)
-- Narrow HAS_PORT_SYNC() instead of the version check (Jani)
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+c593932d3e7102ad0c425e48a633ca82ece28500
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 47ad373b09b899f5ea2a3ee7bed1f545a7104c2c
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
+Date:   Thu Dec 10 12:11:58 2026 +0530
 
- drivers/gpu/drm/i915/display/intel_cx0_phy.c        | 6 ++++++
- drivers/gpu/drm/i915/display/intel_display_device.h | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+    drm/i915/display: Use pipelock & disable Port Sync PTL
+    
+    The pipelock fields of TRANS_DDI_FUNC_CTL2 are there since Xe3, so PTL
+    can sync the tiles of a tiled display with pipelock, the same way as
+    NVL. Enable it on PTL as well, which replaces port sync there.
+    PTL uses the C10/C20 PHYs, so also keep SSC off for pipelock tiles in
+    the CX0 PLL code.
+    Now that Pipelock is present on PTL we can go ahead and disable
+    Port Sync on PTL.
+    
+    Bspec: 69965, 73521
+    Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
++ /mt/dim checkpatch 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 drm-intel
+38b64a30cc02 drm/i915/display: Rename port sync master/slave to primary/secondary
+5e7849d1543a drm/i915/display: Add HAS_PIPELOCK()
+2061456e495f drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
+8bad85698a7b drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
+620da6be2241 drm/i915/ddi: Don't hold the DP link in idle with pipelock
+4f1a234b63c2 drm/i915/display: Enable the pipelock primary before its secondaries
+69b1a4ff26b6 drm/i915/display: Read out and verify pipelock state
+e3a7c6ea5fe3 drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
+-:61: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#61: 
+new file mode 100644
 
-diff --git a/drivers/gpu/drm/i915/display/intel_cx0_phy.c b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-index d13bb3b2750a..c47b264928b9 100644
---- a/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-+++ b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-@@ -25,6 +25,7 @@
- #include "intel_hdmi.h"
- #include "intel_lt_phy.h"
- #include "intel_panel.h"
-+#include "intel_pipelock.h"
- #include "intel_psr.h"
- #include "intel_snps_hdmi_pll.h"
- #include "intel_tc.h"
-@@ -1992,6 +1993,11 @@ static void intel_cx0pll_update_ssc(struct intel_encoder *encoder,
- 	if (is_dp) {
- 		if (intel_panel_use_ssc(display)) {
- 			struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-+
-+			if (!intel_encoder_is_mst(encoder) && intel_dp->attached_connector &&
-+			    intel_pipelock_connector_possible(intel_dp->attached_connector))
-+				return;
-+
- 			pll_state->ssc_enabled =
- 				(intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
- 		}
-diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/drivers/gpu/drm/i915/display/intel_display_device.h
-index 769a634f5a7e..34aee9a77910 100644
---- a/drivers/gpu/drm/i915/display/intel_display_device.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_device.h
-@@ -193,10 +193,10 @@ struct intel_display_platforms {
- #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
- #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >= 30)
- #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >= 12)
--#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 35)
-+#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 30)
- #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >= 35)
- #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >= 14)
--#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 30))
-+#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 20))
- #define HAS_PSR(__display)		(DISPLAY_INFO(__display)->has_psr)
- #define HAS_PSR_HW_TRACKING(__display)	(DISPLAY_INFO(__display)->has_psr_hw_tracking)
- #define HAS_PSR2_SEL_FETCH(__display)	(DISPLAY_VER(__display) >= 12)
--- 
-2.34.1
+total: 0 errors, 1 warnings, 0 checks, 100 lines checked
+e9b5db80c3f3 drm/i915/pipelock: Document pipelock
+-:26: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#26: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 73 lines checked
+fee0f8111008 drm/i915/display: Add HAS_PORT_SYNC()
+b56de2661193 drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
+addc79304def drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+178c48dde005 drm/i915/vrr: Split out setting the guardband
+b78e7b739c72 drm/i915/pipelock: Equalize the guardband across a pipelock group
+e65aa8f1fb48 drm/i915/dp: Apply link training fallback to the whole tile group
+7133c78dfec8 drm/i915/display: Show transcoder sync state in i915_display_info
+47ad373b09b8 drm/i915/display: Use pipelock & disable Port Sync PTL
+
 
