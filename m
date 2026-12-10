@@ -2,43 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A69606A330
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A9F606A696
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTcu2PTM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQcnLI/B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71B991129B6;
-	Thu, 10 Dec 2026 10:10:06 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3DBF31129B6
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:10:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 571F610E227;
+	Thu, 10 Dec 2026 10:16:35 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 84F3410E227
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:16:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 26890404E9;
- Thu, 10 Dec 2026 10:10:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84121F0092B;
- Thu, 10 Dec 2026 10:09:59 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8390061195;
+ Thu, 10 Dec 2026 10:16:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FFAA1F00A15;
+ Thu, 10 Dec 2026 10:16:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796897400;
- bh=Rh1a8lczAk1nKi1Zy6FCiw6UeJH3/UNTygxvgijPMf0=;
+ s=k20260515; t=1796897787;
+ bh=l6Tissl/KuORqC2YE+xIw8reNUsgw04S8LD5uISogNw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=aTcu2PTMzAKAIG1GYv20bQDy5IpPFqobsk+8o+2g1Af993IxruDu6QVndktwzwq6y
- ljxPD5PnFCqmuydsC4T+9MpcChaDIk/Vj1FfP3lsMWKcm7ywltatDnmabzLpT3bpCa
- ECRT7ZHqnLAOLHd2Zf0BGr/PanL1duFtRrXGbXLU1f4OxOPNRt2IfvpozgoLi/dyxm
- ymWQLwOsmp6yHI+wNH6X0ax7QD6mpZi3dKbmLXl0UJaJ5bGaRvqGP7+Drteg4kPRLz
- W7L9vdcVkJhoIBb7vqw5wmvnBqzPNshG7Hi0prk+aGvfzh2u7D9joA/QdMOlArwvug
- JyqYC+FwtHiWw==
-Message-ID: <sashiko-outbox-260754@kernel.org>
+ b=lQcnLI/BxTGTICFOqHjWnPlU/gdOq+FBrVCx66wJBnjas83SOCSvErn7YW7/pWpW7
+ +xhIcKrmBepi8Z8X7GlS4yfdvZoVh5vQVcvzlufTJn/QWJQfi0VChZPMazJvZHSzuc
+ QHoKLuM4ZR6ZUZSPoZY55jifQACq3jOlE/RfZylybe1Qnsr/VlOP83z7VU7ZQ+dvpS
+ Wl6Kr03dxKsVKQjmZeGjuo41oVzhoufTpX3vS3LUu1NXnoXBB9mQXcx0WLUjq6iBRv
+ Homw9gCRjgaDIIpVaaD1w5Tq+XDOQ5a8foFNFxy/ggBDlviohcxE1Mjs8T4ERASQm/
+ qgpNywM6hZf7w==
+Message-ID: <sashiko-outbox-260768@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V2] drm/xe/ras: Record stolen reserved bad pages without
- triggering SBR
-To: "Tejas Upadhyay" <tejas.upadhyay@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210095135.313773-2-tejas.upadhyay@intel.com>
-References: <20261210095135.313773-2-tejas.upadhyay@intel.com>
+Subject: Re: [PATCH v2 1/5] drm/xe/log: Add xe_log_* logging helpers for
+ atomic context
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261210100520.2552419-8-mallesh.koujalagi@intel.com>
+References: <20261210100520.2552419-7-mallesh.koujalagi@intel.com>
+ <20261210100520.2552419-8-mallesh.koujalagi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:09:59 +0000
+Date: Thu, 10 Dec 2026 10:16:26 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,186 +59,93 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: -EEXIST return for stolen reserved pages breaks xe_ras
-- [Medium] drm/xe: xe_tile_stolen_top() fails open on zero WOPCM base
-- [Medium] drm/xe: unguarded MMIO and missing bounds check in
-  xe_tile_stolen_top()
-- [Low] drm/xe: xe_ttm_vram_handle_addr_fault() mislogs stolen-reserved
-  errors
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/xe: duplicate __xe_log_emit() and log_emit_cper() for atomic
+  logging
 --
 
-commit f6c13289e74de407285cd532eedb2dcc5800a2cc
-Author: Tejas Upadhyay <tejas.upadhyay@intel.com>
+commit b559b4efe689159759aa49372967a37a9bd7e718
+Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 
-drm/xe/ras: Record stolen reserved bad pages without triggering SBR
+drm/xe/log: Add xe_log_* logging helpers for atomic context
 
-This commit distinguishes stolen reserved VRAM addresses above the WOPCM top
-from active stolen memory and records them in vram_bad_pages while returning
--EEXIST instead of triggering a Secondary Bus Reset.  It also exports
-xe_ttm_vram_stolen_reserved() so callers can identify those addresses.
+This commit adds __xe_log_emit_atomic() and atomic-context xe_log_* wrapper
+macros in xe_log.c and xe_log.h.
 
-> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe=
-_ttm_vram_mgr.c
-> index c3d2bccaa695b..caacbfb2ab055 100644
-> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-
-[ ... ]
-
-> @@ -967,6 +969,96 @@ static int xe_ttm_vram_reserve_page_at_addr(struct x=
-e_device *xe, u64 addr,
->  	return 0;
+> diff --git a/drivers/gpu/drm/xe/xe_log.c b/drivers/gpu/drm/xe/xe_log.c
+> index 80e2b1724cebc..78c114754daa2 100644
+> --- a/drivers/gpu/drm/xe/xe_log.c
+> +++ b/drivers/gpu/drm/xe/xe_log.c
+> @@ -25,6 +25,17 @@ static void log_emit_cper(struct pci_dev *pdev, int cp=
+er_sev, enum xe_sigid sigi
+>  		     component, location, data, len, vaf);
 >  }
 > =20
-> +static u64 xe_tile_stolen_top(struct xe_tile *tile)
+> +static void log_emit_cper_atomic(struct pci_dev *pdev, int cper_sev, enu=
+m xe_sigid sigid,
+> +				 u32 component, u32 location, const void *data, size_t len,
+> +				 struct va_format *vaf)
 > +{
-> +	u64 pavpc, wopcm_base, stolen_top;
+> +	KUNIT_STATIC_STUB_REDIRECT(log_emit_cper_atomic, pdev, cper_sev, sigid,
+> +				   component, location, data, len, vaf);
 > +
-> +	pavpc =3D xe_mmio_read64_2x32(&tile->mmio, STOLEN_RESERVED);
-
-[Severity: Medium]
-Can xe_tile_stolen_top() read STOLEN_RESERVED while the device is runtime
-suspended?
-
-inject_mempage_offline_trigger() and xe_pci_error_mmio_enabled() both reach
-xe_ttm_vram_handle_addr_fault() without holding runtime PM, and
-xe_ttm_vram_stolen_reserved() takes no PM reference either.  An unpowered
-BAR0 read can cause PCIe errors or return U64_MAX and trigger a spurious SB=
-R.
-
-STOLEN_RESERVED is already read while powered in xe_tile_wopcm_init();
-caching the validated stolen_top there would avoid live MMIO reads.
-
-> +	/* All-ones means the read failed (e.g. unpowered tile); don't trust it=
- */
-> +	if (pavpc =3D=3D U64_MAX)
-> +		return 0;
-> +
-> +	wopcm_base =3D pavpc & WOPCM_BASE_MASK;
-> +
-> +	/* Size decode (incl. the non-contiguous 16M/32M encodings) lives in xe=
-_tile_wopcm_size() */
-> +	if (check_add_overflow(wopcm_base, (u64)xe_tile_wopcm_size(tile), &stol=
-en_top))
-> +		return 0;
-> +
-> +	return stolen_top;
+> +	xe_cper_emit(xe_any_to_xe(pdev), cper_sev, sigid,
+> +		     component, location, data, len, vaf);
 > +}
 > +
-> +static bool xe_tile_addr_is_stolen_reserved(struct xe_tile *tile, u64 ad=
-dr)
-> +{
-> +	struct xe_vram_region *vr =3D tile->mem.vram;
-> +	u64 usable_end, phys_end, stolen_top;
-> +
-> +	if (!vr)
-> +		return false;
-> +
-> +	usable_end =3D vr->dpa_base + vr->usable_size;
-> +	phys_end =3D vr->dpa_base + vr->actual_physical_size;
-> +
-> +	if (addr < usable_end || addr >=3D phys_end)
-> +		return false;
-> +
-> +	/* STOLEN_RESERVED already encodes an absolute device physical address =
-*/
-> +	stolen_top =3D xe_tile_stolen_top(tile);
-> +	return stolen_top && addr >=3D stolen_top;
-> +}
-
-[Severity: Medium]
-Does xe_tile_stolen_top() fail open when STOLEN_RESERVED reads back 0 or has
-a zero WOPCM base?
-
-xe_mmio_read32() returns 0 (not U32_MAX) when mmio_available() is false, so
-stolen_top becomes the non-zero tile->mem.wopcm_size.  Without checking
-wopcm_base !=3D 0 and stolen_top > usable_end, every address in
-[usable_end, phys_end) matches as stolen-reserved.
-
-Faults in Flat CCS, GSM, or active DSM would then be misclassified and
-silently suppress the required SBR.
+>  static const char *log_unknown_component_prefix(u32 component)
+>  {
+>  	u32 class =3D FIELD_GET(XE_LOG_COMPONENT_CLASS_MASK, component);
 
 [ ... ]
 
-> @@ -974,23 +1066,37 @@ static struct xe_vram_region *xe_ttm_vram_addr_to_=
-region(struct xe_device *xe, u
+> @@ -245,6 +256,23 @@ void __xe_log_emit(struct pci_dev *pdev, int cper_se=
+v, enum xe_sigid sigid,
+>  	va_end(args);
+>  }
 > =20
->  	for_each_tile(tile, xe, id) {
->  		struct xe_vram_region *vr =3D tile->mem.vram;
-> +		u64 usable_end, phys_end;
-> =20
->  		if (!vr)
->  			continue;
-> =20
-> -		if (addr >=3D vr->dpa_base && addr < (vr->dpa_base + vr->usable_size))
-> +		usable_end =3D vr->dpa_base + vr->usable_size;
-> +		phys_end =3D vr->dpa_base + vr->actual_physical_size;
+> +void __xe_log_emit_atomic(struct pci_dev *pdev, int cper_sev, enum xe_si=
+gid sigid,
+> +			  u32 component, u32 location, const void *data, size_t len,
+> +			  const char *fmt, ...)
+> +{
+> +	struct va_format vaf;
+> +	va_list args;
 > +
-> +		if (addr >=3D vr->dpa_base && addr < usable_end)
->  			return vr;
-> =20
-> -		/* CCS, GSM, or DSM =E2=80=94 infrastructure zone, needs reset */
-> -		if (addr >=3D (vr->dpa_base + vr->usable_size) &&
-> -		    addr < (vr->dpa_base + vr->actual_physical_size))
-> +		if (addr >=3D usable_end && addr < phys_end) {
-> +			if (xe_tile_addr_is_stolen_reserved(tile, addr)) {
-> +				int ret;
+> +	va_start(args, fmt);
+> +	vaf.fmt =3D fmt;
+> +	vaf.va =3D &args;
 > +
-> +				/* Recording is itself a form of page-offline bookkeeping */
-> +				if (!xe_ras_get_enable_vram_page_offline(xe))
-> +					return ERR_PTR(-EOPNOTSUPP);
+> +	log_emit_dmesg(pdev, cper_sev, sigid, component, location, data, len, &=
+vaf);
+> +	log_emit_cper_atomic(pdev, cper_sev, sigid, component, location, data, =
+len, &vaf);
 > +
-> +				ret =3D xe_ttm_vram_record_stolen_reserved(vr, addr);
-> +				if (ret && ret !=3D -EEXIST)
-> +					return ERR_PTR(ret);
+> +	va_end(args);
+> +}
 > +
-> +				return ERR_PTR(-EEXIST);
-> +			}
-
-[Severity: High]
-Won't returning ERR_PTR(-EEXIST) break handle_page_offline() in xe_ras.c?
-
-drivers/gpu/drm/xe/xe_ras.c is not updated in this commit to call
-xe_ttm_vram_stolen_reserved(), so on the first stolen-reserved ECC fault
-handle_page_offline() hits case -EEXIST, sees no entry in
-state->offlined_pages, and sends XE_RAS_PAGE_ACTION_OFFLINE to firmware:
-
-drivers/gpu/drm/xe/xe_ras.c:handle_page_offline() {
-	...
-	case -EEXIST:
-		xe_dbg(xe, "[RAS]: Repeated error on already soft-offlined page address 0=
-x%llx\n",
-		       page_address);
-		if (xa_load(&state->offlined_pages, page_address >> XE_PTE_SHIFT))
-			action =3D XE_RAS_PAGE_ACTION_REMOVE;
-		else
-			action =3D XE_RAS_PAGE_ACTION_OFFLINE;
-		break;
-	...
-}
-
-That consumes a non-volatile firmware bad-page slot, or if firmware rejects
-the command, handle_device_memory_errors() wedges the device and triggers t=
-he
-SBR this patch aims to avoid.
-
-Additionally, inject_mempage_offline_trigger() in xe_debugfs.c propagates
--EEXIST as a write failure on the first injection of a stolen-reserved PFN,
-and xe_ttm_vram_stolen_reserved() currently has no callers and does not need
-EXPORT_SYMBOL() for in-module use.
+>  #if IS_BUILTIN(CONFIG_DRM_XE_KUNIT_TEST)
+>  #include "tests/xe_log_kunit.c"
+>  #endif
 
 [Severity: Low]
-Will overloading ERR_PTR() returns in xe_ttm_vram_addr_to_region() cause
-xe_ttm_vram_handle_addr_fault() to mislog stolen-reserved faults?
+Can __xe_log_emit() and log_emit_cper() take a gfp_t argument instead of
+duplicating both functions for atomic context?
 
-xe_ttm_vram_handle_addr_fault() treats every IS_ERR(vr) as out of bounds and
-returns before the log-only xe_err() branch.  Recorded pages (-EEXIST) and
-allocation failures (-ENOMEM) are then mislogged as out-of-bounds ignored
-faults, and disabled page offlining skips the xe_err() corrupted-address lo=
-g.
+log_emit_cper_atomic() and __xe_log_emit_atomic() duplicate log_emit_cper()
+and __xe_log_emit() verbatim; even after commit "drm/xe/cper: Add gfp
+argument to xe_cper_emit()", the only difference is GFP_KERNEL vs
+GFP_ATOMIC.
+
+Splitting log_emit_cper() also splits the KUnit static-stub hook, preventing
+tests that stub log_emit_cper() from intercepting atomic calls or verifying
+the gfp_t flag passed to xe_cper_emit().
+
+Since xe_log_emit() and xe_log_emit_atomic() are the only callers, passing
+gfp_t into a single __xe_log_emit() and log_emit_cper() avoids both
+duplicates and keeps one KUnit stub point.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210095135.3137=
-73-2-tejas.upadhyay@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100520.2552=
+419-7-mallesh.koujalagi@intel.com?part=3D1
