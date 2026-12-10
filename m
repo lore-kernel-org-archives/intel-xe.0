@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68C0606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 07:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EBA606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 07:12:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT4NFfwU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCaTYCnt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B6321127F9;
-	Thu, 10 Dec 2026 07:10:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29F4210E05E;
+	Thu, 10 Dec 2026 07:12:08 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE77210E818;
- Thu, 10 Dec 2026 07:10:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4194C10E05E;
+ Thu, 10 Dec 2026 07:12:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AADA860E18;
- Thu, 10 Dec 2026 07:10:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47B6B1F00A07;
- Thu, 10 Dec 2026 07:10:42 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 56FCD60E18;
+ Thu, 10 Dec 2026 07:12:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D3C1F0092B;
+ Thu, 10 Dec 2026 07:12:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796886642;
- bh=4zZe8iRhEYztgE357cMnLGDLf6wCBknuCfQnvw+BGQk=;
+ s=k20260515; t=1796886721;
+ bh=B09FmH5Su01XCpowv4+cAGvnFL1os1C+Jkjojti/KR4=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=AT4NFfwUf/Du/U2Bz0yTjwIW3q6qs/+2foE/ZnxH+0qYTTZQs7aUC7n7wrA5gDQJR
- vpKI+ZwhDUoT0pUOQirS0ep17NUc+FSXktuzChzKmlmLoaaVKJOWVPZo/zsjCVzaBC
- oCAmy3o4IOdyWtw1LlPgQXJVB1PCnVstKJfSI4Vk02T/YfiPELQdKJ46TFpV63h16S
- sB+MPe7zkfrYaH/D6WLyfrf1cCrZzyz27Ppovm/k95sZr6i6J3Hyp0tHoiZHWpelLq
- 8O8iW8hCprFGe7J3GCNz6Hv9+vYNd7TKgWlsgUXt6N/Q5Qhta8m1bVjJ4OTB/Y0/tQ
- OvhJcIX2zLQmg==
-Message-ID: <sashiko-outbox-260377@kernel.org>
+ b=fCaTYCnt3riHYBwerE3wnm/kKss5d9UM+Cjb4ana06wRIf7kD9QO3UfYVr232iKdH
+ Qf9ZaKI1eCSkZqPitNqAdQplYgXrzGVJ2ucTepejR0FbmxYYv0OZudfO56Kq0bd34k
+ PRzJE5b/WL5kflw0MwrwoNsfatLiMDMdyPI0tOu8bz75nMq5bFxtnkePCwiTQ3VwNF
+ h3fOEzx/98gtiAcQLt57wCQpnRktXxUFBGGSpKkgRpxkoQgWLdvGhp3URjczwakeki
+ 8qqPAJSLpkxNjimTM3qZ/GbZNRm2h3Pe+fYCfo3BIbcxf2YpqYVQWJ3d96VtNW83yB
+ lXZfLbuXQxq/Q==
+Message-ID: <sashiko-outbox-260382@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 15/17] drm/i915/dp: Apply link training fallback to
- the whole tile group
+Subject: Re: [PATCH v8 17/17] drm/i915/display: Use pipelock & disable Port
+ Sync PTL
 To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210064158.3725998-16-suraj.kandpal@intel.com>
+In-Reply-To: <20261210064158.3725998-18-suraj.kandpal@intel.com>
 References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
- <20261210064158.3725998-16-suraj.kandpal@intel.com>
+ <20261210064158.3725998-18-suraj.kandpal@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:10:41 +0000
+Date: Thu, 10 Dec 2026 07:12:00 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,85 +59,105 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/dp: verbatim max_link_limits copy in
-  intel_dp_tile_group_fallback()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/i915/display: unpinned TC mode in
+  intel_tc_port_link_in_tbt_alt_mode()
+- [Medium] drm/i915/display: bdw_transcoder_master_readout() ignores
+  port sync on PTL
+- [Medium] drm/i915/display: intel_cx0pll_compare_hw_state() breaks
+  C10/C20 tile sync
 --
 
-commit 2e1e6328f85d576f01689a68641829913405ac1a
+commit 4b485153b15be3a5194dd6e82f514140aa6f7501
 Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/i915/dp: Apply link training fallback to the whole tile group
+drm/i915/display: Use pipelock & disable Port Sync PTL
 
-When a DP SST tile in a port sync or pipelock group falls back during link
-training, this commit copies its new max link limits to the other tiles in
-the same sync group and queues modeset retries for all capped tiles after
-both enable passes complete.
+This commit enables pipelock and disables legacy port sync on DISPLAY_VER 3=
+0,
+and keeps SSC disabled in the CX0 PLL code for connectors that can use
+pipelock.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b329a69..79ab4c0546720 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -1984,6 +1984,109 @@ int intel_dp_get_link_train_fallback_values(struc=
-t intel_dp *intel_dp,
->  	return err;
->  }
-[ ... ]
-> +	/*
-> +	 * TODO: The failing tile's limits are copied as they are, since all
-> +	 * the tiles of a monitor advertise the same link caps. Once sync groups
-> +	 * span links with different caps, take each tile's own caps into
-> +	 * account: pick the lowest limits in fallback order, cap the rate to
-> +	 * what each tile supports, and handle more than one tile failing in
-> +	 * the same commit.
-> +	 */
-> +	intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits=
-);
-> +
-> +	for_each_new_intel_connector_in_state(state, iter, conn_state, i) {
-> +		struct intel_crtc *iter_crtc =3D to_intel_crtc(conn_state->base.crtc);
-> +		const struct intel_crtc_state *iter_crtc_state;
-> +		struct intel_dp *iter_dp;
-> +
-> +		if (iter =3D=3D connector || !iter_crtc)
-> +			continue;
-> +
-> +		iter_crtc_state =3D intel_atomic_get_new_crtc_state(state, iter_crtc);
-> +		if (!iter_crtc_state || !sync_group_tile(iter_crtc_state) ||
-> +		    sync_group_primary(iter_crtc_state) !=3D primary)
-> +			continue;
-> +
-> +		iter_dp =3D intel_attached_dp(iter);
-> +
-> +		if (!intel_dp_link_caps_set_max_limits(iter_dp->link.caps, &max_link_l=
-imits))
-> +			drm_dbg_kms(display->drm,
-> +				    "[CONNECTOR:%d:%s] Can't limit link to match sync group\n",
-> +				    iter->base.base.id, iter->base.name);
-> +	}
-> +}
+> diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/driver=
+s/gpu/drm/i915/display/intel_display_device.h
+> index 769a634f5a7e4..34aee9a779100 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display_device.h
+> +++ b/drivers/gpu/drm/i915/display/intel_display_device.h
+> @@ -193,10 +193,10 @@ struct intel_display_platforms {
+>  #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
+>  #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >=3D 30)
+>  #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >=3D 12)
+> -#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >=3D 35)
+> +#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >=3D 30)
 
-[Severity: Low]
-Can copying max_link_limits verbatim to iter_dp->link.caps store an
-unsupported rate or raise a stricter limit already set in this commit?
+[Severity: Medium]
+Can enabling pipelock on PTL/WCL Type-C ports program TRANS_DDI_FUNC_CTL2
+pipelock across mismatched PLLs when tc->mode changes between atomic check
+and commit?
 
-Sync groups can already span ports with different link.caps today, because
-link.caps reflects per-port common limits rather than just sink caps (for
-example, a C10 PHY capped at 810000 kHz paired with a C20 PHY up to
-2000000 kHz on MTL/LNL/PTL).
+intel_ddi_compute_config() snapshots pipelock.tbt_alt_mode via
+intel_tc_port_link_in_tbt_alt_mode(), which drops the TC lock without taking
+tc->link_refcount.  At commit time, intel_ddi_pre_pll_enable() re-acquires
+the link and icl_update_active_dpll() picks the DPLL from live tc->mode:
 
-If both tiles fail link training in the same commit across the two enable
-passes, pass 2 calls intel_dp_link_caps_reset_max_limits() before reducing
-from crtc_state.  Its higher fallback limits then overwrite pass 1's
-stricter limit upwards, causing the retry to pick mismatched port clocks.
+modeset commit                       Type-C event
+intel_ddi_compute_config()
+  intel_tc_port_link_in_tbt_alt_mode()
+    mode =3D DP-alt (unpinned)
+  pipelock.tbt_alt_mode =3D false
+intel_ddi_compute_config_late()
+  intel_pipelock_compatible() -> true
+                                     cable unplug / mode change
+intel_ddi_pre_pll_enable()
+  intel_tc_port_get_link()
+    tc_phy_connect() -> TBT-alt
+  icl_update_active_dpll()           <-- selects TBT PLL on one tile
+intel_ddi_enable_transcoder_func()   <-- enables pipelock on mixed PLLs
 
-Because max_link_limits_valid() does not check rate against the peer's
-supported rates, storing an unclamped rate makes
-i915_dp_max_link_rate_show() report an impossible rate in debugfs and lets
-intel_dp_link_params_valid() accept unsupported rates in compliance tests.
+One tile then runs on the TBT PLL and the other on the C20 PHY PLL while
+GENLOCK_ENABLE is programmed in TRANS_DDI_FUNC_CTL2.  This violates the
+pipelock identical-PLL requirement (Bspec 73521) and risks timing desync or
+vblank/flip-done timeouts on the secondary transcoder.
+
+[Severity: Medium]
+Does lowering HAS_PIPELOCK() to DISPLAY_VER 30 break hardware state readout
+on PTL when legacy PORT_SYNC_MODE_ENABLE is active in TRANS_DDI_FUNC_CTL2?
+
+Under HAS_PIPELOCK(display), bdw_transcoder_master_readout() returns
+INVALID_TRANSCODER when GENLOCK_ENABLE is 0 and skips PORT_SYNC_MODE_ENABLE.
+On a kdump handover from 7b308d9d496d ("drm/i915/display: Allow port sync on
+PTL"), initial readout misses the active port sync group.
+
+Boot sanitization or the first full modeset then disables the primary pipe
+before its secondary while PORT_SYNC_MODE_ENABLE is still set.  Because
+intel_ddi_post_disable_hdmi_or_sst() waits for pipe off before clearing
+TRANS_DDI_FUNC_CTL2, disabling the secondary can hit a pipe-off timeout.
+
+Fastsets such as intel_initial_commit() can also leave PORT_SYNC_MODE_ENABLE
+stuck in hardware.  Should bdw_transcoder_master_readout() still read
+PORT_SYNC_MODE_ENABLE on DISPLAY_VER 30 when GENLOCK_ENABLE is clear?
+
+>  #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >=3D 35)
+>  #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >=3D 14)
+> -#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 30))
+> +#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 20))
+
+[Severity: Medium]
+Does replacing HAS_PORT_SYNC() with HAS_PIPELOCK() on DISPLAY_VER 30 break
+synchronization for dual-SST tiled DP monitors spanning a C10 and a C20 PHY?
+
+DISPLAY_VER 30 covers both PTL (PORT_A is C10) and WCL (PORT_A/B are C10
+with two C20 Type-C ports), where VBT can configure C10 ports as external
+DP.  Under HAS_PIPELOCK(), intel_pipelock_compatible() calls
+intel_cx0pll_compare_hw_state(), which fails when a->use_c10 !=3D b->use_c1=
+0.
+
+Under HAS_PORT_SYNC(), crtcs_port_sync_compatible() synchronized mixed
+C10/C20 tiles with matching timings and link parameters.  Rejecting them
+leaves the tiles unsynchronized, regressing the per-tile vertical shift and
+wrapping fixed by 7b308d9d496d ("drm/i915/display: Allow port sync on PTL").
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210064158.3725=
-998-1-suraj.kandpal@intel.com?part=3D15
+998-1-suraj.kandpal@intel.com?part=3D17
