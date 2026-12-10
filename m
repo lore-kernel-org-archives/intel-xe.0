@@ -2,63 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A195606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 20:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6424E606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 20:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TDgA1X20
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jum1V1IB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B07410E383;
-	Thu, 10 Dec 2026 20:49:40 +0000 (UTC)
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6E0B110E383
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 20:49:33 +0000 (UTC)
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-923d6121736so4249656d6.3
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 12:49:33 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2EEDB112EA5;
+	Thu, 10 Dec 2026 20:49:50 +0000 (UTC)
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3E9B810EDD6
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 20:49:44 +0000 (UTC)
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-91b937ecbb4so3287226d6.2
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 12:49:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796935772; x=1797540572;
+ d=google.com; s=20260707; t=1796935783; x=1797540583;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=V0EwBVd/+36qMAehpsiQ0g5BQXx1L5EfYG/74ZPZ71Y=;
- b=TDgA1X20l/4r2HhGhpRnoPebc24onSnji4tiWEKHL5eRlBEkiKJ5VnEbFY9TjHNxIG
- v6gIpgTgV2TVNAm1Uz4O2jED2JyrBjIw3n/AsOcAtBClUOm16ZtvxPQzXLzKU06EWQLh
- a5e+ga6pIPM9xspz0X/UFlWZbeSbiNNffdpUKVEzOjAiYKfYqbyjnV4D+jXZe8wacvYP
- Ppr5mvjQJy0vlnxaAXifaDjhufT23bxZDXysxdQHY8IboDbm4PCUpVhbJORDcvL/4OIx
- 2WkbL1Birxc595hjVIEEnHEeeDiqjim6qo/P6T+fMVuv6hpu9eqg7umo+QhYpdpZHBSc
- qk6A==
+ :content-type; bh=MW9wzlbPuvr3aztI5kuNrgVFiW2NzdOVnDEUIQBH8EA=;
+ b=Jum1V1IBWyk0EEcHILANhG92XQVUb2qOBPgtN/WgY32aEsjzmRuGK5Rc33ZQ+5EiCX
+ xOGhWn0LBCVHC41fERQgZM6MYapJpeo677rs4005TNGB7kLVQjIEGeJ5A6gvLgsLQJv0
+ Mc8MfCoXgRtLZ8W4mvb7UoU9VkQfRDE5vEJAl5jucyJyeC5Sv8xuA+6zYkSLQMdg2lH1
+ f11iXzs5Z7s5fKLpqGRJSS3VlFV1un9Jn8UYlLAyaXiDurE/nj5ZkmSLav999W+IyApj
+ sYNE4WLnuVI9iP+rSPey0mMzGsvJ79nZZrkXDVqeJIkAUoGfbHCbJZ9cstQm6UtUrt+e
+ aiag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796935772; x=1797540572;
+ d=1e100.net; s=20260707; t=1796935783; x=1797540583;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=V0EwBVd/+36qMAehpsiQ0g5BQXx1L5EfYG/74ZPZ71Y=;
- b=LTONNHkyFNah7AvuPdXG14TSYRMx1MwlQbYc67c+R0if0r6t6i/7Ig55NL9DAVTGQP
- kfvhmwDn2rrOnefn1izhE4LH/HcKD5ad4Gg5AmAmXGDbqmmTN69qEY25FFsWRg16KZGq
- ZRdD601/2s8V/hFEEOZ85TYbXcQbXpJJQgdZqFNGDuNOIgNNscUSjN18GorG34vgVptg
- 5ChEhfU0Mjd4Qlvt5xosJbexE5h9zLRoxZBnA2aX0cRHLrHPFm20PW45Ry8BfuJBJ8zn
- 2+44qHlFhFpr3uC1/gr3KU/E3utv1xoSVYkLWvfZ5wXup/2b2Dg1y/IdIXZri01znqoT
- tsLw==
+ bh=MW9wzlbPuvr3aztI5kuNrgVFiW2NzdOVnDEUIQBH8EA=;
+ b=XCmEnHT2AQQ4NHICBCWFaWoMAnHaAKeucaYvfpoQZtcWNJG1m0qDJaCVjRAtGlseBO
+ CH8WuZf/gvetrmYI0x2hcaRNkqnAivrRfc+kS3q6PFw8Xu2BONyxn7MeV5xuxckEnyHu
+ jG4masuvJckPOmgu2tioRxq3a6nuCuxpPd+WV0ZSqHg0GdtO7G8bPcE2xMDqxS5D/nLA
+ TBZiEmSEUELQEepuiKWTEozLCE9n5uasmI4yElPP7zyMzjmOzq65wsjyLgXAv6AG5dw7
+ C9PPdLxLxVDxyLYYql/bbBHEVqtWqFEJjgs10CL/e2P1ruZyE1YTyoncqrneg9uTgYd9
+ V1DA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHNZ2kvbqRGj8blU1EEtx9eT1LRTmamc52JHOhvhpQ5wFS17Vml8xzByvbjFIxJBsSyWh+1IRKcag==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEkQuFJ+iRLqHBpKYvTArPamRLqhvYxg5jVdmzOQAr1zfwutLP8
- PbBUFAu51rLuzofGfarwCMOLkiWYLN9rZvgUssQpDiuhQ4MDAPtKJ6lkf2SYfK1bT9h2UKpyEDa
- J8qD9kiPsFDFpXQ==
-X-Received: from qvbn20-n1.prod.google.com
- ([2002:a05:6214:6294:10b0:921:19e2:33f4])
+ AL+hErHVOpXWv8o28JkQ1upE28qNPwH8ZEIjCQsDoyimPp8cCpwB2p/7dHVLVLYRSOEFS8OMlISP7stOBg==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uET4giUrVU7LOwwg9aBSzgq2Vb9Vm7M6aRiw1VZGh+pI93EdI1Y
+ 2c/dODW3vXMQNZLOWD41+yk2gTd3pIWEznXUEZdoG3KAWNDoaBSMi83mlNUkjymBXcGPPKSGtOD
+ 2d0JBMtm44/w6GQ==
+X-Received: from qvbep19.prod.google.com
+ ([2002:a05:6214:18f3:b0:923:b443:b8a1])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:438a:b0:921:dd0b:1c with SMTP id
- 6a1803df08f44-923e5762fc3mr4681216d6.36.1796935772193; 
- Thu, 10 Dec 2026 12:49:32 -0800 (PST)
-Date: Thu, 10 Dec 2026 15:49:31 -0500
-In-Reply-To: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
+ 2002:a05:6214:3c9c:b0:923:dc33:3ed8 with SMTP id
+ 6a1803df08f44-923e52a98bcmr5055926d6.14.1796935782951; 
+ Thu, 10 Dec 2026 12:49:42 -0800 (PST)
+Date: Thu, 10 Dec 2026 15:49:41 -0500
+In-Reply-To: <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
+ <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210204931.1268986-1-gildekel@google.com>
-Subject: Re: [PATCH v1 0/8] drm/i915/color: Fix plane color state tracking
+Message-ID: <20261210204942.1270368-1-gildekel@google.com>
+Subject: Re: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc
+ state duplication
 From: Gil Dekel <gildekel@google.com>
 To: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
@@ -78,46 +80,52 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Chaitanya,
 
-Thanks for picking this up and cleaning up the per-plane state tracking
-upstream. The overall approach makes sense and lines up well with what
-we have been carrying downstream.
+> Fixes: a78f1b6baf4d ("drm/i915/color: Add framework to program CSC")
+> Cc: stable@vger.kernel.org # v6.19+
 
-For follow-up versions, could you please also Cc Vidya Srinivas
-<vidya.srinivas@intel.com>, Khaled Almahallawy
-<khaled.almahallawy@intel.com>, and Sasha McIntosh
-<sashamcintosh@google.com> (added them on this reply)?
+Please drop Cc: stable here (and fold this patch into or after 8/8).
+In a stable tree carrying 1/8 + 2/8 without 8/8,
+intel_plane_clear_hw_state() clears hw before rebuilding the blobs, so
+drm_property_replace_blob() returns true on every flip of a color plane
+anyway. That means 1/8 gives no flip-path benefit in stable while
+introducing the DSB overflow hazard below.
 
-Left inline notes on the individual patches, with two main items for v2:
-1. Fold patch 1/8 into (or after) 8/8 and drop Cc: stable on 1/8 to
-   avoid the DSB overflow window when an unchanged 3D LUT plane is
-   pulled in during DDB allocation.
-2. Cover firmware-inherited fastset resume via old_crtc_state->inherited
-   in patch 6/8 (and specifically avoid intel_crtc_needs_fastset(),
-   which regresses runtime fastsets like seamless refresh-rate switches).
+> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
+> index 8badcd4c04ae..0f810461d3fd 100644
+> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
+> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+> @@ -269,6 +269,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
+>  	crtc_state->update_wm_post = false;
+>  	crtc_state->fifo_changed = false;
+>  	crtc_state->preload_luts = false;
+> +	crtc_state->plane_color_changed = false;
 
-> Wrote some (not-so-throwaway) tests to validate the series, on Nova Lake
-> (xe): an IGT subtest [1] and a tracing helper [2].
+Seconding the DSB overflow catch here: between patches 1/8 and 7/8, if
+a plane with an active 3D LUT is not in the atomic commit and
+skl_ddb_add_affected_planes() pulls it into update_planes after
+intel_plane_atomic_check() (for example when enabling or disabling a
+second output reallocates dbuf slices), plane_color_changed stays false
+-> commit_dsb_max_cmds() allocates 1024 cmds (2048 dwords), while
+icl_plane_update_noarm() still emits the 4915 plain 2-dword 3D LUT
+writes (9830 dwords). assert_dsb_has_room() then drops trailing
+instructions including intel_dsb_interrupt(), causing flip_done
+timeouts.
 
-Please also consider sending the plane-color persistence IGT subtest to
-igt-dev so CI exercises it going forward.
-
->  - Second problem: function tracing of the same run shows
->    intel_color_plane_program_pipeline() called 0 times over the 20
->    flips, against 20 without the series.
-
-Because 8/8 removes per-flip reprogramming, it would also be good to
-explicitly verify that plane LUT RAM, CSC, and the 3D LUT survive
-PSR / Panel Replay + DC5/DC6 between flips. Enabling pipe CRC forces
-PSR exit and disables selective update / Panel Replay in intel_psr.c,
-so the CRC subtest alone cannot cover that path.
+Because 8/8 depends on patches 2-7, moving 8/8 before 1/8 isn't
+possible; folding this into (or right after) 8/8 keeps bisection and
+stable trees safe. Alternatively, sizing the commit DSB at commit time
+in intel_atomic_dsb_finish() from the same predicate
+icl_plane_update_noarm() uses would guarantee check-time and
+commit-time can't diverge.
 
 Assisted-by: Gemini, Claude
