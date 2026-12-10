@@ -2,51 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89288606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 23:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B44C606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 23:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BwowA4ZT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QZcMaIgp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B3C4113057;
-	Thu, 10 Dec 2026 23:53:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DF95113067;
+	Thu, 10 Dec 2026 23:53:37 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDFE8113057
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 23:53:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C02411305B
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 23:53:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796946806; x=1828482806;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=N4Js8ilkt0JBce2ewC+ZWjTdHVoliodwgpH3+VEEvtY=;
- b=BwowA4ZThASGheY/Y/TBS+v/cFHf4d/4zGdVTsFCFpLMtq/rqQHGABBf
- 27gThZE1XLIeSloGk/8TyLMTPHN2yAQxk2UheRH7rYoE7+WkRwO/Tc2pm
- IvkFL7g2STI+bVKDzk0vKvTI32mAcstY5cH6bzO3Z9c2GrXSM1/m5VyT+
- HBXnUMugx6l20vyn8CDJJkFbfw+PtHjzh/WA4h3kTqBO4R49iiZ9TC9gg
- Fxzyp4AihKFgosWnLy/Nve7kI7NvWschYE/NcNLrU722nIO71L0Rx2r50
- T6shX9p1eMkVHvNBqIysMUGSdVLWEeynj17gBMtxiiArK09cXqPYkppY/ w==;
-X-CSE-ConnectionGUID: j2ZKUZYgStKTcT/SBxwZjA==
-X-CSE-MsgGUID: qrSQ+Yv2RXWgaigM6I7bPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="718216"
+ t=1796946812; x=1828482812;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=lPhjQdymUnXWKWvPFx6evW1z2V7/r04Ci96kvzxBplY=;
+ b=QZcMaIgpuQhNe2lBiuHAO3rVNZn/1UAGJoz9knRj+VZ9rT43wRdjTMT2
+ mHFlivzUYLVUwR4oAmJ11x738O3eIbTqDeWkqAsVIm+IxjGy/rGHQP15M
+ pr7f6VUsIRrfv7azXHzGVEsufP+cZX8aUPH1fQ+E/qfNbt6HcfTJuYfej
+ qiTbEgXXnRsRZiJQSkZlvEybU8Jxgr+bhJukj0J0soW+4CxGySGFCK25e
+ WJ7x3NI/m09q3oPV+OhNoXYBvH06U6H9toTEpXALrUHAOX8gyNy542FwH
+ A06zxh6wE/y5+n4Jwyd5FiY1zW9nY2xDYj9ZF47Ef+XrVDKizzBaw6vrO A==;
+X-CSE-ConnectionGUID: oLepFKAcSI67HOac7cmlvw==
+X-CSE-MsgGUID: Z7eCLv1PRqKKrxWDkM60+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="718218"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="718216"
+   d="scan'208";a="718218"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 15:53:26 -0800
-X-CSE-ConnectionGUID: uYV7qDf0QgurNfyCBYCSow==
-X-CSE-MsgGUID: /RttrJ9qS3+02FURfunY/w==
+X-CSE-ConnectionGUID: aadXNYGmTnis9hbvWKEDBg==
+X-CSE-MsgGUID: jYnJPisUQxK5bSflfrkXlw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15629935"
+   d="scan'208";a="15629941"
 Received: from dut6290acmr.fm.intel.com ([10.36.24.111])
  by fmviesa003.fm.intel.com with ESMTP; 10 Dec 2026 15:53:25 -0800
 From: Brian Nguyen <brian3.nguyen@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: matthew.brost@intel.com,
 	Brian Nguyen <brian3.nguyen@intel.com>
-Subject: [PATCH 0/6] drm/xe: Decouple TLB invalidations from GT topology
-Date: Thu, 10 Dec 2026 15:53:25 -0800
-Message-ID: <20261210235324.2734595-8-brian3.nguyen@intel.com>
+Subject: [PATCH 2/6] drm/xe: Move the TLB invalidation timeout capture to the
+ backend
+Date: Thu, 10 Dec 2026 15:53:27 -0800
+Message-ID: <20261210235324.2734595-10-brian3.nguyen@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210235324.2734595-8-brian3.nguyen@intel.com>
+References: <20261210235324.2734595-8-brian3.nguyen@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -60,74 +63,144 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Xe TLB invalidation framework was intended to separate the GT/GuC
-specific logic in the backend from the generic, GT-agnostic code in the
-frontend.
+A GT devcoredump is captured when a TLB invalidation fence times out.
+This is based on an assumption that tlb_inval is embedded in a GT with a
+GuC backend.
 
-There are a few assumptions that break this divide:
- - Fence timeout devcoredump capture assumes a GT
- - Page reclamation is tied to the primary GT's TLB invalidation index
- - TLB invalidation state creation requires a GT
- - Exec queues are tied to the GT topology:
-   - TLB invalidation state is indexed through
-     XE_EXEC_QUEUE_TLB_INVAL_(PRIMARY/MEDIA)_GT plus a tile offset
-   - Dependency schedulers are hard linked to primary_gt/media_gt
- - VM bind queues, direct PTE zaps and VM close derive the TLBs to
-   invalidate from for_each_gt/tile walks
- - The CPU bind queue holds only the GTs' TLB invalidation states
+Firmware coredumps belong to the backend, so handle them through the ops
+rather than assuming a GT.
 
-This series removes these assumptions.
+Add an optional timeout op, called by the frontend if implemented and
+capture the GuC devcoredump there.
 
-A list in xe_device keeps every TLB invalidation state of the device,
-and a TLB invalidation state is referenced by its index in that list
-rather than through a fixed topology of tiles with primary and media
-GTs.
+Signed-off-by: Brian Nguyen <brian3.nguyen@intel.com>
+---
+ drivers/gpu/drm/xe/xe_guc_tlb_inval.c   | 17 +++++++++++++++++
+ drivers/gpu/drm/xe/xe_tlb_inval.c       | 20 ++++----------------
+ drivers/gpu/drm/xe/xe_tlb_inval_types.h |  8 ++++++++
+ 3 files changed, 29 insertions(+), 16 deletions(-)
 
-Each VM has a mask of the TLB invalidations that cache its page tables,
-so walking a VM's TLB invalidations is done with for_each_vm_tlb_inval()
-instead of iterating over the GTs.
-
-The expectation is that nothing changes for the existing TLB
-invalidations.
-
-Patch 6 adds xe_vm_create_tlb_inval() in preparation for a future use
-case, allowing a VM to be created with a specific set of TLB
-invalidations. It has no in-tree user yet.
-
-Brian Nguyen (6):
-  drm/xe: Allow TLB invalidation clients with a non-GT backend
-  drm/xe: Move the TLB invalidation timeout capture to the backend
-  drm/xe: Add a device-wide TLB invalidation list
-  drm/xe: Add per-VM TLB invalidation mask
-  drm/xe: Let the CPU bind queue hold every TLB invalidation
-  drm/xe: Allow VMs to be created with their own TLB invalidations
-
- drivers/gpu/drm/xe/xe_cpu_bind.h         |   4 +-
- drivers/gpu/drm/xe/xe_device_types.h     |  12 ++
- drivers/gpu/drm/xe/xe_exec_queue.c       |  49 ++++----
- drivers/gpu/drm/xe/xe_exec_queue_types.h |   6 +-
- drivers/gpu/drm/xe/xe_guc_tlb_inval.c    |  17 +++
- drivers/gpu/drm/xe/xe_pci.c              |   4 +-
- drivers/gpu/drm/xe/xe_pt.c               |  44 +++----
- drivers/gpu/drm/xe/xe_svm.c              |   2 +-
- drivers/gpu/drm/xe/xe_tlb_inval.c        | 151 +++++++++++++++--------
- drivers/gpu/drm/xe/xe_tlb_inval.h        |   7 ++
- drivers/gpu/drm/xe/xe_tlb_inval_types.h  |  16 ++-
- drivers/gpu/drm/xe/xe_vm.c               |  44 +++++--
- drivers/gpu/drm/xe/xe_vm.h               |   7 ++
- drivers/gpu/drm/xe/xe_vm_madvise.c       |   2 +-
- drivers/gpu/drm/xe/xe_vm_types.h         |   5 +
- 15 files changed, 250 insertions(+), 120 deletions(-)
-
-
-base-commit: ccb10a534282f16c6d068bc06e5c722680045dda
+diff --git a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
+index dd38d95c6014..ad0642660210 100644
+--- a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
++++ b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
+@@ -5,6 +5,7 @@
+ 
+ #include "abi/guc_actions_abi.h"
+ 
++#include "xe_devcoredump.h"
+ #include "xe_device.h"
+ #include "xe_exec_queue.h"
+ #include "xe_exec_queue_types.h"
+@@ -371,6 +372,20 @@ static long tlb_inval_timeout_delay(struct xe_tlb_inval *tlb_inval)
+ 	return hw_tlb_timeout + 2 * delay;
+ }
+ 
++static void tlb_inval_timeout(struct xe_tlb_inval *tlb_inval, int seqno,
++			      int seqno_recv)
++{
++	struct xe_guc *guc = tlb_inval->private;
++
++	/*
++	 * Capture the GuC log and CT state so the firmware side of the hang
++	 * can be inspected; there is no queue or job to blame here.
++	 */
++	xe_devcoredump_gt(guc_to_gt(guc),
++			  "TLB invalidation fence timeout, seqno=%d recv=%d",
++			  seqno, seqno_recv);
++}
++
+ static const struct xe_tlb_inval_ops guc_tlb_inval_asid_ops = {
+ 	.all = send_tlb_inval_all,
+ 	.ggtt = send_tlb_inval_ggtt,
+@@ -379,6 +394,7 @@ static const struct xe_tlb_inval_ops guc_tlb_inval_asid_ops = {
+ 	.initialized = tlb_inval_initialized,
+ 	.flush = tlb_inval_flush,
+ 	.timeout_delay = tlb_inval_timeout_delay,
++	.timeout = tlb_inval_timeout,
+ };
+ 
+ static const struct xe_tlb_inval_ops guc_tlb_inval_ctx_ops = {
+@@ -389,6 +405,7 @@ static const struct xe_tlb_inval_ops guc_tlb_inval_ctx_ops = {
+ 	.initialized = tlb_inval_initialized,
+ 	.flush = tlb_inval_flush,
+ 	.timeout_delay = tlb_inval_timeout_delay,
++	.timeout = tlb_inval_timeout,
+ };
+ 
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.c b/drivers/gpu/drm/xe/xe_tlb_inval.c
+index 17a2a2229a45..ae313f51a43a 100644
+--- a/drivers/gpu/drm/xe/xe_tlb_inval.c
++++ b/drivers/gpu/drm/xe/xe_tlb_inval.c
+@@ -5,7 +5,6 @@
+ 
+ #include <drm/drm_managed.h>
+ 
+-#include "xe_devcoredump.h"
+ #include "xe_device_types.h"
+ #include "xe_force_wake.h"
+ #include "xe_gt_stats.h"
+@@ -31,12 +30,6 @@
+ 
+ #define FENCE_STACK_BIT		DMA_FENCE_FLAG_USER_BITS
+ 
+-/* The frontend is only ever embedded in a GT */
+-static struct xe_gt *tlb_inval_to_gt(struct xe_tlb_inval *tlb_inval)
+-{
+-	return container_of(tlb_inval, struct xe_gt, tlb_inval);
+-}
+-
+ static void xe_tlb_inval_fence_fini(struct xe_tlb_inval_fence *fence)
+ {
+ 	if (WARN_ON_ONCE(!fence->tlb_inval))
+@@ -126,16 +119,11 @@ static void xe_tlb_inval_fence_timeout(struct work_struct *work)
+ 	seqno_recv = tlb_inval->seqno_recv;
+ 	spin_unlock_irq(&tlb_inval->pending_lock);
+ 
+-	/*
+-	 * Capture the GuC log and CT state so the firmware side of the hang
+-	 * can be inspected; there is no queue or job to blame here. Must be
+-	 * outside pending_lock as the capture takes sleeping locks, hence
+-	 * @seqno_recv is sampled above while the lock is still held.
+-	 */
++	/* The backend may sleep, hence @seqno_recv sampled under pending_lock */
+ 	if (timedout_seqno) {
+-		xe_devcoredump_gt(tlb_inval_to_gt(tlb_inval),
+-				  "TLB invalidation fence timeout, seqno=%d recv=%d",
+-				  timedout_seqno, seqno_recv);
++		if (tlb_inval->ops->timeout)
++			tlb_inval->ops->timeout(tlb_inval, timedout_seqno,
++						seqno_recv);
+ 		xe_pm_runtime_put(xe);
+ 	}
+ }
+diff --git a/drivers/gpu/drm/xe/xe_tlb_inval_types.h b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
+index 80d2019fa20b..be0f8e99172e 100644
+--- a/drivers/gpu/drm/xe/xe_tlb_inval_types.h
++++ b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
+@@ -82,6 +82,14 @@ struct xe_tlb_inval_ops {
+ 	 * Return: Timeout delay for TLB invalidation in jiffies
+ 	 */
+ 	long (*timeout_delay)(struct xe_tlb_inval *tlb_inval);
++
++	/**
++	 * @timeout: Optional, called when fences time out, may sleep
++	 * @tlb_inval: TLB invalidation client
++	 * @seqno: Last timed out seqno
++	 * @seqno_recv: Last received seqno
++	 */
++	void (*timeout)(struct xe_tlb_inval *tlb_inval, int seqno, int seqno_recv);
+ };
+ 
+ /** struct xe_tlb_inval - TLB invalidation client (frontend) */
 -- 
 2.43.0
 
