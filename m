@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36749606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 09:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4860D606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 09:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnyf4bhl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D8gq/A0g
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA8BC112910;
-	Thu, 10 Dec 2026 09:36:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 101CE1128D3;
+	Thu, 10 Dec 2026 09:36:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8E2201128A6;
- Thu, 10 Dec 2026 09:36:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA71F1128D3;
+ Thu, 10 Dec 2026 09:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796895410; x=1828431410;
+ t=1796895412; x=1828431412;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=WzBb0ppX4Sml/sOMfA1bDr/M9WsQZ190e1nIv5sKfgE=;
- b=cnyf4bhliSv3UsQ1v/Cov90ymU2vVjUU9UThoHzjjy8SVbOKDWTKZP8+
- v/0JRGt/P2i7Lv8unqnOAacoP5YNFzI2Xck47/4Q8RMdcbgdyahoUlI+X
- PQCj9Rrr+509dJ9YR30BE1ebeGAfrOkJxwJ+fKpgWYl0YZHeXNMdg+ff/
- EGo9wEMnfLfmDO26xqqhPFrPwn7zESdORblwOaAJKiPjK9dAZeWHd5Oht
- Nl6Cs8rnl/5w5w4SLpv1NPPoVUc2ac8VuXvnp/YazKX0FNxOZzEFPvc00
- 2hUNubyMXaMq5bIyZPhKqyBP3Yd+YZZoguEq+rs5e+K9JoVAoGYaB/F6A Q==;
-X-CSE-ConnectionGUID: Tj34VSUMTS+Zafbo8x6xUA==
-X-CSE-MsgGUID: qyUTUaZVSp6E58qCprYvVw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871714"
+ bh=hrKpz7VHS4GKvI/oeYcNHPZcZNV9NmqMWJGPgPUXL6A=;
+ b=D8gq/A0gtsio8J2SyQy+BebATkqZOTxLTweqhtrYN6NrUZpYojOj8un1
+ d3YZMVX8//xlo6TmUiv093YolrYze06vA9+ISdojWXk2D8l7GFsDCjFdQ
+ /1+IL4qCLghfn29lOPmIEEhvMe2stqKU3PaFUKABgkZj5PHzUTCuY5rws
+ CC/c/BsHQEF/2bnrBAWc6CI1h3DH3oYZMZeZh1BatOidUKGVWVi/F7RMS
+ rJC2l75KQUVMvLC+dgtGbh7VBmrtVZiagCEHuqNMBlKkjuLvi8G/Rs6IT
+ birvzHvLRx5n6YFhJJYP5jvuvDLP/E5ZVl140E6FW7SqJdnyyFDWeNq4F g==;
+X-CSE-ConnectionGUID: Y2UEs7YMQ6KeSHZmUW7XfA==
+X-CSE-MsgGUID: vKy7B0/eR8WvTQxgIn3juQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871722"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5871714"
+   d="scan'208";a="5871722"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 01:36:50 -0800
-X-CSE-ConnectionGUID: Xdk/b7nlSA6cU9webSUszQ==
-X-CSE-MsgGUID: fYuA4HsJREuhteESSAf4EA==
+ 10 Dec 2026 01:36:52 -0800
+X-CSE-ConnectionGUID: 9U4h+or8Ttmt0FliHmC07g==
+X-CSE-MsgGUID: +VMLKFpeRvmNP21xm8XvCA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15433919"
+   d="scan'208";a="15433925"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:47 -0800
+ by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:50 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
@@ -47,10 +47,10 @@ Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
  Uma Shankar <uma.shankar@intel.com>,
  Pranay Samala <pranay.samala@intel.com>,
  Swati Sharma <swati2.sharma@intel.com>
-Subject: [PATCH v1 6/8] drm/i915/color: Mark plane color for update when the
- plane turns on
-Date: Thu, 10 Dec 2026 14:43:31 +0530
-Message-ID: <20261210091340.1257377-7-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v1 7/8] drm/i915/color: Mark plane color for update when
+ force_black changes
+Date: Thu, 10 Dec 2026 14:43:32 +0530
+Message-ID: <20261210091340.1257377-8-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
 References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
@@ -74,34 +74,36 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A plane that turns on needs its color programmed even if userspace did
-not touch any color property in that commit, so color_mgmt_changed
-alone does not tell when the plane color needs programming.
+When the plane's framebuffer is protected and can't be decrypted,
+force_black loads a zero matrix into the plane CSC and enables it. When
+force_black goes away, the CSC stays enabled if the plane has a CTM, so
+the zero matrix has to be replaced by the CTM, even if the CTM itself
+didn't change.
 
-Set the flag when the plane becomes visible. Don't use the modeset case
-here, as a modeset can still be flagged after the planes are checked.
+Set color_mgmt_changed when force_black differs from the old plane
+state, so that the plane color gets programmed again in that case.
 
 Nothing uses the flag yet, so there is no functional change.
 
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_plane.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/i915/display/intel_plane.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
-index 7ac0146fd0f6..7f29e45f511a 100644
+index 7f29e45f511a..e08be893cff6 100644
 --- a/drivers/gpu/drm/i915/display/intel_plane.c
 +++ b/drivers/gpu/drm/i915/display/intel_plane.c
-@@ -839,6 +839,9 @@ static int intel_plane_atomic_calc_changes(const struct intel_crtc_state *old_cr
+@@ -839,7 +839,8 @@ static int intel_plane_atomic_calc_changes(const struct intel_crtc_state *old_cr
  	turn_off = was_visible && (!visible || mode_changed);
  	turn_on = visible && (!was_visible || mode_changed);
  
-+	if (visible && !was_visible)
-+		new_plane_state->uapi.color_mgmt_changed = true;
-+
+-	if (visible && !was_visible)
++	if ((visible && !was_visible) ||
++	    new_plane_state->force_black != old_plane_state->force_black)
+ 		new_plane_state->uapi.color_mgmt_changed = true;
+ 
  	drm_dbg_atomic(display->drm,
- 		       "[CRTC:%d:%s] with [PLANE:%d:%s] visible %i -> %i, off %i, on %i, ms %i\n",
- 		       crtc->base.base.id, crtc->base.name,
 -- 
 2.50.1
 
