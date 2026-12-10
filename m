@@ -2,40 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797F8606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 19:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63250606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 19:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsHAdx8y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef0xhUvK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3FC1810E542;
-	Thu, 10 Dec 2026 19:44:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2588E112E19;
+	Thu, 10 Dec 2026 19:51:33 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DA4CE10EDC2;
- Thu, 10 Dec 2026 19:43:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DD6E112E19;
+ Thu, 10 Dec 2026 19:51:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5DF6361CF3;
- Thu, 10 Dec 2026 19:43:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5B21F0092B;
- Thu, 10 Dec 2026 19:43:49 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7090360F8B;
+ Thu, 10 Dec 2026 19:51:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA80C1F0092B;
+ Thu, 10 Dec 2026 19:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796931834;
- bh=vr60j/ypfIugk8AlhS4LP6ahqj33KKrMa2TUK8MB07k=;
- h=Date:To:From:Subject:Cc:References:In-Reply-To;
- b=LsHAdx8y2Y9scKz5kaoHQkId5qhpuscMLMFmjM6wzYVZdi2X/CmBpoaUi4vtJrb/B
- qBxoDY1/4bHmdfKIGbZ+UXjvgPhH1YtbWnT0Y1HdY+MDIiZGt633Ym8ZssZIv0+xNz
- dt1c794ftGZTQYALF0pzb2DPCvgx/Q28JTeW+gUIE3ShH7lcW7vxzYgNy99ig3RmKW
- twX1Iw7wGvJw8N0d0UPFfW/29eaAbnuC5t1xTsSHZiC2iFZFuYzeEOu/nsZw6b2cXx
- O4aWwM0DfK3X3XZlK1Pfakl+fvgStBXyb3enk5xQT29GqbjAPeUdHB4DJF7hb/qXyr
- ibbqVbnjfLtXQ==
+ s=k20260515; t=1796932286;
+ bh=LLUs5U6cNA0yp1iWOQC6sg+yKNSNXimBenN+L7hbs7o=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=ef0xhUvKpHk6jaqs4XP0CxpxZoSjTgHCrVjPRs2JGcZ02/OH0NO4l7gc+ZqeLPlpb
+ uCUivX/vLaLpv4RT5ihAiuDfYMkjy35KsqWjM3BlOpy5drqy7ZLRp7ID78dVoUm4Ft
+ vLhQF46UgPoGbBLGA3mvjaJkNhMLTAkRBS3n9GXd0tnVKn+E5R3H0sp2VsRgFEhpWW
+ LjfraLJ7p+wLtphGeodp69sm80toQLXdV7aa3uX+/VJ4Qe5YtT3vZa2k+HI8sDOvKI
+ 2U5ZF3JqaL4GjRWy0f0z6K/ISitoEI7RDXBplVcbRLrfFOP0HtMNQ4ZAfkg0aH4Cni
+ S5imCll/f1TMg==
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 20:43:48 +0100
-Message-Id: <DNHB65UW38P4.R36LQBGNZ2VB@kernel.org>
-To: "Mario Limonciello" <mario.limonciello@amd.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 6/7] drm/nouveau: report the device type
+Date: Thu, 10 Dec 2026 20:51:20 +0100
+Message-Id: <DNHBBXKBY6C3.3OQOKT6ETFN9O@kernel.org>
+Subject: Re: [PATCH v3 0/7] drm: add a generic dev_type sysfs attribute
 Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
  <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
  Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Alex
@@ -50,9 +48,10 @@ Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
  <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
  <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
  <nouveau@lists.freedesktop.org>
+To: "Mario Limonciello" <mario.limonciello@amd.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
 References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
- <20261210-amd-staging-drm-next-v3-6-455f9141ea0b@amd.com>
-In-Reply-To: <20261210-amd-staging-drm-next-v3-6-455f9141ea0b@amd.com>
+In-Reply-To: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,19 +62,22 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu Dec 10, 2026 at 8:35 PM CET, Mario Limonciello wrote:
-> Report whether the device is discrete through the generic dev_type sysfs
-> attribute, using drm_dev_set_dev_type().  Chipset-integrated (IGP) and
-> Tegra (SOC) devices, as reported in the NVIF platform, are integrated.
->
-> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> Acked-by: Christian K=C3=B6nig <christian.koenig@amd.com>
+> Userspace has no generic way to tell whether a DRM device is a
+> discrete or an integrated one.  This series adds a dev_type file on
+> the card, render and accel nodes that reads "integrated" or "discrete",
+> and has amdgpu, i915, xe, radeon, nouveau and amdxdna report it.
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+The series leaves the Rust DRM core code and drivers behind, do you mind ad=
+ding
+it? It should be an argument of drm::Registration::new().
+
+Thanks,
+Danilo
