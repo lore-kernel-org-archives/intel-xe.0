@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD91606A32E
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 22:56:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3e9+JMZ
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2484D606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 22:57:21 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3231B10E71A;
-	Thu, 10 Dec 2026 22:56:15 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D020B10E71A;
- Thu, 10 Dec 2026 22:56:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E3E09612A3;
- Thu, 10 Dec 2026 22:56:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5171F0092B;
- Thu, 10 Dec 2026 22:56:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796943367;
- bh=nDvlHyrPoTSt4/AViG7LolabytZxxWRih8AdLBKwG2M=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=J3e9+JMZnn+QHvQPR+bxucLBV2Pm7AittKu6khtZjrdjsiA8aOaC7QzXN+TqOzxFF
- EQ9cTo+mjy/OgSvfP/JNuZbkid84Dxl1ID9tAXVW4ptJNNJP8+4V3ylYP7MAs/CduG
- yfwSHdvK2BgFk4VE9EIJq43J8DK/n2fyWXy1WbvmEHBmwmue6vA5QBjk0U3jRORIbD
- oeNwpahvQ0iUr1dCtpqHx4sZdjNkNJ37QAi7CG2sWMoqD2FPUin6aK6faVuduV+tfu
- UfkeIzQXt/owZ0NGGSi0VrcOWYrWvvp/kP4GISllgFmPb+2Evyz4OS/LrVYKaXu32E
- gLkOfk0bu5wGA==
-Message-ID: <sashiko-outbox-262182@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe/pm: Skip flat CCS TT eviction for suspend-to-idle
-To: =?utf-8?b?xYF1a2FzeiBTb2JhbGE=?= <lsobala1@gmail.com>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
-References: <20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id DDF0710E3DE;
+	Thu, 10 Dec 2026 22:57:20 +0000 (UTC)
+Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF15E10E3DE;
+ Thu, 10 Dec 2026 22:57:18 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 22:56:07 +0000
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe=3A_Read_the_PMT_te?=
+ =?utf-8?q?lemetry_samples_as_defined_per_GUID_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 22:57:18 -0000
+Message-ID: <179694343877.4063.3530621328764929400@d490b13fa482>
+X-Patchwork-Hint: ignore
+References: <20261210223733.1780862-15-rodrigo.vivi@intel.com>
+In-Reply-To: <20261210223733.1780862-15-rodrigo.vivi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,74 +33,101 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/xe: xe_bo_evict_all_user() skips TT eviction on SR-IOV VF
-  s2idle
---
+== Series Details ==
 
-commit 11a6d60caec00c63239c6122ae48245faf36fe78
-Author: =C5=81ukasz Sobala <lsobala1@gmail.com>
+Series: drm/xe: Read the PMT telemetry samples as defined per GUID (rev3)
+URL   : https://patchwork.freedesktop.org/series/180463/
+State : warning
 
-drm/xe/pm: Skip flat CCS TT eviction for suspend-to-idle
+== Summary ==
 
-This commit passes an s2idle flag into xe_bo_evict_all_user() so that
-integrated GPUs with flat CCS skip evicting user BOs from XE_PL_TT to
-XE_PL_SYSTEM during suspend-to-idle.
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+c593932d3e7102ad0c425e48a633ca82ece28500
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit cb4481f0314462d6199ee533bbbf96116ef3ee2e
+Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Date:   Thu Dec 10 17:37:47 2026 -0500
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo_evict.c b/drivers/gpu/drm/xe/xe_bo_=
-evict.c
-> index 7661fca7f278f..24ad5e6c45221 100644
-> --- a/drivers/gpu/drm/xe/xe_bo_evict.c
-> +++ b/drivers/gpu/drm/xe/xe_bo_evict.c
+    drm/xe/debugfs: Only show the BMG G7 residency where the PMT telemetry has it
+    
+    The G7 residency is only in the third BMG PUNIT telemetry, GUIDs
+    0x1e2f8202 and 0x1e2f8302. On the first two, where the G7 residency is
+    read, the PMT telemetry has ADM_C6_RESIDENCY instead.
+    
+    Leave the G7 residency out of the definition of the first two, and leave
+    out of the residencies in debugfs the ones the telemetry of the device
+    does not have.
+    
+    Behavior change: on BMG with the first or second PUNIT telemetry,
+    dgfx_pkg_residencies no longer has a "Package G7" line, which showed the
+    ADM C6 residency. Nothing changes with the third one.
+    
+    v2 (Rodrigo+LLM):
+     - Log at debug level the residencies the telemetry does not have
+       (Karthik).
+    
+    v3 (Rodrigo+LLM):
+     - Add the Fixes tag (Sashiko).
+    
+    Fixes: 3cc0bce86e68 ("drm/xe/xe_debugfs: Expose G7 package state residency counter through debugfs")
+    Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
+    Reviewed-by: Karthik Poosa <karthik.poosa@intel.com>
+    Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
++ /mt/dim checkpatch 0147b8c90a9488056aa54a6db9f693bb82012cac drm-intel
+df3605d8772b drm/xe/vsec: Move the PMT record IDs of each platform to xe_vsec.h
+3ff3a7341958 drm/xe/vsec: Add xe_pmt_read() to read a PMT telemetry region
+e5fb5e251a81 drm/xe/hwmon: Use xe_pmt_read() for the PMT telemetry
+a3029d6b2955 drm/xe/pcode: Use xe_pmt_read() for the pcode version
+4e771c25c767 drm/xe/debugfs: Use xe_pmt_read() for the residencies
+d7589cd9e1d9 drm/xe/vsec: Remove xe_vsec_get_guid()
+6eff3064653c drm/xe/vsec: Add the PMT telemetry samples per GUID
+-:93: CHECK:MACRO_ARG_REUSE: Macro argument reuse '_size' - possible side-effects?
+#93: FILE: drivers/gpu/drm/xe/xe_vsec.c:806:
++#define XE_PMT_SAMPLE(_id, _size, _lsb, _msb) {					\
++	.sample_id = (_id),							\
++	.size = (_size) + BUILD_BUG_ON_ZERO((_msb) - (_lsb) + 1 != (_size)) +	\
++		BUILD_BUG_ON_ZERO((_msb) >= 64),				\
++	.lsb = (_lsb),								\
++}
 
-[ ... ]
+-:93: CHECK:MACRO_ARG_REUSE: Macro argument reuse '_lsb' - possible side-effects?
+#93: FILE: drivers/gpu/drm/xe/xe_vsec.c:806:
++#define XE_PMT_SAMPLE(_id, _size, _lsb, _msb) {					\
++	.sample_id = (_id),							\
++	.size = (_size) + BUILD_BUG_ON_ZERO((_msb) - (_lsb) + 1 != (_size)) +	\
++		BUILD_BUG_ON_ZERO((_msb) >= 64),				\
++	.lsb = (_lsb),								\
++}
 
-> @@ -130,8 +132,13 @@ int xe_bo_evict_all_user(struct xe_device *xe)
->  		 *
->  		 * This can be further improved by only evicting objects that we know =
-have actually
->  		 * used a compression enabled PAT index.
-> +		 *
-> +		 * During suspend-to-idle all system memory, including stolen memory, =
-keeps its
-> +		 * contents, so the CCS state survives. Evicting there only costs time=
- on suspend
-> +		 * and stalls userspace on resume, when every BO has to be moved back =
-on next use.
->  		 */
-> -		if (mem_type =3D=3D XE_PL_TT && (IS_DGFX(xe) || !xe_device_has_flat_cc=
-s(xe)))
-> +		if (mem_type =3D=3D XE_PL_TT &&
-> +		    (IS_DGFX(xe) || !xe_device_has_flat_ccs(xe) || s2idle))
->  			continue;
+-:93: CHECK:MACRO_ARG_REUSE: Macro argument reuse '_msb' - possible side-effects?
+#93: FILE: drivers/gpu/drm/xe/xe_vsec.c:806:
++#define XE_PMT_SAMPLE(_id, _size, _lsb, _msb) {					\
++	.sample_id = (_id),							\
++	.size = (_size) + BUILD_BUG_ON_ZERO((_msb) - (_lsb) + 1 != (_size)) +	\
++		BUILD_BUG_ON_ZERO((_msb) >= 64),				\
++	.lsb = (_lsb),								\
++}
 
-[Severity: High]
-Can skipping XE_PL_TT eviction during s2idle corrupt compressed user BOs
-in an SR-IOV VF guest?
+total: 0 errors, 0 warnings, 3 checks, 181 lines checked
+cf159b0898aa drm/xe/hwmon: Read the BMG energy and fan PWM as PMT samples
+81eb4776e9ff drm/xe/pcode: Read the pcode version as a PMT sample
+68d93861b160 drm/xe/debugfs: Read the residencies as PMT samples
+7529efd1b7fb drm/xe/vsec: Remove xe_pmt_read()
+643e49094713 drm/xe/hwmon: Do not read the BMG energy where the PMT telemetry has none
+cb4481f03144 drm/xe/debugfs: Only show the BMG G7 residency where the PMT telemetry has it
 
-After xe_bo_evict_all() skips TT eviction, xe_pm_suspend() still runs
-xe_gt_suspend() -> xe_uc_suspend() -> xe_guc_softreset().  On a VF,
-xe_guc_softreset() sends XE_GUC_ACTION_CLIENT_SOFT_RESET, wiping GuC's
-VF state and its registered CCS save/restore contexts.
 
-If the hypervisor pauses and live-migrates the VM during guest s2idle,
-GuC cannot save flat CCS metadata from host stolen memory and the driver
-never evicted the BOs into guest RAM.  After resuming on the destination
-host, those BOs stay in XE_PL_TT with invalid CCS metadata.
-
-Excluding VFs from the s2idle skip (s2idle && !IS_SRIOV_VF(xe)) would
-avoid this regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-xe-s2idle-=
-no-evict-v1-1-96c43a44e590@gmail.com?part=3D1
