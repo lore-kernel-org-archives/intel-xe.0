@@ -2,58 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE4C606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:50:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B9C606A325
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:54:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y074b6X1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+HNWKVA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DAE91112898;
-	Thu, 10 Dec 2026 10:49:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 64EE1112898
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:49:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796899792; x=1828435792;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=jvgDFhsopJIoI3XOLWxV34vHcE3SOcLc8lY4qHOEres=;
- b=Y074b6X1eB1OJoLbmVjHZLLOMV9NF63s+/NYezjUfWpfcIXF68J09tod
- 9UCriPgIL5I3q+WM+Zi/5uwK661nMlEl/XJ4JWT+KDqx/7lfHjrPZCQfu
- XRV+/BcU+UxfMR3slVCnELx/z/2ElvvuiQ1o/N3nnsQ1/ZV6p2a73StEn
- vSI6jF2kGSKGtiHTSVdU3951atJpwfpHyGHkKzSOrIH6+ZKSeiVvZscq4
- jxOC5adVRxLdxueltke9wIWGV2VZqz1ag072LDNbGDe3FBinV1Uz+0TYM
- 9bzeux8SQuXZjq01a1YDm/mjamP71gGXEj1AB61DXWijjFDJn7E/7pLyL A==;
-X-CSE-ConnectionGUID: /rumLsesRrq85EQW8qwJ6Q==
-X-CSE-MsgGUID: P2YPSzRCR9yJK8Gc/K4/6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5801997"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5801997"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:49:52 -0800
-X-CSE-ConnectionGUID: yKv41/zNQDeY7e0RSauIGw==
-X-CSE-MsgGUID: 77CBXyddQ+6jFFqjNjaDzg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15577604"
-Received: from psoham-ms-7e03.iind.intel.com ([10.223.55.64])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:49:50 -0800
-From: Soham Purkait <soham.purkait@intel.com>
-To: intel-xe@lists.freedesktop.org, riana.tauro@intel.com,
- anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
- badal.nilawar@intel.com, raag.jadav@intel.com, rodrigo.vivi@intel.com
-Cc: soham.purkait@intel.com
-Subject: [PATCH v7 2/2] drm/xe/ras: Fail probe if page offline list is full
-Date: Thu, 10 Dec 2026 16:19:36 +0530
-Message-ID: <20261210104933.2728172-6-soham.purkait@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210104933.2728172-4-soham.purkait@intel.com>
-References: <20261210104933.2728172-4-soham.purkait@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC14410E5E1;
+	Thu, 10 Dec 2026 10:54:48 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A6D810E5E1
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:54:41 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B498762084;
+ Thu, 10 Dec 2026 10:54:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597161F0092B;
+ Thu, 10 Dec 2026 10:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796900080;
+ bh=hD6jX9cdzvNTXL79aTCVpaU6VSDVxW1f12kikfJSqg0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=i+HNWKVAPJix8RD05hO36701v5Zca+H5hEzUiw5Fm8+purHqpU62ejRUPithIDOhr
+ c4q9ECyI4MIYyJ003t8iLOVXwQwhNFJiLLAwjvfDKXOttOcqRwrqYmW0Uaz7P1/yb7
+ QNRLOui06fMXeq3c1pkTgyu/6WHQLn5HtQr1I3O5toH766BAQOz6OEtFKhFosXAEq0
+ 8Ct397ygEJMmV1bSMO5KSYlHRiGcnD0Q+fnYZydADDkwD/xq07mDO9xv8ysYr7hjpO
+ uq4cqLYdHYaTAlNx4MkzzB1OiR9x5tTh5TP+NaHjPVeA7RvCazApcupZx9fmMqmWnk
+ zVl9DhGqSS3Tg==
+Message-ID: <sashiko-outbox-260849@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/5] drm/xe/guc_ct: Use atomic logging under
+ ct->fast_lock
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261210100520.2552419-12-mallesh.koujalagi@intel.com>
+References: <20261210100520.2552419-7-mallesh.koujalagi@intel.com>
+ <20261210100520.2552419-12-mallesh.koujalagi@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 10:54:39 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,168 +50,132 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During probe, the driver reads the permanently offlined pages from the
-firmware's offline list. If the list has reached its maximum number of
-entries, the firmware cannot offline any more pages, so further memory
-errors cannot be contained by page offlining.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/xe/guc_ct: GFP_KERNEL CPER allocation under reclaim-primed
+  ct->lock
+- [Medium] drm/xe/guc_ct: GFP_KERNEL allocation in receive_g2h() on
+  WQ_MEM_RECLAIM wq
+- [Medium] drm/xe/guc_ct: series commit order creates sleep-in-atomic
+  bisect window
+--
 
-Fail probe in this case, as manual intervention is required.
+commit f92b7edbaee5be95f81a47a9fbdf0426b4ddb71a
+Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 
-Signed-off-by: Soham Purkait <soham.purkait@intel.com>
----
-v1:
- - Add consistent dmesg. (Riana)
-v2:
- - Fail probe if page offline list is full. (Aravind)
- - Add CPER log. (Riana)
-v3:
- - Check list full only if VRAM page offline is enabled. (sashiko)
- - Fail probe if page offline list is full while processing
-   offline queue. (sashiko)
- - Use common exit path for page offline list full error at probe.
----
- drivers/gpu/drm/xe/xe_ras.c | 60 ++++++++++++++++++++++++++-----------
- 1 file changed, 42 insertions(+), 18 deletions(-)
+drm/xe/guc_ct: Use atomic logging under ct->fast_lock
 
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index 6c93b757a3c2..acdd53297d6e 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -400,10 +400,12 @@ static bool ras_counter_is_valid(struct xe_device *xe, struct xe_ras_error_class
- /*
-  * Fetch and process offline list and queue from firmware via mailbox. @notify_fw controls
-  * whether firmware is notified of the offline/remove action.
-+ *
-+ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
-  */
--static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_t req_size,
--				  void *resp, size_t resp_size,
--				  struct xe_ras_offline_common *common, bool notify_fw)
-+static int process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_t req_size,
-+				 void *resp, size_t resp_size,
-+				 struct xe_ras_offline_common *common, bool notify_fw)
- {
- 	struct xe_sysctrl_mailbox_command command = {0};
- 	struct xe_ras_offline_list_request *list_req;
-@@ -428,14 +430,14 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
- 		if (ret) {
- 			xe_err(xe, "sysctrl: failed to get page offline data %d, cmd=%#x\n", ret,
- 			       cmd);
--			return;
-+			return 0;
- 		}
- 
- 		if (rlen != resp_size) {
- 			xe_err(xe,
- 			       "sysctrl: unexpected page offline response length %zu (expected %zu), cmd=%#x\n",
- 			       rlen, resp_size, cmd);
--			return;
-+			return 0;
- 		}
- 
- 		/* Populate the maximum number of pages from offline list */
-@@ -443,8 +445,18 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
- 			state->max_pages =
- 				((struct xe_ras_offline_list_response *)resp)->max_entries;
- 
-+		if (!total_pages)
-+			total_pages = common->total_pages;
-+
-+		if (list_req && xe_ras_get_enable_vram_page_offline(xe) && state->max_pages &&
-+		    total_pages >= state->max_pages)
-+			goto list_full;
-+
- 		for (i = 0; i < common->pages_returned && i < XE_RAS_NUM_PAGES; i++) {
--			handle_page_offline(xe, common->page_addresses[i], notify_fw);
-+			ret = handle_page_offline(xe, common->page_addresses[i], notify_fw);
-+			if (ret == -ENOSPC)
-+				goto list_full;
-+
- 			/* The pages are already offlined by firmware */
- 			if (!notify_fw) {
- 				index = common->page_addresses[i] >> XE_PTE_SHIFT;
-@@ -460,40 +472,47 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
- 		if (!common->pages_returned)
- 			break;
- 
--		if (!total_pages)
--			total_pages = common->total_pages;
--
- 		if (count > total_pages) {
- 			xe_err(xe, "sysctrl: pages returned %u exceed total pages %u, cmd=%#x\n",
- 			       count, total_pages, cmd);
--			return;
-+			return 0;
- 		}
- 	} while (common->additional_data);
-+
-+	return 0;
-+
-+list_full:
-+	xe_log_err(xe, DEVICE_MEMORY, -ENOSPC, "page offline list is full\n");
-+	return -ENOSPC;
- }
- 
- /*
-  * Retrieve firmware queued pages from warm-retained SRAM during probe. Handle and soft-offline
-  * each page as required.
-+ *
-+ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
-  */
--static void get_offline_queue(struct xe_device *xe)
-+static int get_offline_queue(struct xe_device *xe)
- {
- 	struct xe_ras_offline_common response = {0};
- 
--	process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_QUEUE, NULL, 0, &response,
--			      sizeof(response), &response, true);
-+	return process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_QUEUE, NULL, 0, &response,
-+				     sizeof(response), &response, true);
- }
- 
- /*
-  * Retrieve permanently offlined pages from firmware's non-volatile storage during probe,
-  * allowing the driver to soft-offline them before kernel allocations begin.
-+ *
-+ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
-  */
--static void get_offline_list(struct xe_device *xe)
-+static int get_offline_list(struct xe_device *xe)
- {
- 	struct xe_ras_offline_list_response response = {0};
- 	struct xe_ras_offline_list_request request = {0};
- 
--	process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_LIST, &request, sizeof(request),
--			      &response, sizeof(response), &response.common, false);
-+	return process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_LIST, &request, sizeof(request),
-+				     &response, sizeof(response), &response.common, false);
- }
- 
- static void ras_usp_aer_init(struct xe_device *xe)
-@@ -1565,8 +1584,13 @@ int xe_ras_init(struct xe_device *xe)
- 		return ret;
- 
- 	/* Fetch the offline list before queue to avoid duplication */
--	get_offline_list(xe);
--	get_offline_queue(xe);
-+	ret = get_offline_list(xe);
-+	if (ret == -ENOSPC)
-+		return ret;
-+
-+	ret = get_offline_queue(xe);
-+	if (ret == -ENOSPC)
-+		return ret;
- 
- 	xe_drm_ras_register_retired_pages(xe);
- 
--- 
-2.43.0
+This commit replaces xe_log_err() with xe_log_err_atomic() in four GuC CT
+error paths so CPER records are allocated with GFP_ATOMIC instead of
+GFP_KERNEL.
 
+> Replace xe_log_err() with xe_log_err_atomic() in these paths so CPER
+> records are allocated with GFP_ATOMIC instead of GFP_KERNEL.
+
+[Severity: Medium]
+Does the patch ordering in this series leave a sleeping-in-atomic bisect
+window?
+
+Commit "drm/xe/cper: Add gfp argument to xe_cper_emit()" switches
+xe_log_err() to allocate with GFP_KERNEL before this commit and commit
+"drm/xe/pagefault: Use xe_log_err_atomic() for queue full errors" convert
+the spinlock-held callers.  On intermediate commits, hitting any of these
+ct->fast_lock error paths with has_driver_cper and CONFIG_UEFI_CPER enabled
+sleeps in atomic context.
+
+Moving the caller conversions ahead of commit "drm/xe/cper: Add gfp argument
+to xe_cper_emit()" (right after commit "drm/xe/log: Add xe_log_* logging
+helpers for atomic context") keeps every commit in the series bisectable.
+
+> diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_c=
+t.c
+> index 121955ac4abf9..9c96e94b99d03 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_ct.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_ct.c
+> @@ -889,9 +889,9 @@ static bool h2g_has_room(struct xe_guc_ct *ct, u32 cm=
+d_len)
+> =20
+>  			desc_write(xe, h2g, status, desc_status | GUC_CTB_STATUS_OVERFLOW);
+> =20
+> -			xe_log_err(ct_to_gt(ct), GUC, -EPIPE,
+> -				   "CT: invalid head offset %u >=3D %u)\n",
+> -				   h2g->info.head, h2g->info.size);
+> +			xe_log_err_atomic(ct_to_gt(ct), GUC, -EPIPE,
+> +					  "CT: invalid head offset %u >=3D %u)\n",
+> +					  h2g->info.head, h2g->info.size);
+>  			CT_DEAD(ct, h2g, H2G_HAS_ROOM);
+>  			return false;
+>  		}
+
+[Severity: High]
+Should the remaining xe_log_err() call sites under ct->lock also switch to
+xe_log_err_atomic()?
+
+primelockdep() primes lockdep with fs_reclaim -> ct->lock because memory
+reclaim and dma-fence signaling paths depend on ct->lock.  With
+xe_log_err() now passing GFP_KERNEL to xe_cper_emit(), calling it under
+ct->lock performs GFP_KERNEL allocations in cper_emit_sw_err() and
+cper_record_emit(), inverting the lock order:
+
+CPU0                              CPU1
+----                              ----
+lock(&ct->lock)
+                                  lock(fs_reclaim)
+lock(fs_reclaim)
+                                  lock(&ct->lock)
+
+ *** DEADLOCK ***
+
+CPU0: guc_ct_send_locked() -> xe_log_err() -> xe_cper_emit(..., GFP_KERNEL)
+CPU1: direct reclaim -> dma-fence / TLB invalidation -> ct->lock
+
+This triggers a lockdep circular locking dependency splat and risks a real
+reclaim deadlock when has_driver_cper and CONFIG_UEFI_CPER are enabled.
+
+The unconverted ct->lock-held call sites are guc_ct_send_locked(),
+guc_handle_crash_dump_msg(), guc_handle_exception_msg(), both branches in
+parse_g2h_response(), both branches in parse_g2h_msg(), and
+process_g2h_msg() in xe_guc_ct.c, plus
+xe_guc_exec_queue_reset_failure_handler() in xe_guc_submit.c (called from
+process_g2h_msg()).
+
+[ ... ]
+
+> @@ -2102,7 +2102,7 @@ static void g2h_fast_path(struct xe_guc_ct *ct, u32=
+ *msg, u32 len)
+>  	}
+> =20
+>  	if (ret) {
+> -		xe_log_err(gt, GUC, ret, "CT: G2H action 0x%04x failed\n", action);
+> +		xe_log_err_atomic(gt, GUC, ret, "CT: G2H action 0x%04x failed\n", acti=
+on);
+>  		CT_DEAD(ct, NULL, FAST_G2H);
+>  	}
+>  }
+
+[Severity: Medium]
+Can receive_g2h() deadlock on memory reclaim by calling xe_log_err() on
+ct->g2h_wq?
+
+ct->g2h_wq is an ordered WQ_MEM_RECLAIM workqueue created in
+xe_guc_ct_init_noalloc().  In receive_g2h(), after dropping ct->lock, the
+fatal dequeue error path calls xe_log_err() right before kick_reset(ct).
+
+Under memory pressure, the GFP_KERNEL CPER allocation can enter direct
+reclaim and wait on GPU eviction, TLB invalidation, or dma-fence completion
+that depends on ct->g2h_wq draining G2H messages or kicking the reset.
+Converting receive_g2h() to xe_log_err_atomic() avoids direct reclaim on
+this worker.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100520.2552=
+419-7-mallesh.koujalagi@intel.com?part=3D5
