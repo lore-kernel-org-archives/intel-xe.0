@@ -2,28 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D190606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 08:12:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A470606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 08:14:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i9A6UPVg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26868898F5;
-	Thu, 10 Dec 2026 08:12:39 +0000 (UTC)
-Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F4D0898F5;
- Thu, 10 Dec 2026 08:12:37 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4247178537265717819=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5191E10E15B;
+	Thu, 10 Dec 2026 08:14:18 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9058610E15B;
+ Thu, 10 Dec 2026 08:14:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796890453; x=1828426453;
+ h=from:subject:date:message-id:mime-version:
+ content-transfer-encoding:to:cc;
+ bh=W/8WV3GfRZQwibLiJ+oFprVZtsi2T+hn2LQrhnWamwk=;
+ b=i9A6UPVg1RMx82wi7EO/Jp3Pt4acRuooWQE3dZ4wtLOhJZIyf6+Zq2yl
+ UDP5YSnZHWHIe2jYYKp1BUJOz+RMY7eyUWV/zoUwO8g9kYcicDverbl1m
+ OZ7g58BTm0B2VBK1KVLz6FuaLHRI6hDgB4AZRne05D1aCzuyFeyQh3LPk
+ CvR1CeGxMgEVD4Cji7fIRezzQS+9ilNK2YZkluY1PbUrwoAgYSHovaFt4
+ QinW/6jJKrL9loni5kp6vnCUJVPIOclX4X5ct7ZMvak7aU+vVyZdcsp2T
+ +PwYAIm3q0cvkliCIXDChsOz7LeMkRfEK1S5Zx68ZL7t0P7rfzUhZd2Dw Q==;
+X-CSE-ConnectionGUID: hWQY2jiiS5+rM6jBN2BUpA==
+X-CSE-MsgGUID: 7PgaQpByRfeig+bYL4I8UQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5956538"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5956538"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 00:14:13 -0800
+X-CSE-ConnectionGUID: YZKCY3gnR1O6XJH1GXukSQ==
+X-CSE-MsgGUID: BPanZhuWRGiFI0+QEuyQgQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15478996"
+Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
+ by orviesa006.jf.intel.com with ESMTP; 10 Dec 2026 00:14:10 -0800
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Subject: [PATCH v7 00/13] drm/i915/dp: Add support for the DP symbol based
+ timing generator
+Date: Thu, 10 Dec 2026 13:38:58 +0530
+Message-Id: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/hwmon=3A_Enable_fan_?=
- =?utf-8?q?support_for_CRI_=28rev4=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "aleskxyz" <aleskxyz@gmail.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 08:12:37 -0000
-Message-ID: <179689035744.6518.6285876423265755738@a7b790ad6564>
-X-Patchwork-Hint: ignore
-References: <20261210071917.1714588-1-karthik.poosa@intel.com>
-In-Reply-To: <20261210071917.1714588-1-karthik.poosa@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABteGmsC/4XQwW6DMAwG4Fepcl6mxHGc0NPeY9oBEqeNRqECh
+ FZVvPvSXsaY0I6/JX+/7LsYecg8iuPhLgae85j7rgT3chDhXHcnljmWLEABaQVOzu2nJFSGZLz
+ K8XZp+lZOJxkdBAQAb4lFWb4OnPLXE37/KPmcx6kfbs+eWT+m/5KzlkoGpITcJHIc33I3cfsa+
+ ot4kDOsGb/LQGHQeKyCARsNbBmzZqpdxhSGKgWAgJy02zL4w2iFuwwWJipKTOU0qqstY1cMqF3
+ GFqZJPjnfGHDqD0NrhnYZKow3tsZkg6r1r98sy/INzzPw4x8CAAA=
+X-Change-ID: 20261027-vlk-64036-dp-symbol-tg-d72c4222856e
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org
+Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
+ chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
+ suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
+X-Mailer: b4 0.15-dev
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +69,124 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4247178537265717819==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Xe3p adds a DP link layer (LL) symbol based timing generator, as an
+alternative to the pixel clock based one. It generates the transcoder
+timings in LL symbol cycles instead of pixels, which makes the per-line
+symbol insertion for 8b/10b MST and 128b/132b SST/MST compliant with
+the DP 2.1 hblank symbol cycle count. This reduces the line-to-line
+hblank jitter that some sinks can't handle, and the Min Hblank
+mechanism can't be used together with it.
 
-== Series Details ==
+This series computes the LL symbol HACT/HTOTAL/CHUNK_SIZE and the 128
+bit Data M/N for the symbol based timing generator, programs and enables
+it, and drops the Link M/N ratio limit, which only applies to the pixel
+based timing generator. If the symbol based timing generator can't be
+used (MSO/eDP splitter, timings out of range, Data M/N above 1.0), the
+pixel based one is kept.
 
-Series: drm/xe/hwmon: Enable fan support for CRI (rev4)
-URL   : https://patchwork.freedesktop.org/series/168027/
-State : success
+Patch overview:
+ - Patch 1 factors out the DSC slice count and link bpp lookup, to be
+   shared with the Min Hblank computation.
+ - Patch 2 adds the symbol based timing generator registers.
+ - Patch 3 adds the symbol based timing generator state to the crtc
+   state, with its state dump and state checker comparison.
+ - Patch 4 adds HAS_DP_SYMBOL_TG().
+ - Patch 5 computes the timing generator parameters.
+ - Patch 6 programs and enables the timing generator, including the
+   state readout.
+ - Patch 7 lifts the Link M/N ratio limit when the symbol based timing
+   generator is used.
 
-== Summary ==
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: chaitanya.kumar.borah@intel.com
+Cc: uma.shankar@intel.com
+Cc: suraj.kandpal@intel.com
+To: intel-gfx@lists.freedesktop.org
+To: intel-xe@lists.freedesktop.org
+To: dri-devel@lists.freedesktop.org
 
-CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -> xe-pw-168027v4_BAT
-====================================================
+Bspec: 68922
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+---
+Changes in v7:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v6: https://lore.kernel.org/r/20261126-vlk-64036-dp-symbol-tg-v6-0-835a4f5c0a12@intel.com
 
-Summary
--------
+Changes in v6:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v5: https://lore.kernel.org/r/20261120-vlk-64036-dp-symbol-tg-v5-0-bf8f78b32709@intel.com
 
-  **SUCCESS**
+Changes in v5:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v4: https://lore.kernel.org/r/20261104-vlk-64036-dp-symbol-tg-v4-0-d06fe6c466a9@intel.com
 
-  No regressions found.
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://lore.kernel.org/r/20261029-vlk-64036-dp-symbol-tg-v3-0-69022424ef17@intel.com
 
-  
+Changes in v3:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v2: https://lore.kernel.org/r/20261028-vlk-64036-dp-symbol-tg-v2-0-43849c325d32@intel.com
 
-Participating hosts (15 -> 15)
-------------------------------
+Changes in v2:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v1: https://lore.kernel.org/r/20261027-vlk-64036-dp-symbol-tg-v1-0-c46f4ebf67ed@intel.com
 
-  No changes in participating hosts
+---
+Arun R Murthy (13):
+      drm/i915/dp: Factor out the DSC slice count and link bpp lookup
+      drm/i915/display: Add the DP link layer symbol timing generator registers
+      drm/i915/display: Add the DP symbol timing generator crtc state
+      drm/i915/display: Add HAS_DP_SYMBOL_TG()
+      drm/dp: Add the DPCD definitions of the Rx minimum Hblank
+      drm/i915/dp: Compute the DP symbol based timing generator parameters
+      drm/i915/display: Program the DP symbol based timing generator
+      drm/i915/dp: Don't limit the Link M/N ratio with the symbol timing generator
+      drm/i915/dp: Select the symbol TG Data M/N matching the active PLL
+      drm/i915/dp: Prune the modes not fitting the DP symbol timing generator
+      drm/dp: Add a helper for the DP BW margin overhead
+      drm/i915/dp: Account for the symbol TG in the DP BW calculations
+      drm/i915/dp: Enable the DP symbol TG
 
+ drivers/gpu/drm/display/drm_dp_helper.c            |  86 ++--
+ drivers/gpu/drm/i915/display/intel_audio.c         |  28 +-
+ .../gpu/drm/i915/display/intel_crtc_state_dump.c   |  11 +
+ drivers/gpu/drm/i915/display/intel_ddi.c           |   2 +
+ drivers/gpu/drm/i915/display/intel_display.c       | 125 +++++-
+ drivers/gpu/drm/i915/display/intel_display.h       |   1 +
+ drivers/gpu/drm/i915/display/intel_display_core.h  |   5 +
+ .../gpu/drm/i915/display/intel_display_debugfs.c   |   3 +
+ .../gpu/drm/i915/display/intel_display_device.h    |   1 +
+ drivers/gpu/drm/i915/display/intel_display_regs.h  |  38 ++
+ drivers/gpu/drm/i915/display/intel_display_types.h |  24 +
+ drivers/gpu/drm/i915/display/intel_dp.c            | 493 +++++++++++++++++++--
+ drivers/gpu/drm/i915/display/intel_dp.h            |  25 +-
+ drivers/gpu/drm/i915/display/intel_dp_mst.c        | 119 ++++-
+ drivers/gpu/drm/i915/display/intel_dp_tunnel.c     |   4 +-
+ drivers/gpu/drm/i915/display/intel_dpll_mgr.c      |  31 ++
+ drivers/gpu/drm/i915/display/intel_dpll_mgr.h      |   2 +
+ include/drm/display/drm_dp.h                       |   5 +
+ include/drm/display/drm_dp_helper.h                |   1 +
+ 19 files changed, 894 insertions(+), 110 deletions(-)
+---
+base-commit: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80
+change-id: 20261027-vlk-64036-dp-symbol-tg-d72c4222856e
 
-Changes
--------
+Best regards,
+-- 
+Arun R Murthy <arun.r.murthy@intel.com>
 
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -> xe-pw-168027v4
-
-  IGT_9232: 9232
-  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80
-  xe-pw-168027v4: 168027v4
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-168027v4/index.html
-
---===============4247178537265717819==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/hwmon: Enable fan support for CRI (rev4)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/168027/">https://patchwork.freedesktop.org/series/168027/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-168027v4/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-168027v4/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -&gt; xe-pw-168027v4_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -&gt; xe-pw-168027v4</li>
-</ul>
-<p>IGT_9232: 9232<br />
-  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80<br />
-  xe-pw-168027v4: 168027v4</p>
-
-</body>
-</html>
-
---===============4247178537265717819==--
