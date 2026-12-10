@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8291E606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 05:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA300606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 05:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbFGaBgE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=In/u6Uwm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 472DA10E778;
-	Thu, 10 Dec 2026 05:47:43 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 38D5E10E22A;
- Thu, 10 Dec 2026 05:47:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8EE2710EC44;
+	Thu, 10 Dec 2026 05:50:11 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CDDCB10EC44;
+ Thu, 10 Dec 2026 05:50:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 55CE460E04;
- Thu, 10 Dec 2026 05:47:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73D21F0092B;
- Thu, 10 Dec 2026 05:47:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B2A5A40244;
+ Thu, 10 Dec 2026 05:50:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6C91F0092B;
+ Thu, 10 Dec 2026 05:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796881656;
- bh=uEHlZgPyhu+xvB1jkdERcBHY58FtBpphH4K+HyPbL8M=;
+ s=k20260515; t=1796881805;
+ bh=xJQ8KTS3+nHvbHrplhHaN2tKc3FXEnhskgTw0OVJWnw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=fbFGaBgEsVgAOhcsoO3ck0tC+kdXYQaEoqbPsD6TzBYlKphn/kYnw49+FzME2Pi1Y
- lGBrlfIcNJa//XNVDhiWtLaKcVWVQA4Zo1mBpmbBFPk+jPEz8cqLQjcetbcHuvOyAI
- jQqhINwYT0v10IuRYhGtaNttR1Jb5ue5rdRexUeJx1N5G8fd/qPRlWfdIrkKMupcdq
- EtjQLmiFfn1dt/lSqYDVpExjSAsuQiK9+ZtKwCshIayyn9hpx3wTdXKvzeFYEm8XdC
- BLAChtsqsi1PlzI0pvtYhNyEaJOybj1vfKlrHBdf2nDg/e7PDHw+Rmx6NEgLdS28vq
- hS5+gp9ykV6hw==
-Message-ID: <sashiko-outbox-260275@kernel.org>
+ b=In/u6Uwm8B3Hkx+YH8IYaCFUwfBC6LQPr8qhGFhAVdwbuVpYMLzq+lWz/iA81z2yp
+ zqu+amJcocTZUlcqj3nqmCZuNg4d0thP3acHerwuhgfAwurp+jlwLAm30ScRo6pHtS
+ 22QmEnoE6MIMlL9fYQVtg/swQulZhDh3zOq3IDrEmHJFeQS3DAyNvzQfjtETZUMHlI
+ 5MkaRhtOHhEn72I9OsJjmvjH2c0Q59VUTF3FxhYOd+TAoxpLza88FsS5+Ro8AyYoB5
+ Oskfz9r2b2PlzRxrPYRqp3aETBzuZFeUBTKiw5DqPbv8DFAxqaPmmMZxOWIEyEaDaO
+ MA0tmojGZbK8Q==
+Message-ID: <sashiko-outbox-260279@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 15/17] drm/i915/dp: Apply link training fallback to
- the whole tile group
+Subject: Re: [PATCH v7 12/17] drm/i915/pipelock: Compute pipelock groups for
+ DP tiled displays
 To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210051705.3694851-16-suraj.kandpal@intel.com>
+In-Reply-To: <20261210051705.3694851-13-suraj.kandpal@intel.com>
 References: <20261210051705.3694851-1-suraj.kandpal@intel.com>
- <20261210051705.3694851-16-suraj.kandpal@intel.com>
+ <20261210051705.3694851-13-suraj.kandpal@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 05:47:35 +0000
+Date: Thu, 10 Dec 2026 05:50:05 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,188 +59,240 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/i915/dp: pass-1 retry uevent races with pass-2 sync-group
-  retries
-- [Medium] drm/i915/dp: Missing DP type check in
-  intel_dp_queue_sync_group_retries()
-- [Low] drm/i915/dp: intel_dp_tile_group_fallback() copies max_limits
-  verbatim
+- [Medium] drm/i915: intel_ddi_compute_config() connects idle TC PHY on
+  TEST_ONLY checks
+- [Medium] drm/i915/pipelock: stale TC mode in
+  intel_tc_port_link_in_tbt_alt_mode()
+- [Medium] drm/i915/pipelock: TOCTOU between cached tbt_alt_mode and
+  live TC PLL
+- [Medium] drm/i915/pipelock: intel_pipelock_compatible() ignores VSC
+  colorimetry SDP
+- [Medium] drm/i915/pipelock: non-modeset sibling CRTCs included in
+  pipelock group
 --
 
-commit 9a100ef4336151ce166467a2fab926e745d9fb56
+commit 7585eda0c76d0ef5775b82ec0fb91b6b0de40b00
 Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/i915/dp: Apply link training fallback to the whole tile group
+drm/i915/pipelock: Compute pipelock groups for DP tiled displays
 
-This commit propagates a failing tile's link training fallback limits to
-the other tiles in its sync group during an atomic commit, and queues
-modeset retries for peers whose active link configuration exceeds the new
-limits after both enable passes complete.
+This commit computes pipelock sync groups for DP tiled displays on
+HAS_PIPELOCK() platforms, checking tile compatibility including Type-C
+TBT-alt mode and port PLL state, and disabling PSR, Panel Replay, and
+LOBF for pipelocked CRTCs.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b329a69..cb14998800a27 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -1984,6 +1984,103 @@ int intel_dp_get_link_train_fallback_values(struc=
-t intel_dp *intel_dp,
+> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i=
+915/display/intel_ddi.c
+> index 393a3ed79160b..36aab8ff87df9 100644
+> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
+> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
 
 [ ... ]
 
-> +	/*
-> +	 * TODO: The failing tile's limits are copied as they are, since all
-> +	 * the tiles of a monitor advertise the same link caps. Once sync groups
-> +	 * span links with different caps, take each tile's own caps into
-> +	 * account: pick the lowest limits in fallback order, cap the rate to
-> +	 * what each tile supports, and handle more than one tile failing in
-> +	 * the same commit.
-> +	 */
-> +	intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits=
-);
-> +
-> +	for_each_new_intel_connector_in_state(state, iter, conn_state, i) {
-> +		struct intel_crtc *iter_crtc =3D to_intel_crtc(conn_state->base.crtc);
-> +		const struct intel_crtc_state *iter_crtc_state;
-> +		struct intel_dp *iter_dp;
-> +
-> +		if (iter =3D=3D connector || !iter_crtc)
-> +			continue;
-> +
-> +		iter_crtc_state =3D intel_atomic_get_new_crtc_state(state, iter_crtc);
-> +		if (!iter_crtc_state || !intel_crtc_in_sync_group(iter_crtc_state) ||
-> +		    sync_group_primary(iter_crtc_state) !=3D primary)
-> +			continue;
-> +
-> +		iter_dp =3D intel_attached_dp(iter);
-> +
-> +		if (!intel_dp_link_caps_set_max_limits(iter_dp->link.caps, &max_link_l=
-imits))
-
-[Severity: Low]
-Can copying max_link_limits verbatim here store an unsupported rate or
-overwrite a stricter limit?
-
-intel_dp->link.caps tracks common link caps rather than just sink DPCD
-caps, and crtcs_port_sync_compatible() already allows port sync across
-ports with different source caps (such as a C10 PHY capped at 810000 kHz
-paired with a C20 PHY up to 2000000 kHz on MTL/LNL) whenever the active
-crtc_state parameters match.
-
-Because max_link_limits_valid() does not validate max_link_limits->rate
-against the target port's supported rates, a higher-cap tile falling back
-across a lane-count step (for example 4x162000 to 2x2000000) stores an
-unsupported rate in the peer's max_limits, which is then exposed via
-i915_dp_max_link_rate debugfs and accepted by intel_dp_link_params_valid()
-during DP link-training autotest.
-
-If both tiles fail link training in the same commit, Pass 2 also calls
-intel_dp_link_caps_reset_max_limits() in
-intel_dp_get_link_train_fallback_values(), selects the higher-cap tile's
-fallback rate, and overwrites Pass 1's stricter limit upwards on both
-tiles.
-
-[ ... ]
-
-> +void intel_dp_queue_sync_group_retries(struct intel_atomic_state *state)
-> +{
-> +	struct intel_digital_connector_state *conn_state;
-> +	struct intel_connector *connector;
-> +	int i;
-> +
-> +	for_each_new_intel_connector_in_state(state, connector, conn_state, i) {
-> +		struct intel_crtc *crtc =3D to_intel_crtc(conn_state->base.crtc);
-> +		const struct intel_crtc_state *crtc_state;
-> +		struct intel_dp_link_config max_link_limits;
-> +		struct intel_dp *intel_dp;
-> +
-> +		if (!crtc)
-> +			continue;
-> +
-> +		crtc_state =3D intel_atomic_get_new_crtc_state(state, crtc);
-> +		if (!intel_crtc_needs_modeset(crtc_state) ||
-> +		    !intel_crtc_in_sync_group(crtc_state))
-> +			continue;
-> +
-> +		intel_dp =3D intel_attached_dp(connector);
-> +		intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limit=
-s);
-
-[Severity: Medium]
-Can intel_attached_dp(connector) dereference a NULL intel_dp->link.caps
-here if a synced CRTC drives an HDMI output?
-
-intel_ddi_get_config() calls bdw_get_trans_port_sync_config() for all DDI
-outputs including HDMI, so if firmware boots with port sync or pipelock
-enabled on an HDMI DDI port and a commit triggers
-intel_modeset_all_pipes_late() (for example due to a CDCLK change), the
-HDMI connector enters skl_commit_modeset_enables() with both
-intel_crtc_needs_modeset() and intel_crtc_in_sync_group() true.
-
-On an HDMI-only DDI port, intel_ddi_init() never initializes
-dig_port->dp.link.caps, so intel_dp_link_caps_get_max_limits() causes a
-NULL pointer dereference; on a dual-mode DDI port it reads unrelated DP
-link caps and can queue a spurious retry.  intel_dp_tile_group_fallback()
-has the same missing DP check on iter.
-
-Skipping non-DP CRTCs (for example via !intel_crtc_has_dp_encoder()) in
-both helpers would prevent touching non-DP connectors.
-
-[ ... ]
-
-> @@ -2003,6 +2100,8 @@ static bool intel_dp_schedule_fallback_link_trainin=
-g(struct intel_atomic_state *
->  		return false;
->  	}
+> @@ -4607,6 +4608,11 @@ static int intel_ddi_compute_config(struct intel_a=
+tomic_state *state,
+>  	if (ret)
+>  		return ret;
 > =20
-> +	intel_dp_tile_group_fallback(state, intel_dp, crtc_state);
+> +	if (intel_pipelock_connector_possible(to_intel_connector(conn_state->co=
+nnector)))
+> +		pipe_config->pipelock.tbt_alt_mode =3D
+> +			intel_tc_port_link_in_tbt_alt_mode(enc_to_dig_port(encoder),
+> +							   pipe_config->lane_count);
 > +
->  	/* Schedule a Hotplug Uevent to userspace to start modeset */
->  	intel_dp_queue_modeset_retry_for_link(state, encoder, crtc_state);
+>  	if (display->platform.haswell && crtc->pipe =3D=3D PIPE_A &&
+>  	    pipe_config->cpu_transcoder =3D=3D TRANSCODER_EDP)
+>  		pipe_config->pfit.force_thru =3D
 
 [Severity: Medium]
-Does queuing the failing tile's retry here race with Pass 2 and
-intel_dp_queue_sync_group_retries()?
+Can calling intel_tc_port_link_in_tbt_alt_mode() from
+intel_ddi_compute_config() mutate live Type-C PHY and power state during
+DRM_MODE_ATOMIC_TEST_ONLY or failed atomic checks?
 
-On a non-blocking atomic modeset, mode_config.mutex is already released
-when skl_commit_modeset_enables() runs, and
-intel_connector_modeset_retry_work_fn() does not wait for hw_done before
-setting DRM_MODE_LINK_STATUS_BAD and sending the hotplug uevent:
+When the port is idle (!tc->link_refcount), __intel_tc_port_lock() calls
+intel_tc_port_update_mode() -> intel_tc_port_reset_mode(), which flushes
+async display power work, blocks TC-cold, enables TCSS power, and takes
+XELPDP_TC_PHY_OWNERSHIP.  intel_tc_port_unlock() then queues
+disconnect_phy_work for 1000 ms, keeping the idle PHY display-owned and
+TC-cold blocked for a second even though nothing was committed.
 
-wq.modeset (commit_tail)            wq.unordered / userspace
-skl_commit_modeset_enables()
-  Pass 1: intel_enable_crtc(tile1)
-    ...
-    intel_dp_tile_group_fallback()
-    intel_dp_queue_modeset_retry_for_link(tile1)
-  intel_crtc_wait_for_next_vblank()
-                                    intel_connector_modeset_retry_work_fn()
-                                      set tile1 link_status =3D BAD
-                                      send hotplug uevent
-                                    userspace probes connectors:
-                                      sees tile2 link_status =3D GOOD
-                                      <-- skips revalidating tile2
-  Pass 2: intel_enable_crtc(tile2)
-  intel_dp_queue_sync_group_retries()
-    queue tile2 modeset_retry_work
+[ ... ]
 
-Userspace woken by tile1's uevent can see tile2 still marked
-DRM_MODE_LINK_STATUS_GOOD and skip revalidating tile2's mode, causing the
-recovery modeset to fail with -EINVAL if tile2's mode no longer fits the
-lowered max_link_limits.
+> @@ -4699,9 +4705,18 @@ intel_ddi_port_sync_transcoder_mask(struct intel_a=
+tomic_state *state,
+>  		if (!crtcs_port_sync_compatible(ref_crtc_state,
+>  						crtc_state))
+>  			continue;
+> +
+> +		if (HAS_PIPELOCK(display) &&
+> +		    (!intel_pipelock_possible(crtc_state, to_intel_connector(connector=
+)) ||
+> +		     !intel_pipelock_compatible(ref_crtc_state, crtc_state)))
+> +			continue;
+> +
+>  		transcoder_mask |=3D BIT(crtc_state->cpu_transcoder);
+>  	}
 
-Because intel_dp_queue_sync_group_retries() does not flush the queued
-peer work before drm_atomic_helper_commit_hw_done() and
-intel_connector_modeset_retry_work_fn() does not check
-intel_dp->needs_modeset_retry, delayed peer work can also run after a
-recovery commit succeeds and overwrite tile2's link status back to
-DRM_MODE_LINK_STATUS_BAD.
+[Severity: Medium]
+Can intel_ddi_port_sync_transcoder_mask() include a sibling tile CRTC
+that is not undergoing a modeset (!intel_crtc_needs_modeset(crtc_state))?
 
-Deferring intel_dp_queue_modeset_retry_for_link() to
-intel_dp_queue_sync_group_retries() when intel_crtc_in_sync_group() is
-true would eliminate the Pass-1 vs Pass-2 split uevent window.
+If a sibling tile connector is already in the atomic state without
+needing a modeset and a DP tunnel bandwidth reduction
+(__intel_link_bw_reduce_bpp() -> intel_modeset_pipes_in_mask_early())
+forces a modeset on only one tile after drm_atomic_helper_check_modeset()
+has finished, the sibling skips both intel_modeset_pipe_config() and
+intel_modeset_pipe_config_late().
+
+Without running compute_config, pipelock.tbt_alt_mode on the sibling can
+be stale or false (selecting the wrong icl_port_dplls[] slot in
+pipelock_dpll_hw_state()), and including the sibling creates a one-sided
+pipelock group where only the modesetting CRTC updates its sync group,
+pipelock, and PSR/Panel Replay/LOBF state.  Should this loop skip CRTCs
+that do not need a modeset (or force a modeset on the sibling tiles)?
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index ef8a12440733b..6edd26117b530 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
+
+[ ... ]
+
+> +bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state=
+1,
+> +			       const struct intel_crtc_state *crtc_state2)
+> +{
+> +	struct intel_display *display =3D to_intel_display(crtc_state1);
+> +	/* The VSC SDP is recomputed after panel replay is turned off. */
+> +	u32 infoframes_mask =3D ~intel_hdmi_infoframe_enable(DP_SDP_VSC);
+> +
+> +	/*
+> +	 * TODO: DSC is enabled per tile, based on the bandwidth of its own
+> +	 * link. Enable it on all the tiles if one of them needs it, instead
+> +	 * of not locking tiles that differ.
+> +	 */
+> +	return crtc_state1->pipelock.tbt_alt_mode =3D=3D crtc_state2->pipelock.=
+tbt_alt_mode &&
+> +		crtc_state1->dsc.compression_enable =3D=3D crtc_state2->dsc.compressio=
+n_enable &&
+> +		crtc_state1->pipe_bpp =3D=3D crtc_state2->pipe_bpp &&
+> +		crtc_state1->set_context_latency =3D=3D crtc_state2->set_context_laten=
+cy &&
+> +		crtc_state1->vrr.enable =3D=3D crtc_state2->vrr.enable &&
+> +		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
+> +		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
+> +		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
+> +		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
+> +		(crtc_state1->infoframes.enable & infoframes_mask) =3D=3D
+> +		(crtc_state2->infoframes.enable & infoframes_mask) &&
+> +		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state=
+1),
+> +					    pipelock_dpll_hw_state(crtc_state2));
+> +}
+
+[Severity: Medium]
+Does masking out DP_SDP_VSC here allow pipelocking tiles with mismatched
+VSC colorimetry SDPs?
+
+intel_dp_compute_config_late() clears and recomputes DP_SDP_VSC per tile
+after Panel Replay is disabled, re-enabling it whenever
+intel_dp_needs_vsc_colorimetry() is true (which depends on per-connector
+conn_state->colorspace and intel_dp->colorimetry_support).  Group
+compatibility is not re-checked afterward, so one tile can transmit a
+colorimetry VSC SDP and set DP_MSA_MISC_COLOR_VSC_SDP while the other
+does not, violating the same-SDP requirement documented in
+DOC: Transcoder Pipelock.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i9=
+15/display/intel_tc.c
+> index f878494bcb388..a374829bf229f 100644
+> --- a/drivers/gpu/drm/i915/display/intel_tc.c
+> +++ b/drivers/gpu/drm/i915/display/intel_tc.c
+> @@ -1936,6 +1936,32 @@ void intel_tc_port_unlock(struct intel_digital_por=
+t *dig_port)
+>  	mutex_unlock(&tc->lock);
+>  }
+> =20
+> +/**
+> + * intel_tc_port_link_in_tbt_alt_mode - check if a link enabled on the p=
+ort uses TBT-alt mode
+> + * @dig_port: digital port
+> + * @required_lanes: lanes the link needs
+> + *
+> + * Unlike intel_tc_port_in_tbt_alt_mode() this returns the mode a link e=
+nabled
+> + * now would use. An idle PHY gets connected in that mode, the same way =
+as when
+> + * enabling the link. With a link held, the PHY only switches to the tar=
+get mode
+> + * when the link gets re-enabled, so return the target mode then.
+> + */
+> +bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_p=
+ort,
+> +					int required_lanes)
+> +{
+> +	struct intel_tc_port *tc =3D to_tc_port(dig_port);
+> +	enum tc_port_mode mode;
+> +
+> +	if (!intel_encoder_is_tc(&dig_port->base))
+> +		return false;
+> +
+> +	__intel_tc_port_lock(tc, required_lanes);
+> +	mode =3D tc->link_refcount ? tc_phy_get_target_mode(tc) : tc->mode;
+
+[Severity: Medium]
+Can intel_tc_port_link_in_tbt_alt_mode() predict DP-alt mode when the
+commit-time intel_tc_port_get_link() will fall back to TC_PORT_TBT_ALT?
+
+When tc->link_refcount is non-zero (for example, a port currently active
+in TC_PORT_TBT_ALT where get_max_lane_count() returns 4),
+tc_phy_get_target_mode(tc) only checks live HPD and ignores
+required_lanes.  If the live DP-alt sink only supports 2 lanes while
+compute_config picks 4 lanes, this returns false (DP-alt), but at commit
+time intel_tc_port_get_link() fails tc_phy_verify_legacy_or_dp_alt_mode()
+and tc_phy_connect() falls back to TC_PORT_TBT_ALT, leaving the tile on
+the TBT PLL while its pipelocked partner runs off a native PHY PLL.
+
+The same mismatch can happen when tc->link_refcount is 0 and the PHY is
+still connected in TC_PORT_DP_ALT from an earlier 1-lane AUX lock, since
+intel_tc_port_update_mode() skips lane verification when tc->mode already
+matches the target mode.
+
+> +	intel_tc_port_unlock(dig_port);
+> +
+> +	return mode =3D=3D TC_PORT_TBT_ALT;
+> +}
+
+[Severity: Medium]
+Does releasing tc->lock without pinning tc->link_refcount leave a TOCTOU
+race between caching pipelock.tbt_alt_mode and enabling the link?
+
+CPU0 (atomic check / commit)          Type-C HPD / PHY event
+intel_ddi_compute_config()
+  intel_tc_port_link_in_tbt_alt_mode()
+    __intel_tc_port_lock()
+    intel_tc_port_unlock()
+  pipelock.tbt_alt_mode =3D false
+intel_ddi_compute_config_late()
+  pipelock.enable =3D true
+                                      DP-alt disconnect / TCSS fallback
+intel_ddi_pre_pll_enable()
+  intel_tc_port_get_link()
+    tc_phy_connect() -> TC_PORT_TBT_ALT
+  intel_ddi_update_active_dpll()      <-- switches tile to TBT PLL
+intel_ddi_enable_transcoder_func()
+  write TRANS_DDI_FUNC_CTL2           <-- GENLOCK_ENABLE on mismatched PLL
+
+Because pipelock.enable is frozen during atomic check and
+intel_ddi_update_active_dpll() switches the active DPLL from the live
+Type-C mode at commit time, one tile can run off the TBT PLL while its
+pipelocked partner runs off a PHY PLL, risking timing generator sync
+failure or stalled secondary vblanks without being caught by
+intel_tc_port_link_needs_reset() or state verification.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210051705.3694=
-851-1-suraj.kandpal@intel.com?part=3D15
+851-1-suraj.kandpal@intel.com?part=3D12
