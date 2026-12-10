@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C19606A32D
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 13:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF24606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 13:16:11 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1906E112AA3;
-	Thu, 10 Dec 2026 13:14:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E71B112AA3;
+	Thu, 10 Dec 2026 13:16:11 +0000 (UTC)
 Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2B09112AA3;
- Thu, 10 Dec 2026 13:14:02 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8224290629775802786=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 629C3112AA3;
+ Thu, 10 Dec 2026 13:16:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915=3A_override_LT=27s?=
- =?utf-8?q?_default_Vswing_/_Pre-emphasis_when_requested?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe/guc=3A_Fix_engine_?=
+ =?utf-8?q?activity_counters_across_VF_mode_switches_=28rev3=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: =?utf-8?q?Micha=C5=82_Grzelak?= <michal.grzelak@linux.intel.com>
+To: "Marcin Bernatowicz" <marcin.bernatowicz@linux.intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 13:14:02 -0000
-Message-ID: <179690844292.300.3336650605729146181@d490b13fa482>
+Date: Thu, 10 Dec 2026 13:16:10 -0000
+Message-ID: <179690857039.300.7879051789051364282@d490b13fa482>
 X-Patchwork-Hint: ignore
-References: <20261210102308.2556779-1-michal.grzelak@linux.intel.com>
-In-Reply-To: <20261210102308.2556779-1-michal.grzelak@linux.intel.com>
+References: <20261210102727.3389940-1-marcin.bernatowicz@linux.intel.com>
+In-Reply-To: <20261210102727.3389940-1-marcin.bernatowicz@linux.intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,108 +35,61 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8224290629775802786==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/i915: override LT's default Vswing / Pre-emphasis when requested
-URL   : https://patchwork.freedesktop.org/series/181113/
-State : success
+Series: drm/xe/guc: Fix engine activity counters across VF mode switches (rev3)
+URL   : https://patchwork.freedesktop.org/series/180974/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6336-f055ffb5a80087df29113c38075a2dbfb29a8b34_BAT -> xe-pw-181113v1_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+c593932d3e7102ad0c425e48a633ca82ece28500
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit fe2fd7eca2d6d18195b0f946ee57bab5d4c8eb35
+Author: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
+Date:   Thu Dec 10 11:27:26 2026 +0100
 
-Summary
--------
+    drm/xe/guc: Test engine activity source selection and cache reset
+    
+    Add KUnit tests for the per-source engine activity caches:
+    
+     - the cache and buffer are selected together: the device source is
+       used only for function 0 with no function buffer registered, the
+       function source otherwise, and switching back restores the untouched
+       device cache;
+     - a VF without an entry in the function buffer is not read from it,
+       also when only some of the VFs are enabled;
+     - the cache reset done when a function buffer is registered clears the
+       raw caches of an engine (cached GuC records, change numbers, running
+       state, quanta remainder), so a recycled change number cannot hide an
+       update of the new buffer. It keeps the accumulated total and quanta
+       monotonic, including the in-flight estimate already reported, and
+       keeps the TSC frequency.
+    
+    Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
+    Cc: Riana Tauro <riana.tauro@intel.com>
+    Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
++ /mt/dim checkpatch d283e0ec022a6dc9456e77b3319ff6d2bd1121b7 drm-intel
+070c585ec8de drm/xe/guc: Serialize engine activity reads with function buffer changes
+01a10835b2cf drm/xe/guc: Use separate engine activity caches per counter source
+fe2fd7eca2d6 drm/xe/guc: Test engine activity source selection and cache reset
+-:27: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#27: 
+new file mode 100644
 
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 14)
-------------------------------
-
-  Missing    (1): bat-nvls-1 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6336-f055ffb5a80087df29113c38075a2dbfb29a8b34 -> xe-pw-181113v1
-
-  IGT_9232: 9232
-  xe-6336-f055ffb5a80087df29113c38075a2dbfb29a8b34: f055ffb5a80087df29113c38075a2dbfb29a8b34
-  xe-pw-181113v1: 181113v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181113v1/index.html
-
---===============8224290629775802786==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+total: 0 errors, 1 warnings, 0 checks, 129 lines checked
 
 
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915: override LT&#x27;s default Vswing / Pre-emphasis when requested</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181113/">https://patchwork.freedesktop.org/series/181113/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181113v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181113v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6336-f055ffb5a80087df29113c38075a2dbfb29a8b34_BAT -&gt; xe-pw-181113v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 14)</h2>
-<p>Missing    (1): bat-nvls-1 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6336-f055ffb5a80087df29113c38075a2dbfb29a8b34 -&gt; xe-pw-181113v1</li>
-</ul>
-<p>IGT_9232: 9232<br />
-  xe-6336-f055ffb5a80087df29113c38075a2dbfb29a8b34: f055ffb5a80087df29113c38075a2dbfb29a8b34<br />
-  xe-pw-181113v1: 181113v1</p>
-
-</body>
-</html>
-
---===============8224290629775802786==--
