@@ -2,44 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165CF606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9161606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=au2XpFeo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zn7peChr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFFAE1129D5;
-	Thu, 10 Dec 2026 10:26:02 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B8D21129D5
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:25:55 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 49A2A6209B;
- Thu, 10 Dec 2026 10:25:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B861F00936;
- Thu, 10 Dec 2026 10:25:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796898354;
- bh=aAcq9gMnphJFcQau8DF2/Nhk2HP4dte15oyJcEovZbU=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=au2XpFeo3eHAw1y1kxxI6YQO2Zp4IPhrkpSct4+oxCmAAVDku0AiHfPn6U2BQUki7
- BKXvNomZG9ZjNqm+qpy80B6t36HIK/h0vDH2FXf18p/eEBf+hw4M3rzpx+f0lS59Sv
- etGDB3LTeA9Th2iNGCQ11CnI/D+AA5Hp/BLEVm5XopumNHJ/jZH7Ii5UHXg7ye4VPn
- 14ggg3uw679WsVn1W6qG16DB8TYX/+tDCX58YdAgTjz0znOZWwampJBlqSYVxHvRXh
- eQzmOXHKdOWwPmMtLxMeaIV3N4OOTO0yQNDpzW1zqZyXj5FuUGqdhfgzbRI9ov1YJA
- 5w07I+6ko28dw==
-Message-ID: <sashiko-outbox-260804@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/5] drm/xe/cper: Add gfp argument to xe_cper_emit()
-To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210100520.2552419-9-mallesh.koujalagi@intel.com>
-References: <20261210100520.2552419-7-mallesh.koujalagi@intel.com>
- <20261210100520.2552419-9-mallesh.koujalagi@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C864112864;
+	Thu, 10 Dec 2026 10:27:39 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B1FEE11223E
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796898453; x=1828434453;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=AoilAVbMd+Ev3VICJlmP8h3F68nLvoYQLeefmOhH7C0=;
+ b=Zn7peChrTkJ9DzrhytAnSIrkqXmw6I6zMMCaIHER+O0qzYHtQuW7tJtW
+ /4vcBWKZSsv0U9xM61SO9vtejpDg/qrMWqVYc0whgf1/ITtdPrb7Oq1Gb
+ OThwLxau5pEqZ4JR/2hBbEtlCoYwyJE0VzcytcveRTPMtasADW8kTzUBT
+ kPnkMAo06RRX4QMnvAPeT73MxT/6XbwUFTC4YUTPfuVQqB/s91ftwlgLW
+ WV6C9MbHEaRQ1kgspUf88GlCVjajYLZ+L/F0Q0MjnEB5/Pu2WkkI8k2pg
+ QTWqWUk4j5hDvU9F6Jsu5Z95HI5rpoujS9biafqx13Z0ntcVZIto1JJbN w==;
+X-CSE-ConnectionGUID: Sti0M9GbT5O5imJcq2fvkw==
+X-CSE-MsgGUID: B6Ed2ZJyQm2MU0X1DnldVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="364126"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="364126"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 02:27:33 -0800
+X-CSE-ConnectionGUID: MnyBNLUZTJ+cTrb5ylgOSw==
+X-CSE-MsgGUID: S4xvXCyVTbuI50L7flHM3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15446407"
+Received: from mbernato-desk2.igk.intel.com (HELO localhost) ([172.28.180.49])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 02:27:31 -0800
+From: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: riana.tauro@intel.com,
+	umesh.nerlige.ramappa@intel.com
+Subject: [PATCH v3 0/3] drm/xe/guc: Fix engine activity counters across VF
+ mode switches
+Date: Thu, 10 Dec 2026 11:27:23 +0100
+Message-ID: <20261210102727.3389940-1-marcin.bernatowicz@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:25:53 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,100 +61,81 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/xe/cper: GFP_KERNEL allocation in log_emit_cper() breaks
-  atomic callers
-- [High] drm/xe/cper: GFP_KERNEL in log_emit_cper() inverts fs_reclaim
-  and ct->lock
---
+From: Marcin Bernatowicz <marcin.bernatowicz@intel.com>
 
-commit 6c658af4fedc8ca5db2dd1411c4e1b79d759a6af
-Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+Engine active/total ticks are exposed through the Xe PMU. With no VFs
+enabled, function 0 reads the device-wide GuC activity buffer. With VFs
+enabled, it reads the PF entry of the per-function buffer. These are
+independent cumulative counters, but both are cached in the same
+software slot, so a delta can be computed across the two sources. On
+PTL, a cached device count of 38515173 ticks followed by a PF count of
+42394497 ticks produced a delta of 3879324 ticks, and a PF active/total
+ratio of 0.0909 despite equal throughput.
 
-drm/xe/cper: Add gfp argument to xe_cper_emit()
+The series is split in three:
 
-This commit adds a gfp_t parameter to xe_cper_emit() and
-xe_cper_emit_counter() so sleepable callers can allocate CPER records with
-GFP_KERNEL while atomic callers use GFP_ATOMIC.
+ 1. Serialize reads with function buffer changes. This is independent
+    of the cache problem and fixes existing races: num_functions is
+    published before the buffer is allocated (NULL bo for a concurrent
+    read), the buffer is freed before num_functions is cleared (use
+    after free), and a VF id read with VFs disabled goes through the
+    device buffer.
 
-[ ... ]
+ 2. Give the device-wide source its own cache and reset the function
+    caches whenever the function buffer is registered, as that starts a
+    new counter epoch.
 
-> diff --git a/drivers/gpu/drm/xe/xe_log.c b/drivers/gpu/drm/xe/xe_log.c
-> index 78c114754daa2..be15dd47e7c20 100644
-> --- a/drivers/gpu/drm/xe/xe_log.c
-> +++ b/drivers/gpu/drm/xe/xe_log.c
-> @@ -22,7 +22,7 @@ static void log_emit_cper(struct pci_dev *pdev, int cpe=
-r_sev, enum xe_sigid sigi
->  				   component, location, data, len, vaf);
-> =20
->  	xe_cper_emit(xe_any_to_xe(pdev), cper_sev, sigid,
-> -		     component, location, data, len, vaf);
-> +		     component, location, data, len, vaf, GFP_KERNEL);
->  }
+ 3. KUnit tests for the source/cache selection and the cache reset.
 
-[Severity: High]
-Can passing GFP_KERNEL here sleep in atomic context for callers that still
-use xe_log_err() or xe_log_err_fatal()?
+Limitation: an event that stays open across a VF configuration change
+still holds a prev_count from the other source and reports a bogus delta.
+The driver does not enforce this, the events have to be closed before
+reconfiguring VFs and reopened afterwards. Enforcing it (e.g. an epoch
+re-baseline in xe_pmu_event_update(), or refusing VF enable with open
+engine events) is left for a follow-up.
 
-On platforms with has_driver_cper enabled, cper_emit_sw_err() now forwards
-gfp to kvasprintf() and cper_record_emit() -> kzalloc().  xe_wedge_declare()
-is documented as atomic-safe and calls xe_log_err_fatal(xe, WEDGED, ...),
-which is reached in hardirq context via dg1_irq_handler() ->
-xe_mert_irq_handler() -> mert_handle_cat_error() -> xe_wedge_declare().
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9771
 
-Similarly, pcode_mailbox_status() calls xe_log_err(tile, PCODE, ...) while
-preemption is disabled from xe_pcode_request() via pcode_try_request() with
-atomic set to true.
+v3:
+ - Keep the GuC TSC frequency when resetting the caches, so the quanta
+   cannot drop to zero before GuC fills in the new buffer (patch 2).
+ - Read the clock once per reset instead of once per entry (patch 2).
+ - Narrow the reset KUnit test to a single engine, a bare GT is not
+   enough to run the per-GT reset loop (patch 3).
 
-At this commit, xe_pagefault_queue_add() and the ct->fast_lock callers in
-xe_guc_ct.c also hit GFP_KERNEL allocations in atomic context before commit
-"drm/xe/pagefault: Use xe_log_err_atomic() for queue full errors" and commit
-"drm/xe/guc_ct: Use atomic logging under ct->fast_lock" convert them,
-breaking bisectability; xe_wedge_declare() and pcode_mailbox_status() remain
-unconverted through the end of the series.
+v2:
+ - Do not read the function buffer for a VF that has no entry in it,
+   also when only some of the VFs are enabled (patch 1, regression of
+   the v1 bound check; patch 3 test covers a partial VF count).
+ - Make the lock a raw spinlock, as the PMU read callbacks can run from
+   perf's IPI context with a raw spinlock held (patch 1).
+ - Initialize and reset only the GT's hardware engines under the lock
+   instead of whole activity groups (patches 1 and 2).
+ - Fold the in-flight active estimate into the total when the caches are
+   reset, so VF counters do not step back (patch 2).
+ - Allocate the extra device activity group only on a PF (patch 2).
+ - Use a vmalloc based allocation for the KUnit test groups (patch 3).
 
-Hitting any of these paths triggers sleeping-in-atomic warnings and risks
-deadlocks under memory pressure.  Converting all atomic callers before
-switching log_emit_cper() to GFP_KERNEL would avoid this regression.
+Marcin Bernatowicz (3):
+  drm/xe/guc: Serialize engine activity reads with function buffer
+    changes
+  drm/xe/guc: Use separate engine activity caches per counter source
+  drm/xe/guc: Test engine activity source selection and cache reset
 
-[Severity: High]
-Does passing GFP_KERNEL here also invert the fs_reclaim and ct->lock lock
-order for GuC CT error logging?
+ .../xe/tests/xe_guc_engine_activity_kunit.c   | 122 ++++++++++
+ drivers/gpu/drm/xe/xe_guc_engine_activity.c   | 209 ++++++++++++++----
+ .../gpu/drm/xe/xe_guc_engine_activity_types.h |  13 +-
+ 3 files changed, 295 insertions(+), 49 deletions(-)
+ create mode 100644 drivers/gpu/drm/xe/tests/xe_guc_engine_activity_kunit.c
 
-CPU0                              CPU1
-----                              ----
-lock(fs_reclaim)
-                                  lock(&ct->lock)
-lock(&ct->lock)
-                                  lock(fs_reclaim)
+-- 
+2.53.0
 
- *** DEADLOCK ***
-
-CPU0: reclaim / eviction -> ct->lock (primed by primelockdep())
-CPU1: guc_ct_send_locked() -> xe_log_err() -> cper_emit_sw_err()
-
-primelockdep() in xe_guc_ct.c establishes fs_reclaim -> ct->lock, and
-ct->g2h_wq is created with WQ_MEM_RECLAIM.  Several error paths that hold
-ct->lock (such as guc_ct_send_locked() and dequeue_one_g2h() ->
-process_g2h_msg() -> xe_guc_exec_queue_reset_failure_handler()) as well as
-receive_g2h() on ct->g2h_wq still call xe_log_err() through the end of the
-series.
-
-Entering GFP_KERNEL direct reclaim in these paths triggers lockdep inversion
-warnings and can deadlock if reclaim waits on GuC CT communication or G2H
-progress.  These call sites need non-reclaim logging via
-xe_log_err_atomic().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100520.2552=
-419-7-mallesh.koujalagi@intel.com?part=3D2
