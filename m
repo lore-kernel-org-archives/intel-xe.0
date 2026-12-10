@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF550606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 05:36:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D2D0606A32E
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 05:36:46 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78A9010E48B;
-	Thu, 10 Dec 2026 05:36:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D9A2610E48B;
+	Thu, 10 Dec 2026 05:36:45 +0000 (UTC)
 Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE68310E48B;
- Thu, 10 Dec 2026 05:36:04 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============2870042300959808241=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D3B1E10E48B;
+ Thu, 10 Dec 2026 05:36:44 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Expose_realtime_e?=
- =?utf-8?q?xec_queue_priority_to_user_space?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/display=3A_Sync_?=
+ =?utf-8?q?tiled_displays_with_pipelock_=28rev7=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Matthew Brost" <matthew.brost@intel.com>
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 05:36:04 -0000
-Message-ID: <179688096470.5820.2129050279725459891@a7b790ad6564>
+Date: Thu, 10 Dec 2026 05:36:44 -0000
+Message-ID: <179688100486.5835.2851659661885145504@a7b790ad6564>
 X-Patchwork-Hint: ignore
-References: <20261210045107.556129-1-matthew.brost@intel.com>
-In-Reply-To: <20261210045107.556129-1-matthew.brost@intel.com>
+References: <20261210051705.3694851-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261210051705.3694851-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,108 +35,72 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2870042300959808241==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/xe: Expose realtime exec queue priority to user space
-URL   : https://patchwork.freedesktop.org/series/181081/
-State : success
+Series: drm/i915/display: Sync tiled displays with pipelock (rev7)
+URL   : https://patchwork.freedesktop.org/series/179688/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -> xe-pw-181081v1_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+c593932d3e7102ad0c425e48a633ca82ece28500
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 527f10eb32e2b0109511bf45e63a2b5689840325
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
+Date:   Thu Dec 10 10:47:06 2026 +0530
 
-Summary
--------
+    drm/i915/display: Use pipelock & disable Port Sync PTL
+    
+    The pipelock fields of TRANS_DDI_FUNC_CTL2 are there since Xe3, so PTL
+    can sync the tiles of a tiled display with pipelock, the same way as
+    NVL. Enable it on PTL as well, which replaces port sync there.
+    PTL uses the C10/C20 PHYs, so also keep SSC off for pipelock tiles in
+    the CX0 PLL code.
+    Now that Pipelock is present on PTL we can go ahead and disable
+    Port Sync on PTL.
+    
+    Bspec: 69965, 73521
+    Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
++ /mt/dim checkpatch 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 drm-intel
+c971c771c6bd drm/i915/display: Rename port sync master/slave to primary/secondary
+d2915a4d1459 drm/i915/display: Add HAS_PIPELOCK()
+10e06a279577 drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
+a3844d36b44e drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
+e94e68dc7891 drm/i915/ddi: Don't hold the DP link in idle with pipelock
+0b282f0e8e03 drm/i915/display: Enable the pipelock primary before its secondaries
+b4c955e66bc0 drm/i915/display: Read out and verify pipelock state
+e30552a46eda drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
+-:61: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#61: 
+new file mode 100644
 
-  **SUCCESS**
+total: 0 errors, 1 warnings, 0 checks, 100 lines checked
+8a4a449a687c drm/i915/pipelock: Document pipelock
+-:26: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#26: 
+new file mode 100644
 
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -> xe-pw-181081v1
-
-  IGT_9232: 9232
-  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80
-  xe-pw-181081v1: 181081v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181081v1/index.html
-
---===============2870042300959808241==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Expose realtime exec queue priority to user space</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181081/">https://patchwork.freedesktop.org/series/181081/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181081v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181081v1/index.html</a></td></tr>
-
-</table>
+total: 0 errors, 1 warnings, 0 checks, 69 lines checked
+4ecddadfafb2 drm/i915/display: Add HAS_PORT_SYNC()
+17d18566565f drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
+13398c3e9566 drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+f1b621a2d79c drm/i915/vrr: Split out setting the guardband
+2cb6f03f97fe drm/i915/pipelock: Equalize the guardband across a pipelock group
+9a2773f0e53e drm/i915/dp: Apply link training fallback to the whole tile group
+33c3d4a7baf2 drm/i915/display: Show transcoder sync state in i915_display_info
+527f10eb32e2 drm/i915/display: Use pipelock & disable Port Sync PTL
 
 
-    <h1>CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -&gt; xe-pw-181081v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -&gt; xe-pw-181081v1</li>
-</ul>
-<p>IGT_9232: 9232<br />
-  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80<br />
-  xe-pw-181081v1: 181081v1</p>
-
-</body>
-</html>
-
---===============2870042300959808241==--
