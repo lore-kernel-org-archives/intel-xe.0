@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BA2606A329
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 22:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5AE606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 22:39:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BNc9rnqL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QOisrmW8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 53B3C10E318;
-	Thu, 10 Dec 2026 22:39:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C1B7112FA1
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 22:38:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 45AF9112FA7;
+	Thu, 10 Dec 2026 22:39:05 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 827F6112F9D
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 22:38:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796942333; x=1828478333;
+ t=1796942339; x=1828478339;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=7xWPfNxW8j2Otuq3cO/hz06GwaxERj2pH5VMBtweDFs=;
- b=BNc9rnqLRafgFjyivAATBRtvcTmB0bU9/Z7LkjaB8Pvzarlg5O41+v++
- krMl+iEJ9kVHh7IsjdfHENVKucmJx9D7fMt7QWUey4aaLN9s7cw3bmSAY
- OnSAWbOXPUrL04Yt322YXcNl2yyeBrR61MCk5bWzULC7WIJTPqT7HwQIc
- rgBgqURfmtxhz0V6I7UPFIiZkkk14IRrQyiVgs1rAzNM2mtisljjLegys
- xJxDOpqY4EPe0osfxK+FkyXalNYzW5FUtefEuWJr01QUZcEN3az0dvTTv
- iK/B9w3EkhZjQOXjjTc3mlQHEc3JYs37vuPohmArrWK6lZ6f+BHeJgyC+ Q==;
-X-CSE-ConnectionGUID: 4PPE5h1FRdCrwBxhy1Os9w==
-X-CSE-MsgGUID: 2WCCijb+RySd/F+mIztXgw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5873647"
+ bh=eFoPuQXNRJhhhkfdRCuW4k3yTNGmXzNfPrDeMPEzJzg=;
+ b=QOisrmW8VsWyTso8o337tiSRS4MWGpglc7ejS+SW9h9rUmAUz4aYTflI
+ ax0i5YYd0HMHjh7feXo7KUx0klx8JcXDuObqu52HOatPTq5s0qyfMmPtK
+ 8wh/rWWd9z4SCEoCGlBBNxLE5PgSEYE0U4o0QLOGPLAMSXDt7bYDUpH2g
+ Fmzc107WOnWMwPEolTlevHJ00yZ57ye5Rl61M6AcNXbrZLdOk7k09RUJJ
+ /DYJzwvlWctNhEWAX8vD1LE/7dkUOyhmmsnL+sEjqxtRSSK5XL59TZhcS
+ qKEo0wtU+Wuue1+76ik4VPSjezT1mMc77fdRpuJqs66ZrDRmO2wwmrFpF A==;
+X-CSE-ConnectionGUID: GgK2j8vtQ/Sivtiazt5nUw==
+X-CSE-MsgGUID: wxxJkPxuTA++6SBAly15Ow==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="712429"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5873647"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 14:38:50 -0800
-X-CSE-ConnectionGUID: GvmB1RBzQtq1G+7nQVahUw==
-X-CSE-MsgGUID: MBKtpgVHQAe/lhT0DEIM3Q==
+   d="scan'208";a="712429"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 14:38:59 -0800
+X-CSE-ConnectionGUID: jeUoNLXTQZuh0MZKolfRpg==
+X-CSE-MsgGUID: lZTRe/brRyadwMfRUUsqFA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15615926"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 14:38:51 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 14:38:50 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+   d="scan'208";a="17661671"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 14:38:59 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
  ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 14:38:50 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.9) by
+ 15.2.2562.57; Thu, 10 Dec 2026 14:38:57 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 14:38:57 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.20) by
  edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 14:38:49 -0800
+ 15.2.2562.57; Thu, 10 Dec 2026 14:38:57 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SWwf2jX3zwZrbvaeV6z5dv6DO1PIHdBbMopJemLGYrY9sGG3FzkabBTs6JoSSj7dhe9iowPHt7AQEN9nif4EevR45/yuULtnjOZWWGlx26uanEE2NVswnaDH0HqGsQf1yeVsscmMyDAPK7sdNuUA4ddH5VUq7FoYzAml+y8/XHur7f6u0f2pQ4X20CjXniZOr3Sz+pxYEz3lycKn/Lft5tW0YoaSLyXaD9eQ9nJbZ6+JKC0sKwfsWc5NXCa8yq322kvSZdAynpoKJj5SQPSzeSQrrmndngx+LJhmWiddc7E81TCt6P5g/hBG+tlIO582XXdXjr5nQjJRzRmXkdezQA==
+ b=IpwNYyDm39iVEUywJVYETPLKRfYj9ZfMKiYC5qFHjdelRCTvio7UnbLcU0Snf6jf2h1HY7MF+sNeOKtnD0iwNgceFzYRo0SFvF5UhWLKB/g9D6UymARQ08Dg10Qso6STtgdQWiGS6S70slBkcK/76eeUb8sPhs+biJ6JXZDaqJ+43DVS8q/rko6kQyj5B7ryQpPButQkjk8JlflY5f1d1rl2B8ZAHBmQGUio1sb70/qkevPwh1xCj0I81b8nwKkAhcMahApZOc/bi/OAeHZkdZJEfcVsICQxx3ldTKLdGwQ8KdAddxVGR8zKfQW8+GslcA6p1a2TvBj9r2cTG+pBSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7xWPfNxW8j2Otuq3cO/hz06GwaxERj2pH5VMBtweDFs=;
- b=LTmGwmOjbtJqzn8wjPtH4pryCB0J/3mUKlJ2hTbtspxQzOLa98RgyGkpZ+p/sj6BTgQQxRZWN5IzTDWbh3LxM60qQm3kCBtR8Bv8koWWz8uWyAMai9Zp6eAJ7GSaACibMDW9UMYPtECIGV4n7GEyZmNILLoAZJsLzai3Oe61+Rqh989PdiBk+Hir/xXHIeP4Ex1e2pMeEUtADkyhlO9IHzM/ODnlUGYwSVABx1EGoB/rzUp5oxdmEWPu0Q2pIus6Gp6rCW3wXIj8h25VjE4MINxmI+zmc3wcvOs2X5MPjNIEtaxMH1jVhlxgemnaVbCJE0+iH/q/Dgm4pNXTIofXvQ==
+ bh=nUqEzP4Fd/GcLchPy5b6Z2uEXhXyiYsSJxPvLXsM1YQ=;
+ b=K2TwPXKpeCkxyJwtUX9PvxGR7U6fO8Di6l9djcvD4H2ve4aD60Ki3YW+KCEerdtqmLYRF31s3e0sVxIuMgrc55Ju4yAj7hiA4wOcBtD888c0Meki+p36ql4tt2OpavXBmz/ZriHzt4+L9JsriCe87Edd1wr90fK0i+qUZRK47Pju2MkmAYLUIR4JgTc4awc7KPFkw7EojaWlRGJIpQGI9mcPKnh/YJTtiDmIFTfE0+cN3JnaFCAxDnePUnuVv+UXYaMFWhu0dE4srAs2btIox49ItVHSIisSwM2ZEFQrwXlL6WwcyMxcSgTZb20BgeqmXuSj/NkBYHRIY1k5yX5MbA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,81 +68,80 @@ Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
  SJ2PR11MB7518.namprd11.prod.outlook.com (2603:10b6:a03:4c5::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
- 2026 22:38:47 +0000
+ 2026 22:38:55 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 22:38:47 +0000
+ 22:38:54 +0000
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: "Michael J . Ruhl" <michael.j.ruhl@intel.com>, Karthik Poosa
  <karthik.poosa@intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
-Subject: [PATCH v3 01/13] drm/xe/vsec: Move the PMT record IDs of each
- platform to xe_vsec.h
-Date: Thu, 10 Dec 2026 17:37:35 -0500
-Message-ID: <20261210223733.1780862-16-rodrigo.vivi@intel.com>
+Subject: [PATCH v3 04/13] drm/xe/pcode: Use xe_pmt_read() for the pcode version
+Date: Thu, 10 Dec 2026 17:37:38 -0500
+Message-ID: <20261210223733.1780862-19-rodrigo.vivi@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210223733.1780862-15-rodrigo.vivi@intel.com>
 References: <20261210223733.1780862-15-rodrigo.vivi@intel.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR03CA0331.namprd03.prod.outlook.com
- (2603:10b6:a03:39c::6) To DS7PR11MB5990.namprd11.prod.outlook.com
+X-ClientProxiedBy: SJ0PR03CA0020.namprd03.prod.outlook.com
+ (2603:10b6:a03:33a::25) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|SJ2PR11MB7518:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7edc6a58-b85d-4bb3-bca6-08df570e5ab4
+X-MS-Office365-Filtering-Correlation-Id: d9d76fcd-d8be-4f58-142b-08df570e5f1f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|261021121427099003|261009223027099003|261021123027099003|261102123227099003|10067099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: 5Aod9uwXKZt24hvrFDU/uJ/rgiM3b30ggDtpZ69BWfGTXy/OVoGRy1WQmR4kdBCgqeE3LxJR7KLshvIqTAONlIgjG1Bt6cwMymuhd3fFgHn6KOYQ/xcAdFwsTV2Fv20gLhmEcbnB8qcXCfR+IlJDdMADKlggnE6XeMRMUXbb2KSUdmr9oxmB5LVriLJAmzrrSVoNH/cxy30xK0cnm60fZpIhaKwvbjTD0rV9gzJ+8TTIt/IeUmNnCbWGP6AhLNfSFg7nFoIt3xQdgXI55SeLZmUMdD1DM9srHwoA+7BWaUnhhh9Lvn1u32XL870IG8zxEaZgVmRQRT3XvpbHMQRFnodUng+lLf2jbubqEZO/43Q4oiBG+EPkiOTiAizK0m3P7lyFVEQkO4gIxnzmEEkZxjaLzalF7wI9V9pZDf05i7vOO13mspLE0H02Fnheiqx7IdWcMghTIv9pNzjPIIzq2R3s96nU7cC4onDhjGVORTfGWfEKNTreep/4MN+K1TNltCsDxB7jXA7asZtjPDtUNIEAS37e7Hhz5y/4Pzd8C2UOgr+s1Ep2AVUiMmya0X/gMkkjSK6Jvx8tZzbzCEGKwL/mgtJ5BHGNSBNjvFDTsBhALAvuvdCwp5lJs4uC2cJLhbM6bbhVbyu5DNOTGaNpHofPe+zyA/B4RuyTr13wUrs=
+ ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|261021121427099003|261009223027099003|261021123027099003|261102123227099003|10067099003|261028144727099003|261026140227099003|261022105027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: MInhbkA95P81foYt9WpPQ9vB9T7O+mUhuHyKM2pl8Yd7O2paDfifTUY3YSzmqxAu69L0jk4/yE1/70Z9HyK6QxG8cDJ7z1gl5P3LVID2HDah1xF7SzQoq7lYbkTF4MMu1mtJzks4L8FMgSEJU2MCQfhAtAIGD7ehd2VJLjR8t+kwy0SJX9jP3YmmO7bdO+cWDljqZc3ZVRRdAmrhjSMmdgcUOZ1oTDw7TYPsE6R+rr3C0YQEO823Uo51ZGpOEccuuQezngzGQ1iJnNsOTUtyDCf1pF/tfu4a4OoPzJTTQu3UbEnUbplB9jI/JtiUGbBnLxuA6723l2GlNrnQvw/LIqp8iWnF/N3TBX65AVOySBIdsFKc+nRtL5IGCkt3t5NtOaOLoJBMZ/OnglnhgG6hc+XFvZYtVH+nvuzmEolyH1HiR60Elnv26sIwxV3ydrZvxo9FgvskI3qqMPrSX4UJNlcdGeZ/A6rXddXCEXdzdHN9UliOrQK8UQU1d06qhOgyKRI8qYiWCqS/oa0Q5d/PMXAEUK4OdBgXBUp0D0SuaIT7kYElotlP962NdK1c9HR8ZLzLavqucqfcH2wJ7mRM8elBC4tLdT2W1BQFasrg99EqNn5/6veunmU93UYKxYyd7sKDn31y2nCwXk6w1XjZny7Sf6x7WOgVxL4fd7WfWcw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(10067099003)(11063799006)(56012099006);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?EbE0VbsdZc/2oJUmPm5VvlUCDYJG+Gd51RniQhXvaMBHhvFowkGcWyKhs2Ln?=
- =?us-ascii?Q?4YqRUvTP1kzG2IkKtIzkt/nEQ7qMrVqBWbJjsr+WG9nyuKPEKvysNUjBvK1u?=
- =?us-ascii?Q?VfbyghjiKOI1z/4Y8wQWAJax1hZ5kC05SbBD6v40F0OT1qOf+aISNsYlbNHX?=
- =?us-ascii?Q?GbYXd4XW1vu0zaLGocyPRLwUuI6hpzuxWlaRuhiAiRfMivO4rxgLCqNdjsO9?=
- =?us-ascii?Q?mxNOFkVLhwIMa+O+mq76eENJcVms5o1N15TwpGlzgzq+MxR7flq6r89w8Xwo?=
- =?us-ascii?Q?lGf0RHH0AbGhHInSPCMWerZEXmmbkQBaKha4dQ8HfVGfsQfcRwmdMbf5EKfw?=
- =?us-ascii?Q?/Fp0E6ufLtbWtDbiun5sJAekjSlVqy4HoJjGPQO5Lpl5ulxPzsr0yz3GRGw3?=
- =?us-ascii?Q?jqvXuyh9DzNMePPqGvVAbQx3FuDR+qEcK7Xr2PqRQ1ZOOSv7KFJnMu7nq64p?=
- =?us-ascii?Q?HMcVft79yzAcV1kyWzIH1xh7ciSZDsUxCOTyPdG8IY25v0cJveKLrhUT4HbJ?=
- =?us-ascii?Q?5mIblKz0gMI0zlcgJLyhnqy0wmxI2ta4HM9jnP7mktiXYGoYKBRMTw0qQrQT?=
- =?us-ascii?Q?pOgoUXRUf4lBbJIBNFoPO2BoAhz1jSo1sBsvidLLxGi1f8HAWU3RuVetzuH5?=
- =?us-ascii?Q?CuzHN4FfwG1r3aM+OEqY3PuOre5IqjLnJ6SHJD4X8Vn/QTWGK36gngk5ddrS?=
- =?us-ascii?Q?U8Odd0YAb4APeF6Vdr8XPKJurO9dgmUnIR9CRc8KY4keGnHkXMRUfyBOso8I?=
- =?us-ascii?Q?3VqEBZLH9h+DNX6mTrtsvWratxV0HUErWfTkz9eRd0K88TPcHXq0JaWMKvLe?=
- =?us-ascii?Q?/3D3pqYl4jPcdtraHj516harQiZme0t79qzRCHOyj5J9E7RAO3LFcsjaBa7j?=
- =?us-ascii?Q?wWdkzmI39GTqBpBOWS6F7ne7DjfH00gWPa6tXHFV/sD78PqjKIRlM3fV0jxz?=
- =?us-ascii?Q?WJAGl+Yd7NdYG2qcrl02BMWA7zMYlqVdqW1SMM3mnUHU5KQpOXeCRB9ipUFq?=
- =?us-ascii?Q?cms1L4iu9h9ZWVJrpnUaXifVDyqZI/AHLCnKFiM0DN4pyHDDAbognHZIGqVe?=
- =?us-ascii?Q?jPHjruJUTDpMpuBZWNe4ODOQAM4wW7bnQwuk9fK9oSAYTtMU5BAVcx5eKmHY?=
- =?us-ascii?Q?Gl4tCUPDQ4PbxLtirAEDsMKDHYDTok1UfL0b7zYiq0bvXkTEcAOmJZx7jvLM?=
- =?us-ascii?Q?1x40I2HFX6WJEAO59MeTPGBfx9QeWAV89ubaK03BefCMfQ+FhmB8pXCCe0va?=
- =?us-ascii?Q?h46wKcZSlXn3yfTm+4mFHzJbKUEHMw/rSRk1pIk2e4TlxBXF48g09KeTIaVr?=
- =?us-ascii?Q?KS5dUUs/LBdNaqpI8LhCr58pfIDJOsfNumo2XfKD48zYiiW6SIwoAH0+21PA?=
- =?us-ascii?Q?CBxvv2t2r8Gy42uioOvgmkRX3MjPowRhAAU+o0sfkwrips5oxETFnV3DKt8h?=
- =?us-ascii?Q?nmXWDWdqN1f8/CwLI80OjYlE5myXWW4kVqnXulD0QEPNx/wOey3KvVWU6oi6?=
- =?us-ascii?Q?E8yvqHiHlS0KqxFC9sBgG0D7A1tL2ckf33YLzS68yLKgAc2JcxDeZRvGf2Zz?=
- =?us-ascii?Q?Ipr300NDYpW/49TeIQonlzPHr78CceBotl8qfVsRgdJSNY9Sm1MvYXxdW9uo?=
- =?us-ascii?Q?KwIelt4LvENgR6zh57QcRCnulJtw0q7dnBO0cAXBLa24WvnqOzWhJt4KYh3U?=
- =?us-ascii?Q?AGR3VEPz8IdT/9AoGqRRBvOkNiwNRqgPwpAI8KSBJN6IDkBvxv5mv2SHogrj?=
- =?us-ascii?Q?8wXI2Yd4uw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: isTMCq09bvv2OxvYjhQ0CfoA5XyI8JjU0R93WnmeiDzai2RTaJO0ExMJuPirQe+GENeit0xZNIixY+K0bmnOjL319QpkrZqc9kdCeUC/d8jEBgtA4dYYv5f6ZYh9mLuDkv8IcNL+RZQPPuB3BMONd8zH6U6ffmkcpCSlBCwKwucn4XaMvj1vd4bRbqeHgATMISeHetcgvBWAG0eZSUHrQ9wn2la3/htxSAZzV+S70l/zDH08+vyx4dGQWVoxiDSAVwtUAm0IUIBvyzzgXVaaK8t3nzw69quo04mLU4RxERDbPTcCG3hvzD+kgS/NuLPDlr0PlpePhsB1ok/58Kh+Rg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7edc6a58-b85d-4bb3-bca6-08df570e5ab4
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?XGvcJUvfZRZuPXsUuY3qoeP6aiVWtSiqEIbf2saVJhrfAP0PHzHIKoRNW34b?=
+ =?us-ascii?Q?YTOi/dU3jy8Gn2LLUyUVHK73rg7dX2z+JG5pkW9j6TpVMZnuVpHZRgQkEj73?=
+ =?us-ascii?Q?1bucS71nLQo8uIt4bpe4ksMQoNcUeB1XnHgw1GB/2PydOlFLc+u34YfnM2Ap?=
+ =?us-ascii?Q?hPvlIIkC+QFNPYFKEJdN0Adt4+0NEHU08JFCfrEiVjZGHrex1hqO1MlzYwR+?=
+ =?us-ascii?Q?7x03wDb7Wt+EgvAiFoyoDd1+cwvZa1RymhepuIhuLKWcJQ4AI3LoPvuB46dR?=
+ =?us-ascii?Q?NT5rH9Xm4E5dylo6vhCiuZy3jIAyby8CPmc1bE/akc9VJmO1Rd/ee3JzMG2t?=
+ =?us-ascii?Q?cAwkN8rUqiVUTNuO2KkVXIxHmrIIH+k03RzXWuF4ijUZqdlYnMJkdKMsuiNh?=
+ =?us-ascii?Q?AvjhIhyV4uLOSRkQHS9/FN1ZERG7LBa17HIZ1h3UYvg6LYCtFe5ISTd531yN?=
+ =?us-ascii?Q?SMC3EQ+vwWZlBjil8QBauv1S7rd5DaXXy5XigwPnQNkJg7Od99ecxDW+RI/d?=
+ =?us-ascii?Q?d3BKYQ50JMfEB/iL+bETBqrE04G0GsKVFxLxPEpnfe12tI9kw6Pu6aO/0dlP?=
+ =?us-ascii?Q?WAzXJHuckN4SLO8x3Zjia7ceMUE1pmX/unmemVcTT3HS5XYhR3foe6TxYkbf?=
+ =?us-ascii?Q?E1PCLy42f4ihV/rcK/d5SWA6BEjfWRk6fPN+XPKryBPDPNA4LpNIapia1XN8?=
+ =?us-ascii?Q?K9MRMH8F+xZ1v8muCoxa6C3BMQ8G7x65OV2kbLU3Sp41J7mj+AjfrMDvhetq?=
+ =?us-ascii?Q?VoDFhb2I+n/PdYsrpMmqczu767/W9SnKkwlxQiBIC03EvtkUtXm2R/yVBrfJ?=
+ =?us-ascii?Q?ZCSUPydY3ZeWHevaA3BfCwGl3iOPhc9zp9LuW14B/fuYobIwGoajnw8OPVbo?=
+ =?us-ascii?Q?q9YjBRnZ9mMLE+NJ6wiNI+uS4cGMiSylo4eCuAi9x4+KWkWs2cfR/O3btPrW?=
+ =?us-ascii?Q?HoGm+++tsfJRKxk7wfmiQPMs0pngX0w1cCwiJSQ4erjzSxKsIF1VYw3MyXKt?=
+ =?us-ascii?Q?mtSbjObv7UzvVCHbeTfxN2gG+LjjT/FwfmSzB0ivZ1LNjcj30lwr+F0nLt6t?=
+ =?us-ascii?Q?GcC+EEUY2UuaQol2N2xgEOaayBgrMGA7+sJi4egOCkofs716aBIhC6Bcfj1p?=
+ =?us-ascii?Q?UlU7qZf0fTIJDYL67EycFe5eeFCAD4OoH/nh4zmK4BsoZVVARGaILFCyM91s?=
+ =?us-ascii?Q?WOgsNRTVYKWO/M+zsDoS5H0SBO3mXe8rfbguQBcwofxpzsRO+CF0xBYvutpb?=
+ =?us-ascii?Q?BerpMokYIHtPDbS9RccqnI+PkwBAzZgKYMF6iRZsZDCMnDz2y2S4D8d0bwc8?=
+ =?us-ascii?Q?0MYokBdqFfe/SZmzAvA50Tg9Gg7BBcPZOqHyS5agWj69jJO3A304GlaPUnX7?=
+ =?us-ascii?Q?1bJm4nSYnysol9WDBZVAOTFXpkzOSwv0Ba5nozP8r+d0RNKDKaYyQS38RHJo?=
+ =?us-ascii?Q?VJ8JWGF+Fy0gUQtuW/Cm9Ep5xiF1bbjGcdGFCb4T4XXuR61dBBtz8q92MjwN?=
+ =?us-ascii?Q?sDqKqpAVYe9xO9LlGXZY+ojCQCYi5JgMX4cedJeojvMQT4sGQtK6i9iS2REh?=
+ =?us-ascii?Q?LrfO9BGNFeStQlumoyPsCucPysAVtD17Fr64rKcnTOfEtXgX30ofXdgijdqe?=
+ =?us-ascii?Q?ckEOFoqr9QX15xLEqqfquGnEUT5QlfTMplDvTRd7+zQCD/BKE2gmrXh6OlIf?=
+ =?us-ascii?Q?35j1Z14lRC/f4bAiBxT31r8i112uJNJDU9iVLQ4hLyDPGI035vxsweN+wvW8?=
+ =?us-ascii?Q?PzgXwApS2A=3D=3D?=
+X-Exchange-RoutingPolicyChecked: O1Z7ZCbA/SfsToJ9T4YrNrHlM+TS0ly0zM3ROjs3YQxuio4HGig2vNESYFTBDogHgTMSsE+ck0zr8QeYKrWe0IrV7RRgrwS8NDuC75LGkAIu6rBhOuShuZwPPTuXU/hNtLlf6f6ZDbAJIzXWRE+qxrrm/2RzCanK2jaoTyS2/kAYQxTViWwAaFWGAUbcfTSpRM/6t+zCpQT20LUK1/r+f8fxedCbrWZ9veZKEzvWMYNJ8Oa0ExgH3j+555WXKdDJ0kDQNmbSr2Y+pjzmF+crTR9KoLMdZ/1Wo+yIORTHrEh12U2LNZTOcchUPyRy/AoGz+9fP28Zn9cvwg2Ilu8Kog==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9d76fcd-d8be-4f58-142b-08df570e5f1f
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 22:38:47.5132 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 22:38:54.9238 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AwF0lefohCpzRWRGKtUtGTdlepcczNZPe1a/8idcHtZFEi6Wv6F4ruAbgzMRJsmitgm9KfmVfCmttHfmMAoWxQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4xJoSxs73ZJKaX3I/B39TCL3Ju+qbxCQlyU+BQldW6DH/w8ZmwQxgZzkkE8UdilZMmqZRjbhYwz72lGdLMxz6g==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB7518
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -162,161 +161,56 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Callers of the PMT telemetry need to name the PMT record of the region
-they read, but the record IDs are internal to xe_vsec, and the same for
-all platforms, while BMG and CRI have different records.
-
-Replace them with the records of each platform in xe_vsec.h, as
-enum xe_pmt_bmg_record and enum xe_pmt_cri_record: BMG has two OOBMSM
-records, while CRI has one OOBMSM record and a GFSP region, which has the
-Record-ID of the OOBMSM in its GUID, with instance 1.
+Read the pcode version from the PUNIT telemetry with xe_pmt_read(),
+instead of getting the GUID first with xe_vsec_get_guid() and then
+calling xe_pmt_telem_read().
 
 No functional change.
 
 v2 (Rodrigo+LLM):
- - Split the record IDs per platform, with the CRI GFSP region (Mike).
+ - Use the PUNIT record of the platform.
+
+v3 (Rodrigo+LLM):
+ - Use if/else instead of a ternary of two enum types (Sashiko).
 
 Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Reviewed-by: Karthik Poosa <karthik.poosa@intel.com>
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 ---
- drivers/gpu/drm/xe/xe_vsec.c | 25 ++++++++++---------------
- drivers/gpu/drm/xe/xe_vsec.h | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 40 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/xe/xe_pcode.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
-index 33a5237cf5b4..aa408434c3f2 100644
---- a/drivers/gpu/drm/xe/xe_vsec.c
-+++ b/drivers/gpu/drm/xe/xe_vsec.c
-@@ -185,12 +185,6 @@ static struct intel_vsec_platform_info xe_vsec_info[] = {
- #define CRI_OOBMSM_GFSP_TELEMETRY_OFFSET	0x1600
- #define CRI_PUNIT_CRASHLOG_OFFSET		0x0E60
+diff --git a/drivers/gpu/drm/xe/xe_pcode.c b/drivers/gpu/drm/xe/xe_pcode.c
+index f465decbf946..29abe88ccc0a 100644
+--- a/drivers/gpu/drm/xe/xe_pcode.c
++++ b/drivers/gpu/drm/xe/xe_pcode.c
+@@ -413,19 +413,17 @@ ALLOW_ERROR_INJECTION(xe_pcode_probe_early, ERRNO); /* See xe_pci_probe */
+  */
+ int xe_get_pcode_version(struct xe_device *xe, struct xe_pcode_version *version)
+ {
++	u32 record;
+ 	int ret = 0;
+-	u32 guid;
  
--enum record_id {
--	PUNIT,
--	OOBMSM_0,
--	OOBMSM_1,
--};
--
- enum capability {
- 	CRASHLOG,
- 	TELEMETRY,
-@@ -213,12 +207,13 @@ static int bmg_guid_decode(u32 guid, int *index, u32 *offset)
- 	*offset = 0;
+ 	guard(xe_pm_runtime)(xe);
  
- 	if (cap_type == CRASHLOG) {
--		*index = record_id == PUNIT ? BMG_IDX_CRASHLOG_PUNIT : BMG_IDX_CRASHLOG_OOBMSM;
-+		*index = record_id == XE_PMT_BMG_PUNIT ? BMG_IDX_CRASHLOG_PUNIT :
-+							 BMG_IDX_CRASHLOG_OOBMSM;
- 		return 0;
- 	}
+-	ret = xe_vsec_get_guid(xe, &guid);
+-	if (ret) {
+-		xe_warn(xe, "PMT device is not available: %d\n", ret);
+-		return ret;
+-	}
++	if (xe->info.platform == XE_CRESCENTISLAND)
++		record = XE_PMT_CRI_PUNIT;
++	else
++		record = XE_PMT_BMG_PUNIT;
  
- 	switch (record_id) {
--	case PUNIT:
-+	case XE_PMT_BMG_PUNIT:
- 		*index = BMG_IDX_TELEM_PUNIT;
- 		if (cap_type == TELEMETRY)
- 			*offset = BMG_PUNIT_TELEMETRY_OFFSET;
-@@ -226,13 +221,13 @@ static int bmg_guid_decode(u32 guid, int *index, u32 *offset)
- 			*offset = BMG_PUNIT_WATCHER_OFFSET;
- 		break;
- 
--	case OOBMSM_0:
-+	case XE_PMT_BMG_OOBMSM_0:
- 		*index = BMG_IDX_TELEM_OOBMSM;
- 		if (cap_type == WATCHER)
- 			*offset = BMG_OOBMSM_0_WATCHER_OFFSET;
- 		break;
- 
--	case OOBMSM_1:
-+	case XE_PMT_BMG_OOBMSM_1:
- 		*index = BMG_IDX_TELEM_OOBMSM;
- 		if (cap_type == TELEMETRY)
- 			*offset = BMG_OOBMSM_1_TELEMETRY_OFFSET;
-@@ -253,7 +248,7 @@ static int cri_guid_decode(u32 guid, int *index, u32 *offset)
- 	*offset = 0;
- 
- 	if (cap_type == CRASHLOG) {
--		if (record_id == PUNIT) {
-+		if (record_id == XE_PMT_CRI_PUNIT) {
- 			*index = CRI_IDX_CRASHLOG_PUNIT;
- 			*offset = CRI_PUNIT_CRASHLOG_OFFSET;
- 		} else {
-@@ -263,13 +258,13 @@ static int cri_guid_decode(u32 guid, int *index, u32 *offset)
- 	}
- 
- 	switch (record_id) {
--	case PUNIT:
-+	case XE_PMT_CRI_PUNIT:
- 		*index = CRI_IDX_TELEM_PUNIT;
- 		if (cap_type == WATCHER)
- 			*offset = CRI_PUNIT_WATCHER_OFFSET;
- 		break;
- 
--	case OOBMSM_0:
-+	case XE_PMT_CRI_OOBMSM:
- 		*index = CRI_IDX_TELEM_OOBMSM;
- 		switch (instance) {
- 		case 0:
-@@ -553,7 +548,7 @@ static int xe_pmt_read_reg(struct device *dev, u32 guid, u32 *reg, u32 offset)
- 	if (!drm_dev_enter(&xe->drm, &idx))
- 		return -ENODEV;
- 
--	inst = FIELD_GET(GUID_RECORD_ID, guid) == PUNIT ?
-+	inst = FIELD_GET(GUID_RECORD_ID, guid) == XE_PMT_CRI_PUNIT ?
- 		CRI_CRASHLOG_PUNIT_DISC_OFFSET : CRI_CRASHLOG_OOBMSM_DISC_OFFSET;
- 	disc_addr += inst + offset;
- 
-@@ -592,7 +587,7 @@ static int xe_pmt_write_reg(struct device *dev, u32 guid, u32 reg, u32 offset)
- 	if (!drm_dev_enter(&xe->drm, &idx))
- 		return -ENODEV;
- 
--	inst = FIELD_GET(GUID_RECORD_ID, guid) == PUNIT ?
-+	inst = FIELD_GET(GUID_RECORD_ID, guid) == XE_PMT_CRI_PUNIT ?
- 		CRI_CRASHLOG_PUNIT_DISC_OFFSET : CRI_CRASHLOG_OOBMSM_DISC_OFFSET;
- 	disc_addr += inst + offset;
- 
-diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
-index 88e6f6a9e4dd..e744eb37a02d 100644
---- a/drivers/gpu/drm/xe/xe_vsec.h
-+++ b/drivers/gpu/drm/xe/xe_vsec.h
-@@ -9,6 +9,36 @@
- struct device;
- struct xe_device;
- 
-+/**
-+ * enum xe_pmt_bmg_record - PMT records of BMG
-+ * @XE_PMT_BMG_PUNIT: PUNIT
-+ * @XE_PMT_BMG_OOBMSM_0: first OOBMSM
-+ * @XE_PMT_BMG_OOBMSM_1: second OOBMSM
-+ *
-+ * The values match the Record-ID field of the PMT GUID.
-+ */
-+enum xe_pmt_bmg_record {
-+	XE_PMT_BMG_PUNIT,
-+	XE_PMT_BMG_OOBMSM_0,
-+	XE_PMT_BMG_OOBMSM_1,
-+};
-+
-+/**
-+ * enum xe_pmt_cri_record - PMT records of CRI
-+ * @XE_PMT_CRI_PUNIT: PUNIT
-+ * @XE_PMT_CRI_OOBMSM: OOBMSM
-+ * @XE_PMT_CRI_GFSP: GFSP
-+ *
-+ * The values of XE_PMT_CRI_PUNIT and XE_PMT_CRI_OOBMSM match the Record-ID
-+ * field of the PMT GUID. The GUID of GFSP has the Record-ID of the OOBMSM,
-+ * with instance 1.
-+ */
-+enum xe_pmt_cri_record {
-+	XE_PMT_CRI_PUNIT,
-+	XE_PMT_CRI_OOBMSM,
-+	XE_PMT_CRI_GFSP,
-+};
-+
- void xe_vsec_init(struct xe_device *xe);
- void xe_vsec_remove(struct xe_device *xe);
- int xe_vsec_get_guid(struct xe_device *xe, u32 *guid);
+-	ret = xe_pmt_telem_read(xe->drm.dev, guid,
+-				(u64 *)version, PUNIT_VERSION_OFFSET, sizeof(*version));
++	ret = xe_pmt_read(xe, record, PUNIT_VERSION_OFFSET, (u64 *)version, sizeof(*version));
+ 	if (ret != sizeof(*version)) {
+ 		xe_warn(xe, "pcode version read from PMT failed, ret %pe\n", ERR_PTR(ret));
+ 		return ret;
 -- 
 2.56.0
 
