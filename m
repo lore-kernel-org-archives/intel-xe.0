@@ -2,57 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7511C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DCD606A31A
 	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 04:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E3mbVdOU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WMhQj88D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 26FFD10ECBF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F91C10E04B;
 	Thu, 10 Dec 2026 04:07:53 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 520D410ECC1;
- Thu, 10 Dec 2026 04:07:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D97710E04B;
+ Thu, 10 Dec 2026 04:07:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796875668; x=1828411668;
+ t=1796875662; x=1828411662;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=GFJ23W4TVuqicYP8MH3ED22x6frM/mWUvoyevwVuWvc=;
- b=E3mbVdOUhCEQweEy0oDuE1Lgg5tsxKdVuq37IbMLLfJ7b7NVxXOHhYOa
- QowDxptDfOMQ6JtKrlhmiUA4bEPoPJW3vF4ZWTEqtGNnICw5dOxFa643q
- AVVyg+9Votg1hsFM6qCHb4U51h1wmjgTbe7Pd/JzonmWGBXP5vpoSk56Y
- m+SbDxgM35pnvwWIGhUgS/WIjwX6R2k8gdxnM9ju4xglBh1d54pBFD010
- k7LZ3xbI8PkWJY4ILCh8bt15uZeyz//HGQTeSjtMKs9KlEqvpea8HHNGN
- LLDkUcuVVD301aS7vU98SO3TMDShYOTG5l+ZGqVK+06BtwxF8lf8YIMx/ Q==;
-X-CSE-ConnectionGUID: FitOy4hmSNacQN7ThkRXIw==
-X-CSE-MsgGUID: eozjEVoCR0ahJ3/ncZD7uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5789258"
+ bh=ud8erGqQAD5V1RqqovPXMiacRGB1B4st6It0XdO4i98=;
+ b=WMhQj88Dtgbu+T0SJQPCBGfEXFF/ax8UE51W5xhT2awq1TFhO0mXdmED
+ R5EeDXtgJlxHWLAm5izP0/+iOWEsVuHBD+S4dVkk2qaLKreSbeRtdsQpM
+ XYjtP3KualNw5pubQnFTMGFdrvLLEayj9ueV+msSKOhdkxkMtKweSyU0C
+ xfHqa4cG3t2uAKfxJlygZ1b0HyBvaOTccyvBvUHzqJBXFJP3CSIN6BVBw
+ 9ozqjUyvQ25EIk+0Ds83qI/Ngc2HnmQWEYKHF01sziXfUiNmvgDONs9qS
+ a7i4T2dMVxpb1rYX5+sqjMsJaiyc7JoNKqWKl7XqQiiEAmF0KHg1QyXg2 Q==;
+X-CSE-ConnectionGUID: uQIvdJMMRPureuFdktyGUg==
+X-CSE-MsgGUID: mViyk8iuSaaKBAjC4Ho4Bw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5789247"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5789258"
+   d="scan'208";a="5789247"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 20:07:47 -0800
-X-CSE-ConnectionGUID: C2EVWHEaSCevjEJhVLVx1g==
-X-CSE-MsgGUID: 7mF/YC9xRW2ihQXdONBYmw==
+ 09 Dec 2026 20:07:42 -0800
+X-CSE-ConnectionGUID: mFw3uq1kQW667VBH3xlO0Q==
+X-CSE-MsgGUID: 6k5Ts1X5Rn6Ugctjwdn3Kg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15905602"
+   d="scan'208";a="15905490"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 20:07:45 -0800
+ by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 20:07:39 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
  Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v6 15/17] drm/i915/dp: Apply link training fallback to the
- whole tile group
-Date: Thu, 10 Dec 2026 09:37:09 +0530
-Message-Id: <20261210040711.3662842-16-suraj.kandpal@intel.com>
+Subject: [PATCH v6 12/17] drm/i915/pipelock: Compute pipelock groups for DP
+ tiled displays
+Date: Thu, 10 Dec 2026 09:37:06 +0530
+Message-Id: <20261210040711.3662842-13-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210040711.3662842-1-suraj.kandpal@intel.com>
 References: <20261210040711.3662842-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,196 +68,481 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Link training fallback only limits the link of the connector that
-failed. The next modeset then trains that tile at a lower rate than
-the others, and the tiles can no longer be synced together, with port
-sync or with pipelock.
+Port sync has been off on NVL since it was defeatured, so the tiles of
+a tiled DP display run unsynchronized there. Use pipelock to sync them
+instead.
 
-When a tile in a sync group falls back, apply the same max link limits
-to the other tiles of its sync group. The tiles are matched through
-the sync state of their CRTCs in the commit, and only tiles that are
-part of the commit are updated, as their link caps are serialized
-against detect by waiting for this commit. A tile driven on its own
-keeps the fallback to itself.
+On top of the port sync checks, pipelock needs the tiles to have the
+same PLL, bpp, set context latency, VRR timings and guardband, and the
+same SDPs. DP to HDMI protocol converters can't be locked, as they
+retime the signal. The timing generator start delay is computed from
+the link M/N ratio, plus the MTP slots left unused for 128b/132b. If
+the delay doesn't fit in a line, fall back to syncing just once, which
+is only allowed without VRR.
 
-Once both enable passes are done, queue a modeset retry for each tile
-whose link config is now above its limits, so that userspace
-revalidates its modes as well and all the tiles retrain with the same
-link config. Doing it from the fallback itself doesn't work, as the
-tiles are enabled in two passes and the retry flag of a tile that
-isn't enabled yet still belongs to an earlier commit.
+The tiles also have to be in the same TBT alt mode, as a TBT alt tile
+runs off the TBT PLL. The mode is read with the Type-C port locked,
+which connects an idle PHY in the mode the link would use, and stored
+for each tile, so the group check doesn't depend on when it runs.
 
+Also make sure a CRTC only computes a sync group it's part of, so that
+a tile that can't be locked doesn't end up as a secondary.
+
+PSR, panel replay and LOBF can't be used with pipelock either. Compute
+the group before the DP late config, and turn them off in their late
+config when the CRTC is in a pipelock group. Recompute the VSC SDP
+after that, so it doesn't carry the panel replay revision, and leave
+it out of the group SDP check, as it's only final then. Panel replay
+is enabled in the sink regardless of the CRTC state, so write it as
+disabled there for a pipelocked tile.
+
+Bspec: 68938, 73521
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
 v5 -> v6:
-- Copy the failing tile's limits as they are again, as all tiles belong to one monitor and advertise the same link caps
-- Add a TODO for sync groups across links with different caps (Sashiko)
-- Queue the peers' modeset retry once both enable passes are done, so it neither hits a stale flag nor gets queued twice (Sashiko)
+- Require the same TBT alt mode on all tiles again, read under the TC port lock and stored per tile (Sashiko)
 
 v4 -> v5:
-- Apply the lowest max link limits of the group to all of its tiles (Sashiko)
-- Queue the modeset retry for peers directly, so a stale retry flag doesn't drop it (Sashiko)
+- Drop the TBT alt mode check, add a TODO for the limitation (Sashiko)
+- Keep panel replay disabled in the sink of a pipelocked tile (Sashiko)
+- Recompute the VSC SDP once panel replay is off and leave it out of the SDP check (Sashiko)
 
 v3 -> v4:
-- Match the tiles via their sync group and queue a modeset retry for them (Sashiko)
+- Require the same TBT alt mode on all tiles (Sashiko)
 
 v2 -> v3:
-- Spread the fallback in any sync group, port sync or pipelock (Ankit)
+- Check vrr.enable instead of vrr.in_range and intel_vrr_is_fixed_rr() (Ankit)
+- Turn off PSR, panel replay and LOBF for CRTCs in a pipelock group (Ankit)
+- Compute the group before the DP late config (Ankit)
+- Set pipelock.enable on secondaries (Ankit)
 
 v1 -> v2:
-- Only update the tiles in the atomic state (Sashiko)
+- Add HAS_PORT_SYNC() in a new patch and use it here (Jani)
+- Rename transcoders to transcoder_mask in a new patch (Jani)
 
- drivers/gpu/drm/i915/display/intel_display.c  |  2 +
- .../drm/i915/display/intel_dp_link_training.c | 99 +++++++++++++++++++
- .../drm/i915/display/intel_dp_link_training.h |  1 +
- 3 files changed, 102 insertions(+)
+ drivers/gpu/drm/i915/display/intel_alpm.c     |   2 +
+ drivers/gpu/drm/i915/display/intel_ddi.c      |  31 ++++--
+ .../drm/i915/display/intel_display_types.h    |   5 +-
+ drivers/gpu/drm/i915/display/intel_dp.c       |   7 ++
+ drivers/gpu/drm/i915/display/intel_pipelock.c | 103 ++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_pipelock.h |   7 ++
+ drivers/gpu/drm/i915/display/intel_psr.c      |  22 +++-
+ drivers/gpu/drm/i915/display/intel_psr.h      |   3 +-
+ drivers/gpu/drm/i915/display/intel_tc.c       |  21 ++++
+ drivers/gpu/drm/i915/display/intel_tc.h       |   1 +
+ 10 files changed, 187 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 30ead7ac459c..acab3d62508f 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -7367,6 +7367,8 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
- 		intel_enable_crtc(state, crtc);
+diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
+index 897b24c7fafd..01a8e52f9bb0 100644
+--- a/drivers/gpu/drm/i915/display/intel_alpm.c
++++ b/drivers/gpu/drm/i915/display/intel_alpm.c
+@@ -14,6 +14,7 @@
+ #include "intel_display_utils.h"
+ #include "intel_dp.h"
+ #include "intel_dp_aux.h"
++#include "intel_pipelock.h"
+ #include "intel_psr.h"
+ #include "intel_psr_regs.h"
+ #include "intel_vrr.h"
+@@ -293,6 +294,7 @@ void intel_alpm_lobf_compute_config_late(struct intel_dp *intel_dp,
+ 		return;
+ 
+ 	if (crtc_state->has_psr ||
++	    intel_pipelock_enabled(crtc_state) ||
+ 	    !intel_vrr_is_fixed_rr(crtc_state) ||
+ 	    !intel_alpm_lobf_is_window1_sufficient(crtc_state)) {
+ 		crtc_state->has_lobf = false;
+diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
+index 393a3ed79160..e238438eaae9 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi.c
++++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+@@ -79,6 +79,7 @@
+ #include "intel_modeset_lock.h"
+ #include "intel_panel.h"
+ #include "intel_pfit.h"
++#include "intel_pipelock.h"
+ #include "intel_pps.h"
+ #include "intel_psr.h"
+ #include "intel_quirks.h"
+@@ -3012,7 +3013,7 @@ static void intel_ddi_pre_enable_dp(struct intel_atomic_state *state,
+ 					    crtc_state);
+ 
+ 	/* Panel replay has to be enabled in sink dpcd before link training. */
+-	intel_psr_panel_replay_enable_sink(enc_to_intel_dp(encoder));
++	intel_psr_panel_replay_enable_sink(enc_to_intel_dp(encoder), crtc_state);
+ 
+ 	if (DISPLAY_VER(display) >= 14)
+ 		mtl_ddi_pre_enable_dp(state, encoder, crtc_state, conn_state);
+@@ -4607,6 +4608,10 @@ static int intel_ddi_compute_config(struct intel_atomic_state *state,
+ 	if (ret)
+ 		return ret;
+ 
++	if (intel_pipelock_connector_possible(to_intel_connector(conn_state->connector)))
++		pipe_config->pipelock.tbt_alt_mode =
++			intel_tc_port_link_in_tbt_alt_mode(enc_to_dig_port(encoder));
++
+ 	if (display->platform.haswell && crtc->pipe == PIPE_A &&
+ 	    pipe_config->cpu_transcoder == TRANSCODER_EDP)
+ 		pipe_config->pfit.force_thru =
+@@ -4677,7 +4682,7 @@ intel_ddi_port_sync_transcoder_mask(struct intel_atomic_state *state,
+ 	 * From, xe3lpd onwards we have defeatured this with reference to
+ 	 * Wa_16024710867
+ 	 */
+-	if (!HAS_PORT_SYNC(display))
++	if (!HAS_PORT_SYNC(display) && !HAS_PIPELOCK(display))
+ 		return 0;
+ 
+ 	if (!intel_crtc_has_type(ref_crtc_state, INTEL_OUTPUT_DP))
+@@ -4699,9 +4704,18 @@ intel_ddi_port_sync_transcoder_mask(struct intel_atomic_state *state,
+ 		if (!crtcs_port_sync_compatible(ref_crtc_state,
+ 						crtc_state))
+ 			continue;
++
++		if (HAS_PIPELOCK(display) &&
++		    (!intel_pipelock_possible(crtc_state, to_intel_connector(connector)) ||
++		     !intel_pipelock_compatible(ref_crtc_state, crtc_state)))
++			continue;
++
+ 		transcoder_mask |= BIT(crtc_state->cpu_transcoder);
  	}
  
-+	intel_dp_queue_sync_group_retries(state);
++	if (!(transcoder_mask & BIT(ref_crtc_state->cpu_transcoder)))
++		return 0;
 +
- 	/*
- 	 * Finally we do the plane updates/etc. for all pipes that got enabled.
- 	 */
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 1efc78b329a6..cb14998800a2 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -1984,6 +1984,103 @@ int intel_dp_get_link_train_fallback_values(struct intel_dp *intel_dp,
- 	return err;
+ 	return transcoder_mask;
  }
  
-+static enum transcoder sync_group_primary(const struct intel_crtc_state *crtc_state)
-+{
-+	if (crtc_state->sync_primary_transcoder != INVALID_TRANSCODER)
-+		return crtc_state->sync_primary_transcoder;
-+
-+	return crtc_state->cpu_transcoder;
-+}
-+
-+static void intel_dp_tile_group_fallback(struct intel_atomic_state *state,
-+					 struct intel_dp *intel_dp,
-+					 const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+	struct intel_connector *connector = intel_dp->attached_connector;
-+	struct intel_digital_connector_state *conn_state;
-+	struct intel_dp_link_config max_link_limits;
-+	struct intel_connector *iter;
-+	enum transcoder primary;
-+	int i;
-+
-+	if (!intel_crtc_in_sync_group(crtc_state))
-+		return;
-+
-+	primary = sync_group_primary(crtc_state);
-+
-+	/*
-+	 * TODO: The failing tile's limits are copied as they are, since all
-+	 * the tiles of a monitor advertise the same link caps. Once sync groups
-+	 * span links with different caps, take each tile's own caps into
-+	 * account: pick the lowest limits in fallback order, cap the rate to
-+	 * what each tile supports, and handle more than one tile failing in
-+	 * the same commit.
-+	 */
-+	intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits);
-+
-+	for_each_new_intel_connector_in_state(state, iter, conn_state, i) {
-+		struct intel_crtc *iter_crtc = to_intel_crtc(conn_state->base.crtc);
-+		const struct intel_crtc_state *iter_crtc_state;
-+		struct intel_dp *iter_dp;
-+
-+		if (iter == connector || !iter_crtc)
-+			continue;
-+
-+		iter_crtc_state = intel_atomic_get_new_crtc_state(state, iter_crtc);
-+		if (!iter_crtc_state || !intel_crtc_in_sync_group(iter_crtc_state) ||
-+		    sync_group_primary(iter_crtc_state) != primary)
-+			continue;
-+
-+		iter_dp = intel_attached_dp(iter);
-+
-+		if (!intel_dp_link_caps_set_max_limits(iter_dp->link.caps, &max_link_limits))
-+			drm_dbg_kms(display->drm,
-+				    "[CONNECTOR:%d:%s] Can't limit link to match sync group\n",
-+				    iter->base.base.id, iter->base.name);
-+	}
-+}
-+
-+/**
-+ * intel_dp_queue_sync_group_retries - queue a modeset retry for capped tiles
-+ * @state: atomic state
-+ *
-+ * Queue a modeset retry for each tile of a sync group whose link config got
-+ * above its max link limits, because another tile of the group fell back in
-+ * this commit. This is called once all the pipes are enabled, so that the
-+ * needs_modeset_retry flag of every tile belongs to this commit.
-+ */
-+void intel_dp_queue_sync_group_retries(struct intel_atomic_state *state)
-+{
-+	struct intel_digital_connector_state *conn_state;
-+	struct intel_connector *connector;
-+	int i;
-+
-+	for_each_new_intel_connector_in_state(state, connector, conn_state, i) {
-+		struct intel_crtc *crtc = to_intel_crtc(conn_state->base.crtc);
-+		const struct intel_crtc_state *crtc_state;
-+		struct intel_dp_link_config max_link_limits;
-+		struct intel_dp *intel_dp;
-+
-+		if (!crtc)
-+			continue;
-+
-+		crtc_state = intel_atomic_get_new_crtc_state(state, crtc);
-+		if (!intel_crtc_needs_modeset(crtc_state) ||
-+		    !intel_crtc_in_sync_group(crtc_state))
-+			continue;
-+
-+		intel_dp = intel_attached_dp(connector);
-+		intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits);
-+
-+		if (crtc_state->port_clock > max_link_limits.rate ||
-+		    crtc_state->lane_count > max_link_limits.lane_count)
-+			intel_dp_queue_modeset_retry_for_link(state,
-+							      &dp_to_dig_port(intel_dp)->base,
-+							      crtc_state);
-+	}
-+}
-+
- static bool intel_dp_schedule_fallback_link_training(struct intel_atomic_state *state,
- 						     struct intel_dp *intel_dp,
- 						     const struct intel_crtc_state *crtc_state)
-@@ -2003,6 +2100,8 @@ static bool intel_dp_schedule_fallback_link_training(struct intel_atomic_state *
- 		return false;
+@@ -4713,13 +4727,6 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
+ 	struct intel_display *display = to_intel_display(encoder);
+ 	struct drm_connector *connector = conn_state->connector;
+ 	u16 port_sync_transcoder_mask = 0;
+-	int ret = 0;
+-
+-	if (intel_crtc_has_dp_encoder(crtc_state))
+-		ret = intel_dp_compute_config_late(encoder, crtc_state, conn_state);
+-
+-	if (ret)
+-		return ret;
+ 
+ 	drm_dbg_kms(display->drm, "[ENCODER:%d:%s] [CRTC:%d:%s]\n",
+ 		    encoder->base.base.id, encoder->base.name,
+@@ -4745,6 +4752,12 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
+ 			~REG_BIT(crtc_state->cpu_transcoder);
  	}
  
-+	intel_dp_tile_group_fallback(state, intel_dp, crtc_state);
++	if (HAS_PIPELOCK(display))
++		intel_pipelock_compute_config(crtc_state);
 +
- 	/* Schedule a Hotplug Uevent to userspace to start modeset */
- 	intel_dp_queue_modeset_retry_for_link(state, encoder, crtc_state);
++	if (intel_crtc_has_dp_encoder(crtc_state))
++		return intel_dp_compute_config_late(encoder, crtc_state, conn_state);
++
+ 	return 0;
+ }
  
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.h b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
-index 581f2361fdfd..559ff1533393 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
-@@ -44,6 +44,7 @@ void intel_dp_start_link_train(struct intel_atomic_state *state,
- 			       const struct intel_crtc_state *crtc_state);
- void intel_dp_stop_link_train(struct intel_dp *intel_dp,
- 			      const struct intel_crtc_state *crtc_state);
-+void intel_dp_queue_sync_group_retries(struct intel_atomic_state *state);
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index 5ecd5f1154f4..1700c0d604c3 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1395,8 +1395,11 @@ struct intel_crtc_state {
+ 	/* Bitmask of secondary transcoders synced to this one */
+ 	u16 sync_secondaries_mask;
  
- void
- intel_dp_dump_link_status(struct intel_dp *intel_dp, enum drm_dp_phy dp_phy,
+-	/* Only valid on a pipelock secondary */
+ 	struct {
++		/* Valid on every tile that can be pipelocked */
++		bool tbt_alt_mode;
++
++		/* Only valid on a pipelock secondary */
+ 		bool enable;
+ 		u16 tg_start_delay;
+ 		bool per_frame_sync;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 1a144a5ef921..1b5faa29c485 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -94,6 +94,7 @@
+ #include "intel_panel.h"
+ #include "intel_pch_display.h"
+ #include "intel_pfit.h"
++#include "intel_pipelock.h"
+ #include "intel_pps.h"
+ #include "intel_psr.h"
+ #include "intel_quirks.h"
+@@ -7659,6 +7660,12 @@ int intel_dp_compute_config_late(struct intel_encoder *encoder,
+ 
+ 	intel_psr_compute_config_late(intel_dp, crtc_state);
+ 
++	if (intel_pipelock_enabled(crtc_state)) {
++		crtc_state->infoframes.enable &= ~intel_hdmi_infoframe_enable(DP_SDP_VSC);
++		memset(&crtc_state->infoframes.vsc, 0, sizeof(crtc_state->infoframes.vsc));
++		intel_dp_compute_vsc_sdp(intel_dp, crtc_state, conn_state);
++	}
++
+ 	ret = intel_dp_sdp_compute_config_late(crtc_state);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/drm/i915/display/intel_pipelock.c
+index ef8a12440733..94a054dbcdfb 100644
+--- a/drivers/gpu/drm/i915/display/intel_pipelock.c
++++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
+@@ -3,8 +3,17 @@
+  * Copyright © 2026 Intel Corporation
+  */
+ 
++#include <linux/math64.h>
++
++#include <drm/display/drm_dp_helper.h>
++#include <drm/drm_print.h>
++
++#include "intel_display.h"
+ #include "intel_display_core.h"
+ #include "intel_display_types.h"
++#include "intel_dp.h"
++#include "intel_dpll_mgr.h"
++#include "intel_hdmi.h"
+ #include "intel_pipelock.h"
+ 
+ /**
+@@ -55,6 +64,9 @@
+  * configuration.
+  */
+ 
++#define PIPELOCK_CLOCK_CROSSING_DELAY	8
++#define MTP_TIME_SLOTS			64
++
+ bool intel_pipelock_connector_possible(const struct intel_connector *connector)
+ {
+ 	struct intel_display *display = to_intel_display(connector);
+@@ -63,3 +75,94 @@ bool intel_pipelock_connector_possible(const struct intel_connector *connector)
+ 		connector->base.connector_type == DRM_MODE_CONNECTOR_DisplayPort &&
+ 		!connector->mst.dp;
+ }
++
++static int pipelock_tg_start_delay(const struct intel_crtc_state *crtc_state)
++{
++	const struct intel_link_m_n *m_n = &crtc_state->dp_m_n;
++	int delay = PIPELOCK_CLOCK_CROSSING_DELAY;
++
++	delay += DIV_ROUND_UP(m_n->link_n, m_n->link_m);
++
++	if (intel_dp_is_uhbr(crtc_state))
++		delay += MTP_TIME_SLOTS - m_n->tu;
++
++	return delay;
++}
++
++static int pipelock_line_time(const struct intel_crtc_state *crtc_state)
++{
++	const struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
++	int symbol_clock = intel_dp_link_symbol_clock(crtc_state->port_clock);
++
++	return div_u64(mul_u32_u32(adjusted_mode->crtc_htotal, symbol_clock),
++		       adjusted_mode->crtc_clock);
++}
++
++static bool pipelock_per_frame_sync(const struct intel_crtc_state *crtc_state)
++{
++	return pipelock_tg_start_delay(crtc_state) < pipelock_line_time(crtc_state);
++}
++
++bool intel_pipelock_possible(const struct intel_crtc_state *crtc_state,
++			     struct intel_connector *connector)
++{
++	struct intel_display *display = to_intel_display(crtc_state);
++	struct intel_dp *intel_dp = intel_attached_dp(connector);
++
++	if (!intel_pipelock_connector_possible(connector))
++		return false;
++
++	if (drm_dp_is_branch(intel_dp->dpcd) && intel_dp_has_hdmi_sink(intel_dp)) {
++		drm_dbg_kms(display->drm,
++			    "[CONNECTOR:%d:%s] No pipelock behind an HDMI converter\n",
++			    connector->base.base.id, connector->base.name);
++		return false;
++	}
++
++	if (crtc_state->vrr.enable && !pipelock_per_frame_sync(crtc_state)) {
++		drm_dbg_kms(display->drm,
++			    "[CONNECTOR:%d:%s] No pipelock, start delay too long for VRR\n",
++			    connector->base.base.id, connector->base.name);
++		return false;
++	}
++
++	return true;
++}
++
++bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
++			       const struct intel_crtc_state *crtc_state2)
++{
++	struct intel_display *display = to_intel_display(crtc_state1);
++	/* The VSC SDP is recomputed after panel replay is turned off. */
++	u32 infoframes_mask = ~intel_hdmi_infoframe_enable(DP_SDP_VSC);
++
++	return crtc_state1->pipelock.tbt_alt_mode == crtc_state2->pipelock.tbt_alt_mode &&
++		crtc_state1->pipe_bpp == crtc_state2->pipe_bpp &&
++		crtc_state1->set_context_latency == crtc_state2->set_context_latency &&
++		crtc_state1->vrr.enable == crtc_state2->vrr.enable &&
++		crtc_state1->vrr.vmin == crtc_state2->vrr.vmin &&
++		crtc_state1->vrr.vmax == crtc_state2->vrr.vmax &&
++		crtc_state1->vrr.flipline == crtc_state2->vrr.flipline &&
++		crtc_state1->vrr.guardband == crtc_state2->vrr.guardband &&
++		(crtc_state1->infoframes.enable & infoframes_mask) ==
++		(crtc_state2->infoframes.enable & infoframes_mask) &&
++		intel_dpll_compare_hw_state(display, &crtc_state1->dpll_hw_state,
++					    &crtc_state2->dpll_hw_state);
++}
++
++bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state)
++{
++	struct intel_display *display = to_intel_display(crtc_state);
++
++	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
++}
++
++void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state)
++{
++	if (crtc_state->sync_primary_transcoder == INVALID_TRANSCODER)
++		return;
++
++	crtc_state->pipelock.enable = true;
++	crtc_state->pipelock.tg_start_delay = pipelock_tg_start_delay(crtc_state);
++	crtc_state->pipelock.per_frame_sync = pipelock_per_frame_sync(crtc_state);
++}
+diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.h b/drivers/gpu/drm/i915/display/intel_pipelock.h
+index b08b10f8da34..03ab979dc157 100644
+--- a/drivers/gpu/drm/i915/display/intel_pipelock.h
++++ b/drivers/gpu/drm/i915/display/intel_pipelock.h
+@@ -9,7 +9,14 @@
+ #include <linux/types.h>
+ 
+ struct intel_connector;
++struct intel_crtc_state;
+ 
+ bool intel_pipelock_connector_possible(const struct intel_connector *connector);
++bool intel_pipelock_possible(const struct intel_crtc_state *crtc_state,
++			     struct intel_connector *connector);
++bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
++			       const struct intel_crtc_state *crtc_state2);
++bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state);
++void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state);
+ 
+ #endif /* __INTEL_PIPELOCK_H__ */
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index 6c68d63a2c55..0eed052e1710 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -51,6 +51,7 @@
+ #include "intel_dsb.h"
+ #include "intel_frontbuffer.h"
+ #include "intel_hdmi.h"
++#include "intel_pipelock.h"
+ #include "intel_psr.h"
+ #include "intel_psr_regs.h"
+ #include "intel_quirks.h"
+@@ -851,16 +852,19 @@ static void intel_psr_enable_sink(struct intel_dp *intel_dp,
+ 		drm_dp_dpcd_write_byte(&intel_dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
+ }
+ 
+-void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp)
++void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp,
++					const struct intel_crtc_state *crtc_state)
+ {
+ 	/*
+ 	 * NOTE: We might want to trigger mode set when
+ 	 * disabling/enabling Panel Replay via debugfs interface to
+ 	 * ensure this bit is cleared/set accordingly.
+ 	 */
+-	if (CAN_PANEL_REPLAY(intel_dp) && panel_replay_global_enabled(intel_dp))
+-		drm_dp_dpcd_write_byte(&intel_dp->aux, PANEL_REPLAY_CONFIG,
+-				       DP_PANEL_REPLAY_ENABLE);
++	if (!CAN_PANEL_REPLAY(intel_dp) || !panel_replay_global_enabled(intel_dp))
++		return;
++
++	drm_dp_dpcd_write_byte(&intel_dp->aux, PANEL_REPLAY_CONFIG,
++			       intel_pipelock_enabled(crtc_state) ? 0 : DP_PANEL_REPLAY_ENABLE);
+ }
+ 
+ static u32 intel_psr1_get_tp_time(struct intel_dp *intel_dp)
+@@ -4727,6 +4731,16 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+ 	int vblank = intel_crtc_vblank_length(crtc_state);
+ 	int wake_lines;
+ 
++	if (intel_pipelock_enabled(crtc_state) &&
++	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
++		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pipelock\n");
++		crtc_state->has_psr = false;
++		crtc_state->has_panel_replay = false;
++		crtc_state->has_sel_update = false;
++		crtc_state->enable_psr2_su_region_et = false;
++		crtc_state->enable_psr2_sel_fetch = false;
++	}
++
+ 	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
+ 		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
+ 	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.h b/drivers/gpu/drm/i915/display/intel_psr.h
+index d545fdaa0de7..3ae8738fd871 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.h
++++ b/drivers/gpu/drm/i915/display/intel_psr.h
+@@ -29,7 +29,8 @@ bool intel_encoder_can_psr(struct intel_encoder *encoder);
+ bool intel_psr_needs_aux_io_power(struct intel_encoder *encoder,
+ 				  const struct intel_crtc_state *crtc_state);
+ void intel_psr_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *connector);
+-void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp);
++void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp,
++					const struct intel_crtc_state *crtc_state);
+ void intel_psr_pre_plane_update(struct intel_atomic_state *state,
+ 				struct intel_crtc *crtc);
+ void intel_psr_post_plane_update(struct intel_atomic_state *state,
+diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
+index f878494bcb38..2d1a3b07f9d2 100644
+--- a/drivers/gpu/drm/i915/display/intel_tc.c
++++ b/drivers/gpu/drm/i915/display/intel_tc.c
+@@ -1701,6 +1701,27 @@ void intel_tc_port_sanitize_mode(struct intel_digital_port *dig_port,
+ 	mutex_unlock(&tc->lock);
+ }
+ 
++/**
++ * intel_tc_port_link_in_tbt_alt_mode - check if a link on the port uses TBT-alt mode
++ * @dig_port: digital port
++ *
++ * Unlike intel_tc_port_in_tbt_alt_mode() this also works for a port without an
++ * enabled link, as the PHY gets connected first in the mode a link would use.
++ */
++bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_port)
++{
++	bool tbt_alt;
++
++	if (!intel_encoder_is_tc(&dig_port->base))
++		return false;
++
++	intel_tc_port_lock(dig_port);
++	tbt_alt = intel_tc_port_in_tbt_alt_mode(dig_port);
++	intel_tc_port_unlock(dig_port);
++
++	return tbt_alt;
++}
++
+ void intel_tc_info(struct drm_printer *p,  struct intel_digital_port *dig_port)
+ {
+ 	struct intel_tc_port *tc = to_tc_port(dig_port);
+diff --git a/drivers/gpu/drm/i915/display/intel_tc.h b/drivers/gpu/drm/i915/display/intel_tc.h
+index 6719aea5bd58..66293b8b2f4c 100644
+--- a/drivers/gpu/drm/i915/display/intel_tc.h
++++ b/drivers/gpu/drm/i915/display/intel_tc.h
+@@ -83,6 +83,7 @@ enum intel_tc_pin_assignment {            /* Lanes (a)   Signal/   Cable   Notes
+ };
+ 
+ bool intel_tc_port_in_tbt_alt_mode(struct intel_digital_port *dig_port);
++bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_port);
+ bool intel_tc_port_in_dp_alt_mode(struct intel_digital_port *dig_port);
+ bool intel_tc_port_in_legacy_mode(struct intel_digital_port *dig_port);
+ bool intel_tc_port_handles_hpd_glitches(struct intel_digital_port *dig_port);
 -- 
 2.34.1
 
