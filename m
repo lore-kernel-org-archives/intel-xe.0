@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72B5606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE4C606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 10:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VdB1Wp86
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y074b6X1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67C0110E4A8;
-	Thu, 10 Dec 2026 10:49:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DAE91112898;
+	Thu, 10 Dec 2026 10:49:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0BAF310E4A8
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:49:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 64EE1112898
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 10:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796899790; x=1828435790;
+ t=1796899792; x=1828435792;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=gTWcZfVCIZN8V+Qq9jPVv1RuuxybDCWAUpWdZvoPCtQ=;
- b=VdB1Wp869jVHIL/Gx3jBM1zNT8ekzYXZX55I9Elg443UA3Bz4xuh5HhA
- HCAGY5E4FSRKWMOBA0zuNKjJvD0o1y+EHlNv0kNhqAZhD0DiJGsGf0qp5
- OBxQudPawxD+zmeuw/4KhPRUAySp8SoIW6sGqU+ExXQ4NVkn9luFJ8OHT
- MlNLpno3N+H53T5sKrUbNeUT1jIRKCfl+RA3Pn2TUMqHL/biNcf34Ia/V
- t/3DtQj3TYev3e4WFevkzCHX7AZ4UR9YXQoGBGN9RAmiwH1tsLJ9+Np4A
- c81su6j+bopnKQgTuOIdioDJzWK3HF7eiLIpeJcphjfe6FHfbXYYQ5tVA Q==;
-X-CSE-ConnectionGUID: PFbMfx0ZTGWexdJHOiQJUw==
-X-CSE-MsgGUID: ZhlmCsmzStyrmZ9z2ftB9w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5801995"
+ bh=jvgDFhsopJIoI3XOLWxV34vHcE3SOcLc8lY4qHOEres=;
+ b=Y074b6X1eB1OJoLbmVjHZLLOMV9NF63s+/NYezjUfWpfcIXF68J09tod
+ 9UCriPgIL5I3q+WM+Zi/5uwK661nMlEl/XJ4JWT+KDqx/7lfHjrPZCQfu
+ XRV+/BcU+UxfMR3slVCnELx/z/2ElvvuiQ1o/N3nnsQ1/ZV6p2a73StEn
+ vSI6jF2kGSKGtiHTSVdU3951atJpwfpHyGHkKzSOrIH6+ZKSeiVvZscq4
+ jxOC5adVRxLdxueltke9wIWGV2VZqz1ag072LDNbGDe3FBinV1Uz+0TYM
+ 9bzeux8SQuXZjq01a1YDm/mjamP71gGXEj1AB61DXWijjFDJn7E/7pLyL A==;
+X-CSE-ConnectionGUID: /rumLsesRrq85EQW8qwJ6Q==
+X-CSE-MsgGUID: P2YPSzRCR9yJK8Gc/K4/6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5801997"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5801995"
+   d="scan'208";a="5801997"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:49:50 -0800
-X-CSE-ConnectionGUID: BTkVQSLLTQ62tdAdKnl5vA==
-X-CSE-MsgGUID: u1JSjnXMSLWCG5/EGgvubg==
+ 10 Dec 2026 02:49:52 -0800
+X-CSE-ConnectionGUID: yKv41/zNQDeY7e0RSauIGw==
+X-CSE-MsgGUID: 77CBXyddQ+6jFFqjNjaDzg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15577601"
+   d="scan'208";a="15577604"
 Received: from psoham-ms-7e03.iind.intel.com ([10.223.55.64])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:49:48 -0800
+ 10 Dec 2026 02:49:50 -0800
 From: Soham Purkait <soham.purkait@intel.com>
 To: intel-xe@lists.freedesktop.org, riana.tauro@intel.com,
  anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
  badal.nilawar@intel.com, raag.jadav@intel.com, rodrigo.vivi@intel.com
 Cc: soham.purkait@intel.com
-Subject: [PATCH v7 1/2] drm/xe/ras: Wedge device if page offline list is full
- during offlining
-Date: Thu, 10 Dec 2026 16:19:35 +0530
-Message-ID: <20261210104933.2728172-5-soham.purkait@intel.com>
+Subject: [PATCH v7 2/2] drm/xe/ras: Fail probe if page offline list is full
+Date: Thu, 10 Dec 2026 16:19:36 +0530
+Message-ID: <20261210104933.2728172-6-soham.purkait@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210104933.2728172-4-soham.purkait@intel.com>
 References: <20261210104933.2728172-4-soham.purkait@intel.com>
@@ -72,46 +71,160 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a page offline request is sent to the firmware, it response with
-INSUFFICIENT_RESOURCES if its offline list in flash is full and cannot hold
-any more pages.
+During probe, the driver reads the permanently offlined pages from the
+firmware's offline list. If the list has reached its maximum number of
+entries, the firmware cannot offline any more pages, so further memory
+errors cannot be contained by page offlining.
 
-Wedge the device with an unknown recovery method in this case, as
-manual intervention is required.
+Fail probe in this case, as manual intervention is required.
 
 Signed-off-by: Soham Purkait <soham.purkait@intel.com>
-Reviewed-by: Riana Tauro <riana.tauro@intel.com>
 ---
 v1:
  - Add consistent dmesg. (Riana)
 v2:
- - Rebased.
- - Use INSUFFICIENT_RESOURCES(0x05) as responce.
+ - Fail probe if page offline list is full. (Aravind)
+ - Add CPER log. (Riana)
 v3:
- - Handle Wedge in handle_device_memory_errors. (Rodrigo)
+ - Check list full only if VRAM page offline is enabled. (sashiko)
+ - Fail probe if page offline list is full while processing
+   offline queue. (sashiko)
+ - Use common exit path for page offline list full error at probe.
 ---
- drivers/gpu/drm/xe/xe_ras.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/xe/xe_ras.c | 60 ++++++++++++++++++++++++++-----------
+ 1 file changed, 42 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index 1f41481274f8..6c93b757a3c2 100644
+index 6c93b757a3c2..acdd53297d6e 100644
 --- a/drivers/gpu/drm/xe/xe_ras.c
 +++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -692,6 +692,14 @@ static u8 handle_device_memory_errors(struct xe_device *xe, struct xe_ras_error_
- 			    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
- 			    "Double-bit ECC error detected at sw address 0x%llx\n",
- 			    info->sw_address);
-+		/*
-+		 * Wedge the device with UNKNOWN method in case of page offline list full.
-+		 */
-+		if (ret == -ENOSPC) {
-+			xe_log_err(xe, DEVICE_MEMORY, ret, "page offline list is full\n");
-+			xe_wedge_declare(xe, 0);
-+			return XE_RAS_RECOVERY_ACTION_DISCONNECT;
-+		}
- 		/*
- 		 * Wedge the device with a bus reset for errors that require SBR to recover.
- 		 * TODO: Trigger SBR using pci_reset_bus
+@@ -400,10 +400,12 @@ static bool ras_counter_is_valid(struct xe_device *xe, struct xe_ras_error_class
+ /*
+  * Fetch and process offline list and queue from firmware via mailbox. @notify_fw controls
+  * whether firmware is notified of the offline/remove action.
++ *
++ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
+  */
+-static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_t req_size,
+-				  void *resp, size_t resp_size,
+-				  struct xe_ras_offline_common *common, bool notify_fw)
++static int process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_t req_size,
++				 void *resp, size_t resp_size,
++				 struct xe_ras_offline_common *common, bool notify_fw)
+ {
+ 	struct xe_sysctrl_mailbox_command command = {0};
+ 	struct xe_ras_offline_list_request *list_req;
+@@ -428,14 +430,14 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
+ 		if (ret) {
+ 			xe_err(xe, "sysctrl: failed to get page offline data %d, cmd=%#x\n", ret,
+ 			       cmd);
+-			return;
++			return 0;
+ 		}
+ 
+ 		if (rlen != resp_size) {
+ 			xe_err(xe,
+ 			       "sysctrl: unexpected page offline response length %zu (expected %zu), cmd=%#x\n",
+ 			       rlen, resp_size, cmd);
+-			return;
++			return 0;
+ 		}
+ 
+ 		/* Populate the maximum number of pages from offline list */
+@@ -443,8 +445,18 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
+ 			state->max_pages =
+ 				((struct xe_ras_offline_list_response *)resp)->max_entries;
+ 
++		if (!total_pages)
++			total_pages = common->total_pages;
++
++		if (list_req && xe_ras_get_enable_vram_page_offline(xe) && state->max_pages &&
++		    total_pages >= state->max_pages)
++			goto list_full;
++
+ 		for (i = 0; i < common->pages_returned && i < XE_RAS_NUM_PAGES; i++) {
+-			handle_page_offline(xe, common->page_addresses[i], notify_fw);
++			ret = handle_page_offline(xe, common->page_addresses[i], notify_fw);
++			if (ret == -ENOSPC)
++				goto list_full;
++
+ 			/* The pages are already offlined by firmware */
+ 			if (!notify_fw) {
+ 				index = common->page_addresses[i] >> XE_PTE_SHIFT;
+@@ -460,40 +472,47 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
+ 		if (!common->pages_returned)
+ 			break;
+ 
+-		if (!total_pages)
+-			total_pages = common->total_pages;
+-
+ 		if (count > total_pages) {
+ 			xe_err(xe, "sysctrl: pages returned %u exceed total pages %u, cmd=%#x\n",
+ 			       count, total_pages, cmd);
+-			return;
++			return 0;
+ 		}
+ 	} while (common->additional_data);
++
++	return 0;
++
++list_full:
++	xe_log_err(xe, DEVICE_MEMORY, -ENOSPC, "page offline list is full\n");
++	return -ENOSPC;
+ }
+ 
+ /*
+  * Retrieve firmware queued pages from warm-retained SRAM during probe. Handle and soft-offline
+  * each page as required.
++ *
++ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
+  */
+-static void get_offline_queue(struct xe_device *xe)
++static int get_offline_queue(struct xe_device *xe)
+ {
+ 	struct xe_ras_offline_common response = {0};
+ 
+-	process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_QUEUE, NULL, 0, &response,
+-			      sizeof(response), &response, true);
++	return process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_QUEUE, NULL, 0, &response,
++				     sizeof(response), &response, true);
+ }
+ 
+ /*
+  * Retrieve permanently offlined pages from firmware's non-volatile storage during probe,
+  * allowing the driver to soft-offline them before kernel allocations begin.
++ *
++ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
+  */
+-static void get_offline_list(struct xe_device *xe)
++static int get_offline_list(struct xe_device *xe)
+ {
+ 	struct xe_ras_offline_list_response response = {0};
+ 	struct xe_ras_offline_list_request request = {0};
+ 
+-	process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_LIST, &request, sizeof(request),
+-			      &response, sizeof(response), &response.common, false);
++	return process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_LIST, &request, sizeof(request),
++				     &response, sizeof(response), &response.common, false);
+ }
+ 
+ static void ras_usp_aer_init(struct xe_device *xe)
+@@ -1565,8 +1584,13 @@ int xe_ras_init(struct xe_device *xe)
+ 		return ret;
+ 
+ 	/* Fetch the offline list before queue to avoid duplication */
+-	get_offline_list(xe);
+-	get_offline_queue(xe);
++	ret = get_offline_list(xe);
++	if (ret == -ENOSPC)
++		return ret;
++
++	ret = get_offline_queue(xe);
++	if (ret == -ENOSPC)
++		return ret;
+ 
+ 	xe_drm_ras_register_retired_pages(xe);
+ 
 -- 
 2.43.0
 
