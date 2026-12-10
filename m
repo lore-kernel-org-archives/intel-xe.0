@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4066D606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 00:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9DD606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 00:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDB22Jc+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+wXUzY0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F1E7C10ED0E;
-	Thu, 10 Dec 2026 00:10:53 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8BA3410ED0E
- for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 00:10:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D91A112793;
+	Thu, 10 Dec 2026 00:12:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C39DE10ECD1
+ for <intel-xe@lists.freedesktop.org>; Thu, 10 Dec 2026 00:11:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4F93340A03;
- Thu, 10 Dec 2026 00:10:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20ACB1F0092B;
- Thu, 10 Dec 2026 00:10:47 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C404E60126;
+ Thu, 10 Dec 2026 00:11:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB4B1F00A04;
+ Thu, 10 Dec 2026 00:11:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796861447;
- bh=PAe1wNfZbHYsM0atrcJECWgaLZtT8l3u/sk/uK9XZyU=;
+ s=k20260515; t=1796861513;
+ bh=XvbyKeuoSOQui1K1qB8Ygjd4yX35sZRbW+9dUPBhdNQ=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=iDB22Jc+i0ct4HPGfuZGFallcqQhMTKecsSQoIBnzJMgzl+61kerisB6dN+nGyvdV
- Cuqva8WZDLIZ4KGr/yK6Px5HBtnRx5xgw7mu8X6u+pg+FP0wlfzmeKrNzUty7kTNr0
- rJyvDtmrRLI+b0Lnvj9jH7wvIqKp6rgzCBQ6ognkugOzFrdnXAcYShpoZ1M8Hrb0Cg
- eD5Mw//vvYJBg/k0JokDIJrQYJv64CkNtn2ewxsYZzDTstLIm7gFWfO4/QgoGI0gTr
- YH8ZxpxLc0RaAvHybxFtNC58fgLgD+hwu168/gWmfEsGjVYusuLwjGRuDbcettV7GI
- aGhaY380kQPug==
-Message-ID: <sashiko-outbox-259899@kernel.org>
+ b=Q+wXUzY0mRkydAf7Vqc4sjtXuO9ZOKZjaU17A1qkPm70ewtkjFXJ3mr8nPrkb40Mr
+ ojJrqcy/f4H2yCjc+kFjnIT+2Z5qNoZoXNT+85i8+m8SQ3/pPpNJBWlTbinpXi/2Yf
+ KYdFoMHdZWpZfk6NQ7vTx1pK2EeLOSNf31/rEfXDvZEc8zwb/ae5lMwDHnXInZC0CO
+ vCSOdF58X4EjaLb2HFMgDd/jzLM6UNg3vDOVHU6q9iaPwyOQA8L26kqgZdzotkYy03
+ lUbWutxV+qwvVHn62vVErNoVP7YK5IvZCsujZnsXKo5i7lvWYONwP3rfinQpY2aPfB
+ 3IsbrEg9QxHug==
+Message-ID: <sashiko-outbox-259902@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/xe/migrate: Identity map each usable VRAM region
-To: "David Meriin" <david.meriin@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209235015.638254-2-david.meriin@intel.com>
-References: <20261209235015.638254-1-david.meriin@intel.com>
- <20261209235015.638254-2-david.meriin@intel.com>
+Subject: Re: [PATCH 5/5] drm/xe: Assign media engine logical IDs by SCMI
+To: "Matt Roper" <matthew.d.roper@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261209-engines_per_scmi-v1-5-727f612b7bc0@intel.com>
+References: <20261209-engines_per_scmi-v1-0-727f612b7bc0@intel.com>
+ <20261209-engines_per_scmi-v1-5-727f612b7bc0@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 00:10:46 +0000
+Date: Thu, 10 Dec 2026 00:11:53 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,68 +59,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/xe/migrate: u64 overflow in DIV_ROUND_UP_ULL() bypasses
-  -E2BIG guard
+- [High] drm/xe: query_engines() returns unsorted media engine_instance
+  values
 --
 
-commit 2c8dfeb761f616011d41d64f19e132de76b41758
-Author: David Meriin <david.meriin@intel.com>
+commit dee9d36e85b9624e9090d352393715f75c874e76
+Author: Matt Roper <matthew.d.roper@intel.com>
 
-drm/xe/migrate: Identity map each usable VRAM region
+drm/xe: Assign media engine logical IDs by SCMI
 
-This commit updates the migration VM identity map to map each usable VRAM
-region individually at its own DPA, leaving reserved gaps unmapped and
-sizing the page-table BO via a dry-run walk.
+This commit changes VCS and VECS logical instance assignment to interleave
+across SCMIs instead of assigning them sequentially by physical engine ID.
 
-> diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migr=
-ate.c
-> index 45096d3db817c..849a985769cfe 100644
-> --- a/drivers/gpu/drm/xe/xe_migrate.c
-> +++ b/drivers/gpu/drm/xe/xe_migrate.c
-
-[ ... ]
-
-> @@ -367,94 +407,151 @@ static u64 xe_migrate_vram_ofs(struct xe_device *x=
-e, u64 addr, bool is_comp_pte)
-
-[ ... ]
-
-> -static u32 xe_migrate_identity_num_l2_pts(struct xe_device *xe)
-> +static u32 xe_migrate_identity_num_l2_pts(struct xe_migrate *m)
->  {
-> +	struct xe_device *xe =3D tile_to_xe(m->tile);
->  	u64 num_gb;
-> =20
->  	if (!IS_DGFX(xe))
->  		return 0;
-> =20
-> -	num_gb =3D DIV_ROUND_UP_ULL(xe_vram_region_actual_physical_size(xe->mem=
-.vram),
-> -				  SZ_1G);
-> -	if (GRAPHICS_VER(xe) >=3D 20 && xe_device_has_flat_ccs(xe))
-> +	num_gb =3D DIV_ROUND_UP_ULL(m->identity.size, SZ_1G);
-> +	if (xe_migrate_has_comp_identity(xe))
->  		num_gb *=3D 2;
-> =20
->  	return DIV_ROUND_UP_ULL(num_gb, MAX_NUM_PTE);
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw=
+_engine.c
+> index 959661ecb1a26..c792102a12bce 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+> @@ -742,6 +742,40 @@ static int hw_engine_init(struct xe_gt *gt, struct x=
+e_hw_engine *hwe,
+>  	return err;
 >  }
+> =20
+> +/*
+> + * Assign VCS/VECS logical IDs by interleaving across SCMIs: the first e=
+ngine
+> + * of each SCMI, then the second engine of each SCMI, and so on.  Engine=
+s that
+> + * are fused off are simply skipped.
+> + */
+> +static void __setup_media_logical_order(struct xe_gt *gt,
+> +					unsigned long id_mask,
+> +					unsigned long type_present_mask,
+> +					int num_per_scmi)
+> +{
+> +	struct xe_hw_engine *hwe;
+> +	int total_scmi =3D DIV_ROUND_UP(hweight_long(id_mask), num_per_scmi);
+> +	int id, next_logical =3D 0;
+> +	int logical[8] =3D {};
+> +
+> +	for (int scmi_hwe =3D 0; scmi_hwe < num_per_scmi; scmi_hwe++) {
+> +		for (int scmi =3D 0; scmi < total_scmi; scmi++) {
+> +			int instance =3D scmi * num_per_scmi + scmi_hwe;
+> +
+> +			if (type_present_mask & BIT(instance))
+> +				logical[instance] =3D next_logical++;
+> +		}
+> +	}
+> +
+> +	for_each_hw_engine(hwe, gt, id)
+> +		if (test_bit(id, &id_mask))
+> +			hwe->logical_instance =3D logical[hwe->instance];
+> +}
 
-[Severity: Low]
-Can DIV_ROUND_UP_ULL(m->identity.size, SZ_1G) overflow u64 and bypass the
--E2BIG check in xe_migrate_pt_bo_alloc()?
+[Severity: High]
+Does interleaving logical_instance across SCMIs cause query_engines() to
+return unsorted engine_instance values to userspace?
 
-On an SR-IOV VF, vf_get_lmem_info() can report a 4K-aligned LMEM size in
-[0xffffffffc0001000, 0xfffffffffffff000] without an upper bound, which
-xe_migrate_identity_init() accepts.  Adding SZ_1G - 1 in DIV_ROUND_UP_ULL()
-wraps to less than SZ_1G and returns 0.
+query_engines() in drivers/gpu/drm/xe/xe_query.c iterates in physical
+for_each_hw_engine() order while reporting hwe->logical_instance.  On a GT
+with four VCS engines and two per SCMI, DRM_XE_DEVICE_QUERY_ENGINES now
+returns engine_instance values as 0, 2, 1, 3 instead of ascending order.
 
-With num_identity_pts =3D=3D 0, the dry-run xe_migrate_program_identity() w=
-alk
-runs and wraps pos_1g +=3D SZ_1G back to 0, hanging probe in an infinite lo=
-op.
-Bounding identity->size against the maximum identity-map span in
-xe_migrate_identity_init() would prevent the wraparound.
+calc_validate_logical_mask() in drivers/gpu/drm/xe/xe_exec_queue.c requires
+parallel (width > 1) submissions to supply engines in strictly ascending
+contiguous logical order, so userspace passing the first two queried engines
+(0 and 2) to DRM_IOCTL_XE_EXEC_QUEUE_CREATE now fails with -EINVAL.
+
+Should query_engines() emit engines ordered by logical_instance per GT and
+engine class to preserve the existing ascending UAPI ordering?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209235015.6382=
-54-1-david.meriin@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-engines_pe=
+r_scmi-v1-0-727f612b7bc0@intel.com?part=3D5
