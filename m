@@ -2,45 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E47606A330
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 09:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387C6606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 09:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mHyOU/gU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J7mdOpSJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0079112915;
-	Thu, 10 Dec 2026 09:15:31 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F2F7112852;
- Thu, 10 Dec 2026 09:15:25 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9290461EE4;
- Thu, 10 Dec 2026 09:15:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FCC51F0092B;
- Thu, 10 Dec 2026 09:15:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796894124;
- bh=fjRS0yvGHkTQ6OkF4V0dl5h3qjgdcAKQEV0L4v8A6U4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mHyOU/gUjlElenfenm/GPz3830MLGOs3J/UKpDeuKXLTCoVjxF/6Au+BRrPjekJa9
- FtGgLscghx6l8an5a1If3EpnWEGU60CAt0fu5vmio4Y3dAOC8ylujEw2U+62UUMTH4
- TOVbbv1QH3xuiK60Ot8zZqcsPuWB7S9uYpRiw9GBUeP4vIarL37aEu7MvtWVxQp/Mh
- gU61KXPfzed0U7v7LvWTX+fIfFfL6jWRgUyi/iD1wOMumpcrmoOLnuYx5yUvgfryHy
- 0Zi8ZjLi3WsHpa0jPqQcLpwdSsnVxPQJ8ysV90oFSPD5oLAp2BFUhrRfgO5Lgr7hmb
- aI5pUWwh7E36w==
-Message-ID: <sashiko-outbox-260646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] drm/edid: use container_of_const() to get at the
- enclosing displayid struct
-To: "Jani Nikula" <jani.nikula@intel.com>, dri-devel@lists.freedesktop.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <4a6f78de8d55d054befa95244c567454e221aa8c.1796893097.git.jani.nikula@intel.com>
-References: <cover.1796893097.git.jani.nikula@intel.com>
- <4a6f78de8d55d054befa95244c567454e221aa8c.1796893097.git.jani.nikula@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id F0767112933;
+	Thu, 10 Dec 2026 09:36:40 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 25567112933;
+ Thu, 10 Dec 2026 09:36:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796895395; x=1828431395;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=zuqBkAklyBiRE7kw398ML61ElAZewDzcaiEsmGnJBvg=;
+ b=J7mdOpSJ5N7XPK6ZA4Eq0fBCImJ1owarXRymPKN3zbKNHkLyFTp1sZqh
+ hbhnw8YqKk4qA11O4+agSDfXdLPvTOc3xDsbiwI2cf3hVVAnrUmBxPnlI
+ 5zeKF4Gy134b00bgi0uqAqs99EWVfiTPNqIFWEWXbKhsbsp45tcRtsSJ4
+ ObISOhb5WOoD67HS+E3uZthbffr18ZtIcu41FM0eL9WdbgckPeg117JIz
+ Pi2ULJSHu4Umi0GCmX4LVhF46/YfyK1XuZ9Mwaw1mK+b9J9obKHVZSRpW
+ De3ekbd2JzRdopEQmiIAN1JxuFIxBqXN4sMY5qmAK0vGb5vENWdL4hjGK g==;
+X-CSE-ConnectionGUID: YSgZjKR6Rl2O/KTZj+ZddA==
+X-CSE-MsgGUID: erwMK/w6T8iQfgVaS1XfZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871674"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5871674"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 01:36:35 -0800
+X-CSE-ConnectionGUID: JOFsqTupTdeVOpwmtA1vSQ==
+X-CSE-MsgGUID: sqkOdfhEQi+urKObMYHCqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15433867"
+Received: from dut-2a59.iind.intel.com ([10.190.239.113])
+ by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:32 -0800
+From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Gil Dekel <gildekel@google.com>, Sean Paul <seanpaul@google.com>,
+ Uma Shankar <uma.shankar@intel.com>,
+ Pranay Samala <pranay.samala@intel.com>,
+ Swati Sharma <swati2.sharma@intel.com>
+Subject: [PATCH v1 0/8] drm/i915/color: Fix plane color state tracking
+Date: Thu, 10 Dec 2026 14:43:25 +0530
+Message-ID: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:15:23 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,61 +63,89 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/edid: missed container_of_const() in
-  drm_displayid_parse_display_params()
---
+This series fixes two problems with the plane color pipeline:
 
-commit c2a92d2325105c9bf7082af0761e8b5554a7ca5a
-Author: Jani Nikula <jani.nikula@intel.com>
+ - A commit that doesn't touch the color properties, such as a plain
+   page flip, makes the plane lose its color pipeline. A compositor that
+   sets the pipeline once and then only flips ends up showing the
+   picture without its color.
+ - The plane color is reprogrammed on every plane update, even when
+   nothing changed. This has the side effect of about 4900 register
+   writes on every flip for the 3D LUT alone, and of sizing the commit
+   DSB for them each time. It was reported downstream to cause
+   frame-time pressure on 120 Hz panels.
 
-drm/edid: use container_of_const() to get at the enclosing displayid struct
+The approach is to build the plane's color state from its complete color
+pipeline on every commit, so commits that don't touch color keep it, and
+to track per plane whether its color changed, as the crtc already does,
+so the color is programmed only when it needs to be.
 
-This commit replaces direct casts from struct displayid_block pointers to
-their enclosing DisplayID block structs with container_of_const() in
-drivers/gpu/drm/drm_edid.c.
+Patches:
+ - 1: clear the DSB sizing flag on every commit (second problem, DSB
+   size)
+ - 2: keep the plane color on commits that don't touch color (first
+   problem)
+ - 3: rename the sizing flag to say what it is for
+ - 4: don't enable color stages on the NV12 Y plane that are never
+   programmed (independent cleanup)
+ - 5-7: track when a plane's color needs programming: joiner secondary
+   planes, plane turn-on and force_black
+ - 8: program the plane color only when it needs to be (second problem,
+   register writes)
 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b0bfcd283b2c7..6292f8c3fb591 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
+Wrote some (not-so-throwaway) tests to validate the series, on Nova Lake
+(xe): an IGT subtest [1] and a tracing helper [2].
 
-[ ... ]
+ - First problem: the subtest sets a color pipeline and flips 20 times,
+   checking the pipe CRC each time. Without the series the color is lost
+   on every flip and the subtest fails on every plane with a pipeline.
+   With it, it passes. The subtest also turns the plane off and on and
+   deselects and selects the pipeline, and the color is applied again
+   each time.
+ - Second problem: function tracing of the same run shows
+   intel_color_plane_program_pipeline() called 0 times over the 20
+   flips, against 20 without the series.
 
-> @@ -6800,8 +6800,8 @@ static void drm_get_monitor_range(struct drm_connec=
-tor *connector,
->  static void drm_parse_vesa_mso_data(struct drm_connector *connector,
->  				    const struct displayid_block *block)
->  {
-> -	struct displayid_vesa_vendor_specific_block *vesa =3D
-> -		(struct displayid_vesa_vendor_specific_block *)block;
-> +	const struct displayid_vesa_vendor_specific_block *vesa =3D
-> +		container_of_const(block, typeof(*vesa), base);
->  	struct drm_display_info *info =3D &connector->display_info;
-> =20
->  	if (block->num_bytes < 3) {
+Thanks to Gil Dekel and Sean Paul for the report and for the downstream
+patches that motivated the series.
 
-[Severity: Low]
-Should drm_displayid_parse_display_params() also be converted to
-container_of_const()?
+[1] https://github.com/ckborah/igt-sandbox/tree/wip/plane-color-persist-test
+[2] https://github.com/ckborah/misc/tree/main/plane-color-trace
 
-It is the only remaining parser in drivers/gpu/drm/drm_edid.c that still
-casts block directly to const struct displayid_display_params_block *,
-even though that struct embeds struct displayid_block base.
+Cc: Gil Dekel <gildekel@google.com>
+Cc: Sean Paul <seanpaul@google.com>
+Cc: Uma Shankar <uma.shankar@intel.com>
+Cc: Pranay Samala <pranay.samala@intel.com>
+Cc: Swati Sharma <swati2.sharma@intel.com>
 
-Using container_of_const(block, typeof(*params), base) there keeps the
-compile-time check consistent across all DisplayID block parsers.
+Chaitanya Kumar Borah (8):
+  drm/i915/color: Clear plane_color_changed on crtc state duplication
+  drm/i915/color: Pull the plane's colorops into the atomic state
+  drm/i915/color: s/plane_color_changed/need_plane_color_dsb_space
+  drm/i915/color: Don't enable plane color stages on the NV12 Y plane
+  drm/i915/color: Copy plane color_mgmt_changed to joiner secondary
+    planes
+  drm/i915/color: Mark plane color for update when the plane turns on
+  drm/i915/color: Mark plane color for update when force_black changes
+  drm/i915/color: Skip plane color pipeline programming when unchanged
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796893097.gi=
-t.jani.nikula@intel.com?part=3D6
+ drivers/gpu/drm/i915/display/intel_atomic.c   |  1 +
+ drivers/gpu/drm/i915/display/intel_display.c  |  2 +-
+ .../drm/i915/display/intel_display_types.h    |  4 +-
+ drivers/gpu/drm/i915/display/intel_plane.c    | 49 ++++++++++++-------
+ .../drm/i915/display/skl_universal_plane.c    |  9 +++-
+ 5 files changed, 42 insertions(+), 23 deletions(-)
+
+
+base-commit: f055ffb5a80087df29113c38075a2dbfb29a8b34
+-- 
+2.50.1
+
