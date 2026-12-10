@@ -2,61 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FFC606A323
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 08:59:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gef73jBG
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAD7606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 09:01:27 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5596C112904;
-	Thu, 10 Dec 2026 08:59:41 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 092031128ED;
- Thu, 10 Dec 2026 08:59:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796893174; x=1828429174;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=u7nLFsGtqeUmz0KG5BBQObA+/p10n5mbI4luFfPimZ4=;
- b=gef73jBGLX4L26TOLUPdr9G5OMNDHKRGbpaTllGlhvCxekqrPLpeZynG
- ESBWURUkYiIf5UV8o0FeLwb4HnJi9kL3ifj2Hq5BpCpX8+JMXyb2JCwFb
- F2ZaBNh43BIc51tRklGxpTLuWGNq8Esv/NmKH1pLtrTj3twM+fZNsVICa
- rxZHwx+Yz+qfWDAvADaqcMHdj3OLvwxg2wgvWgK9EJfKgf0i3D6LsV4+F
- 9AJFrYgr1YEDhO8oXEVJyQlojgbRg1esMHC+qt7VlREFFg1+9OmTEXq35
- V2jMVinhfw8J1z36qAw/1Kn1/Szo9wx9VspXkQWJScFhrqdekmnbGRsat g==;
-X-CSE-ConnectionGUID: kO3vbP9pT9SpVNzL4gsQ7A==
-X-CSE-MsgGUID: QSAXxRjpQ266It5S5pPUAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5811758"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5811758"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 00:59:33 -0800
-X-CSE-ConnectionGUID: Q6HxZTsJT0GxRfyaMpisNg==
-X-CSE-MsgGUID: C4BDhjPzSfCVIUwvesnzMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17481460"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.233])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 00:59:31 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: dri-devel@lists.freedesktop.org
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- jani.nikula@intel.com
-Subject: [PATCH v2 6/6] drm/edid: use container_of_const() to get at the
- enclosing displayid struct
-Date: Thu, 10 Dec 2026 10:58:58 +0200
-Message-ID: <4a6f78de8d55d054befa95244c567454e221aa8c.1796893097.git.jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796893097.git.jani.nikula@intel.com>
-References: <cover.1796893097.git.jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C696E112912;
+	Thu, 10 Dec 2026 09:01:26 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 341E51128D3;
+ Thu, 10 Dec 2026 09:01:26 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0391410534618400797=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/dp=3A_Add_support_?=
+ =?utf-8?q?for_the_DP_symbol_based_timing_generator_=28rev7=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Arun R Murthy" <arun.r.murthy@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 09:01:26 -0000
+Message-ID: <179689328620.6938.597828896035605222@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
+In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,94 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Directly casting from struct displayid_block to the more specific
-displayid structs does work, but also allows arbitrary casting, and
-currently also casts const away.
+--===============0391410534618400797==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Use container_of_const() instead, keeping constness and actually
-ensuring struct displayid_block is contained within the target struct.
+== Series Details ==
 
-v2:
-- Also convert struct displayid_product_id_block
-- Use typeof(*ptr)
+Series: drm/i915/dp: Add support for the DP symbol based timing generator (rev7)
+URL   : https://patchwork.freedesktop.org/series/177001/
+State : success
 
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- drivers/gpu/drm/drm_edid.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+== Summary ==
 
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index b0bfcd283b2c..6292f8c3fb59 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -2820,7 +2820,7 @@ int drm_edid_get_displayid_product_id(const struct drm_edid *drm_edid,
- 	displayid_iter_edid_begin(drm_edid, &iter);
- 	displayid_iter_for_each(block, &iter) {
- 		const struct displayid_product_id_block *prod_id =
--			(struct displayid_product_id_block *)block;
-+			container_of_const(block, typeof(*prod_id), base);
- 
- 		if (!displayid_is_block(block, &iter, DATA_BLOCK_PRODUCT_ID) &&
- 		    !displayid_is_block(block, &iter, DATA_BLOCK_2_PRODUCT_ID))
-@@ -6800,8 +6800,8 @@ static void drm_get_monitor_range(struct drm_connector *connector,
- static void drm_parse_vesa_mso_data(struct drm_connector *connector,
- 				    const struct displayid_block *block)
- {
--	struct displayid_vesa_vendor_specific_block *vesa =
--		(struct displayid_vesa_vendor_specific_block *)block;
-+	const struct displayid_vesa_vendor_specific_block *vesa =
-+		container_of_const(block, typeof(*vesa), base);
- 	struct drm_display_info *info = &connector->display_info;
- 
- 	if (block->num_bytes < 3) {
-@@ -7156,7 +7156,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
- static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 					  const struct displayid_block *block)
- {
--	struct displayid_detailed_timing_block *det = (struct displayid_detailed_timing_block *)block;
-+	const struct displayid_detailed_timing_block *det =
-+		container_of_const(block, typeof(*det), base);
- 	int i;
- 	int num_timings;
- 	struct drm_display_mode *newmode;
-@@ -7168,7 +7169,7 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 
- 	num_timings = block->num_bytes / 20;
- 	for (i = 0; i < num_timings; i++) {
--		struct displayid_detailed_timings_1 *timings = &det->timings[i];
-+		const struct displayid_detailed_timings_1 *timings = &det->timings[i];
- 
- 		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
- 						      block->rev & 0x7);
-@@ -7213,7 +7214,8 @@ static struct drm_display_mode *drm_mode_displayid_formula(struct drm_device *de
- static int add_displayid_formula_modes(struct drm_connector *connector,
- 				       const struct displayid_block *block)
- {
--	const struct displayid_formula_timing_block *formula_block = (struct displayid_formula_timing_block *)block;
-+	const struct displayid_formula_timing_block *formula_block =
-+		container_of_const(block, typeof(*formula_block), base);
- 	int num_timings;
- 	struct drm_display_mode *newmode;
- 	int num_modes = 0;
-@@ -7819,7 +7821,8 @@ EXPORT_SYMBOL(drm_hdmi_vendor_infoframe_from_display_mode);
- static void drm_parse_tiled_block(struct drm_connector *connector,
- 				  const struct displayid_block *block)
- {
--	const struct displayid_tiled_block *tile = (struct displayid_tiled_block *)block;
-+	const struct displayid_tiled_block *tile =
-+		container_of_const(block, typeof(*tile), base);
- 	u16 w, h;
- 	u8 tile_v_loc, tile_h_loc;
- 	u8 num_v_tile, num_h_tile;
--- 
-2.47.3
+CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -> xe-pw-177001v7_BAT
+====================================================
 
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -> xe-pw-177001v7
+
+  IGT_9232: 9232
+  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80
+  xe-pw-177001v7: 177001v7
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-177001v7/index.html
+
+--===============0391410534618400797==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/dp: Add support for the DP symbol based timing generator (rev7)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177001/">https://patchwork.freedesktop.org/series/177001/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-177001v7/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-177001v7/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80_BAT -&gt; xe-pw-177001v7_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 -&gt; xe-pw-177001v7</li>
+</ul>
+<p>IGT_9232: 9232<br />
+  xe-6335-18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80<br />
+  xe-pw-177001v7: 177001v7</p>
+
+</body>
+</html>
+
+--===============0391410534618400797==--
