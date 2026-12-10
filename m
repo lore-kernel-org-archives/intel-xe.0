@@ -2,28 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BC0606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 15:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19F5606A325
+	for <intel-xe@archiver.kernel.org>; Thu, 10 Dec 2026 15:09:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmX771sZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3E43810E901;
-	Thu, 10 Dec 2026 15:08:05 +0000 (UTC)
-Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4392B10E901;
- Thu, 10 Dec 2026 15:08:04 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8782068908298510201=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 85B6610E901;
+	Thu, 10 Dec 2026 15:09:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46C9F10E901;
+ Thu, 10 Dec 2026 15:09:34 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 8AD3562D96;
+ Thu, 10 Dec 2026 15:09:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246F01F00A04;
+ Thu, 10 Dec 2026 15:09:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796915373;
+ bh=BfCLdlF8FSFy+EUAMm7aerFzTEMgaJ0N4rl2QXmgV9o=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=CmX771sZlmCvjNwHxtI5fNyh/E9DPj/PbfL+g4nObd2tpzI7uzXibMX7reYL9V2io
+ x61PbITYbzZdSHNupjNzuZ/Gt6BIhrr3L0bhqcAfrmAniUbnGO9CqcWS4134glt9ne
+ VUWIIox00MC7WXytxJ0ZqnhllcA+FMv4At+DcX3unrhKj5dgzvGaWh/bk8JQGNQ8Fa
+ gJ9lxHSdKiFtnHuCECwyWoVcL/xgxffjTK3AJmG/1i++GuyPrL0U8aNrSCxGpfV4lJ
+ 9a++ka7OW3+Fdre18+t//v/HZKeE+1TeXpSc8LFVt+D/eIGwelLrbUW6Hqlq3zHRS0
+ 392txJXojgt3A==
+Message-ID: <sashiko-outbox-261403@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/2] gpu/buddy: find range-biased blocks in the free
+ trees
+To: "William Palacek" <William.Palacek@amd.com>,
+ dri-devel@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+In-Reply-To: <dcf40f7a683026f3be01bf2a207bbafed2fa2de2.1796913888.git.William.Palacek@amd.com>
+References: <cover.1796913888.git.William.Palacek@amd.com>
+ <dcf40f7a683026f3be01bf2a207bbafed2fa2de2.1796913888.git.William.Palacek@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/buf=5Ftrans=3A_fix?=
- =?utf-8?q?_NVL=27s_vswing_tables?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: =?utf-8?q?Micha=C5=82_Grzelak?= <michal.grzelak@linux.intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 15:08:04 -0000
-Message-ID: <179691528426.1285.410657227842895947@d490b13fa482>
-X-Patchwork-Hint: ignore
-References: <20261210103114.2557047-1-michal.grzelak@linux.intel.com>
-In-Reply-To: <20261210103114.2557047-1-michal.grzelak@linux.intel.com>
+Date: Thu, 10 Dec 2026 15:09:32 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,114 +51,161 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8782068908298510201==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpu/buddy: non-top-down clear range allocs fall back to O(N)
+  dirty scan
+- [Low] gpu/buddy: find_class_slot() queries dirty tracker for
+  homogeneous blocks
+- [Low] gpu/buddy: __alloc_range_clear_block() omits
+  mm->dirty.total_dirty check
+--
 
-== Series Details ==
+commit b73156637049996472e9d3548fcd9c74e5c36d8b
+Author: William Palacek <William.Palacek@amd.com>
 
-Series: drm/i915/buf_trans: fix NVL's vswing tables
-URL   : https://patchwork.freedesktop.org/series/181115/
-State : success
+gpu/buddy: find range-biased blocks in the free trees
 
-== Summary ==
+This commit replaces the buddy-tree DFS walk in __alloc_range_bias() with
+lookups in the per-order offset-sorted free RB-trees and removes
+subtree_max_free_order tracking.
 
-CI Bug Log - changes from xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7_BAT -> xe-pw-181115v1_BAT
-====================================================
+> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
+> index a1e9f5ebe05af..9958fe87379f1 100644
+> --- a/drivers/gpu/buddy.c
+> +++ b/drivers/gpu/buddy.c
 
-Summary
--------
+[ ... ]
 
-  **SUCCESS**
+> @@ -1274,94 +1317,213 @@ static bool block_incompatible(struct gpu_buddy_=
+block *block, unsigned int flags
 
-  No regressions found.
+[ ... ]
 
-  
+> +	/* Only clear, non-top-down requests benefit from class navigation. */
+> +	if (!(flags & GPU_BUDDY_CLEAR_ALLOCATION) ||
+> +	    (flags & GPU_BUDDY_TOPDOWN_ALLOCATION) ||
+> +	    !gpu_buddy_clear_avail(mm))
+> +		return NULL;
 
-Participating hosts (15 -> 15)
-------------------------------
+[Severity: Low]
+As reported by Arunpravin Paneer Selvam on v5 [1], should
+__alloc_range_clear_block() also be skipped when mm->dirty.total_dirty is
+zero?
 
-  No changes in participating hosts
+When all free memory is clear, __alloc_range_freetree() still runs this
+contained-only search before computing fallback.  That can skip a
+lower-order clear block that straddles the range edge and split a larger
+contained block instead, or scan every order before falling back.
 
+Computing fallback before calling __alloc_range_clear_block() and skipping
+the clear-first search when fallback is true would match the commit message
+for both single-class states.
 
-Changes
--------
+[ ... ]
 
-  No changes found
+> +static bool
+> +find_class_slot(struct gpu_buddy *mm, struct gpu_buddy_block *block,
+> +		u64 req_size, unsigned long flags, u64 *out_offset)
+> +{
+> +	enum gpu_block_state required, state;
+> +	u64 offset, size;
+> +
+> +	offset =3D gpu_buddy_block_offset(block);
+> +	size =3D gpu_buddy_block_size(mm, block);
+> +	required =3D (flags & GPU_BUDDY_CLEAR_ALLOCATION) ? GPU_BLOCK_CLEAR :
+> +							  GPU_BLOCK_DIRTY;
+> +
+> +	/* Skip the block if it doesn't match the requested class. */
+> +	state =3D gpu_dirty_range_state(&mm->dirty, offset, size);
+> +	if (state !=3D required && state !=3D GPU_BLOCK_MIXED)
+> +		return false;
+> +
+> +	/* Halve the block and use the upper half if the class matches. */
+> +	while (size > req_size) {
+> +		size >>=3D 1;
+> +		state =3D gpu_dirty_range_state(&mm->dirty, offset + size, size);
+> +		if (state =3D=3D required || state =3D=3D GPU_BLOCK_MIXED)
+> +			offset +=3D size;
+> +	}
+> +
+> +	*out_offset =3D offset;
+> +	return true;
+> +}
 
+[Severity: Low]
+Can find_class_slot() skip querying mm->dirty when
+gpu_block_cached_state(block) already matches required?
 
-Build changes
--------------
+Free blocks in mm->free_tree[] already maintain their exact cached state,
+as split_block() relies on.  For a homogeneous dirty block in the strict
+pass, this runs 1 + (block_order - order) RB-tree lookups in mm->dirty only
+to arrive at offset + size - req_size.
 
-  * IGT: IGT_9232 -> IGT_9234
-  * Linux: xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7 -> xe-pw-181115v1
+Fast-pathing gpu_block_cached_state(block) =3D=3D required to return
+offset + size - req_size directly avoids those lookups under the allocator
+lock.
 
-  IGT_9232: 9232
-  IGT_9234: 9234
-  xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7: d283e0ec022a6dc9456e77b3319ff6d2bd1121b7
-  xe-pw-181115v1: 181115v1
+[ ... ]
 
-== Logs ==
+> +	/* A clear request first looks for clear memory. */
+> +	preferred_block =3D __alloc_range_clear_block(mm, start, end,
+> +						    order, flags);
+> +	if (preferred_block)
+> +		return preferred_block;
+> =20
+>  	/*
+> -	 * We really don't want to leave around a bunch of split blocks, since
+> -	 * bigger is better, so make sure we merge everything back before we
+> -	 * free the allocated blocks.
+> +	 * First take only blocks that fit inside the range and match the
+> +	 * requested class, then (fallback) any block that fits. Top-down takes
+> +	 * the highest offset over all orders.
+>  	 */
+> -	__gpu_buddy_undo_splits(mm, block);
+> +	fallback =3D (flags & GPU_BUDDY_TOPDOWN_ALLOCATION) ||
+> +		   !(gpu_buddy_clear_avail(mm) && mm->dirty.total_dirty);
+> +	for (;;) {
+> +		unsigned int tmp;
+> +
+> +		for (tmp =3D order; tmp <=3D mm->max_order; ++tmp) {
+> +			struct gpu_buddy_block *block;
+> +			u64 offset;
+> +
+> +			block =3D __alloc_range_block(mm, &mm->free_tree[tmp],
+> +						    start, end,
+> +						    req_size, fallback,
+> +						    flags, &offset);
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181115v1/index.html
+[Severity: Medium]
+Can a non-top-down clear range allocation regress to an O(N) scan over
+dirty blocks here when __alloc_range_clear_block() returns NULL?
 
---===============8782068908298510201==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Because gpu_buddy_clear_avail(mm) is manager-wide, fallback stays false
+whenever cleared memory exists anywhere outside [start, end) (for example,
+in another NPS partition or invisible VRAM).  The strict pass then calls
+__alloc_range_block(), which walks every dirty free block in the range via
+rb_prev() without consulting subtree_block_state, stalling concurrent
+allocations under mgr->lock in amdgpu_vram_mgr_new().
 
+At tmp =3D=3D order, __alloc_range_clear_block() already proved in O(log N)
+that no clear or mixed block fits inside [start, end).  At tmp > order,
+only GPU_BLOCK_MIXED blocks can match, so querying
+rbtree_last_clear_free_block_in() with GPU_BLOCK_MIXED (or skipping the
+strict pass for clear requests once __alloc_range_clear_block() has ruled
+them out) would keep the search O(log N).
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+[1] https://lore.kernel.org/r/30ee74fe-f1bf-42a2-912f-5f7d5260b64d@amd.com
 
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/buf_trans: fix NVL&#x27;s vswing tables</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181115/">https://patchwork.freedesktop.org/series/181115/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181115v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181115v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7_BAT -&gt; xe-pw-181115v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9232 -&gt; IGT_9234</li>
-<li>Linux: xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7 -&gt; xe-pw-181115v1</li>
-</ul>
-<p>IGT_9232: 9232<br />
-  IGT_9234: 9234<br />
-  xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7: d283e0ec022a6dc9456e77b3319ff6d2bd1121b7<br />
-  xe-pw-181115v1: 181115v1</p>
-
-</body>
-</html>
-
---===============8782068908298510201==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796913888.gi=
+t.William.Palacek@amd.com?part=3D1
