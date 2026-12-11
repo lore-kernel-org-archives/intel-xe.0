@@ -2,43 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD242606A31D
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 09:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CFA606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 09:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YH0pflBF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kaOO8HYM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83029113239;
-	Fri, 11 Dec 2026 09:13:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21C26113239
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 09:13:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 544D9609E0;
- Fri, 11 Dec 2026 09:13:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD811F0093B;
- Fri, 11 Dec 2026 09:13:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796980400;
- bh=cfyoODYlniWbJVBKHCWwuCu7iP1haTsoPxPR8mpDcS4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=YH0pflBFr5hced0AyqOvvxT69NQ6OPnPZMuRYnJRPFyxw51iJsOTpycC15LkDbYsN
- nVGXHJBdi9yaf8XMN4aXWlSnZlISiE3G+7MZV9zNfjh9LdhVupJc9w9a3CnR6iM1tt
- GgscUREIN7fuS5Y8wNE0CgE77uyQ+4KGE80LK9XUvZVqBdiQsJBiuHVPe6QwAoNTfs
- wLM+oz66FVX2VJJc3565g5qbN0A4G/Z4cP3gZmbcNQIpDfmAsHccvSIaGU6IHKSyJe
- y3ktd4XqPr41V4zYd0aP0vbrz4WxMZ+nDEnLBYzKo5x8l+1jLD6k5LHdd4OX0ATcQy
- YWmFZ46GUfhSw==
-Message-ID: <sashiko-outbox-262969@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/2] drm/xe/ras: Fail probe if page offline list is full
-To: "Soham Purkait" <soham.purkait@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261211085131.2869788-6-soham.purkait@intel.com>
-References: <20261211085131.2869788-4-soham.purkait@intel.com>
- <20261211085131.2869788-6-soham.purkait@intel.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id D3B00113260;
+	Fri, 11 Dec 2026 09:17:25 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F22AB113260;
+ Fri, 11 Dec 2026 09:17:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796980639; x=1828516639;
+ h=message-id:subject:from:to:cc:date:in-reply-to:
+ references:content-transfer-encoding:mime-version;
+ bh=F6iwOAkBDRHLTS5tLNK3iGjwFDKvxY999IKu8IJ9jOc=;
+ b=kaOO8HYM7XwiieSZSnlYeLosAqO95MpV2lw4jwYsp5ANDH7cAUZ7NKgA
+ i/NzoBdSVcHKt3LfLYDMFAuE0HVkshnv4u7IFU0zqAu+c1KKpFT+Bvwp+
+ GWvFWip9fmDBPaPIsFXlrqlPHenMspnOEGrdf1nFuv6WK5BXBUB8glFMs
+ 3JQ7qsa7gdznB6dhZ8jfug/Mf05C44ATSEsfJY5m/ngvzXHmhZJEJZj5v
+ BVQ2uJJkuxd8v4kLa6OTS+qo14dVHOjlj2PU+4vfAyaWhmN4Z84lnwqnB
+ IazldSqTuMVho55y/WzuhTLHEtQKDxl6tP2WTRcvKtsDCO4jfErcYFqKH Q==;
+X-CSE-ConnectionGUID: 9clZcQOIRg6EzolXOuTNdw==
+X-CSE-MsgGUID: +Jriuhz8SIynszB7sz02/w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6007188"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6007188"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 01:17:19 -0800
+X-CSE-ConnectionGUID: ylZPUTV7T+qcEU8TUbqnsw==
+X-CSE-MsgGUID: kkDhY6CiSoOg+QbcV8BdAg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="16003824"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.175])
+ ([10.245.244.175])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 01:17:11 -0800
+Message-ID: <429082c4b6a5f340439c77b864eb01df518cec56.camel@linux.intel.com>
+Subject: Re: [PATCH 00/17] dma-buf: Introduce dma_shared_buf and
+ dma_addr_list to replace sg_table
+From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+To: Alistair Popple <apopple@nvidia.com>, Karol Wachowski	
+ <karol.wachowski@linux.intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ Christian =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Philipp
+ Stanner <phasta@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Rodrigo Vivi	 <rodrigo.vivi@intel.com>, Matthew
+ Brost <matthew.brost@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon
+ Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, "Gustavo A. R.
+ Silva" <gustavoars@kernel.org>, Alex Williamson <alex@shazbot.org>, Kevin
+ Tian <kevin.tian@intel.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
+ Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, kvm@vger.kernel.org,
+ iommu@lists.linux.dev,  Alexey Kardashevskiy	 <aik@amd.com>, Mina Almasry
+ <almasrymina@google.com>, Baolu Lu	 <baolu.lu@linux.intel.com>,
+ chaitanyak@nvidia.com, Dongwon Kim	 <dongwon.kim@intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, 	jhubbard@nvidia.com, Karl Mehltretter
+ <kmehltretter@gmail.com>, Vivek Kasireddy	 <vivek.kasireddy@intel.com>, Xu
+ Yilun <yilun.xu@linux.intel.com>, 	zhipingz@meta.com, Danilo Krummrich
+ <dakr@kernel.org>, Vinod Koul	 <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, dmaengine@vger.kernel.org
+Date: Fri, 11 Dec 2026 10:17:08 +0100
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+Organization: Intel Sweden AB, Registration Number: 556189-6027
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:13:19 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,76 +85,34 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: get_offline_queue() misses list full when filling
-  final slot
---
+Hi, Alistair.
 
-commit 7859174bd48cfcd1af3b742263f7acd810c7b851
-Author: Soham Purkait <soham.purkait@intel.com>
+On Fri, 2026-12-11 at 19:31 +1100, Alistair Popple wrote:
+> This series is a continuation and rework of the DMA-buf mapping types
+> series based on feedback from the DMA-buf maintainers.
+>=20
+> It aims to allow removing sg_table usage from dma-buf whilst also
+> removing the private interconnect hack in iommufd. This also allows
+> iommufd to map other dma-bufs. The aim of this initial version is to
+> gather further feedback on the design direction.
+>=20
+> It is a simplification of the dma mapping types series [1]. Instead
+> of
+> trying to solve both the data-type and buffer placement problem in a
+> single series it focusses on the data-types and the usage model for
+> those. Buffer placement can be dealt with at a later time.
 
-drm/xe/ras: Fail probe if page offline list is full
+Does this mean that any interconnect negotiation and re-negotiation is
+intended to bolted on top of this if implemented? That is, included in
+"Buffer placement" in the above sentence?
 
-This commit propagates -ENOSPC from process_offline_pages() to
-xe_ras_init() so driver probe fails when firmware's permanent page
-offline list is full.
-
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index 372bbc3ec08f2..2ce4fc10b545a 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
-
-[ ... ]
-
-> @@ -443,8 +445,18 @@ static void process_offline_pages(struct xe_device *=
-xe, u32 cmd, void *req, size
->  			state->max_pages =3D
->  				((struct xe_ras_offline_list_response *)resp)->max_entries;
-> =20
-> +		if (!total_pages)
-> +			total_pages =3D common->total_pages;
-> +
-> +		if (list_req && xe_ras_get_enable_vram_page_offline(xe) && state->max_=
-pages &&
-> +		    total_pages >=3D state->max_pages)
-> +			goto list_full;
-> +
->  		for (i =3D 0; i < common->pages_returned && i < XE_RAS_NUM_PAGES; i++)=
- {
-> -			handle_page_offline(xe, common->page_addresses[i], notify_fw);
-> +			ret =3D handle_page_offline(xe, common->page_addresses[i], notify_fw);
-> +			if (ret =3D=3D -ENOSPC)
-> +				goto list_full;
-
-[Severity: Medium]
-Can get_offline_queue() succeed and allow probe to continue when draining
-the queue fills the last slot in firmware's permanent offline list?
-
-get_offline_list() fails when total_pages >=3D state->max_pages, so zero
-free slots fails probe.  However, get_offline_queue() passes req =3D=3D NULL
-(so list_req is NULL) and only checks for -ENOSPC from
-handle_page_offline().
-
-If the permanent list holds state->max_pages - 1 entries and the queue
-triggers a permanent offline for a new page, send_page_offline_cmd()
-stores that final entry and firmware returns success.  Probe then
-completes with a full offline list that cannot contain further errors.
-
-Tracking the offlined page count against state->max_pages after permanent
-offlines would catch this boundary case.  Also, xe_ras_init() discards the
-return value of xe_ras_process_errors(), which can hit -ENOSPC and wedge
-the device during probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211085131.2869=
-788-4-soham.purkait@intel.com?part=3D2
+Thanks,
+Thomas
