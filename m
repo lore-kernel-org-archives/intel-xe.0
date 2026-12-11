@@ -2,46 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14ED606A68D
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 09:06:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9632606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 09:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YK9hP64S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dC94N1mj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C92F113234;
-	Fri, 11 Dec 2026 09:06:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E4E010E147;
+	Fri, 11 Dec 2026 09:11:33 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 885DF113244;
- Fri, 11 Dec 2026 09:06:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 61E5E10E926
+ for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 09:11:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8C5E16239D;
- Fri, 11 Dec 2026 09:06:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8861E1F0092B;
- Fri, 11 Dec 2026 09:06:06 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 89A66609E0;
+ Fri, 11 Dec 2026 09:11:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D30D1F00A04;
+ Fri, 11 Dec 2026 09:11:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796979967;
- bh=OtFOiNYOJlzK2aN29JLyP7gVF7o7Cz8inH3Q4Y83Wso=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=YK9hP64St2WA+wB5c5JzGb7R3wgz7u1kP7JA6bXA0Wjl9xncE8fQxJo34XhKwE4P+
- WsxPg7T7r9rdHn/xsGDnJZD7HO0d8dvHSFfdwOpQTdW5VjUsFaDXrp0Tk4cDjTBrGf
- N18hJPXcVPUrY0u6pIlNWQzInOQ0D++ZYBODX4Dfu+Dp8XK4jdvpH9mfkHHLhMMpc/
- vRSvXx6w8iDQnEjUpS26jtywfj9ZheS2ORzQ6JnKtP9zyR3Cdy29WrxjFiUNXVtNbg
- C+WBi16boROj3ux6mHTO89DmCMq4nDJvBH8wpnTMKYfVgdx30eElE6LQFJ/+gs4zYs
- u3FgIl+pUHvJw==
-Message-ID: <sashiko-outbox-262954@kernel.org>
+ s=k20260515; t=1796980286;
+ bh=uP4WfoMWI/Kfvfz2mpzEuOXKkb3w+MLlLiAygxKVdzA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=dC94N1mj/3veAZAKOXKfsx/AM1vQwmR9So9DmGCNXd4e8dcsXd+XeeEYTkZKkUh4l
+ UP6wR3hYsKEwEg7umqAWsPYhhT4HtjjvqW7fMnVULj7p75FAT0RzpMgQFkR/0qUzQF
+ K9q7Q24MVIz97ZE5206ktJQLeC6SRnSsZIQAtpDshQW/Dt8Ni9AkwLwp/NfHG789qa
+ yNrWVst1UkaxJTYwxZanBBZ9NbyJj3mZpScvl6KESJu7JduigzaWd3daczQvbv3RjT
+ azpCcZkegXarlFnw3iFYjd0DqjgmJyir35v94PkbyLrv2Gh42ZclK0Tl8ESjDS6HHq
+ 6pF9Fcbew/7SA==
+Message-ID: <sashiko-outbox-262965@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 17/17] drm/xe: Import DMA-bufs as a DMA address list
-To: "Alistair Popple" <apopple@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org,
- vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-17-7bb2331c1de5@nvidia.com>
-References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-17-7bb2331c1de5@nvidia.com>
+Subject: Re: [PATCH v8 1/2] drm/xe/ras: Wedge device if page offline list is
+ full during offlining
+To: "Soham Purkait" <soham.purkait@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261211085131.2869788-5-soham.purkait@intel.com>
+References: <20261211085131.2869788-4-soham.purkait@intel.com>
+ <20261211085131.2869788-5-soham.purkait@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:06:05 +0000
+Date: Fri, 11 Dec 2026 09:11:25 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,56 +60,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/xe: xe_bo_move_dmabuf() passes P2P type when
-  attach->peer2peer is false
+- [Medium] drm/xe/ras: eager xe_wedge_declare() suppresses higher wedge
+  method in batch
 --
 
-commit ee1c1d68861d229346589dcc22139b67e1ed0f54
-Author: Alistair Popple <apopple@nvidia.com>
+commit d57cc00819d8856578642f9802d913d568e1e0ef
+Author: Soham Purkait <soham.purkait@intel.com>
 
-drm/xe: Import DMA-bufs as a DMA address list
+drm/xe/ras: Wedge device if page offline list is full during offlining
 
-This commit switches Xe to map imported DMA-bufs as a DMA address list via
-dma_buf_map_shared_buf(), falling back to dma_buf_map_sgt() when the
-exporter returns -EOPNOTSUPP.  It also adds xe_res_first_bo_dma() to walk
-either the DMA address list or the sg_table.
+When handle_page_offline() returns -ENOSPC for a double-bit ECC error,
+this commit logs that the page offline list is full, declares the device
+wedged with method 0, and returns XE_RAS_RECOVERY_ACTION_DISCONNECT.
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 14b71d9516598..0a447bd1fe236 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-
-[ ... ]
-
-> @@ -856,37 +885,49 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_obje=
-ct *ttm_bo,
->  			     struct ttm_resource *new_res)
-
-[ ... ]
-
-> +	/* Accept both as the exporter's buffer may be VRAM or system memory */
-> +	shared_buf =3D dma_buf_map_shared_buf(attach,
-> +					    DMA_SHARED_BUF_P2P_DMA_LIST |
-> +					    DMA_SHARED_BUF_DMA_LIST,
-> +					    DMA_BIDIRECTIONAL);
+> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+> index 1f41481274f81..372bbc3ec08f2 100644
+> --- a/drivers/gpu/drm/xe/xe_ras.c
+> +++ b/drivers/gpu/drm/xe/xe_ras.c
+> @@ -692,6 +692,14 @@ static u8 handle_device_memory_errors(struct xe_devi=
+ce *xe, struct xe_ras_error_
+>  			    DEVICE_MEMORY, &arr->counter, sizeof(arr->counter),
+>  			    "Double-bit ECC error detected at sw address 0x%llx\n",
+>  			    info->sw_address);
+> +		/*
+> +		 * Wedge the device with UNKNOWN method in case of page offline list f=
+ull.
+> +		 */
+> +		if (ret =3D=3D -ENOSPC) {
+> +			xe_log_err(xe, SYSCTRL, ret, "page offline list is full\n");
+> +			xe_wedge_declare(xe, 0);
+> +			return XE_RAS_RECOVERY_ACTION_DISCONNECT;
+> +		}
+>  		/*
+>  		 * Wedge the device with a bus reset for errors that require SBR to re=
+cover.
+>  		 * TODO: Trigger SBR using pci_reset_bus
 
 [Severity: Medium]
-Should DMA_SHARED_BUF_P2P_DMA_LIST be gated on attach->peer2peer here?
+Can calling xe_wedge_declare() inside handle_device_memory_errors() report
+the wrong recovery method when a batch contains multiple errors?
 
-Unlike dma_buf_map_sg_table(), which only adds DMA_SHARED_BUF_P2P_SGT when
-attach->peer2peer is true, dma_buf_map_shared_buf() forwards types
-unchanged to ops->map() when attach->peer2peer is false.
+xe_ras_process_errors() processes all errors in a batch and escalates
+final_action, but xe_wedge_declare() is a one-shot latch using
+atomic_xchg(&xe->wedged.perm, 1) so only the first call sets
+xe->wedged.method.
 
-If a second Xe device without PCI P2P connectivity imports a multi-placement
-BO that is pinned in VRAM (for example by __xe_pin_fb_vma()),
-xe_dma_buf_attach() clears attach->peer2peer and xe_dma_buf_ranges() skips
-migration to XE_PL_TT, returning VRAM ranges with a p2pdma provider.
+If an earlier double-bit ECC error fails with -EIO and latches
+DRM_WEDGE_RECOVERY_BUS_RESET, a later -ENOSPC error is ignored by
+xe_wedge_declare(xe, 0).  Userspace then gets a bus-reset uevent instead
+of unknown, prompting automated reset when manual intervention is needed.
 
-With DMA_SHARED_BUF_P2P_DMA_LIST set, dma_shared_buf_map() enters
-dma_shared_buf_map_p2p_dma_list() instead of returning -EOPNOTSUPP, failing
-with -EINVAL in pci_p2pdma_map_type() (or mapping P2P MMIO onto a non-P2P
-attachment if the bus supports P2P).
+Conversely, an -ENOSPC error before a PUNIT or CSC error in the same batch
+suppresses their cold-reset or vendor recovery methods.  Tracking the
+highest-priority wedge method in xe_ras_process_errors() and calling
+xe_wedge_declare() once at the end would keep it aligned with final_action.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D17
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211085131.2869=
+788-4-soham.purkait@intel.com?part=3D1
