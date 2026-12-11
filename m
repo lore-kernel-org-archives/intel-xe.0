@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25A606A31D
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 07:13:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5A2606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 07:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgYC4VeP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHirwK9G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56B1710E8B9;
-	Fri, 11 Dec 2026 07:13:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FA0F10E08F;
+	Fri, 11 Dec 2026 07:16:58 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8390210E8B9;
- Fri, 11 Dec 2026 07:13:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 086D210E08F;
+ Fri, 11 Dec 2026 07:16:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9F57760128;
- Fri, 11 Dec 2026 07:13:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B7B1F0092B;
- Fri, 11 Dec 2026 07:13:44 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 92D9560D2F;
+ Fri, 11 Dec 2026 07:16:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C88E1F0092B;
+ Fri, 11 Dec 2026 07:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796973224;
- bh=6gz2OpB8Q8wF3Dn0KWoKqtHWZFex91ASF66netLPGa8=;
+ s=k20260515; t=1796973410;
+ bh=7nZU3HEGNatMWqZxgpq2Ep7ZCKjTYVQZpLjeXVy/5Tw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=dgYC4VePsdXVCeIkwqGDBNIGxxtUblNghoN+lFL6IfICjcJhgNRrcCuFlfRwvkRwY
- tSZqrI9NN5eeu2zNFulOpbKZ8BhbdOsWIUNcMGn5ikf4vPioNhFH5FOb7mtfOrzhpR
- cIFT2mS42kuXqgCqyp4kDiZLfv2dahrHkerWzIAlC6uhMmPmZnqSwHCHKsvMeJCWTn
- d7x/l/Y7X0m5X+rTWxNLPn7PkAggPPpERTQl4tBLx2YQ+8SeR7jSF1Iq3Me8zhViS2
- TPROV9E12+PwSXwsDOIOvqiPg7fGGK/W4VgjxbqtQyoS9tMM6mbdvWhpx6+VeOABZs
- RXYYHNiux5+gg==
-Message-ID: <sashiko-outbox-262746@kernel.org>
+ b=CHirwK9GUZvJsZFDVKCkAAl5jHtDKrEsOg9KhdOumH9KgaiN5p2W7Rr3ScKExjblT
+ FjJG0tIFrBPsgLO0fOF6fDpbSgwK1wew116IYPotU9EfFn380IXgi/EHUz/v8fg++o
+ RHM2M0J+4/rhY1mjtlILcCwVkBwvXKsqWjBfCKkqH2Gnf24ffcdSCgqF5tiSMyN8im
+ K5KeQJBqfXmYn8WTLKiZ7hewHsxAqNU4HqCeqcIEXK7MErIZWNMY6mD/yTFkhVSiw2
+ vKuEOMsaJFA91iT8Bn4PPT7IJmGQQtUJOJxEbCwd2XBxoiINSPCFGDx7FQyYaIP5Zq
+ 8P5yn/mqMfajA==
+Message-ID: <sashiko-outbox-262751@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 14/29] drm/xe: Skip self-copies for borrowed pages on
- defrag copies
+Subject: Re: [PATCH v8 10/29] drm/xe: Add debugfs stats for DMA-mapped pages
+ per order
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211065042.961733-15-matthew.brost@intel.com>
+In-Reply-To: <20261211065042.961733-11-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
- <20261211065042.961733-15-matthew.brost@intel.com>
+ <20261211065042.961733-11-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:13:43 +0000
+Date: Fri, 11 Dec 2026 07:16:49 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,82 +61,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] drm/xe: __xe_migrate_copy() returns dma_fence_array added back
-  to dma_resv
+- [Low] drm/xe: unannotated data race in
+  xe_device_dma_mapped_pages_sum()
 --
 
-commit 39478f355d03b181e973ca547b7359f9b3c6c323
-Author: Matthew Brost <matthew.brost@intel.com>
+commit a6bbca2c53919c07e58b2377b9c8f61439e1b82a
+Author: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
 
-drm/xe: Skip self-copies for borrowed pages on defrag copies
+drm/xe: Add debugfs stats for DMA-mapped pages per order
 
-Pass the old ttm_tt into __xe_migrate_copy() so the defrag data pass can
-skip self-copies of borrowed pages.  When all data pages are borrowed and
-no migration job is emitted, __xe_migrate_copy() returns a singleton of
-the BO's existing reservation fences.
+This commit adds per-CPU per-page-order DMA mapping counters for TTM BOs and
+SVM/userptr ranges, gated on CONFIG_DEBUG_FS and exposed via
+<debugfs>/dri/<N>/dma_mapped_pages.  On device teardown, it asserts that all
+counters have returned to zero.
 
-> diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migr=
-ate.c
-> index e1ca896c0f310..1516985c93879 100644
-> --- a/drivers/gpu/drm/xe/xe_migrate.c
-> +++ b/drivers/gpu/drm/xe/xe_migrate.c
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index d1a6ed2d1500c..5bdb5c60374d7 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
 
 [ ... ]
 
-> @@ -1530,6 +1625,29 @@ static struct dma_fence *__xe_migrate_copy(struct =
-xe_migrate *m,
->  		return ERR_PTR(err);
->  	}
+> @@ -382,6 +384,80 @@ bool xe_device_is_admin_only(const struct xe_device =
+*xe)
+>  /* Number of allocated struct xe_device */
+>  static atomic_t xe_device_count;
 > =20
-> +	/*
-> +	 * A defrag move always (re)allocates at least one chunk (TTM fails a
-> +	 * zero-progress defrag move), but that chunk may lie entirely in the
-> +	 * trailing CCS backup pages (extra_pages) beyond the BO data, which
-> +	 * hold stale contents while in TT and need no copy. Every data page
-> +	 * was then borrowed and no job was emitted, so hand back the BO's
-> +	 * existing fences instead: the job would have depended on exactly
-> +	 * these, and a signaled stub would let the old tt be torn down under
-> +	 * in-flight GPU work. Any other copy always emits a job.
-> +	 */
-> +	if (!fence) {
-> +		if (XE_WARN_ON(!(defrag_copy || defrag_ccs) ||
-> +			       !xe_bo_needs_ccs_pages(src_bo)))
-> +			return ERR_PTR(-EINVAL);
+> +#if IS_ENABLED(CONFIG_DEBUG_FS)
+> +/**
+> + * xe_device_dma_mapped_pages_sum() - Sum a per-CPU DMA-mapped pages cou=
+nter
+> + * @counters: The per-CPU counter array, &xe_device.mem.dma_mapped_pages=
+ or
+> + * &xe_device.mem.dma_mapped_pages_svm
+> + * @order: The page order to sum
+> + *
+> + * Not synchronized against concurrent updates, so the result is a snaps=
+hot.
+> + *
+> + * Return: The number of DMA-mapped pages of @order over all CPUs.
+> + */
+> +long xe_device_dma_mapped_pages_sum(long __percpu *counters, unsigned in=
+t order)
+> +{
+> +	long sum =3D 0;
+> +	int cpu;
 > +
-> +		err =3D dma_resv_get_singleton(src_bo->ttm.base.resv,
-> +					     DMA_RESV_USAGE_BOOKKEEP, &fence);
-> +		if (err)
-> +			return ERR_PTR(err);
-> +		if (!fence)
-> +			fence =3D dma_fence_get_stub();
-> +	}
+> +	for_each_possible_cpu(cpu)
+> +		sum +=3D per_cpu_ptr(counters, cpu)[order];
 > +
->  	return fence;
->  }
+> +	return sum;
+> +}
 
-[Severity: High]
-Can this return a dma_fence_array container that xe_bo_defrag() adds right
-back into ttm_bo->base.resv?
+[Severity: Low]
+Should the plain load from per_cpu_ptr(counters, cpu)[order] be wrapped in
+data_race(READ_ONCE(...))?
 
-When two or more unsignaled BOOKKEEP fences exist on the BO (for example
-from concurrent work on two exec queues), dma_resv_get_singleton() wraps
-them in a dma_fence_array.  xe_bo_defrag() then passes that fence to
-dma_resv_add_fence(), hitting WARN_ON(dma_fence_is_container(fence)).
-
-ttm_bo_defrag_release_old_tt() hits the same WARN_ON() when copying KERNEL
-fences to the ghost BO.  A later dma_resv_get_singleton() on the BO then
-nests containers in dma_fence_array_init(), risking lockdep recursive
-locking and stack corruption on finalization as documented in dma-resv.c.
-
-In this patch, defrag_ccs still emits a job, so a defrag_copy singleton
-only causes an uninterruptible wait on user fences if defrag_ccs fails.
-Once commit "drm/xe: Blit src-natural to dst-packed for defrag-IOVA
-copies" skips them in defrag_ccs, the container reaches xe_bo_defrag().
-
-Instead of re-inserting a singleton into the resv, the no-copy path could
-return NULL and let the caller handle the existing BOOKKEEP fences without
-adding a container fence.
+When dma_mapped_pages_show() reads these counters while another CPU updates
+the same per-CPU slot via this_cpu_add() in xe_tt_account_dma_pages() or
+xe_userptr_dma_map_account(), the unmarked load triggers KCSAN data-race
+reports under CONFIG_KCSAN=3Dy and allows compiler load tearing.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211065042.9617=
-33-1-matthew.brost@intel.com?part=3D14
+33-1-matthew.brost@intel.com?part=3D10
