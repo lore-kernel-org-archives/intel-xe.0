@@ -2,59 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FA9606A6AB
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 14:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53F0606A31D
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 14:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Irq9goZh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fCLApUsi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A65AB11344C;
-	Fri, 11 Dec 2026 14:35:16 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D0701133C2;
- Fri, 11 Dec 2026 14:35:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6FE3610ECF3;
+	Fri, 11 Dec 2026 14:39:24 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA9F0113464;
+ Fri, 11 Dec 2026 14:39:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796999706; x=1828535706;
+ t=1796999958; x=1828535958;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:content-transfer-encoding:in-reply-to;
- bh=U/NPF27j2G3fV/G+2nZg6jg7lXq5yZMT7L3cIAmRgdI=;
- b=Irq9goZhJio1fueQPu3un3toV3XfdoOOu/slywtGA8UMKn9WiJQZaOhs
- xhBp9iMK5Jj8M0LJ30FiaKm2v/C+kRpnRkRUisPMdN7i8GNo0lcInKTHd
- XKrcWOz8fZ7ZlkZO21f0BjtoIkNu7IufMVAic152irRA2v9LnB3BoH34v
- FWglNc1bXfonpyAPlorgTrv/BXikFCFzTLI6nHxCznSQPw/aY9Yfz6MYt
- eJhznn1c0Ovl2AbwJRRZzpu8dXCV4G7zFUJ46tT34qaTeiqG0UDOmjiCw
- Yxiqllr236Scv2Kl5oXfFxgKRH4awt8L+azOARXpSpap3b82yCBY25CmO A==;
-X-CSE-ConnectionGUID: /rO35BSqSY+WytCOWXhEYg==
-X-CSE-MsgGUID: 6pKsZiiwS3eRSpmWm6z2Ig==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6094435"
+ bh=BND2w+4rS42SXYRsV3hWD9FV5a34yvc1Z6V9XaVaaqI=;
+ b=fCLApUsi4/BlW3IhpzzCCcQ7b62Z6JxO4fYh88rmFi2zUI3yB8Fj1l+s
+ b+iLplIXi0H2hiXLayFOXUOXRQTq2nqQQf8eNOMz/WyMJ/4f/+1P8JOES
+ ZEeohQg7vrow3WjhGs8rvBzPRgG3QnLZvip9VZmGiZQJaVSy6vfh/UFge
+ GFSsLxJbynGpS8MNoQ2xhu6g6nO/GxXjv1U9GjaR5XOdBSzaNJ0/1XMT5
+ Tl7xOVklT29r4kHlNbhe8nepqzMSVVWSsqOHFSmsmUjeIowUYe6lV3Zv2
+ TGilkRVokXD2MU0cieK46sCmquHQq9TcLS6F5a8ax4qZQcEEoIouD5+AT w==;
+X-CSE-ConnectionGUID: c0zDbed0Tci5ClTc5GtHLQ==
+X-CSE-MsgGUID: FRtbGuWKQ5i4I3Dffz0cKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5900492"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6094435"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:34:39 -0800
-X-CSE-ConnectionGUID: FTsBD5ZzQ7SIVESI6oxHRw==
-X-CSE-MsgGUID: QHyhfzoHSVeHX9e3p+dIEQ==
+   d="scan'208";a="5900492"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 06:39:18 -0800
+X-CSE-ConnectionGUID: CaPeageuRp2vCg4xpKOUzg==
+X-CSE-MsgGUID: jN3ae35tR4C4VJ4a8QHfLQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="17842022"
+   d="scan'208";a="15646508"
 Received: from dev-417.igk.intel.com (HELO dev-417) ([10.91.214.181])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:34:39 -0800
-Date: Fri, 11 Dec 2026 15:34:33 +0100
+ 11 Dec 2026 06:39:17 -0800
+Date: Fri, 11 Dec 2026 15:39:11 +0100
 From: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
 To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH 0/6] drm/i915 and drm/xe include cleanups
-Message-ID: <v7xaoeiyjgzghxp23snnfzh4zo7lcmb5gbm75ysacmp4oo2bks@pz5kjaoxq7a4>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>
+Subject: Re: [PATCH 2/6] drm/i915/display: stop including <drm/drm_util.h>
+ from intel_display.h
+Message-ID: <kchnojryktd64xpgt3yebucepw4htf552mdbdgtibdfmo4ev2q@ht56tmzbfe3f>
 References: <cover.1796836312.git.jani.nikula@intel.com>
- <c7l75jidjpki7nzhhl6ae5lbo7sbies6d7amjney2as2aqfqdn@bugrsf2ndiue>
- <4a497d2e9e577584a18de43a073986bf73200d01@intel.com>
+ <09f4d2eec54f5de966ca42823e4c6200b5326a1d.1796836312.git.jani.nikula@intel.com>
+ <rbt23nsqxyor7jq6cvbq3thw5pyersxfj6a7vqw5f3jq2xkd7n@cdmmlxaa4m3b>
+ <ee5f5dbd784be563d6c77ecf330ad52da54479f9@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4a497d2e9e577584a18de43a073986bf73200d01@intel.com>
+In-Reply-To: <ee5f5dbd784be563d6c77ecf330ad52da54479f9@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,142 +68,140 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 12:03:56PM GMT, Jani Nikula wrote:
+On Fri, Dec 11, 2026 at 11:31:03AM GMT, Jani Nikula wrote:
 > On Fri, 11 Dec 2026, Michał Grzelak <michal.grzelak@linux.intel.com> wrote:
-> > On Wed, Dec 09, 2026 at 07:12:26PM GMT, Jani Nikula wrote:
-> >> Reduce the include footprint a bit.
+> > On Wed, Dec 09, 2026 at 07:12:28PM GMT, Jani Nikula wrote:
+> >> intel_display.h doesn't need anything from <drm/drm_util.h>. Remove it.
 > >
-> > sorry if it's a dumb question, but how do you measure footprint of
-> > include's? patch 6/6 indicates that should be correlated with number of
-> > lines per header file, but does it have any impact? I thought all this
-> > is compiled away.
+> > looks like there are other files that could see the same:
+> >
+> > xe_gt.h
+> > xe_force_wake.c
+> > xe_device.h
+> > gt/intel_engine.h
+> >
+> > .. and even more outside of our drivers. Sorry for not drawing depedency
+> > graph but I'm plain lazy. :)
+> >
+> > Same question as with previous patch, but I guess here all that is not
+> > related to display code:
 > 
-> In this particular case, it's just a gut feeling based on previous
-> scripted analysis over the years.
+> Same answer as previously, focusing on individual headers that do the
+> including. Further cleanups can follow.
 > 
-> Functionally, yes, it's all compiled away.
+> IMO the most important part is for headers to include as little as
+> possible. This used to be *really* bad in i915 before we started
+> properly detaching display from it. Basically it ended up being
+> "everything includes everything", and when you touch a header,
+> everything gets rebuilt. That leads to a really poor developer
+> experience.
 > 
-> However, to compile it away, you first have to preprocess *all* of it
-> for a compilation unit.
+> We still have headers in display that cause basically the entire driver
+> to be rebuilt, but those have structs that are so intertwined that it's
+> a lot of work to clean up. It would mean more allocations and using
+> opaque pointers in headers instead of embedding structs in structs.
 > 
-> For patch 6/6, total number of preprocessed lines in a header:
+> But we should take care of the low-hanging fruit, and maintain the
+> *example* of keeping headers lean with minimal includes.
 > 
-> - intel_display_core.h: 15861
+> The broader point of setting the example is:
 > 
-> - intel_display_power.h: 49214
+> - Existing code establishes a precedent for subsequent contributions.
+> 
+> - Developers infer acceptable quality standards from the surrounding
+>   code.
+> 
+> - Technical debt directly increases the difficulty of implementing
+>   changes properly.
+> 
+> - Maintainers implicitly communicate acceptable standards through what
+>   they accept.
+> 
+> This is the logic behind a lot of my high-level review comments that
+> seem like nitpicking at times. It takes a lot of constant reminders to
+> maintain, let alone change, certain requirements or style in a driver
+> this size with this many contributors. It just doesn't happen by
+> "sending a memo" and expecting everyone to read it.
+> 
+> (See also the Broken Window Theory for software maintenance.)
+> 
+> > Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
+> >
+> >> 
+> >> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+> >> ---
+> >>  drivers/gpu/drm/i915/display/intel_display.h | 2 --
+> >>  1 file changed, 2 deletions(-)
+> >> 
+> >> diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
+> >> index 8bb37dfe47fc..79c0621d6015 100644
+> >> --- a/drivers/gpu/drm/i915/display/intel_display.h
+> >> +++ b/drivers/gpu/drm/i915/display/intel_display.h
+> >> @@ -25,8 +25,6 @@
+> >>  #ifndef _INTEL_DISPLAY_H_
+> >>  #define _INTEL_DISPLAY_H_
+> >
+> > side question, but while checking I noticed there are header guards
+> > having varying form from file to file; should we stick to one
+> > convention, like __INTEL_HEADER_H__ instead of _INTEL_DISPLAY_H_?
+> 
+> Yes, absolutely. It's just a fight I've never really bothered fighting,
+> because it's something that should be automated, both the fixing and the
+> checking. Not as big of a deal.
+> 
+> There's also the mildly annoying fact that *both* of those forms violate
+> the C standard, "All identifiers that begin with an underscore and
+> either an uppercase letter or another underscore are always reserved for
+> any use."
+> 
 
-so I'm bad at this since I got some completely bonkers numbers.
+This came unexpected. Like when you man dup3 or man feature_test_macros
+you literally see _onionillions_ of macros named similar way, which are
+widely used I suppose. There is even an passage:
 
-Like the output file has 125953 lines via this command run from kernel
-tree's root:
+"According to which of the above feature test macros are defined,
+<features.h> internally defines various other macros  that  are  checked
+by  other glibc  header  files.   These macros have names prefixed by
+two underscores (e.g., __USE_MISC)."
 
-gcc -E 				\
--I include 			\
--I tools/include 		\
--I arch/x86/include 		\
--I ../bld/include 		\
--I drivers/gpu/drm/xe 		\
--I drivers/gpu/drm/i915 	\
--I drivers/gpu/drm/i915/display \
--I ../bld/arch/x86/include/generated 	\
-drivers/gpu/drm/xe/display/xe_display.c >xe_display.i
+.. eh, what to do.
 
-and it required compiling the kernel to generate missing includes.
-Yet error log still outputs additional 699 lines.. Probably I
-misunderstood you and by "total number preprocessed lines in a header"
-you mean something completely different than "total number of lines in a
-header after preprocessing phase", right?
+> Yet the kernel has thousands of them. Again, pick your battles.
 
 > 
-> More significantly, the recursive dependencies mean more headers that
-> cause the rebuild of the compilation units that include them.
 > 
-> For patch 6/6, total unique recursive dependencies in a header:
-> 
-> - intel_display_core.h: 673
-> 
-> - intel_display_power.h: 331
-> 
+> BR,
+> Jani.
 
-for those I have no idea how to reproduce the calculations locally. :)
-Part of it is that I don't fully get what recursive dependencies mean
-here; is it just a changed header that is included by other header, thus
-causing all compilation units including super-header to be rebuild?
+Besides, thanks for all the details on this thread, really! I never had
+the chance to better understand and get hands on actual maintainance
+work. And I'll need to read more thouroughly about Broken Window Theory
+during 0xmas ;)
 
-> Change any of the headers that get recursively included, and the
-> compilation unit gets rebuilt, whether the change is meaningful for that
-> unit or not. In this case, clearly it is not because it builds and works
-> with less. It's just useless dependencies causing rebuilds.
-> 
-> I do a lot of 'git rebase -i upstream -x make' [1] while developing my
-> changes, I generally juggle those branches and commits a lot before
-> posting, and I really hate waiting for builds to complete. And it's just
-> a PITA if changing a header somewhere causes the entire driver to get
-> rebuild. So this is a fight I've chosen to fight over the years, and
-> whether people have actively noticed or not, it has had an impact on
-> build times.
-
-actually that sounds like an interesting data. How have the driver
-rebuild time changed over the course of past kernel releases. Maybe one
-gloomy winter evening I will try to collect it, if it hasn't already
-been done so.
-
-> 
-> It's not a dumb question when someone throws around big words like
-> "footprint" without backing it up. But I hope this answers your
-> question. ;)
-
-It did answer it, thanks!
+PS. apparently onionillion is an existent word and number. It's 10^Onion :)
 
 BR,
 Michał
 
 > 
 > 
-> BR,
-> Jani.
-> 
-> 
-> PS. If you're interested in dependency rabbit holes, see also [2].
-> 
-> 
-> [1] For some values of "upstream" and "make"
-> 
-> [2] https://lwn.net/ml/linux-kernel/YdIfz+LMewetSaEB@gmail.com/
-> 
-> 
 > >
 > > BR,
 > > Michał
 > >
-> >> 
-> >> Jani Nikula (6):
-> >>   drm/i915/bw: stop including <drm/drm_atomic.h> from bw headers
-> >>   drm/i915/display: stop including <drm/drm_util.h> from intel_display.h
-> >>   drm/i915/dsi: stop including <drm/drm_crtc.h> from intel_dsi.h
-> >>   drm/i915/dp: reduce includes in intel_dp_link_training.h
-> >>   drm/i915/dvo: reduce includes in intel_dvo_dev.h
-> >>   drm/xe/display: reduce intel_display_core.h include to
-> >>     intel_display_power.h
-> >> 
-> >>  drivers/gpu/drm/i915/display/intel_bw.h               | 2 +-
-> >>  drivers/gpu/drm/i915/display/intel_dbuf_bw.h          | 2 +-
-> >>  drivers/gpu/drm/i915/display/intel_display.h          | 2 --
-> >>  drivers/gpu/drm/i915/display/intel_dp_link_training.h | 4 +---
-> >>  drivers/gpu/drm/i915/display/intel_dsi.h              | 1 -
-> >>  drivers/gpu/drm/i915/display/intel_dvo_dev.h          | 2 +-
-> >>  drivers/gpu/drm/xe/display/xe_display.c               | 2 +-
-> >>  7 files changed, 5 insertions(+), 10 deletions(-)
-> >> 
-> >> 
-> >> base-commit: b841fa3ee2ecdcd28da10327e886c22058464112
+> >>  
+> >> -#include <drm/drm_util.h>
+> >> -
+> >>  #include "intel_display_reg_defs.h"
+> >>  #include "intel_display_limits.h"
+> >>  
 > >> -- 
 > >> 2.47.3
 > >> 
