@@ -2,57 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB50606A31A
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 17:02:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FCHMd9xA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26C3606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 17:10:55 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A8BE710E9FA;
-	Fri, 11 Dec 2026 17:02:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D6BBE10EE3C
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 17:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797008538; x=1828544538;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=6LR53jmc30UFvx7mnePZ/dwc9UZvfvEmkl+b/w5JaVI=;
- b=FCHMd9xABAYpYNpFy64IfhKEaomjprNKlMPWOG1TktBa2HvbPZu8wzhH
- 0qDDB5QHgPTwQoxRDj1vq3xRfhU94qJ7WOpaN5gt69JdqNVcbJoh5KLnA
- c70ICCuaBgPFD9e9Yn4JrGxY0Ld9DRDnVleOSUof3iWZbEfZKyJdaZvhr
- LNCF8XukgICKBHBClJoJBjecanK2hmgi6EpbO4DFOdV/q5ReHzQdKQrwo
- anKP9o73vYodIwIsaW4AjKAuW8bHPj185XhFh3byjt/a42VdQiR/6+Op0
- D0ExuF0frZwbMGik3BSFP7LHe+Cogq2yRy5CjTTHCB9NTsywkzqiGQKzF w==;
-X-CSE-ConnectionGUID: KLfn1FtfS9S7Vyqcgow2BA==
-X-CSE-MsgGUID: bzs3MtoBT8K+1OKa/fle2A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5910135"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5910135"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 09:02:18 -0800
-X-CSE-ConnectionGUID: VIxTAhkoTHGTXWF+miPzLQ==
-X-CSE-MsgGUID: UcXUQtl7RWea5p6iWrw1Tg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16085856"
-Received: from bvivekan-desk.iind.intel.com ([10.190.238.63])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 09:02:17 -0800
-From: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: vinay.belgaumkar@intel.com,
- Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
-Subject: [PATCH 2/2] drm/xe/guc_pc: Fix the minimum frequency within rp0
-Date: Fri, 11 Dec 2026 22:43:10 +0530
-Message-ID: <20261211171307.2354707-6-balasubramani.vivekanandan@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211171307.2354707-4-balasubramani.vivekanandan@intel.com>
-References: <20261211171307.2354707-4-balasubramani.vivekanandan@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A246610EE4C;
+	Fri, 11 Dec 2026 17:10:55 +0000 (UTC)
+Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DF33C10EE4C;
+ Fri, 11 Dec 2026 17:10:54 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2EKUnit=3A_failure_for_Fix_min_frequency_setting_with?=
+ =?utf-8?q?_smaller_rp0?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Balasubramani Vivekanandan" <balasubramani.vivekanandan@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Fri, 11 Dec 2026 17:10:54 -0000
+Message-ID: <179700905490.10010.3209313814962725059@d490b13fa482>
+X-Patchwork-Hint: ignore
+References: <20261211171307.2354707-4-balasubramani.vivekanandan@intel.com>
+In-Reply-To: <20261211171307.2354707-4-balasubramani.vivekanandan@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,49 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CRI and BMG platforms set the mininum frequency to BMG_MIN_FREQ. It is
-possible that rp0 can be set to a value less than BMG_MIN_FREQ.
-In that case, pc_set_min_freq fails to set to frequency to
-BMG_MIN_FREQ leading to driver load failure.
+== Series Details ==
 
-Clamp the minimum frequency to rp0.
+Series: Fix min frequency setting with smaller rp0
+URL   : https://patchwork.freedesktop.org/series/181275/
+State : failure
 
-While fixing the minimum frequency ensure the max frequency is also
-adjusted.
+== Summary ==
 
-Fixes: 0305271b007d3 ("drm/xe/cri: Drop force_probe requirement")
-Signed-off-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
----
- drivers/gpu/drm/xe/xe_guc_pc.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
++ trap cleanup EXIT
++ kunitconfigs=('/kernel/drivers/gpu/tests/.kunitconfig' '/kernel/drivers/gpu/drm/xe/.kunitconfig' '/kernel/drivers/gpu/drm/tests/.kunitconfig' '/kernel/drivers/gpu/drm/ttm/tests/.kunitconfig' '/kernel/drivers/dma-buf/.kunitconfig')
++ for kcfg in "${kunitconfigs[@]}"
++ [[ ! -f /kernel/drivers/gpu/tests/.kunitconfig ]]
++ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/tests/.kunitconfig
+[17:09:42] Configuring KUnit Kernel ...
+Generating .config ...
+Populating config with:
+$ make ARCH=um O=.kunit olddefconfig
+[17:09:47] Building KUnit Kernel ...
+Populating config with:
+$ make ARCH=um O=.kunit olddefconfig
+Building with:
+$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
+[17:10:08] Starting KUnit Kernel (1/1)...
+[17:10:08] ============================================================
+Running tests with:
+$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
+[17:10:08] ================= gpu_buddy (15 subtests) ==================
+[17:10:08] [PASSED] gpu_test_buddy_alloc_limit
+[17:10:08] [PASSED] gpu_test_buddy_alloc_optimistic
+[17:10:08] [PASSED] gpu_test_buddy_alloc_pessimistic
+[17:10:08] [PASSED] gpu_test_buddy_alloc_pathological
+[17:10:08] [PASSED] gpu_test_buddy_alloc_contiguous
+[17:10:08] [PASSED] gpu_test_buddy_alloc_clear
+[17:10:08] [PASSED] gpu_test_buddy_alloc_range
+[17:10:08] [PASSED] gpu_test_buddy_alloc_range_bias
+[17:10:08] [PASSED] gpu_test_buddy_alloc_range_clear_guard
+[17:10:09] [PASSED] gpu_test_buddy_fragmentation_performance
+[17:10:10] [PASSED] gpu_test_buddy_dirty_tracker_performance
+[17:10:10] [PASSED] gpu_test_buddy_alloc_exceeds_max_order
+[17:10:10] [PASSED] gpu_test_buddy_offset_aligned_allocation
+[17:10:10] [PASSED] gpu_test_buddy_subtree_offset_alignment_stress
+[17:10:10] [PASSED] gpu_test_buddy_addr_to_block
+[17:10:10] ==================== [PASSED] gpu_buddy ====================
+[17:10:10] ============================================================
+[17:10:10] Testing complete. Ran 15 tests: passed: 15
+[17:10:10] Elapsed time: 28.177s total, 5.118s configuring, 20.992s building, 1.990s running
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_pc.c
-index 7765b96264f5f..753c0475b7e80 100644
---- a/drivers/gpu/drm/xe/xe_guc_pc.c
-+++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-@@ -944,8 +944,12 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
- 	 * we aren't expecting high power output across board
- 	 *
- 	 */
--	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
--		min_freq = BMG_MIN_FREQ;
-+	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ) {
-+		min_freq = min(BMG_MIN_FREQ, pc->rp0_freq);
-+
-+		if (max_freq < BMG_MIN_FREQ)
-+			max_freq = min(BMG_MIN_FREQ, pc->rp0_freq);
-+	}
- 
- 	if (max_freq != pc_get_max_freq(pc)) {
- 		ret = pc_set_max_freq(pc, max_freq);
--- 
-2.53.0
++ for kcfg in "${kunitconfigs[@]}"
++ [[ ! -f /kernel/drivers/gpu/drm/xe/.kunitconfig ]]
++ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/xe/.kunitconfig
+[17:10:10] Configuring KUnit Kernel ...
+Regenerating .config ...
+Populating config with:
+$ make ARCH=um O=.kunit olddefconfig
+[17:10:13] Building KUnit Kernel ...
+Populating config with:
+$ make ARCH=um O=.kunit olddefconfig
+Building with:
+$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
+ERROR:root:In file included from <command-line>:
+In function ‘pc_adjust_freq_bounds’,
+    inlined from ‘pc_init_freqs’ at ../drivers/gpu/drm/xe/xe_guc_pc.c:1139:8,
+    inlined from ‘xe_guc_pc_start’ at ../drivers/gpu/drm/xe/xe_guc_pc.c:1319:8:
+./../include/linux/compiler_types.h:702:45: error: call to ‘__compiletime_assert_655’ declared with attribute error: min(pc_get_max_freq(pc), pc->rp0_freq) signedness error
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                                             ^
+./../include/linux/compiler_types.h:683:25: note: in definition of macro ‘__compiletime_assert’
+  683 |                         prefix ## suffix();                             \
+      |                         ^~~~~~
+./../include/linux/compiler_types.h:702:9: note: in expansion of macro ‘_compiletime_assert’
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |         ^~~~~~~~~~~~~~~~~~~
+../include/linux/build_bug.h:40:37: note: in expansion of macro ‘compiletime_assert’
+   40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)
+      |                                     ^~~~~~~~~~~~~~~~~~
+../include/linux/minmax.h:93:9: note: in expansion of macro ‘BUILD_BUG_ON_MSG’
+   93 |         BUILD_BUG_ON_MSG(!__types_ok(ux, uy),           \
+      |         ^~~~~~~~~~~~~~~~
+../include/linux/minmax.h:98:9: note: in expansion of macro ‘__careful_cmp_once’
+   98 |         __careful_cmp_once(op, x, y, __UNIQUE_ID(x_), __UNIQUE_ID(y_))
+      |         ^~~~~~~~~~~~~~~~~~
+../include/linux/minmax.h:105:25: note: in expansion of macro ‘__careful_cmp’
+  105 | #define min(x, y)       __careful_cmp(min, x, y)
+      |                         ^~~~~~~~~~~~~
+../drivers/gpu/drm/xe/xe_guc_pc.c:928:20: note: in expansion of macro ‘min’
+  928 |         max_freq = min(pc_get_max_freq(pc), pc->rp0_freq);
+      |                    ^~~
+make[7]: *** [../scripts/Makefile.build:290: drivers/gpu/drm/xe/xe_guc_pc.o] Error 1
+make[7]: *** Waiting for unfinished jobs....
+make[6]: *** [../scripts/Makefile.build:572: drivers/gpu/drm/xe] Error 2
+make[6]: *** Waiting for unfinished jobs....
+make[5]: *** [../scripts/Makefile.build:572: drivers/gpu/drm] Error 2
+make[4]: *** [../scripts/Makefile.build:572: drivers/gpu] Error 2
+make[3]: *** [../scripts/Makefile.build:572: drivers] Error 2
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [/kernel/Makefile:2244: .] Error 2
+make[1]: *** [/kernel/Makefile:248: __sub-make] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+
++ cleanup
+++ stat -c %u:%g /kernel
++ chown -R 1003:1003 /kernel
+
 
