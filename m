@@ -2,147 +2,146 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46023606A32E
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E51F606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 20:24:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yfk/4x92
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gsLChIxR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 11C7210E3B1;
-	Fri, 11 Dec 2026 20:18:52 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C94410E3B1
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 20:18:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 53F6C10E871;
+	Fri, 11 Dec 2026 20:24:37 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4178510EA4B
+ for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 20:24:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797020326; x=1828556326;
+ t=1797020670; x=1828556670;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=5KXm6cr08WhIO5EkPw0MqYqgglRE40Zl9/Z2Rbw2q74=;
- b=Yfk/4x92RIuTrY5n5x81FsC0otukc/OqhpedY11QL/pec4cpQYSOpsvU
- L0ZNAqbnzis7ndG2B6mpNm5pc68nrYrxe7NOLDrgbzgPs1tTsCBFkUlQm
- 0fA386ob78vnNbo+QLZpJblzUadIfDAipZyJXINniifeX/0bKldyHsD47
- 1Ojm8lW0Vg6Ov059VG9e7EWyu0BuG1cZzPrgdVSdM0813PoVTs4PBYwfT
- h4D9KhjddCgWVwybUXDQOKT+AaV7CengPDOjrm8ONcrl68+9nX0uJ4glS
- VC0TYtf3uJtbPU9/FSWWedaeYRFFzj3jJYga/TJ4AFplUIx3V7+EfPwyW w==;
-X-CSE-ConnectionGUID: GFHQsn2VRp20oZQwphepoQ==
-X-CSE-MsgGUID: DMjkZJVSRb6pNHYThn8FUw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6046861"
+ bh=kspD11PLn7s2rI+7JyjczcngtQ7bRiDs+P3VPjCWOVA=;
+ b=gsLChIxR6BmJeBD+UwT2xBdBkt8LyydfDJ3lEWxu6XBHlBHtxrdYeqxP
+ p8GMVTCtwLxFc0r5sYSIHpq9qzuK+JepL278ZLH9bujJzNqFLeurXsybK
+ L/3AcmVUo2CEch7AvlaeHUeqYjiP6fDRmK9VU96W9lLYzzO1vHKU1oW1m
+ Cx7HL8qkZ12S1VdfhYuJLQIO51lndbAStGwPJt+5eA9Hh42WnzvINHcnY
+ zlDnbW0ijaXweHIPmEadXhSirUXqHPDKshmtEOw2ckvE+la0EfKcx5+yk
+ 8KKS+ZaszuuUxkil6/C+nTLnchOOydxkzH/FOxIVTnxD+PMiSzMYFDpU/ Q==;
+X-CSE-ConnectionGUID: +bfVe+IVRMmiHpvb6YTDig==
+X-CSE-MsgGUID: /kL6/M4lSAifPd+9O37i4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6029499"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6046861"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 12:18:46 -0800
-X-CSE-ConnectionGUID: u9EtrUL6QP6VzV1rb3yB/A==
-X-CSE-MsgGUID: y0+I5VP3THqpAH5tumi6Bw==
+   d="scan'208";a="6029499"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 12:24:30 -0800
+X-CSE-ConnectionGUID: dqrOR1+QQ1C6IpEl5Mx0uA==
+X-CSE-MsgGUID: rRaLvnnWQyqa4IumSvFoTQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="7465910"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 12:18:46 -0800
+   d="scan'208";a="15722855"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 12:24:29 -0800
 Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:18:45 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ 15.2.2562.57; Fri, 11 Dec 2026 12:24:29 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
  FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 12:18:45 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.48)
- by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 12:24:29 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.3) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 12:18:44 -0800
+ 15.2.2562.57; Fri, 11 Dec 2026 12:24:28 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yum0drfaX9qOhiWyBMOo4i5zBTvawzSsHX2w1RhvR4Y4ebHxrbs1M64zhXMqmVowHqMJFo8FrAqmYYKtd64pN+0IvY5jhjMwvNgyqxzjpZpjygWIBrvtyegonhiRW77QJRzKmbVyFVYJd05ZpN2VNlHmaIKP8lWyL2VLdWTH1RDtPdf+mAuCKwxt8JfLF0hUA5BhJsLyta17pK7Ie6iq2bbb7bX6Ri3ODNvIzIbAqbcBDSfmRj1PZtd3xH8dXrIwXZ5y5XHHLa3NixNA+N0qn4DPRgzOiW/whLKyIyNv5424N46sqyh+MGmOhUcdMaIDVgH+XbGvKkVjbsPRCFU4Qw==
+ b=T1h5AAepQ972biNv1+iSd5fBiSyYa43AjgN93HB8jMkRCt7zczH2K70c8GRbiHRT1XXPP1Zpqu3Y16bCW6/qahQ8sAoxZf397RWO9G7AC4BNBvdfnb/EXjgrhqEZwmNzzDAIn8e5JkZINRAYp4TQdeJegXD/rreiir8IItT50OsJ3j2rP7G6UkLJn3f9QNpobnABVopS+iZFoi6V3Z6QB6m1njOGtPPRb156PqvXgtvCcHSJfvMb+bKomRTeY8dtCiQCafQw1by7jpwdN4wNIrKaONcI7PtBy2UX7vpr5Fz68s5FVtXdZ5m29CQcTJ8RTFaz6xuhA++kDLRZRgbvTA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5KXm6cr08WhIO5EkPw0MqYqgglRE40Zl9/Z2Rbw2q74=;
- b=j6/XjlpAsm9nskz7YVjCysEdRbLetBvtMDHkzwYzcA5TbKaZyYnnMYl7f+ZWGaenoJRsuZx9thVBxwl6xv1EySkNTRHUHhuVQvLE3YKT7Ok8MIJymCYkuUS5TMlaoYgTYWGDD77FBCqSZF8M3eDzu2JRc3oqVT+uPhgkMRL6EzRUAisPdPaF2yLNVmxXsjlLrbE++x60o451mI/eXrQLnA4x0qifTHxuITjNMxBrMuoKnLztlytc+vczMVPhWrnijJSvYQfzs/ZncempBrqqfo/SyESwcLSHmYYkV7EV88XsK0NtysZnkjY5Q3N5MGE0c81HKQyRhltfUkzWkaMs6A==
+ bh=kspD11PLn7s2rI+7JyjczcngtQ7bRiDs+P3VPjCWOVA=;
+ b=eSHAQtnK9Fz4LUGC2a/e5mS5lG3KSlW8B0eOOtnQ3+NOimJlbW1W9Sr5ybhmnAbR0PCf7rucnjZosZG4C/IlEnpXXc/roHVeIvLx3Wz0KP2rmEYbkOAhw90Ew1dEO1lnaqqjTRhz5FZ3hn26AB2EnSIoMRKrhipnj9CPGRajas21A9UZm3PkBsMDrO8CZ2PgK+wjEepaekhzWeMLfiT166FGJisXzvYYe/NblvrjjDkxFXYRMz8HjABMZuZPBeBCG5RVb0mf4Y1fvracZV4ZSAzHXRTR1jxtsLvjcvNXYkX6/QFkpe6J8Vo/CT2LAc8seBpcFrPXN8ontUQKyxX7xw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by IA1PR11MB6244.namprd11.prod.outlook.com (2603:10b6:208:3e6::8)
+ by PH0PR11MB5901.namprd11.prod.outlook.com (2603:10b6:510:143::11)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 20:18:37 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 20:24:25 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 20:18:37 +0000
-Date: Fri, 11 Dec 2026 12:18:35 -0800
+ 20:24:25 +0000
+Date: Fri, 11 Dec 2026 12:24:23 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: Brian Nguyen <brian3.nguyen@intel.com>
 CC: <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH v2 2/6] drm/xe: Move the TLB invalidation timeout capture
- to the backend
-Message-ID: <axxam3xsMM92+jB8@gsse-cloud1.jf.intel.com>
+Subject: Re: [PATCH v2 3/6] drm/xe: Add a device-wide TLB invalidation list
+Message-ID: <axxb9/zhjYXykFZa@gsse-cloud1.jf.intel.com>
 References: <20261211001041.2772922-8-brian3.nguyen@intel.com>
- <20261211001041.2772922-10-brian3.nguyen@intel.com>
+ <20261211001041.2772922-11-brian3.nguyen@intel.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211001041.2772922-10-brian3.nguyen@intel.com>
-X-ClientProxiedBy: MW4PR03CA0011.namprd03.prod.outlook.com
- (2603:10b6:303:8f::16) To CO1PR11MB4787.namprd11.prod.outlook.com
+In-Reply-To: <20261211001041.2772922-11-brian3.nguyen@intel.com>
+X-ClientProxiedBy: MW4PR04CA0038.namprd04.prod.outlook.com
+ (2603:10b6:303:6a::13) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA1PR11MB6244:EE_
-X-MS-Office365-Filtering-Correlation-Id: 75076e7f-b737-4dd1-917d-08df57c3f072
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH0PR11MB5901:EE_
+X-MS-Office365-Filtering-Correlation-Id: 34dfca9d-d3f7-48e4-8974-08df57c4bfd6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|11063799006|4143699003|6133799003|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|56012099006|261026121527099003|261009223027099003|261021121427099003|261026140227099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: hKTIarlNpTAoapFZTjcWPib0Jw56xGuYA+UGNBI8LjjO8m+5XwIL4LVMU8yxAXwFhag8DprQ0EJD5ED2UnYqMvV2w9Slodo1K0hFCKMmufpL64twaozKcxwTa3t8GdufyDtCnz7JTeLcQFR1icloZo32Pv2H8us26930a4+7W7F2eBf1Yw1fNfd0c+868xf3r66aMEvb0QP1VcCYa7r086qto5EN6WyTZe08wC83i19vILDh1ZrpkBkw1kZ6OvSBl2yWG/yv6RfUeVDuqMljjwkILX7hWRU5DdT/qEp6yLwEt+5W+W0RhY/u1wIRtZxbT6ahSM7nTVA88/9mrsf7HAHKtg85MlilHk8Bfu6l3LyWJU1I763lhxzHXi/9KJ33qG+tWzLq8qkwXcYy5Qc6Wg3fLjww7AhRuWKY1EJTr7/CIcZPvz18ydm/ia/2nHe52Y3MK+bs4FDbA5zJh9EoRw5hDOaqUNi0G0VhIPuNytsUZUA4vAvvHRCVTeWWS0ipZsYeTOienvtDbrkWnfzyj9+u5MbsDGqV3y5t8XiY7nEdEA0ZXfZnrFvRQPfI/pRvDoEczCJcp2/ztkc+l+r5ti2dKlsCIAFT3Ty6rggCPDqBrF8M0oQelX0siz05lrBF4KSOYESbBzAm9I9CawnaSLEPbqIlm+5EEazqbh97ufY=
+ ARA:13230040|1800799024|376014|366016|23010399003|4143699003|11063799006|18002099003|56012099006|22082099003|261028144727099003|261022105027099003|261026121527099003|10067099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261026140227099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: G4qSMncYQyAC+nWhW+m61gZZP90e44kj519q3UtKAWu1/LSE0NU3fEdE6HATwT0gFjypFMXK75gW5IgcJj5GxnIa2FYJMqxuVx8bz04uPs8XDHTTfsr9ksYZcV+xvKe4xxr7IsQk2C+qvS4t8eurzO3bzeOcd9CdOOatn5/vlEHVFLxJdRRHKMjSOnw27ijojHGpVU4H/NjggKOlgm5jezq5GgOvqjCQ/pe2WxaEtrLSy+kSrDmzIkU5+kex1tOhyPvPJozfhLlrytfhyRwG6MDUx2FZy0TXb06TKcx2LTjYd1vxGTRg3ZysyqiwraOd8Qksa0T+m+0DTJ1eHGhQSI5hhCT+t21udIfqBFRLlE+3MLm4AmUzJcjaz+WbkgUC36zbuyxKHfYZKC+k3PzlnCuOJd5Ngos8+fD+QzA+w3IFKgQli3+yrDX/dXB6WE4vDgpUZ8206ahkW5TKTWNpCsCUMISEmLnqPGk91uLAKz0cvoAHxd5k7yFv/LpR00FIyw07PTFdvSHMMt3BE71O7vlvxAUdQWbaATPj41sp468dcOmk4v1V+A+5zgYCTD0SNo5CotAz8d+5PbcGM2HdD57Dv3olVvw4LcLrbPsPxdeZS7zmENbKyYOH87Ug9dkY1NJ2zv1zHxreVUj0OyvjPE7w1pBwcUPrWbOmz9oxzLE=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(56012099006)(261026121527099003)(261009223027099003)(261021121427099003)(261026140227099003)(261102123227099003);
+ SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(56012099006)(22082099003)(261028144727099003)(261022105027099003)(261026121527099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261026140227099003)(261022075727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3Mz2lZdEfsd9evW4bqkjtAMhWlQ6CZM8Tam1VmSYPGnjO7caR9YUFoQMGwtI?=
- =?us-ascii?Q?Xw71r8QUzocImG+/8FIPWKl+RraNKN9UyuBFDS2YAXXQbBzRG+meOWVikinO?=
- =?us-ascii?Q?R4gZ68T6HuldVZCqjyJkj/QUpsDX4Bzw0fqoVejLRVV4ULP7RiRnVLCN9der?=
- =?us-ascii?Q?NayZZUHWWfsJuf4BidtYC62IYziiTSTwdAnwxBcaytGmir5wejQYf5WOTB7I?=
- =?us-ascii?Q?C9Mifm7TaPZXgPjdG5G/Q20QAs3Uk1YmfxVqix2R9NDEfflpK+w14d1FpzGU?=
- =?us-ascii?Q?/goBBwkNaSJ2/672I0W4Pvn1uhJaQR0XyzZTwaT2Yd1ZotePNTSZv2mcQ2kt?=
- =?us-ascii?Q?1in3j2BLl0BEJJnCbA0A8jl4gRY5xGyVcdyFOzr21ikYfD364Gf19Q384mD4?=
- =?us-ascii?Q?4g8kIHPfMuX3OltLSsl7XuHlQi0TLCkyBEo9vR8tyIUQdg2TheTAAi+eGAzx?=
- =?us-ascii?Q?eis1i2H1mSVk1SwbDq8cddiuYRNpkRhv5D36QgWUEVr53Cnv0NBWqyirZ3pV?=
- =?us-ascii?Q?xtX0bepntAwv82Tu/KbJ08TpYAf2lBx5ioIVze+rmYUJZKbm0oDfJj2cnzBJ?=
- =?us-ascii?Q?K1ItFHpTm9ZwVrqImAyDh7azntxnnGjhDlfpGZAlaTetTSV4beMkz+IHPHZj?=
- =?us-ascii?Q?47HbWx3FPiUDXsGP0eWoC50drRohWCW0JCQzntS7UJ7JAzOUPcA11sYhlbLG?=
- =?us-ascii?Q?nYAqzWObNHHLuwGf4vMvaylO4tOU3rlwWvdLGSfFYketwZbCss+JUJb7fGXg?=
- =?us-ascii?Q?Y8yBP2b53nxj7+F7mGeT4bZpBdxzw6VasmT2Ief9FOmJa5uxxvhPYN5QYVbK?=
- =?us-ascii?Q?UQ+jK/JHAM8NJvOidUgDCPPL8Jw6J27ABwC4gPoMz7lga6q0/DR3BnE02f0r?=
- =?us-ascii?Q?om6RmxYXemkp8X01/KHIh27BCMtZrDbjYafKO9uKYOo500yMxpDiwRd/z5O5?=
- =?us-ascii?Q?XzNy7pp8AtIak/+E4q1kdJA1s6dxmFeDG05vyIOaDmJfT/VLPkjMkGf0IAxN?=
- =?us-ascii?Q?uwSV9jYMlGWCfSTYrWVqwuV2PKf6UA8D0gMvYMJUaM49ej7m/CgG2IoMrT4X?=
- =?us-ascii?Q?F6+/M1jqIf9RU7nLLImZi29sRPXjD4VO/VO0tnJrwmswM2Fw0m2FclUAG/Jc?=
- =?us-ascii?Q?HT/7SO/fcTsYFvNaulAumPRjggX8+4JnNPibpzEzJke0eXbukWZG4GbuZC8u?=
- =?us-ascii?Q?I+cBTMWaXtBULeUwre849pGl6vjFn5f5GnqDchpYSO4Ec3qTVq1OiI68ebq+?=
- =?us-ascii?Q?sqdXV3LYSuhjigb7U1a3tbHuSqXcqJViGOTFQy/UVUT36+63UQXR8znLJibv?=
- =?us-ascii?Q?HEulaTlb24vRqPhnCUqSPGhIUJFPfsreAgb8dqvBkZ7uvyRf3lN8aGbi3Y1n?=
- =?us-ascii?Q?+Faq2azV9QB0Mh+wcA2RevK4rf1LiBIRdMZuC/Nf+AfOSaJyhoqZzST1PNv9?=
- =?us-ascii?Q?/G/qwJvw2k9vl0FpyMj1dhdn6RRA5rRBW6cmzToHYH2SC66swu8Afe8Y42FZ?=
- =?us-ascii?Q?9IONnwldFiTF8NSeuXQB+YGZ0VDB1HONl1KtBdtZfJ3Q89v3+qTYxBokf4o1?=
- =?us-ascii?Q?B1vNU3pq2TDNWJQQO98NWjrfvJpw2wKdxAuZMQfA6BTPx4Hgv7KDPYJfN6o4?=
- =?us-ascii?Q?vDVasTmY7xomTOnvzg6uufs6ubdmJ7dLfWu0M9V4BGPjXYMV6hqXrR9Kinpt?=
- =?us-ascii?Q?bAXyJ92dSJ+us45Hjbx3be9CGdSdDKwU9/rpm+ngtE2NewjjRd4vkGduYYWq?=
- =?us-ascii?Q?HDq4J/zv2A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: VgXuNtVOYPuJRrOzuA2tbZlvQ7tttAEwSLyyFbG1BzwT0tMQviybHd/dYWRU46A+NvnO2fqhgdS/En6p11rxzKiSHT4OVaS/dC79G5W2A5jcWAuIZE6ty2JIfh2Tod4YezxjwnOiBNktkDgGyXSkzRNuqPP0G8e5GHnq5wbdBCj60lhv7qlCcYUdhjakz0TUpP+rtsSkhCiOIKgKyN4agUi1AGjb59awSI21JRakx3PQ3bzwYYRnQwx9YTL26nNVHMZFbP/ukZl4x/2NmLz6/382zvFz4kqHWZxTqYLooAQJGdIPjHza9dPtxx80LxA4+vV1/8Op3m5C2KOp7yPKzw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 75076e7f-b737-4dd1-917d-08df57c3f072
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5Xi+9xhTSAZR45LQDBZ/GOj2RzJy9vo+nNJCgh0Ic5mD6GAtQaS3fv+WtVYr?=
+ =?us-ascii?Q?kENnByd3ELa/lk4idcOlOR9JDQ1NLYLh51oaxIp9QmNJ7JH7mBPCEMTg/Nbh?=
+ =?us-ascii?Q?3FXuRURQHodDtbzOd7VXkFqf/xng9ols5hz1btm3cDLgN2Pz7ltE60YGfXp/?=
+ =?us-ascii?Q?E9dQQZIS1WeajF01XNW7fau+eJxXTVNAXsiGj1LbMadK4P5Qmf/aI2yRt7kZ?=
+ =?us-ascii?Q?XDMQQzMk0JeJ3zkUVyNi5rZh4v4vct70hwkJiWT9+svvu64GMLH7uC7Gx18Y?=
+ =?us-ascii?Q?hbElh2L8vlsUADGMlbCcehA1fBswvHWWaaXzr85YS70BprWkA7bHe81FDOmE?=
+ =?us-ascii?Q?pcFlNMjskZoLJ1l7j864Vwvw/RbUZ++WXNm/eP5I1ZXhbkkux6SutD2JkE6N?=
+ =?us-ascii?Q?uqLL8nUns8DY02fft8fTWTPu0NlTcp6hXl9tOhbpKNQzJDZzpvi3aVNUe9ia?=
+ =?us-ascii?Q?xBWsqp1u9VBWf9du5QKPIBkCkeJ8ZzXxU3gyQjV/RO+zfPkrkaR51S4db8NN?=
+ =?us-ascii?Q?EZx2G/ZvPYzZJOxtEZ6aK7rAp8ZbyU/6U0hdEi59fJrCrHo+4akI5fnP6MAm?=
+ =?us-ascii?Q?MmkAe1VmvPUo3oCfmK6I/Us05z3zjlNJjovHYeNi07TrI5oMs4gR6TwfZeOJ?=
+ =?us-ascii?Q?3UVQxpuawfW3nKAFFomn4PTFVAy1WzlRzhPoWR2HE0x/fFj0LH451HtIrieO?=
+ =?us-ascii?Q?5zmX1GD87qroEi19JVr6oX3UQl/RPuYW3cU4wpj/Jn/1qG8WHbTCmplAR+aw?=
+ =?us-ascii?Q?l/ppqQ5HPVxI6UiyFihH0DV4KS5V76+2Cqi+iVBOns72ZpgtpEndlEnVvhvl?=
+ =?us-ascii?Q?LMnUcSYD61AWXkK9sUvjT7tBiXH19mgSsrGRUHlSKCA6YlX144nZbuodEUti?=
+ =?us-ascii?Q?6bUkLjtd3+a7FnZE9+a7JrBz/eMw2uoWwzeCPmp1gHBzkLM/MLwe8i4wt6fK?=
+ =?us-ascii?Q?HLPPhmZRp9ctReGuDRKhRQ5cRjNgAmR0dPuSGGriDQKyqm1I5E/9D5uf2WuY?=
+ =?us-ascii?Q?lX1gcqRhyOgYiKFi4kloLWv2kH/tzDHnIN895WmgT7J+sLk7cVMJPNGTUEPM?=
+ =?us-ascii?Q?Qv+sW4DPDXvmBDH4HKCRVMcGomI3OYXfpoKJOja/ObleIZj6ZLZOyXw17Fb7?=
+ =?us-ascii?Q?dJFCUn6IWBS9iFY1iCBx8r2dHFPLqszsB9NxIjz/14ZsXjlrx8y3BoJ6rG8p?=
+ =?us-ascii?Q?rHQ57By3zTuhnsqYMj2S6XuU36ofD1+GRBO1/v3D49mVoUTzLtSGkdzkchin?=
+ =?us-ascii?Q?Zhb15VREnI9+7WnvrcgjvUU2SZlbIJwiODBtbtID1zlmZom6/6OHX6A2qS+n?=
+ =?us-ascii?Q?+3Rh42XTWuri/B5E7DnCiIW9cWsGapxFOuLsNC9JJCPht4nq4az17fUOt2HQ?=
+ =?us-ascii?Q?NmxyMB89b5SP4/ySkFYROPwF0CNgfH7bbfPBI5NNMZlFXuN0Wf5EwhELz2Et?=
+ =?us-ascii?Q?8AxDvZ049BNPXhb53lQQ8UH3q8M649LZXQUua0kYostCdrq5wsxBH++CouHe?=
+ =?us-ascii?Q?RucxZnDfVvqbCf8kbo1plVIwBd+ga2sxgPn6/Q9mESM7Kq56HZxSIcjBXlFN?=
+ =?us-ascii?Q?TVBnaNz1vUZhp7nSlVbFSiHU+fYromp/JDkFJ5nfNKcnNgfkSRQQig8C6cgM?=
+ =?us-ascii?Q?toGAry96hgkZq5+ZlneiUIH0BOa1cpyxhNknUg0aSUlWH9BUYIYvh9XXsM82?=
+ =?us-ascii?Q?Nfp3thMELOKyrhL3mjR7Jmfi5EttEqN/3Fl121sttP8CyTp78sM6c8YBrVh0?=
+ =?us-ascii?Q?oE/2UomNbA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: XAG2eZKZn8Hr4mvFbkGMzESNU1KL5ozqmZDHnxzeCcAhYaIL5eLdH5kChSFpAUyVidgxfGOs/uhsD6c+LrisyeOLbMme8c+oKhCmWySwi802tHUadtgyQDJKNepoMidSffZRrawtPsmWHOxaeeVA06F0xKf7VWDO9HPp3uHyTe88TiuKG4//Nd2NVxuXaX+wbP+cNltkZE/bQYZUPR1UhpI/BrsWgZVvdXDBMxJZkI/UEAWF2Dnsgh0IJdfD0dneGZuqW6r+a8bNnPaPsKIvVFBw5ta9xKov2Ow0pHTtYYBOhXnv0CtwLJsF42xwl3Sn2J4CvabKUKAa3v+Rm+fCCg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34dfca9d-d3f7-48e4-8974-08df57c4bfd6
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:18:37.6186 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:24:25.5207 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: q4+oggMr5ondBlVxjShWIZgxPyFDUWvRUEqsV/PLCX32g2/knJ/yHbOibvEqIH9HhdGAEgISKfxdhY6cY5opqQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6244
+X-MS-Exchange-CrossTenant-UserPrincipalName: RPy96+MoPwX5hZcbBIe1HEfh/duiekBokZ9fOQ659cYZ2c/5V5qPkj9hywbJnIClWJhqOm9zk55kTAF3K3k/sw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5901
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -161,141 +160,343 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 04:10:44PM -0800, Brian Nguyen wrote:
-> A GT devcoredump is captured when a TLB invalidation fence times out.
-> This is based on an assumption that tlb_inval is embedded in a GT with a
-> GuC backend.
+On Thu, Dec 10, 2026 at 04:10:45PM -0800, Brian Nguyen wrote:
+> Keep every TLB invalidation of a device in an array as it is initialized,
+> using its index as an id for the client to track. Exec queues index their
+> TLB invalidation state by that id from an id mask, rather than the
+> expected tile and GT type, and binds look up TLB invalidation by id in
+> the array.
 > 
-> Firmware coredumps belong to the backend, so handle them through the ops
-> rather than assuming a GT.
+> Page reclamation needs special handling due to PPC requirements, so a
+> tile's page reclaim list will only go to the job of its primary GT's id.
+> As that lookup relies on a primary GT, disable page reclaim when the
+> primary GT is disabled via configfs, the same way SR-IOV is.
 > 
-> Add an optional timeout op, called by the frontend if implemented and
-> capture the GuC devcoredump there.
+> GTs are still added in the same for_each_gt order, so TLB invalidations
+> will retain the same ordering.
 > 
 > Signed-off-by: Brian Nguyen <brian3.nguyen@intel.com>
-
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-
 > ---
->  drivers/gpu/drm/xe/xe_guc_tlb_inval.c   | 17 +++++++++++++++++
->  drivers/gpu/drm/xe/xe_tlb_inval.c       | 20 ++++----------------
->  drivers/gpu/drm/xe/xe_tlb_inval_types.h |  8 ++++++++
->  3 files changed, 29 insertions(+), 16 deletions(-)
+>  drivers/gpu/drm/xe/xe_cpu_bind.h         |  4 ++-
+>  drivers/gpu/drm/xe/xe_device_types.h     | 12 +++++++
+>  drivers/gpu/drm/xe/xe_exec_queue.c       | 44 +++++++++---------------
+>  drivers/gpu/drm/xe/xe_exec_queue_types.h |  6 ++--
+>  drivers/gpu/drm/xe/xe_pci.c              |  4 ++-
+>  drivers/gpu/drm/xe/xe_pt.c               | 35 +++++++++++--------
+>  drivers/gpu/drm/xe/xe_tlb_inval.c        | 23 +++++++++++++
+>  drivers/gpu/drm/xe/xe_tlb_inval.h        |  1 +
+>  drivers/gpu/drm/xe/xe_tlb_inval_types.h  |  2 ++
+>  9 files changed, 83 insertions(+), 48 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-> index 7460e6b53193..7b03598bef0d 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-> @@ -5,6 +5,7 @@
+> diff --git a/drivers/gpu/drm/xe/xe_cpu_bind.h b/drivers/gpu/drm/xe/xe_cpu_bind.h
+> index 4652935d213d..826b1f17903c 100644
+> --- a/drivers/gpu/drm/xe/xe_cpu_bind.h
+> +++ b/drivers/gpu/drm/xe/xe_cpu_bind.h
+> @@ -8,6 +8,8 @@
 >  
->  #include "abi/guc_actions_abi.h"
+>  #include <linux/types.h>
 >  
-> +#include "xe_devcoredump.h"
->  #include "xe_device.h"
->  #include "xe_exec_queue.h"
->  #include "xe_exec_queue_types.h"
-> @@ -370,6 +371,20 @@ static long tlb_inval_timeout_delay(struct xe_tlb_inval *tlb_inval)
->  	return hw_tlb_timeout + 2 * delay;
->  }
->  
-> +static void tlb_inval_timeout(struct xe_tlb_inval *tlb_inval, int seqno,
-> +			      int seqno_recv)
-> +{
-> +	struct xe_guc *guc = tlb_inval->private;
+> +#include "xe_device_types.h"
 > +
-> +	/*
-> +	 * Capture the GuC log and CT state so the firmware side of the hang
-> +	 * can be inspected; there is no queue or job to blame here.
-> +	 */
-> +	xe_devcoredump_gt(guc_to_gt(guc),
-> +			  "TLB invalidation fence timeout, seqno=%d recv=%d",
-> +			  seqno, seqno_recv);
-> +}
-> +
->  static const struct xe_tlb_inval_ops guc_tlb_inval_asid_ops = {
->  	.all = send_tlb_inval_all,
->  	.ggtt = send_tlb_inval_ggtt,
-> @@ -378,6 +393,7 @@ static const struct xe_tlb_inval_ops guc_tlb_inval_asid_ops = {
->  	.initialized = tlb_inval_initialized,
->  	.flush = tlb_inval_flush,
->  	.timeout_delay = tlb_inval_timeout_delay,
-> +	.timeout = tlb_inval_timeout,
+>  struct dma_fence;
+>  struct iosys_map;
+>  struct xe_cpu_bind;
+> @@ -76,7 +78,7 @@ struct xe_cpu_bind_pt_update {
+>  	/**
+>  	 * @ijobs: The TLB invalidation jobs, individual instances can be NULL
+>  	 */
+> -#define XE_CPU_BIND_INVAL_JOB_COUNT	4
+> +#define XE_CPU_BIND_INVAL_JOB_COUNT	XE_MAX_TLB_INVAL
+>  	struct xe_tlb_inval_job *ijobs[XE_CPU_BIND_INVAL_JOB_COUNT];
 >  };
 >  
->  static const struct xe_tlb_inval_ops guc_tlb_inval_ctx_ops = {
-> @@ -388,6 +404,7 @@ static const struct xe_tlb_inval_ops guc_tlb_inval_ctx_ops = {
->  	.initialized = tlb_inval_initialized,
->  	.flush = tlb_inval_flush,
->  	.timeout_delay = tlb_inval_timeout_delay,
-> +	.timeout = tlb_inval_timeout,
->  };
+> diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+> index b1674a9e6c8c..385ae873c4b2 100644
+> --- a/drivers/gpu/drm/xe/xe_device_types.h
+> +++ b/drivers/gpu/drm/xe/xe_device_types.h
+> @@ -48,6 +48,7 @@ struct xe_i2c;
+>  struct xe_mmio_gem;
+>  struct xe_pat_ops;
+>  struct xe_pxp;
+> +struct xe_tlb_inval;
+>  struct xe_ttm_stolen_mgr;
+>  struct xe_vram_region;
+>  
+> @@ -87,6 +88,9 @@ enum xe_page_size_alloc_ctrl_mode {
+>   */
+>  #define XE_MAX_GT_PER_TILE 2
+>  
+> +/* Most TLB invalidations of a device: one per GT */
+> +#define XE_MAX_TLB_INVAL	(XE_MAX_TILES_PER_DEVICE * XE_MAX_GT_PER_TILE)
+> +
+>  #define XE_MAX_ASID	(BIT(20))
 >  
 >  /**
+> @@ -612,6 +616,14 @@ struct xe_device {
+>  	/** @cpu_bind: CPU bind object */
+>  	struct xe_cpu_bind *cpu_bind;
+>  
+> +	/** @tlb_inval: TLB invalidations of the device */
+> +	struct {
+> +		/** @tlb_inval.list: The TLB invalidations, indexed by their id */
+> +		struct xe_tlb_inval *list[XE_MAX_TLB_INVAL];
+> +		/** @tlb_inval.count: Number of TLB invalidations */
+> +		u8 count;
+> +	} tlb_inval;
+> +
+>  	/** @atomic_svm_timeslice_ms: Atomic SVM fault timeslice MS */
+>  	u32 atomic_svm_timeslice_ms;
+>  
+> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
+> index b1a8ef66ea47..a3906d4ba8e2 100644
+> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
+> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
+> @@ -28,6 +28,7 @@
+>  #include "xe_macros.h"
+>  #include "xe_migrate.h"
+>  #include "xe_pm.h"
+> +#include "xe_tlb_inval.h"
+>  #include "xe_trace.h"
+>  #include "xe_uc_fw.h"
+>  #include "xe_vm.h"
+> @@ -166,38 +167,27 @@ static void __xe_exec_queue_free(struct xe_exec_queue *q)
+>  	kfree(q);
+>  }
+>  
+> -static int alloc_dep_schedulers(struct xe_device *xe, struct xe_exec_queue *q)
+> +static int alloc_dep_schedulers(struct xe_device *xe, struct xe_exec_queue *q,
+> +				u32 tlb_inval_mask)
+>  {
+> -	struct xe_tile *tile;
+> -	int i = 0, j;
+> -	u8 id;
+> +	unsigned int i;
+>  
+> -	for_each_tile(tile, xe, id) {
+> -		for (j = 0; j < (XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1); ++j, ++i) {
+> -			struct xe_dep_scheduler *dep_scheduler;
+> -			struct xe_gt *gt;
+> -			struct workqueue_struct *wq;
+> +	for (i = 0; i < XE_EXEC_QUEUE_TLB_INVAL_COUNT; i++) {
+> +		struct xe_tlb_inval *tlb_inval = xe->tlb_inval.list[i];
+> +		struct xe_dep_scheduler *dep_scheduler;
+>  
+> -			if (j == XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT)
+> -				gt = tile->primary_gt;
+> -			else
+> -				gt = tile->media_gt;
+> -
+> -			if (!gt)
+> -				continue;
+> -
+> -			wq = gt->tlb_inval.job_wq;
+> +		if (!(tlb_inval_mask & BIT(i)))
+> +			continue;
+>  
+>  #define MAX_TLB_INVAL_JOBS	16	/* Picking a reasonable value */
+> -			dep_scheduler = xe_dep_scheduler_create(xe, wq, q->name,
+> -								MAX_TLB_INVAL_JOBS);
+> -			if (IS_ERR(dep_scheduler))
+> -				return PTR_ERR(dep_scheduler);
+> -
+> -			q->tlb_inval[i].dep_scheduler = dep_scheduler;
+> -		}
+> -	}
+> +		dep_scheduler = xe_dep_scheduler_create(xe, tlb_inval->job_wq,
+> +							q->name, MAX_TLB_INVAL_JOBS);
+>  #undef MAX_TLB_INVAL_JOBS
+> +		if (IS_ERR(dep_scheduler))
+> +			return PTR_ERR(dep_scheduler);
+> +
+> +		q->tlb_inval[i].dep_scheduler = dep_scheduler;
+> +	}
+>  
+>  	return 0;
+>  }
+> @@ -247,7 +237,7 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(struct xe_device *xe,
+>  		q->sched_props.priority = XE_EXEC_QUEUE_PRIORITY_NORMAL;
+>  
+>  	if (q->flags & (EXEC_QUEUE_FLAG_MIGRATE | EXEC_QUEUE_FLAG_VM)) {
+> -		err = alloc_dep_schedulers(xe, q);
+> +		err = alloc_dep_schedulers(xe, q, xe_tlb_inval_gt_mask(xe));
+>  		if (err) {
+>  			__xe_exec_queue_free(q);
+>  			return ERR_PTR(err);
+> diff --git a/drivers/gpu/drm/xe/xe_exec_queue_types.h b/drivers/gpu/drm/xe/xe_exec_queue_types.h
+> index 44a41ddc7a05..e99f34c03a12 100644
+> --- a/drivers/gpu/drm/xe/xe_exec_queue_types.h
+> +++ b/drivers/gpu/drm/xe/xe_exec_queue_types.h
+> @@ -10,6 +10,7 @@
+>  
+>  #include <drm/gpu_scheduler.h>
+>  
+> +#include "xe_device_types.h"
+>  #include "xe_gpu_scheduler_types.h"
+>  #include "xe_hw_engine_types.h"
+>  #include "xe_hw_fence_types.h"
+> @@ -219,10 +220,7 @@ struct xe_exec_queue {
+>  		bool suspended;
+>  	} lr;
+>  
+> -#define XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT	0
+> -#define XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT	1
+> -#define XE_EXEC_QUEUE_TLB_INVAL_COUNT	\
+> -	((XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1) * 2)
+> +#define XE_EXEC_QUEUE_TLB_INVAL_COUNT	XE_MAX_TLB_INVAL
+>  
+>  	/** @tlb_inval: TLB invalidations exec queue state */
+>  	struct {
+> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+> index 2af9258f74b1..bd14f883ccc1 100644
+> --- a/drivers/gpu/drm/xe/xe_pci.c
+> +++ b/drivers/gpu/drm/xe/xe_pci.c
+> @@ -840,7 +840,9 @@ static int xe_info_init_early(struct xe_device *xe,
+>  	xe->info.has_i2c = desc->has_i2c;
+>  	xe->info.has_llc = desc->has_llc;
+>  	xe->info.has_mert = desc->has_mert;
+> -	xe->info.has_page_reclaim_hw_assist = desc->has_page_reclaim_hw_assist;
+> +	xe->info.has_page_reclaim_hw_assist =
+> +		xe_configfs_primary_gt_allowed(to_pci_dev(xe->drm.dev)) &&
+> +		desc->has_page_reclaim_hw_assist;
+>  	xe->info.has_pm_pme = desc->has_pm_pme;
+>  	xe->info.has_pre_prod_wa = desc->has_pre_prod_wa;
+>  	xe->info.has_pt_mirror = desc->has_pt_mirror;
+> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> index 0e0bf428df0f..4fce2ae0b4a4 100644
+> --- a/drivers/gpu/drm/xe/xe_pt.c
+> +++ b/drivers/gpu/drm/xe/xe_pt.c
+> @@ -2805,16 +2805,10 @@ xe_pt_update_ops_run(struct xe_device *xe, struct xe_vma_ops *vops)
+>  		for_each_tlb_inval(q, i) {
+>  			struct xe_dep_scheduler *dep_scheduler =
+>  				q->tlb_inval[i].dep_scheduler;
+> -			struct xe_tile *tile =
+> -				&xe->tiles[i / XE_MAX_GT_PER_TILE];
+> -			struct xe_vm_pgtable_update_ops *pt_update_ops =
+> -				&vops->pt_update_ops[tile->id];
+> -			struct xe_page_reclaim_list *prl = &pt_update_ops->prl;
+> +			struct xe_tlb_inval *tlb_inval = xe->tlb_inval.list[i];
+>  			struct xe_tlb_inval_job *ijob;
+> -			struct xe_gt *gt = i % XE_MAX_GT_PER_TILE ?
+> -				tile->media_gt : tile->primary_gt;
+>  
+> -			ijob = xe_tlb_inval_job_create(q, &gt->tlb_inval,
+> +			ijob = xe_tlb_inval_job_create(q, tlb_inval,
+>  						       dep_scheduler,
+>  						       vm, vops->start,
+>  						       vops->last, i);
+> @@ -2824,14 +2818,25 @@ xe_pt_update_ops_run(struct xe_device *xe, struct xe_vma_ops *vops)
+>  			}
+>  
+>  			update.ijobs[i] = ijob;
+> +		}
+>  
+> -			/*
+> -			 * Only add page reclaim for the primary GT. Media GT
+> -			 * does not have any PPC to flush, so enabling the PPC
+> -			 * flush bit for media is effectively a NOP and provides
+> -			 * no performance benefit nor interfere with primary GT.
+> -			 */
+> -			if (xe_page_reclaim_list_valid(prl)) {
+> +		/*
+> +		 * Only add page reclaim for the primary GT. Media GT
+> +		 * does not have any PPC to flush, so enabling the PPC
+> +		 * flush bit for media is effectively a NOP and provides
+> +		 * no performance benefit nor interfere with primary GT.
+> +		 */
+> +		for_each_tile(tile, xe, j) {
+> +			struct xe_page_reclaim_list *prl =
+> +				&vops->pt_update_ops[j].prl;
+> +			struct xe_tlb_inval_job *ijob;
+> +
+> +			if (!xe_page_reclaim_list_valid(prl))
+> +				continue;
+> +
+> +			/* Skip if no job was created for the primary GT */
+> +			ijob = update.ijobs[tile->primary_gt->tlb_inval.id];
+> +			if (ijob) {
+>  				xe_tlb_inval_job_add_page_reclaim(ijob, prl);
+>  				/* Release ref from alloc, job will now handle it */
+>  				xe_page_reclaim_list_invalidate(prl);
 > diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.c b/drivers/gpu/drm/xe/xe_tlb_inval.c
-> index a194ec7d9081..50380b1e15e1 100644
+> index 50380b1e15e1..6b6a368fd4c4 100644
 > --- a/drivers/gpu/drm/xe/xe_tlb_inval.c
 > +++ b/drivers/gpu/drm/xe/xe_tlb_inval.c
-> @@ -5,7 +5,6 @@
+> @@ -5,6 +5,7 @@
 >  
 >  #include <drm/drm_managed.h>
 >  
-> -#include "xe_devcoredump.h"
+> +#include "xe_device.h"
 >  #include "xe_device_types.h"
 >  #include "xe_force_wake.h"
 >  #include "xe_gt_stats.h"
-> @@ -31,12 +30,6 @@
+> @@ -195,6 +196,10 @@ int xe_tlb_inval_init_common(struct xe_tlb_inval *tlb_inval, struct xe_device *x
+>  	if (IS_ERR(tlb_inval->timeout_wq))
+>  		return PTR_ERR(tlb_inval->timeout_wq);
 >  
->  #define FENCE_STACK_BIT		DMA_FENCE_FLAG_USER_BITS
->  
-> -/* The frontend is only ever embedded in a GT */
-> -static struct xe_gt *tlb_inval_to_gt(struct xe_tlb_inval *tlb_inval)
-> -{
-> -	return container_of(tlb_inval, struct xe_gt, tlb_inval);
-> -}
-> -
->  static void xe_tlb_inval_fence_fini(struct xe_tlb_inval_fence *fence)
->  {
->  	if (WARN_ON_ONCE(!fence->tlb_inval))
-> @@ -126,16 +119,11 @@ static void xe_tlb_inval_fence_timeout(struct work_struct *work)
->  	seqno_recv = tlb_inval->seqno_recv;
->  	spin_unlock_irq(&tlb_inval->pending_lock);
->  
-> -	/*
-> -	 * Capture the GuC log and CT state so the firmware side of the hang
-> -	 * can be inspected; there is no queue or job to blame here. Must be
-> -	 * outside pending_lock as the capture takes sleeping locks, hence
-> -	 * @seqno_recv is sampled above while the lock is still held.
-> -	 */
-> +	/* The backend may sleep, hence @seqno_recv sampled under pending_lock */
->  	if (timedout_seqno) {
-> -		xe_devcoredump_gt(tlb_inval_to_gt(tlb_inval),
-> -				  "TLB invalidation fence timeout, seqno=%d recv=%d",
-> -				  timedout_seqno, seqno_recv);
-> +		if (tlb_inval->ops->timeout)
-> +			tlb_inval->ops->timeout(tlb_inval, timedout_seqno,
-> +						seqno_recv);
->  		xe_pm_runtime_put(xe);
->  	}
+> +	xe_assert(xe, xe->tlb_inval.count < ARRAY_SIZE(xe->tlb_inval.list));
+> +	tlb_inval->id = xe->tlb_inval.count;
+
+I'm seeing where 'tlb_inval->id' is used in this series...
+
+Everything else LGTM.
+
+Matt
+
+> +	xe->tlb_inval.list[xe->tlb_inval.count++] = tlb_inval;
+> +
+>  	return drmm_add_action_or_reset(&xe->drm, tlb_inval_fini, tlb_inval);
 >  }
+>  
+> @@ -218,6 +223,24 @@ int xe_gt_tlb_inval_init_early(struct xe_gt *gt)
+>  					 "gt-tlb-inval-job-wq");
+>  }
+>  
+> +/**
+> + * xe_tlb_inval_gt_mask() - Mask of the GTs' TLB invalidations
+> + * @xe: The xe device
+> + *
+> + * Return: Mask of the ids of every GT's TLB invalidation.
+> + */
+> +u32 xe_tlb_inval_gt_mask(struct xe_device *xe)
+> +{
+> +	u32 tlb_inval_mask = 0;
+> +	struct xe_gt *gt;
+> +	u8 id;
+> +
+> +	for_each_gt(gt, xe, id)
+> +		tlb_inval_mask |= BIT(gt->tlb_inval.id);
+> +
+> +	return tlb_inval_mask;
+> +}
+> +
+>  /**
+>   * xe_tlb_inval_reset() - TLB invalidation reset
+>   * @tlb_inval: TLB invalidation client
+> diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.h b/drivers/gpu/drm/xe/xe_tlb_inval.h
+> index a8bb8fdf0646..d8f2bf85bf83 100644
+> --- a/drivers/gpu/drm/xe/xe_tlb_inval.h
+> +++ b/drivers/gpu/drm/xe/xe_tlb_inval.h
+> @@ -16,6 +16,7 @@ struct xe_guc;
+>  struct xe_vm;
+>  
+>  int xe_gt_tlb_inval_init_early(struct xe_gt *gt);
+> +u32 xe_tlb_inval_gt_mask(struct xe_device *xe);
+>  
+>  int xe_tlb_inval_init_common(struct xe_tlb_inval *tlb_inval, struct xe_device *xe,
+>  			     struct workqueue_struct *timeout_wq,
 > diff --git a/drivers/gpu/drm/xe/xe_tlb_inval_types.h b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-> index 80d2019fa20b..be0f8e99172e 100644
+> index be0f8e99172e..eec95f1a8f29 100644
 > --- a/drivers/gpu/drm/xe/xe_tlb_inval_types.h
 > +++ b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-> @@ -82,6 +82,14 @@ struct xe_tlb_inval_ops {
->  	 * Return: Timeout delay for TLB invalidation in jiffies
->  	 */
->  	long (*timeout_delay)(struct xe_tlb_inval *tlb_inval);
-> +
-> +	/**
-> +	 * @timeout: Optional, called when fences time out, may sleep
-> +	 * @tlb_inval: TLB invalidation client
-> +	 * @seqno: Last timed out seqno
-> +	 * @seqno_recv: Last received seqno
-> +	 */
-> +	void (*timeout)(struct xe_tlb_inval *tlb_inval, int seqno, int seqno_recv);
->  };
->  
->  /** struct xe_tlb_inval - TLB invalidation client (frontend) */
+> @@ -100,6 +100,8 @@ struct xe_tlb_inval {
+>  	struct xe_device *xe;
+>  	/** @ops: TLB invalidation ops */
+>  	const struct xe_tlb_inval_ops *ops;
+> +	/** @id: Index in the device's TLB invalidations */
+> +	u8 id;
+>  	/** @tlb_inval.seqno: TLB invalidation seqno, protected by CT lock */
+>  #define TLB_INVALIDATION_SEQNO_MAX	0x100000
+>  #define TLB_INVALIDATION_SEQNO_INVALID	TLB_INVALIDATION_SEQNO_MAX
 > -- 
 > 2.43.0
 > 
