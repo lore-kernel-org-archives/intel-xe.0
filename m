@@ -2,59 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A02D606A689
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 08:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D186A606A698
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 08:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dUUWvset
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sny/MSCe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0143210E2BD;
-	Fri, 11 Dec 2026 08:51:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 874D410E352
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 08:51:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796979110; x=1828515110;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=a5wwyJnHjaXjFURjBveMOeLdsX/k/PEB0Ki9AKcbBP0=;
- b=dUUWvsetxRzVxalwbVNBin7m3jeKeEkPvOx3sQ1sY/DokWqvvpXe4Bwu
- FcqEAzdWaIVtZyzgeqv+XxCGWAYFhNWOKP28vJRGi8fTGxSPDqkyDghlg
- elPFMrHq5UOq8muzjA0DvS9OCMydYAiuPgK1CPLb8ZGYPnvsfzTyvDiWs
- hvrdtsDZH8ImSRjZQdT0u2qe+3Es0slvpJWL5shVJACz9Ka6kzvBLD4pp
- V+qn7lYKgVhHOK8myFtNazzGKRek9OOAiqu+wVqd1SaTiYgPb0WvUxYGs
- JPRUFiIxqdujXmg7w99VxbASEMFOp50eoyFVdlsVUooDupGIX+WCjWq6H A==;
-X-CSE-ConnectionGUID: Y4dM43juS4qQIYzWW8OKew==
-X-CSE-MsgGUID: fgeBppaVTZu7OnZoE9iJDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6014887"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6014887"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 00:51:49 -0800
-X-CSE-ConnectionGUID: t+o+mNReQfOJbxvVEidc6w==
-X-CSE-MsgGUID: rPXwhe2/TYyYcJfSO4Ok3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16389755"
-Received: from psoham-ms-7e03.iind.intel.com ([10.223.55.64])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 00:51:47 -0800
-From: Soham Purkait <soham.purkait@intel.com>
-To: intel-xe@lists.freedesktop.org, riana.tauro@intel.com,
- anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
- badal.nilawar@intel.com, raag.jadav@intel.com, rodrigo.vivi@intel.com,
- mallesh.koujalagi@intel.com
-Cc: soham.purkait@intel.com
-Subject: [PATCH v8 2/2] drm/xe/ras: Fail probe if page offline list is full
-Date: Fri, 11 Dec 2026 14:21:34 +0530
-Message-ID: <20261211085131.2869788-6-soham.purkait@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211085131.2869788-4-soham.purkait@intel.com>
-References: <20261211085131.2869788-4-soham.purkait@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8EE8310E352;
+	Fri, 11 Dec 2026 08:52:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75B8310E352;
+ Fri, 11 Dec 2026 08:52:11 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1C09544128;
+ Fri, 11 Dec 2026 08:52:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B22C1F0092B;
+ Fri, 11 Dec 2026 08:52:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796979131;
+ bh=pPJEyEUVX80eUiHw4czaOsmeqNLaCR0FOPEAJ6snh9E=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Sny/MSCexfFo3NqbWAaQg8k5QW1pDwGOhqKj6ecxQ95QufpMSQeqRkUbi1djGBb+c
+ cCu0H2wT14Ug13B8PSwjvQHi0kOJQlp5+XXSwiafdE1Y3eyjD9QFwH8dOlGKdYey8I
+ SSzHo9jSEpanm+z3MY0Q5AMSPclCx/u9kulzpKuao610hR2cQzs96eVh4Un0LI0tBc
+ Oa/15VzVtxx1PBadTYqB2C/cqCGNdLAiHCnQddV6gGmPAEu5iGdT09MWzT6D0z68xy
+ ORzQvlkgwREvMK6MsQ1QcSAbbHDyeaZNIGXn2+pCDPoN5pxFZ5bSLU3duJJklkFAXq
+ vFnPrFUoNwcmw==
+Message-ID: <sashiko-outbox-262923@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 07/17] dma-shared-buf: Add dma_shared_buf_map()
+To: "Alistair Popple" <apopple@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org,
+ vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-7-7bb2331c1de5@nvidia.com>
+References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-7-7bb2331c1de5@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 08:52:10 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,174 +51,105 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During probe, the driver reads the permanently offlined pages from the
-firmware's offline list. If the list has reached its maximum number of
-entries, the firmware cannot offline any more pages, so further memory
-errors cannot be contained by page offlining.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dma-buf: commit message and kernel-doc contradict
+  dma_shared_buf_map()
+--
 
-Fail probe in this case, as manual intervention is required.
+commit 2902a588d7675e3fac5cb20859c7cad9f42acf68
+Author: Alistair Popple <apopple@nvidia.com>
 
-Signed-off-by: Soham Purkait <soham.purkait@intel.com>
----
-v1:
- - Add consistent dmesg. (Riana)
-v2:
- - Fail probe if page offline list is full. (Aravind)
- - Add CPER log. (Riana)
-v3:
- - Check list full only if VRAM page offline is
-   enabled. (sashiko)
- - Fail probe if page offline list is full while
-   processing offline queue. (sashiko)
- - Use common exit path for list full error.
-v4:
- - Use sw CPER SYSCTRL
----
+dma-shared-buf: Add dma_shared_buf_map()
 
-fail probe
----
- drivers/gpu/drm/xe/xe_ras.c | 60 ++++++++++++++++++++++++++-----------
- 1 file changed, 42 insertions(+), 18 deletions(-)
+This commit adds dma_shared_buf_map(), a helper for dma-buf exporters to
+map a buffer using a default type preference order.
 
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index 372bbc3ec08f..2ce4fc10b545 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -400,10 +400,12 @@ static bool ras_counter_is_valid(struct xe_device *xe, struct xe_ras_error_class
- /*
-  * Fetch and process offline list and queue from firmware via mailbox. @notify_fw controls
-  * whether firmware is notified of the offline/remove action.
-+ *
-+ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
-  */
--static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_t req_size,
--				  void *resp, size_t resp_size,
--				  struct xe_ras_offline_common *common, bool notify_fw)
-+static int process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size_t req_size,
-+				 void *resp, size_t resp_size,
-+				 struct xe_ras_offline_common *common, bool notify_fw)
- {
- 	struct xe_sysctrl_mailbox_command command = {0};
- 	struct xe_ras_offline_list_request *list_req;
-@@ -428,14 +430,14 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
- 		if (ret) {
- 			xe_err(xe, "sysctrl: failed to get page offline data %d, cmd=%#x\n", ret,
- 			       cmd);
--			return;
-+			return 0;
- 		}
- 
- 		if (rlen != resp_size) {
- 			xe_err(xe,
- 			       "sysctrl: unexpected page offline response length %zu (expected %zu), cmd=%#x\n",
- 			       rlen, resp_size, cmd);
--			return;
-+			return 0;
- 		}
- 
- 		/* Populate the maximum number of pages from offline list */
-@@ -443,8 +445,18 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
- 			state->max_pages =
- 				((struct xe_ras_offline_list_response *)resp)->max_entries;
- 
-+		if (!total_pages)
-+			total_pages = common->total_pages;
-+
-+		if (list_req && xe_ras_get_enable_vram_page_offline(xe) && state->max_pages &&
-+		    total_pages >= state->max_pages)
-+			goto list_full;
-+
- 		for (i = 0; i < common->pages_returned && i < XE_RAS_NUM_PAGES; i++) {
--			handle_page_offline(xe, common->page_addresses[i], notify_fw);
-+			ret = handle_page_offline(xe, common->page_addresses[i], notify_fw);
-+			if (ret == -ENOSPC)
-+				goto list_full;
-+
- 			/* The pages are already offlined by firmware */
- 			if (!notify_fw) {
- 				index = common->page_addresses[i] >> XE_PTE_SHIFT;
-@@ -460,40 +472,47 @@ static void process_offline_pages(struct xe_device *xe, u32 cmd, void *req, size
- 		if (!common->pages_returned)
- 			break;
- 
--		if (!total_pages)
--			total_pages = common->total_pages;
--
- 		if (count > total_pages) {
- 			xe_err(xe, "sysctrl: pages returned %u exceed total pages %u, cmd=%#x\n",
- 			       count, total_pages, cmd);
--			return;
-+			return 0;
- 		}
- 	} while (common->additional_data);
-+
-+	return 0;
-+
-+list_full:
-+	xe_log_err(xe, SYSCTRL, -ENOSPC, "page offline list is full\n");
-+	return -ENOSPC;
- }
- 
- /*
-  * Retrieve firmware queued pages from warm-retained SRAM during probe. Handle and soft-offline
-  * each page as required.
-+ *
-+ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
-  */
--static void get_offline_queue(struct xe_device *xe)
-+static int get_offline_queue(struct xe_device *xe)
- {
- 	struct xe_ras_offline_common response = {0};
- 
--	process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_QUEUE, NULL, 0, &response,
--			      sizeof(response), &response, true);
-+	return process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_QUEUE, NULL, 0, &response,
-+				     sizeof(response), &response, true);
- }
- 
- /*
-  * Retrieve permanently offlined pages from firmware's non-volatile storage during probe,
-  * allowing the driver to soft-offline them before kernel allocations begin.
-+ *
-+ * Return: 0 in all cases except -ENOSPC, which is returned if the page offline list is full.
-  */
--static void get_offline_list(struct xe_device *xe)
-+static int get_offline_list(struct xe_device *xe)
- {
- 	struct xe_ras_offline_list_response response = {0};
- 	struct xe_ras_offline_list_request request = {0};
- 
--	process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_LIST, &request, sizeof(request),
--			      &response, sizeof(response), &response.common, false);
-+	return process_offline_pages(xe, XE_SYSCTRL_CMD_GET_OFFLINE_LIST, &request, sizeof(request),
-+				     &response, sizeof(response), &response.common, false);
- }
- 
- static void ras_usp_aer_init(struct xe_device *xe)
-@@ -1565,8 +1584,13 @@ int xe_ras_init(struct xe_device *xe)
- 		return ret;
- 
- 	/* Fetch the offline list before queue to avoid duplication */
--	get_offline_list(xe);
--	get_offline_queue(xe);
-+	ret = get_offline_list(xe);
-+	if (ret == -ENOSPC)
-+		return ret;
-+
-+	ret = get_offline_queue(xe);
-+	if (ret == -ENOSPC)
-+		return ret;
- 
- 	xe_drm_ras_register_retired_pages(xe);
- 
--- 
-2.43.0
+> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
+d-buf.c
+> index 969703f1c47af..4c74f1b0bde3a 100644
+> --- a/drivers/dma-buf/dma-shared-buf.c
+> +++ b/drivers/dma-buf/dma-shared-buf.c
+> @@ -522,6 +522,63 @@ dma_shared_buf_map_iommufd(struct p2pdma_provider *p=
+rovider,
+>  }
+>  EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_iommufd, "DMA_BUF");
+> =20
+> +/**
+> + * dma_shared_buf_map - Helper for an exporter to call to map a buffer
+> + *                      according to mutually accepted types
+> + * @dev: The importing device
+> + * @dir: Direction of the DMA transfer
+> + * @types: Mask of enum dma_shared_buf_type describing which types the
+> + *         exporter accepts.
+> + * @provider: The p2pdma provider of all of @ranges when they are PCI MM=
+IO,
+> + *            NULL for system memory
+[ ... ]
+> + * Convenience function for exporters that can map more than one type. P=
+2P
+> + * types are chosen in preference to system memory types when permitted.
+> + * Exporters with a different preference order can call the map helpers
+> + * directly.
+> + *
+> + * The P2P types are for MMIO only and require @provider so are skipped =
+if none
+> + * is provided.
+[ ... ]
+> +struct dma_shared_buf *
+> +dma_shared_buf_map(struct device *dev, enum dma_data_direction dir,
+> +		   unsigned int types, struct p2pdma_provider *provider,
+> +		   const struct phys_vec *ranges, size_t nr_ranges,
+> +		   unsigned long attrs)
+> +{
+> +	if (types & DMA_SHARED_BUF_IOMMUFD)
+> +		return dma_shared_buf_map_iommufd(provider, ranges, nr_ranges);
+> +
+> +	if (provider) {
+> +		if (types & DMA_SHARED_BUF_P2P_DMA_LIST)
+> +			return dma_shared_buf_map_p2p_dma_list(dev, dir,
+> +							       provider, ranges,
+> +							       nr_ranges);
+> +		if (types & DMA_SHARED_BUF_P2P_SGT)
+> +			return dma_shared_buf_map_p2p_sgt(dev, dir, provider,
+> +							  ranges, nr_ranges);
+> +
+> +		/* MMIO is never mapped as a system memory type */
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +	}
+> +
+> +	if (types & DMA_SHARED_BUF_DMA_LIST)
+> +		return dma_shared_buf_map_dma_list(dev, dir, ranges, nr_ranges,
+> +						   attrs);
+> +	if (types & DMA_SHARED_BUF_SGT)
+> +		return dma_shared_buf_map_sgt(dev, dir, ranges, nr_ranges,
+> +					      attrs);
+> +	return ERR_PTR(-EOPNOTSUPP);
+> +}
 
+[Severity: Low]
+Do the commit message and kernel-doc match what dma_shared_buf_map()
+actually does?
+
+The commit message and kernel-doc say P2P types are preferred over system
+memory types with fallback to system memory.  Instead, the helper checks
+DMA_SHARED_BUF_IOMMUFD first, partitions P2P and system memory strictly by
+@provider without fallback, and prefers DMA_LIST over SGT within each.
+
+Also, @types is documented as the types the exporter accepts rather than
+the mutually accepted types (importer types filtered by exporter support).
+Clarifying both prevents exporter authors from passing an unfiltered mask
+or assuming P2P falls back to system memory.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
+red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D7
