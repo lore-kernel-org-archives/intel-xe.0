@@ -2,160 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6507606A31A
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 21:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40939606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 22:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QL6aI8JR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRjNBO/k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 900C810E0E1;
-	Fri, 11 Dec 2026 21:48:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E846810E0E1
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 21:48:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797025725; x=1828561725;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=WqMhjLCE41N5vYIbcVeKC6+EgiGD+b0BQ3YRqb7uQA4=;
- b=QL6aI8JR3LDqBqKSeFPLRnYXzlW8rhQASAvB9FwjoFHwnU5gBhmbNPqT
- VRNRQuE+z5HExv0Q6Desl4x14SlUtM+B/IPdsPWYwmwrpZF45ceJhI2oK
- hfCrPk4uBlqkUwjsKEbMLf1un72D7WR6fMP0u1g+He9PJioavY3O/+8nI
- ERWjwqxL4hNCiHQ5pHnlR5p5zi3O+GATsoRXicbJn5vpNBDKmHhIyPZvK
- uHig0VoTyi/McVc50nRD/cMCbLQtxwKX7N+R6gRkPcpTpeOHHMZnn449o
- 7ZKz6hCU7gcQpx4XHgG0q+hSuUhmObA5fz006XVKKHgVUCBvGVtX1FwxA A==;
-X-CSE-ConnectionGUID: 6tmw0QeGSTW/StxSoyHF/Q==
-X-CSE-MsgGUID: d7f3z/doQdKp0JbBkAlMGg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5907645"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5907645"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 13:48:44 -0800
-X-CSE-ConnectionGUID: fmMtH0e2TbeAf0TRWA5wiw==
-X-CSE-MsgGUID: 4YSx1S1JQgqLMNjp6Eaegw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16554906"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 13:48:45 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:48:44 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 13:48:44 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.30)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 13:48:37 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r9tfJ0u93VAg0AcjUiSBjjvwUoqM2Ch7vb5Rd8Q9LLybuIUvIHkbzBeRHUzpoFISO5jwa4C1IKO9cozCcSMjK3EJ7jD4VW7dT9H2xRUwP9TIqAFvym/rt4LX7Wrb+BF8tT/JdAPp92uKFmFGBtwKzFQGEZsA9bsJw59G8fvM2aPGUxcQXDF5kJUG8T3za9MworlxInq9KLVHi7UOPumBImX0rsApVagQj6Yzjt9Y5xH1BuzBNcpufiElHVvRDpaS1HxDenMp0ni+4b/PaelOldOSZB+SDs8ZHxHN5EP0+ubXInE/mt1h2yIzizJQ9OOrUxveUQ50iE2RBtOmVs+iZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WqMhjLCE41N5vYIbcVeKC6+EgiGD+b0BQ3YRqb7uQA4=;
- b=iriAfJ6USzvycuLMrWGow1VdC94VXkJCiTCAgJdrEeWyHV//icZEOmdxrcr6VIm3Nj3BSxWUmqXBpv2zMjS/kFbXOYYMlRJ8l0Vn9CDKQKLoSBWocXJF4dZ/0NP0S/AAfS104IJDRRBhI1cMkmAcUE69dhc77Uu8h55kBzJevzqEGJzoudd7KJtcTIMshCR8q2OGUmxoYTHDOG6ApT02Xl/rxr2YFHE4ZAdbV8XPfEqTdbcE4nqA3qI4QQuB1JQcqL1BcLcWQ5mctjMtHST/3Aj0/d8h6OHPzZi1CkUlcXeMToTXwLu2xV40HVUQdLVRTk6nKKbsxG41L6syFQGKzQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from BN9PR11MB5417.namprd11.prod.outlook.com (2603:10b6:408:11e::7)
- by IA0PR11MB8354.namprd11.prod.outlook.com (2603:10b6:208:48c::6)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 11 Dec
- 2026 21:48:29 +0000
-Received: from BN9PR11MB5417.namprd11.prod.outlook.com
- ([fe80::4b2c:138e:eabb:7fd8]) by BN9PR11MB5417.namprd11.prod.outlook.com
- ([fe80::4b2c:138e:eabb:7fd8%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 21:48:29 +0000
-Message-ID: <6e60aa12-abbe-45e5-ac4e-9f03713fa00b@intel.com>
-Date: Fri, 11 Dec 2026 13:48:27 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 6/6] drm/xe: Allow VMs to be created with their own TLB
- invalidations
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>
-References: <20261211001041.2772922-8-brian3.nguyen@intel.com>
- <20261211001041.2772922-14-brian3.nguyen@intel.com>
- <axxgOiiUGiqLEaO6@gsse-cloud1.jf.intel.com>
-Content-Language: en-US
-From: "Nguyen, Brian" <brian3.nguyen@intel.com>
-In-Reply-To: <axxgOiiUGiqLEaO6@gsse-cloud1.jf.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR13CA0018.namprd13.prod.outlook.com
- (2603:10b6:a03:2c0::23) To BN9PR11MB5417.namprd11.prod.outlook.com
- (2603:10b6:408:11e::7)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BA2B10E40F;
+	Fri, 11 Dec 2026 22:58:03 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F2D710E3CF;
+ Fri, 11 Dec 2026 13:46:58 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3324940336;
+ Fri, 11 Dec 2026 13:46:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796996818;
+ b=B/PlmwkCaS7oQ5UhhntnSXJtVFzGszVeibre8fZdpqJ//qeBKzj5iIaTq/gy7t0F3MY0
+ 0DcETC3E5a65pxYxqM+60gtUtl1ex975ipinHb9xYNi5Vg4jsm9NHPcJ6fQcwAgxa8R1o
+ H+YAcBrpDidyigfqKg6mNzoM+X0I3gszKf/+eiU1rEiLoDriemndnPqg+wpRZuYjHDSaV
+ 91p2fU14XiNlTDl7qPwOjZk+fJHgTJSJlvgSa5PDksLxrpjwxImicX8btUcuMfbGPLxWC
+ 4z/+fcZcO4GHxpCqJ+WpPYT5VXhZen77kaes71LpzDhQMreaI5UKY5Q6oNREL/oxKag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796996818;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=2wdWo6GtVgAqyoBQb4jzDMfZN2K1tP3icpnl4EZccfA=;
+ b=t8PVzvSUi4Xl/z68x4xXN1pAHZ4joMESeBhKazZi3TrorJ4Uf7pMB0fxewxpbzHXpOGX
+ w8JdYW+KMKnTq6JNDg/suGxHmSfMQcvn2OkH92k4dwAdPa9qrkzuDpUwN8GzkTpokm8Aj
+ J6epXYs7CECv1Fzr/wi3IHg2Txf/IPPaLS3l3YRDr6Gc/FV9S40LYt8oN+ReJZbd1mvPq
+ sLY+9an7mTUQ7YueB3lkdOVnigE01ugKf+BHhYV8XFJQTyUoowpcSfhUX3uMpr6GJI8h8
+ Kc/k+PJOqd44/Hjm/N77zEOMIghPyXHgap96Bj16x/AqBBeM27dOXWgpc2jI6ff0yQQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 890021F0092B;
+ Fri, 11 Dec 2026 13:46:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796996818;
+ bh=2wdWo6GtVgAqyoBQb4jzDMfZN2K1tP3icpnl4EZccfA=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=mRjNBO/k3rMp81Dw94pzh3L6N2nX/rp1o/K8QmZhZYAoNi2TDj6kSr1Z1spuAH5m0
+ fJHFDF6rfUaiqgOExhsj/z4d6L7r+tbKTBiiqbq+YsMGBc8jhuUCH/JS1ZOzGzVgEA
+ dQrLsX0H8kyRHB9fWQFT5temU846VnSga9VLwTRrJ+gTn20++H3CGk8BFNvx67Kfgq
+ BH4BNhlrrrGmSW5rpP4JqHuBuAQhYZsmmvSQKH4X9vqivaOiI20Eybhcov4CiSyhxg
+ I3gd7WuaLtz4OXD7srfdFM+AtjbpsFXz0KzqAn9JVj+1DRwH8J8nfyzXxAw+/4m5nw
+ qjdnonozMs00g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id D672E52846;
+ Fri, 11 Dec 2026 13:46:56 +0000 (UTC)
+From: =?utf-8?q?=C5=81ukasz_Sobala_via_B4_Relay?=
+ <devnull+lsobala1.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 14:46:48 +0100
+Subject: [PATCH] drm/xe/pm: Keep BO eviction for VFs on non-hibernation sleep
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN9PR11MB5417:EE_|IA0PR11MB8354:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2c6e9031-2497-424e-ee19-08df57d07e37
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|11063799006|4143699003|22082099003|261009223027099003|18002099003|261102123227099003|10067099003|261021121427099003|56012099006|261026121527099003|261021123027099003|261026140227099003|261028144727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: SsfGNv5wSVQ04jjIQ+18wIxHpecr5NXXDNr+2vmS8rh8IMw/jp2AuZWja5FzyBxm1RVUOo+tjNHZrTWVL0mxBp0bik9KsOAzIHCb2FBsZu4Dq6klWJg72PQvC4+6BUMDpzwM44WIMDOrKSfdqcHnJtuycS2gG+8uOA/VRJNfEgXkrciFYr8dhbZ0kTSbRCP2mftP4VEYbr4O5VyYWr+PwZ+TVNHPJ99Du0bXC1138FmQhdWvYG/cdugLiP4wrFnm3cmBFVEjcZdI4eCWSg0iVxYE4/9xfMILEBIGmeqkVDUnm95TZOFVrgKCVBAZpGEEbT17Y6J8pbG25s7R5zI363Tj/XG/ppdoUcVMbCHqkLJQsHigVUgkarhxqd4/Yt1TS6LVbOoWK/WgoRvxoiibnWATsDyAZtxOxKdL9LngTs4bU0tdqZx5wiOTdor5Zu+iwDhvT4+c/QD8+pQ4JarF+8tHySfqMoLoyg5oqZhjgaAslxBvNTYq5DINq691E2wJvHF1zSMrCV/h3tG+d5ohjAoiRJOVqRQWI0Wsmu/uyioC5czBg5NVitP3lCSEU/EbFSpgkejMGD76ds/mUL/Kqm3wVaDP1weU1fLNEu/12xzbOQTqMM32LLjiB8+RmTo7rdxbkswaCej2HFKr+Y1ceQla3E9gOtR00espdrT1j4M=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN9PR11MB5417.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(11063799006)(4143699003)(22082099003)(261009223027099003)(18002099003)(261102123227099003)(10067099003)(261021121427099003)(56012099006)(261026121527099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y055VFV2Tkhod0FSWXoyNitFcHJnbDlEWXRDU0pNZTlIM2syMGJhNGFnbGZy?=
- =?utf-8?B?UjZRV29uSE5kWTNORnc2TFo5MXBwWUdLWlpYN3ltdmlDUmJVektpVzdQWm10?=
- =?utf-8?B?UW50UDJ3QVlHWCtkMTM5RjUwanNMMEJJaUh0bTZxanJGcFRPZHdkOU1mdnUy?=
- =?utf-8?B?Wk13VXhVclMvc0Nra2Y2d2haNWp4L3BNMWo5RVhWdi9SSE5yd2lIejR0S1RC?=
- =?utf-8?B?dDRFZUR5aXdPNlE3QWU2RnEzZ2dyL1VyVVBPL0tDNzN0OHk4c3FWczA2R25B?=
- =?utf-8?B?WFdpeTQ5K0JsZmxNRFhab3FJL2dtTjdqc1pqdVMrN004RU4ycjVhMjhuMEFT?=
- =?utf-8?B?SDc0SUhFR1JmRlU2dXNabVNqNC9lOHNlay84QjBEL0VZd0pjSFZCSEZVSGtk?=
- =?utf-8?B?dVR3NFY1bTV4d2xNN3FMTzVWRW00TlJQYWsyUGN4MmR0bnJSS1hraUZiV1hr?=
- =?utf-8?B?UExSSzlsbHdTLzJZZ3NNVkVNdmdvazBkTUFzckFrS2FOT0ViU3VKVUdiWFVS?=
- =?utf-8?B?L2EwM0I3VzBLeEFsa2EzeUhtNm10M1h4V1hyTmFOd0xmN2tnY3MwVnVzZ21h?=
- =?utf-8?B?QVpDOURzczQyNDNBWVhyWkZQSy9XSzRJRVFWeGdqVmFiTzVJb0JTajVOb0J6?=
- =?utf-8?B?a0tqTlBlWTdiVi81RnFFK1NJb2ZSYTJ4TWhTMVUyNmFtV0FOMnZaQWJBSFdv?=
- =?utf-8?B?NUxlYzBXRzFkSzJwY251Sk40empYM2srWTlCaTNMNjcwcUJYVHVTY3N4blc1?=
- =?utf-8?B?MTFKL09IdFJTUnhWQm9kOGJjbExCWFhJTXpQTTRlUEtpMDJLZE5EV09ROW54?=
- =?utf-8?B?aExmTERMendxM2JzelRJa3BmUFVrZFJ0TjBYeGxZYXZjTFN5SWgwSjFhcVlO?=
- =?utf-8?B?dUxndXJ5MGVsZ0ZGbGVXMXRLeEIwN2RCSkhKRVpqNGZhRUlBQXhqaEp3K09h?=
- =?utf-8?B?L3FnWjB4TUJWclpZbSsvRGNGOWZEbW5QcFdTTWc2dnNpc0xHaytiSWk3eC9N?=
- =?utf-8?B?bmNUNjhxKzVteXpmQmNqMFJDMEY3Zy9ka0FIbU9qemh0WE1uQWkzektCWWxI?=
- =?utf-8?B?elQwN0RQZGhTM04xbEFzWWd1VFZnK3g3RGMxZVJEYi9tejk1d2duVWVhcDB4?=
- =?utf-8?B?MGR5aVladEY3UzFPdGxiakM4Z2VFSnJERk8yNFF6dEVvcWY0bXFKdE52Qlky?=
- =?utf-8?B?ZmRhVjNZNXBKV0IwVUdBQUcwbEswZjFxaHkydWlxaGszUkkvaDFhSDZ0NTB3?=
- =?utf-8?B?TDNXdVllWkI5ZTBhKzdWaDExSENuZml6bkZJWmV4UUxKRmp3Tk13QVlhZTJo?=
- =?utf-8?B?TnRwU2pQSm1Dek9paGtscUk0YWNHN0labzN2UnF4d1pzVXAwam5TbmxMdDha?=
- =?utf-8?B?Szc2dFdGWWJvQ09IVURwZjRkeXVKWXNxMW5jMTlTS1VpMXBNTGhmN2x1bjJD?=
- =?utf-8?B?bzZuM1RuTFF0NkFyenFJbXZGQmtiQmd1MGxJMGxoOWtQSnd1ZTNaWlo3d1k1?=
- =?utf-8?B?YnNMWGdxRC9yOWp4M2I2MldSN2Yvc0I0S2RSQXhneWNqcGJzWXJYeFlmUlFa?=
- =?utf-8?B?elhUb2tCT0VpZ2xDZDdUd29sdlhNcmxqdjJFRTJPSFA3NDlrdWk0YXNuRXg0?=
- =?utf-8?B?c3Y2UnMwQzk2Nld2R1V5eFJYWTRWUHFHRVpyQytPbW5TYXEwem9MOEthcE9h?=
- =?utf-8?B?eGpjNTRZc3Q1bFlCTXBXb2NUQ3JsdG1XakxFd0I2SWNBT0FBNTV1RzQxZVF1?=
- =?utf-8?B?K3Q5ZmNuaDJMWkZLRVh3QUFyNGVwWEllbXI5UGltb1UxaExRaTFiN3ViN3F2?=
- =?utf-8?B?dUpoK09sNHlrQWpqZ0h5QnlFODdLL0ZGSmQ3cXdaa08rdjN0Ykl3SXVQMFVJ?=
- =?utf-8?B?ZERnV3ZRdGp2eUNrSUdCampmUmxwYk53OVJVVUI3Vmw4Zklza1lacWxvcEZs?=
- =?utf-8?B?eGxXVGZFMkdFY2NoQW01TmxJbStrazBZLysrRDdCN29BOWFyRVIzUzN5bW8x?=
- =?utf-8?B?NTlPZjdSZ09MZ1lFUFFqQyt0M2dadE5IRXBYN3ZsdnJxRTFVclFPOU1sUTJG?=
- =?utf-8?B?NHdVYXZham41MzBtTmNkVXZLSFdiU2RyRVE4bTE4bkYvL0ZBN0ttblM1SThC?=
- =?utf-8?B?OTY1K1lWQzNDNkRkWmVVYS9KWk1nNXVuTFVlbDhSVEdhTXBnd25qWG1Ybzc0?=
- =?utf-8?B?UVRMZVJhVzdQY0JnQ0UyaE1oOXVUZDlwNjc3OXRBZlZaRjhoUUQrYU9xRitK?=
- =?utf-8?B?aDYzbkNEL2lzdUlOMGJvZnNHdGg2TGx1dFRCOTk1ODIrdEZaWmxtbDZ0TklQ?=
- =?utf-8?B?cG40UlRrYXdTN3p6VHRvSkFpZ2QrWDhZUUpHeWYyM25LazZ1bFhaZz09?=
-X-Exchange-RoutingPolicyChecked: CCijA7UbuY+dOz6Kl3I1IAqBxPROhDydEtdfTDzFVi/wApHUWueSGV2R4ULYOvgN4U30fqrelDr1pjCU9tbLSQK98Ss3fMllN0C6INi1yExrEBfRHqPnhveShbHYty9jsQJNotMxZUJJjfMy+h6h/n4v14jFYoBdm2t5gnJd9MstuAnzFUhmrD38qyi5ZGRHvihtYSoo+HA5+m2OLoX9EVBEVkt9MDTPIGjgis2ADsajCQoe0cnah7YZ6OxhtR6uIqOlqYPuAFyqOe6uCAW0cbCa9XTOUdyoZ5v2lY3aRsAAcLTlN+CwrGg4Fj44UILzz5OTD7gVYgc46T3vswfLrw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c6e9031-2497-424e-ee19-08df57d07e37
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR11MB5417.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:48:29.3706 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GD1bU+epkd7k2cb36B9/kD5dYKo6DFDGZZsZSTYImbXiuy3Iwz7+QjWj8fP6OeSQ74tbhANfLpb2XAgvRbYPpQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR11MB8354
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-xe-pm-vf-evict-v1-1-7e4f71637384@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAMAzAviI9W7BlKvoV8SCzag/q2GQMZH93e
+ AwkeSGIVwkwVi94iRr0vgpQXYE9lmsX1LUwcMMdMREmQXdi3LDI9kE2xpA0g+W2hxI5L5umfzj
+ NOX8y21eTYAAAAA==
+X-Change-ID: 20261211-xe-pm-vf-evict-24441e09c257
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Matthew Auld <matthew.auld@intel.com>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ =?utf-8?q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796996816; l=2158;
+ i=lsobala1@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=3flo7qJ/xmddQXacw+/q2gtFiEqzTVcdKE5Ov8MuDqw=;
+ b=aRzlxH5FfdJdISBq8yn2UX963AsmjXcclk/cEUKdhcDwt/TBldLuRcKY+a8N+9CtJDTtTZZoH
+ wopbtwSEejYAdVuOgt5mzUjxpHrT/wrt5vd0Wpf8tpTxkSKl64zzEFk
+X-Developer-Key: i=lsobala1@gmail.com; a=ed25519;
+ pk=nfAcY66GdE+B34/xZ5p4WSzVNGCNw6apXNJuPuTZXgY=
+X-Endpoint-Received: by B4 Relay for lsobala1@gmail.com/20261210 with
+ auth_id=1828
+X-Original-From: =?utf-8?q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Fri, 11 Dec 2026 22:58:02 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -165,48 +96,71 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: lsobala1@gmail.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Łukasz Sobala <lsobala1@gmail.com>
 
+Commit be082ef8157b ("drm/xe/pm: skip BO eviction on iGPU for
+non-hibernation sleep") skips BO eviction on iGPU unless entering
+hibernation, since system RAM and stolen memory keep their contents.
 
-On 12/11/2026 12:42 PM, Matthew Brost wrote:
-> On Thu, Dec 10, 2026 at 04:10:48PM -0800, Brian Nguyen wrote:
->> Add xe_vm_create_tlb_inval() to create a kernel VM with a given mask of
->> TLB invalidations, rather than the mask of all the GTs' TLB
->> invalidations used by xe_vm_create(). The TLB invalidations in the mask
->> must already be registered with xe_tlb_inval_init_common().
->>
->> This is in preparation for a future use case; there is no in-tree user
->> yet.
->>
-> 
-> Maybe let's hold on this one for now, if this merges someone might try
-> submit patches to remove this, etc...
-> 
-> Since it is really quite small I don't see a huge cost of maintaining
-> this out of tree until an upstream user lands.
-> 
+A VF needs the eviction anyway. On suspend the GuC is soft reset, which
+drops the CCS save/restore contexts the VF registered for migration.
+They are only registered again on resume. If the VM is migrated in
+between, the flat CCS state of BOs left in TT is not saved and is lost.
 
-Sounds good, I was also debating the same before sending the first revision.
-I'll gladly drop this patch until first user lands.
+Keep evicting on VFs, as before that commit.
 
-Thanks!
+The Sashiko AI review found this issue in an earlier patch of mine [1]
+that made a similar change. An AI coding assistant (Claude Code, Claude
+Opus 5.5) wrote the code change. I reviewed it and tested drm-tip with
+it on a Lunar Lake laptop, where it has no effect. I have no means
+to test the VF case myself.
 
-Brian
+Link: https://lore.kernel.org/all/sashiko-outbox-262182@kernel.org/ [1]
+Fixes: be082ef8157b ("drm/xe/pm: skip BO eviction on iGPU for non-hibernation sleep")
+Suggested-by: Matthew Auld <matthew.auld@intel.com>
+Signed-off-by: Łukasz Sobala <lsobala1@gmail.com>
+---
+Follow-up to my earlie patch, which should be dropped, as suggested
+by Matthew Auld:
+https://lore.kernel.org/all/20261210-xe-s2idle-no-evict-v1-1-96c43a44e590@gmail.com/
+---
+ drivers/gpu/drm/xe/xe_pm.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-> Matt 
-> 
->> Signed-off-by: Brian Nguyen <brian3.nguyen@intel.com>
->> ---
->>  drivers/gpu/drm/xe/xe_vm.c | 29 +++++++++++++++++++++++++++--
->>  drivers/gpu/drm/xe/xe_vm.h |  2 ++
->>  2 files changed, 29 insertions(+), 2 deletions(-)
->>
+diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
+index 19a46f3907fa..8bac2d3301b2 100644
+--- a/drivers/gpu/drm/xe/xe_pm.c
++++ b/drivers/gpu/drm/xe/xe_pm.c
+@@ -175,7 +175,11 @@ static void xe_rpm_lockmap_release(const struct xe_device *xe)
+  */
+ bool xe_pm_needs_bo_evict(struct xe_device *xe, bool hibernate)
+ {
+-	return IS_DGFX(xe) || hibernate;
++	/*
++	 * A VF loses its GuC CCS save/restore contexts on suspend, so the
++	 * flat CCS state would be lost if the VM were migrated meanwhile.
++	 */
++	return IS_DGFX(xe) || hibernate || IS_SRIOV_VF(xe);
+ }
+ 
+ /**
+
+---
+base-commit: c5778c6366dde1c876e72d116475178242030578
+change-id: 20261211-xe-pm-vf-evict-24441e09c257
+
+Best regards,
+-- 
+Łukasz Sobala <lsobala1@gmail.com>
+
 
