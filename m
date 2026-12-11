@@ -2,50 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E83606A31A
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 00:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369FA606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 00:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TXQ8CJjP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bSyCV+kB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D35EC10E2F9;
-	Fri, 11 Dec 2026 00:10:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0299D10E5C2;
+	Fri, 11 Dec 2026 00:11:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2949210E2F9
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4EEE710E30F
  for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 00:10:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796947853; x=1828483853;
+ t=1796947854; x=1828483854;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=oY497YHnssDVSZ5NuFj1J2VDu4+K93ALlJXSQsF2JW8=;
- b=TXQ8CJjP37SLlvngXJvBp4ZumXoqOSVQud/Dwzj0af3V99ieIuKzab6p
- A0MTx8LHD8ylRBWcC+OWn6aYPJNzWiweq1nniHImyZcL5pav79fFOlM8h
- R/aON7nMZaeJ9YDn4SQJZYJGHHX6+Gc6QB8H7jEWrQEdd/1cSA8PuL4H3
- kpKU3+CDDUMQ1YbErmHGV0CpL5DWF7Fa+xW4LQVPEyDCXhmfxDOVh3YwD
- 5RLj80c7aT003Bcy5MCLeKE2vFkZbIcrFpONvENymghMb21h1C0tASx7k
- 2EBybjoxX7d9KQih8CNzQeLC2YodRalTVkd0W+I05O/VRs5MhASBkvKa9 A==;
-X-CSE-ConnectionGUID: eadTKYZfR8+pboh1jpl1Dw==
-X-CSE-MsgGUID: uBVTTK4ZR/qyDKHdVZw1hA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5867143"
+ bh=FYquJ1+yJo8aev7aT0j1TTBXeESZc+qspftGTHrdlvY=;
+ b=bSyCV+kBeYgVmKW8bxIeqQ8MhI4+22ehnq8Lm7ocB1TnhAZFzfYcXscp
+ wpG+rHQTAVGWZolfkX7vU6OLUOkgFK08IoJt26yqxGx1gj8cUS8ixGoqJ
+ cox1eoqlNmc95jpd+uIyR+VgzODEVk6GbPkHutD9Z8ncOOHE+e+OHFBnE
+ DDPakOcN7YywNXZjmR6hsMg+qC+hgnxYWQ7fBX2TG7zOSi7lp4QET0oWv
+ L5u0OyOon8RSNowKyeAC3j4GJz02tm+tLI60duUF7OWx6+aDxDPB6d/hE
+ zXIgV3hKRLQdGOfNWzzZhrVRqXC3lCJuq3ob8FudrbH/3KT/Ae4BXMNXE Q==;
+X-CSE-ConnectionGUID: WKt7fOLtRReY7vO0meFTsw==
+X-CSE-MsgGUID: JpvPogo1T/ygH8mL9HpT9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5867144"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5867143"
+   d="scan'208";a="5867144"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 16:10:43 -0800
-X-CSE-ConnectionGUID: 9t61bfiHRu+S88ziohnyzw==
-X-CSE-MsgGUID: HXKJ/FguSf2WyVra6tJx5w==
+X-CSE-ConnectionGUID: PGqXnwhbTBO14LaTHtGQ6g==
+X-CSE-MsgGUID: cIw/zY7tQemy0v2mZ7eQgA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15829067"
+   d="scan'208";a="15829070"
 Received: from dut6290acmr.fm.intel.com ([10.36.24.111])
  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 16:10:42 -0800
 From: Brian Nguyen <brian3.nguyen@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: matthew.brost@intel.com,
 	Brian Nguyen <brian3.nguyen@intel.com>
-Subject: [PATCH v2 3/6] drm/xe: Add a device-wide TLB invalidation list
-Date: Thu, 10 Dec 2026 16:10:45 -0800
-Message-ID: <20261211001041.2772922-11-brian3.nguyen@intel.com>
+Subject: [PATCH v2 4/6] drm/xe: Add per-VM TLB invalidation mask
+Date: Thu, 10 Dec 2026 16:10:46 -0800
+Message-ID: <20261211001041.2772922-12-brian3.nguyen@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211001041.2772922-8-brian3.nguyen@intel.com>
 References: <20261211001041.2772922-8-brian3.nguyen@intel.com>
@@ -69,335 +69,273 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Keep every TLB invalidation of a device in an array as it is initialized,
-using its index as an id for the client to track. Exec queues index their
-TLB invalidation state by that id from an id mask, rather than the
-expected tile and GT type, and binds look up TLB invalidation by id in
-the array.
+Give each VM a mask of the TLB invalidation ids that cache its page
+tables, and use it in place of walking the GTs when invalidating the
+VM. This removes the assumption that a VM's invalidations always map to
+the GTs' TLB invalidations.
 
-Page reclamation needs special handling due to PPC requirements, so a
-tile's page reclaim list will only go to the job of its primary GT's id.
-As that lookup relies on a primary GT, disable page reclaim when the
-primary GT is disabled via configfs, the same way SR-IOV is.
+VM bind queues now allocate their dependency schedulers from the VM's
+mask, and range invalidations skip any TLB invalidation not in it.
 
-GTs are still added in the same for_each_gt order, so TLB invalidations
-will retain the same ordering.
+Every VM is assigned the mask of all the GTs' TLB invalidations, so the
+set of invalidations sent is unchanged.
 
 Signed-off-by: Brian Nguyen <brian3.nguyen@intel.com>
 ---
- drivers/gpu/drm/xe/xe_cpu_bind.h         |  4 ++-
- drivers/gpu/drm/xe/xe_device_types.h     | 12 +++++++
- drivers/gpu/drm/xe/xe_exec_queue.c       | 44 +++++++++---------------
- drivers/gpu/drm/xe/xe_exec_queue_types.h |  6 ++--
- drivers/gpu/drm/xe/xe_pci.c              |  4 ++-
- drivers/gpu/drm/xe/xe_pt.c               | 35 +++++++++++--------
- drivers/gpu/drm/xe/xe_tlb_inval.c        | 23 +++++++++++++
- drivers/gpu/drm/xe/xe_tlb_inval.h        |  1 +
- drivers/gpu/drm/xe/xe_tlb_inval_types.h  |  2 ++
- 9 files changed, 83 insertions(+), 48 deletions(-)
+ drivers/gpu/drm/xe/xe_exec_queue.c      |  5 ++-
+ drivers/gpu/drm/xe/xe_svm.c             |  2 +-
+ drivers/gpu/drm/xe/xe_tlb_inval.c       | 50 +++++++++++++------------
+ drivers/gpu/drm/xe/xe_tlb_inval.h       |  1 +
+ drivers/gpu/drm/xe/xe_tlb_inval_types.h |  6 +--
+ drivers/gpu/drm/xe/xe_vm.c              |  9 +++--
+ drivers/gpu/drm/xe/xe_vm.h              |  5 +++
+ drivers/gpu/drm/xe/xe_vm_madvise.c      |  2 +-
+ drivers/gpu/drm/xe/xe_vm_types.h        |  5 +++
+ 9 files changed, 52 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_cpu_bind.h b/drivers/gpu/drm/xe/xe_cpu_bind.h
-index 4652935d213d..826b1f17903c 100644
---- a/drivers/gpu/drm/xe/xe_cpu_bind.h
-+++ b/drivers/gpu/drm/xe/xe_cpu_bind.h
-@@ -8,6 +8,8 @@
- 
- #include <linux/types.h>
- 
-+#include "xe_device_types.h"
-+
- struct dma_fence;
- struct iosys_map;
- struct xe_cpu_bind;
-@@ -76,7 +78,7 @@ struct xe_cpu_bind_pt_update {
- 	/**
- 	 * @ijobs: The TLB invalidation jobs, individual instances can be NULL
- 	 */
--#define XE_CPU_BIND_INVAL_JOB_COUNT	4
-+#define XE_CPU_BIND_INVAL_JOB_COUNT	XE_MAX_TLB_INVAL
- 	struct xe_tlb_inval_job *ijobs[XE_CPU_BIND_INVAL_JOB_COUNT];
- };
- 
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index b1674a9e6c8c..385ae873c4b2 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -48,6 +48,7 @@ struct xe_i2c;
- struct xe_mmio_gem;
- struct xe_pat_ops;
- struct xe_pxp;
-+struct xe_tlb_inval;
- struct xe_ttm_stolen_mgr;
- struct xe_vram_region;
- 
-@@ -87,6 +88,9 @@ enum xe_page_size_alloc_ctrl_mode {
-  */
- #define XE_MAX_GT_PER_TILE 2
- 
-+/* Most TLB invalidations of a device: one per GT */
-+#define XE_MAX_TLB_INVAL	(XE_MAX_TILES_PER_DEVICE * XE_MAX_GT_PER_TILE)
-+
- #define XE_MAX_ASID	(BIT(20))
- 
- /**
-@@ -612,6 +616,14 @@ struct xe_device {
- 	/** @cpu_bind: CPU bind object */
- 	struct xe_cpu_bind *cpu_bind;
- 
-+	/** @tlb_inval: TLB invalidations of the device */
-+	struct {
-+		/** @tlb_inval.list: The TLB invalidations, indexed by their id */
-+		struct xe_tlb_inval *list[XE_MAX_TLB_INVAL];
-+		/** @tlb_inval.count: Number of TLB invalidations */
-+		u8 count;
-+	} tlb_inval;
-+
- 	/** @atomic_svm_timeslice_ms: Atomic SVM fault timeslice MS */
- 	u32 atomic_svm_timeslice_ms;
- 
 diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
-index b1a8ef66ea47..a3906d4ba8e2 100644
+index a3906d4ba8e2..76db9e9655ab 100644
 --- a/drivers/gpu/drm/xe/xe_exec_queue.c
 +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-@@ -28,6 +28,7 @@
- #include "xe_macros.h"
- #include "xe_migrate.h"
- #include "xe_pm.h"
-+#include "xe_tlb_inval.h"
- #include "xe_trace.h"
- #include "xe_uc_fw.h"
- #include "xe_vm.h"
-@@ -166,38 +167,27 @@ static void __xe_exec_queue_free(struct xe_exec_queue *q)
- 	kfree(q);
- }
- 
--static int alloc_dep_schedulers(struct xe_device *xe, struct xe_exec_queue *q)
-+static int alloc_dep_schedulers(struct xe_device *xe, struct xe_exec_queue *q,
-+				u32 tlb_inval_mask)
- {
--	struct xe_tile *tile;
--	int i = 0, j;
--	u8 id;
-+	unsigned int i;
- 
--	for_each_tile(tile, xe, id) {
--		for (j = 0; j < (XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1); ++j, ++i) {
--			struct xe_dep_scheduler *dep_scheduler;
--			struct xe_gt *gt;
--			struct workqueue_struct *wq;
-+	for (i = 0; i < XE_EXEC_QUEUE_TLB_INVAL_COUNT; i++) {
-+		struct xe_tlb_inval *tlb_inval = xe->tlb_inval.list[i];
-+		struct xe_dep_scheduler *dep_scheduler;
- 
--			if (j == XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT)
--				gt = tile->primary_gt;
--			else
--				gt = tile->media_gt;
--
--			if (!gt)
--				continue;
--
--			wq = gt->tlb_inval.job_wq;
-+		if (!(tlb_inval_mask & BIT(i)))
-+			continue;
- 
- #define MAX_TLB_INVAL_JOBS	16	/* Picking a reasonable value */
--			dep_scheduler = xe_dep_scheduler_create(xe, wq, q->name,
--								MAX_TLB_INVAL_JOBS);
--			if (IS_ERR(dep_scheduler))
--				return PTR_ERR(dep_scheduler);
--
--			q->tlb_inval[i].dep_scheduler = dep_scheduler;
--		}
--	}
-+		dep_scheduler = xe_dep_scheduler_create(xe, tlb_inval->job_wq,
-+							q->name, MAX_TLB_INVAL_JOBS);
- #undef MAX_TLB_INVAL_JOBS
-+		if (IS_ERR(dep_scheduler))
-+			return PTR_ERR(dep_scheduler);
-+
-+		q->tlb_inval[i].dep_scheduler = dep_scheduler;
-+	}
- 
- 	return 0;
- }
-@@ -247,7 +237,7 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(struct xe_device *xe,
+@@ -236,7 +236,7 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(struct xe_device *xe,
+ 	else
  		q->sched_props.priority = XE_EXEC_QUEUE_PRIORITY_NORMAL;
  
- 	if (q->flags & (EXEC_QUEUE_FLAG_MIGRATE | EXEC_QUEUE_FLAG_VM)) {
--		err = alloc_dep_schedulers(xe, q);
-+		err = alloc_dep_schedulers(xe, q, xe_tlb_inval_gt_mask(xe));
+-	if (q->flags & (EXEC_QUEUE_FLAG_MIGRATE | EXEC_QUEUE_FLAG_VM)) {
++	if (q->flags & EXEC_QUEUE_FLAG_MIGRATE) {
+ 		err = alloc_dep_schedulers(xe, q, xe_tlb_inval_gt_mask(xe));
  		if (err) {
  			__xe_exec_queue_free(q);
+@@ -644,6 +644,9 @@ struct xe_exec_queue *xe_exec_queue_create_bind(struct xe_device *xe,
+ 		int err = drm_syncobj_create(&q->ufence_syncobj,
+ 					     DRM_SYNCOBJ_CREATE_SIGNALED,
+ 					     NULL);
++		/* VM bind queues take their VM's TLB invalidations */
++		if (!err && (flags & EXEC_QUEUE_FLAG_VM))
++			err = alloc_dep_schedulers(xe, q, user_vm->tlb_inval_mask);
+ 		if (err) {
+ 			xe_exec_queue_put(q);
  			return ERR_PTR(err);
-diff --git a/drivers/gpu/drm/xe/xe_exec_queue_types.h b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-index 44a41ddc7a05..e99f34c03a12 100644
---- a/drivers/gpu/drm/xe/xe_exec_queue_types.h
-+++ b/drivers/gpu/drm/xe/xe_exec_queue_types.h
-@@ -10,6 +10,7 @@
+diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
+index bc6902b5bf57..d4a5dacece69 100644
+--- a/drivers/gpu/drm/xe/xe_svm.c
++++ b/drivers/gpu/drm/xe/xe_svm.c
+@@ -289,7 +289,7 @@ static void xe_svm_invalidate(struct drm_gpusvm *gpusvm,
+ 	xe_device_wmb(xe);
  
- #include <drm/gpu_scheduler.h>
+ 	err = xe_tlb_inval_range_tilemask_submit(xe, vm->usm.asid, adj_start, adj_end,
+-						 tile_mask, &batch);
++						 tile_mask, vm->tlb_inval_mask, &batch);
+ 	if (!WARN_ON_ONCE(err))
+ 		xe_tlb_inval_batch_wait(&batch);
  
-+#include "xe_device_types.h"
- #include "xe_gpu_scheduler_types.h"
- #include "xe_hw_engine_types.h"
- #include "xe_hw_fence_types.h"
-@@ -219,10 +220,7 @@ struct xe_exec_queue {
- 		bool suspended;
- 	} lr;
- 
--#define XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT	0
--#define XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT	1
--#define XE_EXEC_QUEUE_TLB_INVAL_COUNT	\
--	((XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1) * 2)
-+#define XE_EXEC_QUEUE_TLB_INVAL_COUNT	XE_MAX_TLB_INVAL
- 
- 	/** @tlb_inval: TLB invalidations exec queue state */
- 	struct {
-diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-index 2af9258f74b1..bd14f883ccc1 100644
---- a/drivers/gpu/drm/xe/xe_pci.c
-+++ b/drivers/gpu/drm/xe/xe_pci.c
-@@ -840,7 +840,9 @@ static int xe_info_init_early(struct xe_device *xe,
- 	xe->info.has_i2c = desc->has_i2c;
- 	xe->info.has_llc = desc->has_llc;
- 	xe->info.has_mert = desc->has_mert;
--	xe->info.has_page_reclaim_hw_assist = desc->has_page_reclaim_hw_assist;
-+	xe->info.has_page_reclaim_hw_assist =
-+		xe_configfs_primary_gt_allowed(to_pci_dev(xe->drm.dev)) &&
-+		desc->has_page_reclaim_hw_assist;
- 	xe->info.has_pm_pme = desc->has_pm_pme;
- 	xe->info.has_pre_prod_wa = desc->has_pre_prod_wa;
- 	xe->info.has_pt_mirror = desc->has_pt_mirror;
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index 0e0bf428df0f..4fce2ae0b4a4 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -2805,16 +2805,10 @@ xe_pt_update_ops_run(struct xe_device *xe, struct xe_vma_ops *vops)
- 		for_each_tlb_inval(q, i) {
- 			struct xe_dep_scheduler *dep_scheduler =
- 				q->tlb_inval[i].dep_scheduler;
--			struct xe_tile *tile =
--				&xe->tiles[i / XE_MAX_GT_PER_TILE];
--			struct xe_vm_pgtable_update_ops *pt_update_ops =
--				&vops->pt_update_ops[tile->id];
--			struct xe_page_reclaim_list *prl = &pt_update_ops->prl;
-+			struct xe_tlb_inval *tlb_inval = xe->tlb_inval.list[i];
- 			struct xe_tlb_inval_job *ijob;
--			struct xe_gt *gt = i % XE_MAX_GT_PER_TILE ?
--				tile->media_gt : tile->primary_gt;
- 
--			ijob = xe_tlb_inval_job_create(q, &gt->tlb_inval,
-+			ijob = xe_tlb_inval_job_create(q, tlb_inval,
- 						       dep_scheduler,
- 						       vm, vops->start,
- 						       vops->last, i);
-@@ -2824,14 +2818,25 @@ xe_pt_update_ops_run(struct xe_device *xe, struct xe_vma_ops *vops)
- 			}
- 
- 			update.ijobs[i] = ijob;
-+		}
- 
--			/*
--			 * Only add page reclaim for the primary GT. Media GT
--			 * does not have any PPC to flush, so enabling the PPC
--			 * flush bit for media is effectively a NOP and provides
--			 * no performance benefit nor interfere with primary GT.
--			 */
--			if (xe_page_reclaim_list_valid(prl)) {
-+		/*
-+		 * Only add page reclaim for the primary GT. Media GT
-+		 * does not have any PPC to flush, so enabling the PPC
-+		 * flush bit for media is effectively a NOP and provides
-+		 * no performance benefit nor interfere with primary GT.
-+		 */
-+		for_each_tile(tile, xe, j) {
-+			struct xe_page_reclaim_list *prl =
-+				&vops->pt_update_ops[j].prl;
-+			struct xe_tlb_inval_job *ijob;
-+
-+			if (!xe_page_reclaim_list_valid(prl))
-+				continue;
-+
-+			/* Skip if no job was created for the primary GT */
-+			ijob = update.ijobs[tile->primary_gt->tlb_inval.id];
-+			if (ijob) {
- 				xe_tlb_inval_job_add_page_reclaim(ijob, prl);
- 				/* Release ref from alloc, job will now handle it */
- 				xe_page_reclaim_list_invalidate(prl);
 diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.c b/drivers/gpu/drm/xe/xe_tlb_inval.c
-index 50380b1e15e1..6b6a368fd4c4 100644
+index 6b6a368fd4c4..b938e77b4ad9 100644
 --- a/drivers/gpu/drm/xe/xe_tlb_inval.c
 +++ b/drivers/gpu/drm/xe/xe_tlb_inval.c
-@@ -5,6 +5,7 @@
- 
- #include <drm/drm_managed.h>
- 
-+#include "xe_device.h"
- #include "xe_device_types.h"
- #include "xe_force_wake.h"
- #include "xe_gt_stats.h"
-@@ -195,6 +196,10 @@ int xe_tlb_inval_init_common(struct xe_tlb_inval *tlb_inval, struct xe_device *x
- 	if (IS_ERR(tlb_inval->timeout_wq))
- 		return PTR_ERR(tlb_inval->timeout_wq);
- 
-+	xe_assert(xe, xe->tlb_inval.count < ARRAY_SIZE(xe->tlb_inval.list));
-+	tlb_inval->id = xe->tlb_inval.count;
-+	xe->tlb_inval.list[xe->tlb_inval.count++] = tlb_inval;
-+
- 	return drmm_add_action_or_reset(&xe->drm, tlb_inval_fini, tlb_inval);
+@@ -622,6 +622,20 @@ void xe_tlb_inval_batch_wait(struct xe_tlb_inval_batch *batch)
+ 	batch->num_fences = 0;
  }
  
-@@ -218,6 +223,24 @@ int xe_gt_tlb_inval_init_early(struct xe_gt *gt)
- 					 "gt-tlb-inval-job-wq");
- }
- 
-+/**
-+ * xe_tlb_inval_gt_mask() - Mask of the GTs' TLB invalidations
-+ * @xe: The xe device
-+ *
-+ * Return: Mask of the ids of every GT's TLB invalidation.
-+ */
-+u32 xe_tlb_inval_gt_mask(struct xe_device *xe)
++/* Corresponding tiles to what tlb_inval caches */
++static u8 tlb_inval_tile_mask(struct xe_device *xe, struct xe_tlb_inval *tlb_inval)
 +{
-+	u32 tlb_inval_mask = 0;
-+	struct xe_gt *gt;
++	struct xe_tile *tile;
 +	u8 id;
 +
-+	for_each_gt(gt, xe, id)
-+		tlb_inval_mask |= BIT(gt->tlb_inval.id);
++	for_each_tile(tile, xe, id)
++		if ((tile->primary_gt && tlb_inval == &tile->primary_gt->tlb_inval) ||
++		    (tile->media_gt && tlb_inval == &tile->media_gt->tlb_inval))
++			return BIT(id);
 +
-+	return tlb_inval_mask;
++	return GENMASK(xe->info.tile_count - 1, 0);
 +}
 +
  /**
-  * xe_tlb_inval_reset() - TLB invalidation reset
-  * @tlb_inval: TLB invalidation client
+  * xe_tlb_inval_range_tilemask_submit() - Submit TLB invalidations for an
+  * address range on a tile mask
+@@ -629,10 +643,12 @@ void xe_tlb_inval_batch_wait(struct xe_tlb_inval_batch *batch)
+  * @asid: Address space ID
+  * @start: start address
+  * @end: end address
+- * @tile_mask: mask for which gt's issue tlb invalidation
++ * @tile_mask: Tiles whose page tables changed
++ * @tlb_inval_mask: Mask of the TLB invalidations caching the page tables
+  * @batch: Batch of tlb invalidate fences
+  *
+- * Issue a range based TLB invalidation for gt's in tilemask
++ * Issue a range based TLB invalidation for each of @tlb_inval_mask
++ * caching a tile of @tile_mask.
+  * If the function returns an error, there is no need to call
+  * xe_tlb_inval_batch_wait() on @batch.
+  *
+@@ -640,40 +656,28 @@ void xe_tlb_inval_batch_wait(struct xe_tlb_inval_batch *batch)
+  */
+ int xe_tlb_inval_range_tilemask_submit(struct xe_device *xe, u32 asid,
+ 				       u64 start, u64 end, u8 tile_mask,
++				       u32 tlb_inval_mask,
+ 				       struct xe_tlb_inval_batch *batch)
+ {
+ 	struct xe_tlb_inval_fence *fence = &batch->fence[0];
+-	struct xe_tile *tile;
+ 	u32 fence_id = 0;
+-	u8 id;
++	unsigned int i;
+ 	int err = 0;
+ 
+ 	batch->num_fences = 0;
+ 	if (!tile_mask)
+ 		return 0;
+ 
+-	for_each_tile(tile, xe, id) {
+-		if (!(tile_mask & BIT(id)))
++	for (i = 0; i < XE_MAX_TLB_INVAL; i++) {
++		struct xe_tlb_inval *tlb_inval = xe->tlb_inval.list[i];
++
++		if (!(tlb_inval_mask & BIT(i)) ||
++		    !(tlb_inval_tile_mask(xe, tlb_inval) & tile_mask))
+ 			continue;
+ 
+-		xe_tlb_inval_fence_init(&tile->primary_gt->tlb_inval,
+-					&fence[fence_id], true);
++		xe_tlb_inval_fence_init(tlb_inval, &fence[fence_id], true);
+ 
+-		err = xe_tlb_inval_range(&tile->primary_gt->tlb_inval,
+-					 &fence[fence_id], start, end,
+-					 asid, NULL);
+-		if (err)
+-			goto wait;
+-		++fence_id;
+-
+-		if (!tile->media_gt)
+-			continue;
+-
+-		xe_tlb_inval_fence_init(&tile->media_gt->tlb_inval,
+-					&fence[fence_id], true);
+-
+-		err = xe_tlb_inval_range(&tile->media_gt->tlb_inval,
+-					 &fence[fence_id], start, end,
++		err = xe_tlb_inval_range(tlb_inval, &fence[fence_id], start, end,
+ 					 asid, NULL);
+ 		if (err)
+ 			goto wait;
 diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.h b/drivers/gpu/drm/xe/xe_tlb_inval.h
-index a8bb8fdf0646..d8f2bf85bf83 100644
+index d8f2bf85bf83..f7e37bf882c4 100644
 --- a/drivers/gpu/drm/xe/xe_tlb_inval.h
 +++ b/drivers/gpu/drm/xe/xe_tlb_inval.h
-@@ -16,6 +16,7 @@ struct xe_guc;
- struct xe_vm;
+@@ -53,6 +53,7 @@ bool xe_tlb_inval_idle(struct xe_tlb_inval *tlb_inval);
  
- int xe_gt_tlb_inval_init_early(struct xe_gt *gt);
-+u32 xe_tlb_inval_gt_mask(struct xe_device *xe);
+ int xe_tlb_inval_range_tilemask_submit(struct xe_device *xe, u32 asid,
+ 				       u64 start, u64 end, u8 tile_mask,
++				       u32 tlb_inval_mask,
+ 				       struct xe_tlb_inval_batch *batch);
  
- int xe_tlb_inval_init_common(struct xe_tlb_inval *tlb_inval, struct xe_device *xe,
- 			     struct workqueue_struct *timeout_wq,
+ void xe_tlb_inval_batch_wait(struct xe_tlb_inval_batch *batch);
 diff --git a/drivers/gpu/drm/xe/xe_tlb_inval_types.h b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-index be0f8e99172e..eec95f1a8f29 100644
+index eec95f1a8f29..61abcdbeda06 100644
 --- a/drivers/gpu/drm/xe/xe_tlb_inval_types.h
 +++ b/drivers/gpu/drm/xe/xe_tlb_inval_types.h
-@@ -100,6 +100,8 @@ struct xe_tlb_inval {
- 	struct xe_device *xe;
- 	/** @ops: TLB invalidation ops */
- 	const struct xe_tlb_inval_ops *ops;
-+	/** @id: Index in the device's TLB invalidations */
-+	u8 id;
- 	/** @tlb_inval.seqno: TLB invalidation seqno, protected by CT lock */
- #define TLB_INVALIDATION_SEQNO_MAX	0x100000
- #define TLB_INVALIDATION_SEQNO_INVALID	TLB_INVALIDATION_SEQNO_MAX
+@@ -174,11 +174,11 @@ struct xe_tlb_inval_fence {
+ /**
+  * struct xe_tlb_inval_batch - Batch of TLB invalidation fences
+  *
+- * Holds one fence per GT covered by a TLB invalidation request.
++ * Holds one fence per selected client covered by a TLB invalidation request.
+  */
+ struct xe_tlb_inval_batch {
+-	/** @fence: per-GT TLB invalidation fences */
+-	struct xe_tlb_inval_fence fence[XE_MAX_TILES_PER_DEVICE * XE_MAX_GT_PER_TILE];
++	/** @fence: per selected client TLB invalidation fences */
++	struct xe_tlb_inval_fence fence[XE_MAX_TLB_INVAL];
+ 	/** @num_fences: number of valid entries in @fence */
+ 	unsigned int num_fences;
+ };
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index c774804ca556..7477b2e8fdcc 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -1757,6 +1757,7 @@ struct xe_vm *xe_vm_create(struct xe_device *xe, u32 flags, struct xe_file *xef)
+ 
+ 	vm->size = 1ull << xe->info.va_bits;
+ 	vm->flags = flags;
++	vm->tlb_inval_mask = xe_tlb_inval_gt_mask(xe);
+ 
+ 	if (xef)
+ 		vm->xef = xe_file_get(xef);
+@@ -1971,7 +1972,7 @@ static void xe_vm_close(struct xe_vm *vm)
+ 
+ 	if (!((vm->flags & XE_VM_FLAG_MIGRATION))) {
+ 		struct xe_tile *tile;
+-		struct xe_gt *gt;
++		unsigned int i;
+ 		u8 id;
+ 
+ 		/* Wait for pending binds */
+@@ -1984,8 +1985,8 @@ static void xe_vm_close(struct xe_vm *vm)
+ 				if (vm->pt_root[id])
+ 					xe_pt_clear(xe, vm->pt_root[id]);
+ 
+-			for_each_gt(gt, xe, id)
+-				xe_tlb_inval_vm(&gt->tlb_inval, vm);
++			for_each_vm_tlb_inval(vm, i)
++				xe_tlb_inval_vm(xe->tlb_inval.list[i], vm);
+ 		}
+ 	}
+ 
+@@ -4638,7 +4639,7 @@ int xe_vm_invalidate_vma_submit(struct xe_vma *vma, struct xe_tlb_inval_batch *b
+ 
+ 	ret = xe_tlb_inval_range_tilemask_submit(xe, xe_vma_vm(vma)->usm.asid,
+ 						 xe_vma_start(vma), xe_vma_end(vma),
+-						 tile_mask, batch);
++						 tile_mask, vm->tlb_inval_mask, batch);
+ 
+ 	/* WRITE_ONCE pairs with READ_ONCE in xe_vm_has_valid_gpu_mapping() */
+ 	WRITE_ONCE(vma->tile_invalidated, vma->tile_mask);
+diff --git a/drivers/gpu/drm/xe/xe_vm.h b/drivers/gpu/drm/xe/xe_vm.h
+index ed590bad892c..06552efafba1 100644
+--- a/drivers/gpu/drm/xe/xe_vm.h
++++ b/drivers/gpu/drm/xe/xe_vm.h
+@@ -21,6 +21,11 @@
+  */
+ #define MAX_FAULTS_SAVED_PER_VM	50
+ 
++/* Iterate over the ids of the TLB invalidations of @vm__ */
++#define for_each_vm_tlb_inval(vm__, id__) \
++	for ((id__) = 0; (id__) < XE_MAX_TLB_INVAL; (id__)++) \
++		for_each_if((vm__)->tlb_inval_mask & BIT(id__))
++
+ struct drm_device;
+ struct drm_printer;
+ struct drm_file;
+diff --git a/drivers/gpu/drm/xe/xe_vm_madvise.c b/drivers/gpu/drm/xe/xe_vm_madvise.c
+index 4bb544ee168b..1b4ff210359e 100644
+--- a/drivers/gpu/drm/xe/xe_vm_madvise.c
++++ b/drivers/gpu/drm/xe/xe_vm_madvise.c
+@@ -327,7 +327,7 @@ static int xe_vm_invalidate_madvise_range(struct xe_vm *vm, u64 start, u64 end)
+ 	xe_device_wmb(vm->xe);
+ 
+ 	err = xe_tlb_inval_range_tilemask_submit(vm->xe, vm->usm.asid, start, end,
+-						 tile_mask, &batch);
++						 tile_mask, vm->tlb_inval_mask, &batch);
+ 	if (!err)
+ 		xe_tlb_inval_batch_wait(&batch);
+ 
+diff --git a/drivers/gpu/drm/xe/xe_vm_types.h b/drivers/gpu/drm/xe/xe_vm_types.h
+index 9e11c1142c3c..d225215b8d7a 100644
+--- a/drivers/gpu/drm/xe/xe_vm_types.h
++++ b/drivers/gpu/drm/xe/xe_vm_types.h
+@@ -437,6 +437,11 @@ struct xe_vm {
+ 	u64 tlb_flush_seqno;
+ 	/** @batch_invalidate_tlb: Always invalidate TLB before batch start */
+ 	bool batch_invalidate_tlb;
++	/**
++	 * @tlb_inval_mask: Mask of the TLB invalidations caching the page
++	 * tables, fixed at creation
++	 */
++	u32 tlb_inval_mask;
+ 	/** @xef: Xe file handle for tracking this VM's drm client */
+ 	struct xe_file *xef;
+ };
 -- 
 2.43.0
 
