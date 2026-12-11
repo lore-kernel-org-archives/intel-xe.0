@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B900606A325
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 19:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994DD606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 19:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAYk+ycl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbhnGohY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3699410E6F0;
-	Fri, 11 Dec 2026 19:19:50 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BDAD810E6F0
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 19:19:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63BF010EEF1;
+	Fri, 11 Dec 2026 19:36:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 62B7C10EEDA
+ for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 19:34:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7312643D0D;
- Fri, 11 Dec 2026 19:19:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43AE21F01562;
- Fri, 11 Dec 2026 19:19:25 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5E6656111E;
+ Fri, 11 Dec 2026 19:33:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0202B1F01562;
+ Fri, 11 Dec 2026 19:33:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797016765;
- bh=KzU6Z+ZIrqMlF4FQ5QFNwGBtyL3u5SSl2JjSsLUcvjM=;
+ s=k20260515; t=1797017639;
+ bh=lBZpTAYBLJMBx1wRPcQOCwtuBW8yvQwtRK48FvbViXw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=bAYk+yclBuwQPa4bjU63bFnAL1Y6l4Zcs7gk/9PofxGj934ttmbawT2VUO6VB9ayN
- C4pJhsIw8rTN1nA/1MpzO0c1w0eQ+RWUFT3nCB7fjxte7jUdHqusiidul48+VKkprF
- C67nxfMhSFff+mm2S0DeyzKSbV29B/unrVPmyG4o89JDR4xXsiGDKVUecH4AY0MX3f
- qLSI6QtL0TB4kNhGPYlRX8D9R41HcMIHHHOUG7cxt2aB/TS1nW5qFe5B87MKvERAWe
- 9Md+rNbpDGdwTg3Fly7fnzfQUqsBSsuiyNA6k+L3L4T0FeOezrd1H2BUItfvoEuyhK
- Ge/kDrJzghSCQ==
-Message-ID: <sashiko-outbox-264394@kernel.org>
+ b=DbhnGohYU4JGcOUzznyjo1sNYPeEd7TPD2HZUs6jLe5jO+Dxso7C4FByZszpYVHBK
+ p8twxZLW9MEvNfYmWOoQ7IksUmI7myAMIAVNa+8krFHkN9e95kfDiKkOGa4DaiB38Y
+ 4W5/q7H2apMlcm8SuezreeBuOsEqeXistziwdT+GcfhIHPIb7SfZwsl8c2OsqIcmXF
+ dGxpvFRA/56+vlOMZ7TD8IvDdXWC+QbpormfHWdt0Xf4MXbkLsMdDjZbj387qj1djQ
+ V0H1rEcEdjNMXA+MONXhKwYyTX+xjTZfrFYtxahH32z/ZDmZs2ZRqtmilaPZq9kUUg
+ hsKkZWu/93csw==
+Message-ID: <sashiko-outbox-264420@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/5] drm/xe/mcr: Determine OADDRM steering from first
- engine's SCMI
+Subject: Re: [PATCH v2 5/5] drm/xe: Assign media engine logical IDs by SCMI
 To: "Matt Roper" <matthew.d.roper@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261211-engines_per_scmi-v2-4-ded0c1b7b363@intel.com>
+In-Reply-To: <20261211-engines_per_scmi-v2-5-ded0c1b7b363@intel.com>
 References: <20261211-engines_per_scmi-v2-0-ded0c1b7b363@intel.com>
- <20261211-engines_per_scmi-v2-4-ded0c1b7b363@intel.com>
+ <20261211-engines_per_scmi-v2-5-ded0c1b7b363@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:19:24 +0000
+Date: Fri, 11 Dec 2026 19:33:58 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,99 +57,79 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe/mcr: init_steering_oaddrm() runs before
-  read_media_fuses()
-- [Low] drm/xe/mcr: init_steering_oaddrm() duplicates VCS_INSTANCES()
-  helpers
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/xe: query_engines() returns unsorted media engine_instance
+  values
 --
 
-commit ab2eab2da4b811d66e2e2c87b35bfdc61ab0c20d
+commit c980c78ca56395cb59fad0ee478a3df6721d3e4f
 Author: Matt Roper <matthew.d.roper@intel.com>
 
-drm/xe/mcr: Determine OADDRM steering from first engine's SCMI
+drm/xe: Assign media engine logical IDs by SCMI
 
-This commit updates init_steering_oaddrm() to pick the OADDRM steering
-group target from the SCMI index of the first non-fused-off VCS or VECS
-engine, returning early if all media engines are fused off.
+This commit assigns logical IDs for VCS and VECS media engines in a
+breadth-first order across SCMIs instead of sequentially by physical
+engine ID.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gt_mcr.c b/drivers/gpu/drm/xe/xe_gt_mc=
-r.c
-> index 1949bf7d370ac..3119b11270acd 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_mcr.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_mcr.c
-> @@ -443,19 +443,23 @@ static void init_steering_dss(struct xe_gt *gt)
->
->  static void init_steering_oaddrm(struct xe_gt *gt)
->  {
-> -	u64 hwe_mask =3D XE_HW_ENGINE_VCS0 | XE_HW_ENGINE_VECS0;
-> +	u32 vcs_mask =3D gt->info.engine_mask & XE_HW_ENGINE_VCS_MASK;
-> +	u32 vecs_mask =3D gt->info.engine_mask & XE_HW_ENGINE_VECS_MASK;
->
-> -	/* TODO: Add 'VD per SCMI' and 'VE per SCMI' values into 'struct xe_med=
-ia_desc' */
-> -	if (MEDIA_VERx100(gt_to_xe(gt)) >=3D 3500)
-> -		hwe_mask |=3D XE_HW_ENGINE_VCS1 | XE_HW_ENGINE_VECS1;
->  	/*
-> -	 * First instance is only terminated if the entire first media slice
-> -	 * is absent (i.e., no engines in hwe_mask).
-> +	 * If all media engines are fused off, OADDRM steering doesn't matter
-> +	 * since all register instances will be terminated.
->  	 */
-> -	if (gt->info.engine_mask & hwe_mask)
-> -		gt->steering[OADDRM].group_target =3D 0;
-> -	else
-> -		gt->steering[OADDRM].group_target =3D 1;
-> +	if (!vcs_mask && !vecs_mask)
-> +		return;
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw=
+_engine.c
+> index 959661ecb1a26..c792102a12bce 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+> @@ -742,6 +742,40 @@ static int hw_engine_init(struct xe_gt *gt, struct x=
+e_hw_engine *hwe,
+>  	return err;
+>  }
+> =20
+> +/*
+> + * Assign VCS/VECS logical IDs by interleaving across SCMIs: the first e=
+ngine
+> + * of each SCMI, then the second engine of each SCMI, and so on.  Engine=
+s that
+> + * are fused off are simply skipped.
+> + */
+> +static void __setup_media_logical_order(struct xe_gt *gt,
+> +					unsigned long id_mask,
+> +					unsigned long type_present_mask,
+> +					int num_per_scmi)
+> +{
+> +	struct xe_hw_engine *hwe;
+> +	int total_scmi =3D DIV_ROUND_UP(hweight_long(id_mask), num_per_scmi);
+> +	int id, next_logical =3D 0;
+> +	int logical[8] =3D {};
 > +
-> +	/*
-> +	 * OADDRM steering group targets the SCMI number.  Just use the
-> +	 * SCMI associated with the first non-fused-off media engine.
-> +	 */
-> +	gt->steering[OADDRM].group_target =3D vcs_mask ?
-> +		__ffs(vcs_mask >> XE_HW_ENGINE_VCS0) / gt->info.physical_vd_per_scmi :
-> +		__ffs(vecs_mask >> XE_HW_ENGINE_VECS0) / gt->info.physical_ve_per_scmi;
+> +	for (int scmi_hwe =3D 0; scmi_hwe < num_per_scmi; scmi_hwe++) {
+> +		for (int scmi =3D 0; scmi < total_scmi; scmi++) {
+> +			int instance =3D scmi * num_per_scmi + scmi_hwe;
+> +
+> +			if (type_present_mask & BIT(instance))
+> +				logical[instance] =3D next_logical++;
+> +		}
+> +	}
+> +
+> +	for_each_hw_engine(hwe, gt, id)
+> +		if (test_bit(id, &id_mask))
+> +			hwe->logical_instance =3D logical[hwe->instance];
+> +}
 
-[Severity: Medium]
-Has gt->info.engine_mask had media fuses applied yet when
-init_steering_oaddrm() runs?
+[Severity: High]
+Does this cause query_engines() in drivers/gpu/drm/xe/xe_query.c to return
+unsorted media engine_instance values?
 
-alloc_media_gt() initializes gt->info.engine_mask from
-media_desc->hw_engine_mask with VCS0..VCS7 and VECS0..VECS3 all set.  In
-gt_init_with_gt_forcewake(), the final xe_gt_mcr_init() call runs before
-xe_hw_engines_init_early() calls read_media_fuses():
+query_engines() iterates for_each_hw_engine() in physical ID order and
+copies hwe->logical_instance directly.  With 4 VCS engines and
+physical_vd_per_scmi =3D=3D 2, physical engines 0..3 get logical instances
+0, 2, 1, 3, so DRM_XE_DEVICE_QUERY_ENGINES now returns them out of order.
 
-drivers/gpu/drm/xe/xe_gt.c:gt_init_with_gt_forcewake() {
-    ...
-	/* Rerun MCR init as we now have hw engine list */
-	xe_gt_mcr_init(gt);
+calc_validate_logical_mask() in drivers/gpu/drm/xe/xe_exec_queue.c rejects
+parallel (width > 1) exec_queue creation unless logical instances are
+ascending and contiguous (current_mask =3D=3D prev_mask << 1), so userspace
+passing consecutive queried engines without re-sorting now gets -EINVAL.
 
-	err =3D xe_hw_engines_init_early(gt);
-    ...
-}
-
-Because VCS0 is still set at that point, group_target always evaluates to
-0, leaving the all-fused-off return and vecs_mask branch unreachable.
-
-On SKUs where SCMI 0 is fused off, unicast OADDRM reads target terminated
-group 0 (returning 0) and writes are dropped.  When SCMI 1 is active, this
-regresses group_target from 1 to 0.
-
-Running the second xe_gt_mcr_init() after read_media_fuses() updates
-gt->info.engine_mask would let init_steering_oaddrm() see the fused
-engines (keeping in mind check_sw_disable() in xe_hw_engines_init_early()
-can also clear configfs-disabled engines).
-
-[Severity: Low]
-Can this reuse VCS_INSTANCES(gt) and VECS_INSTANCES(gt) from xe_gt.h
-instead of open-coding the mask and shift?
-
-Those helpers also keep the right shift in 64-bit arithmetic, whereas
-assigning the unshifted masked u64 engine_mask to u32 locals would
-silently truncate if future engine IDs extend past bit 31.
+Should query_engines() emit engines sorted by hwe->logical_instance per
+(gt_id, engine_class) to preserve ascending logical order?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-engines_pe=
-r_scmi-v2-0-ded0c1b7b363@intel.com?part=3D4
+r_scmi-v2-0-ded0c1b7b363@intel.com?part=3D5
