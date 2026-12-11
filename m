@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF88606A327
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 07:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C83606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 07:27:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fh/zZh5t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8eih7oy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C1D8B112D6E;
-	Fri, 11 Dec 2026 07:21:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 42D96112D93;
- Fri, 11 Dec 2026 07:21:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1585910E09E;
+	Fri, 11 Dec 2026 07:27:06 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F1E3010E08F;
+ Fri, 11 Dec 2026 07:26:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 29380445D9;
- Fri, 11 Dec 2026 07:21:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EF01F0092B;
- Fri, 11 Dec 2026 07:21:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0F288600E9;
+ Fri, 11 Dec 2026 07:26:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E90A1F0092B;
+ Fri, 11 Dec 2026 07:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796973709;
- bh=5EqR5OgX858qBkucVW7HsbluUEE0ablRLZmS7eivRrM=;
+ s=k20260515; t=1796974017;
+ bh=W+ArC85LNAINM4XlfrVLG5gJ58PF2sOTLMEKVgX0PfM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Fh/zZh5tnuebU/e2jqyCp15Oo0OtYZDgXmabnkkJUkNuex/mlyuTBomuaNGa+2Hve
- ysAQUx4Vm0wE8V3DbQopmizyu3dxfp/T6ZMk2GKeVB09DOtBXcbwXShHH2qnVjnGjn
- iVwurP1dCjSGV5vlXXdVGYz9cvbn6PGacdR0zdSEHQ8VFaZNP5w/69fQbYCqoABdPT
- dikpTstkHMggrsCdHtBJLn6FXb+tChUvY1mrtlVXSGTqSNTmf26cIiO6DY6Ka5F6Ey
- Lzkn/kWVaaxAIBgj+wI0HogAJ15k5ltLXX4CngBYmpm5MvYaJvuqn4QVM3vDNUuuY9
- FH8GPveun2uFQ==
-Message-ID: <sashiko-outbox-262764@kernel.org>
+ b=K8eih7oyhY8DAai0b+OjF5i0mjYeHuq2B5KxrfaICWxCYCjf9BcZL7LYxMC9l0VJO
+ ZxzLTTvyAjUptd2HODAkpYjIJu9Y5Jq97FqiVd1UPON3NL5L+v5LCNvbNTEZKOHaKl
+ PoQXTabnnkhOA+1kS9fPJTRRi32F07Xfd1up/5yaJ1hK9Rd/mhZ5IKbxsI8AfvqG9c
+ 0iVirf9c+Yl4P21AoMIuuTsMP8rC/n+3xB6+iJ1NGPeVzZovv1ydM0S3MnPnMmtDAa
+ 80TopCZStj3mRkB3FshaWdf4WQj1InMLAJQE7Y4rAyPJetGcr5rrbMvNT/mkE3gQBI
+ 3zYgqZ2E7zPPA==
+Message-ID: <sashiko-outbox-262775@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 13/29] drm/xe: Implement the ttm_device_funcs.defrag
- callback
+Subject: Re: [PATCH v8 23/29] drm/xe: Add per-device dependency scheduler
+ for IOVA defrag finalize
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211065042.961733-14-matthew.brost@intel.com>
+In-Reply-To: <20261211065042.961733-24-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
- <20261211065042.961733-14-matthew.brost@intel.com>
+ <20261211065042.961733-24-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:21:48 +0000
+Date: Fri, 11 Dec 2026 07:26:57 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,137 +54,96 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/xe: xe_bo_defrag() double-maps borrowed pages with unsynced
-  sg unmap
-- [High] drm/xe: xe_bo_defrag() defers old sg unmap past page lifetime
-  and PCI unbind
-- [High] drm/xe: xe_bo_defrag() adds dma_fence_array container to
-  dma_resv
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: race between drm_sched_entity_wakeup() and
+  xe_bo_defrag_fini()
 --
 
-commit 054070df839ecf6aad394950b014c50bc868b03d
+commit cc06b17865cac809bd33106328671c7685ad8016
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Implement the ttm_device_funcs.defrag callback
+drm/xe: Add per-device dependency scheduler for IOVA defrag finalize
 
-This commit implements xe_bo_defrag() as the ttm_device_funcs.defrag
-callback for Xe.  It DMA-maps the new tt, invalidates the BO's VMAs,
-schedules the GPU copy via xe_migrate_copy_defrag(), and attaches the
-resulting fence to the BO's dma_resv.
+This commit adds a per-device xe_dep_scheduler and private ordered
+workqueue in xe_bo_defrag_init() for IOVA-mapped BO defrag finalize jobs,
+and tears them down in xe_bo_defrag_fini().
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 3d8d251992a13..f7a9d041f7f1c 100644
+> index 08a3d242c9194..d3658f5ac4e7a 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
 
 [ ... ]
 
-> @@ -1551,6 +1550,92 @@ static int xe_bo_move(struct ttm_buffer_object *tt=
-m_bo, bool evict,
-
-[ ... ]
-
-> +static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
-> +			struct ttm_tt *old_tt,
-> +			struct ttm_operation_ctx *ctx)
-> +{
-
-[ ... ]
-
-> +	/* TTM unmaps the new tt when it unpopulates it on failure. */
-> +	ret =3D xe_tt_map_sg(xe, ttm_bo->ttm);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-Can xe_tt_map_sg() double-map borrowed pages and corrupt live BO data
-when the other tt is later unmapped?
-
-ttm_bo_defrag() borrows unchanged struct page pointers from old_tt into
-the new tt, so xe_tt_map_sg() creates a second DMA_BIDIRECTIONAL mapping
-over those pages while old_xe_tt->sg is still mapped.  Since
-ttm_pool_defrag_disown() only clears tt->pages[], xe_tt->sg keeps them.
-
-When old_tt is later unpopulated asynchronously on bdev->wq (or new_tt on
-an error path), xe_ttm_tt_unpopulate() -> xe_tt_unmap_sg() calls
-dma_unmap_sgtable(..., DMA_BIDIRECTIONAL, 0) without
-DMA_ATTR_SKIP_CPU_SYNC.
-
-On SWIOTLB or non-coherent hosts on the sg path, userspace can write to a
-borrowed page after the copy fence signals but before bdev->wq unmaps
-old_tt.  The unsynced unmap then runs arch_sync_dma_for_cpu() and
-swiotlb_bounce(), overwriting live data or dropping dirty cache lines.
-
-[Severity: High]
-Does deferring old_xe_tt->sg unmapping to the defrag ghost BO allow
-borrowed pages to be freed before dma_unmap_sgtable() runs?
-
-After xe_bo_defrag() returns 0, ttm_bo_defrag() transfers ownership of
-borrowed pages to the new tt and hands old_tt to a resource-less ghost BO
-on bdev->wq via ttm_bo_defrag_release_old_tt().  The ghost BO does not
-pin the new tt or its borrowed pages:
-
-CPU0 (shrink / purge / move)      kworker (bdev->wq)
-----------------------------      ------------------
-                                  [copy fence signals]
-xe_bo_shrink()
-  ttm_tt_unpopulate(new_tt)
-    ttm_pool_free()  /* frees borrowed pages */
-                                  ttm_bo_delayed_delete(ghost)
-                                    xe_ttm_tt_unpopulate(old_tt)
-                                      xe_tt_unmap_sg()
-                                        <-- DMA use-after-free
-
-Because xe_tt_unmap_sg() calls dma_unmap_sgtable() with attrs 0, SWIOTLB
-bounce-back or non-coherent cache invalidation can corrupt freed or
-reallocated pages, and under IOMMU sg fallback those pages remain
-DMA-mapped until the delayed work runs.
-
-On PCI unbind, device_remove() -> xe_bo_pci_dev_remove_all() also frees
-the new tt's borrowed pages while skipping resource-less ghost BOs, and
-pci_dma_cleanup() tears down the default IOMMU domain before
-device_unbind_cleanup() flushes xe->ttm.wq in xe_bo_defrag_fini().
-
-[ ... ]
-
-> +	fence =3D xe_migrate_copy_defrag(migrate, bo, res, res, old_xe_tt->sg,
-> +				       need_ccs);
-> +	xe_pm_runtime_put(xe);
-> +	if (IS_ERR(fence))
-> +		return PTR_ERR(fence);
+> @@ -1550,9 +1551,24 @@ static void xe_bo_defrag_fini(void *arg)
+>  	 * ghost, which eviction at unbind can't find. With the worker disabled,
+>  	 * all such ghosts have already been queued for delayed destruction, so
+>  	 * flush it to tear down the old tt's DMA mappings before the device
+> -	 * goes away.
+> +	 * goes away, while the IOVA finalize scheduler can still signal the
+> +	 * fences it waits on.
+>  	 */
+>  	flush_workqueue(xe->ttm.wq);
 > +
-> +	dma_resv_add_fence(ttm_bo->base.resv, fence, DMA_RESV_USAGE_KERNEL);
-> +	dma_fence_put(fence);
+> +	if (xe->mem.defrag.iova_sched) {
+> +		/*
+> +		 * Every finalize job has run by now, but the scheduler may not
+> +		 * have freed the last ones yet. Nothing queues new jobs anymore
+> +		 * and the workqueue is private to the scheduler, so drain it
+> +		 * rather than tear the scheduler down with jobs pending.
+> +		 */
+> +		drain_workqueue(xe->mem.defrag.iova_wq);
+> +		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
+> +		xe->mem.defrag.iova_sched =3D NULL;
+> +		destroy_workqueue(xe->mem.defrag.iova_wq);
+> +		xe->mem.defrag.iova_wq =3D NULL;
+> +	}
+>  }
 
-[Severity: High]
-Can dma_resv_add_fence() here receive a dma_fence_array container from
-xe_migrate_copy_defrag()?
+[Severity: Medium]
+Can xe_bo_defrag_fini() race with an in-flight drm_sched_entity_wakeup()
+callback and free sched->sched_rq[0] while it is still dereferenced?
 
-Once follow-up commit "drm/xe: Skip self-copies for borrowed pages on
-defrag copies" skips borrowed pages in __xe_migrate_copy(), a pass that
-emits no copy job returns dma_resv_get_singleton() on bo->ttm.base.resv,
-which is a dma_fence_array whenever two or more fences are unsignaled.
+When a finalize job waits on an external GPU copy fence,
+drm_sched_entity_wakeup() clears entity->dependency before calling
+dma_fence_put() and drm_sched_wakeup(entity->rq->sched).  Because
+drm_sched_run_job_work() re-queues itself on iova_wq, it can observe
+entity->dependency =3D=3D NULL, run the finalize job, and unblock
+flush_workqueue(xe->ttm.wq) before drm_sched_entity_wakeup() returns:
 
-On integrated FlatCCS GPUs (such as Lunar Lake) on the non-IOVA path, a
-compressible >=3D 1 GiB BO has a trailing 2 MiB extra_pages chunk beyond
-xe_bo_size(bo).  When all data chunks are already at order 9 and only
-that trailing chunk is upgraded, both passes skip all data pages.
+CPU0                    CPU1                    CPU2
+drm_sched_entity_wakeup()
+  entity->dependency =3D NULL
+  dma_fence_put(f)
+                        drm_sched_run_job_work()
+                          pops & runs job
+                          signals finished fence
+                                                xe_bo_defrag_fini()
+                                                  flush_workqueue(...)
+                                                  drain_workqueue(...)
+                                                  xe_dep_scheduler_fini()
+                                                    drm_sched_fini()
+                                                      kfree(sched_rq[0])
+  drm_sched_wakeup(
+    entity->rq->sched)  <-- use-after-free
 
-Adding that container back into ttm_bo->base.resv triggers
-WARN_ON(dma_fence_is_container(fence)) here and again in
-ttm_bo_defrag_release_old_tt(), and a later dma_resv_get_singleton() can
-nest dma_fence_array containers and risk kernel stack corruption.
+drm_sched_fini() synchronously frees sched->sched_rq[0] without waiting
+for RCU, so entity->rq->sched dereferences freed memory.  If CPU0 reaches
+drm_sched_wakeup() earlier while drain_workqueue() or destroy_workqueue()
+is active, queuing work_run_job from the external fence-signaling context
+instead hits WARN_ONCE(!is_chained_work(wq)) in __queue_work().
 
-Unwrapping container fences before adding them, or avoiding returning a
-dma_fence_array to be re-added to the same dma_resv, would avoid this.
+Calling synchronize_rcu() after flush_workqueue(xe->ttm.wq) and before
+drain_workqueue(xe->mem.defrag.iova_wq) would ensure all in-flight
+drm_sched_entity_wakeup() callbacks, which run under
+dma_fence_lock_irqsave(), have finished before teardown proceeds.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211065042.9617=
-33-1-matthew.brost@intel.com?part=3D13
+33-1-matthew.brost@intel.com?part=3D23
