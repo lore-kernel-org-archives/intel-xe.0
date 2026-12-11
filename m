@@ -2,61 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83930606A33C
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E262606A338
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 06:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ltj024BR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GlTbw0xL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 30AA3112397;
-	Fri, 11 Dec 2026 06:51:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 261181126D6;
+	Fri, 11 Dec 2026 06:51:15 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C1991122E9;
- Fri, 11 Dec 2026 06:50:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C157112587;
+ Fri, 11 Dec 2026 06:51:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796971860; x=1828507860;
+ t=1796971864; x=1828507864;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=f4AbkHpc9OBBZWv27jU9NalPw57uZ50f3M4Cg3ej4sE=;
- b=Ltj024BRQvlMA2f2oC9hBWWDGBU2O4NGI+WKSYserepvuoNzXQXX7oCD
- SLL/MttN15iXarh4FpfgC9qyCBg4cOciDa3ywIqWORV194sKbkLGqgAm+
- PBjK8pE4rRiQtv7HhTObzBvYzrT6zMEYK5/OzWkX3fVGfqNnzFU+AUvbN
- yHvg4b/1hdAKJ90gAQr5zfvinM7su4W1jf5GuBZNzkNhPv36RmQowENoJ
- JDImyyWszYUg0gYxqzrEoP0jfAXELuTvXZyNNH7pn2Ng2pQMjBZktI2Mb
- k58olV1KCI0HbBKsmoMCBBBKxqtWZdoP/U2wL2gXRjpZKgas0yxMk0AzQ w==;
-X-CSE-ConnectionGUID: VnbTELCbRIqdB3x7wRzQrg==
-X-CSE-MsgGUID: DGMS75zDQJKfHVrxuaIc3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912726"
+ bh=yNBLDoc+wmwN7MW9OQofSVE3fmDqbbLrw7v0zaF+sHU=;
+ b=GlTbw0xLipZNKy6b1t+E5U3MEtCa8YqI5mouOf0zi5V7zhlRXv0XHlIV
+ H8ka0VfAys5wZQAPsK6ojfPaIHVF+sUklnbWYeroCKJcXJHiyWDlEGIsd
+ oV8TIDw0IHg7bFQTGfYYpf5L8unGpYbcf4q/y/4jLVHZYhETEK+YyCmPO
+ 271udN3yBV1iJYbj//J63KELiINWkYjeSe/SegQ9WgOBgTVjveSGWzYcO
+ whMksqpkOm940GNOCLiDnHtK3h/E/Mie7wXE8ZwDLx985ko+FMKzP39b6
+ nbTyJPXTwVSqXSs9S+xI0Rzf44e9C9L+6j8GPX1F3St3IQy5Zdskq6Q6l w==;
+X-CSE-ConnectionGUID: aAAsl0dbQQmdFNRuMd2N/Q==
+X-CSE-MsgGUID: a0mtf0uKRaGJjfxgMPxISg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912755"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912726"
+   d="scan'208";a="5912755"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 22:50:52 -0800
-X-CSE-ConnectionGUID: stlJlcYeSlKjQ7UVN7FS3A==
-X-CSE-MsgGUID: NbZYZjAlSdijTM1//lFyrA==
+ 10 Dec 2026 22:50:53 -0800
+X-CSE-ConnectionGUID: So13k8rYRyGh2PoAhhts4g==
+X-CSE-MsgGUID: KpEi/RGoRkWLE6Jshr5SaA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347222"
+   d="scan'208";a="16347231"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 22:50:52 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v8 06/29] drm/ttm/pool: Keep chunks self-aligned when resuming
- an interrupted restore
-Date: Thu, 10 Dec 2026 22:50:19 -0800
-Message-Id: <20261211065042.961733-7-matthew.brost@intel.com>
+Subject: [PATCH v8 09/29] drm/gpusvm: Add a DMA-mapping accounting callback
+Date: Thu, 10 Dec 2026 22:50:22 -0800
+Message-Id: <20261211065042.961733-10-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
 References: <20261211065042.961733-1-matthew.brost@intel.com>
@@ -82,72 +75,180 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__ttm_pool_alloc() fills a tt with a non-increasing order walk starting
-at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
-in the tt. ttm_pool_restore_and_alloc() however may be interrupted
-(e.g. -EINTR from ttm_pool_restore_commit()) and later resume
-__ttm_pool_alloc() at a non-zero offset. The walk then restarts at
-MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
-place a large chunk at an unaligned offset (e.g. an order-9 chunk at
-offset 256 after an order-8 fallback).
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-That is harmless today, but upcoming defragmentation support relies on
-chunks being self-aligned to borrow whole chunks from an old tt at the
-same offset. Cap the starting order by the alignment of the offset being
-resumed at, which keeps the invariant at negligible cost: at worst an
-interrupted restore misses a single larger order.
+Drivers that use the GPU SVM core to DMA-map system memory for GPU
+access may want to keep track of how many pages they have mapped, for
+example to expose statistics or to detect leaks. Doing this accounting
+in the driver around drm_gpusvm_get_pages() / drm_gpusvm_unmap_pages()
+is error prone: the number, order and kind of the dma_addr[] entries can
+change between map and unmap (migration, partial unmaps, the iova vs
+non-iova paths), which makes symmetric accounting hard to get right.
 
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
+Add an optional @dma_map_account callback to struct drm_gpusvm_ops and
+invoke it at the exact points where chunks are DMA-mapped (positive
+count) in drm_gpusvm_get_pages() and unmapped (negative count) in
+__drm_gpusvm_unmap_pages(), once per &drm_pagemap_addr entry or once for
+all chunks of a range folded to a single entry. Since the map error path
+and every unmap/free path funnel through __drm_gpusvm_unmap_pages() for
+the entries that were actually mapped, the accounting is symmetric by
+construction. The callback receives the full &drm_pagemap_addr so the
+driver can use the order and the proto field to distinguish system
+memory mappings from device interconnect mappings.
+
+The callback must also be usable by the core drm_gpusvm_pages-only API
+(mm == NULL), as used e.g. for userptr-style mappings. Relax
+drm_gpusvm_init() to allow such users to pass a restricted @ops that
+only implements the page-level hooks; the full-SVM hooks (@invalidate)
+and the chunk configuration must still be unset in that mode.
+
+v8:
+ - Reject notifier_alloc/notifier_free ops without an mm (Sashiko)
+ - Pass a signed chunk count rather than a sign, account a folded IOVA
+   range in one call (Sashiko)
+ - Document locking and context of dma_map_account() (Sashiko)
+
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/drm_gpusvm.c | 46 +++++++++++++++++++++++++++++-------
+ include/drm/drm_gpusvm.h     | 30 +++++++++++++++++++++++
+ 2 files changed, 67 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1b5bea248bc6..e12ec266c289 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -964,6 +964,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		.page_caching = tt->caching,
- 		.allow_pools = true,
- 	};
-+	pgoff_t off = tt->num_pages - alloc->remaining_pages;
-+	unsigned int start_order = MAX_PAGE_ORDER;
- 	gfp_t gfp_flags = GFP_USER;
- 	pgoff_t caching_divide;
- 	struct page *p;
-@@ -985,7 +987,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
+index de2fa2684e84..1d2688fafa15 100644
+--- a/drivers/gpu/drm/drm_gpusvm.c
++++ b/drivers/gpu/drm/drm_gpusvm.c
+@@ -503,8 +503,17 @@ int drm_gpusvm_init(struct drm_gpusvm *gpusvm,
+ 			return -EINVAL;
+ 		mmgrab(mm);
+ 	} else {
+-		/* No full SVM mode, only core drm_gpusvm_pages API. */
+-		if (ops || num_chunks || mm_range || notifier_size)
++		/*
++		 * No full SVM mode, only core drm_gpusvm_pages API. A
++		 * restricted @ops that only implements the page-level hooks
++		 * (e.g. @dma_map_account) is allowed; the full-SVM hooks must
++		 * not be set.
++		 */
++		if (num_chunks || mm_range || notifier_size)
++			return -EINVAL;
++		if (ops && (ops->notifier_alloc || ops->notifier_free ||
++			    ops->range_alloc || ops->range_free ||
++			    ops->invalidate))
+ 			return -EINVAL;
+ 	}
  
- 	it.gfp_flags = gfp_flags;
+@@ -1240,9 +1249,12 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 		struct drm_gpusvm_pages_flags flags = {
+ 			.__flags = svm_pages->flags.__flags,
+ 		};
++		bool contiguous;
+ 		const struct drm_pagemap_addr *addrs =
+-			drm_gpusvm_pages_first_dma(svm_pages, NULL);
++			drm_gpusvm_pages_first_dma(svm_pages, &contiguous);
+ 		bool use_iova = dma_use_iova(&svm_pages->state);
++		bool needs_account = gpusvm->ops &&
++			gpusvm->ops->dma_map_account;
  
--	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-+	/*
-+	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
-+	 * the order walk below is non-increasing, so that holds as long as it
-+	 * starts at an order @off is aligned to. @off is only non-zero when
-+	 * resuming an interrupted restore, which would otherwise restart at
-+	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
-+	 */
-+	if (off)
-+		start_order = min_t(unsigned int, start_order, __ffs(off));
+ 		/*
+ 		 * IOVA is reserved for the whole range but only the linked
+@@ -1260,14 +1272,21 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 
+ 		/*
+ 		 * With IOVA and no device page the unlink above tore every
+-		 * entry down, and that is also when the range may be folded
+-		 * to one entry, which must not be walked per entry. dpagemap
+-		 * is set before the first device_map(), so it is also right
+-		 * on the error path, where the flags are not published yet.
++		 * entry down, so the walk is only needed when the driver
++		 * accounts the mappings. A folded (inline) mapping has a
++		 * single entry describing the whole range, so it is handled in
++		 * one iteration covering all of its chunks rather than walked
++		 * per chunk. dpagemap is set before the first device_map(), so
++		 * it is also right on the error path, where the flags are not
++		 * published yet.
+ 		 */
+ 		for (i = 0, j = 0;
+-		     (!use_iova || dpagemap) && i < npages; j++) {
++		     (!use_iova || dpagemap || needs_account) && i < npages; j++) {
+ 			const struct drm_pagemap_addr *addr = &addrs[j];
++			unsigned long nr = 1;
 +
-+	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
- 	     alloc->remaining_pages;
- 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
- 		/* Acquire a page (pool / system) for this order. */
++			if (contiguous)
++				nr = max(npages >> addr->order, 1UL);
+ 
+ 			if (addr->proto == DRM_INTERCONNECT_SYSTEM) {
+ 				/*
+@@ -1283,7 +1302,12 @@ static void __drm_gpusvm_unmap_pages(struct drm_gpusvm *gpusvm,
+ 			} else if (dpagemap && dpagemap->ops->device_unmap)
+ 				dpagemap->ops->device_unmap(dpagemap,
+ 							    dev, addr);
+-			i += 1 << addr->order;
++
++			if (needs_account)
++				gpusvm->ops->dma_map_account(gpusvm, addr,
++							     -(long)nr);
++
++			i += nr << addr->order;
+ 		}
+ 
+ 		/* WRITE_ONCE pairs with READ_ONCE for opportunistic checks */
+@@ -1705,6 +1729,10 @@ static int drm_gpusvm_dma_map_pages(struct drm_gpusvm *gpusvm,
+ 				(addr, DRM_INTERCONNECT_SYSTEM, order,
+ 				 dma_dir);
+ 		}
++		if (gpusvm->ops && gpusvm->ops->dma_map_account)
++			gpusvm->ops->dma_map_account(gpusvm,
++						     &svm_pages->dma_addr[j],
++						     1);
+ 		i += 1 << order;
+ 		num_dma_mapped = i;
+ 		flags.has_dma_mapping = true;
+diff --git a/include/drm/drm_gpusvm.h b/include/drm/drm_gpusvm.h
+index b43432af5637..46170786e4f6 100644
+--- a/include/drm/drm_gpusvm.h
++++ b/include/drm/drm_gpusvm.h
+@@ -75,6 +75,36 @@ struct drm_gpusvm_ops {
+ 	void (*invalidate)(struct drm_gpusvm *gpusvm,
+ 			   struct drm_gpusvm_notifier *notifier,
+ 			   const struct mmu_notifier_range *mmu_range);
++
++	/**
++	 * @dma_map_account: Account a DMA-mapping change (optional)
++	 * @gpusvm: Pointer to the GPU SVM
++	 * @addr: The address descriptor of the first chunk being (un)mapped
++	 * @nr: Number of consecutive chunks of @addr->order starting at
++	 *      @addr->addr, positive when they have just been DMA-mapped,
++	 *      negative when they are being unmapped
++	 *
++	 * Called when chunks are DMA-mapped by drm_gpusvm_get_pages() (@nr > 0)
++	 * and when they are unmapped (@nr < 0), so the driver can keep
++	 * symmetric accounting of the pages it has mapped for GPU access. The
++	 * chunks accounted over all calls balance, the calls themselves need
++	 * not pair up: chunks mapped one call each may be unmapped by a single
++	 * call covering all of them. The @addr->proto field can be used to
++	 * distinguish system-memory mappings from device interconnect
++	 * mappings. May be provided in both full SVM mode and the core
++	 * drm_gpusvm_pages-only mode.
++	 *
++	 * Called with the GPU SVM notifier lock held: in read mode when
++	 * mapping and when unmapping outside of an MMU notifier, in write mode
++	 * when unmapping from an MMU notifier. Calls can therefore run
++	 * concurrently, so the driver must update its accounting atomically or
++	 * under its own lock. As the MMU notifier path runs in reclaim
++	 * context, the callback must not allocate memory, nor take a lock
++	 * under which memory is allocated or the notifier lock is taken.
++	 */
++	void (*dma_map_account)(struct drm_gpusvm *gpusvm,
++				const struct drm_pagemap_addr *addr,
++				long nr);
+ };
+ 
+ /**
 -- 
 2.34.1
 
