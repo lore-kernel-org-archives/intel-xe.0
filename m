@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7245606A327
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A666C606A31D
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gv8qGhpp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VHE3CQrA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47E2C113148;
-	Fri, 11 Dec 2026 01:58:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 688E0113146;
+	Fri, 11 Dec 2026 01:58:17 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD63711312F;
- Fri, 11 Dec 2026 01:57:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 12BA211312F;
+ Fri, 11 Dec 2026 01:58:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796954277; x=1828490277;
+ t=1796954283; x=1828490283;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=O+UuYYeJUCWt2xJF0glpcOctn4mefHRIP7EJeNMh8kI=;
- b=gv8qGhpp7GjksPd52T3+4NLvZcUfqJ18lMKFLfG673d50EiEKurnMhwF
- MOCQd2r72MI9PvfNScMezknvILQ5VN0duQmAsxlahPVcD02pnLYX1gLFa
- K4q5NcmEPTRPJlEcCa5RZzFMtHjkqEBTGlH+3PTOIrRs9KXL1417H+Arr
- hPpWYRQwaZRa2EAaXOVwOwloodvgKcpjn1nyEuGZ+wdtla34xduiVLZtO
- tTnL22Kjnk5kskbqlHyhWUMww78eKDZdb4W9ywcqzYMmUj05h9lUcF2vW
- CXTzokw6nbY8Fsn2N37sNXHx2oy3ldNcmNehBjtrcdFbZRvfPBajxDAa0 g==;
-X-CSE-ConnectionGUID: dx4mEUgPQcio98tLKRaV0w==
-X-CSE-MsgGUID: QqqioE8LRhKmKKYEei234w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958233"
+ bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
+ b=VHE3CQrAQeqhUneW8j/O71iYcPcCqJy0lNWnCRTySo1OsC2XuHgv42Ua
+ p+qxiIzkOn7oe21FJzbT9xrV3ejRBVq7f8G41O/NU7ufohf2GZ3CsdeTd
+ vPQnDkbiu0V0uIWwkXQjDHF1wNMoYkZo1CX1i0KKENQvT+4BS5bPGUQIq
+ ni5i9HhJi/hdUDEjgjOnv4j4ACgKeTwMDtXuooVYVKofTfU8q91YWQTDp
+ Xp8cVKPjXmmypk/B6eVI2SNIOpUVW/4aphTN/cVVDy0EUCjw2bPUgisTN
+ WwLwyOifUn8hC213wPUvovLcWiwZlNasc121ccQ8QtaEAxW1hlUZGDLpI A==;
+X-CSE-ConnectionGUID: ZqDzZZP3TVqLqASpa1q/Gw==
+X-CSE-MsgGUID: A5pyVTxsT46MspGu2FDbMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958288"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958233"
+   d="scan'208";a="5958288"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 17:57:37 -0800
-X-CSE-ConnectionGUID: O10bcZrPT/epEFjWRdqfKw==
-X-CSE-MsgGUID: avdXIxVPSHyTMD8UhgUO4g==
+ 10 Dec 2026 17:57:38 -0800
+X-CSE-ConnectionGUID: fKJGKaT1Syu0UityiwIedQ==
+X-CSE-MsgGUID: f5W1YHyBTpiCQzcWyrsRKA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228840"
+   d="scan'208";a="7228852"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:35 -0800
@@ -53,9 +53,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 16/30] drm/xe: Add defrag GT stats
-Date: Thu, 10 Dec 2026 17:57:14 -0800
-Message-Id: <20261211015728.724000-17-matthew.brost@intel.com>
+Subject: [PATCH v7 20/30] drm/xe: Add IOVA-based xe_res_cursor variant
+Date: Thu, 10 Dec 2026 17:57:18 -0800
+Message-Id: <20261211015728.724000-21-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -81,19 +81,20 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add observability for the page defragmentation worker.
+Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
+the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
+is described by a struct dma_iova_state and is a single contiguous IOVA
+range, so the cursor walks it as one segment.
 
-Introduce four primary-GT statistics counters: defrag_added_count
-(BOs queued onto the defrag list after being backed at a sub-optimal
-page order), defrag_success_count (BOs fully re-backed at the beneficial
-order), defrag_partial_success_count (BOs only partially re-backed at the
-beneficial order) defrag_failed_count (attempts that failed and left the
-BO on its original backing) and defrag_mb_moved. The
-ineligible/already-removed fast path is intentionally not counted as
-either success or failure.
+Add an is_iova flag to struct xe_res_cursor to distinguish this case.
+When set, xe_res_dma() returns the IOVA backing the current position
+(state->addr + cursor offset), xe_res_next() advances within the single
+contiguous segment, and xe_res_is_vram() returns false since IOVA
+mappings never point to same-device VRAM.
 
-v5:
- - Mention counter only valid on root GT in kernel doc (Niranjana)
+The flag is explicitly cleared in the existing xe_res_first(),
+xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
+values cannot leak into the new path.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -109,119 +110,124 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c             | 19 +++++++++++++++++++
- drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
- drivers/gpu/drm/xe/xe_gt_stats_types.h | 21 +++++++++++++++++++++
- 3 files changed, 45 insertions(+)
+ drivers/gpu/drm/xe/xe_res_cursor.h | 52 +++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 6a54fce8146e..434167275f16 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -28,6 +28,7 @@
- #include "xe_dma_buf.h"
- #include "xe_drm_client.h"
- #include "xe_ggtt.h"
-+#include "xe_gt_stats.h"
- #include "xe_map.h"
- #include "xe_migrate.h"
- #include "xe_mmio_gem.h"
-@@ -1428,6 +1429,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
- 		bool kick = list_empty(&xe->mem.defrag.list);
+diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
+index c3a037e5f34e..b3ff92b4d837 100644
+--- a/drivers/gpu/drm/xe/xe_res_cursor.h
++++ b/drivers/gpu/drm/xe/xe_res_cursor.h
+@@ -24,6 +24,7 @@
+ #ifndef _XE_RES_CURSOR_H_
+ #define _XE_RES_CURSOR_H_
  
- 		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
- 		if (kick)
- 			xe_bo_defrag_kick_locked(xe);
- 	}
-@@ -1559,6 +1562,19 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
++#include <linux/dma-mapping.h>
+ #include <linux/scatterlist.h>
  
- 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
- 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
-+
-+	if (*needs_more)
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-+				 1);
-+	else if (!ret)
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
-+
-+	if (!ret)
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
-+				 *consumed >> 20);
- 	xe_bo_unlock(bo);
- 	goto out;
- 
-@@ -1566,6 +1582,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	xe_bo_defrag_remove(bo);
- 	xe_bo_unlock(bo);
- out:
-+	if (ret)
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
- 	ttm_pool_prealloc_fini(pool, &pp);
- 	return ret;
- }
-diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
-index 2a40924660ee..5ab0a9fa09dc 100644
---- a/drivers/gpu/drm/xe/xe_gt_stats.c
-+++ b/drivers/gpu/drm/xe/xe_gt_stats.c
-@@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
- 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
- 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
- 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
-+	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
-+	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
-+	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
-+	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
-+	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
+ #include <drm/drm_pagemap.h>
+@@ -67,6 +68,12 @@ struct xe_res_cursor {
+ 	u64 dma_start;
+ 	/** @dma_seg_size: Size of the current DMA segment. */
+ 	u64 dma_seg_size;
++	/**
++	 * @is_iova: Whether the cursor walks a single contiguous IOVA
++	 * mapping described by a struct dma_iova_state. When true, the
++	 * DMA address is @dma_start + @start and never points to VRAM.
++	 */
++	bool is_iova;
  };
+ 
+ static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
+@@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
+ {
+ 	cur->sgl = NULL;
+ 	cur->dma_addr = NULL;
++	cur->is_iova = false;
+ 	if (!res)
+ 		goto fallback;
+ 
+@@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
+ 	cur->dma_addr = NULL;
+ 	cur->sgl = sg->sgl;
+ 	cur->mem_type = XE_PL_TT;
++	cur->is_iova = false;
+ 	__xe_res_sg_next(cur);
+ }
+ 
+@@ -256,6 +265,40 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
+ 	__xe_res_dma_next(cur);
+ 	cur->sgl = NULL;
+ 	cur->mem_type = XE_PL_TT;
++	cur->is_iova = false;
++}
++
++/**
++ * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
++ *
++ * @state: struct dma_iova_state describing a single contiguous IOVA mapping
++ * @start: Start of the range
++ * @size: Size of the range
++ * @cur: cursor object to initialize
++ *
++ * Start walking over the range of an allocation that was DMA mapped using the
++ * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
++ * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
++ * calls to xe_res_next() advance within that range and xe_res_dma() returns
++ * the IOVA backing the current position. xe_res_is_vram() always returns false
++ * for such a cursor.
++ */
++static inline void xe_res_first_iova(struct dma_iova_state *state,
++				     u64 start, u64 size,
++				     struct xe_res_cursor *cur)
++{
++	XE_WARN_ON(!state);
++	XE_WARN_ON(start + size > dma_iova_size(state));
++
++	cur->node = NULL;
++	cur->start = start;
++	cur->remaining = size;
++	cur->size = size;
++	cur->dma_addr = NULL;
++	cur->sgl = NULL;
++	cur->dma_start = state->addr;
++	cur->mem_type = XE_PL_TT;
++	cur->is_iova = true;
+ }
  
  /**
-diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-index 24abeb9f2137..41b32c502c3f 100644
---- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-@@ -137,6 +137,22 @@
-  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
-  *   aborted.
-  *
-+ * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
-+ *   page defragmentation list after being backed at a sub-optimal page order.
-+ *   Only valid on root GT.
-+ * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
-+ *   re-backed a buffer object at the beneficial page order. Only valid on root
-+ *   GT.
-+ * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
-+ *   partially re-backed a buffer object at the beneficial page order. Only
-+ *   valid on root GT.
-+ * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
-+ *   re-back a buffer object at the beneficial page order. Only valid on root
-+ *   GT.
-+ * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
-+ *   re-backing buffer objects at the beneficial page order. Chunks borrowed
-+ *   from the old backing for free are not counted. Only valid on root GT.
-+ *
-  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
-  *
-  * See Documentation/gpu/xe/xe_gt_stats.rst.
-@@ -203,6 +219,11 @@ enum xe_gt_stats_id {
- 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
- 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
- 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
- 	/* must be the last entry */
- 	__XE_GT_STATS_NUM_IDS,
- };
+@@ -284,6 +327,10 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+ 		return;
+ 	}
+ 
++	/* IOVA cursors are a single segment, fully consumed by the above. */
++	if (XE_WARN_ON(cur->is_iova))
++		return;
++
+ 	if (cur->dma_addr) {
+ 		cur->start += size;
+ 		__xe_res_dma_next(cur);
+@@ -335,7 +382,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+  */
+ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+ {
+-	if (cur->dma_addr)
++	if (cur->is_iova || cur->dma_addr)
+ 		return cur->dma_start + cur->start;
+ 	else if (cur->sgl)
+ 		return sg_dma_address(cur->sgl) + cur->start;
+@@ -352,6 +399,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+  */
+ static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
+ {
++	if (cur->is_iova)
++		return false;
++
+ 	if (cur->dma_addr)
+ 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
+ 
 -- 
 2.34.1
 
