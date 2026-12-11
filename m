@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6889606A682
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 02:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2637E606A31D
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 02:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6VZbWJ4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTz2F4zg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B035113182;
-	Fri, 11 Dec 2026 02:23:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BFB5C11316F;
- Fri, 11 Dec 2026 02:23:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E1BDC10ED01;
+	Fri, 11 Dec 2026 02:26:55 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D998B10EE07;
+ Fri, 11 Dec 2026 02:26:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8FEA84049C;
- Fri, 11 Dec 2026 02:23:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56E5B1F0092B;
- Fri, 11 Dec 2026 02:23:51 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 16E8560D5F;
+ Fri, 11 Dec 2026 02:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55291F0092B;
+ Fri, 11 Dec 2026 02:26:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955831;
- bh=eo1tGe/AMcl+DXTraMIWaH+Y2MWP8uB3apL005KSdno=;
+ s=k20260515; t=1796956008;
+ bh=/QRR+TqUuuS2jhFqlMySPnvmjDiH+VYDVo4SItnMjYE=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=L6VZbWJ4texNOra6eaHRFNDrpWQS8pmXJm/8WF5GYh9ACDAscyXq1msgEOrHIjAV7
- 7Y8za/qThXItrzgAH2DTVdlzRlg/qtKVh/m3HIfyR61rBa044VerhmiI3T/YB8gGQz
- 6ObjZoIL9huswrdyDG7Ivv3WFTZI18Rly2ZpzhVsqnpzZYvCxjDScOw7bzokRDFZ3r
- KQ9yXC0Vxhs5J1rY5xa1+7Z3T8zejBxupr+k64vocmgNAhDWO2VM9mcSLVK1JErGru
- 0o+01B2i4arGSP/QNy0UGmlgwDBrhrZBlstqS/Ruc3o11CODnVMMVq+46oIQP5oc52
- QMRlJGelfwTuQ==
-Message-ID: <sashiko-outbox-262368@kernel.org>
+ b=PTz2F4zgSXktNCGXKf2JVFTX4FGyunvICHmKSKvBD+ixx4w/3cdo38dWzHS0mpSpX
+ Dthatj7XXTFWkUXyy74rF/4QAh6AFv3T+HrgkEbUohIlNF2by8kA00dQuTtiwdj76b
+ XnsvU2gBGITrCpKY1sUpWQTSSZA5PXtPStmNm+OCy7ZQhdPzZcsogv+tQpveQe9pcZ
+ JWEINHmmflDc48/LBne5PrYNrMine3I53CU+1tPbToiuLb2/MFMszAzCkKQG4gVRnG
+ zpxLu0Dnh5M+oV6ySBBtgqo5m3kluVyHH9jyumSXgsreC7s7ilfVvw6LECCBNvVcXI
+ KFRHajx/mWVVw==
+Message-ID: <sashiko-outbox-262369@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 30/30] drm/xe: Make BO defrag tunables configurable
- via sysfs
+Subject: Re: [PATCH v7 25/30] drm/xe: Add packed copy-step IOVA mapping for
+ defrag
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-31-matthew.brost@intel.com>
+In-Reply-To: <20261211015728.724000-26-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-31-matthew.brost@intel.com>
+ <20261211015728.724000-26-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:23:50 +0000
+Date: Fri, 11 Dec 2026 02:26:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,68 +54,152 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: xe_bo_defrag_worker() ignores mode and suspend inside
-  per-BO loop
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/xe: xe_tt_map_iova_copy() over-reserves full-BO IOVA
+  range
+- [Medium] drm/xe: xe_tt_account_iova_pages() hammers global atomics per
+  folio
+- [Low] drm/xe: xe_tt_map_iova_copy() duplicates folio walk already in
+  copy->links
 --
 
-commit b44991598535899ca2206ee0ecdc803b7275c1eb
+commit 1b597bc5e55d123c14773dcec8f6a02a7ac32d0d
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/xe: Make BO defrag tunables configurable via sysfs
+drm/xe: Add packed copy-step IOVA mapping for defrag
 
-This commit exposes runtime sysfs tunables for BO defragmentation mode,
-per-run size limit, and worker intervals, and reports those values in the
-bo_defrag debugfs file.
+This commit adds helpers to diff a defragmented ttm_tt against the old
+ttm_tt, map only the changed pages contiguously at the front of an IOVA
+reservation for the GPU copy, and transfer the old IOVA reservation and
+accounting to the new ttm_tt.
 
 > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 1d632e3e8f82c..396e764438c18 100644
+> index eff723dad74ba..3d70c32feadac 100644
 > --- a/drivers/gpu/drm/xe/xe_bo.c
 > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -561,6 +561,31 @@ static void xe_tt_unaccount_iova(struct xe_device *x=
+e,
+>  		}
+>  	}
+>  }
+> +
+> +/*
+> + * xe_tt_account_iova_pages - account a tt's pages from a full folio walk
+> + * @xe: the xe device
+> + * @xe_tt: the xe_ttm_tt to account (its @iova_dma_pages must start zero=
+ed)
+> + *
+> + * Walk @xe_tt's pages one folio at a time (the same head-page order wal=
+k used
+> + * by xe_tt_map_iova()) and account each into xe->mem.dma_mapped_pages[]=
+ and
+> + * @xe_tt->iova_dma_pages[]. Used to (re)derive accounting that exactly =
+matches
+> + * the pages a tt is actually mapped with.
+> + */
+> +__maybe_unused
+> +static void xe_tt_account_iova_pages(struct xe_device *xe,
+> +				     struct xe_ttm_tt *xe_tt)
+> +{
+> +	struct ttm_tt *tt =3D &xe_tt->ttm;
+> +	unsigned long i =3D 0;
+> +
+> +	while (i < tt->num_pages) {
+> +		unsigned int order =3D ttm_pool_page_order_nodma(tt->pages[i]);
+> +
+> +		xe_tt_account_iova_add(xe, xe_tt, order);
+> +		i +=3D 1UL << order;
+> +	}
+> +}
+
+[Severity: Medium]
+Can xe_tt_account_iova_pages() accumulate counts locally per order before
+updating xe->mem.dma_mapped_pages[]?
+
+xe_tt_account_iova_add() executes a device-global atomic_long_add() on
+xe->mem.dma_mapped_pages[order] for every folio.  When xe_tt_iova_transfer()
+runs on each 32 MiB defrag slice of a 2 GiB order-0 BO under xe_bo_lock(bo),
+this performs hundreds of thousands of global atomic updates per slice.
+
+That extends the BO lock hold time and bounces cachelines adjacent to
+xe->mem.dma_mapped_pages_svm[] and xe->mem.defrag.lock.  Accumulating into
+xe_tt->iova_dma_pages[order] first and applying at most NR_PAGE_ORDERS
+atomic_long_add() calls (mirroring xe_tt_unaccount_iova()) avoids this.
 
 [ ... ]
 
-> @@ -2751,7 +2899,7 @@ static void xe_bo_defrag_worker(struct work_struct =
-*w)
->  	 * active work make progress; any remaining work is handled by a
->  	 * follow-up run scheduled below.
->  	 */
-> -	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
-> +	while (defrag_bytes < size_limit) {
->  		struct xe_bo *first, *bo;
->  		u64 consumed =3D 0;
->  		bool needs_more =3D false;
-> @@ -2762,7 +2910,8 @@ static void xe_bo_defrag_worker(struct work_struct =
-*w)
-> =20
->  			/* Progress, reset interval */
->  			if (defrag_bytes)
-> -				xe->mem.defrag.interval_ms =3D XE_BO_DEFRAG_INTERVAL_MS;
-> +				xe->mem.defrag.interval_ms =3D
-> +					xe->mem.defrag.interval_default_ms;
-> =20
->  			do {
->  				first =3D list_first_entry_or_null(&xe->mem.defrag.list,
+> +__maybe_unused
+> +static int xe_tt_map_iova_copy(struct xe_device *xe, struct ttm_tt *new_=
+tt,
+> +			       const struct xe_tt_iova_copy *copy)
+> +{
+> +	struct xe_ttm_tt *xe_tt =3D container_of(new_tt, struct xe_ttm_tt, ttm);
+> +	struct device *dev =3D xe->drm.dev;
+> +	size_t mapped =3D 0;
+> +	unsigned int r;
+> +	int ret;
+> +
+> +	xe_assert(xe, xe_tt->iova_eligible);
+> +	xe_assert(xe, !xe_tt->use_iova);
+> +	xe_assert(xe, !xe_tt->iova_linked);
+> +
+> +	if (!xe_tt_iova_reserve(xe, new_tt))
+> +		return -ENOMEM;
 
 [Severity: Medium]
-Should xe_bo_defrag_worker() check mem.defrag.mode and mem.defrag.suspended
-on each iteration of the budget loop?
+Does xe_tt_map_iova_copy() need to reserve a full-BO IOVA range via
+xe_tt_iova_reserve() when only copy->nr_changed pages are ever linked?
 
-Both xe_bo_defrag_set_mode() (leaving XE_BO_DEFRAG_MODE_ON) and
-xe_bo_defrag_suspend() block in cancel_delayed_work_sync().  Because the
-loop never checks those flags, the worker keeps dequeuing BOs up to
-size_limit (now up to 1 GiB) with __GFP_RETRY_MAYFAIL 2 MiB allocations.
+xe_tt_iova_reserve() calls dma_iova_try_alloc() for the full
+(size_t)tt->num_pages << PAGE_SHIFT range, leaving the tail unlinked until
+xe_tt_iova_transfer() replaces new_tt->iova with old_tt->iova.
 
-Breaking out under the existing xe->mem.defrag.lock critical section when
-mem.defrag.suspended is set or mem.defrag.mode !=3D XE_BO_DEFRAG_MODE_ON
-would let the worker exit after the current BO.
+Because alloc_iova_fast() requests power-of-two size-aligned ranges under
+iovad->iova_rbtree_lock, each 32 MiB defrag slice of a 3 GiB BO searches for
+a 4 GiB-aligned 3 GiB gap, causing avoidable -ENOMEM failures and per-CPU
+IOVA rcache flushes.
+
+Reserving only (size_t)copy->nr_changed << PAGE_SHIFT via
+dma_iova_try_alloc() matches the packed copy mapping without full-BO IOVA
+pressure.
+
+> +
+> +	for (r =3D 0; r < copy->nr_runs; r++) {
+> +		pgoff_t i =3D copy->runs[r].start;
+> +		pgoff_t end =3D i + copy->runs[r].count;
+> +
+> +		while (i < end) {
+> +			struct page *page =3D new_tt->pages[i];
+> +			unsigned int order =3D ttm_pool_page_order_nodma(page);
+> +			size_t len =3D PAGE_SIZE << order;
+> +
+> +			ret =3D dma_iova_link(dev, &xe_tt->iova,
+> +					    page_to_phys(page), mapped, len,
+> +					    DMA_BIDIRECTIONAL,
+> +					    DMA_ATTR_SKIP_CPU_SYNC);
+> +			if (ret)
+> +				goto err_unlink;
+> +
+> +			mapped +=3D len;
+> +			i +=3D 1UL << order;
+> +		}
+> +	}
+
+[Severity: Low]
+Can this loop iterate over copy->links instead of re-walking copy->runs and
+new_tt->pages[]?
+
+xe_tt_iova_store_run() already recorded each changed folio's phys address
+and len in copy->links[].  Iterating over copy->links[] directly avoids
+duplicating the folio walk and keeps both the copy-step mapping and finalize
+relink driven from the same array.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D30
+00-1-matthew.brost@intel.com?part=3D25
