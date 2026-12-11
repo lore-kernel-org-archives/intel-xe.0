@@ -2,57 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1774606A31D
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBA2606A327
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ECFD0rBa
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DyWw1Ir1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 68C76113137;
-	Fri, 11 Dec 2026 01:58:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA0F2113147;
+	Fri, 11 Dec 2026 01:58:19 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 53B66113147;
- Fri, 11 Dec 2026 01:58:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B2D2113122;
+ Fri, 11 Dec 2026 01:58:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796954293; x=1828490293;
+ t=1796954281; x=1828490281;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=QYSQy3Gy6U1OPGUWQnYMt/sH8gVvIvmUqJi8tU8ahCw=;
- b=ECFD0rBa94YX6FePcBDXiG+1DuXdaZqf15L014qoAy0bqeHjMjSnL+hi
- 5r93vc1cEQKV1P+wLrjoGmeSDrBjEZe1dZkMb3DIQQfYjjLYMqZLPulaP
- P9YSu+hKNHaDMEc/9pbO2CjrdPyDt3JsEbJv/19jaxKuAtTcz0+ydfVjy
- C8OsitcH7ruC1VCHaLp1bHYd8plycFnE6cQQlO405PS47u2sUQThHDMXx
- OaVvakAZZso93LiagS7aNFuyYEhiyZX0d4V3bh1UuX7vIeMCrEFLfIcRm
- pra8tOIpl2VuOBugxs53fhgVpnpG0UeRteW3DkwhziUsDyP4N4AZXpMf0 Q==;
-X-CSE-ConnectionGUID: AgoP0Mo1SRGqX5QdQgZdLQ==
-X-CSE-MsgGUID: uusZTUErTvKwCEBdswt12Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958321"
+ bh=vZj0bNhwlX4T1Vz1jqesJXOrfEZbuj8sj3cS2gDmQWs=;
+ b=DyWw1Ir1nCkAhElcJwTjPhGBB74cDWmvGNsWTPPJJQhVccktnfQcOggF
+ PQZxXc5KcsG9t57QaNGfak2cTHFdhxA+9L4awh2w40HRXGINhJgymP4+n
+ Hv/ANzerQJ+Mg9lEqRg3RSdAFE+pQkNvF5znQgxvEeXbCkQb8oCl9bBAf
+ JaIl3p+Fc/tmP3ND44H+j9nx8g6NYflPNNbLNPNOP63S7979FSRambs97
+ z5fP/huu17ly4y0nKLCdag24ymAffjqkUxORwj1bo5cAXDVjX0cZZ7Q7t
+ 8IGiSJSVEhCpIkPdis9rbXEvN/IN7CwzolDlitq1DuF0o4px83gGr1PD4 A==;
+X-CSE-ConnectionGUID: 9Mai2ajnQCWl3vIY7tW5+A==
+X-CSE-MsgGUID: Sa+M+QEqQfOOi7W5uLI9Ww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958264"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958321"
+   d="scan'208";a="5958264"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:38 -0800
-X-CSE-ConnectionGUID: 8WzsO8w+SKuP18JD43YEYQ==
-X-CSE-MsgGUID: IOBrFtvOSie0thVUwoe2mg==
+X-CSE-ConnectionGUID: orrx5UOFR8mamyJxYDQQbw==
+X-CSE-MsgGUID: oOgPvr2JRC6WFzaAaHs/Fw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228882"
+   d="scan'208";a="7228849"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 17:57:36 -0800
+ 10 Dec 2026 17:57:35 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
 Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Matthew Auld <matthew.auld@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 30/30] drm/xe: Make BO defrag tunables configurable via
- sysfs
-Date: Thu, 10 Dec 2026 17:57:28 -0800
-Message-Id: <20261211015728.724000-31-matthew.brost@intel.com>
+Subject: [PATCH v7 19/30] drm/xe: Add tracepoint for xe_gem_create_ioctl
+Date: Thu, 10 Dec 2026 17:57:17 -0800
+Message-Id: <20261211015728.724000-20-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -73,724 +76,140 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The BO defrag per-run size limit, default worker interval and maximum
-backed off worker interval are currently fixed at build time via
-Kconfig. Tuning them requires a rebuild, which makes experimenting with
-defrag behaviour on a running system painful.
+Add a xe_gem_create_ioctl tracepoint to help profile GEM creation, in
+particular the cost of populating a BO while holding the dma-resv lock
+versus the total IOCTL cost. This is useful for evaluating the
+out-of-lock preallocation path, which aims to shrink the time spent
+under the lock.
 
-Add defrag_size_limit, defrag_interval_ms and defrag_interval_max_ms
-device sysfs attributes, defaulting to the Kconfig values. Writes are
-validated against the Kconfig ranges, the size limit must be 2M aligned,
-and the default interval may not exceed the maximum interval. Lowering
-the size limit below 2M (compiling out defrag) remains a build time only
-decision, so the attributes are only exposed when defrag is supported.
+The tracepoint records the BO size, the requested placement mask, the
+CPU caching mode, the VM asid (0 when no VM is bound), the total time
+spent in the IOCTL, and the time spent under the dma-resv lock (the
+xe_validation_guard region where the lock is held).
 
-Also add a defrag_mode attribute to switch defrag at runtime for quick
-A/B comparisons. "on" (default) runs the worker with new allocations
-backing off reclaim at beneficial order. "off_backoff" stops the worker
-but keeps the reclaim backoff, isolating the cost of the worker itself.
-"off" stops the worker and makes new allocations take beneficial-order
-pages up front, as if defrag were not supported. BOs are still tracked
-in either off mode, so switching back on kicks the worker to upgrade any
-that remain sub-optimal.
-
-Report the runtime values in the bo_defrag debugfs entry.
-
-v6:
- - Add defrag_enabled to toggle defrag at runtime for A/B comparisons
-
-v7:
- - Replace defrag_enabled with tri-state defrag_mode (on, off_backoff,
-   off)
+The asid is captured at VM lookup time rather than at trace emission,
+since the VM reference is dropped before the tracepoint fires.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/Kconfig.profile   |   9 +-
- drivers/gpu/drm/xe/xe_bo.c           | 196 +++++++++++++++++++++++----
- drivers/gpu/drm/xe/xe_bo.h           |   7 +
- drivers/gpu/drm/xe/xe_device_sysfs.c | 166 +++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_device_types.h |  47 ++++++-
- 5 files changed, 398 insertions(+), 27 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c       | 16 ++++++++++++++++
+ drivers/gpu/drm/xe/xe_trace_bo.h | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
-index 32bc358e6968..ea46e34e3957 100644
---- a/drivers/gpu/drm/xe/Kconfig.profile
-+++ b/drivers/gpu/drm/xe/Kconfig.profile
-@@ -115,7 +115,9 @@ config DRM_XE_BO_DEFRAG_SIZE_LIMIT
- 	  number of BOs become eligible at once, processing them all in one
- 	  worker run would hold things up for a long, unbounded stretch.
- 	  Instead, cap the work done per run and requeue, spreading the defrag
--	  effort out over time.
-+	  effort out over time. This is the default; when defrag is enabled it
-+	  can be changed at runtime (2M to 1G) via the defrag_size_limit
-+	  device sysfs attribute.
- 
- config DRM_XE_BO_DEFRAG_INTERVAL_MS
- 	int "Default delay before defrag worker run (ms)"
-@@ -123,6 +125,8 @@ config DRM_XE_BO_DEFRAG_INTERVAL_MS
- 	range 1 1000
- 	help
- 	  Default delay before (re)running the defrag worker, in milliseconds.
-+	  Can be changed at runtime via the defrag_interval_ms device sysfs
-+	  attribute.
- 
- config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
- 	int "Upper bound for defrag worker interval (ms)"
-@@ -131,4 +135,5 @@ config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
- 	help
- 	  Upper bound for the (exponentially backed off) defrag worker interval,
- 	  in milliseconds, so repeated failures don't push the retry arbitrarily
--	  far out. 15000 ms = 15 seconds.
-+	  far out. 15000 ms = 15 seconds. Can be changed at runtime via the
-+	  defrag_interval_max_ms device sysfs attribute.
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 1d632e3e8f82..396e764438c1 100644
+index 6782ee379d5c..216d6c8fad1f 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -96,6 +96,15 @@
- #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
- #endif
+@@ -4529,6 +4529,10 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 	struct xe_bo *bo;
+ 	unsigned int bo_flags;
+ 	u32 handle;
++	ktime_t ioctl_start = ktime_get();
++	ktime_t lock_start = ktime_set(0, 0);
++	u64 lock_ns = 0;
++	u32 asid = 0;
+ 	int err;
  
-+/*
-+ * Bounds for the values tunable at runtime via sysfs. These match the bounds
-+ * for the Kconfig options in Kconfig.profile.
-+ */
-+#define XE_BO_DEFRAG_SIZE_LIMIT_MAX		SZ_1G
-+#define XE_BO_DEFRAG_INTERVAL_MS_MAX		1000
-+#define XE_BO_DEFRAG_INTERVAL_MAX_MS_MIN	100
-+#define XE_BO_DEFRAG_INTERVAL_MAX_MS_MAX	1000000
-+
- static void xe_bo_defrag_worker(struct work_struct *w);
- 
- const char *const xe_mem_type_to_name[TTM_NUM_MEM_TYPES]  = {
-@@ -1672,7 +1681,15 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
- 	return tt;
- }
- 
--static bool xe_bo_defrag_supported(struct xe_device *xe);
-+/*
-+ * Whether allocations should back off reclaim at beneficial order: only if
-+ * defrag is supported and the mode isn't %XE_BO_DEFRAG_MODE_OFF.
-+ */
-+static bool xe_bo_defrag_reclaim_backoff(struct xe_device *xe)
-+{
-+	return xe_bo_defrag_supported(xe) &&
-+		READ_ONCE(xe->mem.defrag.mode) != XE_BO_DEFRAG_MODE_OFF;
-+}
- 
- static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 			      struct ttm_operation_ctx *ctx)
-@@ -1690,11 +1707,11 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 		return 0;
- 
- 	/*
--	 * Back off reclaim at the beneficial order: the defrag worker upgrades
--	 * sub-optimal pages later, with the beneficial-order allocations done
--	 * outside of any lock.
-+	 * Back off reclaim at the beneficial order unless defrag is off: the
-+	 * defrag worker upgrades sub-optimal pages later, with the
-+	 * beneficial-order allocations done outside of any lock.
- 	 */
--	ctx->beneficial_reclaim_backoff = xe_bo_defrag_supported(xe);
-+	ctx->beneficial_reclaim_backoff = xe_bo_defrag_reclaim_backoff(xe);
- 
- 	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
- 		err = ttm_tt_restore(ttm_dev, tt, ctx);
-@@ -2233,7 +2250,11 @@ int xe_bo_defrag_init_early(struct xe_device *xe)
- 
- 	spin_lock_init(&xe->mem.defrag.lock);
- 	INIT_LIST_HEAD(&xe->mem.defrag.list);
-+	xe->mem.defrag.size_limit = XE_BO_DEFRAG_SIZE_LIMIT;
-+	xe->mem.defrag.interval_default_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	xe->mem.defrag.interval_max_ms = XE_BO_DEFRAG_INTERVAL_MAX_MS;
- 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	xe->mem.defrag.mode = XE_BO_DEFRAG_MODE_ON;
- 	INIT_DELAYED_WORK(&xe->mem.defrag.worker, xe_bo_defrag_worker);
- 
- 	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini_early, xe);
-@@ -2283,7 +2304,8 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
- 	lockdep_assert_held(&xe->mem.defrag.lock);
- 	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
- 
--	if (xe->mem.defrag.suspended)
-+	if (xe->mem.defrag.suspended ||
-+	    xe->mem.defrag.mode != XE_BO_DEFRAG_MODE_ON)
- 		return;
- 
- 	delay = msecs_to_jiffies(xe->mem.defrag.interval_ms);
-@@ -2302,7 +2324,7 @@ static void xe_bo_defrag_kick_locked(struct xe_device *xe)
- 	if (list_empty(&xe->mem.defrag.list))
- 		return;
- 
--	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	xe->mem.defrag.interval_ms = xe->mem.defrag.interval_default_ms;
- 	xe_bo_defrag_schedule_locked(xe, true);
- }
- 
-@@ -2356,11 +2378,14 @@ void xe_bo_defrag_kick(struct xe_device *xe)
- 	xe_bo_defrag_kick_locked(xe);
- }
- 
--/*
-+/**
-  * xe_bo_defrag_supported() - Whether background defragmentation is usable
-  * @xe: xe device instance
-  *
-- * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
-+ * Defragmentation is not supported if the default size limit
-+ * (CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT) is less than 2M. The runtime size limit
-+ * can't be lowered below 2M, so it can't change whether defragmentation is
-+ * supported.
-  *
-  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
-  * platform that requires CCS save/restore this interacts badly with CCS
-@@ -2369,12 +2394,129 @@ void xe_bo_defrag_kick(struct xe_device *xe)
-  * backoff that assumes a later in-place upgrade. This is a static platform
-  * check so the answer can't change during probe, after BOs have been
-  * allocated or tracked.
-+ *
-+ * Return: true if background defragmentation is supported, false otherwise.
-  */
--static bool xe_bo_defrag_supported(struct xe_device *xe)
-+bool xe_bo_defrag_supported(struct xe_device *xe)
- {
- 	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
- }
- 
-+const char *const xe_bo_defrag_mode_names[XE_BO_DEFRAG_MODE_COUNT] = {
-+	[XE_BO_DEFRAG_MODE_ON] = "on",
-+	[XE_BO_DEFRAG_MODE_OFF_BACKOFF] = "off_backoff",
-+	[XE_BO_DEFRAG_MODE_OFF] = "off",
-+};
-+
-+/**
-+ * xe_bo_defrag_set_mode() - Change the defragmentation mode at runtime
-+ * @xe: xe device instance
-+ * @mode: New defragmentation mode
-+ *
-+ * Intended for quick A/B comparisons. Leaving %XE_BO_DEFRAG_MODE_ON stops the
-+ * defrag worker (waiting for a running instance to finish).
-+ * %XE_BO_DEFRAG_MODE_OFF_BACKOFF keeps allocations backing off reclaim at
-+ * beneficial order, isolating the cost of the worker itself, while
-+ * %XE_BO_DEFRAG_MODE_OFF makes them take beneficial-order pages up front, as if
-+ * defragmentation were not supported. BOs are still tracked in either off mode,
-+ * so switching back on kicks the worker to upgrade any that remain sub-optimal.
-+ */
-+void xe_bo_defrag_set_mode(struct xe_device *xe, enum xe_bo_defrag_mode mode)
-+{
-+	scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+		WRITE_ONCE(xe->mem.defrag.mode, mode);
-+		if (mode == XE_BO_DEFRAG_MODE_ON)
-+			xe_bo_defrag_kick_locked(xe);
-+	}
-+
-+	if (mode == XE_BO_DEFRAG_MODE_ON)
-+		return;
-+
-+	cancel_delayed_work_sync(&xe->mem.defrag.worker);
-+
-+	/* A racing switch to on may have had its kick cancelled above. */
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+	if (xe->mem.defrag.mode == XE_BO_DEFRAG_MODE_ON)
-+		xe_bo_defrag_kick_locked(xe);
-+}
-+
-+/**
-+ * xe_bo_defrag_set_size_limit() - Set the defrag worker per-run byte budget
-+ * @xe: xe device instance
-+ * @size_limit: New maximum number of bytes to defrag per worker run
-+ *
-+ * Takes effect from the next worker run.
-+ *
-+ * Return: 0 on success, -EINVAL if @size_limit is out of range or not 2M
-+ * aligned.
-+ */
-+int xe_bo_defrag_set_size_limit(struct xe_device *xe, u64 size_limit)
-+{
-+	if (size_limit < SZ_2M || size_limit > XE_BO_DEFRAG_SIZE_LIMIT_MAX ||
-+	    !IS_ALIGNED(size_limit, SZ_2M))
-+		return -EINVAL;
-+
-+	WRITE_ONCE(xe->mem.defrag.size_limit, size_limit);
-+
-+	return 0;
-+}
-+
-+/**
-+ * xe_bo_defrag_set_interval_ms() - Set the default defrag worker interval
-+ * @xe: xe device instance
-+ * @interval_ms: New default delay before (re)running the defrag worker
-+ *
-+ * The new value is used the next time the worker interval is reset, i.e. on
-+ * forward progress or when the defrag list transitions to non-empty.
-+ *
-+ * Return: 0 on success, -EINVAL if @interval_ms is out of range or exceeds
-+ * the maximum interval.
-+ */
-+int xe_bo_defrag_set_interval_ms(struct xe_device *xe, unsigned int interval_ms)
-+{
-+	if (!interval_ms || interval_ms > XE_BO_DEFRAG_INTERVAL_MS_MAX)
-+		return -EINVAL;
-+
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+
-+	if (interval_ms > xe->mem.defrag.interval_max_ms)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(xe->mem.defrag.interval_default_ms, interval_ms);
-+
-+	return 0;
-+}
-+
-+/**
-+ * xe_bo_defrag_set_interval_max_ms() - Set the maximum defrag worker interval
-+ * @xe: xe device instance
-+ * @interval_max_ms: New upper bound for the backed off worker interval
-+ *
-+ * The current interval is clamped to the new maximum, taking effect the next
-+ * time the worker is scheduled.
-+ *
-+ * Return: 0 on success, -EINVAL if @interval_max_ms is out of range or is
-+ * less than the default interval.
-+ */
-+int xe_bo_defrag_set_interval_max_ms(struct xe_device *xe,
-+				     unsigned int interval_max_ms)
-+{
-+	if (interval_max_ms < XE_BO_DEFRAG_INTERVAL_MAX_MS_MIN ||
-+	    interval_max_ms > XE_BO_DEFRAG_INTERVAL_MAX_MS_MAX)
-+		return -EINVAL;
-+
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+
-+	if (interval_max_ms < xe->mem.defrag.interval_default_ms)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(xe->mem.defrag.interval_max_ms, interval_max_ms);
-+	xe->mem.defrag.interval_ms = min(xe->mem.defrag.interval_ms,
-+					 interval_max_ms);
-+
-+	return 0;
-+}
-+
- static bool xe_bo_needs_defrag(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-@@ -2494,7 +2636,7 @@ int xe_bo_defrag_print(struct xe_device *xe, struct drm_printer *p)
- 	struct delayed_work *dwork = &xe->mem.defrag.worker;
- 	u64 total_size = 0, total_subopt = 0;
- 	unsigned int count = 0, nr = 0, i;
--	unsigned int interval_ms;
-+	unsigned int interval_ms, interval_default_ms, interval_max_ms;
- 	struct xe_bo **bos, *bo;
- 	int err = 0;
- 
-@@ -2505,15 +2647,20 @@ int xe_bo_defrag_print(struct xe_device *xe, struct drm_printer *p)
- 
- 	scoped_guard(spinlock, &xe->mem.defrag.lock) {
- 		interval_ms = xe->mem.defrag.interval_ms;
-+		interval_default_ms = xe->mem.defrag.interval_default_ms;
-+		interval_max_ms = xe->mem.defrag.interval_max_ms;
- 		list_for_each_entry(bo, &xe->mem.defrag.list, defrag_link)
- 			count++;
+ 	if (XE_IOCTL_DBG(xe, args->pad[0] || args->pad[1] || args->pad[2]) ||
+@@ -4607,6 +4611,7 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 		vm = xe_vm_lookup(xef, args->vm_id);
+ 		if (XE_IOCTL_DBG(xe, !vm))
+ 			return -ENOENT;
++		asid = vm->usm.asid;
  	}
  
-+	drm_printf(p, "mode: %s\n",
-+		   xe_bo_defrag_mode_names[READ_ONCE(xe->mem.defrag.mode)]);
- 	drm_printf(p, "beneficial_order: %u\n",
- 		   ttm_pool_prealloc_order(&xe->ttm.pool));
--	drm_printf(p, "size_limit: %llu\n", (u64)XE_BO_DEFRAG_SIZE_LIMIT);
-+	drm_printf(p, "size_limit: %llu\n",
-+		   READ_ONCE(xe->mem.defrag.size_limit));
- 	drm_printf(p, "interval_ms: %u (default %u, max %u)\n", interval_ms,
--		   XE_BO_DEFRAG_INTERVAL_MS, XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+		   interval_default_ms, interval_max_ms);
- 	if (delayed_work_pending(dwork)) {
- 		long delay = (long)(READ_ONCE(dwork->timer.expires) - jiffies);
- 
-@@ -2700,6 +2847,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 	struct delayed_work *dwork = to_delayed_work(w);
- 	struct xe_device *xe =
- 		container_of(dwork, struct xe_device, mem.defrag.worker);
-+	u64 size_limit = READ_ONCE(xe->mem.defrag.size_limit);
- 	u64 defrag_bytes = 0;
- 	bool requeue = false;
- 	int idx;
-@@ -2733,14 +2881,14 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 
- 			xe->mem.defrag.interval_ms =
- 				min(xe->mem.defrag.interval_ms * 2,
--				    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+				    xe->mem.defrag.interval_max_ms);
- 			xe_bo_defrag_schedule_locked(xe, false);
+ 	err = 0;
+@@ -4618,6 +4623,10 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			if (err)
+ 				break;
  		}
- 		goto out;
++
++		if (lock_start == ktime_set(0, 0))
++			lock_start = ktime_get();
++
+ 		bo = xe_bo_create_user(xe, vm, args->size, args->cpu_caching,
+ 				       bo_flags, &exec);
+ 		drm_exec_retry_on_contention(&exec);
+@@ -4627,6 +4636,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			break;
+ 		}
  	}
++	if (lock_start != ktime_set(0, 0))
++		lock_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
+ 	if (err)
+ 		goto out_vm;
  
- 	/*
--	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
-+	 * Process at most @mem.defrag.size_limit bytes of newly (re)allocated
- 	 * backing per run rather than draining the whole list in one go. Only
- 	 * the pages a move actually reallocates are charged - pages harvested
- 	 * (borrowed) from the old backing are free and do not count - so the
-@@ -2751,7 +2899,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 	 * active work make progress; any remaining work is handled by a
- 	 * follow-up run scheduled below.
- 	 */
--	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
-+	while (defrag_bytes < size_limit) {
- 		struct xe_bo *first, *bo;
- 		u64 consumed = 0;
- 		bool needs_more = false;
-@@ -2762,7 +2910,8 @@ static void xe_bo_defrag_worker(struct work_struct *w)
+@@ -4657,6 +4668,11 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 	if (vm)
+ 		xe_vm_put(vm);
  
- 			/* Progress, reset interval */
- 			if (defrag_bytes)
--				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+				xe->mem.defrag.interval_ms =
-+					xe->mem.defrag.interval_default_ms;
++	trace_xe_gem_create_ioctl(xe, args->size, args->placement,
++				  args->cpu_caching, asid,
++				  ktime_us_delta(ktime_get(), ioctl_start),
++				  div_u64(lock_ns, 1000));
++
+ 	return err;
+ }
  
- 			do {
- 				first = list_first_entry_or_null(&xe->mem.defrag.list,
-@@ -2785,7 +2934,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 		 * beneficial harvests, so each run only spends budget on new
- 		 * forward progress.
- 		 */
--		ret = xe_bo_defrag_one(xe, bo, XE_BO_DEFRAG_SIZE_LIMIT - defrag_bytes,
-+		ret = xe_bo_defrag_one(xe, bo, size_limit - defrag_bytes,
- 				       &consumed, &needs_more);
- 		defrag_bytes += consumed;
+diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
+index d3c06fd4c7dd..6b3070c1467c 100644
+--- a/drivers/gpu/drm/xe/xe_trace_bo.h
++++ b/drivers/gpu/drm/xe/xe_trace_bo.h
+@@ -142,6 +142,35 @@ TRACE_EVENT(xe_bo_defrag_one,
+ 		      __entry->ret)
+ );
  
-@@ -2799,10 +2948,11 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 					 */
- 					xe->mem.defrag.interval_ms =
- 						min(xe->mem.defrag.interval_ms * 2,
--						    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+						    xe->mem.defrag.interval_max_ms);
- 				else
- 					/* Progress, reset interval */
--					xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+					xe->mem.defrag.interval_ms =
-+						xe->mem.defrag.interval_default_ms;
- 			}
- 
- 			xe_bo_put(bo);
-@@ -2817,7 +2967,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 	 * Decide whether to reschedule:
- 	 *
- 	 *  - The loop hit its per-run limit (defrag_bytes >=
--	 *    XE_BO_DEFRAG_SIZE_LIMIT): we stopped early to spread the work out,
-+	 *    size_limit): we stopped early to spread the work out,
- 	 *    so requeue at the default interval (reset here since this run made
- 	 *    progress) whenever the list still has entries.
- 	 *
-@@ -2827,10 +2977,10 @@ static void xe_bo_defrag_worker(struct work_struct *w)
- 	 *  - The loop drained the list (broke on the empty list): nothing left to
- 	 *    do, so stop scheduling. A fresh enqueue will kick the worker again.
- 	 */
--	if (defrag_bytes >= XE_BO_DEFRAG_SIZE_LIMIT) {
-+	if (defrag_bytes >= size_limit) {
- 		guard(spinlock)(&xe->mem.defrag.lock);
- 
--		xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+		xe->mem.defrag.interval_ms = xe->mem.defrag.interval_default_ms;
- 		if (!list_empty(&xe->mem.defrag.list))
- 			xe_bo_defrag_schedule_locked(xe, false);
- 	} else if (requeue) {
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index aae79246de36..bc890985c5d4 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -237,6 +237,13 @@ int xe_bo_defrag_init(struct xe_device *xe);
- void xe_bo_defrag_suspend(struct xe_device *xe);
- void xe_bo_defrag_resume(struct xe_device *xe);
- void xe_bo_defrag_kick(struct xe_device *xe);
-+bool xe_bo_defrag_supported(struct xe_device *xe);
-+extern const char *const xe_bo_defrag_mode_names[XE_BO_DEFRAG_MODE_COUNT];
-+void xe_bo_defrag_set_mode(struct xe_device *xe, enum xe_bo_defrag_mode mode);
-+int xe_bo_defrag_set_size_limit(struct xe_device *xe, u64 size_limit);
-+int xe_bo_defrag_set_interval_ms(struct xe_device *xe, unsigned int interval_ms);
-+int xe_bo_defrag_set_interval_max_ms(struct xe_device *xe,
-+				     unsigned int interval_max_ms);
- int xe_bo_defrag_print(struct xe_device *xe, struct drm_printer *p);
- int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
- 		   struct drm_exec *exec);
-diff --git a/drivers/gpu/drm/xe/xe_device_sysfs.c b/drivers/gpu/drm/xe/xe_device_sysfs.c
-index 29bdb6f08ae7..36a181db91ce 100644
---- a/drivers/gpu/drm/xe/xe_device_sysfs.c
-+++ b/drivers/gpu/drm/xe/xe_device_sysfs.c
-@@ -11,6 +11,7 @@
- #include <linux/sysfs.h>
- 
- #include "regs/xe_regs.h"
-+#include "xe_bo.h"
- #include "xe_device.h"
- #include "xe_device_sysfs.h"
- #include "xe_mmio.h"
-@@ -61,6 +62,33 @@
-  * back it up. BOs evicted to system memory are never protected. Defaults to
-  * CONFIG_DRM_XE_SHRINKER_MIN_AGE_MS, 0 disables. This applies at every
-  * reclaim priority, so a non-zero value can lead to OOM.
-+ *
-+ * defrag_mode - Report/change the BO defragmentation mode at runtime, for
-+ * quick A/B comparisons. Reading lists all modes with the current one in
-+ * brackets. "on" (default) runs the defragmentation worker and lets new
-+ * allocations back off reclaim at beneficial order, leaving the upgrade to the
-+ * worker. "off_backoff" stops the worker but keeps the reclaim backoff. "off"
-+ * stops the worker and makes new allocations take beneficial-order pages up
-+ * front, as if defragmentation were not supported. Exposed only if BO
-+ * defragmentation is supported.
-+ *
-+ * defrag_size_limit - Report/change the maximum number of bytes the BO
-+ * defragmentation worker reallocates per run. Valid values are 2M aligned,
-+ * 2M to 1G.
-+ * Defaults to CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT. Exposed only if BO
-+ * defragmentation is supported.
-+ *
-+ * defrag_interval_ms - Report/change the default delay, in milliseconds,
-+ * before (re)running the BO defragmentation worker. Valid values are 1 to
-+ * 1000 and must not exceed defrag_interval_max_ms. Defaults to
-+ * CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS. Exposed only if BO defragmentation is
-+ * supported.
-+ *
-+ * defrag_interval_max_ms - Report/change the upper bound, in milliseconds, of
-+ * the exponentially backed off BO defragmentation worker interval. Valid
-+ * values are 100 to 1000000 and must not be less than defrag_interval_ms.
-+ * Defaults to CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS. Exposed only if BO
-+ * defragmentation is supported.
-  */
- 
- static ssize_t
-@@ -485,6 +513,138 @@ static const struct attribute_group userptr_attr_group = {
- 	.attrs = userptr_attrs,
- };
- 
-+static ssize_t
-+defrag_mode_show(struct device *dev, struct device_attribute *attr, char *buf)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+	enum xe_bo_defrag_mode cur = READ_ONCE(xe->mem.defrag.mode);
-+	int i, len = 0;
++TRACE_EVENT(xe_gem_create_ioctl,
++	    TP_PROTO(struct xe_device *xe, u64 size, u32 placement,
++		     u16 caching, u32 asid, u64 ioctl_us, u64 lock_us),
++	    TP_ARGS(xe, size, placement, caching, asid, ioctl_us, lock_us),
 +
-+	for (i = 0; i < XE_BO_DEFRAG_MODE_COUNT; i++)
-+		len += sysfs_emit_at(buf, len, i == cur ? "[%s] " : "%s ",
-+				     xe_bo_defrag_mode_names[i]);
-+	buf[len - 1] = '\n';
++	    TP_STRUCT__entry(__string(dev, dev_name(xe->drm.dev))
++		     __field(u64, size)
++		     __field(u32, placement)
++		     __field(u16, caching)
++		     __field(u32, asid)
++		     __field(u64, ioctl_us)
++		     __field(u64, lock_us)
++		     ),
 +
-+	return len;
-+}
++	    TP_fast_assign(__assign_str(dev);
++		   __entry->size = size;
++		   __entry->placement = placement;
++		   __entry->caching = caching;
++		   __entry->asid = asid;
++		   __entry->ioctl_us = ioctl_us;
++		   __entry->lock_us = lock_us;
++		   ),
 +
-+static ssize_t
-+defrag_mode_store(struct device *dev, struct device_attribute *attr,
-+		  const char *buf, size_t count)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+	int mode;
++	    TP_printk("dev=%s, size=%llu, placement=0x%x, caching=%u, asid=%u, ioctl_us=%llu, lock_us=%llu",
++		      __get_str(dev), __entry->size, __entry->placement,
++		      __entry->caching, __entry->asid, __entry->ioctl_us,
++		      __entry->lock_us)
++);
 +
-+	mode = __sysfs_match_string(xe_bo_defrag_mode_names,
-+				    XE_BO_DEFRAG_MODE_COUNT, buf);
-+	if (mode < 0)
-+		return mode;
-+
-+	xe_bo_defrag_set_mode(xe, mode);
-+
-+	return count;
-+}
-+
-+static DEVICE_ATTR_RW(defrag_mode);
-+
-+static ssize_t
-+defrag_size_limit_show(struct device *dev, struct device_attribute *attr,
-+		       char *buf)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+
-+	return sysfs_emit(buf, "%llu\n", READ_ONCE(xe->mem.defrag.size_limit));
-+}
-+
-+static ssize_t
-+defrag_size_limit_store(struct device *dev, struct device_attribute *attr,
-+			const char *buf, size_t count)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+	u64 size_limit;
-+	int ret;
-+
-+	ret = kstrtou64(buf, 0, &size_limit);
-+	if (ret)
-+		return ret;
-+
-+	ret = xe_bo_defrag_set_size_limit(xe, size_limit);
-+
-+	return ret ?: count;
-+}
-+
-+static DEVICE_ATTR_RW(defrag_size_limit);
-+
-+static ssize_t
-+defrag_interval_ms_show(struct device *dev, struct device_attribute *attr,
-+			char *buf)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+
-+	return sysfs_emit(buf, "%u\n",
-+			  READ_ONCE(xe->mem.defrag.interval_default_ms));
-+}
-+
-+static ssize_t
-+defrag_interval_ms_store(struct device *dev, struct device_attribute *attr,
-+			 const char *buf, size_t count)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+	unsigned int interval_ms;
-+	int ret;
-+
-+	ret = kstrtouint(buf, 0, &interval_ms);
-+	if (ret)
-+		return ret;
-+
-+	ret = xe_bo_defrag_set_interval_ms(xe, interval_ms);
-+
-+	return ret ?: count;
-+}
-+
-+static DEVICE_ATTR_RW(defrag_interval_ms);
-+
-+static ssize_t
-+defrag_interval_max_ms_show(struct device *dev, struct device_attribute *attr,
-+			    char *buf)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+
-+	return sysfs_emit(buf, "%u\n",
-+			  READ_ONCE(xe->mem.defrag.interval_max_ms));
-+}
-+
-+static ssize_t
-+defrag_interval_max_ms_store(struct device *dev, struct device_attribute *attr,
-+			     const char *buf, size_t count)
-+{
-+	struct xe_device *xe = pdev_to_xe_device(to_pci_dev(dev));
-+	unsigned int interval_max_ms;
-+	int ret;
-+
-+	ret = kstrtouint(buf, 0, &interval_max_ms);
-+	if (ret)
-+		return ret;
-+
-+	ret = xe_bo_defrag_set_interval_max_ms(xe, interval_max_ms);
-+
-+	return ret ?: count;
-+}
-+
-+static DEVICE_ATTR_RW(defrag_interval_max_ms);
-+
-+static struct attribute *defrag_attrs[] = {
-+	&dev_attr_defrag_mode.attr,
-+	&dev_attr_defrag_size_limit.attr,
-+	&dev_attr_defrag_interval_ms.attr,
-+	&dev_attr_defrag_interval_max_ms.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group defrag_attr_group = {
-+	.attrs = defrag_attrs,
-+};
-+
- int xe_device_sysfs_init(struct xe_device *xe)
- {
- 	struct device *dev = xe->drm.dev;
-@@ -498,6 +658,12 @@ int xe_device_sysfs_init(struct xe_device *xe)
- 	if (ret)
- 		return ret;
- 
-+	if (xe_bo_defrag_supported(xe)) {
-+		ret = devm_device_add_group(dev, &defrag_attr_group);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (xe->d3cold.capable) {
- 		ret = devm_device_add_group(dev, &vram_attr_group);
- 		if (ret)
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 55c7ee6ab09f..d9820177967d 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -91,6 +91,23 @@ enum xe_page_size_alloc_ctrl_mode {
- 
- #define XE_MAX_ASID	(BIT(20))
- 
-+/**
-+ * enum xe_bo_defrag_mode - Runtime BO defragmentation mode
-+ * @XE_BO_DEFRAG_MODE_ON: Defrag worker runs; allocations back off reclaim at
-+ * beneficial order and leave the upgrade to the worker. Default.
-+ * @XE_BO_DEFRAG_MODE_OFF_BACKOFF: Defrag worker stopped; allocations still back
-+ * off reclaim at beneficial order, so sub-optimal backing is never upgraded.
-+ * @XE_BO_DEFRAG_MODE_OFF: Defrag worker stopped; allocations take
-+ * beneficial-order pages up front, as if defrag were not supported.
-+ * @XE_BO_DEFRAG_MODE_COUNT: Number of modes.
-+ */
-+enum xe_bo_defrag_mode {
-+	XE_BO_DEFRAG_MODE_ON,
-+	XE_BO_DEFRAG_MODE_OFF_BACKOFF,
-+	XE_BO_DEFRAG_MODE_OFF,
-+	XE_BO_DEFRAG_MODE_COUNT,
-+};
-+
- /**
-  * struct xe_device - Top level struct of Xe device
-  */
-@@ -349,10 +366,36 @@ struct xe_device {
- 			 */
- 			struct delayed_work worker;
- 			/**
--			 * @mem.defrag.interval_ms: Reschedule interval for
--			 * @mem.defrag.worker, in milliseconds.
-+			 * @mem.defrag.interval_ms: Current (possibly backed off)
-+			 * reschedule interval for @mem.defrag.worker, in
-+			 * milliseconds. Protected by @mem.defrag.lock.
- 			 */
- 			unsigned int interval_ms;
-+			/**
-+			 * @mem.defrag.interval_default_ms: Interval that
-+			 * @mem.defrag.interval_ms is reset to on forward progress,
-+			 * in milliseconds. Tunable via sysfs. Written under
-+			 * @mem.defrag.lock.
-+			 */
-+			unsigned int interval_default_ms;
-+			/**
-+			 * @mem.defrag.interval_max_ms: Upper bound for the
-+			 * backed off @mem.defrag.interval_ms, in milliseconds.
-+			 * Tunable via sysfs. Written under @mem.defrag.lock.
-+			 */
-+			unsigned int interval_max_ms;
-+			/**
-+			 * @mem.defrag.size_limit: Maximum number of newly
-+			 * (re)allocated bytes the worker defrags per run.
-+			 * Tunable via sysfs.
-+			 */
-+			u64 size_limit;
-+			/**
-+			 * @mem.defrag.mode: Runtime defragmentation mode. The
-+			 * worker is only queued in %XE_BO_DEFRAG_MODE_ON.
-+			 * Tunable via sysfs. Written under @mem.defrag.lock.
-+			 */
-+			enum xe_bo_defrag_mode mode;
- 			/**
- 			 * @mem.defrag.suspended: The device is suspending,
- 			 * suspended or undergoing FLR; @mem.defrag.worker must
+ DECLARE_EVENT_CLASS(xe_vma,
+ 		    TP_PROTO(struct xe_vma *vma),
+ 		    TP_ARGS(vma),
 -- 
 2.34.1
 
