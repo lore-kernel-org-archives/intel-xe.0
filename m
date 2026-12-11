@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB19606A31A
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 02:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDCB0606A31A
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 02:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mb/F3bpq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLu3/Mw0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8195211315A;
-	Fri, 11 Dec 2026 02:11:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 23B2D11310F;
- Fri, 11 Dec 2026 02:11:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8769F11315A;
+	Fri, 11 Dec 2026 02:14:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8327811316C;
+ Fri, 11 Dec 2026 02:14:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 30C56609F6;
- Fri, 11 Dec 2026 02:11:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD44E1F0092B;
- Fri, 11 Dec 2026 02:11:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3997144D28;
+ Fri, 11 Dec 2026 02:14:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001BC1F0092B;
+ Fri, 11 Dec 2026 02:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955074;
- bh=0IDDZHVjkSvFmrTYYyPvvf2a41SX1Cw5Y7gxQJNIKks=;
+ s=k20260515; t=1796955242;
+ bh=Beuj3paAGHCjaAvqdlJVVbve3A0Widl3+giXzZ3584o=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Mb/F3bpq8wt1CxqhmWQujEkgiB3OP9Fza3SJd9Q90HQfD5InivS35weys8oGQEkws
- 8lGw1RDZmB/gc+F/7dUBoTrZfgKyPB+1fkZ1ZzQzWzLhHlQ01LyAall5MEhzYBvzuz
- 3AEGFsz2B7tzdADEmWYKJhESyr+b6Ldtero5MwBru0VQws5pFr01kTfGEuJBFLSTNE
- etsSFeFyFK5aiHEo+n3h/7qHKssJF7ZEFCvNZkY6mCKEZBmTp9RUFS4vrygg+sUMyg
- ZYEthnXzxFD+r8FC+qHMRpitSJPk1uSAS7DxUp5Drl3XJMXrGWhrJbSV6GzCKbwWhM
- 3c/6coF7HoB/g==
-Message-ID: <sashiko-outbox-262345@kernel.org>
+ b=KLu3/Mw0fijmbLOmZ4J9zkEtDdL62H/+zBZxbcbUjHvpgyi9I2MZzMTJJbHP0v+mx
+ FL88ywJq9h/lrVs1Gmm468QvUhuSdNLfbTUJ9ew0IckVFV82IhUTSJsUEGt1tSbn0y
+ YgP9hvkqtCq2XFo3Ffpqzi8sWkN02ChOAyyGiIkiS2BTUY/5O9kL8JqYFHWa/XmM4t
+ rNAAyFuSmGb91x/a1eVyeP/QdA8XRc0rn0BvTjQ5t3u+V86gOv4tE1RPkT4esCY+PT
+ m5YoYRqldHB20Y5xcrgEg+tFJJfFCrk2hSop2PsuGmB6+lg/FZlHdh7UxmVH39LxSm
+ jPCJhR4iHcL1Q==
+Message-ID: <sashiko-outbox-262348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 02/30] drm/ttm/pool: Add ttm_pool_page_order_nodma()
- helper
+Subject: Re: [PATCH v7 07/30] drm/ttm/pool: Add beneficial-order page
+ preallocation
 To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211015728.724000-3-matthew.brost@intel.com>
+In-Reply-To: <20261211015728.724000-8-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
- <20261211015728.724000-3-matthew.brost@intel.com>
+ <20261211015728.724000-8-matthew.brost@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 02:11:14 +0000
+Date: Fri, 11 Dec 2026 02:14:01 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,70 +59,105 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/ttm: ttm_pool_page_order_nodma() omits ttm_pool and misses
-  internal read
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/ttm: ttm_pool_prealloc_fill() bypasses global WC/UC page
+  pools
+- [Medium] drm/ttm: ttm_pool_prealloc_fini() causes per-chunk x86 TLB
+  shootdowns
 --
 
-commit 9972d1fc114fc5fc82721da55a8aabbe81178b48
+commit 92814376fe1c4c94c1df217c2a7ec2d816499df2
 Author: Matthew Brost <matthew.brost@intel.com>
 
-drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
+drm/ttm/pool: Add beneficial-order page preallocation
 
-This commit exports ttm_pool_page_order_nodma() to return the allocation
-order recorded in page->private for non-dma_alloc TTM pools, and calls it
-from the internal ttm_pool_page_order() helper.
+This commit adds a preallocation API to ttm_pool so callers can allocate
+and optionally DMA-map beneficial-order page chunks outside dma-resv locks
+for later defragmentation.
 
 > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
 l.c
-> index 56c94fb5b316d..007ccbc3511c3 100644
+> index 57e51c2f4b3b0..154aab8c8c55e 100644
 > --- a/drivers/gpu/drm/ttm/ttm_pool.c
 > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -476,6 +476,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
-d long num_to_free)
->  	return num_pages;
->  }
-> =20
+> @@ -1177,6 +1177,202 @@ void ttm_pool_free(struct ttm_pool *pool, struct =
+ttm_tt *tt)
+
 [ ... ]
-> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+
+> +int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching cachi=
+ng,
+> +			   struct ttm_pool_prealloc *pp, unsigned int count)
 > +{
-> +	return p->private;
-> +}
-> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
+
+[ ... ]
+
+> +	while (pp->count < count) {
+> +		struct page *p;
 > +
->  /* Return the allocation order based for a page */
->  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
-ge *p)
->  {
-> @@ -485,7 +508,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
-ol *pool, struct page *p)
->  		return dma->vaddr & ~PAGE_MASK;
->  	}
-> =20
-> -	return p->private;
-> +	return ttm_pool_page_order_nodma(p);
->  }
+> +		if (IS_ENABLED(CONFIG_FAULT_INJECTION) &&
+> +		    should_fail(&beneficial_order_fault_inject, 1))
+> +			break;
+> +
+> +		p =3D ttm_pool_alloc_page(pool, gfp, order, false);
+> +		if (!p)
+> +			break;
+> +
+> +		pp->pages[pp->count++] =3D p;
+> +		for (i =3D 0; cpages && i < (1U << order); i++)
+> +			cpages[ncpages++] =3D p + i;
+> +	}
+> +
+> +	r =3D ttm_pool_prealloc_apply_caching(caching, cpages, ncpages);
 
-[Severity: Low]
-As reported by Natalie Vock on v6 [1], could ttm_pool_page_order() be
-exported instead of adding a separate ttm_pool_page_order_nodma()?
+[Severity: Medium]
+Should ttm_pool_prealloc_fill() reuse cached WC/UC chunks from the global
+TTM pools before falling back to ttm_pool_alloc_page()?
 
-Every other public ttm_pool helper in include/drm/ttm/ttm_pool.h takes
-struct ttm_pool *pool as its first argument.  Exporting a pool-less
-_nodma variant leaks TTM's internal page->private encoding split into
-the public API.
+Unlike ttm_pool_iter_acquire_page(), this loop never checks
+ttm_pool_select_type() and ttm_pool_type_take().  On x86 with WC or UC
+caching, every chunk goes through buddy allocation and set_pages_array_wc()
+or set_pages_array_uc(), causing avoidable reclaim and TLB shootdowns.
 
-Every caller in this series has access to struct ttm_pool * (via
-xe->ttm.pool in Xe and bdev->pool or the pool parameter in TTM defrag),
-so exporting ttm_pool_page_order() would handle both pool types
-uniformly.
+Under memory pressure, direct reclaim in alloc_pages_node() can even invoke
+ttm_pool_shrinker_scan() to convert pooled beneficial-order WC/UC chunks
+back to write-back, only for this loop to reallocate and convert them back.
 
-Separately, ttm_pool_unmap_and_free() still reads page->private directly
-in its pool =3D=3D NULL branch instead of using the helper.
+Taking available chunks via ttm_pool_type_take() first and omitting them
+from cpages avoids both the shrinker thrashing and the caching transitions.
 
-[1] https://lore.kernel.org/r/L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev
+[ ... ]
+
+> +void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_preal=
+loc *pp)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i =3D pp->used; i < pp->count; ++i) {
+> +		if (pp->dma_addrs)
+> +			ttm_pool_unmap(pool, pp->dma_addrs[i], 1U << pp->order);
+> +		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
+> +				   false);
+> +	}
+
+[Severity: Medium]
+As reported by Niranjana Vishwanathapura on v6 [1], should
+ttm_pool_prealloc_fini() return unconsumed WC/UC chunks to the global pool
+instead of calling ttm_pool_free_page() per chunk?
+
+Because ttm_pool_prealloc_fill() runs without the dma-resv lock, concurrent
+BO eviction or teardown can leave preallocated chunks unconsumed.  On x86,
+each ttm_pool_free_page() runs an unbatched set_pages_wb(), issuing a
+synchronous flush_tlb_all() IPI per order-9 chunk and discarding the pages.
+
+Returning WC/UC chunks via ttm_pool_select_type() and ttm_pool_type_give()
+(with pool_node_limit trimming, as in ttm_pool_free()) avoids those IPIs.
+The err_free path in ttm_pool_prealloc_fill() also loops over
+ttm_pool_free_page() per chunk instead of batching set_pages_array_wb().
+
+[1] https://lore.kernel.org/r/axI17TS1sjfLGVi7@nvishwa1-desk
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015728.7240=
-00-1-matthew.brost@intel.com?part=3D2
+00-1-matthew.brost@intel.com?part=3D7
