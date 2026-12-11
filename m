@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F7D606A699
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BAC606A336
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pnx+LK+K
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ecnsxx5G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF601113122;
-	Fri, 11 Dec 2026 01:58:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BD5311313E;
+	Fri, 11 Dec 2026 01:58:07 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB952113131;
- Fri, 11 Dec 2026 01:57:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 389111130F4;
+ Fri, 11 Dec 2026 01:57:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796954278; x=1828490278;
+ t=1796954273; x=1828490273;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=vP1C1e1cGIvYP0dKVEe/d5Z9DKRNQ9EzTVJi3sLU0cc=;
- b=Pnx+LK+K2wFa+saKvVUEsOdJVl2w7HLQoexMP74QKsZrzh29DMYGdK5N
- XHgK9awiSqNyHAt3HxS40sUGPIcOU6M8Fw9eOh3H/aJqFKomt/hntcekZ
- aogiMye34n2y+riXJloNsV1dHemERmAB/XeBmjHYQ3A9QXDfA3jn3tcAt
- rmiZNKOS3i5pnkWPzkzVlhUb8BksS8/FQzI8TwErdLM3C80REhL8dmPpd
- tw/aQCGBpBpXbePH8bGzLKu0PvUUFzDzeHYnmsgTyoneO/KKWHob87TTL
- iTvIINPeW38J6qYDni61YtX81t312H4ytlKGmcHvMV3TAnJXUPk5AQAR/ g==;
-X-CSE-ConnectionGUID: czFEFq8lRkmVjAVly7z65g==
-X-CSE-MsgGUID: dUJSXhxSTxmEHgBaC2OGAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958258"
+ bh=RRy7KjUvvpyJKjPaU5hpJynOXcqExtqp61/o/6JCMi0=;
+ b=Ecnsxx5GZqYIKzG9U40BGVNjKvhxTtB6ed2Qxaf3P9ZoBtN5qNoj6tWY
+ Ap2R5LpGgbYBMhYl+6I6jP2nzcxeFIB2nzbx8aaozdPAWo/ATKs5niaL1
+ oVsEWuge1RamK+IYfQAcl0HrJySf09nlysyXe1TATh6bSiJTuQ8WAFjCm
+ luJlGHSrDE6FeUNQG0oZI81bZ6+jMYvuOB1NV/BKMi5UBtL0aOuhiqmg4
+ Oua7x2NicMi3luMtIqxeud4X7lHBdMGrIXF6LG34kBx74Id7j1AjQWlOj
+ 8maJ2DP7UV7ycEGKG/qtYnMIsv6qoLiVvgiQgd0p9kS9vLEWj9g/jq6vR g==;
+X-CSE-ConnectionGUID: KUOmkWd6SLW2JWcE9S+l4w==
+X-CSE-MsgGUID: W4+uN7m3RMGuM5tQQKyr7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958222"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958258"
+   d="scan'208";a="5958222"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:37 -0800
-X-CSE-ConnectionGUID: Boyq34z0RHuSMfasfuHBPw==
-X-CSE-MsgGUID: T2JWp3ydRGqUyFmTI1FkWQ==
+X-CSE-ConnectionGUID: B2pRjiOWR5G6W8Ysf9jGAg==
+X-CSE-MsgGUID: odUZ3YxQS/uNJ8MA5WN70Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228843"
+   d="scan'208";a="7228834"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:35 -0800
@@ -53,10 +53,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
  Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v7 17/30] drm/xe: Add Kconfig.profile options for BO defrag
- configuration
-Date: Thu, 10 Dec 2026 17:57:15 -0800
-Message-Id: <20261211015728.724000-18-matthew.brost@intel.com>
+Subject: [PATCH v7 14/30] drm/xe: Skip self-copies for borrowed pages on
+ defrag copies
+Date: Thu, 10 Dec 2026 17:57:12 -0800
+Message-Id: <20261211015728.724000-15-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -82,27 +82,51 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
-- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
-  work run
-- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
-- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
-  interval
+A defrag may harvest already beneficial-order chunks from the old
+tt, so the freshly reallocated backing borrows (references) some of the
+same physical pages. For those pages the source and destination GPU
+mappings alias the same memory, making the data blit a pointless
+self-copy.
 
-Update xe_bo.c to use these Kconfig options as defaults via #ifdef
-guards, maintaining backward compatibility with hardcoded values when
-not configured.
+Pass the source (old) tt into __xe_migrate_copy() instead of just its sg
+table, so the data pass can compare the src and dst tt page arrays at the
+matching offset and only blit runs of pages that actually differ. A new
+emit_copy_chunks() helper walks each L0 chunk, skips borrowed-page runs,
+and coalesces contiguous to-copy pages into a single emit_copy(). It runs
+twice per chunk: once with a NULL batch buffer to count the blits for
+batch sizing, then again to emit them.
 
-Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
-set less than 2M by returning early from xe_bo_defrag_update() (and
-xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
-worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
-limit is at least 2M. A limit of 2M or more must be 2M aligned, which
-is enforced with a BUILD_BUG_ON.
+When an entire L0 chunk turns out to be borrowed, skip it outright: no
+batch buffer is allocated and no GPU commands are issued, the cursors are
+just advanced past the chunk. A defrag always reallocates at least
+one chunk, so a job carrying the resv dependencies is emitted unless that
+chunk lies wholly in the trailing CCS backup pages beyond the BO data,
+whose contents are stale while in TT. Then no copy is needed and the BO's
+existing resv fences are returned as a singleton, so the old tt is not
+torn down under in-flight GPU work.
 
+The comparison is a cheap per-page pointer test (src page != dst page)
+that coalesces contiguous to-copy pages into a single blit. PTEs are
+still emitted for partially borrowed chunks, since that setup is cheap and
+only the data copies are worth skipping. Only the defrag data pass is
+affected; the separate CCS pass still migrates all aux state.
+
+Since the Xe tt sg lives in the xe_ttm_tt subclass rather than the base
+ttm_tt, add an xe_tt_sg() helper to fetch it from a struct ttm_tt.
+
+v3:
+ - Fix start_page page-shift and blit pitch for src-natural to
+   dst-packed copies (Sashiko)
 v4:
- - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
- - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
+ - Drop L0 naming (Niranjana)
+ - Assert src_tt/dst_tt (Niranjana)
+v5:
+ - Assert a copy always occurs (Sashiko)
+v6:
+ - Return resv singleton when only CCS backup pages were reallocated,
+   fix commit message (Sashiko)
+v7:
+ - Take the old tt from the ttm_device_funcs.defrag callback (Natalie)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -120,153 +144,376 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_bo.c         | 33 +++++++++++++++++++++++++++++-
- 2 files changed, 63 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c      |  20 +++-
+ drivers/gpu/drm/xe/xe_bo.h      |   2 +
+ drivers/gpu/drm/xe/xe_migrate.c | 161 ++++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_migrate.h |   3 +-
+ 4 files changed, 162 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
-index dd3985e502b8..32bc358e6968 100644
---- a/drivers/gpu/drm/xe/Kconfig.profile
-+++ b/drivers/gpu/drm/xe/Kconfig.profile
-@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
- 	  set kept younger than this is never backed up and can cause OOM.
- 	  Only set if that risk is preferred over thrashing a hot working
- 	  set. 0 disables.
-+
-+config DRM_XE_BO_DEFRAG_SIZE_LIMIT
-+	int "Maximum bytes to defrag per work run"
-+	default 33554432
-+	range 0 1073741824
-+	help
-+	  Maximum number of bytes the defrag worker will process in a single run
-+	  before yielding and rescheduling itself. Set to less than large page
-+	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
-+	  defrag move synchronously reallocates and re-copies a BO's backing
-+	  store, which is not free. If a large
-+	  number of BOs become eligible at once, processing them all in one
-+	  worker run would hold things up for a long, unbounded stretch.
-+	  Instead, cap the work done per run and requeue, spreading the defrag
-+	  effort out over time.
-+
-+config DRM_XE_BO_DEFRAG_INTERVAL_MS
-+	int "Default delay before defrag worker run (ms)"
-+	default 25
-+	range 1 1000
-+	help
-+	  Default delay before (re)running the defrag worker, in milliseconds.
-+
-+config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
-+	int "Upper bound for defrag worker interval (ms)"
-+	default 15000
-+	range 100 1000000
-+	help
-+	  Upper bound for the (exponentially backed off) defrag worker interval,
-+	  in milliseconds, so repeated failures don't push the retry arbitrarily
-+	  far out. 15000 ms = 15 seconds.
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 434167275f16..4f7f81ff3997 100644
+index 580d2a47c0b2..352060f0bc29 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -61,17 +61,34 @@
-  * Only pages a move truly reallocates are charged; pages harvested from the old
-  * backing are free, so an object larger than the budget is upgraded in
-  * budget-sized slices across runs.
-+ *
-+ * Set to 0 to disable defrag completely, otherwise must be 2M aligned.
-  */
-+#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
-+#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
-+#else
- #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
-+#endif
-+
-+/* Defrag is compiled in only with a size limit of at least 2M. */
-+#define XE_BO_DEFRAG_ENABLED		(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M)
- 
- /* Default delay before (re)running the defrag worker, in milliseconds. */
-+#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
-+#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
-+#else
- #define XE_BO_DEFRAG_INTERVAL_MS		25
-+#endif
- 
- /*
-  * Upper bound for the (exponentially backed off) defrag worker interval, in
-  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
-  */
-+#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
-+#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
-+#else
- #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
-+#endif
- 
- static void xe_bo_defrag_worker(struct work_struct *w);
- 
-@@ -1257,6 +1274,10 @@ static void xe_bo_defrag_fini(void *arg)
-  */
- int xe_bo_defrag_init_early(struct xe_device *xe)
- {
-+	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+	BUILD_BUG_ON(XE_BO_DEFRAG_ENABLED &&
-+		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
-+
- 	spin_lock_init(&xe->mem.defrag.lock);
- 	INIT_LIST_HEAD(&xe->mem.defrag.list);
- 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-@@ -1294,6 +1315,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
- 	unsigned long delay;
- 
- 	lockdep_assert_held(&xe->mem.defrag.lock);
-+	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
- 
- 	if (xe->mem.defrag.suspended)
- 		return;
-@@ -1372,6 +1394,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
-  * xe_bo_defrag_supported() - Whether background defragmentation is usable
-  * @xe: xe device instance
-  *
-+ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
-+ *
-  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
-  * platform that requires CCS save/restore this interacts badly with CCS
-  * metadata migration (which is currently broken for VF migration), so disable
-@@ -1382,7 +1406,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
-  */
- static bool xe_bo_defrag_supported(struct xe_device *xe)
- {
--	return !IS_VF_CCS_NEEDED(xe);
-+	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
+@@ -496,6 +496,22 @@ struct sg_table *xe_bo_sg(struct xe_bo *bo)
+ 	return xe_tt->sg;
  }
  
- static bool xe_bo_needs_defrag(struct xe_bo *bo)
-@@ -1415,6 +1439,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
++/**
++ * xe_tt_sg() - Return the DMA scatter-gather table backing a ttm_tt.
++ * @tt: The ttm_tt to query.
++ *
++ * Like xe_bo_sg(), but takes the ttm_tt directly. Used by the defrag copy
++ * path which needs the old (source) tt's sg table without a backing xe_bo.
++ *
++ * Return: The sg table, or NULL if the tt is not currently mapped.
++ */
++struct sg_table *xe_tt_sg(struct ttm_tt *tt)
++{
++	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
++
++	return xe_tt->sg;
++}
++
+ /*
+  * Account ttm pages against the device shrinker's shrinkable and
+  * purgeable counts.
+@@ -1567,7 +1583,6 @@ static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
+ {
+ 	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
+ 	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
+-	struct xe_ttm_tt *old_xe_tt = container_of(old_tt, struct xe_ttm_tt, ttm);
+ 	struct ttm_resource *res = ttm_bo->resource;
+ 	bool need_ccs = !IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo);
+ 	struct xe_migrate *migrate;
+@@ -1613,8 +1628,7 @@ static int xe_bo_defrag(struct ttm_buffer_object *ttm_bo,
+ 	else
+ 		xe_pm_runtime_get_noresume(xe);
  
- 	xe_bo_assert_held(bo);
- 	xe_assert(xe, xe_bo_needs_defrag(bo));
-+	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+-	fence = xe_migrate_copy_defrag(migrate, bo, res, res, old_xe_tt->sg,
+-				       need_ccs);
++	fence = xe_migrate_copy_defrag(migrate, bo, res, res, old_tt, need_ccs);
+ 	xe_pm_runtime_put(xe);
+ 	if (IS_ERR(fence))
+ 		return PTR_ERR(fence);
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 4ec3a2dbaf68..f6b8b71228c6 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -114,6 +114,7 @@ enum xe_madv_purgeable_state {
+ 
+ struct drm_printer;
+ struct sg_table;
++struct ttm_tt;
+ 
+ struct xe_bo *xe_bo_alloc(void);
+ void xe_bo_free(struct xe_bo *bo);
+@@ -565,6 +566,7 @@ void xe_bo_dev_init(struct xe_bo_dev *bo_device);
+ void xe_bo_dev_fini(struct xe_bo_dev *bo_device);
+ 
+ struct sg_table *xe_bo_sg(struct xe_bo *bo);
++struct sg_table *xe_tt_sg(struct ttm_tt *tt);
+ 
+ /**
+  * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
+diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
+index fd3fa50a8838..36ce16ac56f7 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.c
++++ b/drivers/gpu/drm/xe/xe_migrate.c
+@@ -1275,6 +1275,63 @@ static void emit_copy(struct xe_gt *gt, struct xe_bb *bb,
+ 		emit_xy_fast_copy(gt, bb, src_ofs, dst_ofs, size, pitch);
+ }
+ 
++/*
++ * emit_copy_chunks() - Emit the data blits for one defrag chunk, skipping
++ * borrowed pages.
++ * @gt: The GT.
++ * @bb: The batch buffer to emit into, or NULL to only count the blits needed.
++ * @src_ofs: GPU offset of the source pages mapped for this chunk.
++ * @dst_ofs: GPU offset of the destination pages mapped for this chunk.
++ * @src_bytes: Byte size of the chunk (page aligned).
++ * @src_tt: Source (old) tt providing the page pointers.
++ * @dst_tt: Destination (new) tt providing the page pointers.
++ * @start_page: Page offset of this chunk within the tt page arrays.
++ *
++ * A defragmentation move may harvest already beneficial-order chunks from the
++ * old tt, so the new tt references (borrows) some of the same physical pages.
++ * For those pages the source and destination GPU mappings alias the same
++ * memory and the data blit is a pointless self-copy. Walk the chunk and
++ * only blit runs of pages that actually differ (src page != dst page),
++ * coalescing contiguous to-copy pages into a single blit.
++ *
++ * Return: The number of blits emitted (or that would be emitted when @bb is
++ * NULL).
++ */
++static u32 emit_copy_chunks(struct xe_gt *gt, struct xe_bb *bb,
++			    u64 src_ofs, u64 dst_ofs, u32 src_bytes,
++			    struct ttm_tt *src_tt, struct ttm_tt *dst_tt,
++			    pgoff_t start_page)
++{
++	u32 npages = src_bytes >> PAGE_SHIFT;
++	u32 i = 0, nblits = 0;
++
++	while (i < npages) {
++		u32 run = 0;
++
++		/* Skip a run of borrowed pages (src and dst alias). */
++		if (src_tt->pages[start_page + i] ==
++		    dst_tt->pages[start_page + i]) {
++			i++;
++			continue;
++		}
++
++		/* Coalesce a run of pages that actually need copying. */
++		while (i + run < npages &&
++		       src_tt->pages[start_page + i + run] !=
++		       dst_tt->pages[start_page + i + run])
++			run++;
++
++		if (bb)
++			emit_copy(gt, bb, src_ofs + (u64)i * PAGE_SIZE,
++				  dst_ofs + (u64)i * PAGE_SIZE,
++				  run * PAGE_SIZE, XE_PAGE_SIZE);
++		nblits++;
++		i += run;
++	}
++
++	return nblits;
++}
++
+ static u64 xe_migrate_batch_base(struct xe_migrate *m, bool usm)
+ {
+ 	return usm ? m->usm_batch_base_ofs : m->batch_base_ofs;
+@@ -1349,14 +1406,15 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
+  * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
+  * always uses the compression PAT index for the data copy.
+  * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
+- * between two distinct page sets (old @src_sg pages -> new pages) without
+- * touching the CCS aux state. The data pages are mapped without the
+- * compression PAT so the (possibly compressed) bytes are copied verbatim
+- * rather than being decompressed and recompressed, and no CCS aux copy is
+- * appended; the aux state is migrated separately by the
+- * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
++ * between two distinct page sets (old @src_tt pages -> new pages) without
++ * touching the CCS aux state. Pages the new tt borrowed from @src_tt
++ * (harvested already beneficial-order chunks) alias the same memory on both
++ * sides and are skipped. The data pages are mapped without the compression PAT
++ * so the (possibly compressed) bytes are copied verbatim rather than being
++ * decompressed and recompressed, and no CCS aux copy is appended; the aux
++ * state is migrated separately by the @XE_MIGRATE_COPY_DEFRAG_CCS pass.
+  * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
+- * state between two distinct page sets (old @src_sg pages -> new pages). The
++ * state between two distinct page sets (old @src_tt pages -> new pages). The
+  * data blit is skipped (the data was copied by the
+  * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
+  * pages are mapped with the compression PAT so the aux state is copied
+@@ -1376,7 +1434,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 					   struct xe_bo *dst_bo,
+ 					   struct ttm_resource *src,
+ 					   struct ttm_resource *dst,
+-					   struct sg_table *src_sg,
++					   struct ttm_tt *src_tt,
+ 					   enum xe_migrate_copy_mode mode,
+ 					   bool intr)
+ {
+@@ -1406,6 +1464,14 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		!defrag_copy;
+ 	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
+ 		!defrag_ccs && !defrag_copy;
++	/*
++	 * On the defrag data pass the new (destination) tt may have borrowed
++	 * already beneficial-order pages from the old (source) tt, so skip the
++	 * self-copy for any page they share. Compare the tt page arrays at the
++	 * matching offset.
++	 */
++	struct ttm_tt *dst_tt = dst_bo->ttm.ttm;
++	bool skip_borrowed = defrag_copy;
  
  	/*
- 	 * Under the dma-resv lock only the dying-BO path in the worker can
-@@ -1454,6 +1479,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
- {
- 	xe_bo_assert_held(bo);
+ 	 * For decompression operation, always use the compression PAT index.
+@@ -1418,10 +1484,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
  
-+	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
-+		return;
+ 	/*
+ 	 * The defrag CCS pass migrates the aux state from the old pages
+-	 * (@src_sg) to the new pages with both sides accessed indirectly, so
++	 * (@src_tt) to the new pages with both sides accessed indirectly, so
+ 	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
+ 	 */
+ 
++	/* Defrag passes compare the old (@src_tt) and new tt page arrays. */
++	xe_assert(xe, !(defrag_copy || defrag_ccs) || (src_tt && dst_tt));
 +
- 	if (list_empty(&bo->defrag_link))
- 		return;
+ 	/* Copying CCS between two different BOs is not supported yet. */
+ 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
+ 		return ERR_PTR(-EINVAL);
+@@ -1430,7 +1499,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		return ERR_PTR(-EINVAL);
  
-@@ -1473,6 +1501,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
- {
- 	xe_bo_assert_held(bo);
- 
-+	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
-+		return;
-+
- 	if (xe_bo_needs_defrag(bo))
- 		xe_bo_defrag_add(bo);
+ 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
+-		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
++		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo), 0, size, &src_it);
  	else
+ 		xe_res_first(src, 0, size, &src_it);
+ 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
+@@ -1439,7 +1508,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		xe_res_first(dst, 0, size, &dst_it);
+ 
+ 	if (copy_system_ccs)
+-		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
++		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo),
+ 				xe_bo_ccs_pages_start(src_bo),
+ 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
+ 				&ccs_it);
+@@ -1453,6 +1522,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		u64 ccs_ofs, ccs_size;
+ 		u32 ccs_pt;
+ 		u32 pte_flags;
++		pgoff_t start_page = (xe_bo_size(src_bo) - size) >> PAGE_SHIFT;
++		u32 ndata_blits = 1;
+ 
+ 		bool usm = xe->info.has_usm;
+ 		u32 avail_pts = max_mem_transfer_per_pass(xe) / LEVEL0_PAGE_TABLE_ENCODE_SIZE;
+@@ -1490,9 +1561,30 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 			xe_assert(xe, IS_ALIGNED(ccs_it.start, PAGE_SIZE));
+ 		}
+ 
+-		/* Add copy commands size here */
++		/*
++		 * Add copy commands size here. On the defrag data pass the blit
++		 * is split into one command per run of non-borrowed pages, so
++		 * size for the number of runs actually needed.
++		 */
++		if (skip_borrowed)
++			ndata_blits = emit_copy_chunks(gt, NULL, 0, 0, src_L0,
++						       src_tt, dst_tt, start_page);
++
++		/*
++		 * If every page in this chunk was borrowed there is nothing to
++		 * copy: don't build a batch or issue any GPU commands, just
++		 * advance the cursors past the chunk. The non-vram tt cursors
++		 * would otherwise be advanced by emit_pte().
++		 */
++		if (skip_borrowed && !ndata_blits) {
++			xe_res_next(&src_it, src_L0);
++			xe_res_next(&dst_it, src_L0);
++			size -= src_L0;
++			continue;
++		}
++
+ 		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
+-			       emit_copy_cmd_len(xe)) +
++			       ndata_blits * emit_copy_cmd_len(xe)) +
+ 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
+ 
+ 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
+@@ -1521,7 +1613,10 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
+ 		update_idx = bb->len;
+ 
+-		if (!copy_only_ccs && !defrag_ccs)
++		if (skip_borrowed)
++			emit_copy_chunks(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0,
++					 src_tt, dst_tt, start_page);
++		else if (!copy_only_ccs && !defrag_ccs)
+ 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
+ 
+ 		if (needs_ccs_emit)
+@@ -1577,6 +1672,29 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		return ERR_PTR(err);
+ 	}
+ 
++	/*
++	 * A defrag move always (re)allocates at least one chunk (TTM fails a
++	 * zero-progress defrag move), but that chunk may lie entirely in the
++	 * trailing CCS backup pages (extra_pages) beyond the BO data, which
++	 * hold stale contents while in TT and need no copy. Every data page
++	 * was then borrowed and no job was emitted, so hand back the BO's
++	 * existing fences instead: the job would have depended on exactly
++	 * these, and a signaled stub would let the old tt be torn down under
++	 * in-flight GPU work. Any other copy always emits a job.
++	 */
++	if (!fence) {
++		if (XE_WARN_ON(!(defrag_copy || defrag_ccs) ||
++			       !xe_bo_needs_ccs_pages(src_bo)))
++			return ERR_PTR(-EINVAL);
++
++		err = dma_resv_get_singleton(src_bo->ttm.base.resv,
++					     DMA_RESV_USAGE_BOOKKEEP, &fence);
++		if (err)
++			return ERR_PTR(err);
++		if (!fence)
++			fence = dma_fence_get_stub();
++	}
++
+ 	return fence;
+ }
+ 
+@@ -1619,18 +1737,21 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+  * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
+  * @src: The source TTM resource (the old backing).
+  * @dst: The dst TTM resource (the freshly reallocated backing).
+- * @src_sg: Scatter-gather table of the source (old) backing pages.
++ * @src_tt: The source (old) backing tt, providing both the scatter-gather
++ * table and page pointers of the old pages.
+  * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
+  *
+  * Used by the defrag path where a single BO has its backing reallocated at a
+  * more beneficial page order. The contents are relocated from the old pages
+- * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
++ * (@src_tt) to the new pages (the BO's current backing) entirely on the GPU,
+  * in up to two passes:
+  *
+  *  - Data pass (always): copy the data pages verbatim. The pages are mapped
+  *    without the compression PAT, so the (possibly compressed) bytes are copied
+  *    as-is rather than being decompressed and recompressed, and no CCS aux copy
+- *    is appended.
++ *    is appended. Pages the new backing borrowed from @src_tt (harvested
++ *    already beneficial-order chunks) alias the same memory on both sides and
++ *    are skipped.
+  *
+  *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
+  *    and new data pages are mapped with the compression PAT so the copy engine
+@@ -1651,17 +1772,17 @@ struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
+ 					 struct xe_bo *bo,
+ 					 struct ttm_resource *src,
+ 					 struct ttm_resource *dst,
+-					 struct sg_table *src_sg,
++					 struct ttm_tt *src_tt,
+ 					 bool need_ccs)
+ {
+ 	struct dma_fence *fence2, *fence =
+-		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++		__xe_migrate_copy(m, bo, bo, src, dst, src_tt,
+ 				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
+ 
+ 	if (IS_ERR(fence) || !need_ccs)
+ 		return fence;
+ 
+-	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_tt,
+ 				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
+ 	if (IS_ERR(fence2))
+ 		dma_fence_wait(fence, false);
+diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
+index 70451392e0a7..c410652641f5 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.h
++++ b/drivers/gpu/drm/xe/xe_migrate.h
+@@ -13,6 +13,7 @@ struct drm_pagemap_addr;
+ struct iosys_map;
+ struct sg_table;
+ struct ttm_resource;
++struct ttm_tt;
+ 
+ struct xe_bo;
+ struct xe_gt;
+@@ -64,7 +65,7 @@ struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
+ 					 struct xe_bo *bo,
+ 					 struct ttm_resource *src,
+ 					 struct ttm_resource *dst,
+-					 struct sg_table *src_sg,
++					 struct ttm_tt *src_tt,
+ 					 bool need_ccs);
+ 
+ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
 -- 
 2.34.1
 
