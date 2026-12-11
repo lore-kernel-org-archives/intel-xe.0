@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70DE606A691
-	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80280606A336
+	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 01:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VWtSOHdj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DznU2iaR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71136113141;
-	Fri, 11 Dec 2026 01:58:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06C66113144;
+	Fri, 11 Dec 2026 01:58:09 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF424113137;
- Fri, 11 Dec 2026 01:58:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 961F411313A;
+ Fri, 11 Dec 2026 01:58:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796954283; x=1828490283;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Ne3v4B6AwNWQTiwjjMitGaIoUq6CP8hIppu72YImczE=;
- b=VWtSOHdjtdQ+yON5kxts3TytyOVGkz5MIrEvKe/17WmDFXyYGOiVr+U9
- RCE7iucraOS2koq30o7qG+xscws4aMZMOCwm3+G4lRblrwTevPEb+4m41
- 0iSBaSvXZxhb7ZNlg0UtjKwArrA1x6G0/qzGMa/9WbJ/vwOqqbhDNXs6g
- 1TW1xlA3/3VnW9Pi0EpHkAUlUs4k82ydk9kJGrCKgXbgYMMvOz8YukIB/
- 7y8uPiIzNqYgshz1UsB1TP/ifinenpqMNrD0DGXX/J1lVWSWkaOBXdR1q
- l8w6p08cRnsUTwpKAJksYPOVSW3Io+Tiqy6VO/CWuy1lCcgy4iwd6hc49 g==;
-X-CSE-ConnectionGUID: z89PnxZ9Qhm5EczAg1PoDw==
-X-CSE-MsgGUID: 81oeolkrSwKvi22MihLPOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958294"
+ bh=+H4eRItwmA+mu/FGEp7M1oNrlIq3OUW5rvd9XsM0l/8=;
+ b=DznU2iaR1usYMyu1c3a/3gHzIV/o1TV9dl0O2nCHIlWTUkpv8WcB5Dlo
+ mPtulJSqI/EQcLdZg4hWemE31YLkfk5BBcVdQe55CVdP9WAYx6OO0FAwV
+ YeDuVeHsi5rgYplGHi0Xa9+aaVK90X8DLRM9APzbcXsuzdrdAhma0z5W3
+ db6m+NLGXCT60rWYnarCEoSBNKpofKVynA80d6wEzV/ANInt9Fzh3L4WG
+ +Zp4Gke3RZk2Jy1MFopRIQX+ZQxD3VAHgPzl1Jtj62tDwJAXD/T5MVJup
+ K/Ha+PxklzBlp1dp9GeZh5rTY5hhZWvzlxD6PL+TVJrSobmTpNTx48atK Q==;
+X-CSE-ConnectionGUID: aaa/jV0CSwGJxLFqa+YI4g==
+X-CSE-MsgGUID: 2enjDx1aT6esMf6radF9ZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958291"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5958294"
+   d="scan'208";a="5958291"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:38 -0800
-X-CSE-ConnectionGUID: LAxv+q34TWC/o5xbVpqIoA==
-X-CSE-MsgGUID: 6d/oipJvQduiY41WLlEn9A==
+X-CSE-ConnectionGUID: ms7bBT3dQCyD+K0PAeuH1w==
+X-CSE-MsgGUID: 4FErxtVeQbCacrvajWhcCg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7228858"
+   d="scan'208";a="7228855"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 17:57:35 -0800
@@ -45,9 +45,9 @@ To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Auld <matthew.auld@intel.com>, stable@vger.kernel.org
-Subject: [PATCH v7 22/30] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-Date: Thu, 10 Dec 2026 17:57:20 -0800
-Message-Id: <20261211015728.724000-23-matthew.brost@intel.com>
+Subject: [PATCH v7 21/30] drm/xe: Don't DMA map tt pages after device unplug
+Date: Thu, 10 Dec 2026 17:57:19 -0800
+Message-Id: <20261211015728.724000-22-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
 References: <20261211015728.724000-1-matthew.brost@intel.com>
@@ -73,16 +73,28 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
-callback with only a bo reference held. Unlike the other pinned
-callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
-so on device removal it can race with an importer unpinning an exported
-bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
-tt, resulting in a double DMA unmap and sg table free. The imported-bo
-branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
-lock is held.
+xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
+non-exported bos are purged and exported dma-bufs are moved out to
+system. However, nothing prevents an exported dma-buf from being moved
+back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
+xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
+re-establishes a DMA mapping for a device that is going away. Once the
+pci device has been removed from its IOMMU group, unmapping that tt on
+dma-buf release dereferences a NULL iommu group.
 
-Take the bo lock around the unmap.
+Refuse non-eviction moves to TT once the device is unplugged.
+drm_dev_unplug() completes before xe_bo_pci_dev_remove_all() evicts bos
+under their dma-resv lock and the move runs under the same lock, so a
+mapping created before the unplug is evicted, and any later move to TT
+sees the unplugged device. Evictions stay allowed:
+xe_bo_pci_dev_remove_all() itself moves exported dma-bufs VRAM -> TT ->
+SYSTEM, where the copy out of VRAM needs the TT mapping and the final
+TT -> SYSTEM pass drops it. begin_cpu_access() already ignores
+migration failures, leaving CPU access in the system placement.
+
+v6:
+ - Allow eviction moves to TT after unplug, xe_bo_pci_dev_remove_all()
+   needs them to move exported dma-bufs out of VRAM (Sashiko)
 
 Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
@@ -91,38 +103,34 @@ Cc: stable@vger.kernel.org # v6.16+
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 5b7bb9f2c3fe..eb6eaadb02a8 100644
+index 216d6c8fad1f..5b7bb9f2c3fe 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2654,8 +2654,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
- int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
--	struct ttm_tt *tt = ttm_bo->ttm;
-+	struct ttm_tt *tt;
+@@ -1815,6 +1815,20 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		return 0;
+ 	}
  
 +	/*
-+	 * The caller only holds a reference: without the lock, a concurrent
-+	 * unpin followed by eviction or destruction may unmap, or free, the
-+	 * same tt.
++	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
++	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
++	 * create new ones, e.g. when an exported dma-buf moved out to system
++	 * is migrated back to TT by begin_cpu_access(): such a mapping would
++	 * outlive the device's IOMMU group and crash on unmap. Evictions are
++	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
++	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
++	 * the final TT -> SYSTEM pass drops it again.
 +	 */
-+	xe_bo_lock(bo, false);
-+	tt = ttm_bo->ttm;
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
- 
-@@ -2670,6 +2677,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 				       &xe_tt->ttm);
- 		}
- 	}
-+	xe_bo_unlock(bo);
- 
- 	return 0;
- }
++	if (ttm_bo->type != ttm_bo_type_sg && new_mem->mem_type == XE_PL_TT &&
++	    !evict && drm_dev_is_unplugged(&xe->drm))
++		return -ENODEV;
++
+ 	/* Bo creation path, moving to system or TT. */
+ 	if ((!old_mem && ttm) && !handle_system_ccs) {
+ 		if (new_mem->mem_type == XE_PL_TT)
 -- 
 2.34.1
 
