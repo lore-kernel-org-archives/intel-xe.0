@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0845606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3598606A687
 	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 12:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bDdl2Pai
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XiEglHtk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 85E5710E988;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 859C210E959;
 	Fri, 11 Dec 2026 12:58:34 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D8A710E988
- for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 12:58:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 84D9A10E959
+ for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 12:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796993909; x=1828529909;
+ t=1796993907; x=1828529907;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=sdOYQc1fxlJ8oOwannOJILkxx6hqKm45QjA7soTToqo=;
- b=bDdl2PailKZ6Ics+i5HQnAvUhn6TUwA/3CYHa9j6bcz6OJcRjR0bmwJf
- hGgH/SVKpjOrDNI+YSDxjFKRVD/z1EUW+4AFKDdrYhkSPlQIa7Z5MsAOW
- xwd4lbVO80uAhWvcAoOyoDFNe2B6hNUyn53dmwcM89O4cf3VPUtVxRVei
- DLmxFqLsanDpNTs9wfuiA+VnLOJvAcsF1vlXApuj9P35hI822gwNru7ci
- B7s/lQ9o5ZIw493mrbmU39Vpme/Ke+8aeFzTgGhuWkM+s38gVOb4jGWrN
- sFvfMNMIXuADDgxNRt0MZpFo2YaScQAsEGEGKHQzObQx8aHVj1XY7zn9s Q==;
-X-CSE-ConnectionGUID: 93k25YYwSXKd3MUbfmxlng==
-X-CSE-MsgGUID: z7NqkyOJThaOoxXSNqZblw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5919566"
+ bh=ymwUCBykAcZH/t+SmQbl1PXJuzLGDH6vJO3nYmerWlc=;
+ b=XiEglHtkb2nrszhYjnq/pCJrlbtAcIuPx76rytScI/LhxNdBZJVFjqAX
+ wE+psY/R3P5KqpH71afjVC9BwOnIpLt9fYTi+x1d7pJ4zQHX7IUn+rohE
+ AYcw4Zz1FkNnwN/yA1Emw0RG6oFTqWteSTubnFTGNhgw93HhzGPzzl3DO
+ WORgHuGnzW6XKHgOI9OLiXzHM7V4pxYG+uejiokV4+l77xSvi1t7hLGRh
+ 6pCY7FSfspB8In9DvxkZOQAdGDsBwGX/3ix26G8nxtGrde3SvOw1ZGEwO
+ 6QAbaqwOljBbIXC3InsyjxvhUnYejRat37LecFJoheVcA4qZ0kg2czx1e g==;
+X-CSE-ConnectionGUID: y5ZlBLsySfq0IBaWwCSznA==
+X-CSE-MsgGUID: 1sZ/rCI/QCGDDV6gx+3EDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5919556"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5919566"
+   d="scan'208";a="5919556"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 04:58:29 -0800
-X-CSE-ConnectionGUID: t0hxyvTnQRuMtfEM6/aA6w==
-X-CSE-MsgGUID: dcX/D5UNSoqcQjNIFXGhsw==
+ 11 Dec 2026 04:58:25 -0800
+X-CSE-ConnectionGUID: NK25g90/Tw+MWqAhPAIvwg==
+X-CSE-MsgGUID: Q+pR8KOQTnG/ACKgmyiVIA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16409454"
+   d="scan'208";a="16409436"
 Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 04:58:28 -0800
+ 11 Dec 2026 04:58:25 -0800
 Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
  fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 04:58:27 -0800
+ 15.2.2562.57; Fri, 11 Dec 2026 04:58:24 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
  FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 04:58:27 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.57) by
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 04:58:24 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.39) by
  edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 04:58:27 -0800
+ 15.2.2562.57; Fri, 11 Dec 2026 04:58:23 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NaZKp0BKZY5mnXfwoIs6ltgQeFuXNLbFjIUUsdbJdZOAbLjHO9vklbUAUwGmL2J7WY51O21Pdgqo6LWUIJ14HafmS5rR3EPJzjgbd4TEASWxta0DtPZdMKaLgyV7VgeLQyOEO/lPrvQOgBdWCdilfl6P1qKzzb88ReVSPVqJRIhkzT8TpF6+y4e5gDgGjC+vNph/5XUIN0xcEyi3C7SLNPTLRXQfI08e4KBZ9GbkNIcwln8I3VDXTjloeaTIUHLey/w6qFCUT3HYT2aDlRwlRa+XbfD2kWY5YaDXZnXG6PZEgQdXhkJUmipHyte/AjjNMnmn3ct4ZcTLnAYLcRs+Fg==
+ b=M7zniAAy1KwPTynRiyRGi7HbdvGxdSp7e9iqr/0mLozXJPSRtG/aGBF6cOiLoGM0CZPpaARgEoDystuhlcnXXUmUUk8B5NyG9RsFklyN+XMLAzHlP8dnnSClh0s3CwUDmbs8OUiIQXGxSik7p2ZXhJDQxtQzUnbc4wFU8hdNwznnSmmRMm6tine7z7ahGT85+TDzfXg6K4t8ZgTUr6Sr9NJu12icBeQxC8Wrs7DT9DYUsskpi7SLhhl5vOAeza9cq14hO8DMvb94NW5+0PaXb8ktOitspkc3xeLojIwYEza4wmJVm7NyjPzRAzrZ5cc9cQz/tJRHG4BCa4nHfJRuqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sdOYQc1fxlJ8oOwannOJILkxx6hqKm45QjA7soTToqo=;
- b=PKb66WfE7bIe91zHekndf77Ly98iCPiOgShILb0tgtNdUgtxDpZ9pyL6sJu4WgyjX8gF9GYDJpBC/obPhoRMGO+3CI4vOzOYwfz80ESnRVdJIoZw2xAgzfpbjgDDCHhBybWhDj6PBi6Lf2B5io/Sn9zkbqsPL8Kh68Uxs7JCFMi7LDX/aIoArNs1Wn5ulKFxRIY5TPpxbUHB1WpDfg68u0csDTHq4GwqXuHGH3mp/gKwwZsb2OugOccBVkbJuRweOmUGgC6Yvogge/mTrNqurDcy/pH2JApLIbFFFqLZOnQ+m49f392Sp3vmc0omLjlIX1v/zhkhUJSoNubxp9lfkg==
+ bh=ymwUCBykAcZH/t+SmQbl1PXJuzLGDH6vJO3nYmerWlc=;
+ b=ROq5Laz0lV/nufDc+nuOpDdEnacq6D4NkSYVVbRzb2NLhnYbwWR2mm9bWj17YnRNSbDsMSb+zgG5q8tN39HOK+KM07aoBR06nmFnqqsdKHMxsvmy6Puy+9zTU3hZ+DKNMlXGCtwrbV5gXGLo1ZdeGNxqb40hMbEbuajic4t6Jx6oEZ5IQrwPZnvphQmiKdiqGiu/oau1LE5JMl8OspSPZ6nXxw7lgt8V7N3ce2c4Zr5Sg8EgpSDIaaGL5G4y6O60pXWsW8DxarCiNqbCi0wfa7+SEij3ZK95I4+Q+5blRv27xaznVhzPbRF7Pa7XfS7nFDMow+b94EusJHs1aczTKA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,91 +68,91 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by PH7PR11MB6953.namprd11.prod.outlook.com (2603:10b6:510:204::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 12:58:24 +0000
+ 2026 12:58:21 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 12:58:24 +0000
+ 12:58:21 +0000
 From: =?UTF-8?q?Pi=C3=B3rkowski=2C=20Piotr?= <piotr.piorkowski@intel.com>
 To: <intel-xe@lists.freedesktop.org>
 CC: =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-Subject: [PATCH v2 4/4] drm/xe/pf: Explicitly use shareable GuC doorbells for
- VFs provisioning
-Date: Fri, 11 Dec 2026 13:57:48 +0100
-Message-Id: <20261211125748.1342035-5-piotr.piorkowski@intel.com>
+Subject: [PATCH v2 3/4] drm/xe/guc: Initialize GuC doorbells manager according
+ to device mode
+Date: Fri, 11 Dec 2026 13:57:47 +0100
+Message-Id: <20261211125748.1342035-4-piotr.piorkowski@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211125748.1342035-1-piotr.piorkowski@intel.com>
 References: <20261211125748.1342035-1-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0060.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:469::18) To PH8PR11MB8039.namprd11.prod.outlook.com
+X-ClientProxiedBy: DB9PR02CA0025.eurprd02.prod.outlook.com
+ (2603:10a6:10:1d9::30) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|PH7PR11MB6953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 19013352-67f2-44e5-953d-08df57867123
+X-MS-Office365-Filtering-Correlation-Id: 2368a08e-6274-4916-1575-08df57866eb8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|376014|366016|18002099003|22082099003|10067099003|261021123027099003|56012099006|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: qnVw9uG5Dvys0AuVJZr7fIEtmMipus5qyUxLSK/KU4sR8ym8qV7DwehOOEEIClF68tFCvMM7AcnbNOpRv5djkjXweAezhsEg2BvBRqCz7xmu8gRu3vgX6xZ3PI/O5LzvgFvVrxdymzZQ9pBfRqVvcdtPkPrSJw7ko3KGjYhzpOQsmR8iYW4gV9OiT0lo3ex4Q1Te+DiYge/kJJggNZ+IShCNwoF4KFMgLPGAZWWeebfz3QQSZOPwbTwbphngKA3tBUUx4TG+4gOZdzh6uWeXMRbuxamA2Yktpxrk0Ab2r18IdGDyRgbSLdH/+J16XkdDiwf3FKBA+1oQKuRfoumycaKgeHL1SxRkoBophql+kP5sKO4INvFOLtZ1KJeqNJzX5p6ZGiO5beefc7OlgDNz577fT+zT2xPwBMtdKePbbXBi1i21HKI8JKQEEPv5EI6vtWuwqkJXoEOefRWjqqHHd+zkEwXKJ3xL0j+LXp22/uY5DSF8bYlqwY2uKyk5HJnGKg4e/um3usEfBBbtw906YgksGTRavTMxqrvf76RL4STNY2yiaA4Qu39cTZIshYYmtccbnV5d1DsNC+nuXIY1IkeSTOvrGx51pHZEKqseSjLJGh70jORIg7s2NI4vkikHTOBbS3fk6Vq+bvyxTtRVww1eQzANix8SSZjX0C1WkXw=
+ ARA:13230040|1800799024|23010399003|376014|366016|18002099003|22082099003|10067099003|261021123027099003|56012099006|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: C2PTn6HJGzg/5oN08mG1N6SIp5nTT7xm0A8/IQoOHUtjeZKnz8SLFnJFOlsFgseEM84D9VHvfoWhZ3Rm3/D/hdtRXjxN65QfEIP8mzTPsColjjLjawE2OPmgo9Sh+U+LcetLM3AmhEBrAUfj+uEbR0pTI7sDVaTaOaGqAMooZ85iy+WkZ/Q1RncBlnClP94DCZk3PcBBQjzriGlm7V04AkVP3yVbczU8y63bEwmS6Mhli2YOrt/NFQzWWYog4AQ+aBuXqvRrogT5Eb1AZzGAF+rQLMfgY9yfgv+yBX6+Kf8tZwsDcqAmbtjQVsOZ7Tfwuy0/ttx0VvOnUaRmA7dXT7MUVgHNOmNWvgxYWNDmTGAI5zpqIYQN7NgbpwjRwx4wkfx3Dpk1daFP65zCQm0g/UlRAt0yg0sA5puVgKgeNbDfcMjWINwDpTNwB7fCS/wZCRiu8K9tTmr4UEEks6R3Eq/o5DNaXI8plUJqE+E7S6+waTYRlF32BoRtsAyGuieTZMk1032vO7fSVKcQrRPcUfPTaQgqIhHLklgqGGT4GZ0MUtbQ65voI72XOiq0T7XaVES4U8IVUulLcMgKJPOE2jYTKpmbCTuPA2kO7fDJwYL7hhNh9tQsUapiJpqR+uksaBdW1pqkYTcCMB+Hg5jguoRC+lZcqcIjarOe0IcB6+c=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(56012099006)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(56012099006)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VUtjTDFoS0dwVEphTVVmenc0SE5STzBhaFNPdlBNNWRLRm9xTTRuY1JPd2Jn?=
- =?utf-8?B?QUg1bmY3RDNCSk90Yyt5LzdPaXFYNXAyUUdzYVBPUUI5cTR1YXJzVThNZTcw?=
- =?utf-8?B?T21PSHhHbVQrTjlJUWVtL1hnVGhiNmg0T2JKR3cvYTc5MkdQd3d0Q3VlUUxo?=
- =?utf-8?B?T0szdUtHWlovQTVCVFVoRUt6U1ZqUTVxK2hpN05uSFBISlgyM1RyclVibEN2?=
- =?utf-8?B?UTBuQUdObzJ6WFArTmJEZUpGMWlvOTZWdGdCOGFtdmpXSWpGWHZFaEowM3Nz?=
- =?utf-8?B?MjllSy9udDNEUlBlQjg0WWYzUlliZ0dDRTZ4V1ltVlJsTDFheUxhKzRnZVZ5?=
- =?utf-8?B?TU5kUWJ2V1c1SUhFRGJZYThXaUNuMk1xTmluRFZ1RXcvUUJoWE0xbUdTemVz?=
- =?utf-8?B?VkgzUkNVT3Q0WTlWdEVmQkhveTBjbG5iODZSWi82b0F6NXZpS0hQRkdKR2N6?=
- =?utf-8?B?bkF3ODJUOXdzL3VaZ002MlBjSVkyMEJPSGVRRTJkMS85dytPb0FzVkkzYkhv?=
- =?utf-8?B?bjRYandpYkZnQUJNeko1bzYvZEJxdWU1VEtMSkhQUzUrcXZwaGVaQWI2eUxX?=
- =?utf-8?B?RVRCL1F2SXhaNUtoZlc4SEVYdm1TUE55SGJnQnJWUHFsRXY4NGRLei9CdXhP?=
- =?utf-8?B?cW9vTGY5Zk5kNjJSdnhpL3dobi9UZ3lxS0pJY01SbW4xSk5GL3J3bFY1YWF4?=
- =?utf-8?B?NWJjUXVZOGhEQmZML2NIQkJTelV1WjZQejBERHg5Z3FMcUJMOGlObjl4L01m?=
- =?utf-8?B?N1RTU0U4azhJV3FHNHJSYy9OODgyaUVvVEpSUU1pdUJXdE8ybWxNZ1RBUU51?=
- =?utf-8?B?MEJXdlJJZEplb1ZUa3BRYUdsMmcyY0Rwb3l6eFZWMklBU0svSVRFZ21jK0Rp?=
- =?utf-8?B?eE5ZL1A3YVltS0JpOUlFbjgwbnlEUzJQOXVWRUlsQnY3dllFczJTbXpZR1F3?=
- =?utf-8?B?YW95SENoWm8rYnlYVitLK3pVUFE0bFlzdGVpc0JrWUZxU2t2a0N0L3N5K1dI?=
- =?utf-8?B?UE4xSXJub1VyK25ObEtNbXdSSlV4Tjh5SnAwY05CbHZuNjF6NnlRL3pibzVh?=
- =?utf-8?B?dkZqTlc4ZytyMys5WW13OE03ZGhsNEFvaTBVUDBxT1VGUHhONlJKSzI2RmpV?=
- =?utf-8?B?YlU0Wjg0Wm9QTy9qeFc5K3NqSFJvMWZHdFRKMHpHVkpJVjNGNnk0Zko2UVZv?=
- =?utf-8?B?UVEvS2pnM3MrQzFtdHJCRkUzVUZSdThLMzdISUJIMGk4Qi93VHdCTXBYQ09J?=
- =?utf-8?B?YWRaRGZCMldHVXZyTzdlblFJVVI3c0ZsRjZMNTQ5d0Jia1BWdTdTZWZoS3Qv?=
- =?utf-8?B?Z2dDZDVHL3dURzRiRjBzcGZoNUtHaHJGR0dzVWZ4ZDR2d0k4clFSNnJQd3Y3?=
- =?utf-8?B?TlFPcCsxVjNsbUx1RWo2SmhScXBYeDdiSC85eFg1TlhkVnkwZmdxVE5tWTZG?=
- =?utf-8?B?amxScHhPYlFJTkpZblJRZDQrR0E5d0lTZWdneWtFTU5XdlBqajE3TUZOM1NZ?=
- =?utf-8?B?cTdOSzRUdmdLMmt1VXVEOUVpSTZnYVBtODRNcVFnOFpzK0gvR0pUV1VhaXYw?=
- =?utf-8?B?cVo3SkJkSWhlOUlmSDZYblFja0xWM2F1N1hrYXNFaGVybmliU1ZYdW9jdEJ1?=
- =?utf-8?B?TFZJWEpnZ1ppZlBBeStRZzNobkErZEVqUU1CcDk0aHo0UnlMS01KWEdmV045?=
- =?utf-8?B?RmVqN3F5UGlsd1ZBbEl1bWV2VU1PemI3WERudGd3YW9mNUR0TUhQWVI0WEJT?=
- =?utf-8?B?cE00TUEvZVg5TllMMGlUdmN3UllmblhERjVaTFcwczJHQTZkL1BjVnZ0clc5?=
- =?utf-8?B?eEdYVkErRlF3N3ZuZk5JMENrT1FtUzV2Qzc4WENickFCbDVXSGliRm9WM0x0?=
- =?utf-8?B?MFVkSEN4ODF0V2ZCb1I3YTRQdWx1ZGNnRDhTemRKV3ZQQU5uRW1oRG5Ea3hp?=
- =?utf-8?B?bEpSbVZVeDVUSk1RM2hoa05RZE93bFNqbDZGbHZmMExSRnFjSTJWSjZkVEVV?=
- =?utf-8?B?K1EyVy9Ub3hQaFl4N0FuM2xGdU1yY2UxcHc5V2pXV1llS09zdE45NER4Uklt?=
- =?utf-8?B?bjBmOXBNRng1aVFMeHE0RHdxM0JvQmw1L01iM2FkclVPdm1EcnRMTTM1NzNL?=
- =?utf-8?B?SjBtbWRXR3BhcUplMkhSVDM5ck1Ld3l0K2RwUWFwd2dmdFNaVmkzS3ROWkRt?=
- =?utf-8?B?TU1GU1g4RStQU3dxZHVTcHNkRlhPc2U4SGNrdmY4NVl2aG4yZVpxS2JLd2VB?=
- =?utf-8?B?RWV2cFFoZlk1b2JCdHJwVURDd01kVVpudWxiS2JyZnFMVHdaRk0zRktVdktX?=
- =?utf-8?B?TCt0cFc1MEs5OWs4Z2Z0bjVMby9hMTNPWVIzWm5jNDcrVjZOclVYeWt1ZDlI?=
- =?utf-8?Q?ryX4OgtDGXh1AnMM=3D?=
-X-Exchange-RoutingPolicyChecked: BmvL9EBc1gpGsjbQdsCV9Wmbus6+wsEspTWxRYoNiO2LfsNLLryGbKxrjHvR/bfQe4kFLlba8welON7vVOAzTu9DxlK73g2ZEjNrHatCdOxwiJPbpT7r8my9zVz0tOZrF31tEl9dSlBNb8QudSGQqdAKrn8AaWDMYp0JsmlPDZ8sri/htIZFfyvdCGkjRkDytzOnsOwHGx4Vf7Ge4WZedv0mJ7754uahHjYew6GWDnxrd5Q/eGV1MgeyhEWuX/b3/9rSGPzNrX53Ev0Vx827JVPxDZXavjYPtQuiB4Zwq07RqJy8UBpC6FL4q+mMx+Cg+9pLjUxk2dEog7Q4XPT/5w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 19013352-67f2-44e5-953d-08df57867123
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L3FWeHFXV1EyTnVja0xibVhHWXgxMWo4WHRXcnErUUFGcGc0bWQxNWtPekRU?=
+ =?utf-8?B?aWlIRXd5aDQzTjZiM2FXaXVrWnVyQXRpRXRFeGFnNHlBVmlmRkVyOHoxOUNi?=
+ =?utf-8?B?SkpsUXlCYU5HUEVDcmxWRkk1WWN0c1dXd0NXM0lnQnREVmpJR3l4NUd3V2dr?=
+ =?utf-8?B?QWE2WitNdlg5VWpacXhlRS8zNlRlaGx4RTI5dEkvN1RhNUdBdjBlMTV1MXEy?=
+ =?utf-8?B?djY0QTg3RVJVRHc1S2lrdE9lcHAvVkNTaW5DUjRCVDlpT2VHb0MyRUdSNkVi?=
+ =?utf-8?B?QjZkK3BoZCtjbVoyUm9aVWtsemFsTXFBa1dtbnI4NUN4MzFIbHJrWUFIbFox?=
+ =?utf-8?B?ajFjUmNHUEl0a29WTTVBcE1wSVoyRCtyUWpDZ0ovaWtDcVJqUXU2WFJkTHY1?=
+ =?utf-8?B?VmNVQTN3OGRyQ0JuTXFMeFQ4SW5oQVR3UjV2UmMvTnhxQ0FxQjRzZCtKelF3?=
+ =?utf-8?B?eURtUGxXekhlU2l4QWxab3pPYlUzbzBQYTFGOEdrUHFOVzVmTCt1Z2dzMkpn?=
+ =?utf-8?B?cS9ZL3hKay93Z3dTdFdlcE5IcVlpemVLMXN6d3dHb2toSndabVV0bFIrWVRl?=
+ =?utf-8?B?cUZ3cXdVQlFXYy9YMDZBbVY5dTU2MW9GUWZyWGUvRUZMUmZTTFFXUmdaV0g5?=
+ =?utf-8?B?a2NDSm9ETnZGQ1dLK2lTS0tpemRlS29TWEkzTkpsQjEvOVU4b0hORFFwZXd6?=
+ =?utf-8?B?OHhUbzJIT1Y3T2JHLzV0dk5qbUx0S29qb3JqU3pKemxQRTZPSGloUERtaFRh?=
+ =?utf-8?B?ejQzWjIrRDJQNVozSmdYZkVKbmxZL2NkUzVkeWZRNHVkTWNGRDZkS0xMK1Q0?=
+ =?utf-8?B?NmVGMEF4bTJHVXJMZTFvQmtrMVRzd2tFSTQ2eE5iYTB6bDhrcENnaEI3MFR2?=
+ =?utf-8?B?ZnBVMHpHZGJFYU9SWmxzcG04U0M4R2NIczY2aWJhaWZPMlhwcWdTSGlFTWNi?=
+ =?utf-8?B?UGRXb2FibDF5ODYyWXdaVXp3OEhYV2FZWjNGb2FBM0xOSENqVkRvb2VTY1Na?=
+ =?utf-8?B?dElIN1JLMUdxMzRTYS8rUGI1VFdGa2Z6YzhBaml6am9PMlFXS3FjV1dMbm5a?=
+ =?utf-8?B?RXRPVWVyYkhUbEJ4TW5RQXM4aW03N25xYmpVb0hrRnBMdDV0eHFwZjY4VlJ1?=
+ =?utf-8?B?akx0Q2ZWcC9kNzFaYTRzZTF4bjNuNm9XVG81RTd2QjE5dTRELy9sTXYvRFl2?=
+ =?utf-8?B?bURHdGdUcGZGaFNGck9QeDFyUmQxcnhPaUg4bERraVNteEJKNStMZXcwSmQ1?=
+ =?utf-8?B?cURneUh5MUNVeHlERHBrekxDRURFMFJUcVZWR3J3Ulh5YUFHRnRHUmpoMTdI?=
+ =?utf-8?B?cnl2QnJ5TXVKNVhYZzJpZitMM1lla2JTT0V4T1psMldEZHd3Qmd3Wmp5SWNP?=
+ =?utf-8?B?NnhhdjF1TkIvRjJULytJZWtKSkZNTVU0WlBvR0JOd05CU1h6aS9MVTA2WEtT?=
+ =?utf-8?B?VEtvRVY3YUVwY2tJR283aWFJTGhhbU1kVUhIeEtvTFppRmJVSWJOYkVLSkRN?=
+ =?utf-8?B?SFRma002U25UTlgrRG8yYWZ4WXVQUlE4YVpodjFybHRndVdqQVk2cEpIbE5x?=
+ =?utf-8?B?RGxiUGR2aDBKQ2dzdVduMmFLV0Rrakcya0QzNjVBVHFpbmxLKzU4SVN5ZGxR?=
+ =?utf-8?B?YVJ6MCtxbFB3aG5QNEdNV1pnNkNOMDBRMlJJUHJnWGFkZnVwd25qOE1SQkt5?=
+ =?utf-8?B?TkttWW9mQ3hsZHVmendjQzJINTNmVTdxZ2x3N0k3TElVMTVodVBjMm1VV2J5?=
+ =?utf-8?B?WHc5YVRBU2s3cm9JanR6Q3RZaHloL2NUYStzQWtTbmloVlI4UUh6dVlIZlBy?=
+ =?utf-8?B?RUcvMmZPaTdMdXZVUUNrbXppUEZjdE5TVkx4SGRGRUc0bU96ZHAvVlpiRmtY?=
+ =?utf-8?B?dlNXZFptb1hyc2RVRjlkNWk0ZkV6QmxRWFFqNzMzWk90MWFIYUY4czJqNVVB?=
+ =?utf-8?B?UkoyQ1E0K2FCenM1WVJFOGFsUDNDMys2SnFMd0NnaXMzWGFWeDdXaDh5cDNz?=
+ =?utf-8?B?c1hPZHhIQStoQUZFb2I5a2JxQWhodWw5QlZSOC9lcERNRmRhaHc2emVmanRz?=
+ =?utf-8?B?QUwrUUY3cDQ1ak4rWDB1YXI1bm1Ic2I5cmI5Wms4WlU0cjJZVGp2TktiMDJJ?=
+ =?utf-8?B?bmpjRXR4WEFabnNwYzlDM3FXNjAzNy9BR1ZsZFZTSlZ0TjQyNTBSRnZzZys0?=
+ =?utf-8?B?My9PY2NQNUhuVkorTFc5YzY3RXowT25TbXdvUWh2NjNTK1U3QzUrREFnL3dD?=
+ =?utf-8?B?bmxMZUJQYTl6N2EzUFpNSTBoSW92RW5iQ0dNOHBpQVZTZTdYdVJ4Y3ljR05C?=
+ =?utf-8?B?THdxVk50eTdWc3JOd3pWTkY5UDM5YWZXbCt2aGpGU2Ewa0RzUERsMmlja2ZJ?=
+ =?utf-8?Q?kfVZ8h7Kz/3BKAXY=3D?=
+X-Exchange-RoutingPolicyChecked: VO/PQg9dZbOLy4TnMA0JaQ1xfjc8oxdWxJUgEU8jzYlJrwJ7B7cDIZPTE8XDj+/wVXbyDNMZxHoEGTdh97THS2ydKkk5rcRErG5OBkFGpm4SQRJ2OSE30NH948SXgK3kbCKXWdNGmDu4FCTWFbM2035S/OGSxaTsVIQw7i5sUVBeKHZMQt+uKC/KYmaO+L/7KVRKq5NOugqvhzRDFC95QNyFmLWzInTRBMg4iRhswckdDNWMwx3wIMh/45QcPRPdq2SsGmvH/cfjn/AycQtB0VK/S39LgiSTSwNDe7VqFBtT1eJma0F+brmQnbFcUW19aiclJByXne4srudQHQrtfw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2368a08e-6274-4916-1575-08df57866eb8
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:58:24.7905 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:58:20.7691 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZwIHavI1vrq3dCzeIUAokFJ3yLF5mT5OJ2BsRBiUxzw9NmWlJIabTrMXsuu3DZ8TMyLWymTZ2wHx6wdpMTMhcdXLCMcEd139vg0Tke4aVhw=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7YqmiIQ9Xwa3il8NJ8KdkQONgaix6aqvuUMPqz1a53S8n2oDQCwX81gydJIK1itwAzXFwNnGtQq4hAemU7sWLipATOtS9a0tmseNa5PAwrk=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6953
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -174,250 +174,173 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-Switch PF VF-doorbells provisioning to explicitly reserve and release
-doorbells from the dedicated shareable pool. Note that shareable
-doorbells are now reserved starting from the end of the pool, the same
-way as GuC context IDs, leaving the lower doorbells for the PF use.
+Configure the GuC doorbells manager according to the device operating
+mode. Use dedicated initialization paths for native and PF modes to
+expose the appropriate usable and shareable GuC doorbells ranges.
 
-Also, let's remove the legacy GuC doorbells reservation API now that all
-VFs provisioning paths use the shareable helpers.
+The VF driver still does not need the GuC doorbells manager, so leave
+it uninitialized there.
+
+v2:
+ - Move test_init_shared() to the PF KUnit suite.
 
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 Reviewed-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 ---
- .../xe/tests/xe_gt_sriov_pf_config_kunit.c    |  4 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    | 25 ++++--
- drivers/gpu/drm/xe/xe_guc_db_mgr.c            | 90 -------------------
- drivers/gpu/drm/xe/xe_guc_db_mgr.h            |  6 --
- 4 files changed, 20 insertions(+), 105 deletions(-)
+ drivers/gpu/drm/xe/tests/xe_guc_db_mgr_test.c | 14 ++++++-
+ drivers/gpu/drm/xe/xe_guc.c                   | 10 ++++-
+ drivers/gpu/drm/xe/xe_guc_db_mgr.c            | 38 +++++++++++++++----
+ drivers/gpu/drm/xe/xe_guc_db_mgr.h            | 12 +++++-
+ 4 files changed, 63 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c b/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c
-index 4d72411cd570c..77e587f5b4af6 100644
---- a/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c
-+++ b/drivers/gpu/drm/xe/tests/xe_gt_sriov_pf_config_kunit.c
-@@ -68,6 +68,7 @@ static int pf_gt_config_test_init(struct kunit *test)
- 		.graphics_verx100 = 2001,
- 	};
- 	struct xe_vram_region *vram;
-+	struct xe_guc_db_mgr *dbm;
- 	struct xe_guc_id_mgr *idm;
- 	struct xe_device *xe;
- 	struct xe_gt *gt;
-@@ -107,6 +108,9 @@ static int pf_gt_config_test_init(struct kunit *test)
- 	mutex_init(&gt->uc.guc.submission_state.lock);
- 	KUNIT_ASSERT_EQ(test, xe_guc_id_mgr_init_shared(idm), 0);
+diff --git a/drivers/gpu/drm/xe/tests/xe_guc_db_mgr_test.c b/drivers/gpu/drm/xe/tests/xe_guc_db_mgr_test.c
+index 8af7c83711e3c..9e180227c6804 100644
+--- a/drivers/gpu/drm/xe/tests/xe_guc_db_mgr_test.c
++++ b/drivers/gpu/drm/xe/tests/xe_guc_db_mgr_test.c
+@@ -132,12 +132,23 @@ static void test_default(struct kunit *test)
+ {
+ 	struct xe_guc_db_mgr *dbm = test->priv;
  
-+	dbm = &gt->uc.guc.dbm;
+-	KUNIT_ASSERT_EQ(test, xe_guc_db_mgr_init(dbm, ~0), 0);
++	KUNIT_ASSERT_EQ(test, dbm_init(dbm, GUC_NUM_DOORBELLS, 0), 0);
+ 	KUNIT_EXPECT_EQ(test, dbm->usable, GUC_NUM_DOORBELLS);
+ 	KUNIT_EXPECT_EQ(test, xe_guc_db_mgr_max_shareable(dbm), 0);
+ 	KUNIT_EXPECT_EQ(test, dbm_total(dbm), GUC_NUM_DOORBELLS);
+ }
+ 
++static void test_init_shared(struct kunit *test)
++{
++	struct xe_guc_db_mgr *dbm = test->priv;
++
++	KUNIT_ASSERT_TRUE(test, IS_SRIOV_PF(dbm_to_xe(dbm)));
 +	KUNIT_ASSERT_EQ(test, xe_guc_db_mgr_init_shared(dbm), 0);
++	KUNIT_EXPECT_EQ(test, dbm->usable, GUC_NUM_DOORBELLS);
++	KUNIT_EXPECT_EQ(test, xe_guc_db_mgr_max_shareable(dbm), GUC_NUM_DOORBELLS);
++	KUNIT_EXPECT_EQ(test, dbm_total(dbm), GUC_NUM_DOORBELLS);
++}
 +
- 	/* more sanity checks */
- 	KUNIT_EXPECT_EQ(test, GUC_ID_MAX + 1, SZ_64K);
- 	KUNIT_EXPECT_EQ(test, GUC_NUM_DOORBELLS, SZ_256);
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-index 2a432e52ae5e9..2841fb96ecfbe 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-@@ -1278,7 +1278,7 @@ static int pf_set_spare_dbs(struct xe_gt *gt, u32 spare)
- 	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
- 	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+ static const unsigned int guc_dbm_params[] = {
+ 	GUC_NUM_DOORBELLS / 64,
+ 	GUC_NUM_DOORBELLS / 32,
+@@ -833,6 +844,7 @@ static struct kunit_suite guc_dbm_suite = {
+ };
  
--	if (spare > GUC_NUM_DOORBELLS)
-+	if (spare > xe_guc_db_mgr_max_shareable(&gt->uc.guc.dbm))
- 		return -EINVAL;
- 
- 	if (spare && spare < pf_get_min_spare_dbs(gt))
-@@ -1294,7 +1294,7 @@ static int pf_reserve_dbs(struct xe_gt *gt, u32 num)
- 	struct xe_guc_db_mgr *dbm = &gt->uc.guc.dbm;
- 	unsigned int spare = pf_get_spare_dbs(gt);
- 
--	return xe_guc_db_mgr_reserve_range(dbm, num, spare);
-+	return xe_guc_db_mgr_reserve_shareable(dbm, num, spare);
+ static struct kunit_case guc_dbm_pf_test_cases[] = {
++	KUNIT_CASE(test_init_shared),
+ 	KUNIT_CASE_PARAM(test_range_spare, guc_dbm_gen_params),
+ 	KUNIT_CASE(test_limits),
+ 	KUNIT_CASE(test_overlap),
+diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
+index 2201038774138..0e7c78092339f 100644
+--- a/drivers/gpu/drm/xe/xe_guc.c
++++ b/drivers/gpu/drm/xe/xe_guc.c
+@@ -890,6 +890,14 @@ static int vf_guc_init_post_hwconfig(struct xe_guc *guc)
+ 	return 0;
  }
  
- static void pf_release_dbs(struct xe_gt *gt, u32 start, u32 num)
-@@ -1302,7 +1302,7 @@ static void pf_release_dbs(struct xe_gt *gt, u32 start, u32 num)
- 	struct xe_guc_db_mgr *dbm = &gt->uc.guc.dbm;
- 
- 	if (num)
--		xe_guc_db_mgr_release_range(dbm, start, num);
-+		xe_gt_WARN_ON(gt, xe_guc_db_mgr_release_shareable(dbm, start, num));
- }
- 
- static void pf_release_config_dbs(struct xe_gt *gt, struct xe_gt_sriov_config *config)
-@@ -1321,7 +1321,7 @@ static int pf_provision_vf_dbs(struct xe_gt *gt, unsigned int vfid, u32 num_dbs)
- 
- 	xe_gt_assert(gt, vfid);
- 
--	if (num_dbs > GUC_NUM_DOORBELLS)
-+	if (num_dbs > xe_guc_db_mgr_max_shareable(&gt->uc.guc.dbm))
- 		return -EINVAL;
- 
- 	if (config->num_dbs) {
-@@ -1475,27 +1475,34 @@ int xe_gt_sriov_pf_config_bulk_set_dbs(struct xe_gt *gt, unsigned int vfid,
- 
- static u32 pf_profile_fair_dbs(struct xe_gt *gt, unsigned int num_vfs)
++static int guc_db_mgr_init(struct xe_guc *guc)
++{
++	if (IS_SRIOV_PF(guc_to_xe(guc)))
++		return xe_guc_db_mgr_init_shared(&guc->dbm);
++	else
++		return xe_guc_db_mgr_init(&guc->dbm);
++}
++
+ static u32 guc_additional_cache_size(struct xe_device *xe)
  {
-+	u32 max_shareable = xe_guc_db_mgr_max_shareable(&gt->uc.guc.dbm);
- 	bool admin_only_pf = xe_sriov_pf_admin_only(gt_to_xe(gt));
+ 	if (IS_SRIOV_PF(xe) && xe_sriov_pf_migration_supported(xe))
+@@ -952,7 +960,7 @@ int xe_guc_init_post_hwconfig(struct xe_guc *guc)
+ 	if (ret)
+ 		return ret;
  
- 	/* XXX: preliminary */
- 	if (admin_only_pf && num_vfs == 1)
--		return GUC_NUM_DOORBELLS - SZ_16;
-+		return max_shareable > SZ_16 ? max_shareable - SZ_16 : 0;
- 
--	return rounddown_pow_of_two(GUC_NUM_DOORBELLS / (num_vfs + 1));
-+	return rounddown_pow_of_two(max_shareable / (num_vfs + 1));
- }
- 
- static u32 pf_estimate_fair_dbs(struct xe_gt *gt, unsigned int num_vfs)
- {
- 	struct xe_guc_db_mgr *dbm = &gt->uc.guc.dbm;
-+	u32 max_shareable = xe_guc_db_mgr_max_shareable(dbm);
- 	u32 spare = pf_get_spare_dbs(gt);
--	u32 fair = (GUC_NUM_DOORBELLS - spare) / num_vfs;
-+	u32 fair;
- 	int ret;
- 
-+	if (max_shareable <= spare)
-+		return 0;
-+
-+	fair = (max_shareable - spare) / num_vfs;
-+
- 	for (; fair; --fair) {
--		ret = xe_guc_db_mgr_reserve_range(dbm, fair * num_vfs, spare);
-+		ret = xe_guc_db_mgr_reserve_shareable(dbm, fair * num_vfs, spare);
- 		if (ret < 0)
- 			continue;
--		xe_guc_db_mgr_release_range(dbm, ret, fair * num_vfs);
-+		xe_gt_WARN_ON(gt, xe_guc_db_mgr_release_shareable(dbm, ret, fair * num_vfs));
- 		break;
- 	}
+-	ret = xe_guc_db_mgr_init(&guc->dbm, ~0);
++	ret = guc_db_mgr_init(guc);
+ 	if (ret)
+ 		return ret;
  
 diff --git a/drivers/gpu/drm/xe/xe_guc_db_mgr.c b/drivers/gpu/drm/xe/xe_guc_db_mgr.c
-index 7da37e838957b..c2cc63bc5f075 100644
+index 57b775847ac17..7da37e838957b 100644
 --- a/drivers/gpu/drm/xe/xe_guc_db_mgr.c
 +++ b/drivers/gpu/drm/xe/xe_guc_db_mgr.c
-@@ -258,36 +258,6 @@ static int dbm_reserve_chunk_shareable_locked(struct xe_guc_db_mgr *dbm, unsigne
- 	return id;
+@@ -134,22 +134,44 @@ static int dbm_init(struct xe_guc_db_mgr *dbm, unsigned int usable, unsigned int
  }
  
--static int dbm_reserve_chunk_locked(struct xe_guc_db_mgr *dbm,
--				    unsigned int count, unsigned int spare)
--{
--	unsigned int total = dbm_total(dbm);
--	int index;
--
--	dbm_assert(dbm, count);
--	dbm_assert(dbm, count <= GUC_NUM_DOORBELLS);
--	lockdep_assert_held(dbm_mutex(dbm));
--
--	if (!total)
--		return -ENODATA;
--
--	if (spare) {
--		int err;
--
--		err = dbm_check_quota(bitmap_weight(dbm->bitmap, total), count, spare, total);
--		if (err)
--			return err;
--	}
--
--	index = bitmap_find_next_zero_area(dbm->bitmap, total, 0, count, 0);
--	if (index >= total)
--		return -ENOSPC;
--
--	bitmap_set(dbm->bitmap, index, count);
--
--	return index;
--}
--
- static void dbm_release_chunk_locked(struct xe_guc_db_mgr *dbm,
- 				     unsigned int start, unsigned int count)
+ /**
+- * xe_guc_db_mgr_init() - Initialize GuC Doorbells Manager.
++ * xe_guc_db_mgr_init() - Initialize GuC Doorbells Manager for native.
+  * @dbm: the &xe_guc_db_mgr to initialize
+- * @count: number of doorbells to manage
+  *
+- * The bare-metal or PF driver can pass ~0 as &count to indicate that all
+- * doorbells supported by the hardware are available for use.
++ * This function initializes the GuC Doorbells Manager to manage the full range
++ * of GuC doorbells (0..GUC_NUM_DOORBELLS - 1) for use by the driver.
++ * No GuC doorbells will be reserved for sharing with VFs.
++ *
++ * Can only be called when the device is not in SR-IOV mode.
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int xe_guc_db_mgr_init(struct xe_guc_db_mgr *dbm)
++{
++	dbm_assert(dbm, !IS_SRIOV(dbm_to_xe(dbm)));
++
++	return dbm_init(dbm, GUC_NUM_DOORBELLS, 0);
++}
++
++#ifdef CONFIG_PCI_IOV
++/**
++ * xe_guc_db_mgr_init_shared() - Initialize GuC Doorbells Manager for PF.
++ * @dbm: the &xe_guc_db_mgr to initialize
++ *
++ * This function initializes the GuC Doorbells Manager to manage the full range
++ * of GuC doorbells (0..GUC_NUM_DOORBELLS - 1) for use by the PF driver.
++ * All GuC doorbells will be shareable with VFs.
++ *
++ * Can only be called when the device is in SR-IOV PF mode.
+  *
+  * Return: 0 on success or a negative error code on failure.
+  */
+-int xe_guc_db_mgr_init(struct xe_guc_db_mgr *dbm, unsigned int count)
++int xe_guc_db_mgr_init_shared(struct xe_guc_db_mgr *dbm)
  {
-@@ -364,66 +334,6 @@ int xe_guc_db_mgr_release_shareable(struct xe_guc_db_mgr *dbm, unsigned int id,
- 						 dbm_shareable_start(dbm), dbm_total(dbm));
- }
+-	if (count == ~0)
+-		count = GUC_NUM_DOORBELLS;
++	dbm_assert(dbm, IS_SRIOV_PF(dbm_to_xe(dbm)));
  
--/**
-- * xe_guc_db_mgr_reserve_id_locked() - Reserve a single GuC Doorbell ID.
-- * @dbm: the &xe_guc_db_mgr
-- *
-- * This function expects that submission lock is already taken.
-- *
-- * Return: ID of the allocated GuC doorbell or a negative error code on failure.
-- */
--int xe_guc_db_mgr_reserve_id_locked(struct xe_guc_db_mgr *dbm)
--{
--	return dbm_reserve_chunk_locked(dbm, 1, 0);
--}
--
--/**
-- * xe_guc_db_mgr_release_id_locked() - Release a single GuC Doorbell ID.
-- * @dbm: the &xe_guc_db_mgr
-- * @id: the GuC Doorbell ID to release
-- *
-- * This function expects that submission lock is already taken.
-- */
--void xe_guc_db_mgr_release_id_locked(struct xe_guc_db_mgr *dbm, unsigned int id)
--{
--	return dbm_release_chunk_locked(dbm, id, 1);
--}
--
--/**
-- * xe_guc_db_mgr_reserve_range() - Reserve a range of GuC Doorbell IDs.
-- * @dbm: the &xe_guc_db_mgr
-- * @count: number of GuC doorbell IDs to reserve
-- * @spare: number of GuC doorbell IDs to keep available
-- *
-- * This function is dedicated for the for use by the PF which expects that
-- * allocated range for the VF will be contiguous and that there will be at
-- * least &spare IDs still available for the PF use after this reservation.
-- *
-- * Return: starting ID of the allocated GuC doorbell ID range or
-- *         a negative error code on failure.
-- */
--int xe_guc_db_mgr_reserve_range(struct xe_guc_db_mgr *dbm,
--				unsigned int count, unsigned int spare)
--{
--	guard(mutex)(dbm_mutex(dbm));
--
--	return dbm_reserve_chunk_locked(dbm, count, spare);
--}
--
--/**
-- * xe_guc_db_mgr_release_range() - Release a range of Doorbell IDs.
-- * @dbm: the &xe_guc_db_mgr
-- * @start: the starting ID of GuC doorbell ID range to release
-- * @count: number of GuC doorbell IDs to release
-- */
--void xe_guc_db_mgr_release_range(struct xe_guc_db_mgr *dbm,
--				 unsigned int start, unsigned int count)
--{
--	guard(mutex)(dbm_mutex(dbm));
--
--	dbm_release_chunk_locked(dbm, start, count);
--}
--
- static void dbm_print_range_locked(struct xe_guc_db_mgr *dbm,
- 				   struct drm_printer *p,
- 				   int indent,
+-	return dbm_init(dbm, count, 0);
++	return dbm_init(dbm, GUC_NUM_DOORBELLS, GUC_NUM_DOORBELLS);
+ }
++#endif /* CONFIG_PCI_IOV */
+ 
+ /**
+  * xe_guc_db_mgr_max_shareable() - Get maximum number of shareable GuC doorbells.
 diff --git a/drivers/gpu/drm/xe/xe_guc_db_mgr.h b/drivers/gpu/drm/xe/xe_guc_db_mgr.h
-index ca62c6b86b273..9df4fdbde0db6 100644
+index 9b611a29b1a9b..ca62c6b86b273 100644
 --- a/drivers/gpu/drm/xe/xe_guc_db_mgr.h
 +++ b/drivers/gpu/drm/xe/xe_guc_db_mgr.h
-@@ -28,12 +28,6 @@ int xe_guc_db_mgr_reserve_shareable(struct xe_guc_db_mgr *dbm, unsigned int coun
- int xe_guc_db_mgr_release_shareable(struct xe_guc_db_mgr *dbm, unsigned int id,
- 				    unsigned int count);
+@@ -6,10 +6,20 @@
+ #ifndef _XE_GUC_DB_MGR_H_
+ #define _XE_GUC_DB_MGR_H_
  
--int xe_guc_db_mgr_reserve_id_locked(struct xe_guc_db_mgr *dbm);
--void xe_guc_db_mgr_release_id_locked(struct xe_guc_db_mgr *dbm, unsigned int id);
--
--int xe_guc_db_mgr_reserve_range(struct xe_guc_db_mgr *dbm, unsigned int count, unsigned int spare);
--void xe_guc_db_mgr_release_range(struct xe_guc_db_mgr *dbm, unsigned int start, unsigned int count);
--
- void xe_guc_db_mgr_print(struct xe_guc_db_mgr *dbm, struct drm_printer *p, int indent);
++#include <linux/errno.h>
++
+ struct drm_printer;
+ struct xe_guc_db_mgr;
  
- #endif
+-int xe_guc_db_mgr_init(struct xe_guc_db_mgr *dbm, unsigned int count);
++int xe_guc_db_mgr_init(struct xe_guc_db_mgr *dbm);
++#ifdef CONFIG_PCI_IOV
++int xe_guc_db_mgr_init_shared(struct xe_guc_db_mgr *dbm);
++#else
++static inline int xe_guc_db_mgr_init_shared(struct xe_guc_db_mgr *dbm)
++{
++	return -ENODEV;
++}
++#endif
+ 
+ unsigned int xe_guc_db_mgr_max_shareable(struct xe_guc_db_mgr *dbm);
+ 
 -- 
 2.34.1
 
