@@ -2,72 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 018DB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A722606A327
 	for <intel-xe@archiver.kernel.org>; Fri, 11 Dec 2026 18:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IncvMuFp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UK52VCsp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B685810EE8F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C353210EE90;
 	Fri, 11 Dec 2026 18:40:22 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3FE6910EE89
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 63AFE10EE87
  for <intel-xe@lists.freedesktop.org>; Fri, 11 Dec 2026 18:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797014416; x=1828550416;
+ t=1797014417; x=1828550417;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=kgUDqqGN9WjcUH31aQqLOS+tvQVpf1zuGfy4Iqbc4ZU=;
- b=IncvMuFp+R0yVGbJrn/et/FXbd0KIc66H6ZD2yVvw1cmPEcWK1cQFBE5
- 9+uSTIHkLJkMwVKR9FZsILfl73HoFJpjfWMuUza6NEhwBg7CE0BZPpw/n
- ab4omdjuh4Gp9Mn+UW8jmVNNrxrAqJlDScgHO+SRnDFdKBB0e2Vwpb/bx
- FTZOL7fWXTuMvEzq0Qp+hC8lY/XFu7ObpfrrxMuDyn1Y/heNENWnG9/Pk
- mMJFifUjzMmL//gfAFZA03IC7xqQnmEK6dW7vO3GbENf38AklY69jpV8d
- X1p0XjJfd1jCHAO8k/4hsGiM66akt2i83oE8gwzmreNCEjpUUiGv5D4FA w==;
-X-CSE-ConnectionGUID: GycRBjeRSwqcjInerktkuA==
-X-CSE-MsgGUID: c8R3648ESLmmVTmhezcPxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="105840"
+ bh=dIHU+4aVpF13CpU4YlUsQ1L5Adxd+GSz8Jzu9l1Ecbs=;
+ b=UK52VCspDGd+fB5Ue97wQc2Cm03Hb0wSj1x2tgoIDXMUHOVrnfvAvzS3
+ uINqqP5OBWxNRqZ6/NZ50Xn1D2mP7CwQTsIp+Gz9pUUq0VZ8ZOW6IsHZl
+ 9bHhWrunCXnFagGGo5ZO2PBilh6fsB80pKmlsiBr9sz0pmP8yhDSR+S+y
+ kaYx0dliIS6kJKNvld5qQkxXfXGBifSDG/XLaHP4o+8FTypzNAT4Rh61X
+ FTcIX4CM5yOtyUffA6UyyvuMLOqRdeOvvuIdoF7b+X/cfb1WvBYEQOPQv
+ IlT0Wawh5uPqjP2Vs95z+xpMfpUj91JJZr3UC/tUuG/wZSjMogMqmBElT w==;
+X-CSE-ConnectionGUID: eZJukDpMR1C5q1suyHFrpQ==
+X-CSE-MsgGUID: hSej3s5sTByMyaXiXEOZJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="105841"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="105840"
+   d="scan'208";a="105841"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  11 Dec 2026 10:40:06 -0800
-X-CSE-ConnectionGUID: laKrAmupQt6RY2oN6jZ6fA==
-X-CSE-MsgGUID: y/bvrRZ3QyGXajWlSPQw0g==
+X-CSE-ConnectionGUID: S5r/dxhaQKylvoa0A0OFjA==
+X-CSE-MsgGUID: R+9n7ggRQTyDLwsSwo8NpA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15831190"
+   d="scan'208";a="15831193"
 Received: from mdroper-desk1.fm.intel.com (HELO [127.0.1.1]) ([10.121.64.167])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  11 Dec 2026 10:40:06 -0800
 From: Matt Roper <matthew.d.roper@intel.com>
-Date: Fri, 11 Dec 2026 10:39:59 -0800
-Subject: [PATCH v2 3/5] drm/xe/gt_idle: Don't hardcode SCMI engines
+Date: Fri, 11 Dec 2026 10:40:00 -0800
+Subject: [PATCH v2 4/5] drm/xe/mcr: Determine OADDRM steering from first
+ engine's SCMI
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-engines_per_scmi-v2-3-ded0c1b7b363@intel.com>
+Message-Id: <20261211-engines_per_scmi-v2-4-ded0c1b7b363@intel.com>
 References: <20261211-engines_per_scmi-v2-0-ded0c1b7b363@intel.com>
 In-Reply-To: <20261211-engines_per_scmi-v2-0-ded0c1b7b363@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: Matt Roper <matthew.d.roper@intel.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3862;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2171;
  i=matthew.d.roper@intel.com; h=from:subject:message-id;
- bh=kgUDqqGN9WjcUH31aQqLOS+tvQVpf1zuGfy4Iqbc4ZU=;
- b=owEBbQKS/ZANAwAKAU15JAXIcpAEAcsmYgBrHEOFCbSgG5bxTWnK2s6WxOZOnDYpcTOuRi/Rr
- 2RpGzegDkqJAjMEAAEKAB0WIQTCZ8MJRH/rTz8hbaxNeSQFyHKQBAUCaxxDhQAKCRBNeSQFyHKQ
- BMGXD/0dxUPghYrVC75X3H7zEFPT0DWFQLKrFEgomrzOYh50Ft636mBmdseYomJFLEAJWPtu6wu
- havBN5kAsqaJWPMEhvVUMUhdz7K8Dw4WeFKBsaprHO/lR67XOTvOoDPM4jpthw1ml9tHBjqiAKT
- dXZ7loQDW8wnzdwJsKuLkeP0HxLX36xwjyTaZpzCJIBZdhq1RsJJLZ7GKpP8JV2DAxlve0yKNZm
- /eYXVSNL8DN5E/zD3qi2NKgLeMoSGdeeD1bvTI+CdThqLV4WQml7WZ6rLMoWlKyN52JNuiCb9Zn
- CitSV1+0JDhoG7zIcD5DfHOG1oaKV3fjdAhbRF5kWADXTEtrI9gZ0DmhA1cAgm/7iRZxx2lxasN
- bIcTZ/nYdHwIR7YDLAmTEbtFDoJfGfHmq4X4Ut6Xm5dDoVHjCkXrAGEUW2C+mlfqviH1OmBygl1
- pcZmwWxvDiFc+ZDONzdR5TudiNQQcdH63UbkcyJdXvkCOX+nkimMnjljcxK9E6gfTtYIq8xhhgs
- njz0t/qubRihT5qqUHSyrUgMQgqhyqR98ayP9fWYoCoBqGNy7eQCDqiF+CDqqIs2iyy39x9xaVH
- 93k1jClO0Grkaap5sHVSG08ZoQj44khmG0f0xULDpfBuYTp5k3+l8J0yJ08xHL4KKiDXbkx0EM/
- gotzoNyTgSCuWww==
+ bh=dIHU+4aVpF13CpU4YlUsQ1L5Adxd+GSz8Jzu9l1Ecbs=;
+ b=owEBbQKS/ZANAwAKAU15JAXIcpAEAcsmYgBrHEOFTiuWQCtWU+3K3ftT/1VD6lHmIolui2kFR
+ UD0o/cJvRaJAjMEAAEKAB0WIQTCZ8MJRH/rTz8hbaxNeSQFyHKQBAUCaxxDhQAKCRBNeSQFyHKQ
+ BKdKEACOr4o1PWvdZlZJwhcwf5d+HKQ3ayw6F6emGa3iPK3ID3q0xwbfS3duLaWQmJaj5Ul2MnH
+ /zp14SP9Dnha8xJ3GmiYm23oP9gVKw91T/GVWCOGsPbKWl8Ohvx+UUPnSM3JcJnTvhqSniXuc9S
+ YlVKxtkxyrJjhSTAVAhlKRauvPB0W5AObdgkjXMWSJx1To5Pw8TL1vyNG4tgsW3jKjFiBafxkHE
+ 9TNysCHCKjk328sOCYWQvOdjffqg79RbgWssM9T3igymFvnI3jUPeGbqWOpxiRKj0rXKqyWax1p
+ PS42VAYeDu261hD4jc2JJAmABR7TUS1Co5lW2GklpELnLY+etVFp8+mu7+WVir1fyVcu9h8zTWW
+ Pli9Nhqig0oqKFyGhSj0JwZaZ1HjRjx+vn3/2wp0EB/P5L21yF5pqtVCaYpzh2BF4tFiuc8f5dg
+ nMBf0B55bLOzj86uArbOJzJdSXfDM5i1Abx6J3UBphX5O1m8sWaw1kE2K45jZHw8UYFOTcXduQ6
+ Ko+PZoi3AGXkgCJgcDfvSRpUU6c7KnI23fAEewfkZcnNvKnfAKSy0UJGtnGW7a4LFJoBRtKm7DN
+ kf/S+kq2dvHK3LVt4OOUCcwGXQYMPsqO2GV+6RkMxzaGjp6WYp/OrJ7K3PBKDjYQxSbfpoZ0lJq
+ oeDisQYL7myukJQ==
 X-Developer-Key: i=matthew.d.roper@intel.com; a=openpgp;
  fpr=C267C309447FEB4F3F216DAC4D792405C8729004
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -87,105 +88,58 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The media powergate printout used by debugfs has been using hardcoded
-tables to map SCMIs (aka media slices) to specific engines for different
-IP generations.  Not only is this difficult to maintain effectively, the
-tables being used were also incorrect (although it wound up not making a
-difference because the misplaced engines were always fused off on
-existing platforms).
+The groupid used for steering of OADDRM register ranges corresponds to
+the SCMI number; the simplest way to find a non-terminated steering
+target is to just use the SCMI number associated with the first media
+engine.
 
-Instead of using hardcoded tables, determine which engines are
-associated with each SCMI programmatically from the
-'physical_{vd,ve}_per_scmi' traits of the IP descriptor.
+If we somehow wind up with _all_ media engines fused off, then it
+doesn't matter what target we pick since all SCMIs are fused off and all
+possible targets will result in terminated MCR reads.
 
 Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
 ---
- drivers/gpu/drm/xe/xe_gt_idle.c | 60 ++++++++++-------------------------------
- 1 file changed, 14 insertions(+), 46 deletions(-)
+ drivers/gpu/drm/xe/xe_gt_mcr.c | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_gt_idle.c b/drivers/gpu/drm/xe/xe_gt_idle.c
-index 2eefd62f8d59..2af9dfb0031e 100644
---- a/drivers/gpu/drm/xe/xe_gt_idle.c
-+++ b/drivers/gpu/drm/xe/xe_gt_idle.c
-@@ -205,39 +205,14 @@ int xe_gt_idle_pg_print(struct xe_gt *gt, struct drm_printer *p)
- 	struct xe_device *xe = gt_to_xe(gt);
- 	enum xe_gt_idle_state state;
- 	u32 pg_enabled, pg_status = 0;
--	u32 vcs_mask, vecs_mask;
-+	unsigned long vcs_mask, vecs_mask, scmi_mask = 0;
- 	int n;
--	/*
--	 * Media Slices
--	 *
--	 * Prior to MEDIA_VER 35		Post MEDIA_VER 35
--	 *
--	 * Slice 0: VCS0, VCS1, VECS0, VECS2	Slice 0: VCS0, VCS1, VECS0, VECS1
--	 * Slice 1: VCS2, VCS3, VECS1, VECS3	Slice 1: VCS2, VCS3, VECS2, VECS3
--	 */
--	struct media_slice {
--		u64 engines;
--		u32 status_bit;
--	};
+diff --git a/drivers/gpu/drm/xe/xe_gt_mcr.c b/drivers/gpu/drm/xe/xe_gt_mcr.c
+index 1949bf7d370ac..3119b11270acd 100644
+--- a/drivers/gpu/drm/xe/xe_gt_mcr.c
++++ b/drivers/gpu/drm/xe/xe_gt_mcr.c
+@@ -443,19 +443,23 @@ static void init_steering_dss(struct xe_gt *gt)
  
--	static const struct media_slice media_slices_pre_35[] = {
--		{(BIT(XE_HW_ENGINE_VCS0) | BIT(XE_HW_ENGINE_VCS1) |
--		  BIT(XE_HW_ENGINE_VECS0) | BIT(XE_HW_ENGINE_VECS2)),
--		 MEDIA_SLICE0_AWAKE_STATUS},
--
--		{(BIT(XE_HW_ENGINE_VCS2) | BIT(XE_HW_ENGINE_VCS3) |
--		   BIT(XE_HW_ENGINE_VECS1) | BIT(XE_HW_ENGINE_VECS3)),
--		 MEDIA_SLICE1_AWAKE_STATUS},
--	};
--
--	static const struct media_slice media_slices_post_35[] = {
--		{(BIT(XE_HW_ENGINE_VCS0) | BIT(XE_HW_ENGINE_VCS1) |
--		  BIT(XE_HW_ENGINE_VECS0) | BIT(XE_HW_ENGINE_VECS1)),
--		 MEDIA_SLICE0_AWAKE_STATUS},
--
--		{(BIT(XE_HW_ENGINE_VCS2) | BIT(XE_HW_ENGINE_VCS3) |
--		   BIT(XE_HW_ENGINE_VECS2) | BIT(XE_HW_ENGINE_VECS3)),
--		 MEDIA_SLICE1_AWAKE_STATUS},
-+	static const u8 scmi_to_status_bit[] = {
-+		MEDIA_SLICE0_AWAKE_STATUS,
-+		MEDIA_SLICE1_AWAKE_STATUS,
-+		MEDIA_SLICE2_AWAKE_STATUS,
-+		MEDIA_SLICE3_AWAKE_STATUS,
- 	};
+ static void init_steering_oaddrm(struct xe_gt *gt)
+ {
+-	u64 hwe_mask = XE_HW_ENGINE_VCS0 | XE_HW_ENGINE_VECS0;
++	u32 vcs_mask = gt->info.engine_mask & XE_HW_ENGINE_VCS_MASK;
++	u32 vecs_mask = gt->info.engine_mask & XE_HW_ENGINE_VECS_MASK;
  
- 	if (xe->info.platform == XE_PVC) {
-@@ -272,24 +247,17 @@ int xe_gt_idle_pg_print(struct xe_gt *gt, struct drm_printer *p)
- 
- 	/* Print media CPG status only if media is present */
- 	if (vcs_mask || vecs_mask) {
--		const struct media_slice *media_slices;
--		int num_media_slices;
--
--		if (MEDIA_VERx100(gt_to_xe(gt)) < 3500) {
--			media_slices = media_slices_pre_35;
--			num_media_slices = ARRAY_SIZE(media_slices_pre_35);
--		} else {
--			media_slices = media_slices_post_35;
--			num_media_slices = ARRAY_SIZE(media_slices_post_35);
--		}
--
- 		drm_printf(p, "Media Power Gating Enabled: %s\n",
- 			   str_yes_no(pg_enabled & MEDIA_POWERGATE_ENABLE));
- 
--		for (n = 0; n < num_media_slices; n++)
--			if (gt->info.engine_mask & media_slices[n].engines)
--				drm_printf(p, "Media Slice%d Power Gate Status: %s\n", n,
--					   str_up_down(pg_status & media_slices[n].status_bit));
-+		for_each_set_bit(n, &vcs_mask, XE_NUM_HW_ENGINES)
-+			set_bit(n / gt->info.physical_vd_per_scmi, &scmi_mask);
-+		for_each_set_bit(n, &vecs_mask, XE_NUM_HW_ENGINES)
-+			set_bit(n / gt->info.physical_ve_per_scmi, &scmi_mask);
+-	/* TODO: Add 'VD per SCMI' and 'VE per SCMI' values into 'struct xe_media_desc' */
+-	if (MEDIA_VERx100(gt_to_xe(gt)) >= 3500)
+-		hwe_mask |= XE_HW_ENGINE_VCS1 | XE_HW_ENGINE_VECS1;
+ 	/*
+-	 * First instance is only terminated if the entire first media slice
+-	 * is absent (i.e., no engines in hwe_mask).
++	 * If all media engines are fused off, OADDRM steering doesn't matter
++	 * since all register instances will be terminated.
+ 	 */
+-	if (gt->info.engine_mask & hwe_mask)
+-		gt->steering[OADDRM].group_target = 0;
+-	else
+-		gt->steering[OADDRM].group_target = 1;
++	if (!vcs_mask && !vecs_mask)
++		return;
 +
-+		for_each_set_bit(n, &scmi_mask, ARRAY_SIZE(scmi_to_status_bit))
-+			drm_printf(p, "Media Slice%d Power Gate Status: %s\n", n,
-+				   str_up_down(pg_status & scmi_to_status_bit[n]));
- 	}
++	/*
++	 * OADDRM steering group targets the SCMI number.  Just use the
++	 * SCMI associated with the first non-fused-off media engine.
++	 */
++	gt->steering[OADDRM].group_target = vcs_mask ?
++		__ffs(vcs_mask >> XE_HW_ENGINE_VCS0) / gt->info.physical_vd_per_scmi :
++		__ffs(vecs_mask >> XE_HW_ENGINE_VECS0) / gt->info.physical_ve_per_scmi;
  
- 	if (MEDIA_VERx100(xe) >= 1100 && MEDIA_VERx100(xe) < 1255)
+ 	gt->steering[OADDRM].instance_target = 0;	/* unused */
+ }
 
 -- 
 2.43.0
