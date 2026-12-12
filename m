@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60749606A31A
-	for <intel-xe@archiver.kernel.org>; Sat, 12 Dec 2026 00:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126E6606A32D
+	for <intel-xe@archiver.kernel.org>; Sat, 12 Dec 2026 00:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CL3xwt5B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPDOwqYk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2DFDF10E469;
-	Sat, 12 Dec 2026 00:27:20 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B36710EA83
- for <intel-xe@lists.freedesktop.org>; Sat, 12 Dec 2026 00:27:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D10A310E469;
+	Sat, 12 Dec 2026 00:29:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1C4A110E469
+ for <intel-xe@lists.freedesktop.org>; Sat, 12 Dec 2026 00:29:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EB24B411A6;
- Sat, 12 Dec 2026 00:27:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBDF11F00936;
- Sat, 12 Dec 2026 00:27:10 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 192AA60252;
+ Sat, 12 Dec 2026 00:29:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2671F00936;
+ Sat, 12 Dec 2026 00:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797035230;
- bh=qKbdTB94y13SLggGMYqqyc22LIEQxfULmpfv3wG7d8M=;
+ s=k20260515; t=1797035349;
+ bh=XRgdj53kowLu9sY4GXGGsIB8w7IUbmnfelA0pB6rd9g=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=CL3xwt5BDD377od7DCn0mD+lgKt9Gyp2X8XAvB3nt10o7DwSPyOy+CMAJxrbscECW
- VzXgryavV+6z7r8Yywi3EEUR386IZN8J83MWZfRugI4XHSx/FGYsGbctOr/jarYhZx
- mnrqTlGj+AouUaky1HXUfynbGs19z954ghnlVjPK6l89KW39cwVZZErLCFdsdskX5X
- 4CZDy3l61MAwBvLfG9j6XtEgUh63f3O2jP9S+d+dj+ja/OpbaGK190zp9jU0lC2Hn6
- 2tASDuub4zUT7klKMR7OITkJwJjw+yuzY4KekmM+QWSLXba1wptjDa3lxFiMypEHwa
- J67W1qYLRkwEQ==
-Message-ID: <sashiko-outbox-264809@kernel.org>
+ b=TPDOwqYksYzHtoTgBZoDNzJyX7iEMpaczfiKFV9eE+PQYP9ZC3sNMFo/+nWm4Puj+
+ 0M7ZsFLQxJo6+7tt1+SlafTn8NKrkWN+pW/+700d5p+sTfSc3KEyOFod/X5wbQ0QU0
+ tgI1o615TpzGkQFshh9pvh5Wklnl4zEoGyF1zOVIMkYd7cE2a72vjI6WSegulzcO1u
+ zEisIc2qEYVRalDJd978Xa426Q8GftPFwxK7TbGpfxODfE3qzW1YpKd6MeG+iz4k3T
+ a8TQ5D8I+krLjKWogAPJKgKBAEM1uMt7AwINxW2VMV/A6PTxnEg/2HTwveXm0+UcLp
+ wvOgr2N3PgG7w==
+Message-ID: <sashiko-outbox-264811@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/7] drm/xe/uc: Support fetching different FW files
- per-subplatform
+Subject: Re: [PATCH v4 7/7] drm/xe/gsc: define GSC for WCL
 To: "Daniele Ceraolo Spurio" <daniele.ceraolospurio@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261212001216.1421928-15-daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261212001216.1421928-16-daniele.ceraolospurio@intel.com>
 References: <20261212001216.1421928-9-daniele.ceraolospurio@intel.com>
- <20261212001216.1421928-15-daniele.ceraolospurio@intel.com>
+ <20261212001216.1421928-16-daniele.ceraolospurio@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:27:07 +0000
+Date: Sat, 12 Dec 2026 00:29:09 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,55 +60,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/xe: uc_fw_request() logs wrong path on -ENOENT for
-  overridden FW
+- [Low] drm/xe/uc: uc_fw_request() logs wanted_path instead of path on
+  -ENOENT
 --
 
-commit da0c2f847e9a47b0d11e268c7b65f6d7c89dd478
+commit ca1da8eadb5f613ce2d5a202bbe0e2bfeaa10673
 Author: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
-drm/xe/uc: Support fetching different FW files per-subplatform
+drm/xe/gsc: define GSC for WCL
 
-This commit adds a subplatform field to struct uc_fw_entry and matches it
-in uc_fw_auto_select(), updating the GSC firmware table to accept a
-subplatform parameter.
+This commit adds a WCL subplatform GSC firmware entry ahead of the generic
+PTL entry so WCL prefers the WCL firmware while falling back to PTL.
 
 > diff --git a/drivers/gpu/drm/xe/xe_uc_fw.c b/drivers/gpu/drm/xe/xe_uc_fw.c
-> index 272fd01e3d0e5..802b5cd4398db 100644
+> index 802b5cd4398db..8e05f9b71f500 100644
 > --- a/drivers/gpu/drm/xe/xe_uc_fw.c
 > +++ b/drivers/gpu/drm/xe/xe_uc_fw.c
-
-[ ... ]
-
-> @@ -269,6 +280,10 @@ uc_fw_auto_select(struct xe_device *xe, struct xe_uc=
-_fw *uc_fw)
->  		if (p !=3D entries[i].platform)
->  			continue;
-> =20
-> +		if (entries[i].subplatform !=3D XE_SUBPLATFORM_ANY &&
-> +		    entries[i].subplatform !=3D xe->info.subplatform)
-> +			continue;
-> +
->  		if (entries[i].gt_type !=3D XE_GT_TYPE_ANY &&
->  		    entries[i].gt_type !=3D gt->info.type)
->  			continue;
+> @@ -150,6 +150,7 @@ struct fw_blobs_by_type {
+>  #define XE_GSC_FIRMWARE_DEFS(fw_def, major_ver)		\
+>  	fw_def(NOVALAKE_P,	ANY,			major_ver(xe,	nvl,	108, 1, 0))	\
+>  	fw_def(NOVALAKE_S,	ANY,			major_ver(xe,	nvl,	108, 1, 0))	\
+> +	fw_def(PANTHERLAKE,	PANTHERLAKE_WCL,	major_ver(xe,	wcl,	105, 1, 0))	\
+>  	fw_def(PANTHERLAKE,	ANY,			major_ver(xe,	ptl,	105, 1, 0))	\
+>  	fw_def(LUNARLAKE,	ANY,			major_ver(xe,	lnl,	104, 1, 0))	\
+>  	fw_def(METEORLAKE,	ANY,			major_ver(i915,	mtl,	102, 1, 0))
 
 [Severity: Low]
-Does uc_fw_request() log the wrong firmware path on -ENOENT when the path
-is overridden via module parameter?
+In uc_fw_request(), should the -ENOENT log print uc_fw->path instead of
+uc_fw->wanted_path?
 
-In commit "drm/xe/uc: Add FW file fallback support" earlier in this series,
-uc_fw_override() updates uc_fw->path without updating uc_fw->wanted_path.
-When firmware_request_nowarn() returns -ENOENT for an overridden path,
-uc_fw_request() jumps to fail: and prints uc_fw->wanted_path:
+Commit "drm/xe/uc: Add FW file fallback support" changed the -ENOENT
+message in uc_fw_request() to log uc_fw->wanted_path:
 
 drivers/gpu/drm/xe/xe_uc_fw.c:uc_fw_request() {
-    ...
-	err =3D firmware_request_nowarn(&fw, uc_fw->path, dev);
-	if (err && (err !=3D -ENOENT || uc_fw->user_overridden))
-		goto fail;
-    ...
-fail:
     ...
 	if (err =3D=3D -ENOENT)
 		xe_gt_info(gt, "%s firmware %s not found\n",
@@ -117,11 +100,16 @@ fail:
     ...
 }
 
-This logs either the stale default filename or (null) instead of the
-missing user-supplied path.  Since the fallback loop already restores
-uc_fw->path to uc_fw->wanted_path when fallbacks are exhausted, logging
-uc_fw->path here would report the right path in both cases.
+When a firmware path is overridden via a module parameter, uc_fw_override()
+updates uc_fw->path without updating uc_fw->wanted_path.  If that file is
+missing, uc_fw_request() jumps to fail and logs the default platform path
+(or (null) if no default entry exists) instead of the override path.
+
+The same mismatch happens if parse_headers() returns -ENOENT on a fallback
+blob such as the PTL GSC firmware on WCL.  Since the fallback loop already
+resets uc_fw->path =3D uc_fw->wanted_path when all entries are exhausted,
+logging uc_fw->path here handles all three cases accurately.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212001216.1421=
-928-9-daniele.ceraolospurio@intel.com?part=3D6
+928-9-daniele.ceraolospurio@intel.com?part=3D7
