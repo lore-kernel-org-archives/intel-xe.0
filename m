@@ -2,49 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD37606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B4F606A327
 	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 13:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=s0xce248
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0bBtwU5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C1A2010F652;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A03C810F650;
 	Mon, 14 Dec 2026 13:33:55 +0000 (UTC)
-X-Greylist: delayed 977 seconds by postgrey-1.36 at gabe;
- Mon, 14 Dec 2026 00:33:09 UTC
-Received: from io.pong.be (io.pong.be [5.161.177.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1FF3210E0F1
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 00:33:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
- s=key1; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
- To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=HF/7HvSs3EaeqBzEpvIa2JLLEg7qwFpg3kYchnx9Ro0=; b=s0xce248WqbO8tgN1XJmRPHcHR
- l4HSycpl4iceb3EReHi142TQ+2DAQJvNcURqCqI7OfQLXppjeLtXie1+OkhsHUhC4xlCeSW7Ff8B3
- wzqMlODiSaGRHJ1/OWAjbL2PjrPPp9SF4HndBxxw0LiLHq7ZdKh79nHuyN8xg8ump168bOPwOnj6N
- QBMFMSNZkgsZ1sjJE0S85vYYYKQMJNM+GFlNKfKG/ps5TcXGQLNYPeDTH8y1ZNvuYd95XdRdH27l1
- dFPw127+VY8IiklUOm/6DCzLQrgjbU5m37U3hHYSbnmQU0Ks5WHS4hxfoYRrJzvkEAzMPt9OyeaVA
- AP5iiGwg==;
-Received: (helo=countzero) by io.pong.be with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
- id 1xctkI-00000004hjq-4BxL; Mon, 14 Dec 2026 00:16:51 +0000
-From: Ward Vandewege <ward@jhvc.com>
-To: intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, daniele.ceraolospurio@intel.com,
- julia.filipchuk@intel.com, matthew.brost@intel.com,
- thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
- Ward Vandewege <ward@jhvc.com>
-Subject: [PATCH] drm/xe/gsc: reload GSC FW after S3 when proxy init failed
-Date: Sun, 13 Dec 2026 19:16:45 -0500
-Message-ID: <20261214001645.9875-1-ward@jhvc.com>
-X-Mailer: git-send-email 2.47.3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2E6FE10F25B;
+ Sun, 13 Dec 2026 20:45:40 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 704FA609F7;
+ Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797194739;
+ b=pMwNx6LmBOwR/hqxrEMusqn8w0qqVO6tHA0E0rcwZhHnPwvzRz0QQNccOK5Qs2pXV7M2
+ BfQjJuKErADyglg22g/OAbgxBDgL1vbcPQw8Sy+zfAnZXWA2l3sdzpl+KYRTksV/9Jndb
+ aCKMI5oLcXTmjbSdrKgNdGZkIlS0H6yntF9QCbLhtQn9BHq6qu0B717GM7lTimkcDL4Rk
+ irlv1p0zS/NC1FVzoB8+bqxa4wEIizQ7D/MIQbc9AcjNFzHhtbpYeLfh3kRHNx08ONuFt
+ 4VQWneZbxsURBHI1ysFCsfCQbLdbGzy1CJInrdNAdmiQjBC8vOumOUBlTZjTBf7IHLg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797194739;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=rqvbgBVuElyvJUOLNEdjKCn5j+dTuU2zaFGsFrzrLQE=;
+ b=GBIwQ5LdxFgOUixkbdIow+K+fVdqDTgc9HpqcO/0mUchVGI8UEjXS00iyqhCEHd3jGdj
+ TTQwnjHrv3n1M/baQc0L1DUu1AzfG2dw3+n5IuaRAzxaD2mb65rqdgUU5GGD6R8n4Um6L
+ u1PXA+CFHdnZbsIb6ISD9JFbXYnEsaNNsuxKZILe8aMt3c6gQM4/L8382WrLfrK1cUoIW
+ Y+gOSXbMHHG1aBLLTgj9HpVFr/+Gd0r7q4V+zwj9AkqtjT8aqSjAB4xhFNn27Th08/XKT
+ Uu/w03enDomKrkOhOIC8KTy33bIvNrQn6fUGIm5SBqM0QtG8iC1/rYwIo59cmeWFvmg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 35EBD1F01565;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797194739;
+ bh=rqvbgBVuElyvJUOLNEdjKCn5j+dTuU2zaFGsFrzrLQE=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=j0bBtwU5Y6pm07C5QazExYqlnVryPSAsIfyqPgpTDrJlT7kIpB7MYh0+PwkRu9bfU
+ GqafgLGUVTSL5fELw8d1fMTZ74kpAYBBV6zXAjlmVWqyXCSkz7w95wO455J8r4OQpC
+ XqGEI/rkib4aAj0tAaBxJ/CFciM8f3BzWSpuaLyy54+FZTVxPQabwcR2QQbtJ2nBQt
+ iMz/Qbz66fus9eh3Wb3UtzdW3muYoX2Atod42odQ6NpF0dcRiNNyAnl6I4GQy2xUa5
+ hoVW7POYVSrXaJGXPzSubiYPusahtGs3Bi0iLDuBSwNtEQD2rJMPWdr6/7AcoWxOz+
+ zGkyWsd+4YfMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id B7708536C2;
+ Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Date: Sun, 13 Dec 2026 20:45:37 +0000
+Subject: [PATCH 3/9] drm/sysfs: Use drm_connector_for_each_mode() in
+ modes_show()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by mail.pong.be: No match
-X-Clacks-Overhead: GNU Terry Pratchett
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-3-3d30b2915dfa@hsal.es>
+References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
+ Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=801; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=pGmosldRbM8qHJx4Qn2njbKm5tVO0WKvYmy/q5p66Wc=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ319YU752y54H0zedmTUh7Uvq88Q/L9Uuxd4Ke
+ rM3st6jrFu8o5SFQYyLQVZMkUX3hicDy8TJM3OKni+BmcPKBDKEgYtTACZyOobhn5Hrpf3zu66H
+ T+gN59k6Y+KcNaaHPrf/mtUV+OXbh0XmSqcZGXY3PxBw3lUrU7/DxfdNbsn5Re+V38f17VpwbdH
+ Dw4tEPvMDALF5Urk=
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:49 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -55,165 +109,41 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hugo@hsal.es
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Meteor Lake, media GT1 requires GSC firmware to be loaded in hardware
-for MC6 (gt-c6) entry. When GSC proxy initialization fails on boot (e.g.,
-missing mei_gsc_proxy, unbound MEI, passthrough, or firmware-disabled
-Intel ME), gsc_work() marks &gsc->fw as XE_UC_FIRMWARE_LOAD_FAIL.
+From: Hugo Sales <hugo@hsal.es>
 
-Unlike lighter GT resets or D3hot, ACPI S3 (deep) powers down the media
-tile on iGPUs and resets GSC hardware (HECI1 FWSTS1 returns to 0). On
-resume, xe_gsc_load_start() currently returns early on
-xe_uc_fw_is_in_error_state(&gsc->fw), leaving media GT1 pinned in gt-c0
-(0% gt-c6) and preventing CPU package C-states deeper than PC2.
+modes_show() holds mode_config.mutex. Walk connector->modes with
+drm_connector_for_each_mode() so the loop asserts it
 
-Track proxy initialization failure separately in gsc->proxy.init_failed
-(checking gsc->proxy.component under gsc->proxy.mutex via
-xe_gsc_proxy_component_bound()). When gsc->fw is in error solely due to
-a prior proxy failure and HECI1 FWSTS1 reports that the GSC hardware is
-back in reset, allow xe_gsc_load_start() to reload GSC firmware while
-skipping another 20s proxy bind wait unless the MEI proxy component has
-bound. Update the stale comment in xe_gsc_load_start() accordingly.
-
-Fixes: 2160f6f6e3cf ("drm/xe/gsc: Do not attempt to load the GSC multiple times")
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9965
-Signed-off-by: Ward Vandewege <ward@jhvc.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
-Tested on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
-NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles, restoring
-GT1 gt-c6 (~100%) and PC8 (~75-76%).
+ drivers/gpu/drm/drm_sysfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Note: An AI coding assistant was used to assist with source analysis and
-drafting; all drm-tip builds, S3 cycles, and hardware measurements were
-run and verified on physical hardware by the author.
+diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
+index 7b16d32b6ff6..8b962b32fd82 100644
+--- a/drivers/gpu/drm/drm_sysfs.c
++++ b/drivers/gpu/drm/drm_sysfs.c
+@@ -285,7 +285,7 @@ static ssize_t modes_show(struct device *device,
+ 	int written = 0;
+ 
+ 	mutex_lock(&connector->dev->mode_config.mutex);
+-	list_for_each_entry(mode, &connector->modes, head) {
++	drm_connector_for_each_mode(mode, connector) {
+ 		written += scnprintf(buf + written, PAGE_SIZE - written, "%s\n",
+ 				    mode->name);
+ 	}
 
- drivers/gpu/drm/xe/xe_gsc.c       | 37 ++++++++++++++++++++++++-------
- drivers/gpu/drm/xe/xe_gsc_proxy.c | 11 +++++++++
- drivers/gpu/drm/xe/xe_gsc_proxy.h |  1 +
- drivers/gpu/drm/xe/xe_gsc_types.h |  2 ++
- 4 files changed, 43 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
-index 8edb8cee3cbd..1b156a89524c 100644
---- a/drivers/gpu/drm/xe/xe_gsc.c
-+++ b/drivers/gpu/drm/xe/xe_gsc.c
-@@ -187,6 +187,14 @@ static int gsc_fw_is_loaded(struct xe_gt *gt)
- 			      HECI1_FWSTS1_INIT_COMPLETE;
- }
- 
-+static bool gsc_fw_is_in_reset(struct xe_gt *gt)
-+{
-+	u32 fwsts1 = xe_mmio_read32(&gt->mmio, HECI_FWSTS1(MTL_GSC_HECI1_BASE));
-+
-+	return REG_FIELD_GET(HECI1_FWSTS1_CURRENT_STATE, fwsts1) ==
-+	       HECI1_FWSTS1_CURRENT_STATE_RESET;
-+}
-+
- static int gsc_fw_wait(struct xe_gt *gt)
- {
- 	/*
-@@ -299,10 +307,19 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
- 	if (xe_huc_is_authenticated(&gt->uc.huc, XE_HUC_AUTH_VIA_GUC))
- 		xe_huc_auth(&gt->uc.huc, XE_HUC_AUTH_VIA_GSC);
- 
-+	if (gsc->proxy.init_failed && !xe_gsc_proxy_component_bound(gsc)) {
-+		xe_gt_info(gt,
-+			   "GSC FW reloaded without proxy (previous proxy init failed)\n");
-+		return -ENODEV;
-+	}
-+
- 	ret = xe_gsc_proxy_start(gsc);
--	if (ret)
-+	if (ret) {
-+		gsc->proxy.init_failed = true;
- 		return ret;
-+	}
- 
-+	gsc->proxy.init_failed = false;
- 	xe_gt_dbg(gt, "GSC proxy init completed\n");
- 
- 	return 0;
-@@ -518,15 +535,19 @@ void xe_gsc_load_start(struct xe_gsc *gsc)
- 		return;
- 
- 	/*
--	 * The GSC HW is only reset by driver FLR or D3cold entry. We don't
--	 * support the former at runtime, while the latter is only supported on
--	 * DGFX, for which we don't support GSC. Therefore, if GSC failed to
--	 * load previously there is no need to try again because the HW is
--	 * stuck in the error state.
-+	 * On iGPUs, the GSC HW survives GT resets and D3hot, and at runtime is
-+	 * only reset by driver FLR or ACPI S3 (D3cold is only supported on DGFX,
-+	 * for which we don't support GSC). If GSC failed to load previously,
-+	 * only retry when it failed solely at proxy init and the HW is back in
-+	 * reset (e.g., after S3 resume) so media GT can re-enter MC6.
- 	 */
- 	xe_assert(xe, !IS_DGFX(xe));
--	if (xe_uc_fw_is_in_error_state(&gsc->fw))
--		return;
-+	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
-+		if (!gsc->proxy.init_failed || !gsc_fw_is_in_reset(gt))
-+			return;
-+
-+		xe_uc_fw_sanitize(&gsc->fw);
-+	}
- 
- 	/* GSC FW survives GT reset and D3Hot */
- 	if (gsc_fw_is_loaded(gt)) {
-diff --git a/drivers/gpu/drm/xe/xe_gsc_proxy.c b/drivers/gpu/drm/xe/xe_gsc_proxy.c
-index 707db650a2ae..8559ba4e5ca0 100644
---- a/drivers/gpu/drm/xe/xe_gsc_proxy.c
-+++ b/drivers/gpu/drm/xe/xe_gsc_proxy.c
-@@ -322,6 +322,17 @@ static int proxy_query(struct xe_gsc *gsc)
- 	return ret < 0 ? ret : 0;
- }
- 
-+bool xe_gsc_proxy_component_bound(struct xe_gsc *gsc)
-+{
-+	bool bound;
-+
-+	mutex_lock(&gsc->proxy.mutex);
-+	bound = !!gsc->proxy.component;
-+	mutex_unlock(&gsc->proxy.mutex);
-+
-+	return bound;
-+}
-+
- int xe_gsc_proxy_request_handler(struct xe_gsc *gsc)
- {
- 	struct xe_gt *gt = gsc_to_gt(gsc);
-diff --git a/drivers/gpu/drm/xe/xe_gsc_proxy.h b/drivers/gpu/drm/xe/xe_gsc_proxy.h
-index 765602221dbc..0e8d86b159e1 100644
---- a/drivers/gpu/drm/xe/xe_gsc_proxy.h
-+++ b/drivers/gpu/drm/xe/xe_gsc_proxy.h
-@@ -15,6 +15,7 @@ bool xe_gsc_proxy_init_done(struct xe_gsc *gsc);
- int xe_gsc_wait_for_proxy_init_done(struct xe_gsc *gsc);
- int xe_gsc_proxy_start(struct xe_gsc *gsc);
- 
-+bool xe_gsc_proxy_component_bound(struct xe_gsc *gsc);
- int xe_gsc_proxy_request_handler(struct xe_gsc *gsc);
- void xe_gsc_proxy_irq_handler(struct xe_gsc *gsc, u32 iir);
- 
-diff --git a/drivers/gpu/drm/xe/xe_gsc_types.h b/drivers/gpu/drm/xe/xe_gsc_types.h
-index 5aaa2a75861f..8cde8ad17712 100644
---- a/drivers/gpu/drm/xe/xe_gsc_types.h
-+++ b/drivers/gpu/drm/xe/xe_gsc_types.h
-@@ -60,6 +60,8 @@ struct xe_gsc {
- 		bool component_added;
- 		/** @proxy.started: whether the proxy has been started */
- 		bool started;
-+		/** @proxy.init_failed: whether proxy init previously failed */
-+		bool init_failed;
- 		/** @proxy.bo: object to store message to and from the GSC */
- 		struct xe_bo *bo;
- 		/** @proxy.to_gsc: map of the memory used to send messages to the GSC */
 -- 
-2.47.3
+2.56.0
+
 
