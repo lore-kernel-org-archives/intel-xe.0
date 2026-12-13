@@ -2,91 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE70E606A327
-	for <intel-xe@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B445606A31D
+	for <intel-xe@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gb1f740+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+Sa4YIK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B44610EAC0;
-	Sun, 13 Dec 2026 17:33:31 +0000 (UTC)
-Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4710510E0B1
- for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 15:32:36 +0000 (UTC)
-Received: by mail-dl2-f8.google.com with SMTP id
- a92af1059eb24-1379d236149so1037185c88.1
- for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 07:32:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797175955; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33F5210F230;
+	Sun, 13 Dec 2026 17:33:32 +0000 (UTC)
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E746710E148
+ for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 15:19:35 +0000 (UTC)
+Received: by mail-dl2-f7.google.com with SMTP id
+ a92af1059eb24-1b5e3f5d364so470326c88.0
+ for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 07:19:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797175175; cv=none;
  d=google.com; s=arc-20260327;
- b=ixVvUPK6vcFPQJpQp7fvqcJju9bMS+YYmQ1iSIHDWAUs3CNv9EHIq37RLxSmfuUufD
- c2M7SoTBPbvmYjK3t9U8JNZUHbZ4SlJbxUqjHYAnU1o4+noDdbOBAzJDsXmXDuc7lnkH
- rJF6Q96hJaeQ9+eUlHSbpF6RcK/IYaOD/5Mq2xIwT53wNocHPVMPoD2U0BwIcogmXoLL
- K9sUUiYL5N8vZw1QGF+uphb5xOUhN2X7olfck6I4PMrDjFFSB38wHoh8AYFWlAe3Pxy6
- SfFA9TSngjRWx7eGAoXDPWxaTtOKctuEOUrrWKN0aIFgz+2CbcnWnFSdGu+jRXBLjzik
- YMHA==
+ b=b16IiC9N1Tke8drwTqF32yOl9u1W8ilCCaWlmHDQJYNuunM9vMPSD9aG86vnzjwYxj
+ U8Aznw/iDnE402R+9XLxV8eT82/6qXTzbPrCjuYpexhTVQ/J5rjBUnVqhx8id8RV7i/A
+ 6VXGa+/3yBBtIJp4i63uH21CzWsU//+9rS7caxyfpf5xFGVSOYdSo0TwTcOuqX7mnpQh
+ 5ciF0mkIOQtD02hrIDL0J6J6kNDlPf8Zm+l7IlwcmAfuj62NxJrW8+HRdiSXsHc+PaAN
+ Gmn7SqwHO4ETlij7HC/FeZicaJ+jrcbtXoqs+jcO3rJRRI+hkip+pxsRVdvkkJZlnaw2
+ L6Xw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :mime-version:dkim-signature;
- bh=JGdQBbEfLeDemrV3LaC8BGBOOmvlUrw0PBh7ydcQCY8=;
- fh=GJVYlk8Fg9MAMlJXqM9LCUhz7mwaNiSeqNPLe8rchak=;
- b=npA5eOtFbtao8saT9I8YOJCuxC5LMqVm/ZgBnhJJG7/T9h893b+rdnWdgPnv6j4197
- efj4popo/wttJEJwEjlTybwCC6SqQepnUYtiNYgLEDP6/Ors6mRQ79QjP5yMbsdoyJvm
- l74BJOj2pYu8aOATRlkreoGniVgFlQ5xevFhOYOuKrIXO46/eHlTdJ11e0GP2SeOT1Es
- pNVRjarJXW6xEcy+ZEj+Ikm0ofrJzlv6CoNWNqOBFQcGSLU+ogmn1sYSiSrxlzK/MULe
- aMPAa5IN1Lo/eVL/OSEUdZ+tYGI8QOHkIj8zXy0iC6eLPWSxqD5+6/B2LCACS91ECnRY
- fPHA==; darn=lists.freedesktop.org
+ bh=gp4wJsCSm0tHjJuyIf+xycVS0anvvdLgIOG/2Z7wM1g=;
+ fh=vxJBzozID4PCgonSqFH1S5mG5ng3K5GLjexzAw53QRg=;
+ b=dAyfgSJ2nUhan55Vs0deQ2b5uhf4zmB7BxtlmFte+wfPepLIbiQ6bBTOQ/3ak4zYUF
+ E4QcHD7vkpJihBm3p0U7bpuxQSOQcfEQW2t4B0rS2IuBmGR/goNzTz2yOthefR0+oOXC
+ CX7yn3WUdkQevzmhHc1JyEWrCnYJrRZgUQr7gZ6XqcIByTR+h4HqGWNi3hNJb/vdph0z
+ D5T3sEsRB+v9fM1urUobFFroy0imELpSiHmdGkT0/kFACfPM/fR/NGq8psaQUkyKCwml
+ N9b9cqPxYJN8LHkPOx/jEwPBDEu8DYo/he6cg7xuOXM9i1j3YkFeIEIt3hWSJy9abKF+
+ 4S9g==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797175955; x=1797780755; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797175175; x=1797779975; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=JGdQBbEfLeDemrV3LaC8BGBOOmvlUrw0PBh7ydcQCY8=;
- b=Gb1f740+GnvapirMSq8i7v+S/N0svD0DyjQp3ySotwZXuFZRJs4ZlrB8b9O4AeprQN
- ZOQ4SMJv64TjXpE8rPpccD3c4iI2LqB7eJjpvKdEKqsOR8X853CoGeorvODknnq1ft+d
- uzJDV31TBSUbGA/b+f1n3Fplr2grlVC7pXvwymTlz7coTav2exwYlZRyxEp9qMblHU+W
- di3L9W6AGHwDi47+t+Q2o8dxxG+LpQZ+09Cr8PTYgbxw5mQoCYqkCs9pMf7JygyfJTEm
- eZcPOhJf19/V40JWWOWRXFaPK+aDBv8d5ABZk9LQvcWNHMPawUiWI4z/F6E6ktzHAJiI
- Q5uw==
+ :content-type; bh=gp4wJsCSm0tHjJuyIf+xycVS0anvvdLgIOG/2Z7wM1g=;
+ b=p+Sa4YIK3YSLmVQOoE1glS1+NqD1TYg8wAUNhqdW/P5Qmm7YQUr2Rdae1nxwMaovlY
+ VaRkvi4fTB1s4CdcpiS5YkUOTFNsi4tfVIm6TWjibs1F9WVlobQXkEbgvZtCSngTqT0M
+ DHq9EXjG4NcnEuFob5OKOZG6xqXRlduB5qlXE8xe3w889k0orvJNi//w3YH8jxqbURrN
+ JQyYABH71LUSTS4wF5HjLkMK8rbhF+9rwiQspm6sDm8+ildTjETsmYayZpmXLv2o0gQZ
+ e4VEn32arzeFnB0fpwozZh+LvnJdIif8Oi6Rcm/zwyDT/ivQeBflqNDg7y9P8JJ8TsW1
+ D6ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797175955; x=1797780755;
+ d=1e100.net; s=20260707; t=1797175175; x=1797779975;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=JGdQBbEfLeDemrV3LaC8BGBOOmvlUrw0PBh7ydcQCY8=;
- b=2iybMaX8SSeMse+xqi3wexgM8fK7k5Iz6O5PswJRKYExC2Lx7d1EfJBJ1ssAtRWUsm
- Jd4KBwOGkdo32jkaQgJecohhrPGdbweUbpbn4b3DNe9S8jCAEZ03/Mm2bTr7ZHZRq4HD
- Vl3KQjInxyRtoHL+dQ/owrL1kY12IWpOUrihrJIjqy76ZmIdNjtirwUIqTnlglwQDxUw
- w8Jyi8QyAPddpTfGtReCVkyVy1zsk+cXtJupu6TetW1temxipgIQRQMqaXAbvCihtlov
- MuGwvRkdXjnr7FxYbtQ1NGECinAs6QiuCjoORk1Q48upBxhOmbxgq/VR/YJ+qTDOVxNi
- bGHA==
+ bh=gp4wJsCSm0tHjJuyIf+xycVS0anvvdLgIOG/2Z7wM1g=;
+ b=OD/6opOsSFS0pcSK+KNVjcagFm6wkSdZLy0D0unzim4ot1E0vCpn4urAxa5SkGqQzk
+ VTvB+PGf1Bk3Wf9NEeYH7K/wpr+r+dsjXcBhsq91cLWB/b3pxsXJgxey5FyHR1B2q8GH
+ 4bf6k0gRWxeVCjuLjCH0sUPBpjkDphJYCXZYoIp4uANmuCsLis5xp2nivN0EdUFO3kew
+ gPZxFPUzO0DN5bq1V3Ddgz+f1lnXdvf9SR6EMuA43gZmW450bcsVvCLABzukqTbYXIFK
+ OnshXOzsGAqmrcSPvxlPqkQdtVZtStU6T0JcrTPAMC6Y75JEXzV0gmBxjeleSevU8EAB
+ inOg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEzL8aH2FUuc8PPF0CAlDU6oLgsDOiYDgggLKGTDNPsk3i8GfcM1KgHrcZhEGb0UCASzgYozS39iA==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGvfB+HT9dscYJ3XozdlnI9oybxXNOoBhxHk4u72UX+PhHXG8FK
- KMls9WqjOzFuZPHcXzuCuKbMAA9cYgIRHIhAkqEVxmENoAs5atjtlKeyqI7pdhr23Yml99xIw6g
- upw7Xm3QNb44SIOOTXm8HH3CxYTAotoY=
-X-Gm-Gg: AZFdTZeax3gcyMoDXXImHA3+qk3jFCP6QfckyhjCzDkj1qi0JkNFHoC8FMXZJbyjvG3
- w2mDA/TpjSHPynZffr6HJwNwEa9FEkhWiK8jbdXOzxbolH5ZKurCOarb3xUYS4L5NG51bKQr88m
- 2xgvPIW39qNw1TFaWeozRpQRxdmrdLcZsMWtBp4obGG1Kvwxj5sFSGlDfJuDB44W7uzAPkL5rp1
- yg4dydrFK7OqU4fQDyQAhfsudqpSEvSgXGsRa8icpBOuqDJsRDAiYXuugExRW8u2MiT9x7156Sw
- 7WNFIj2btkVoTbMX+aBlQn6J9bQ+yTzUs9W7FbznEZBozpsgQywlj7+dpr7VrtLZOPQ4N8EOCLw
- P5EUraKthtvUaMR/t6u6gCMK9fmMzisUJUv0uyw==
-X-Received: by 2002:a05:7300:8184:b0:386:a9d3:6ce8 with SMTP id
- 5a478bee46e88-389fc92e821mr4774127eec.7.1797175955125; Sun, 13 Dec 2026
- 07:32:35 -0800 (PST)
+ AL+hErFUE0qv+3vhhV7/z1AUsJkuPoBlfUNV8+QKgt1Y8mykKRGIkZy8E3X3tj9L6q5i/VNvfCWp1fQ2lg==@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z89sLTOc+NgMAPVUBcU5W4pdw/ZhXObYXkC6Y5a/IGXAN2sW3g5
+ fz6rBfXp87aEdkAKjIRdivcyqBhV2K3Hc/Te9eShU8aWlb+yGlJ+PRy708MlcdKS8DRjV+ehfEQ
+ 6ZroZ8wldYi4z95dauP5gsF/Pg/bg+QE=
+X-Gm-Gg: AZFdTZfkmDuV/C1qdcpEgEpPxeGGDgRXFIQsrYiPS3k3a7AOMI5Q0oiXRq0U1fHTdkf
+ 0bCHemxQTaWWvg2wW+NTiVR3GMEEuwrOmQ3X8/X+ixximykzJD511Btztf8FCPvdi3yBRoWdWOU
+ TXTwceDn5EO1iZkQ7LyRsUScf2Vzj5J3Lat3IFSU+rRMnti9G+lYWBerrz5pQ7OnhM1JPw+Aop3
+ VA2a3VFBRC5rYYZJYn6jXN9+DzuHox0xCI68Vt8C5smvfMpM/IfqcX+bvTxD3B4lSYiXoc/w/sr
+ /eNvJ2MoS4fHOYs4VSv/nGeb2ulgcnJnCzPLG3ldlEitWcHFS7BM7FAAEssRM9andzroDSrawRn
+ c6B2unGe9n1xDzq1oDueldVscTH+SUlHYI84nJQ==
+X-Received: by 2002:a05:7022:b193:10b0:191:444:425 with SMTP id
+ a92af1059eb24-1b6250e1e39mr2516735c88.2.1797175174921; Sun, 13 Dec 2026
+ 07:19:34 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 13 Dec 2026 07:32:33 -0800
+ HTTPREST; Sun, 13 Dec 2026 07:19:34 -0800
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 13 Dec 2026 07:32:21 -0800
+ HTTPREST; Sun, 13 Dec 2026 07:19:13 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: wu qianyou <qianywu@gmail.com>
-Date: Sun, 13 Dec 2026 07:32:33 -0800
-X-Gm-Features: Aa3M54rwq1_EeAaX4PoDMJoxzA0nyCOJwllff8yPcbVmh-srVVDvrJ9Har_Fplc
-Message-ID: <CAFJmquDJg5hnwSWvBbcxzrV1aozCUB2BsUAkxPjXoo1VvOh0qQ@mail.gmail.com>
-Subject: [PATCH] drm/i915/dp: Align DSC slice height with SU Y granularity
+Date: Sun, 13 Dec 2026 07:19:34 -0800
+X-Gm-Features: Aa3M54q5b4vyE2JoFpMAnlquTWbmegakQmPkl1F2-tPUCoZcuSxvwjn8FQCc9zE
+Message-ID: <CAFJmquDxDvGjjvcFbq=pqECqqYcGD-GyPchmXETBVwL5MAoCLg@mail.gmail.com>
+Subject: [PATCH] drm/i915/wa: Fix logical operator for Wa_16025596647
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: jouni.hogander@intel.com, jani.nikula@linux.intel.com, 
- rodrigo.vivi@intel.com, ankit.k.nautiyal@intel.com
+Cc: luciano.coelho@intel.com, jouni.hogander@intel.com, 
+ jani.nikula@linux.intel.com, rodrigo.vivi@intel.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 13 Dec 2026 17:33:25 +0000
@@ -110,91 +110,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Qianyou Wu <qianywu@gmail.com>
 
-Since commit b9a2b0944cf7 ("drm/i915/psr: Ensure panel granularity aligns
-with DSC slice height"), psr2_granularity_check() rejects PSR2 selective
-update under DSC whenever vdsc_cfg->slice_height % y_granularity !=3D 0.
-However, intel_dp_get_slice_height(), updated by commit f1dc979b6088
-("drm/i915/dp: Increase slice_height for DP"), starts at 108 and steps
-by 2 without considering the sink's SU Y granularity.
+Commit bbcf7efbd1b6 ("drm/i915/display: convert W/As in intel_psr.c to
+new framework") inverted the negative guard:
 
-On panels such as 3120x2080 (for example, Xiaomi Book Pro 14 2026),
-this selects slice_height =3D 130 (130 % 4 =3D=3D 2, and 130 % 8 =3D=3D 2 w=
-ith a
-Y granularity of 8), causing psr2_granularity_check() to fail and
-forcing fallback to PSR1 whenever DSC is active (such as in HDR mode).
+  if (DISPLAY_VER(display) !=3D 20 &&
+      !IS_DISPLAY_VERx100_STEP(display, 3000, STEP_A0, STEP_B0))
+      return;
 
-When the sink supports PSR2 or Panel Replay selective update and vactive
-is divisible by su_y_granularity, first search from roundup(108, step)
-in steps of lcm(2, su_y_granularity) for a divisor below vactive, before
-falling back to the existing search. On 3120x2080 this selects 160
-(13 slices, >=3D 108, divisible by both 4 and 8), while standard modes
-such as 1080p, 1440p, and 2160p remain unchanged (108, 120, and 108).
+into:
 
+  return DISPLAY_VER(display) =3D=3D 20 &&
+         IS_DISPLAY_VERx100_STEP(display, 3000, STEP_A0, STEP_B0);
+
+Because DISPLAY_VER(display) cannot simultaneously be 20 and 30,
+INTEL_DISPLAY_WA_16025596647 always evaluates to false, leaving the
+workaround half-applied on Lunar Lake and Panther Lake A0 (e.g.,
+intel_psr_dc5_dc6_wa_init() skips INIT_WORK() while inline checks in
+intel_psr.c still use ||).
+
+Fix the operator to ||.
+
+Fixes: bbcf7efbd1b6 ("drm/i915/display: convert W/As in intel_psr.c to
+new framework")
+Cc: Luca Coelho <luciano.coelho@intel.com>
 Cc: Jouni H=C3=B6gander <jouni.hogander@intel.com>
 Cc: Jani Nikula <jani.nikula@linux.intel.com>
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Cc: <stable@vger.kernel.org> # v7.1+
 Signed-off-by: Qianyou Wu <qianywu@gmail.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_display_wa.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c
-b/drivers/gpu/drm/i915/display/intel_dp.c
-index bc7d86d..7357969 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1982,8 +1982,13 @@ static int
-intel_dp_sink_dsc_version_minor(const u8 dsc_dpcd[DP_DSC_RECEIVER_CAP
- 		DP_DSC_MINOR_SHIFT;
- }
-
--static int intel_dp_get_slice_height(int vactive)
-+static int intel_dp_get_slice_height(const struct intel_connector *connect=
-or,
-+				     int vactive)
- {
-+	int su_y_granularity =3D connector->dp.panel_replay_caps.su_support ?
-+		connector->dp.panel_replay_caps.su_y_granularity :
-+		(connector->dp.psr_caps.su_support ?
-+		 connector->dp.psr_caps.su_y_granularity : 0);
- 	int slice_height;
-
- 	/*
-@@ -1991,7 +1996,21 @@ static int intel_dp_get_slice_height(int vactive)
- 	 * lines is an optimal slice height, but any size can be used as long as
- 	 * vertical active integer multiple and maximum vertical slice count
- 	 * requirements are met.
-+	 *
-+	 * When the sink supports PSR2 or Panel Replay selective update, prefer
-+	 * a slice height divisible by the sink's SU Y granularity so that
-+	 * psr2_granularity_check() does not reject selective update under DSC.
- 	 */
-+	if (su_y_granularity > 1 && vactive % su_y_granularity =3D=3D 0) {
-+		int step =3D (su_y_granularity & 1) ?
-+			su_y_granularity * 2 : su_y_granularity;
-+
-+		for (slice_height =3D roundup(108, step); slice_height < vactive;
-+		     slice_height +=3D step)
-+			if (vactive % slice_height =3D=3D 0)
-+				return slice_height;
-+	}
-+
- 	for (slice_height =3D 108; slice_height <=3D vactive; slice_height +=3D 2=
-)
- 		if (vactive % slice_height =3D=3D 0)
- 			return slice_height;
-@@ -2020,7 +2039,7 @@ static int intel_dp_dsc_compute_params(const
-struct intel_connector *connector,
- 	vdsc_cfg->rc_model_size =3D DSC_RC_MODEL_SIZE_CONST;
- 	vdsc_cfg->pic_height =3D crtc_state->hw.adjusted_mode.crtc_vdisplay;
-
--	vdsc_cfg->slice_height =3D intel_dp_get_slice_height(vdsc_cfg->pic_height=
-);
-+	vdsc_cfg->slice_height =3D intel_dp_get_slice_height(connector,
-vdsc_cfg->pic_height);
-
- 	ret =3D intel_dsc_compute_params(crtc_state);
- 	if (ret)
+diff --git a/drivers/gpu/drm/i915/display/intel_display_wa.c
+b/drivers/gpu/drm/i915/display/intel_display_wa.c
+index cc0b28d..2b85dc1 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_wa.c
++++ b/drivers/gpu/drm/i915/display/intel_display_wa.c
+@@ -137,7 +137,7 @@ bool __intel_display_wa(struct intel_display
+*display, enum intel_display_wa wa,
+ 		/* This is a GT workaround. */
+ 		return display->parent->wa &&
+display->parent->wa->wa_16023588340(display->drm);
+ 	case INTEL_DISPLAY_WA_16025596647:
+-		return DISPLAY_VER(display) =3D=3D 20 &&
++		return DISPLAY_VER(display) =3D=3D 20 ||
+ 			IS_DISPLAY_VERx100_STEP(display, 3000,
+ 						STEP_A0, STEP_B0);
+ 	case INTEL_DISPLAY_WA_16029024088:
 --=20
 2.56.1
