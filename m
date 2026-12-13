@@ -2,28 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9BF606A31D
-	for <intel-xe@archiver.kernel.org>; Sun, 13 Dec 2026 17:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CD6606A31D
+	for <intel-xe@archiver.kernel.org>; Sun, 13 Dec 2026 17:45:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDUJJgHR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B887B10E781;
-	Sun, 13 Dec 2026 17:37:26 +0000 (UTC)
-Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C9AA210E781;
- Sun, 13 Dec 2026 17:37:25 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73E9310F223;
+	Sun, 13 Dec 2026 17:45:31 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D1D6310E758;
+ Sun, 13 Dec 2026 17:45:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 82E1443AAB;
+ Sun, 13 Dec 2026 17:45:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8E01F00936;
+ Sun, 13 Dec 2026 17:45:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797183924;
+ bh=LRPtK0HiEzAmTWQMRdK2O6ci5hHNrpMVUETOQWj4clc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=XDUJJgHRNRb2KNbMpHxUvSUx7l0HdUlxtymmlB+5MbANxCmMGObobnJK2b1xziMSh
+ gZFDeHlM26jDv8rGelbcrNOOafsrNW71Z/lOJ60RzDyyeHP8QzjGTeipFMXXs+0nBu
+ 3iLrXCdOF6KpcdZvUyHk9N4q/4kr9xh0I9siLveUAIeV5Gvuxw4BI4heBv2m7Ehr8L
+ szmqGtFREh+Z3RRr4rYGGjd3vh8eG6ili/Lxyac7R7OxYkNaWl9ApOaFL+g1hmEZFt
+ kmeCn7Rfy7TgSR7tbnUmJcNPiYCY27d6WlH97ZX7gVB12CBCsyAcHbHKjvec0GUWc7
+ /9N0oQFGuX2fA==
+Message-ID: <sashiko-outbox-267118@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] drm/i915/pps: Skip unusable sequencers in the
+ fallback scan
+To: "Graham Mainwaring" <graham@mhn.org>, intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261213014101.9920-2-graham@mhn.org>
+References: <20261213014101.9920-1-graham@mhn.org>
+ <20261213014101.9920-2-graham@mhn.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/wa=3A_?=
- =?utf-8?q?Fix_logical_operator_for_Wa=5F16025596647?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "wu qianyou" <qianywu@gmail.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Sun, 13 Dec 2026 17:37:25 -0000
-Message-ID: <179718344581.3073.3530815535647138199@6630a4f26a2b>
-X-Patchwork-Hint: ignore
-References: <CAFJmquDxDvGjjvcFbq=pqECqqYcGD-GyPchmXETBVwL5MAoCLg@mail.gmail.com>
-In-Reply-To: <CAFJmquDxDvGjjvcFbq=pqECqqYcGD-GyPchmXETBVwL5MAoCLg@mail.gmail.com>
+Date: Sun, 13 Dec 2026 17:45:19 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,24 +50,67 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/pps: skipping invalid PPS in bxt_initial_pps_idx()
+  bypasses VDD off
+--
 
-Series: drm/i915/wa: Fix logical operator for Wa_16025596647
-URL   : https://patchwork.freedesktop.org/series/181392/
-State : failure
+commit 9dde82723b94213ce25945453f6b3469af11e021
+Author: Graham Mainwaring <graham@mhn.org>
 
-== Summary ==
+drm/i915/pps: Skip unusable sequencers in the fallback scan
 
-Series author address 'qianywu@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
-If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
-Exception occurred during validation, bailing out!
-Build URL: http://intel-gfx-ci-public.igk.intel.com:8080/job/xe_pw_trigger/1366866/ (on master)
+This commit updates intel_pps_is_valid() to take a pps_idx parameter and
+skips unusable power sequencers during the bxt_initial_pps_idx() fallback
+scan.
 
+> diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
+915/display/intel_pps.c
+> index cb240b7d4acf3..79d0df2409a01 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pps.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pps.c
 
+[ ... ]
+
+> @@ -409,7 +407,8 @@ bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_ch=
+eck check)
+>  	int pps_idx, pps_num =3D intel_num_pps(display);
+> =20
+>  	for (pps_idx =3D 0; pps_idx < pps_num; pps_idx++) {
+> -		if (pps_in_use(intel_dp, pps_idx))
+> +		if (!intel_pps_is_valid(display, pps_idx) ||
+> +		    pps_in_use(intel_dp, pps_idx))
+>  			continue;
+> =20
+>  		if (check(display, pps_idx))
+
+[Severity: Medium]
+Can skipping invalid sequencers here leave BIOS-enabled EDP_FORCE_VDD
+asserted on an unusable PPS 1?
+
+When a second eDP port enters the fallback scan on an ICP-ADP platform
+after PPS 0 is already claimed, bxt_initial_pps_idx() now skips both
+PPS 0 (in use) and PPS 1 (invalid) and returns -1.  pps_initial_setup()
+then returns -EBUSY instead of -ENODEV.
+
+On -EBUSY, intel_pps_init() skips pps_vdd_init() and
+intel_edp_init_connector() jumps to out_fini_panel instead of out_vdd_off,
+logging a misleading already-in-use message and bypassing
+intel_pps_vdd_off_sync().
+
+Commit ba21bb24810f ("drm/i915: Reject unusable power sequencers") relied
+on the -ENODEV path to turn off BIOS VDD on that unusable sequencer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213014101.9920=
+-1-graham@mhn.org?part=3D1
