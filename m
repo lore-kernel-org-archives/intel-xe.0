@@ -2,87 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB27606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 13:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36471606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 13:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpwEQ0L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTDYn2+q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B68F610F624;
-	Mon, 14 Dec 2026 13:33:56 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1AB8810E7C9;
- Mon, 14 Dec 2026 05:46:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E49D810F647;
+	Mon, 14 Dec 2026 13:33:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0EBF810F256;
+ Sun, 13 Dec 2026 20:45:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B49ED40F02;
- Mon, 14 Dec 2026 05:46:51 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9B96661890;
+ Sun, 13 Dec 2026 20:45:40 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797227211;
- b=nmlTR4mLMR7ZO/1TnzKUR9P8caNfZdekyaaNO8BBFAS8aQwmxeHESNtLmkWXOT+ocsot
- 222BnoeMGRTEfvoA38cIdxoIwGQDWCitIEGNYCEf6vxPjKYF4QBk9ZX74KpPAnzCB2c1o
- xruhYikL/b/MpOmDxvmc7cN6M4OPO6ZAWNuJqhh0aGRSI+Z0T1NYu4yBNYNKIbhWYkX7F
- u1Vl1+gMbOItFcCXPWSVkxaxQS+pcc2yrQrkKSjT+KTjIwzCmUroThTZgWsWknhQpBpmT
- GVaBV57edoK4shutuXUgdWLPCgpW3R9QVTNjuj3vzLQTYzE3Jf/FjaXE8UjIlObob9A==
+ t=1797194740;
+ b=AZ8u5WMVys/5SP/gyRvOqn54ISHPfijILqJvyMN89RQkCxMOdFVnnk5Bd6usRfYTp9bN
+ qurhe3jqQjIXfHMnTR8WDNN6yjh3WZBHclTYqNw9lAT+zktR1zpzJpuZFhWwFRi+vsACW
+ 0GP/2cIBrA1fuZ3RgdOfsZdDGF8hNSNl8iVM5zsCLgFASdhn94Hpj+SHvlLit7oOlgMkI
+ Pl+KAawXGfpgXU+U1NDom/TNpVulZiZkV/zv8VMShYUWPE8idhTDc8MWcWgmBDddAZ9Jt
+ st8sKcf08Cj39EH8scF/XphIMjGokpg+XONBdcLl+hcIlq+3ISjGHoufug60kdEDI4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797227211;
+ c=relaxed/relaxed; t=1797194740;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
- b=N9gn2gtLbTl8LmOi3b9OpdTFrODWOWN97B6Pwg1osh9Edus7xwdNv/weHszv9UBrk0gl
- zPSaFMxtCYUnF0ZqRF43cF6C5b5zdgonsEoQm3nO6ES4KjdWNsUg9kTYSwjtrxxXkkQiW
- xMBsHkEu8mKjr6Rbt6vNcHGYTY4RfnVbPHm0pK6bExKCT97mlSHpMqvDcPj9xne95VzFN
- VE7JqOLsknBmFIm/xeDulz3AnxhmitxlWI8wjp35kiSLy6Bo9547J4Db3efHu4F4jKsoe
- jEuinkvePALknBGGhhA5qXZAXKzphVM17+dU5MvTav44yz1O6iW4BhwvHrkOsK7yRGg==
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=u49IZjH/3601CYaywlyZcbJ9nGoKYEd+sT72xk4WwrI=;
+ b=oloGJHdEePVkan8k4v7VEOjqo3LrR1yvfMiToy2Ml5fDNRMxMlYEV4cDcNILim0cOAN2
+ GDrvkZMc1FXYsGUHqVRDghkG8EbQJBRaudcz2t65FEjAjQLtI6dDLdRNE18iCscjkFNbN
+ /pTrkvdbVxDUGQ/cbk6J5fLD/9w8SSCW5OjmSEEvAS+1vlgDAyQuOdmbq77a30Y3P3y8r
+ tEgn3yUja8JYiLD7bhOGqBeL++CVlw9Znhr03VOSc12I7qIMRAuChuatZnI3aSYkLF7l8
+ vufrPEOv1LcVjNG8wY5YXJj2BXtgVTdBPT68IxNPiuU2hKE5Cyw6YSPsJXBoONe8mmA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id F29051F00936;
- Mon, 14 Dec 2026 05:46:50 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id F38101F01568;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797227211;
- bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=jCpwEQ0LEQ8MJkiJBLziPo1kl3gpI3yQ2PQcFF7QrRBbGtsv+l6tMxdrS47BY1HzR
- uUIMLXEnlvgwnvp0Otd5MUEApDroLj+39bcahZeqBZvrLZovSBAB9q0qgu3vBgr2+7
- fZfZ/hEv3ggex4Ewey6pLfVtPzS/v4JuU8g6ioCBOxoR1j4UGr51avGj/qe4zNWKEn
- ESnhl9mHjhr6JpQqoUlLQMPBilOalQAE4qXiFgerb3Jgjpn3o43TlT0ZNgFmg+e21w
- o6BGhT4V1z2cKVITn1yF8+zgv3OxFexh9FurMKOyCXlF17oWGmGd17NdzcrKX/Uyz7
- 4sTNSwv8x3BEQ==
+ s=k20260515; t=1797194740;
+ bh=u49IZjH/3601CYaywlyZcbJ9nGoKYEd+sT72xk4WwrI=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=LTDYn2+qfYqglnDQTcwlCE/Pi0sv4cD7xiEEGRErcG0Sdlh9RynPMTmQkcl9s1A8e
+ hyyfm699gf27te01lG+LFFUWWwbey3keS8prM8fa2oS/Ta61Rr0tkGQ8dt06RiefbU
+ aUcnic0z50L3kwOSdqP/Fdmux7Cdsua2BVc4OUCAe+d53NEXnSqRlXzWP4RAQYux0y
+ V2EGp/NaCsmTNegl6RWODQXcSgHGKjxDXE8IDnStTeyxmRc36vKGqdAXga1SybQApr
+ vrNyvbgGO63Yt5UMejv9a/dHSHTSAjy1PmirCyh4k6gcOQm8g2ROoZjVznJ1DjrFDT
+ iK+0wPPOCZ2rw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 81E97537F3;
- Mon, 14 Dec 2026 05:46:50 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Mon, 14 Dec 2026 05:44:59 +0000
-Subject: [PATCH 6.12.y] drm/xe/oa: Zero OA buffer at allocation
+ by lkml.kernel.org (Postfix) with ESMTP id 66993536CE;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Date: Sun, 13 Dec 2026 20:45:40 +0000
+Subject: [PATCH 6/9] drm/tests: Hold mode_config.mutex for
+ drm_connector_pick_cmdline_mode()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-6-3d30b2915dfa@hsal.es>
+References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
+ Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1739; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=Ut58d+JFx/v/0e313cngVToZRdQtNh5IG1vISQpyZc8=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ3y/v4J/yyIj7Gotvpe2inI6tlblGE87fF1/wt
+ nTXDN8PR853lLIwiHExyIopsuje8GRgmTh5Zk7R8yUwc1iZQIYwcHEKwESqKxn+57EFM0fNX117
+ nPeRhf7Z5lDbdxV6CaJeKVN37NQL5J03i5Fhq8T+RZLya/95+a7ryCtL+1N0YVmfftwLNhXd90o
+ zbl5nBQDc/kh5
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-xeoa-612-v1-1-11b5fe7b3906@certik.com>
-X-B4-Tracking: v=1; b=H4sIAFqCH2sC/zWMQQrCMBBFr1Jm7dQmlCJeRVxMkqmNSCKZKpXSu
- zuxuPv/8XgrCJfIAudmhcLvKDEnPebQgJ8o3Rhj0A+2s4OxpseFM6FOpBNTUBT6zoHqz8JjXH6
- pCwytse0HrjuXl7uzn2unmo6E0RVKfqpIOIU55wdWfvz3Ydu+qoI5kp0AAAA=
-X-Change-ID: 20261214-xeoa-612-a8ead121d40b
-To: stable@vger.kernel.org
-Cc: krishnaiah.bommu@intel.com, tejas.upadhyay@intel.com, 
- rodrigo.vivi@intel.com, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797227099; l=3050;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=gKTT4urwPjG1Cz3ysL31Z7pbbxmd9vmD3vM3QQ33IVA=;
- b=Xxki5YkfQapmszNDF0TywKcZXgkPwWQ3FNN/CarBVQyYRu3Zh7WOn7zrnFcFo3AdmizdKKkMN
- AizKQyKQxCdBhm7Ve3s05uc40f/LRErLxRY+9s2xlELD9DM5ZBTypii
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:49 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,7 +109,7 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: dickson.wu@certik.com
+Reply-To: hugo@hsal.es
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -103,77 +119,50 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+From: Hugo Sales <hugo@hsal.es>
 
-commit fd8662823caa114a63f07222d2aa448f6ac5e864 upstream.
+The cmdline tests drop mode_config.mutex before
+drm_connector_pick_cmdline_mode() reads connector->modes. Hold the lock
+until it picks the mode, so the assert a later patch adds doesn't fire
 
-ttm_bo_type_kernel BOs are not guaranteed to be zeroed on allocation and
-may contain data from previously freed pages. Since the OA buffer is
-mmap'able by userspace, this can expose stale kernel memory contents.
-
-Streams opened with DRM_XE_OA_PROPERTY_OA_DISABLED allocate the OA
-buffer without calling xe_oa_init_oa_buffer(). Zero the buffer at
-allocation to prevent information disclosure through mmap.
-
-The existing zeroing in xe_oa_init_oa_buffer() remains necessary for
-zero report-id/timestamp detection on enable/re-enable.
-
-Fixes: 392bf22238ff ("drm/xe/oa/uapi: OA buffer mmap")
-Assisted-by: LLM
-Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Cc: Ghimiray, Himal Prasad <himal.prasad.ghimiray@intel.com>
-Signed-off-by: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
-Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Reviewed-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-Link: https://patch.msgid.link/20261006020314.2711762-1-krishnaiah.bommu@intel.com
-Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-(cherry picked from commit 126c4c5388f9311a390b9b254a835b0cf0f55331)
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-[ adapted to 6.12.y: use bo->size ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
-6.12.y has no xe_bo_size() helper, so the size comes from bo->size,
-which holds the allocation size of this fixed, page-aligned buffer.
-6.18.y took the fix as 21f41b6daf0d.
-
-Tested on v6.12.121: allmodconfig W=1 build of drivers/gpu/drm/xe/,
-base vs patched, no new warnings. x86 QEMU/KVM guests booted with
-CONFIG_DRM_XE_KUNIT_TEST=y; 111 xe KUnit cases passed, 0 failed. There
-was no Xe GPU, so the OA allocation and mmap path was not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
+Without this, drm_test_pick_cmdline_res_1920_1080_60 and the four
+drm_test_pick_cmdline_named cases warn under CONFIG_PROVE_LOCKING
 ---
- drivers/gpu/drm/xe/xe_oa.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/tests/drm_client_modeset_test.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_oa.c b/drivers/gpu/drm/xe/xe_oa.c
-index 58af9556bf2cb..f55cbb52f6dee 100644
---- a/drivers/gpu/drm/xe/xe_oa.c
-+++ b/drivers/gpu/drm/xe/xe_oa.c
-@@ -869,6 +869,13 @@ static int xe_oa_alloc_oa_buffer(struct xe_oa_stream *stream)
- 	if (IS_ERR(bo))
- 		return PTR_ERR(bo);
+diff --git a/drivers/gpu/drm/tests/drm_client_modeset_test.c b/drivers/gpu/drm/tests/drm_client_modeset_test.c
+index ec58fe064d86..63fbcc6b9af7 100644
+--- a/drivers/gpu/drm/tests/drm_client_modeset_test.c
++++ b/drivers/gpu/drm/tests/drm_client_modeset_test.c
+@@ -109,10 +109,9 @@ static void drm_test_pick_cmdline_res_1920_1080_60(struct kunit *test)
  
-+	/*
-+	 * ttm_bo_type_kernel BOs are not zeroed on allocation, so the buffer can
-+	 * hold stale data from previously freed pages. Since the OA buffer is
-+	 * mmap'able by userspace, clear it here to avoid leaking kernel memory.
-+	 */
-+	xe_map_memset(stream->oa->xe, &bo->vmap, 0, 0, bo->size);
-+
- 	stream->oa_buffer.bo = bo;
- 	/* mmap implementation requires OA buffer to be in system memory */
- 	xe_assert(stream->oa->xe, bo->vmap.is_iomem == 0);
+ 	mutex_lock(&drm->mode_config.mutex);
+ 	ret = drm_helper_probe_single_connector_modes(connector, 1920, 1080);
++	mode = drm_connector_pick_cmdline_mode(connector);
+ 	mutex_unlock(&drm->mode_config.mutex);
+ 	KUNIT_ASSERT_GT(test, ret, 0);
+-
+-	mode = drm_connector_pick_cmdline_mode(connector);
+ 	KUNIT_ASSERT_NOT_NULL(test, mode);
+ 
+ 	KUNIT_EXPECT_TRUE(test, drm_mode_equal(expected_mode, mode));
+@@ -148,10 +147,9 @@ static void drm_test_pick_cmdline_named(struct kunit *test)
+ 
+ 	mutex_lock(&drm->mode_config.mutex);
+ 	ret = drm_helper_probe_single_connector_modes(connector, 1920, 1080);
++	mode = drm_connector_pick_cmdline_mode(connector);
+ 	mutex_unlock(&drm->mode_config.mutex);
+ 	KUNIT_ASSERT_GT(test, ret, 0);
+-
+-	mode = drm_connector_pick_cmdline_mode(connector);
+ 	KUNIT_ASSERT_NOT_NULL(test, mode);
+ 
+ 	expected_mode = params->func(drm);
 
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261214-xeoa-612-a8ead121d40b
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+-- 
+2.56.0
 
 
