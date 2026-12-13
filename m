@@ -2,78 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944C9606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67EF606A334
 	for <intel-xe@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=HNmayltE
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=XJHNyEyI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D348710F233;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C866010F231;
 	Sun, 13 Dec 2026 17:33:26 +0000 (UTC)
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
- [209.85.216.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 11DB710E386
- for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 03:23:46 +0000 (UTC)
-Received: by mail-pj1-f48.google.com with SMTP id
- 98e67ed59e1d1-3b877050391so1157577a91.0
- for <intel-xe@lists.freedesktop.org>; Sat, 12 Dec 2026 19:23:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=markrose.ca; s=google; t=1797132225; x=1797737025; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=d9574ajJUtm8DQtABCw1ESeRSWJ2aztASLkP9eVtDag=;
- b=HNmayltEGB8Zj52g8TAZPizBNcGjvDU/xXTuRSEQ6Q5bDALRbfcQl+69NqYVzt7p9R
- JMqfAPbmjORoSaZzEYMEtn+BXM6Pla2qf6zeyJ0S3jIaJtlCn7gYb8h/ct4DEL4hR5xz
- E+JgOWsslHqabW0NXJnCk0iLavG6H+a+BbAHU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797132225; x=1797737025;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=d9574ajJUtm8DQtABCw1ESeRSWJ2aztASLkP9eVtDag=;
- b=RffOx3CkVr9wQ6ajDoFld7q2RXyhRJgDOMcz9jug/z8oZUr3AqWFQU3zqe8mSEbIGX
- Ttop1TsZoVFtMbGLBxkP6mXlzk5f9QzMetpDNfJLKS9vRLgboakZ2dXEOm9PV5oaQ9rl
- 3GyZ7UBLojrH45H/ge2qXkrkRjpRgIiL5AeHGSaVeNJHyK8DzJ3EusOCY2OGTmA/CC9n
- 9ceRwbyJh3w6FnPjPB0G0noug1TMnuOdkKwNBKT7ZlCM1HjkMI3078TY9/ISsPH3jE9S
- plJHkp7dWnMtiODNGEWJW5sHPk/WgdPnWck+NX9jO+E/0BvnH1ZLe1pqrjaagV/G0WPx
- jHTA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFDY0wEQ11aZJVrdA374D1d3/UF2vuUPfQQEQINSydT2QHPaYAJoMoHdd/3Eiki1Fbf6r3eJ9ng/Q==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGT53wJ9QTV16w0bCi/7MOgIghE6jIO5ex/YjwGTtGMUfwzUbGL
- Vv7w+llXQlK0zLrcN5rsszlMKMmIGH4cMlJ5msbRecUwOtTxJC9iwwxvVtZbMicoKN4=
-X-Gm-Gg: AZFdTZcoXgcaeNQuA0HZ7YYrwnOc6RB8JhdRSj2iAUUksBaJC6OTsIgxlAIo6FE+YW2
- 1QnGqsC1j/5a0fy54RNOKLNeXpo/HP5TIFt9TB5eM3kQJG69InfbfEzThK75XmMpr4Jxjx2Nq7a
- 5DMtfLsdUxRu6Q1kxEtkioYtwb6L+ffhRUKfD72G5DT+JlM1ANZkLWw7Uz75Aq1sxujtelkjvti
- jwHRhxlkE3w1eT3RhRHHpGCG4epslopw/tBx/k6Dpd/AOj9KXiH4U6gSD97u0YZ36H5/STB77eG
- hQi9xA1ovQM02NimDr4ka+SxgHbbEYAvwbdGfZ4AeKAN+OUeA/CuDBh2fkT/Avg/ALAA9X7U9rm
- NnacKxqoB/ruJgUaGM+fJWvwuBc4bf3Bj2Dhnc4C7HkL3KkNnS/MMzjU5MEibb3U/v1AoVucbvp
- q4jWGe7TuSQIo7zMsDs0q1/ut6yy5UlLtMgpcH0/umuHOptKAWM7CkQaJ+UpaGJ6f7ye3/PVkbc
- L1VvZHASSdOpTn/Q/HaLJ5717BUwrYwohvAV63hlpsWub/fYUWGXTSmjRStEL9v6iMRB4HAzE6Y
- XhZFkhliOA6U9Fu3QHdzf9oObgEjZq109+jXLAroVJJD+SxcFraIyyw=
-X-Received: by 2002:a17:90b:17cb:b0:3ac:860e:1af9 with SMTP id
- 98e67ed59e1d1-3b8dd8d3c47mr1981371a91.41.1797132225442; 
- Sat, 12 Dec 2026 19:23:45 -0800 (PST)
-Received: from mark-precision7750.localdomain ([44.32.181.45])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf05b3edsm10210194a91.7.2026.12.12.19.23.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 19:23:44 -0800 (PST)
-From: Mark Rose <markrose@markrose.ca>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maarten Lankhorst <dev@lankhorst.se>
-Subject: Re: [PATCH 1/4] drm/i915/display: stop using the configurable fence
- timeout
-Date: Sat, 12 Dec 2026 21:23:43 -0600
-Message-ID: <20261213032343.9789-1-markrose@markrose.ca>
+Received: from out01.mxguardian.net (out01.mxguardian.net [54.88.152.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 397D510EB11;
+ Sun, 13 Dec 2026 01:41:20 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by out01.mxguardian.net (Postfix) with ESMTP id 9030A64C07;
+ Sun, 13 Dec 2026 01:41:19 +0000 (UTC)
+X-MXG-Results: DI:6449; PI:0; C:C; S:0
+Received: from smtp02.mxguardian.net ([172.16.2.117])
+ by localhost (out01.mxguardian.net [172.16.1.181]) (MXG, port 10024)
+ with ESMTP id QUNqcgIqrJRw; Sun, 13 Dec 2026 01:41:18 +0000 (UTC)
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+Received: from mhn.org (mhn.org [52.14.61.233])
+ by smtp02.mxguardian.net (Postfix) with ESMTPS id 2D0C140495;
+ Sun, 13 Dec 2026 01:41:17 +0000 (UTC)
+Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
+ [136.56.27.198] (may be forged)) (authenticated bits=0)
+ by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BD1f8dR3951297
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+ Sat, 12 Dec 2026 20:41:16 -0500
+DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BD1f8dR3951297
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
+ t=1797126077; bh=dUsDUJ5LNj5Q0AgKcY4lkgs/CghRpHzKd30b+2FoIrg=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=XJHNyEyINTuZyoQ+Hh7CpOVAJZ3jHJ+oqdEV5yKSNiJhMQ1cbKdltLCLMEHip7oTq
+ E1/fG2ELAUK7I6PZEH35v20o7fmoRExEBdYCcj5kH+kKSJljjaB2Ig7h0kl9me0yql
+ oYPW/O2eIpsROe5Vy1MS9hU6WDNoFV076l/hA2Eg=
+From: Graham Mainwaring <graham@mhn.org>
+To: intel-gfx@lists.freedesktop.org
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tvrtko.ursulin@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Graham Mainwaring <graham@mhn.org>
+Subject: [PATCH v2 1/2] drm/i915/pps: Skip unusable sequencers in the fallback
+ scan
+Date: Sat, 12 Dec 2026 20:41:00 -0500
+Message-ID: <20261213014101.9920-2-graham@mhn.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1880e49c9270049d5dfd944a1cbf712d664d02aa.1789069102.git.jani.nikula@intel.com>
-References: <1880e49c9270049d5dfd944a1cbf712d664d02aa.1789069102.git.jani.nikula@intel.com>
+In-Reply-To: <20261213014101.9920-1-graham@mhn.org>
+References: <20261213014101.9920-1-graham@mhn.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 13 Dec 2026 17:33:25 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -85,41 +72,74 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jani,
+On a Dell Precision 5680 booted with the lid closed and a dock
+connected, i915 can select PPS 1 for DDI A and then reject it as
+unusable, disabling eDP. The internal panel stays black when the
+lid is opened or the dock is disconnected.
 
-Since this went into v7.4-rc1, intel_atomic_commit_fence_wait() waits
-for each plane fence with dma_fence_wait(fence, false), and nothing else
-bounds that wait. The full wedge on display reset from 3aef9c94c02b
-signals every i915 fence, but it can't signal a fence from another
-driver: with a PRIME/dma-buf framebuffer whose exporter never signals,
-the commit now waits forever. In 7.3 it went ahead after
-i915_fence_timeout(), whose Kconfig entry describes it as the "Timeout
-for unsignaled foreign fences".
+Skip unusable sequencers during the fallback scan so it can select
+PPS 0. Continue skipping sequencers already assigned to another
+encoder. Preserve the existing -ENODEV path for an explicitly
+assigned but unusable VBT sequencer so any VDD left on by the BIOS
+is cleaned up.
 
-The wait is in commit_tail, uninterruptible. A stuck flip freezes that
-CRTC. A stuck nonblocking modeset holds the ordered i915_modeset
-workqueue, and every later blocking modeset waits for it in
-flush_workqueue(), including the one from drm_atomic_helper_suspend(),
-so suspend hangs too.
+OpenAI Codex (GPT-6.2-Sol) assisted with the code and commit message.
 
-I see the aim is to match xe, which runs this same code and has always
-waited without a limit, so xe has the same exposure, and
-drm_atomic_helper_wait_for_fences() doesn't bound the wait either. Was
-that intended for foreign fences? If not, the options I see are to keep
-a timeout for foreign fences in both drivers, to time out and wedge, or
-to make the wait interruptible so the commit can be abandoned. I'm happy
-to test a patch on a Comet Lake laptop.
-
-Thanks,
-Mark
-
+Fixes: ba21bb24810f ("drm/i915: Reject unusable power sequencers")
+Signed-off-by: Graham Mainwaring <graham@mhn.org>
 ---
-This was found by an AI-assisted review (Claude) of the i915 driver,
-from the code; I have not reproduced a stuck fence on hardware yet.
+ drivers/gpu/drm/i915/display/intel_pps.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
+915/display/intel_pps.c
+index cb240b7d4acf..79d0df2409a0 100644
+--- a/drivers/gpu/drm/i915/display/intel_pps.c
++++ b/drivers/gpu/drm/i915/display/intel_pps.c
+@@ -372,11 +372,9 @@ static int intel_num_pps(struct intel_display *displ=
+ay)
+ 	return 1;
+ }
+=20
+-static bool intel_pps_is_valid(struct intel_dp *intel_dp)
++static bool intel_pps_is_valid(struct intel_display *display, int pps_id=
+x)
+ {
+-	struct intel_display *display =3D to_intel_display(intel_dp);
+-
+-	if (intel_dp->pps.pps_idx =3D=3D 1 &&
++	if (pps_idx =3D=3D 1 &&
+ 	    INTEL_PCH_TYPE(display) >=3D PCH_ICP &&
+ 	    INTEL_PCH_TYPE(display) <=3D PCH_ADP)
+ 		return intel_de_read(display, SOUTH_CHICKEN1) & ICP_SECOND_PPS_IO_SELE=
+CT;
+@@ -409,7 +407,8 @@ bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_ch=
+eck check)
+ 	int pps_idx, pps_num =3D intel_num_pps(display);
+=20
+ 	for (pps_idx =3D 0; pps_idx < pps_num; pps_idx++) {
+-		if (pps_in_use(intel_dp, pps_idx))
++		if (!intel_pps_is_valid(display, pps_idx) ||
++		    pps_in_use(intel_dp, pps_idx))
+ 			continue;
+=20
+ 		if (check(display, pps_idx))
+@@ -468,7 +467,7 @@ pps_initial_setup(struct intel_dp *intel_dp)
+ 	if (pps_in_use(intel_dp, intel_dp->pps.pps_idx))
+ 		return -EBUSY;
+=20
+-	if (!intel_pps_is_valid(intel_dp))
++	if (!intel_pps_is_valid(display, intel_dp->pps.pps_idx))
+ 		return -ENODEV;
+=20
+ 	return 0;
+--=20
+2.56.1
+
