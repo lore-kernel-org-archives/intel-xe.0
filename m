@@ -2,96 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0740A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BE2606A32C
 	for <intel-xe@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kq/LUIwQ
+	dkim=pass (2048-bit key) header.d=delmaradv.com header.i=@delmaradv.com header.a=rsa-sha256 header.s=google header.b=cQ7V4wJq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A99810F244;
-	Sun, 13 Dec 2026 17:33:30 +0000 (UTC)
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com
- [209.85.217.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10ABF10E07F
- for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 16:33:57 +0000 (UTC)
-Received: by mail-vs1-f42.google.com with SMTP id
- ada2fe7eead31-7db7f87b82aso458029137.0
- for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 08:33:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797179636; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E1E210E741;
+	Sun, 13 Dec 2026 17:33:31 +0000 (UTC)
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com
+ [209.85.208.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 15E3310F1DB
+ for <intel-xe@lists.freedesktop.org>; Sun, 13 Dec 2026 02:08:07 +0000 (UTC)
+Received: by mail-lj1-f170.google.com with SMTP id
+ 38308e7fff4ca-3b04c79c9b6so16680151fa.0
+ for <intel-xe@lists.freedesktop.org>; Sat, 12 Dec 2026 18:08:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797127685; cv=none;
  d=google.com; s=arc-20260327;
- b=e4NzZAF8Dkw6iZexcIn5LNUeBcL3V2E4jlOdlHTWZSFezaBeAokfra3PFxzYL2oPYy
- KA9N/X6IDXXWu74fwdsy6KKLkx/HSTd4Cpim+KlPauxyZr7hQZcsHigZB64N744KTcMY
- +mMxjQ9QTtS6AkQkHGF3CLDWJjdP1/fXwISH3wZSv5Ch3PcJsAAs7/CcTkyAKNQYle4X
- a6cMBZTTkhdqdwccziOzB2iCIqT+254Ds7x3pHhPKL7+a8v1YkxBEDeBJKM6iZqu8B3C
- XqM7ch0ITRZqgdgoVkjlMbr/9G5Obopdk34ashJjpXAsVvWgzm2KPJDQJZ//8WQyWkOb
- K3hA==
+ b=GckSCIwZjJzodw2+G6RKbbZTfpipZkYXQesG3eje7FgrFhLMvSVB9Om228lRbyluOx
+ h8bEOkBHCK5Q9Cg0Y+uV9ke6E/ZM5s9xUOJshat0WaVvRpkvUDkrIGoJGv7PWZHe9v+0
+ VkurouDplgsyw9hlPTBsslcAbdhtUaCpbIwQY4Md9SwB+qZkimIDVq2gxdai5Awx97Dw
+ zW04afkhjJuTLL9+89DmO9La0xbhu61JZ+nc6hEuG+YbTtYBKfJt4rWfw0YVpuUs8h+s
+ asTcUaVjTF1jtgsAd9IstZGJtmekS7qqA6bNX4p4JneXgq0fhFEuOVeITMXGqWRfBs/2
+ /K8Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=content-transfer-encoding:cc:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=ICZGDTj7ffLPXcFI4ZeLckFfv0K+e+PJP5hQFazDuLc=;
- fh=uEimTSh7CQoqAAqtUNiBDocyxamptsDtOda+ad+lSbY=;
- b=BY5WLQBn/dzHFO/shTjcdRizlJVln+v17T18cBdRDDA05BpQvp0LMdWSXc3XCEaLw6
- 4HFWd1kKxK3/t/d9oArM6dK4pdEoV8Oyg4qOIhacW3GmlFnwK70ORkvgPBR9oNOP8ud8
- aiPVvjcd9WiRKHg6osnPTeLf7Ny30A3DVVzkwOpNdbxqEsCihJZ06j7Zq/dAKdV6ZqVW
- QtY65hvOyRcOmSSHhPeoJH27FqTVeX5WabfLf4H3pSgXeny1EWieZCafaX+TAkMFZ0EG
- GNsCw8HDp+QAtafEQx15MBGxkt6CnocqRXQiYzJS+WcI8hGU40kdDcYBtXFmUHa2Iroi
- 4mRg==; darn=lists.freedesktop.org
+ h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+ :from:dkim-signature;
+ bh=lob1vzY79YsPrCc26L/xf3XKUwLVj9ppLDGOPdGes+M=;
+ fh=71hXy9cOCIHKLtgMppx8Mq+d0ZFiyyWn/gJAn+4KMOQ=;
+ b=Eb/QZHiKAj8n6lpX2c9K/oOPcTL7e3qSe1oeeJuEbRHui4AafYK4ZU3XJpZRgPZBks
+ gUSjI4cjqciuFbdcDYhpPGXhkuGS6NZJKsKZFUrrpUZPVd9cvy19ExCJq97+P6IQOsLO
+ 1wjg0+hH6xqs1u0qf8YtHb5ESNMSVTHFO1KjGyohQ08eoIRPvjiXvDatslywvJQPfAal
+ gY+1sQK0g4nRgl4IfcknKsKrpg1OaoM2vbH5LjczC63JpjKVREmbUVkn0P078VpmPk/4
+ 0dXazcFE3NMOXGHUtJ4BtBt6L9aKAHerak5nKJPnzIlwE+uV2Xno9DJv/KdqF2EHcKG0
+ PaVQ==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797179636; x=1797784436; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:subject:message-id:date
- :from:in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ICZGDTj7ffLPXcFI4ZeLckFfv0K+e+PJP5hQFazDuLc=;
- b=kq/LUIwQPtGa1KOcrnugwaXRWPppgiVdxnfNHWdahOwhoUUYzi/N4OBYk6oAN6wzrN
- l05UqBBed7Z1+3EI4wRjqZDs9+nVIghH/LsKHO08w2r/r2RHwlrHASTSIW61MdjDaPoL
- qAsd/eSvdseuCLp3fnVPYBlCYSV6doPAJG0tDdRnfylnudot0cdubmsy753zwXih+h3y
- XRZTC9FDOt7ULzCeFXLOMO/qT3gBn43JMXp8JgZ1EjBQ1/c4Zb5qBfLsrnlEN3NlDR19
- eI4AR/Eb40M5irYwQmyWlKP8fH+t+br6ISw9LV2lRA/l9P48FPnoXvhi009bsorYXt01
- h+vg==
+ d=delmaradv.com; s=google; t=1797127685; x=1797732485;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=lob1vzY79YsPrCc26L/xf3XKUwLVj9ppLDGOPdGes+M=;
+ b=cQ7V4wJqK1hHkcNQdgrpiXSD3++zEZ//K7VCNyQsvtih/H1gplgNHyn6a70VorGjTH
+ PcnxDq/5Loflg4Z3xD+nwwW7lyfzpxv6uETXIz/Mb/GYELYwXE6QCsh8ys0SUQilSBFK
+ Z9cUsenctHLHglVjb42UuSrMsWudgKJzzaCpQomHiNMN7h9VH1h8cuRexcE+bpDirAgO
+ y0p+BhPgTgpzo4BwBUs5oLi+8Go6RUQiChmAJhZ4Jj6N28rsHHpN0at5CQrUGPC6EmJ9
+ DVgGLN5jeT3x4e2+2v59bUw/BUWk0auYo3nIVBUyh7D7S77ZkFo4akGo2rmAlaeRiAlA
+ nY/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797179636; x=1797784436;
- h=content-transfer-encoding:content-type:cc:subject:message-id:date
- :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ICZGDTj7ffLPXcFI4ZeLckFfv0K+e+PJP5hQFazDuLc=;
- b=RDiHvHCTYTGvTf4YtcVEZ56zrUpOxRfHtoQFJ6y7XGDbF7RnACKIRsqNiyReI4P8w8
- xw+vEBRlXRA5PkGL1xZLOLahUe05D5Acj5VsgyD2HogKqbmSBeRhP5l2d/vvNY32duWI
- /0tJzmDYfocDDiuvhKjY8lXxOcNuB32/0AVzU4UNUSM1Nuxb7U4rtHwgiyb1VcQpece2
- AIhNyDxP4Sm6VFYVmMPP6DWg+f5mc7gOEFVLVyNduQgKMxcvg9UnaQDLmJ17BCSEUSoR
- MJIzQOHm3fjOVkRPCR4J4tMpViaMgp308OPbbAPfvwquClNBhiX8jpOxjKuAyiF44iAv
- 786Q==
+ d=1e100.net; s=20260707; t=1797127685; x=1797732485;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=lob1vzY79YsPrCc26L/xf3XKUwLVj9ppLDGOPdGes+M=;
+ b=vRzN4xWc35zOuUXEeuS5PcE3Z4Gb9dPJqb1LfXNtvJPYnPYiQC3C49GTaNhgwPwaqz
+ vA2cQG+4yO0LPWwv3KzTeiBkLeDeqg8i/tLkqeli4feZcbV5bybt6HH2hDD8QP1dNeMP
+ aKrm16JxQe60OGertRIjwS1N2Vy1k5qQB7XtIpcyuGf0bvPPlBOKIsjLf9T4gEU758f+
+ 3fWv+WXaJttgBYMWk37C2n22jhGPde4pxjU9q8+2xODjrDu4warLxH99h2+uIuwe+4NC
+ /0i3SUzeUcYuSLsmZuPThXrHRIXeasIa25W7NzM/p0Fv0Z/mW7r4f7VA2511T8xnw0gj
+ dfEw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGxvx/2wiKneRljnKo/RuHo8dF8j17fjDJRwjfEMeBloucg08YojCajzJh4f2vL7jNFofOIOqiV5g==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEkzuC73rSF8HeBR57g4EhUcyoCXwQ/E4XJvnmw0uP51clTGQeQ
- xag2ywFvTGDiv+Isd34rnErxXicfhLStcnlwffP48s7Px0jUjeyGlFmLixX3ImZX6jmvgoN6ppm
- QY9e33cI4pyZ0kTlAtLXqfRIYEidmjV0=
-X-Gm-Gg: AZFdTZds8xu4oEhXb818Q0kvBndXs8XewroxXpjKDultpYSAVhzLj3hjcK5onIPaOeL
- Ia81jZgr8fclQf2UT5aeYS+4vpJ6dPhhjTt8zC9Ql6uSxI+Y6AzdamxQYcxYywVA+y9WKU0ioZB
- aJsOzBskCJC3uhgM6aafuC/kWo9OTq4+GaEQbnJhJvvgtbeAzD9dleKv9kSpGySTe6Oii/zfEt2
- lhnHERiuzdOAP8me2udpDOlxZcpGzxnD0n3d/DPL+9YMdQHJOCEoXE4yLyQeeJFtbxOiKdgLg6l
- Cgm8W7ZDW5n/sB6/gMOrNimF35x1K8CjcWad5z4tRKJmffzJOPTf5kM3eG+rEFv4DMuBiPTHiMH
- 8W19qSx+DbmD1cioq64vaPn5kqHoFU2ZiDsXAjUnA/WKxmg7DQoSzNd77UiBBSDkMplD5vyrRW9
- F6oyOcDU2dbX8xpx13BbAc0EA1zoynrWbQgKahrUQFMZ5+QARiEa9fshKl
-X-Received: by 2002:a05:6102:3746:b0:7db:75dc:714c with SMTP id
- ada2fe7eead31-7db8e1c3c59mt1671369137.23.1797179635749; Sun, 13 Dec 2026
- 08:33:55 -0800 (PST)
+ AL+hErFb51ojAMEc5XdzJKl/3V6cO7l1XdnJwF77YZ7CsHv9deoIDmvxS/NWoeQq+wxS4PVyWiIxb/p6JA==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFVyBYEWTbsWtSEZelylu3U5191GRFfSyCa7w2CzpDze9QPWk87
+ DD818kBLpvWDWMUmk6ZRnogLHQ2U0WKRWHeZ+ntHaN3dMxtUu7anVPf1A0ls3h0Ps54pMd8drxo
+ Rf9Krf7hfkSVEf6WvbsugIIKDa0Z4DrFbg5cgRtKEPA==
+X-Gm-Gg: AZFdTZfqXltbfaQyzYykGYHXtSXpTRSwEy7R1e2wYtBwcsqUFY8cTi+O7kPRtyVJgHB
+ ZlLIcloAfV1ilRgeWY8PK1NwcRemb34NKRgROlKtErDfYkn18Qz5G+iAKwH/W7sIIxm0JkRisJa
+ khJZA5YWGNfDbV2gsbufu7wrwue1mk5hzUSTl9JFhI+1M+mGHI/X/4niss+N3tjZLvt72N5uwiM
+ CMA4niByE8clePakUk08pITfwbQ77AS/zOI8cfvTwTXkrYom92Y7eCT5yNkme9AP1FGrXSo9jPG
+ x/8F74BVKS6E3j6Z3uGTehbhoV+Xz+0Sul/wtO6amyUaQ7yue5UW8ch7f7LgIQKMoT6Sr604aUG
+ Wdh4lbUFUpEokXqPDMMpjnxty694zKDsSg9jFlJ0iMHeMroBW5GERwfpbtHY5ncWy4dOxs3zMwR
+ y0CEOfCab9KfU86sq13RtINTLWBcg8OdWFSlad95CP2rE7QvFrpe8vxQ4tn1aB/uAhLGpGdkG5B
+ D3U+AF2f/SeE0oJy0gENpqNx4OTD7BuooRXRRoeDwTPhaOlmX/UeTUmjsIEiK0vHJGwWjtVRlDU
+ ScywFylJiI7mXf7MxO/jq97Pl8N50IovkFQ=
+X-Received: by 2002:a05:6512:a88:b0:5c3:a4f1:2528 with SMTP id
+ 2adb3069b0e04-5c5128df14bmr707045e87.10.1797127685274; Sat, 12 Dec 2026
+ 18:08:05 -0800 (PST)
+Received: from 673534119842 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 03:08:04 +0100
+From: Andrew Kellogg <kellogg@delmaradv.com>
+In-Reply-To: <20261028070404.1913843-3-vidya.srinivas@intel.com>
+References: <20261028070404.1913843-1-vidya.srinivas@intel.com>
+ <20261028070404.1913843-3-vidya.srinivas@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
-In-Reply-To: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
-From: Ani Aggarwal <antiani100@gmail.com>
-Date: Sun, 13 Dec 2026 08:33:18 -0800
-X-Gm-Features: Aa3M54pGGu5qhUwj4l8sGMlCytOjOIaIjPi_rWwKQf1BapBPhWXLGybR4_ryzMw
-Message-ID: <CAOE9uVYKYpocOvv2aNJZsR63dzCxM1Ke1xpvooTzQSj11QVWhA@mail.gmail.com>
-Subject: Re: [PATCH] drm/i915/psr: Add quirk to ignore PSR setup time on Dell
- XPS 15 9520
+Date: Sun, 13 Dec 2026 03:08:04 +0100
+X-Gm-Features: Aa3M54r7YSxe-wau7mQk_V062QVgjaaENoXHU_ejelIRQTB6J40yQ-nHBcOXfJM
+Message-ID: <CALDVwUhZ5LLDDcFFUgciz5z5ESkmuj1MOk7bxMNwu2RanS9stg@mail.gmail.com>
+Subject: Re: [PATCH v4 2/2] drm/i915/display: Disable pipe joiner on WCL
+To: Vidya Srinivas <vidya.srinivas@intel.com>
 Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- Jani Nikula <jani.nikula@linux.intel.com>,
- =?UTF-8?Q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>
+ stable@vger.kernel.org, regressions@lists.linux.dev, 
+ Uma Shankar <uma.shankar@intel.com>, Jani Nikula <jani.nikula@linux.intel.com>,
+ Charlton Lin <charlton.lin@intel.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 13 Dec 2026 17:33:25 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -103,150 +108,49 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Vidya,
 
-Gentle ping on this one, no rush. Happy to rework it if a different
-approach is preferred (e.g. matching on the panel EDID instead of the
-PCI subsystem ID).
+This patch took away display modes that worked on 7.2 for at least two
+owners of the Dell XPS 13 DX13260 (Wildcat Lake, board 0865D8), so I
+wanted to report it here.
 
-The Xe.CI.FULL CI failures (xe_pmu on PTL, kms_hdmi_audio_bw skip on
-BMG) look unrelated to me, since the quirk only matches 8086:46a6 /
-1028:0b19.
+My setup is a 5120x1440 ultrawide on USB-C DP alt mode (2 lanes HBR3,
+through a dock, DSC on). On 7.2.15 the driver joins two pipes and the
+monitor runs at 144 Hz (about 1306 MHz pixel clock), 10-bit. On 7.3.6
+every mode above the single-pipe limit is rejected with CLOCK_HIGH,
+including 120 Hz (966.8 MHz, just over the 960 MHz single-pipe maximum),
+and the desktop falls back to 60 Hz.
 
-Cheers,
-Ani Aggarwal
+With only the intel_dp_has_joiner() change reverted on 7.3.6, 144 Hz
+works again. I have used it daily for two weeks, including dock
+reconnects, with no underruns or corruption that I have noticed. The one
+oddity is a WARN in snd_hda_spdif_ctls_unassign() at boot from the DP
+audio ELD update. It shows up on stock 7.2.15 with the joiner active
+too, not only with the revert.
 
+A second owner of the same model reported a similar result on a Dell
+U2725QE: 3840x2160 at 120 Hz used joined pipes B and C with DSC on
+7.2.15, was rejected on 7.3.6, and came back with a joiner exception
+for this model:
+https://github.com/omacom/omarchy-pkgs/pull/3788
 
-On Fri, Nov 27, 2026 at 10:22=E2=80=AFAM Ani Aggarwal via B4 Relay
-<devnull+antiani100.gmail.com@kernel.org> wrote:
->
-> From: Ani Aggarwal <antiani100@gmail.com>
->
-> The Samsung OLED panel (EDID SDC 0x414d, sink OUI ba:41:59) in the
-> Dell XPS 15 9520 reports a PSR setup time of 330 us: DPCD 0x071 bits
-> 3:1 are 000b, the default encoding. Its only mode, 3456x2160@60 with a
-> 528.19 MHz pixel clock, htotal 4016 and vtotal 2192, has a 32 line
-> vertical blank of about 243 us. intel_psr_entry_setup_frames()
-> therefore rejects PSR on this display version 13 (ADL-P) platform:
->
->   PSR condition failed: PSR setup time (330 us) too long
->
-> so the panel never gets PSR, DC5/DC6 are never entered and the package
-> does not go below PC3 with the panel on.
->
-> Forcing the check to pass (a 220 us setup time, which fits the vblank)
-> lets PSR1 enable. The sink enters self refresh on a static screen, no
-> PSR aux or sink errors were seen, and idle package C-state residency
-> moves from PC2/PC3 to PC6 and PC8.
->
-> Before display version 20 the setup time is only compared with the
-> vblank length and is not programmed into the hardware, so add a DPCD
-> quirk for this machine and panel that skips the check.
->
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17943
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ani Aggarwal <antiani100@gmail.com>
-> ---
-> Tested on 6.18.64 with this backported; build-tested with W=3D1 on
-> drm-intel-next.
->
-> This is my first patch, please let me know if I need to change anything!
-> ---
->  drivers/gpu/drm/i915/display/intel_psr.c    |  9 +++++++++
->  drivers/gpu/drm/i915/display/intel_quirks.c | 16 ++++++++++++++++
->  drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
->  3 files changed, 26 insertions(+)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
-915/display/intel_psr.c
-> index 438cb1502..5a7a35bfb 100644
-> --- a/drivers/gpu/drm/i915/display/intel_psr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
-> @@ -1347,6 +1347,15 @@ static int intel_psr_entry_setup_frames(struct int=
-el_dp *intel_dp,
->                 return -ETIME;
->         }
->
-> +       /*
-> +        * Before display version 20 the setup time is only checked again=
-st
-> +        * the vblank length, never programmed, so a quirk can skip the c=
-heck
-> +        * for panels that report a setup time they don't need.
-> +        */
-> +       if (DISPLAY_VER(display) < 20 &&
-> +           intel_has_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME))
-> +               return 0;
-> +
->         if (intel_usecs_to_scanlines(adjusted_mode, psr_setup_time) >
->             adjusted_mode->crtc_vtotal - adjusted_mode->crtc_vdisplay - 1=
-) {
->                 if (DISPLAY_VER(display) >=3D 20) {
-> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/dr=
-m/i915/display/intel_quirks.c
-> index ec3a79c87..cce29a9b6 100644
-> --- a/drivers/gpu/drm/i915/display/intel_quirks.c
-> +++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-> @@ -94,6 +94,14 @@ static void quirk_disable_edp_panel_replay(struct inte=
-l_dp *intel_dp)
->         drm_info(display->drm, "Applying disable Panel Replay quirk\n");
->  }
->
-> +static void quirk_ignore_psr_setup_time(struct intel_dp *intel_dp)
-> +{
-> +       struct intel_display *display =3D to_intel_display(intel_dp);
-> +
-> +       intel_set_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME);
-> +       drm_info(display->drm, "Applying ignore PSR setup time quirk\n");
-> +}
-> +
->  static void quirk_disable_psr2(struct intel_display *display)
->  {
->         intel_set_quirk(display, QUIRK_DISABLE_PSR2);
-> @@ -303,6 +311,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quir=
-ks[] =3D {
->                 .sink_oui =3D SINK_OUI(0x00, 0x22, 0xb9),
->                 .hook =3D quirk_disable_edp_panel_replay,
->         },
-> +       /* Dell XPS 15 9520 with the 3.5K OLED panel */
-> +       {
-> +               .device =3D 0x46a6,
-> +               .subsystem_vendor =3D 0x1028,
-> +               .subsystem_device =3D 0x0b19,
-> +               .sink_oui =3D SINK_OUI(0xba, 0x41, 0x59),
-> +               .hook =3D quirk_ignore_psr_setup_time,
-> +       },
->         /* Dell XPS 16 DA16260 */
->         {
->                 .device =3D DEVICE_ID_ANY,
-> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/dr=
-m/i915/display/intel_quirks.h
-> index c64d0fc39..1d05fd439 100644
-> --- a/drivers/gpu/drm/i915/display/intel_quirks.h
-> +++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-> @@ -25,6 +25,7 @@ enum intel_quirk_id {
->         QUIRK_DISABLE_PSR2,
->         QUIRK_ENABLE_DPCD_BACKLIGHT,
->         QUIRK_ALLOW_EDP_JOINER,
-> +       QUIRK_IGNORE_PSR_SETUP_TIME,
->  };
->
->  void intel_init_quirks(struct intel_display *display);
->
-> ---
-> base-commit: accacc0e5e1f1446af365770e88d344b7786ac82
-> change-id: 20261124-xps9520-psr-setup-time-c24d3512cf2b
->
-> Best regards,
-> --
-> Ani Aggarwal <antiani100@gmail.com>
->
->
+The commit message says joining is not supported and points to the
+documented 4K60 maximum. Could you say what goes wrong when the joiner
+is used on WCL? Is it a hardware problem that some configurations will
+hit (underruns, hangs, power), or is the mode just not validated? If it
+is the latter, would you accept an opt-in, such as a quirk for systems
+known to work or a module parameter, instead of rejecting these modes
+for everyone?
+
+Omarchy, the distribution I use, plans to carry a model-specific quirk
+for now, but I would rather this got sorted out upstream.
+
+Thanks,
+Andrew Kellogg
