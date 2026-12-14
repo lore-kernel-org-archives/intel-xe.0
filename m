@@ -2,28 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2320606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CD606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:39:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BX69hCXQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6414A10FA80;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7084A10FA81;
 	Mon, 14 Dec 2026 20:39:12 +0000 (UTC)
-Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45BBA10FA74;
- Mon, 14 Dec 2026 20:39:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B29710EC89;
+ Mon, 14 Dec 2026 20:39:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797280746; x=1828816746;
+ h=from:date:to:cc:subject:in-reply-to:message-id:
+ references:mime-version;
+ bh=41kV/bqJ1TTKUqjNlTcBAQA3DG+GfUaT80WOVqELO/A=;
+ b=BX69hCXQK/xGcJjsZ4XG+T+sWmpXSMp2v1fezQ7daP/QIRbxf1y43P+H
+ hKT1YfvLRmk6qJSVVUxVHPrycu/3GO6rAHyCvahyUS6i3yauJpu5ke9RC
+ Jp+DDCiHXd3e6ufDPJjiwLFPpO4lY/Qu6vclmaLfNSCgib/Eitsu5uvpy
+ eWwb8DeCinkGX+xL0Hua3rSpZ0dmqrFyVny4i/aXcMFSs5B7vtiqdoXT7
+ eWfF7SXFHA24ImPuOVlzKtul59Nv64mtHj1rHhf5JPErHooHU6aQKlN6W
+ C5zkPYhs+DidHPTQ0tFMYugbcIQKNrVckjCS1zDsqsPPtQNmiEYsL/XHS Q==;
+X-CSE-ConnectionGUID: GLt+FJLbT8WcdDWZk4/PHQ==
+X-CSE-MsgGUID: NJ1Vom4hRpC/+7u02uQhRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334584"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6334584"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 12:39:05 -0800
+X-CSE-ConnectionGUID: 00qqEevvTNGCjHwYHeNj9Q==
+X-CSE-MsgGUID: CJkt3YAtSjWgyv0mevnmvQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16951552"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.177])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 12:39:03 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 22:38:59 +0200 (EET)
+To: sashiko-reviews@lists.linux.dev
+cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v3 09/16] PCI: Do not release resources with children in
+ pci_release_resource()
+In-Reply-To: <sashiko-outbox-269384@kernel.org>
+Message-ID: <e3592c2f-8d71-4666-d35a-4ea463d43bc5@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+ <20261214193310.1954-10-ilpo.jarvinen@linux.intel.com>
+ <sashiko-outbox-269384@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe=3A_Read_the_PMT_te?=
- =?utf-8?q?lemetry_samples_as_defined_per_GUID_=28rev4=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 20:39:11 -0000
-Message-ID: <179728075127.11471.2310946656351450810@6630a4f26a2b>
-X-Patchwork-Hint: ignore
-References: <20261214202805.1739731-15-rodrigo.vivi@intel.com>
-In-Reply-To: <20261214202805.1739731-15-rodrigo.vivi@intel.com>
+Content-Type: multipart/mixed; boundary="8323328-1128544652-1797280739=:44090"
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,101 +65,85 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Series: drm/xe: Read the PMT telemetry samples as defined per GUID (rev4)
-URL   : https://patchwork.freedesktop.org/series/180463/
-State : warning
+--8323328-1128544652-1797280739=:44090
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-== Summary ==
+On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
 
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-f56d643d727e9ff0d3bb67916b2e0ac33290c04c
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit 7db3fb3baab9ee3f29149eaea85bfeae9192bc30
-Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Date:   Mon Dec 14 15:28:19 2026 -0500
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] PCI: missing Fixes trailer for pci_release_resource() bug fix
+> --
+>=20
+> commit eb92f8dc53560eb23b7c0b72bd6243a40db8b374
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> > PCI: Do not release resources with children in pci_release_resource()
+> >
+> > pci_release_resource() releases the resource using release_resource()
+> > which detaches the resource from the resource tree together with its
+> > descendants. The descendants remain attached to the released resource
+> > and keep their addresses. Once the resource is assigned elsewhere, the
+> > descendants may end up outside of their parent, corrupting the resource
+> > tree.
+> >
+> > None of the callers wants that. pbus_reassign_bridge_resources() only
+> > releases bridge windows that have no children. The BAR resize rollback
+> > releases the children before releasing the resource itself. The BARs
+> > released before BAR resize, however, are released even if they contain
+> > regions requested by a driver, and the resize may then move such a BAR
+> > from underneath those regions.
+> >
+> > Use release_leaf_resource() in pci_release_resource() to return -EBUSY
+> > if the resource has children. Remove a BAR that cannot be released from
+> > the saved resources so that the BAR resize rollback leaves it alone, an=
+d
+> > fail BAR resize if it is the resized BAR.
+> >
+> > pbus_reassign_bridge_resources() checks for children without holding
+> > resource_lock, so a child may still appear before the release. Remove
+> > such a bridge window from the saved resources too so that the rollback
+> > does not release the resources underneath it.
+> >
+> > __assign_resources_sorted() releases the resources it assigned when
+> > rolling back an assignment. Nothing can be assigned underneath them yet=
+,
+> > so the release is not expected to fail. Should it fail anyway, keep the
+> > resource assigned like the resources that do not need to be released.
+> >
+> > As the release can now fail, log both outcomes.
+> >
+> > Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> [Severity: Low]
+> This fixes pci_release_resource() detaching resources with children and
+> the unlocked res->child check in pbus_reassign_bridge_resources(), both
+> introduced in commit 8bb705e3e79d ("PCI: Add pci_resize_resource() for
+> resizing BARs").  Should this include:
+>=20
+>   Fixes: 8bb705e3e79d ("PCI: Add pci_resize_resource() for resizing BARs"=
+)
 
-    drm/xe/debugfs: Only show the BMG G7 residency where the PMT telemetry has it
-    
-    The G7 residency is only in the third BMG PUNIT telemetry, GUIDs
-    0x1e2f8202 and 0x1e2f8302. On the first two, where the G7 residency is
-    read, the PMT telemetry has ADM_C6_RESIDENCY instead.
-    
-    Leave the G7 residency out of the definition of the first two, and leave
-    out of the residencies in debugfs the ones the telemetry of the device
-    does not have.
-    
-    Behavior change: on BMG with the first or second PUNIT telemetry,
-    dgfx_pkg_residencies no longer has a "Package G7" line, which showed the
-    ADM C6 residency. Nothing changes with the third one.
-    
-    v2 (Rodrigo+LLM):
-     - Log at debug level the residencies the telemetry does not have
-       (Karthik).
-    
-    v3 (Rodrigo+LLM):
-     - Add the Fixes tag (Sashiko).
-    
-    Fixes: 3cc0bce86e68 ("drm/xe/xe_debugfs: Expose G7 package state residency counter through debugfs")
-    Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
-    Reviewed-by: Karthik Poosa <karthik.poosa@intel.com>
-    Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-+ /mt/dim checkpatch a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f drm-intel
-42ebef4527a3 drm/xe/vsec: Move the PMT record IDs of each platform to xe_vsec.h
-4209d094fe8b drm/xe/vsec: Add xe_pmt_read() to read a PMT telemetry region
-3dfc52599a42 drm/xe/hwmon: Use xe_pmt_read() for the PMT telemetry
-7d5832ff47b0 drm/xe/pcode: Use xe_pmt_read() for the pcode version
-37c8376e5204 drm/xe/debugfs: Use xe_pmt_read() for the residencies
-004915774b46 drm/xe/vsec: Remove xe_vsec_get_guid()
-e327877bc273 drm/xe/vsec: Add the PMT telemetry samples per GUID
--:94: CHECK:MACRO_ARG_REUSE: Macro argument reuse '_size' - possible side-effects?
-#94: FILE: drivers/gpu/drm/xe/xe_vsec.c:806:
-+#define XE_PMT_SAMPLE(_id, _size, _lsb, _msb) {					\
-+	.sample_id = (_id),							\
-+	.size = (_size) + BUILD_BUG_ON_ZERO((_msb) - (_lsb) + 1 != (_size)) +	\
-+		BUILD_BUG_ON_ZERO((_msb) >= 64),				\
-+	.lsb = (_lsb),								\
-+}
+I don't know a case with the current code that would trigger this, thus=20
+the tag was not included.
 
--:94: CHECK:MACRO_ARG_REUSE: Macro argument reuse '_lsb' - possible side-effects?
-#94: FILE: drivers/gpu/drm/xe/xe_vsec.c:806:
-+#define XE_PMT_SAMPLE(_id, _size, _lsb, _msb) {					\
-+	.sample_id = (_id),							\
-+	.size = (_size) + BUILD_BUG_ON_ZERO((_msb) - (_lsb) + 1 != (_size)) +	\
-+		BUILD_BUG_ON_ZERO((_msb) >= 64),				\
-+	.lsb = (_lsb),								\
-+}
+This is more preparation for future when lots of things can happen that do=
+=20
+not today (so this acts as an added sanity check).
 
--:94: CHECK:MACRO_ARG_REUSE: Macro argument reuse '_msb' - possible side-effects?
-#94: FILE: drivers/gpu/drm/xe/xe_vsec.c:806:
-+#define XE_PMT_SAMPLE(_id, _size, _lsb, _msb) {					\
-+	.sample_id = (_id),							\
-+	.size = (_size) + BUILD_BUG_ON_ZERO((_msb) - (_lsb) + 1 != (_size)) +	\
-+		BUILD_BUG_ON_ZERO((_msb) >= 64),				\
-+	.lsb = (_lsb),								\
-+}
+--=20
+ i.
 
-total: 0 errors, 0 warnings, 3 checks, 181 lines checked
-8c878f06a63d drm/xe/hwmon: Read the BMG energy and fan PWM as PMT samples
-6246ade95137 drm/xe/pcode: Read the pcode version as a PMT sample
-76209a12b0d5 drm/xe/debugfs: Read the residencies as PMT samples
-afcde704fa45 drm/xe/vsec: Remove xe_pmt_read()
-1ab5329ea113 drm/xe/hwmon: Do not read the BMG energy where the PMT telemetry has none
-7db3fb3baab9 drm/xe/debugfs: Only show the BMG G7 residency where the PMT telemetry has it
-
-
+--8323328-1128544652-1797280739=:44090--
