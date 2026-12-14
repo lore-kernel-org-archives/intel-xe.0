@@ -2,50 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A46606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E66E606A327
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ce4Cuiiz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XHCFwP1h
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B3B510F46F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E09C710F470;
 	Mon, 14 Dec 2026 10:02:02 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2199410F44B;
- Mon, 14 Dec 2026 10:01:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CAF8310E11B;
+ Mon, 14 Dec 2026 10:01:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797242507; x=1828778507;
+ t=1797242509; x=1828778509;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=vjZtRrTLIpk4irWa3CJX3HjrAb3MhLUkRpk8Tu1zw7A=;
- b=Ce4Cuiiza+kfVt3kcxvoxwlquAePinGfs/dK2eme609jpMYPd28ymITA
- 5RWFGqPDBqy7xRBHcRUvq+/6WmXrvwYHcrWZ3KXnS5MnN2HkHHQSc3Vjf
- UVPZGvqBvUK1LLX0U22NgEYCCk3IQJaeu+AHGpovIKcgt9L35HnCXWLjV
- fkfnJ+yrj4oCUFr3WLEvygq3rI9u0yWdH36nyoDv9x/jxER7pIS+UWE1M
- bCgG/UQtjvcAKOCKp2K2nYOgZe2NkEngz97VggWwPAWrXUvAioptuO6e+
- AxOB3x+1/1plu8d+IPADggeQJw/QvzU8V658mv+BRW8akdXwOkBkcx9wB A==;
-X-CSE-ConnectionGUID: o6lVjaCATpS+B9ZyAQSSmw==
-X-CSE-MsgGUID: /GZJq+o9QLeQQ7n1vmgquA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275719"
+ bh=wVr2l1HVkDGO3v6DyC29bWxF+MgeCEn0vD2IthKu7hM=;
+ b=XHCFwP1hBsMih537Bf1PhO59skx2iblH+NhUeUV3zvGpRRc5allqoBkx
+ xcqnKlg9Y0NO7QHYl/FsEz+hglQ56sn7xHV1OFfsV8jPRw1OwJ5ABc/nZ
+ 8c0qqkjEODkNfROq99IUzjKgBSjww2ISUQtjrRnhS1qCTh9XggRvJkbb6
+ N99q4FqS40Oyt8NuV0Jcss0NfS9MsbxrlUZWcYkOdz7FnqaItqDC41LEo
+ eDO2uM0WYEkwY9nG6oU3RyH3d5EdHct+TmAajZZY1MNV4i0WEf5SS/goo
+ NhAip3QCfsvBrsL71IltpxiMKkYMT25Mu9yguhtV3zN4YMw40rKS3LdS0 Q==;
+X-CSE-ConnectionGUID: Zk1QZn8gQ7KzSX5F0JOR1A==
+X-CSE-MsgGUID: a1iWip6gTTiChUr5rw6SoA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275720"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6275719"
+   d="scan'208";a="6275720"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  14 Dec 2026 02:01:45 -0800
-X-CSE-ConnectionGUID: pQNIY8rcQQqJkopEmf9j8A==
-X-CSE-MsgGUID: 6nKi0OXqQDGW76D++0W15w==
+X-CSE-ConnectionGUID: ckVG+OVyTF+eBvvPoqDgIg==
+X-CSE-MsgGUID: WtY8H5oJQA2be4oI+pJ3Xg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17193741"
+   d="scan'208";a="17193748"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:42 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:44 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v2 15/16] drm/i915/display: Enable Wa_14027342164 on Xe3p
-Date: Mon, 14 Dec 2026 15:08:26 +0530
-Message-ID: <20261214093829.2227331-16-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v2 16/16] drm/i915/dp: Add a debugfs knob to disable the MSA
+ placement WA
+Date: Mon, 14 Dec 2026 15:08:27 +0530
+Message-ID: <20261214093829.2227331-17-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
 References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
@@ -70,83 +71,76 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the MSA placement Data M/N workaround on Xe3p for 8b/10b SST
-streams with audio.
+Add a per-connector "intel_msa_wa_enable" debugfs file, set by default, to
+allow disabling Wa_14027342164 at runtime. This makes it possible to
+reproduce the issue the WA addresses, to verify the WA, and to debug in
+case a sink does not tolerate it.
 
-Exclude eDP from the WA. The WA doesn't account for eDP specifics today:
-the link configuration may be fixed, with DSC the compressed bpp isn't
-lowered and with MSO the link is split into segments. eDP panels
-generally don't support audio, so excluding eDP shouldn't leave any
-affected configurations unhandled. Bspec doesn't exclude eDP, so this is
-a deliberate deviation.
+The WA is evaluated during the link configuration and mode validation, so
+the new setting takes effect on the next modeset of the connector.
 
-While at it, group the cases of the WAs applying to the same display
-version 35 condition under a single return statement.
+The file is created only for non-MST DP connectors, since the WA doesn't
+apply to eDP or MST.
 
-Bspec: 68922
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- .../gpu/drm/i915/display/intel_display_wa.c   |  2 +-
- .../gpu/drm/i915/display/intel_display_wa.h   |  1 +
- drivers/gpu/drm/i915/display/intel_dp.c       | 19 +++++++++++++++++--
- 3 files changed, 19 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/i915/display/intel_display_debugfs.c | 5 +++++
+ drivers/gpu/drm/i915/display/intel_display_types.h   | 3 +++
+ drivers/gpu/drm/i915/display/intel_dp.c              | 4 +++-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_wa.c b/drivers/gpu/drm/i915/display/intel_display_wa.c
-index cc0b28d524f6..6bffb55ec682 100644
---- a/drivers/gpu/drm/i915/display/intel_display_wa.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_wa.c
-@@ -114,8 +114,8 @@ bool __intel_display_wa(struct intel_display *display, enum intel_display_wa wa,
- 	case INTEL_DISPLAY_WA_14022081154:
- 		return DISPLAY_VER(display) == 30;
- 	case INTEL_DISPLAY_WA_14025769978:
--		return DISPLAY_VER(display) == 35;
- 	case INTEL_DISPLAY_WA_14026643300:
-+	case INTEL_DISPLAY_WA_14027342164:
- 		return DISPLAY_VER(display) == 35;
- 	case INTEL_DISPLAY_WA_15013987218:
- 		return DISPLAY_VER(display) == 20;
-diff --git a/drivers/gpu/drm/i915/display/intel_display_wa.h b/drivers/gpu/drm/i915/display/intel_display_wa.h
-index 2086c7da710d..378468517a38 100644
---- a/drivers/gpu/drm/i915/display/intel_display_wa.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_wa.h
-@@ -38,6 +38,7 @@ enum intel_display_wa {
- 	INTEL_DISPLAY_WA_14022081154,
- 	INTEL_DISPLAY_WA_14025769978,
- 	INTEL_DISPLAY_WA_14026643300,
-+	INTEL_DISPLAY_WA_14027342164,
- 	INTEL_DISPLAY_WA_15013987218,
- 	INTEL_DISPLAY_WA_15018326506,
- 	INTEL_DISPLAY_WA_16011181250,
+diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+index 3289535650aa..70950ce8d6cf 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
++++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+@@ -1356,6 +1356,11 @@ void intel_connector_debugfs_add(struct intel_connector *connector)
+ 				    connector, &i915_joiner_fops);
+ 	}
+ 
++	if (connector_type == DRM_MODE_CONNECTOR_DisplayPort && !connector->mst.dp) {
++		debugfs_create_bool("intel_msa_wa_enable", 0644, root,
++				    &intel_attached_dp(connector)->msa_wa_enable);
++	}
++
+ 	if (connector_type == DRM_MODE_CONNECTOR_DSI ||
+ 	    connector_type == DRM_MODE_CONNECTOR_eDP ||
+ 	    connector_type == DRM_MODE_CONNECTOR_DisplayPort ||
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index d1d775314d6d..c81600765d68 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1970,6 +1970,9 @@ struct intel_dp {
+ 	bool force_dsc_fractional_bpp_en;
+ 	int force_dsc_bpc;
+ 
++	/* Wa_14027342164 (MSA placement) enabled, can be cleared for testing */
++	bool msa_wa_enable;
++
+ 	bool hobl_failed;
+ 	bool hobl_active;
+ 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 639420569927..1a9a4dec0e95 100644
+index 1a9a4dec0e95..7c51b1d24cad 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1866,8 +1866,23 @@ int intel_dp_msa_wa_compute_m_n(const struct intel_crtc_state *crtc_state,
- static bool intel_dp_msa_wa_needed(struct intel_dp *intel_dp, bool is_mst,
- 				   int link_rate)
+@@ -1868,7 +1868,8 @@ static bool intel_dp_msa_wa_needed(struct intel_dp *intel_dp, bool is_mst,
  {
--	/* Wa_14027342164: Enabled by a follow-up change. */
--	return false;
-+	struct intel_display *display = to_intel_display(intel_dp);
-+
-+	if (!intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
-+		return false;
-+
-+	/*
-+	 * The WA doesn't account for eDP specifics today: the link
-+	 * configuration may be fixed, with DSC the compressed bpp isn't
-+	 * lowered and with MSO the link is split into segments. eDP panels
-+	 * generally don't support audio, so excluding eDP shouldn't leave any
-+	 * affected configurations unhandled.
-+	 */
-+	if (intel_dp_is_edp(intel_dp))
-+		return false;
-+
-+	/* The WA applies only to 8b/10b SST */
-+	return !is_mst && !drm_dp_is_uhbr_rate(link_rate);
- }
+ 	struct intel_display *display = to_intel_display(intel_dp);
  
- static bool intel_dp_msa_wa_link_config_valid(struct intel_dp *intel_dp,
+-	if (!intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
++	if (!intel_dp->msa_wa_enable ||
++	    !intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
+ 		return false;
+ 
+ 	/*
+@@ -8152,6 +8153,7 @@ intel_dp_init_connector(struct intel_digital_port *dig_port,
+ 		return false;
+ 
+ 	intel_dp->reset_link_params = true;
++	intel_dp->msa_wa_enable = true;
+ 
+ 	/* Preserve the current hw state. */
+ 	intel_dp->DP = intel_de_read(display, intel_dp->output_reg);
 -- 
 2.50.1
 
