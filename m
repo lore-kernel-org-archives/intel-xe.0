@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6036606A327
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DFCB606A336
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:23:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgZMnz/I
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kMP/sV3c
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B4EB510F0E0;
-	Mon, 14 Dec 2026 08:21:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E7C4D10F313;
+	Mon, 14 Dec 2026 08:23:12 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8CAF310F2D4
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:20:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8354E10F0E0
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:20:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797236457; x=1828772457;
+ t=1797236455; x=1828772455;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=2026CADIh9npRLYUzmDeA77LSCvnfxtCL0mUkPK+ceE=;
- b=WgZMnz/IKpmLzqYxVOHhq1X5GXBkiVF4FsEEvWBpEk607vdgWr5pX1Ds
- 4eux+UbXa2RLpw8Jo+9L8BmFzArJPEuQiuLJfIORP1dS3Go1oFeXP3/oD
- +/7TEvO9zEA+u24wr8Ify+yTNteNivqpBj62xuZk753ioUvcN6+N7Y+PQ
- SiB00BIcDURkH1vnhljx+IY3nqMGdVvk9GokMmNlzQJFkOSSfrvvxrqDS
- 3u2UeKWLAgSr7JIIn5tgDoCyQnEGAZiYOFH5Tywma6+xL9vveEJTNehRN
- 4iWZNESmauA1l+IlLN3CvAaX/+3zbqxJRXsWIm7WMkEHERCqZD61pw0vN w==;
-X-CSE-ConnectionGUID: T+YX993+TXO2J+1iU7mP9g==
-X-CSE-MsgGUID: jI2x2s7WRJe/WjvukYRx7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6363806"
+ bh=NuINzyTdI0zhZ7YxGfzauG/jFcrV7Vb1GRF+tyEcqxY=;
+ b=kMP/sV3cTYOzDCsiAMQDK27qW/CHpj31eujRpP0rl0IW7EdV8xwpvpNv
+ FchePRAe1eUWyoXsPydICwC8DQErPt4lY6jdnV+dpKUeErJPIuc+ZwGS8
+ AHGE0gbSqY65oFvlXc1t8Q4xzvjQ3HNDj8BWZ3UTyHta7rNxAaG/zE0KI
+ 2MOULkUPEMe8tabZUMedApATmUcMra7O0lnV/58+mcZZA6JItbNxAd8Go
+ Q7VGNZ4b1Rc/p2n+EDICQOwU9yAHGWOXfIaKNjQVPRKcDdZKn2tC6uWFL
+ xyKGyHkxgG5T3TN2wtn4SeML1gqHcjJ2ktzmVrdaURJGKKjgX8FP85Eth w==;
+X-CSE-ConnectionGUID: 3YOKVY/dSI2aXGJ+wiGGqw==
+X-CSE-MsgGUID: SrMwJ3/NS9+qCHusMgxngQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6363805"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6363806"
+   d="scan'208";a="6363805"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 00:20:55 -0800
-X-CSE-ConnectionGUID: mBenL0aBRTuJpTZ0iTRK2A==
-X-CSE-MsgGUID: WYcO4cCBQCK6r+gAOFPxDg==
+ 14 Dec 2026 00:20:53 -0800
+X-CSE-ConnectionGUID: 3rm1su0LRwuriMNjcOeNIQ==
+X-CSE-MsgGUID: BwwbTeLBRKqhPcfO7vEOMg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16758433"
+   d="scan'208";a="16758429"
 Received: from bvivekan-desk.iind.intel.com ([10.190.238.63])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 00:20:53 -0800
+ 14 Dec 2026 00:20:52 -0800
 From: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: vinay.belgaumkar@intel.com,
  Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
-Subject: [PATCH v2 3/3] drm/xe/guc_pc: Clamp the minimum frequency to RP0
-Date: Mon, 14 Dec 2026 14:01:50 +0530
-Message-ID: <20261214083146.2454582-8-balasubramani.vivekanandan@intel.com>
+Subject: [PATCH v2 2/3] drm/xe/guc_pc: Refactor pc_adjust_freq_bounds
+Date: Mon, 14 Dec 2026 14:01:49 +0530
+Message-ID: <20261214083146.2454582-7-balasubramani.vivekanandan@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214083146.2454582-5-balasubramani.vivekanandan@intel.com>
 References: <20261214083146.2454582-5-balasubramani.vivekanandan@intel.com>
@@ -70,46 +70,81 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CRI and BMG platforms set the minimum frequency to BMG_MIN_FREQ. The
-fused RP0 can be lower than BMG_MIN_FREQ. In that case, pc_set_min_freq
-fails to set the frequency to BMG_MIN_FREQ leading to driver load
-failure.
-Clamp the minimum frequency to RP0.
+Refactor pc_adjust_freq_bounds to avoid sending GuC command multiple
+times to set the frequency.
+This is a preparation patch for an upcoming fix related to setting the
+minimum frequency to BMG_MIN_FREQ if rp0 is set to a value below it.
 
-Fixes: 0305271b007d3 ("drm/xe/cri: Drop force_probe requirement")
 Signed-off-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
 Reviewed-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
 ---
 
 v2:
-Remove the check for max_freq (Vinay)
-Add a debug print if min frequency gets clamped by RP0.
+Improve commit description (Vinay)
+Fix the signedness error in min() (sashiko)
 
 ---
- drivers/gpu/drm/xe/xe_guc_pc.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_pc.c | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_pc.c
-index 77defd820dde1..9637528a297ad 100644
+index f6c77fa8395a2..77defd820dde1 100644
 --- a/drivers/gpu/drm/xe/xe_guc_pc.c
 +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-@@ -944,8 +944,14 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
- 	 * we aren't expecting high power output across board
+@@ -912,7 +912,7 @@ static bool pc_needs_min_freq_change(struct xe_guc_pc *pc)
+ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
+ {
+ 	int ret;
+-	u32 min_freq;
++	u32 min_freq, max_freq;
+ 
+ 	lockdep_assert_held(&pc->freq_lock);
+ 
+@@ -925,24 +925,13 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
+ 	 * overclocking. Let's adjust it to the Hardware RP0, which is the
+ 	 * regular maximum
+ 	 */
+-	if (pc_get_max_freq(pc) > pc->rp0_freq) {
+-		ret = pc_set_max_freq(pc, pc->rp0_freq);
+-		if (ret)
+-			goto out;
+-	}
++	max_freq = min(pc_get_max_freq(pc), pc->rp0_freq);
+ 
+ 	/*
+ 	 * Same thing happens for Server platforms where min is listed as
+ 	 * RPMax
+ 	 */
+-	min_freq = pc_get_min_freq(pc);
+-	if (min_freq > pc->rp0_freq) {
+-		ret = pc_set_min_freq(pc, pc->rp0_freq);
+-		if (ret)
+-			goto out;
+-
+-		min_freq = pc->rp0_freq;
+-	}
++	min_freq = min(pc_get_min_freq(pc), pc->rp0_freq);
+ 
+ 	/*
+ 	 * Setting GT RP min frequency to 1.2GHz by default for
+@@ -956,7 +945,16 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
  	 *
  	 */
--	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
--		min_freq = BMG_MIN_FREQ;
-+	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ) {
-+		min_freq = min(BMG_MIN_FREQ, pc->rp0_freq);
+ 	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
+-		ret = pc_set_min_freq(pc, BMG_MIN_FREQ);
++		min_freq = BMG_MIN_FREQ;
 +
-+		if (pc->rp0_freq < BMG_MIN_FREQ)
-+			xe_gt_info(pc_to_gt(pc),
-+				   "Minimum frequency is clamped by RP0 to %u MHz\n",
-+				   pc->rp0_freq);
++	if (max_freq != pc_get_max_freq(pc)) {
++		ret = pc_set_max_freq(pc, max_freq);
++		if (ret)
++			goto out;
 +	}
++
++	if (min_freq != pc_get_min_freq(pc))
++		ret = pc_set_min_freq(pc, min_freq);
  
- 	if (max_freq != pc_get_max_freq(pc)) {
- 		ret = pc_set_max_freq(pc, max_freq);
+ out:
+ 	return ret;
 -- 
 2.53.0
 
