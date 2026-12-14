@@ -2,55 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68225606A329
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E616606A327
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PiPSDmHL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L7tcuvLY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2913F10F42F;
-	Mon, 14 Dec 2026 10:01:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 315A310F445;
+	Mon, 14 Dec 2026 10:01:31 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 50D1910F42F;
- Mon, 14 Dec 2026 10:01:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F0A910F441;
+ Mon, 14 Dec 2026 10:01:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797242481; x=1828778481;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=pWuVDxQX4VG/L0VQ1S00yYtKm4SIMciYLA5VNMPIVCI=;
- b=PiPSDmHL5sNonauw/rGhx5+KmA5n/5kPKHM6iphwwKh70JK+vg7HiQJ8
- 8ssKsufRPorAvtGkUwRPPGkT902fkW3nzBqqzKwmrGU3wZIGZ670QUohv
- +S70+6N/Gs2RDjkX1Z4m2tOinzNugivKpBV47acJks5Be2/wAG3T2MLkC
- GpJAmtjr7sWz4QYziNrjTNcVAIlv/W1nBmD/+pGVSSjOMXiY6n8mE3OEF
- itsXRpnOy2gqC82010iBbqTr4t0QEZPI8GR3QmgIHElsjk1G/f1B8yZJb
- 71vk9oOkaFPrBQBiqNlwBumAVWShi0+Xb/aUjl8lWb3Qh6wy2uUs8nOo3 g==;
-X-CSE-ConnectionGUID: gvC0tvG3Qsqv184H0d9rew==
-X-CSE-MsgGUID: ik73altDQzmZ1bGmTJ3AJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275688"
+ t=1797242483; x=1828778483;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=qcAtyZOeE0dHtFZuNJlfnO/XfE8dicPx1rqx0o2RY5Y=;
+ b=L7tcuvLYAOZayXvSYLMxsgqSvUyuaXtUEX3rQf5c6aEdeFNVQUfsE+3v
+ 7+avzfmp4gBD6NlocFn7zYTSBD/9JbsNQ+IUqxRsIzQIcmriBqF4LwK2R
+ BKILjyjD69ZQdceDUQew8Vyu7wMZohzBKVDhpA9d/AHlHSijvkH0CoecI
+ iblnDmWKlUWPN3LyeOfp3JKCP2yIGKJPPtlvXCnrUeUaRDrVrYrHRTtwf
+ tYbgSePuTN/4TfoNjSuPnhoSxGgg+NY1wt0z0Kqj/jvIFM7JPvxjlukuG
+ 9GOCd/LU2wUyO2unvS4WwWqB0J+mpKm1zxp6zqVvdOAGwKP3ZZj3/ouob A==;
+X-CSE-ConnectionGUID: oIbFJSilSUWbio2movTdZA==
+X-CSE-MsgGUID: XBmq1RKLQdeINMmnAod4Pw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275690"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6275688"
+   d="scan'208";a="6275690"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 02:01:21 -0800
-X-CSE-ConnectionGUID: MxtZ2cReRfe7AmjgsRw5Yg==
-X-CSE-MsgGUID: Reg6vJKoSUCFkknTUW0yzQ==
+ 14 Dec 2026 02:01:23 -0800
+X-CSE-ConnectionGUID: 1onfPBmMS6OUv2wKuwKZqw==
+X-CSE-MsgGUID: ENxHkS1iTceYrEZoU5MlRA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17193621"
+   d="scan'208";a="17193629"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:19 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:21 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
-Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
- Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>,
- Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
- Jani Nikula <jani.nikula@intel.com>, Imre Deak <imre.deak@intel.com>
-Subject: [PATCH v2 00/16] drm/i915/dp: Add the MSA placement Data M/N WA
- (Wa_14027342164)
-Date: Mon, 14 Dec 2026 15:08:11 +0530
-Message-ID: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v2 01/16] drm/i915/dp: Add the MSA placement Data M/N WA
+ computation
+Date: Mon, 14 Dec 2026 15:08:12 +0530
+Message-ID: <20261214093829.2227331-2-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
+References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -64,166 +63,557 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some old TCONs can't handle an Audio SDP followed immediately by the
-MSA. On the pixel based timing generator the active data, dictated by
-the Data M/N, ends before the timing generator's end of line, dictated
-by the Link M/N. An SDP can be inserted in the window between the two,
-right before the MSA.
+Some legacy TCONs can't handle an Audio SDP followed immediately by the
+MSA. With the pixel based timing generator the active data, paced by the
+Data M/N, ends before the end of line of the timing generator, paced by
+the Link M/N. This leaves a window in which an SDP can be inserted right
+before the MSA.
 
-Bspec 68922 avoids this by adjusting the Data M/N so that the end of
-line of the data is either moved right, past the point where the MSA is
-inserted, leaving no window for an SDP, or, if that leaves too little
-H. Blank for the audio, moved left, leaving a gap between the Audio SDP
-and the MSA. Moving it left needs the Audio Hblank Early programming
-adjusted too.
+Bspec describes a workaround adjusting the Data M/N so that either there
+is no such window, or there is a gap between the Audio SDP and the MSA:
 
-This series implements the WA for 8b/10b SST streams with audio on
-Xe3p (display version 35). It isn't applicable to MST, to 128b/132b, or
-to split Audio SDPs.
+- Find the end of line of the timing and data DDAs in the last TU.
+- Shift the data end of line right, towards the timing end of line or
+  into the next TU, by lowering the Data M.
+- If H. Blank can't support basic audio after that, shift the data end
+  of line left instead, by raising the Data M. This requires the Data M/N
+  ratio not to exceed 1.0, and the Audio Hblank Early programming to be
+  adjusted, which needs an H. Active larger than 512 pixels.
 
-v2: Fixes for the issues found by the review of v1 [1], two new patches:
+Add a helper computing the adjusted Data M/N for a given link
+configuration, based on the bits transmitted per active line, and
+tracking in the link M/N state whether the end of line was shifted left.
+Unlike intel_link_compute_m_n(), which rounds the Data M down, round it
+up in all cases, following the Bspec CEILING in the fixed N math and its
+recommendation to round M up. The helper will be used by follow-up
+changes.
 
-  - Patch 6 clears the Hblank Early start count and the samples per line
-    fields of AUD_CONFIG_BE on each enable. They were cleared only for
-    4k DSC modes, so a later modeset on the same transcoder inherited
-    the values of an earlier one. The shift left case of the WA would
-    have added one more way to leave the 128 start count behind.
-  - Patch 9 computes the DSC slice config before the pipe bpp. The link
-    configuration selection saw a zeroed slice config, so the WA check
-    in it was done without the DSC overhead and could accept a
-    configuration the Data M/N computation rejected later.
+Bspec: 68922
+Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+---
+ .../drm/i915/display/intel_crtc_state_dump.c  |   5 +-
+ .../drm/i915/display/intel_display_types.h    |   5 +
+ drivers/gpu/drm/i915/display/intel_dp.c       | 444 ++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_dp.h       |   4 +
+ 4 files changed, 456 insertions(+), 2 deletions(-)
 
-  The other patches are unchanged, apart from the rebase and the new
-  patch numbers.
-
-Series structure, with the WA enabled only by the second to last patch,
-so patches 1-14 have no functional changes:
-
-  1      The WA computation, a pure function of the mode and link
-  2-4    KUnit tests for it, and building them in xe
-  5-7    Audio Hblank Early programming for the shifted left case,
-         preceded by a rename and a fix for stale values
-  8      Code move needed by patches 10 and 11
-  9      Computing the DSC slice config before the link configuration
-         selection
-  10     Skipping the link configurations failing the WA
-  11     Pruning the uncompressed modes failing the WA
-  12     Code move needed by patch 13
-  13     Pruning the DSC modes failing the WA
-  14     Applying the WA to the Data M/N
-  15     Enabling the WA on Xe3p
-  16     A per-connector debugfs knob to disable the WA, for testing
-
-Patches 8 and 12 only move code, which git diff --color-moved shows.
-
-Design decisions:
-
-- eDP is excluded from the WA. The Bspec doesn't exclude it, but the WA
-  doesn't account for eDP specifics (a fixed link configuration, the
-  compressed bpp not being lowered, MSO), and eDP panels generally don't
-  support audio.
-
-- The WA computes its own Data M with the Bspec fixed N formula, rounded
-  up and accounting for the H. Active padding and the DSC symbols,
-  instead of reusing the regular Data M/N computation, so that the end
-  of line positions and the shifted values come from one consistent
-  model. Sharing the model with the regular computation can be a
-  follow-up.
-
-- The Bspec adjusts the Data M by the SSC efficiency. That is taken as 1,
-  like in the regular 8b/10b SST Data M/N computation, and marked with a
-  TODO in patch 1.
-
-- The WA result isn't monotonic in the bpp, so in the mode validation an
-  uncompressed mode is valid if any pipe bpp passes the WA, and for DSC
-  the minimum compressed bpp is checked first and the higher ones only
-  if it fails.
-
-- If the line ends exactly on a TU boundary, the Bspec TU counting, as we
-  read it, counts the full last TU twice. In that case the WA takes the
-  shift left, to be conservative. The expected result is covered by a
-  KUnit test.
-
-- For DSC streams the Audio Hblank Early start count override applies on
-  top of the existing 4k DSC calculation, which is not run for DSC modes
-  below 4k.
-
-Testing:
-
-- KUnit: 13 vectors for the WA computation, passing in the i915 build,
-  with the expected values computed with a reference model of the Bspec
-  formulas, not taken from hardware. The xe build compiles the same tests.
-- HW, NVL-S with a Dell U2720Q (v1): displaying a test pattern with
-  modetest while playing audio with speaker-test, blanking was observed
-  without the WA. Commands used:
-
-    speaker-test -Dplughw:0,3 -c 2 -r 192000 -F S16_LE -tsine
-    sudo modetest -M xe -w 717:max\ bpc:8
-    modetest -M xe -s 717@200:3840x2160-60
-
-  To toggle the WA, the connector was modeset to another mode and back to
-  recompute the configuration:
-
-    modetest -M xe -s 717@200:1920x1080-60
-
-  The bpc is limited to 8 to widen the window between the end of the
-  data and the MSA, which makes the issue easier to hit.
-- HW, NVL-S with a UCD-500 (v1): verified the sequence of the SDPs and
-  the MSA with and without the WA using the same commands as above.
-  Without the WA the sequence was wrong (SDP|MSA) in 17 out of 44
-  frames, with the WA it was correct (MSA|SDP) in all 44 frames.
-
-[1] https://lore.kernel.org/intel-gfx/20261130043253.2165877-1-chaitanya.kumar.borah@intel.com/
-
-Bspec: 68922, 68943
-Cc: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Jani Nikula <jani.nikula@intel.com>
-Cc: Imre Deak <imre.deak@intel.com>
-
-Chaitanya Kumar Borah (16):
-  drm/i915/dp: Add the MSA placement Data M/N WA computation
-  drm/i915/kunit: Export the MSA placement WA Data M/N helper for
-    testing
-  drm/i915/kunit: Add MSA placement WA Data M/N tests
-  drm/xe/kunit: Build the MSA placement WA display tests
-  drm/i915/audio: Rename enable_audio_dsc_wa()
-  drm/i915/audio: Reset the Hblank Early fields on each enable
-  drm/i915/audio: Program Hblank Early for the MSA WA shift left
-  drm/i915/dp: Move intel_dp_has_audio() and intel_dp_port_has_audio()
-    up
-  drm/i915/dp: Compute the DSC slice config before the pipe bpp
-  drm/i915/dp: Account for the MSA WA in SST link config selection
-  drm/i915/dp: Prune uncompressed modes failing the MSA WA
-  drm/i915/dp: Move intel_dp_mode_valid_format() and
-    intel_dp_mode_valid() down
-  drm/i915/dp: Account for the MSA WA in DSC mode validation
-  drm/i915/dp: Apply the MSA WA to the Data M/N
-  drm/i915/display: Enable Wa_14027342164 on Xe3p
-  drm/i915/dp: Add a debugfs knob to disable the MSA placement WA
-
- drivers/gpu/drm/i915/display/intel_audio.c    |   25 +-
- .../drm/i915/display/intel_crtc_state_dump.c  |    5 +-
- drivers/gpu/drm/i915/display/intel_display.c  |   20 +-
- .../drm/i915/display/intel_display_debugfs.c  |    5 +
- .../drm/i915/display/intel_display_types.h    |    8 +
- .../gpu/drm/i915/display/intel_display_wa.c   |    2 +-
- .../gpu/drm/i915/display/intel_display_wa.h   |    1 +
- drivers/gpu/drm/i915/display/intel_dp.c       | 1400 +++++++++++++----
- drivers/gpu/drm/i915/display/intel_dp.h       |   30 +
- drivers/gpu/drm/i915/display/tests/Makefile   |    3 +-
- .../i915/display/tests/intel_dp_msa_wa_test.c |  189 +++
- drivers/gpu/drm/xe/display/tests/Makefile     |    3 +-
- 12 files changed, 1327 insertions(+), 364 deletions(-)
- create mode 100644 drivers/gpu/drm/i915/display/tests/intel_dp_msa_wa_test.c
-
+diff --git a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+index 57e64dda79c1..708b07075bcb 100644
+--- a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
++++ b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+@@ -37,11 +37,12 @@ intel_dump_m_n_config(struct drm_printer *p,
+ 		      const struct intel_link_m_n *m_n)
+ {
+ 	drm_printf(p,
+-		   "%s: lanes: %i; data_m: %u, data_n: %u, link_m: %u, link_n: %u, tu: %u, bypass_m_n_ratio_limit: %s\n",
++		   "%s: lanes: %i; data_m: %u, data_n: %u, link_m: %u, link_n: %u, tu: %u, bypass_m_n_ratio_limit: %s, msa_wa_shift_left: %s\n",
+ 		   id, lane_count,
+ 		   m_n->data_m, m_n->data_n,
+ 		   m_n->link_m, m_n->link_n, m_n->tu,
+-		   str_yes_no(m_n->bypass_m_n_ratio_limit));
++		   str_yes_no(m_n->bypass_m_n_ratio_limit),
++		   str_yes_no(m_n->msa_wa_shift_left));
+ }
+ 
+ static void
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index 514ca067e139..d1d775314d6d 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -977,6 +977,11 @@ struct intel_link_m_n {
+ 	u32 link_n;
+ 	/* Wa_14021768792 for linkm/n ratio > 10 */
+ 	bool bypass_m_n_ratio_limit;
++	/*
++	 * Wa_14027342164: Data end of line shifted left, requiring the
++	 * Audio Hblank Early adjustment. Computed only, not read out.
++	 */
++	bool msa_wa_shift_left;
+ };
+ 
+ struct intel_csc_matrix {
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index bc7d86d83cc9..e9ce38152455 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -30,6 +30,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/log2.h>
+ #include <linux/math.h>
++#include <linux/math64.h>
+ #include <linux/notifier.h>
+ #include <linux/seq_buf.h>
+ #include <linux/slab.h>
+@@ -1385,6 +1386,449 @@ void intel_dp_check_m_n_ratio(const struct intel_crtc_state *crtc_state,
+ 		    m_n_ratio, max_m_n_ratio);
+ }
+ 
++/*
++ * Wa_14027342164: MSA placement Data M/N workaround
++ *
++ * Some legacy TCONs can't handle an Audio SDP followed immediately by the
++ * MSA. With the pixel based timing generator the active data (Data M/N)
++ * ends before the end of line of the timing generator (Link M/N), leaving
++ * a window in which an SDP can be inserted right before the MSA. Adjust the
++ * Data M/N so that there is either no such window, or there is a gap between
++ * the Audio SDP and the MSA. See Bspec 68922 "Calculating Data M and Data N
++ * to Avoid Back-to-Back SDP followed by MSA in SST". The first line of each
++ * formula chain below is the Bspec's, the following lines are rearrangements.
++ *
++ * Notation:
++ *   L     = 8 * lanes, the bits carried per link symbol clock on all lanes
++ *           (bits_per_clk)
++ *   M, N  = the Data M/N, N being MSA_WA_DATA_N
++ *   Alloc = 64 * M / N, the number of data slots in each TU
++ *   shift = the symbol clocks the data end of line is moved by
++ *   _xN   = scaled by N, _q16 = scaled by 2^16, to stay in integer math
++ *   guard band = 2 symbol clocks, added to the shift right, to Total_Clks_Reqd
++ *           before the shift left (on top of the 2 it already includes for the gap
++ *           after the Audio SDP), and to the shift left case 2
++ *
++ * Where the line ends
++ *
++ * A TU is 64 link symbol clocks. The first Alloc of them, the data region,
++ * carry data and the rest, the idle part, don't. A line's bits fill whole TUs
++ * and a last, partly filled one. In the last TU, T_DDA_eol is where the timing
++ * generator ends the line, where the MSA goes out, and D_DDA_eol is where the
++ * data ends, always before T_DDA_eol:
++ *
++ *   |dddddddddddddddddddddddddd........|    d: data slot, .: idle slot
++ *            D       T
++ *
++ *   Total_TUs = active_bits / (Alloc * L)
++ *             = active_bits * N / (64 * L * M)          substitute Alloc, multiply by N / N
++ *             = tu_alloc_num_xN / tu_alloc_den_xN       tu_alloc_num_xN = active_bits * N,
++ *                                                       tu_alloc_den_xN = 64 * L * M
++ *
++ *   tu_alloc_num_xN = full_tus * tu_alloc_den_xN + rem_xN
++ *                                                       integer division: the whole TUs and the
++ *                                                       line's bits in the last TU
++ *   Total_TUs = full_tus + rem_xN / tu_alloc_den_xN     divide by tu_alloc_den_xN
++ *
++ *   Last_Partial_TU = Total_TUs - FLOOR(Total_TUs)
++ *                   = rem_xN / tu_alloc_den_xN          FLOOR(Total_TUs) = full_tus
++ *
++ * E.g. Total_TUs = 40.5: full_tus = 40, Last_Partial_TU = 0.5. If rem_xN is 0 the
++ * last TU is full: Last_Partial_TU = 1, so rem_xN = tu_alloc_den_xN.
++ *
++ *   T_DDA_eol = Last_Partial_TU * 64
++ *             = rem_xN / (L * M)                        substitute Last_Partial_TU,
++ *                                                       tu_alloc_den_xN
++ *   D_DDA_eol = T_DDA_eol * M / N
++ *             = rem_xN / (L * N)                        substitute T_DDA_eol
++ *   Alloc     = 64 * M / N
++ *             = tu_alloc_den_xN / (L * N)               64 * M = tu_alloc_den_xN / L
++ *
++ * Shift right (WA_Delay_Right)
++ *
++ * Move the data end of line later, so that no SDP can precede the MSA. It has to
++ * land on a data slot at or after T_DDA_eol, plus a guard band of 2 clocks.
++ *
++ * Case 1: T_DDA_eol < Alloc                             T_DDA_eol in the data region: move the
++ *                                                       data end up to it
++ *   rem_xN * N < tu_alloc_den_xN * M                    substitute, cross-multiply
++ *     shift = T_DDA_eol - D_DDA_eol
++ *           = rem_xN * (N - M) / (L * M * N)            substitute, common denominator
++ *
++ * Case 2: otherwise                                     T_DDA_eol in the idle part: move the data
++ *                                                       end to the end of the data region
++ *     shift = Alloc - D_DDA_eol
++ *           = (tu_alloc_den_xN - rem_xN) / (L * N)      substitute
++ *
++ * The shift is rounded up, then shift += 2. In case 2 the guard band carries the
++ * data end from the end of the data region into the next TU. The shift is applied
++ * on the line's bits, new_bits = active_bits - shift * L (WA_Adjusted_BPP): a
++ * smaller Data M spreads the same bits over a bit more link time, moving the data
++ * end later.
++ *
++ * Audio check
++ *
++ * The shifted data end uses up H. Blank past T_DDA_eol. The new Data M, for the
++ * shifted bits, gives the new end of line for the original active_bits, with
++ * New_D_DDA_eol = new_rem_xN / (L * N) in the new last TU. Original_Clks_in_HBLNK
++ * are the clocks in H. Blank.
++ *
++ * Total_Clks_Reqd, the clocks H. Blank has to hold, is for basic audio (48 kHz, up to 2
++ * samples), the BS symbols and the FEC symbols (with FEC), plus a 2 clock gap after the
++ * Audio SDP. Higher audio rates are not accounted for.
++ *
++ *   Total_Clks_Reqd = Basic_Audio + BS_Symbols + FEC + 2
++ *
++ * The lost clocks:
++ *
++ * Case 1: new_full_tus == full_tus                      the data end stayed in the last TU: the
++ *                                                       clocks lost are its distance past
++ *                                                       T_DDA_eol
++ *     Clks_Lost_in_HBLNK = New_D_DDA_eol - T_DDA_eol
++ *
++ * Case 2: new_full_tus == full_tus + 1                  the data end moved to the next TU: the
++ *                                                       clocks lost are the rest of the TU after
++ *                                                       T_DDA_eol plus its distance into the next
++ *                                                       TU
++ *     Clks_Lost_in_HBLNK = (64 - T_DDA_eol) + New_D_DDA_eol
++ *
++ * Clks_Remaining_in_HBLNK > Total_Clks_Reqd             what is left of H. Blank exceeds the
++ *                                                       audio's needs: the shift right is enough
++ *   Original_Clks_in_HBLNK - Clks_Lost_in_HBLNK > Total_Clks_Reqd
++ *                                                       substitute Clks_Remaining_in_HBLNK
++ *   hblank_clks_q16 > lost_q16 + (clks_reqd << 16)      move Clks_Lost_in_HBLNK, in Q16
++ *
++ * Shift left (WA_Delay_Left)
++ *
++ * If the audio does not fit, move the data end of line earlier instead, and
++ * adjust the Audio Hblank Early programming accordingly.
++ * Total_Clks_Reqd is first increased by 2, to keep a gap between the SDP and the
++ * MSA. No data can end in a TU's idle part and it carries no data, so it doesn't
++ * count in the shift.
++ *
++ * Case 1: Total_Clks_Reqd < D_DDA_eol                   stays in the last TU: move the data end
++ *                                                       left by the required clocks
++ *   Total_Clks_Reqd * L * N < rem_xN                    substitute D_DDA_eol, multiply by L * N
++ *     shift = Total_Clks_Reqd
++ *
++ * Case 2: Total_Clks_Reqd - D_DDA_eol < 64 - Alloc      reaches the previous idle part: move the
++ *                                                       data end to the end of the previous data
++ *                                                       region, plus the guard band
++ *   Total_Clks_Reqd * L * N < rem_xN + 64 * (L * N - L * M)
++ *                                                       substitute D_DDA_eol, Alloc,
++ *                                                       tu_alloc_den_xN, multiply by L * N
++ *     shift = D_DDA_eol + 2
++ *           = rem_xN / (L * N) + 2                      substitute D_DDA_eol
++ *
++ * Case 3: otherwise                                     reaches the previous data region: move the
++ *                                                       data end there
++ *     shift = Total_Clks_Reqd - (64 - Alloc)
++ *           = (Total_Clks_Reqd * N - 64 * N + 64 * M) / N
++ *                                                       substitute Alloc, common denominator
++ *
++ * The shift is rounded up. It is applied on the line's bits, new_bits =
++ * active_bits + shift * L, which gives a larger Data M, moving the data end
++ * earlier.
++ */
++#define MSA_WA_TU_SIZE		64ULL
++#define MSA_WA_DATA_N		0x800000ULL
++#define MSA_WA_FRAC_SHIFT	16
++/* Bspec Ovrhd_Symbol, the overhead symbols of a DSC line, in bits */
++#define MSA_WA_DSC_OVRHD_BITS	(4 * 8)
++
++/* Where the line ends for a Data M, see msa_wa_end_of_line() */
++struct intel_dp_msa_wa_eol {
++	u64 m;		/* the Data M */
++	u64 full_tus;	/* the number of whole TUs of the line */
++	u64 rem_xN;	/* the line's bits in the last TU, scaled by N */
++};
++
++/*
++ * Data M for a fixed Data N (Bspec fixed N math, without the SSC term), rounded
++ * up, also when recomputing it for the WA shifts.
++ *
++ * TODO: Account for the Bspec SSC efficiency. It is taken as 1 here, as in the
++ * regular 8b/10b SST Data M/N computation, i.e. the link is assumed to be
++ * spread-free.
++ */
++static u64 msa_wa_data_m(u64 hactive, u64 pixel_clock, int link_rate,
++			 u64 lane_count, bool fec_enable, u64 active_bits)
++{
++	/* 8b/10b FEC overhead 2.4% */
++	u64 efficiency_x1000 = fec_enable ? 976 : 1000;
++
++	return mul_u64_u64_div_u64_roundup(pixel_clock * active_bits * 1000,
++					   MSA_WA_DATA_N,
++					   hactive * intel_dp_link_symbol_clock(link_rate) *
++					   lane_count * 8 * efficiency_x1000);
++}
++
++/*
++ * Link symbol clocks required in H. Blank for basic audio, BS and FEC symbols,
++ * plus a gap after the Audio SDP (the Bspec Total_Clks_Reqd).
++ */
++static int msa_wa_hblank_clks_reqd(int htotal, int pixel_clock,
++				   int lane_count, bool fec_enable)
++{
++	int samples, packets, clks;
++
++	/* 48000 / (Vtotal * Refresh_Rate) = 48 * htotal / pixel_clock, pixel clock in kHz */
++	samples = DIV_ROUND_UP(48 * htotal, pixel_clock);
++	packets = DIV_ROUND_UP(samples + 1, 2);
++
++	clks = (packets * 20 + 16) / lane_count;	/* basic audio */
++	clks += 4 + 3 * (4 / lane_count);		/* BS symbols */
++	if (fec_enable)
++		clks += lane_count == 1 ? 13 : 7;	/* FEC symbols */
++
++	/* ensure there will be a gap after the Audio SDP */
++	return clks + 2;
++}
++
++/*
++ * Bits transmitted per active line, the Bspec "Hactive * bpp_with_Hblank_Increment"
++ * term for an 8b/10b SST stream: accounts for the H. Active padding without DSC
++ * and for the chunk padding, EOC and overhead symbols with DSC.
++ */
++static int intel_dp_msa_wa_active_bits(int hactive, int bpp_x16, int lane_count,
++				       int dsc_slice_count)
++{
++	int bits_per_clk = 8 * lane_count;
++	int padded_hactive = ALIGN(hactive, 4);
++	int symbol_cycles;
++
++	if (!dsc_slice_count)
++		return fxp_q4_to_int_roundup(padded_hactive * bpp_x16);
++
++	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive, dsc_slice_count,
++						  bpp_x16, 8, false);
++
++	return symbol_cycles * bits_per_clk + MSA_WA_DSC_OVRHD_BITS;
++}
++
++static u64 msa_wa_tu_alloc_bits_xN(u64 m, u64 bits_per_clk)
++{
++	return MSA_WA_TU_SIZE * bits_per_clk * m;
++}
++
++/*
++ * Where the line ends for the given Data M: fills @eol with the Data M, the
++ * number of whole TUs of the line and the line's bits in the last TU, scaled
++ * by N.
++ */
++static void msa_wa_end_of_line(struct intel_dp_msa_wa_eol *eol,
++			       u64 active_bits, u64 m, u64 bits_per_clk)
++{
++	u64 tu_alloc_den_xN = msa_wa_tu_alloc_bits_xN(m, bits_per_clk);
++	u64 rem_xN;
++
++	eol->m = m;
++	eol->full_tus = div64_u64_rem(active_bits * MSA_WA_DATA_N, tu_alloc_den_xN, &rem_xN);
++
++	/* The last TU is full */
++	if (!rem_xN)
++		rem_xN = tu_alloc_den_xN;
++
++	eol->rem_xN = rem_xN;
++}
++
++/* Shift right: the symbol clocks to move the data end of line later by */
++static u64 msa_wa_shift_right(const struct intel_dp_msa_wa_eol *eol, u64 bits_per_clk)
++{
++	const u64 n = MSA_WA_DATA_N;
++	const u64 m = eol->m, rem_xN = eol->rem_xN;
++	u64 bits_per_clk_xN = bits_per_clk * n;
++	u64 tu_alloc_den_xN = msa_wa_tu_alloc_bits_xN(m, bits_per_clk);
++	u64 shift;
++
++	if (rem_xN * n < m * tu_alloc_den_xN) {
++		/* Shift right: Case 1 */
++		shift = DIV64_U64_ROUND_UP(rem_xN * (n - m), bits_per_clk_xN * m);
++	} else {
++		/* Shift right: Case 2 */
++		shift = DIV64_U64_ROUND_UP(tu_alloc_den_xN - rem_xN, bits_per_clk_xN);
++	}
++
++	return shift + 2;
++}
++
++/* The symbol clocks of H. Blank used up by the shifted data end of line, in Q16 */
++static u64 msa_wa_hblank_clks_lost_q16(const struct intel_dp_msa_wa_eol *eol,
++				       const struct intel_dp_msa_wa_eol *new_eol,
++				       u64 bits_per_clk, u64 hblank_clks_q16)
++{
++	const u64 m = eol->m, full_tus = eol->full_tus, rem_xN = eol->rem_xN;
++	const u64 new_full_tus = new_eol->full_tus, new_rem_xN = new_eol->rem_xN;
++	/* Round conservatively: T_DDA_eol down, New_D_DDA_eol up */
++	u64 t_eol_q16 = div64_u64(rem_xN << MSA_WA_FRAC_SHIFT, bits_per_clk * m);
++	u64 new_d_eol_q16 = DIV64_U64_ROUND_UP(new_rem_xN << MSA_WA_FRAC_SHIFT,
++					       bits_per_clk * MSA_WA_DATA_N);
++
++	/* Audio check: Case 1 */
++	if (new_full_tus == full_tus) {
++		/*
++		 * A line ending exactly on a TU boundary has a full last TU, with
++		 * T_DDA_eol at its end (Last_Partial_TU = 1). The shifted data end
++		 * spills into a new TU, but new_full_tus doesn't count it, as the
++		 * Bspec TU counting counts the full TU both in full_tus and as the
++		 * partial TU. The data end, a few clocks into the new TU, then
++		 * looks like it is in the last TU before T_DDA_eol, which a shift
++		 * right can't do otherwise. The clocks lost can't be trusted then,
++		 * so force a shift left, by counting all of H. Blank as lost: it
++		 * doesn't depend on them and is the conservative choice.
++		 */
++		if (new_d_eol_q16 < t_eol_q16)
++			return hblank_clks_q16;
++
++		return new_d_eol_q16 - t_eol_q16;
++	}
++
++	/* Audio check: Case 2 */
++	if (new_full_tus == full_tus + 1)
++		return (MSA_WA_TU_SIZE << MSA_WA_FRAC_SHIFT) - t_eol_q16 + new_d_eol_q16;
++
++	/* Moved by more than a TU, not expected: all of H. Blank counts as lost */
++	return hblank_clks_q16;
++}
++
++/* The symbol clocks in H. Blank (Original_Clks_in_HBLNK), in Q16, rounded down */
++static u64 msa_wa_hblank_clks_q16(int hactive, int htotal, int pixel_clock, int link_rate)
++{
++	u64 hblank = htotal - hactive;
++
++	return div_u64(hblank * intel_dp_link_symbol_clock(link_rate) << MSA_WA_FRAC_SHIFT,
++		       pixel_clock);
++}
++
++/* Does H. Blank still hold the audio after the shift right? */
++static bool msa_wa_audio_fits(const struct intel_dp_msa_wa_eol *eol,
++			      const struct intel_dp_msa_wa_eol *new_eol,
++			      u64 bits_per_clk, u64 hblank_clks_q16, u64 clks_reqd)
++{
++	u64 lost_q16 = msa_wa_hblank_clks_lost_q16(eol, new_eol, bits_per_clk, hblank_clks_q16);
++
++	return hblank_clks_q16 > lost_q16 + (clks_reqd << MSA_WA_FRAC_SHIFT);
++}
++
++/*
++ * Shift left: the symbol clocks to move the data end of line earlier by, if the
++ * audio does not fit
++ */
++static u64 msa_wa_shift_left(const struct intel_dp_msa_wa_eol *eol, u64 bits_per_clk, u64 clks_reqd)
++{
++	const u64 n = MSA_WA_DATA_N;
++	const u64 m = eol->m, rem_xN = eol->rem_xN;
++	u64 bits_per_clk_xN = bits_per_clk * n;
++
++	/* A guard band to ensure a gap between the SDP and the MSA */
++	clks_reqd += 2;
++
++	/* Shift left: Case 1 */
++	if (clks_reqd * bits_per_clk_xN < rem_xN)
++		return clks_reqd;
++
++	/* Shift left: Case 2 */
++	if (clks_reqd * bits_per_clk_xN <
++	    rem_xN + MSA_WA_TU_SIZE * (bits_per_clk_xN - bits_per_clk * m))
++		return DIV64_U64_ROUND_UP(rem_xN, bits_per_clk_xN) + 2;
++
++	/* Shift left: Case 3 */
++	return DIV64_U64_ROUND_UP(clks_reqd * n + MSA_WA_TU_SIZE * m -
++				  MSA_WA_TU_SIZE * n, n);
++}
++
++static int __intel_dp_msa_wa_compute_m_n(int hactive, int htotal, int pixel_clock,
++					 int link_rate, int lane_count, int active_bits,
++					 bool fec_enable, struct intel_link_m_n *m_n)
++{
++	const u64 n = MSA_WA_DATA_N;
++	u64 bits_per_clk = 8 * lane_count;
++	u64 active, m, new_m, hblank_clks_q16, clks_reqd, shift;
++	struct intel_dp_msa_wa_eol eol, new_eol;
++
++	if (!hactive || htotal <= hactive || !pixel_clock || !lane_count ||
++	    active_bits <= 0)
++		return -EINVAL;
++
++	active = active_bits;
++
++	m = msa_wa_data_m(hactive, pixel_clock, link_rate, lane_count, fec_enable, active);
++	if (!m || m > n)
++		return -ERANGE;
++
++	msa_wa_end_of_line(&eol, active, m, bits_per_clk);
++
++	/*
++	 * Shift right. The Bspec WA_Adjusted_BPP is applied on the bits: the new
++	 * Data M is computed for the line with the shifted bits removed.
++	 */
++	shift = msa_wa_shift_right(&eol, bits_per_clk);
++
++	/*
++	 * Not expected for any real mode: the shift is a few tens of clocks at
++	 * most. Don't let the unsigned subtraction below wrap for a line too
++	 * short to carry it.
++	 */
++	if (shift * bits_per_clk >= active)
++		return -EINVAL;
++
++	new_m = msa_wa_data_m(hactive, pixel_clock, link_rate, lane_count, fec_enable,
++			      active - shift * bits_per_clk);
++
++	/* Check that H. Blank can still support audio */
++	msa_wa_end_of_line(&new_eol, active, new_m, bits_per_clk);
++	hblank_clks_q16 = msa_wa_hblank_clks_q16(hactive, htotal, pixel_clock, link_rate);
++	clks_reqd = msa_wa_hblank_clks_reqd(htotal, pixel_clock, lane_count, fec_enable);
++
++	if (msa_wa_audio_fits(&eol, &new_eol, bits_per_clk, hblank_clks_q16, clks_reqd)) {
++		m_n->msa_wa_shift_left = false;
++		goto out;
++	}
++
++	/* Shift left, the shifted bits are added to the line instead */
++	shift = msa_wa_shift_left(&eol, bits_per_clk, clks_reqd);
++	new_m = msa_wa_data_m(hactive, pixel_clock, link_rate, lane_count, fec_enable,
++			      active + shift * bits_per_clk);
++
++	/* The shift left might make the Data M/N ratio exceed 1.0, reject */
++	if (new_m > n)
++		return -ERANGE;
++
++	/* The 128 pixel x4 Audio Hblank Early must be within H. Active, reject if not */
++	if (hactive <= 128 * 4)
++		return -ERANGE;
++
++	m_n->msa_wa_shift_left = true;
++out:
++	m_n->data_m = new_m;
++	m_n->data_n = n;
++
++	return 0;
++}
++
++/*
++ * Compute the MSA placement WA Data M/N for the given link configuration and
++ * link bpp, updating also msa_wa_shift_left in @m_n on success. Returns
++ * -ERANGE if the adjusted Data M/N ratio exceeds 1.0 or the WA's Audio Hblank
++ * Early programming isn't possible, -EINVAL for invalid parameters.
++ */
++int intel_dp_msa_wa_compute_m_n(const struct intel_crtc_state *crtc_state,
++				int link_rate, int lane_count, int link_bpp_x16,
++				bool dsc, struct intel_link_m_n *m_n)
++{
++	const struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
++	int dsc_slice_count = dsc ? intel_dsc_line_slice_count(&crtc_state->dsc.slice_config) : 0;
++	int active_bits = intel_dp_msa_wa_active_bits(adjusted_mode->crtc_hdisplay,
++						      link_bpp_x16, lane_count,
++						      dsc_slice_count);
++
++	return __intel_dp_msa_wa_compute_m_n(adjusted_mode->crtc_hdisplay,
++					     adjusted_mode->crtc_htotal,
++					     adjusted_mode->crtc_clock,
++					     link_rate, lane_count, active_bits,
++					     crtc_state->fec_enable, m_n);
++}
++
+ static int intel_dp_mso_pixel_clock(struct intel_dp *intel_dp, int pixel_clock)
+ {
+ 	if (!intel_dp->mso_link_count)
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+index 92794612c0bc..3265d8424b30 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.h
++++ b/drivers/gpu/drm/i915/display/intel_dp.h
+@@ -252,4 +252,8 @@ void intel_dp_link_cleanup(struct intel_dp *intel_dp);
+ void intel_dp_check_m_n_ratio(const struct intel_crtc_state *crtc_state,
+ 			      struct intel_link_m_n *m_n);
+ 
++int intel_dp_msa_wa_compute_m_n(const struct intel_crtc_state *crtc_state,
++				int link_rate, int lane_count, int link_bpp_x16,
++				bool dsc, struct intel_link_m_n *m_n);
++
+ #endif /* __INTEL_DP_H__ */
 -- 
 2.50.1
 
