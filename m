@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8AC606A329
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 14:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFB8606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 14:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aZP9IlAS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gabnIBT3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 245F010E6EC;
-	Mon, 14 Dec 2026 14:27:06 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 629FF10E6EC;
- Mon, 14 Dec 2026 14:26:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 97C4610E783;
+	Mon, 14 Dec 2026 14:27:23 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1506A10E783;
+ Mon, 14 Dec 2026 14:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797258420; x=1828794420;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=6J6b8T9iwONVUtpGfa9/zcm3+9yBz+e6rrezcQrMfTM=;
- b=aZP9IlASnsu2OpGxRXqOJ4meR1JXbeEUoIc6r8jN4FdwshABJe6QwS2w
- 8vu/9Zy5i2pNlUeeVDFtT68zWVUHwrVF4ikmGqpTJXgY8jRJNBZmkFtBJ
- LKitJMzrqW2ICj2j+TFzJWm4zi5VkDh6mSRly1ifx9PJzWFMEDOei/9wL
- dGPWyLAV6y3CFgRRdus9g9yBDqY7n9w0l/p2c0kfj1yh81QSx4y4LbaL7
- ddaWNmoF/oSwB1opHeRSKUQEVlKNZGPwLNZqSLBfny67fjHeKI2wVH5Cv
- nmACgCRAsCODjE99TzvhaXgI4kWoY/Png6dZkJBYwUDiCug4bReDssKej w==;
-X-CSE-ConnectionGUID: jIFt4ojdRhuAHRzOPq2JMQ==
-X-CSE-MsgGUID: HP+ZAsczQGaJmNx3hXV5AA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6162951"
+ t=1797258438; x=1828794438;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=7/vw2ZJJ31mkKvUb2jTCJ8eSR5KdQoxkLYqD+egRPds=;
+ b=gabnIBT3rBNZmRzXZWtE2J8mXLlbRzX2f3qVvRTThxejxaT9ve4NcbMp
+ SjsKJSiloxK4uWmHYgkJVMqw1aSvWrVcsPySrChCUqaIHxb2DFNTNyv70
+ tMl3tlLV87ofs0M2wtuf5Ilcqa80Xwmn7NRm/1D8oQMaLkIpe6cWzqpWM
+ 5qkg72BctnTogwHey1SimgBkLuqM5ZgD2sSkSzVXUbD7009WNx9mFYNVM
+ E0SN+8CvK8n5Hj6zWwPh2yAxQ/1kg/k7UXl4QZNu+U9+HX19Ai2MBosGt
+ IkOtKqjjKBYQaxFe3oehby32GMLQfCnookPGuOETuUsoaZZ4QTpEpg4nN g==;
+X-CSE-ConnectionGUID: vCMVLCmtTLGn1frfNNc/9A==
+X-CSE-MsgGUID: QWu2AjZDQ+yz6xACFi72mA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6197480"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6162951"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 06:27:00 -0800
-X-CSE-ConnectionGUID: VwNgiyjsTFyxZeAd2S4KWQ==
-X-CSE-MsgGUID: Z99v7pQIQJSFJ2n6O6CpOg==
+   d="scan'208";a="6197480"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 06:27:17 -0800
+X-CSE-ConnectionGUID: NB/xK5c6SciGJWxZ56KLAA==
+X-CSE-MsgGUID: zydsU32jTauIDpu3JPf/jA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16684555"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 06:26:59 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="17115660"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 06:27:17 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 06:26:58 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.58; Mon, 14 Dec 2026 06:27:16 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 06:26:58 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.6) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 06:27:16 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.11) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 06:26:58 -0800
+ 15.2.2562.58; Mon, 14 Dec 2026 06:27:16 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uH2vp2XRnv0f/bRvM2sBVR0N6tkWqfrkFUbOQuVY2AtJkV43lZa15QtMC9ZYErpb7Go8eq6ECMso22fcdRxCcPUgAc3VUdRAbWYGr7Cj31LpAMHESr7aIP4qnWdaW6m2nIPFFtOyEZt7uXNlP7yQDJBYLRYQbBlbcQBjRmOngVJ84cbsSwEle35X6lkQZAiDNZ2e7Kgu/hEa/E2IJrE/SGFnpQzME2OrkyhDjwwxo9MUtYp82xn1b3G9f+acNB15qmLDVPhLkVfaIerC7kTwVEvy5c3Y5X9Bj+eooEbfLjnErpC5ko5pkjW77QDT4q/bCHz3xAJMsLvm5dXPdoN6Ww==
+ b=YvDyzwcTiguM/fAdGDjfZkHzjgqGlsg2xL2Y1bHTx8zTIiyMoJh4OA5g5ibTOBE1k/jm/utzfgRWksGiutCWBku6+Sf6bhrPMb6rhjReaQCFw50MXgaXQiFTo4QMwLn1/w4aNV7STvrvWsz87Z3ftoXKpQvlkPfRRXve+f3D8a1izj7kwKjM5to9uEeEns9zy6RT4CmbUvVnNUUGRaqLH1gDmPPlr8T8/fW0pVNkTaOF2jcoWK0VQyxMPcGuofPQGTxzArfiPO0cQG/j4JahU61YwVwYlD46BFVdZHQW+bVNxQx+NGltr/+xGHP0qW7YAGbQGnlUu+HC77VqqBjSdw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6J6b8T9iwONVUtpGfa9/zcm3+9yBz+e6rrezcQrMfTM=;
- b=CvnT3R5pw+m2Ut57NNIeQRtkYSkysI5FdxDlMA0tlLNBt23vb5UGhJRMvzuAsD2KutpA8DfhYvdUml2BvZufJaFaavWvfN0FLVP3Dy2Kt/eSvN+QSuSrJGqQHm3n5OQVvT1plmYKD3jp4cRApo5CspcwW0qTKUVNCVYVElWug/zguoV3WeCxJZ6P6l+7xRCGby9FyTlinqNh3h3CEgrv6uHl+38qrd5uCgYmhX63yxtnOcKone89zaeNFD6tq77uLsGDN58Inlqn0dpb5CUJ5Vpc2QfzfCjEFsDAjXYBjT1HNMODIZk7D7d3gDCbVn4cWuDfm5EXQbEzOf/ndcl/uA==
+ bh=7/vw2ZJJ31mkKvUb2jTCJ8eSR5KdQoxkLYqD+egRPds=;
+ b=EHWJFG1zLZBJ42Wv4SvSwF/csR2f6sudFfOA3cugSFHENB0nFcWsDVry0HYKXvi6DAwq8DGr3JQEoaUQQ+W+FLYOVD3KVNa4AVpABGWpZcKxKzUqRpdQx7w+odf6+yDvcS8qmWy1KiuwFdejIYrDdRtPLtJJjH7epmduXy04pGZcFn0pBExBp0N30rbG9BjpO5iay1g5Kcw47L6LGmzU+OcqSADKsx3KEsGekkiRbNTkfEoPYlKwR4jKkaaEkigDdxfroLS86YcgG8Y4LrK4CVUJIl7YEQvV1ytmA9s7FobQEm/cNqs+/o1A4nXf2rjqugTvShYqvzinC2y7CAON8Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,98 +67,93 @@ Received: from LY0PR11MB357627.namprd11.prod.outlook.com
  (2603:10b6:404:21a::11) by CH4PR11MB508343.namprd11.prod.outlook.com
  (2603:10b6:610:523::9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 14:26:51 +0000
+ 2026 14:27:14 +0000
 Received: from LY0PR11MB357627.namprd11.prod.outlook.com
  ([fe80::71fd:d139:945b:a71c]) by LY0PR11MB357627.namprd11.prod.outlook.com
  ([fe80::71fd:d139:945b:a71c%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 14:26:51 +0000
-Message-ID: <70bb6ac7-5bf3-4910-a46f-165f166d9bea@intel.com>
-Date: Mon, 14 Dec 2026 19:56:42 +0530
+ 14:27:12 +0000
+Message-ID: <725790df-29cc-45f3-bde3-2993c4b0661e@intel.com>
+Date: Mon, 14 Dec 2026 19:57:05 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc
- state duplication
-To: Gil Dekel <gildekel@google.com>, <intel-gfx@lists.freedesktop.org>,
+Subject: Re: [PATCH v1 2/8] drm/i915/color: Pull the plane's colorops into the
+ atomic state
+To: <sashiko-reviews@lists.linux.dev>, <intel-gfx@lists.freedesktop.org>,
  <intel-xe@lists.freedesktop.org>
-CC: Sean Paul <seanpaul@google.com>, Uma Shankar <uma.shankar@intel.com>,
- Pranay Samala <pranay.samala@intel.com>, Swati Sharma
- <swati2.sharma@intel.com>, Vidya Srinivas <vidya.srinivas@intel.com>, "Khaled
- Almahallawy" <khaled.almahallawy@intel.com>, Sasha McIntosh
- <sashamcintosh@google.com>
 References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
- <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
- <20261210204942.1270368-1-gildekel@google.com>
+ <20261210091340.1257377-3-chaitanya.kumar.borah@intel.com>
+ <sashiko-outbox-260731@kernel.org>
 Content-Language: en-GB
 From: "Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>
-In-Reply-To: <20261210204942.1270368-1-gildekel@google.com>
+In-Reply-To: <sashiko-outbox-260731@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0190.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1b2::10) To LY0PR11MB357627.namprd11.prod.outlook.com
+X-ClientProxiedBy: MA5PR01CA0263.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21c::10) To LY0PR11MB357627.namprd11.prod.outlook.com
  (2603:10b6:404:21a::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LY0PR11MB357627:EE_|CH4PR11MB508343:EE_
-X-MS-Office365-Filtering-Correlation-Id: 295c29f9-54df-428d-ba15-08df59ee4b54
+X-MS-Office365-Filtering-Correlation-Id: 8989a1eb-493c-4ad2-6dca-08df59ee5814
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|6133799003|56012099006|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: R/3ZKtI5Ar3YfKxRMtj7RC/RAnEZoyzcIYbTqlIESaHcWMSyd286zmm65wZIg7RRWp9rcUWjNg/RPis2tgAexwGBh7g9Mz9TjvGdEiqq+WDe8RjWLB+Hz+NBQwM1FpDeRfX4YPf7qUvoXjLqsooAC/l/in7bgyN/GxMiNGbMFxW23Q5ULxZU27WkOkATXCBUxYf6piMQO+dAmfaSMv76faOLbV3+uCIdwJZU4LB8KOvSWUTAufW/YFlPNBZSCl9eHjDnoGerWoARcx+08hJcFHMzUJNG2pT3ER8inlJwE+ccd6vTTRjyCYpVZgx+P7lfZz1y/Uu8n0kxLpVs3qTZazWz7pDW9JV+H5HRfQGgbhwSolxjCqbxWnM6+zpMRxGqQ36+SvHE1Q/iFbxrp8HfhWur9m7fU1gmzc7/rg+RBzaEe7vCWHExPyrXJPYf+2HZp4N6kjn0iZDd82EpthItu3HmXMul9Dwf+zTiBLHY5ZDF7HRnEwQ8Ua2eSoPiRY+QFY+plafG6FH2WDB5yH2DvqBs+g+BT0ojf5pK6V/9t2TP2m1BpKkL8/tC17oNmGKeS/CrEKVImItGYPuipqkmFQQDFAzD+RHxG3qdI44rtqm+507rdoymyC1Q5jJpOwdca11uEmytbBD3z6FmfV/1K0S/KjHwyQAnvttZxprqGZk=
+ ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|56012099006|11063799006|5023799004|4143699003;
+X-Microsoft-Antispam-Message-Info: 0UQVqr2651r9cocasDjT2+5N20jb4hvUpjUs7T4VGgQqsnpBj7uNlhrqWGDkr1qHqyV8DEaa8e/Z8p4U28u36SyN2uP/Nlmz7g4QRC3Kma1qXvHijlRJ39uh+z6ISVZKBCTbmOHmSuRlW2QI9xG8D3h59ZNJQXjX6b/aGBfJHNqA8kDWO2M0GXmfy8gtjiughe3EJU75G5VBxoU/Ib98p7Wk3ZzyObdbsORDM9x+8b5BW0zQ5YgJqsAB7YYgWB4kCLh/PFBtGk3OTPK3XQdtGqkkY/yH2m5Ivda8VtI0+DyFZGBQPL/75KnzrgKvgu+o1wHVNV4RR4wo+dsSGz4bmJY9GwuhdNYfZlYZlNZBMKqyUZvdyNsZ34QGxKWNz69TO1ZIxlubF8zMPHSFY4rmgIlDXhD9BnkM0nycTs3lZFPkx64Dxv9K3izBikJaMXY2k8+5iuezSaHL4+zxwtVLuMdRwNqb/zhvFKFP6CpGd5oMULTKkpFgM30GzubeVjtbQjMyzwQG6uaJWWYN/jysARnXujhHadAW0XLmeZtpwRU4tgGEWsAWBJErrik7nbAdpmLZgA5qDmk0rC0MuE9mNGwlTOqj9FyrQGB/UAKIDnCq3LnBG6ta+HCBfmjGvc17G/9f++R8j6BuVj8SklYaWZmyRPIsYmd3NdYZbeEMlWo=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LY0PR11MB357627.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(56012099006)(11063799006)(5023799004)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QnNscVRkT05QZkMrVVJkdVl1OHlxSTA3czlBL1grdVVnczViU09EYnlmdjY4?=
- =?utf-8?B?TUZiN0NYVitZQXdheWhkUWdUdkZlYnNVaW4ra3hSRnFJQWY0VWtnNEZDZDNX?=
- =?utf-8?B?VlpENG9YSU1XeDhldm1xdWtLYXovbHFEeUMyVXE3VDkyT2ZVQ3FTODllUlI5?=
- =?utf-8?B?Tzk2STZzYmhvcHlhc0YzRGhVRHlNbjNJQXdQUVJ0V00zZmZnMkM0cWU2QnB3?=
- =?utf-8?B?YzBaMG5kajk0OVlPaEhqcU5DNGxZZUsyall2ZSt1bStRakxzblo4NHY0ZmJ3?=
- =?utf-8?B?UUVxN29FQ1V1UWpELzZua0Vmdm5LZGtKWFRKbzdRRUR0T1Z5Qko5YjVxcGly?=
- =?utf-8?B?a0dzWnkrUjFHakoySjZDZzh2Zk9Lb2xuZ2NBdFE0cmFnbjVRYllmUWpRK05j?=
- =?utf-8?B?b041V3FWTHRyRmVudWRINEhFU2lWKys1YlJvYUV0ZGFoZUlwZ0Q2VHJnTFBY?=
- =?utf-8?B?SmJHdHNKZ1Vac3l2L1RNdElRQThsZVk2dFFUYzVTMjVCNUJDMnQrYlFoTkph?=
- =?utf-8?B?WndBUWRJUjdYNy9zZ2FJakRMNlVwa292MXNvK29aeCtLcEk4bmNQdHhOQkdH?=
- =?utf-8?B?dGtZUG5uYk5Ta2dET0U0U1BVUGk4bHRydE54TkR1Wk1ZcC9hUE0rRmJGU2Ra?=
- =?utf-8?B?MlloZ08vdTk0MC9rK2ZTQ1dmeEhjVjVDcUpFbjlZdUprNmx4TXgxa21Zbmdq?=
- =?utf-8?B?OWhVYzlndUxyQWJkVEdmekZid3BKTzlGWU8wcWQ0cFZ4dSs0VDZmdTN4RVNQ?=
- =?utf-8?B?bkp3dDB1S1VueVFHZlR0LzZ5cFFqYUpYOU9RMXBKbkpjYmVhbWYvZ096N25L?=
- =?utf-8?B?ZmJWeGM0RnRKRENBZ0VqWmJxZFJpL3JoQ0JSUXZTckZJQ0drVFM2TmVaSm5h?=
- =?utf-8?B?OU9rM3ZLM2xLTWs4ODBtdXJ2eUhpRXhLNjNiZjgvMThxSzFYUkgyNnBFWDNi?=
- =?utf-8?B?ZS81bDFqZU12NzVMM1FNaUVuK1V6ZnRncTE4cE1INngxNHFkT05CS0VSUGtm?=
- =?utf-8?B?dHRaTGJmTFhzNUl2c1JuZnlwRzRGOEpGeEJpN3AwZjI4cXdUbVBTTFRITklm?=
- =?utf-8?B?QlZmRnFNOFM4WHNiNTFmRDdqVWwvaXpoa2x2TDhoTG1NQ2I5citCMDY1Wmhn?=
- =?utf-8?B?YTFGRjJYYlNKZnVoekxwclU5ZXl4cDZQeGVsNzBnZXJYMU94OS9sdUFYYzBn?=
- =?utf-8?B?U3BuaUhNd0tSandkWHk4VGF3MzlJcVB0Rmh0VGtPU0dJdzZNSE1VT0kvMThV?=
- =?utf-8?B?K0NmcklvQUxFcHRWZzV4clZjckJ4UFptNkROdERLL0FlRkZUSkpYZmN3eHFm?=
- =?utf-8?B?WXQvWXlTV3lyL2Y0c2xZeGxneDJ6eDdwZWVDbXhwZnpPcE5WWVJJdVVDNWZJ?=
- =?utf-8?B?Nmp0MmNsd3hRbmdHNTZnRi9SbVBQd3JGRUN4TURjRlRXN0FRTXdkZHkyaDZ2?=
- =?utf-8?B?VzdkVmxZeXVubTdQZStLc0RmQ1NieVBqYmZ5T1U1RlQyK1FsQUM4OXd5Umdu?=
- =?utf-8?B?a2V2UXZPSWFSU2dRcnN6UVRpNHlWdVRBRGExYXVZWXVtZHpvWmRVMytiYjRO?=
- =?utf-8?B?NHVGSzVUUUtnVzVQU0tvQnBMQ2plV0tCK3NQWXRDbHpyNzc2cnFVYmswdlFN?=
- =?utf-8?B?eGNRYWJHcGxPcEZGS2s0TWlWMTl2M0VPcEtqQnQ0VzFlWmI1b2Uxb1Jza0h2?=
- =?utf-8?B?VFBMZ1RDQkJMb1lzejlUTUNqeFdza2huRm1FNHp1c0p2TFlwNmY0ck5PdDlx?=
- =?utf-8?B?WW9MZkk0dlBldXZ0YVlSeTU3WGhVZ0xYcE9IZitzWmZ6T2hna3RTVGt4dnBw?=
- =?utf-8?B?Z1daaGxaNVZGQk16NFZwdXNIOFVncHdMekJMc0tGOFpkWStNRFdpTlltcWE2?=
- =?utf-8?B?MGxqU3BPZlh1M2EyRFR3TXlPRUNxcVRoZ0dLTjZTM0NlbDFyVnhkK3g4NUJ6?=
- =?utf-8?B?RTBIMTFJM21lTEtpRngwejNabXYyQk8yZHBhcWlsM0hFYk5YT0M2RGVSa3ha?=
- =?utf-8?B?S25SMUdEV2JYM05OenkyNlZ4UXMrS2R3TFdTaXozVmYyRWhSOG9Pdkp1QzZn?=
- =?utf-8?B?NnVEcFB4ZnFacXpRd1ZCUXQvU21seXFPblowajhjdGd1UEJHMUZMM3d5RGNr?=
- =?utf-8?B?aEd1VjVSMFNFR1JodlNiMXk4Z3c2blZzQm1tS1BkYmM5bXVOeitkS2xEV2tZ?=
- =?utf-8?B?dmZ0WTlYU3lwblU1b3dlN3UwNG92UG5MVTVRWU9aaklDd3llV0dTaEs4ZU1u?=
- =?utf-8?B?VDNjNk44WHlVcnJZNlBJR3dJSWdNM0oyNU14YUR4Y0RPQjZsTFNsc25PVit0?=
- =?utf-8?B?MDBXVXhiU0NORThFNGN3dWRVNTFzeGI5Z25aM24vQytuNjdiYTBJaThCOEt5?=
- =?utf-8?Q?w4CG8ZoQyyxmKuDk=3D?=
-X-Exchange-RoutingPolicyChecked: lboE+dvPnoa9hPLk/t8gkCcnQdrI+0eh6pBNntvekjoxPzd6nVUFVGwZc1hYBtYtIq+AC7vFnpphRtMtac1t7Rtgqk67dqtKq9ax3WqQjlCDFqbr0enyji9QvQz5zfNmFW64+skqDKpT3gXAb1WIbrSb3Jaox1N9zr5ImnK7u40RCW+xEjSxP1sToGPGYwy7kw6gn+E5tbnSpbcxyELPaW4OtkeNOpNFNyGyqPS4u91JEvAEs5KrLwwDtVXWldtT5rpawxfVV+0Ikc7H/5Y1Dgw3ndBk6vss8ioIagfSeLN34r9bp2/2BcA/PVKb31ZdRTSgwwUd77IYnjKp5GTieg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 295c29f9-54df-428d-ba15-08df59ee4b54
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cW5XNGVDalh4SlJ3UWhPbnpIRGhwMXd3MUt0Q0NVWHpWL3VBVWdTU21HdmY2?=
+ =?utf-8?B?UDROYTFyYjVCWjRzYjV1aU1ybHhGZFp0bG1mOEFXT0FwRmUrNWkvb0dqK3Qw?=
+ =?utf-8?B?Y1JkakJ4bkZjeTJhbXR1eWY2NUd0ZG5ocHhZZUhQNVpGeDV5b1JlQ1VFbVNS?=
+ =?utf-8?B?QUN1ZC85RFBsc29aZjd2NTF3YklJbjFKY0RnU0tISjZ0MERWY0N5a2RxeCti?=
+ =?utf-8?B?bk55U0o5UnJISlNYVUNNb1hVemVhNzc4YWZ6ZE4ybzhKVUg0eHErYWZzSlFY?=
+ =?utf-8?B?YUJFcE9adC9GdHluSVBTeC9JVjI4eHFvWE41WkRxZ0FLdkJGZC9RcFN1WWZH?=
+ =?utf-8?B?MkZSLzFFVldFRFQ5V01qQzlLWEVmU0xyNGgxNWR4MzFORUY0RXVtMWd6Y0ZG?=
+ =?utf-8?B?c0hxOHo3QTNxRmtmdzhFSWdrVGJzTExoOUsxa2I2NkZwaVh1ZFBCZElBeDVL?=
+ =?utf-8?B?alM3T3p1K3JXdDhnZUhLK0tVVXEzZE9CU2NrUG5UNjJaamtYQ0dlbWs2blRi?=
+ =?utf-8?B?NXlwamNiVCtXemkwQWwySlBWZTdtSklRUWQ1YXA1YnJHNnVOeDQzLzhmYnRV?=
+ =?utf-8?B?R1VNeEtsREFSRFRvR0xnT09XdWRWVzBBUGpnTkl5YWFTZGwybkdPMTZ4OWxj?=
+ =?utf-8?B?dVU0bnZxQXR1WDRsekpDYU9iYTFDOUdCNzBXcjJqazRINUIwUGUyakFSaEpX?=
+ =?utf-8?B?VUhqa1EyL1VvdTVQLzZibldyejF1eVJoZjRWcWFZVUI2ZzR1aUNZeVJIY3h5?=
+ =?utf-8?B?SWs2Vy9oVkdLZlpDTEl2NGVFOWVBOWQzekcxdFMxc2RPYy9SbnB4djRmNTA3?=
+ =?utf-8?B?dFhzZDgySkF3dVIzMnFSc1g0ZDNxS0YrazZzZ3lNK3FCSkM3NWZnTnBLakdP?=
+ =?utf-8?B?TTdEODV0dmsrNm1VV2xNWG81elU5aFM3ZnJUTjByTGFRL2d0TGF6bXV1cjZT?=
+ =?utf-8?B?dUdpOWJ0UGtWQnp3QnpMTlRjMVhBTGRkTUQwSUxQKzBXOUxzMGNwS0JEOWo3?=
+ =?utf-8?B?cE1kOVNKNjRKNU9WUzhuR0QrcnZYVjNKcUtpVmV0TnZDc1RGelhKQjRCTldL?=
+ =?utf-8?B?ZWZ1R1ArcWJwUDY5QjJIQU8rT1ovRjB3KzVTUm91R0VEa2dETzVHK01RVWxi?=
+ =?utf-8?B?MFFSTC9xdkVoWVV5VSt2Sk9Kcm5HclRZWGNYeHViRHlGU0FqRXBUQVBNYTlv?=
+ =?utf-8?B?RS9samRkcExjeGFlMklWTlAyZXZjUVg4MFQvV240M3FlTGhXSHV0SmhuQ282?=
+ =?utf-8?B?SzdlSm0rOVhPUGtaS3dweHd1cjljWTgrY0dwbkFWbzFaemVNSENsY1ViRThn?=
+ =?utf-8?B?TGd5Q2I3Y3FQRkJFaFdETjdyMWgyVXBWa3dzSjJ1Vnc4RVZOQXJ0TmgrcUhI?=
+ =?utf-8?B?YWlMdmVwK08wckhJN3ZqRVE2aFZBMTZOcE1JUUJTWFNZS2szS3k3U05jaHZN?=
+ =?utf-8?B?TGVldHF1SXJieGJNcXhsUWl5d1lZVXN1eERyK1BYd3A3WG8zaTVkZ2hGSEFz?=
+ =?utf-8?B?UFA1d1BUbXlBMlA1cXhMbnJscFZQSjBVRzNTaWpNL2FmdjhEUS9uMDF1RmI5?=
+ =?utf-8?B?S09qL3BianZBWkpFa1oxSitJcGY0bk95RDZMck11VWZ2QTFNekF1U3BuQ0dw?=
+ =?utf-8?B?SEFyTEkvL0F1NTJqUUtCSzcyWlRNbCtvdEFIdkFmMllkS3FFVFJQM2FRTXAr?=
+ =?utf-8?B?YzJEcjZmeGM4U213dnR2RnJWZkhRWThrcjJiVkhGZ1RtY0xVSU9tN2dDb2FC?=
+ =?utf-8?B?aUZ3aXlTeWFRaHVkOVA2QVBVVERUcHY1WFhMTk9WL3N2U0sxclZZU1pCQ3VL?=
+ =?utf-8?B?c2RNK0lTYUE2Q0JRUjg5RXVUZDlzZmRyN1BSK2trcVVPQlo0Q3lsQ1hzQVM4?=
+ =?utf-8?B?RklXd2hGZVBYQkU1a1BPUS9WS1hOUk5vTnBNNGQzS1hkVDZHR0lXMHhDQ2w3?=
+ =?utf-8?B?ZWliVm9pTytHNk5OM1lMeFVaeWNJa05TTUFSZHJOc0p3T09CUitTMDMyV3Jr?=
+ =?utf-8?B?bEIwejNmZkFoeTNQSGs0QzR1VVc0Q0N4MHRkTkJRSmxLd1ZMQTJWMGM0OGl1?=
+ =?utf-8?B?c1kwT0c1eHlRK1dJemlQc0ZLVFMwUkVrS0hYKzYvTkFPdVFvcWx4TnlETVox?=
+ =?utf-8?B?a2w1UHBQYlZhMnNvWEU2anlwV3grdnNSOE1Ialk2NmpXY2tJUnpLbFRIUS9a?=
+ =?utf-8?B?ejNaUnZxa0ZUM2IxYjNxN2h1ZDRYNWZVekM3eDZudllYcHBHWmZueHVoZFBt?=
+ =?utf-8?B?azlrVUhOM2tXWk04dzZuZ3VtZjBlTUViL2VKTXB0TVM4UE5UKzJCbmJKdkZh?=
+ =?utf-8?B?a3hvUTkrTVNpVHg5VmJPejhSbU43K3ZUWGpGSnZMWUdmVlBoTzFxOU16VTZu?=
+ =?utf-8?Q?raOC4xi7sAXdmVC8=3D?=
+X-Exchange-RoutingPolicyChecked: ZUJJXqaGEEIYZoHzqo7OdTwZO1xd5v0aXti28sy9P8HMHtbiYpuB/PeB2vVgLlOsazaSN2i/5sPG/1QQRn6WzazW7UVV390Udl3hhvI8VeoOgfoZBv3CzkAJZ67/0F0eVU8oZYfPfD2t8ALp/faywHpsEJn3rqQMSqkFOddVOB1rle03p4pnHomYJggzNKOIcSQ96fCgLMetT+tptUyLzP/aN/GE0UKdyHaxq4VBdtd5CtkZOGsO0rySiK3lW5HGdBxpoHURIvu+xkdvGqWpwm8p7WNteduBdZAgzxNJMkuzP6ByUvz66RVEhTg66nMtqFg59B2+BMRxE+R+sLaWFw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8989a1eb-493c-4ad2-6dca-08df59ee5814
 X-MS-Exchange-CrossTenant-AuthSource: LY0PR11MB357627.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:26:51.4059 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:27:12.7500 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cfbr+m7TPKUjh3vq6iBksOQywpKbHB5mXUwaFhL/d2t8RXnQ41eW4WtBln4ZsnkKkSjGPHpJhG9nKcOZe6vS7/kvKqnMR1Jg5J5PqttYLvw=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3sQLxDNAlnzrnF2VEztkap/khldZo8/ptfIJuiIE3sbDUGxaKoKigR/LAFh0r96my2FGOrta/OwwH0SSpDdY605qkXgSYYeObeSDfXkhWJY=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR11MB508343
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -174,79 +169,70 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Gil,
 
-Thank you for the review.
 
-On 12/11/2026 2:19 AM, Gil Dekel wrote:
-> Hi Chaitanya,
+On 12/10/2026 3:24 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/i915: per-flip colorop scan and allocation in
+>    plane_atomic_check()
+> --
 > 
->> Fixes: a78f1b6baf4d ("drm/i915/color: Add framework to program CSC")
->> Cc: stable@vger.kernel.org # v6.19+
+> commit 1968d13321a9033617b11f71e61642f85b2079d5
+> Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 > 
-> Please drop Cc: stable here (and fold this patch into or after 8/8).
-> In a stable tree carrying 1/8 + 2/8 without 8/8,
-> intel_plane_clear_hw_state() clears hw before rebuilding the blobs, so
-> drm_property_replace_blob() returns true on every flip of a color plane
-> anyway. That means 1/8 gives no flip-path benefit in stable while
-> introducing the DSB overflow hazard below.
+> drm/i915/color: Pull the plane's colorops into the atomic state
 > 
-
-Ack. I will drop the CC stable in the next version.
-
->> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
->> index 8badcd4c04ae..0f810461d3fd 100644
->> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
->> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
->> @@ -269,6 +269,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
->>   	crtc_state->update_wm_post = false;
->>   	crtc_state->fifo_changed = false;
->>   	crtc_state->preload_luts = false;
->> +	crtc_state->plane_color_changed = false;
+> This commit calls drm_atomic_add_affected_colorops() in
+> plane_atomic_check() whenever uapi.color_pipeline is set so that
+> intel_plane_copy_uapi_to_hw_state() sees all colorops for the plane.
 > 
-> Seconding the DSB overflow catch here: between patches 1/8 and 7/8, if
-> a plane with an active 3D LUT is not in the atomic commit and
-> skl_ddb_add_affected_planes() pulls it into update_planes after
-> intel_plane_atomic_check() (for example when enabling or disabling a
-> second output reallocates dbuf slices), plane_color_changed stays false
-> -> commit_dsb_max_cmds() allocates 1024 cmds (2048 dwords), while
-> icl_plane_update_noarm() still emits the 4915 plain 2-dword 3D LUT
-> writes (9830 dwords). assert_dsb_has_room() then drops trailing
-> instructions including intel_dsb_interrupt(), causing flip_done
-> timeouts.
+>> diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+>> index 4a430d6a0ba98..6e122eaf0b06c 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_plane.c
+>> +++ b/drivers/gpu/drm/i915/display/intel_plane.c
 > 
-
-Ack.
-
-> Because 8/8 depends on patches 2-7, moving 8/8 before 1/8 isn't
-> possible; folding this into (or right after) 8/8 keeps bisection and
-> stable trees safe.
-
-I will move it past patch 8.
-
-> Alternatively, sizing the commit DSB at commit time
-> in intel_atomic_dsb_finish() from the same predicate
-> icl_plane_update_noarm() uses would guarantee check-time and
-> commit-time can't diverge.
+> [ ... ]
+> 
+>> @@ -994,6 +995,13 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+>>   					   old_primary_crtc_plane_state,
+>>   					   new_primary_crtc_plane_state);
+>>   
+>> +	if (new_primary_crtc_plane_state->uapi.color_pipeline) {
+>> +		ret = drm_atomic_add_affected_colorops(&state->base,
+>> +						       new_primary_crtc_plane_state->uapi.plane);
+>> +		if (ret)
+>> +			return ret;
+>> +	}
+>> +
+>>   	intel_plane_copy_uapi_to_hw_state(state,
+>>   					  new_plane_state,
+>>   					  new_primary_crtc_plane_state,
+> 
+> [Severity: Medium]
+> Does calling drm_atomic_add_affected_colorops() unconditionally here add
+> avoidable per-flip overhead when no color properties change?
+> 
+> plane_atomic_check() runs on every atomic commit, including plain and async
+> flips.  Whenever color_pipeline is set, drm_atomic_add_affected_colorops()
+> walks all colorops on the device and allocates, swaps, and frees duplicate
+> states for the plane's colorops, repeating the scan per joined pipe.
+> 
+> Since plane->mutex for new_primary_crtc_plane_state->uapi.plane is already
+> held and protects colorop->state, intel_plane_color_copy_uapi_to_hw_state()
+> could read drm_atomic_get_new_colorop_state(&state->base, iter_colorop) ?:
+> iter_colorop->state instead of pulling untouched colorops into the state.
 > 
 
-I would avoid this for now since intel_atomic_dsb_finish() would need a 
-second pass over the plane states, with a filter that has to stay in 
-sync with intel_crtc_planes_update_noarm().
+The core does the same in drm_atomic_add_affected_planes() and
+drm_atomic_helper_duplicate_state(), so I'd like to stay consistent
+with that. I haven't measured the cost, but I don't expect it to be
+prohibitive, so I'll keep the current approach for now.
 
-Longer term I would like finer-grained sizing. Today any plane
-LUT/CSC blob update sizes the DSB for the 3D LUT as well, even when
-no 3D LUT is written. Computing the size at commit time from the same
-predicate the gate uses is a natural way to get there, so I will look
-at it as a follow-up.
-
-Regards
-
-Chaitanya
-
-> Assisted-by: Gemini, Claude
-
+Reading colorop->state directly could also become a footgun, since it
+relies on the plane mutex being held and nothing enforces that.
