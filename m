@@ -2,83 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03108606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD37606A329
 	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 13:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g0zyTPdN
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=s0xce248
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F88210F643;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1A2010F652;
 	Mon, 14 Dec 2026 13:33:55 +0000 (UTC)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
- [209.85.214.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B2DEA10E9C7
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:16:48 +0000 (UTC)
-Received: by mail-pl1-f177.google.com with SMTP id
- d9443c01a7336-2f052ae3c86so16583265ad.1
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 00:16:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1797236208; x=1797841008; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=YlqCEFrrvyLQedgJT94gp5uia2sGHcMO6lXcKbRwbso=;
- b=g0zyTPdNvUNRdbsZDj41KuXGOmV3R/PnJMsGmY5fM4U9rywrzapmzn7SkVJqz2MSjx
- wCNu318ZaEpsFh8H6Pu+OsmihVeo9FBfYs0EhOzupLAuNFoDAtT5Bzzvw2kEmvhWY/oz
- OwQyU//Jvi+X0dRYAvPJ2sZAVLsvIf0SiQ9YGtJHuo/igiPav/9syHsYBsR7TnR/149y
- OPBEEWsRg6a8cfgKfVDbMcaqEITJpMyySqdt/Sufda0Hr8KSWPjECK+aGGA9kx9/O7Ra
- 5AknPJ++kRTYAvV9r+XdtIDwVHhYlOfdpx3/eIGzopEswEZ371CUvqQ7r09Q22O+u0Ux
- 0bMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797236208; x=1797841008;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YlqCEFrrvyLQedgJT94gp5uia2sGHcMO6lXcKbRwbso=;
- b=wTQU8+W8zxkc5+wrv9dwNyJV1LTkelfvDuEychkSwJm1x1ps8ddHCa77pAx720xFCf
- yqodgj553zu341WQpJg68aonKfhOyOcz+QGQ88PEIpgVJKH0ck4jMMX2BxfSZ6tK/5Jj
- +qgzXiKBppCDtLVPu9yPWHq+8X55AvbDU/fjQX1yDaqJFox8kQTbQVuSjE2kEH+fxpqM
- et85n6yXx0jhriq+rk6c4f2G/yLOULO8Tsdm/0fci4YynQ8hlz9yoRxzlBSM39Xo+L/2
- LAi+sQ5Cu40LHura21NnIHUL01NXEqTU4AW9ru3qmRY3Le4ybktLQeJ8uS22kTa2dPw5
- 5QTA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFaAYbojyG0dbKt0+Mtw/q8woqR6u+/z3gxd9w7BFLGSKZWuTJmClzd6D0ZyRVVznjIR6m7m3Suuw==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHQ5OdkmJeH2kH/vAwnQrzysch+30BADnAmzck2yxqDcTTAlX3u
- AMaor5LlPLXaUo4tQR6wnz05asiVDcqRg3lq0IbhbGBHvFUaxCNf6YK6lGkKJs7fzeQ=
-X-Gm-Gg: AZFdTZeNCk+QRm9J8Z1p+YOHzm1Dyh+Qz6QQCMfWAeohrYwTOy/IFWLq92Mjix+GJf2
- PwCSd/0FIYEeY8Wan0zfaOA6V9IF6ej1z10ivvyu+Vzfpaln2LvVQlQ3ehgrEK/3nAd34lX/EK1
- BajcCtY1GbN81giockVjUF0sNdJvfj8u0wwgi24zHdW4Euf5uJSIHlmFPqCC49lAGP9BHA22HQF
- 8SaSHtbkT/JjiEljxs/vRhXPlCnUPA3wyQQgVkmdwIpaGaIC+iKzzvfJY3iS3EZUrc4+5abjhEK
- BPKKpB28aTpShHS3qSRi4mTuG0miX5L0CQCzw/+ngf+E9XV0sP6gv/fQRPBUxZ/v6ff9C1YFSun
- M60wEOf0h5fp3T9wzz8quc1z3fxd6E6O9PJiQeI4c+HxP56DfPYD1bhGpdQ7/AN4+d/Q5hMFk5k
- tow+JBymAkQk9KNtB1zKJONE5GwYwMHaCVXZCz50440IRSCnlkW74dUowcOVPWm+2cKmKr7k9Vq
- JccjLLOsP0h+1Fnxbn3Z2fMyBy5zY02Gj0Xy3F0uuydYQqdmhC3tLwFJ2aFcP41rBckh0LqJtzn
- +cvLU+irZWz+VG35v3Ody4uz8Fy/VOUdVT+XK5S1D3/mO612VGEPFvV0gdtKzQI=
-X-Received: by 2002:a17:90b:4a46:b0:3ac:7556:8eed with SMTP id
- 98e67ed59e1d1-3b8ea02d612mr3422315a91.44.1797236208077; 
- Mon, 14 Dec 2026 00:16:48 -0800 (PST)
-Received: from zjn.huaqin.com ([103.117.77.128])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ea4574d6dbsm2956478b3a.55.2026.12.14.00.16.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 00:16:47 -0800 (PST)
-From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, jani.nikula@linux.intel.com,
- joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Subject: [PATCH v4 1/2] drm/edid: prefer the highest vrefresh native mode for
- adaptive sync panels
-Date: Mon, 14 Dec 2026 16:16:30 +0800
-Message-Id: <20261214081631.1543137-2-cengjianeng@huaqin.corp-partner.google.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
-References: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Greylist: delayed 977 seconds by postgrey-1.36 at gabe;
+ Mon, 14 Dec 2026 00:33:09 UTC
+Received: from io.pong.be (io.pong.be [5.161.177.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FF3210E0F1
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 00:33:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
+ s=key1; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
+ To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=HF/7HvSs3EaeqBzEpvIa2JLLEg7qwFpg3kYchnx9Ro0=; b=s0xce248WqbO8tgN1XJmRPHcHR
+ l4HSycpl4iceb3EReHi142TQ+2DAQJvNcURqCqI7OfQLXppjeLtXie1+OkhsHUhC4xlCeSW7Ff8B3
+ wzqMlODiSaGRHJ1/OWAjbL2PjrPPp9SF4HndBxxw0LiLHq7ZdKh79nHuyN8xg8ump168bOPwOnj6N
+ QBMFMSNZkgsZ1sjJE0S85vYYYKQMJNM+GFlNKfKG/ps5TcXGQLNYPeDTH8y1ZNvuYd95XdRdH27l1
+ dFPw127+VY8IiklUOm/6DCzLQrgjbU5m37U3hHYSbnmQU0Ks5WHS4hxfoYRrJzvkEAzMPt9OyeaVA
+ AP5iiGwg==;
+Received: (helo=countzero) by io.pong.be with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+ (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
+ id 1xctkI-00000004hjq-4BxL; Mon, 14 Dec 2026 00:16:51 +0000
+From: Ward Vandewege <ward@jhvc.com>
+To: intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, daniele.ceraolospurio@intel.com,
+ julia.filipchuk@intel.com, matthew.brost@intel.com,
+ thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
+ Ward Vandewege <ward@jhvc.com>
+Subject: [PATCH] drm/xe/gsc: reload GSC FW after S3 when proxy init failed
+Date: Sun, 13 Dec 2026 19:16:45 -0500
+Message-ID: <20261214001645.9875-1-ward@jhvc.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-detected-kernel: by mail.pong.be: No match
+X-Clacks-Overhead: GNU Terry Pratchett
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:49 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,276 +56,164 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some eDP panels advertise several detailed timings with the same native
-resolution but a different refresh rate, and the preferred (first detailed)
-timing is not the highest refresh rate one. Drivers that need a stable
-anchor for VRR based refresh rate switching cannot rely on the EDID
-preferred timing in that case: anchoring the pipe on the low refresh rate
-clock family makes every switch to the high refresh rate require a full
-modeset and the panel blinks.
+On Meteor Lake, media GT1 requires GSC firmware to be loaded in hardware
+for MC6 (gt-c6) entry. When GSC proxy initialization fails on boot (e.g.,
+missing mei_gsc_proxy, unbound MEI, passthrough, or firmware-disabled
+Intel ME), gsc_work() marks &gsc->fw as XE_UC_FIRMWARE_LOAD_FAIL.
 
-Add a new EDID quirk that makes the mode probing promote the highest
-refresh rate mode of the preferred mode's resolution to be the preferred
-mode. The candidates are limited to the timing descriptors of the panel
-itself by running the fixup right after the detailed timings have been
-added.
+Unlike lighter GT resets or D3hot, ACPI S3 (deep) powers down the media
+tile on iGPUs and resets GSC hardware (HECI1 FWSTS1 returns to 0). On
+resume, xe_gsc_load_start() currently returns early on
+xe_uc_fw_is_in_error_state(&gsc->fw), leaving media GT1 pinned in gt-c0
+(0% gt-c6) and preventing CPU package C-states deeper than PC2.
 
-The DisplayID paths can also provide the preferred mode, and they run both
-before and after the base EDID block, depending on the block order. Handle
-them as well: a DisplayID mode that is flagged preferred overrides the
-earlier pick, and otherwise it can become the preferred mode when it has
-the same resolution and a higher refresh rate.
+Track proxy initialization failure separately in gsc->proxy.init_failed
+(checking gsc->proxy.component under gsc->proxy.mutex via
+xe_gsc_proxy_component_bound()). When gsc->fw is in error solely due to
+a prior proxy failure and HECI1 FWSTS1 reports that the GSC hardware is
+back in reset, allow xe_gsc_load_start() to reload GSC firmware while
+skipping another 20s proxy bind wait unless the MEI proxy component has
+bound. Update the stale comment in xe_gsc_load_start() accordingly.
 
-The refresh rate comparison is done with cross multiplication to avoid
-truncation from drm_mode_vrefresh(), and the timings are sanity checked
-before being used, so an unusable descriptor leaves the preferred mode
-alone.
-
-Quirked panels:
-
-- BOE NE140QD0-ML1
-- BOE NS140WU1-M62
-- CSOT MNE007DX1-3
-- CSOT MNE007QB5-2
-- TMA TM140ADXY03
-
-Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Fixes: 2160f6f6e3cf ("drm/xe/gsc: Do not attempt to load the GSC multiple times")
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9965
+Signed-off-by: Ward Vandewege <ward@jhvc.com>
 ---
- drivers/gpu/drm/drm_edid.c | 166 +++++++++++++++++++++++++++++++++++++
- include/drm/drm_edid.h     |   8 ++
- 2 files changed, 174 insertions(+)
+Tested on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
+NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles, restoring
+GT1 gt-c6 (~100%) and PC8 (~75-76%).
 
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index b8f882a17c8f..35cd2cde6dd5 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -196,6 +196,17 @@ static const struct edid_quirk {
- 	/* BOE model on HP Pavilion 15-n233sl reports 8 bpc, but is a 6 bpc panel */
- 	EDID_QUIRK('B', 'O', 'E', 0x78b, BIT(EDID_QUIRK_FORCE_6BPC)),
- 
-+	/* BOE NE140QD0-ML1: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('B', 'O', 'E', 0x390f, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* BOE NS140WU1-M62: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('B', 'O', 'E', 0x3921, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* CSOT MNE007DX1-3: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('C', 'S', 'W', 0x14a3, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* CSOT MNE007QB5-2: anchor VRR on the highest refresh rate fixed mode */
-+	EDID_QUIRK('C', 'S', 'W', 0x14a6, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* TMA TM140ADXY03: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('T', 'M', 'A', 0x2174, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+
- 	/* CPT panel of Asus UX303LA reports 8 bpc, but is a 6 bpc panel */
- 	EDID_QUIRK('C', 'P', 'T', 0x17df, BIT(EDID_QUIRK_FORCE_6BPC)),
- 
-@@ -3076,6 +3087,147 @@ static void edid_fixup_preferred(struct drm_connector *connector)
- 	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
+Note: An AI coding assistant was used to assist with source analysis and
+drafting; all drm-tip builds, S3 cycles, and hardware measurements were
+run and verified on physical hardware by the author.
+
+ drivers/gpu/drm/xe/xe_gsc.c       | 37 ++++++++++++++++++++++++-------
+ drivers/gpu/drm/xe/xe_gsc_proxy.c | 11 +++++++++
+ drivers/gpu/drm/xe/xe_gsc_proxy.h |  1 +
+ drivers/gpu/drm/xe/xe_gsc_types.h |  2 ++
+ 4 files changed, 43 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
+index 8edb8cee3cbd..1b156a89524c 100644
+--- a/drivers/gpu/drm/xe/xe_gsc.c
++++ b/drivers/gpu/drm/xe/xe_gsc.c
+@@ -187,6 +187,14 @@ static int gsc_fw_is_loaded(struct xe_gt *gt)
+ 			      HECI1_FWSTS1_INIT_COMPLETE;
  }
  
-+/* Returns true if @a has a strictly higher refresh rate than @b. */
-+static bool mode_vrefresh_gt(const struct drm_display_mode *a,
-+			     const struct drm_display_mode *b)
++static bool gsc_fw_is_in_reset(struct xe_gt *gt)
 +{
-+	/* Avoid integer truncation of the vrefresh computation. */
-+	return (u64)a->clock * b->htotal * b->vtotal >
-+	       (u64)b->clock * a->htotal * a->vtotal;
++	u32 fwsts1 = xe_mmio_read32(&gt->mmio, HECI_FWSTS1(MTL_GSC_HECI1_BASE));
++
++	return REG_FIELD_GET(HECI1_FWSTS1_CURRENT_STATE, fwsts1) ==
++	       HECI1_FWSTS1_CURRENT_STATE_RESET;
 +}
 +
-+static bool mode_is_valid_timing(const struct drm_display_mode *mode)
-+{
-+	return mode->clock && mode->htotal && mode->vtotal &&
-+	       mode->hdisplay && mode->vdisplay &&
-+	       mode->hdisplay <= mode->htotal &&
-+	       mode->vdisplay <= mode->vtotal &&
-+	       mode->hsync_start <= mode->htotal &&
-+	       mode->hsync_end <= mode->htotal &&
-+	       mode->hsync_start <= mode->hsync_end &&
-+	       mode->vsync_start <= mode->vtotal &&
-+	       mode->vsync_end <= mode->vtotal &&
-+	       mode->vsync_start <= mode->vsync_end;
-+}
-+
-+/*
-+ * Prefer the highest refresh rate mode among the modes matching the preferred
-+ * mode's resolution.
-+ *
-+ * Some eDP panels provide several detailed timings with the same resolution
-+ * but a different refresh rate, and the first (preferred) one is not the
-+ * highest refresh rate. Drivers that need a stable anchor for VRR based
-+ * refresh rate switching cannot rely on the EDID preferred timing in that
-+ * case. Promote the highest refresh rate mode with the same resolution to be
-+ * the preferred mode.
-+ *
-+ * Should be called right after the detailed timings have been added, to make
-+ * sure the candidates only come from the panel's own timing descriptors.
-+ */
-+static void
-+edid_fixup_preferred_max_vrefresh(struct drm_connector *connector)
-+{
-+	struct drm_display_mode *cur_mode, *preferred_mode, *candidate = NULL;
-+
-+	if (list_empty(&connector->probed_modes))
-+		return;
-+
-+	preferred_mode = list_first_entry(&connector->probed_modes,
-+					  struct drm_display_mode, head);
-+
-+	if (!mode_is_valid_timing(preferred_mode)) {
-+		drm_dbg_kms(connector->dev,
-+			    "[CONNECTOR:%d:%s] invalid preferred timing, not fixing up\n",
-+			    connector->base.id, connector->name);
-+		return;
+ static int gsc_fw_wait(struct xe_gt *gt)
+ {
+ 	/*
+@@ -299,10 +307,19 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
+ 	if (xe_huc_is_authenticated(&gt->uc.huc, XE_HUC_AUTH_VIA_GUC))
+ 		xe_huc_auth(&gt->uc.huc, XE_HUC_AUTH_VIA_GSC);
+ 
++	if (gsc->proxy.init_failed && !xe_gsc_proxy_component_bound(gsc)) {
++		xe_gt_info(gt,
++			   "GSC FW reloaded without proxy (previous proxy init failed)\n");
++		return -ENODEV;
 +	}
 +
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-+		if (cur_mode->hdisplay != preferred_mode->hdisplay ||
-+		    cur_mode->vdisplay != preferred_mode->vdisplay)
-+			continue;
-+
-+		if (!mode_is_valid_timing(cur_mode))
-+			continue;
-+
-+		if (!candidate || mode_vrefresh_gt(cur_mode, candidate))
-+			candidate = cur_mode;
+ 	ret = xe_gsc_proxy_start(gsc);
+-	if (ret)
++	if (ret) {
++		gsc->proxy.init_failed = true;
+ 		return ret;
 +	}
-+
-+	if (!candidate || candidate == preferred_mode)
-+		return;
-+
-+	drm_dbg_kms(connector->dev,
-+		    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
-+		    " replaced by " DRM_MODE_FMT "\n",
-+		    connector->base.id, connector->name,
-+		    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(candidate));
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head)
-+		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
-+
-+	candidate->type |= DRM_MODE_TYPE_PREFERRED;
-+}
-+
-+/*
-+ * Handle the preferred mode coming from DisplayID rather than the base EDID
-+ * block: either it overrides the previously picked preferred mode, or, for the
-+ * highest refresh rate fixup, it can become the new preferred mode if it has
-+ * the same resolution and a higher refresh rate.
-+ */
-+static void edid_prefer_displayid_mode(struct drm_connector *connector,
-+				       struct drm_display_mode *newmode)
-+{
-+	struct drm_display_mode *cur_mode, *preferred_mode = NULL;
-+
-+	if (!newmode)
-+		return;
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-+		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-+			preferred_mode = cur_mode;
-+			break;
-+		}
-+	}
-+
-+	if (!preferred_mode) {
-+		if (newmode->type & DRM_MODE_TYPE_PREFERRED)
+ 
++	gsc->proxy.init_failed = false;
+ 	xe_gt_dbg(gt, "GSC proxy init completed\n");
+ 
+ 	return 0;
+@@ -518,15 +535,19 @@ void xe_gsc_load_start(struct xe_gsc *gsc)
+ 		return;
+ 
+ 	/*
+-	 * The GSC HW is only reset by driver FLR or D3cold entry. We don't
+-	 * support the former at runtime, while the latter is only supported on
+-	 * DGFX, for which we don't support GSC. Therefore, if GSC failed to
+-	 * load previously there is no need to try again because the HW is
+-	 * stuck in the error state.
++	 * On iGPUs, the GSC HW survives GT resets and D3hot, and at runtime is
++	 * only reset by driver FLR or ACPI S3 (D3cold is only supported on DGFX,
++	 * for which we don't support GSC). If GSC failed to load previously,
++	 * only retry when it failed solely at proxy init and the HW is back in
++	 * reset (e.g., after S3 resume) so media GT can re-enter MC6.
+ 	 */
+ 	xe_assert(xe, !IS_DGFX(xe));
+-	if (xe_uc_fw_is_in_error_state(&gsc->fw))
+-		return;
++	if (xe_uc_fw_is_in_error_state(&gsc->fw)) {
++		if (!gsc->proxy.init_failed || !gsc_fw_is_in_reset(gt))
 +			return;
 +
-+		newmode->type |= DRM_MODE_TYPE_PREFERRED;
-+		return;
++		xe_uc_fw_sanitize(&gsc->fw);
 +	}
+ 
+ 	/* GSC FW survives GT reset and D3Hot */
+ 	if (gsc_fw_is_loaded(gt)) {
+diff --git a/drivers/gpu/drm/xe/xe_gsc_proxy.c b/drivers/gpu/drm/xe/xe_gsc_proxy.c
+index 707db650a2ae..8559ba4e5ca0 100644
+--- a/drivers/gpu/drm/xe/xe_gsc_proxy.c
++++ b/drivers/gpu/drm/xe/xe_gsc_proxy.c
+@@ -322,6 +322,17 @@ static int proxy_query(struct xe_gsc *gsc)
+ 	return ret < 0 ? ret : 0;
+ }
+ 
++bool xe_gsc_proxy_component_bound(struct xe_gsc *gsc)
++{
++	bool bound;
 +
-+	if (newmode->type & DRM_MODE_TYPE_PREFERRED) {
-+		list_for_each_entry(cur_mode, &connector->probed_modes, head)
-+			cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
++	mutex_lock(&gsc->proxy.mutex);
++	bound = !!gsc->proxy.component;
++	mutex_unlock(&gsc->proxy.mutex);
 +
-+		newmode->type |= DRM_MODE_TYPE_PREFERRED;
-+		return;
-+	}
-+
-+	if (newmode->hdisplay != preferred_mode->hdisplay ||
-+	    newmode->vdisplay != preferred_mode->vdisplay)
-+		return;
-+
-+	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_mode))
-+		return;
-+
-+	if (!mode_vrefresh_gt(newmode, preferred_mode))
-+		return;
-+
-+	drm_dbg_kms(connector->dev,
-+		    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
-+		    " replaced by DisplayID " DRM_MODE_FMT "\n",
-+		    connector->base.id, connector->name,
-+		    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(newmode));
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head)
-+		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
-+
-+	newmode->type |= DRM_MODE_TYPE_PREFERRED;
++	return bound;
 +}
 +
- static bool
- mode_is_rb(const struct drm_display_mode *mode)
+ int xe_gsc_proxy_request_handler(struct xe_gsc *gsc)
  {
-@@ -7119,6 +7271,9 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 		if (!newmode)
- 			continue;
+ 	struct xe_gt *gt = gsc_to_gt(gsc);
+diff --git a/drivers/gpu/drm/xe/xe_gsc_proxy.h b/drivers/gpu/drm/xe/xe_gsc_proxy.h
+index 765602221dbc..0e8d86b159e1 100644
+--- a/drivers/gpu/drm/xe/xe_gsc_proxy.h
++++ b/drivers/gpu/drm/xe/xe_gsc_proxy.h
+@@ -15,6 +15,7 @@ bool xe_gsc_proxy_init_done(struct xe_gsc *gsc);
+ int xe_gsc_wait_for_proxy_init_done(struct xe_gsc *gsc);
+ int xe_gsc_proxy_start(struct xe_gsc *gsc);
  
-+		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE))
-+			edid_prefer_displayid_mode(connector, newmode);
-+
- 		drm_mode_probed_add(connector, newmode);
- 		num_modes++;
- 	}
-@@ -7179,6 +7334,9 @@ static int add_displayid_formula_modes(struct drm_connector *connector,
- 		if (!newmode)
- 			continue;
++bool xe_gsc_proxy_component_bound(struct xe_gsc *gsc);
+ int xe_gsc_proxy_request_handler(struct xe_gsc *gsc);
+ void xe_gsc_proxy_irq_handler(struct xe_gsc *gsc, u32 iir);
  
-+		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE))
-+			edid_prefer_displayid_mode(connector, newmode);
-+
- 		drm_mode_probed_add(connector, newmode);
- 		num_modes++;
- 	}
-@@ -7229,6 +7387,14 @@ static int _drm_edid_connector_add_modes(struct drm_connector *connector,
- 	 * XXX order for additional mode types in extension blocks?
- 	 */
- 	num_modes += add_detailed_modes(connector, drm_edid);
-+
-+	/*
-+	 * Do this right after the detailed timings were added, so that the
-+	 * candidates are limited to the panel's own timing descriptors.
-+	 */
-+	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE))
-+		edid_fixup_preferred_max_vrefresh(connector);
-+
- 	num_modes += add_cvt_modes(connector, drm_edid);
- 	num_modes += add_standard_modes(connector, drm_edid);
- 	num_modes += add_established_modes(connector, drm_edid);
-diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
-index a2617aa34edf..cf9d9b2640b8 100644
---- a/include/drm/drm_edid.h
-+++ b/include/drm/drm_edid.h
-@@ -113,6 +113,14 @@ enum drm_edid_quirk {
- 	/* Do a dummy read before DPCD accesses, to prevent corruption. */
- 	DRM_EDID_QUIRK_DP_DPCD_PROBE,
- 
-+	/*
-+	 * The panel advertises several refresh rates for the same resolution,
-+	 * but the EDID preferred (first detailed) timing is not the highest
-+	 * refresh rate one. Prefer the highest refresh rate mode so that the
-+	 * driver has a stable anchor for VRR based refresh rate switching.
-+	 */
-+	DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE,
-+
- 	DRM_EDID_QUIRK_NUM,
- };
- 
+diff --git a/drivers/gpu/drm/xe/xe_gsc_types.h b/drivers/gpu/drm/xe/xe_gsc_types.h
+index 5aaa2a75861f..8cde8ad17712 100644
+--- a/drivers/gpu/drm/xe/xe_gsc_types.h
++++ b/drivers/gpu/drm/xe/xe_gsc_types.h
+@@ -60,6 +60,8 @@ struct xe_gsc {
+ 		bool component_added;
+ 		/** @proxy.started: whether the proxy has been started */
+ 		bool started;
++		/** @proxy.init_failed: whether proxy init previously failed */
++		bool init_failed;
+ 		/** @proxy.bo: object to store message to and from the GSC */
+ 		struct xe_bo *bo;
+ 		/** @proxy.to_gsc: map of the memory used to send messages to the GSC */
 -- 
-2.34.1
+2.47.3
 
