@@ -2,160 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842D5606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:22:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E873B606A330
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W32LrArF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntPnw2Ps
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4F05710E1E3;
-	Mon, 14 Dec 2026 05:22:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5342110E1E3
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 05:22:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797225738; x=1828761738;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=6thAw4m+9y4yw0/dZ7bLlAvCR3tmRlaWUolLkwU0Unc=;
- b=W32LrArFYPHNP24jivNziIdrg33N7xhk7HaQOH27NAAOyIFQq7ynkijm
- 8RiINpmaEOiGa9b7qjesTUpQsaPjBNhvwAaHUh5wLe1i3/LpUqOBtLL4G
- cQKHRVB/XAWkWtrdwFGLkewi6D48f695vWMqOD7auPoKrIvzogl+9qVkK
- iLfnq2iJz8k3H3CYcqXYYinz8U6eHeOVzyTmboLtsGdvT2h3s6RcZvc/U
- hBRS0mH4rqSlJx33clqc5SLVV0p9eaKdNLIFEhmFmqyT9eXIaR47VSaGW
- iihUWbrt7Y3sMN4hXvP9ubq0/wHuvfNEnCc20F0064q5uWDrg17UVqWAb Q==;
-X-CSE-ConnectionGUID: yiAvBN0VSbKVu+ogQLZ3RQ==
-X-CSE-MsgGUID: TadD/tRrT9OoKSyQbPpt+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6184217"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6184217"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 21:22:18 -0800
-X-CSE-ConnectionGUID: yvYZCTqCSdmoKepTqrTbOw==
-X-CSE-MsgGUID: blHz8Tx4Qzm4S+ucnf8Kug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16474010"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 21:22:18 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 21:22:17 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 13 Dec 2026 21:22:17 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.9) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 13 Dec 2026 21:22:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LZvOgdvN0OnrmKkYKwgqtMiR7ffgHfbUe4ZQsqjgapzCGy1rle3JIIgsWpazT+LtnsCTmq2C8CPj/2anIjwKiaiorL0GN+sKpbPUKO6uW3sq7Iy8c6lrq5u9ymK5TLlErS/Fa/4o0Kspn1or3FN9m6UQdbaEmBnhiIHQhdEFPWHx2Xio099i6dJiu8m6eQilBYIOqPkkGM3GQQ0A8Xxy1LJC8en0rRPfNSqPJzo600Yfe4j0AfDiuNutV3JTe0GffEUoafGoUp6HjQvyHBiPlwzubsVM1xV1zkrL90Q5BulXNEvSV+O95iO4whzxsGenkC0iDWqXhpEC+XUks3eoDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6thAw4m+9y4yw0/dZ7bLlAvCR3tmRlaWUolLkwU0Unc=;
- b=Ul3r+yyXMWe+zaTqkxpIrBIf0mIinWiDSNc8jRO3te6VHIqiwmd6vEm/EcLD1gcf/Xuy9JTYG6P0KP9SprbV/berJz21MYDxMpopsjw/DHYVEkGpKM4vbxGziNZITk/Ra+PkjxH5PClwldX6QO9+iZ/npJEDacY/ePDyr03CZ2TAiVTKwcp3JmQuvdEsOMIlN/6ZsIpMGZWzuLyceyDpOSB3RfxV8Zsob0Nvu+ojmn9wsgE1+8ygDKkNaqSB6H8nKOMEwpCH/A9AvAIOM9mf93gqCnKfWMD6fI64w/cH/WldqMD0I56WSimx/djP4WoIEv7k1kcpTvURs5koJEuQGA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
- (2603:10b6:518:1::d28) by PH8PR11MB6804.namprd11.prod.outlook.com
- (2603:10b6:510:1bc::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 14 Dec
- 2026 05:22:13 +0000
-Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
- ([fe80::a673:e02e:5d92:5ee9]) by PH3PPF67C992ECC.namprd11.prod.outlook.com
- ([fe80::a673:e02e:5d92:5ee9%8]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 05:22:13 +0000
-Message-ID: <4f140b6a-9eba-409d-975a-295e6e17efaf@intel.com>
-Date: Mon, 14 Dec 2026 10:52:06 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] drm/xe: Keep preempt timeout below job timeout for
- non-LR exec queues
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261210120331.3741808-8-himal.prasad.ghimiray@intel.com>
- <20261210120331.3741808-9-himal.prasad.ghimiray@intel.com>
- <sashiko-outbox-261000@kernel.org>
-Content-Language: en-US
-From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-In-Reply-To: <sashiko-outbox-261000@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0214.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1f3::10) To PH3PPF67C992ECC.namprd11.prod.outlook.com
- (2603:10b6:518:1::d28)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B1AB210E2EB;
+	Mon, 14 Dec 2026 05:23:02 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6453010E358;
+ Mon, 14 Dec 2026 05:22:56 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 79BCE60D74;
+ Mon, 14 Dec 2026 05:22:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126F21F01563;
+ Mon, 14 Dec 2026 05:22:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797225775;
+ bh=I53DFAQ4Meo2zy7niITfAm09NFEroy+v2k8pbgRPdFc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ntPnw2PsO2fr1beVvl9jN3cFRQWiKBgzB1q401gXiNJl19wnJJrhFJGvAjZgwQXdt
+ YlKH9stdV55xX1fuXcdkThJlhrbrXeDefFig0AI1XHLKzHUnyc8AzEfRmGLC9HvA/0
+ Vkcs3kZavdm5A3qA3oXEgNTXgoqeHRwTOAie1/04XdMbCDzSMbtm0VhDp5Y4UCsCvm
+ aIBLVR6nC5IigDORy1SKQesvxVq9+CaJNeG3fwEgOSxZsdTHaspwfzlqdh9Z76EVI6
+ IjrnZY4IGlnMIC7u64XLSZxca6tDUkmGdgjB1OoFoyZ+FoLEAEIqLcuTBTvSBDlGeU
+ CN402YWn3Voxg==
+Message-ID: <sashiko-outbox-267841@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 16/18] drm/i915/pipelock: Equalize the guardband
+ across a pipelock group
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261214050503.1231136-17-suraj.kandpal@intel.com>
+References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
+ <20261214050503.1231136-17-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PPF67C992ECC:EE_|PH8PR11MB6804:EE_
-X-MS-Office365-Filtering-Correlation-Id: 315f7dd4-0567-4a81-5f5e-08df59a235b1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|11063799006|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: d3PYLUjOpumc/HXzwkPpNjdzv5ZyxRqv8d5EVzxXTydKxhyM2Gb8v+jpiw9yYP+SJjpZRssPMbEzSA0L6N0Q+IwSbQ+q/MLogb4uWnde8fkB0nfnnWlIBzmrd9FbaNYHHiTXiQ85wgNuyBNnLxZ5chYroAobnNDT8U0Z9SeX1EK5/FHissSRZu2ZdDV8UaeO9NDeySJBG+FPYLQGVYnKVpyzCniJdzm0RymHbBxnFzSp8gX36lf+cJBTXqjiOABLgfDLwr6q9S5sKQrS1KAB/ftBrO/hI1GCoPeEHl01D7NOQAjB+9B9mO3qjENOC6jj6sOMFDoJW89PrM+XQb1qqPTUdwo8xrJ+3OByrN9QrO3TtYgNel80xCGGwIRWPmB4ZXss2sxJKi+BbcOxwIlfzC1G7umfooWWevQ35OTiVrC19vOjDbHtFxWjp7UI8jjg+ia+8qkm3i7oU/Zs4FksMbD11GXv0AP101m8yrXsrHGuAOtZmHGBPL1EUwHpXdW09fa8z/UZVoWumqi59VaFLEj9MQ3+o8+mdY8XyUcHExmN8hxWGR9PHSP70dh7zveKoax8SpZRPH8YnTZrx3sAb1KU0J2cEBJDAicDa+bW3xcgEDkJDYecE/g2ymC9KIG90eIA/gD4ebIBgq3XVScJJPayOurhIO3rqDa28JB1QKQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH3PPF67C992ECC.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006)(4143699003)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RmIvcG9rVWw0TFk5Unhqb1VSUWdpZkwwLy9JVEt3S3JoM0NzSkV5aCtOWmFX?=
- =?utf-8?B?ZVFMU1Rlb1Y2eUZqenlmUHhjaEo2ZmZwOFRlTW41dzdMQUNhelBhN2lhM1ZS?=
- =?utf-8?B?a0VKU1JsNTdjT1hxOUdBTmtSQ2MxeWZqb0x3eVVHbEhvdmVmYTBJa21kWUVy?=
- =?utf-8?B?Y09kR1ZWT3REQ3JPRUJjdHE0eVBicENoemk3R0lrRGRMZC93MzVjVEZqeHR5?=
- =?utf-8?B?VXFHQ2d6TEhPckJ6T2xoVUVyZUlFMGk5dERWU2psZEh6ZklJQ0Y4am13YVpj?=
- =?utf-8?B?RER6TG1oOUd6RDN1VU5iRjRwQ0NxVlJVSzNSMGFINU1ZS1QxazhMUnNGLzR6?=
- =?utf-8?B?WnFpaVp1a0NaVzd5U1JXdmpEYzFYT25sTFFKRittZytvcE9GUEduTkkrM2px?=
- =?utf-8?B?aCsvK0FBMUFQWUlXREMxM1RHYjJVVzdZYy9oOGtrMG9MU2p1bW0xK2RKRnor?=
- =?utf-8?B?Z051V2lxNFlvMHlhdlFpdDNmSklVYnRWVm5yN084OHJXenV5dGc4S1pkMWRs?=
- =?utf-8?B?UmNVUzFCd3F2aEpMRWlxNWtzV1J1TWJNcjNvNmxGQ2ZGSHVGcUVSc212Y2pZ?=
- =?utf-8?B?M3lrWjdpU28ySDI0Zi85dThCTC9mcXNtT1FRRktoQ3BQK0I5QmtuR0lDQ0hJ?=
- =?utf-8?B?eXkreDNlYWM0TzI2K2ZENGpvc0MxZlk4ZkhIY0dJaGY4TXVUbGNqNjhnNlNj?=
- =?utf-8?B?Yjd2WFBWUGZRVG8zNXUwWWlEWk9jOFhHWk8yU2t6TzA0MFNyTnJnYVNnOXlp?=
- =?utf-8?B?aTM5QTJlamc3U0x5d3ZoRlRabVV1Um5SY3orMVc1TWJvOGk5K29sTmRFVHZq?=
- =?utf-8?B?a1BaU2RYa3BXSVh5bTk1b2tSTXJ4NHk4MGdINlV0am1sOTVEUVlqTXN6dFRN?=
- =?utf-8?B?RTlydVZrNy9MeDdOVG15dFhTWENWYUVEUHhyQlc5N1UvSGl2bVZYMmlETG03?=
- =?utf-8?B?K0NncVcxYzNEZCt1aEhMTzlDVHFRNjR0WmFFYUV3b3BuOE9yRlFld3h3NHFL?=
- =?utf-8?B?dDViTnJaRUNaWVdkc3JYQjhDeXNMbUNFOStZOEJJZDZFeTVJWjRSeG12Um01?=
- =?utf-8?B?RWx4c0xYMFFOdVFKcWFjK2xlM2xQT3ByZWFpTUdYa2R0UnZ3VGwzMWJtcit3?=
- =?utf-8?B?K2ZzMDRqeENzWC9tMlZnL0hMV0JCTjZRRnRBOUlNMzlDbFVIWkRxRCtLYmdj?=
- =?utf-8?B?MmtlR1lrMGY0VSs4RklURmJMQ3BEenlSdmlKR21oL3BYbVJCWkN3UzQvK3FN?=
- =?utf-8?B?a2k1YzVDc3BTU09UWkhUV2k2Q3NacExKNGpIOXpOM1V5a1NRUmNEWm1BalBk?=
- =?utf-8?B?WUR4Z242Nnhrc2hTTENrT05HdU0zZlAxOVByb2hmQ2N6dHRYdU92YzdJKzlV?=
- =?utf-8?B?M2N6Wk1JNlJRMTdMWGEzSDQ2ZFpSZ01ZdUdRVUVHWlFHMUl5QWtiTEliMWRP?=
- =?utf-8?B?czBpYjJ2R0NHMU1OWWNKRXI1Mmdxc0orMUJRS2o3aElDWVc3QUJiM0pyeWMx?=
- =?utf-8?B?ZEZuNWhWQW9pT3FCdHdFbWdiOWtjV20xcUVXWkhWNXZYbkd4S2RvS2R6bGhn?=
- =?utf-8?B?d3B4V090cWpBam5haTl4aUp1a09QbC9td0swNXJyTTNseTZYOFpta25ESjMw?=
- =?utf-8?B?QkM2ejZraHUyT1dJVzBRVWNERXFRTGJHdDRCOEtnZFdKdFY3V0QzTy9YREN4?=
- =?utf-8?B?YUVMTVQ0U2c3N2pVaGRhYWNsWERzZ2RIUWtQdVVRN2xUd2dBbjFoODdmaU1P?=
- =?utf-8?B?N3NWK1JxWlk4U1krKzFnR0dMZmN2SXJmMDdrTDJkeDMwendBcDdxZWlrellZ?=
- =?utf-8?B?bWZMN1JBU3cwcElNNGp4MWNEZkV4RXZIR3V0N2tuZlJMY2xPZmJZZ2R0MWo2?=
- =?utf-8?B?Z09MS2o3bkQvQzlycjRNV29kL3QraG1VWjdOTkZtVUdVd3JwVEVhOG9lOHg0?=
- =?utf-8?B?SS9XTXUxTW9JVTFnTHk0R2V4QnRhRkEveWhGbFdzTDlHcTc4VWg4WmZ6d2Vt?=
- =?utf-8?B?aVBIM29Kak5la2V3cUFYcENFalJkQ0lRSlkrUnNqN0E0QzcwY1NpcFdrNkxw?=
- =?utf-8?B?L0hoaG4rbzJrMnExZlF6VWNBSGp0WkpVK2RKZFRTYkhyNlFRZmxlK1NxMkpR?=
- =?utf-8?B?UFMydWdiVHAxcmdxUXR6UHdzSDljbG5waXB5UXRnVFJOc2YxK2VldkcrNVpl?=
- =?utf-8?B?OWtjNko5NER6c2dIcnhyZTBBaHVuYkhKekZic2lQaEI0T1N6cGQ2SXVTKzNK?=
- =?utf-8?B?dUgyUTYxRTcrRDMybExLTXc3RU9XTm1heG1NczNNWk9ySTJyNzNzVWxBcWxN?=
- =?utf-8?B?TzFqa3h2YTlQcjgzbDI0MXNPK3NUWmR4UEdiazlSZkJ0b2FUOW9LMTA5REdK?=
- =?utf-8?Q?Ck7aYUAl661LvA9o=3D?=
-X-Exchange-RoutingPolicyChecked: Fk47Lk0srM/76lXxONktQX8GGI9N45/J2kz92lAf65/nzxZXosx6x7gotRDwlRNtswZQOpz6xUd8LNZzBW4GdBFyZDddqkC0b7PKnfsR3K9Mj+kx4qEsXIKiG+718xM0LUyQrcNaVfy4L04mfDYA+eznrBtxxz3RTu/8w7Rq48oMysX0YszucERvmtpsZl5X08xEUXFU2iPFlSB15qj8Xj7vRAI+H0nTWXhFcwg8C0Zv37UxR5yUiMXdqvM/FblaQwwtOEkO74ExaFn6jRCR/YoGy9H8dXUIHp44a0MHTqw19aam4tIDPu87dCUiuHzThPdgXdt2NZEJGQN2MPCVaQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 315f7dd4-0567-4a81-5f5e-08df59a235b1
-X-MS-Exchange-CrossTenant-AuthSource: PH3PPF67C992ECC.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 05:22:13.4084 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jj40IdNR3aD414wTWWV3O3QkC6i+T4hFsjNPtIXz8XzwPdkEqg8dCn6NQQBlLVv8H9VS3IBZ706CtmxQwLIDSccqDX8YNLK7aLcAw78bbVk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6804
-X-OriginatorOrg: intel.com
+Date: Mon, 14 Dec 2026 05:22:54 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -165,91 +50,105 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/pipelock: non-modesetting peer tile skips guardband
+  equalization
+--
 
+commit 3d3638f1d73f7a8b0a2e87869c4fe28787cd433d
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-On 10-12-2026 17:43, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/xe: clamp math in __xe_exec_queue_alloc() mishandles 0 and 1
->   ms timeouts
-> --
->
-> commit f9006c34d2af8cfee72e749aca913ea62f0a8355
-> Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->
-> drm/xe: Keep preempt timeout below job timeout for non-LR exec queues
->
-> This commit clamps preempt_timeout_us for newly allocated non-LR exec queues
-> to stay at least min(1s, job_timeout_ms / 2) below job_timeout_ms, logging a
-> notice once when clamping occurs.
->
->> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
->> index b1a8ef66ea474..196de68d9d8ef 100644
->> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
->> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-> [ ... ]
->
->> @@ -237,9 +238,24 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(struct xe_device *xe,
->>  
->>  	q->sched_props.timeslice_us = hwe->eclass->sched_props.timeslice_us;
->>  	q->sched_props.preempt_timeout_us =
->> -				hwe->eclass->sched_props.preempt_timeout_us;
->> +				READ_ONCE(hwe->eclass->sched_props.preempt_timeout_us);
->>  	q->sched_props.job_timeout_ms =
->> -				hwe->eclass->sched_props.job_timeout_ms;
->> +				READ_ONCE(hwe->eclass->sched_props.job_timeout_ms);
->> +	if (!(vm && xe_vm_in_lr_mode(vm))) {
->> +		u32 job_timeout_ms = q->sched_props.job_timeout_ms;
->> +		u32 margin_ms = min_t(u32, XE_PREEMPT_TIMEOUT_MARGIN_MS,
->> +				      job_timeout_ms / 2);
->> +		u64 max_preempt_us = (u64)(job_timeout_ms - margin_ms) *
->> +				     USEC_PER_MSEC;
->> +
->> +		if (q->sched_props.preempt_timeout_us > max_preempt_us) {
->> +			drm_notice_once(&xe->drm,
->> +					"%s: preempt_timeout_us %u too close to job_timeout_ms %u, clamping to %llu for non-LR exec queues\n",
->> +					hwe->name, q->sched_props.preempt_timeout_us,
->> +					job_timeout_ms, max_preempt_us);
->> +			q->sched_props.preempt_timeout_us = max_preempt_us;
->> +		}
->> +	}
-> [Severity: Low]
-> Can this clamping math mishandle 0 and 1 ms timeouts?
->
-> When job_timeout_ms is 1 ms (the default CONFIG_DRM_XE_JOB_TIMEOUT_MIN),
-> job_timeout_ms / 2 truncates margin_ms to 0 and leaves max_preempt_us at
-> 1000 us with no margin below job_timeout_ms.
->
-> When CONFIG_DRM_XE_JOB_TIMEOUT_MIN is 0 and job_timeout_ms is set to 0,
-> max_preempt_us becomes 0 and overwrites positive preempt_timeout_us values
-> with 0, which disables preemption timeout in GuC instead of clamping to 1 us.
->
-> When CONFIG_DRM_XE_PREEMPT_TIMEOUT_MIN is 0 and preempt_timeout_us is set to
-> 0 (disabled in GuC), the greater-than check is false and leaves an infinite
-> preemption timeout unclamped.
->
-> Computing the margin in microseconds, treating preempt_timeout_us == 0 as
-> exceeding max_preempt_us, and clamping max_preempt_us to at least 1 us would
-> handle all three cases.
+drm/i915/pipelock: Equalize the guardband across a pipelock group
 
-All three cases require root to set extreme values (and the 0 cases also
-need non-default Kconfig minimums of 0); 
-a 0 job timeout is already non-functional for the scheduler, a 0 preempt
-timeout is an explicit root request to disable 
-preemption which the clamp intentionally doesn't override, and with a 1 ms
-job timeout the TDR fires on virtually any 
-job so the margin truncating to 0 has no practical effect, so I'd prefer to
-leave these as is.
+This commit drops the vrr.guardband equality check from
+intel_pipelock_compatible() and raises each pipelock tile's guardband to
+the maximum across its group in intel_pipelock_compute_config().
 
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index 249817f33ac70..621c309d6bcf0 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
 
->
+[ ... ]
 
+> @@ -166,7 +167,6 @@ bool intel_pipelock_compatible(const struct intel_crt=
+c_state *crtc_state1,
+>  		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
+>  		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
+>  		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
+> -		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
+>  		(crtc_state1->infoframes.enable & infoframes_mask) =3D=3D
+>  		(crtc_state2->infoframes.enable & infoframes_mask) &&
+>  		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state=
+1),
+> @@ -180,8 +180,34 @@ bool intel_pipelock_enabled(const struct intel_crtc_=
+state *crtc_state)
+>  	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
+>  }
+> =20
+> -void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state)
+> +static int pipelock_group_guardband(struct intel_atomic_state *state, u1=
+6 transcoder_mask)
+>  {
+> +	const struct intel_crtc_state *crtc_state;
+> +	struct intel_crtc *crtc;
+> +	int guardband =3D 0;
+> +
+> +	for_each_new_intel_crtc_in_state(state, crtc, crtc_state) {
+> +		if (crtc_state->hw.enable &&
+> +		    transcoder_mask & BIT(crtc_state->cpu_transcoder))
+> +			guardband =3D max_t(int, guardband, crtc_state->vrr.guardband);
+> +	}
+> +
+> +	return guardband;
+> +}
+> +
+> +void intel_pipelock_compute_config(struct intel_atomic_state *state,
+> +				   struct intel_crtc_state *crtc_state,
+> +				   u16 transcoder_mask)
+> +{
+> +	int guardband;
+> +
+> +	if (!transcoder_mask)
+> +		return;
+> +
+> +	guardband =3D pipelock_group_guardband(state, transcoder_mask);
+> +	if (guardband !=3D crtc_state->vrr.guardband)
+> +		intel_vrr_set_guardband(crtc_state, guardband);
+
+[Severity: Medium]
+Can a peer tile CRTC in transcoder_mask skip guardband equalization if it
+is in the atomic state without intel_crtc_needs_modeset() set?
+
+intel_ddi_port_sync_transcoder_mask() includes any compatible peer tile
+CRTC present in state without checking intel_crtc_needs_modeset(), while
+intel_atomic_check_config() only calls intel_modeset_pipe_config_late()
+for CRTCs that need a modeset.
+
+Over DP tunneling, __intel_link_bw_reduce_bpp() can force a modeset on
+one tile via intel_modeset_pipes_in_mask_early() after
+drm_atomic_helper_check_modeset() finishes, bypassing
+intel_modeset_tile_group().
+
+If the peer tile is in state without a modeset and has a different
+vrr.guardband, it keeps its original guardband and unsynced state.  This
+triggers a sync_secondaries_mask mismatch when the modesetting tile is
+primary, or mismatches the guardband when it is secondary.
+
+Should intel_ddi_port_sync_transcoder_mask() ignore CRTCs that do not need
+a modeset, or should single-pipe modeset paths also pull in peer tiles?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214050503.1231=
+136-1-suraj.kandpal@intel.com?part=3D16
