@@ -2,57 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E51606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 19:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA03606A324
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 19:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QISQKAFv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fqFSNuN4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 74D1010F994;
-	Mon, 14 Dec 2026 19:21:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 048AC10F994
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 19:21:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0DB7910F994;
+	Mon, 14 Dec 2026 19:22:42 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 79D9910E228;
+ Mon, 14 Dec 2026 19:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276104; x=1828812104;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=ZQM1fZoBUO/RNDsBWrDSMAaT9ptwLIkFQ3r3fAQd/YQ=;
- b=QISQKAFvwS2IgfFHI8SVvqHv3Z3i0x+FwpXg5gGkfFxpyBTteIJwqbGg
- gFj0pyFAFdoncX1Rna3duEhY2+cgdAc7aAUxYmVh1mbjwdB1gg3HX3dga
- 84RLb+rfFvVHwpUAwX6D4Y3TA/URO0T86dj2Csg6JGPJOdQC+K9owQBCx
- K/JuBk3ECNjENwf7QXSUhJtlQcwrPAYpGvQFefLkbJLCucM3zPN0At/09
- R2mJOUmPX3KVp54T/ch+bNpYDdoBQ4cmupwXJF+Sn9QER5k9LuT9Hh/10
- O9pyjqtbqV13Meh1v9ry3eFxjXOE5uzDq4+h4+eb9Renb6DgmgL261aU1 w==;
-X-CSE-ConnectionGUID: ajtI2gjbQ1K5+i9G2ydEIA==
-X-CSE-MsgGUID: CjTamFyRSoqTSnu/asihfA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6284727"
+ t=1797276156; x=1828812156;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=6rhN30HDA6HdkrDixFke6mnkoYhJzRIgzVcUJGC4PzM=;
+ b=fqFSNuN4+4ENrG2MV+1esxkA/8vRlyVQlI5mcj8Ba+P1YkNLT+JMM7kH
+ uxLduQ7ymYvXfNgUIGbKJHt7rHm7Hfe4cHtVq1J2BMHCTmm0Ly4g+3Nha
+ oHYJZEilr0RkKuZsQ3+CEqxJFepPFIvdvwmoRvrDBnT+BOmAKnTTnrk7D
+ Nnw67JERMo/v34MGDROrb6bnkYo7y5v2F64KRBuSlnKpAOmNha6N/T9Uh
+ xP+37S+k1wLY6bwXtma9RlflwaX1n1ePq/fKKaLmnL/IGukkntQM9HnSx
+ IRhOiHX08ccGxjQIBOGnoPEDyHfGF2ctTjSM3lol8OeqUppnO2ge6gAA2 Q==;
+X-CSE-ConnectionGUID: IkCA1tU1TpGYQnZ/jFUqhg==
+X-CSE-MsgGUID: y/WSGmkZQcSh5nAHGjPmLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388678"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6284727"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:21:44 -0800
-X-CSE-ConnectionGUID: uCcpA8gERQed6/KSECJkfQ==
-X-CSE-MsgGUID: ivfyuEcXSZGfEDrjp4Tlxg==
+   d="scan'208";a="6388678"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:22:35 -0800
+X-CSE-ConnectionGUID: AL8S92MvTaO8UEsse0vp9w==
+X-CSE-MsgGUID: dWeEfq4/SS6vHHMm9qL19g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16941129"
-Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="17189630"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.17])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:21:41 -0800
-From: Karthik Poosa <karthik.poosa@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
- raag.jadav@intel.com, soham.purkait@intel.com, riana.tauro@intel.com,
- mallesh.koujalagi@intel.com, ravi.kishore.koppuravuri@intel.com,
- sk.anirban@intel.com, Karthik Poosa <karthik.poosa@intel.com>
-Subject: [PATCH v1 2/2] drm/xe/hwmon: Expose memory voltage
-Date: Tue, 15 Dec 2026 00:53:17 +0530
-Message-Id: <20261214192317.3797978-3-karthik.poosa@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214192317.3797978-1-karthik.poosa@intel.com>
-References: <20261214192317.3797978-1-karthik.poosa@intel.com>
+ 14 Dec 2026 11:22:32 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Cc: jani.nikula@intel.com, ryszard.knop@intel.com,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ linux-kbuild@vger.kernel.org
+Subject: [PATCH 0/3] drm, i915 & xe: remove local Makefile header tests
+Date: Mon, 14 Dec 2026 21:22:22 +0200
+Message-ID: <cover.1797275828.git.jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -64,178 +65,56 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose memory voltages VCCDRQX, VCCDRQ, read from the PMT telemetry,
-as in2_input to in3_input with labels, mem_vccdrqx and mem_vccdrq.
+With commit 26d665bef44f ("kbuild: add header check facility as a
+manually run static analyzer"), there's no need to carry local Makefile
+hacks to run header checks. Remove them. Details in the commit messages.
 
-Each voltage is a 9-bit value in U1.8 format, converted to millivolts.
+There are no functional dependencies in the patches; each should be
+merged via its own tree.
 
-Supported on CRI, not on VFs.
+For patches 1 and 2, we'd probably want to have a CI action in place to
+run the equivalent headercheck target before merging this. Cc: Ryszard.
 
-Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
----
- .../ABI/testing/sysfs-driver-intel-xe-hwmon   | 18 +++++++++
- drivers/gpu/drm/xe/xe_hwmon.c                 | 40 ++++++++++++++++++-
- drivers/gpu/drm/xe/xe_vsec.c                  |  2 +
- drivers/gpu/drm/xe/xe_vsec.h                  |  4 ++
- 4 files changed, 63 insertions(+), 1 deletion(-)
+For patch 3, I guess it could be merged immediately since the facility
+depends on BROKEN anyway.
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-index 7a14ac8c90a2..b37e81bf0aa0 100644
---- a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-+++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
-@@ -109,6 +109,24 @@ Description:	RO. Package current voltage in millivolt.
- 
- 		Only supported for particular Intel Xe graphics platforms.
- 
-+What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/in[2-3]_input
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	intel-xe@lists.freedesktop.org
-+Description:	RO. Memory voltage in millivolt: VCCDRQX and VCCDRQ
-+		for in2 to in3 respectively.
-+
-+		Only supported for particular Intel Xe graphics platforms.
-+
-+What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/in[2-3]_label
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	intel-xe@lists.freedesktop.org
-+Description:	RO. Label of the memory voltage channel: "mem_vccdrqx",
-+		or "mem_vccdrq" for in2 to in3 respectively.
-+
-+		Only supported for particular Intel Xe graphics platforms.
-+
- What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/temp2_crit
- Date:		January 2026
- KernelVersion:	7.0
-diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index 7b5e3fb3c1c5..ad017e5e7d2a 100644
---- a/drivers/gpu/drm/xe/xe_hwmon.c
-+++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -73,6 +73,12 @@ enum xe_fan_channel {
- 	FAN_MAX,
- };
- 
-+/* inN channels following the card and pkg voltages */
-+enum xe_in_mem_channel {
-+	IN_MEM_VCCDRQX = CHANNEL_PKG + 1,
-+	IN_MEM_VCCDRQ,
-+};
-+
- enum xe_temp_limit {
- 	TEMP_LIMIT_PKG_SHUTDOWN,
- 	TEMP_LIMIT_PKG_CRIT,
-@@ -1076,7 +1082,8 @@ static const struct hwmon_channel_info * const hwmon_info[] = {
- 			   HWMON_P_MAX | HWMON_P_RATED_MAX | HWMON_P_LABEL | HWMON_P_CAP |
- 			   HWMON_P_CAP_MAX),
- 	HWMON_CHANNEL_INFO(curr, HWMON_C_LABEL, HWMON_C_CRIT | HWMON_C_LABEL),
--	HWMON_CHANNEL_INFO(in, HWMON_I_INPUT | HWMON_I_LABEL, HWMON_I_INPUT | HWMON_I_LABEL),
-+	HWMON_CHANNEL_INFO(in, HWMON_I_INPUT | HWMON_I_LABEL, HWMON_I_INPUT | HWMON_I_LABEL,
-+			   HWMON_I_INPUT | HWMON_I_LABEL, HWMON_I_INPUT | HWMON_I_LABEL),
- 	HWMON_CHANNEL_INFO(energy, HWMON_E_INPUT | HWMON_E_LABEL, HWMON_E_INPUT | HWMON_E_LABEL),
- 	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MAX, HWMON_F_INPUT | HWMON_F_MAX,
- 			   HWMON_F_INPUT | HWMON_F_MAX),
-@@ -2050,6 +2057,29 @@ static void xe_hwmon_get_voltage(struct xe_hwmon *hwmon, int channel, long *valu
- 	*value = DIV_ROUND_CLOSEST(REG_FIELD_GET(VOLTAGE_MASK, reg_val) * 2500, SF_VOLTAGE);
- }
- 
-+/* Memory voltages from PMT VRAM state in U1.8 format. */
-+static int xe_hwmon_get_mem_voltage(struct xe_hwmon *hwmon, int channel, long *value)
-+{
-+	u64 pmt_val;
-+	int ret;
-+
-+	if (IS_SRIOV_VF(hwmon->xe) || hwmon->xe->info.platform != XE_CRESCENTISLAND)
-+		return -EOPNOTSUPP;
-+
-+	ret = xe_pmt_read_sample(hwmon->xe, channel == IN_MEM_VCCDRQX ? XE_PMT_VOLTAGE_VCCDDRQX :
-+				 XE_PMT_VOLTAGE_VCCDDRQ, &pmt_val);
-+	if (ret) {
-+		xe_warn(hwmon->xe, "mem voltage read from PMT failed: %d\n", ret);
-+		return ret;
-+	}
-+	xe_dbg(hwmon->xe, "mem voltage read from PMT : 0x%llx\n", pmt_val);
-+
-+	if (value)
-+		*value = DIV_ROUND_CLOSEST(pmt_val * SF_VOLTAGE, 1 << 8);
-+
-+	return 0;
-+}
-+
- static bool xe_hwmon_temp_probe(struct xe_hwmon *hwmon, int channel)
- {
- 	struct xe_mmio *mmio = xe_root_tile_mmio(hwmon->xe);
-@@ -2479,6 +2509,8 @@ xe_hwmon_in_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- 	switch (attr) {
- 	case hwmon_in_input:
- 	case hwmon_in_label:
-+		if (channel >= IN_MEM_VCCDRQX && channel <= IN_MEM_VCCDRQ)
-+			return !xe_hwmon_get_mem_voltage(hwmon, channel, NULL) ? 0444 : 0;
- 		return xe_reg_is_valid(xe_hwmon_get_reg(hwmon, REG_GT_PERF_STATUS,
- 				       channel)) ? 0444 : 0;
- 	default:
-@@ -2491,6 +2523,8 @@ xe_hwmon_in_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
- {
- 	switch (attr) {
- 	case hwmon_in_input:
-+		if (channel >= IN_MEM_VCCDRQX && channel <= IN_MEM_VCCDRQ)
-+			return xe_hwmon_get_mem_voltage(hwmon, channel, val);
- 		xe_hwmon_get_voltage(hwmon, channel, val);
- 		return 0;
- 	default:
-@@ -2976,6 +3010,10 @@ static int xe_hwmon_read_label(struct device *dev,
- 			*str = "card";
- 		else if (channel == CHANNEL_PKG)
- 			*str = "pkg";
-+		else if (type == hwmon_in && channel == IN_MEM_VCCDRQX)
-+			*str = "mem_vccdrqx";
-+		else if (type == hwmon_in && channel == IN_MEM_VCCDRQ)
-+			*str = "mem_vccdrq";
- 		return 0;
- 	default:
- 		return -EOPNOTSUPP;
-diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
-index 55f4aad5123e..f3c8c5f6e4e3 100644
---- a/drivers/gpu/drm/xe/xe_vsec.c
-+++ b/drivers/gpu/drm/xe/xe_vsec.c
-@@ -850,6 +850,8 @@ static const struct xe_pmt_sample_def cri_punit[XE_PMT_SAMPLE_COUNT] = {
- 	[XE_PMT_VR_TEMP_1]			= XE_PMT_SAMPLE(28, 32, 32, 63),
- 	[XE_PMT_VR_TEMP_2]			= XE_PMT_SAMPLE(29, 32, 0, 31),
- 	[XE_PMT_VR_TEMP_3]			= XE_PMT_SAMPLE(29, 32, 32, 63),
-+	[XE_PMT_VOLTAGE_VCCDDRQX]		= XE_PMT_SAMPLE(7, 9, 32, 40),
-+	[XE_PMT_VOLTAGE_VCCDDRQ]		= XE_PMT_SAMPLE(7, 9, 50, 58),
- };
- 
- static const struct {
-diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
-index c07aceb99175..c8d1bc0dc2f5 100644
---- a/drivers/gpu/drm/xe/xe_vsec.h
-+++ b/drivers/gpu/drm/xe/xe_vsec.h
-@@ -31,6 +31,8 @@ struct xe_device;
-  * @XE_PMT_VR_TEMP_2: VR temperature 2
-  * @XE_PMT_VR_TEMP_3: VR temperature 3
-  * @XE_PMT_COMPOSITE_TEMP: composite temperature
-+ * @XE_PMT_VOLTAGE_VCCDDRQX: voltage of VCCDDRQX
-+ * @XE_PMT_VOLTAGE_VCCDDRQ: voltage of VCCDDRQ
-  * @XE_PMT_SAMPLE_COUNT: number of samples
-  *
-  * Each sample is XE_PMT_ and its name in the PMT definition of the PUNIT
-@@ -58,6 +60,8 @@ enum xe_pmt_sample {
- 	XE_PMT_VR_TEMP_2,
- 	XE_PMT_VR_TEMP_3,
- 	XE_PMT_COMPOSITE_TEMP,
-+	XE_PMT_VOLTAGE_VCCDDRQX,
-+	XE_PMT_VOLTAGE_VCCDDRQ,
- 	XE_PMT_SAMPLE_COUNT,
- };
- 
+
+BR,
+Jani.
+
+
+Cc: Nathan Chancellor <nathan@kernel.org>
+Cc: Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org
+
+Jani Nikula (3):
+  drm/i915: remove local Makefile header test
+  drm/xe: remove local Makefile header test
+  drm: remove local Makefile header test and Kconfig
+
+ Kbuild                          |  1 -
+ drivers/gpu/drm/Kconfig.debug   | 11 -----------
+ drivers/gpu/drm/Makefile        | 18 ------------------
+ drivers/gpu/drm/i915/.gitignore |  2 --
+ drivers/gpu/drm/i915/Makefile   | 17 -----------------
+ drivers/gpu/drm/xe/.gitignore   |  1 -
+ drivers/gpu/drm/xe/Makefile     | 19 -------------------
+ include/Kbuild                  |  1 -
+ include/drm/Makefile            | 18 ------------------
+ 9 files changed, 88 deletions(-)
+ delete mode 100644 drivers/gpu/drm/i915/.gitignore
+ delete mode 100644 include/Kbuild
+ delete mode 100644 include/drm/Makefile
+
+
+base-commit: eefbc0befadd75da090b0768b3ae8c2c9f08fc33
 -- 
-2.34.1
+2.47.3
 
