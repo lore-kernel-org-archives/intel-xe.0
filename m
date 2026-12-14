@@ -2,58 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE34606A334
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FEA606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:17:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dvfAbCtP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4oryADd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F1EA10EB9F;
-	Mon, 14 Dec 2026 05:06:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 71A5210E670;
- Mon, 14 Dec 2026 05:05:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797224749; x=1828760749;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=Cjj+oUBHi103FsqkJg6I2iNDuXUNxxCmfWD7goWHluM=;
- b=dvfAbCtP18mV2dkSatfaV1sGvMNQMJ5tBiO7fnU9WrZvMrZrAXc0QgRM
- IAIbMRZXbAodMlciAyjd44ws0BKQVivRirywVK1QiC3hLcvn0nUl+9UEB
- bPVLsB1D5FP9M8ORZ9Ua0bfEMvyXP9UcT8Z9H58Ez73DpvP0FPzVDbOuy
- jKZo2QnrSmvDl4EM7xJ+OpPsPujN1mzao0VHQ7rsf2j/GjG7q8E2gJyTb
- 5N3eaTGmewGt1/6APYvY8Xnh/mtSiblY+Myr6wteTKcgqVwHX52hP6mwM
- eN/vJ8CMfu4XxRrMe3Sm1ewNJWNK9MuzPd6Qo0jRi35vCOHOMhNHaLY28 Q==;
-X-CSE-ConnectionGUID: 5FtI1C+STdGA4JO0UPY4iw==
-X-CSE-MsgGUID: EiIJIPS3So2lHfrkWG0SKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6305805"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6305805"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 21:05:47 -0800
-X-CSE-ConnectionGUID: jLY11/5KSOq60byasHb8Mg==
-X-CSE-MsgGUID: bTH0SGoJSW2LyeuAIljZiA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17109165"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa010.fm.intel.com with ESMTP; 13 Dec 2026 21:05:46 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com,
-	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v9 18/18] drm/i915/display: Show transcoder sync state in
- i915_display_info
-Date: Mon, 14 Dec 2026 10:35:04 +0530
-Message-Id: <20261214050503.1231136-19-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214050503.1231136-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A412610E0B8;
+	Mon, 14 Dec 2026 05:17:29 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8966F10E0B8;
+ Mon, 14 Dec 2026 05:17:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 36FB14039D;
+ Mon, 14 Dec 2026 05:17:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D0A1F00936;
+ Mon, 14 Dec 2026 05:17:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797225443;
+ bh=2eFYLLPqZidT5pJKieQlCqYRaECL9w/uuIeMtpOtM/0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=m4oryADdB63EGTHXM3kzI80lYRhw12OmEwYuqhVui+rErJlXh7tLZ0gswI8BNvdnR
+ jKTBQEK0a6K6MgNOL86RHbcJm/2EqK9cUQK0CegS3psYJ/ZqziH+9e7FsKLeYho+HI
+ DCQRescKKI4V3/WkpBjfc53uXgmZKufB84sb4f51TiwYHQ49gQU2fcKQUMcFzyUZ3C
+ meVFIs8W1FSg8VrNWb6zdOBzohC9iFiZjj/SISFmED65zD7sFrtzsaCEA7MGdMtzj4
+ TUg7j5gZXNqvrAU1mm/hFD/uzt9p8iuMBTzrgbMqJkUtMEb7o5QER7cLWIVb56nBCD
+ V5FUc500q5wyw==
+Message-ID: <sashiko-outbox-267831@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/18] drm/i915/pipelock: Document pipelock
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261214050503.1231136-10-suraj.kandpal@intel.com>
 References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
+ <20261214050503.1231136-10-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 05:17:22 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,91 +49,62 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Print whether a CRTC is a port sync or pipelock primary or secondary,
-and the pipelock config of a secondary. This lets IGT check that the
-tiles of a tiled display are actually synced.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/i915/pipelock: DOC claims port sync defeatured from Xe3
+  instead of Xe3p
+--
 
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
----
- drivers/gpu/drm/i915/display/intel_display.c  |  2 +-
- drivers/gpu/drm/i915/display/intel_display.h  |  1 +
- .../drm/i915/display/intel_display_debugfs.c  | 22 +++++++++++++++++++
- 3 files changed, 24 insertions(+), 1 deletion(-)
+commit 30ecaf532ae54ee8def00db4172634cd97badb86
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index acab3d62508f..88965d872e3e 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -173,7 +173,7 @@ icl_wa_cursorclkgating(struct intel_display *display, enum pipe pipe,
- 		     enable ? CURSOR_GATING_DIS : 0);
- }
- 
--static bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
-+bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
- {
- 	return crtc_state->sync_primary_transcoder != INVALID_TRANSCODER;
- }
-diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
-index 4b31eef229ce..3db20ef2a910 100644
---- a/drivers/gpu/drm/i915/display/intel_display.h
-+++ b/drivers/gpu/drm/i915/display/intel_display.h
-@@ -366,6 +366,7 @@ intel_cpu_transcoder_mode_valid(struct intel_display *display,
- enum phy intel_port_to_phy(struct intel_display *display, enum port port);
- bool intel_crtc_in_sync_group(const struct intel_crtc_state *state);
- bool intel_crtc_is_sync_primary(const struct intel_crtc_state *state);
-+bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *state);
- u8 intel_joiner_valid_primary_pipe_mask(struct intel_display *display, int num_joined_pipes);
- u8 intel_crtc_joined_pipe_mask(const struct intel_crtc_state *crtc_state);
- bool intel_crtc_is_joiner_secondary(const struct intel_crtc_state *crtc_state);
-diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-index 3289535650aa..de9291a900d0 100644
---- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-@@ -540,6 +540,26 @@ static void crtc_updates_add(struct intel_crtc *crtc)
- }
- #endif
- 
-+static void intel_crtc_sync_info(struct drm_printer *p,
-+				 const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+	const char *name = HAS_PIPELOCK(display) ? "Pipelock" : "Port sync";
-+
-+	if (intel_crtc_is_sync_primary(crtc_state)) {
-+		drm_printf_indent(p, 1, "%s: primary, secondaries: 0x%x\n",
-+				  name, crtc_state->sync_secondaries_mask);
-+	} else if (intel_crtc_is_sync_secondary(crtc_state)) {
-+		drm_printf_indent(p, 1, "%s: secondary of transcoder %s\n",
-+				  name, transcoder_name(crtc_state->sync_primary_transcoder));
-+
-+		if (HAS_PIPELOCK(display))
-+			drm_printf_indent(p, 2, "start delay: %u, per frame sync: %s\n",
-+					  crtc_state->pipelock.tg_start_delay,
-+					  str_yes_no(crtc_state->pipelock.per_frame_sync));
-+	}
-+}
-+
- static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
- {
- 	struct intel_display *display = to_intel_display(crtc);
-@@ -581,6 +601,8 @@ static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
- 				  crtc_state->joiner_pipes,
- 				  intel_crtc_is_joiner_secondary(crtc_state) ? "slave" : "master");
- 
-+	intel_crtc_sync_info(p, crtc_state);
-+
- 	intel_vdsc_state_dump(p, 1, crtc_state);
- 
- 	for_each_intel_encoder_mask(display->drm, encoder,
--- 
-2.34.1
+drm/i915/pipelock: Document pipelock
 
+This commit adds kernel-doc documentation for transcoder pipelock in
+intel_pipelock.c and wires it into the Intel display documentation.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index 67c643b6626c5..41bbd96ecbe03 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
+> @@ -7,6 +7,58 @@
+>  #include "intel_display_types.h"
+>  #include "intel_pipelock.h"
+> =20
+> +/**
+> + * DOC: Transcoder Pipelock
+> + *
+> + * Pipelock is a local variant of Genlock. It locks the timing generator=
+s (TG)
+> + * of several transcoders in the same display engine together, so that t=
+hey
+> + * run at the same frequency and phase. The driver uses it to keep the t=
+iles
+> + * of a tiled display in sync, in place of transcoder port sync, which is
+> + * defeatured from Xe3 onwards. Pipelock is used on platforms where
+> + * HAS_PIPELOCK() is true, older platforms keep using port sync.
+
+[Severity: Low]
+Should this say Xe3p instead of Xe3?
+
+HAS_PIPELOCK() is defined for DISPLAY_VER() >=3D 35 (Xe3p_LPD), while
+intel_ddi_port_sync_transcoders() still enables port sync through display
+version 30 (Xe3_LPD) via IS_DISPLAY_VER(display, 9, 30).
+
+Saying port sync is defeatured from Xe3 onwards contradicts both those
+version checks and the next sentence stating that older platforms keep
+using port sync.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214050503.1231=
+136-1-suraj.kandpal@intel.com?part=3D9
