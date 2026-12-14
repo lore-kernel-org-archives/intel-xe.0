@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830A1606A329
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 11:37:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED1D606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 11:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhDoTsb3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHkvBw+s
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 484C310E582;
-	Mon, 14 Dec 2026 11:37:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D5E8C10E582;
+	Mon, 14 Dec 2026 11:40:26 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 908B810E582
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 11:37:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AE7F410F53C
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 75B0741A30;
- Mon, 14 Dec 2026 11:37:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461B91F01565;
- Mon, 14 Dec 2026 11:37:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8B4F641F46;
+ Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2F81F01564;
+ Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797248268;
- bh=YfNLQfaU7kcFeiKBVPUY1M+n2io59M2ESLA5LjQTVyU=;
+ s=k20260515; t=1797248420;
+ bh=LYy3+xN64lgIdw+4Oj81mx7SW1p986WlNii9wsdNmc0=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ZhDoTsb3KSqLza151e5EPRyS24uW0MLDKrSQU4gA/PO55iVi97TnlEcoM7e/z+S6Z
- NjawDCFeXt8bIOAx1IuPC3ITC/eeJgwwAyRwHXBqNVq2BUJ/16sy2VVnk3aVlnCIVr
- 3kgubVIl4uB3g+4WiMwBie1C72vhoPsEOnNKlAofcno0NAoNBFKqN4HC1pRlchg1eb
- 7R1upu0HIlCIm9AWgdXL5T2LWTi79kjkB/qzLyVpv0YlBbrTf6Yb1fPRQmTHSS+gDg
- 2/KpRooAald38EJbKPIUwSrzu3i8seKHz4TFOdf5fl+FdWEQHHvlGj6coGJev3WpLG
- H73vTRRNENbVQ==
-Message-ID: <sashiko-outbox-268452@kernel.org>
+ b=LHkvBw+scklDZDFVK4yast57UF2Wf+qjikAM4Vc0REjUIDBPwKBZUO11wl6cGFPv0
+ Pe5s/FnWqkweJzjYNevwyLrW5haqPIY/iuUnbZj8hqJlKHwIy2cd/auuxl3m+JFf4A
+ bQKbAMdB2mTXmVPUwRjW8Vetz6is0xJHzpdOQdfeesQYR4TfPHBfD7VI5tVmLzHlRO
+ ActMNO1h+O4UD5dLx/0mELAhwlK+oEYgBVXkdYqfXeCwzEYwDxo8L+STntZHzCw1oQ
+ QPPOJlkWk6nWoQLFw3QfaFbk7Q4ax+huQfjdE2WnWF4V7zaSTr0V/bmdw8wXu9sWQb
+ UJJSuIeDFxC2w==
+Message-ID: <sashiko-outbox-268457@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/7] drm/xe: Keep preempt timeout below job timeout
- for non-LR exec queues
+Subject: Re: [PATCH v4 3/7] drm/xe: Let the TDR wait out the preempt timeout
+ before escalating
 To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214112718.4100250-10-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261214112718.4100250-12-himal.prasad.ghimiray@intel.com>
 References: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
- <20261214112718.4100250-10-himal.prasad.ghimiray@intel.com>
+ <20261214112718.4100250-12-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:37:47 +0000
+Date: Mon, 14 Dec 2026 11:40:18 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,83 +59,91 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe: unsynchronized timeout reads in __xe_exec_queue_alloc()
-  can tear
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/xe: job_held_off_by_preemption() omits timeslice and GuC
+  reset margin
+- [Medium] drm/xe: unbounded TDR rearms in job_held_off_by_preemption()
+  flood ordered_wq
 --
 
-commit 4fef3bdf5b572eb96aafd859378e469172808927
+commit 08f9eb700bcd5a2ae1274dcc9b41bb3e9a8146fe
 Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-drm/xe: Keep preempt timeout below job timeout for non-LR exec queues
+drm/xe: Let the TDR wait out the preempt timeout before escalating
 
-This commit clamps preempt_timeout_us below job_timeout_ms minus a margin
-when allocating non-LR exec queues and logs a one-time notice when clamping
-occurs.
+This commit adds a hold-off check in check_timeout() so that a waiting
+job rearms its TDR instead of escalating to a GT reset while the engine
+class preempt timeout has not yet elapsed.
 
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_e=
-xec_queue.c
-> index b1a8ef66ea474..196de68d9d8ef 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index 2eb2e9ca34641..8ebd2485e1686 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
 
 [ ... ]
 
-> @@ -237,9 +238,24 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(s=
-truct xe_device *xe,
+> @@ -1472,6 +1473,35 @@ static bool guc_submit_hint_wedged(struct xe_guc *=
+guc)
 > =20
->  	q->sched_props.timeslice_us =3D hwe->eclass->sched_props.timeslice_us;
->  	q->sched_props.preempt_timeout_us =3D
-> -				hwe->eclass->sched_props.preempt_timeout_us;
-> +				READ_ONCE(hwe->eclass->sched_props.preempt_timeout_us);
->  	q->sched_props.job_timeout_ms =3D
-> -				hwe->eclass->sched_props.job_timeout_ms;
-> +				READ_ONCE(hwe->eclass->sched_props.job_timeout_ms);
-> +	if (!(vm && xe_vm_in_lr_mode(vm))) {
-> +		u32 job_timeout_ms =3D q->sched_props.job_timeout_ms;
-> +		u32 margin_ms =3D min_t(u32, XE_PREEMPT_TIMEOUT_MARGIN_MS,
-> +				      job_timeout_ms / 2);
-> +		u64 max_preempt_us =3D (u64)(job_timeout_ms - margin_ms) *
-> +				     USEC_PER_MSEC;
+>  #define ADJUST_FIVE_PERCENT(__t)	mul_u64_u32_div(__t, 105, 100)
+> =20
+> +/* GuC may keep a context off the engine for up to the preempt timeout o=
+f another */
+> +static bool job_held_off_by_preemption(struct xe_exec_queue *q,
+> +				       struct xe_sched_job *job, u32 timeout_ms)
+> +{
+> +	u32 preempt_timeout_us =3D READ_ONCE(q->hwe->eclass->sched_props.preemp=
+t_timeout_us);
+> +	ktime_t now =3D ktime_get();
 > +
-> +		if (q->sched_props.preempt_timeout_us > max_preempt_us) {
-> +			drm_notice_once(&xe->drm,
-> +					"%s: preempt_timeout_us %u too close to job_timeout_ms %u, clamping=
- to %llu for non-LR exec queues\n",
-> +					hwe->name, q->sched_props.preempt_timeout_us,
-> +					job_timeout_ms, max_preempt_us);
-> +			q->sched_props.preempt_timeout_us =3D max_preempt_us;
-> +		}
-> +	}
+> +	/* A zero job timeout would rearm the TDR back to back */
+> +	if (!timeout_ms)
+> +		return false;
 
-[Severity: Low]
-Can these two READ_ONCE() loads observe a torn (preempt_timeout_us,
-job_timeout_ms) pair?
+[Severity: Medium]
+Can a small non-zero job_timeout_ms flood gt->ordered_wq with TDR rearms?
 
-eclass->sched_props has no lock or seqlock, and preempt_timeout_store() and
-job_timeout_store() in xe_hw_engine_class_sysfs.c update the two fields with
-bare WRITE_ONCE().  Even when root lowers both timeouts in order (for examp=
-le
-from 8000000 us / 10000 ms to 640000 us / 5000 ms, lowering preempt first):
+job_timeout_store() allows setting job_timeout_ms down to 1 ms while
+preempt_timeout_us can be 7.5 to 10 s, causing hundreds to thousands of
+rearms per waiting queue during a single preemption hold-off.
 
-CPU0                              CPU1
-__xe_exec_queue_alloc()
-  READ_ONCE(preempt_timeout_us)
-    -> 8000000
-                                  preempt_timeout_store()
-                                    WRITE_ONCE(..., 640000)
-                                  job_timeout_store()
-                                    WRITE_ONCE(..., 5000)
-  READ_ONCE(job_timeout_ms)
-    -> 5000
-  8000000 > 4000000               <-- synthetic clamp and notice_once
+Before check_timeout() jumps to rearm, each firing stops and restarts the
+queue scheduler (or the full multi-queue group), acquires
+XE_FORCEWAKE_ALL, and calls xe_engine_snapshot_capture_for_queue().
+Multiple waiting queues can saturate gt->ordered_wq and starve GT resets.
 
-The new exec queue gets a synthetic preempt_timeout_us of 4000000 us from a
-pair that never existed, and the global drm_notice_once() is permanently
-consumed with a misleading message.  Protecting the timeout pair with a
-seqcount or spinlock would keep readers consistent with sysfs updates.
+Enforcing a minimum timeout_ms floor or capping the hold-off rearm count
+in job_held_off_by_preemption() would bound the work on gt->ordered_wq.
+
+[ ... ]
+
+> +	/* The job had already waited timeout_ms when its TDR first fired */
+> +	if (!job->held_off_since)
+> +		job->held_off_since =3D ktime_sub(now, ms_to_ktime(timeout_ms));
+> +
+> +	return ktime_us_delta(now, job->held_off_since) <=3D preempt_timeout_us;
+> +}
+
+[Severity: Medium]
+Should this comparison account for GuC reset slack and timeslice_us?
+
+Between equal-priority contexts, GuC can keep a waiting job off the engine
+for timeslice_us plus preempt_timeout_us, plus the engine-reset and
+scheduling slack (XE_PREEMPT_TIMEOUT_MARGIN_MS) reserved in commit
+"drm/xe: Keep preempt timeout below job timeout for non-LR exec queues".
+
+When preempt_timeout_us is near a multiple of job_timeout_ms (e.g. 10 s
+with the 5 s default) or a running context raises timeslice_us via
+DRM_XE_EXEC_QUEUE_SET_PROPERTY_TIMESLICE, ktime_us_delta() exceeds
+preempt_timeout_us before GuC finishes resetting, causing a GT reset.
+
+Similarly, an LR queue with preempt_timeout_us in
+(job_timeout_ms - margin_ms, job_timeout_ms) is left unclamped by
+__xe_exec_queue_alloc(), yet the first TDR already sees elapsed time
+above preempt_timeout_us and escalates with no hold-off.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214112718.4100=
-250-9-himal.prasad.ghimiray@intel.com?part=3D1
+250-9-himal.prasad.ghimiray@intel.com?part=3D3
