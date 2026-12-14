@@ -2,47 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF332606A322
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B118606A31F
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GszSrQGx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QuJpkRqH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9003410EC4A;
-	Mon, 14 Dec 2026 20:02:41 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B689A10EC4A;
- Mon, 14 Dec 2026 20:02:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 15F2260237;
- Mon, 14 Dec 2026 20:02:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81ACA1F00936;
- Mon, 14 Dec 2026 20:02:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797278554;
- bh=EMFsvaP+uLqSLlBzKuq+8AiCi7JFwlOxphDtEUZI5MA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=GszSrQGx3+HS8D9RqrXg4+v3PfDbCa02bgFpYK6Pi1JUfwIkTFK//OKDoLQoSYRCS
- uhSL3ZTVgW64IaBB1P5wxFBarzJLUkOc09++6Vt3sBd8KrV3KwEr9Z2I2VKUvusZP+
- f1ggvGAcZK16IwgAc5ux6TlZIkeyh0d0trrrUcXa+px1yLc+gWxNt8pUqy78Oq96M3
- Tj4IFtXaWd6I7b/IzW+uCQeK7IMToJyNumIqjwdh86WGOHFpz3Hp9V2TecUoRj/VfY
- XNLnIQ7PQqDqLSBoetOEOazCZoV6lNbEUz6jST0cduZUaDUGGozujihiNEap2dqqrI
- owzBs3IkuZrNg==
-Message-ID: <sashiko-outbox-269396@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 16/16] PCI: Release only PCI resources when releasing
- a resource tree
-To: =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>,
- linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org,
- amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+	by gabe.freedesktop.org (Postfix) with ESMTP id B380010E830;
+	Mon, 14 Dec 2026 20:05:43 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCEFE10E830;
+ Mon, 14 Dec 2026 20:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797278734; x=1828814734;
+ h=from:date:to:cc:subject:in-reply-to:message-id:
+ references:mime-version;
+ bh=75sLLlsZFL3cCqqjssQgzP+uReW7NJTL3vquTNmde7A=;
+ b=QuJpkRqHn4+FM5wbB2OPa8vl8RFvC+khuTy+l1u1AiRR4StgaV+jccrp
+ aQPvJDhOBjrF5G1A64GATHHXhxcYeIWLBNOHbZNwD+fG8SB1Z8nL7UPgn
+ bBSZqOzA9s+3WlThwswjRBXv9t03qEBgC16+AUS3JC1y1c4z2lU+RKCTr
+ DJNe6UMzp8WzSSZXNKTUTU1QElQG+zKg8ZkLlvQNkYTsrU+d2813FzwaT
+ qDgj0febWZ/RJteEUlHR0DwwQINZRzj45inQ/MAFJOb+lpttTswvcvCT2
+ 7zq/BziGGqslBJdrDfvBerEqf3ZZ6ciFwSfOKoS+vfoWsBqxefn1BqY1G Q==;
+X-CSE-ConnectionGUID: xULQkg62QmiR3Y46mlMXGg==
+X-CSE-MsgGUID: qv7EHbzyS9We4KZqchxlEw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6237883"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6237883"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 12:05:33 -0800
+X-CSE-ConnectionGUID: tc6nCGokR/OkaNHekdpO5w==
+X-CSE-MsgGUID: B2TvC3TiS8uip8gRXg/Ntw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16675426"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.177])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 12:05:29 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 22:05:26 +0200 (EET)
+To: sashiko-reviews@lists.linux.dev
+cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
+Subject: Re: [PATCH v3 15/16] PCI: Keep the range of fixed resources when
+ releasing them
+In-Reply-To: <sashiko-outbox-269389@kernel.org>
+Message-ID: <a7aa9c61-e81c-6a9b-5966-2993d29e752b@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
- <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261214193310.1954-16-ilpo.jarvinen@linux.intel.com>
+ <sashiko-outbox-269389@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:02:34 +0000
+Content-Type: multipart/mixed; boundary="8323328-665571494-1797278726=:44090"
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,204 +65,112 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] PCI: BAR resize rollback fails to restore windows with deep
-  fixed resources
-- [Medium] PCI: forward-order release loop in BAR rollback leaves
-  ancestor window pinned
-- [Medium] PCI: BAR resize rollback leaves retained bridge hardware
-  window desynchronized
-- [Medium] PCI: pci_release_resource_tree() logs and scans under
-  resource_lock
---
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-commit d180cd40591a5ab1cbc7449b243738838b393120
-Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+--8323328-665571494-1797278726=:44090
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-PCI: Release only PCI resources when releasing a resource tree
+On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
 
-This commit adds pci_release_resource_tree() to release only PCI resources
-underneath a bridge window while failing if any in-use or fixed resource
-is present, and uses it in pci_bridge_release_resources() and the BAR
-resize rollback.
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] PCI: released fixed BARs omit IORESOURCE_UNSET, bypassing
+>   mapping guards
+> - [Low] PCI: preserved start on fixed BAR release can wrap in
+>   pci_resize_resource()
+> --
+>=20
+> commit 45b5b55b9ed7f1aaa22e4f07420455740a24b3c0
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> PCI: Keep the range of fixed resources when releasing them
+>=20
+> This commit changes pci_resource_post_release() to return early for
+> IORESOURCE_PCI_FIXED resources, preserving their start/end range and
+> flags instead of zeroing the range and setting IORESOURCE_UNSET.
+>=20
+> > diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> > index 17b0ecf44826f..effddf7ca252b 100644
+> > --- a/drivers/pci/setup-res.c
+> > +++ b/drivers/pci/setup-res.c
+> > @@ -492,6 +492,10 @@ static void pci_resource_post_release(struct pci_d=
+ev *dev, int resno)
+> > =20
+> >  =09pci_info(dev, "%s %pR: released\n", res_name, res);
+> > =20
+> > +=09/* Keep the range so that the fixed resource can be claimed again *=
+/
+> > +=09if (res->flags & IORESOURCE_PCI_FIXED)
+> > +=09=09return;
+> > +
+> >  =09res->end =3D resource_size(res) - 1;
+> >  =09res->start =3D 0;
+> >  =09res->flags |=3D IORESOURCE_UNSET;
+>=20
+> [Severity: Medium]
+> Can omitting IORESOURCE_UNSET and keeping res->start non-zero here let
+> callers map a detached fixed resource?
 
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pig=
-hin@nokia.com/
+This is plain wrong.
 
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index c8f5c06d38b23..7a832d52b7105 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
+UNSET would invalidate res->start (make it a pseudo address), and nothing=
+=20
+would clear that flag either (which would make sashiko complain about that=
+=20
+problem).
 
-[ ... ]
+> __pci_do_resource_release_and_resize() releases sibling fixed BARs or ROM=
+s
+> sharing the bridge window with a resized BAR.
 
-> @@ -2522,8 +2524,8 @@ static int __pci_do_resource_release_and_resize(str=
-uct pci_dev *pdev,
->  		if (!resource_assigned(res))
->  			continue;
-> =20
-> -		release_child_resources(res);
-> -		pci_release_resource(dev, i);
-> +		/* Fixed resources too, so their windows can be restored */
-> +		pci_release_resource_tree(dev, i, true);
->  	}
+This is not a realistic case.
 
-[Severity: Medium]
-Can pci_release_resource_tree() fail to release a moved ancestor window
-when a fixed resource behind a non-transparent sibling bridge was claimed
-directly inside it?
+> When reclaiming a fixed
+> resource fails in pdev_assign_fixed_resources(), pci_resize_resource()
+> still returns 0 with res->parent left NULL.
+>=20
+> Mapping helpers such as __pci_ioremap_resource() and pci_iomap_range()
+> check IORESOURCE_UNSET or !start instead of res->parent, so callers can
+> map a physical range that now belongs to another BAR or device.  For a
+> detached fixed ROM, pci_map_rom() similarly maps the unclaimed range.
 
-During the failed resize attempt, pdev_assign_fixed_resources() walks up
-b =3D b->parent across non-transparent bridges and can claim an unassigned
-IORESOURCE_PCI_FIXED resource directly in the ancestor window's new range.
-On rollback, pci_can_release_resource_tree() only descends into transparent
-bridges via pci_bus_for_each_window_resource(), so it misses that fixed
-resource even with release_fixed set and returns -EBUSY.
+It must be pre-existing problem, PCI_FIXED resources never should have=20
+UNSET but in practice this is just among bogus corner cases sashiko comes=
+=20
+up.
 
-The restore loop then skips the still-assigned ancestor window, leaving it
-at its failed-attempt range.  Child bridge windows and pdev's BARs fail
-pci_claim_resource() when restored to their original ranges, disabling the
-child windows in hardware and leaving pdev's BARs unassigned.
+> [Severity: Low]
+> Does preserving a non-zero res->start break pci_resize_resource() when th=
+e
+> target BAR itself has IORESOURCE_PCI_FIXED set?
 
-[Severity: Medium]
-Does iterating saved in forward order here leave an ancestor window pinned
-by a fixed BAR that is released later in the same loop?
+Yeah, right. ...I actually knew it's gonna suggest this one. :-D
 
-pci_dev_res_add_to_list() prepends with list_add(), so saved is ordered
-parents before children.  When pdev is behind two non-transparent bridges
-and pdev_assign_fixed_resources() places an unexcluded fixed BAR of pdev
-directly in an ancestor window, this loop tries to release that window firs=
-t.
-
-pci_can_release_resource_tree() stops at the intermediate non-transparent
-bridge and returns -EBUSY, and a later iteration releases the fixed BAR
-anyway.  The ancestor window stays assigned despite having no children, so
-the restore loop skips it and child windows fail pci_claim_resource().
-
-Iterating the release loop with list_for_each_entry_reverse() would release
-the fixed BAR before its ancestor window.
-
-[ ... ]
-
-> @@ -2533,6 +2535,14 @@ static int __pci_do_resource_release_and_resize(st=
-ruct pci_dev *pdev,
-> =20
->  		i =3D pci_resource_num(dev, res);
-> =20
-> +		/*
-> +		 * pdev_assign_fixed_resources() may have requested a fixed
-> +		 * resource from further below directly in this window, so the
-> +		 * window stays in place.
-> +		 */
-> +		if (resource_assigned(res))
-> +			continue;
-> +
->  		pci_dev_res_restore(dev_res);
-
-[Severity: Medium]
-If an already-enabled intermediate bridge window stays assigned on
-rollback, will this continue leave its hardware window desynchronized from
-struct resource?
-
-During __pci_bridge_assign_resources(), pci_assign_resource() does not
-program bridge windows and __pci_bus_assign_resources_one() skips
-pci_setup_bridge() for already-enabled bridges.  On error,
-pbus_reassign_bridge_resources() returns before its pci_setup_bridge() loop.
-
-Skipping straight to continue here also skips
-pci_setup_bridge(dev->subordinate).  The hardware registers remain at the
-pre-resize range while struct resource holds the reassigned range, so
-accesses to the new range are not forwarded and the old range stays decoded.
-
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index effddf7ca252b..b9677a3cdbf9d 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-
-[ ... ]
-
-> +	if (!release_fixed && (res->flags & IORESOURCE_PCI_FIXED)) {
-> +		pci_info(dev, "%s %pR: can't release; fixed resource\n",
-> +			 res_name, res);
-> +		return false;
-> +	}
-
-[ ... ]
-
-> +static void __pci_release_resource_tree(struct pci_dev *dev,
-> +					struct resource *res)
-> +{
-> +	int resno =3D pci_resource_num(dev, res);
-> +	struct pci_bus *bus =3D dev->subordinate;
-> +	struct pci_dev *child;
-> +	struct resource *r;
-> +
-> +	lockdep_assert_held_write(&resource_lock);
-> +
-> +	if (bus) {
-> +		pci_bus_for_each_window_resource(bus, res, child, r)
-> +			__pci_release_resource_tree(child, r);
-> +	}
-> +
-> +	if (release_resource_locked(res)) {
-> +		const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-> +		return;
-> +	}
-> +
-> +	pci_resource_post_release(dev, resno);
-> +}
-
-[ ... ]
-
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno,
-> +			      bool release_fixed)
-> +{
-> +	struct resource *res =3D pci_resource_n(dev, resno);
-> +
-> +	lockdep_assert_held(pci_res_setup_lock(dev->bus));
-> +
-> +	guard(write_lock)(&resource_lock);
-> +
-> +	if (!resource_assigned(res))
-> +		return 0;
-> +
-> +	if (!pci_can_release_resource_tree(dev, res, release_fixed))
-> +		return -EBUSY;
-> +
-> +	__pci_release_resource_tree(dev, res);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can holding write_lock(&resource_lock) across these pci_info() calls stall
-resource_lock for milliseconds during console output?
-
-Both pci_can_release_resource_tree() and pci_resource_post_release() log
-at KERN_INFO under resource_lock.  At the default console_loglevel,
-vprintk_emit() synchronously flushes legacy serial or framebuffer consoles
-with preemption disabled, making other CPUs spin on resource_lock.
-
-Previously release_child_resources() only logged at KERN_DEBUG and
-pci_release_resource() logged after dropping resource_lock.  Separately,
-__pci_release_resource_tree() walks pci_bus_for_each_window_resource()
-without checking res->child, scanning subordinate devices even if empty.
-
-Deferring the logging until after dropping resource_lock and gating the
-subordinate walk on res->child would avoid both stalls.
+> Neither pci_resize_resource() nor __pci_do_resource_release_and_resize()
+> rejects a fixed BAR.  After releasing resno, pci_resize_resource_set_size=
+()
+> calls resource_set_size(res, res_size), which computes res->start +
+> res_size - 1 assuming res->start was zeroed.
+>=20
+> With res->start kept non-zero, this mutates the fixed BAR's end address a=
+nd
+> can wrap resource_size_t so res->end < res->start, leaving a detached,
+> corrupted resource after pci_resize_resource() returns 0.  Should
+> pci_resize_resource() reject IORESOURCE_PCI_FIXED resources up front?
+>=20
+>=20
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214193310.1954=
--1-ilpo.jarvinen@linux.intel.com?part=3D16
+ i.
+
+--8323328-665571494-1797278726=:44090--
