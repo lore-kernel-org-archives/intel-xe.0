@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2715B606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 14:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BADB606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 14:12:20 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DFD7610F69E;
-	Mon, 14 Dec 2026 14:11:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 35C9210F621;
+	Mon, 14 Dec 2026 14:12:20 +0000 (UTC)
 Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C2D0510F695;
- Mon, 14 Dec 2026 14:11:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E91F310E81B;
+ Mon, 14 Dec 2026 14:12:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/xe/gsc=3A_r?=
- =?utf-8?q?eload_GSC_FW_after_S3_when_proxy_init_failed?=
+Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/pps=3A?=
+ =?utf-8?q?_Fix_eDP_probe_after_lid-closed_docked_boot_=28rev3=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Ward Vandewege" <ward@jhvc.com>
+To: "Graham Mainwaring" <graham@mhn.org>
 Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 14:11:43 -0000
-Message-ID: <179725750379.7784.11695382414729626726@6630a4f26a2b>
+Date: Mon, 14 Dec 2026 14:12:18 -0000
+Message-ID: <179725753895.7777.9084127246599799632@6630a4f26a2b>
 X-Patchwork-Hint: ignore
-References: <20261214001645.9875-1-ward@jhvc.com>
-In-Reply-To: <20261214001645.9875-1-ward@jhvc.com>
+References: <20261214040953.12934-1-graham@mhn.org>
+In-Reply-To: <20261214040953.12934-1-graham@mhn.org>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -42,15 +42,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 == Series Details ==
 
-Series: drm/xe/gsc: reload GSC FW after S3 when proxy init failed
-URL   : https://patchwork.freedesktop.org/series/181467/
+Series: drm/i915/pps: Fix eDP probe after lid-closed docked boot (rev3)
+URL   : https://patchwork.freedesktop.org/series/181359/
 State : failure
 
 == Summary ==
 
-Series author address 'ward@jhvc.com' is not on the allowlist, which prevents CI from being automatically triggered.
+Series author address 'graham@mhn.org' is not on the allowlist, which prevents CI from being automatically triggered.
 If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
 Exception occurred during validation, bailing out!
-Build URL: http://intel-gfx-ci-public.igk.intel.com:8080/job/xe_pw_trigger/1367638/ (on master)
+Build URL: http://intel-gfx-ci-public.igk.intel.com:8080/job/xe_pw_trigger/1367639/ (on master)
 
 
