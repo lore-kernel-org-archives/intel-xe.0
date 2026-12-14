@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D1A606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE07606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhP0J5JZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JV6bWmc7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4267D10E5C1;
-	Mon, 14 Dec 2026 05:05:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7611110E711;
+	Mon, 14 Dec 2026 05:05:32 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 83B4910E4DE;
- Mon, 14 Dec 2026 05:05:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A754C10E5C1;
+ Mon, 14 Dec 2026 05:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797224721; x=1828760721;
+ t=1797224726; x=1828760726;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=x1hgX2sSTzoLP4egA015/vuqgNT724iHG/ajymforsA=;
- b=dhP0J5JZdZ2i0ocOJZS56G+qCgZO6rR16F4KQxrVrsGiZ5EMtpBQRshD
- 3vrvlPmNPUwBk2UJF2IqJPAUCHuzvyCXV8ab6/GzzacEJAi7RzTlR/mXG
- 4ijcdS3H+tJZTZ1Yr1uhSHJ+PC62P9WPNP0Qa7wAwekdMXDlWswFMGA/V
- bcO/CmT3drq8YajJzv84T4Cli5a46O9d9aNsqf+mNG0TfWX2EbY1+abcu
- MPGacorXCD9Qy0kwGUni2hde6PlWcKOb+rpMk4MOHK1GxvYAFYA/8cIBm
- yg6wjFeArFvS2pJbKMTvg93qrVhEv5K2rFyJXtJxiXM+ULw/qgM0+4aeG w==;
-X-CSE-ConnectionGUID: yRavZqAER5eK/mSS30RedA==
-X-CSE-MsgGUID: EK0OzTt1QoGEan+3lWh42Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6305756"
+ bh=6LSq0CZ5xwdzORme3L+SCZEwW4M8KnuHB1WYaLHWXT4=;
+ b=JV6bWmc7gbHDpDCnddxL2D7WOPCHhhK61JBLvnECi4/dKojUhYoMmMLd
+ BRajW2IixAvIexhk0RHDJ6LFwIoRTpK5U7Hjmh8udPr7gQNvpgnfZlIsH
+ UXbeXLJW651YNlWvfUN6UXTuXWFgz8ZXf1XSrqjPr7K3TGFyq38M/9YhO
+ XrB/8aFoOxvR+aBEGzkvoZM429KsgVAJa2cQIECJFdqoanjQOUoHdXRfD
+ 48SHr8ujAR6XQoZBZxjvi+GNlP/59PrRhlliEXUtwQb2fEBO1I9K60VaP
+ 7OYzUU3VWSq0j10Jwrl0chzH/9gpn9TP/fWOo+ZutytrEJGtdCPhjx34J g==;
+X-CSE-ConnectionGUID: ezWoYgSMScmICjHVv8x+9g==
+X-CSE-MsgGUID: GL+2sHv+QUGcEvFtdXgttg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6305768"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6305756"
+   d="scan'208";a="6305768"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 21:05:20 -0800
-X-CSE-ConnectionGUID: VVO21tj4RuKStklwJqKnfA==
-X-CSE-MsgGUID: djxYM9MzTzSLfmKSnUHiPg==
+ 13 Dec 2026 21:05:25 -0800
+X-CSE-ConnectionGUID: Ln2VejYKTnmwQHlFug/gnA==
+X-CSE-MsgGUID: FYXLG2SFTGixeIZHZmPGLg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17109029"
+   d="scan'208";a="17109063"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa010.fm.intel.com with ESMTP; 13 Dec 2026 21:05:19 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 13 Dec 2026 21:05:24 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v9 02/18] drm/i915/display: Add HAS_PIPELOCK()
-Date: Mon, 14 Dec 2026 10:34:48 +0530
-Message-Id: <20261214050503.1231136-3-suraj.kandpal@intel.com>
+Subject: [PATCH v9 05/18] drm/i915/ddi: Don't hold the DP link in idle with
+ pipelock
+Date: Mon, 14 Dec 2026 10:34:51 +0530
+Message-Id: <20261214050503.1231136-6-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214050503.1231136-1-suraj.kandpal@intel.com>
 References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
@@ -66,32 +67,77 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Starting with NVL, port sync is gone and transcoders are synchronized
-with pipelock instead. Add a macro to check for it.
+Port sync needs all the links in the group kept in the idle pattern
+until every port is trained, and then switched to normal together.
+Pipelock has no such requirement, each port can go to normal as soon
+as it's trained. Limit the idle hold to port sync.
 
+Bspec: 73521
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display_device.h | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/i915/display/intel_ddi.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/drivers/gpu/drm/i915/display/intel_display_device.h
-index 4f82520ef960..c6a5409e2db0 100644
---- a/drivers/gpu/drm/i915/display/intel_display_device.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_device.h
-@@ -193,6 +193,7 @@ struct intel_display_platforms {
- #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
- #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >= 30)
- #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >= 12)
-+#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 35)
- #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >= 35)
- #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >= 14)
- #define HAS_PSR(__display)		(DISPLAY_INFO(__display)->has_psr)
+diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
+index 7e813b09391c..f0412d5cbc83 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi.c
++++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+@@ -2662,6 +2662,13 @@ static void mtl_port_buf_ctl_io_selection(struct intel_encoder *encoder)
+ 		     XELPDP_PORT_BUF_IO_SELECT_TBT, val);
+ }
+ 
++static bool port_sync_hold_link_idle(const struct intel_crtc_state *crtc_state)
++{
++	struct intel_display *display = to_intel_display(crtc_state);
++
++	return !HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
++}
++
+ static void mtl_ddi_pre_enable_dp(struct intel_atomic_state *state,
+ 				  struct intel_encoder *encoder,
+ 				  const struct intel_crtc_state *crtc_state,
+@@ -2759,7 +2766,7 @@ static void mtl_ddi_pre_enable_dp(struct intel_atomic_state *state,
+ 	intel_dp_start_link_train(state, intel_dp, crtc_state);
+ 
+ 	/* 6.n Set DP_TP_CTL link training to Normal */
+-	if (!intel_crtc_in_sync_group(crtc_state))
++	if (!port_sync_hold_link_idle(crtc_state))
+ 		intel_dp_stop_link_train(intel_dp, crtc_state);
+ 
+ 	/* 6.o Configure and enable FEC if needed */
+@@ -2909,7 +2916,7 @@ static void tgl_ddi_pre_enable_dp(struct intel_atomic_state *state,
+ 	intel_dp_start_link_train(state, intel_dp, crtc_state);
+ 
+ 	/* 7.k Set DP_TP_CTL link training to Normal */
+-	if (!intel_crtc_in_sync_group(crtc_state))
++	if (!port_sync_hold_link_idle(crtc_state))
+ 		intel_dp_stop_link_train(intel_dp, crtc_state);
+ 
+ 	/* 7.l Configure and enable FEC if needed */
+@@ -2982,7 +2989,7 @@ static void hsw_ddi_pre_enable_dp(struct intel_atomic_state *state,
+ 	intel_dp_sink_set_fec_ready(intel_dp, crtc_state, true);
+ 	intel_dp_start_link_train(state, intel_dp, crtc_state);
+ 	if ((port != PORT_A || DISPLAY_VER(display) >= 9) &&
+-	    !intel_crtc_in_sync_group(crtc_state))
++	    !port_sync_hold_link_idle(crtc_state))
+ 		intel_dp_stop_link_train(intel_dp, crtc_state);
+ 
+ 	intel_ddi_enable_fec(encoder, crtc_state);
+@@ -3374,7 +3381,8 @@ static void trans_port_sync_stop_link_train(struct intel_atomic_state *state,
+ 	struct drm_connector *conn;
+ 	int i;
+ 
+-	if (!crtc_state->sync_secondaries_mask)
++	if (!port_sync_hold_link_idle(crtc_state) ||
++	    !intel_crtc_is_sync_primary(crtc_state))
+ 		return;
+ 
+ 	for_each_new_connector_in_state(&state->base, conn, conn_state, i) {
 -- 
 2.34.1
 
