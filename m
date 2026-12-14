@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AB4606A331
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:13:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D24606A327
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l54kVa/h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5JqqsZe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 584D610F494;
-	Mon, 14 Dec 2026 10:13:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0DE8610F496;
- Mon, 14 Dec 2026 10:13:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AB56510F4A2;
+	Mon, 14 Dec 2026 10:14:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D949610F49A;
+ Mon, 14 Dec 2026 10:14:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4E72260D90;
- Mon, 14 Dec 2026 10:13:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCA9F1F01563;
- Mon, 14 Dec 2026 10:13:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A9EA944E39;
+ Mon, 14 Dec 2026 10:14:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A87B1F01565;
+ Mon, 14 Dec 2026 10:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797243195;
- bh=U916wCX/lq3cV/alAOkqfodrYJHt5RiQIzq5t66VOcM=;
+ s=k20260515; t=1797243241;
+ bh=GBrT/o2eKATlXFpu/Q+aXjeGRb4r9r2B7T86oH7Qm18=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=l54kVa/ht+QAulqPypO/w+DInF9yE61akybGFWHNVqgs+/YX043BL9KT8KTTkTDs8
- XmYJnfOy2C36R8G2PhcBZIBKQ/uOlz2Wv66x0qlXCwuNsakhV8F+yUP850MYlrx8/p
- nibJIF87MZkHWW+KMfxxEYQ5Q8Y/QT5cWL0b0qTa/TTaFKnWkFHldE1hSRk06qDeGX
- 25wB4e+hbs0PolTkyqqNVF2tp4qVQLC/4czOa6EvjTqAZ/cOfMb4bBTvAngvU4Px77
- WBBB3aDK/mEuZsNhnQd4h68AYqJyVlGwORL4HOBb978wHf+qb7xN/x2rHS/pgc/xvm
- 98sLUw9f3MRWg==
-Message-ID: <sashiko-outbox-268276@kernel.org>
+ b=H5JqqsZebbPjrSr0kOQIxCF1VgV5glh28aWXEjSx0ng3mwiHAWMMFzDvD2ALsUOhm
+ 49ZJTtBngSKrtxn+DWCEkzRXP53kdYzNmIaZk+mFZV+72jU58xiqZ4XVZIaiiXvbJS
+ o+iWDS7ZwlpIAEc5pigsjy1H/yuFu+tFa0biffV3KyBiAe4OXjkveIqLcbOWMlI4pa
+ AWVQcEGMYlj7HYA9ReJ9//rAqgw61F5IaQdoVrdQA4EKK1C/6keVwac4a36zyW8UG/
+ sQEAuS9mVOvwlLSodnnmDD/RwC3ATGfDwHrMf6jYuHZBSpZnFD0nhHfmFBnXRDp9Lj
+ VUf0WHJi62IrQ==
+Message-ID: <sashiko-outbox-268278@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/16] drm/i915/kunit: Add MSA placement WA Data M/N
- tests
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214093829.2227331-4-chaitanya.kumar.borah@intel.com>
-References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
- <20261214093829.2227331-4-chaitanya.kumar.borah@intel.com>
+Subject: Re: [PATCH v2 2/2] drm/amdgpu: clear only the dirty ranges of
+ partially clear blocks
+To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
+ dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214095933.791794-2-Arunpravin.PaneerSelvam@amd.com>
+References: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
+ <20261214095933.791794-2-Arunpravin.PaneerSelvam@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:13:14 +0000
+Date: Mon, 14 Dec 2026 10:14:00 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,110 +55,113 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] drm/i915/kunit: shift-left test gap and unchecked
-  bypass_m_n_ratio_limit
-- [Low] drm/i915/kunit: msa_wa_test_case_desc() duplicates
-  KUNIT_ARRAY_PARAM_DESC()
-- [Low] drm/i915/kunit: KUNIT_EXPECT_MEMEQ() compares struct
-  intel_link_m_n padding
+- [Medium] drm/amdgpu: leak job and IB on prepare failure in
+  amdgpu_ttm_fill_dirty()
+- [Medium] drm/amdgpu: amdgpu_ttm_fill_dirty() fallback exceeds
+  selective IB slots
+- [Medium] drm/amdgpu: O(W*E) dirty-extent rescan in
+  amdgpu_ttm_fill_dirty()
 --
 
-commit 3c640e0a0823f66d05ff19e764b4ff74b8de50f0
-Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+commit 0bc55df54b8b50ba3ff6f98b3ea1a174a7d58ae3
+Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 
-drm/i915/kunit: Add MSA placement WA Data M/N tests
+drm/amdgpu: clear only the dirty ranges of partially clear blocks
 
-This commit adds KUnit tests for the DP MSA placement workaround Data M/N
-computation, covering shift-right, shift-left, DSC, non-DSC, and error case=
-s.
+This commit adds amdgpu_ttm_fill_dirty() and calls it from
+amdgpu_ttm_clear_buffer() so partially clear VRAM blocks only clear their
+dirty ranges per 256MiB window, falling back to clearing the whole window if
+the fill packets exceed one 256-byte IB pool slot.
 
-> diff --git a/drivers/gpu/drm/i915/display/tests/intel_dp_msa_wa_test.c b/=
-drivers/gpu/drm/i915/display/tests/intel_dp_msa_wa_test.c
-> new file mode 100644
-> index 0000000000000..ee775b18b5463
-> --- /dev/null
-> +++ b/drivers/gpu/drm/i915/display/tests/intel_dp_msa_wa_test.c
-> @@ -0,0 +1,189 @@
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ttm.c
+> index 30ec5cb9ddf5c..3f3c81600f9e1 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -2652,6 +2652,102 @@ static int amdgpu_ttm_fill_mem(struct amdgpu_devi=
+ce *adev,
 
 [ ... ]
 
-> +static void msa_wa_test_case_desc(const struct msa_wa_test_case *t, char=
- *desc)
-> +{
-> +	strscpy(desc, t->name, KUNIT_PARAM_DESC_SIZE);
-> +}
+> +	base =3D amdgpu_ttm_domain_start(adev, TTM_PL_VRAM);
+> +	end =3D start + size;
+> +	max_bytes =3D ALIGN_DOWN(funcs->fill_max_bytes, SZ_256);
+> +	max_packets =3D SZ_256 / (funcs->fill_num_dw * 4);
 > +
-> +KUNIT_ARRAY_PARAM(msa_wa, msa_wa_test_cases, msa_wa_test_case_desc);
-
-[Severity: Low]
-Can this use KUNIT_ARRAY_PARAM_DESC(msa_wa, msa_wa_test_cases, name) instea=
-d?
-include/kunit/test.h already provides that macro to copy a struct member in=
-to
-desc with strscpy(), avoiding the custom msa_wa_test_case_desc() helper.
-
-[ ... ]
-
-> +static void intel_dp_msa_wa_test_compute_m_n(struct kunit *test)
-> +{
-> +	const struct msa_wa_test_case *t =3D test->param_value;
-> +	const struct intel_link_m_n m_n_init =3D {
-> +		.tu =3D 64,
-> +		.data_m =3D 1, .data_n =3D 2,
-> +		.link_m =3D 3, .link_n =3D 4,
-> +		.msa_wa_shift_left =3D true,
-> +	};
-> +	struct intel_link_m_n m_n =3D m_n_init;
-
-[ ... ]
-
-> +	if (ret) {
-> +		/* The M/N state must be left intact on failure. */
-> +		KUNIT_EXPECT_MEMEQ(test, &m_n, &m_n_init, sizeof(m_n));
+> +	/* Count the fill packets, stop once they exceed one IB pool slot */
+> +	num_packets =3D 0;
+> +	gpu_buddy_for_each_dirty_range(mm, block, &range) {
+> +		range_start =3D max(range.start, start);
+> +		range_end =3D min(range.end, end);
+> +		if (range_start >=3D range_end)
+> +			continue;
 > +
-> +		return;
+> +		num_packets +=3D DIV_ROUND_UP_ULL(range_end - range_start,
+> +						max_bytes);
+> +		if (num_packets > max_packets)
+> +			break;
 > +	}
 
-[Severity: Low]
-Can KUNIT_EXPECT_MEMEQ() compare uninitialized tail padding in struct
-intel_link_m_n?
+[Severity: Medium]
+Can this rescanning of block->dirty_extents turn clearing large blocks into
+O(W * E) work under entity->lock?
 
-struct intel_link_m_n has five u32 fields and two bools, leaving two bytes =
-of
-tail padding.  Brace initialization and struct copy do not guarantee zeroing
-or copying padding on older compilers without CONFIG_INIT_STACK_ALL_*, which
-can cause spurious failures or KMSAN reports on error cases.
+amdgpu_ttm_clear_buffer() invokes amdgpu_ttm_fill_dirty() once per 256MiB
+window while holding entity->lock.  Both gpu_buddy_for_each_dirty_range()
+loops restart at the head of block->dirty_extents and keep iterating even
+after range.start >=3D end, despite extents being sorted in ascending order.
 
-Comparing each field explicitly avoids reading padding bytes.
+On multi-gigabyte fragmented blocks this inflates allocation latency and
+stalls concurrent clears sharing the entity.  Breaking once range.start >=3D
+end and carrying a cursor across windows of the same block would keep the
+traversal linear.
 
+> +	if (!num_packets)
+> +		return 0;
 > +
-> +	KUNIT_EXPECT_EQ(test, m_n.data_m, t->data_m);
-> +	KUNIT_EXPECT_EQ(test, m_n.data_n, MSA_WA_TEST_DATA_N);
-> +	KUNIT_EXPECT_EQ(test, m_n.msa_wa_shift_left, t->shift_left);
-> +
-> +	/* Only the Data M/N is adjusted. */
-> +	KUNIT_EXPECT_EQ(test, m_n.tu, m_n_init.tu);
-> +	KUNIT_EXPECT_EQ(test, m_n.link_m, m_n_init.link_m);
-> +	KUNIT_EXPECT_EQ(test, m_n.link_n, m_n_init.link_n);
-> +}
+> +	/* Too many packets for one IB pool slot, fill the whole window */
+> +	fill_window =3D false;
+> +	if (num_packets > max_packets) {
+> +		num_packets =3D DIV_ROUND_UP_ULL(size, max_bytes);
+> +		fill_window =3D true;
+> +	}
 
-[Severity: Low]
-Does initializing m_n_init.msa_wa_shift_left unconditionally to true mask a
-missing write on shift-left cases?  When t->shift_left is true, m_n already
-holds true before msa_wa_compute_m_n() runs, so initializing it to
-!t->shift_left would verify active writes in both directions.
+[Severity: Medium]
+Should max_packets be at least DIV_ROUND_UP_ULL(size, max_bytes) so the
+fallback does not use more IB slots and packets than selective clearing?
 
-Also, struct intel_link_m_n has a bypass_m_n_ratio_limit field that is
-neither given a non-zero sentinel in m_n_init nor checked here to confirm it
-remains untouched.
+On engines with fill_max_bytes <=3D 4 MiB (for example sdma_v5_0, where
+max_packets is 12 but a 256MiB window takes 64 packets across 5 IB slots),
+dirty ranges needing 13 to 63 packets trigger fill_window =3D true.  That
+allocates more IB pool slots, emits more SDMA packets, and zeroes the whole
+256MiB window instead of only the dirty ranges.
+
+> +	num_dw =3D ALIGN(num_packets * funcs->fill_num_dw, 8);
+> +	r =3D amdgpu_ttm_prepare_job(adev, entity, num_dw, resv,
+> +				   false, &job, k_job_id);
+> +	if (r)
+> +		return r;
+
+[Severity: Medium]
+Does this leak job and its delayed IB pool slot if amdgpu_ttm_prepare_job()
+fails after allocating the job?
+
+When resv is non-NULL (as passed by amdgpu_bo_create()),
+amdgpu_ttm_prepare_job() calls drm_sched_job_add_resv_dependencies() after
+amdgpu_job_alloc_with_ib() succeeds.  If that returns -ENOMEM, neither
+helper frees job, permanently leaking it and its AMDGPU_IB_POOL_DELAYED slo=
+t.
+
+Freeing *job with amdgpu_job_free() inside amdgpu_ttm_prepare_job() on that
+error path would cover amdgpu_ttm_fill_dirty() and existing callers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093829.2227=
-331-1-chaitanya.kumar.borah@intel.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214095933.7917=
+94-1-Arunpravin.PaneerSelvam@amd.com?part=3D2
