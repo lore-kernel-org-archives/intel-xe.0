@@ -2,58 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BFF606A327
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:05:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04ECC606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aDmPjHuT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kX83K6fa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 61C1210E76F;
-	Mon, 14 Dec 2026 05:05:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7B4410EB75;
+	Mon, 14 Dec 2026 05:05:52 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1EBE110EA14;
- Mon, 14 Dec 2026 05:05:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E3FCA10E76F;
+ Mon, 14 Dec 2026 05:05:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797224738; x=1828760738;
+ t=1797224745; x=1828760745;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=bs0be84alI+iupPuNqMAEV2PD5ROBUGV+81Mi01W6Y0=;
- b=aDmPjHuTmm+nG1SOm/npkyDD6BJcnxl3/KgtsEC5g/upN/fD46rQ5aHq
- a3u8Y6ObyIjb2ZX+Z5biOPGRyEW3BImy54iqfo6MPgVJgZtrN2TQvmH3N
- Abx2zqPnu1RKVGBzTl9JPtriTxPBeWiUZP2Jf5vMXxXyKYEfOu1oqlgeD
- VmGMHExnd0M5TpKmT8CE0/jhQzmv+ltnh4Wq5AISEMed7GEkhUHXNV4gn
- wJkmHclLvUe8J5ltV8Ejz4iIm/UkM+hrU+xOuYMezFomE1gVzQVFDj+xf
- UI/KxEFezkZfjQGgfk0BOh04bIUsXWeCV15ml/Z/t0oGzXt5DMXhjsiiE A==;
-X-CSE-ConnectionGUID: HXOrwH4jQiOxgvzc59EVHg==
-X-CSE-MsgGUID: oIlmXqu9RUy+h68wXumb3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6305789"
+ bh=tIrwGheGJVI9pIVB2kFw+lFGwGzGE4zO5XkaD25+wWk=;
+ b=kX83K6faZxKuTYcifjqzGd+8Ena1EQdhKTxHb7W4Ts0gvXkwNl18VBGE
+ 4YeLHq5HUuDxzt+iM0E2YbwpmZxEHBXxZnqjlqfDUhVLTV3hE+r0rUJ73
+ SCvyZKM0WuOYlkivvDVUJp6LkRIfMpHbTM7Y+rxIKROhdTjswc+GQ9Kw0
+ O+cqFHl634tEXcVT3r1EZEGDe2vAUlldxlgb4ELqq3JMcNmiilqNENKZH
+ /eR5+YLtUrnzcy/1D9Qgpns1CRNsfTKVB7aPdFwtRp1cNidyxCyGyLW0b
+ jWVQIJdPKPLLMHDaBKTVk9PU+CeSamWCgmjzJ59rgJ/xu9kvvgRodHoma Q==;
+X-CSE-ConnectionGUID: E4AvDNU+Q8u+5uU3lAeMwA==
+X-CSE-MsgGUID: /GCNv1BcTxOBmSkf3yqOhw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6305796"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6305789"
+   d="scan'208";a="6305796"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 21:05:37 -0800
-X-CSE-ConnectionGUID: 3MRitITlSVmwaPDvfJ3mVQ==
-X-CSE-MsgGUID: y3yUAWrZSKqS9n9OgfMggw==
+ 13 Dec 2026 21:05:44 -0800
+X-CSE-ConnectionGUID: RQzzJTPyROCwpwo8kxKVgQ==
+X-CSE-MsgGUID: 1sKStKFETJCOTUJLgcI6fA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17109118"
+   d="scan'208";a="17109145"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa010.fm.intel.com with ESMTP; 13 Dec 2026 21:05:35 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 13 Dec 2026 21:05:43 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v9 12/18] drm/i915/pipelock: Turn PSR,
- panel replay and LOBF off on pipelocked CRTCs
-Date: Mon, 14 Dec 2026 10:34:58 +0530
-Message-Id: <20261214050503.1231136-13-suraj.kandpal@intel.com>
+Subject: [PATCH v9 16/18] drm/i915/pipelock: Equalize the guardband across a
+ pipelock group
+Date: Mon, 14 Dec 2026 10:35:02 +0530
+Message-Id: <20261214050503.1231136-17-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214050503.1231136-1-suraj.kandpal@intel.com>
 References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -73,190 +72,125 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PSR, panel replay and LOBF can't be used on a pipelocked transcoder.
-Whether a CRTC is in a pipelock group is only known in the late
-config, so turn them off in their late config when it is.
-Recompute the VSC SDP after that, so it doesn't carry the panel replay
-revision. Panel replay is enabled in the sink regardless of the CRTC
-state, so write it as disabled there for a pipelocked tile.
+Pipelock needs the same VRR guardband on all the transcoders in the
+group, as the frame sync is sent at the start of the guardband. The
+optimized guardband is computed per CRTC though, and can differ
+between tiles, for instance when their pipes don't have the same
+number of scalers. That would make us give up on syncing the tiles.
+
+Instead, once the group is known, raise the guardband of each tile to
+the largest one in its group. The tiles have the same timings, so that
+guardband fits all of them. The group is computed before the DP late
+config, so the SDP transmission lines, which are relative to the
+guardband, are computed from the final value.
 
 Bspec: 73521
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
-v8 -> v9:
-- New patch, split out of "Compute pipelock groups for DP tiled displays" (Ankit)
+v2 -> v3:
+- Move computing the group before the DP late config to the group commit (Ankit)
 
- drivers/gpu/drm/i915/display/intel_alpm.c     |  2 ++
+v1 -> v2:
+- Check hw.enable before using cpu_transcoder (Sashiko)
+- Use transcoder_mask and intel_vrr_set_guardband() (Jani)
+
  drivers/gpu/drm/i915/display/intel_ddi.c      |  2 +-
- drivers/gpu/drm/i915/display/intel_dp.c       |  7 ++++++
- drivers/gpu/drm/i915/display/intel_pipelock.c |  8 +++++++
- drivers/gpu/drm/i915/display/intel_pipelock.h |  2 ++
- drivers/gpu/drm/i915/display/intel_psr.c      | 22 +++++++++++++++----
- drivers/gpu/drm/i915/display/intel_psr.h      |  3 ++-
- 7 files changed, 40 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/i915/display/intel_pipelock.c | 30 +++++++++++++++++--
+ drivers/gpu/drm/i915/display/intel_pipelock.h |  5 +++-
+ 3 files changed, 33 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 897b24c7fafd..01a8e52f9bb0 100644
---- a/drivers/gpu/drm/i915/display/intel_alpm.c
-+++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -14,6 +14,7 @@
- #include "intel_display_utils.h"
- #include "intel_dp.h"
- #include "intel_dp_aux.h"
-+#include "intel_pipelock.h"
- #include "intel_psr.h"
- #include "intel_psr_regs.h"
- #include "intel_vrr.h"
-@@ -293,6 +294,7 @@ void intel_alpm_lobf_compute_config_late(struct intel_dp *intel_dp,
- 		return;
- 
- 	if (crtc_state->has_psr ||
-+	    intel_pipelock_enabled(crtc_state) ||
- 	    !intel_vrr_is_fixed_rr(crtc_state) ||
- 	    !intel_alpm_lobf_is_window1_sufficient(crtc_state)) {
- 		crtc_state->has_lobf = false;
 diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
-index 393a3ed79160..a4831f2d5f16 100644
+index df983df7f420..69e70f16554e 100644
 --- a/drivers/gpu/drm/i915/display/intel_ddi.c
 +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -3012,7 +3012,7 @@ static void intel_ddi_pre_enable_dp(struct intel_atomic_state *state,
- 					    crtc_state);
+@@ -4758,7 +4758,7 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
+ 	}
  
- 	/* Panel replay has to be enabled in sink dpcd before link training. */
--	intel_psr_panel_replay_enable_sink(enc_to_intel_dp(encoder));
-+	intel_psr_panel_replay_enable_sink(enc_to_intel_dp(encoder), crtc_state);
+ 	if (HAS_PIPELOCK(display))
+-		intel_pipelock_compute_config(crtc_state);
++		intel_pipelock_compute_config(state, crtc_state, port_sync_transcoder_mask);
  
- 	if (DISPLAY_VER(display) >= 14)
- 		mtl_ddi_pre_enable_dp(state, encoder, crtc_state, conn_state);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 1a144a5ef921..1b5faa29c485 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -94,6 +94,7 @@
- #include "intel_panel.h"
- #include "intel_pch_display.h"
- #include "intel_pfit.h"
-+#include "intel_pipelock.h"
- #include "intel_pps.h"
- #include "intel_psr.h"
- #include "intel_quirks.h"
-@@ -7659,6 +7660,12 @@ int intel_dp_compute_config_late(struct intel_encoder *encoder,
- 
- 	intel_psr_compute_config_late(intel_dp, crtc_state);
- 
-+	if (intel_pipelock_enabled(crtc_state)) {
-+		crtc_state->infoframes.enable &= ~intel_hdmi_infoframe_enable(DP_SDP_VSC);
-+		memset(&crtc_state->infoframes.vsc, 0, sizeof(crtc_state->infoframes.vsc));
-+		intel_dp_compute_vsc_sdp(intel_dp, crtc_state, conn_state);
-+	}
-+
- 	ret = intel_dp_sdp_compute_config_late(crtc_state);
- 	if (ret)
- 		return ret;
+ 	if (intel_crtc_has_dp_encoder(crtc_state))
+ 		return intel_dp_compute_config_late(encoder, crtc_state, conn_state);
 diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/drm/i915/display/intel_pipelock.c
-index 41bbd96ecbe0..4f8facffc060 100644
+index 249817f33ac7..621c309d6bcf 100644
 --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
 +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-@@ -3,6 +3,7 @@
-  * Copyright © 2026 Intel Corporation
-  */
- 
-+#include "intel_display.h"
- #include "intel_display_core.h"
- #include "intel_display_types.h"
- #include "intel_pipelock.h"
-@@ -67,3 +68,10 @@ bool intel_pipelock_connector_possible(const struct intel_connector *connector)
- 		connector->base.connector_type == DRM_MODE_CONNECTOR_DisplayPort &&
- 		!connector->mst.dp;
- }
-+
-+bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+
-+	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
-+}
-diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.h b/drivers/gpu/drm/i915/display/intel_pipelock.h
-index b08b10f8da34..ac930dac1bde 100644
---- a/drivers/gpu/drm/i915/display/intel_pipelock.h
-+++ b/drivers/gpu/drm/i915/display/intel_pipelock.h
-@@ -9,7 +9,9 @@
- #include <linux/types.h>
- 
- struct intel_connector;
-+struct intel_crtc_state;
- 
- bool intel_pipelock_connector_possible(const struct intel_connector *connector);
-+bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state);
- 
- #endif /* __INTEL_PIPELOCK_H__ */
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 6c68d63a2c55..0eed052e1710 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -51,6 +51,7 @@
- #include "intel_dsb.h"
- #include "intel_frontbuffer.h"
+@@ -15,6 +15,7 @@
+ #include "intel_dpll_mgr.h"
  #include "intel_hdmi.h"
-+#include "intel_pipelock.h"
- #include "intel_psr.h"
- #include "intel_psr_regs.h"
- #include "intel_quirks.h"
-@@ -851,16 +852,19 @@ static void intel_psr_enable_sink(struct intel_dp *intel_dp,
- 		drm_dp_dpcd_write_byte(&intel_dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
+ #include "intel_pipelock.h"
++#include "intel_vrr.h"
+ 
+ /**
+  * DOC: Transcoder Pipelock
+@@ -166,7 +167,6 @@ bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
+ 		crtc_state1->vrr.vmin == crtc_state2->vrr.vmin &&
+ 		crtc_state1->vrr.vmax == crtc_state2->vrr.vmax &&
+ 		crtc_state1->vrr.flipline == crtc_state2->vrr.flipline &&
+-		crtc_state1->vrr.guardband == crtc_state2->vrr.guardband &&
+ 		(crtc_state1->infoframes.enable & infoframes_mask) ==
+ 		(crtc_state2->infoframes.enable & infoframes_mask) &&
+ 		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state1),
+@@ -180,8 +180,34 @@ bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state)
+ 	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
  }
  
--void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp)
-+void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp,
-+					const struct intel_crtc_state *crtc_state)
+-void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state)
++static int pipelock_group_guardband(struct intel_atomic_state *state, u16 transcoder_mask)
  {
- 	/*
- 	 * NOTE: We might want to trigger mode set when
- 	 * disabling/enabling Panel Replay via debugfs interface to
- 	 * ensure this bit is cleared/set accordingly.
- 	 */
--	if (CAN_PANEL_REPLAY(intel_dp) && panel_replay_global_enabled(intel_dp))
--		drm_dp_dpcd_write_byte(&intel_dp->aux, PANEL_REPLAY_CONFIG,
--				       DP_PANEL_REPLAY_ENABLE);
-+	if (!CAN_PANEL_REPLAY(intel_dp) || !panel_replay_global_enabled(intel_dp))
-+		return;
++	const struct intel_crtc_state *crtc_state;
++	struct intel_crtc *crtc;
++	int guardband = 0;
 +
-+	drm_dp_dpcd_write_byte(&intel_dp->aux, PANEL_REPLAY_CONFIG,
-+			       intel_pipelock_enabled(crtc_state) ? 0 : DP_PANEL_REPLAY_ENABLE);
- }
- 
- static u32 intel_psr1_get_tp_time(struct intel_dp *intel_dp)
-@@ -4727,6 +4731,16 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
- 	int vblank = intel_crtc_vblank_length(crtc_state);
- 	int wake_lines;
- 
-+	if (intel_pipelock_enabled(crtc_state) &&
-+	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
-+		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pipelock\n");
-+		crtc_state->has_psr = false;
-+		crtc_state->has_panel_replay = false;
-+		crtc_state->has_sel_update = false;
-+		crtc_state->enable_psr2_su_region_et = false;
-+		crtc_state->enable_psr2_sel_fetch = false;
++	for_each_new_intel_crtc_in_state(state, crtc, crtc_state) {
++		if (crtc_state->hw.enable &&
++		    transcoder_mask & BIT(crtc_state->cpu_transcoder))
++			guardband = max_t(int, guardband, crtc_state->vrr.guardband);
 +	}
 +
- 	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
- 		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
- 	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.h b/drivers/gpu/drm/i915/display/intel_psr.h
-index d545fdaa0de7..3ae8738fd871 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.h
-+++ b/drivers/gpu/drm/i915/display/intel_psr.h
-@@ -29,7 +29,8 @@ bool intel_encoder_can_psr(struct intel_encoder *encoder);
- bool intel_psr_needs_aux_io_power(struct intel_encoder *encoder,
- 				  const struct intel_crtc_state *crtc_state);
- void intel_psr_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *connector);
--void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp);
-+void intel_psr_panel_replay_enable_sink(struct intel_dp *intel_dp,
-+					const struct intel_crtc_state *crtc_state);
- void intel_psr_pre_plane_update(struct intel_atomic_state *state,
- 				struct intel_crtc *crtc);
- void intel_psr_post_plane_update(struct intel_atomic_state *state,
++	return guardband;
++}
++
++void intel_pipelock_compute_config(struct intel_atomic_state *state,
++				   struct intel_crtc_state *crtc_state,
++				   u16 transcoder_mask)
++{
++	int guardband;
++
++	if (!transcoder_mask)
++		return;
++
++	guardband = pipelock_group_guardband(state, transcoder_mask);
++	if (guardband != crtc_state->vrr.guardband)
++		intel_vrr_set_guardband(crtc_state, guardband);
++
+ 	if (crtc_state->sync_primary_transcoder == INVALID_TRANSCODER)
+ 		return;
+ 
+diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.h b/drivers/gpu/drm/i915/display/intel_pipelock.h
+index 03ab979dc157..9d61953396ff 100644
+--- a/drivers/gpu/drm/i915/display/intel_pipelock.h
++++ b/drivers/gpu/drm/i915/display/intel_pipelock.h
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/types.h>
+ 
++struct intel_atomic_state;
+ struct intel_connector;
+ struct intel_crtc_state;
+ 
+@@ -17,6 +18,8 @@ bool intel_pipelock_possible(const struct intel_crtc_state *crtc_state,
+ bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
+ 			       const struct intel_crtc_state *crtc_state2);
+ bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state);
+-void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state);
++void intel_pipelock_compute_config(struct intel_atomic_state *state,
++				   struct intel_crtc_state *crtc_state,
++				   u16 transcoder_mask);
+ 
+ #endif /* __INTEL_PIPELOCK_H__ */
 -- 
 2.34.1
 
