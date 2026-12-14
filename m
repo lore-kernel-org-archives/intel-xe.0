@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717D6606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D5C606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luGdVZpd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQ5CuZRo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3CAEB10F0E0;
-	Mon, 14 Dec 2026 08:05:44 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0EDB10E108
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:05:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9CD7B10E11F;
+	Mon, 14 Dec 2026 08:06:19 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DCEC10E11F
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:06:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A9D8E438B0;
- Mon, 14 Dec 2026 08:05:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D591F00936;
- Mon, 14 Dec 2026 08:05:37 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 73ADB611FA;
+ Mon, 14 Dec 2026 08:06:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B6F1F00936;
+ Mon, 14 Dec 2026 08:06:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797235537;
- bh=RANUrdu4mtpGDvij3yCydJLEhNz/dFN3CPpTbaXHcv8=;
+ s=k20260515; t=1797235573;
+ bh=WxAzOpzREYDyP6Neayn20OeuvCJpxfmjV5zMMakpBgI=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=luGdVZpdG2cIn31jAsoov5a20PWu33d9RKi0SZMnB+2ljbhg6L+H8x3iicesGpG+9
- HeDepau1YEJYHMM+Jpwur57ZtmtGG8N3FRHCtl6pKJuy2e2i26P/l14+ntLO3HnN5y
- n14J0mvvNyWyybgQlgRD3Kyej3glDm5j+ue7qFNNv0Zmag7MfYYRt4L6aj7VY/pkGY
- Fnhm8DPu9wQbzCLOkuzwXOSRTfhfaaVSxzi0XxzLw6fOI4vOB293H9H5YqF6czG9bi
- BYhsG7kdSOjpfKm+9v05bW140Xs/ruU4j2Q5HVB02yXo0nKWT5Qy1BNkB5lK2oEQZ3
- m5YUIgNtCsjkA==
-Message-ID: <sashiko-outbox-268056@kernel.org>
+ b=HQ5CuZRoQ0gHcu4SCdfY4W7shY9r2Z8n0BMElxPfUbWpZZRAXtMbFoafYOul26dcw
+ db/WpppwI/UyCVK2mb5I9doE4yIDDMGvCw/7G8q1MVt2IVxNRNji+/7GR4rxBOnuvb
+ zwlpFhx6M6TvR7+94xrfIzP+9ezd36bziORHmUWPT+VwbomZXrs4KzPO1XRrzC6bMM
+ WIQOHXTGXxL4rGmA5Sqx5wCTpTXLd4qdX/qjSyiKylYawBCyvIpBkwjIpmOXuiEx+s
+ 3CdkuTw+BBCY9a5yOJ/CPWjsFGqRL+XtncCtMShbZFufrPqs/kaH8rDZcRbvhchrRq
+ PoJKdhYxmfRSg==
+Message-ID: <sashiko-outbox-268058@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/6] drm/xe: Keep preempt timeout below job timeout
- for non-LR exec queues
+Subject: Re: [PATCH v3 4/6] drm/xe: Scale schedule-disable waits with the
+ preempt timeout
 To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214075436.4095065-9-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261214075436.4095065-12-himal.prasad.ghimiray@intel.com>
 References: <20261214075436.4095065-8-himal.prasad.ghimiray@intel.com>
- <20261214075436.4095065-9-himal.prasad.ghimiray@intel.com>
+ <20261214075436.4095065-12-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:05:37 +0000
+Date: Mon, 14 Dec 2026 08:06:12 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,86 +52,118 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe: unsynchronized timeout reads in __xe_exec_queue_alloc()
-  can tear
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] drm/xe: missing Fixes trailers for fixed 5s schedule-disable
+  wait timeouts
+- [Low] drm/xe: data race on sched_props.preempt_timeout_us with OA
+  setter
+- [Low] drm/xe: int truncation of wait_event_timeout() and unclamped
+  MAX_JIFFY_OFFSET
 --
 
-commit b1446a317bba51b3bdcea4ab93027e4b9b1baafa
+commit e987a3e74b6a89a959f706455299dc4fdf01a746
 Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-drm/xe: Keep preempt timeout below job timeout for non-LR exec queues
+> drm/xe: Scale schedule-disable waits with the preempt timeout
+>
+> A schedule disable is only acked by GuC once the context is preempted,
+> which may take up to its preempt timeout. The TDR and deregister paths
+> wait a fixed 5s for that ack and trigger a GT reset when it expires, so
+> a preempt timeout above 5s, whether from the engine class default or
+> sysfs, turns every timed out job of such a context into a GT reset.
+>
+> Wait 5s plus the queue's preempt timeout, as
+> guc_exec_queue_wait_suspend_done() already does.
+>
+> v2:
+> - Keep the full 5s GuC response slack and use usecs_to_jiffies() to
+>   avoid a 32-bit overflow (Sashiko)
+> - Drop the stale exec queue property reference (Sashiko)
+>
+> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-This commit clamps preempt_timeout_us below job_timeout_ms minus a margin
-for non-LR exec queues in __xe_exec_queue_alloc() and logs a one-time
-notice when clamping occurs.
+[Severity: Low]
+This fixes a bug where schedule-disable waits time out early when
+preempt_timeout_us exceeds 5s.  Should this include Fixes tags for the
+commits that left these pending_disable waits at a fixed 5s?
 
-> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_e=
-xec_queue.c
-> index b1a8ef66ea474..196de68d9d8ef 100644
-> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
-> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
+  Fixes: 7ddb9403dd74 ("drm/xe: Sample ctx timestamp to determine if jobs h=
+ave timed out")
+  Fixes: ddb106d2120a ("drm/xe/guc_submit: fix race around pending_disable")
+
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index 8ebd2485e1686..6071ca25bdd9c 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> @@ -1375,6 +1375,15 @@ static void handle_deregister_done(struct xe_guc *=
+guc, struct xe_exec_queue *q);
+>  		GUC_CONTEXT_##enable_disable,				\
+>  	}
+> =20
+> +/* GuC may take up to the preempt timeout to ack a schedule disable */
+> +static long sched_disable_wait_timeout(struct xe_exec_queue *q)
+> +{
+> +	struct xe_exec_queue *primary =3D xe_exec_queue_multi_queue_primary(q);
+> +
+> +	return HZ * 5 +
+> +		usecs_to_jiffies(READ_ONCE(primary->sched_props.preempt_timeout_us));
+> +}
+
+[Severity: Low]
+Can this READ_ONCE() race with the plain store to
+q->sched_props.preempt_timeout_us in guc_exec_queue_set_preempt_timeout()?
+
+CPU0                                CPU1
+xe_oa_disable_preempt_timeslice()   guc_exec_queue_timedout_job()
+  guc_exec_queue_set_preempt_timeout()
+    q->sched_props.preempt_timeout_us =3D ...
+                                      sched_disable_wait_timeout()
+                                        READ_ONCE(...preempt_timeout_us)
+                                          <-- data race
+
+The OA path only holds stream->stream_lock, which is not shared with TDR
+or deregister workers.  Pairing READ_ONCE() with an unmarked store is a
+data race under KCSAN; using WRITE_ONCE() in
+guc_exec_queue_set_preempt_timeout() would match the reader.
 
 [ ... ]
 
-> @@ -237,9 +238,24 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(s=
-truct xe_device *xe,
-> =20
->  	q->sched_props.timeslice_us =3D hwe->eclass->sched_props.timeslice_us;
->  	q->sched_props.preempt_timeout_us =3D
-> -				hwe->eclass->sched_props.preempt_timeout_us;
-> +				READ_ONCE(hwe->eclass->sched_props.preempt_timeout_us);
->  	q->sched_props.job_timeout_ms =3D
-> -				hwe->eclass->sched_props.job_timeout_ms;
-> +				READ_ONCE(hwe->eclass->sched_props.job_timeout_ms);
-> +	if (!(vm && xe_vm_in_lr_mode(vm))) {
-> +		u32 job_timeout_ms =3D q->sched_props.job_timeout_ms;
-> +		u32 margin_ms =3D min_t(u32, XE_PREEMPT_TIMEOUT_MARGIN_MS,
-> +				      job_timeout_ms / 2);
-> +		u64 max_preempt_us =3D (u64)(job_timeout_ms - margin_ms) *
-> +				     USEC_PER_MSEC;
-> +
-> +		if (q->sched_props.preempt_timeout_us > max_preempt_us) {
-> +			drm_notice_once(&xe->drm,
-> +					"%s: preempt_timeout_us %u too close to job_timeout_ms %u, clamping=
- to %llu for non-LR exec queues\n",
-> +					hwe->name, q->sched_props.preempt_timeout_us,
-> +					job_timeout_ms, max_preempt_us);
-> +			q->sched_props.preempt_timeout_us =3D max_preempt_us;
-> +		}
-> +	}
+> @@ -1390,7 +1399,7 @@ static void disable_scheduling_deregister(struct xe=
+_guc *guc,
+>  				  !exec_queue_pending_disable(q)) ||
+>  					 xe_guc_read_stopped(guc) ||
+>  					 vf_recovery(guc),
+> -				 HZ * 5);
+> +				 sched_disable_wait_timeout(q));
+>  	if (!ret && !vf_recovery(guc)) {
 
 [Severity: Low]
-Can these two READ_ONCE() loads observe a torn (preempt_timeout_us,
-job_timeout_ms) pair when sysfs updates both values?
+Can int ret truncate a non-zero return from wait_event_timeout() to 0 and
+trigger a spurious GT reset here and in guc_exec_queue_timedout_job()?
 
-preempt_timeout_store() and job_timeout_store() update eclass->sched_props
-independently with WRITE_ONCE() and no shared lock or seqlock.  Even when
-timeouts are lowered in the safe order (8000000us/10000ms ->
-640000us/5000ms), a concurrent allocation can see a nonexistent pair:
+CONFIG_DRM_XE_PREEMPT_TIMEOUT_MAX has no upper bound, so a kernel built
+with a high limit can configure preempt_timeout_us above
+jiffies_to_usecs(MAX_JIFFY_OFFSET) (which wraps in unsigned int to about
+1.43e9 us on 64-bit CONFIG_HZ=3D300).  In that case usecs_to_jiffies()
+saturates to MAX_JIFFY_OFFSET (0x3ffffffffffffffeUL), and
+sched_disable_wait_timeout() adds HZ * 5 without clamping, exceeding
+MAX_JIFFY_OFFSET.
 
-CPU0                                  CPU1
-__xe_exec_queue_alloc()               sysfs (lowering timeouts)
-  READ_ONCE(preempt_timeout_us) =3D 8s
-                                      preempt_timeout_store()
-                                        WRITE_ONCE(..., 640000)
-                                      job_timeout_store()
-                                        WRITE_ONCE(..., 5000)
-  READ_ONCE(job_timeout_ms) =3D 5000    <-- torn (8000000us, 5000ms) pair
-
-The new queue is then clamped to a synthetic 4000000us preempt timeout and
-permanently consumes the global drm_notice_once() with a misleading message.
-Protecting the sched_props fields with a seqlock or lock would keep the
-clamping check consistent.
+If GuC acks the schedule disable with 0x4000000000000000L jiffies
+remaining, assigning the long return value to int ret folds it to 0 and
+falsely triggers xe_gt_reset_async() and a devcoredump.  Clamping
+sched_disable_wait_timeout() to MAX_JIFFY_OFFSET and changing ret to long
+(along with %ld in xe_devcoredump()) would avoid both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214075436.4095=
-065-8-himal.prasad.ghimiray@intel.com?part=3D1
+065-8-himal.prasad.ghimiray@intel.com?part=3D4
