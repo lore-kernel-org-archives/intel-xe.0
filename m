@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B9B606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 14:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2715B606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 14:11:45 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8BCC610F699;
-	Mon, 14 Dec 2026 14:10:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DFD7610F69E;
+	Mon, 14 Dec 2026 14:11:44 +0000 (UTC)
 Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3B2B910F695;
- Mon, 14 Dec 2026 14:10:04 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7529635746086414266=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C2D0510F695;
+ Mon, 14 Dec 2026 14:11:43 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/guc=3A_Fix_suspend_w?=
- =?utf-8?q?ait_racing_a_GT_reset_=28rev2=29?=
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/xe/gsc=3A_r?=
+ =?utf-8?q?eload_GSC_FW_after_S3_when_proxy_init_failed?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Shuicheng Lin" <shuicheng.lin@intel.com>
+To: "Ward Vandewege" <ward@jhvc.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 14:10:04 -0000
-Message-ID: <179725740423.7777.10719650445592780417@6630a4f26a2b>
+Date: Mon, 14 Dec 2026 14:11:43 -0000
+Message-ID: <179725750379.7784.11695382414729626726@6630a4f26a2b>
 X-Patchwork-Hint: ignore
-References: <cover.1797239233.git.shuicheng.lin@intel.com>
-In-Reply-To: <cover.1797239233.git.shuicheng.lin@intel.com>
+References: <20261214001645.9875-1-ward@jhvc.com>
+In-Reply-To: <20261214001645.9875-1-ward@jhvc.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,108 +35,22 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7529635746086414266==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/xe/guc: Fix suspend wait racing a GT reset (rev2)
-URL   : https://patchwork.freedesktop.org/series/181425/
-State : success
+Series: drm/xe/gsc: reload GSC FW after S3 when proxy init failed
+URL   : https://patchwork.freedesktop.org/series/181467/
+State : failure
 
 == Summary ==
 
-CI Bug Log - changes from xe-6362-00d0aa8acb7caedd407e7d6ddcd7981e9c75944a_BAT -> xe-pw-181425v2_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
+Series author address 'ward@jhvc.com' is not on the allowlist, which prevents CI from being automatically triggered.
+If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
+Exception occurred during validation, bailing out!
+Build URL: http://intel-gfx-ci-public.igk.intel.com:8080/job/xe_pw_trigger/1367638/ (on master)
 
 
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6362-00d0aa8acb7caedd407e7d6ddcd7981e9c75944a -> xe-pw-181425v2
-
-  IGT_9240: 9240
-  xe-6362-00d0aa8acb7caedd407e7d6ddcd7981e9c75944a: 00d0aa8acb7caedd407e7d6ddcd7981e9c75944a
-  xe-pw-181425v2: 181425v2
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181425v2/index.html
-
---===============7529635746086414266==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/guc: Fix suspend wait racing a GT reset (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181425/">https://patchwork.freedesktop.org/series/181425/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181425v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181425v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6362-00d0aa8acb7caedd407e7d6ddcd7981e9c75944a_BAT -&gt; xe-pw-181425v2_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6362-00d0aa8acb7caedd407e7d6ddcd7981e9c75944a -&gt; xe-pw-181425v2</li>
-</ul>
-<p>IGT_9240: 9240<br />
-  xe-6362-00d0aa8acb7caedd407e7d6ddcd7981e9c75944a: 00d0aa8acb7caedd407e7d6ddcd7981e9c75944a<br />
-  xe-pw-181425v2: 181425v2</p>
-
-</body>
-</html>
-
---===============7529635746086414266==--
