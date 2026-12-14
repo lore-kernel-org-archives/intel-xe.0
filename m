@@ -2,44 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FEA606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:17:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4oryADd
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAA3606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 05:20:40 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A412610E0B8;
-	Mon, 14 Dec 2026 05:17:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8966F10E0B8;
- Mon, 14 Dec 2026 05:17:23 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 36FB14039D;
- Mon, 14 Dec 2026 05:17:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D0A1F00936;
- Mon, 14 Dec 2026 05:17:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797225443;
- bh=2eFYLLPqZidT5pJKieQlCqYRaECL9w/uuIeMtpOtM/0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=m4oryADdB63EGTHXM3kzI80lYRhw12OmEwYuqhVui+rErJlXh7tLZ0gswI8BNvdnR
- jKTBQEK0a6K6MgNOL86RHbcJm/2EqK9cUQK0CegS3psYJ/ZqziH+9e7FsKLeYho+HI
- DCQRescKKI4V3/WkpBjfc53uXgmZKufB84sb4f51TiwYHQ49gQU2fcKQUMcFzyUZ3C
- meVFIs8W1FSg8VrNWb6zdOBzohC9iFiZjj/SISFmED65zD7sFrtzsaCEA7MGdMtzj4
- TUg7j5gZXNqvrAU1mm/hFD/uzt9p8iuMBTzrgbMqJkUtMEb7o5QER7cLWIVb56nBCD
- V5FUc500q5wyw==
-Message-ID: <sashiko-outbox-267831@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 09/18] drm/i915/pipelock: Document pipelock
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214050503.1231136-10-suraj.kandpal@intel.com>
-References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
- <20261214050503.1231136-10-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 62CE510E711;
+	Mon, 14 Dec 2026 05:20:40 +0000 (UTC)
+Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE71B10E6B1;
+ Mon, 14 Dec 2026 05:20:38 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============1559696114145834216=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:17:22 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/guc=3A_Restore_TDR_t?=
+ =?utf-8?q?imeout_when_resubmitting_jobs_after_GT_reset_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Mon, 14 Dec 2026 05:20:38 -0000
+Message-ID: <179722563896.4614.946193805633154609@6630a4f26a2b>
+X-Patchwork-Hint: ignore
+References: <20261202115201.3232012-2-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261202115201.3232012-2-himal.prasad.ghimiray@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,62 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/pipelock: DOC claims port sync defeatured from Xe3
-  instead of Xe3p
---
+--===============1559696114145834216==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 30ecaf532ae54ee8def00db4172634cd97badb86
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+== Series Details ==
 
-drm/i915/pipelock: Document pipelock
+Series: drm/xe/guc: Restore TDR timeout when resubmitting jobs after GT reset (rev3)
+URL   : https://patchwork.freedesktop.org/series/180198/
+State : success
 
-This commit adds kernel-doc documentation for transcoder pipelock in
-intel_pipelock.c and wires it into the Intel display documentation.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
-drm/i915/display/intel_pipelock.c
-> index 67c643b6626c5..41bbd96ecbe03 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-> @@ -7,6 +7,58 @@
->  #include "intel_display_types.h"
->  #include "intel_pipelock.h"
-> =20
-> +/**
-> + * DOC: Transcoder Pipelock
-> + *
-> + * Pipelock is a local variant of Genlock. It locks the timing generator=
-s (TG)
-> + * of several transcoders in the same display engine together, so that t=
-hey
-> + * run at the same frequency and phase. The driver uses it to keep the t=
-iles
-> + * of a tiled display in sync, in place of transcoder port sync, which is
-> + * defeatured from Xe3 onwards. Pipelock is used on platforms where
-> + * HAS_PIPELOCK() is true, older platforms keep using port sync.
+CI Bug Log - changes from xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f_BAT -> xe-pw-180198v3_BAT
+====================================================
 
-[Severity: Low]
-Should this say Xe3p instead of Xe3?
+Summary
+-------
 
-HAS_PIPELOCK() is defined for DISPLAY_VER() >=3D 35 (Xe3p_LPD), while
-intel_ddi_port_sync_transcoders() still enables port sync through display
-version 30 (Xe3_LPD) via IS_DISPLAY_VER(display, 9, 30).
+  **SUCCESS**
 
-Saying port sync is defeatured from Xe3 onwards contradicts both those
-version checks and the next sentence stating that older platforms keep
-using port sync.
+  No regressions found.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214050503.1231=
-136-1-suraj.kandpal@intel.com?part=3D9
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f -> xe-pw-180198v3
+
+  IGT_9239: 9239
+  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f
+  xe-pw-180198v3: 180198v3
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180198v3/index.html
+
+--===============1559696114145834216==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/guc: Restore TDR timeout when resubmitting jobs after GT reset (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180198/">https://patchwork.freedesktop.org/series/180198/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180198v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180198v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f_BAT -&gt; xe-pw-180198v3_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f -&gt; xe-pw-180198v3</li>
+</ul>
+<p>IGT_9239: 9239<br />
+  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f<br />
+  xe-pw-180198v3: 180198v3</p>
+
+</body>
+</html>
+
+--===============1559696114145834216==--
