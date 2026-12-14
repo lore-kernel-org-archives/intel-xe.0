@@ -2,43 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA4F606A33D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 17:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FC1606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 17:54:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lb+3NEea
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C87B710E7AA;
-	Mon, 14 Dec 2026 17:47:33 +0000 (UTC)
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net
- [144.76.133.104])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 64D6510E7AA
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 17:47:32 +0000 (UTC)
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
- client-signature ECDSA (secp384r1) client-digest SHA384)
- (Client CN "*.hostsharing.net",
- Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
- by mailout3.hostsharing.net (Postfix) with ESMTPS id 8BBDB1752;
- Mon, 14 Dec 2026 18:47:30 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
- id 5A10E6031921; Mon, 14 Dec 2026 18:47:30 +0100 (CET)
-Date: Mon, 14 Dec 2026 18:47:30 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Riana Tauro <riana.tauro@intel.com>, linux-pci@vger.kernel.org,
- dave.jiang@intel.com, anshuman.gupta@intel.com,
- aravind.iddamsetty@linux.intel.com, mattc@purestorage.com,
- sathyanarayanan.kuppuswamy@linux.intel.com, yurypm@arista.com,
- terry.bowman@amd.com, intel-xe@lists.freedesktop.org,
- raag.jadav@intel.com, badal.nilawar@intel.com, soham.purkait@intel.com
-Subject: Re: [PATCH] PCI/AER: Make pcie_aer_is_native() a static inline helper
-Message-ID: <ayArsursCf0zSLRF@wunner.de>
-References: <20261207053236.250114-2-riana.tauro@intel.com>
- <20261210174713.GA1745673@bhelgaas>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A997A10EC2E;
+	Mon, 14 Dec 2026 17:54:21 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7BB4310EC2E;
+ Mon, 14 Dec 2026 17:54:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797270856; x=1828806856;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=AJUn1UhOUsmN03dgfSSIQGUcoKuzxNEEjsiaPV0KYQA=;
+ b=Lb+3NEeaeEHuLdWXacGXIYMoUdAIKJMFvLsWqBXSkBC59l6BcbzxXMdl
+ vAXpd5EIhzidpKb5mH7sFfmiVSJQZdk3qSK3SFUXQQMYVoEKEwDc1D2Em
+ xF+Bq5N/haslnJEhSj1rr09iLWrtSUIifMDpM4bTr6OY67jHZejwW7yE+
+ p89TijfO+vmenbsu+TKwtKX1arg4AK3uqF3cHRDuQ0HA0hasqwDaoNy/c
+ IqRJAD0mG0QdLMagrV7hT+dUa7FboObX3DKagiRRNifeIkDMptJb2Ivp/
+ COQ0erWeHPH/yzLjN2sovMGoY4hymVEIn0TtHnoRwZiskN47KgqTcBLq8 w==;
+X-CSE-ConnectionGUID: yhJA6y5XQmiBmSI1uNd0OA==
+X-CSE-MsgGUID: bE4wi2+ISvSxXsKZUTG4uQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291293"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6291293"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 09:54:15 -0800
+X-CSE-ConnectionGUID: 5fK5IZ2aSR6D8cw0NQOlMQ==
+X-CSE-MsgGUID: 2DhBR5n3Ta22jU5BocFmnw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16521362"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.17])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 09:54:11 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org,
+	jani.nikula@intel.com
+Subject: [PATCH v3 0/6] drm/displayid: cleanups and refactors
+Date: Mon, 14 Dec 2026 19:53:56 +0200
+Message-ID: <cover.1797270804.git.jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210174713.GA1745673@bhelgaas>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,45 +64,31 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 11:47:13AM -0600, Bjorn Helgaas wrote:
-> On Mon, Dec 07, 2026 at 11:02:37AM +0530, Riana Tauro wrote:
-> > Commit 49f776724e64 ("PCI/AER: Export pcie_aer_is_native()") exported
-> > pcie_aer_is_native() to the "CXL" symbol namespace so that the CXL
-> > driver could check whether the operating system owns AER.
-> > 
-> > After the rework in [1], the helper is a trivial wrapper around the
-> > native_aer flag of the host bridge. There is now a use case outside of
-> > CXL: Xe driver needs to check whether the OS owns AER before programming
-> > the AER registers of a device directly [2].  Requiring such drivers to
-> > import the CXL symbol namespace for a generic PCI check is not
-> > appropriate.
-> 
-> I'm hesitating here because I think the PCI core should provide
-> higher-level interfaces for whatever AER things drivers need, so it's
-> not clear to me that drivers should care about this.
+Add helpers for checking data block ids, and more.
 
-We already have pci_aer_unmask_internal_errors().  It doesn't check
-ownership of the AER Extended Capability but requires the caller to do
-that in advance.  Additionally, the function is only exported to the
-"cxl_core" module.  To be able to use it in the xe driver, the export
-needs to be extended and the AER ownership check needs to be added in
-the function.
+Jani Nikula (6):
+  drm/displayid: add displayid_block_rev() helper for block revision
+  drm/displayid: convert data block ids to enum displayid_data_block_id
+  drm/displayid: add displayid_is_block() for checking data block ids
+  drm/displayid: add displayid_is_cta_block()
+  drm/edid: use displayid_is_block() and displayid_is_cta_block()
+  drm/edid: use container_of_const() to get at the enclosing displayid
+    struct
 
-The xe driver would need a separate pci_aer_downgrade_internal_errors()
-helper to change the severity to Non-Fatal.  This is done to avoid DPC
-triggering on Internal Errors.  Also, when pcie_do_recovery() is called
-by the AER driver, it currently allows an opt-in to a Secondary Bus Reset
-on Non-Fatal Errors, but no opt-out yet on Fatal Errors.  Not all Internal
-Errors require a Secondary Bus Reset, this is decided by the xe driver
-in concert with the hardware and the xe driver votes for or against a
-reset accordingly.
+ drivers/gpu/drm/drm_displayid.c          | 50 +++++++++++++
+ drivers/gpu/drm/drm_displayid_internal.h | 91 ++++++++++++++----------
+ drivers/gpu/drm/drm_edid.c               | 81 +++++++--------------
+ 3 files changed, 130 insertions(+), 92 deletions(-)
 
-Thanks,
 
-Lukas
+base-commit: eefbc0befadd75da090b0768b3ae8c2c9f08fc33
+-- 
+2.47.3
+
