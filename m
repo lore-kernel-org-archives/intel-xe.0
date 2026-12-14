@@ -2,44 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFEA606A33C
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:46:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjakQxzm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E202606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 21:11:43 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C556D10FA74;
-	Mon, 14 Dec 2026 20:46:12 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE25610FA84
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 20:46:06 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 764BC4064D;
- Mon, 14 Dec 2026 20:46:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47BF41F00936;
- Mon, 14 Dec 2026 20:46:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797281166;
- bh=Bt/mg5R4+DaFCmdcNSbkKfA+ZwzlcpmKr3zNFFGBq+I=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=IjakQxzmyYUoJd/8HgbReuA8r8UkZ3AWCkbVytWy43biUJTQOSOx8MDA6cNN1fFLd
- 8LaC5XpEPfe57lu78FXkBSAD/0TzN1MU6XFUMSkA9bphWvYn/qFa9g+ssJrGFRvDwI
- rkq3Z8YfYXcQTpRK1tDnxTsIodhX7EoKoz3ON2QXnikjbhGdTWPIcJbauweegHh5U6
- elDh6ChUNszi3SLDSSrM5HpvEzjhr5iDYBxtBm8Eua3U1/BPp2QSIlemDOVr5d95Uh
- h2v0cGtJlnvfSagfl6cqkQsj6otnkl/HMiUg3nZG2hkZGKwNlxPb3Pq4m4z0+PMdvz
- JQrwAWu8QL/WQ==
-Message-ID: <sashiko-outbox-269455@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 02/13] drm/xe/vsec: Add xe_pmt_read() to read a PMT
- telemetry region
-To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214202805.1739731-17-rodrigo.vivi@intel.com>
-References: <20261214202805.1739731-15-rodrigo.vivi@intel.com>
- <20261214202805.1739731-17-rodrigo.vivi@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id F358810FA38;
+	Mon, 14 Dec 2026 21:11:42 +0000 (UTC)
+Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8131210FA94;
+ Mon, 14 Dec 2026 21:11:41 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4338177602616182567=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:46:05 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Read_the_PMT_tele?=
+ =?utf-8?q?metry_samples_as_defined_per_GUID_=28rev4=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Mon, 14 Dec 2026 21:11:41 -0000
+Message-ID: <179728270151.11684.7502639691389309807@6630a4f26a2b>
+X-Patchwork-Hint: ignore
+References: <20261214202805.1739731-15-rodrigo.vivi@intel.com>
+In-Reply-To: <20261214202805.1739731-15-rodrigo.vivi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,92 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/xe/vsec: xe_pmt_read() drops GUID caching and duplicates
-  FW/lock work
---
+--===============4338177602616182567==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 03c8d4dc8e90c591e5c67a80ecba1c45a602fbe7
-Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
+== Series Details ==
 
-drm/xe/vsec: Add xe_pmt_read() to read a PMT telemetry region
+Series: drm/xe: Read the PMT telemetry samples as defined per GUID (rev4)
+URL   : https://patchwork.freedesktop.org/series/180463/
+State : success
 
-This commit adds xe_pmt_read(), which looks up the PMT GUID for a given
-platform telemetry record from the discovery table and reads samples from
-that region via xe_pmt_telem_read().
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
-> index aa408434c3f2b..48b76b7cf053a 100644
-> --- a/drivers/gpu/drm/xe/xe_vsec.c
-> +++ b/drivers/gpu/drm/xe/xe_vsec.c
+CI Bug Log - changes from xe-6367-a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f_BAT -> xe-pw-180463v4_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -722,6 +725,114 @@ int xe_vsec_get_guid(struct xe_device *xe, u32 *gui=
-d)
+  **SUCCESS**
 
-[ ... ]
+  No regressions found.
 
-> +	if (!xe_pm_runtime_get_if_active(xe))
-> +		return -ENODATA;
-> +
-> +	if (!wait_for_fw(xe)) {
-> +		xe_pm_runtime_put(xe);
-> +		return -ENODATA;
-> +	}
-> +
-> +	scoped_guard(mutex, &xe->pmt.lock) {
-> +		if (xe->info.platform =3D=3D XE_CRESCENTISLAND)
-> +			xe->soc_remapper.set_telem_region(xe, CRI_IDX_TELEM_DISCOVERY);
-> +
-> +		for (i =3D 0; i < disc->num_entries; i++) {
-> +			u32 offset =3D disc->offset +
-> +				     (i * disc->entry_size + PMT_DISC_GUID_DW) * sizeof(u32);
-> +			u32 val =3D xe_mmio_read32(mmio, XE_REG(offset));
+  
 
-[ ... ]
+Participating hosts (13 -> 13)
+------------------------------
 
-> +int xe_pmt_read(struct xe_device *xe, u32 record, u32 offset, u64 *data,=
- u32 count)
-> +{
-> +	u32 guid;
-> +	int ret;
-> +
-> +	ret =3D xe_pmt_get_telem_guid(xe, record, &guid);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return xe_pmt_telem_read(xe->drm.dev, guid, data, offset, count);
-> +}
+  No changes in participating hosts
 
-[Severity: Low]
-Should xe_pmt_read() cache discovered GUIDs instead of running an uncached
-lookup on every read?
 
-xe_pmt_get_telem_guid() and xe_pmt_telem_read() each acquire runtime PM,
-call wait_for_fw(), take xe->pmt.lock, and program the SoC remapper.
-Unlike xe_vsec_get_guid() with xe->pmt.punit_guid_cache, every read
-repeats the discovery MMIO scan and runs wait_for_fw() twice.
+Changes
+-------
 
-On Crescent Island outside survivability mode, wait_for_fw() calls
-xe_sysctrl_is_oobmsm_fw_ready() -> xe_sysctrl_send_command(), which takes
-sc->cmd_lock and sends a synchronous firmware mailbox command, doubling
-mailbox round-trips for every telemetry sample.
+  No changes found
 
-Caching discovered GUIDs per record (or doing the lookup and read under
-one runtime PM, wait_for_fw(), and xe->pmt.lock section) would avoid the
-redundant discovery reads and extra mailbox round-trips.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214202805.1739=
-731-15-rodrigo.vivi@intel.com?part=3D2
+Build changes
+-------------
+
+  * IGT: IGT_9242 -> IGT_9243
+  * Linux: xe-6367-a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f -> xe-pw-180463v4
+
+  IGT_9242: 9242
+  IGT_9243: 9243
+  xe-6367-a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f: a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f
+  xe-pw-180463v4: 180463v4
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v4/index.html
+
+--===============4338177602616182567==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Read the PMT telemetry samples as defined per GUID (rev4)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180463/">https://patchwork.freedesktop.org/series/180463/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v4/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v4/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6367-a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f_BAT -&gt; xe-pw-180463v4_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9242 -&gt; IGT_9243</li>
+<li>Linux: xe-6367-a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f -&gt; xe-pw-180463v4</li>
+</ul>
+<p>IGT_9242: 9242<br />
+  IGT_9243: 9243<br />
+  xe-6367-a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f: a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f<br />
+  xe-pw-180463v4: 180463v4</p>
+
+</body>
+</html>
+
+--===============4338177602616182567==--
