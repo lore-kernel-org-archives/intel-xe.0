@@ -2,157 +2,161 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BD0606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 12:55:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B20606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 12:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WHMBA1p1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l13mbojr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7175010E797;
-	Mon, 14 Dec 2026 12:55:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0127C10E1DB;
- Mon, 14 Dec 2026 12:55:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A077D10E745;
+	Mon, 14 Dec 2026 12:57:19 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 804E210E66A;
+ Mon, 14 Dec 2026 12:57:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797252914; x=1828788914;
- h=message-id:date:subject:to:references:from:in-reply-to:
+ t=1797253034; x=1828789034;
+ h=message-id:date:subject:from:to:references:in-reply-to:
  content-transfer-encoding:mime-version;
- bh=lizwK4SBc8b7A4SXsqEFj63YNNcnSL4aqPBz4d6rkc8=;
- b=WHMBA1p1s6HPW4qOu83zTZKuz7JKAtlPj94eCcUiUSkmfwwXwzBvA4SN
- 4DTkuoss2YsZbHAgbzClT5NnJA55bBubPtJuY+oBOalpL0BRxcXppvz5T
- i5w6uGLIYt/gZx2uKuDRochS/mB25z9FiaqefGdwV/nYzac+0Fvwx9P0s
- nEOpYQw92X5k2SIuk9G4dWipa0treJpXZbYz8OCLLXsbAHKPqpGucEITc
- a9qXrnscFd6ush6wNwlyvX1X4J4h140F53qW8BhMNQlACenYAFH55Q2/K
- 6xP/fK+uxQH/wTJJ1i6MEhAbcv491N9crWFaOUXhht3fur/+Q0FqTEPod g==;
-X-CSE-ConnectionGUID: FVLjIFJZRdG4r3D8ix1IOQ==
-X-CSE-MsgGUID: L68mthFkTVe8sZXaaDctMQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6223454"
+ bh=rfWwZbnxBcG+15YAFZ87wfPDwT27XhOaL0V7WFd2fuo=;
+ b=l13mbojr/EJxVsTlK8N75EiuK2VQVozZZPyxUxGmdYTX/156xKVh0FXv
+ rkfZhoX0GZsFDG81wU0EfsRnJdc+zQmYeYZ5P+xuI/aquLxP3GZTMZHwo
+ Flp8Z0VUUIx+Xf/IUC0pUx5JDfu8hL1eCL9+IJt1QTmGKRrIMIGcWnAgq
+ nci5hkMsPqTRo02EnDjpRGgeO9/YMLnBvEmcgSUqXALgE4qmwLiJpa6wi
+ vSV+45rjQ+amcwRQ9vdWR8S1XOFu7G5is9Rs9yfzNqyKOmzQZmTwBferO
+ 6a94J3mwc2Uy4BUgqmqkAeGEahB0o2MOF9FSwNvpqFktZ/vyCKm8Tovm2 A==;
+X-CSE-ConnectionGUID: Ouq1Bpc/Rg2F0uREgQ9k0g==
+X-CSE-MsgGUID: Fz8NRBBtR/Kh73kmndK22w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6209392"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6223454"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 04:55:13 -0800
-X-CSE-ConnectionGUID: gOu1PdGXQKu3lVrpz/d1Lw==
-X-CSE-MsgGUID: Cgf2xGWOQamNnI5fIjOSVQ==
+   d="scan'208";a="6209392"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 04:57:13 -0800
+X-CSE-ConnectionGUID: 2OCrOIedR5SFhD/20oUkFw==
+X-CSE-MsgGUID: q4/mNtfCQg2Eto2nOnnVmA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16565900"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 04:55:13 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16443738"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 04:57:13 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 04:55:11 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ 15.2.2562.58; Mon, 14 Dec 2026 04:57:11 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 04:55:11 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.29) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 04:57:11 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.34) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 04:55:11 -0800
+ 15.2.2562.58; Mon, 14 Dec 2026 04:57:11 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QzjLDH+iarvXDv10coFyA1iUsZotur2JGRXTaq/WM69v/jX0bl+hokylwv4RLCWc0euCBlNCtu6LbNEkq29J8P5Pi4CMMzd69/FoWrr+1uPRWjXGHq0Z+BVO2ltw25KA+ymTRdulwbYQCfNig2O3bAcz9xK8VzPPdljs4ILFmk2VvOX+KxMpmNUA0PeUugaB7ITfGak4urPkG7u1/sLDajVP7rFLLq6av8cZUM7BZrW0kfh1TQ+VsTsR6U6Zm1yZXhXMdJovq+iYq4ARjSlKI5k88CVNAC73Ps8Ri5vREqyBJ2e855wo+ZZWh13myr3RvY+J360Y3os70qCmLFe3sQ==
+ b=yoWHunW9DaiBRvzTBioxJme5y4xsQjWNvsmT4ezOU4fy6NqJlSbMNTpnSwbs2U1cA4cYTRa52WjQ3/BlBAwTa8bOwJ9bt8fOqNY5VskJQynd9oqa7DUo0AGLvW0YfU1LaYo4VtWSSy16+O1YkPmmSEo2VMPtL798Y9qNdsWNpS7TWo/lwAbMLS2esX0M/vOkt1kxTGRFaAh9Kdg5ONjJRSFjUMj5g2HCw3OivuqeHQ3R0hz1Hg+iOqqY3D1p6kHvog44hi4PXiTtgX0c1Ij0r+M7Vud6Y18wbtnKXa92MsV6MWLkrlnS7JxPc5K3hNX2eD8x35WI2uG4dZi9RA1L7A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lizwK4SBc8b7A4SXsqEFj63YNNcnSL4aqPBz4d6rkc8=;
- b=o+P9gcC5HfSk7/GlEVRBqJ/BlaeAuEQtHqf6a87esUH/DXlX8FeQaIP5JgkXrSPsMpluQbKYfMxNaDoV9WQKoEDoiyOrBU//GDJDatZ106QuAsKcaIL0ZXF4CAN/A096TSgyQx/Nr4KJfZJ5kKGd6USOTAbdKpW5HcVm86XB55sbpiSs8DN+Xi+Y0si94npNeFCpHbulmQ0S6b/51ZjZRo763EzX6Fcg4/gSIyO6LxRQK+hT1awjq1477NKVFAwswlgbwsV1/9QI+zhSYaDIzvPnHHgVMdfNEU5eh00tcEbewrVGpDjSogC1pAOLXyS1OimsCBqybWXVBmgChjFWFA==
+ bh=rfWwZbnxBcG+15YAFZ87wfPDwT27XhOaL0V7WFd2fuo=;
+ b=hZIFCSh9Zx5CxP9QW6OeQubYRfUbr4th/Zxi+DZwW22cgRZhPSiqkchnt5YN+9B9CIph0d3eUe7b4Zz+kYP/NHuBHTFS79n7sug1s3eNjKfPzkS4mDjedt5M0yXc51P4id1CH9aCyco2kSDpSu7Gz34OmfqJAs1cxh2XAqCAuav/WrCXebWZvZGWP4K8nAdBp6Spqg5bmaWbr6QjeAHH452zvYh80vv8D92k2VFbpEyKdPasL13llHjKYjv7L0sgXXOBHFIkSwsP4cyZq/eUCI37dd8S2ULOHkQztMgciBoKF6YFXZ6gDlsLgG52mQSyRW1sLjRqo/WOGXPpyP4T0g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21) by PH3PPF5F1DBD8A7.namprd11.prod.outlook.com
- (2603:10b6:518:1::d26) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:408:40f::21) by PH0PR11MB5029.namprd11.prod.outlook.com
+ (2603:10b6:510:30::15) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 12:55:09 +0000
+ 2026 12:57:07 +0000
 Received: from LV2PR11MB148960.namprd11.prod.outlook.com
  ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
  ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 12:55:09 +0000
-Message-ID: <f7482d34-376a-44ac-b706-ba2ef0f69e13@intel.com>
-Date: Mon, 14 Dec 2026 18:25:02 +0530
+ 12:57:07 +0000
+Message-ID: <5c3b7730-d6a9-4ef4-9360-f399a936b6b9@intel.com>
+Date: Mon, 14 Dec 2026 18:27:01 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 14/18] drm/i915/pipelock: Allow pipelock on Type-C ports
-To: Suraj Kandpal <suraj.kandpal@intel.com>,
- <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
- <20261214050503.1231136-15-suraj.kandpal@intel.com>
-Content-Language: en-US
+Subject: Re: [PATCH v9 13/18] drm/i915/pipelock: Compute pipelock groups for
+ DP tiled displays
 From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
-In-Reply-To: <20261214050503.1231136-15-suraj.kandpal@intel.com>
+To: <sashiko-reviews@lists.linux.dev>, Suraj Kandpal
+ <suraj.kandpal@intel.com>, <intel-gfx@lists.freedesktop.org>,
+ <intel-xe@lists.freedesktop.org>
+References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
+ <20261214050503.1231136-14-suraj.kandpal@intel.com>
+ <sashiko-outbox-267846@kernel.org>
+ <dcce8790-484c-49c0-b1ec-98895e2b62f4@intel.com>
+Content-Language: en-US
+In-Reply-To: <dcce8790-484c-49c0-b1ec-98895e2b62f4@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PNYP287CA0093.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:2b8::9) To LV2PR11MB148960.namprd11.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PNYP287CA0091.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:2b8::11) To LV2PR11MB148960.namprd11.prod.outlook.com
  (2603:10b6:408:40f::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|PH3PPF5F1DBD8A7:EE_
-X-MS-Office365-Filtering-Correlation-Id: 93541cae-ae4b-459e-35f4-08df59e17bb9
+X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|PH0PR11MB5029:EE_
+X-MS-Office365-Filtering-Correlation-Id: c4800a96-9cfa-4017-e20e-08df59e1c2a0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: aYu0/BZIGG/2BgZcm4sMHBhFdLw/Zi3/kr6/EhqCE9J6RboO7N0DPXKBhDwu2In9nXCGaZgq1flX7Uh9OvdqGLBRG9s7kVJz0gSzVVdi8d0kUcu/w10UuB9X0sVf950S6WUOhUCXlho2WiGO0cGunug5AbLrIlJ1rSgak5SYjXHkZs/9ehNVwhx0paBrUC8YHnF890A+pW7FFEtB/lD4zJPmFi+nxea+7Z55Sbh798ao9jJTo6L2Abl4S5Sm44c9YzTICo3UR90fWCXQrvIwatsUzf8ZaB5nIBlaG1L/dx4U2CSWc4KiHFrzRRJ3k5AqZCk5LD7Gi5KDfWuCxvkmOEv/Tb6KSr1ZxspzPZ1a6P2SbbSD266KvZgzKsJD3yNt29hBJ7uTiTOSQbyV5oKGn0PWcRpSfVPUPnoDFizL5JhVEF2TLgKysPyGO1WB3XAjwMrEFq/YbRA7gEkPPq1QgQ0miHwPYTVaRvK8lgl1jBFua6Trn6V2FViJdluz7UNpRQwTMXKXdAGlsEZkrhJgsbqkygga0VXlh4mJjtkNxXHTKsDDiaNmkcWtXi1KBizFKRTyn4a57ORW3buV8xgxLjuPQKghW5DJ7Dkeo5W4ft+MwKRow3uNermg4uwIMYtXsu59aZMYyNO6LHbjc1ZwaigQtS9521iUAFqoievWlTk=
+ ARA:13230040|376014|1800799024|23010399003|366016|4143699003|11063799006|56012099006|5023799004|6133799003|3023799007|22082099003|18002099003|260925021911599003|260925021311599003|260925022911599003|261021123027099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|261022075727099003|261022105027099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 1qWSvKezbxRh6ewOAHBf0GLIzyjpwklrxLII2OQ/FFtqQ9gdP9req516rYn3MFus0JbUY+X73fvX7L1jV7ugC4jBicUKWhW9pG2wM/uSTd3Yp8ynZWWMlomWE62zMKz6tSDVd0FrBopAmlSC6oRnooGsiuSBkNJczEi8hvTeJlr3OfJrta6FGziIK02U2l2jhEqrLF18ydBtA8UVXnBvvWyBj1kDkEUb2Z058Ptjte9SMomQlUGQZOIj0id8M1NgKErfhC2Nek4/I1fSiG+TncuXyX4PKqAcOu1GaYUP3Ju+frYzoLb99zCQv5Zjf6X/gvB8TrP6nza3Q3+gjlF4zLGN7Cq4uxZpwK65rRneB6GLsFv17ZJZUji8dsDTn9WtPIUTrK1i2Yvon2fE7p1XlDb+3vR4/tzEEINDzdNH3GKFwE01Ib4yqTWbiAJB+YJZxXIs5XptO1PF50fE4EEPcnFPSbadOio5OnQAKhcm5zOgOJEVWgTJq5G8TATZdM+RF390wYxnqkJSgTShY0gMQtmHDlpLvW00mWU/VrLQOhkEhobRq+0DMpoXG4Hw5BPw0AqqaulUhK2BYRqbGJ2Nqjvx8Ss0jtBfkjM2wZggIW7fVMkASQDfGMm2Dygme5+eZRClJ1pHHBgNCok5mJ8Pq5DcMjy2YF5OOOuXovs0l3I=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LV2PR11MB148960.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(11063799006)(56012099006)(4143699003);
+ SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(5023799004)(6133799003)(3023799007)(22082099003)(18002099003)(260925021911599003)(260925021311599003)(260925022911599003)(261021123027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b1FMNDcxOUZxTjlhY0lxc1NONkFhSGM3bDMzL3gvY3FDbERqdTlIa3FFRmVn?=
- =?utf-8?B?akozOWFTVWdKNHNUSVpPUFZQSW1zOUpVcGRmUUhYaTVrUGdkcG1Eb3hTY1dR?=
- =?utf-8?B?VWRta0thank2UVRrVE5lR3NGaHppWXFXRGhVaXJyZEhrTGdqVkxlZlRZU2Vp?=
- =?utf-8?B?WmIvamxabjR6NkhNcXdTaEs5UlF6WTdpNnN6eGFTc0VYM244cjVHb0dtRnUz?=
- =?utf-8?B?UXljY1RpVmxwYzdyM0RrNi9Qdk9POFA2N1F2eUVsUzE3ajQ3T2FKYmdlSmdr?=
- =?utf-8?B?R3dnZURPOFAwalpaYktBNmdVU2dYSHFFczhiMDhYMmo5aFVwbXNWMm93dGl3?=
- =?utf-8?B?aDArWDgycjI2SEJlNmhmcEJYWjRLOFp0RFFRcDlvdFBkeEYzNDQ2eHE1Y0c3?=
- =?utf-8?B?eGw5WkgwNTFqKzc0dWlGVHNDcytmdjBVT2ttVUs2SlFRZjJxUVNWYVNWdzJT?=
- =?utf-8?B?RDg2ajNMSkttWU40bEVnMWxNWmZNNENKd21oejVpRUd0WDVHaXNlY2JuOGxn?=
- =?utf-8?B?YkJLaVVmU2JHTkx2NTB4ajVrbjRORWhXT3U1TExvSXUzTUUxc096dy9zZGtt?=
- =?utf-8?B?NnY1UEVSUFk3dGJNVWFWRTI0K21zVlZMQy9YSENwdE5GbHBYRGQrUDBLaHhx?=
- =?utf-8?B?UGpPd0JjS1dYc3g0UzlVdjZmaDZZbTR5Nk9OL2o1M1owUDdremkwNWZzZ1pV?=
- =?utf-8?B?emJqZmZOcEU4by9YWVFoYklWNTlEeE1pOXU3eDZpeUkzeWZIR3lXVkhpc0hj?=
- =?utf-8?B?OGd5VzRLRnlhWmlaclV6OU9NeHViWE1aNU1OM3Bhb1FVY1Jsa1lWOHp1RWcy?=
- =?utf-8?B?aDlOS2dVcFBJM1Fsc2FUMFNvaTVVOXU4REdhMU16dzhCZE91MGVFWmJMb1Vm?=
- =?utf-8?B?QWJuWVFVdkNZb0JXdlVpUkV4RkYzTEF1YkVuTC9uWjdKRmxnb0FaMHdNM1o4?=
- =?utf-8?B?eVlaNFdQTkZDZVBmbHlvUzhTSGZvcjNvZVFFbWhiZS9peUFSTTYrUDJsd1NY?=
- =?utf-8?B?YWZSQkVtcjFHWnpLYUxwVTJYb3BpdTBFM2NJaUlLb09Mbms0NmEwMnRVT2x3?=
- =?utf-8?B?aVE3L1pIMVRNY2ZXY3E0eTZnS0s5RkdJbnZXS0cvNlI1S1lCMC9sL2RpajJi?=
- =?utf-8?B?ckp4WHE3NitFSlBranQrcEdZZEFnZ01UYjdqeS9nK0FVa2FYNjVDNDRpdEFy?=
- =?utf-8?B?OEFONE5JckJ4QVYyWnVER3ZFS05oTFRLUzkrRDJSV3o3OW1ZQVU3TEl3VzVL?=
- =?utf-8?B?VnpXMFo4b1J0NGJzUUcrdjR4Tk9pb011OUowcmdYb0hETFV1WXNCdytETldU?=
- =?utf-8?B?V2Z6RUlNQW5NUHliRGZhNytHQS85Q0kzQUs5QnNxcHcwbGRXM2l1RDJ1U2dW?=
- =?utf-8?B?QmEwZFVsb2RCWDNkYkdHY3ppZzhEV3ZsblA3TGYyYWMvSmpHTG5OSUxuaVU1?=
- =?utf-8?B?blBTaEQ0YlhvUlBrcGZDR0VuRGVxY00vZFcvdExFc3JhcEM0NTl6WXliM29I?=
- =?utf-8?B?MkxiUE15V2xMSjZsWDVnczRBbkQxVytucTBUbGZldnlibjJZUEVURjhmMDFV?=
- =?utf-8?B?d200TEdHcDhrQXV2TGlWekVOTFlqdWJZMTFkTVdpUFQ3RSswb0VvWnkrdU9C?=
- =?utf-8?B?KzlkdUZONnhQcXBLN1Fwb1lQNCtiNHNHRytkU1lxOHE1R09RSUNoV3R5MnFl?=
- =?utf-8?B?RGZCRUZEa2djT25tT29rZVl2QlVqL05sVFg5eXJuK3ZOODlsODlKQUJZcUVW?=
- =?utf-8?B?MTZFSWxNMGIwNzhycWIvRndWTUZFVmZESVBWZ2Yzb1lyd2hXOEoyOEFWeERP?=
- =?utf-8?B?ZGs5NkxUcVBGNW1SWTF2eXVHcForN2RMZHppMnRSU1pKeG1NWmVUYkZZRjNN?=
- =?utf-8?B?MXliY09MVWxudU5kYzVlVG84ejBaSjNNdHVUQTN3RzZuMG5kWU5DUnFtSWpR?=
- =?utf-8?B?TW1lREZ0b1dldXQvUjk0SDlUS0V5TmhEaVdQQzZCeFJJS1FLVUVJTHhDQW02?=
- =?utf-8?B?NTNJMGM4enhwSHErcjRWRzFTbVFqTGF6alZWSStMMEhWQzhNdW9hWWREYU5Y?=
- =?utf-8?B?eTIwNFViV0p0a3F3Z042ZkFlTlR4YVZLRUREWnFnT0FQQXVnVFNVZVZNS25t?=
- =?utf-8?B?Z2dwM1hiWk5EMERENFlncDVPQmxid2FvSmc1NmVhZDErOTlqNVAyNE1OMnN2?=
- =?utf-8?B?YnZLMHROeXdDMktOcVozU01lTUJwSVl4SFRYeGhUTFhWWEowT0VFMkFtWnpO?=
- =?utf-8?B?d3h2YWc0UlcvS3Erd0laSlNWNVhIWlhibFBJNm52U2FFZi90YTNpREc1MndZ?=
- =?utf-8?B?T0xsWUp3K2UzYWo1dnplYkNjWHNrUVU3TjBNbThDTmhVYk10YTA5SFJUaWZ2?=
- =?utf-8?Q?4DHkuZbdLy/haSco=3D?=
-X-Exchange-RoutingPolicyChecked: CrousppS+XHV/0R48UoL4Z01A9m5UhuAtEZpBIJEqtbbVPv7a77Htqw58/EPioYTzpbAf65ZCjKmaQx7C46OLLUCOsgz012++pbWRZd9Ho1CWYigvoDHB0djD0+6eidB7Jrc03sJDgAqZ7fiuSoOKMsgnproE7FiKjeP21oZg3Ne3DjGWRMy+O3zSRswSv25jR/yIy0KVojlbKjMOSeQKM9oovvJNdqK68AEwHMDd0glqS/9lzbJOnTiz5DEDV2Jpb5FcxflJPT/Wu9evqimt4lxDbvKdwd5ST6FkC1z40hhqlEnwAlN2rIfKo7BbdZRSsixDWMEP+q7l8Yl6CDp1g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 93541cae-ae4b-459e-35f4-08df59e17bb9
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UmN6TVhSWk1DNXh6SWVVc0dXczhlNUt0aDZEYlBsd2x3UVFZQWpveDZ4bmNZ?=
+ =?utf-8?B?S1NUbVhSZStHZi9vMWlRZVJMVWpZQW1aTkRjcW9maU80Q3dsRGZ4Tm0ydVZH?=
+ =?utf-8?B?SlZEd3VTRG5DNFhOSWZrMWEzVGN3TVhrd0V6anNJcHlmVk9HNmtTUlhqVC8y?=
+ =?utf-8?B?TTBJWlZwZkZUbmgwT1VTbElaTTB3TW5CTWhpcG9nTVFrY3FnL0dLa0hsVkRM?=
+ =?utf-8?B?aHJuaGJXLzBFN1ZOSEttOFZSTzFtaXNqMFBId1NKZHEveklJVGk0eENPaytP?=
+ =?utf-8?B?SG93azlUcGhlbVpOZGNnZ1Y5K05kUUNNY2UraVc4M0FtekNNODN3SUhBNmtS?=
+ =?utf-8?B?bUtORllnOTdzNWtrRVFadGtSVFlwSmZMVFhhak4rNnAzbmhUSmN6NFFyZUJD?=
+ =?utf-8?B?dDk3LzNJVnE3dUFZMEhBQU1udGp6NFVBektPUUxGZ05OaC9IWndpL1VTVVVZ?=
+ =?utf-8?B?YkdOa0RIM1hLN2kxOS9uVWordDZUTVFya1JJTjc0Y3BFUld4TXZidzN1dHZL?=
+ =?utf-8?B?Z2orZnE0dEhZckR5TTJOcmc1S0tHTzdLYW1UMEZPR0Q5Y2xOVytSV05oRHVL?=
+ =?utf-8?B?UEdhWWJjUWZtL3Z6ZFJGbzd4RHAwT1lOZThzR3RzT0JXU21oODJVUUNMZml3?=
+ =?utf-8?B?ZXMxYkx3VC83SVlIQjc3QllzNDZzT0JtSGhKRUNiTGs2Rjl2SVNtK2pORVVN?=
+ =?utf-8?B?cndEQzJQSHFpK2xJZDBvTGdHYnVWNmVuZ2hiMGd1Y2VJS2pZK25kcW8vUFd0?=
+ =?utf-8?B?RUN5U1NmMWFPVHpmQXJvclJuYi9FZjVmRUltbUlRMDVydjgrY2Z0Mlo3cmli?=
+ =?utf-8?B?cFJ2OWZLbzlBa3VMWGcxeExUeGJvbTR5SFJFYXlXcUYxeUNHZ3NvNUEzWFhh?=
+ =?utf-8?B?WjFTNVpJdlBDNmdzTzMvZ2tmOG15SlpiWUVxSVFiREdjNDh6dDhPY1lEaUZ0?=
+ =?utf-8?B?dXd0ZThybmUwQlZzZTBQbXNrbVRmVDkvQVJqOWdQdjJEdEZqNTh2bmlDM1dZ?=
+ =?utf-8?B?bzA3TnhBWkhmWUFOdHdNRlllNU52emRueEVvOGEzK3p3Z3ZzZHMyVnFFTkFs?=
+ =?utf-8?B?Zzg4Wm4yeUJ3elVOTmEwVFBhQ1ljV29XUUJtVGVrTjVLLy90OUc3amY1eERu?=
+ =?utf-8?B?bUovam5weU5ZNXczcVJSaHlCQmpOUHEzUDBRaXVXeW0zUnVPTU5qS1RZS3RU?=
+ =?utf-8?B?V1JyckZXbXEyM0pXWXozK01kd2ZqdlBkM0NXcVIrVGd5dEpuVTI3Y2Y5bk1I?=
+ =?utf-8?B?QmJlTXpmL21PbXVDSmIzMDAxSmlQbnRXcFl0dzl5WXo2TldXV2h5MWRxeWI3?=
+ =?utf-8?B?WVpqNXU1c1RNTmlNbzhwaWtkM1lmYloyY1I0dGMybDVYVjh2YldXOTZsMllE?=
+ =?utf-8?B?TVRmZTJqelNNa2Y2WThzMEZIVUJ5bEJnRzNDcE1WY0xaY0NxNGhLU05QOFVY?=
+ =?utf-8?B?N2Zob2lqdTREMUpGQnpSZTQ4dVlqUFFtOWJBUjNiWHJOMFBnU3FhcXFvZ2Ir?=
+ =?utf-8?B?aVgreGNNaXdCZVVwNEhhZDJTZ1hKMzZSMXlac1gwZnNLRTUvekVnV1J1YUp6?=
+ =?utf-8?B?KzZscnFnVlRLZnRkM3JrOUp1VjFzL2MrWVZiYUliT2FPY2pxcSt4YmRwQXpJ?=
+ =?utf-8?B?YWpuZUpqNFVQekpyT1k2endiUDltWGE1SFBpcFRjOHorK1RPaEw4QlBYejdD?=
+ =?utf-8?B?WlZYdmhOUmpsVDJMWEszMUFhbjU1VWN2WHREN0wxTGJ0QmgrSG12YkljSVQ1?=
+ =?utf-8?B?MVYreUlYcWF1TlMzdEYwWmZhUm5vM0RKSFhseTNwcFlHd282VGtHUGVqalVj?=
+ =?utf-8?B?blZxY1VrR29DdE1WaTVRSnNpQmQ1RFJVZnhLcnUyQWdiejdPTGtKSEJuVEhG?=
+ =?utf-8?B?M1grbDZyVDkvMng4b0o0L2l6Um1ibFRGNFhnS0MyalUwTnFyRWxRdVBUUGYy?=
+ =?utf-8?B?N2VXdWJUZGoyR2JRVWhkVVJoUHRob3ZqYTIyTEFyM29EV2pHbHp4VjYwaktP?=
+ =?utf-8?B?Um01OGlGaEJ0U2s0L1JGRXhQbEswWkpjRWp1NkRsZmJtOU41OER0R3RCN0tK?=
+ =?utf-8?B?M3ZOaGRCZG9zWDBjYkhCMlNQWGEvRno1QkUzQ3kralRvYjNiczEzSHdaMVFw?=
+ =?utf-8?B?dkF4L2taSHlEQjRRUW05c1BMeU51VUIrMlc4UHlLNy84OW5JTEQ5YXFaVGty?=
+ =?utf-8?B?bXZmQjZZaHBneTZkc0ZJN3huVzFLL1dGb3lXUVZwZWV0aFdwdWt1OWxuRWxD?=
+ =?utf-8?B?NC9vakRZRFM3TVRKNUo4T01Zb05YL0tYVEJpd25ocUgvbXFpTnVLRE9MZDYr?=
+ =?utf-8?B?d1hqOTRGWWdVRGIyd05oYjNadzlyQitTS3JyenE3c1drNGdLT1V5cmxBdmF4?=
+ =?utf-8?Q?NPsQ7CkWX87DZcmM=3D?=
+X-Exchange-RoutingPolicyChecked: HeywROHqTQReFgV1OID+s5P78K9jOCKdIX8W3GUSKEGFxAQB3hXFl0lEQGTNg2t37mlw/2XMUD6XUcDPv+sOtH8zVYk+eFV+5S/1gmQeoRXJIblCoGqRYnFZT2bSTe12MQrwnQXS1HJU+em8KiTELl3EoTh3qdX4ncENXytHK1mVWgs9nCGHMLrCCU9g3l5bFmqH1WK52SgFfzYf/IT8NJJFohHkzguSn3hFdyzQ/XTiQsZJhuEKWAXaM+RrPF5xG4/HGsb95OOS3YQTpRYXmgehSqtbdlrFB5IJtN32ZpPR/HmJoIa171EqqelfowFbHhK524sDj0lEmPYZt5uMyA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c4800a96-9cfa-4017-e20e-08df59e1c2a0
 X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:55:09.1152 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:57:07.8628 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: c9gYujusgkuHCT8RCdZnGZirhYAYJmBpo0NMGyuqxMFRy3hHD5+pMrJUWnkAgGc5KOZt/oNSzHd9MJEkC6ICWjFoqlivGwJPfINKMePt0Vk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF5F1DBD8A7
+X-MS-Exchange-CrossTenant-UserPrincipalName: mh0wU+rlb5Wrv3NyVPZkoCiPfr4ezC8+ME715IrBtVMhqFl83darhreHQ9BlifgL1HmnUDKnitisvbGMtV/E5gOkzi3w9ipkVhAjpCU7wyA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5029
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -173,185 +177,190 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On 12/14/2026 10:35 AM, Suraj Kandpal wrote:
-> A tile on a Type-C port in TBT alt mode runs off the TBT PLL, while a
-> tile in DP alt or legacy mode runs off its own port PLL, so the tiles
-> of a pipelock group have to be in the same TBT alt mode.
-> The mode used is the target mode from the HPD live status, read with
-> the Type-C port lock held, without touching the PHY, so atomic check
-> doesn't connect an idle PHY. The mode is stored for each tile, so the
-> group check doesn't depend on when it runs.
-> The PLL state is compared using the port PLL the tile will run off.
-> The active one is only provisional at this point, and a Type-C port
-> that used the TBT PLL before still has the TBT PLL state there, which
-> would match any other PLL state.
+On 12/14/2026 6:10 PM, Nautiyal, Ankit K wrote:
 >
-> Bspec: 73521
-> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-> ---
-> v8 -> v9:
-> - New patch, split out of "Compute pipelock groups for DP tiled displays" (Ankit)
-> - Read the Type-C target mode with only the TC lock held, without touching the PHY (Ankit)
-> - Add a TODO that the Type-C mode is only checked at atomic check time (Ankit)
+> On 12/14/2026 11:03 AM, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [Medium] drm/i915: one-shot pipelock allows LRR fastsets that break
+>>    tile sync
+>> - [Medium] drm/i915/pipelock: non-modeset sibling tiles desync pipelock
+>>    groups
+>> -- 
+>>
+>> commit a678fc1b4243852607552500acb57498559cf4c4
+>> Author: Suraj Kandpal <suraj.kandpal@intel.com>
+>>
+>> drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+>>
+>> This commit enables pipelock sync group computation for tiled DP 
+>> displays
+>> in intel_ddi_port_sync_transcoder_mask() and 
+>> intel_ddi_compute_config_late(),
+>> and adds helpers in intel_pipelock.c to check tile compatibility and 
+>> compute
+>> the timing generator start delay and per-frame sync mode.
+>>
+>>> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c 
+>>> b/drivers/gpu/drm/i915/display/intel_ddi.c
+>>> index a4831f2d5f161..8fdfea85f5ceb 100644
+>>> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
+>>> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+>> [ ... ]
+>>
+>>> @@ -4677,7 +4678,7 @@ intel_ddi_port_sync_transcoder_mask(struct 
+>>> intel_atomic_state *state,
+>>>        * From, xe3lpd onwards we have defeatured this with reference to
+>>>        * Wa_16024710867
+>>>        */
+>>> -    if (!HAS_PORT_SYNC(display))
+>>> +    if (!HAS_PORT_SYNC(display) && !HAS_PIPELOCK(display))
+>>>           return 0;
+>>>         if (!intel_crtc_has_type(ref_crtc_state, INTEL_OUTPUT_DP))
+>>> @@ -4699,9 +4700,18 @@ intel_ddi_port_sync_transcoder_mask(struct 
+>>> intel_atomic_state *state,
+>>>           if (!crtcs_port_sync_compatible(ref_crtc_state,
+>>>                           crtc_state))
+>>>               continue;
+>>> +
+>>> +        if (HAS_PIPELOCK(display) &&
+>>> +            (!intel_pipelock_possible(crtc_state, 
+>>> to_intel_connector(connector)) ||
+>>> +             !intel_pipelock_compatible(ref_crtc_state, crtc_state)))
+>>> +            continue;
+>>> +
+>>>           transcoder_mask |= BIT(crtc_state->cpu_transcoder);
+>>>       }
+>> [Severity: Medium]
+>> Can a non-modesetting sibling tile end up desynchronized from its 
+>> pipelock
+>> group here?
+>>
+>> When a DP tiled display uses DP tunneling, 
+>> __intel_link_bw_reduce_bpp() can
+>> force a modeset on a single tile pipe via 
+>> intel_modeset_pipes_in_mask_early()
+>> without pulling in the sibling tile or its connector.  If the two 
+>> tiles are
+>> already pipelocked and Pipe A drops out of the sync group at a lower 
+>> bpp,
+>> Pipe B skips intel_modeset_pipe_config_late() and keeps its stale
+>> sync_primary_transcoder.  Later in intel_atomic_check(), Pipe B is 
+>> flagged
+>> for a modeset without its connector in the atomic state, so
+>> hsw_crtc_get_dpll() -> intel_get_crtc_new_encoder() returns NULL and
+>> mtl_get_dplls() -> intel_encoder_is_tc() hits a NULL pointer 
+>> dereference.
+>>
+>> Similarly, if a non-modesetting sibling's connector is in the atomic 
+>> state
+>> (for instance via intel_dp_tunnel_atomic_add_group_state()),
+>> intel_ddi_port_sync_transcoder_mask() still includes it in 
+>> transcoder_mask
+>> even though intel_atomic_check_config() skips recomputing its 
+>> pipelock, sync
+>> mask, and PSR/Panel Replay/LOBF state, leaving the tiles out of sync and
+>> triggering a state readout mismatch on sync_secondaries_mask.
+>>
+>> Should intel_modeset_pipes_in_mask_early() pull in sibling tile CRTCs 
+>> and
+>> connectors, or should intel_ddi_port_sync_transcoder_mask() skip
+>> non-modesetting CRTCs?
 >
->   drivers/gpu/drm/i915/display/intel_ddi.c      |  9 +++++++
->   .../drm/i915/display/intel_display_types.h    |  5 +++-
->   drivers/gpu/drm/i915/display/intel_pipelock.c | 27 ++++++++++++-------
->   drivers/gpu/drm/i915/display/intel_tc.c       | 23 ++++++++++++++++
->   drivers/gpu/drm/i915/display/intel_tc.h       |  1 +
->   5 files changed, 54 insertions(+), 11 deletions(-)
+> As mentioned in V8, the underlying issue, 
+> intel_modeset_pipes_in_mask_early() not pulling in the tile/sync group 
+> siblings, is a pre-existing port sync limitation, not introduced by 
+> pipelock.
 >
-> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
-> index 8fdfea85f5ce..df983df7f420 100644
-> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-> @@ -4608,6 +4608,15 @@ static int intel_ddi_compute_config(struct intel_atomic_state *state,
->   	if (ret)
->   		return ret;
->   
-> +	/*
-> +	 * TODO: The Type-C mode is only checked at atomic check time, so if it
-> +	 * changes before the link is enabled, the tiles could briefly end up
-> +	 * on different PLLs.
-> +	 */
-> +	if (intel_pipelock_connector_possible(to_intel_connector(conn_state->connector)))
-> +		pipe_config->pipelock.tbt_alt_mode =
-> +			intel_tc_port_link_in_tbt_alt_mode(enc_to_dig_port(encoder));
+>
+>>
+>> [ ... ]
+>>
+>>> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c 
+>>> b/drivers/gpu/drm/i915/display/intel_pipelock.c
+>>> index 4f8facffc0605..a2d5394e22508 100644
+>>> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+>>> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
+>> [ ... ]
+>>
+>>> +    if (crtc_state->vrr.enable && 
+>>> !pipelock_per_frame_sync(crtc_state)) {
+>>> +        drm_dbg_kms(display->drm,
+>>> +                "[CONNECTOR:%d:%s] No pipelock, start delay too 
+>>> long for VRR\n",
+>>> +                connector->base.base.id, connector->base.name);
+>>> +        return false;
+>>> +    }
+>> [ ... ]
+>>
+>>> +void intel_pipelock_compute_config(struct intel_crtc_state 
+>>> *crtc_state)
+>>> +{
+>>> +    if (crtc_state->sync_primary_transcoder == INVALID_TRANSCODER)
+>>> +        return;
+>>> +
+>>> +    crtc_state->pipelock.enable = true;
+>>> +    crtc_state->pipelock.tg_start_delay = 
+>>> pipelock_tg_start_delay(crtc_state);
+>>> +    crtc_state->pipelock.per_frame_sync = 
+>>> pipelock_per_frame_sync(crtc_state);
+>>> +}
+>> [Severity: Medium]
+>> Can a seamless LRR fastset permanently desynchronize a one-shot 
+>> pipelocked
+>> display?
+>>
+>> intel_pipelock_possible() only rejects dynamic VRR 
+>> (crtc_state->vrr.enable)
+>> when per-frame sync is unavailable, so a VRR-capable tiled DP display in
+>> fixed refresh-rate mode (vrr.in_range true, vrr.enable false) still 
+>> forms a
+>> one-shot pipelock group while intel_vrr_compute_config() leaves 
+>> update_lrr
+>> enabled.
+>>
+>> When userspace changes refresh rate via vtotal within the VRR range, 
+>> both
+>> tiles pass intel_crtc_check_fastset() and skl_commit_modeset_enables()
+>> applies intel_pipe_fastset() -> intel_set_transcoder_timings_lrr() to 
+>> each
+>> CRTC in separate vblank-evaded updates.  If a vblank falls between 
+>> the two
+>> commits, one transcoder switches to the new vtotal a frame earlier 
+>> than the
+>> other; without per_frame_sync, the secondary timing generator never 
+>> re-locks
+>> until a full modeset.
+>>
+>> Clearing update_lrr on both primary and secondary CRTCs in a pipelock 
+>> group
+>> when !pipelock_per_frame_sync(crtc_state) would force a full modeset and
+>> keep the tiles synchronized.
+>
+>
+> I agree. update_lrr is set in intel_vrr_compute_config() whenever the 
+> mode is within the VRR range. With pipelock, let's avoid LRR altogether.
+>
+> set update_lrr = false for both the primary and the secondaries when 
+> the CRTC is in a pipelock group. So seamless Refresh rate switch will 
+> be blocked for pipe lock for now.
+>
+> Although, with per frame sync LRR could be allowed, but I think that 
+> needs further validation.
+>
+> With that addressed:
+>
+> Reviewed-by: Ankit Nautiyal ankit.k.nautiyal@intel.com
 
-Sashiko has some comments here, but IMO this is more of a theoretical case.
 
-The TC mode changing before pre_pll_enable() would need something like a 
-replug, and in case of a hotplug event the next modeset recomputes the 
-group and recovers.
-
-So I think the TODO is enough here.
+missed the brackets:
 
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 
 
-> +
->   	if (display->platform.haswell && crtc->pipe == PIPE_A &&
->   	    pipe_config->cpu_transcoder == TRANSCODER_EDP)
->   		pipe_config->pfit.force_thru =
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-> index 5ecd5f1154f4..1700c0d604c3 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_types.h
-> +++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-> @@ -1395,8 +1395,11 @@ struct intel_crtc_state {
->   	/* Bitmask of secondary transcoders synced to this one */
->   	u16 sync_secondaries_mask;
->   
-> -	/* Only valid on a pipelock secondary */
->   	struct {
-> +		/* Valid on every tile that can be pipelocked */
-> +		bool tbt_alt_mode;
-> +
-> +		/* Only valid on a pipelock secondary */
->   		bool enable;
->   		u16 tg_start_delay;
->   		bool per_frame_sync;
-> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/drm/i915/display/intel_pipelock.c
-> index a2d5394e2250..249817f33ac7 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-> @@ -116,13 +116,6 @@ bool intel_pipelock_possible(const struct intel_crtc_state *crtc_state,
->   	if (!intel_pipelock_connector_possible(connector))
->   		return false;
->   
-> -	if (intel_encoder_is_tc(&dp_to_dig_port(intel_dp)->base)) {
-> -		drm_dbg_kms(display->drm,
-> -			    "[CONNECTOR:%d:%s] No pipelock on a Type-C port\n",
-> -			    connector->base.base.id, connector->base.name);
-> -		return false;
-> -	}
-> -
->   	if (drm_dp_is_branch(intel_dp->dpcd) && intel_dp_has_hdmi_sink(intel_dp)) {
->   		drm_dbg_kms(display->drm,
->   			    "[CONNECTOR:%d:%s] No pipelock behind an HDMI converter\n",
-> @@ -140,6 +133,19 @@ bool intel_pipelock_possible(const struct intel_crtc_state *crtc_state,
->   	return true;
->   }
->   
-> +static const struct intel_dpll_hw_state *
-> +pipelock_dpll_hw_state(const struct intel_crtc_state *crtc_state)
-> +{
-> +	struct intel_atomic_state *state = to_intel_atomic_state(crtc_state->uapi.state);
-> +	struct intel_encoder *encoder = intel_get_crtc_new_encoder(state, crtc_state);
-> +	enum icl_port_dpll_id port_dpll_id = ICL_PORT_DPLL_DEFAULT;
-> +
-> +	if (intel_encoder_is_tc(encoder) && !crtc_state->pipelock.tbt_alt_mode)
-> +		port_dpll_id = ICL_PORT_DPLL_MG_PHY;
-> +
-> +	return &crtc_state->icl_port_dplls[port_dpll_id].hw_state;
-> +}
-> +
->   bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
->   			       const struct intel_crtc_state *crtc_state2)
->   {
-> @@ -152,7 +158,8 @@ bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
->   	 * link. Enable it on all the tiles if one of them needs it, instead
->   	 * of not locking tiles that differ.
->   	 */
-> -	return crtc_state1->dsc.compression_enable == crtc_state2->dsc.compression_enable &&
-> +	return crtc_state1->pipelock.tbt_alt_mode == crtc_state2->pipelock.tbt_alt_mode &&
-> +		crtc_state1->dsc.compression_enable == crtc_state2->dsc.compression_enable &&
->   		crtc_state1->pipe_bpp == crtc_state2->pipe_bpp &&
->   		crtc_state1->set_context_latency == crtc_state2->set_context_latency &&
->   		crtc_state1->vrr.enable == crtc_state2->vrr.enable &&
-> @@ -162,8 +169,8 @@ bool intel_pipelock_compatible(const struct intel_crtc_state *crtc_state1,
->   		crtc_state1->vrr.guardband == crtc_state2->vrr.guardband &&
->   		(crtc_state1->infoframes.enable & infoframes_mask) ==
->   		(crtc_state2->infoframes.enable & infoframes_mask) &&
-> -		intel_dpll_compare_hw_state(display, &crtc_state1->dpll_hw_state,
-> -					    &crtc_state2->dpll_hw_state);
-> +		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state1),
-> +					    pipelock_dpll_hw_state(crtc_state2));
->   }
->   
->   bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state)
-> diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
-> index f878494bcb38..4cdfe180b3ad 100644
-> --- a/drivers/gpu/drm/i915/display/intel_tc.c
-> +++ b/drivers/gpu/drm/i915/display/intel_tc.c
-> @@ -1936,6 +1936,29 @@ void intel_tc_port_unlock(struct intel_digital_port *dig_port)
->   	mutex_unlock(&tc->lock);
->   }
->   
-> +/**
-> + * intel_tc_port_link_in_tbt_alt_mode - check if a link on the port would use TBT-alt mode
-> + * @dig_port: digital port
-> + *
-> + * Unlike intel_tc_port_in_tbt_alt_mode() this returns the mode a link enabled
-> + * now would use: the target mode from the HPD live status. The PHY isn't
-> + * touched, so this can be used from atomic check.
-> + */
-> +bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_port)
-> +{
-> +	struct intel_tc_port *tc = to_tc_port(dig_port);
-> +	enum tc_port_mode mode;
-> +
-> +	if (!intel_encoder_is_tc(&dig_port->base))
-> +		return false;
-> +
-> +	mutex_lock(&tc->lock);
-> +	mode = tc_phy_get_target_mode(tc);
-> +	mutex_unlock(&tc->lock);
-> +
-> +	return mode == TC_PORT_TBT_ALT;
-> +}
-> +
->   bool intel_tc_port_ref_held(struct intel_digital_port *dig_port)
->   {
->   	struct intel_tc_port *tc = to_tc_port(dig_port);
-> diff --git a/drivers/gpu/drm/i915/display/intel_tc.h b/drivers/gpu/drm/i915/display/intel_tc.h
-> index 6719aea5bd58..66293b8b2f4c 100644
-> --- a/drivers/gpu/drm/i915/display/intel_tc.h
-> +++ b/drivers/gpu/drm/i915/display/intel_tc.h
-> @@ -83,6 +83,7 @@ enum intel_tc_pin_assignment {            /* Lanes (a)   Signal/   Cable   Notes
->   };
->   
->   bool intel_tc_port_in_tbt_alt_mode(struct intel_digital_port *dig_port);
-> +bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_port);
->   bool intel_tc_port_in_dp_alt_mode(struct intel_digital_port *dig_port);
->   bool intel_tc_port_in_legacy_mode(struct intel_digital_port *dig_port);
->   bool intel_tc_port_handles_hpd_glitches(struct intel_digital_port *dig_port);
+>
+> Regards,
+>
+> Ankit
+>
+>>
