@@ -2,28 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B9606A330
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03403606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:32:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEsY4XjX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A9D7210E508;
-	Mon, 14 Dec 2026 08:31:52 +0000 (UTC)
-Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4ED1710E11B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BBD7810E11B;
+	Mon, 14 Dec 2026 08:31:59 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D67CE10F326
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:31:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 297B5600D1;
  Mon, 14 Dec 2026 08:31:52 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============2819022335833868109=="
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D871F01569;
+ Mon, 14 Dec 2026 08:31:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797237111;
+ bh=mNoHBVjb63WcOGRt9x3AL+nobY/v87xwvrNMYIV8Uj4=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=oEsY4XjXTWTIIhrYYf8G5+LBEIJdTTlNe2M5PEA5eylknxquFuA4+RdVbxAVMFybS
+ 1pnDgyF2YidKn6JXAycBw77+uKBCZ9ARAiHPR0Ks7Lw/mw7p4/8axb/1IYBpyqWr1b
+ 3zYS2P72ViHc1CbCZO66H16BDFVMKrhPpkKacoX9V6HvNDMWcHE/nURCnL9419XhRW
+ EfIC3ckfSSByvjKyYgv0z6aCb6mKta1n2gRAaud70JtgIuPOds1iJk3Tqq2i8aOGCM
+ sWNs3GF1/+V5OzMshoJWXg4mlxi4pwjVcB1MH38rM2BxuDZMLYFq/GPFFVfhOq6IMo
+ qr340s8x42/yw==
+Message-ID: <sashiko-outbox-268113@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] drm/xe/guc_pc: Clamp the minimum frequency to RP0
+To: "Balasubramani Vivekanandan" <balasubramani.vivekanandan@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261214083146.2454582-8-balasubramani.vivekanandan@intel.com>
+References: <20261214083146.2454582-5-balasubramani.vivekanandan@intel.com>
+ <20261214083146.2454582-8-balasubramani.vivekanandan@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/guc=3A_Fix_suspend_w?=
- =?utf-8?q?ait_racing_a_GT_reset?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Shuicheng Lin" <shuicheng.lin@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 08:31:52 -0000
-Message-ID: <179723711231.5458.827852925911622668@6630a4f26a2b>
-X-Patchwork-Hint: ignore
-References: <cover.1797228394.git.shuicheng.lin@intel.com>
-In-Reply-To: <cover.1797228394.git.shuicheng.lin@intel.com>
+Date: Mon, 14 Dec 2026 08:31:51 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,114 +49,83 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2819022335833868109==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/xe/guc_pc: Fixes trailer cites unrelated xe_pci.c commit
+- [Low] drm/xe/guc_pc: unconditional xe_gt_info() log spam in
+  pc_adjust_freq_bounds()
+--
 
-== Series Details ==
+commit c9f286161be5fffab45e3b1282edbe0218d3cdbd
+Author: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
 
-Series: drm/xe/guc: Fix suspend wait racing a GT reset
-URL   : https://patchwork.freedesktop.org/series/181425/
-State : success
+> drm/xe/guc_pc: Clamp the minimum frequency to RP0
+>
+> CRI and BMG platforms set the minimum frequency to BMG_MIN_FREQ. The
+> fused RP0 can be lower than BMG_MIN_FREQ. In that case, pc_set_min_freq
+> fails to set the frequency to BMG_MIN_FREQ leading to driver load
+> failure.
+> Clamp the minimum frequency to RP0.
+>
+> Fixes: 0305271b007d3 ("drm/xe/cri: Drop force_probe requirement")
+> Signed-off-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@int=
+el.com>
+> Reviewed-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
 
-== Summary ==
+[Severity: Low]
+Does the Fixes tag point to the right commit?  0305271b007d ("drm/xe/cri:
+Drop force_probe requirement") only removed .require_force_probe in
+xe_pci.c (and uses a 13-character hash), so stable backport tooling would
+miss kernels carrying the unclamped BMG_MIN_FREQ logic.
 
-CI Bug Log - changes from xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f_BAT -> xe-pw-181425v1_BAT
-====================================================
+The unclamped BMG_MIN_FREQ floor in pc_adjust_freq_bounds() came from
+bdde16c9ac5c ("drm/xe/bmg: Update Wa_14022085890") and d0672008cde3
+("drm/xe: Set GT rp min frequency as 1.2GHz default for BMG/CRI").  Should
+the Fixes tags reference those commits instead?
 
-Summary
--------
+> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_p=
+c.c
+> index 77defd820dde1..9637528a297ad 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
+> @@ -944,8 +944,14 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *p=
+c)
+>  	 * we aren't expecting high power output across board
+>  	 *
+>  	 */
+> -	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
+> -		min_freq =3D BMG_MIN_FREQ;
+> +	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ) {
+> +		min_freq =3D min(BMG_MIN_FREQ, pc->rp0_freq);
+> +
+> +		if (pc->rp0_freq < BMG_MIN_FREQ)
+> +			xe_gt_info(pc_to_gt(pc),
+> +				   "Minimum frequency is clamped by RP0 to %u MHz\n",
+> +				   pc->rp0_freq);
+> +	}
 
-  **SUCCESS**
+[Severity: Low]
+Will this xe_gt_info() spam dmesg on every D3cold runtime PM resume?
 
-  No regressions found.
+When fused pc->rp0_freq is below BMG_MIN_FREQ, min_freq is already capped
+at pc->rp0_freq, so this logs on every pc_adjust_freq_bounds() call via
+xe_pm_runtime_resume() -> xe_gt_resume() -> do_gt_restart() ->
+xe_uc_load_hw() -> xe_guc_pc_start() -> pc_init_freqs().
 
-  
+It also runs before pc_adjust_requested_freq(), logging even when min_freq
+is unchanged or overridden by pc->user_requested_min.  Using xe_gt_dbg()
+(matching xe_gt_resume() and the v2 changelog) or logging once per GT would
+avoid the repeated info messages.
 
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * IGT: IGT_9239 -> IGT_9240
-  * Linux: xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f -> xe-pw-181425v1
-
-  IGT_9239: 9239
-  IGT_9240: 9240
-  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f
-  xe-pw-181425v1: 181425v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181425v1/index.html
-
---===============2819022335833868109==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/guc: Fix suspend wait racing a GT reset</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181425/">https://patchwork.freedesktop.org/series/181425/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181425v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181425v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f_BAT -&gt; xe-pw-181425v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9239 -&gt; IGT_9240</li>
-<li>Linux: xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f -&gt; xe-pw-181425v1</li>
-</ul>
-<p>IGT_9239: 9239<br />
-  IGT_9240: 9240<br />
-  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f<br />
-  xe-pw-181425v1: 181425v1</p>
-
-</body>
-</html>
-
---===============2819022335833868109==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214083146.2454=
+582-5-balasubramani.vivekanandan@intel.com?part=3D3
