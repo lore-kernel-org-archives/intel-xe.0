@@ -2,60 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193EA606A32C
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 09:45:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a+9/AEkc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B707606A682
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 09:54:29 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D57F210E221;
-	Mon, 14 Dec 2026 09:44:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6126310E221
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 09:44:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797241488; x=1828777488;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=3ObRd3Jwx08PDtxneqhu6jv1Ogala5s8zk7T7r5//QI=;
- b=a+9/AEkccg7pm2x+HUZD43LA1cscjiO6X3IibApOEnm1A8OJHf+WZfH9
- 5QjMOFDt6Z5syKgzSY1X0V2Sokp75EYEClva//QTM8ooPRsWS2gF5RKY6
- ebNR8xKBOTaU3EpmxKexNoUFkHuV0l3By+WGx+4zBDceqd/vBy8sY/wCx
- Vfc2x8U2v8pOYdCET3amDG7qoFQw1NvbvZOnIZVbfiwT8oWC6zYwo2BvQ
- LEQ8xQpYKWG6gLluesLJ8VNPcJ/IaIh8CRbJqqgDc7uWGJSFzXO8CSB5W
- T6Q5iegxc+nA7RUDUlCG0M/Z+MQ6cXopPvb6MeJ3cp7ZxnbZd34WlKmS0 g==;
-X-CSE-ConnectionGUID: pf6j/VKxQZeEAgtrapZKQw==
-X-CSE-MsgGUID: OSs7dx+OS5mU1A4orhvAjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6182291"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6182291"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 01:44:48 -0800
-X-CSE-ConnectionGUID: NPGXtZLrSvuB3RRSncCQuQ==
-X-CSE-MsgGUID: pkinCtPNR6OJU4IijisooQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16612424"
-Received: from dev-417.igk.intel.com (HELO dev-417) ([10.91.214.181])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 01:44:42 -0800
-Date: Mon, 14 Dec 2026 10:44:35 +0100
-From: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v1 1/1] drm/i915/buf_trans: fix NVL's default buf trans
- table for edp
-Message-ID: <d2hanjppyl6xsyc4qli5bc46q247wj24xqjd3ggs3mdsu5ahq6@xmivv57ier2q>
-References: <20261210103114.2557047-1-michal.grzelak@linux.intel.com>
- <20261210103114.2557047-2-michal.grzelak@linux.intel.com>
- <sashiko-outbox-260824@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0FADA10E236;
+	Mon, 14 Dec 2026 09:54:29 +0000 (UTC)
+Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C0A5310E236;
+ Mon, 14 Dec 2026 09:54:27 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8155168867269484447=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-260824@kernel.org>
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Fix_min_frequency_setting_w?=
+ =?utf-8?q?ith_smaller_rp0_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Balasubramani Vivekanandan" <balasubramani.vivekanandan@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Mon, 14 Dec 2026 09:54:27 -0000
+Message-ID: <179724206778.5882.8652675400289924253@6630a4f26a2b>
+X-Patchwork-Hint: ignore
+References: <20261214083146.2454582-5-balasubramani.vivekanandan@intel.com>
+In-Reply-To: <20261214083146.2454582-5-balasubramani.vivekanandan@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,61 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 10:39:43AM GMT, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/i915/display: inverted use_edp_low_vswing() in
->   xe3plpd_get_lt_buf_trans()
-> --
-> 
-> commit 581b767871abe87e5711630fe370118a2cc842aa
-> Author: Michał Grzelak <michal.grzelak@linux.intel.com>
-> 
-> drm/i915/buf_trans: fix NVL's default buf trans table for edp
-> 
-> This commit updates xe3plpd_get_lt_buf_trans() to restrict the eDP buffer
-> translation table to link rates below HBR3 and based on the panel's VBT
-> vswing setting, falling back to the DP1.4 table otherwise.
-> 
-> > diff --git a/drivers/gpu/drm/i915/display/intel_ddi_buf_trans.c b/drivers/gpu/drm/i915/display/intel_ddi_buf_trans.c
-> > index cc5912178d9cd..3cba97fdc50b6 100644
-> > --- a/drivers/gpu/drm/i915/display/intel_ddi_buf_trans.c
-> > +++ b/drivers/gpu/drm/i915/display/intel_ddi_buf_trans.c
-> > @@ -1778,7 +1778,8 @@ xe3plpd_get_lt_buf_trans(struct intel_encoder *encoder,
-> >  {
-> >  	if (intel_crtc_has_dp_encoder(crtc_state) && intel_dp_is_uhbr(crtc_state))
-> >  		return intel_get_buf_trans(&xe3plpd_lt_trans_uhbr, n_entries);
-> > -	else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP))
-> > +	else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP) &&
-> > +		 !use_edp_low_vswing(encoder) && crtc_state->port_clock < 810000)
-> >  		return intel_get_buf_trans(&xe3plpd_lt_trans_edp, n_entries);
-> >  	else
-> >  		return intel_get_buf_trans(&xe3plpd_lt_trans_dp14, n_entries);
-> 
-> [Severity: High]
-> Is the !use_edp_low_vswing(encoder) check inverted?
-> 
-> use_edp_low_vswing() returns connector->panel.vbt.edp.low_vswing, which is
-> true when low vswing is requested and false for high/default vswing,
-> matching the other platform helpers in this file.
-> 
-> With the negation, eDP panels below HBR3 that request high vswing still
-> select the low-vswing xe3plpd_lt_trans_edp table, while panels requesting
-> low vswing get the higher-vswing xe3plpd_lt_trans_dp14 table.
+--===============8155168867269484447==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Yes, it is inverted. Need to correct it.
+== Series Details ==
 
-BR,
-Michał
+Series: Fix min frequency setting with smaller rp0 (rev2)
+URL   : https://patchwork.freedesktop.org/series/181275/
+State : success
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210103114.2557047-1-michal.grzelak@linux.intel.com?part=1
+== Summary ==
+
+CI Bug Log - changes from xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f_BAT -> xe-pw-181275v2_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9239 -> IGT_9240
+  * Linux: xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f -> xe-pw-181275v2
+
+  IGT_9239: 9239
+  IGT_9240: 9240
+  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f
+  xe-pw-181275v2: 181275v2
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181275v2/index.html
+
+--===============8155168867269484447==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Fix min frequency setting with smaller rp0 (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181275/">https://patchwork.freedesktop.org/series/181275/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181275v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181275v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f_BAT -&gt; xe-pw-181275v2_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9239 -&gt; IGT_9240</li>
+<li>Linux: xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f -&gt; xe-pw-181275v2</li>
+</ul>
+<p>IGT_9239: 9239<br />
+  IGT_9240: 9240<br />
+  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f<br />
+  xe-pw-181275v2: 181275v2</p>
+
+</body>
+</html>
+
+--===============8155168867269484447==--
