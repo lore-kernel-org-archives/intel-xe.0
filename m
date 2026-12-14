@@ -2,61 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E3E606A327
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 07:50:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=macCqIuF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E015F606A32D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 07:54:23 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2910E10F2D4;
-	Mon, 14 Dec 2026 07:50:05 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 332D710F2CD
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 07:49:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797234593; x=1828770593;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=sxGFms+oBv1jv5mQwdN1yhqPR2Y2wsXDwJJAQuZwuKk=;
- b=macCqIuFYAqINtmLvetFwkSMmxl+STCFg+Wo5mLssB0hT6Me1iN38oNU
- c1eRUWAoDAvcr8rHbIDnfAxJ7mA+/S6fWbAmdjQBJupg3NmngkFMlxVXH
- oHsV6A99GT/OounoEGAiXOaQfaPDMZr/KIKsKqs49Gl8yDc6kjzf8tVwy
- xkdAUkUrP1t6e76JSfHVPYO743GlO3Z7S0T6OJKwnh2FasCiPcvO7ZKFN
- Hk13nPl3co2naG2jAzi8kfrSRNfivS7RplBV7cwFzkyTVv+OXv72zywN0
- kvfrK91Zto+aLwMCljlFhSOb+7uFHjGqVirYLNl6OEgg/8UKNMC1juuCF w==;
-X-CSE-ConnectionGUID: cgaOpEawR52y3RyZgqS7dw==
-X-CSE-MsgGUID: FOZbgjKlSvGajbD0VQBuFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6168190"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6168190"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 23:49:52 -0800
-X-CSE-ConnectionGUID: Ds+nt4vbTNajZ1vXkRsuKQ==
-X-CSE-MsgGUID: YI/mD3luT6yaHU2DNjQO1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16457032"
-Received: from hghimira.iind.intel.com ([10.190.239.34])
- by fmviesa004.fm.intel.com with ESMTP; 13 Dec 2026 23:49:50 -0800
-From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Matt Roper <matthew.d.roper@intel.com>,
- Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Subject: [PATCH v3 5/6] Revert "drm/xe/cri: Increase default CCS preempt
- timeout to 7.5s"
-Date: Mon, 14 Dec 2026 13:24:42 +0530
-Message-ID: <20261214075436.4095065-13-himal.prasad.ghimiray@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214075436.4095065-8-himal.prasad.ghimiray@intel.com>
-References: <20261214075436.4095065-8-himal.prasad.ghimiray@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id AAC1710E97B;
+	Mon, 14 Dec 2026 07:54:23 +0000 (UTC)
+Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2982410E97B;
+ Mon, 14 Dec 2026 07:54:22 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe/guc=3A_Fix_suspend?=
+ =?utf-8?q?_wait_racing_a_GT_reset?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Shuicheng Lin" <shuicheng.lin@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Mon, 14 Dec 2026 07:54:22 -0000
+Message-ID: <179723486216.5126.4599032475965094595@6630a4f26a2b>
+X-Patchwork-Hint: ignore
+References: <cover.1797228394.git.shuicheng.lin@intel.com>
+In-Reply-To: <cover.1797228394.git.shuicheng.lin@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,43 +33,75 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This reverts commit 2868e2fa60eb.
+== Series Details ==
 
-Thread-group preemption is selected by userspace per context and is not
-specific to CRI, so instead of  CRI-only override replaces it with a
-Kconfig default for the compute engine class on all platforms.
+Series: drm/xe/guc: Fix suspend wait racing a GT reset
+URL   : https://patchwork.freedesktop.org/series/181425/
+State : warning
 
-Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
----
- drivers/gpu/drm/xe/xe_hw_engine.c | 7 -------
- 1 file changed, 7 deletions(-)
+== Summary ==
 
-diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
-index 959661ecb1a2..7f304b9fe0e1 100644
---- a/drivers/gpu/drm/xe/xe_hw_engine.c
-+++ b/drivers/gpu/drm/xe/xe_hw_engine.c
-@@ -581,13 +581,6 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
- 			}
- 		}
- 
--		/* CRI compute uses thread-group preemption, which needs a longer timeout */
--		if (gt_to_xe(gt)->info.platform == XE_CRESCENTISLAND &&
--		    hwe->class == XE_ENGINE_CLASS_COMPUTE)
--			hwe->eclass->sched_props.preempt_timeout_us =
--				min_t(u32, 7500 * 1000,
--				      hwe->eclass->sched_props.preempt_timeout_max);
--
- 		/* Record default props */
- 		hwe->eclass->defaults = hwe->eclass->sched_props;
- 	}
--- 
-2.43.0
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+f56d643d727e9ff0d3bb67916b2e0ac33290c04c
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit e0144045012e5022cc4272be99e534385dae3f74
+Author: Shuicheng Lin <shuicheng.lin@intel.com>
+Date:   Sun Dec 13 23:47:28 2026 -0800
+
+    drm/xe/guc: Don't end a suspend wait while a GT reset is pending
+    
+    guc_exec_queue_wait_suspend_done() returns as soon as GuC submission is
+    stopped, assuming the GT reset completes the pending suspend when it
+    walks the queues. But submission is stopped before the walk, and a
+    suspend can also be issued after it. The caller then resumes a queue
+    whose suspend is still pending:
+    
+      Assertion `!ge->suspend_pending || exec_queue_killed_or_banned_or_wedged(q)` failed!
+      ... hw_engine_group_resume_lr_jobs_func
+    
+    Drop the stopped check and wait for the suspend to complete, or for the
+    queue to be killed or wedged. A suspend issued after the walk stays
+    queued and is processed once submission restarts.
+    
+    So that a slow reset doesn't time the wait out and ban the queue, first
+    wait for an in-flight GT reset to restart submission, then restart the
+    suspend timeout. Bound the total time spent waiting for resets to one
+    suspend timeout, so a stuck reset can't block the preempt fence worker
+    or the hw engine group indefinitely. Wake the waiter when a queue is
+    wedged without a reset, and when a suspend completes or a queue is
+    killed while submission is stopped. When undoing a failed mode switch,
+    skip a queue that is already reset or banned, e.g. by the failed wait,
+    instead of waiting for it again.
+    
+    Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+    Cc: Matthew Brost <matthew.brost@intel.com>
+    Cc: stable@vger.kernel.org
+    Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/4084
+    Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/5790
+    Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9358
+    Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
++ /mt/dim checkpatch 3a454572bff94eafc06b0d9969dac9f244d2001f drm-intel
+939b69efaab8 drm/xe/guc: Don't spin in the VF suspend wait when a signal is pending
+23a7cccce3e9 drm/xe/guc: Drop a stale SUSPEND when the reset walk completes a suspend
+e0144045012e drm/xe/guc: Don't end a suspend wait while a GT reset is pending
+-:13: WARNING:COMMIT_LOG_LONG_LINE: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
+#13: 
+  Assertion `!ge->suspend_pending || exec_queue_killed_or_banned_or_wedged(q)` failed!
+
+total: 0 errors, 1 warnings, 0 checks, 254 lines checked
+
 
