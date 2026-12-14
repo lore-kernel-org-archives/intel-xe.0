@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C458B606A31D
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6F8606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 08:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGMDpE4Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaYMCfEs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7EC8F10E0DE;
-	Mon, 14 Dec 2026 08:07:02 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C43D710E0DE
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:06:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9701210E0DE;
+	Mon, 14 Dec 2026 08:08:32 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A68210F32F
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 08:08:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4893260CB6;
- Mon, 14 Dec 2026 08:06:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF1001F00936;
- Mon, 14 Dec 2026 08:06:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C459F400E3;
+ Mon, 14 Dec 2026 08:08:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938511F00936;
+ Mon, 14 Dec 2026 08:08:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797235615;
- bh=Vhlgs/KV29348R3jkhkBFKX4q029AmkJgPGZabkTFaQ=;
+ s=k20260515; t=1797235705;
+ bh=NZ3xNFsO0XrvywCMiUXGEtwfam3KCFap4YxYaYNGBZ8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=OGMDpE4QroDTYr/JMJs1Xn8JL8vux2+29csoEX9BErYMMG8FU8I56QTiJgrXve2Gz
- 6CNkQW6fLqvfsTpSAwgf0uuLLKrDkQqlTzSOxCsL7nRVdcIwxj0tDLvR3V1c3iyfTW
- pkqiUXUVYX7hT5iH9b3M2tGGIPd0Dl+PSM7fyqwJWPqXe+66VLjLo0Grjdt60UwAAm
- ZNu0JFM7reU5NcIfNICtLamLdGjL+e1N+ZfoBTK5zVS4Vrth4TE2OMCa0xypPNI3nc
- IrTBiSal2MJLOlgvqii0aJKtstFYGBnv21IMNIgjsu5P7ImhGYbPWO6w+QKS0LCOvr
- eWhsDl/hX7NcQ==
-Message-ID: <sashiko-outbox-268060@kernel.org>
+ b=LaYMCfEsNwsSfaV7KQuLVmCSa/iEVynp2CjkU5JjLqaexFi3DhG5Hcgp5YWZIkvAW
+ uM7i8JRlKmHAnx50sSJvpz5lBO3TUYi/YgIFh95Ptapfver1QrzbVM+TA9AV+ygi28
+ hSBS6BmUo/9UmG9p/kREKWeh1MrLrQ6cc/pBkED5aWplTil3O8RnCVBZ+VkWG/GfxO
+ GCTpqg0Ll9e9VeqLY0Xr4miG7SdQNtcZ981VCL0wEz5CGSs+UaVEmrrS+haAgsPGLG
+ oA/B3U5n9K76SjIgz/1QdDcSei1J1TCbeinDqqZQNmxccAA6QOiQMc95pd1OBzNpYF
+ deoIoqzdICeJg==
+Message-ID: <sashiko-outbox-268063@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/6] drm/xe: Let the TDR wait out the preempt timeout
- before escalating
+Subject: Re: [PATCH v3 6/6] drm/xe: Add a Kconfig default preempt timeout
+ for compute engines
 To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214075436.4095065-11-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261214075436.4095065-14-himal.prasad.ghimiray@intel.com>
 References: <20261214075436.4095065-8-himal.prasad.ghimiray@intel.com>
- <20261214075436.4095065-11-himal.prasad.ghimiray@intel.com>
+ <20261214075436.4095065-14-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:06:54 +0000
+Date: Mon, 14 Dec 2026 08:08:25 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,120 +59,108 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: job_held_off_by_preemption() omits GuC reset margin
-  and timeslice
-- [Medium] drm/xe: repeated TDR rearms in job_held_off_by_preemption()
-  flood ordered_wq
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: 7.5s default CCS preempt timeout inflates RCS TDR
+  recovery latency
 --
 
-commit bbb5a15444a939a1ba722afeab4985f33ac3f018
+commit b4529634a73fdbe3a96d19ecf01f2387c48a8876
 Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-drm/xe: Let the TDR wait out the preempt timeout before escalating
+drm/xe: Add a Kconfig default preempt timeout for compute engines
 
-This commit adds job_held_off_by_preemption() to check_timeout() so that
-a GuC TDR rearms instead of escalating to a GT reset while a job has made
-no progress and the engine class preempt timeout has not yet elapsed.
+This commit adds DRM_XE_PREEMPT_TIMEOUT_CCS (defaulting to 7.5s) as the
+initial preemption timeout for compute engines, and for render engines on
+GTs without compute engines, and derives their default job timeout from it.
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 2eb2e9ca34641..8ebd2485e1686 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw=
+_engine.c
+> index 7f304b9fe0e1c..17c16edbcb48e 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
 
 [ ... ]
 
-> @@ -1472,6 +1473,35 @@ static bool guc_submit_hint_wedged(struct xe_guc *=
-guc)
+> @@ -545,14 +546,26 @@ static void hw_engine_init_early(struct xe_gt *gt, =
+struct xe_hw_engine *hwe,
+>  	hwe->engine_id =3D id;
 > =20
->  #define ADJUST_FIVE_PERCENT(__t)	mul_u64_u32_div(__t, 105, 100)
-> =20
-> +/* GuC may keep a context off the engine for up to the preempt timeout o=
-f another */
-> +static bool job_held_off_by_preemption(struct xe_exec_queue *q,
-> +				       struct xe_sched_job *job, u32 timeout_ms)
-> +{
-> +	u32 preempt_timeout_us =3D READ_ONCE(q->hwe->eclass->sched_props.preemp=
-t_timeout_us);
-> +	ktime_t now =3D ktime_get();
-> +
-> +	/* A zero job timeout would rearm the TDR back to back */
-> +	if (!timeout_ms)
-> +		return false;
+>  	hwe->eclass =3D &gt->eclass[hwe->class];
+> +	/* Without CCS, compute workloads run on RCS */
+> +	compute =3D hwe->class =3D=3D XE_ENGINE_CLASS_COMPUTE ||
+> +		  (hwe->class =3D=3D XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
+>  	if (!hwe->eclass->sched_props.job_timeout_ms) {
+> -		hwe->eclass->sched_props.job_timeout_ms =3D 5 * 1000;
+> +		/* A compute job may wait out another context's preempt timeout before=
+ running */
+> +		hwe->eclass->sched_props.job_timeout_ms =3D
+> +			compute ?
+> +			min_t(u32, XE_HW_ENGINE_JOB_TIMEOUT_MAX,
+> +			      max_t(u32, 5 * 1000,
+> +				    DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC=
+) +
+> +				    XE_PREEMPT_TIMEOUT_MARGIN_MS)) :
+> +			5 * 1000;
+>  		hwe->eclass->sched_props.job_timeout_min =3D XE_HW_ENGINE_JOB_TIMEOUT_=
+MIN;
+>  		hwe->eclass->sched_props.job_timeout_max =3D XE_HW_ENGINE_JOB_TIMEOUT_=
+MAX;
+>  		hwe->eclass->sched_props.timeslice_us =3D 1 * 1000;
+>  		hwe->eclass->sched_props.timeslice_min =3D XE_HW_ENGINE_TIMESLICE_MIN;
+>  		hwe->eclass->sched_props.timeslice_max =3D XE_HW_ENGINE_TIMESLICE_MAX;
+> -		hwe->eclass->sched_props.preempt_timeout_us =3D XE_HW_ENGINE_PREEMPT_T=
+IMEOUT;
+> +		hwe->eclass->sched_props.preempt_timeout_us =3D
+> +			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
+> +			XE_HW_ENGINE_PREEMPT_TIMEOUT;
 
 [Severity: Medium]
-Can a small non-zero job_timeout_ms flood gt->ordered_wq with repeated TDR
-rearms and leak engine snapshots during hold-off?
+Does raising the default CCS preempt_timeout_us to 7.5s while leaving RCS
+job_timeout_ms at 5s inflate RCS TDR recovery latency on GTs with CCS
+engines, even when no compute workload is running?
 
-job_timeout_store() allows setting job_timeout_ms down to 1 ms via sysfs
-independently of preempt_timeout_us, so a queue waiting behind a
-slow-to-preempt LR compute context can fire hundreds or thousands of
-serialized TDRs on gt->ordered_wq (shared with GT resets, wedges, and TLB
-invalidation timeouts) over a 7.5 s or 10 s preempt timeout.
+Commit "drm/xe: Let the TDR wait out the preempt timeout before escalating"
+pulls the CCS preempt timeout into every RCS hold-off check regardless of
+CCS activity:
 
-On every rearm before check_timeout() runs, guc_exec_queue_timedout_job()
-stops submission (or a multi-queue group), takes XE_FORCEWAKE_ALL, and
-calls xe_engine_snapshot_capture_for_queue() because
-xe->devcoredump.captured stays false and
-xe_guc_capture_get_matching_and_lock() ignores manual capture nodes.
+drivers/gpu/drm/xe/xe_guc_submit.c:job_held_off_by_preemption() {
+	if (q->class =3D=3D XE_ENGINE_CLASS_RENDER ||
+	    q->class =3D=3D XE_ENGINE_CLASS_COMPUTE) {
+		struct xe_hw_engine_class_intf *eclass =3D q->gt->eclass;
 
-When queues on different engines such as RCS0 and CCS0 both rearm,
-xe_engine_snapshot_capture_for_queue() also overwrites earlier
-coredump->snapshot.hwe[id] entries with NULL without freeing them, leaking
-xe_hw_engine_snapshot allocations and stranding locked manual capture
-nodes on guc->capture->outlist.
+		preempt_timeout_us =3D
+			max3(preempt_timeout_us,
+			     READ_ONCE(eclass[XE_ENGINE_CLASS_RENDER].sched_props.preempt_timeou=
+t_us),
+			     READ_ONCE(eclass[XE_ENGINE_CLASS_COMPUTE].sched_props.preempt_timeo=
+ut_us));
+	}
+	...
+	if (!job->held_off_since)
+		job->held_off_since =3D ktime_sub(now, ms_to_ktime(timeout_ms));
 
-Moving the manual capture after check_timeout() and enforcing a minimum
-timeout floor or rearm bound in job_held_off_by_preemption() would avoid
-both the repeated capture overhead and the ordered_wq storm.
+	return ktime_us_delta(now, job->held_off_since) <=3D preempt_timeout_us;
+}
 
-> +	/* GuC may serialize RCS and CCS, so either class can hold off the othe=
-r */
-> +	if (q->class =3D=3D XE_ENGINE_CLASS_RENDER ||
-> +	    q->class =3D=3D XE_ENGINE_CLASS_COMPUTE) {
-> +		struct xe_hw_engine_class_intf *eclass =3D q->gt->eclass;
-> +
-> +		preempt_timeout_us =3D
-> +			max3(preempt_timeout_us,
-> +			     READ_ONCE(eclass[XE_ENGINE_CLASS_RENDER].sched_props.preempt_tim=
-eout_us),
-> +			     READ_ONCE(eclass[XE_ENGINE_CLASS_COMPUTE].sched_props.preempt_ti=
-meout_us));
-> +	}
-> +
-> +	/* The job had already waited timeout_ms when its TDR first fired */
-> +	if (!job->held_off_since)
-> +		job->held_off_since =3D ktime_sub(now, ms_to_ktime(timeout_ms));
-> +
-> +	return ktime_us_delta(now, job->held_off_since) <=3D preempt_timeout_us;
-> +}
+For a hung RCS shader on an SR-IOV VF (where xe_lrc_context_timestamp()
+returns the static LRC timestamp), check_timeout() sees ctx_timestamp !=3D
+U64_MAX on the first TDR at 5s, clears job->held_off_since to 0, records
+sample_timestamp, and rearms.
 
-[Severity: Medium]
-Should this hold-off threshold also account for XE_PREEMPT_TIMEOUT_MARGIN_MS
-and timeslice_us?
+On the second TDR at 10s, job_held_off_by_preemption() credits only 5s
+against the 7.5s CCS preempt timeout and rearms again, extending hang
+recovery from 10s to 15s.
 
-Comparing strictly against raw preempt_timeout_us triggers premature GT
-resets when preempt_timeout_us is an exact or near multiple of
-job_timeout_ms (for example, 10 s preempt_timeout_us with the default 5 s
-job_timeout_ms): the second TDR fires slightly past 10 s due to handler
-and ordered_wq latency, so ktime_us_delta() exceeds preempt_timeout_us
-before GuC finishes resetting the blocking context and scheduling the
-waiting job.
+Unstarted RCS jobs also double from 5s to 10s before recovery, and
+guc_exec_queue_timedout_job() takes XE_FORCEWAKE_ALL and captures a manual
+engine snapshot via xe_engine_snapshot_capture_for_queue() at 5s before
+check_timeout() rearms.
 
-This also leaves zero hold-off for LR queues whose preempt_timeout_us
-falls in (job_timeout_ms - margin_ms, job_timeout_ms), which
-__xe_exec_queue_alloc() in commit "drm/xe: Keep preempt timeout below job
-timeout for non-LR exec queues" intentionally leaves unclamped.
-
-In addition, init_policies() programs both timeslice_us (configurable up
-to 10 s via exec_queue_set_timeslice()) and preempt_timeout_us into GuC,
-so between equal-priority contexts GuC lets the running context execute
-for timeslice_us before starting preempt_timeout_us; holding off for only
-preempt_timeout_us still escalates early whenever timeslice_us plus
-preempt_timeout_us exceeds job_timeout_ms.
+Neither the commit message nor the DRM_XE_PREEMPT_TIMEOUT_CCS Kconfig help
+text notes that raising this default also extends RCS TDR recovery on GTs
+with CCS engines.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214075436.4095=
-065-8-himal.prasad.ghimiray@intel.com?part=3D3
+065-8-himal.prasad.ghimiray@intel.com?part=3D6
