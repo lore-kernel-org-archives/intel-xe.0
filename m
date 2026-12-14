@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD57606A690
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 11:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDE1606A33A
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 11:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6caLSS5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lV+TQ/NE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7386910F506;
-	Mon, 14 Dec 2026 11:22:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7204210F467;
+	Mon, 14 Dec 2026 11:22:38 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 211A510F474
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 11:22:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F65210F467
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 11:22:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797247351; x=1828783351;
+ t=1797247353; x=1828783353;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=nm7f+p89fIRrUvIBQHFWXglba/6AX1+KOqYUWx1+uZs=;
- b=H6caLSS5SGHlIUAGf2rxxJJh3bj+VLpeA/bavX2Q9STcQv0axb/Cj6Ta
- aYXbiRgKCeZHTYmFBda/nbWtEUy7inQHHg0kCi3vYi3uHY2bcpgkcVat6
- bV7xebZVwmvBWM6PIVcP4hUR6tCRYOQyvGASKGn7M+uJqSQ1w6QBT4X63
- sfl2+9O+T939HB2vUzf69o/Yml8XaHynburPZ7NOd8H4GrgrCUSmhow2T
- YYkn7dYNQr59P9ALBjG0XA7ANK7+gXiix3hkWX5cZ1tXfi4wtfRu96G23
- mMJ+cJKklTRZWtZxjl0HpP0XIrqBpx8xvC+Ck2NiNt/WU9Qrxdt3pKueE w==;
-X-CSE-ConnectionGUID: vT3k75yNS26oopeUp/2KDg==
-X-CSE-MsgGUID: tlZQqxQLQhWDQgu2JIS8Pg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6156105"
+ bh=sxGFms+oBv1jv5mQwdN1yhqPR2Y2wsXDwJJAQuZwuKk=;
+ b=lV+TQ/NEhq7JrZyT9h2swOiD3ccq2HB94EgeXjf6unBLmQxbRGW46276
+ VJE19g2cevjh4t3C0ztW6y7xNKhQqo+liXOxRX6al4cbelXdLZ7rQ9aLg
+ OunGtNOXQHzWUJUvbRveMH0i5rufU3E/Dpeb8md/W9Pt6zh2nS+S482v7
+ glJv3D+AdIz3IpAQzacI/G3QoNz4vWxu39of5KA+SzEDSFgrH1MkBFGzx
+ 2ubwywv658f8WBYXcFGfSOpz1pvvi/D0RL8nxGY+E+NMM2oJQ2jz2fTK4
+ Jtp80QNhoUogv9jB1Gy81De+6NNPcswUXSh2LTMZJ/HLMkVmiq+LYjUup Q==;
+X-CSE-ConnectionGUID: 3lyJ0v2ES1iM03MMo3krYA==
+X-CSE-MsgGUID: bVYR+B5ISKebzv0QLv7E4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6156108"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6156105"
+   d="scan'208";a="6156108"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 03:22:25 -0800
-X-CSE-ConnectionGUID: zkFsovQqQ8u5LfbU/6+GIA==
-X-CSE-MsgGUID: jk18VjPXR7q4Gi6yqRTdZQ==
+ 14 Dec 2026 03:22:27 -0800
+X-CSE-ConnectionGUID: uX00dBheQFm89XJCebDYAQ==
+X-CSE-MsgGUID: VNfteDTeR429WK2tll2oKg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16701775"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16701779"
 Received: from hghimira.iind.intel.com ([10.190.239.34])
- by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 03:22:23 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 03:22:25 -0800
 From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
@@ -46,10 +46,10 @@ Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Matt Roper <matthew.d.roper@intel.com>,
  Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Subject: [PATCH v4 4/7] drm/xe: Scale schedule-disable waits with the preempt
- timeout
-Date: Mon, 14 Dec 2026 16:57:23 +0530
-Message-ID: <20261214112718.4100250-13-himal.prasad.ghimiray@intel.com>
+Subject: [PATCH v4 5/7] Revert "drm/xe/cri: Increase default CCS preempt
+ timeout to 7.5s"
+Date: Mon, 14 Dec 2026 16:57:24 +0530
+Message-ID: <20261214112718.4100250-14-himal.prasad.ghimiray@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
 References: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
@@ -73,74 +73,35 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A schedule disable is only acked by GuC once the context is preempted,
-which may take up to its preempt timeout. The TDR and deregister paths
-wait a fixed 5s for that ack and trigger a GT reset when it expires, so
-a preempt timeout above 5s, whether from the engine class default or
-sysfs, turns every timed out job of such a context into a GT reset.
+This reverts commit 2868e2fa60eb.
 
-Wait 5s plus the queue's preempt timeout, as
-guc_exec_queue_wait_suspend_done() already does.
-
-v2:
-- Keep the full 5s GuC response slack and use usecs_to_jiffies() to
-  avoid a 32-bit overflow (Sashiko)
-- Drop the stale exec queue property reference (Sashiko)
+Thread-group preemption is selected by userspace per context and is not
+specific to CRI, so instead of  CRI-only override replaces it with a
+Kconfig default for the compute engine class on all platforms.
 
 Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 ---
- drivers/gpu/drm/xe/xe_guc_submit.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/xe/xe_hw_engine.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 8ebd2485e168..6071ca25bdd9 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -1375,6 +1375,15 @@ static void handle_deregister_done(struct xe_guc *guc, struct xe_exec_queue *q);
- 		GUC_CONTEXT_##enable_disable,				\
+diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
+index 959661ecb1a2..7f304b9fe0e1 100644
+--- a/drivers/gpu/drm/xe/xe_hw_engine.c
++++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+@@ -581,13 +581,6 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
+ 			}
+ 		}
+ 
+-		/* CRI compute uses thread-group preemption, which needs a longer timeout */
+-		if (gt_to_xe(gt)->info.platform == XE_CRESCENTISLAND &&
+-		    hwe->class == XE_ENGINE_CLASS_COMPUTE)
+-			hwe->eclass->sched_props.preempt_timeout_us =
+-				min_t(u32, 7500 * 1000,
+-				      hwe->eclass->sched_props.preempt_timeout_max);
+-
+ 		/* Record default props */
+ 		hwe->eclass->defaults = hwe->eclass->sched_props;
  	}
- 
-+/* GuC may take up to the preempt timeout to ack a schedule disable */
-+static long sched_disable_wait_timeout(struct xe_exec_queue *q)
-+{
-+	struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
-+
-+	return HZ * 5 +
-+		usecs_to_jiffies(READ_ONCE(primary->sched_props.preempt_timeout_us));
-+}
-+
- static void disable_scheduling_deregister(struct xe_guc *guc,
- 					  struct xe_exec_queue *q)
- {
-@@ -1390,7 +1399,7 @@ static void disable_scheduling_deregister(struct xe_guc *guc,
- 				  !exec_queue_pending_disable(q)) ||
- 					 xe_guc_read_stopped(guc) ||
- 					 vf_recovery(guc),
--				 HZ * 5);
-+				 sched_disable_wait_timeout(q));
- 	if (!ret && !vf_recovery(guc)) {
- 		struct xe_gpu_scheduler *sched = &q->guc->sched;
- 
-@@ -1742,7 +1751,8 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
- 						 (!exec_queue_pending_enable(primary) &&
- 						  !exec_queue_pending_disable(primary)) ||
- 						 xe_guc_read_stopped(guc) ||
--						 vf_recovery(guc), HZ * 5);
-+						 vf_recovery(guc),
-+						 sched_disable_wait_timeout(primary));
- 			if (vf_recovery(guc))
- 				goto handle_vf_resume;
- 			if (!ret || xe_guc_read_stopped(guc))
-@@ -1764,7 +1774,8 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
- 					 !xe_uc_fw_is_running(&guc->fw) ||
- 					 !exec_queue_pending_disable(primary) ||
- 					 xe_guc_read_stopped(guc) ||
--					 vf_recovery(guc), HZ * 5);
-+					 vf_recovery(guc),
-+					 sched_disable_wait_timeout(primary));
- 		if (vf_recovery(guc))
- 			goto handle_vf_resume;
- 		if (!ret || xe_guc_read_stopped(guc)) {
 -- 
 2.43.0
 
