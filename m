@@ -2,69 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB06606A329
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 11:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1A7606A32D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 11:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=r4Nl+tPS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S40V3JLy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46D3910F4B8;
-	Mon, 14 Dec 2026 11:51:24 +0000 (UTC)
-Received: from smtpout9.mo536.mail-out.ovh.net
- (smtpout9.mo536.mail-out.ovh.net [51.210.91.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2DE6210F4DB
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 11:51:18 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net [79.137.60.36])
- by mo536.mail-out.ovh.net (Postfix) with ESMTPS id 4jnz6C2VB8z82D2;
- Mon, 14 Dec 2026 11:51:15 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net
- (director2.derp.mail-out.ovh.net. [127.0.0.1])
- by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
- for <arunpravin.paneerselvam@amd.com>; Mon, 14 Dec 2026 11:51:15 +0000 (UTC)
-Received: from mta10.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.113.8])
- by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id
- 4jnz6C19Cgz1xnX; Mon, 14 Dec 2026 11:51:15 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.2])
- (Authenticated sender: nat@pixelcluster.dev)
- by mta10.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 1BE83781777;
- Mon, 14 Dec 2026 11:51:14 +0000 (UTC)
-Authentication-Results: garm.ovh; auth=pass
- (GARM-103G005e536984a-ab93-492a-843f-0d0ebd0b618f,
- 6F401B2A3A5E10C823EF55039F5B36B10068E647) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp: 141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v8 08/29] drm/ttm: Add ttm_bo_defrag()
-Date: Mon, 14 Dec 2026 12:51:13 +0100
-Message-ID: <nKSN4IeESQq6ZYLaLukC3A@pixelcluster.dev>
-In-Reply-To: <20261211065042.961733-9-matthew.brost@intel.com>
-References: <20261211065042.961733-1-matthew.brost@intel.com>
- <20261211065042.961733-9-matthew.brost@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C502B10E535;
+	Mon, 14 Dec 2026 11:53:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 09C9910E535
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 11:53:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AC4D340F87;
+ Mon, 14 Dec 2026 11:53:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E5A41F00936;
+ Mon, 14 Dec 2026 11:53:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797249231;
+ bh=Erx8rb4cHPCVlhTby28n61N4E4THTkw1VaursOrBXDs=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=S40V3JLynIw8OBc0dj19H7txtQE4qkHRxZ2FEu1FAo/B4oG67wDArFSR+lukkXP/t
+ vbNz0qRKU929cVYlp4q+9zOTSkOKb0ajCvno+T2wLYitWkIg6WcMjLvlIyeHRAJ2vO
+ jDR0RpMMqffWA+UKB0+TvzvzUDjNo/3ZTMwiz7dAAnbn8skQz8Hd5OJKfXqy2LrTBV
+ bwAJ2H3EjFxJWwqwyXVx4+guOaA+0varMsRnHrnC6xsFJkISXr/cxAb+28ET8NJhTz
+ kwq4wBC7LCsqYPx2b0zWjTRAWFMMxWrh95JFhbj8ka8MUqaiaTblFm+8A+qRKs9U88
+ /wWigtT1mp8zw==
+Message-ID: <sashiko-outbox-268489@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] drm/xe/guc: Don't end a suspend wait while a GT
+ reset is pending
+To: "Shuicheng Lin" <shuicheng.lin@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <28e5cbd0346ec8a0ea2f844e3f331aa7349302c5.1797239233.git.shuicheng.lin@intel.com>
+References: <cover.1797239233.git.shuicheng.lin@intel.com>
+ <28e5cbd0346ec8a0ea2f844e3f331aa7349302c5.1797239233.git.shuicheng.lin@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 15578795539607019836
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTES+2VHIIH3u13e8rU9TsT6Ii1u0yGGXbrkkZR3lgiepTn6xlJjCuJ8SHGqG1V5MOoNg5ekCOdpazgD6RHOJgBzzxx1yhB9aFGcda4qFqx+Ow1prhGX3EhQqkz80aIerqAFUD0CPEuH8NXUBRcmfwhPzseMHb8qidamOzuyyt9J3McVqwDQKXKCvAF4ReFqRi65NZdCHd5ECLEKBKRXgbhXgVVr9lfCwLMd22KFWeD3MrEqsRp5th8Ke1JZH4y1pfgYKTT1jbnbUeB8mJ8JnSK93q9AOEJAvF6gLyomcJiI55Nt7QM/Uq945gX7prkqVWVBz76NWx5pGVjKnLsJpVVZeex8k1AjzSrsEUtz50TwlL0gM3/BgNxcJ9qvn58WdgeJxTXEIjZsm5iCoWptwS7AkoCA0oEw8lGxragSZfwyeuHgb7et6vkKvl4GGNqsHB7UYr14XdX3JfgV+HdhPFXR9dmg6s4RleqYXkc4OUqV39iBHmCFPLxMOFyu/Tcm7KVxozgU2boTRQl/lGXTsk/hfmVV2xgiSuMvreISqvZeeNA9Rqr4W5TcD3E03xAgBerimZvlkjTI7vUe/HdpHNjvkcUpE5ioyt8/XVpqiT9W/LCV9E+KZAMW5V+NjsKpoBuLzZ7YBeINsXCZD/veF4Z7WuwiTT8BKaIGViullV0Mtg
-DKIM-Signature: a=rsa-sha256; bh=8ZwGCKFNh/gHt5kvQyO/GKZ158IBRdIWXcGgNF0iuAI=; 
- c=relaxed/relaxed; d=pixelcluster.dev; h=From;
- s=ovhmo-selector-1; t=1797249076; v=1;
- b=r4Nl+tPSOb2J8iVXBYWhJjutuz8w7lXndBiL1+plrv4WDHWMrO1HSp/lFZu/+tC5UECylLgk
- 8SIKPjb6ZGw+sFSOfD2Y4LZOvY4ufRy2ybeXHIeveplnCguXEgLSZ0rk39PyU6H7RMh/4WNcd1V
- 6/mUx0+OTXwpo7UAa8N1GRPAqAn7U88m6a2WuZ7sLf5aeSHkICOz303hdCkf780KzR0LPljoBjf
- RPpCvf6IgzTIpRa2hoPh5OQtCp/AqsVWqHX2GjfOM257HYEO64x1aMkLVl1RyPVdHEwSkpHCfgZ
- xRMRnZFtc78lnHcgCdjI11Iebt6nqrIiZvFyOrewWOe6w==
+Date: Mon, 14 Dec 2026 11:53:51 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,625 +49,298 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/xe/guc: busy-spin livelock in
+  guc_exec_queue_wait_suspend_done() on VF
+- [Medium] drm/xe: wedged error path in xe_exec_queue_create_ioctl()
+  leaks queue
+- [Medium] drm/xe/guc: per-queue and duplicate wake_up_all() on ct.wq
+  under locks
+- [Medium] drm/xe/guc: reset_budget fallthrough doubles suspend wait
+  timeout
+--
 
-On Friday, 11 December 2026 07:50 Matthew Brost wrote:
-> A buffer object whose pages had to fall back below the pool's beneficial
-> order (see ttm_tt_suboptimal_pages()) keeps those sub-optimal
-> pages for its whole lifetime, costing GPU and IOMMU TLB efficiency.
->=20
-> Add ttm_bo_defrag(), a dedicated entry point that re-backs such an
-> object with beneficial-order pages. Unlike a move it leaves the
-> resource untouched and does not go through ttm_bo_validate():
->=20
-> - A new tt is created for the object and populated through the normal
->   driver populate hook. ttm_pool_alloc() recognises the defrag state
->   attached to the tt and builds it from the old tt: each beneficial-order
->   aligned region backed by sub-optimal chunks gets a chunk preallocated
->   with ttm_pool_prealloc_fill(), and every other chunk is borrowed from
->   the old tt (same page, same dma address) rather than reallocated. No
->   beneficial-order allocation happens under the dma-resv lock: when the
->   preallocated chunks run out the rest is borrowed and the new tt stays
->   flagged for another pass. Upgrading nothing fails with -ENOMEM.
-> - The new, optional ttm_device_funcs.defrag callback then lets the
->   driver copy the replaced chunks, fence the copy into the object's
->   dma-resv and switch its device mappings over to the new tt.
-> - On success the borrowed chunks are disowned from the old tt, which is
->   released on a ghost object once the copy has signaled. On failure the
->   borrowed chunks are disowned from the new tt instead, the new tt is
->   torn down and the object is left as it was.
->=20
-> v7:
->  - New patch (Natalie)
-> v8:
->  - Add kernel fences to the ghost one by one, not as a container (Sashiko)
->  - Add TODO for double-counted borrowed pages (Sashiko)
->  - Document NULL pages and populate unwind requirements of .defrag
->    (Sashiko)
->  - Don't defrag if the beneficial order exceeds MAX_PAGE_ORDER (Sashiko)
->  - Adjust for TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED removal (Sashiko)
->  - Keep TTM_TT_FLAG_ZERO_ALLOC on the new tt
->=20
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> ---
->  drivers/gpu/drm/ttm/ttm_bo_util.c       | 164 ++++++++++++++++++++++++
->  drivers/gpu/drm/ttm/ttm_pool.c          | 158 +++++++++++++++++++++++
->  drivers/gpu/drm/ttm/ttm_pool_internal.h |   2 +
->  drivers/gpu/drm/ttm/ttm_tt.c            |   1 +
->  include/drm/ttm/ttm_bo.h                |   2 +
->  include/drm/ttm/ttm_device.h            |  35 +++++
->  include/drm/ttm/ttm_pool.h              |  14 ++
->  include/drm/ttm/ttm_tt.h                |   5 +
->  8 files changed, 381 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_=
-bo_util.c
-> index 8c5de3a0506f..c16bdb8d2c99 100644
-> --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-> +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-> @@ -40,6 +40,7 @@
->  #include <drm/drm_cache.h>
+commit 7fbe07d1488a7c6baf821f7cd61c18b50060a6f7
+Author: Shuicheng Lin <shuicheng.lin@intel.com>
+
+drm/xe/guc: Don't end a suspend wait while a GT reset is pending
+
+This commit drops xe_guc_read_stopped() from the suspend wait condition in
+guc_exec_queue_wait_suspend_done(), waits for an in-flight GT reset to
+restart submission within a bounded budget, and rejects user exec queue
+creation if the device is wedged after publishing the queue.
+
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/4084
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/5790
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9358
+
+> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_e=
+xec_queue.c
+> index b1a8ef66ea474..d222342acb8dd 100644
+> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
+> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
+
+[ ... ]
+
+> @@ -1483,6 +1484,19 @@ int xe_exec_queue_create_ioctl(struct drm_device *=
+dev, void *data,
+>  		if (IS_ERR(q))
+>  			return PTR_ERR(q);
 > =20
->  #include "ttm_bo_internal.h"
-> +#include "ttm_pool_internal.h"
-> =20
->  struct ttm_transfer_obj {
->  	struct ttm_buffer_object base;
-> @@ -663,6 +664,169 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_o=
-bject *bo,
->  	return 0;
+> +		/*
+> +		 * The device may have been wedged after xe_drm_ioctl() checked,
+> +		 * but before the queue was published to the GuC backend, which
+> +		 * then neither wedged nor killed it. Its submission would never
+> +		 * restart, so a suspend of it would only end at the timeout.
+> +		 * Wedging takes the wedge reference before it walks the queues,
+> +		 * so checking after the queue was published is enough.
+> +		 */
+> +		if (xe_wedged(xe)) {
+> +			err =3D -ECANCELED;
+> +			goto put_exec_queue;
+> +		}
+> +
+>  		if (xe_exec_queue_is_multi_queue_secondary(q)) {
+>  			err =3D xe_exec_queue_group_add(xe, q);
+>  			if (XE_IOCTL_DBG(xe, err))
+
+[Severity: Medium]
+Does this wedged error path leak the exec queue and its runtime PM
+reference?
+
+CPU0                              CPU1
+xe_exec_queue_create_ioctl()      xe_wedge_declare()
+  ...                               xe_wedge_get(xe)
+                                    xe_gt_wedge_declare()
+                                      stopped =3D 1
+                                    xe_guc_submit_wedge()
+  guc_exec_queue_init()
+    xe_sched_stop(sched)
+    publish_guc_id(guc, q)
+  if (xe_wedged(xe))
+    xe_exec_queue_put(q)
+      guc_exec_queue_destroy(q)
+        add STATIC_MSG_CLEANUP    <-- stranded on stopped sched
+
+guc_exec_queue_add_msg() takes a runtime PM reference and appends
+STATIC_MSG_CLEANUP, but xe_sched_process_msg_queue() skips queueing
+work_process_msg while the scheduler is stopped.  With xe_guc_submit_wedge()
+already done (or in no-reset wedge mode), nothing restarts the scheduler,
+stranding the queue, its LRC BOs, VM reference, and runtime PM reference
+until driver unbind.
+
+Checking xe_wedged(xe) under guc->submission_state.lock in
+guc_exec_queue_init() before publish_guc_id() would unwind synchronously
+without stranding STATIC_MSG_CLEANUP.
+
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index b2188eebe5237..071a668d8821e 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+
+[ ... ]
+
+> @@ -1993,22 +2000,50 @@ static void suspend_wait_wake(struct xe_exec_queu=
+e *q)
+>  	 * prevents the VF migration worker from being starved during
+>  	 * scheduling.
+>  	 */
+> -	if (IS_SRIOV_VF(xe))
+> +	if (IS_SRIOV_VF(guc_to_xe(guc)))
+>  		wake_up_all(&guc->ct.wq);
+>  	else
+>  		wake_up(&q->guc->suspend_wait);
 >  }
 > =20
+> -static void __suspend_fence_signal(struct xe_exec_queue *q)
 > +/*
-> + * Release @old_tt once the copy out of it has finished: hang it on a gh=
-ost
-> + * object fenced by @bo's kernel fences (which include the defrag copy),=
- or
-> + * tear it down synchronously if the ghost can't be created.
+> + * Wake @q's suspend waiters, also those waiting for a GT reset in
+> + * guc_wait_reset_restart(). Callers completing the suspends of all queu=
+es
+> + * use suspend_wait_wake_queue() instead, and wake ct.wq once at the end.
 > + */
-> +static void ttm_bo_defrag_release_old_tt(struct ttm_buffer_object *bo,
-> +					 struct ttm_tt *old_tt)
+> +static void suspend_wait_wake(struct xe_exec_queue *q)
 > +{
-> +	struct ttm_resource *res =3D bo->resource;
-> +	struct ttm_buffer_object *ghost;
-> +	struct dma_resv_iter cursor;
-> +	struct dma_fence *fence;
-> +	int ret;
+> +	struct xe_guc *guc =3D exec_queue_to_guc(q);
 > +
-> +	if (dma_resv_test_signaled(bo->base.resv, DMA_RESV_USAGE_KERNEL))
-> +		goto destroy;
+> +	suspend_wait_wake_queue(q);
+> +	if (IS_SRIOV_VF(guc_to_xe(guc)))
+> +		return;
 > +
-> +	/* The ghost holds only @old_tt, @bo keeps its resource. */
-> +	bo->resource =3D NULL;
-> +	ret =3D ttm_buffer_object_transfer(bo, &ghost);
-> +	bo->resource =3D res;
-> +	if (ret)
-> +		goto wait;
+> +	/*
+> +	 * A waiter may be waiting on ct.wq for a GT reset to complete. Order
+> +	 * the caller's update of the queue state before the read of stopped,
+> +	 * pairs with the barrier in prepare_to_wait_event() after
+> +	 * guc_wait_reset_restart() has seen stopped set. If stopped reads as
+> +	 * clear here, xe_guc_submit_start() has cleared it and woken ct.wq.
+> +	 */
+> +	smp_mb();
+> +	if (xe_guc_read_stopped(guc))
+> +		wake_up_all(&guc->ct.wq);
+> +}
+
+[Severity: Medium]
+Can these helpers still cause per-queue wake_up_all(&guc->ct.wq) storms
+under locks?
+
+xe_guc_submit_pause_abort() runs while submission_state.stopped is set
+(e.g. from xe_guc_submit_wedge()) and calls guc_exec_queue_kill() ->
+suspend_wait_wake() for every queue under guc->submission_state.lock.  With
+the new stopped check, that broadcasts wake_up_all(&guc->ct.wq) once per
+queue while holding the mutex, repeatedly waking all ct.wq waiters such as
+GuC CT retry_failure().
+
+On an SR-IOV VF, suspend_wait_wake_queue() also still calls
+wake_up_all(&guc->ct.wq), so guc_exec_queue_stop() broadcasts per suspended
+queue under guc->submission_state.lock and sched->msg_lock right before
+xe_guc_submit_stop() wakes ct.wq again after unlocking.
+
+Similarly, handle_sched_done() passes wake_all =3D true to
+suspend_fence_signal() under sched->msg_lock, broadcasting to guc->ct.wq
+right before its own unconditional wake_up_all(&guc->ct.wq) after unlocking.
+
+Deferring the ct.wq wakeup in xe_guc_submit_pause_abort() until after
+unlocking, skipping ct.wq in suspend_wait_wake_queue() when the caller wakes
+it once, and passing wake_all =3D false in handle_sched_done() would avoid =
+all
+three.
+
+[ ... ]
+
+> @@ -2605,14 +2697,42 @@ static int guc_exec_queue_wait_suspend_done(struc=
+t xe_exec_queue *q, bool blocki
+>  	if (q->vm)
+>  		timeout +=3D msecs_to_jiffies(q->vm->preempt.min_run_period_ms);
+> =20
+> +	/*
+> +	 * A GT reset is expected to take far less than the suspend timeout,
+> +	 * also on SR-IOV PF, so give waiting for resets the same budget as the
+> +	 * suspend itself.
+> +	 */
+> +	reset_budget =3D timeout;
 > +
-> +	/* Copy fences one by one, dma_resv_add_fence() rejects containers. */
-> +	dma_resv_for_each_fence(&cursor, bo->base.resv, DMA_RESV_USAGE_KERNEL,
-> +				fence) {
-> +		if (dma_fence_is_signaled(fence))
-> +			continue;
+>  	/*
+>  	 * A kill does not clear suspend_pending, the queue may still be running
+>  	 * on the hardware, so exec_queue_killed() is what ends the wait in that
+> -	 * case and the queue is torn down asynchronously.
+> +	 * case and the queue is torn down asynchronously. Likewise for a queue
+> +	 * wedged without a reset, which is kept as is for debugging.
+> +	 *
+> +	 * Don't end the wait just because submission is stopped: that is set
+> +	 * as soon as a GT reset is queued, before guc_exec_queue_stop()
+> +	 * completes the pending suspends, and a suspend issued after the stop
+> +	 * only completes once submission restarts and its SUSPEND message is
+> +	 * processed.
+>  	 */
+>  #define WAIT_COND \
+>  	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q) || \
+> -	 xe_guc_read_stopped(guc))
+> +	 exec_queue_wedged(q))
 > +
-> +		ret =3D dma_resv_reserve_fences(&ghost->base._resv, 1);
+> +	/*
+> +	 * A suspend issued while a GT reset is in flight completes only once
+> +	 * the reset has restarted submission, so wait for that first: time
+> +	 * spent in the reset is not GuC failing to respond, and must not ban
+> +	 * the queue. A suspend issued before the reset is completed by its walk
+> +	 * of the queues. Bound the time spent waiting for resets, should a
+> +	 * reset get stuck, possibly on something the caller holds up.
+> +	 */
+> +	if (!WAIT_COND) {
+> +		ret =3D guc_wait_reset_restart(q, blocking, &reset_budget);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> =20
+>  retry:
+
+[Severity: Medium]
+Does falling through to retry: double the suspend wait timeout when a GT
+reset is stuck?
+
+If a GT reset does not finish within reset_budget, guc_wait_reset_restart()
+sets reset_budget to 0 and returns 0.  Execution then enters retry: and
+sleeps a second full timeout even though xe_guc_read_stopped(guc) is still
+set and the stopped scheduler cannot process the suspend.  Across multiple
+queues in xe_hw_engine_group_suspend_faulting_lr_jobs() (holding
+down_write(&group->mode_sem)) or preempt_fence_work_func(), this doubles the
+stall to 2 * timeout per queue.
+
+Returning -ETIME right after guc_wait_reset_restart() when !reset_budget &&
+!WAIT_COND && xe_guc_read_stopped(guc) would avoid the redundant second
+wait.
+
+[ ... ]
+
+> @@ -2632,11 +2752,36 @@ static int guc_exec_queue_wait_suspend_done(struc=
+t xe_exec_queue *q, bool blocki
+>  	if (!blocking && vf_recovery(guc) && !xe_wedged(xe))
+>  		return -EAGAIN;
+> =20
+> -	if (!ret)
+> +	if (!ret) {
+> +		/* Completed right at the timeout, not a timeout */
+> +		if (WAIT_COND)
+> +			goto retry;
+> +
+> +		/*
+> +		 * Likewise if a GT reset started while waiting: wait for it and
+> +		 * restart the timeout. Submission is stopped slightly before the
+> +		 * reset worker is queued, so allow one more timeout if it is
+> +		 * stopped with no reset to wait for yet, after which a reset
+> +		 * queued meanwhile is waited for, but no more: it may be left
+> +		 * stopped for good, e.g. after a failed resume. Not if the
+> +		 * device is wedged, as then no reset will follow, nor once the
+> +		 * budget was used up waiting for a reset.
+> +		 */
+> +		ret =3D guc_wait_reset_restart(q, blocking, &reset_budget);
+> +		if (ret < 0)
+> +			return ret;
 > +		if (ret)
-> +			break;
-> +
-> +		dma_resv_add_fence(&ghost->base._resv, fence,
-> +				   DMA_RESV_USAGE_KERNEL);
-> +	}
-> +
-> +	/* Couldn't fence the ghost, so make sure the copy is done instead. */
-> +	if (ret)
-> +		dma_resv_wait_timeout(bo->base.resv, DMA_RESV_USAGE_KERNEL,
-> +				      false, MAX_SCHEDULE_TIMEOUT);
-> +
-> +	ghost->ttm =3D old_tt;
-> +	dma_resv_unlock(&ghost->base._resv);
-> +	ttm_bo_put(ghost);
-> +	return;
-> +
-> +wait:
-> +	dma_resv_wait_timeout(bo->base.resv, DMA_RESV_USAGE_KERNEL, false,
-> +			      MAX_SCHEDULE_TIMEOUT);
-> +destroy:
-> +	ttm_tt_unpopulate(bo->bdev, old_tt);
-> +	ttm_tt_destroy(bo->bdev, old_tt);
-> +}
-> +
-> +/**
-> + * ttm_bo_defrag() - Re-back a buffer object with beneficial-order pages
-> + * @bo: The buffer object, with its dma-resv lock held.
-> + * @ctx: The operation context.
-> + * @pp: Beneficial-order chunks preallocated with ttm_pool_prealloc_fill=
-().
-> + *
-> + * Build a new tt for @bo in which every beneficial-order region current=
-ly
-> + * backed by sub-optimal chunks gets one of the chunks from @pp, while a=
-ll
-> + * other chunks are shared with the current tt rather than reallocated. =
-The
-> + * driver's &ttm_device_funcs.defrag callback then copies the replaced c=
-hunks
-> + * and switches the device mappings over, after which the old tt is rele=
-ased
-> + * once the copy has signaled. The resource of @bo is left untouched.
-> + *
-> + * No memory is allocated at the beneficial order under the lock: if @pp=
- runs
-> + * out, the remaining sub-optimal regions are kept and the new tt stays =
-flagged
-> + * with ttm_tt_is_beneficial_order_failed() for another pass.
-> + *
-> + * Return: 0 on success or if there was nothing to defragment, -ENOMEM i=
-f no
-> + * region could be upgraded, -EBUSY if @bo can't currently be defragment=
-ed,
-> + * -EOPNOTSUPP if the driver doesn't support it, or another negative err=
-or code
-> + * on failure. On failure @bo is left as it was.
-> + */
-> +int ttm_bo_defrag(struct ttm_buffer_object *bo, struct ttm_operation_ctx=
- *ctx,
-> +		  struct ttm_pool_prealloc *pp)
-> +{
-> +	struct ttm_device *bdev =3D bo->bdev;
-> +	struct ttm_tt *old_tt =3D bo->ttm;
-> +	struct ttm_pool_defrag defrag =3D {
-> +		.src =3D old_tt,
-> +		.pp =3D pp,
-> +	};
-> +	struct ttm_operation_ctx populate_ctx;
-> +	struct ttm_tt *new_tt;
-> +	int ret;
-> +
-> +	dma_resv_assert_held(bo->base.resv);
-> +
-> +	if (!bdev->funcs->defrag)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (!old_tt || !ttm_tt_suboptimal_pages(old_tt))
-> +		return 0;
-> +
-> +	if (bo->type =3D=3D ttm_bo_type_sg || bo->pin_count || !bo->resource ||
-> +	    !ttm_manager_type(bdev, bo->resource->mem_type)->use_tt ||
-> +	    !ttm_tt_is_populated(old_tt) || ttm_tt_is_swapped(old_tt))
-> +		return -EBUSY;
-> +
-> +	if (pp->used >=3D pp->count)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * The new tt stays with @bo, so it must keep clearing pages on later
-> +	 * populates if the old one did.
-> +	 */
-> +	bo->ttm =3D NULL;
-> +	ret =3D ttm_tt_create(bo, old_tt->page_flags & TTM_TT_FLAG_ZERO_ALLOC);
-> +	new_tt =3D bo->ttm;
-> +	bo->ttm =3D old_tt;
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * Populating may swap out other BOs to stay within the global page
-> +	 * limit. @old_tt is the copy source, so @bo itself must never be picke=
-d,
-> +	 * even if @ctx allows evicting reserved BOs.
-> +	 */
-> +	populate_ctx =3D *ctx;
-> +	populate_ctx.allow_res_evict =3D false;
-> +
-> +	/*
-> +	 * TODO: Chunks borrowed from @old_tt are charged again when populating
-> +	 * @new_tt (to the global TTM page count, or by the driver for external
-> +	 * tts) and only uncharged once @old_tt is unpopulated after the copy,
-> +	 * so they are double-counted in the meantime. Make the accounting aware
-> +	 * of borrowed chunks.
-> +	 */
-> +
-> +	new_tt->defrag =3D &defrag;
-> +	ret =3D ttm_tt_populate(bdev, new_tt, &populate_ctx);
-
-ttm_tt_populate checks for ttm_tt_is_populated() and early-exits, so
-it looks like this whole function is a no-op right now?
-
-Not sure why you use ttm_tt_populate here anyway? Roughly speaking it
-does 3 things:
-1) ttm_pages_allocated bookkeeping and swapout (which, as the todo
-    notes, is wrong for your use case)
-2) Calling ttm_pool_alloc (which you redirect to ttm_pool_defrag_alloc)
-   (or it calls into bdev->funcs->ttm_tt_populate if that is set, which
-    is a footgun IMO as this patch adds the expectation of it being aware of
-    ttm_tt->defrag without documenting it or anything)
-3) doing swapin for swapped-out TTs (which are invalid for your use case)
-
-Why not add some ttm_tt_defrag which can do the proper accounting (and
-the the validation that ttm_tt_defrag_alloc currently does)?
-
-Natalie
-
-> +	new_tt->defrag =3D NULL;
-> +	if (ret)
-> +		goto err_destroy;
-> +
-> +	/* CPU mappings of @old_tt must not outlive the copy out of it. */
-> +	ttm_bo_unmap_virtual(bo);
-> +
-> +	bo->ttm =3D new_tt;
-> +	ret =3D bdev->funcs->defrag(bo, old_tt, ctx);
-> +	if (ret) {
-> +		bo->ttm =3D old_tt;
-> +		ttm_pool_defrag_disown(new_tt, old_tt);
-> +		ttm_tt_unpopulate(bdev, new_tt);
-> +		goto err_destroy;
-> +	}
-> +
-> +	ttm_pool_defrag_disown(old_tt, new_tt);
-> +	ttm_bo_defrag_release_old_tt(bo, old_tt);
-> +
-> +	return 0;
-> +
-> +err_destroy:
-> +	ttm_tt_destroy(bdev, new_tt);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL(ttm_bo_defrag);
-> +
->  static void ttm_bo_move_pipeline_evict(struct ttm_buffer_object *bo,
->  				       struct dma_fence *fence)
->  {
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 39065c1ba09b..e33e0c27635c 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -1046,6 +1046,161 @@ static int __ttm_pool_alloc(struct ttm_pool *pool=
-, struct ttm_tt *tt,
->  	return r;
->  }
-> =20
-> +/*
-> + * Borrow the @nr page chunk at @off of @src into @alloc. The pages stay=
- owned
-> + * by @src until ttm_bo_defrag() commits.
-> + */
-> +static void ttm_pool_defrag_borrow(const struct ttm_tt *src, pgoff_t off,
-> +				   pgoff_t nr, struct ttm_pool_alloc_state *alloc)
-> +{
-> +	ttm_pool_account_chunk(alloc, nr);
-> +
-> +	memcpy(alloc->pages, &src->pages[off], nr * sizeof(*alloc->pages));
-> +	alloc->pages +=3D nr;
-> +	alloc->remaining_pages -=3D nr;
-> +
-> +	if (alloc->dma_addr) {
-> +		memcpy(alloc->dma_addr, &src->dma_address[off],
-> +		       nr * sizeof(*alloc->dma_addr));
-> +		alloc->dma_addr +=3D nr;
-> +	}
-> +}
-> +
-> +/* Install the next preallocated chunk of @pp into @alloc. */
-> +static int ttm_pool_defrag_install(struct ttm_pool *pool,
-> +				   struct ttm_pool_prealloc *pp,
-> +				   struct ttm_pool_alloc_state *alloc)
-> +{
-> +	unsigned int i =3D pp->used++;
-> +	struct page *p =3D pp->pages[i];
-> +	dma_addr_t dma =3D 0;
-> +	int r;
-> +
-> +	if (alloc->dma_addr) {
-> +		if (pp->dma_addrs) {
-> +			dma =3D pp->dma_addrs[i];
-> +		} else {
-> +			r =3D ttm_pool_map(pool, pp->order, p, &dma);
-> +			if (r) {
-> +				ttm_pool_free_page(pool, pp->caching, pp->order,
-> +						   p, false);
-> +				return r;
-> +			}
+> +			goto retry;
+> +		if (xe_guc_read_stopped(guc) && !stopped_retry &&
+> +		    reset_budget > 0 && !xe_wedged(xe)) {
+> +			stopped_retry =3D true;
+> +			goto retry;
 > +		}
-> +	} else if (pp->dma_addrs) {
-> +		ttm_pool_unmap(pool, pp->dma_addrs[i], 1U << pp->order);
+>  		return -ETIME;
+> -	else if (ret > 0 && !blocking && IS_SRIOV_VF(xe) && !WAIT_COND)
+> +	} else if (ret > 0 && !blocking && IS_SRIOV_VF(xe) && !WAIT_COND) {
+>  		/* Corner case on RESFIX DONE where vf_recovery() changes */
+>  		goto retry;
 > +	}
-> +
-> +	ttm_pool_allocated_page_commit(p, dma, alloc, 1UL << pp->order);
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * ttm_pool_defrag_disown() - Drop the chunks a tt shares with another tt
-> + * @tt: The tt to clear the shared slots of.
-> + * @src: The tt the chunks may be shared with.
-> + *
-> + * A defragmented tt borrows chunks of its source tt (the same struct pa=
-ge at
-> + * the same index) instead of reallocating them. Clear @tt's slots for e=
-very
-> + * chunk it shares with @src, so tearing @tt down leaves those pages to =
-@src.
-> + * Used to unwind a failed defragmentation (disown from the new tt) and =
-to
-> + * commit a successful one (disown from the old tt).
-> + */
-> +void ttm_pool_defrag_disown(struct ttm_tt *tt, const struct ttm_tt *src)
-> +{
-> +	pgoff_t i =3D 0, nr;
-> +
-> +	/* Defrag never runs on DMA-alloc pools, so page->private is the order.=
- */
-> +	for (i =3D 0; i < tt->num_pages; i +=3D nr) {
-> +		struct page *p =3D src->pages[i];
-> +
-> +		nr =3D p ? 1UL << ttm_pool_page_order_nodma(p) : 1;
-> +		nr =3D min(nr, tt->num_pages - i);
-> +		if (p && tt->pages[i] =3D=3D p)
-> +			memset(&tt->pages[i], 0, nr * sizeof(*tt->pages));
-> +	}
-> +}
-> +
-> +/*
-> + * Populate @tt as a defragmented copy of @defrag->src: every beneficial=
-=2Dorder
-> + * aligned region of the source backed by sub-optimal chunks gets a chun=
-k from
-> + * @defrag->pp, everything else is borrowed from the source as is. Once =
-the bag
-> + * runs dry the remainder is borrowed and @tt is left flagged as sub-opt=
-imal.
-> + *
-> + * Source chunks are self-aligned (see __ttm_pool_alloc()), so a sub-opt=
-imal
-> + * chunk at a beneficial-order boundary means the whole region is made of
-> + * sub-optimal chunks, and every offset visited here is a source chunk h=
-ead.
-> + */
-> +static int ttm_pool_defrag_alloc(struct ttm_pool *pool, struct ttm_tt *t=
-t,
-> +				 const struct ttm_pool_defrag *defrag)
-> +{
-> +	unsigned int beneficial =3D ttm_pool_tracked_order(pool);
-> +	struct ttm_pool_prealloc *pp =3D defrag->pp;
-> +	struct ttm_tt *src =3D defrag->src;
-> +	pgoff_t bnr =3D 1UL << beneficial;
-> +	struct ttm_pool_alloc_state alloc;
-> +	bool upgraded =3D false;
-> +	pgoff_t off =3D 0;
-> +	int r;
-> +
-> +	if (WARN_ON_ONCE(!beneficial || ttm_pool_uses_dma_alloc(pool) ||
-> +			 pp->order !=3D beneficial || pp->caching !=3D tt->caching ||
-> +			 src->caching !=3D tt->caching ||
-> +			 src->num_pages !=3D tt->num_pages ||
-> +			 !src->dma_address !=3D !tt->dma_address ||
-> +			 !ttm_tt_is_populated(src) || ttm_tt_is_swapped(src)))
-> +		return -EINVAL;
-> +
-> +	ttm_pool_alloc_state_init(pool, tt, &alloc);
-> +
-> +	while (alloc.remaining_pages) {
-> +		struct page *p =3D src->pages[off];
-> +		unsigned int order;
-> +		pgoff_t nr;
-> +
-> +		if (WARN_ON_ONCE(!p)) {
-> +			r =3D -EINVAL;
-> +			goto err_free;
-> +		}
-> +
-> +		order =3D ttm_pool_page_order_nodma(p);
-> +		nr =3D 1UL << order;
-> +		if (WARN_ON_ONCE(!IS_ALIGNED(off, nr) ||
-> +				 nr > alloc.remaining_pages)) {
-> +			r =3D -EINVAL;
-> +			goto err_free;
-> +		}
-> +
-> +		if (order < beneficial && IS_ALIGNED(off, bnr) &&
-> +		    bnr <=3D alloc.remaining_pages && pp->used < pp->count) {
-> +			r =3D ttm_pool_defrag_install(pool, pp, &alloc);
-> +			if (r)
-> +				goto err_free;
-> +			upgraded =3D true;
-> +			off +=3D bnr;
-> +			continue;
-> +		}
-> +
-> +		ttm_pool_defrag_borrow(src, off, nr, &alloc);
-> +		off +=3D nr;
-> +	}
-> +
-> +	if (!upgraded) {
-> +		r =3D -ENOMEM;
-> +		goto err_free;
-> +	}
-> +
-> +	ttm_pool_alloc_state_finish(tt, &alloc);
-> +
-> +	return 0;
-> +
-> +err_free:
-> +	ttm_pool_defrag_disown(tt, src);
-> +	ttm_pool_free_range(pool, tt, tt->caching, 0, off);
-> +	return r;
-> +}
-> +
->  /**
->   * ttm_pool_alloc - Fill a ttm_tt object
->   *
-> @@ -1067,6 +1222,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct tt=
-m_tt *tt,
->  	if (WARN_ON(ttm_tt_is_backed_up(tt)))
->  		return -EINVAL;
-> =20
-> +	if (tt->defrag)
-> +		return ttm_pool_defrag_alloc(pool, tt, tt->defrag);
-> +
->  	ttm_pool_alloc_state_init(pool, tt, &alloc);
-> =20
->  	ret =3D __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool_internal.h b/drivers/gpu/drm/tt=
-m/ttm_pool_internal.h
-> index cbb17a2129fe..6f234ceb7a34 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool_internal.h
-> +++ b/drivers/gpu/drm/ttm/ttm_pool_internal.h
-> @@ -30,4 +30,6 @@ static inline unsigned int ttm_pool_beneficial_order(st=
-ruct ttm_pool *pool)
->   */
->  bool ttm_backup_fault_inject_folio(void);
-> =20
-> +void ttm_pool_defrag_disown(struct ttm_tt *tt, const struct ttm_tt *src);
-> +
->  #endif
-> diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
-> index 748f67995097..549d6b071178 100644
-> --- a/drivers/gpu/drm/ttm/ttm_tt.c
-> +++ b/drivers/gpu/drm/ttm/ttm_tt.c
-> @@ -165,6 +165,7 @@ static void ttm_tt_init_fields(struct ttm_tt *ttm,
->  	ttm->restore =3D NULL;
->  	ttm->backup =3D NULL;
->  	ttm->nr_suboptimal_pages =3D 0;
-> +	ttm->defrag =3D NULL;
->  }
-> =20
->  int ttm_tt_init(struct ttm_tt *ttm, struct ttm_buffer_object *bo,
-> diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-> index cd3d3980dbce..6f0a37911bdd 100644
-> --- a/include/drm/ttm/ttm_bo.h
-> +++ b/include/drm/ttm/ttm_bo.h
-> @@ -457,6 +457,8 @@ int ttm_bo_mem_space(struct ttm_buffer_object *bo,
->  		     struct ttm_operation_ctx *ctx);
-> =20
->  void ttm_bo_unmap_virtual(struct ttm_buffer_object *bo);
-> +int ttm_bo_defrag(struct ttm_buffer_object *bo, struct ttm_operation_ctx=
- *ctx,
-> +		  struct ttm_pool_prealloc *pp);
->  /*
->   * ttm_bo_util.c
->   */
-> diff --git a/include/drm/ttm/ttm_device.h b/include/drm/ttm/ttm_device.h
-> index 5618aef462f2..80494feeb92b 100644
-> --- a/include/drm/ttm/ttm_device.h
-> +++ b/include/drm/ttm/ttm_device.h
-> @@ -208,6 +208,41 @@ struct ttm_device_funcs {
->  	 * adding fences that may force a delayed delete
->  	 */
->  	void (*release_notify)(struct ttm_buffer_object *bo);
-> +
-> +	/**
-> +	 * @defrag: Switch a buffer object over to a defragmented tt.
-> +	 *
-> +	 * @bo: The buffer object. @bo->ttm already points at the new,
-> +	 * populated tt.
-> +	 * @old_tt: The tt @bo was backed by. Chunks shared between @old_tt and
-> +	 * @bo->ttm (the same struct page at the same index) already hold the
-> +	 * right content and need no copy.
-> +	 * @ctx: The operation context.
-> +	 *
-> +	 * Called by ttm_bo_defrag() with @bo's dma-resv lock held. The driver
-> +	 * must copy the content of every chunk of @old_tt that is not shared
-> +	 * into @bo->ttm, ordered after all existing accesses to @bo, add a
-> +	 * DMA_RESV_USAGE_KERNEL fence covering the copy to @bo's dma-resv, and
-> +	 * point all device mappings of @bo at @bo->ttm. @old_tt is kept
-> +	 * populated until @bo's kernel fences signal.
-> +	 *
-> +	 * On error the driver must leave no device mapping referencing, and
-> +	 * nothing in flight writing to, @bo->ttm; TTM then restores @old_tt.
-> +	 *
-> +	 * Chunks are shared between @old_tt and @bo->ttm until ttm_bo_defrag()
-> +	 * hands each chunk to exactly one of them by clearing its slots in the
-> +	 * other's &ttm_tt.pages. Drivers supporting defrag must therefore:
-> +	 *
-> +	 * - tolerate NULL entries in &ttm_tt.pages of a populated tt in their
-> +	 *   &ttm_device_funcs.ttm_tt_unpopulate hook, and
-> +	 * - not call ttm_pool_free() to unwind a failure in their
-> +	 *   &ttm_device_funcs.ttm_tt_populate hook after ttm_pool_alloc() has
-> +	 *   succeeded, as that would free chunks still owned by @old_tt.
-> +	 *
-> +	 * Optional. Without it ttm_bo_defrag() returns -EOPNOTSUPP.
-> +	 */
-> +	int (*defrag)(struct ttm_buffer_object *bo, struct ttm_tt *old_tt,
-> +		      struct ttm_operation_ctx *ctx);
->  };
-> =20
->  /**
-> diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-> index c7727ff63dcd..ec1f20278a3a 100644
-> --- a/include/drm/ttm/ttm_pool.h
-> +++ b/include/drm/ttm/ttm_pool.h
-> @@ -37,6 +37,7 @@ struct seq_file;
->  struct ttm_backup_flags;
->  struct ttm_operation_ctx;
->  struct ttm_pool;
-> +struct ttm_pool_prealloc;
->  struct ttm_tt;
-> =20
->  /**
-> @@ -107,6 +108,19 @@ struct ttm_pool_prealloc {
->  	unsigned int used;
->  };
-> =20
-> +/**
-> + * struct ttm_pool_defrag - Defragmentation state for populating a tt
-> + * @src: The populated tt being defragmented.
-> + * @pp: Preallocated beneficial-order chunks to upgrade @src with.
-> + *
-> + * Set on the new tt by ttm_bo_defrag() for the duration of its populate=
-=2E TTM
-> + * private.
-> + */
-> +struct ttm_pool_defrag {
-> +	struct ttm_tt *src;
-> +	struct ttm_pool_prealloc *pp;
-> +};
-> +
->  int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching cachi=
-ng,
->  			   struct ttm_pool_prealloc *pp, unsigned int count);
->  int ttm_pool_prealloc_dma_map(struct ttm_pool *pool,
-> diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
-> index 920f98315324..76c0ced2f5ea 100644
-> --- a/include/drm/ttm/ttm_tt.h
-> +++ b/include/drm/ttm/ttm_tt.h
-> @@ -133,6 +133,11 @@ struct ttm_tt {
->  	 * ttm_tt_suboptimal_pages() to access.
->  	 */
->  	pgoff_t nr_suboptimal_pages;
-> +	/**
-> +	 * @defrag: Defragmentation state, set only while ttm_bo_defrag()
-> +	 * populates this tt. TTM private.
-> +	 */
-> +	struct ttm_pool_defrag *defrag;
->  };
-> =20
->  /**
->=20
 
+[Severity: High]
+Can a non-blocking suspend wait on an SR-IOV VF busy-spin forever here when
+the device is wedged during VF recovery?
 
+If one GT fails vf_post_migration_recovery() and calls xe_wedge_declare()
+while another GT is still running vf_post_migration_recovery() on its
+gt->ordered_wq, both xe_wedged(xe) and vf_recovery(guc) are true while
+gt->wedge.worker is queued behind migration.worker.  Because WAIT_COND no
+longer checks xe_guc_read_stopped(guc), WAIT_COND stays false until
+wedge.worker runs.
 
+In retry:, wait_event_interruptible_timeout(guc->ct.wq, WAIT_COND ||
+vf_recovery(guc), timeout) sees vf_recovery(guc) true and returns timeout
+immediately without sleeping or checking signals.  The !xe_wedged(xe) check
+suppresses returning -EAGAIN, and the else if branch jumps straight back to
+retry: in a tight loop, causing CPU soft lockups and starving gt->ordered_wq
+on single-vCPU guests.
 
+Gating vf_recovery(guc) with !xe_wedged(xe) in the wait condition would let
+the task sleep until wedge.worker kills the queue or the timeout expires.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797239233.gi=
+t.shuicheng.lin@intel.com?part=3D3
