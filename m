@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777A9606A327
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81990606A31D
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 20:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2U48Zq/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oELK4p7O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F60910FA66;
-	Mon, 14 Dec 2026 20:39:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4A51610FA57;
+	Mon, 14 Dec 2026 20:40:28 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 202EB10FA68
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 20:39:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A8AF10FA5F
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 20:40:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CFF3D442AE;
- Mon, 14 Dec 2026 20:39:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A072E1F01569;
- Mon, 14 Dec 2026 20:39:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2E302439D6;
+ Mon, 14 Dec 2026 20:40:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12E91F01564;
+ Mon, 14 Dec 2026 20:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797280764;
- bh=9t46VGplrRB7i6PnrwGLLxP3g52RZP/17B6T3j8tnaU=;
+ s=k20260515; t=1797280822;
+ bh=ph8bo5yWeWAgqNsi8twqIpC5TIT/N7WD9ftoR8u0joc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=a2U48Zq/oVdKkAhBHlN7A+h2H4We3y/QWvXz/OO5ljTTNucImrzToF6ptT1B0yy0x
- GWAvEM27cTXoXuW1pCZRg8s24/vTjq+if7q1VmepoGLw6e1MXfnPwGfSpYSgcoGU0m
- FDQYZC/m8du3aGGU5osFHSgia4ZYEpv6qS/0O2CzzpaecDX6fS9KStBLDvEbsoZ5EK
- nGWAUhsHD+G6oL75ytzFjzphuwJ560gYab3RTitVre2qEnqPNJ5kosh21wl9J5Vwi7
- hQaJ/37f0cKhUz6CcSjnX+qChW2YM5C49IHpjq1tSznMLqCO6gWjdK/H1iiNZJzOOx
- gbaZkZ87fTh5w==
-Message-ID: <sashiko-outbox-269447@kernel.org>
+ b=oELK4p7O5XQ5Aw3x+7eQDviS+5+9LiUpxPCDVmiOXMQvEN1iXKleWRyZICoASRKDD
+ 2taZvTW7FIfJasOC/YGnBIDFhSaBr0zW8q9uhswq0N1M/AdSkeRaOaGsJxeGxeExN3
+ rm5U/C0wItFT8uhKR8Zx15mHDwvtYiPF63liQW+zs9e/ifHYVJ2yrpvGbcu5AJcmae
+ eQ0+dxazCRPRVlK6LEBDEUGaIEkBSXcQqgSv9FPjGRWytY9D9TNMHRps4R5212luCq
+ 3Xa7uMC6aQDFawgt2ck0jRbl2Epvt2qgU/h++y7YNENHBgVX5H/2lGrQGqMq/CyMVW
+ YxRuGHmeYSwhA==
+Message-ID: <sashiko-outbox-269448@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 05/13] drm/xe/debugfs: Use xe_pmt_read() for the
- residencies
+Subject: Re: [PATCH v4 11/13] drm/xe/vsec: Remove xe_pmt_read()
 To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214202805.1739731-20-rodrigo.vivi@intel.com>
+In-Reply-To: <20261214202805.1739731-26-rodrigo.vivi@intel.com>
 References: <20261214202805.1739731-15-rodrigo.vivi@intel.com>
- <20261214202805.1739731-20-rodrigo.vivi@intel.com>
+ <20261214202805.1739731-26-rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:39:24 +0000
+Date: Mon, 14 Dec 2026 20:40:21 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,69 +59,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/xe: read_residency_counter() drops GUID cache and doubles
-  wait_for_fw()
+- [Low] drm/xe/vsec: orphan PMT record enums in xe_vsec.h and dead
+  record handling
 --
 
-commit 0dfd91dd9856d613b7228cb0f8a465a2b3c6a24a
+commit 27a34d98bcb121a69530918a43cd2f3e6e1866a6
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/xe/debugfs: Use xe_pmt_read() for the residencies
+drm/xe/vsec: Remove xe_pmt_read()
 
-This commit switches read_residency_counter() from calling
-xe_vsec_get_guid() and xe_pmt_telem_read() to calling xe_pmt_read() with
-the platform's PUNIT telemetry record.
+This commit removes the unused xe_pmt_read() helper and its declaration
+from xe_vsec.c and xe_vsec.h.
 
-> diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debu=
-gfs.c
-> index 52c50496fa352..25c3f6dcb6665 100644
-> --- a/drivers/gpu/drm/xe/xe_debugfs.c
-> +++ b/drivers/gpu/drm/xe/xe_debugfs.c
-> @@ -153,16 +153,15 @@ static void read_residency_counter(struct xe_device=
- *xe, u32 offset, const char
->  				   struct drm_printer *p)
->  {
->  	u64 residency =3D 0;
-> -	u32 guid;
-> +	u32 record;
->  	int ret;
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
+> index a99e62d7c5a14..ed280d22fd500 100644
+> --- a/drivers/gpu/drm/xe/xe_vsec.h
+> +++ b/drivers/gpu/drm/xe/xe_vsec.h
+> @@ -82,7 +82,6 @@ enum xe_pmt_cri_record {
 > =20
-> -	ret =3D xe_vsec_get_guid(xe, &guid);
-> -	if (ret) {
-> -		drm_warn(&xe->drm, "PMT device is not available: %d\n", ret);
-> -		return;
-> -	}
-> +	if (xe->info.platform =3D=3D XE_CRESCENTISLAND)
-> +		record =3D XE_PMT_CRI_PUNIT;
-> +	else
-> +		record =3D XE_PMT_BMG_PUNIT;
+>  void xe_vsec_init(struct xe_device *xe);
+>  void xe_vsec_remove(struct xe_device *xe);
+> -int xe_pmt_read(struct xe_device *xe, u32 record, u32 offset, u64 *data,=
+ u32 count);
+>  int xe_pmt_read_sample(struct xe_device *xe, enum xe_pmt_sample sample, =
+u64 *val);
 > =20
-> -	ret =3D xe_pmt_telem_read(xe->drm.dev, guid, &residency, offset, sizeof=
-(residency));
-> +	ret =3D xe_pmt_read(xe, record, offset, &residency, sizeof(residency));
+>  #endif
 
-[Severity: Medium]
-Does switching read_residency_counter() to xe_pmt_read() drop the GUID
-cache and double the wait_for_fw() calls on every counter read?
+[Severity: Low]
+Can enum xe_pmt_bmg_record and enum xe_pmt_cri_record be moved back into
+xe_vsec.c now that xe_pmt_read() is gone?  None of the remaining
+declarations in xe_vsec.h take a platform record enum, and all remaining
+users of XE_PMT_BMG_* and XE_PMT_CRI_* are inside xe_vsec.c.
 
-Previously xe_vsec_get_guid() cached the PUNIT GUID, so only
-xe_pmt_telem_read() called wait_for_fw().  Now xe_pmt_read() runs uncached
-xe_pmt_get_telem_guid() before xe_pmt_telem_read(), calling wait_for_fw()
-twice and re-scanning discovery MMIO on every counter.
-
-dgfx_pkg_residencies_show() calls read_residency_counter() 6 times for the
-same PUNIT record without stopping on error, doubling the sysctrl mailbox
-round-trips on XE_CRESCENTISLAND from 6 to 12.
-
-When oCode late-bind firmware is unavailable on XE_CRESCENTISLAND,
-wait_for_fw() retries for up to 20 seconds per call.  A single debugfs read
-can then stall for up to 120 seconds while holding runtime PM active,
-whereas xe_vsec_get_guid() previously returned -EINVAL immediately.
-
-Resolving the GUID once per debugfs show call (or caching it in
-xe_pmt_get_telem_guid()) and bailing out on error would avoid the repeated
-lookups and stalls.
+In addition, xe_pmt_read_sample() is now the only caller of
+xe_pmt_get_telem_guid() and only passes XE_PMT_BMG_PUNIT or
+XE_PMT_CRI_PUNIT.  That leaves the XE_PMT_CRI_OOBMSM and XE_PMT_CRI_GFSP
+cases, plus XE_PMT_CRI_GFSP itself, as unreachable dead code.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214202805.1739=
-731-15-rodrigo.vivi@intel.com?part=3D5
+731-15-rodrigo.vivi@intel.com?part=3D11
