@@ -2,62 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9023F606A339
-	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC66E606A681
+	for <intel-xe@archiver.kernel.org>; Mon, 14 Dec 2026 10:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RaCxf3Q2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjEPPG/1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5818710F4E2;
-	Mon, 14 Dec 2026 10:21:13 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA2C610F472;
- Mon, 14 Dec 2026 10:21:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797243667; x=1828779667;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version:content-transfer-encoding;
- bh=obZdPZpXiJPih7zPX8zoesSc4rW7GeSYG5hdZ4RE5Ck=;
- b=RaCxf3Q2xDGJdHcub2NzWzFPh/jaMZxfID7aVFqqa7WPGdPJxxjFLsfm
- /lMORlfVuJQtERBH+4GenFTCfntH9PkpbNOQEW+3Z0Gws/wwNd1LqkF61
- BR4ehIkrnuPG/KJfeP7Id8POrJkClcUTQdUS6Z8Vg68ptAHDzxV+TrvAb
- U03rtrrvX1vPyojzLDaERzNwUPGLMV0Ps9k3o/GyRefwiM5YtIcDlv7WA
- vgspXT0kU6vlNrmZF0LHyAVfhDXU5kUdjApR69ITiYELc9auCqA8Us2c5
- F7pYCDeIykEAkfNefLP9yUG645dcB63Bao5t+iN9PEVjEUKevg4RT5oEY w==;
-X-CSE-ConnectionGUID: lhg0XK0fSuybOUi6KHTL+w==
-X-CSE-MsgGUID: C8IDeibLRsqSZ1VBwTKDEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="575098"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="575098"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 02:21:07 -0800
-X-CSE-ConnectionGUID: /xNOnuWYTiWTYOfAcZRdCw==
-X-CSE-MsgGUID: sFOPdTJfSR+jV306fcDFRA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18571292"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.198])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 02:21:05 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>, y@dev-417
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH 6/6] drm/xe/display: reduce intel_display_core.h include
- to intel_display_power.h
-In-Reply-To: <gmlserbfa3s7dylfctmotu32dysr2cikmm7xh7xegxfdz4hrgg@hrqtn6djpbnl>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <cover.1796836312.git.jani.nikula@intel.com>
- <b68a45dbfbe197b603775239061a63465eea7412.1796836312.git.jani.nikula@intel.com>
- <gmlserbfa3s7dylfctmotu32dysr2cikmm7xh7xegxfdz4hrgg@hrqtn6djpbnl>
-Date: Mon, 14 Dec 2026 12:21:02 +0200
-Message-ID: <44fde626ce0ef50d017d43cae96d5fb3be74b122@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 80FA610F4D2;
+	Mon, 14 Dec 2026 10:21:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F9D210F472;
+ Mon, 14 Dec 2026 10:21:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E468543A9C;
+ Mon, 14 Dec 2026 10:21:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91B71F01563;
+ Mon, 14 Dec 2026 10:21:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797243686;
+ bh=SLLzjmEhKd8oO4p/rnXYhl51K1dWfs7Wx0un/EtOf+c=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=KjEPPG/1dsLbaxCT4DWiNxr8cIMJNREMQYjqDjAtZsVjhJ/0ooolyZRt+lRSefxz1
+ o8LZZAtea85EHzR1tY1bj231aH1VSegqJudrDGYaWB1n4lwHEh1JyJ1oQYtOEtPWT5
+ T3hDUTM7jSh9e/FZ4MhKHGRi7ltRC4SNaLn79Re1YtkM87LTQXmrmMMBENzSx6AeLH
+ tMjZtnadtVD6mor53966Viv77HnZVBqQCH2H9u+sgWBRt/smxRgXpFlF9zSK7s3oAA
+ e7793nSkzKiZwgX7ekRmPNH6y6bQfKATCW2NLmI6U5KKiT+T3Kp02XOo1eXa8/6WNb
+ 4GIXznxfRIjtw==
+Message-ID: <sashiko-outbox-268294@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 16/16] drm/i915/dp: Add a debugfs knob to disable the
+ MSA placement WA
+To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261214093829.2227331-17-chaitanya.kumar.borah@intel.com>
+References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
+ <20261214093829.2227331-17-chaitanya.kumar.borah@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 10:21:26 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,59 +50,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026, Micha=C5=82 Grzelak <michal.grzelak@linux.intel.com> w=
-rote:
-> On Wed, Dec 09, 2026 at 07:12:32PM GMT, Jani Nikula wrote:
->> The intel_display_core.h has a significantly bigger footprint than
->> intel_display_power.h. Only include the latter as it's enough.
->>=20
->> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
->
-> come to think of it, for archivization purposes, can we include here the
-> metrics since you already collected them?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915/dp: unlocked intel_msa_wa_enable debugfs write
+  causes TOCTOU WARN
+- [Low] drm/i915/dp: intel_msa_wa_enable debugfs exposed on unaffected
+  platforms
+--
 
-Done while pushing the series.
+commit 6ac479c4fcf6d0265d0bc18688d13b4b86acc53d
+Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 
->
-> otherwise:
->
-> Reviewed-by: Micha=C5=82 Grzelak <michal.grzelak@linux.intel.com>
+drm/i915/dp: Add a debugfs knob to disable the MSA placement WA
 
-Thanks for the review!
+This commit adds a per-connector "intel_msa_wa_enable" debugfs boolean for
+non-MST DisplayPort connectors so Wa_14027342164 can be disabled at runtime
+for testing and debugging.
 
->
-> BR,
-> Micha=C5=82
->
->> ---
->>  drivers/gpu/drm/xe/display/xe_display.c | 2 +-
->>  1 file changed, 1 insertion(+), 1 deletion(-)
->>=20
->> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/x=
-e/display/xe_display.c
->> index 6a179d0683e5..9f452a1317f8 100644
->> --- a/drivers/gpu/drm/xe/display/xe_display.c
->> +++ b/drivers/gpu/drm/xe/display/xe_display.c
->> @@ -14,7 +14,7 @@
->>  #include <drm/intel/display_parent_interface.h>
->>=20=20
->>  #include "intel_display.h"
->> -#include "intel_display_core.h"
->> +#include "intel_display_power.h"
->>  #include "intel_display_device.h"
->>  #include "intel_display_driver.h"
->>  #include "intel_display_irq.h"
->> --=20
->> 2.47.3
->>=20
+> diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drive=
+rs/gpu/drm/i915/display/intel_display_debugfs.c
+> index 3289535650aa2..70950ce8d6cf4 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+> @@ -1356,6 +1356,11 @@ void intel_connector_debugfs_add(struct intel_conn=
+ector *connector)
+>  				    connector, &i915_joiner_fops);
+>  	}
+> =20
+> +	if (connector_type =3D=3D DRM_MODE_CONNECTOR_DisplayPort && !connector-=
+>mst.dp) {
+> +		debugfs_create_bool("intel_msa_wa_enable", 0644, root,
+> +				    &intel_attached_dp(connector)->msa_wa_enable);
+> +	}
+
+[Severity: Low]
+Should this check intel_display_wa(display, INTEL_DISPLAY_WA_14027342164)
+before creating intel_msa_wa_enable?
+
+INTEL_DISPLAY_WA_14027342164 only applies when DISPLAY_VER(display) =3D=3D =
+35,
+and intel_dp_init_connector() sets msa_wa_enable =3D true unconditionally.
+On other platforms the file reads Y even though the WA never runs and
+silently accepts no-op writes, so tests cannot use it to detect the WA.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index 1a9a4dec0e95a..7c51b1d24cade 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -1868,7 +1868,8 @@ static bool intel_dp_msa_wa_needed(struct intel_dp =
+*intel_dp, bool is_mst,
+>  {
+>  	struct intel_display *display =3D to_intel_display(intel_dp);
+> =20
+> -	if (!intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
+> +	if (!intel_dp->msa_wa_enable ||
+> +	    !intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
+>  		return false;
+
+[Severity: Medium]
+Can a concurrent write to intel_msa_wa_enable race with
+intel_dp_compute_config() and trigger drm_WARN_ON()?
+
+debugfs_create_bool() writes intel_dp->msa_wa_enable without holding
+display->drm->mode_config.connection_mutex, while intel_dp_compute_config()
+reads it twice via intel_dp_msa_wa_needed() without snapshotting it:
+
+CPU0                                    CPU1
+intel_dp_compute_config()
+  intel_dp_compute_link_config_wide()
+    intel_dp_msa_wa_link_config_valid()
+      intel_dp_msa_wa_needed()
+        reads msa_wa_enable =3D=3D false
+                                        debugfs_write_file_bool()
+                                          msa_wa_enable =3D true
+  intel_dp_msa_wa_compute_config()
+    intel_dp_msa_wa_needed()
+      reads msa_wa_enable =3D=3D true
+    intel_dp_msa_wa_compute_m_n()
+      returns -ERANGE
+    drm_WARN_ON(display->drm, ret)      <-- warning and modeset failure
+
+If link selection accepts a config incompatible with the WA while
+msa_wa_enable is false, enabling it before intel_dp_msa_wa_compute_config()
+hits drm_WARN_ON(display->drm, ret) and fails the modeset.
+
+A true-to-false write in the same window constrains link selection without
+applying the Data M/N adjustment, and concurrent intel_dp_mode_valid()
+reads also form a data race.
+
+Using custom debugfs fops that acquire
+display->drm->mode_config.connection_mutex (as in force_link_bpp_store())
+would serialize updates against modesets and mode validation.
 
 --=20
-Jani Nikula, Intel
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093829.2227=
+331-1-chaitanya.kumar.borah@intel.com?part=3D16
