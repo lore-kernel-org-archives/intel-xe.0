@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D51E0606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 15:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15589606A324
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 15:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0d7OQJx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uaw+0FVR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9779910FFD2;
-	Tue, 15 Dec 2026 15:08:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE69910FFE8;
+	Tue, 15 Dec 2026 15:09:17 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3287C10E841;
- Tue, 15 Dec 2026 15:08:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A14D10FFFB;
+ Tue, 15 Dec 2026 15:09:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 01D9344274;
- Tue, 15 Dec 2026 15:08:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3371F00936;
- Tue, 15 Dec 2026 15:08:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0F530457DA;
+ Tue, 15 Dec 2026 15:09:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97831F01568;
+ Tue, 15 Dec 2026 15:09:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797347327;
- bh=dx6hCcBKnoY9yqGoFIRJZWGkxMhgo6uFS8QXucC64aM=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Z0d7OQJx7dWE8/FVkU4M7KV3oVLkbFTYYa9nWpXIuHkIpFWaT+OZ6JsAwhnuKdgg+
- aHiFBbDIKXulB4IlctlM9NusRVGxDMLiYKN2xb3hvo5AVrfxZYIAl+AS48VNbtmmUI
- iSjXqnAhJHB6omkaTsreFlWW9QJZqA8X3CA5FSpka5GaP7oGA3FHRlxLHPjdszSUl8
- u3KuAmljJVPp9CXBpxXgF4xKdRYKe14TylPZ7mpKjLdjxaWtAgLgs7/XjkRC1kdHWr
- y/taaNGaUFV50jg9ZuyhUp9QES9+cU+eR7cHz01mmrPpqEjFTWPfEy+TCAs/0GjMsq
- sf+9sNNA6+dfQ==
-Message-ID: <sashiko-outbox-270909@kernel.org>
+ s=k20260515; t=1797347350;
+ bh=XLFW4rMa1z1vkD+zy+1+Wwk3yWJaHMB5i/ZX3qinjM4=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Uaw+0FVREhb+G6ZC7uoe/A9qrkEgF8KAavDP0ORAFiXrldhio/CM03EDogoKzdwbP
+ IgHex8zWBZ/q9N6plTcAizMMxnJxQCSOTEvdAzSZ5tQvVgpi4+/1F/WDYJUqoqHyA+
+ sZteEYmGrpzjHVe7tURj5hXvOgrFR9mMQnvz4TBTO9Tr793d5o36mpTwcLjoTldDdH
+ vYcpfNTvp6JZwjvVkcm0JK6k1lN0DNUS/e7CBkOORlXCGCzxK5qseRy7SRRZkET46O
+ F0xZFQEHSGZdTTZYJ9SDy9AaNRX0lDwT8fIrTTU29dcaTF0hYqj/SAB1+2JRMyM6om
+ UTw156iFpXeOA==
+Message-ID: <sashiko-outbox-270910@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 02/11] drm/colorop: Introduce 3x3 Matrix
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215143558.3437547-3-chaitanya.kumar.borah@intel.com>
-References: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
- <20261215143558.3437547-3-chaitanya.kumar.borah@intel.com>
+Subject: Re: [PATCH v2 1/2] drm/xe: Limit the sg segment size of dma-buf
+ mappings of TT BOs
+To: "Bagus Hanindhito" <hanindhito@bagus.my.id>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261215-xe-dmabuf-segsize-v2-1-bfeb50d8494d@bagus.my.id>
+References: <20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id>
+ <20261215-xe-dmabuf-segsize-v2-1-bfeb50d8494d@bagus.my.id>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:08:47 +0000
+Date: Tue, 15 Dec 2026 15:09:10 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,100 +59,94 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/colorop: ignored state OOM in
-  drm_plane_colorop_ctm_3x3_init()
-- [Medium] drm/colorop: missing unwind on error in
-  drm_plane_colorop_ctm_3x3_init()
-- [Low] drm/colorop: duplicate init logic in
-  drm_plane_colorop_ctm_3x3_init()
-- [Low] drm/colorop: missing kernel-doc for
-  drm_plane_colorop_ctm_3x3_init()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: 2 MiB max_seg rounding in xe_dma_buf_map() demotes 1
+  GiB huge pages
 --
 
-commit ba56a4d3ef7dd847f29866e836ae3f5f28184bb3
-Author: N=C3=ADcolas F. R. A. Prado <nfraprado@collabora.com>
+commit 52967abeacc226f8d81f505c912222498af1a14a
+Author: Bagus Hanindhito <hanindhito@bagus.my.id>
 
-drm/colorop: Introduce 3x3 Matrix
+drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
 
-This commit adds the DRM_COLOROP_CTM_3X3 colorop type and its
-drm_plane_colorop_ctm_3x3_init() helper, using struct drm_color_ctm
-for the DATA blob property.
+This commit replaces drm_prime_pages_to_sg() in xe_dma_buf_map() with
+sg_alloc_table_from_pages_segment(), capping the segment size using
+xe_sg_segment_size(attach->dev) rounded down to 2 MiB.
 
-> diff --git a/drivers/gpu/drm/drm_colorop.c b/drivers/gpu/drm/drm_colorop.c
-> index 319557d1436f4..c0389465bc848 100644
-> --- a/drivers/gpu/drm/drm_colorop.c
-> +++ b/drivers/gpu/drm/drm_colorop.c
+> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_=
+buf.c
+> index 90c9b90de552c..25961d8ee7af8 100644
+> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
+> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
 
 [ ... ]
 
-> @@ -384,6 +385,26 @@ int drm_plane_colorop_ctm_3x4_init(struct drm_device=
- *dev, struct drm_colorop *c
->  }
->  EXPORT_SYMBOL(drm_plane_colorop_ctm_3x4_init);
+> @@ -138,11 +139,34 @@ static struct sg_table *xe_dma_buf_map(struct dma_b=
+uf_attachment *attach,
 > =20
-> +int drm_plane_colorop_ctm_3x3_init(struct drm_device *dev, struct drm_co=
-lorop *colorop,
-> +				   struct drm_plane *plane, const struct drm_colorop_funcs *funcs,
-> +				   uint32_t flags)
-
-[Severity: Low]
-Should drm_plane_colorop_ctm_3x3_init() have a kernel-doc comment?
-Documentation/gpu/drm-kms.rst extracts exported functions from
-drm_colorop.c via kernel-doc :export:, so without one this helper is
-omitted from the Colorop Functions Reference.
-
-> +{
-> +	int ret;
+>  	switch (bo->ttm.resource->mem_type) {
+>  	case XE_PL_TT:
+> -		sgt =3D drm_prime_pages_to_sg(obj->dev,
+> -					    bo->ttm.ttm->pages,
+> -					    obj->size >> PAGE_SHIFT);
+> -		if (IS_ERR(sgt))
+> -			return sgt;
+> +		sgt =3D kmalloc_obj(*sgt);
+> +		if (!sgt)
+> +			return ERR_PTR(-ENOMEM);
 > +
-> +	ret =3D drm_plane_colorop_init(dev, colorop, plane, funcs, DRM_COLOROP_=
-CTM_3X3, flags);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D drm_colorop_create_data_prop(dev, colorop);
-> +	if (ret)
-> +		return ret;
+> +		/*
+> +		 * iommu_dma_map_sg() pads segments so that none of them crosses
+> +		 * the importer's DMA segment boundary, and the padding of a
+> +		 * segment close to 4 GiB can overflow sg->length. Limit the
+> +		 * segments to xe_sg_segment_size() of the importer instead of
+> +		 * the dma_max_mapping_size() that drm_prime_pages_to_sg() uses.
+> +		 *
+> +		 * Also round the limit down to 2 MiB. Otherwise the padding after
+> +		 * full-size segments can be a non-multiple of 2 MiB, which shifts
+> +		 * the DMA addresses of the rest of the BO off their 2 MiB phase
+> +		 * and rules out 2 MiB GPU pages for it in the importer.
+> +		 */
+> +		max_seg =3D xe_sg_segment_size(attach->dev);
+> +		if (max_seg >=3D SZ_2M)
+> +			max_seg =3D round_down(max_seg, SZ_2M);
+> +		r =3D sg_alloc_table_from_pages_segment(sgt, bo->ttm.ttm->pages,
+> +						      obj->size >> PAGE_SHIFT, 0,
+> +						      obj->size,
+> +						      max_seg,
+> +						      GFP_KERNEL);
 
 [Severity: Medium]
-Can this error return leave colorop registered in
-dev->mode_config.object_idr and linked in dev->mode_config.colorop_list?
+Does rounding max_seg down to 2 MiB demote 1 GiB huge pages on large
+contiguous TT BOs?
 
-drm_plane_colorop_init() has already called drm_mode_object_add() and
-added colorop->head to colorop_list.  If drm_colorop_create_data_prop()
-fails and the caller frees colorop, drm_mode_config_cleanup() hits a
-use-after-free on colorop->funcs->destroy().
+On PCIe devices where dma_max_mapping_size() returns SIZE_MAX,
+xe_sg_segment_size() returns 0x7ffff000, making max_seg 0x7fe00000 (2 GiB
+minus 2 MiB).  A contiguous 2 GiB run is split into 0x7fe00000 and 0x200000,
+which __finalise_sg() cannot re-merge under xe's 0x7ffff000 max_segment_siz=
+e.
 
-Even callers that invoke drm_colorop_cleanup() on error leave a dangling
-pointer in object_idr, since drm_colorop_cleanup() does not call
-drm_mode_object_unregister().
+Because __xe_res_sg_next() does not coalesce adjacent segments,
+xe_pt_hugepte_possible() sees 0x3fe00000 bytes remaining at the 1 GiB mark
+and demotes [1 GiB, 2 GiB) from 1 GiB to 2 MiB GPU PTEs.
 
-> +
-> +	drm_colorop_reset(colorop);
-> +
-> +	return 0;
+For BOs larger than 4 GiB, two 0x7fe00000 segments fall 4 MiB short of 4 Gi=
+B,
+so iommu_dma_map_sg() inserts 4 MiB of IOVA padding.  That +4 MiB shift
+blocks 1 GiB IOMMU superpages in iommu_pgsize() and fails the 1 GiB alignme=
+nt
+check in xe_pt_hugepte_possible() for the rest of the BO.
 
-[Severity: Medium]
-Can drm_plane_colorop_ctm_3x3_init() return 0 with a NULL colorop->state?
+Separately, calling xe_sg_segment_size() unconditionally halves smaller
+dma_max_mapping_size() limits such as SWIOTLB (e.g. 256 KiB to 128 KiB),
+even when far below 32-bit sg->length overflow.
 
-drm_colorop_reset() allocates colorop->state with kzalloc_obj() and
-leaves it NULL on failure.  A later property read enters
-drm_atomic_get_property() -> drm_atomic_colorop_get_property() and hits a
-NULL pointer dereference on state.
-
-Using drm_atomic_helper_colorop_create_state() and unwinding on error
-would propagate the -ENOMEM instead.
-
-> +}
-> +EXPORT_SYMBOL(drm_plane_colorop_ctm_3x3_init);
-
-[Severity: Low]
-Could drm_plane_colorop_ctm_3x3_init() and
-drm_plane_colorop_ctm_3x4_init() share a static helper taking enum
-drm_colorop_type?  Their bodies are identical apart from the type, so
-sharing a helper avoids duplicating the init and error-handling logic.
+Rounding max_seg down to SZ_1G when max_seg >=3D SZ_1G, or capping
+xe_sg_segment_size() at SZ_2G instead of halving dma_max_mapping_size(),
+would eliminate the padding, preserve 1 GiB huge pages, and keep SWIOTLB
+limits intact.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215143558.3437=
-547-1-chaitanya.kumar.borah@intel.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-xe-dmabuf-=
+segsize-v2-0-bfeb50d8494d@bagus.my.id?part=3D1
