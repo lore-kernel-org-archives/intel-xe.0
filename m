@@ -2,54 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B291606A322
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 10:42:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2995606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 10:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c+EHgKJZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGHL6ioo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B4D310E275;
-	Tue, 15 Dec 2026 10:42:14 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A94CF10E275
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 10:42:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79B4010E2DA;
+	Tue, 15 Dec 2026 10:42:22 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A87D10E2DA
+ for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 10:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797331328; x=1828867328;
+ t=1797331336; x=1828867336;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=mg075xNYGeCihP7M9t97dbacpzntnlvJNWtvclFpZLo=;
- b=c+EHgKJZgCMA/xbemrfMqNiuR0BacA0UbqsLaweEA7Fsb7jId48mwo6C
- ZISt2xFbGpYX13qIuCTJ+DkNF+at301RWnAw69I56ubdZ8XaxnA4qbWRv
- ucqNcvs2s22/zRwavvTt+FznbJghlqIB7NOZPlaox3yMAHQRqOepmogoZ
- cbhNgJwouTcARSY7iZVknGV0Wsn9qUUqNROUs0bkM71smOd3xoaaIjabY
- 2OCfOdjaCNDIhI4wzml0CtJoyQRIKngMizMiBMIOXjuDe50DvVHme3PtA
- BwrFohGqZ0P6gopnc5lnu0kVwc9hjwEg0D3VUWCO8NT68IX74nx5vHkvJ g==;
-X-CSE-ConnectionGUID: 1wspdZOPT4mp1aDm7Crf/g==
-X-CSE-MsgGUID: TcTnNoA4RSeZSiNA3bAYdQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6271778"
+ bh=hQT+ifvFHsTOZX+EInvVSwSmKYycTCa4I0WUJfwfNyI=;
+ b=FGHL6iooxG7zSTeJzITzTQU44H5PuKIheriDTUdX3bCPn06/3llkKHA6
+ VP6EaGwrN607wBPHu7qAuNVwiNMSDRqLZ5ev6xLBxoKAdYCcTghgmCEUz
+ jvdQRivXevjQsuC7zmKpe9GKFlB44+QZtNuJPCZNm4r2uyZT4eOBPCSh+
+ yq6mq7y9QHPuBYWc0F0j7R/kYW19LB4VjxcePxs/loAr7GGek6FlEjJrD
+ ts7H9E4xfGrTz4eeK5kOovAB6e2eLOaA4D+aOyHLT3e5n5uV8SmjZN2FM
+ 3loLRdnD0pjFvguf9I9yddpsf6Zwbe1lAFIQPIEOQp/7/tzSYAxD/0Lvn A==;
+X-CSE-ConnectionGUID: GENcrcGmSwua/Wct4LoHnw==
+X-CSE-MsgGUID: G/eKdND9Rras+Y/LKRjvVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6258939"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6271778"
+   d="scan'208";a="6258939"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:42:08 -0800
-X-CSE-ConnectionGUID: /Y6YeySFRMytRb/7jD+ssw==
-X-CSE-MsgGUID: tyB17GuRS7ieuaUVdTugaw==
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 02:42:16 -0800
+X-CSE-ConnectionGUID: AjYYpb2qT+CBzABnX3BhNA==
+X-CSE-MsgGUID: Y2JDNAdfS+mnKXuwJwuzgA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17216897"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17216994"
 Received: from gfx-coremm-kmd15.iind.intel.com ([10.223.55.8])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 02:42:07 -0800
+ 15 Dec 2026 02:42:14 -0800
 From: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 To: intel-xe@lists.freedesktop.org
-Cc: stable@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
+Cc: stable@vger.kernel.org, Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
  Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v5 1/2] drm/xe/vm: Do the final GPUVM put from the VM destroy
- worker
-Date: Tue, 15 Dec 2026 16:07:47 +0530
-Message-ID: <0ad2a56d4c04b50332b94334cae91b6275f66cda.1797222296.git.sanjay.kumar.yadav@intel.com>
+Subject: [PATCH v5 2/2] drm/xe/bo: Put the parent BO and VM last in
+ xe_ttm_bo_destroy()
+Date: Tue, 15 Dec 2026 16:07:48 +0530
+Message-ID: <b0ec7aa457cb09c3c20fc63696582172033f7f6d.1797222296.git.sanjay.kumar.yadav@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797222296.git.sanjay.kumar.yadav@intel.com>
 References: <cover.1797222296.git.sanjay.kumar.yadav@intel.com>
@@ -75,188 +74,70 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since drm_gpuvm holds a device reference, the last VM put can run
-device teardown in a worker that teardown itself waits for, like the
-async BO free worker:
+xe_ttm_bo_destroy() puts the VM and the parent BO before it is done with
+the device. Since drm_gpuvm holds a device reference, either put can
+lead to the last device put, possibly from another context such as the
+VM destroy worker, while xe_ttm_bo_destroy() still uses the device for
+the vram_userfault lock.
 
-  WARNING: possible recursive locking detected
-  kworker/7:0/50249 is trying to acquire lock:
-  ((work_completion)(&bo_dev->async_free)), at: __flush_work+0x25d/0x640
-  but task is already holding lock:
-  ((work_completion)(&bo_dev->async_free)), at: process_one_work+0x26d/0x890
-  ...
-  Workqueue: events xe_bo_dev_work_func [xe]
-  Call Trace:
-   flush_work+0x2d/0x40
-   xe_bo_dev_fini+0xe/0x20 [xe]
-   xe_device_destroy+0x19/0xa0 [xe]
-   drm_managed_release+0x8b/0x170
-   drm_dev_put+0x69/0x90
-   drm_gpuvm_free+0xc2/0x2e0 [drm_gpuvm]
-   drm_gpuvm_put+0x48/0x80 [drm_gpuvm]
-   xe_ttm_bo_destroy+0xfa/0x320 [xe]
-   ttm_bo_release+0x70/0x310 [ttm]
-   ttm_bo_fini+0x3c/0x70 [ttm]
-   xe_gem_object_free+0x1a/0x30 [xe]
-   drm_gem_object_free+0x1d/0x40
-   xe_bo_dev_work_func+0x3a/0x60 [xe]
-
-The TTM delayed delete worker can hit the same via ttm_device_fini().
-
-Add a VM reference count, so that the VM holds its initial GPUVM
-reference until destroy_work drops it, and queue destroy_work from the
-last VM put. The final GPUVM put, and with it vm_free() and the device
-put, then runs in destroy_work on the module-lifetime xe_destroy_wq,
-which device teardown doesn't wait for and xe_pci_remove() flushes.
-xe->destroy_wq can't be used, as device teardown destroys it.
+Do both puts last.
 
 v5:
-- Hold the GPUVM reference in an xe_vm reference count instead of
-  deferring the free in drm_gpuvm (Danilo).
+- Add Cc: stable (Matt).
 
 v4:
-- Defer the final free in drm_gpuvm (Matt).
-- Split out the xe_ttm_bo_destroy() put reordering.
-
-v3:
-- Defer the final VM put from BO destroy, also covering TTM delayed
-  delete (Sashiko).
-- Drop the inline free in xe_bo_dev_fini() (Sashiko).
-- Add Fixes: c2d72717e0a9.
+- Split out from the VM put fix.
 
 Fixes: c2d72717e0a9 ("drm/gpuvm: take refcount on DRM device")
-Fixes: 0e33330f1238 ("drm/xe: Add struct xe_pt_job_ops")
 Cc: stable@vger.kernel.org
-Cc: Danilo Krummrich <dakr@kernel.org>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
 Signed-off-by: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/xe/xe_vm.c       | 38 ++++++++++++++++++++++----------
- drivers/gpu/drm/xe/xe_vm.h       |  6 +++--
- drivers/gpu/drm/xe/xe_vm_types.h | 13 ++++++++---
- 3 files changed, 40 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index c774804ca556..028c2997fdfc 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -1788,6 +1788,7 @@ struct xe_vm *xe_vm_create(struct xe_device *xe, u32 flags, struct xe_file *xef)
- 
- 	ttm_lru_bulk_move_init(&vm->lru_bulk_move);
- 
-+	kref_init(&vm->refcount);
- 	INIT_WORK(&vm->destroy_work, vm_destroy_work_func);
- 
- 	INIT_LIST_HEAD(&vm->preempt.exec_queues);
-@@ -2106,6 +2107,31 @@ static void vm_destroy_work_func(struct work_struct *w)
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index c89b39b503fe..c098407286b9 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -2097,6 +2097,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
  {
- 	struct xe_vm *vm =
- 		container_of(w, struct xe_vm, destroy_work);
-+
-+	/* VMAs and vm_bos hold @gpuvm references too, all dropped on close */
-+	xe_assert(vm->xe, kref_read(&vm->gpuvm.kref) == 1);
-+
-+	drm_gpuvm_put(&vm->gpuvm);
-+}
-+
-+/**
-+ * xe_vm_release() - Release function for the VM reference count
-+ * @ref: The VM reference count.
-+ *
-+ * Queues the final @gpuvm put on xe_destroy_wq, which device teardown
-+ * doesn't wait for. xe->destroy_wq can't be used, as device teardown
-+ * destroys it.
-+ */
-+void xe_vm_release(struct kref *ref)
-+{
-+	struct xe_vm *vm = container_of(ref, struct xe_vm, refcount);
-+
-+	xe_destroy_wq_queue(&vm->destroy_work);
-+}
-+
-+static void xe_vm_free(struct drm_gpuvm *gpuvm)
-+{
-+	struct xe_vm *vm = container_of(gpuvm, struct xe_vm, gpuvm);
- 	struct xe_device *xe = vm->xe;
+ 	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
+ 	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
++	struct xe_bo *parent = bo->parent_obj;
++	struct xe_vm *vm = NULL;
  	struct xe_tile *tile;
  	u8 id;
-@@ -2134,18 +2160,6 @@ static void vm_destroy_work_func(struct work_struct *w)
- 	kfree(vm);
- }
  
--static void xe_vm_free(struct drm_gpuvm *gpuvm)
--{
--	struct xe_vm *vm = container_of(gpuvm, struct xe_vm, gpuvm);
+@@ -2118,10 +2120,7 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
+ #endif
+ 
+ 	if (bo->vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
+-		xe_vm_put(bo->vm);
 -
--	/*
--	 * To destroy the VM we need to be able to sleep.
--	 * drm_gpuvm keeps at least one device reference at this
--	 * point so xe->destroy_wq must still be alive.
--	 */
--	queue_work(vm->xe->destroy_wq, &vm->destroy_work);
--}
--
- struct xe_vm *xe_vm_lookup(struct xe_file *xef, u32 id)
- {
- 	struct xe_vm *vm;
-diff --git a/drivers/gpu/drm/xe/xe_vm.h b/drivers/gpu/drm/xe/xe_vm.h
-index ed590bad892c..45b5eb2db2ba 100644
---- a/drivers/gpu/drm/xe/xe_vm.h
-+++ b/drivers/gpu/drm/xe/xe_vm.h
-@@ -41,15 +41,17 @@ struct xe_vm *xe_vm_create(struct xe_device *xe, u32 flags, struct xe_file *xef)
- struct xe_vm *xe_vm_lookup(struct xe_file *xef, u32 id);
- int xe_vma_cmp_vma_cb(const void *key, const struct rb_node *node);
+-	if (bo->parent_obj)
+-		xe_bo_put(bo->parent_obj);
++		vm = bo->vm;
  
-+void xe_vm_release(struct kref *ref);
+ 	mutex_lock(&xe->mem_access.vram_userfault.lock);
+ 	if (!list_empty(&bo->vram_userfault_link))
+@@ -2129,6 +2128,12 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
+ 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
+ 
+ 	kfree(bo);
 +
- static inline struct xe_vm *xe_vm_get(struct xe_vm *vm)
- {
--	drm_gpuvm_get(&vm->gpuvm);
-+	kref_get(&vm->refcount);
- 	return vm;
++	/* Either put may lead to the last device put, so don't use @xe after */
++	if (parent)
++		xe_bo_put(parent);
++	if (vm)
++		xe_vm_put(vm);
  }
  
- static inline void xe_vm_put(struct xe_vm *vm)
- {
--	drm_gpuvm_put(&vm->gpuvm);
-+	kref_put(&vm->refcount, xe_vm_release);
- }
- 
- int xe_vm_lock(struct xe_vm *vm, bool intr);
-diff --git a/drivers/gpu/drm/xe/xe_vm_types.h b/drivers/gpu/drm/xe/xe_vm_types.h
-index 9e11c1142c3c..b1865494c993 100644
---- a/drivers/gpu/drm/xe/xe_vm_types.h
-+++ b/drivers/gpu/drm/xe/xe_vm_types.h
-@@ -218,6 +218,12 @@ struct xe_vm {
- 	/** @gpuvm: base GPUVM used to track VMAs */
- 	struct drm_gpuvm gpuvm;
- 
-+	/**
-+	 * @refcount: VM reference count. The VM holds its initial @gpuvm
-+	 * reference until @destroy_work drops it.
-+	 */
-+	struct kref refcount;
-+
- 	/** @svm: Shared virtual memory state */
- 	struct {
- 		/** @svm.gpusvm: base GPUSVM used to track fault allocations */
-@@ -315,9 +321,10 @@ struct xe_vm {
- 	struct list_head rebind_list;
- 
- 	/**
--	 * @destroy_work: worker to destroy VM, needed as a dma_fence signaling
--	 * from an irq context can be last put and the destroy needs to be able
--	 * to sleep.
-+	 * @destroy_work: worker for the final @gpuvm put, as the last VM put
-+	 * may come from atomic context or from a worker that device teardown
-+	 * waits for, and the final @gpuvm put may drop the last device
-+	 * reference.
- 	 */
- 	struct work_struct destroy_work;
- 
+ static void xe_gem_object_free(struct drm_gem_object *obj)
 -- 
 2.43.0
 
