@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C99606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 03:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2081A606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 03:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDpe1SMI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MK1Sy+HV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A271110E5D7;
-	Tue, 15 Dec 2026 03:45:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE03610E81A;
+	Tue, 15 Dec 2026 03:45:55 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC60910E2AA;
- Tue, 15 Dec 2026 03:45:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BE30910E8E3
+ for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 03:45:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E534B60E3F;
- Tue, 15 Dec 2026 03:45:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F6B01F00936;
- Tue, 15 Dec 2026 03:45:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 41C0760E3F;
+ Tue, 15 Dec 2026 03:45:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBB331F00936;
+ Tue, 15 Dec 2026 03:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797306320;
- bh=F8QQoV5VmI025S8B2s6eziaMXy31sdGUSUFQ1aO9usM=;
+ s=k20260515; t=1797306348;
+ bh=TaRJinjJjGaCIfI8bFP+q7vw3DVaZbtpbqIJz+O+SI0=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=fDpe1SMIqY1cxDON/thAgwrDh2WXGrWfsC0V1Sj6YqM6BnphzxZzsElObSxPkV6Zc
- a0AaVHiSUhAGgvK/YA4y5/clXTuTtOkNxUuxjIfcmNNUecWIBju9rc1LWwxs/V5de/
- 4fBV5xSSbNUvxLZXXowzHcGq+OW3PckRs5zJnSdMWDaHq8QkQs6XZ2gw17Y9HtxnCs
- CUN8+FTyyb8+N6f0/XUks9d0SVFGjbINWH1Dg0kzEyxMcUzK4eyHjvYYbX7fnWlaQ6
- gGHW9Ar6AD04ptW3egZfi7P6HHFIwuSjYtezpU4F21F//A3DTD9GTSVgKyV/Op+bb8
- nuU756kn43wZg==
-Message-ID: <sashiko-outbox-269946@kernel.org>
+ b=MK1Sy+HVENuD4VRZYfErWOWUtQ9+hMDhzwbnXy6muG1Db7BSKP4G7BlGvY75dhQW1
+ JkTtVDujg5iYcA2jtRFqO1iGZeDHGqsoSFaLrwyBgKYstJqGKfMFmwqgqrrzvk1a4a
+ Bswd32rtJtvE9IP69sUDfLMJDNwoFqg3+10ULjS8OiDXpuI/v212m/30kfseWZ2A/y
+ T+ponUfcqyZgWjbgNPm8lOTJRU/LZNcdVZQjEZ/GoQM01GZ1itKzPHNbgw+2jUhtBZ
+ d2KI7Hf1LOQro95dGJcKN8JjhAk/UIhU7FfXc2OD77MBuUaC25GZA7SeBWb1sn+hfX
+ lJTe5bOX1KQAQ==
+Message-ID: <sashiko-outbox-269947@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 16/18] drm/i915/pipelock: Equalize the guardband
- across a pipelock group
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261215032321.1614255-17-suraj.kandpal@intel.com>
-References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
- <20261215032321.1614255-17-suraj.kandpal@intel.com>
+Subject: Re: [PATCH v5 06/14] drm/xe/debugfs: Use xe_pmt_read() for the
+ residencies
+To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261215033532.2970763-22-rodrigo.vivi@intel.com>
+References: <20261215033532.2970763-16-rodrigo.vivi@intel.com>
+ <20261215033532.2970763-22-rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:45:20 +0000
+Date: Tue, 15 Dec 2026 03:45:47 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,106 +53,73 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/i915/pipelock: non-modesetting peer tile skips guardband
-  equalization
+- [Low] drm/xe/debugfs: read_residency_counter() amplifies 20s
+  wait_for_fw() stall 6x
 --
 
-commit 08dbcca9802116dddd4b3a5d02d9ca0f2e56d588
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+commit e889c5abfe4e5ce65dbaf39bc61542bece811633
+Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-drm/i915/pipelock: Equalize the guardband across a pipelock group
+drm/xe/debugfs: Use xe_pmt_read() for the residencies
 
-This commit drops the VRR guardband equality check from
-intel_pipelock_compatible() and raises each pipelocked CRTC's guardband
-to the maximum in its group during intel_pipelock_compute_config().
+This commit switches read_residency_counter() from xe_vsec_get_guid()
+and xe_pmt_telem_read() to xe_pmt_read(), selecting the PUNIT telemetry
+record for the platform.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
-drm/i915/display/intel_pipelock.c
-> index f0618dc93bb5b..5a6ce83f60e1b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-
-[ ... ]
-
-> @@ -166,7 +167,6 @@ bool intel_pipelock_compatible(const struct intel_crt=
-c_state *crtc_state1,
->  		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
->  		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
->  		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
-> -		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
->  		(crtc_state1->infoframes.enable & infoframes_mask) =3D=3D
->  		(crtc_state2->infoframes.enable & infoframes_mask) &&
->  		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state=
-1),
-> @@ -180,8 +180,27 @@ bool intel_pipelock_enabled(const struct intel_crtc_=
-state *crtc_state)
->  	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
->  }
-> =20
-> -void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state)
-> +static int pipelock_group_guardband(struct intel_atomic_state *state, u1=
-6 transcoder_mask)
+> diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debu=
+gfs.c
+> index 52c50496fa352..25c3f6dcb6665 100644
+> --- a/drivers/gpu/drm/xe/xe_debugfs.c
+> +++ b/drivers/gpu/drm/xe/xe_debugfs.c
+> @@ -153,16 +153,15 @@ static void read_residency_counter(struct xe_device=
+ *xe, u32 offset, const char
+>  				   struct drm_printer *p)
 >  {
-> +	const struct intel_crtc_state *crtc_state;
-> +	struct intel_crtc *crtc;
-> +	int guardband =3D 0;
-> +
-> +	for_each_new_intel_crtc_in_state(state, crtc, crtc_state) {
-> +		if (crtc_state->hw.enable &&
-> +		    transcoder_mask & BIT(crtc_state->cpu_transcoder))
-> +			guardband =3D max_t(int, guardband, crtc_state->vrr.guardband);
-> +	}
-> +
-> +	return guardband;
-> +}
-> +
-> +void intel_pipelock_compute_config(struct intel_atomic_state *state,
-> +				   struct intel_crtc_state *crtc_state,
-> +				   u16 transcoder_mask)
-> +{
-> +	int guardband;
-> +
->  	if (!intel_crtc_in_sync_group(crtc_state))
+>  	u64 residency =3D 0;
+> -	u32 guid;
+> +	u32 record;
+>  	int ret;
+> =20
+> -	ret =3D xe_vsec_get_guid(xe, &guid);
+> -	if (ret) {
+> -		drm_warn(&xe->drm, "PMT device is not available: %d\n", ret);
+> -		return;
+> -	}
+> +	if (xe->info.platform =3D=3D XE_CRESCENTISLAND)
+> +		record =3D XE_PMT_CRI_PUNIT;
+> +	else
+> +		record =3D XE_PMT_BMG_PUNIT;
+> =20
+> -	ret =3D xe_pmt_telem_read(xe->drm.dev, guid, &residency, offset, sizeof=
+(residency));
+> +	ret =3D xe_pmt_read(xe, record, offset, &residency, sizeof(residency));
+>  	if (ret !=3D sizeof(residency)) {
+>  		drm_warn(&xe->drm, "%s counter failed to read, ret %d\n", name, ret);
 >  		return;
-> =20
-> @@ -192,6 +211,10 @@ void intel_pipelock_compute_config(struct intel_crtc=
-_state *crtc_state)
->  	 */
->  	crtc_state->update_lrr =3D false;
-> =20
-> +	guardband =3D pipelock_group_guardband(state, transcoder_mask);
-> +	if (guardband !=3D crtc_state->vrr.guardband)
-> +		intel_vrr_set_guardband(crtc_state, guardband);
 
-[Severity: Medium]
-Can a peer tile CRTC in transcoder_mask skip guardband equalization if it
-is in the atomic state without a modeset?
+[Severity: Low]
+Can calling xe_pmt_read() here multiply a 20-second wait_for_fw() stall
+across every residency counter on XE_CRESCENTISLAND?
 
-intel_ddi_port_sync_transcoder_mask() includes any compatible peer tile in
-the state without checking intel_crtc_needs_modeset(), whereas
-intel_atomic_check_config() only calls intel_modeset_pipe_config_late()
-for CRTCs that need a modeset.
+When OOBMSM late-bind firmware is not ready, xe_pmt_read() ->
+xe_pmt_get_telem_guid() calls wait_for_fw(), sleeping 20 seconds before
+returning -ENODATA.  Previously, xe_vsec_get_guid() failed immediately
+without waiting.
 
-With DP tunneling, __intel_link_bw_reduce_bpp() can modeset one tile via
-intel_modeset_pipes_in_mask_early() after drm_atomic_helper_check_modeset()
-finishes, bypassing intel_modeset_tile_group() while a peer tile is in the
-state without a modeset.
+Because read_residency_counter() returns void and discards the error,
+dgfx_pkg_residencies_show() repeats this wait for all 6 counters,
+stalling the reader for 120 seconds while holding runtime PM.
 
-Now that intel_pipelock_compatible() no longer checks vrr.guardband, the
-modesetting tile still pairs with that peer, which keeps its old guardband
-and unsynced state.  That either enables pipelock against a primary with a
-different guardband or trips a sync_secondaries_mask state mismatch.
-
-Should intel_ddi_port_sync_transcoder_mask() skip peers that do not need a
-modeset, or should single-pipe modesets also mark the tile group?
+Returning the error from read_residency_counter() and breaking out of
+the caller loops on -ENODATA would avoid multiplying the timeout.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215032321.1614=
-255-1-suraj.kandpal@intel.com?part=3D16
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215033532.2970=
+763-16-rodrigo.vivi@intel.com?part=3D6
