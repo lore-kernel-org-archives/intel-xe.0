@@ -2,76 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DE6606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 15:12:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MHfboUH2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B4F606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 15:12:56 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B06010E2D0;
-	Tue, 15 Dec 2026 15:12:36 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D808F10E2D0;
- Tue, 15 Dec 2026 15:12:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797347550; x=1828883550;
- h=mime-version:content-transfer-encoding:in-reply-to:
- references:subject:from:cc:to:date:message-id;
- bh=zKhl6FiiZpHw8WK2C/92kFIH2tdobMUBs2xjasyko/s=;
- b=MHfboUH22WwLi7a5j7Y+y2G5yYU55xHh4ED2OR+IW4NxA+oJZeVbBxWS
- 4UOCqVKakSeLvIsQ1m7X88iS4xi7xzdocUwzcFMg5D22AWk1gHXu4Kvqk
- nxKDqMM18mmdl4AbgeAUL+jJGqbVAOl0CXwB0cWrBKUDjFrqHYrS0Gc30
- dwSh0rcVacB9Y1WxeJYumLk3gLffX/rJeXbwWmJLeYDsO+4VUvQIDWpzQ
- vbqcpFaSLT/I4FsqLNXal5oJR3KkaKKjED90yp/FKSXba5g4tVqQuiCc7
- sLPk9VEPx6EoSR1OypvQVfvUXuq1MW+8+/3BGKxY/eSnnmNUXeOrZnmkm A==;
-X-CSE-ConnectionGUID: bDjD3WiDSyujeiDlipqgUw==
-X-CSE-MsgGUID: KMoYlI1tS9ybSYVqlVMRow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6296790"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6296790"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:12:22 -0800
-X-CSE-ConnectionGUID: WoCw9wchR7mg5XKSRwDaHA==
-X-CSE-MsgGUID: l10VVKZNR1ONkjG0AA47Lw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17135522"
-Received: from slindbla-desk.ger.corp.intel.com (HELO localhost)
- ([10.245.244.69])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:12:16 -0800
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id F20AD10FFF8;
+	Tue, 15 Dec 2026 15:12:55 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DDBD410FFF9;
+ Tue, 15 Dec 2026 15:12:54 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5197234035461817213=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
-References: <20261109135549.4128280-1-mika.kuoppala@linux.intel.com>
- <e97d0efc-a6de-4060-be48-c2ca128461b1@amd.com>
- <179490363459.14567.17741084775869143840@jlahtine-mobl>
- <f97d7fe7-99a0-4a9b-bc43-5900f730c1c8@amd.com>
- <axgqFgwcrnPY1wmI@phenom.ffwll.local>
- <4e9fc0cd-9896-4e21-b497-ef1e44fc1bf5@amd.com>
- <65b9366e-77d0-487a-b89e-b25257314cc7@kernel.org>
- <10c269d2-1f7d-478d-9242-057b519debc4@amd.com>
- <179681627134.87011.16250073802184723229@jlahtine-mobl>
- <61f321b6-e156-467b-a3a6-e51093bd3331@kernel.org>
-Subject: Re: [PATCH 14/20] drm/xe/eudebug: Add userptr vm pread/pwrite
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: David Airlie <airlied@gmail.com>,
- Mika Kuoppala <mika.kuoppala@linux.intel.com>, intel-xe@lists.freedesktop.org,
- matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
- gustavo.sousa@intel.com, jan.maslak@intel.com,
- dominik.karol.piatkowski@intel.com, rodrigo.vivi@intel.com,
- andrzej.hajda@intel.com, matthew.auld@intel.com, maciej.patelczyk@intel.com,
- gwan-gyeong.mun@intel.com, michal.wajdeczko@intel.com,
- dri-devel@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>,
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Simona Vetter <simona.vetter@ffwll.ch>
-Date: Tue, 15 Dec 2026 17:12:12 +0200
-Message-ID: <179734753286.142857.15969812248733817544@jlahtine-mobl>
-User-Agent: alot/0.13.dev2+g40c57d620
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915=3A_Avoid_a_modeset?=
+ =?utf-8?q?_at_boot_if_only_the_SSC_of_the_eDP_PLL_differs?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: =?utf-8?q?Andr=C3=A9_Jerleke_via_B4_Relay?=
+ <devnull+andre.nadox.se@kernel.org>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 15 Dec 2026 15:12:54 -0000
+Message-ID: <179734757490.2566.14368493504274313981@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
+In-Reply-To: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,54 +34,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Quoting David Hildenbrand (Arm) (2026-12-15 12:34:41)
-> On 12/9/26 12:37, Joonas Lahtinen wrote:
-> > Quoting Christian K=C3=B6nig (2026-12-09 11:05:17)
-> >> On 12/8/26 17:37, David Hildenbrand (Arm) wrote:
-> >>>
-> >>> Yeah, but that's usually a setup error.
-> >>
-> >> Unfortunately not, for an acceleration/GPU debugger some of those are =
-actually a perfectly valid use case.
-> >>
-> >> For example shaders and IBs are often made read-only by the applicatio=
-n after compiling is done to catch accidentally modifying them. But debugge=
-rs still want to poke break points into them.
->=20
-> Really, if the user (through the mmao'ed file) doesn't have write permiss=
-ion
-> then no write should be performed on behalf of the user.
->=20
-> What you are describing is what MAP_PRIVATE is for: just like debuggers n=
-ot
-> modifying your read-only bash executable when you intend to debug bash.
->=20
-> There is simply no scenario where writing to a read-only file is valid. I=
-t just
-> doesn't make any sense, and that's not how it works anywhere else in MM.
->=20
-> "catch accidentally modifying them" and "debuggers still want to poke bre=
-ak
-> points into them" just isn't possible unless you support some form of
-> MAP_PRIVATE where we do exactly that: not modify the actual file but some
-> private temporary copy.
+--===============5197234035461817213==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-It seems like I may have misunderstood the ptrace() capabilities to be
-more than they really actually are.
+== Series Details ==
 
-If ptrace() will not write to read-only MAP_SHARED, we absolutely don't
-need to or want to do that either.
+Series: drm/i915: Avoid a modeset at boot if only the SSC of the eDP PLL differs
+URL   : https://patchwork.freedesktop.org/series/181668/
+State : success
 
-If we're only using MAP_PRIVATE mappings then, would access_process_vm()
-and/or access_remote_vm() with FOLL_FORCE | FOLL_WRITE then be an OK
-way to facilitate those GPU breakpoint modifications?
+== Summary ==
 
-Regards, Joonas
+CI Bug Log - changes from xe-6371-2adb902e67553993bad547b974bdb8c868554055_BAT -> xe-pw-181668v1_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 13)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9244 -> IGT_9245
+  * Linux: xe-6371-2adb902e67553993bad547b974bdb8c868554055 -> xe-pw-181668v1
+
+  IGT_9244: 9244
+  IGT_9245: 9245
+  xe-6371-2adb902e67553993bad547b974bdb8c868554055: 2adb902e67553993bad547b974bdb8c868554055
+  xe-pw-181668v1: 181668v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181668v1/index.html
+
+--===============5197234035461817213==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915: Avoid a modeset at boot if only the SSC of the eDP PLL differs</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181668/">https://patchwork.freedesktop.org/series/181668/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181668v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181668v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6371-2adb902e67553993bad547b974bdb8c868554055_BAT -&gt; xe-pw-181668v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9244 -&gt; IGT_9245</li>
+<li>Linux: xe-6371-2adb902e67553993bad547b974bdb8c868554055 -&gt; xe-pw-181668v1</li>
+</ul>
+<p>IGT_9244: 9244<br />
+  IGT_9245: 9245<br />
+  xe-6371-2adb902e67553993bad547b974bdb8c868554055: 2adb902e67553993bad547b974bdb8c868554055<br />
+  xe-pw-181668v1: 181668v1</p>
+
+</body>
+</html>
+
+--===============5197234035461817213==--
