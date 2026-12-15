@@ -2,89 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE4B606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 00:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CC7606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 00:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U8lxl1cs
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=eNeyMFMj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=W4Wm0kXV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 17F8410E760;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 07F5110E738;
 	Wed, 16 Dec 2026 00:59:35 +0000 (UTC)
-Received: from mail-vs1-f53.google.com (mail-vs1-f53.google.com
- [209.85.217.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C375710ED61
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 17:46:31 +0000 (UTC)
-Received: by mail-vs1-f53.google.com with SMTP id
- ada2fe7eead31-7d2dc1ac787so308118137.2
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 09:46:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797356790; x=1797961590; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=QZHCJOwYFxIITe5S8oWYAWk7HDxfnHgNOlNEe3MHQNc=;
- b=U8lxl1csHdFEKt81ImxRCyxaKh932SJPgita+E7lIjuVm2JKbxg4PLECQGHCVqcoVb
- ssNDHZowcf5Krws/ZjjATH5VF1iD5JdYEYux3l+Vo7Fy3d6L+P32UvN9dmHHFN8C6fG/
- uc6EWvA4pmH5MmkAkpIp1qIXGuNhArRV1sM+T3xpLvi5pkdMIugp4ltoG0E2l9EbcRhD
- vvz/BFWeFK/BkpfDEtcFbQzW8YOLfk0/zAQcjtoVkFkzp0kRyp2TVpRBUgIqTdccdqEG
- wddQyv9OK5QT2xQsKDQxXTCklJlE2w0NmaOpmVfe8hDqBoowYlxpAecczaWR3clX8Yd1
- NPBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797356790; x=1797961590;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=QZHCJOwYFxIITe5S8oWYAWk7HDxfnHgNOlNEe3MHQNc=;
- b=NyycqktFothYAcq/0GR216OgtLN8dzNwohNWzgSqCPRhuepvFKLWL+CewLi9iMEtFM
- gclGESBqXEWsw/g1ztDfpRzMlnHkDKl6e/op/u2je3H98kHuB7DbbQ7jtZeZ9SR5Vp/P
- +IdAx/RacGgr4Ii02Z2IZrLKH5vXJTU7uQSZQL0+nDslkrjKwbH0eyQuYCnHhZcBY5Cr
- q0EcI/vUsyLBUq3N7XenqqK0erxuQqCxrk7XTZIYd5CxFMw6CMb9oJwkgIdQ73qUNnNF
- 7FeYNZyen4Hnyro4UgWz2CP/odXrUkfMQlcsXwlynfBBfyriNbeYfq9k0roFBC0pPp6k
- LOJQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGYd32HE+FqjOiQLzbM1AmnksKjhBDIjiQAeYf0ChINFSqMaMyRyijJrsw+xxggv81tS+XKX/Mb4w==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE70M6OZR9dug3Cybr6y4UtzEy/gPgUW6Wu1FYUnn4pcI2t3EBt
- O8Go0g+Ywm9ObjB9zCqmP1k6UpIQcHTskN9lhBCa1N/QT4t2zGjE5/gK
-X-Gm-Gg: AZFdTZcX2sun8XYc2W9WlbBo5O+QG5anK8FRvS8/FmcZyMrMPKnkMAEdtSvBKpl8cD4
- G1mCJ+7G/TfN5cVTpp9gJi7Z5n9dav4GiaAe6N23w9SrH3B9XPsYV5Ws6gy5LJax7MoGUzdI0FM
- MIuzOhbPUydvG9ORxdRV32CECUyNdcUYulYH9d9fBhyor/ipBH3nCgwf9yh5xbpdRW42EYG2nrv
- ycJqT0f6KrLAxWvXzYrIdOuysLwfCuf4/DOC2g8oH/pTkbwqdxAc5bYMimWalx1+Vs0AQKpvcCz
- pSUj+0xLXMaW1Wf11SWNHnZdD2ts6tLCEViteQp3FRRxnMEM5EjP/Ibac8KxWDHH++1+Gy6ePjG
- /J5i6bFyxcBJuW3HqbNafu5rw6T8QRe2PWUjcYca8HpTpk5eFLagTYhPAJfIqUpmzl1S9ZTgKKZ
- ZSICG6+oX4w726whb3Y/c9ItyCXZDwiOCf460hGxZ5/J0x0j6JqMiEjj0FXT5F7MTr+TOPfhtDS
- xOgKuAOSWrGpobg0EvTrPyJLpaPbS+th28eCeoCg2jiYgC1h8pP7+h+4YsBNIi27Qt/qu5D1V0N
- 8F5oXHRjsDHU3hBmezdDgGKNdlOftjGMx95oBmxKBe/kIi5EV0+y/K7/A0eVylSVEqCmhMWnTLO
- 2spSPLBxlf4TiGIInGfNf5mUT5BrubTBp6dhddRHO4UkhsW9f6nMGXX10Hy87NGSZ+yfFBBkAWg
- /rvrNQgA==
-X-Received: by 2002:a05:6102:3e94:b0:7db:1778:fb53 with SMTP id
- ada2fe7eead31-7dbd035ef8amr166996137.32.1797356790409; 
- Tue, 15 Dec 2026 09:46:30 -0800 (PST)
-Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
- [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92426a68c57sm15417706d6.44.2026.12.15.09.46.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 09:46:29 -0800 (PST)
-From: Alexandre Bury <alexandre.bury@gmail.com>
-To: ville.syrjala@linux.intel.com
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, rodrigo.vivi@intel.com,
- uma.shankar@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- jani.nikula@linux.intel.com, chaitanya.kumar.borah@intel.com,
- ankit.k.nautiyal@intel.com
-Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI,
- SPD and vendor infoframe changes
-Date: Tue, 15 Dec 2026 12:46:28 -0500
-Message-ID: <20261215174628.1854680-1-alexandre.bury@gmail.com>
+Received: from send78.i.mail.ru (send78.i.mail.ru [89.221.237.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4164D1122BC;
+ Tue, 15 Dec 2026 21:16:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
+ s=mail4; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+ Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive:X-Cloud-Ids;
+ bh=SV1k++qwuaY4i218eDBCI3B8LYwH2DSV5lF52Q5Ze3Q=; t=1797369416; x=1797459416; 
+ b=eNeyMFMjImyRcg8Rf6tUQlRERYo1Ucp54pD8hGRJ8ZFiRVErEHhEi75LvvSoody+25foNIwOP2V
+ JuI/nzhED+IguGgMPOgDloHmOa5ZS8pqrAE7suOYwXU1KXhrjtjBTyNjKVTMS7f5zzAeCx0W3x/5M
+ GansEeFTZzjgFNy3ayZlQJ4QPjzwzh4GcdRtxxEqgyB6VFknWXmv2NwwvMNYkv5TSYECc6DyaY8kQ
+ OuacG7ldtn6Wp05SdEaTZlyBmk3p5llNTA2yIPNbLov8NzQ3HJxyGySQsYXq1BOsrlbcE+tyE3rs/
+ 6H1lohSuB+1LB6gNY8NHH3eBoGPbvk1HPx1w==;
+Received: from [10.113.152.99] (port=34216 helo=send174.i.mail.ru)
+ by exim-fallback-f9bf84c55-gmhk8 with esmtp (envelope-from
+ <s.mavlenkov@mail.ru>)
+ id 1xdZef-000000007lI-0mRS; Wed, 16 Dec 2026 00:01:52 +0300
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
+ s=mail4; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+ Message-ID:Date:Subject:Cc:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
+ X-Cloud-Ids:Disposition-Notification-To;
+ bh=SV1k++qwuaY4i218eDBCI3B8LYwH2DSV5lF52Q5Ze3Q=; t=1797368509; x=1797458509; 
+ b=W4Wm0kXVdqJ/6XUpaRxOkKbsfBjIrful7EdjTBNIjEEm5D4nZUGIGCz7BQ65ynDdhnr8NTSQAF1
+ RHDS95qKgjZXjBQJlARTYCazvT3FRjsUrCKPIvlcmE4YPdaAS8o1Hhp0PgXH5Q7Sei9zAd8NEjGId
+ ywkdgqjRM/OOr6fgF1uG1bYLPL0yiyPggiCv2BZEJDTRkDFDEXlDC2tCnVdJQU324t4Gjv5VCdj+E
+ OkzHqX0kaN1tV2yKfqq7gbR6zGYEwx1KOwOqrpn8i/lOgQzC5e8DCc2bxqjW0dQI2cBQT6Lwe7qkV
+ q2brPAMRXXx/dKRncl/SeaiXVkNH2LfJOAZQ==;
+Received: by exim-smtp-canary-30-77778bf56f-4wqk2 with esmtpa (envelope-from
+ <s.mavlenkov@mail.ru>)
+ id 1xdZeU-00000000Tbg-3AFW; Wed, 16 Dec 2026 00:01:39 +0300
+From: bitey <s.mavlenkov@mail.ru>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Patrik Jakobsson <pjakobsson@suse.de>,
+ bitey <s.mavlenkov@mail.ru>
+Subject: [PATCH v6 1/2] drm/i915/display: Reset DPCD quirks on re-detection
+Date: Wed, 16 Dec 2026 00:01:21 +0300
+Message-ID: <20261215210122.12329-2-s.mavlenkov@mail.ru>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayFrF5p8OV8gA8cB@intel.com>
-References: <20261215012727.785000-1-alexandre.bury@gmail.com>
- <20261215012727.785000-3-alexandre.bury@gmail.com>
- <ayFrF5p8OV8gA8cB@intel.com>
+In-Reply-To: <20261215210122.12329-1-s.mavlenkov@mail.ru>
+References: <20261031182948.5605-1-s.mavlenkov@mail.ru>
+ <20261215210122.12329-1-s.mavlenkov@mail.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Mailru-Src: smtp
+X-7564579A: 646B95376F6C166E
+X-77F55803: 4F1203BC0FB41BD9235A4BBBA87F04093FB54AB9561E4312BD100C60E68FCC4C182A05F538085040891564A355D305D53DE06ABAFEAF6705DBB0D918C8AEBB6091E553287458EDC607FBA777B4CE0DF9
+X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE73C696014E2DCCA1EEA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637AC83A81C8FD4AD23D82A6BABE6F325AC2E85FA5F3EDFCBAA7353EFBB55337566E348064C9C6942FCEC7FB39DD6D58C922493C5A6CFC5D8546671D0C42A7822128EEF46B7454FC60B9742502CCDD46D0D457EE4B4996FC546F6B57BC7E64490611E7FA7ABCAF51C92176DF2183F8FC7C02EDE52065942B4CB8941B15DA834481F9449624AB7ADAF372E808ACE2090B5E14AD6D5ED66289B5259CC434672EE63711DD303D21008E298D5E8D9A59859A8B6B372FE9A2E580EFC725E5C173C3A84C37952320C71F5F86735872C767BF85DA2F004C90652538430E4A6367B16DE6309
+X-87b9d050: 1
+X-C1DE0DAB: 0D63561A33F958A5352AF1DCA067EE205002B1117B3ED696C5E1219E37C068101A1B8FE1FED62FE8C21EFC0AA0C58C2ABFBD89AD4F5B216C1E618B5D5F965AFD712AAB6D9D366D8AB2D1C9E48B6DC60AE2A7E19323554B122E763F503762DF503888ADCD1BA5A94A4EAF44D9B582CE87C8A4C02DF684249C2E763F503762DF50F2237FE565727C05
+X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34C77DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D6591C870C02A5215C33781627F50B9F5EFF7B7FA6A1C54E3CCF01DB1EF006CB34E0FDDE1462B51E2A02B8341EE9D5BE9A0A82223D4F921CD515E1095A6E63650F9D9D4051186CBBC2A652EE4E5D9E54FDA4F44A2BDFCEC9DBD838705C4085B645248947CB5EE6AA4F0FCFECA0A3B40025F483DB18EBE73F7D69
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWAazXulLJI3HOphDQ8QPJMA=
+X-Mailru-Sender: 689FA8AB762F73937C9FA53A4753B3136948A5CF262DCDC181CAAEE7AB0CE16014E40AA4316623B3F3CDC8BC78C4DE7BDA68109F586B92E9CCFD498835386E8A2DDEA15287B001569AA14EBBF425EE34BC7555A253F5B2000D4ABDE8C577C2ED
+X-Mras: Ok
+X-Mailru-Src: fallback
+X-7564579A: 78E4E2B564C1792B
+X-77F55803: 6242723A09DB00B48C20B54A3243A6927D5B6A1BB0A72800DBFAA69CA9D52AEC049FFFDB7839CE9E85CB2CF4CC878179FFD110A92963527EF4E5D2387E4C6B0512633AC67D3082A168F7CC6E5E05CAE7
+X-7FA49CB5: 0D63561A33F958A5EF4C4D9594EE94395002B1117B3ED696D0B0EB5797E82AFEA4BF5FE4F456A23B02ED4CEA229C1FA827C277FBC8AE2E8B54F520D093A0DF28
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+OYcBso8Zm+oliTz8oZwnDrFsY77LZRcHyw5ht0smWrfSeTW5FiI8avd9v29gUBslpLaIlvAR6h4id02YH9mgeCTAyYoNlVO8a/4ZA+3tfyVJp2/zsPiRLSQ=
+X-Mailru-MI: 20000000020000000000000800
+X-Mras: Ok
 X-Mailman-Approved-At: Wed, 16 Dec 2026 00:59:33 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,68 +92,42 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 06:30:15PM +0200, Ville Syrjälä wrote:
-> The video DIPs may not be double buffered, and the transmission
-> line (and/or double buffer update point if the DIP is double
-> buffered) may be different for each DIP. Live updates of the
-> DIPs might therefore result in corrupted infoframes being sent
-> out.
+intel_dp_get_dpcd() reads the sink identification and calls
+intel_init_dpcd_quirks() on every probe of a non-eDP connector, but
+intel_init_dpcd_quirks() only sets bits in intel_dp->quirks.mask and
+never clears them. A quirk added for the previously connected sink
+therefore remains in effect after a different sink has been plugged
+into the same connector.
 
-True, the patch doesn't make the update atomic. Disabling the DIP before
-writing it doesn't tell us whether a transmission is still in progress,
-and if the enable bit is double buffered, the disable may never take
-effect. The HDR infoframe that is already rewritten on fastsets has the
-same problem, but this patch does make it wider.
+Reset the mask before matching the quirk table, so that the quirks
+always correspond to the currently connected sink.
 
-> To make this sort of stuff actually safe we'd need to figure out
-> the double buffer behavior and transmission line of each DIP, and
-> then come up with a way to make sure the update is atomic.
-> Unfortunately that stuff isn't really documented for older hardware
-> so this would potentially require some amount of reverse
-> engineering.
+Signed-off-by: bitey <s.mavlenkov@mail.ru>
+---
+ drivers/gpu/drm/i915/display/intel_quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Maybe we can start with something narrower. gamescope setting "content
-type" to Game only changes the ITC and CN fields of the AVI infoframe,
-which stays enabled. The ACM PRM (Vol 12, p. 304) says:
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
+index ec3a79c..4c9ba38 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -358,6 +358,8 @@ void intel_init_dpcd_quirks(struct intel_dp *intel_dp,
+ 	struct pci_dev *d = to_pci_dev(display->drm->dev);
+ 	int i;
+ 
++	intel_dp->quirks.mask = 0;
++
+ 	for (i = 0; i < ARRAY_SIZE(intel_dpcd_quirks); i++) {
+ 		const struct intel_dpcd_quirk *q = &intel_dpcd_quirks[i];
+ 
+-- 
+2.56.1
 
-    HDR (GMP) metadata, VSC and AVI are double buffered.
-    Most recent update at DB point will be used by HW.
-
-On p. 287, the same volume gives the rising edge of the delayed vblank
-as the double-buffer update point. If the whole AVI infoframe latches at
-that point and is sent after it, then rewriting its data in the vblank
-evasion critical section (without clearing its enable bit) would latch
-it together with the pipe registers. But the PRM doesn't say which
-update point AVI uses, or on which line it is sent, and I have no HDMI
-analyzer to measure either. Do you know whether AVI latches at the
-delayed vblank on display 13 (DG2, and Alder Lake-N, which is what I
-tested), or at the undelayed one as M/N and TRANS_VTOTAL do, and whether
-it is sent after that point?
-
-My reply to Sashiko on patch 1 was too categorical about this: it said
-that the DIPs go out a line or two after vsync, but the comment in
-intel_vrr_use_optimized_guardband() only says that many HDMI infoframes
-do.
-
-On p. 307, the normal DIP write sequence waits one vsync and disables
-the DIP before writing it. The MMIO sequence for dynamic DIPs only
-writes the data, but says to "Wait to be outside the VBlank region".
-Which sequence applies to an enabled AVI infoframe? The vblank evasion
-doesn't keep the writes out of the vblank: a commit that the evasion
-delays can write at the start of the vblank.
-
-If the AVI timing can be confirmed on some platforms, would you be open
-to a v2 that only allows changes to an enabled AVI infoframe as fastsets
-on those platforms? It would program the whole AVI infoframe and keep
-the state check against the hardware. Changes to the enable bits, SPD,
-the vendor infoframe or GCP would still need a full modeset, including
-the first commit after boot on my machine. Would a separate patch that
-stops rewriting the HDR infoframe when its data doesn't change also be
-useful?
