@@ -2,46 +2,161 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D82A606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 12:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46D0606A31F
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 13:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFu+YD79
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo0AaQmE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2B7210E2CA;
-	Tue, 15 Dec 2026 12:58:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D3E5610E2B2;
- Tue, 15 Dec 2026 12:58:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7D71342A2B;
- Tue, 15 Dec 2026 12:58:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489401F01569;
- Tue, 15 Dec 2026 12:58:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797339481;
- bh=ehp7qwDxT4zmXYYh1Nx/RRCtvyfuQrLMojoEePg/CI8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=SFu+YD79Rj33WL6f0Pd27chvjWpIJF5c51OOxnngFrLlmwodRMzn0iJoBuFacYS5b
- 5TrCM5LTiQf4dMnIfEkd7INisaiTWhVaxxYGDsTG1HPegnTkRL3CrrpbktiAIwDBpi
- 54kPE490tPekv3QISbL5dq11cwHp5j5eDFxZk6zZVVLROu13FBm3K9Jb/g99NTDNqg
- UtmJbqx38+oC4NkDcPYS4IoMAngV1wJ3toeHNbg2nXi57V4Dhh1cwlXH7K+gd0oN71
- TCdZrs/QH3yCNez05kquk67qhgJ0bBJWq6viswcLK9SsgCOyliuolcZAQg3ryo5mOk
- KUZhuNzSnN6ww==
-Message-ID: <sashiko-outbox-270628@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/5] drm/i915/wm: Keep joined pipes together when the
- ddb changes
-To: "Mika Kahola" <mika.kahola@intel.com>, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org
-In-Reply-To: <20261215124429.2987831-3-mika.kahola@intel.com>
-References: <cover.1796827660.git.mika.kahola@intel.com>
- <20261215124429.2987831-1-mika.kahola@intel.com>
- <20261215124429.2987831-3-mika.kahola@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8474510FE88;
+	Tue, 15 Dec 2026 13:11:46 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A54E510FEB1;
+ Tue, 15 Dec 2026 13:11:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797340301; x=1828876301;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=1TT1cPjd62IyXBAFLHTtDYNzsEXX/mTnbFKJQLvsP40=;
+ b=Oo0AaQmEK9ChJOnigXTH8GiFyw/uSJiZyjFZi4SJILYcZVh+ziL8HQEx
+ VzsJaL1TvjQ1QZ7wb8sQe2vVD271iqBkelaZ7iA2Lkh7qU9ZEwyKCDPYl
+ H4/UgQ4ACYm+SRU1zUH4F9TvcbHWusK1H0HKJDM2rcX++0k0XfkQDrnwd
+ yqK8J2n2fI7Ovs8yaNhqnB9vmscXmgYRVp/rAiYLImfn34O+gFd0V1vlR
+ eREerPN3nhxrOf9BNeSC78341OuvgtWcu6KNKGr3v5e3INXHa1NBPJx/e
+ UyfBhg55kykOLuIl41ymD6Rzn18t373MlcBe10UjFjGpHAQHsInWl+Pe2 g==;
+X-CSE-ConnectionGUID: vQp5wcr7SwC70ajusFRSew==
+X-CSE-MsgGUID: RCV3BYUDQoWge9L7NPGPrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6391242"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6391242"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 05:11:41 -0800
+X-CSE-ConnectionGUID: USEfYxVlRAiDX1AWgoInbg==
+X-CSE-MsgGUID: qZD0+70QT/K5kbquch2u8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17660454"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 05:11:41 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 05:11:40 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 05:11:39 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.59)
+ by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 05:11:34 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MyMA2+yTJhqLYo02VGZC/Ymw/3oAVN6hbb7WxxHMP0F006O3gzB+E8elLUdSWl2ps54obLUIOdTSSI836wV2oZTJaW7qhawdBWxFAsrDR6GLrYaSuGkq7a4d6JA/mQPLjXgn3DAwVYbRm0wyMWYJDe7kk7kcCPjmTp0lN9ewxmnYD3O67rA+h+qD6oFyfk/dR/9Z5T0sDKn3hZSwLpFLO1OgQLR0DHLU3pcFmrtZgKEDPm7NwUwKt8efJ2ZnZM1BHcGbRxaxMsyuMVfe4/xWkF8RjqrJywMsl9JHsz0QB+dodUWxXpiVs38fDDrpCvQ64rPQhjQoTrkd4g49Odq94w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1TT1cPjd62IyXBAFLHTtDYNzsEXX/mTnbFKJQLvsP40=;
+ b=NfF4L11Z85iXuoSKXYxbTiGB23gHvMYc03A0bnJ01POr4Y444gU+2uKVjfvRTR3sge9gUckK2+XJ6eCB7zT2ZhLPtvSZH5VjU8lxXqhRzdpOeenbXyoRCDz2XQitzsNGbpX5O20/amMVHb4GXAWUfqJUxiSOQjO2kD5im9EGjSfL6oOH9bNvsgd58FZGy+8qHTC6nT8TR814MUYa4WIdqBWJKyieNM2cR26couecilfmH0zA5ker6ObfzYG1bx7Dj7tgr9MO9kSxYhPqEYxfed8mSIVgaV9ObZ4GcexwoyrByFrPSY+Cdg3re0+TG7HUZyUDoBM6SslRC+yf6Qk+oA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB148960.namprd11.prod.outlook.com
+ (2603:10b6:408:40f::21) by SA3PR11MB9487.namprd11.prod.outlook.com
+ (2603:10b6:806:47e::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
+ 2026 13:11:28 +0000
+Received: from LV2PR11MB148960.namprd11.prod.outlook.com
+ ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
+ ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 13:11:28 +0000
+Message-ID: <bcc8f410-47e8-4dba-9cee-f332e9220e8d@intel.com>
+Date: Tue, 15 Dec 2026 18:41:21 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 12/18] drm/i915/pipelock: Turn PSR, panel replay and
+ LOBF off on pipelocked CRTCs
+To: <sashiko-reviews@lists.linux.dev>, Suraj Kandpal
+ <suraj.kandpal@intel.com>, <intel-gfx@lists.freedesktop.org>,
+ <intel-xe@lists.freedesktop.org>
+References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+ <20261215032321.1614255-13-suraj.kandpal@intel.com>
+ <sashiko-outbox-269936@kernel.org>
+Content-Language: en-US
+From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
+In-Reply-To: <sashiko-outbox-269936@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0069.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1b7::13) To LV2PR11MB148960.namprd11.prod.outlook.com
+ (2603:10b6:408:40f::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:58:00 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|SA3PR11MB9487:EE_
+X-MS-Office365-Filtering-Correlation-Id: bd7a2c57-73fd-44f5-6fb8-08df5aacedcc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|366016|376014|261021121427099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|56012099006|261028144727099003|261102123227099003|11063799006|5023799004|4143699003|10067099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: PWvP0SAKQCde6egqBbTTf+uYnxt9+sdhLA04jo8WilvHWq9Rh2ocy32j5ufDJ6Pv3iNMqCvvDZmlxl/uoO+vMI5pPAECWt2q/VaKwwC4OBmg79wxhRvH7PyU0XU1yPsFgGAkTowgkqG3U6MkcNTBxmBjCYyGg835yAzpxty1O9bJBB0igdnk2kxwic3WvNQqD+0wIDL0nBZNJcN0aPA4H7O6IK0M7lsQj1D1U/buApOasgI28KP78P9Blglr/2Qx3CuHloEIruxCT154biozYMy8UbIDR4scWX0pgQg6qQRhQz+KsVV9SGnIEkmvqnQwAJ5MXi3RB41WktH/X7wiKsttp2F7Hs55qsXIcbqwOGcUPkXdx0OBkwzKwQgIYU9qzexwzDNbVAnZpL9F8UcSZKRu3cp4lyNfeuJRDWQLxcmeZ/lWT5LwPJHtGghYoiqp9sHV8VCP5qkDujEt1Wg4ZMhC3IfXJ8MeFdgKhH1AkWFHyvlDLTPGeDtBLDXFI1N3hKqvscPnSuZHSsisCKT+WcDDYouiIv53G7gtHccCYlNZFNPjys1exMeou05TVEyafNIlnvDO7M2GVSHCdelaHZH5wMqkOBaJNJFgayMhbJ52brZRVSi7cCpbAVuBYyWM
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV2PR11MB148960.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(56012099006)(261028144727099003)(261102123227099003)(11063799006)(5023799004)(4143699003)(10067099003)(22082099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bzNvYi9MMUFKMnVNS3dKSXlFZFRyd0RrUld1TG9JaXhTTXFEN1ErMmd5UHZz?=
+ =?utf-8?B?cGhkd3lJZTRUNHNSNENRaTlacnhKSU5pc0R5Q3JGc2FKbjc4SnRjZVVENzJC?=
+ =?utf-8?B?L1JlRllhdVNrSzQrRWVtbnlRSWhINGw5WmMyU0o4UXpaVlVmNi9OS3lVcG5z?=
+ =?utf-8?B?WnloSjE5YklMREVvVjgxbkRPcnk3RzB0SllqYmFNUzFKTnZxVXJyaHR3VDJ6?=
+ =?utf-8?B?NWlrMC9ndE13SWF0K2JPWGRPNWJxZ3lRcDBQOUllY3BIS1VORDc0THlUM3M4?=
+ =?utf-8?B?RElQZ3RRVFFEQjY5YUJITSttbGlFSXlGOXJ5WmducWx3YlcvU2Rxd1YvY2Vw?=
+ =?utf-8?B?eDl2SmFTbXZ2VHY4QTlYUzhFM3UzTEluNkloSFpzUnVhSEdOc016ZXpEUy9k?=
+ =?utf-8?B?OEtrSS9ZYjlwb0s0UGtmbzdvMVA4ejd4Yy9KcEp4N0dRV3oweXNOTTRUUzRo?=
+ =?utf-8?B?OXZXUEZkRzF6Q056bkNUMmY5blNRd2dpb0w5dU9uUS8wd3M2V3R4cHFyMjZ1?=
+ =?utf-8?B?djk5d0NtYkZJYkpzQjRlZ056TlY4dW1LM2liTEFTYUxQc0FGZ2VQYTlRaHN4?=
+ =?utf-8?B?RzhxVmV6U1dxQkVpaUNlKzhYRVk3K1lSR1hOK25EQnVVYncvdzg2S3NFTlEw?=
+ =?utf-8?B?aGdmVnRNbmpaaDRPYkJORGl3U1JramVuU3lhdENEV05GeUNKdUgrT1JVUmtM?=
+ =?utf-8?B?WUZpYWZkQlRWc2F4QjRIMG1BM3V1czY1NHZiRlpNUk9qVzkybWpoZy94bW5O?=
+ =?utf-8?B?ZndFZ2JVQU9JTEVBY0JpeU90U0p0czM0MkRMQjB0ckZoSFZWRVNIT0w3KytT?=
+ =?utf-8?B?cFVxZm91TUI0d05yWlIyN3pweWVKMDhYbFdvQWNLdHUrd25lYlVVODI3bVlI?=
+ =?utf-8?B?TGN3QlBqM0s5VkxUVUpvbk9VQllneUNYcGRiMm9TMm4rbWl0c1ZnNGd2Rjdy?=
+ =?utf-8?B?cHpHK0hJNzQxK0N5djdTK3JHTXQvdEpZM1kydmk0VmpaZ2duNnRSdFQ3NU81?=
+ =?utf-8?B?aFA5VWhkMExmVVpEVmtKSkdCRnpPU0R2TjU4K1ozbTdkM08ra3h6NzN5S3Fu?=
+ =?utf-8?B?bENDMUJHWCtFZmY4dTlmeVpoc2pNdVZiZklneVRsK2NLSGlMTFlNMDk2UjQv?=
+ =?utf-8?B?ZXdhbC8zT0l4Tm5acWY5VFdIN1lveiszeFVpc3REQW1qRDRZdHpZbS92Zmxm?=
+ =?utf-8?B?YWFKNURVZm8ydE80Vm4rR09KMjhQdVdxakxCRW5QNzExRllLQ0JCaXVqQkpt?=
+ =?utf-8?B?TVdnemg2NWk3N21uVTVaUWJNNHI5c1FrOTdBZmt4ZjVkOU9qOE5OaGZFQUlr?=
+ =?utf-8?B?bTR0aTRUZEVxRU9YYTJKQVplQWwwaW9qYzVLSFBMMDNDK2RLN1FwRk9Tbklo?=
+ =?utf-8?B?cjhYOVM3cTVha3pLcTFzQjFWNlpKU29XWFkyaWNiSGI1ekZNazh1K0RWRlhN?=
+ =?utf-8?B?Qmxob2pscTU2dHJHRXJpTkpEdXFMSzIwS2g2bnc2WlExNGFLQWlVL0hKZ0lN?=
+ =?utf-8?B?aG9zTEJTVDdzR3A4c3o3c2UvQjdPU2V5T2l5YkNQV0Q5dkJwdXFzVHJyQUlH?=
+ =?utf-8?B?MVhJUTZ0eXR1RWd0NmhSNzZBbm0zMEsvS3JMd0tZbEV4SmlyMlpieU5BUWxJ?=
+ =?utf-8?B?K2NOcmhGcVBReE1SNysrY2JaOHZSZkJaaWM1RjRleUtZYTZ2RE53RjhxejQ2?=
+ =?utf-8?B?NEZuUzh2NkJubm5ULzJkaVFtUmsrWkIvMDZSWEQwcVEzSkx2RmlYeU1PUG9h?=
+ =?utf-8?B?R2h4TEx1TDN2cWovTU93bFNIeG9LZ1BraEVGcURFdjJWeEZjNDE2TCtWZzNB?=
+ =?utf-8?B?V3c1R1NPTk5laHJJUXVYdEpjZ2V3K3g3bjNKN2M0WGVmenkzOStKRkUrRnpT?=
+ =?utf-8?B?Z3BVTVBvbjFTeWVVQTZjeDhtQTNvS2RFVDV2SVRRRlQ4b2NPNkp0RG1lYUFM?=
+ =?utf-8?B?SXZOYktJU1hMbGl2QmlQUnZOVG5wTzhHRFNEemlCVG1Od2w5bVVESkEvKy9n?=
+ =?utf-8?B?dnN2VDJsU1FRZkkrTTFSS0ZwRVU2RVJIbXJDWGpYa25qMnRkeVBIckFsTzBG?=
+ =?utf-8?B?bk0rN1hNTXZ1VURTRXVGSVNJeFpqek9IVk1KUXNoRXlEMUFzaUsxR0pCaXgr?=
+ =?utf-8?B?WmFRNGdJbFQ0VHJ6WUxzeFBEYTFhcklPbFZmaDdEVHlPYXB3Tzlob3ZCUzF5?=
+ =?utf-8?B?M2MwUWtvYjVTbDVRcWUvYVFpZmlzSGVXcUZ3UWJSdW11TnA1Z1c5SzE3c0ZM?=
+ =?utf-8?B?dFFTQm9FSWZaaGFTWjNwVEdpK25aeTFneTNLWi94KzViRVlpelhwbWZzVHcy?=
+ =?utf-8?B?SEVQMkZZMjFCZmlhTmxrM2RDRGVKSkFOeVQ0VC9rLzYwVFNYOEZnYms3ak5s?=
+ =?utf-8?Q?7uSGx17LHgcsgk5k=3D?=
+X-Exchange-RoutingPolicyChecked: POGvsBY4yf69NfK0IVX9aSC1z6J+rcqegTUdunpLTPBv9pEXxQe/6urndGiXnRnFrRvulCoNjKkpomjvBpe3NZGj+ioBq4lPnNafu0sYJaWstbpWpFu6Myfv4xKmgazZzJljVIUDvIm5PMG2A8Re98jyb34KYUJcJf2QEyC/jOcT4iPnQ5fDtQDV7BRmN9PenboUbHCyuoXD9roW6HDXKV5x3aEPIHAmKHgggM35coFRblPMVAfjoyIs4nLp3OcgGtExsNjra967clLYxqYUqDJ4ZHgmeJUlgGtiLpf02dIjwQ79dgOpNiGa/+XpSi1FextdIFHMEl/LLDj4xqc+tA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: bd7a2c57-73fd-44f5-6fb8-08df5aacedcc
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 13:11:28.1059 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sH+E9nKMVz6KBc0LKoCstJz4ayiDGFqsdgPopfF39sDevWTN0HRqu2G2IfJZWca29aV4+yZ/qR3rSL1ui0T9+8DI6iCHy+Td/wPdcyVTQao=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB9487
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,72 +166,82 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/wm: skl_crtc_allocate_ddb() omits PSR2 planes on
-  joined peer CRTC
---
 
-commit 9a1a053b1ddd94103c64e381bfcf58682fedc3ca
-Author: Mika Kahola <mika.kahola@intel.com>
+On 12/15/2026 9:09 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/i915: stale DP_SDP_VSC state left after late PSR/PR
+>    disable
+> --
+>
+> commit f64113d252ae0555f9856f73aa9898b385b46587
+> Author: Suraj Kandpal <suraj.kandpal@intel.com>
+>
+> drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked CRTCs
+>
+> This commit adds an intel_pipelock_enabled() helper and uses it to disable
+> PSR, panel replay, and LOBF during late config on pipelocked CRTCs.
+>
+>> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+>> index 6c68d63a2c550..dd660cee387ab 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_psr.c
+>> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
+> [ ... ]
+>
+>> @@ -4727,6 +4728,16 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+>>   	int vblank = intel_crtc_vblank_length(crtc_state);
+>>   	int wake_lines;
+>>   
+>> +	if (intel_pipelock_enabled(crtc_state) &&
+>> +	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
+>> +		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pipelock\n");
+>> +		crtc_state->has_psr = false;
+>> +		crtc_state->has_panel_replay = false;
+>> +		crtc_state->has_sel_update = false;
+>> +		crtc_state->enable_psr2_su_region_et = false;
+>> +		crtc_state->enable_psr2_sel_fetch = false;
+>> +	}
+>> +
+>>   	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
+>>   		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
+>>   	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
+> [Severity: Medium]
+> Does clearing has_panel_replay here leave DP_SDP_VSC enabled in
+> crtc_state->infoframes.enable with a stale Panel Replay VSC SDP?
+>
+> During intel_dp_compute_config(), intel_psr_compute_config() runs before
+> intel_dp_compute_vsc_sdp().  On a Panel-Replay-capable DP SST tiled display,
+> that enables DP_SDP_VSC with a Panel Replay VSC header (revision 0x6, or 0x7
+> with VSC colorimetry) before late config turns Panel Replay off.
+>
+> At modeset enable, intel_dp_set_infoframes() clears VIDEO_DIP_ENABLE_VSC_HSW
+> but then calls intel_write_dp_sdp() for DP_SDP_VSC.  Because DP_SDP_VSC is
+> still set in infoframes.enable, hsw_write_infoframe() re-enables it and
+> transmits the stale Panel Replay VSC SDP while Panel Replay is disabled.
+>
+> Clearing DP_SDP_VSC or recomputing the VSC SDP after turning Panel Replay off
+> would avoid programming stale SDP state.
 
-drm/i915/wm: Keep joined pipes together when the ddb changes
+This is not specific to pipelock.
 
-This commit extracts intel_joiner_add_crtcs() from
-intel_joiner_add_affected_crtcs() and calls it from
-skl_crtc_allocate_ddb() so that all joined pipes are added to the atomic
-state whenever one of them gets a new DDB allocation.
+The VSC SDP goes stale whenever intel_psr_compute_config_late() turns 
+PSR/PR off.
 
-> diff --git a/drivers/gpu/drm/i915/display/skl_watermark.c b/drivers/gpu/d=
-rm/i915/display/skl_watermark.c
-> index 08ba0c8e67237..c851a811329b2 100644
-> --- a/drivers/gpu/drm/i915/display/skl_watermark.c
-> +++ b/drivers/gpu/drm/i915/display/skl_watermark.c
-> @@ -577,6 +577,11 @@ skl_crtc_allocate_ddb(struct intel_atomic_state *sta=
-te, struct intel_crtc *crtc)
->  	if (IS_ERR(crtc_state))
->  		return PTR_ERR(crtc_state);
-> =20
-> +	/* Joined pipes are committed as one unit */
-> +	ret =3D intel_joiner_add_crtcs(state, crtc_state->joiner_pipes);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * Used for checking overlaps, so we need absolute
->  	 * offsets instead of MBUS relative offsets.
+I am working on a fix to compute the VSC SDP in the late config instead, 
+which takes care of this case as well:
+https://patchwork.freedesktop.org/patch/780007/?series=181589&rev=1
 
-[Severity: Medium]
-Does adding the joined peer CRTC here leave its planes out of the atomic
-state when enable_psr2_sel_fetch is set?
+Regards,
 
-intel_plane_atomic_check() -> intel_add_affected_planes() runs before
-intel_compute_global_watermarks().  When a third pipe modeset changes the
-joiner primary's DDB on an active joined PSR2 or Panel Replay display,
-neither joined CRTC is in the state yet.
+Ankit
 
-skl_crtc_allocate_ddb() then pulls in the untouched secondary CRTC via
-intel_joiner_add_crtcs().  Its own DDB and watermarks do not change, so
-skl_ddb_add_affected_planes() adds the primary's planes but leaves the
-secondary with zero planes in the state.
-
-Later, intel_psr2_sel_fetch_update() computes a partial SU area from the
-primary's planes and reprograms PSR2_MAN_TRK_CTL and PIPE_SRCSZ_ERLY_TPT
-while skipping plane checks, cursor alignment, and SEL_FETCH_PLANE_* /
-SEL_FETCH_CUR_CTL updates on the secondary, corrupting its scanout.
-
-Should intel_plane_add_affected() also be called for the added joined
-CRTCs when enable_psr2_sel_fetch is set?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215124429.2987=
-831-1-mika.kahola@intel.com?part=3D2
+>
