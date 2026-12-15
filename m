@@ -2,44 +2,164 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57091606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 20:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3472606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 20:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ujk6hlZU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YSnsrjeU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 212A910EDBC;
-	Tue, 15 Dec 2026 20:19:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3807810EDBA
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 20:19:51 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E90E142447;
- Tue, 15 Dec 2026 20:19:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA00D1F00936;
- Tue, 15 Dec 2026 20:19:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797365990;
- bh=d3CVt/SFieLQbKgDQgqyW+S09Q5mfEMRQs5s1GfobaA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Ujk6hlZU+0XKGb1Qz0t3jb3DOccVYiOux19mAnWjHezaWv/tb7BBWcUN90Oey855C
- yZ6YTfLPB1wuPLZOqNCIt/4scAXEYTBdZvQp93h9ITRflrSSzvDgv2VRpXtdIfa22z
- 3gfhnjwxtXlttmS8jKv3/rOmyU9oIgFSADmxvI2vt03zSvyMqW+qu+EB9WjiQD7Tv8
- fRxH34KitDjWMgjF1cMMzMEB3wEYKaAIZGKX4czikWt2LA5Gzgpm2hqoGdwtUBb88Z
- NjcgIyy+HQmIFJ0JuAuzsWtAkqLphTuYu2AfqdXl3Z3TELdIhP4pydORvmxoGhGsoU
- b/Coo6xEm8QhA==
-Message-ID: <sashiko-outbox-271437@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/xe: Work around media 52-bit limitation on CRI
-To: "Stuart Summers" <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261215195855.43321-6-stuart.summers@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 889FD10E1C1;
+	Tue, 15 Dec 2026 20:22:19 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 68C0B10E286
+ for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 20:22:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797366133; x=1828902133;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-id:content-transfer-encoding: mime-version;
+ bh=obPx0mUmvgjTEpYlLILgDkDEpe96F1H8N65fZvpCl9A=;
+ b=YSnsrjeUXdsvpT1hYZ/U0aM0vaE4itvvhXiLgi7bHEh+wSbGrkgoL66V
+ RINmA/JlLjvomAV+GKsio1yN1LGAWvQf3XR0ISQoS895+IECrbTgDgcK4
+ W1QRZjkqj3WwwrAVS3q86/+DjZVkgcssvBg/fHgaU4qAMLchpeGxZssoF
+ flsmLtaLGWZK6E60nWbemD4PbC0lT1RoF+LaiM0Gv0GMAz5P69qttgIWb
+ Srp5teqagJx/s6nwPPF1bI7uHh/2hkDwNYB0v3Pyh1CRmJ6rIWVfm0FcH
+ 0V1bvXcGnpr+7plzrHreii/fAEB4aTcLFdoewWvUOYALTg9oC5JDcXyze A==;
+X-CSE-ConnectionGUID: f9nEPTu+TrWFMwqtl2LtqA==
+X-CSE-MsgGUID: Hzc0jIFvQ+e6YUpdt3rb7Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6355762"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6355762"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 12:22:13 -0800
+X-CSE-ConnectionGUID: NkW0V/CaRXuqbiX1kTAGUg==
+X-CSE-MsgGUID: 0i7rrRXbR3iFpU1sApV+XA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="17061988"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 12:22:12 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 12:22:12 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 12:22:12 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.65) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 12:22:11 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pzn0NIaXV0KbexNH8L8ZFp8O7YWkvDN/Y7P3GDbvTk+v6kq6DHU3M1F5lKdWjCRUxxifna+P0n+hVBJ0nY5bHHP2VyBNmDRCN1h4ayRRF+yUpWPIaAvl2g+hFZRoALmXKwPDZbpaHJu0zy7ALGqDN6VbK7C7zezgxpWGO7nH1M+x9JaYQY5tzjuL5nQfZnwpLmiOskE/T5qyjj7Z89DY/hXO8JwlLl/Pbw7gVYzm85+3awnVn491/hrmx/+D3q2NRFwGBLXgg2WAjdUaAAiSmQ9JFyGG67bk8vu96rSFnXKMy88sK2OUSYJErvePTRwogt5KegQjciz39Xo81kr7Yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=obPx0mUmvgjTEpYlLILgDkDEpe96F1H8N65fZvpCl9A=;
+ b=RL7DSCu8MBptz4/cOB9+B+2a4g62Z6OY+OqSLUb2kQubCxKwUFIV+lFlklFbMl7wAemphRVht+8f/DCNS+d/ite/mGYibxwjnwuCjHXk6v9QEoaoI1CoT5UCeoOqTWALfyi880Dr2CWMdLHJBrdf2a/bZI52eG03d329jfHvi9cc7yXV2eX0ixDDCMGWyJUjElnsH5jKlNn8c9LZiPfFUJq2M+kivytbAQ/ZRnLVu+qfzwLmNlDu+u3qx0PfYhsQj215/HP1F8ZtqkQVWcKOk4hwVbFFWzGJrVTWzcLPgn6nHBynbzZuzjKVN3I/OBbMAYSxbWmx3Vr4ukD8HM1itA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ (2603:10b6:170:10a::16) by DS7PR11MB9498.namprd11.prod.outlook.com
+ (2603:10b6:8:261::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 20:22:04 +0000
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b%3]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
+ 20:22:04 +0000
+From: "Summers, Stuart" <stuart.summers@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH 1/2] drm/xe: Only set up media interrupts on the primary
+ GT when media exists
+Thread-Topic: [PATCH 1/2] drm/xe: Only set up media interrupts on the primary
+ GT when media exists
+Thread-Index: AQHdjM7AFCettkmhCUyKzfG/86pKcLdeh0mAgAAC/AA=
+Date: Tue, 15 Dec 2026 20:22:04 +0000
+Message-ID: <33b68996663e5613763fa1d7c3a47ed95b342058.camel@intel.com>
 References: <20261215195855.43321-4-stuart.summers@intel.com>
- <20261215195855.43321-6-stuart.summers@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261215195855.43321-5-stuart.summers@intel.com>
+ <sashiko-outbox-271426@kernel.org>
+In-Reply-To: <sashiko-outbox-271426@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.44.4-0ubuntu2 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|DS7PR11MB9498:EE_
+x-ms-office365-filtering-correlation-id: 77978aff-0bdb-43db-4ebd-08df5ae91542
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|366016|1800799024|376014|4143699003|11063799006|261022105027099003|261026140227099003|38070700021|22082099003|18002099003|56012099006|261028144727099003|261009223027099003|10067099003;
+x-microsoft-antispam-message-info: FWsXrcRB7eNvJfNS6rn5XvZTJx0H4RThPLTQA5I7DnFkxCrRnw/3+YyCXuZow3GcgGSx9FZfnEEGBTH0SCDhmBEDWzeCghOzwoomxVAYjEvG4yC9y73AIYdCJ7q6MzKkF6RRS0NjI+ox1pFnbPAYxCkPIykVJtsENxr71K5up4zwOVkNk7qQvu9c91yNQxVmwyK/BsYCZtk9uNgRN4yvZD627GF+76Cctn5rdRt1+ZJrS3pU/Rz0LZrg9sjSfAeyVdrt1qQxJmGRKqhpDJour2LLMAdmVdG3IUxaLMuZlCQzECoiwrFXFMOye1nwKLerYb5HW4NzmYoZNDvPhFUpR2P3cNW+UzntZJsW1PO2uxvjGfZMK6t7shZWZc0Gs7vzk3Pe1MuYoNwYuGXsZLx9DB1JZDtABhbjfd0jBOmWtJywGthiMygweNUJBn4EfcKObOignFWdGUL7TJnVq0CIxncXBqvU3v+fBp5cHDASnjKZrSrT7Knlht7UBwrUSpU6FitAdrpG3WGfa+Nyfoy9tU1TPnvDdMyhmL0QK+CzXw4zGoQQllty02Utb4q9OshxRF2Seos4UsxaDmhSoL10qZ0q+xPx9DZ5qGINx/wSTpU16fzKtwCTmugkeZcTtedlhwhEQ6t2XV7HWemmkoNjiwTEH9PMbi/istHChw5+tLrzHcMkV/Fmx5BF+7HoASYH37XhaYgpkmJy9xZmowpEncaBwEdl203otZu4HxKbBuQ=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:AT6PR11MB072844.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(11063799006)(261022105027099003)(261026140227099003)(38070700021)(22082099003)(18002099003)(56012099006)(261028144727099003)(261009223027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?Q2JyQmVUZWRlcXZQTDNOYzlzWjBZMWlVY2lVcWVSM2hTYmNFUjZuUVNxMFlw?=
+ =?utf-8?B?MGluMmhTbEJMbnZHcUxST2ZwQUEzNzdtaVl0SmZwVDJEejYxaE5uUFdZemNO?=
+ =?utf-8?B?elp6cHphYXNDT3lwaXJWbW1qUlBtWTRuenZjWVNvVU1jQmc4MUJNbjduMUpY?=
+ =?utf-8?B?RUdJdDZuZzQ3eHhxZXpxSHFtWXlETGt3cU5TaGRQRlRpYnZZMmhoOW1jQklW?=
+ =?utf-8?B?bUZNZjRDUnZTbjJZRSs5K2NJcE4vbHZ1Sy92NWhEOUp3TS9LdkdOcEJhd2FF?=
+ =?utf-8?B?eEgxRnExZHNHY0RNRE0ySFF4blBzTVlKV1FjcVdERnJMc2c3dU5hbm9aR1N5?=
+ =?utf-8?B?WkVkZkVxbVF4OFFkVElzM00wdG1aOVlDRnB2MCsxWFBsdFpLd1lacmU1YW8z?=
+ =?utf-8?B?R1FETnpsUHNsR1BhY2g5SEMvbDExSFJ1Ly8zUk54Yk9LZkpJRnVHdEVoSWt1?=
+ =?utf-8?B?ZnIrTnd6RHhRV1Vsb0dqZXhkQU1MT0dxVFhxbWNjRlNmdFRnaXQ2RVI5N1lW?=
+ =?utf-8?B?WUhiampCZjA2RENJN2MzcXJ0SjV1TTAyLzRRb2lFdE9SaG5xQ014L3FweVNt?=
+ =?utf-8?B?QTFYMWVFRFh1bjFyQVJjUFc4MHQxK0ZZUEJHTC9sRHZOWjNva2E2ekxoR1Nr?=
+ =?utf-8?B?RlVFZ0RnYisyLytCTGp0Mm0wTzJuem9PakFIL3RsR0xpWmh6eXRwWnJzM0pR?=
+ =?utf-8?B?ekhLYmZzcDdOSVBhMXpvOXFsTk5ZeVEyTjJSU0Nya1lyS25zZVpKTGg2N3gr?=
+ =?utf-8?B?TndxVTIrQzdOL2M1Y0RCWmhKaWVXUkxmWjJnU0R0dUR5MlBVV3hiTnZEb3c0?=
+ =?utf-8?B?VE9GeUIvYmJXU1NNWWVjTURodUhlZExLTkQ1cWd0cHZWQkJVRlJDdS9YUTdL?=
+ =?utf-8?B?NDNYT2lWRE9PNlB3NFVTbFBCMG1VSXd1dDNRVGh6M3VkWHI3WUtRKyt1aktZ?=
+ =?utf-8?B?bDlSSnUwNThDeUppcENBS3VyNXpXU3hNR1B2VlNWSmpuOGpVaDRsRTNRWDhM?=
+ =?utf-8?B?anhaUUgwV0dNNGdQT2JLWXRGajVQYnZHaTRmZ3lNRmJkQjhnVjZaeDdhcDQ2?=
+ =?utf-8?B?ZTUyZzlYZWxUNVF1a09kMlNCNWszUTIyK1FOOVc1bStoTS9qVjJlUFZyMTNO?=
+ =?utf-8?B?L0ttWGd4UjJKeU5ZSDIvVTBkZnd3b01wL3huR0oybWhtZEtJU2VxSDQya3gx?=
+ =?utf-8?B?QUNDaiszc3dwQjJqSkVkUS9QZTNDb1YwNEUvcDUyTTJ3dkZOYXdqSnFVU0lT?=
+ =?utf-8?B?bmQ5SDhZb3B4RHlEK0tCVTNicEFPMUlGU2VaaGxUL05YQk9KMWQyZklxaWVH?=
+ =?utf-8?B?YmFaakRDb1ZUS2tkVk5UY3Z0K2tKWFk5cldPbXA1c0lSZlZicjJKN2NDSHAw?=
+ =?utf-8?B?VWNaQkgwN1BDS2dwQ1VWRW1KQ0lzbEF0cGFkcUtoWkFZalQ5akEvcHdrY25m?=
+ =?utf-8?B?anhETGduWjFpTkNzckF6bkd6SEFleHQzdWgzYjIzcTQvOEx0SXpUY3IrTnhk?=
+ =?utf-8?B?cmxqNWJFcXdERzd2MWRVMnNsNDNuZVdDa2FYcmRvYnZCWStZVnd0RUYvamV2?=
+ =?utf-8?B?bFY2KzZleTZJZjdvVVhpcDlkMjUwWU9FUGtib0x0My9TZlNVOUxjSjJORFov?=
+ =?utf-8?B?VVhITjB3dnBDTkd1d2loQzYyT3ZWQkN1YTJ6YkNiRWhxRVpTcUR2MlpVYWxW?=
+ =?utf-8?B?TWY1VnY4SHFlKzk4K2xEMnVFVWIzTEJVVHVqODZYUGxia1VVODJ0L1N2MWZK?=
+ =?utf-8?B?ZXcwOTE5akFvamN6OWdoZi9vZkJydExzZzVHWmhONWJEcTJVT3JTYlc0Nkhm?=
+ =?utf-8?B?bEVWNit0dkRFakVObkl0M1RNRHkwdE11cndPWGNxNllDYjRkUFU1aE14aDds?=
+ =?utf-8?B?STFRQzZZOU54VVNjdzVsL2dpTVhNVEVRWXJqM0lTdjl4S0RyQ2dLR3k3NE5k?=
+ =?utf-8?B?aU92elBnRXhWTnhjM0EyYTJLdjFhQWlTWTFVMjlUY1FMUnZNZmk2NFNMU1hE?=
+ =?utf-8?B?cGVjaXpRaSt4ZU1VNnpLR2hGT0NRWnpLQlQrekdHVUVXUXpGRW1KaTh1L3FE?=
+ =?utf-8?B?R0FZTVdXRWk1WjAzdm1OblhGeDd4TlVJZDlSRDdHVE50OVg0bWZJSkN4dXp4?=
+ =?utf-8?B?aXpxR0VOcHJ4RCtxbnR4MVc1LzdpdWNJYlpja2FDRXlkcjZCclJyWFFKekdN?=
+ =?utf-8?B?eWFocDdhbUNHVEZBbVRvdzROZjVrSGhxaFE2ejR6MDhXMzh2ZUdTRGkrNjBa?=
+ =?utf-8?B?Qjl3NFVEd3RGVW9hYjFibGZ4OWZLVnRkTC9zVmRNRkwxQ3BOS0E2c2h2Qlgy?=
+ =?utf-8?B?dzBHMDJPMkVlVFpWT0o4Sm1ZMU45UVRvWE9FNXlIWi9XRllnVm5UMHJVRW9F?=
+ =?utf-8?Q?P03G64UV1FH8olA0=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <F52B7846810C66439ED80D02A8279113@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 20:19:50 +0000
+X-Exchange-RoutingPolicyChecked: PPomE4G+VSQezjT7NG4yFvF2276hQKZu0YRRIBWxSWGPGd3/FL4yDz7IfnYUPFTplxgSmyiAV5fQzlDNk53hADxnE5EZIH1gR3H1cte4E1ejU+gRYVsvpyS71mhVZAZNOZcFFBIKafIlta5rqB9p5B+bhuikTeqptUvfLYC4jXeV8pmK8BVK2WmC9dp6pJals+bWfFKVqBNILY+meTnSlXkpQIseyCEsY5X09s5HbZYPDJgY5wZ3C2ziAtzKiDMkKcxYHZXuPQQBFSVcaBipPzxLZBWN3wU9YBWk1CmUCxEelTpzgUwcqvLUPctGMGe2qA4Z1jPvIQV6vmCOTsNRyA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77978aff-0bdb-43db-4ebd-08df5ae91542
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 20:22:04.0259 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: g7lsXXbYM9ARrXKVSKzKFISeBeE/MEl3i2yNmJZovW6TRurE+EGJefcS6ITb1aREVUJlf5wK8v5/ds7ZAFJrdllQGzX8a6nCQir4SeugAo4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR11MB9498
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,242 +169,34 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/xe: P2P DMA-BUF imports bypass 46-bit DMA mask on CRI
-- [Medium] drm/xe: read_gmdid() VF media fallback runs noisy GuC
-  bootstrap retries
-- [Low] drm/xe: Fixes trailer targets CRI platform add instead of
-  force_probe drop
-- [Low] drm/xe: devm_add_action_or_reset() prematurely runs
-  sysctrl_media_restore()
---
-
-commit 7892e0726268bbb96f1e4006bfadecb837d7caa4
-Author: Stuart Summers <stuart.summers@intel.com>
-
-> drm/xe: Work around media 52-bit limitation on CRI
->
-> CRI media only supports 46-bit GPA. With the IOMMU handing out IOVAs
-> above 46 bits this shows up as ATS translation errors and a media
-> GuC load failure.
->
-> The workaround for this is broken into a couple of parts:
-> 1) Media is now disabled by default on CRI. It can be enabled by
->    listing it in the gt_types_allowed configfs attribute.
-> 2) When media is enabled, implement certain workarounds to
->    ensure compute performance remains optimal and media accesses
->    do not result in the above mentioned translation errors.
->
-> The first part of the workaround means for the customers who are
-> not interested in using media, they can retain the full 52-bit GPA
-> range for a broader PCIe installation without worrying about any
-> specific limitation to support the media workloads on this device.
->
-> Additionally, to ensure power is not consumed by media in this
-> configuration, a new interface is added between the KMD and the GFSP
-> firmware to bring media down into a low power state.
->
-> The second part of the workaround again is broken down into a few
-> parts:
-> 1) The whole device is restricted to 46-bit GPA.
-> 2) Disable address translation in the media block alone to allow
->    faster translation for compute workloads with PCIe level address
->    translation enabled while ensuring host accesses beyond 46-bits
->    (e.g. coming from another 52-bit supporting device) are still
->    limited to 46-bits for the CRI media.
->
-> Media needs every device DMA address to stay within 46 bits. With the
-> IOMMU translating device DMA that is guaranteed by the IOVA allocator
-> honoring the clamped mask. Without it, DMA addresses are host physical
-> addresses, so media stays enabled only when the end of the host
-> physical address space (iomem_resource.end) fits in 46 bits. This is
-> the CPU physical address width rather than the extent of RAM, since
-> MMIO and hot-added memory can sit above it. Host memory encryption
-> (SME) adds the C-bit above that width to DMA addresses, so disable
-> media in that case too.
->
-> In order to disable address translation for media, a certain register
-> programming which is not accessible from the host must be engaged. To
-> facilitate this, an additional new interface is added between the KMD
-> and the GFSP firmware to do this programming.
->
-> A VF makes its own media decision but cannot see the PF's, so it may
-> want media the PF has not brought up. The media GuC then never replies
-> to the VF bootstrap, so treat that as media being absent and continue
-> without it rather than failing probe.
->
-> Wa_22023247043
->
-> Fixes: 5e0de2dfbc1b ("drm/xe/cri: Add CRI platform definition")
-> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-
-[Severity: Low]
-As reported by Matt Roper on v1 [1], should this Fixes: tag target commit
-0305271b007d ("drm/xe/cri: Drop force_probe requirement") instead?
-
-Commit 5e0de2dfbc1b ("drm/xe/cri: Add CRI platform definition") kept CRI
-behind require_force_probe and predates 5ea3f0dc8f9d ("drm/xe/xe_sysctrl:
-Add System Controller initialization support"), so targeting it points
-backports at kernels where xe_sysctrl does not exist:
-
-  Fixes: 0305271b007d ("drm/xe/cri: Drop force_probe requirement")
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-> index 1c1832f62e598..1b1c354e5bfad 100644
-> --- a/drivers/gpu/drm/xe/xe_pci.c
-> +++ b/drivers/gpu/drm/xe/xe_pci.c
-
-[ ... ]
-
-> @@ -673,8 +677,24 @@ static int read_gmdid(struct xe_device *xe, enum xe_=
-gmdid_type type, u32 *ver, u
->  		xe_guc_comm_init_early(&gt->uc.guc);
-> =20
->  		err =3D xe_gt_sriov_vf_bootstrap(gt);
-> -		if (err)
-> +		if (err) {
-> +			/*
-> +			 * The PF may have disabled media independently of this
-> +			 * VF's own decision, leaving no media GuC to talk to.
-> +			 * That only shows up as no reply at all; any other
-> +			 * error means a GuC answered and is a real failure.
-> +			 */
-> +			if (type =3D=3D GMDID_MEDIA &&
-> +			    (err =3D=3D -ETIMEDOUT || err =3D=3D -ENOLINK)) {
-> +				drm_info(&xe->drm,
-> +					 "media not available from PF (%pe), continuing without media\n",
-> +					 ERR_PTR(err));
-> +				xe->info.media_allowed =3D false;
-> +				*ver =3D *revid =3D 0;
-> +				return 0;
-> +			}
->  			return err;
-> +		}
-
-[Severity: Medium]
-Can turning -ETIMEDOUT and -ENOLINK into a normal fallback cause long probe
-stalls and spurious error telemetry when the PF disables media?
-
-xe_gt_sriov_vf_bootstrap() calls vf_reset_guc_state(), retrying up to 10
-times on -ETIMEDOUT (>=3D 500 ms), or sleeping across FLR retries in
-xe_guc_mmio_send_recv() (>=3D 662 ms) before returning -ENOLINK.  Because
-sriov_add_vfs() probes VFs sequentially, this scales linearly with num_vfs.
-
-Each failing attempt also calls xe_log_err(gt, GUC, ...), emitting up to 11
-error lines and 10 SIGID=3D104 (XE_SIGID_RUNTIME_FW) entries.  On CRI, where
-vf_update_device_info() leaves has_driver_cper set, this also emits up to 10
-spurious CPER_SEV_RECOVERABLE records during a healthy probe.
-
-Using a quiet single-attempt probe for optional GMDID_MEDIA detection would
-avoid both the retry stall and the spurious fault telemetry.
-
-[ ... ]
-
-> @@ -788,6 +808,53 @@ static int xe_probe_info_early(struct xe_device *xe,
->  	return 0;
->  }
-> =20
-> +/*
-> + * Number of address bits media is able to reach on CRI, where it has no
-> + * address translation of its own.
-> + */
-> +#define XE_CRI_MEDIA_ADDR_BITS	46
-> +
-> +/*
-> + * Decide whether media can be used on CRI.  Media there cannot translate
-> + * addresses, so it is only usable if device DMA is guaranteed to stay w=
-ithin
-> + * XE_CRI_MEDIA_ADDR_BITS.  dma-iommu guarantees that by allocating IOVAs
-> + * below the device dma mask.  Without it, DMA addresses are host physic=
-al
-> + * addresses, so media is only usable when the host cannot produce an ad=
-dress
-> + * wider than media can reach.
-> + */
-> +static bool cri_media_addressable(struct xe_device *xe)
-> +{
-> +	/*
-> +	 * iomem_resource.end is only narrowed to the CPU physical address
-> +	 * width on x86, so without the IOMMU, media is disabled elsewhere
-> +	 * (e.g. arm64).
-> +	 */
-> +	u64 host_max_addr =3D iomem_resource.end;
-> +
-> +	if (use_dma_iommu(xe->drm.dev))
-> +		return true;
-
-[Severity: Medium]
-Does returning true whenever use_dma_iommu() is set overlook peer-to-peer
-DMA-BUF imports that bypass IOMMU IOVA allocation?
-
-xe_dma_buf_attach_ops unconditionally sets .allow_peer2peer =3D true.  When=
- a
-peer behind the same PCIe switch is mapped via PCI_P2PDMA_MAP_BUS_ADDR in
-iommu_dma_map_sg() or dma_buf_phys_vec_to_sgt(), raw PCIe bus addresses are
-used without IOVA allocation or dma_mask checks.
-
-xe_bo_move_dmabuf() stores that scatterlist directly and
-xe_pt_stage_bind_entry() programs the addresses verbatim into GPU PTEs.  If
-a peer BAR sits above 46 bits, CRI media truncates the upper bits, causing
-translation faults or aliasing onto a lower 46-bit PCIe bus address.
-
-Disallowing peer2peer imports or validating scatterlist DMA addresses
-against xe->info.dma_mask_size when CRI media is active would preserve the
-46-bit invariant.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_sysctrl.c b/drivers/gpu/drm/xe/xe_sysc=
-trl.c
-> index d362e8156fca2..809995b85252a 100644
-> --- a/drivers/gpu/drm/xe/xe_sysctrl.c
-> +++ b/drivers/gpu/drm/xe/xe_sysctrl.c
-
-[ ... ]
-
-> +	/*
-> +	 * Media disable survives a driver unbind, so only request it once the
-> +	 * restore is in place.  On any failure, continue without sending media
-> +	 * requests again.
-> +	 */
-> +	ret =3D devm_add_action_or_reset(xe->drm.dev, sysctrl_media_fini, xe);
-> +	if (ret) {
-> +		xe_err(xe, "sysctrl: failed to register media restore: %pe\n",
-> +		       ERR_PTR(ret));
-> +		xe->sc.has_media_feature_disable =3D false;
-> +	} else if (sysctrl_media_defeature_send(xe, XE_SYSCTRL_MEDIA_DEFEATURE_=
-DISABLE)) {
-> +		xe->sc.has_media_feature_disable =3D false;
-> +	} else {
-> +		xe_dbg(xe, "sysctrl: media defeatured\n");
-> +	}
-
-[Severity: Low]
-Can devm_add_action_or_reset() send an unsolicited media defeature command
-when devres allocation fails?
-
-Because devm_add_action_or_reset() runs sysctrl_media_fini() immediately on
--ENOMEM before has_media_feature_disable is cleared, sysctrl_media_restore()
-sees media_allowed =3D=3D false (the CRI default) and sends
-XE_SYSCTRL_MEDIA_DEFEATURE_ATS_DISABLE even though media was never disabled.
-
-Using devm_add_action() instead avoids running the restore action before
-XE_SYSCTRL_MEDIA_DEFEATURE_DISABLE has been sent.
-
-[1] https://lore.kernel.org/r/20261210232410.GY6134@mdroper-desk1
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215195855.4332=
-1-4-stuart.summers@intel.com?part=3D2
+T24gVHVlLCAyMDI2LTEyLTE1IGF0IDIwOjExICswMDAwLCBzYXNoaWtvLWJvdEBrZXJuZWwub3Jn
+IHdyb3RlOg0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJl
+dmlldyBmb3VuZCAxIHBvdGVudGlhbA0KPiBpc3N1ZSB0byBjb25zaWRlcjoNCj4gLSBbTG93XSBk
+cm0veGU6IG1pc3NpbmcgRml4ZXMgdHJhaWxlciBmb3IgTUVESUFfVkVSIGJ1ZyBpbg0KPiDCoCB4
+ZV9pcnFfZW5hYmxlX2h3ZSgpDQo+IC0tDQo+IA0KPiBjb21taXQgZmFmNDY2MTAzNzJhMDU1NDcz
+YzE2NzBhMTUxOGZjMzkyNjJjMzY5Yg0KPiBBdXRob3I6IFN0dWFydCBTdW1tZXJzIDxzdHVhcnQu
+c3VtbWVyc0BpbnRlbC5jb20+DQo+IA0KPiA+IGRybS94ZTogT25seSBzZXQgdXAgbWVkaWEgaW50
+ZXJydXB0cyBvbiB0aGUgcHJpbWFyeSBHVCB3aGVuIG1lZGlhDQo+ID4gZXhpc3RzDQo+ID4gDQo+
+ID4gTWVkaWEgY2FuIGJlIGRpc2FibGVkIHdpdGggY29uZmlnZnMgd2hpY2ggY2F1c2VzIHRoZSBt
+ZWRpYSB2ZXJzaW9uDQo+ID4gdG8gc2hvdyAwLiBUaGlzIG1lZGlhIHZlcnNpb24gaXMgY2hlY2tl
+ZCB3aGVuIHNldHRpbmcgdXAgdGhlDQo+ID4gaW50ZXJydXB0cw0KPiA+IGZvciBwbGF0Zm9ybXMg
+dGhhdCBpbnRlZ3JhdGUgdGhlIG1lZGlhIGludG8gdGhlIHByaW1hcnkgR1QuDQo+ID4gDQo+ID4g
+U3BsaXQgdGhlIEhFQ0kvR1NDRkkgKHdoaWNoIHNpdCBvbiB0aGUgcHJpbWFyeSBHVCkgb3V0IGFu
+ZCBhZGQgYW4NCj4gPiBleHBsaWNpdCBub24temVybyBtZWRpYSBHTURJRCBjaGVjayBoZXJlLg0K
+PiA+IA0KPiA+IFNpZ25lZC1vZmYtYnk6IFN0dWFydCBTdW1tZXJzIDxzdHVhcnQuc3VtbWVyc0Bp
+bnRlbC5jb20+DQo+IA0KPiBbU2V2ZXJpdHk6IExvd10NCj4gVGhpcyBmaXhlcyBhIGJ1ZyBpbiB4
+ZV9pcnFfZW5hYmxlX2h3ZSgpIHdoZXJlIGEgemVybyBNRURJQV9WRVIoeGUpDQo+IHNhdGlzZmll
+ZCBNRURJQV9WRVIoeGUpIDwgMTMgb24gdGhlIHByaW1hcnkgR1QgYW5kIHByb2dyYW1tZWQgbWVk
+aWENCj4gaW50ZXJydXB0IHJlZ2lzdGVycyB3aXRob3V0IG1lZGlhIHByZXNlbnQuwqAgU2hvdWxk
+IHRoaXMgaW5jbHVkZToNCj4gDQo+IMKgIEZpeGVzOiAzZTI5YzE0OWIzZDggKCJkcm0veGU6IFJl
+cGxhY2UgeGVfZ3RfaXJxX3Bvc3RpbnN0YWxsIHdpdGgNCj4geGVfaXJxX2VuYWJsZV9od2UiKQ0K
+DQpZZWFoIHRoaXMgd2FzIG15IG1pc3Rha2UuIEknbGwgcmVzdWJtaXQgd2l0aCB0aGUgZml4ZXMu
+Li4NCg0KLVN0dWFydA0KDQo+IA0KDQo=
