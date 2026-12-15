@@ -2,76 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AB4606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 04:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8EC606A31F
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 04:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO//5hrS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwEV06o5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6BC7410E341;
-	Tue, 15 Dec 2026 04:28:47 +0000 (UTC)
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com
- [209.85.222.178])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1ED3810FB63
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 01:27:31 +0000 (UTC)
-Received: by mail-qk1-f178.google.com with SMTP id
- af79cd13be357-94a08e4f95eso20960285a.1
- for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 17:27:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4713710E500;
+	Tue, 15 Dec 2026 04:28:48 +0000 (UTC)
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com
+ [209.85.210.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 00A4E10E2DD
+ for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 02:47:00 +0000 (UTC)
+Received: by mail-ot1-f50.google.com with SMTP id
+ 46e09a7af769-86448194350so113741a34.0
+ for <intel-xe@lists.freedesktop.org>; Mon, 14 Dec 2026 18:47:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797298050; x=1797902850; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797302820; x=1797907620; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=qMOCX+TuBvfV9brd+MPJ6urbX3B/4bVJP9qJkV5/x2s=;
- b=OO//5hrSJB+dYraDbygMIU575KXiiwdBIJl9gjPPThvqNT1rWJQqLMJAs/6c2TaRAl
- chRzxTceQB/HNiwda0mmB0ouRDT60tsb7Iwmv8+62yiRVIh/j6yIsyClMnzMvd8+cO5r
- CXtjHvjMeZbL05PBabWoRkdjXUKWEOQi19JmXTtEHbbkU7y1ssADlX4+lsIrs/nh+IFj
- FpSZ4VcG1Ok3oXHMvZeAnBL5Wold8q+gyYecQQgmzUXUXpDgszKwHNQjJDqTIDfJ3bON
- P5J6ysFsxfWopMh0T+QoxIR4E1V134Ew1r96HRekvPPJ/y1/IfI5iFELkgtK4NYJJVhd
- 4umw==
+ bh=iHlUjzNcxXl+JQnLNnglysJeKFLjcFmS92sdHKMtNhU=;
+ b=uwEV06o5gDbL2DW008eYgaKStb9WVfqizIhQdOWqTSfdLiSPvezxqEU9CVktE7pW5w
+ gKXF8drakS9qbsOcJPRTWvsmsAjVOYwgjkegHhvS+Pjs7qWr9Aq3JWgCANVt0Vc+urY6
+ tSpfTHow3OB0QH9wvBpccnkjhE/ehx3YeMcfprZxQFE+LoKFNSqRKUSyBHnMswlZSNtN
+ ipLByhNDcEtUhJyi/+gG62zKjdrJOfIyUtniXtSzoowS3lFsAjIaqEKSYsTvvDt9y+N+
+ uCqayWSfyUIcungmbB46xc2iNHPm0fts0+gRFMdnrUBMgiupbe6h4+/o5P2Ba1TK2ex7
+ Bgbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797298050; x=1797902850;
+ d=1e100.net; s=20260707; t=1797302820; x=1797907620;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qMOCX+TuBvfV9brd+MPJ6urbX3B/4bVJP9qJkV5/x2s=;
- b=S5m0XUAN6ui9bRUiCSHsYCzzPU7bcGTy89DurcdQ2VrgaNCeHyN52ECg5Bc0E30huq
- L6t+3ApuwNYI0cGYsi2WR2l7YUCNPg9BtkoiTV+O9yHe6QfNJAEz8DSij0uwiYYCARg+
- zvOeXwAHx5VnhvMWa0npHXWCPeZHmmTIXPrWKMrxeantNtoec0dICaFOCPiN/e1frw2A
- PBaWlHGXB4gm6SPQIDDDwdkNX4w+OsT28N/gzjErtSNH5tIVit4GCVxYVgGGS0CcOuEV
- Rjz29/rmradNw2uejx5qY6u7bheVxqs2f3IzZlqdzbXa+Pa78Tw3bmj124ns+v+gy5YT
- rvgg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFS2GfIK3g2AdBhQ5rfBw947K57HAD3DosRi69QsTh092smXdbxsgPIoR/0JhqAah6Wmt1rv9zocw==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+O3UC8g7Zyg6TZTNyH7TLhYJL67M8Hs0nzpESFnC05jr8nIAD+
- Dqb4ImrSCTkgdIsdjFQozTBnf70NO744E6a9x/FlUXCke8DNwssH9jtV
-X-Gm-Gg: AZFdTZfkjAtm4I+hEJPQqg9GqWw/YnMPg7nqeN7DeuGK3M6YcpeiMyE59lSTSRMY3LA
- fLiR2TeFFzv4PdhR1h17G5f67YgWFfgZoJafHg5p7CbTK//j0oBXBRjWSSR1CeEhQlFnSGkj1+z
- 5G1lnvfHvsn5+9qV1CTxuveUEy6zveTuza/mXZn8CnL4oQJa5GoGVP4rtOMA9gq00mvQrYmkv9K
- IRHI7JrJeTg8K41Se5HEIYU1oGzvKEdtNtSfgQ1iVa7WqfMskNOAJ1AAUS1+QwSIUa09D/1nxrW
- fw+wEN5jCiQUvNif9qBJbOZ1lJI2IZF6YLhhf+QyknSh2NEc/BlNRTULOcnbH8TbAMN0ivrGRDk
- rAhXP1rI/sVLnaPjbKvfmbt26NPb2Xqb2CgUV4MJuTravYg5I1w3Kn/2PY/uYeII8uBvdXwRPE+
- EZo/09iQYelkRsLv2vvggmpByh0jcvRUD7w2xDPyERJhzScRi9h0zzVwEU0/npksFvmU/Dqwos4
- uelpy1trx4A8cB+37XSJWsQ/dqMQYpSmEA3fMuE5AcxsS4QtW3qEbHjTqOsrSLUzmzmMlxA+NwK
- QwsyewuAbwRJnvO8+amsZMG4OpltuJZG5TdU5pSdfqrHv2MPEdWkYCZLeciUr0H3ml29xURsHM9
- XDicksPWrtw5qCsNMPTYPCKvHVminj/g6jvZFBc07lJd1ix1maRliqpoCuIUnRA==
-X-Received: by 2002:a05:620a:4411:b0:94c:9729:98e8 with SMTP id
- af79cd13be357-94c972998fdmr879872085a.77.1797298049807; 
- Mon, 14 Dec 2026 17:27:29 -0800 (PST)
-Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
- [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94cad73065fsm55183485a.21.2026.12.14.17.27.28
+ bh=iHlUjzNcxXl+JQnLNnglysJeKFLjcFmS92sdHKMtNhU=;
+ b=zWWuxr/fGSr4233We2xCTC7ydZP5gIqaMoi0bBkAx7Jz37Pv843NX9Ec6/zLccQTGA
+ vFye5njjjnzYZ9o4rM/ENae3dF3pk2Xrpc9QN3CGQl5S4SWO7YjVn1PyAUgUmEJknRVk
+ 7jgjBA5mokQLhn0KiVuI2aSX5s/y1QAOuWVDXWzRMC3wtKXX6naoZ32SRe4Bf1Eln/vw
+ 7YCZ+hWe8wys1eaKNx8oUzFXPhQ3T8S/TkcciYPc/d2+KtgiEesIY9Nf1IYUL3NDG/gv
+ VgFkdx5ii1X4v87jnmwOBnbuH6ilF7stK0x2WWfM5MMz16iXXG2UkyE6qbBjUhRezViR
+ oxlw==
+X-Gm-Message-State: APuU4Z/rNgBX4zuuv1jh67hu+zmqJYFZa8rUgWstyG+ICf1v9fW2nRFs
+ Rt+TNso63kpGnULAoTGrMNzFWJhO/XGpyPCv9F7HkQq7txF4d/efE8HMCi0qwA==
+X-Gm-Gg: AZFdTZdilFrtezU5P/1Og8ZgYvx53OYs1Sz4Ah03djUNoM5FO/r4fMovb767pFAvvrL
+ YtTannVCKKEk15A+sBgfsqriwd/6YddtGuy1/oXRLoQAfpzXbrS4XbxCZmC6XTHT+nr27aGGajF
+ d5tz5lMGhTamVCQrapOTleTjW+qLqH4E+OuqBTygoyUZGOeTc0Ujhqfl844x9LYd1sCxISpxIaV
+ GfnvvyFmoRfSucjF9r15HA279SZiGiJ4tb5vdfYjz2WKWaITFA2W+X3VZYFPpmYyDLTLiuBXAHz
+ DA1m7hYcjXsxd4mdIRYwNb8vjqfZc1+WJKbbcrXIH4mli5juDDgApyy2f8yyiz5voPrihSkb+0f
+ rOkSiecOrupC6d975oTcfMsGZRwUvQeWLvNo/2VuM/rnAxNnlyMDAbrzEork2KF+IScCSXsgIZS
+ synsIMsBAyxATUsMF4R6khg1mMjEKHBqcUpvcxyINmHNkUU0+9hN68+07StdWm2F4K9OzSB7uLk
+ TreAYXYbZhPoykGdSvWC/MW5oaZAKQXUuzrRHr0tH72cwtU/9pLcg79rNjKWBKxl7wWglwPYFiV
+ 7wLaFvVP5+B+h/q7N51xffRDmGxwZzSbg/7OM+awsBjVxgaTd1XIAaEVY6TFw6IfO03p2ZrbPve
+ WknJtTMQvnjG89PGK8oIWwMZgvz5pUbvemHp1ag10EdV+4hZmRciBZtVv0Qyjcl1i1qA=
+X-Received: by 2002:a05:6820:1693:b0:71b:7d6f:d3ff with SMTP id
+ 006d021491bc7-71c62069346mr8201591eaf.0.1797302820062; 
+ Mon, 14 Dec 2026 18:47:00 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818
+ (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+ by smtp.gmail.com with ESMTPSA id
+ 006d021491bc7-71dfa3eab85sm534261eaf.13.2026.12.14.18.46.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 17:27:29 -0800 (PST)
-From: Alexandre Bury <alexandre.bury@gmail.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, rodrigo.vivi@intel.com,
- uma.shankar@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- ville.syrjala@linux.intel.com, jani.nikula@linux.intel.com,
- chaitanya.kumar.borah@intel.com, ankit.k.nautiyal@intel.com
-Subject: [PATCH 0/3] drm/i915/hdmi: Allow fastset for infoframe changes
-Date: Mon, 14 Dec 2026 20:27:24 -0500
-Message-ID: <20261215012727.785000-1-alexandre.bury@gmail.com>
+ Mon, 14 Dec 2026 18:46:59 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Michal Wajdeczko <michal.wajdeczko@intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] drm/xe/lmtt: Drop the VF page tables when allocation fails
+Date: Tue, 15 Dec 2026 02:46:54 +0000
+Message-ID: <20261215024656.2457061-2-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -87,102 +87,56 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On HDMI, any change in the GCP packet or the AVI, SPD or vendor
-infoframe forces a full modeset. On some sinks, such as the HDMI LCD
-controller board of the Alder Lake-N (N100) mini PC that I hit this
-on, every full modeset blanks the picture for up to 2.6 s. Two cases
-caused one:
+When __lmtt_alloc_range() fails, lmtt_alloc_range() frees the new page
+table but leaves it in pd->entries[vfid] and in the PDE, and leaks the
+lower-level tables that were already allocated. pf_update_vf_lmtt()
+then calls xe_lmtt_drop_pages(), which destroys the freed table again.
 
-- The first commit after boot. The firmware sends only the AVI
-  infoframe (infoframes.enable 0x10), while i915 also sends GCP and SPD
-  (0x31), and the AVI infoframes differ in scan mode, active aspect and
-  RGB quantization range:
+Call lmtt_drop_pages() on this error path instead. It clears the entry
+and the PDE, invalidates the LMTT and frees the whole partial tree.
 
-    firmware                              i915
-    scan mode: No Data                    scan mode: Underscan
-    active aspect: 14:9 Top               active aspect: Same as Picture
-    quantization range: Default           quantization range: Full
+Fixes: b1d204058218 ("drm/xe/pf: Introduce Local Memory Translation Table")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+There is no reproduction test: the path needs an Xe dGPU running as SR-IOV PF
+with a multi-level LMTT, which I do not have, so this is compile-tested
+only (W=1, x86_64 with CONFIG_DRM_XE=m and CONFIG_PCI_IOV=y) on 
+drm-xe-fixes 705ecb07a5fa.
 
-- gamescope setting the "content type" connector property to "Game",
-  which changes only the content type and IT content fields of AVI.
+ drivers/gpu/drm/xe/xe_lmtt.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The full boot log (drm.debug=0xe, unpatched 7.3.8), EDID and VBT are in
-https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18095
+diff --git a/drivers/gpu/drm/xe/xe_lmtt.c b/drivers/gpu/drm/xe/xe_lmtt.c
+index 8a5a434931b0..c97a3166d5cd 100644
+--- a/drivers/gpu/drm/xe/xe_lmtt.c
++++ b/drivers/gpu/drm/xe/xe_lmtt.c
+@@ -479,13 +479,13 @@ static int lmtt_alloc_range(struct xe_lmtt *lmtt, unsigned int vfid, u64 start,
+ 	if (pt->level != 0) {
+ 		err = __lmtt_alloc_range(lmtt, pt, start, end);
+ 		if (err)
+-			goto out_free_pt;
++			goto out_drop_pages;
+ 	}
+ 
+ 	return 0;
+ 
+-out_free_pt:
+-	lmtt_pt_free(pt);
++out_drop_pages:
++	lmtt_drop_pages(lmtt, vfid);
+ 	return err;
+ }
+ 
 
-The transcoder can send new infoframes without a modeset, so this
-series programs the change instead. Nothing is left unprogrammed, and
-the post-commit state checker still compares all the infoframes with
-the hardware.
-
-On DDI platforms at 8 bpc, this also makes the first HDMI commit after
-boot a fastset whenever the rest of the state matches, as it can already
-be on DP. It used to be a full modeset almost always, since firmware
-rarely sends the GCP and SPD that i915 does.
-
-1: write the fastset infoframes in the vblank evasion critical section,
-   next to intel_pipe_fastset(), rather than from update_pipe(), which
-   runs outside it [1]. On its own, this moves the existing rewrite of
-   the HDR infoframe.
-2: AVI, SPD and vendor infoframes. This also makes fastsets of "content
-   type", "aspect ratio", "Colorspace" and "Broadcast RGB" changes. The
-   HDR infoframe is now only rewritten when its data changes, so a
-   fastset that changes no infoframe doesn't touch the DIPs.
-3: GCP, only at 8 bpc: VIDEO_DIP_CTL restricts turning the GCP DIP on
-   and off with TRANS_DDI_FUNC_CTL enabled at other depths.
-
-Tested on the Alder Lake-N (display 13, HDMI, 8 bpc) with this series
-on drm-tip, with i915 and with xe (xe.force_probe=46d1):
-
-- Boot: the first commit after boot, from the firmware's infoframes
-  (0x10) to i915's (0x31), is a fastset.
-- gamescope's first commit, which sets "content type" to "Game", is a
-  fastset.
-- Atomic commits without DRM_MODE_ATOMIC_ALLOW_MODESET that change only
-  "content type" (Graphics, Game, Cinema), "aspect ratio" (16:9,
-  Automatic), "Broadcast RGB" (Limited 16:235, Full, Automatic) or
-  "Colorspace" (opRGB, BT2020_RGB, Default) succeed.
-- The vendor infoframe turned on and off by such commits, after
-  overriding the EDID with one that sets HDMI_Video_present and
-  reprobing, then removing the override (infoframes.enable 0x31 -> 0x71
-  -> 0x31).
-
-No state checker mismatch or warning in any of them (drm.debug=0x04).
-With CONFIG_DRM_I915_DEBUG_VBLANK_EVADE, the longest update under
-vblank evasion was 16.8 us for the boot commit (GCP, AVI and SPD
-written) and 9.3 us for the property commits, with either driver.
-Without the series, the first two cases are full modesets.
-
-Not tested: other bpc, other display versions (HSW-TGL, or Xe2+ where
-some DIPs are double buffered in the transcoder clock domain), and a
-CONFIG_PROVE_LOCKING kernel, where each MMIO access is slower.
-
-This series was written with an AI coding assistant (Claude Code,
-Claude Opus 5.5): the code, the commit messages and the test tools. I
-reviewed it and tested it on my hardware as described above.
-
-[1] https://lore.kernel.org/intel-gfx/awBw3DlWwFrl16Vw@intel.com/
-
-Alexandre Bury (3):
-  drm/i915/hdmi: Write the fastset infoframes under vblank evasion
-  drm/i915/hdmi: Allow fastset for AVI, SPD and vendor infoframe changes
-  drm/i915/hdmi: Allow fastset for GCP changes at 8 bpc
-
- drivers/gpu/drm/i915/display/intel_ddi.c     |  11 --
- drivers/gpu/drm/i915/display/intel_display.c |  28 +++-
- drivers/gpu/drm/i915/display/intel_hdmi.c    | 166 +++++++++++++++++--
- drivers/gpu/drm/i915/display/intel_hdmi.h    |   7 +-
- 4 files changed, 177 insertions(+), 35 deletions(-)
-
-
-base-commit: 2adb902e67553993bad547b974bdb8c868554055
+base-commit: 705ecb07a5fa51b70b6abba800817daebe93571c
 -- 
 2.56.1
 
