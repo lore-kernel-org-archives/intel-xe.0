@@ -2,45 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F37F606A31F
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 03:50:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0gsEhci
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BEF606A321
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 03:52:09 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 24F4D10ED3C;
-	Tue, 15 Dec 2026 03:50:28 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C45010ECC3;
- Tue, 15 Dec 2026 03:50:22 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CF17741831;
- Tue, 15 Dec 2026 03:50:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962B21F00936;
- Tue, 15 Dec 2026 03:50:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797306621;
- bh=96Lx8uJTEbN2VtB4DqsyiZBSsm0kZ4oXW7/dIYjp/co=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=J0gsEhciYhzyF1KUDhxqstqM2xV20pehNWOeIoTYWPEKotuAMuSBgrR7lj/pozHZx
- IOHYxAmSleCmOmGJDJg5Xd8wqThHqvrBouWnZhgd/1dIsHcAd5rLdqDg27rdlDQyAe
- Polrc0mW7W8bvWRBbbkR0zhIGzzFb1HNQVRRiQN8qZbgATfij8+6IH2AY2ilrPlwBL
- rNSjxGfeOZNEVfWp307w7gOSsgPncLX7fhJ9ynO/x4ZGKqN+kRVObC0anmvZxcpwij
- uYKHz4+Z2/hAbCWCPyGASzdWecTjJBUHk6AgMOr902r1zC9CIQDQrTSUKIKoNRK9I0
- RbaP5K4wdKs/g==
-Message-ID: <sashiko-outbox-269956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 13/18] drm/i915/pipelock: Compute pipelock groups
- for DP tiled displays
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261215032321.1614255-14-suraj.kandpal@intel.com>
-References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
- <20261215032321.1614255-14-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2D7010E5DA;
+	Tue, 15 Dec 2026 03:52:09 +0000 (UTC)
+Received: from 795f4a84a88a (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EFE2010F568;
+ Tue, 15 Dec 2026 03:52:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:50:19 +0000
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/display=3A_Sync_?=
+ =?utf-8?q?tiled_displays_with_pipelock_=28rev10=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 15 Dec 2026 03:52:08 -0000
+Message-ID: <179730672897.1196.13692240882324729188@795f4a84a88a>
+X-Patchwork-Hint: ignore
+References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261215032321.1614255-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,142 +33,71 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/i915/pipelock: stale Panel Replay VSC SDP left enabled
-- [Medium] drm/i915/psr: sink Panel Replay DPCD still enabled for
-  pipelocked tiles
-- [Medium] drm/i915: intel_pipelock_possible() misses non-HDMI-VSDB
-  protocol converters
---
+== Series Details ==
 
-commit 9c01891e744ebe43e820fb16e48dfd2fd1187bf1
+Series: drm/i915/display: Sync tiled displays with pipelock (rev10)
+URL   : https://patchwork.freedesktop.org/series/179688/
+State : warning
+
+== Summary ==
+
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+f56d643d727e9ff0d3bb67916b2e0ac33290c04c
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 910728c45b1783c96be5c5b022988288cbb4efb5
 Author: Suraj Kandpal <suraj.kandpal@intel.com>
+Date:   Tue Dec 15 08:53:21 2026 +0530
 
-drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+    drm/i915/display: Show transcoder sync state in i915_display_info
+    
+    Print whether a CRTC is a port sync or pipelock primary or secondary,
+    and the pipelock config of a secondary. This lets IGT check that the
+    tiles of a tiled display are actually synced.
+    
+    Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+    Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
++ /mt/dim checkpatch 2adb902e67553993bad547b974bdb8c868554055 drm-intel
+edab184029f1 drm/i915/display: Rename port sync master/slave to primary/secondary
+70b4b0db5811 drm/i915/display: Add HAS_PIPELOCK()
+b4bdba2dd311 drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
+65069cd09d5d drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
+bf1222c6e9c0 drm/i915/ddi: Don't hold the DP link in idle with pipelock
+bf0c4baf880b drm/i915/display: Enable the pipelock primary before its secondaries
+9646c707bf4c drm/i915/display: Read out and verify pipelock state
+9560a06378eb drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
+-:62: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#62: 
+new file mode 100644
 
-This commit computes pipelock sync groups for tiled DP displays on
-platforms with pipelock, checking per-tile compatibility and computing the
-timing generator start delay and per-frame sync mode.  It also moves DP
-late config after pipelock group computation and blocks seamless refresh
-rate changes on pipelocked CRTCs.
+total: 0 errors, 1 warnings, 0 checks, 100 lines checked
+bf23e3aa771d drm/i915/pipelock: Document pipelock
+-:26: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#26: 
+new file mode 100644
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i=
-915/display/intel_ddi.c
-> index 393a3ed79160b..ef543b481be84 100644
-> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+total: 0 errors, 1 warnings, 0 checks, 73 lines checked
+082f98dd5f75 drm/i915/display: Add HAS_PORT_SYNC()
+1988a110b09c drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
+3227ba6272b2 drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked CRTCs
+7938161637f5 drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+73c8a5c9a4e4 drm/i915/pipelock: Allow pipelock on Type-C ports
+d8c3a7551686 drm/i915/vrr: Split out setting the guardband
+58b3a445c14a drm/i915/pipelock: Equalize the guardband across a pipelock group
+1f0b7ebefad6 drm/i915/dp: Apply link training fallback to the whole tile group
+910728c45b17 drm/i915/display: Show transcoder sync state in i915_display_info
 
-[ ... ]
 
-> @@ -4713,13 +4723,6 @@ static int intel_ddi_compute_config_late(struct in=
-tel_atomic_state *state,
->  	struct intel_display *display =3D to_intel_display(encoder);
->  	struct drm_connector *connector =3D conn_state->connector;
->  	u16 port_sync_transcoder_mask =3D 0;
-> -	int ret =3D 0;
-> -
-> -	if (intel_crtc_has_dp_encoder(crtc_state))
-> -		ret =3D intel_dp_compute_config_late(encoder, crtc_state, conn_state);
-> -
-> -	if (ret)
-> -		return ret;
-> =20
->  	drm_dbg_kms(display->drm, "[ENCODER:%d:%s] [CRTC:%d:%s]\n",
->  		    encoder->base.base.id, encoder->base.name,
-> @@ -4745,6 +4748,12 @@ static int intel_ddi_compute_config_late(struct in=
-tel_atomic_state *state,
->  			~REG_BIT(crtc_state->cpu_transcoder);
->  	}
-> =20
-> +	if (HAS_PIPELOCK(display))
-> +		intel_pipelock_compute_config(crtc_state);
-> +
-> +	if (intel_crtc_has_dp_encoder(crtc_state))
-> +		return intel_dp_compute_config_late(encoder, crtc_state, conn_state);
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Does turning off Panel Replay in intel_psr_compute_config_late() leave a
-stale Panel Replay VSC SDP enabled on pipelocked CRTCs?
-
-intel_dp_compute_vsc_sdp() runs earlier during compute_config and sets
-DP_SDP_VSC with Panel Replay revision 0x6 or 0x7.  When
-intel_psr_compute_config_late() clears has_psr and has_panel_replay for
-pipelocked CRTCs, it leaves DP_SDP_VSC and the VSC payload untouched.
-
-At commit time, intel_dp_set_infoframes() clears VIDEO_DIP_ENABLE_VSC_HSW
-when !crtc_state->has_psr, then calls intel_write_dp_sdp() ->
-hsw_write_infoframe(), which writes the stale Panel Replay VSC SDP and
-re-enables VIDEO_DIP_ENABLE_VSC_HSW while source Panel Replay is off.
-
-Recomputing or clearing the VSC SDP after disabling Panel Replay in late
-config would avoid sending stale Panel Replay VSC SDPs and enforcing
-unnecessary VSC guardband lines.
-
-[Severity: Medium]
-Can intel_ddi_pre_enable_dp() still enable Panel Replay in the sink DPCD
-for pipelocked tiles?
-
-intel_ddi_pre_enable_dp() unconditionally calls
-intel_psr_panel_replay_enable_sink(), which only checks
-CAN_PANEL_REPLAY() and panel_replay_global_enabled() before writing
-DP_PANEL_REPLAY_ENABLE to PANEL_REPLAY_CONFIG.
-
-Because crtc_state->has_panel_replay is ignored, the sink gets Panel
-Replay enabled while the source runs pipelocked without Panel Replay and
-never clears it on disable, risking frame-update corruption or tile
-desynchronization.
-
-Gating sink Panel Replay enablement on crtc_state->has_panel_replay (and
-clearing it when disabled) would keep sink and source state consistent.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
-drm/i915/display/intel_pipelock.c
-> index 4f8facffc0605..3f09a15436b7e 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-
-[ ... ]
-
-> +bool intel_pipelock_possible(const struct intel_crtc_state *crtc_state,
-> +			     struct intel_connector *connector)
-> +{
-
-[ ... ]
-
-> +	if (drm_dp_is_branch(intel_dp->dpcd) && intel_dp_has_hdmi_sink(intel_dp=
-)) {
-> +		drm_dbg_kms(display->drm,
-> +			    "[CONNECTOR:%d:%s] No pipelock behind an HDMI converter\n",
-> +			    connector->base.base.id, connector->base.name);
-> +		return false;
-> +	}
-
-[Severity: Medium]
-Does gating the protocol-converter check on intel_dp_has_hdmi_sink() miss
-active converters when the sink EDID has no HDMI VSDB?
-
-intel_dp_has_hdmi_sink() only checks connector->base.display_info.is_hdmi,
-so a retiming DP-to-HDMI converter running in DVI mode (or an active
-DP-to-DVI or DP-to-VGA converter) passes this check and allows pipelock,
-breaking tile synchronization.
-
-Checking the DPCD downstream port type in intel_dp->downstream_ports (for
-example via drm_dp_downstream_is_tmds() and DP_DS_PORT_TYPE_*) would catch
-retiming protocol converters regardless of EDID flags.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215032321.1614=
-255-1-suraj.kandpal@intel.com?part=3D13
