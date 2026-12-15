@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263C1606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 11:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4AD606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 11:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOqV41Ic
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jx9nJcj0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 620A910FDDE;
-	Tue, 15 Dec 2026 11:44:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE13710E45A;
- Tue, 15 Dec 2026 11:43:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B73FB10FE13;
+	Tue, 15 Dec 2026 11:54:51 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E55710E169
+ for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 11:54:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DD5E260E00;
- Tue, 15 Dec 2026 11:43:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791091F00936;
- Tue, 15 Dec 2026 11:43:58 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2498A42AAB;
+ Tue, 15 Dec 2026 11:54:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E774E1F00936;
+ Tue, 15 Dec 2026 11:54:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797335038;
- bh=Vrw/kZhXYQ/57WOSuHQeg5VnIwc6ROotW+EIKuXapg0=;
+ s=k20260515; t=1797335685;
+ bh=R549eX6wryrojTW/hvp1NHs+Cg5LtL2CMM8PLg3+Mrg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=AOqV41IcRuDZpOtJ/a8JzBQ61uBX18CVhqWo0nfj1s5l6Exs6DQ3xJhB6VIs2CI+C
- J/PT6fJ4Ripq4S7XTqcBWw0eeb0JNb9XaFGh5BXtkWKcMzrOS23F7OZXFOH+J8QMX9
- sMGbDNXK//CpCQRSZcOMI2SnxArnawS5u/E5HaLaU4aYBG8ltH+75glkNawQId9qAz
- 1IK4Iqxc2ocrwDQaH+rr8rPNUdYKDGXrRsNUJfHwTC11Egygytmo/rJbiclPsAqIpJ
- dE4UrAXaSqzaCqYYgE6+m61HQ4WtA/Vwi8SxCyKLjArTsdK+ZUUAHHu+GRtN7wR68X
- GCRaEl1NWypmA==
-Message-ID: <sashiko-outbox-270519@kernel.org>
+ b=Jx9nJcj07SNW1GC3Bw5qJYhoHPbZMiPYXQj+Qkk3PHfh9juXPtZEZ/C7lfTo0Dx6j
+ dbcI+D6YcROj7ZO2uDxk3mKsfymmem1EoYgVs7kk4EytDQR7dGXQNi8iFxmxuBrebm
+ unhmPJ3R6/qdfWMbw2pg+uz68G9iflVMma3e1xJhzexFLW2YlcYoDk2baiFilBPeCR
+ lUlFbS1nf9R6B8M7o+Ya27oRwLXarXRq8w+LqplnPJOQscgHUD/0DgDUR5fTHoXoU9
+ xqjEhNabX970B2EOHL00sw7MhDFAI7YjrfkoskdSDEL15HuV2fbbQTo4hUQQXF8QPP
+ lsHuVJuwFBFbA==
+Message-ID: <sashiko-outbox-270524@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe: Share frontbuffer tracking per BO
-To: "Vinod Govindapillai" <vinod.govindapillai@intel.com>,
- intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
-In-Reply-To: <20261215113255.446291-1-vinod.govindapillai@intel.com>
-References: <20261215113255.446291-1-vinod.govindapillai@intel.com>
+Subject: Re: [PATCH] drm/xe/guc: Skip unallocated LRCs in exec queue snapshot
+To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261215114423.821391-2-himal.prasad.ghimiray@intel.com>
+References: <20261215114423.821391-2-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:43:58 +0000
+Date: Tue, 15 Dec 2026 11:54:44 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,145 +50,68 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: IRQ-unsafe frontbuffer_lock in
-  xe_frontbuffer_get()/put()
-- [Low] drm/xe: missing Fixes trailer for cd494efdb843 in commit message
-- [Low] drm/xe: __releases annotation in frontbuffer_release() uses
-  out-of-scope xe
-- [Low] drm/xe: unguarded frontbuffer field and wrong lock name in
-  struct xe_bo
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: unlocked q->lrc[0] access in
+  guc_exec_queue_wq_snapshot_capture()
 --
 
-commit 90cd2ca83795bc0df5da5b15a79abee07e5af308
-Author: Vinod Govindapillai <vinod.govindapillai@intel.com>
+commit 1e3bb559d74a7459e63e46c79928b407c61296bf
+Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-> drm/xe: Share frontbuffer tracking per BO
->
-> Multiple framebuffers can reference the same XE buffer object. Track
-> frontbuffer plane bits on the BO rather than separately for each
-> framebuffer, so DIRTYFB notifications reach FBC and PSR correctly.
->
-> Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/8282
-> Suggested-by: Uma Shankar <uma.shankar@intel.com>
-> Signed-off-by: Vinod Govindapillai <vinod.govindapillai@intel.com>
+drm/xe/guc: Skip unallocated LRCs in exec queue snapshot
 
-[Severity: Low]
-This looks like a bug fix for per-BO frontbuffer tracking.  Should it
-include:
+This commit guards LRC snapshot capture in
+xe_guc_exec_queue_snapshot_capture() with q->lrc_lookup_lock and skips
+entries where q->lrc[i] is NULL.
 
-  Fixes: cd494efdb843 ("drm/xe/display: Add frontbuffer setter/getter for x=
-e_bo")
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/display/xe_frontbuffer.c b/drivers/gpu/dr=
-m/xe/display/xe_frontbuffer.c
-> index 113fc017ee948..74cd4b6dd2970 100644
-> --- a/drivers/gpu/drm/xe/display/xe_frontbuffer.c
-> +++ b/drivers/gpu/drm/xe/display/xe_frontbuffer.c
-
-[ ... ]
-
-> @@ -40,9 +70,15 @@ static void xe_frontbuffer_ref(struct intel_frontbuffe=
-r *_front)
->  }
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index 2eb2e9ca34641..db8896dd7155a 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> @@ -3937,9 +3937,10 @@ xe_guc_exec_queue_snapshot_capture(struct xe_exec_=
+queue *q)
 > =20
->  static void frontbuffer_release(struct kref *ref)
-> +	__releases(&xe->frontbuffer_lock)
->  {
->  	struct xe_frontbuffer *front =3D
->  		container_of(ref, typeof(*front), ref);
-> +	struct xe_bo *bo =3D gem_to_xe_bo(front->obj);
-> +	struct xe_device *xe =3D xe_bo_device(bo);
-
-[Severity: Low]
-Does __releases(&xe->frontbuffer_lock) break Clang context-analysis
-builds?
-
-xe is a local variable declared inside frontbuffer_release(), so it is
-not in scope when Clang evaluates the release_capability attribute on
-the function declaration under CONFIG_WARN_CONTEXT_ANALYSIS.
-
-[ ... ]
-
-> @@ -55,8 +91,10 @@ static void xe_frontbuffer_put(struct intel_frontbuffe=
-r *_front)
->  {
->  	struct xe_frontbuffer *front =3D
->  		container_of(_front, typeof(*front), base);
-> +	struct xe_bo *bo =3D gem_to_xe_bo(front->obj);
-> +	struct xe_device *xe =3D xe_bo_device(bo);
+>  	if (snapshot->lrc) {
+>  		for (i =3D 0; i < q->width; ++i) {
+> -			struct xe_lrc *lrc =3D q->lrc[i];
+> -
+> -			snapshot->lrc[i] =3D xe_lrc_snapshot_capture(lrc);
+> +			/* LRCs are created and replaced after the queue is in the lookup */
+> +			guard(spinlock)(&q->lrc_lookup_lock);
+> +			snapshot->lrc[i] =3D q->lrc[i] ?
+> +				xe_lrc_snapshot_capture(q->lrc[i]) : NULL;
+>  		}
+>  	}
 > =20
-> -	kref_put(&front->ref, frontbuffer_release);
-> +	kref_put_lock(&front->ref, frontbuffer_release, &xe->frontbuffer_lock);
->  }
 
-[Severity: High]
-Can xe->frontbuffer_lock deadlock when xe_frontbuffer_put() is called
-from a dma_fence callback in hardirq context?
+[Severity: Medium]
+Does guc_exec_queue_wq_snapshot_capture() still access q->lrc[0] without
+q->lrc_lookup_lock or a NULL check?
 
-xe_frontbuffer_get() and xe_frontbuffer_put() both acquire
-xe->frontbuffer_lock with IRQs enabled via spin_lock() and
-kref_put_lock().  However, intel_user_framebuffer_dirty() registers
-intel_user_framebuffer_fence_wake() as a dma_fence callback, which runs
-in hardirq context when hw_fence_irq_run_cb() signals the fence:
+Right after this loop releases q->lrc_lookup_lock,
+xe_guc_exec_queue_snapshot_capture() calls
+guc_exec_queue_wq_snapshot_capture() whenever xe_exec_queue_is_parallel(q)
+is true.  That helper passes q->lrc[0] directly to xe_lrc_parallel_map(),
+which dereferences lrc->bo.
 
-xe_frontbuffer_get()
-  spin_lock(&xe->frontbuffer_lock)
-  <hardirq>
-    hw_fence_irq_run_cb()
-      ...
-        intel_user_framebuffer_fence_wake()
-          intel_frontbuffer_queue_flush()
-            xe_frontbuffer_put()
-              kref_put_lock(..., &xe->frontbuffer_lock)  <-- spins forever
+If guc_info is read for a parallel queue before xe_exec_queue_set_lrc()
+sets q->lrc[0], this triggers a NULL pointer dereference.  On a VF, if
+__xe_exec_queue_init() concurrently replaces and frees q->lrc[0] via
+xe_lrc_put() during migration fixup retries, it can cause a use-after-free.
 
-In intel_frontbuffer_queue_flush(), if flush_work is already scheduled
-it drops its reference via xe_frontbuffer_put().  If the framebuffers
-were destroyed and flush_work finishes on another CPU first, that put
-drops the last reference and takes xe->frontbuffer_lock in hardirq
-context, deadlocking on the same CPU and triggering a lockdep hardirq
-inversion warning.
-
-Using spin_lock_irqsave() and refcount_dec_and_lock_irqsave() for
-xe->frontbuffer_lock, or deferring the release out of the dma_fence
-callback, would avoid the deadlock.
-
-> diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_=
-types.h
-> index beae25d3ad4be..46ffeeb184508 100644
-> --- a/drivers/gpu/drm/xe/xe_bo_types.h
-> +++ b/drivers/gpu/drm/xe/xe_bo_types.h
-
-[ ... ]
-
-> @@ -39,6 +40,8 @@ struct xe_exec_queue;
->  struct xe_bo {
->  	/** @ttm: TTM base buffer object */
->  	struct ttm_buffer_object ttm;
-> +	/** @frontbuffer: Shared display frontbuffer, protected by xe_frontbuff=
-er_lock */
-> +	struct xe_frontbuffer *frontbuffer;
-
-[Severity: Low]
-Should frontbuffer be guarded by #if IS_ENABLED(CONFIG_DRM_XE_DISPLAY)?
-
-frontbuffer_lock in struct xe_device and display/xe_frontbuffer.o are
-both conditional on CONFIG_DRM_XE_DISPLAY, so this leaves an unused
-pointer in every struct xe_bo when display support is disabled.
-
-Also, the kernel-doc comment names xe_frontbuffer_lock, whereas the lock
-added in struct xe_device is frontbuffer_lock.
+Acquiring q->lrc_lookup_lock in guc_exec_queue_wq_snapshot_capture() and
+skipping the capture (clearing snapshot->parallel_execution) when q->lrc[0]
+is NULL would cover parallel queues as well.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113255.4462=
-91-1-vinod.govindapillai@intel.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215114423.8213=
+91-2-himal.prasad.ghimiray@intel.com?part=3D1
