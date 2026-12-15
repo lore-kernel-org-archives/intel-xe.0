@@ -2,100 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0EF606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 17:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A544606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 17:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=kl/UznEM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfMI8Dne
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D13D112111;
-	Tue, 15 Dec 2026 17:14:02 +0000 (UTC)
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
- [209.85.218.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BFC8A10ED4C
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 16:37:09 +0000 (UTC)
-Received: by mail-ej1-f44.google.com with SMTP id
- a640c23a62f3a-c5273da69b9so168165866b.0
- for <intel-xe@lists.freedesktop.org>; Tue, 15 Dec 2026 08:37:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797352627; cv=none;
- d=google.com; s=arc-20260327;
- b=c6CBUrsoaGzdBWVdPudRVcRg5NGye1qsYa5QMvnWMjNNacWIdPXmMyOZVc9ueHNm3i
- XbcLNexgwF9fdE6BDjZBF0TzHv0qN0jmwXP/wJXxNhh7VNarV8Y63oF96YivGlbVwudR
- 6viWq/n0tqUq7GTGEdebvtXGad3AYt251/gxm2jbw1Lpjkr3XgQg1MpmqX5NtKc/LrLv
- niUeSTvTwk7VDyDykKK4qQ4UmNLJshNS+6RmSC3iNo30O5VirEoXmOse/ERfaJQc91Yo
- se0zf1O+8JQ11nCitMPixhldGUe1DSWjUrCxJkVeTUoxveL13CyoEj/pVmOYbVgU/kQk
- 7UAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
- fh=SWcofqK9ry4dQgkJrOxk2XWdpIjlBR5fl1hmSf0mus4=;
- b=TfqBmRQJv4Tzxktfrk5fQhV21qbmx3ERnLThQstTga6mYoJ7++vTWb32pf0t8LLi1h
- qWQ/3JA4yUW45XdQ/MoJ6wbl/XAU8454jMLS9hhWHG7RJfkRu0+G0TwUtcrjdwMqhSQz
- olXi2YSr5+GCZKYBHkghek0bTwJ7YaYl9QEn2tGV7M4tEd4HaiRI3YCPq4vM+ZOkcRB3
- n5fUlrJDyYas0L05u+mps3F0nOIumhxCbXf1Xlo0vq2X0pCQU3BMLDj97YlhasWCIohK
- UZuPOXTogm9JcSzlL3x/EX97m26e7nvQ9BXjMFmCLHIPMkdq+yaxQ4+JQ2592mAivbsA
- qo3g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=nadox.se; s=google; t=1797352627; x=1797957427; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
- b=kl/UznEMmSRuHSCA1wD5skEwPz0h/Ovj9FZ9tOYa82sfS1HZVH5fCL+U/h0xJHW6Qh
- UMv72Bb1My13LXbPr2PLDvAwKP4kATFnHd7oJeml4UUkwsX7V36nvbifY3WG44T0Hc/y
- RtJDB+eb7Vp1WYGNVmJhFNkYWGB6TfArTsFl7p92Dlo8MozXiEpQ/7Ndb3ZEYOJ2KZ0Y
- nZ0dYSLGQ4AP19CWxZOZBCZ+xAk/VFMf3oiPGjVqytXnMAKZLgsxFkVes0/Ewhmwe7am
- ade/SaW1r46/Cq/Ks6ZCB3CZvhw4MKp6uOLK7fbm+VmMCI4K8H1+g9dhYo0JZFKgImdd
- Rgdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797352627; x=1797957427;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
- b=ZGzB3mBwy9avKEsdbvcblgaMOzIyDJlrASpJIUygrER95d+w0SKmBhkfjgVI5sv4Gx
- 4AOSyRvfn3a8+2tNbkLuBdgmplA0jWMYw+XdkBOTmSVqVBI7ECGcBPdO61Yej6o1nNam
- igq5ZGtOHLnxXs+Vo6KlkRCwraCnvITR7SVMl2KRC2qcXSXiB0iD7gxl6C3DzersC6nm
- APG3VyUz5UtvRXAKJm6TD0XBbUpmKo7Y4orb6J7kkarkbMCJZ8m2IG1kErFfzFZ72Vuz
- HGywl5vkEszDWSNTRFlF2GAwyMqEUbfj6+BGkdRVJ8Zf6egTDWPxWuY94Vs+RG03JijO
- Bm7A==
-X-Forwarded-Encrypted: i=1;
- AL+hErFUwuz+oPh1qWaM+/RgqaNqxU+kqYJeV9Va8IE6A7ssEXOnflXcioXLAMojxk+fRH0TPIpGOcEQXw==@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9mCXo1/2wnYrLrwYGQPu6FgpTVdSwaj7vk+VD7df40PM6PKGxX
- JDNNL863r6eI/Nf1ednB5S3Vv6UoSp110GGYV+0+je5B+H7fKIPG3NjCoh5pdmpZQeXDGuQGwlY
- nqHyCLHY+EUnukvX5l+A/sxT5FdGIbyeFbRUJ6Wh9
-X-Gm-Gg: AZFdTZe8HHMgIGjGHDnjjxSQ0dODrtuAtThloE3lxK2WqPP6qIckT5F/lv+4JAsmQ4R
- ZwnReLclKpHee+aX1C4neuOR3LPu/dOxyaZWUYpLibg6hCFUxfl88lYMXCDmJUIom6s0uNpkgD8
- 17IYIISbl4VWU5X5l0l0PA9qhryfZuPxd+66r439LvtF9LJHZlMqzWOMLubv4mWcptRAvErhD4G
- chPxzUoPue7WdUGdCO8Zg1cSxqAeStwyuXigF2Ef0FInoRpMtzw3gqLDynuqZb0pwCFWteRg9ZK
- IDtnYkkFlToeaohayqbj96nwqB8kFHu0honqDl16upIp7SvkZWJt5/w2rh85l7oJfWhhwkOTnLV
- 1lqvLdMZThgDgxXYQkawzwVI8TLTXH/SZVEgM4gpjM2VntkgXiCxLLdbKBuoUxofcQykYWRJIJm
- qDi1Cmy0c2yv5ovG1U3wPWM5L8k+ERvD2FGBVrVfti0xS/yG0Fj58dirU=
-X-Received: by 2002:a17:906:4fd2:b0:c55:90dd:4ab2 with SMTP id
- a640c23a62f3a-c566e261253mr15414266b.3.1797352626738; Tue, 15 Dec 2026
- 08:37:06 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4D00112101;
+	Tue, 15 Dec 2026 17:14:05 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5237E10E030;
+ Tue, 15 Dec 2026 14:53:48 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id D0FBE45243;
+ Tue, 15 Dec 2026 14:53:47 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797346427;
+ b=oD7gPUKRbE6mtwBC02/fb6f3Q+Sv/6IR02DEcoZuEu7LTfIOr8XeRJi9TfuyZVqDpmYb
+ e8mdpHdL7Jlyy9qmF9I2/WRXsFRSTRgPh6sOkYNq2Xi540CQ3O079NUkx39EBqnrGAaT1
+ iXHElY1yEd66vmRSXuVvz4s0/zPLxuyrVi1SR6v4SO/gZ45yVIuy7PVPMvoCVGBBCvabS
+ 18jtXWHivtUcmvkwI3KakkS2WVnbV2a4pu07yxwCzMWOZH4vEockt/+IUXM30OnPOl54I
+ oqkaOqh2vRXoNCIO2nynbzz1TEJejsopzyPA6+zuAK2yTMWA1bB647MihF+9SYQJ2Lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797346427;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+ b=jtVgYdIPIBZ7NFyFeQxi4zufrLi7GyeyqTGEI9CTiHE+raPxJ9lgwl0BOrVWJhdSTHrZ
+ +jF27gdQUwQJfsWAvA3jYpWPRNcmyDMa6sWbEW+U3hHZBjqLduvabtnVa7Z6ovPpW0BK4
+ 2JjH/h+3RiulpWGwtHLjPXLmvl36oBwUO/0/0SkAY0ZeifPXTU+UE6vdG2YHjoQLaY3F2
+ /zb1njutH+2HlURZvfn2ieOKQrYZgOjt6srO9x4IwMpi8UwvuAG+d9weLkvRnINnwMGlg
+ 0xAk9pL23o+HPxKu9gGHuhnIrGuJUFc4jCopyo/eddJXomvXygqWwt3JaQ/zBp5voxQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0F5471F01566;
+ Tue, 15 Dec 2026 14:53:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797346427;
+ bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=cfMI8DneDIT/z5b3hYsUYho7x6ENyOEZqStWuA9/sbun3K2EH16AgjDyRr0BDMfKt
+ JrpGtESDcbguC5hNdDbc0BcU6RRTcCo3a98i2zuoFGMPhORRrd17DBWi4uW+J6T7D9
+ Rc2Qh9xnaveCreFwnPXPQP788ftlK9/0AF3GhgrtvET7YLka7sMnPmKhwaUfqbYZLh
+ oJFoHl7hq8NsOj9kGb6YrVL3R2KE6hdt8Y2g2bTUafZS7V2hLm9cX7upYpsvC9thvX
+ vzPqf3EnrtZMh6AjJP11nRBgXBKEBzKTlF4r4MW69vMsMcAOi7MbcQX5YUSIHaLiAL
+ LzajKWp7/tMqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 67A08541D5;
+ Tue, 15 Dec 2026 14:53:46 +0000 (UTC)
+From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
+Subject: [PATCH v2 0/2] drm/xe: Fix dma-buf import of large system-memory
+ BOs behind an IOMMU
+Date: Tue, 15 Dec 2026 14:53:45 +0000
+Message-Id: <20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
- <ayFkUqImPsDgcfkU@intel.com>
-In-Reply-To: <ayFkUqImPsDgcfkU@intel.com>
-From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
-Date: Tue, 15 Dec 2026 17:36:54 +0100
-X-Gm-Features: Aa3M54qAEJJMxjfPPkVaNhv0DlhhK70aJtldoGgPjzYwOuHSRG8neO82bB-BNvc
-Message-ID: <CAMN5Sjb38h-JtvOT_2j2mwqaXPDoGDNZSx=pUs75y4N0qoY+wQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of the
- eDP PLL differs
-To: ville.syrjala@linux.intel.com
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com, 
- joonas.lahtinen@linux.intel.com, tursulin@ursulin.net, airlied@gmail.com, 
- simona@ffwll.ch, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHlUIWsC/32Oyw6CMBREf4V0bUkfQtSV/2FY9HGBa8IjvUBA0
+ n+34N7lSWbOzM4IAgKxR7azAAsSDn0CdcmYa03fAEefmCmhSqnEja/AfWfsXHOChvCT8O6d0TW
+ 4UmqWemOAGtfT+ap+TLN9g5sO0ZFokaYhbOfoIo/cP/8iueCgnPbFVQhpi6c1zUx5t+XpWxVj/
+ AKhmJ8dxgAAAA==
+X-Change-ID: 20261208-xe-dmabuf-segsize-d9dca3fec613
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797346426; l=3383;
+ i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
+ bh=oqDGB2Z8O/D+lndnCPUGkuG7bK8jSQal1klPrt5rOLE=;
+ b=5xBWGKE+/rxBmRITsI+UG556tEsxyzQFrNqZ9ipwPEd9lzTFnhuBS2UrTTWbOQlV+tJZXBdVw
+ mPJ4oIo+136A2ksp01TPEi6Nq79PSNDlpl6b8SuaaysOi/eqERQ8aO8
+X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
+ pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
+X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
+ auth_id=1807
+X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
 X-Mailman-Approved-At: Tue, 15 Dec 2026 17:13:42 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -106,34 +98,84 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hanindhito@bagus.my.id
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 06:01:22PM +0200, Ville Syrj=C3=A4l=C3=A4 wrote:
-> We're not going to add these kind of fastset hacks back. They are
-> basically unmaintainable. The correct solution would be to actually
-> implement proper SSC support.
+With two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation mode,
+an 8 GiB host USM allocation in a Level Zero context that spans both
+GPUs cannot be used from the second GPU. The first GPU exports the BO
+and the second imports it; xe_dma_buf_map() builds the sg table with
+drm_prime_pages_to_sg(), whose segments can come close to 4 GiB, and the
+boundary padding in iommu_dma_map_sg() overflows sg->length.
 
-Hi Ville,
+On 6.17 this leaks IOMMU PTEs and floods the log with "DMA PTE ...
+already set" (the IOMMU side is fixed by commit 1c8f6308e557
+("iommu/dma: Catch scatterlist length overflows"), which turns it into
+-EINVAL). xe then returns -EBUSY from VM_BIND, which the compute runtime
+retries forever. On drm-tip (7.4.0-rc5) there is no leak, but the
+process still spins in VM_BIND -> xe_dma_buf_map() until it is killed
+(56 minutes in one run).
 
-Thanks for looking at it. Understood, no more fastset special cases.
+Patch 1 caps the segment size with xe_sg_segment_size() of the
+importer, as xe already does for its own TT sg tables, rounded down to
+a multiple of 2 MiB. Patch 2 returns
+the real mapping error instead of -EBUSY, so that a mapping failure is
+reported instead of retried.
 
-I'd like to add proper SSC support for eDP on the SKL DPLLs instead:
-set DPLL_CTRL1_SSC, account for the downspread in the M/N values, and
-set DP_SPREAD_AMP_0_5 in DP_DOWNSPREAD_CTRL. Then the state that i915
-computes is the same as what the GOP programs.
+Bug report: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
 
-Which signal should decide when to enable it? On this laptop the GOP
-enables SSC, but the VBT has lvds_use_ssc 0, so intel_panel_use_ssc()
-(what intel_cx0pll_update_ssc() checks) is false. The panel sets
-DP_MAX_DOWNSPREAD_0_5. The VBT general features block also has
-dp_ssc_enable, which i915 doesn't read today. Should it be that bit,
-the DPCD bit, or both?
+The fix is in xe only. An alternative is to cap the segment size in
+drm_prime_pages_to_sg() for all drivers, but that function only knows
+the exporting device, while the boundary that matters is the
+importer's.
 
-Thanks,
-Andr=C3=A9
+Tested on drm-tip 7.4.0-rc5 (64148b3cf): with v1 of the series, host
+buffers of 1 GiB to 24 GiB (17 runs, including 3 rounds of
+8/12/16/24 GiB) copy correctly to and from the second GPU with no DMAR
+errors or warnings, and host<->GPU bandwidth is unchanged from 1 to
+12 GiB on both GPUs. Without it, the second 8 GiB run after boot hung
+as above. Patch 1 was also tested backported to Ubuntu 6.17.0-41. The
+series builds on drm-xe-next with W=1 and CONFIG_DRM_XE_WERROR.
+
+The v2 change to patch 1 (the 2 MiB rounding) was tested backported to
+Ubuntu 6.17.0-41: host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy
+correctly to and from the second GPU, and in all 12 traced sg tables of
+4 GiB or more, the DMA address minus the BO offset stays constant
+modulo 2 MiB.
+
+---
+Changes in v2:
+- Patch 1: round the segment size limit down to a multiple of 2 MiB.
+  The boundary padding after segments of 2 GiB - 4 KiB can be a
+  non-multiple of 2 MiB, which shifts the DMA addresses of the rest of
+  the BO off their 2 MiB phase and rules out 2 MiB GPU pages there
+  (pointed out by Sashiko).
+- Patch 1: explain in the commit message why drm_prime_pages_to_sg()
+  does not use the limit that xe sets with dma_set_max_seg_size():
+  it reads dma_max_mapping_size(), not max_segment_size (Matt).
+- Patch 2: add Matt's Reviewed-by.
+- Rebase on current drm-xe-next.
+- Link to v1: https://patch.msgid.link/20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id
+
+---
+Bagus Hanindhito (2):
+      drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
+      drm/xe: Return the mapping error from xe_dma_buf_map()
+
+ drivers/gpu/drm/xe/xe_dma_buf.c | 43 ++++++++++++++++++++++++++++++++---------
+ 1 file changed, 34 insertions(+), 9 deletions(-)
+---
+base-commit: 9d9f429ed638b953f817678dda9d258e2283eab7
+change-id: 20261208-xe-dmabuf-segsize-d9dca3fec613
+
+Best regards,
+--  
+Bagus Hanindhito <hanindhito@bagus.my.id>
+
+
