@@ -2,28 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBB7606A31F
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 11:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54950606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 11:33:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fMcX5mI/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A19610FDC1;
-	Tue, 15 Dec 2026 11:30:30 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29F6B10FDBA;
- Tue, 15 Dec 2026 11:30:30 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============6955064217191325911=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1B01510E65D;
+	Tue, 15 Dec 2026 11:33:17 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4C1E10E34F;
+ Tue, 15 Dec 2026 11:33:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797334390; x=1828870390;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=OOXHlMzZld827+8ThdQSHcuXFxTuIlEE5h0Ooo730h4=;
+ b=fMcX5mI/qRQYcVaSp4ukmrmr4NbjTQWf50ucbSY+sEs6M6327k7mMxEw
+ 0KBWuQrceRd4WTGzuiGqpdbmKoLQSMfnihDkUJLZginn/SueIByRdHDhl
+ G/khBW2/dOJ0HZPjOlDsbCYsrNuQGbLZVpoCbUmt6lJ7x2PszkrG9cXSV
+ NDQesFeFTgQrMlxpptIGKD28S/LyNOm6TcZvQEC5HjtI9noysc4ht0UBQ
+ w7LBb34nkSe3Gz2SjpDgwC1De00hV0vim7YnUICZxcPf0nMOdAMjaR/PC
+ toms9SpeMBLF7fABLJsKIgpabsi4BwgMJ8horOIwdP38j6Eo6GLqlGx+L Q==;
+X-CSE-ConnectionGUID: 6m2PIJagRHqTOiLfgkrf7A==
+X-CSE-MsgGUID: dUlgPolvRJiELTzx2WCOog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6285506"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6285506"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 03:33:09 -0800
+X-CSE-ConnectionGUID: GHWUoaI3Q0Wniv4cJ4gxDA==
+X-CSE-MsgGUID: aXFtgeYJQp2drfQyS4/S1w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17156005"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO
+ vgovind2-mobl4.intel.com) ([10.245.244.96])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 03:33:08 -0800
+From: Vinod Govindapillai <vinod.govindapillai@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org
+Cc: vinod.govindapillai@intel.com, uma.shankar@intel.com, antony.chen@intel.com
+Subject: [PATCH] drm/xe: Share frontbuffer tracking per BO
+Date: Tue, 15 Dec 2026 13:30:42 +0200
+Message-ID: <20261215113255.446291-1-vinod.govindapillai@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Fix_device_teardo?=
- =?utf-8?q?wn_from_the_final_VM_put_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Sanjay Yadav" <sanjay.kumar.yadav@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 15 Dec 2026 11:30:30 -0000
-Message-ID: <179733423015.284.9534877671345620270@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <cover.1797222296.git.sanjay.kumar.yadav@intel.com>
-In-Reply-To: <cover.1797222296.git.sanjay.kumar.yadav@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +63,175 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6955064217191325911==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Multiple framebuffers can reference the same XE buffer object. Track
+frontbuffer plane bits on the BO rather than separately for each
+framebuffer, so DIRTYFB notifications reach FBC and PSR correctly.
 
-== Series Details ==
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/8282
+Suggested-by: Uma Shankar <uma.shankar@intel.com>
+Signed-off-by: Vinod Govindapillai <vinod.govindapillai@intel.com>
+---
+ drivers/gpu/drm/xe/display/xe_display.c     |  2 +
+ drivers/gpu/drm/xe/display/xe_frontbuffer.c | 44 +++++++++++++++++++--
+ drivers/gpu/drm/xe/xe_bo_types.h            |  3 ++
+ drivers/gpu/drm/xe/xe_device_types.h        |  4 ++
+ 4 files changed, 50 insertions(+), 3 deletions(-)
 
-Series: drm/xe: Fix device teardown from the final VM put (rev2)
-URL   : https://patchwork.freedesktop.org/series/181288/
-State : success
+diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe/display/xe_display.c
+index 9f452a1317f8b..01218d7faed02 100644
+--- a/drivers/gpu/drm/xe/display/xe_display.c
++++ b/drivers/gpu/drm/xe/display/xe_display.c
+@@ -503,6 +503,8 @@ int xe_display_probe(struct xe_device *xe)
+ 	if (!xe->info.probe_display)
+ 		goto no_display;
+ 
++	spin_lock_init(&xe->frontbuffer_lock);
++
+ 	display = intel_display_device_probe(pdev, &parent);
+ 	if (IS_ERR(display))
+ 		return PTR_ERR(display);
+diff --git a/drivers/gpu/drm/xe/display/xe_frontbuffer.c b/drivers/gpu/drm/xe/display/xe_frontbuffer.c
+index 113fc017ee948..74cd4b6dd2970 100644
+--- a/drivers/gpu/drm/xe/display/xe_frontbuffer.c
++++ b/drivers/gpu/drm/xe/display/xe_frontbuffer.c
+@@ -1,10 +1,13 @@
+ // SPDX-License-Identifier: MIT
+ /* Copyright © 2026 Intel Corporation */
+ 
++#include <linux/spinlock.h>
++
+ #include <drm/drm_gem.h>
+ #include <drm/intel/display_parent_interface.h>
+ 
+ #include "intel_frontbuffer.h"
++#include "xe_bo.h"
+ #include "xe_frontbuffer.h"
+ 
+ struct xe_frontbuffer {
+@@ -15,7 +18,18 @@ struct xe_frontbuffer {
+ 
+ static struct intel_frontbuffer *xe_frontbuffer_get(struct drm_gem_object *obj)
+ {
+-	struct xe_frontbuffer *front;
++	struct xe_bo *bo = gem_to_xe_bo(obj);
++	struct xe_device *xe = xe_bo_device(bo);
++	struct xe_frontbuffer *front, *cur;
++
++	spin_lock(&xe->frontbuffer_lock);
++	cur = bo->frontbuffer;
++	if (cur)
++		kref_get(&cur->ref);
++	spin_unlock(&xe->frontbuffer_lock);
++
++	if (cur)
++		return &cur->base;
+ 
+ 	front = kmalloc_obj(*front);
+ 	if (!front)
+@@ -28,7 +42,23 @@ static struct intel_frontbuffer *xe_frontbuffer_get(struct drm_gem_object *obj)
+ 	drm_gem_object_get(obj);
+ 	front->obj = obj;
+ 
+-	return &front->base;
++	spin_lock(&xe->frontbuffer_lock);
++	cur = bo->frontbuffer;
++	if (cur) {
++		kref_get(&cur->ref);
++	} else {
++		cur = front;
++		bo->frontbuffer = cur;
++	}
++	spin_unlock(&xe->frontbuffer_lock);
++
++	if (cur != front) {
++		intel_frontbuffer_fini(&front->base);
++		drm_gem_object_put(front->obj);
++		kfree(front);
++	}
++
++	return &cur->base;
+ }
+ 
+ static void xe_frontbuffer_ref(struct intel_frontbuffer *_front)
+@@ -40,9 +70,15 @@ static void xe_frontbuffer_ref(struct intel_frontbuffer *_front)
+ }
+ 
+ static void frontbuffer_release(struct kref *ref)
++	__releases(&xe->frontbuffer_lock)
+ {
+ 	struct xe_frontbuffer *front =
+ 		container_of(ref, typeof(*front), ref);
++	struct xe_bo *bo = gem_to_xe_bo(front->obj);
++	struct xe_device *xe = xe_bo_device(bo);
++
++	bo->frontbuffer = NULL;
++	spin_unlock(&xe->frontbuffer_lock);
+ 
+ 	intel_frontbuffer_fini(&front->base);
+ 
+@@ -55,8 +91,10 @@ static void xe_frontbuffer_put(struct intel_frontbuffer *_front)
+ {
+ 	struct xe_frontbuffer *front =
+ 		container_of(_front, typeof(*front), base);
++	struct xe_bo *bo = gem_to_xe_bo(front->obj);
++	struct xe_device *xe = xe_bo_device(bo);
+ 
+-	kref_put(&front->ref, frontbuffer_release);
++	kref_put_lock(&front->ref, frontbuffer_release, &xe->frontbuffer_lock);
+ }
+ 
+ static void xe_frontbuffer_flush_for_display(struct intel_frontbuffer *front)
+diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+index beae25d3ad4be..46ffeeb184508 100644
+--- a/drivers/gpu/drm/xe/xe_bo_types.h
++++ b/drivers/gpu/drm/xe/xe_bo_types.h
+@@ -21,6 +21,7 @@ struct xe_device;
+ struct xe_mem_pool_node;
+ struct xe_vm;
+ struct xe_exec_queue;
++struct xe_frontbuffer;
+ 
+ #define XE_BO_MAX_PLACEMENTS	3
+ 
+@@ -39,6 +40,8 @@ struct xe_exec_queue;
+ struct xe_bo {
+ 	/** @ttm: TTM base buffer object */
+ 	struct ttm_buffer_object ttm;
++	/** @frontbuffer: Shared display frontbuffer, protected by xe_frontbuffer_lock */
++	struct xe_frontbuffer *frontbuffer;
+ 	/** @backup_obj: The backup object when pinned and suspended (vram only) */
+ 	struct xe_bo *backup_obj;
+ 	/** @parent_obj: Ref to parent bo if this a backup_obj */
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index b1674a9e6c8c2..f45e3d3cba70e 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -7,6 +7,7 @@
+ #define _XE_DEVICE_TYPES_H_
+ 
+ #include <linux/pci.h>
++#include <linux/spinlock_types.h>
+ #include <linux/workqueue.h>
+ 
+ #include <drm/drm_device.h>
+@@ -99,6 +100,9 @@ struct xe_device {
+ #if IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
+ 	/** @display: display device data, must be placed after drm device member */
+ 	struct intel_display *display;
++
++	/** @frontbuffer_lock: Protects BO frontbuffer lookup and lifetime. */
++	spinlock_t frontbuffer_lock;
+ #endif
+ 
+ 	/** @devcoredump: device coredump */
+-- 
+2.43.0
 
-== Summary ==
-
-CI Bug Log - changes from xe-6371-2adb902e67553993bad547b974bdb8c868554055_BAT -> xe-pw-181288v2_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (13 -> 13)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6371-2adb902e67553993bad547b974bdb8c868554055 -> xe-pw-181288v2
-
-  IGT_9244: 9244
-  xe-6371-2adb902e67553993bad547b974bdb8c868554055: 2adb902e67553993bad547b974bdb8c868554055
-  xe-pw-181288v2: 181288v2
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181288v2/index.html
-
---===============6955064217191325911==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Fix device teardown from the final VM put (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181288/">https://patchwork.freedesktop.org/series/181288/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181288v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181288v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6371-2adb902e67553993bad547b974bdb8c868554055_BAT -&gt; xe-pw-181288v2_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (13 -&gt; 13)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6371-2adb902e67553993bad547b974bdb8c868554055 -&gt; xe-pw-181288v2</li>
-</ul>
-<p>IGT_9244: 9244<br />
-  xe-6371-2adb902e67553993bad547b974bdb8c868554055: 2adb902e67553993bad547b974bdb8c868554055<br />
-  xe-pw-181288v2: 181288v2</p>
-
-</body>
-</html>
-
---===============6955064217191325911==--
