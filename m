@@ -2,28 +2,155 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DA1606A31D
-	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 20:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B17A606A31D
+	for <intel-xe@archiver.kernel.org>; Tue, 15 Dec 2026 20:48:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f922YanR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4769D10F6F0;
-	Tue, 15 Dec 2026 20:45:32 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DBD1D10EDC4;
- Tue, 15 Dec 2026 20:45:30 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============6157926375116949919=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 031C810EDD0;
+	Tue, 15 Dec 2026 20:48:23 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97E7910EDC5;
+ Tue, 15 Dec 2026 20:48:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797367696; x=1828903696;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=HasmJl3GKxFKAx8CGXD41YNgMGRm2V1EusHf+glztQo=;
+ b=f922YanREbVZmnl3n33Vr36gT12RC2zGJwqKSlaSpUqxZbF0vj6eOO0H
+ AjXB85suZgeLtGMBICWp3E13XmSKVoAGWmL9caUuH6l6Qp6Ovf3XUIeYX
+ Dx6jTR2VRsM09GwiccyW6vH3ScG27xM8LPyz0XBzzWOogqe98m5cQEtAv
+ nuFMaqFSJ5T8wNE77kqmlN8iFhZBPJP9+1rWsRZMBH7CckGhs3ZzAVZfW
+ OlXjRQuR8nYIO4m43npHkDsLuTLlefG49DmecG8moNMZ/v5nMEmFOgCRv
+ riCGckw11qZMI7X4HR+QkvzgZcZHQmy4D7Egag6DRvZBIYZl2Fz4/4TAl Q==;
+X-CSE-ConnectionGUID: aB/bvxuZToGInbaaK98xRA==
+X-CSE-MsgGUID: 8KQO7KOGSAelzZ8UyU3qAQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6299866"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6299866"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 12:48:14 -0800
+X-CSE-ConnectionGUID: Sn8ykeViTDuYkXezB/C/lg==
+X-CSE-MsgGUID: t7IP1lpJTV6t/s7Ki8mecQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="16897529"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 12:48:15 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 12:48:14 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 12:48:14 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.39) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 12:48:14 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ytgcDbECgdLyJNc9C/xwFIY/fxWMXLSA+z0f/r1OhmH4YfDXxTf68+h7GpYkVSfV4u/HIiz59LtEbOgOrV5QhQj2sjhc0uOy6kUM4AaX/Cl7xpXKR3rMSIgFgUg74926TNy175pIJrDsFQQygQ69zw6OjHbXkAG6t39Rvd+lanYZaVeWbNSO37aGcl18A3iG+lNpnF1YyRGdJuLIpDPrV3QCEl2p96m292cFaMC533UNKwFhsJkm73t/jgzxQD2yhRFU1Jf9WB5ebZqz2xod7Emt4iwCP6IukCbu1FS7MqPsKFjeVqXSDicjjE086D+j8IGN5fteTBlNcWn6cl++hQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HasmJl3GKxFKAx8CGXD41YNgMGRm2V1EusHf+glztQo=;
+ b=cAZYwUlYEtV72RiZKPdG2mrqCxKO08O1fDcnPYMa/LaSFmOTku8z7yC05Mdoh7Nxv4l2c9/6J1jTx+9403m8ZAYzAJm4D1oRXP1kad0Ba5xg4aZwWKTQqX796k2czsfBXimzzGBppBstg27IW7OlgYQLT3jf4S7TqY7pMoBukjPVJK7IiEvbY1qBPKTkcxlQPe3v/L4EkMFobm1v3LYUfFjWK2dvB4QWhxCsr43bjIN8Bb+R+4Cq4V//LOaZbvPl523RzTq4NcjOaNUuN6U5y0P/Oz1O2C6rEZCx7RRCPGu0Qmxnjt2+j5PRLvqWgIQ+dRgV+It1Jw/lzKk49TeiAA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from BL1PR11MB5383.namprd11.prod.outlook.com (2603:10b6:208:318::20)
+ by PH8PR11MB9975.namprd11.prod.outlook.com (2603:10b6:510:3d1::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 20:48:12 +0000
+Received: from BL1PR11MB5383.namprd11.prod.outlook.com
+ ([fe80::4277:f517:aed1:ff1]) by BL1PR11MB5383.namprd11.prod.outlook.com
+ ([fe80::4277:f517:aed1:ff1%7]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
+ 20:48:10 +0000
+From: "Shankar, Uma" <uma.shankar@intel.com>
+To: "Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>,
+ "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
+ "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+CC: Gil Dekel <gildekel@google.com>, Sean Paul <seanpaul@google.com>, "Samala, 
+ Pranay" <pranay.samala@intel.com>, "Sharma, Swati2"
+ <swati2.sharma@intel.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc
+ state duplication
+Thread-Topic: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc
+ state duplication
+Thread-Index: AQHdiIn7m9N83jiVXkiPqr9cGbEL2LdemD0Q
+Date: Tue, 15 Dec 2026 20:48:10 +0000
+Message-ID: <BL1PR11MB538320B5F44A7B1896B4687FF45F2@BL1PR11MB5383.namprd11.prod.outlook.com>
+References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
+ <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
+In-Reply-To: <20261210091340.1257377-2-chaitanya.kumar.borah@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL1PR11MB5383:EE_|PH8PR11MB9975:EE_
+x-ms-office365-filtering-correlation-id: 22dc351b-ac5b-4b4c-39a2-08df5aecbb01
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|376014|1800799024|23010399003|11063799006|56012099006|4143699003|38070700021|18002099003|22082099003|261026140227099003|261028144727099003|261009223027099003|261026121527099003|261022105027099003|261102123227099003|261021121427099003|261022075727099003|10067099003;
+x-microsoft-antispam-message-info: 4gm0kO1p1Yd0oB5gwgQVGjQC8LyjAQgrn0CSwUgwR3qCRGB3+WB7nkIcpXEwXMfvDC5RuMoMSnz9wV57YfjYViJYmkuNur33LCPGwDSKSI72U6bY3iCKWR8Gl1EbQnZVJblY/xpZT8nGVW4yG8y2HWameH4dg08avl7Zs3kUhP4COzdfcN+3EsCBk0Jju+Yh80b+umVXYjmF/HDcrr0/6MI4RmouS2z6wAts/a0L/mXo2xNhoCWV1NlXEngJfe4KdzGOt7fhX3bzfX/nT+rVcaZG2ucm6qFWOv3UGVaEtpOuflCztnAlVkEJaaqTdhm3kRKtku8rgildsBYLQAm7RTl7iMvZG5Oh7ZyIVJiiwQk0529pguaUbCFXxPsliIq1BI94GAd2QMQa6ZXFFdOYTM7t8RR3Vtqto+C77em+RwSQ50sx09f4KwSUtLR6K1vz+JwGPTgo5vhaFP2D8EJiFOxD7YlnmNN1ALN9rJJpAF0bu6LhWRosLdtjVvpnjg5sPL7mHwt+E3w8AVvi5Mz6buzsJtSVsLh1z45LAEG9R36L16HEDTA1QV6paaWdzQYynT/1vfVGm3cX9jqCTytQT5rEdGCQKTjvsgOKKHruwqysDGel8qj7zfGn4p/8+7Suzd7x2Bufnkll9TOUp4urs+mQ/5O77sudc8zsjmDksOU5mU8IQbsMiMRq2pPTcJ7FJxGhYYjaFZVUotEJOO4mLq1+eVKuHIrpoO0XWN+pbr8=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BL1PR11MB5383.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(11063799006)(56012099006)(4143699003)(38070700021)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261009223027099003)(261026121527099003)(261022105027099003)(261102123227099003)(261021121427099003)(261022075727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?J34fP2mzFQMLFjfAJ5oj5JkTglyP8DFxxxNRVLzsm468rLhVO3whU6caQCfA?=
+ =?us-ascii?Q?B0Y7sgXOEJVgGEcYcAeqfBUDKf06UlPK/Ra0kOehuHExCT/hefPvjZf78y5s?=
+ =?us-ascii?Q?kFtyLv3/BQ09qI7hPZFdioaPLzZNoNSc61hAea7TcK/IqliHic1yBYIZI/do?=
+ =?us-ascii?Q?ncsyhDiCxmp7oUnFAvlS5HxfAw+pH0orfpyrprQtqPtS5f4zzx1p/7+v2Ukh?=
+ =?us-ascii?Q?kO24L1n4OEjN3wfTlzMBB1GhxVkb2YfU3JtCEXTDFcwIepYyOLgRajZbULca?=
+ =?us-ascii?Q?G+6OiGOH4UJzzhawtxjkyhXp+t8IXUiKRRJqHuKNKtFhVfiT8A0uF4bi9jrL?=
+ =?us-ascii?Q?FLxGXRfQ6o0lGbBy9ECUloCexJYoahyI43uJSEiDA3WhUJpbciEFazzYEW/5?=
+ =?us-ascii?Q?iSIrGLkY8JV/mqbhAYfTZCQobShJA6fQKH/50wmj2LAnX8HGpcaxgTAv0E71?=
+ =?us-ascii?Q?Nm3wNlBnB18bNpPeVJbkSB8QRUg7pyZX1lRi/cBc0ZrgpIwqaN4f9Vm2LUwO?=
+ =?us-ascii?Q?fCxI8A+M8l3dVxA3nEQeHCSGF5TyxcrWCbMViysEPW33I8N82V0sbgGoCYfU?=
+ =?us-ascii?Q?b+QeSI1+snKaRrWJL2f1UU0wvXB8Sbdk5N8LQFQ6BCqqmQJTMxDawjuQJ/hF?=
+ =?us-ascii?Q?Gmyr17kbrGmrv/zrn287qJFPJerYRfb1IOgr6h/+BZlnm6E+3MaWUQgvegNr?=
+ =?us-ascii?Q?o3KO8O3iFT+B/6DOCJkeGaeDAS47v+RttbZdmNhDHr/YplhqyFpUKT0wRzkI?=
+ =?us-ascii?Q?g9dtNZ6XQLOygZ0aXkQa269S3D51Nr52dsazQGR/pWnugF7AF/ajDN8YvwIc?=
+ =?us-ascii?Q?Dky9xsXwfg8RD5Cfi88BZNszaUgB9y3MAVFMd4tMbdTRi33mfg826xZ+pJC9?=
+ =?us-ascii?Q?noYz7cMDpZceyWUhYyWvGCpZXmw8Lctbch/m8UxAcMYlMCAHYG9nk2wAQ5Fl?=
+ =?us-ascii?Q?r9KRB8+EXKPg2d4OvZWy2L21zLzJZgr8WCxvAVKTJEwUfEMIrfHgkjEeFIlQ?=
+ =?us-ascii?Q?gTsDEYdaVKLKPTOB4VxaFatle8GIPdThW5wtYhY22pxDauzsI7ST8r38UlHb?=
+ =?us-ascii?Q?EZugshQbzB3K3fKnqJkIeUWDpI3z7ORvrDgzDQN52LqeYzbiVydErpKjTMwQ?=
+ =?us-ascii?Q?vLMy1aKcTK4ss7t9PXpMAulnmBZjyQsyIXf99a5YVA25WIKcQWvp+rEZpNVA?=
+ =?us-ascii?Q?ZWXZZyyByec/MJf/POPHetwjjNpSxYcHV4/hlWkF5mFJMfEE97h6BBSlvoRr?=
+ =?us-ascii?Q?/itNB7mNu+oxbJPSp4mT4lnOD7Kyk4GgkAaBAFmHjMNu8cE8rsMQf+nLxODM?=
+ =?us-ascii?Q?KD4b+PyjeSld08FkjgnQI/2OOSGeH3ZyUL4Zyuw3+/nPzNhW2yFKDulwiQKx?=
+ =?us-ascii?Q?4MnUXggszGCQjHxqtNLYHachQjS821NoLEt6XVKjoU6ddZw7i6bCgxuc//zi?=
+ =?us-ascii?Q?28VDn7WN/tHXozNcGll+GJclsQ1ihwDfqP2kTeVWDIPoRkoKZej6Us8e6UU6?=
+ =?us-ascii?Q?M5P1wDAKQUAzRAEvxdw5dLjcJmJsbocPlNykN2+4dSJXSPwuaCrb7wTnHjrc?=
+ =?us-ascii?Q?cWD1VR6mf0su8/sFtpSSehNnXZbwZ5lzCo6eE37ip33LsuWnoske0Ku7QhWM?=
+ =?us-ascii?Q?42m6ekx9yoi8nPyBkrsKZiUWG6LBBGJWJwu6lWupHDgh9/O1lQOwl0OMpEDf?=
+ =?us-ascii?Q?oLAvN40QSI5Hrspia9B3aP82VM1ekn8HN8iZH/rx/4L8VUoIA9HpOYBo+G2q?=
+ =?us-ascii?Q?Pn2C5rSFTQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Work_around_52-bit_limitati?=
- =?utf-8?q?on_in_CRI_media?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Summers, Stuart" <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 15 Dec 2026 20:45:30 -0000
-Message-ID: <179736753089.4242.5057302960154338641@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261215195855.43321-4-stuart.summers@intel.com>
-In-Reply-To: <20261215195855.43321-4-stuart.summers@intel.com>
+X-Exchange-RoutingPolicyChecked: Y/PK38aaU+wEwpwGbh7/nuCxa/ucq0LQmOV7fuZuLV7UA8wFXg5omgUoqv/FQPlp91q05mt7/VMOIOAfg3VFQ7+NcA9Ihq/yPKHf3HmtKfK7S6bY6YynWtsz0ibmPh8yG0KPmSO4xDLAYFGbGE1FfDKaOFDFbK6sZA7mWGnKXf3hnrktgIOEJsZfs1/SdsEeAuSVbY9YBZVbiK/J/pKJL4crHzSGTlQrJYNNG0ak1gsvivmAtnliKgSnsk2nTdoUNJaxo7Ytf+tGbTyMjRUDWVaKdG+mOQYzbR9bTb0KDrkzilZ3lJ5IQOPT2l+cBeYXkariRIawS+y+yn0yG1ikYA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR11MB5383.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 22dc351b-ac5b-4b4c-39a2-08df5aecbb01
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 20:48:10.5826 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: vjJrz2ezxbgeHbRDG9BzzSzfovyGt4Sebnvwgjypagq+qVr/pqBMclTC4mYZAbxYLaZfvzJSsLOPI3UXMcNi1w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB9975
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,289 +160,81 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6157926375116949919==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-== Series Details ==
-
-Series: Work around 52-bit limitation in CRI media
-URL   : https://patchwork.freedesktop.org/series/181705/
-State : success
-
-== Summary ==
-
-CI Bug Log - changes from xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e_BAT -> xe-pw-181705v1_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (12 -> 13)
-------------------------------
-
-  Additional (1): bat-wcl-2 
-
-Known issues
-------------
-
-  Here are the changes found in xe-pw-181705v1_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@fbdev@eof:
-    - bat-wcl-2:          NOTRUN -> [SKIP][1] ([Intel XE#7241]) +4 other tests skip
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@fbdev@eof.html
-
-  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
-    - bat-wcl-2:          NOTRUN -> [SKIP][2] ([Intel XE#7245])
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
-
-  * igt@kms_flip@basic-flip-vs-wf_vblank:
-    - bat-wcl-2:          NOTRUN -> [SKIP][3] ([Intel XE#7240]) +3 other tests skip
-   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_flip@basic-flip-vs-wf_vblank.html
-
-  * igt@kms_frontbuffer_tracking@basic:
-    - bat-wcl-2:          NOTRUN -> [SKIP][4] ([Intel XE#7246])
-   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_frontbuffer_tracking@basic.html
-
-  * igt@kms_pipe_crc_basic@hang-read-crc:
-    - bat-wcl-2:          NOTRUN -> [SKIP][5] ([Intel XE#7237]) +13 other tests skip
-   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_pipe_crc_basic@hang-read-crc.html
-
-  * igt@kms_psr@psr-sprite-plane-onoff:
-    - bat-wcl-2:          NOTRUN -> [SKIP][6] ([Intel XE#2850]) +2 other tests skip
-   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_psr@psr-sprite-plane-onoff.html
-
-  * igt@xe_evict@evict-small-multi-vm:
-    - bat-wcl-2:          NOTRUN -> [SKIP][7] ([Intel XE#7238]) +11 other tests skip
-   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_evict@evict-small-multi-vm.html
-
-  * igt@xe_exec_balancer@twice-virtual-userptr-rebind:
-    - bat-wcl-2:          NOTRUN -> [SKIP][8] ([Intel XE#7482]) +17 other tests skip
-   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_exec_balancer@twice-virtual-userptr-rebind.html
-
-  * igt@xe_exec_multi_queue@many-queues-userptr-invalidate:
-    - bat-wcl-2:          NOTRUN -> [SKIP][9] ([Intel XE#8364]) +13 other tests skip
-   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html
-
-  * igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit:
-    - bat-wcl-2:          NOTRUN -> [SKIP][10] ([Intel XE#7239]) +2 other tests skip
-   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
-
-  * igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit:
-    - bat-wcl-2:          NOTRUN -> [SKIP][11] ([Intel XE#9657])
-   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
-
-  * igt@xe_mmap@vram:
-    - bat-wcl-2:          NOTRUN -> [SKIP][12] ([Intel XE#7243])
-   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_mmap@vram.html
-
-  * igt@xe_pat@pat-index-xehpc:
-    - bat-wcl-2:          NOTRUN -> [SKIP][13] ([Intel XE#7247] / [Intel XE#7590])
-   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_pat@pat-index-xehpc.html
-
-  * igt@xe_pat@pat-index-xelp:
-    - bat-wcl-2:          NOTRUN -> [SKIP][14] ([Intel XE#7242] / [Intel XE#7590])
-   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_pat@pat-index-xelp.html
-
-  * igt@xe_pat@pat-index-xelpg:
-    - bat-wcl-2:          NOTRUN -> [SKIP][15] ([Intel XE#7248] / [Intel XE#7590])
-   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_pat@pat-index-xelpg.html
-
-  
-  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
-  [Intel XE#7237]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7237
-  [Intel XE#7238]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7238
-  [Intel XE#7239]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7239
-  [Intel XE#7240]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7240
-  [Intel XE#7241]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7241
-  [Intel XE#7242]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7242
-  [Intel XE#7243]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7243
-  [Intel XE#7245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7245
-  [Intel XE#7246]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7246
-  [Intel XE#7247]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7247
-  [Intel XE#7248]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7248
-  [Intel XE#7482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482
-  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
-  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
-  [Intel XE#9657]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657
 
 
-Build changes
--------------
+> -----Original Message-----
+> From: Borah, Chaitanya Kumar <chaitanya.kumar.borah@intel.com>
+> Sent: Thursday, December 10, 2026 2:43 PM
+> To: intel-gfx@lists.freedesktop.org; intel-xe@lists.freedesktop.org
+> Cc: Borah, Chaitanya Kumar <chaitanya.kumar.borah@intel.com>; Gil Dekel
+> <gildekel@google.com>; Sean Paul <seanpaul@google.com>; Shankar, Uma
+> <uma.shankar@intel.com>; Samala, Pranay <pranay.samala@intel.com>;
+> Sharma, Swati2 <swati2.sharma@intel.com>; stable@vger.kernel.org
+> Subject: [PATCH v1 1/8] drm/i915/color: Clear plane_color_changed on crtc=
+ state
+> duplication
+>=20
+> plane_color_changed is set during plane check when a plane's color blobs =
+change,
 
-  * IGT: IGT_9245 -> IGT_9246
-  * Linux: xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e -> xe-pw-181705v1
+Nit: since the hw state is cleared before the colorop copy, the flag is eff=
+ectively set whenever
+a colorop with a non-NULL blob is in the  state, not only on an actual chan=
+ge. After the rebase
+on 8/8 this paragraph should describe the color_mgmt_changed based semantic=
+s.
+I guess you will anyways rephrase it, just wanted to call out.
 
-  IGT_9245: 9245
-  IGT_9246: 9246
-  xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e: 36501da5bce428233429f709d91f50cff1ff2a0e
-  xe-pw-181705v1: 181705v1
+> and is used to size the commit DSB. Unlike the other per-commit flags it =
+is never
+> reset when the crtc state is duplicated, so once set it stays set and eve=
+ry later
+> commit on that crtc gets the large DSB buffer.
+>=20
+> Reset it in intel_crtc_duplicate_state() along with the other per-commit =
+flags.
+>=20
+> Fixes: a78f1b6baf4d ("drm/i915/color: Add framework to program CSC")
+> Cc: stable@vger.kernel.org # v6.19+
 
-== Logs ==
+Agree to what Gill pointed out, this should be moved after 8 with stable dr=
+opped.
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/index.html
+Also In addition to dropping Cc: stable: with the Fixes: tag still present,=
+ I think the stable
+Tooling may still pick this one-liner up on its own, which is exactly the D=
+SB overflow scenario.
+Once this moves after 8/8,  please either drop the Fixes: tag as well.
 
---===============6157926375116949919==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Regards,
+Uma Shankar
 
+> Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+> ---
+>  drivers/gpu/drm/i915/display/intel_atomic.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c
+> b/drivers/gpu/drm/i915/display/intel_atomic.c
+> index 8badcd4c04ae..0f810461d3fd 100644
+> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
+> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+> @@ -269,6 +269,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
+>  	crtc_state->update_wm_post =3D false;
+>  	crtc_state->fifo_changed =3D false;
+>  	crtc_state->preload_luts =3D false;
+> +	crtc_state->plane_color_changed =3D false;
+>  	crtc_state->wm.need_postvbl_update =3D false;
+>  	crtc_state->do_async_flip =3D false;
+>  	crtc_state->fb_bits =3D 0;
+> --
+> 2.50.1
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>Work around 52-bit limitation in CRI media</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181705/">https://patchwork.freedesktop.org/series/181705/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e_BAT -&gt; xe-pw-181705v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (12 -&gt; 13)</h2>
-<p>Additional (1): bat-wcl-2 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in xe-pw-181705v1_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@fbdev@eof:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@fbdev@eof.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7241">Intel XE#7241</a>) +4 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7245">Intel XE#7245</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_flip@basic-flip-vs-wf_vblank:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_flip@basic-flip-vs-wf_vblank.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7240">Intel XE#7240</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_frontbuffer_tracking@basic:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7246">Intel XE#7246</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pipe_crc_basic@hang-read-crc:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_pipe_crc_basic@hang-read-crc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7237">Intel XE#7237</a>) +13 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_evict@evict-small-multi-vm:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_evict@evict-small-multi-vm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7238">Intel XE#7238</a>) +11 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_exec_balancer@twice-virtual-userptr-rebind:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_exec_balancer@twice-virtual-userptr-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_exec_multi_queue@many-queues-userptr-invalidate:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7239">Intel XE#7239</a>) +2 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_mmap@vram:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7243">Intel XE#7243</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_pat@pat-index-xehpc:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7247">Intel XE#7247</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_pat@pat-index-xelp:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7242">Intel XE#7242</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_pat@pat-index-xelpg:</p>
-<ul>
-<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181705v1/bat-wcl-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7248">Intel XE#7248</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9245 -&gt; IGT_9246</li>
-<li>Linux: xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e -&gt; xe-pw-181705v1</li>
-</ul>
-<p>IGT_9245: 9245<br />
-  IGT_9246: 9246<br />
-  xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e: 36501da5bce428233429f709d91f50cff1ff2a0e<br />
-  xe-pw-181705v1: 181705v1</p>
-
-</body>
-</html>
-
---===============6157926375116949919==--
