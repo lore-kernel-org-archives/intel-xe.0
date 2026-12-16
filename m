@@ -2,55 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4E4606A32E
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1063C606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 08:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d5s7urGz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkVGa9Ty
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B9CD1124BE;
-	Wed, 16 Dec 2026 07:54:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A45B1124A5;
- Wed, 16 Dec 2026 07:54:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797407675; x=1828943675;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=OkNSNWKTG76u6tqPrPp1A7e+3ZAz1OnUdW0y+syUSQw=;
- b=d5s7urGzKZylDyekSI76gUbPOV8sx+Lum4+/GyHxuucIPXUZkDGZ0era
- 7cKnr17bC8LrPkla+45wZtEOSg2j/BVKm4Ubj211pRnWQw/4siCG2ZPVD
- 9PfUSmvVLXKS+gEIi55FpBHF8i2nqeu/V10H10lqQvDXKFF9g8mRkn5Qq
- pIs33GD33pbiWFOzJtt6lwAKxrDNQkw0l2QBWXkc02WS5P+NUdO3feeHG
- Lz5bt6edqDOhEC7a+2pdZOsrf770EnObfciqNVuSVluYIeZu+Asqe/ath
- c66wX1EE2Yi8yCceRT14KEsTxPq6lavSuqnbceQPoI3AJObv2CxL8THWs g==;
-X-CSE-ConnectionGUID: wbArCrE/SemqOTGml2YO+Q==
-X-CSE-MsgGUID: Ximpy6CgQyeYVrvwuCMCTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6505867"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6505867"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 23:54:34 -0800
-X-CSE-ConnectionGUID: 9YU4ipF2QUmDlXJRia//iA==
-X-CSE-MsgGUID: HpAwev7gT86EygwJGDWRxA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17477588"
-Received: from mgolanimitul-x299-ud4-pro.iind.intel.com ([10.190.239.114])
- by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 23:54:33 -0800
-From: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com,
-	intel-xe@lists.freedesktop.org
-Subject: [RFC v1 4/6] drm/i915/vrr: Send VRR push only from the joiner primary
-Date: Wed, 16 Dec 2026 13:15:41 +0530
-Message-ID: <20261216074543.2320876-5-mitulkumar.ajitkumar.golani@intel.com>
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C71F310E061;
+	Wed, 16 Dec 2026 08:07:38 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB98210E1A5;
+ Wed, 16 Dec 2026 08:07:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3A9A4423EB;
+ Wed, 16 Dec 2026 08:07:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39A21F00936;
+ Wed, 16 Dec 2026 08:07:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797408452;
+ bh=CZOepPE878zV2rwY3CsdUd9uug470lOibJ4vWmWrP+8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fkVGa9TyRgAZbtu3VyelIfDRbM5FvA0fjUDcwZ+NY82yhILAUCegAN3jcLDosRfaN
+ B82Vr/3nanBxe04DCFWGIH3yR+2UL/bKy4RVf35YbXnWfYMDT6GQIuMwpajMN6zQcm
+ /fao1HQdZVPcrEUHc6A7jaeTv41JClXYZ+/M3dPQrCjI5P9ysywANWlgDp9/VIUEa2
+ 88ARedvvfHuMiXRRJubYqba98P9jSeAtFKgNG6RQq5AM4C6Ij1htcKWygPSHabDRSt
+ GlxlOn9zkWLUNbgHQ9L9GD26vCrOlfmYlK0KqlZbTTlZcEHRa4rMmGmWIqKPhnGFWj
+ Ec3LICV2JClfg==
+Message-ID: <sashiko-outbox-272448@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC v1 3/6] drm/i915/display: Use MMIO commits for VRR with
+ joiner
+To: "Mitul Golani" <mitulkumar.ajitkumar.golani@intel.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+In-Reply-To: <20261216074543.2320876-4-mitulkumar.ajitkumar.golani@intel.com>
 References: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
+ <20261216074543.2320876-4-mitulkumar.ajitkumar.golani@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 08:07:31 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,59 +51,139 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With VRR the TRANS_PUSH on the shared transcoder ends the vblank and
-latches the armed registers of all the joined pipes. Currently every
-joined pipe sends its own push, and a second push within the same frame
-may terminate the next frame's vblank early.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/i915: skl_commit_modeset_enables() breaks joiner order on
+  DDB change
+- [Medium] drm/i915: MMIO commits launch async DSB LUT writes racing
+  TRANS_PUSH
+- [Medium] drm/i915: per-pipe MMIO evasion allows VRR vmax split-frame
+  joiner latch
+--
 
-Send the VRR push, and check that it has been sent, only from the joiner
-primary. The joiner primary is updated last, after all the secondaries
-have written their armed registers.
+commit d940163906791010db93833cbd35e554ee9a8069
+Author: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 
-The push used as the PSR "frame change" event without VRR is left as is,
-PSR with the joiner is not affected by this change.
+drm/i915/display: Use MMIO commits for VRR with joiner
 
-No functional change yet as VRR is not enabled with the joiner.
+This commit routes VRR commits with joiner onto INTEL_COMMIT_MMIO in
+intel_atomic_commit_type() instead of DSB or flip queue commits.
 
-Signed-off-by: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
----
- drivers/gpu/drm/i915/display/intel_vrr.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 2e6b0a7de5bbb..7447f5cf89e14 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -7521,6 +7521,10 @@ intel_atomic_commit_type(struct intel_atomic_state=
+ *state,
+>  	if (new_crtc_state->do_async_flip)
+>  		return INTEL_COMMIT_MMIO;
+> =20
+> +	/* TODO order the joined pipes' DSBs so that the primary pushes last */
+> +	if (new_crtc_state->joiner_pipes && new_crtc_state->vrr.enable)
+> +		return INTEL_COMMIT_MMIO;
+> +
+>  	/* TODO handle VRR with flip queue */
+>  	if (intel_flipq_supported(display) &&
+>  	    !new_crtc_state->vrr.enable &&
 
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index d7267d7b722f8..b828d99697c0a 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.c
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -776,6 +776,10 @@ void intel_vrr_send_push(struct intel_dsb *dsb,
- 	if (!crtc_state->vrr.enable && !intel_psr_use_trans_push(crtc_state))
- 		return;
- 
-+	/* A second push would terminate the next frame's vblank early */
-+	if (crtc_state->vrr.enable && intel_crtc_is_joiner_secondary(crtc_state))
-+		return;
-+
- 	if (dsb)
- 		intel_dsb_nonpost_start(dsb);
- 
-@@ -796,6 +800,9 @@ void intel_vrr_check_push_sent(struct intel_dsb *dsb,
- 	if (!crtc_state->vrr.enable)
- 		return;
- 
-+	if (intel_crtc_is_joiner_secondary(crtc_state))
-+		return;
-+
- 	/*
- 	 * Make sure the push send bit has cleared. This should
- 	 * already be the case as long as the caller makes sure
--- 
-2.48.1
+[Severity: Medium]
+Can skl_commit_modeset_enables() still reorder or split joined pipes across
+vblanks when a DDB allocation changes?
 
+In skl_commit_modeset_enables(), the reverse pipe loop skips any pipe whose
+new DDB overlaps another uncommitted pipe's old DDB, and waits for a vblank
+whenever a pipe's DDB changes while other pipes remain:
+
+drivers/gpu/drm/i915/display/intel_display.c:skl_commit_modeset_enables() {
+    ...
+			if (skl_ddb_allocation_overlaps(&new_crtc_state->wm.skl.ddb,
+							entries, I915_MAX_PIPES, pipe))
+				continue;
+    ...
+			intel_update_crtc(state, crtc);
+
+			if (!skl_ddb_entry_equal(&new_crtc_state->wm.skl.ddb,
+						 &old_crtc_state->wm.skl.ddb) &&
+			    (update_pipes | modeset_pipes))
+				intel_crtc_wait_for_next_vblank(crtc);
+    ...
+}
+
+When joined pipes A and B are active on adlp_allowed_dbufs and a commit
+enables or disables pipe C, secondary pipe B shares DBUF_S3|S4 with pipe C
+so its DDB changes.  Calling intel_crtc_wait_for_next_vblank() on B before
+primary pipe A runs stalls until a VRR vmax vblank and latches B's new
+state alongside A's old state.
+
+Separately, when joined pipes C and D are active and pipe A shrinks on
+DBUF_S1|S2, secondary pipe D's new DDB overlaps pipe A's old DDB, so
+skl_ddb_allocation_overlaps() defers D while primary pipe C updates and
+sends TRANS_PUSH first.
+
+Also, if a commit touches pipe C without touching joined pipes A and B,
+skl_crtc_allocate_ddb() in intel_compute_global_watermarks() runs after
+intel_joiner_add_affected_crtcs(), adding only secondary pipe B to the
+state so primary pipe A never sends TRANS_PUSH.
+
+[Severity: Medium]
+Can non-modeset LUT updates still launch asynchronous DSB writes that race
+with the primary pipe's TRANS_PUSH under INTEL_COMMIT_MMIO?
+
+intel_atomic_dsb_prepare() still calls intel_color_prepare_commit() when
+commit_type is INTEL_COMMIT_MMIO, which allocates crtc_state->dsb_color on
+INTEL_DSB_0 on HAS_DOUBLE_BUFFERED_LUT(display) platforms.  Because
+dsb_color is non-NULL, intel_atomic_dsb_finish() still builds dsb_commit
+with a GOSUB to dsb_color.
+
+In intel_update_crtc(), intel_dsb_commit(new_crtc_state->dsb_commit) starts
+DSB0 asynchronously and returns immediately, then the CPU writes the armed
+registers and calls intel_pipe_update_end() -> intel_vrr_send_push().
+intel_atomic_dsb_wait_commit() does not run until intel_atomic_commit_tail()
+after drm_atomic_helper_wait_for_flip_done().
+
+Both pipes' DSB0 LUT writes can therefore race with the primary's MMIO
+TRANS_PUSH, latching partially written or stale LUT entries on one or both
+joined pipes.  Suppressing DSB color commits or waiting for DSB0 before
+pushing when VRR is enabled with the joiner would avoid this.
+
+[Severity: Medium]
+Can separate per-pipe vblank evasion windows allow a VRR vmax vblank to
+latch the joiner secondary without the primary?
+
+skl_commit_modeset_enables() runs an independent intel_update_crtc() for
+each pipe.  After the secondary arms its registers, intel_pipe_update_end()
+re-enables interrupts and preemption before the primary enters
+intel_pipe_update_start() and calls intel_vblank_evade():
+
+CPU (skl_commit_modeset_enables)       VRR timing generator
+intel_update_crtc(secondary)
+  ... arm secondary registers ...
+  intel_pipe_update_end()
+    local_irq_enable()
+intel_update_crtc(primary)
+  intel_pipe_update_start()
+    intel_vblank_evade()
+      schedule_timeout()
+                                       vmax vblank fires
+                                       <-- latches secondary alone (frame N)
+  ... arm primary & TRANS_PUSH ...
+                                       <-- latches primary on frame N+1
+
+If preemption, interrupts, or intel_psr_wait_for_idle_locked() places the
+scanline in the VRR vmax evasion window, the primary sleeps across the
+autonomous vmax vblank.  Hardware then latches the secondary's new state
+with the primary's old state, tearing across the joiner seam.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216074543.2320=
+876-1-mitulkumar.ajitkumar.golani@intel.com?part=3D3
