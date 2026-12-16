@@ -2,65 +2,156 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A99B606A32E
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 18:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCE6606A320
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 18:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=Cd1qRZvM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MyG+PEDn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E3B4C112B8D;
-	Wed, 16 Dec 2026 18:07:44 +0000 (UTC)
-Received: from send58.i.mail.ru (send58.i.mail.ru [89.221.237.153])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7676010EB3A;
- Wed, 16 Dec 2026 13:29:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
- s=mail4; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
- Message-ID:Date:Subject:Cc:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
- Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
- List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
- X-Cloud-Ids:Disposition-Notification-To;
- bh=ioP80adZp2ssQo48AMVYtMmz2O/mqqY8TYvnzI+JTfo=; t=1797427762; x=1797517762; 
- b=Cd1qRZvM8LoR64zX1053VZ7Ph3rGoj/jbZpEw80tcFV1Nt2r96oRaQ2EIIRaOoC4Rp5uzxSvm7p
- BfKBXpJxehOdDNknjuzdHSaoivNgdSC29e53sJKXxHjdOKzNv+1dAhr0y/FHGe/SErJwZCOazFWYn
- YPAasdzRUOdItzHQKpY6uXmU9+Twf38kH0wlA1kTqgqg+hAmF1ME1zwXt5VfT7LU7nTP/UukLFQnh
- gZGizimak0flEn5I1ptjUt61GxsjK7eZi8bMD61FohjIiCVYjDGsKOtgpzcNDMpAlCqB+m/tTa57Y
- 4nEyXPz8eGvVDBuBrdKXSsP8/ea2sshZktOg==;
-Received: by exim-smtp-bb7b48ccf-bhj42 with esmtpa (envelope-from
- <s.mavlenkov@mail.ru>)
- id 1xdp4J-000000007ax-0aMn; Wed, 16 Dec 2026 16:29:19 +0300
-From: bitey <s.mavlenkov@mail.ru>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Patrik Jakobsson <pjakobsson@suse.de>,
- bitey <s.mavlenkov@mail.ru>
-Subject: [PATCH v7 2/2] drm/i915/display: Add quirk for unreliable link status
- on CH7511
-Date: Wed, 16 Dec 2026 16:28:57 +0300
-Message-ID: <20261216132857.10189-3-s.mavlenkov@mail.ru>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216132857.10189-1-s.mavlenkov@mail.ru>
-References: <20261215210122.12329-1-s.mavlenkov@mail.ru>
- <20261216132857.10189-1-s.mavlenkov@mail.ru>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C62510E3CA;
+	Wed, 16 Dec 2026 18:24:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B48210E3CA
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 18:24:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797445441; x=1828981441;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=tqhpGhQ+hlCqZbBoMJxq7LYGXqJKgzaXTpTN8HPFkSw=;
+ b=MyG+PEDnC+nMsF68ZGH95aCdZ1VyZQrIExeMNThs7KugJmJ3h9wjHtTE
+ MVKolab8BTCK0GZz8X8PTsjWqI8moxuylsli4qTdzR5rpfZXP23x505X9
+ 9tqf0ii8tScyea3DQVJ63sH3P1TbqkWrRqzee/sO+SimSgKvbIvXg+m4h
+ oyXOYrgu1oVajlrcPnGA2h4tlMDE8S68UdS92uM5s3DRE12a7K7pDoCgW
+ AJLe3nVF206zB0kt0MF961Qsm31N6/j/KWdG8gfvQzOl2GY+WSIcXiE5X
+ qH2CxQZywXMSg+HQbaljgJ3XRD/6MqCLlS8ceuZdsS+FVv4yKoleD/+iF w==;
+X-CSE-ConnectionGUID: l5vr1Sx5RTCmvUfGjP6jJA==
+X-CSE-MsgGUID: hmelE81PQOaK+49oC6ufnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6470757"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6470757"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 10:24:00 -0800
+X-CSE-ConnectionGUID: xlf5mhELRuqHzYJBtkQ/5Q==
+X-CSE-MsgGUID: yUzoIiKMQZ+321aWg8A3cw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17938350"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 10:23:59 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 10:23:58 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 10:23:58 -0800
+Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.32) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 10:23:58 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OOAy9kQAttq0GDHja7+e/Burd0fsqO8/oOdrDWEROQb8c8T2L04JDUwEIVsqKkdgdfcQcQB/TBN2GO+YQn870+d6h4amOsYeWVW2gL5g75eguTlVgVNM2hX+GR1a64UT/swlNG/QLPAkduTg9Ug9M0ISKhi8oDh3d+vojgUELRBeqQn58Sd6duyGqlMOA45cZMZIHVGwtmo482TRft4Nml6JmtC6pCxzRbHOvsEP7pF3eWmPgYCTSdzGKap3Kcan+i8iJ5DfXpFb7XRv50nmwexkyDlbR6p0NrYwOxzCEUVDcppIHeoVlL0IhHYUWI/mfltL3WM+B5FqcS2da9RnGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tqhpGhQ+hlCqZbBoMJxq7LYGXqJKgzaXTpTN8HPFkSw=;
+ b=AGUEY9CPH0F5ZvxZUTkeaAu0K6EgDw97HgU9dFy9IkqY24bIzeWol/uS0ndWTtzT0rp9/5DYL04W2TFSAuoyMn9TdMgElybPNQGkpypDKGq7sFNSXu2e/cT4dqHcNk83LyQpiBbyEk9I3EJWOOhZyHjSZoOQyYu48t+mdpXrN1V8ERxQQjYyZ1QpDOug+sKadcmK6jv1Z1x1aQZRTiIc6uRuakL9iwneTyuZ9nhjzIimRRjKyGAJsXfQfEYAYvmkZEyGwYNWHoAm1f7CzEpIJ62jgkE2nlc4mIaRv3JJ1jUPYk33iWAAECZUQwCkfPS7oTKQBDOBZciqJRHE/aPMyA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by IA0PR11MB7791.namprd11.prod.outlook.com
+ (2603:10b6:208:401::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 18:23:55 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%4]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 18:23:55 +0000
+Message-ID: <52bcb312-c530-49b1-b75d-078b3cd19277@intel.com>
+Date: Wed, 16 Dec 2026 23:53:49 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/xe/hwmon: Enable fan support for CRI
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261210071917.1714588-1-karthik.poosa@intel.com>
+ <sashiko-outbox-260412@kernel.org>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <sashiko-outbox-260412@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0363.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:219::13) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Authentication-Results: exim-smtp-bb7b48ccf-bhj42;
- auth=pass smtp.auth=s.mavlenkov@mail.ru
- smtp.mailfrom=s.mavlenkov@mail.ru
-X-Mailru-Src: smtp
-X-7564579A: 646B95376F6C166E
-X-77F55803: 4F1203BC0FB41BD9235A4BBBA87F04099EE742010E9F3824B53863A882582F5F182A05F538085040DD7066AFC150E9BF3DE06ABAFEAF67059B14334F8A2C379E053AF25F80988F92C54459E63A6ECED5
-X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE78736B27BC39BD580EA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637AC83A81C8FD4AD23D82A6BABE6F325AC2E85FA5F3EDFCBAA7353EFBB55337566E348064C9C6942FC14721A26F94ADBD8EF57F7AAB7118D6343087B29B3F3D53B8EEF46B7454FC60B9742502CCDD46D0D2FFDA4F57982C5F4F6B57BC7E64490611E7FA7ABCAF51C92176DF2183F8FC7C0EF2A066DDA19BA868941B15DA834481F9449624AB7ADAF372E808ACE2090B5E14AD6D5ED66289B5259CC434672EE63711DD303D21008E298D5E8D9A59859A8B6B372FE9A2E580EFC725E5C173C3A84C360781E301B93023135872C767BF85DA2F004C90652538430E4A6367B16DE6309
-X-C1DE0DAB: 0D63561A33F958A5C8F76BCC094910A95002B1117B3ED6965073D4283ED2722A54BB1175C6E7DD94C21EFC0AA0C58C2ABFBD89AD4F5B216C1E618B5D5F965AFDBA2F0AEB80054583B2D1C9E48B6DC60AE2A7E19323554B122E763F503762DF5077CE9183022092A84EAF44D9B582CE87C8A4C02DF684249C2E763F503762DF50F2237FE565727C05
-X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34C77DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D65951D72FC93A92821036E0D1EDBD27E7C17C811B5D682F3A6CE1E71E4CC24B535C99E4891C1A872518B8341EE9D5BE9A0AD9B863CF45896C605A008DE6DC61116F33D224BD58467DF052EE4E5D9E54FDA4F44A2BDFCEC9DBD838705C4085B645248947CB5EE6AA4F0FCFECA0A3B40025F483DB18EBE73F7D69
-X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWIuxt1fBp6zPOphDQ8QPJMA=
-X-Mailru-Sender: 689FA8AB762F73937C9FA53A4753B3139FFA5C3387BC6E82713FC042F0304CAF88B04C55F82883C3F3CDC8BC78C4DE7BDA68109F586B92E9CCFD498835386E8A2DDEA15287B001569AA14EBBF425EE34BC7555A253F5B2000D4ABDE8C577C2ED
-X-Mras: Ok
-X-Mailman-Approved-At: Wed, 16 Dec 2026 18:07:31 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|IA0PR11MB7791:EE_
+X-MS-Office365-Filtering-Correlation-Id: ace33062-d594-4755-0700-08df5ba1be80
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|1800799024|366016|4143699003|56012099006|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261022115727099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: JplnFIxfnSw1oWMzemIdAs8vTFFQrrfC6Z6f6V8+y5g/qaDAPvovQ58YZeV5UJZ1wiGFhlOtUDQarS4OKgTnEURe2YRBztCphG0afJo3rdzzXE/fexRhG1BGPNFjiA95z3o2jCFNeiOwlVniYcMEA1QtuU6RPDNdFFKZvfnmWFh5ydI12tT2zQGT01e1PthqbsM3TQeMINlw+tbGEoAIOh10Q0YfoBuDRBPbD2K+CbTX16gwoe+khZEPa0XCF/KoWVkgwM/JYOxvsKeb+2Jhhol/MXQfKmFWkE4+sHrrZbfh0OVi6MsrDUFIb7N9TvPa2GS3oqFhhw7hwX6cGJpbXkqVBVj6q3gBjKi0ou21/9sjg8CqZYWLDyBOyw7CBe5WpXMIPjZzssgtdfK76Fdskz0ZoEqOHgHxHBuPXV5HsRVZPfx3lADQN4OYlTZrIpYMUVlQtqIjrl5LmzeKrryqvSG0DMx4ga7LAC1ug1SguFHSDIlKDqSSwMVU4igbTDqSPfF/q0thQ90HwkCammRywhB/H06tQ4krRig2i3E0D5ZzBp9KzBkgc3xIKQkorUAeQe1p4MD5+C/jNIIiJsIf6BKVeu8yBSx2/3020t+NCjVWZJpxhgHfzOcXHblg0ZPh
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:FT1PR11MB960200.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(4143699003)(56012099006)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261022115727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RGJmQVhDVWpVRkEzU21OcnN3RGxiV0VuVWkxVkdmWVF1S1dhS3l5RlArejh6?=
+ =?utf-8?B?V2RWN0cwc0xJdS9yV2hHTDE1TjZPMmtudVJVUDZ3Yjg4YWc5L3prSW8wZlQ4?=
+ =?utf-8?B?YU5IZ25aV1UvQ09VUldCQVpZSm93VGxjcm8wS0ZUZ3l2QUs3S1VoUlk4ZGQv?=
+ =?utf-8?B?L0FqcDBWTStnTkNQQ2ZXZkdvZUNDZUFxazdCYU5rRFJibERNWFpPL093L0pH?=
+ =?utf-8?B?ZTB5MmZZVXNxcHcvWDhFdHE0M1V3aUdnNFp1Rmt6Q0kvaDdQK2N3cFl2NjFn?=
+ =?utf-8?B?eCtheE8yV0lCTDMwU0hrTC8vYzUyRWZKTm5EaFNqZFd1ZTFCd1lmcGc0aVZC?=
+ =?utf-8?B?MytJSVV4OUlWYkF1SzlWbFZnV2cwUlBFY1daYVM0ZUJDbENSZGkrZGVQamtF?=
+ =?utf-8?B?ckdBNVpkVkljYlVZS1NDRjhsd0tlRkNHd0MvL2h6R3Y1M3lJc0hxK0NxcW5y?=
+ =?utf-8?B?WHBEellRbU1OaWZKT1VhZGx4T3lneU93SGRWbjNRZ0Z6K3hWVFlhSEV1dDMw?=
+ =?utf-8?B?ZVRiWlJFQmVtVStpdUwvQTQ3cWtYVmhkQlpTSEtTY3JHUy9udUJoQmFrcUFh?=
+ =?utf-8?B?R1lFb0dQMkpndnJXV3MyV3N3TENwM2l3Qy9xcTFmcStYaFBIWnRkRE9BdXJo?=
+ =?utf-8?B?eVpFVUpaWE1JMVhtSDBjRGRDR1FKUmdUZDVZd29KbUhXMHFwYjlINitNM0w1?=
+ =?utf-8?B?TW1sdjMwcTNWaC9XaG9XMjU0bDk0cW5FTjNzNjAzVXVrY1dBNHJxR1M4ODdX?=
+ =?utf-8?B?Z0xJUDF4Sm9GakhabWQ3T2pDeFB2M0lpQzE3ZWZMNTBjSnIzV1czdGIxOXhZ?=
+ =?utf-8?B?bytoR0dLcWFxOENRWmg5Q2VCRTRFbC9JbHFNMFNteWxTcW4yUGJzaitrZEpk?=
+ =?utf-8?B?MXdXaWQ3OWpFZDdFZVZab1p3WjdqeHIxY2pCVWYvQU9YZWNDT005OTJKRmRJ?=
+ =?utf-8?B?dStDcTZvUEdUTUNCTER3QjczVE52aEEyQSt4NnZlN3Jwejh1bEVGcjFpb1Rs?=
+ =?utf-8?B?cUFLY3JPdFVvb3dHd1dSdTBzRVJTZ1gwTFRscFlGUFJGVnBtQTBBcENtSldq?=
+ =?utf-8?B?L1F6SGZEQnY0V2JWTHg4ck5OU296cmhNcFJmYXVNb1QrUWNlNXVJU0VzTEJJ?=
+ =?utf-8?B?Q0Y4OVpKM0YxaDlzZHpTd3E2L3F0Z2ErWjU5cXN3U1hweHB2Y0xFeTFDQTZO?=
+ =?utf-8?B?SVlvTEFYT012bUpueU0wYWJRRzA3WXRLUldSdTk0RXpNZHRsL0xzR04yUjJO?=
+ =?utf-8?B?WFJ1L3JTbSt0YjZWU3dYV0loUXZuc3VVUWlFdzBBQ1JiRU40aEdZZXAybHhu?=
+ =?utf-8?B?YkFucW9kY2JCSTN0NDRxMUszNTVCazZMcXBVejNJSzl1Nms5dnlxSXZCUTd3?=
+ =?utf-8?B?eGUyT1pqbUJtV2hjN1FObE0yUXBHR1Z4SDVGbDEyb1lDNjVIbVJQdjYzTGF4?=
+ =?utf-8?B?NWgvdEVLMjB1ZTRWWEpEcDdvbU5jRU1jOWZPZUpodXJndVpHTFU4elVJYVZq?=
+ =?utf-8?B?OG1EU2o5M0xQREkwbkNEeUsvVVhXekNSTXlEYURGU2gyTTROK2V6SG56d05Y?=
+ =?utf-8?B?TW1zcThGZTVUci9nVzVMWURENExtdythQ09LOTlteDJIa1JUSDNaQml0a0I5?=
+ =?utf-8?B?dGIxanM4YW52aEpPY1RFblhoazJIeW5JOGduZ05KSHIwdGtYZ291SnE1MUxp?=
+ =?utf-8?B?SHRPRzlsbElTR05Sd0h6MFNXaDhjS2xvOVVnNGUzWWJRZGtDaDBEOVlQdDgy?=
+ =?utf-8?B?T2hUZy9ndlNPZ1E2Ty9MYU1TTDBjbkJiYjYzd1E4WjkraEdzdHkwWHR6aE44?=
+ =?utf-8?B?b2ZZa0h0Z2dyNmViaXdSSFV3cnpKZ1c0VnJ3VCtXZFd2b3JKaVRXRzR1SjMx?=
+ =?utf-8?B?bkJRZllvRGNuSjVzRVlUa0lsaVptZTlDSC9HL3A4VysrdkJHdjBtNDZNVE5O?=
+ =?utf-8?B?b2JYWE9jTGM5bTQ5cHM0QW8rbXQ4WWlQN0Q1eDI3YW1UdEZyUlNFM1AvWXdm?=
+ =?utf-8?B?amRIRGxFNkJJaURHck9UMUZhZlJTVnY5bEFhVkxqSmlISUlzakRvcXRtc2hW?=
+ =?utf-8?B?Z1lHTEhiL01VRjlWTzVzQXpjK0xTN09jaGwrMlppSXNaOVo4Nk9nODg2YnJi?=
+ =?utf-8?B?OWZGVnNlSFlrMzFwbW5aZDRBWlM0cHhSY1JONEJ4ci9lWGp3elF2bU53ejlL?=
+ =?utf-8?B?UHRMdFNFUGdCNUlLU1BXU1B4UzRKbnYySHUreDFMSlFDZnU0QWhXSThuVUNz?=
+ =?utf-8?B?aVZRZ1EzSjUySTZZUFlGSXZaWkhseXZrNTRPSENMa0NhSFlJWEw4T0F4VTBr?=
+ =?utf-8?B?UGQxQ0ZqUUg4cUh3YXpmMXkvcHhmM1liUWpYK0xVSC9LTmZ1OG55UT09?=
+X-Exchange-RoutingPolicyChecked: cXYGP1awbsplni6XaOMRNkK/DTsRqZbrKJEMk8a4rikuyj0/46huPSWtVDwpVGJLbxcWY2BPDRxIZ4u6EAyFYMbssPxjxFTLYNnz9g+Mzqfjbp/ogWzj4e3YkhAN2GZZ5Qq+PCbDJOxzM4CMnOxGBq26nquXCl6SvKmsglM0zz/nMmbxob36386qrflwkV5PMGasPx2nyEi518yC5dHL7k4SkoCrRsmmL2oCzBxR+xMMp+nxIxY5Cem3Tb3JmUOjTGtCkFkvfMxxRD0sX9zu58YF6rua+FLKikbl7+L6KXEjpZHSeFnE+eTSu00BdhgGHTplqWPuiduD7mfrjhpa9Q==
+X-MS-Exchange-CrossTenant-Network-Message-Id: ace33062-d594-4755-0700-08df5ba1be80
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:23:55.6833 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vhSmPBuKw/Tw8/QHGnrUB5UXg4OIJo4Wt/WLYBgnhmTc1e3qezCAyWTTQM20FVxEJdVAzhq0lJGn2mLNZ5yc2A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR11MB7791
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,117 +162,131 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When disabling pattern training after successful link training the
-CH7511 bridge incorrectly clears the DPCD link status bits: not only
-INTERLANE_ALIGN_DONE, but also the per-lane CR_DONE, CHANNEL_EQ_DONE
-and SYMBOL_LOCKED bits. This is interpreted as a link failure when
-rechecking the link status and triggers an endless loop of retraining
-sequences.
 
-Add a quirk to skip the link status check for sinks with unreliable
-link status reporting. The quirk is matched on the Chrontel IEEE OUI
-(F0:02:2B) and the device ID "CH7511" on any platform.
+On 10-12-2026 13:05, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] drm/xe/hwmon: hwmon_lock held across 20s wait_for_fw() on CRI
+>    pwm read
+> - [Medium] drm/xe/hwmon: commit message contradicts diff on SKU and fan
+>    count checks
+> - [Medium] drm/xe/hwmon: fan-control paths ungated on fanless CRI SKUs
+> --
+>
+> commit 85208785b66816e1b171028dcf14461f8c8c267e
+> Author: Karthik Poosa <karthik.poosa@intel.com>
+>
+> drm/xe/hwmon: Enable fan support for CRI
+>
+> This commit enables fan and fan control support for Crescent Island (CRI)
+> by setting has_fan and has_fan_control on cri_desc, adding the CRI fan 3
+> speed register, and routing CRI PWM reads through PMT.
+>
+>> Replace the explicit workstation SKU device ID check with a fan count
+>> check, as only workstation SKUs are expected to report a fan count.
+> [Severity: Medium]
+> Does this sentence match the diff?  No workstation SKU device ID check is
+> removed and no fan count check is added or changed by this patch
+> (xe_hwmon_get_fan_enable_mask() already queried FSC_READ_NUM_FANS before
+> this commit, and cri_desc sets has_fan and has_fan_control
+> unconditionally).
+>
+> [ ... ]
 
-Tested on Ivy Bridge (HD Graphics 2500, device 0152) with a CH7511
-DP-to-HDMI adapter on v7.3, v7.4-rc2 and v7.4-rc7.
+This shall be removed. Those changes were part of previous version of 
+this patch in fan control patch series, which was moved out
 
-Fixes: 3b3be899fc81 ("drm/i915/dp: Recheck link state after modeset")
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15744
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15994
-Co-developed-by: Patrik Jakobsson <pjakobsson@suse.de>
-Signed-off-by: Patrik Jakobsson <pjakobsson@suse.de>
-Signed-off-by: bitey <s.mavlenkov@mail.ru>
----
- .../drm/i915/display/intel_dp_link_training.c   | 12 ++++++++++++
- drivers/gpu/drm/i915/display/intel_quirks.c     | 17 +++++++++++++++++
- drivers/gpu/drm/i915/display/intel_quirks.h     |  1 +
- 3 files changed, 30 insertions(+)
+https://patchwork.freedesktop.org/patch/772338/?series=179435&rev=1
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 1efc78b..a88f2e8 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -43,6 +43,7 @@
- #include "intel_hotplug.h"
- #include "intel_modeset_lock.h"
- #include "intel_panel.h"
-+#include "intel_quirks.h"
- #include "intel_psr.h"
- 
- /**
-@@ -2529,6 +2530,17 @@ intel_dp_needs_link_retrain(struct intel_dp *intel_dp)
- 	if (link_recovery_autoretrain_pending(link_training))
- 		return true;
- 
-+	/*
-+	 * The Chrontel CH7511 DP-to-LVDS bridge does not maintain the DPCD
-+	 * link status fields after the training pattern is disabled: the
-+	 * interlane alignment and per-lane status bits all read back as zero
-+	 * even though the link is up. Skip the link status check for such
-+	 * sinks, otherwise the bogus status triggers an endless retrain
-+	 * loop.
-+	 */
-+	if (intel_has_dpcd_quirk(intel_dp, QUIRK_DP_LINK_STATUS_UNRELIABLE))
-+		return false;
-+
- 	/* Retrain if link not ok */
- 	return !intel_dp_link_ok(intel_dp, link_status) &&
- 		!intel_psr_link_ok(intel_dp);
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-index e619b4a..ee03aa6 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -108,6 +108,14 @@ static void quirk_enable_dpcd_backlight(struct intel_dp *intel_dp, unsigned long
- 	drm_info(display->drm, "Applying Enable DPCD Backlight quirk\n");
- }
- 
-+static void quirk_dp_link_status_unreliable(struct intel_dp *intel_dp, unsigned long *mask)
-+{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+
-+	intel_set_dpcd_quirk(mask, QUIRK_DP_LINK_STATUS_UNRELIABLE);
-+	drm_info_once(display->drm, "Applying DP link status unreliable quirk (Chrontel CH7511)\n");
-+}
-+
- /*
-  * VBT on some machines defaults the eDP pipe joiner to disabled even though
-  * the panel requires it to achieve its native mode, so allow it regardless.
-@@ -327,6 +335,15 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
- 		.sink_oui = SINK_OUI(0x38, 0xec, 0x11),
- 		.hook = quirk_enable_dpcd_backlight,
- 	},
-+	/* Chrontel CH7511 DP-to-LVDS bridge */
-+	{
-+		.device = DEVICE_ID_ANY,
-+		.subsystem_vendor = PCI_ANY_ID,
-+		.subsystem_device = PCI_ANY_ID,
-+		.sink_oui = SINK_OUI(0x2b, 0x02, 0xf0),
-+		.sink_device_id = SINK_DEVICE_ID('C', 'H', '7', '5', '1', '1'),
-+		.hook = quirk_dp_link_status_unreliable,
-+	},
- };
- 
- void intel_init_quirks(struct intel_display *display)
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-index c64d0fc..8569e19 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.h
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-@@ -25,6 +25,7 @@ enum intel_quirk_id {
- 	QUIRK_DISABLE_PSR2,
- 	QUIRK_ENABLE_DPCD_BACKLIGHT,
- 	QUIRK_ALLOW_EDP_JOINER,
-+	QUIRK_DP_LINK_STATUS_UNRELIABLE,
- };
- 
- void intel_init_quirks(struct intel_display *display);
--- 
-2.56.1
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+>> index 5416eba404a6a..e1e150a66c34b 100644
+>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> [ ... ]
+>
+>> @@ -2631,7 +2632,8 @@ static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *
+>>   
+>>   	lockdep_assert_held(&hwmon->hwmon_lock);
+>>   
+>> -	if (hwmon->xe->info.platform != XE_BATTLEMAGE)
+>> +	if (!(hwmon->xe->info.platform == XE_BATTLEMAGE ||
+>> +	      hwmon->xe->info.platform == XE_CRESCENTISLAND))
+>>   		return -EOPNOTSUPP;
+>>   
+>>   	ret = xe_vsec_get_guid(hwmon->xe, &guid);
+> [ ... ]
+>
+>> @@ -2682,6 +2684,7 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+>>   	case hwmon_pwm_input:
+>>   		switch (hwmon->xe->info.platform) {
+>>   		case XE_BATTLEMAGE:
+>> +		case XE_CRESCENTISLAND:
+>>   			if (fi->pwm_enable_mode == XE_FAN_PWM_UNINITIALIZED)
+>>   				ret = -ENODATA;
+>>   			else
+> [Severity: High]
+> Can reading pwm[1-3] on CRI hold hwmon->hwmon_lock for up to 20 seconds?
+>
+> Unlike Battlemage, xe_pmt_telem_read() -> wait_for_fw() on
+> XE_CRESCENTISLAND sleeps in msleep() for up to 20 seconds waiting for
+> xe_sysctrl_is_oobmsm_fw_ready(), which happens while XE_LB_FW_OCODE is
+> loading after resume or whenever that firmware failed to load.  Because
+> pwm[1-3] is world-readable, an unprivileged user can stall all other hwmon
+> accesses and block xe_hwmon_suspend() during system suspend or D3cold
+> transitions.
+>
+> In addition, when wait_for_fw() times out or is interrupted,
+> xe_pmt_telem_read() returns -ENODATA, which xe_hwmon_pwm_read() misreports
+> as fan control mode not established.  Since xe_hwmon_get_pwm_from_pmt()
+> touches no hwmon_lock-protected fields, hwmon->hwmon_lock can be dropped
+> after checking fi->pwm_enable_mode and before calling into PMT.
 
+BTW, 20 seconds time wait will be only during first time load with which 
+is expected
+
+https://patchwork.freedesktop.org/patch/781049/?series=181861&rev=1
+
+I shall this though :
+
+Since xe_hwmon_get_pwm_from_pmt()
+touches no hwmon_lock-protected fields, hwmon->hwmon_lock can be dropped
+after checking fi->pwm_enable_mode and before calling into PMT.
+
+>> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+>> index 9622d7e5ff1c5..d6b575861ec3d 100644
+>> --- a/drivers/gpu/drm/xe/xe_pci.c
+>> +++ b/drivers/gpu/drm/xe/xe_pci.c
+>> @@ -492,6 +492,8 @@ static const struct xe_device_desc cri_desc = {
+>>   	.has_device_uid = true,
+>>   	.has_driver_cper = true,
+>>   	.has_drm_ras = true,
+>> +	.has_fan = true,
+>> +	.has_fan_control = true,
+>>   	.has_flat_ccs = false,
+>>   	.has_gsc_nvm = 1,
+>>   	.has_i2c = true,
+> [Severity: Medium]
+> Should fan-control paths check hwmon->fan_enable_mask instead of relying
+> only on has_fan_control for fanless CRI SKUs?
+> Unconditionally enabling has_fan_control on cri_desc causes
+> xe_device_sysfs_init() to expose tjmax_fan_control_enable on fanless
+> non-workstation CRI SKUs where FSC_READ_NUM_FANS reports zero fans.  It
+> also makes xe_hwmon_get_preregistration_info() call
+> xe_hwmon_read_fan_control_info() and log a spurious "Fan control tables
+> are not available" warning on every boot.
+> xe_hwmon_register() and xe_hwmon_suspend()/xe_hwmon_resume() likewise
+> check only has_fan_control, so fanless SKUs run 1 Hz fan_post_lb_work
+> polling even though __xe_late_bind_fw_init() skips loading fan-control
+> firmware when num_fans is 0, and issue FSC_READ_TJMAX_FAN_CONTROL_MODE
+> mailbox commands on every suspend, D3cold, and FLR transition.
+we shall set has_fan_control only if FSC_READ_NUM_FANS mask is !=0
+>
