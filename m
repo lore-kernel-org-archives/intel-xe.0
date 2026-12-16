@@ -2,50 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090ED606A321
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1953A606A324
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XAyWbt7C
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0QxLEfA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B7E201124A9;
-	Wed, 16 Dec 2026 07:54:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CC1A81124AF;
+	Wed, 16 Dec 2026 07:54:40 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E4DAD10E7C3;
- Wed, 16 Dec 2026 07:54:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9BDC11249D;
+ Wed, 16 Dec 2026 07:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797407670; x=1828943670;
+ t=1797407674; x=1828943674;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Lw5f3EjjA4IZ79GwdKQL1N6IUk4tfyDvD/vCLqLRAKc=;
- b=XAyWbt7CUAlRyrYnuGpCZwL4oiqMO8ewJ2G7vRpZoXRXtRUr0OKuSzgC
- fHsD8INq3MEdsJ9aEQTQ1v/SvfokudSolta56cJzr49RSs6CrFBWOWyOv
- sUH7qhJtjDpgTfiDVHpJgGrSLkg6Z/P2VOq5rcb2AyTHsTeD1xQQt94XO
- GwEAaewK5Hgw7CgQhA/ZWEfQ5Qfr39+iaEqi2OU3s05kx2tHMoFIukmKi
- L6Em9/6vP6/vPU1DloVzXsBLzwn6TiyoCtuGuvQl2r8taCNBvbN1MNBt0
- X8QFPqikYBnFnLgM0hImRsAQ2Erd6qcQS9RwnQgK9vS1WrYYqjJLLXCP7 A==;
-X-CSE-ConnectionGUID: t8CMW/gxRGS+dgw2su6xCA==
-X-CSE-MsgGUID: sao0/Gg4RtSHaxBPwc3nfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6505862"
+ bh=pf5aNcl4McjLpT715ypNqKTUiJRkG7pQWrPJN8JSTxg=;
+ b=M0QxLEfA8ZK79b0cIuS7XFZjUtdwMio41V9RLWTUEcxYluXbaNpRXBpU
+ 0F6j4zazZYZPSynUtkdnbxSkr/2KSxJEDn/QH/qCKngRQ86Hppi0ykwiQ
+ t6+/ucO+C5+CwJdyWmNVDJxjbhRT2SHPabElI9loy7PlLPBKwta3MqGik
+ aulqvqqZUbNKX0lGuaHPHhYbEhnn+05MYJJ8Ja+JDXu/zJA0IktMzQxQe
+ TR3Zdxph0xQXWyIX+EV7kPG4r5QSEmP8t+jOcMVKzCseTJqbvN+YvwnBS
+ tP/3rurGi6RA8i9XNIGER1t5Ox9QiFDl2Qu3MzivYyU+ECBuWQQWM88Mf A==;
+X-CSE-ConnectionGUID: x69OQqgDTyCTwj5+IpS2TQ==
+X-CSE-MsgGUID: OStJeNYpRamkIqtLNOo4dQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6505866"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6505862"
+   d="scan'208";a="6505866"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 23:54:30 -0800
-X-CSE-ConnectionGUID: vvVG09FJS0G+YeOnAVFBKA==
-X-CSE-MsgGUID: l9Pvf7X4T5mxLWde74HCJQ==
+ 15 Dec 2026 23:54:32 -0800
+X-CSE-ConnectionGUID: U75YxmAjQGejfsYfyqsamw==
+X-CSE-MsgGUID: mna/erN7Q5KcXJn0YiNePA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17477558"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17477575"
 Received: from mgolanimitul-x299-ud4-pro.iind.intel.com ([10.190.239.114])
- by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 23:54:29 -0800
+ by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 23:54:32 -0800
 From: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	intel-xe@lists.freedesktop.org
-Subject: [RFC v1 1/6] drm/i915/vrr: Program transcoder VRR registers only from
- the joiner primary
-Date: Wed, 16 Dec 2026 13:15:38 +0530
-Message-ID: <20261216074543.2320876-2-mitulkumar.ajitkumar.golani@intel.com>
+Subject: [RFC v1 3/6] drm/i915/display: Use MMIO commits for VRR with joiner
+Date: Wed, 16 Dec 2026 13:15:40 +0530
+Message-ID: <20261216074543.2320876-4-mitulkumar.ajitkumar.golani@intel.com>
 X-Mailer: git-send-email 2.48.1
 In-Reply-To: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
 References: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
@@ -65,66 +64,46 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All pipes of a joined set share the primary's cpu_transcoder, and their
-crtc states carry identical vrr.* values copied from the primary. The
-commit path however runs once per pipe, so the transcoder gets
-programmed by intel_vrr_set_transcoder_timings(), intel_vrr_enable()
-and intel_vrr_disable() once for every joined pipe.
+With VRR the armed registers of all joined pipes are latched by the
+single TRANS_PUSH on the shared transcoder, so the push must only be
+sent after every joined pipe has written its armed registers.
 
-Skip the transcoder programming on joiner secondaries, as is already
-done for PSR2_MAN_TRK_CTL. The checks live inside the helpers rather
-than at the call sites so that the per-pipe bookkeeping around them,
-e.g. intel_crtc_update_active_timings(), still runs for every pipe.
+With DSB commits every joined pipe runs its own DSB asynchronously, and
+nothing orders the secondaries' register writes against the primary's
+push. With MMIO commits skl_commit_modeset_enables() updates the pipes
+one after another in reverse pipe order, so the joiner primary (the
+lowest pipe of the set) is updated last.
 
-intel_vrr_get_config() and intel_vrr_is_push_sent() are only reading the
-shared transcoder and remain valid for secondaries, so leave them alone.
+Use MMIO commits when VRR is enabled with the joiner until the joined
+pipes' DSBs can be properly ordered.
 
-No functional change without the joiner. With the joiner VRR is not yet
-enabled, so this only drops redundant writes of identical values.
+No functional change yet as VRR is not enabled with the joiner.
 
 Signed-off-by: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_vrr.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/i915/display/intel_display.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index e59345bd1d337..d7267d7b722f8 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.c
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -674,6 +674,9 @@ void intel_vrr_set_transcoder_timings(const struct intel_crtc_state *crtc_state)
- 	if (!HAS_VRR(display))
- 		return;
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 2e6b0a7de5bbb..7447f5cf89e14 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -7521,6 +7521,10 @@ intel_atomic_commit_type(struct intel_atomic_state *state,
+ 	if (new_crtc_state->do_async_flip)
+ 		return INTEL_COMMIT_MMIO;
  
-+	if (intel_crtc_is_joiner_secondary(crtc_state))
-+		return;
++	/* TODO order the joined pipes' DSBs so that the primary pushes last */
++	if (new_crtc_state->joiner_pipes && new_crtc_state->vrr.enable)
++		return INTEL_COMMIT_MMIO;
 +
- 	/*
- 	 * Bspec says:
- 	 * "(note: VRR needs to be programmed after
-@@ -1005,6 +1008,9 @@ void intel_vrr_enable(const struct intel_crtc_state *crtc_state)
- 	if (!crtc_state->vrr.enable)
- 		return;
- 
-+	if (intel_crtc_is_joiner_secondary(crtc_state))
-+		return;
-+
- 	intel_vrr_set_vrr_timings(crtc_state);
- 	intel_vrr_enable_dc_balancing(crtc_state);
- 
-@@ -1019,6 +1025,9 @@ void intel_vrr_disable(const struct intel_crtc_state *old_crtc_state)
- 	if (!old_crtc_state->vrr.enable)
- 		return;
- 
-+	if (intel_crtc_is_joiner_secondary(old_crtc_state))
-+		return;
-+
- 	if (!intel_vrr_always_use_vrr_tg(display))
- 		intel_vrr_tg_disable(old_crtc_state);
- 
+ 	/* TODO handle VRR with flip queue */
+ 	if (intel_flipq_supported(display) &&
+ 	    !new_crtc_state->vrr.enable &&
 -- 
 2.48.1
 
