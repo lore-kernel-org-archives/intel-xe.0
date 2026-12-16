@@ -2,45 +2,153 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC91606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 14:02:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6BE60A2609
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 14:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnR+Zuv2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VWV9u0XA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9594C11293B;
-	Wed, 16 Dec 2026 14:02:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8FCA1112943
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 14:02:15 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 798E1436F0;
- Wed, 16 Dec 2026 14:02:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B8A1F00936;
- Wed, 16 Dec 2026 14:02:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797429735;
- bh=Ca1a8wz8iRg4yRGcJlotqo1vq0giKV+9uEE0XVR0Q3g=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=FnR+Zuv2BEWRx1kIsmQuI5fc97fTNxzdnkpkdnFMCUbLTA02vY0o5d6Vm/1VRuTjO
- sjVELyLwItQrdyGxmtbZ1cUgYnI9B3Malt6Ug9U/L2ko9eFwESn58/RWnXnl9wmztg
- msg7oYActDXkjwFadbmz0KbptC5wYanK3zzrQrANVpe4LbTEqP1F0R96ZqH0dPDCdA
- MlXzcXAlnizKUP/VSmyhPhuMZloSOl7hKkfcGAi5L5IjEx14/VG3DQtXDY6e/c0e9F
- 0E7VQckshIms+0A3+w9qxgL7t0RkX6KdTzSaPeB4yTgW61pstBnAPSiCEAEKsR1ISU
- SMyuGuQfU2jew==
-Message-ID: <sashiko-outbox-273145@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC 11/15] drm/xe/guc: Register VF-accessible registers for
- error capture
-To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216133426.526063-28-satyanarayana.k.v.p@intel.com>
-References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
- <20261216133426.526063-28-satyanarayana.k.v.p@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A37BA11294C;
+	Wed, 16 Dec 2026 14:05:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0DBC211294C
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 14:05:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797429944; x=1828965944;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=M9x5CXZ8alerzBe6VV875bGDS8rp+yeNIXjkUQ1+3WU=;
+ b=VWV9u0XA0lkXKTyQXnYvzdDuc3zmC+8VfEQnkmBP5ZCiyZQ9TYyWoPuU
+ NL4wVVYdkfHwSyVj7AnWEZnXlP/J3L19dj211BfaPbPTOUy6P8alyDgB9
+ 4MnDssDcWisJYEidC2UwwS8cVaqx9rsiu5IdTq1DJ6anFQtefjEx2/DYy
+ hSrZPx9VADN5goR8EW7Bh3xQTjoQ2TiapYZzVotA8RpQfT3kph5aR747U
+ KgN/gpy7G5ycgULthKd1CAfbvzMCvYsg9tCGCzSb9JM6sxMfCUrhryE8Y
+ EI1C80MYyTebRfw1BIM59luVK2qZpBHKSzn+OjhKiprnW1TEpvGLzSz36 g==;
+X-CSE-ConnectionGUID: HY5OPQeSSC6skm+YSBO77g==
+X-CSE-MsgGUID: ZWwX+Lo8RHeYDHF+g2+VAQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6557571"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6557571"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 06:05:42 -0800
+X-CSE-ConnectionGUID: z1h1llD5RrKOMHP9NCqpqA==
+X-CSE-MsgGUID: 0g5Gt5bOSOmIK6a+HLdAHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="8878139"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 06:05:41 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 06:05:40 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 06:05:40 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.23) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 06:05:40 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d6C5htU89b6c0xt8bdGC49f3rBwx5wexgtNAX6QKn2pj0kGIE2LqXq80FkCyLW88ssztgjL6wGRVrlsSWW/tdd2+qGTgETmdaLqo5Ahc5FcqOO5MO4xSTKNbowowRns4VNEXo76gAmqA2bzH5ZhHAGK0EGpwnrakiE6vLfgIHL9W3toKTThC00t6RDo5/FDHPGBa7Ey6/PGiYhhQ0QuXYiZvF5evfnQuNqQYjJbf9GBGxPE5iekHwLK1Ff3RqNpPmRkAuHKRXls78+NSryMhl6jzu/MLaqQosJymQnKMHjFyflcejczPEGO/cVTaN5Yv+X8Oh14WMgl95R/YyDY5tw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=M9x5CXZ8alerzBe6VV875bGDS8rp+yeNIXjkUQ1+3WU=;
+ b=uywwKV+5B38lbFCLDG3vsG4F4uzv/QgCu+k+SraaS7FreH/CBtQ3dLS2kp2tlfJN920OXc0gvfO60RpaUzeRgrDZmhkyMh12b0TBJJnM/hxXOEcZRPZtYYChCpulQ0B4/142c5SE7AsGSZ8B6HF0as3R/6SA6BCV0uTvmx1UYEBoDJjcG+uLgGHUCBzvBDwAjRLDEgxZcUwNFxdW53w/OK274jxxzpWGCX4gy8e+Wc9yZ1nxgZIGu5kSnd08XHi8JTCo7XAFl1nxYiRDRuwkqV4c7S+GdXu9OWRdzbh5ew6/3riG9O8cRIRzFDFWPaFcKIgI1OfJnCmGXlvnY2AcwA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
+ LVWPR11MB9905.namprd11.prod.outlook.com (2603:10b6:408:3be::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Wed, 16 Dec
+ 2026 14:05:37 +0000
+Received: from DS7PR11MB5990.namprd11.prod.outlook.com
+ ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
+ ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 14:05:36 +0000
+Date: Wed, 16 Dec 2026 09:05:33 -0500
+From: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Ryan Neph <ryanneph@google.com>
+CC: <intel-xe@lists.freedesktop.org>, Matthew Brost <matthew.brost@intel.com>, 
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Zhanjun Dong <zhanjun.dong@intel.com>, John Harrison
+ <John.C.Harrison@intel.com>, Julia Filipchuk <julia.filipchuk@intel.com>,
+ Ashutosh Dixit <ashutosh.dixit@intel.com>, <fnu.vishwanatha@intel.com>
+Subject: Re: [PATCH 1/3] drm/xe/guc: Fix chunk boundary overrun in crash dump
+ check
+Message-ID: <ayKarfx5P4FcpdoB@intel.com>
+References: <20261215-guc_log_chunk_size-v1-0-5e9ee67f0db0@google.com>
+ <20261215-guc_log_chunk_size-v1-1-5e9ee67f0db0@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-guc_log_chunk_size-v1-1-5e9ee67f0db0@google.com>
+X-ClientProxiedBy: SJ0PR13CA0087.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c4::32) To DS7PR11MB5990.namprd11.prod.outlook.com
+ (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:02:14 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|LVWPR11MB9905:EE_
+X-MS-Office365-Filtering-Correlation-Id: 572c5ca2-8fd7-421b-fbe9-08df5b7da86f
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|376014|366016|23010399003|22082099003|18002099003|10067099003|261009223027099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261026140227099003|261022075727099003|261021123027099003|261022105027099003|6133799003|4143699003|11063799006|261026121527099003|3023799007;
+X-Microsoft-Antispam-Message-Info: DWWOS9bLaF4anY2TchVK3gZlFYgEwUsvI/Y8vg8Wa64SWmohZl/NvdWKvbvd3OYeOb3Q+YDndpwj/nUmz5BXN1KBQZIACKidnmrb1582VkiGfon6M+grordAfCMHhelqLXb6nmmK1fppYOy0SXnBBIqyRMxCrbUvQSAoV5D3oH03jxdmna+GzgphZ5gsfm+ryqWfzYJatfKwMkDnVYd1ny9ztFHt3VYdEqOZU7ShI02coSPrzGJ/t+7psa8ZW1/Vd97HgxljDrFAj7N0smKNAZZGNt5yuGF3StG+JWscfWEsGU6EcIpOVpZmyfo68m6Na37wYYGb6MNQZRSxsiwLF6KM05jljp3qeJnoY7DvKnoqEJ4TiT2fyQgex2UL+mjiCypDbJrBgkGO3ThnZQ1xfpKfe28tbmX+ikFYVwtfOLqe/jV3XXaotWe+UxQNOgXrFf2CJ7xo++bUZG64a9W/p/UQIhT3reh3iDfGXciSOXCDbgrl+nAC3SZUQvq3zlcBmNNFL3bRP7YMLa7eKf+QmXM0Mu8tl2TaiHF6kVO5KvedMD3yE6KCwZr06YlwXUtoPpCSxXU54kdsKqMVemNpx4VBEnbf/uKA0eLYbOXUz5Bdb+MHWctc9EZnlL5mG8IGxtIUV/ggkcJPz+uY7v3OTJoaafkfBIqqd55MPDf8/JQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261009223027099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261026140227099003)(261022075727099003)(261021123027099003)(261022105027099003)(6133799003)(4143699003)(11063799006)(261026121527099003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?sbiGErbmVs9w4I8nFzwCGsPNRja7SyzWzxwQcUmhj1FAZhDrsFWrT6VnR0lY?=
+ =?us-ascii?Q?rXQ85B6pYb1IyW6wOn5xq5iP17n4pw3sANsT0F+z73uiVGE9JFqa31nl3Yr6?=
+ =?us-ascii?Q?E+VmAVVPLdw1Oh2CJjUtQzs4i0ilIMmB5y8EZAggA4wtRAICe5hQkn2UZ0qe?=
+ =?us-ascii?Q?56T5jA3EUsYHR3Fc6PXyzuvrWcZtm2L0Yo6gFyAzAZ5FMQElwYKYOEUynnAh?=
+ =?us-ascii?Q?EmZn0Umio5Cn1LeYKftwH76StiM71hoc/oFnV6gpKf2FXORVI2+u0yUJ7oud?=
+ =?us-ascii?Q?4qrfqLNPi2AAosg6mqp/ix2I79RTSLOBGLd6K680iIH2fh4IKSFShdmchC2t?=
+ =?us-ascii?Q?KbizHTHLPRewDg/liFFlSY+GXXhIVfFFad8IYtK0adg93WJaP7vpthQ0hh6/?=
+ =?us-ascii?Q?JfQ4ena/HuC3gFppwQtFDX+581XdUTrKzMTcOJS3/cm6IEqy/CFeeHn8lIFq?=
+ =?us-ascii?Q?Vv+HOcmhPjjnB4/Z9FvBrnWVjXaSE2spTr0pzH6LxQGoPMGVWhN17NxsBJAt?=
+ =?us-ascii?Q?PQWv1ZjlbXoB9pm0Iax3aVENvNdvr6ILdfltEWYwhBJX6ZaPfq/bJeFm3S9L?=
+ =?us-ascii?Q?/zgKFLdadDQudIgTlgdH80rC9mLSz1dnwQN+R3JpHkjES79BZ1ZjG61Mh9L7?=
+ =?us-ascii?Q?uD4HgFsHFizuybA0BapM4IDc9LAsi5Xvi2lTCtdIMRckymKwlVE/E5yPsm8v?=
+ =?us-ascii?Q?xPqS5l4e8J2BX1av7Z6floRjHWVgSGcJbbkVryRCvYzy8TnIiwz2bni70KeP?=
+ =?us-ascii?Q?BsvnXumZjvo0OV7iGPcHMYrD6CASlkjUFF9z1ocPyVdjgm9fBotbP9kT76pM?=
+ =?us-ascii?Q?A3oc6j95TPunTNnvc6mZQHDJMqG8eXEdpWwg+DCApSDQCpt68apOCoZ+bAGR?=
+ =?us-ascii?Q?rD+joXqfmSoL0f1fgNL/1mMS6L5Sb45U4w0D0J9M32G9ZgpYaJ5tBq69x01J?=
+ =?us-ascii?Q?sODx9Y3jUIeZfyzVOUpLPYPTn3cgjPGagcUenEmgAC1A01MIJf8FPCvipAUj?=
+ =?us-ascii?Q?zu+uKIhn5TsWSZUPXNSHbd59gFSH2grpd0Hm5XWktG+4sIh2ClZ03j9GAjYP?=
+ =?us-ascii?Q?DsbDu14+X4ZhbJs1dzuR1axMHKpxIN7CyTGF7vRlHxLvzlYkftz/qaBvUZIK?=
+ =?us-ascii?Q?YvaXgHzQ2H77Tq27j51QEGH9EqqNNapn4FPNalwBybUZblF8kRosyjt3DZ38?=
+ =?us-ascii?Q?HDCacKs54A3QO+l/6P3zxGg0TiLuuPMOtFintVgoHFZsLQd9gBMQb4S3fW4U?=
+ =?us-ascii?Q?MVpAteWIkvhmNdfSjJAkFbLViBLSHSnVhFHzqvc+CS/c2xMf/oyfh5TiK5IQ?=
+ =?us-ascii?Q?fHIaT5xGN2ULlw35q25w0JXWbMrBVlfJ52OLXviq7rKpazEbDk/AFX5QH1Zi?=
+ =?us-ascii?Q?ebdBvYTncGe1r6uSLIIF1qPypZQNkmh3MUPXkBfALWUgDTjyBjI1ZTXFKH7j?=
+ =?us-ascii?Q?YaeG3xJ/mwRLm2uG1GjbWxfEbM4AwSrR6e1sAV5wWmBjv8Eyv3huE5N6CxCO?=
+ =?us-ascii?Q?ZYqlXM/aHINMXsh8JWbur3Y/ecjdlMt6TvJ6wO1uz+ceP6ej8N8ssLbNg5t+?=
+ =?us-ascii?Q?YmqWOQ8gz6YsG+wJ3/sIg+5kcJFMiYwtQZohPdSucMmNWyZDz1W4H5r85Q92?=
+ =?us-ascii?Q?xArERE++vgxXUuuxNC2frZTVf5/tvHEtcpuWtTazSsp8d+/Vg9M3vD1cMZRY?=
+ =?us-ascii?Q?I5HxN0nuhG493270Kok8uqZKakg1VxKLrW+5TMLMTGVfkZ0n5Oc9mmZQcOEG?=
+ =?us-ascii?Q?VZZAipK+UA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: lGYW1WsSuDVXlGO/ZAxt6qm/jOWjwohyTTZ65TTVwPfkO+/hEPeQNs2Ng5QrdlTiMUf4gnc5gx+f449Qqxbm+BOIGHUgdRSJ7WL8oXLnMKUtoFWzyEJcDVdyvKYJ2lCSjKja0RUTDrPbbyNrG8E8h2BeugXZGtZ6C+DHW2tlgZRTVJAIhR7L32DB7uborsHaexzUvYp81K5J+C7uCmvl8h6TBmGx0rs8ygJY9oP+A4kkcPeL0/IO0w9kXIS3BR2sSGDvF506RVztBNvJ7lVoYmrIW5NQeNHWKNYLBrBDPM9zCkl6qqCIVb7UQsJINkkTZuJLu517AbhCCSpaTB0usA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 572c5ca2-8fd7-421b-fbe9-08df5b7da86f
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 14:05:36.8361 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YdVsU9ru+2YyyDEYXNOA3FafJ0OW9H6gyF/M9FnCC/pUUNlvtGHxTeYWR2Q9E/Wv2FPdMl6dBnbBPds7ZSO8Rg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVWPR11MB9905
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,210 +158,144 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/xe/guc: VF capture lists missing from xe_hpg_lists and
-  xe_lp_lists
-- [Medium] drm/xe/guc: PF-owned RING_HWS_PGA and execlist regs left in
-  VF capture lists
-- [Medium] drm/xe/guc: GT-wide SFC_DONE registers exposed in VF capture
-  list
-- [Medium] drm/xe/guc: RING_EXECLIST_SQ_CONTENTS exposed in VF capture
-  lists
-- [Low] drm/xe/guc: duplicate identical VF engine-instance capture
-  register tables
---
+On Tue, Dec 15, 2026 at 06:56:10PM -0800, Ryan Neph wrote:
+> xe_guc_log_snapshot_alloc() splits the GuC log snapshot into separate
+> GUC_LOG_CHUNK_SIZE allocations stored in snapshot->copy[]. While
+> xe_guc_log_print_chunks() walks ranges across chunk boundaries, the
+> all-zero check in xe_guc_log_add_crash_dump() starts at
+> snapshot->copy[chunk_id] + chunk_from and reads entry->buf_size bytes
+> linearly without advancing to subsequent chunks, causing out-of-bounds
+> buffer reads.
+> 
+> With GUC_LOG_CHUNK_SIZE set to SZ_2M, the current GuC log layouts
+> happened to keep the crash dump section within a single chunk, hiding
+> the bug. However, if the crash dump section crosses a chunk boundary
+> (for example when using the smaller SZ_16K chunk size), an all-zero
+> crash dump reads past the end of snapshot->copy[chunk_id].
+> 
+> Walk [offset, offset + buf_size) chunk by chunk using memchr_inv(),
+> matching the chunking logic in xe_guc_log_print_chunks().
+> 
+> Fixes: 09fb6bccef82 ("drm/xe/guc: Only add GuC crash dump if available")
+> Assisted-by: Gemini
 
-commit a18572a90728f75324b562a590363bec4de2b1aa
-Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Assisted-by was dropped from the docs in 1e035297ffda ("docs: remove
+Assisted-by references"). The tool use now goes in the cover letter
 
-drm/xe/guc: Register VF-accessible registers for error capture
+But patch is good and we can remove this while merging it...
 
-This commit splits PF-only engine-instance registers out of the common GuC
-error capture macros and registers VF capture lists in xe3p_lists[].
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_=
-guc_capture.c
-> index e528b3e9d158c..49a15f86eca8e 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_capture.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
-> @@ -106,13 +106,11 @@ struct __guc_capture_parsed_output {
->  	{ FORCEWAKE_GT,			REG_32BIT,	0,	0,	0,	"FORCEWAKE_GT"}
-> =20
->  #define COMMON_BASE_ENGINE_INSTANCE \
-> -	{ RING_HWSTAM(0),		REG_32BIT,	0,	0,	0,	"HWSTAM"}, \
->  	{ RING_HWS_PGA(0),		REG_32BIT,	0,	0,	0,	"RING_HWS_PGA"}, \
-
-[Severity: Medium]
-Should RING_HWS_PGA(0) also move to COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
-alongside RING_HWSTAM(0)?
-
-xe_hw_engine_enable_ring() programs RING_HWS_PGA with the PF global HWSP
-GGTT address only when !IS_SRIOV_VF(xe), and guc_mmio_regset_write() saves
-it as PF state in the ADS.  Leaving RING_HWS_PGA(0) in
-COMMON_BASE_ENGINE_INSTANCE includes it in every VF engine-instance
-capture list in xe3p_lists[].
-
-RING_EXECLIST_STATUS_LO/HI(0) and PF-managed control registers such as
-RESET_CTRL(0) and CS_DEBUG_MODE1(0) also remain in the VF instance lists.
-Unless GuC firmware filters or scrubs these entries, a hanging VF batch
-can leak PF GGTT layout and shared physical-engine state to the VF guest.
-
-[ ... ]
-
-> @@ -138,6 +136,10 @@ struct __guc_capture_parsed_output {
->  	{ RING_BUFFER_HEAD_PREEMPT_REG(0),		REG_32BIT, 0,	0,	0,	"RING_BUFFER_HE=
-AD_PREEMPT_REG"}, \
->  	{ RING_BB_ADDR_DIFF(0),		REG_32BIT, 0,	0,	0,	"RING_BB_ADDR_DIFF"} \
-> =20
-> +#define COMMON_BASE_ENGINE_INSTANCE_PF_ONLY \
-> +	{ RING_HWSTAM(0),               REG_32BIT,      0,      0,      0,     =
- "HWSTAM"}, \
-> +	{ GFX_MODE(0),                  REG_32BIT,      0,      0,      0,     =
- "GFX_MODE"}
-
-[Severity: Medium]
-Can keeping RING_EXECLIST_SQ_CONTENTS_LO/HI(0) out of
-COMMON_BASE_ENGINE_INSTANCE_PF_ONLY leak another tenant's LRC descriptor
-into a VF capture dump?
-
-As shown in __start_lrc(), RING_EXECLIST_SQ_CONTENTS_LO/HI hold the 64-bit
-LRC descriptor (GGTT LRCA, flags, and context ID) written to ELSQ slot 0,
-and hardware does not clear ELSQ registers after submission.
-
-If GuC writes a preempting PF or co-resident VF descriptor into ELSQ
-slot 0 before a hanging VF context hits preemption timeout and error
-capture, dumping this pair into the VF capture buffer discloses that
-tenant's descriptor unless GuC firmware guarantees scrubbing.
-
-[ ... ]
-
-> @@ -193,6 +197,7 @@ static const struct __guc_mmio_reg_descr xe_lp_global=
-_regs[] =3D {
->  /* Render / Compute Per-Engine-Instance */
->  static const struct __guc_mmio_reg_descr xe_rc_inst_regs[] =3D {
->  	COMMON_BASE_ENGINE_INSTANCE,
-> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
->  };
-
-[Severity: Medium]
-Why are VF capture lists missing for xe_hpg_lists[] and xe_lp_lists[],
-including a VF counterpart to xe_rc_inst_regs[]?
-
-xe_gt_sriov_pf_debug_log_supported() gates VF error capture only on GuC
-firmware version >=3D 70.85.0, not on GRAPHICS_VER(xe) >=3D 35.  Pre-Xe3p
-SR-IOV platforms such as BMG, PTL, and ADL select xe_hpg_lists[] or
-xe_lp_lists[] in guc_capture_get_device_reglist().
-
-Because VF MAKE_REGLIST() entries are added only to xe3p_lists[],
-guc_capture_prep_lists() gets -ENODATA for every VF type and class on
-those platforms and points every VF capture slot in the ADS to null_ggtt,
-silently producing empty VF error captures.
-
-[ ... ]
-
-> @@ -209,6 +214,11 @@ static const struct __guc_mmio_reg_descr xe_hpg_rc_c=
-lass_regs[] =3D {
->  /* Media Decode/Encode Per-Engine-Instance */
->  static const struct __guc_mmio_reg_descr xe_vd_inst_regs[] =3D {
->  	COMMON_BASE_ENGINE_INSTANCE,
-> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
-> +};
+> Signed-off-by: Ryan Neph <ryanneph@google.com>
+> ---
+>  drivers/gpu/drm/xe/xe_guc_log.c | 66 +++++++++++++++++++++++------------------
+>  1 file changed, 37 insertions(+), 29 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_log.c
+> index 80d80393b05d..fb21874af8b5 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_log.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_log.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/zstd.h>
+>  #endif
+>  
+> +#include <linux/string.h>
+>  #include <linux/utsname.h>
+>  #include <drm/drm_managed.h>
+>  
+> @@ -688,47 +689,54 @@ xe_guc_log_add_log_event(struct drm_printer *p, struct xe_guc_log_snapshot *snap
+>  	return size;
+>  }
+>  
+> +static bool
+> +xe_guc_log_has_nonzero(struct xe_guc_log_snapshot *snapshot, size_t offset,
+> +		       size_t buf_size)
+> +{
+> +	size_t chunk_from = offset % GUC_LOG_CHUNK_SIZE;
+> +	u32 chunk_id = offset / GUC_LOG_CHUNK_SIZE;
+> +	size_t remain = buf_size;
 > +
-> +static const struct __guc_mmio_reg_descr xe_vd_inst_regs_vf[] =3D {
-> +	COMMON_BASE_ENGINE_INSTANCE,
->  };
-> =20
->  /* Video Enhancement Engine-Class */
-> @@ -219,23 +229,45 @@ static const struct __guc_mmio_reg_descr xe_vec_cla=
-ss_regs[] =3D {
->  /* Video Enhancement Per-Engine-Instance */
->  static const struct __guc_mmio_reg_descr xe_vec_inst_regs[] =3D {
->  	COMMON_BASE_ENGINE_INSTANCE,
-> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
->  };
-> =20
-> -#define XE_BLT_INST_REGS \
-> -	COMMON_BASE_ENGINE_INSTANCE
-> +static const struct __guc_mmio_reg_descr xe_vec_inst_regs_vf[] =3D {
-> +	COMMON_BASE_ENGINE_INSTANCE,
-> +};
-> =20
->  /* Blitter Per-Engine-Instance */
->  static const struct __guc_mmio_reg_descr xe_blt_inst_regs[] =3D {
-> -	XE_BLT_INST_REGS,
-> +	COMMON_BASE_ENGINE_INSTANCE,
-> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
-> +};
+> +	while (remain) {
+> +		size_t len = min(GUC_LOG_CHUNK_SIZE - chunk_from, remain);
 > +
-> +static const struct __guc_mmio_reg_descr xe_blt_inst_regs_vf[] =3D {
-> +	COMMON_BASE_ENGINE_INSTANCE,
->  };
-> =20
->  /* XE_LP - GSC Per-Engine-Instance */
->  static const struct __guc_mmio_reg_descr xe_lp_gsc_inst_regs[] =3D {
->  	COMMON_BASE_ENGINE_INSTANCE,
-> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
-> +};
+> +		if (memchr_inv(snapshot->copy[chunk_id] + chunk_from, 0, len))
+> +			return true;
 > +
-> +static const struct __guc_mmio_reg_descr xe_lp_gsc_inst_regs_vf[] =3D {
-> +	COMMON_BASE_ENGINE_INSTANCE,
->  };
-
-[Severity: Low]
-Could xe_vd_inst_regs_vf[], xe_vec_inst_regs_vf[], xe_blt_inst_regs_vf[],
-and xe_lp_gsc_inst_regs_vf[] be collapsed into a single shared array?
-
-All four expand only COMMON_BASE_ENGINE_INSTANCE, duplicating the same
-table in both source and .rodata, whereas this file already shares
-identical tables like empty_regs_list[] across engine classes.
-
-[ ... ]
-
-> @@ -307,16 +347,28 @@ static const struct __guc_mmio_reg_descr_group xe3p=
-_lists[] =3D {
->  	MAKE_REGLIST(xe_lp_global_regs, PF, GLOBAL, 0),
->  	MAKE_REGLIST(xe_hpg_rc_class_regs, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_C=
-LASS_RENDER_COMPUTE),
->  	MAKE_REGLIST(xe3p_rc_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_C=
-LASS_RENDER_COMPUTE),
-> +	MAKE_REGLIST(xe3p_rc_inst_regs_vf, VF, ENGINE_INSTANCE,
-> +		     GUC_CAPTURE_LIST_CLASS_RENDER_COMPUTE),
->  	MAKE_REGLIST(empty_regs_list, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_=
-VIDEO),
-> +	MAKE_REGLIST(empty_regs_list, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_=
-VIDEO),
->  	MAKE_REGLIST(xe_vd_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLA=
-SS_VIDEO),
-> +	MAKE_REGLIST(xe_vd_inst_regs_vf, VF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_=
-CLASS_VIDEO),
->  	MAKE_REGLIST(xe_vec_class_regs, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLAS=
-S_VIDEOENHANCE),
-> +	MAKE_REGLIST(xe_vec_class_regs, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLAS=
-S_VIDEOENHANCE),
-
-[Severity: Medium]
-Should the VF VIDEOENHANCE ENGINE_CLASS entry use empty_regs_list[] like
-the other VF class entries instead of xe_vec_class_regs[]?
-
-xe_vec_class_regs[] expands to SFC_DONE(0) through SFC_DONE(3), which are
-absolute GT-wide MMIO registers across all four shared SFC pipelines
-rather than per-engine registers.  guc_capture_prep_lists() writes this
-list directly into ads.capture_class for VF without filtering.
-
-Unless GuC firmware scopes or filters these entries for VF captures, a
-VF that triggers a VECS hang can read live SFC pipeline status from the
-PF or co-resident VFs across the GT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216133426.5260=
-63-17-satyanarayana.k.v.p@intel.com?part=3D11
+> +		remain -= len;
+> +		chunk_id++;
+> +		chunk_from = 0;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  static int
+>  xe_guc_log_add_crash_dump(struct drm_printer *p, struct xe_guc_log_snapshot *snapshot,
+>  			  struct guc_lic_save *config)
+>  {
+>  	struct guc_log_buffer_entry_list *entry;
+> -	int chunk_from, chunk_id;
+> -	int from, to, i;
+> -	size_t size = 0;
+> -	u32 *buf32;
+> +	struct guc_lfd_data lfd;
+> +	size_t size;
+>  
+>  	entry = &config->entry[GUC_LOG_TYPE_CRASH_DUMP];
+>  
+> -	/* Skip zero sized crash dump */
+> -	if (!entry->buf_size)
+> +	/* Skip zero sized or all-zero crash dump */
+> +	if (!entry->buf_size ||
+> +	    !xe_guc_log_has_nonzero(snapshot, entry->offset, entry->buf_size))
+>  		return 0;
+>  
+> -	/* Check if crash dump section are all zero */
+> -	from = entry->offset;
+> -	to = entry->offset + entry->buf_size;
+> -	chunk_from = from % GUC_LOG_CHUNK_SIZE;
+> -	chunk_id = from / GUC_LOG_CHUNK_SIZE;
+> -	buf32 = snapshot->copy[chunk_id] + chunk_from;
+> -
+> -	for (i = 0; i < entry->buf_size / sizeof(u32); i++)
+> -		if (buf32[i])
+> -			break;
+> -
+> -	/* Buffer has non-zero data? */
+> -	if (i < entry->buf_size / sizeof(u32)) {
+> -		struct guc_lfd_data lfd;
+> +	size = xe_guc_log_add_lfd_header(&lfd);
+> +	lfd.header |= FIELD_PREP(GUC_LFD_DATA_HEADER_MASK_TYPE, GUC_LFD_TYPE_FW_CRASH_DUMP);
+> +	/* Calculate data length */
+> +	lfd.data_count = DIV_ROUND_UP(entry->buf_size, sizeof(u32));
+> +	/* Output GUC_LFD_TYPE_FW_CRASH_DUMP header */
+> +	lfd_output_binary(p, (char *)&lfd, size);
+>  
+> -		size = xe_guc_log_add_lfd_header(&lfd);
+> -		lfd.header |= FIELD_PREP(GUC_LFD_DATA_HEADER_MASK_TYPE, GUC_LFD_TYPE_FW_CRASH_DUMP);
+> -		/* Calculate data length */
+> -		lfd.data_count = DIV_ROUND_UP(entry->buf_size, sizeof(u32));
+> -		/* Output GUC_LFD_TYPE_FW_CRASH_DUMP header */
+> -		lfd_output_binary(p, (char *)&lfd, size);
+> +	/* rd/wr ptr is not used for crash dump */
+> +	xe_guc_log_print_chunks(p, snapshot, entry->offset,
+> +				entry->offset + entry->buf_size);
+>  
+> -		/* rd/wr ptr is not used for crash dump */
+> -		xe_guc_log_print_chunks(p, snapshot, from, to);
+> -	}
+>  	return size;
+>  }
+>  
+> 
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
