@@ -2,46 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B488C606A31F
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 08:09:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124A1606A320
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 08:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psmc0fF8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=No4ix4QF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C35410E85D;
-	Wed, 16 Dec 2026 08:09:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C3BA10E1A5;
- Wed, 16 Dec 2026 08:09:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 57A9E6189E;
- Wed, 16 Dec 2026 08:09:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8FC01F00936;
- Wed, 16 Dec 2026 08:09:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797408555;
- bh=HJFCBZR3IL9z80XnZKUdCrG1gaYXlLHcvAT+Nu0DUAw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Psmc0fF86AbgX95Zq4yPgE4y6ja7V6TW2bHY+67zeT71pp63su/FFO4Ugf0ZOMr0r
- YeFFq80bkk7Axo/BjfJ7q6F2Xc3C0fjsFy6uifEnTuurccYyLxXycog77EQbtjdVBu
- 0PIBWcbyZn4to0GGfjtm81SulgDQyFsK91r5er+uupEgIxprq96/MFDq4gTbV5lMKE
- NL7ZV0PD9Qg0n84JbUENJI+TbDR0R9J5nawAEImSm0P5ApRlfghKwFyFKNqLO1bRSy
- vlM3XSEABa2NoR/UwUO0drQrvtw8baSrJqiacci7ONoEOJbZHbTXWX6KJLHKh7nRT2
- NoE3EXF1FWgrg==
-Message-ID: <sashiko-outbox-272453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC v1 4/6] drm/i915/vrr: Send VRR push only from the joiner
- primary
-To: "Mitul Golani" <mitulkumar.ajitkumar.golani@intel.com>,
- intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216074543.2320876-5-mitulkumar.ajitkumar.golani@intel.com>
-References: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
- <20261216074543.2320876-5-mitulkumar.ajitkumar.golani@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD48511251F;
+	Wed, 16 Dec 2026 08:20:07 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4571111251C;
+ Wed, 16 Dec 2026 08:20:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797409201; x=1828945201;
+ h=date:from:to:cc:subject:message-id:mime-version;
+ bh=93ZWscjys7q4a+fqRvzoBVN+CJws1t9tt2IcU5ykR48=;
+ b=No4ix4QFtHJMmRGycwC0jaM0u1N5aGr1wTvBDCn+XiiKfeACHYycWOEv
+ mS7Jd9C/5uVT/rBzzXcQkvY86RU6U5PBt4kwf9o3lLvNOtqt8Nj6Ptir/
+ S/d8hosB0Twwf07sUS+uJqleUCLFQe8GG9NKe4yt0bQMzCMMUppcxcqOk
+ sHMcwbVeUtmKswltmIiGemIk6ynwIgCSt3El94JvgNALcDrHEf3T+ykPF
+ R7zWnORnkmut0gw06vAvyw3bwLIRseV+kHd2ez9v4+8c/a+PwZP/+ErpW
+ uDnlihrPOnPdE6LRKEUOK061qniI2BPR84pjQyRcboSXTtRELvXfSZxKG w==;
+X-CSE-ConnectionGUID: gkSJ6Nb1Q3etdWvYnAsAJA==
+X-CSE-MsgGUID: B9AZE6biTiCoIJk1C5JbBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6420070"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6420070"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 00:20:01 -0800
+X-CSE-ConnectionGUID: 9Cq+buAIR6SOn7C97eJ6QQ==
+X-CSE-MsgGUID: +SErgM4xRB+x2tGubie+Rw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17948292"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.226])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 00:19:57 -0800
+Date: Wed, 16 Dec 2026 10:19:54 +0200
+From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-intel-fixes
+Message-ID: <ayJJquuJk8DC7KoW@jlahtine-mobl>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:09:14 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,89 +68,54 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/i915/vrr: VRR push omitted when DDB realloc adds only
-  joiner secondary
-- [Medium] drm/i915/vrr: intel_vrr_send_push() skip breaks on DDB
-  reorder and vblank wait
---
+Hi Dave & Sima,
 
-commit 93c0b32f58fbe078b9e07ef0b42074d574536df1
-Author: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
+Here goes the final drm-intel-fixes PR towards v7.4.
 
-drm/i915/vrr: Send VRR push only from the joiner primary
+Two small fixes for perf corner cases and one for YUV420 mode max limit
+checking.
 
-This commit skips sending TRANS_PUSH and checking the push-sent bit on
-joiner secondary pipes when VRR is enabled, relying on the joiner primary
-to send the single push for all joined pipes.
+Regards, Joonas
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i=
-915/display/intel_vrr.c
-> index d7267d7b722f8..b828d99697c0a 100644
-> --- a/drivers/gpu/drm/i915/display/intel_vrr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-> @@ -776,6 +776,10 @@ void intel_vrr_send_push(struct intel_dsb *dsb,
->  	if (!crtc_state->vrr.enable && !intel_psr_use_trans_push(crtc_state))
->  		return;
-> =20
-> +	/* A second push would terminate the next frame's vblank early */
-> +	if (crtc_state->vrr.enable && intel_crtc_is_joiner_secondary(crtc_state=
-))
-> +		return;
-> +
->  	if (dsb)
->  		intel_dsb_nonpost_start(dsb);
+***
 
-[Severity: High]
-Can this omit TRANS_PUSH completely when DDB reallocation adds only a
-joiner secondary CRTC to the atomic state?
+drm-intel-fixes-2026-12-16:
 
-In intel_atomic_check(), intel_joiner_add_affected_crtcs() runs before
-intel_compute_global_watermarks() -> skl_compute_ddb() ->
-skl_crtc_allocate_ddb(), which only adds CRTCs whose own DDB or DBUF
-slice mask changed.
+- Fix for perf memory leak on error path and stream open/disable race
+- YUV420 mode limit check fix for scaler
 
-On DISPLAY_VER >=3D 13 (adlp_allowed_dbufs), joined PIPE_A (primary) uses
-DBUF_S1|S2 while PIPE_B (secondary) shares DBUF_S3|S4 with PIPE_C.
-Enabling or disabling PIPE_C changes only PIPE_B's DDB, so PIPE_B is
-committed without PIPE_A and no pipe sends TRANS_PUSH.
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-When enabling PIPE_C, skl_commit_modeset_enables() stalls PIPE_B in
-intel_crtc_wait_for_next_vblank() until vmax, risking a vblank timeout
-and underruns; when disabling PIPE_C, PIPE_B's new DDB remains unlatched
-while intel_atomic_commit_tail() proceeds with post-DDB updates.
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-Pulling in the joiner primary after DDB allocation would ensure it is
-always present to send the push.
+are available in the Git repository at:
 
-[Severity: Medium]
-Even when both joined pipes are in the commit, does
-skl_commit_modeset_enables() guarantee that the joiner primary always
-updates last in the same frame?
+  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-fixes-2026-12-16
 
-skl_commit_modeset_enables() walks update_pipes in reverse pipe order.
-If joined PIPE_A (DBUF_S1|S2) and PIPE_B (DBUF_S3|S4) both update while
-PIPE_B's DDB changes, PIPE_B skips TRANS_PUSH and hits
-intel_crtc_wait_for_next_vblank() because BIT(PIPE_A) is still pending.
+for you to fetch changes up to cdf370cd9feb6407fd05af9b7161e6c931d3ba8d:
 
-PIPE_B then stalls until vmax and latches a frame before PIPE_A updates
-and pushes, tearing the joined display halves across frames.
+  drm/i915/perf: Remove sysfs group on OA config idr_alloc() failure (2026-12-14 15:07:29 +0200)
 
-Separately, skl_ddb_allocation_overlaps() can defer a secondary behind
-its primary (e.g. PIPE_D on DBUF_S1|S2 overlapping a shrinking PIPE_A
-while primary PIPE_C proceeds first), so PIPE_C sends the sole
-TRANS_PUSH and completes flip-done before PIPE_D arms its registers.
+----------------------------------------------------------------
+- Fix for perf memory leak on error path and stream open/disable race
+- YUV420 mode limit check fix for scaler
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216074543.2320=
-876-1-mitulkumar.ajitkumar.golani@intel.com?part=3D4
+----------------------------------------------------------------
+Arun R Murthy (1):
+      drm/i915/scaler: Prune YUV420 modes against the max source width
+
+Umesh Nerlige Ramappa (2):
+      drm/i915/perf: Enable the stream before installing its fd
+      drm/i915/perf: Remove sysfs group on OA config idr_alloc() failure
+
+ drivers/gpu/drm/i915/display/skl_scaler.c |  2 +-
+ drivers/gpu/drm/i915/i915_perf.c          | 24 +++++++++++++++++++-----
+ 2 files changed, 20 insertions(+), 6 deletions(-)
