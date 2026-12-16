@@ -2,58 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201AF606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D865606A31D
 	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b+wmw2AL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lix+IzHN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD76D10FE59;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC45410FE68;
 	Wed, 16 Dec 2026 05:45:21 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 972BC10F7E0;
- Wed, 16 Dec 2026 05:44:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D79A310F7EC;
+ Wed, 16 Dec 2026 05:44:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797399898; x=1828935898;
+ t=1797399889; x=1828935889;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=wqbxMeblroSbBBxWzf8Qp6HgZjsmy0abGWfhWFg6X9o=;
- b=b+wmw2ALfSCHy55IuCMG+JJLtG93Da5jn535xsY7J/ZnWW2sh08zGwWe
- KKolql94pABChakfBu5xjyB7OzXd59lXaogPUcK5glhhoyCZJNMrGs9K9
- dZekt3aPO/R8ux8UZuznsltxTJ3lk6F1tbmYdkBR+itDNl4cdqUt6DOP0
- NRu0QlTe4ILp0+il46OCDg5PaotzkjB/m4v0Qnv+zpsvpieYzbtkRktIs
- gkKCz62y2on+VPVXoQzE5dkNtTSct73pynho/X+gjMnMjfND4RZ0kPs9S
- PsRqb8lGwqtmhf8Qq34bzxKNFABhT5850UhHaWr15PBZNMj9msSrkAkBd w==;
-X-CSE-ConnectionGUID: BXWFkbg1TRSxL3g6CcJ/pg==
-X-CSE-MsgGUID: kyKVsoaXT6uuJGT5puzSoQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354600"
+ bh=f7SSZmiR4c33amxpHpzLa7OlLDu/wvdxFUGb7WTMYhg=;
+ b=Lix+IzHNoN55VFbWtXYO0CQunmY0/99iKsn9X3CJucqAzHNdIBh7Ed8U
+ OCoSmSv81lCaUUJHGVHgs5SvvKtWMT9aeC0g/93i5l80XGOuq1ThtA4F5
+ Iyir+WtPebHnWBfQolpyea/vDGXkDkv8jdNXFSpkEKlrlUvIDe4jc5Dqw
+ PnI5AYv1rUZmmnm4Wv9X+9Z0MVvUi83xhwjsnb02Z8aSWA+X0iULGznND
+ Mlh+4LU/VUFLNHuizF5rdHEOxuyNGJywq0+NB5TMhRbnI5XLp0K9gZbiL
+ soNr/wBut0cReTbRZxxL66F1pN/Tbeb4mUnPCTnZJvzjime6mYftXeznQ Q==;
+X-CSE-ConnectionGUID: kcPEHOVGR9KvwHXrf8jwrw==
+X-CSE-MsgGUID: pUFpBwmSQvKGnr3i2oo4bQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354544"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354600"
+   d="scan'208";a="6354544"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  15 Dec 2026 21:44:37 -0800
-X-CSE-ConnectionGUID: f+F7qWMWSyC6QT5MZSt6RA==
-X-CSE-MsgGUID: r93O1vdZRsOcVbrhUcbfJQ==
+X-CSE-ConnectionGUID: AbaQkyzpSG61/8hsiSvfMw==
+X-CSE-MsgGUID: QmAmJIuGRZSpyMn5KjpItw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339221"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17339203"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  15 Dec 2026 21:44:36 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v9 15/29] drm/xe: Add a page defragmentation worker
-Date: Tue, 15 Dec 2026 21:44:15 -0800
-Message-Id: <20261216054429.1443990-16-matthew.brost@intel.com>
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v9 10/29] drm/xe: Add debugfs stats for DMA-mapped pages per
+ order
+Date: Tue, 15 Dec 2026 21:44:10 -0800
+Message-Id: <20261216054429.1443990-11-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
@@ -79,792 +75,544 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BOs whose backing TT pages were allocated below the device's beneficial
-order are added to a per-device defrag list. Add a delayed worker that
-periodically walks this list and re-backs each BO with beneficial-order
-pages via ttm_bo_defrag(), improving TLB efficiency for long-lived
-objects that were initially allocated under memory pressure.
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-Since the worker upgrades sub-optimal pages later, have Xe populates back
-off reclaim at the beneficial order, keeping reclaim and compaction stalls
-out of the foreground.
+Expose per-page-order DMA mapping counts for the system memory that the
+xe driver maps for GPU access, split into two categories: TTM buffer
+objects, and the GPU SVM / userptr ranges (which share a single
+drm_gpusvm instance per VM).
 
-Each BO is defragmented in three phases so the expensive beneficial-order
-allocations happen outside the BO dma-resv lock:
+The stats are visible at:
 
- 1. Under the lock, re-check eligibility, capture the tt cpu-caching and
-    size the preallocation from ttm_tt_suboptimal_pages(), bounded by
-    the run budget.
- 2. Drop the lock and preallocate that many beneficial-order chunks via
-    ttm_pool_prealloc_fill(); reclaim/compaction stalls and the cpu
-    caching change both happen here.
- 3. Re-take the lock, re-check, and call ttm_bo_defrag() consuming the
-    preallocation. Any shortfall keeps the old backing for the remaining
-    regions, so the BO-lock hold time is copy-bound; the BO is requeued
-    for a later pass.
+  <debugfs>/dri/<N>/dma_mapped_pages
 
-The worker is kicked when the list first transitions to non-empty and
-reschedules itself while work remains. On a failed pass it backs off
-exponentially (XE_BO_DEFRAG_INTERVAL_MS up to
-XE_BO_DEFRAG_INTERVAL_MAX_MS) and retries the whole list later; the
-interval is reset to the default on the next fresh enqueue. The worker
-stops scheduling once the list drains.
+and are broken out into two rows (bo, svm/userptr), one column per page
+order, mirroring the layout of the TTM pool page_pool stat.
 
-To avoid stalling concurrent active work when many BOs (or one very large
-BO) become eligible at once, cap the number of newly installed bytes per
-run to XE_BO_DEFRAG_SIZE_LIMIT and reschedule. Only the preallocated
-chunks a defrag actually installs are charged - chunks shared with the
-old backing are free - so the budget tracks real defrag work and an
-object larger than the budget is upgraded in budget-sized slices across
-runs.
+For TTM BOs the per-order counts are derived from the DMA scatter-gather
+table: each mapped segment is physically contiguous, so its page count is
+split into the largest power-of-two runs (a segment of N pages contributes
+a 2^k chunk for the largest k with 2^k <= N, repeated for the remainder).
+Driving the accounting off the sg table rather than the pages[] array keeps
+it correct even when pages[] entries are cleared while still DMA-mapped,
+as happens on the defrag page-borrowing path. Dma-buf BOs are not
+accounted for in dma_mapped_pages stats.
 
-The worker is paused across suspend / FLR, re-armed on runtime resume,
-skips wedged devices and is stopped on shutdown and driver unbind.
+For the SVM and userptr ranges the accounting is driven by the drm_gpusvm
+@dma_map_account callback, which fires at the exact point chunks are
+DMA-mapped and unmapped. This makes the accounting symmetric by
+construction and avoids driver-side walks that could drift across
+migration, partial unmaps and the iova vs non-iova paths. Only
+DRM_INTERCONNECT_SYSTEM entries are real DMA maps and counted; device
+interconnect (VRAM, P2P) entries are skipped, so the counter reflects only
+system pages actually mapped through the DMA layer.
 
-v7:
- - Rebase on ttm_bo_defrag change (Natalie)
- - Drop RB as enough has changed
+The callback is shared between the full SVM instance (fault mode) and the
+core drm_gpusvm_pages-only instance used for userptr, so userptr
+mappings are accounted in both the CONFIG_DRM_XE_GPUSVM=y and =n (but
+CONFIG_DRM_GPUSVM=y) configurations, into the same svm/userptr counter.
+
+The counters are per-CPU, so the map and unmap paths do not contend on
+shared cachelines; only their sum over all CPUs is meaningful.
+
+Since the counts are only ever consumed through debugfs, gate the counter
+storage and all accounting on CONFIG_DEBUG_FS so that builds without
+debugfs carry no extra accounting or device state; the drm_gpusvm callback
+is simply left unregistered in that case.
+
+On device teardown assert that every counter has returned to zero, to
+catch any unbalanced accounting (a leaked DMA mapping) during testing.
+
 v8:
- - Queue the worker on system_dfl_long_wq (Sashiko)
- - Wait for queued defrag copies when suspending (Sashiko)
- - Make defrag suspend / resume nest (Sashiko)
- - Print ret as an integer in the debug message (Sashiko)
+ - Adjust for dma_map_account() taking a chunk count (Sashiko)
+ - Use per-CPU counters rather than device-global atomics (Sashiko)
 v9:
- - Don't wait for queued copies on a wedged device, a PCI reset
-   prepare could block forever (Sashiko)
- - Reschedule the worker if it runs during a runtime PM transition
-   rather than lose the kick, run it without runtime PM (Sashiko)
+ - Annotate the racy per-CPU counter read with data_race() (Sashiko)
 
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
 Cc: Natalie Vock <nat@pixelcluster.dev>
 Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 473 ++++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_bo.h           |   6 +-
- drivers/gpu/drm/xe/xe_device.c       |  25 +-
- drivers/gpu/drm/xe/xe_device_types.h |  20 ++
- drivers/gpu/drm/xe/xe_pm.c           |  12 +
- 5 files changed, 527 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c           | 54 ++++++++++++++++--
+ drivers/gpu/drm/xe/xe_debugfs.c      | 26 +++++++++
+ drivers/gpu/drm/xe/xe_device.c       | 84 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_device.h       |  4 ++
+ drivers/gpu/drm/xe/xe_device_types.h | 20 +++++++
+ drivers/gpu/drm/xe/xe_svm.c          |  8 ++-
+ drivers/gpu/drm/xe/xe_svm.h          |  4 +-
+ drivers/gpu/drm/xe/xe_userptr.c      | 65 +++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_userptr.h      |  7 +++
+ 9 files changed, 264 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index f69b8702a990..844e419305c3 100644
+index c89b39b503fe..d55cddaa529a 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -9,6 +9,7 @@
+@@ -8,6 +8,7 @@
+ #include <linux/dma-buf.h>
  #include <linux/nodemask.h>
  #include <linux/nospec.h>
- #include <linux/percpu.h>
-+#include <linux/pm_runtime.h>
++#include <linux/percpu.h>
  
  #include <drm/drm_drv.h>
  #include <drm/drm_dumb_buffers.h>
-@@ -35,6 +36,7 @@
- #include "xe_pat.h"
- #include "xe_pm.h"
- #include "xe_preempt_fence.h"
-+#include "xe_printk.h"
- #include "xe_pxp.h"
- #include "xe_res_cursor.h"
- #include "xe_shrinker.h"
-@@ -46,6 +48,34 @@
- #include "xe_vram_types.h"
- #include "xe_wedge.h"
+@@ -398,6 +399,50 @@ struct xe_ttm_tt {
+ 	bool purgeable;
+ };
  
 +/*
-+ * Maximum number of bytes of newly (re)allocated backing the defrag worker will
-+ * produce in a single run before yielding and rescheduling itself.
++ * xe_tt_account_dma_pages - account DMA-mapped tt pages per order
++ * @xe: the xe device
++ * @xe_tt: the xe_ttm_tt whose sg table to walk
++ * @sign: +1 to add, -1 to subtract
 + *
-+ * A defrag move synchronously reallocates and re-copies a BO's backing store,
-+ * which is not free. If a large number of BOs (or one very large BO) become
-+ * eligible at once (e.g. after a burst of memory pressure), processing them all
-+ * in one worker run would hold things up for a long, unbounded stretch and can
-+ * visibly starve concurrent active work (e.g. a large FPS drop). Instead, cap
-+ * the bytes actually upgraded per run and requeue, spreading the defrag effort
-+ * out over time so it stays in the background and yields to userspace progress.
-+ * Only pages a move truly reallocates are charged; pages harvested from the old
-+ * backing are free, so an object larger than the budget is upgraded in
-+ * budget-sized slices across runs.
++ * Walk the tt's DMA scatter-gather table and split each (physically
++ * contiguous) segment into the largest power-of-two page runs: a segment of N
++ * pages contributes a 2^k chunk for the largest k with 2^k <= N, repeated for
++ * the remainder. Accumulate the count of 2^k pages into
++ * xe->mem.dma_mapped_pages[k]. Driving this off the sg table rather than
++ * tt->pages keeps the accounting correct even when pages[] entries are cleared
++ * while still DMA-mapped (e.g. the defrag page-borrowing path).
 + */
-+#define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++static void xe_tt_account_dma_pages(struct xe_device *xe,
++				    struct xe_ttm_tt *xe_tt, int sign)
++{
++	struct scatterlist *sg;
++	unsigned int i;
 +
-+/* Default delay before (re)running the defrag worker, in milliseconds. */
-+#define XE_BO_DEFRAG_INTERVAL_MS		25
++	for_each_sgtable_sg(xe_tt->sg, sg, i) {
++		unsigned long nr_pages = sg->length >> PAGE_SHIFT;
 +
-+/*
-+ * Upper bound for the (exponentially backed off) defrag worker interval, in
-+ * milliseconds, so repeated failures don't push the retry arbitrarily far out.
-+ */
-+#define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++		while (nr_pages) {
++			unsigned int order = min_t(unsigned int,
++						   __fls(nr_pages),
++						   MAX_PAGE_ORDER);
++			unsigned long chunk = 1UL << order;
 +
-+static void xe_bo_defrag_worker(struct work_struct *w);
++			this_cpu_add(xe->mem.dma_mapped_pages[order],
++				     (long)chunk * sign);
 +
- const char *const xe_mem_type_to_name[TTM_NUM_MEM_TYPES]  = {
- 	[XE_PL_SYSTEM] = "system",
- 	[XE_PL_TT] = "gtt",
-@@ -730,9 +760,12 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
- 	return tt;
- }
- 
-+static bool xe_bo_defrag_supported(struct xe_device *xe);
++			nr_pages -= chunk;
++		}
++	}
++}
++#else
++static void xe_tt_account_dma_pages(struct xe_device *xe,
++				    struct xe_ttm_tt *xe_tt, int sign)
++{
++}
++#endif
 +
- static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 			      struct ttm_operation_ctx *ctx)
+ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
  {
-+	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
  	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 	int err;
+@@ -427,6 +472,7 @@ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
+ 		return ret;
+ 	}
  
-@@ -744,6 +777,13 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
- 		return 0;
- 
-+	/*
-+	 * Back off reclaim at the beneficial order: the defrag worker upgrades
-+	 * sub-optimal pages later, with the beneficial-order allocations done
-+	 * outside of any lock.
-+	 */
-+	ctx->beneficial_reclaim_backoff = xe_bo_defrag_supported(xe);
-+
- 	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
- 		err = ttm_tt_restore(ttm_dev, tt, ctx);
- 	} else {
-@@ -1186,17 +1226,179 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
++	xe_tt_account_dma_pages(xe, xe_tt, 1);
  	return 0;
  }
  
-+static void xe_bo_defrag_fini_early(void *arg)
-+{
-+	struct xe_device *xe = arg;
-+
-+	disable_delayed_work_sync(&xe->mem.defrag.worker);
-+}
-+
-+static void xe_bo_defrag_fini(void *arg)
-+{
-+	struct xe_device *xe = arg;
-+
-+	disable_delayed_work_sync(&xe->mem.defrag.worker);
-+
-+	/*
-+	 * A defragmented BO's old tt is released through a resource-less TTM
-+	 * ghost, which eviction at unbind can't find. With the worker disabled,
-+	 * all such ghosts have already been queued for delayed destruction, so
-+	 * flush it to tear down the old tt's DMA mappings before the device
-+	 * goes away.
-+	 */
-+	flush_workqueue(xe->ttm.wq);
-+}
-+
- /**
-  * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
-  * @xe: The xe device
-  *
-- * Initialize the list and lock used to track BOs whose backing TT
-- * pages were allocated at a sub-optimal order.
-+ * Initialize the list, lock and delayed worker used to track and
-+ * defragment BOs whose backing TT pages were allocated at a sub-optimal order.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-  */
--void xe_bo_defrag_init_early(struct xe_device *xe)
-+int xe_bo_defrag_init_early(struct xe_device *xe)
- {
- 	spin_lock_init(&xe->mem.defrag.lock);
- 	INIT_LIST_HEAD(&xe->mem.defrag.list);
-+	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	INIT_DELAYED_WORK(&xe->mem.defrag.worker, xe_bo_defrag_worker);
-+
-+	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini_early, xe);
-+}
-+
-+/**
-+ * xe_bo_defrag_init() - Register defrag worker teardown
-+ * @xe: The xe device
-+ *
-+ * Register the devm action that disables and drains the defrag worker on
-+ * device teardown. This must be called after xe_migrate_init() so that, with
-+ * devm's reverse-order cleanup, the worker is stopped before the migrate
-+ * contexts it relies on (via xe_bo_defrag_one() -> ttm_bo_defrag() ->
-+ * xe_bo_defrag() -> xe_migrate_copy_defrag()) are torn down.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int xe_bo_defrag_init(struct xe_device *xe)
-+{
-+	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
-+}
-+
-+/*
-+ * Queue the defrag worker at the current interval. Called under
-+ * @mem.defrag.lock so it cannot race xe_bo_defrag_suspend() setting
-+ * @mem.defrag.suspended and cancelling the worker. A @kick (list became
-+ * non-empty or the device resumed) uses mod_delayed_work() so that it pulls in
-+ * a pending, backed-off timer rather than leaving it in place.
-+ */
-+static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
-+{
-+	unsigned long delay;
-+
-+	lockdep_assert_held(&xe->mem.defrag.lock);
-+
-+	if (xe->mem.defrag.suspended)
-+		return;
-+
-+	delay = msecs_to_jiffies(xe->mem.defrag.interval_ms);
-+	if (kick)
-+		mod_delayed_work(system_dfl_long_wq, &xe->mem.defrag.worker,
-+				 delay);
-+	else
-+		queue_delayed_work(system_dfl_long_wq, &xe->mem.defrag.worker,
-+				   delay);
-+}
-+
-+static void xe_bo_defrag_kick_locked(struct xe_device *xe)
-+{
-+	lockdep_assert_held(&xe->mem.defrag.lock);
-+
-+	if (list_empty(&xe->mem.defrag.list))
-+		return;
-+
-+	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+	xe_bo_defrag_schedule_locked(xe, true);
-+}
-+
-+/**
-+ * xe_bo_defrag_suspend() - Stop the defragmentation worker for suspend / FLR
-+ * @xe: xe device instance
-+ *
-+ * Block the defrag worker from being queued, wait for any running instance to
-+ * finish and for the GPU copies it queued to complete, so no defrag move is in
-+ * flight while the device is being suspended or reset. Calls nest; each one is
-+ * undone by one xe_bo_defrag_resume().
-+ */
-+void xe_bo_defrag_suspend(struct xe_device *xe)
-+{
-+	struct xe_tile *tile;
-+	u8 id;
-+
-+	scoped_guard(spinlock, &xe->mem.defrag.lock)
-+		xe->mem.defrag.suspended++;
-+
-+	cancel_delayed_work_sync(&xe->mem.defrag.worker);
-+
-+	if (!xe_bo_defrag_supported(xe))
-+		return;
-+
-+	/*
-+	 * Not on a wedged device, which includes one being prepared for a PCI
-+	 * reset: the hardware may be hung, and the GT reset that would complete
-+	 * a hung copy is skipped while wedged, so the wait might never end.
-+	 */
-+	if (xe_wedged(xe))
-+		return;
-+
-+	/*
-+	 * The worker only queues the GPU copy of a defrag move. A copy killed
-+	 * by a reset would leave the BO with uncopied backing, so let the
-+	 * queued ones finish.
-+	 */
-+	for_each_tile(tile, xe, id)
-+		xe_tile_migrate_wait(tile);
-+}
-+
-+/**
-+ * xe_bo_defrag_resume() - Re-enable the defragmentation worker
-+ * @xe: xe device instance
-+ *
-+ * Undo one xe_bo_defrag_suspend() after system resume or FLR (or an aborted
-+ * suspend). Once the last one is undone, re-arm the worker if BOs are still
-+ * pending.
-+ */
-+void xe_bo_defrag_resume(struct xe_device *xe)
-+{
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+
-+	if (XE_WARN_ON(!xe->mem.defrag.suspended))
-+		return;
-+
-+	if (--xe->mem.defrag.suspended)
-+		return;
-+
-+	xe_bo_defrag_kick_locked(xe);
-+}
-+
-+/**
-+ * xe_bo_defrag_kick() - Re-arm the defragmentation worker
-+ * @xe: xe device instance
-+ *
-+ * The defrag worker bails without rescheduling when the device is runtime
-+ * suspended. Call this when the device becomes runtime active again (runtime
-+ * resume, or a failed runtime suspend) so the worker is re-armed if BOs are
-+ * still pending, rather than polling a wakeup timer while suspended. The worker
-+ * copes with running before the PM core has marked the device active, so this
-+ * can be called from within the runtime PM callbacks. A no-op if the tracking
-+ * list is empty (the next xe_bo_defrag_add() will kick the worker) or while
-+ * xe_bo_defrag_suspend() is in effect.
-+ */
-+void xe_bo_defrag_kick(struct xe_device *xe)
-+{
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+
-+	xe_bo_defrag_kick_locked(xe);
- }
+@@ -435,6 +481,7 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
+ 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
  
- /*
-@@ -1257,9 +1459,14 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
- 	if (!list_empty(&bo->defrag_link))
- 		return;
- 
--	scoped_guard(spinlock, &xe->mem.defrag.lock) {
--		if (list_empty(&bo->defrag_link))
--			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+	if (list_empty(&bo->defrag_link)) {
-+		/* Kick the worker when the list transitions to non-empty. */
-+		bool kick = list_empty(&xe->mem.defrag.list);
-+
-+		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+		if (kick)
-+			xe_bo_defrag_kick_locked(xe);
+ 	if (xe_tt->sg) {
++		xe_tt_account_dma_pages(xe, xe_tt, -1);
+ 		dma_unmap_sgtable(xe->drm.dev, xe_tt->sg,
+ 				  DMA_BIDIRECTIONAL, 0);
+ 		sg_free_table(xe_tt->sg);
+@@ -1890,11 +1937,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
+ 			ttm_bo->sg = NULL;
+ 			xe_tt->sg = NULL;
+ 		} else if (xe_tt->sg) {
+-			dma_unmap_sgtable(ttm_to_xe_device(ttm_bo->bdev)->drm.dev,
+-					  xe_tt->sg,
+-					  DMA_BIDIRECTIONAL, 0);
+-			sg_free_table(xe_tt->sg);
+-			xe_tt->sg = NULL;
++			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
++				       &xe_tt->ttm);
+ 		}
  	}
+ 
+diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
+index 52c50496fa35..1cf21988db1f 100644
+--- a/drivers/gpu/drm/xe/xe_debugfs.c
++++ b/drivers/gpu/drm/xe/xe_debugfs.c
+@@ -8,6 +8,7 @@
+ #include <linux/array_size.h>
+ #include <linux/bits.h>
+ #include <linux/debugfs.h>
++#include <linux/mmzone.h>
+ #include <linux/fault-inject.h>
+ #include <linux/string_helpers.h>
+ 
+@@ -349,6 +350,28 @@ static int dgfx_pcie_link_residencies_show(struct seq_file *m, void *data)
+ 	return 0;
  }
  
-@@ -1306,6 +1513,260 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
- 		xe_bo_defrag_remove(bo);
- }
++static int dma_mapped_pages_show(struct seq_file *m, void *data)
++{
++	struct xe_device *xe = m->private;
++	unsigned int i;
++
++	seq_printf(m, "%-11s ", "");
++	for (i = 0; i < NR_PAGE_ORDERS; i++)
++		seq_printf(m, " ---%2u---", i);
++	seq_printf(m, "\n%-11s:", "bo");
++	for (i = 0; i < NR_PAGE_ORDERS; i++)
++		seq_printf(m, " %8ld", xe_device_dma_mapped_pages_sum
++			   (xe->mem.dma_mapped_pages, i));
++	seq_printf(m, "\n%-11s:", "svm/userptr");
++	for (i = 0; i < NR_PAGE_ORDERS; i++)
++		seq_printf(m, " %8ld", xe_device_dma_mapped_pages_sum
++			   (xe->mem.dma_mapped_pages_svm, i));
++	seq_puts(m, "\n");
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(dma_mapped_pages);
++
+ static const struct drm_info_list debugfs_list[] = {
+ 	{"info", info, 0},
+ 	{ .name = "sriov_info", .show = sriov_info, },
+@@ -768,6 +791,9 @@ void xe_debugfs_register(struct xe_device *xe)
  
-+/*
-+ * Attempt to defragment a single BO by re-backing its sub-optimal regions with
-+ * beneficial-order pages via ttm_bo_defrag(). @budget bounds how many bytes of
-+ * new pages may be installed; the rest of the object keeps sharing its current
-+ * backing, and the BO stays flagged for a later pass. On return *@consumed
-+ * holds the bytes actually installed (0 on failure or when nothing needed
-+ * upgrading). *@needs_more is set to true when the defrag succeeded but the BO
-+ * still has sub-beneficial backing (partial upgrade) and should be revisited;
-+ * it is computed under the BO lock so the caller does not need to re-inspect
-+ * bo->ttm.ttm after the lock is dropped. Returns 0 if the BO no longer needs
-+ * to be tracked (either defragmented or no longer eligible), or a negative
-+ * error code if the attempt should be retried later.
-+ *
-+ * The beneficial-order pages are allocated, possibly stalling in reclaim and
-+ * compaction, without the BO lock held, so the lock is only held for the
-+ * (GPU-bound) copy setup:
-+ *
-+ *  1. Under the lock, re-check eligibility and size the preallocation from the
-+ *     sub-optimal page count, bounded by @budget.
-+ *  2. Drop the lock and preallocate the beneficial-order chunks.
-+ *  3. Re-take the lock, re-check, and defrag consuming the preallocation. Any
-+ *     shortfall keeps the old backing for those regions; the BO is requeued.
-+ */
-+static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-+			    u64 budget, u64 *consumed, bool *needs_more)
-+{
-+	struct ttm_operation_ctx ctx = {};
-+	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-+	struct ttm_pool *pool = &ttm_bo->bdev->pool;
-+	struct ttm_pool_prealloc pp = {};
-+	enum ttm_caching caching;
-+	unsigned int order, want;
-+	pgoff_t suboptimal;
-+	int ret = 0;
+ 	xe_ttm_vram_debugfs_init(xe, root);
+ 
++	debugfs_create_file("dma_mapped_pages", 0444, root, xe,
++			    &dma_mapped_pages_fops);
 +
-+	*consumed = 0;
-+	*needs_more = false;
-+
-+	order = ttm_pool_prealloc_order(pool);
-+
-+	xe_bo_lock(bo, false);
-+	if (!xe_bo_needs_defrag(bo))
-+		goto remove;
-+
-+	caching = ttm_bo->ttm->caching;
-+	suboptimal = min_t(u64, ttm_tt_suboptimal_pages(ttm_bo->ttm),
-+			   budget >> PAGE_SHIFT);
-+	want = order ? DIV_ROUND_UP(suboptimal, 1UL << order) : 0;
-+
-+	/*
-+	 * Nothing that could be upgraded: drop the BO rather than retry it
-+	 * forever. It is re-added if a later populate backs it sub-optimally
-+	 * again.
-+	 */
-+	if (!want)
-+		goto remove;
-+	xe_bo_unlock(bo);
-+
-+	ret = ttm_pool_prealloc_fill(pool, caching, &pp, want);
-+	if (ret)
-+		goto out;
-+	if (!pp.count) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+
-+	xe_bo_lock(bo, false);
-+	if (!xe_bo_needs_defrag(bo))
-+		goto remove;
-+
-+	/*
-+	 * On success the BO is dropped from the defrag list unless only part of
-+	 * it was upgraded. On failure the BO keeps its original backing and
-+	 * stays on the list for a later retry.
-+	 */
-+	ret = ttm_bo_defrag(ttm_bo, &ctx, &pp);
-+	if (!ret) {
-+		*consumed = (u64)pp.used << (pp.order + PAGE_SHIFT);
-+		*needs_more = ttm_tt_is_beneficial_order_failed(ttm_bo->ttm);
-+	}
-+
-+	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%d consumed=%llu\n",
-+	       xe_bo_size(bo), ret, *consumed);
-+	xe_bo_unlock(bo);
-+	goto out;
-+
-+remove:
-+	xe_bo_defrag_remove(bo);
-+	xe_bo_unlock(bo);
-+out:
-+	ttm_pool_prealloc_fini(pool, &pp);
-+	return ret;
-+}
-+
-+static void xe_bo_defrag_worker(struct work_struct *w)
-+{
-+	struct delayed_work *dwork = to_delayed_work(w);
-+	struct xe_device *xe =
-+		container_of(dwork, struct xe_device, mem.defrag.worker);
-+	u64 defrag_bytes = 0;
-+	bool requeue = false;
-+	int idx, rpm;
-+
-+	if (!drm_dev_enter(&xe->drm, &idx))
-+		return;
-+
-+	/* Never resume from here. Without runtime PM the device stays powered. */
-+	rpm = pm_runtime_get_if_active(xe->drm.dev);
-+	if (!rpm) {
-+		/*
-+		 * The device is runtime suspended: do not spin a wakeup timer,
-+		 * the worker is re-armed via xe_bo_defrag_kick() once the
-+		 * device is runtime active again (runtime resume or a failed
-+		 * runtime suspend), so tracked BOs are picked up without
-+		 * polling while suspended.
-+		 *
-+		 * Otherwise it is in transition. That kick is issued from
-+		 * within the runtime PM callbacks, before the PM core marks the
-+		 * device active, and may be what got us here, so retry rather
-+		 * than lose it.
-+		 */
-+		if (!pm_runtime_status_suspended(xe->drm.dev)) {
-+			guard(spinlock)(&xe->mem.defrag.lock);
-+
-+			xe_bo_defrag_schedule_locked(xe, false);
-+		}
-+		drm_dev_exit(idx);
-+		return;
-+	}
-+
-+	/*
-+	 * A wedged device (declared wedged or prepared for a PCI reset) skips
-+	 * GPU submission, so a defrag move would commit uncopied backing and
-+	 * free the old pages. Leave the BOs alone; retry with backoff if the
-+	 * wedge may clear (PCI error recovery), stop if it is permanent.
-+	 */
-+	if (xe_wedged(xe)) {
-+		if (!xe_wedged_permanent(xe)) {
-+			guard(spinlock)(&xe->mem.defrag.lock);
-+
-+			xe->mem.defrag.interval_ms =
-+				min(xe->mem.defrag.interval_ms * 2,
-+				    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+			xe_bo_defrag_schedule_locked(xe, false);
-+		}
-+		goto out;
-+	}
-+
-+	/*
-+	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
-+	 * backing per run rather than draining the whole list in one go. Only
-+	 * the pages a move actually reallocates are charged - pages harvested
-+	 * (borrowed) from the old backing are free and do not count - so the
-+	 * budget tracks real defrag work. A single object larger than the
-+	 * budget is upgraded in slices across successive runs. Each defrag is
-+	 * synchronous and relatively expensive, so bounding the work per run
-+	 * keeps the worker from monopolising resources and lets concurrent
-+	 * active work make progress; any remaining work is handled by a
-+	 * follow-up run scheduled below.
-+	 */
-+	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
-+		struct xe_bo *first, *bo;
-+		u64 consumed = 0;
-+		bool needs_more = false;
-+		int ret;
-+
-+		scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+			bool again;
-+
-+			/* Progress, reset interval */
-+			if (defrag_bytes)
-+				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+
-+			do {
-+				first = list_first_entry_or_null(&xe->mem.defrag.list,
-+								 struct xe_bo,
-+								 defrag_link);
-+				bo = first ? xe_bo_get_unless_zero(first) : NULL;
-+				again = first && !bo;
-+				if (again)
-+					list_del_init(&first->defrag_link);
-+			} while (again);
-+		}
-+
-+		if (!bo)
-+			break;
-+
-+		/*
-+		 * Bound the per-BO move to the run's remaining byte budget. A
-+		 * large object is upgraded in budget-sized slices across runs;
-+		 * the slices already upgraded come back as free already-
-+		 * beneficial harvests, so each run only spends budget on new
-+		 * forward progress.
-+		 */
-+		ret = xe_bo_defrag_one(xe, bo, XE_BO_DEFRAG_SIZE_LIMIT - defrag_bytes,
-+				       &consumed, &needs_more);
-+		defrag_bytes += consumed;
-+
-+		if (ret || needs_more) {
-+			scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+				if (ret)
-+					/*
-+					 * Abort the pass and retry the whole
-+					 * list later, backing off exponentially
-+					 * on every failure.
-+					 */
-+					xe->mem.defrag.interval_ms =
-+						min(xe->mem.defrag.interval_ms * 2,
-+						    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
-+				else
-+					/* Progress, reset interval */
-+					xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+			}
-+
-+			xe_bo_put(bo);
-+			requeue = true;
-+			break;
-+		}
-+
-+		xe_bo_put(bo);
-+	}
-+
-+	/*
-+	 * Decide whether to reschedule:
-+	 *
-+	 *  - The loop hit its per-run limit (defrag_bytes >=
-+	 *    XE_BO_DEFRAG_SIZE_LIMIT): we stopped early to spread the work out,
-+	 *    so requeue at the default interval (reset here since this run made
-+	 *    progress) whenever the list still has entries.
-+	 *
-+	 *  - The loop aborted on a failed defrag (requeue): retry later at the
-+	 *    backed-off interval computed above.
-+	 *
-+	 *  - The loop drained the list (broke on the empty list): nothing left to
-+	 *    do, so stop scheduling. A fresh enqueue will kick the worker again.
-+	 */
-+	if (defrag_bytes >= XE_BO_DEFRAG_SIZE_LIMIT) {
-+		guard(spinlock)(&xe->mem.defrag.lock);
-+
-+		xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-+		if (!list_empty(&xe->mem.defrag.list))
-+			xe_bo_defrag_schedule_locked(xe, false);
-+	} else if (requeue) {
-+		guard(spinlock)(&xe->mem.defrag.lock);
-+
-+		xe_bo_defrag_schedule_locked(xe, false);
-+	}
-+
-+out:
-+	if (rpm > 0)
-+		xe_pm_runtime_put(xe);
-+	drm_dev_exit(idx);
-+}
-+
- static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		      struct ttm_operation_ctx *ctx,
- 		      struct ttm_resource *new_mem,
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index f6b8b71228c6..ff99bed7089b 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -232,7 +232,11 @@ void xe_bo_unpin_external(struct xe_bo *bo);
- void xe_bo_unpin(struct xe_bo *bo);
- void xe_bo_pin_account(struct xe_bo *bo);
- void xe_bo_unpin_account(struct xe_bo *bo);
--void xe_bo_defrag_init_early(struct xe_device *xe);
-+int xe_bo_defrag_init_early(struct xe_device *xe);
-+int xe_bo_defrag_init(struct xe_device *xe);
-+void xe_bo_defrag_suspend(struct xe_device *xe);
-+void xe_bo_defrag_resume(struct xe_device *xe);
-+void xe_bo_defrag_kick(struct xe_device *xe);
- int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
- 		   struct drm_exec *exec);
+ 	for_each_tile(tile, xe, tile_id)
+ 		xe_tile_debugfs_register(tile);
  
 diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 562ff2725e98..8d64b651f4de 100644
+index d1a6ed2d1500..9de9bff05fce 100644
 --- a/drivers/gpu/drm/xe/xe_device.c
 +++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -609,7 +609,9 @@ int xe_device_init_early(struct xe_device *xe)
- 	if (err)
- 		return err;
+@@ -8,7 +8,9 @@
+ #include <linux/aperture.h>
+ #include <linux/delay.h>
+ #include <linux/error-injection.h>
++#include <linux/mmzone.h>
+ #include <linux/nodemask.h>
++#include <linux/percpu.h>
+ #include <linux/units.h>
+ #include <linux/workqueue.h>
  
--	xe_bo_defrag_init_early(xe);
-+	err = xe_bo_defrag_init_early(xe);
-+	if (err)
-+		return err;
+@@ -382,6 +384,82 @@ bool xe_device_is_admin_only(const struct xe_device *xe)
+ /* Number of allocated struct xe_device */
+ static atomic_t xe_device_count;
  
- 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
- 						       WQ_MEM_RECLAIM);
-@@ -1131,6 +1133,15 @@ int xe_device_probe(struct xe_device *xe)
- 	if (err)
- 		return err;
- 
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++/**
++ * xe_device_dma_mapped_pages_sum() - Sum a per-CPU DMA-mapped pages counter
++ * @counters: The per-CPU counter array, &xe_device.mem.dma_mapped_pages or
++ * &xe_device.mem.dma_mapped_pages_svm
++ * @order: The page order to sum
++ *
++ * Not synchronized against concurrent updates, so the result is a snapshot.
++ *
++ * Return: The number of DMA-mapped pages of @order over all CPUs.
++ */
++long xe_device_dma_mapped_pages_sum(long __percpu *counters, unsigned int order)
++{
++	long sum = 0;
++	int cpu;
++
++	for_each_possible_cpu(cpu) {
++		/* Races with this_cpu_add() on @cpu, fine for a snapshot. */
++		sum += data_race(per_cpu_ptr(counters, cpu)[order]);
++	}
++
++	return sum;
++}
++
++static void xe_device_dma_mapped_pages_fini(struct drm_device *dev, void *dummy)
++{
++	struct xe_device *xe = to_xe_device(dev);
++
++	free_percpu(xe->mem.dma_mapped_pages);
++	free_percpu(xe->mem.dma_mapped_pages_svm);
++}
++
++static int xe_device_dma_mapped_pages_init(struct xe_device *xe)
++{
++	size_t size = array_size(NR_PAGE_ORDERS, sizeof(long));
++
++	xe->mem.dma_mapped_pages = __alloc_percpu(size, __alignof__(long));
++	xe->mem.dma_mapped_pages_svm = __alloc_percpu(size, __alignof__(long));
++	if (!xe->mem.dma_mapped_pages || !xe->mem.dma_mapped_pages_svm) {
++		xe_device_dma_mapped_pages_fini(&xe->drm, NULL);
++		return -ENOMEM;
++	}
++
++	/* Registered first, so released after xe_device_destroy() */
++	return drmm_add_action_or_reset(&xe->drm,
++					xe_device_dma_mapped_pages_fini, NULL);
++}
++
++static void xe_device_assert_dma_pages_zero(struct xe_device *xe)
++{
++	unsigned int i;
++
 +	/*
-+	 * Register the defrag worker teardown now that the migrate contexts it
-+	 * depends on are initialized, so devm's reverse-order cleanup stops the
-+	 * worker before those contexts are torn down.
++	 * All BOs, userptr VMAs and SVM ranges must have been torn down by the
++	 * time the device is destroyed, so every DMA-mapped-pages counter must
++	 * have returned to zero. A non-zero value indicates unbalanced
++	 * accounting, i.e. a missing unmap-side decrement.
 +	 */
-+	err = xe_bo_defrag_init(xe);
-+	if (err)
-+		return err;
++	for (i = 0; i < NR_PAGE_ORDERS; i++) {
++		xe_assert(xe, !xe_device_dma_mapped_pages_sum
++			  (xe->mem.dma_mapped_pages, i));
++		xe_assert(xe, !xe_device_dma_mapped_pages_sum
++			  (xe->mem.dma_mapped_pages_svm, i));
++	}
++}
++#else
++static int xe_device_dma_mapped_pages_init(struct xe_device *xe)
++{
++	return 0;
++}
 +
- 	err = xe_pagefault_init(xe);
- 	if (err)
- 		return err;
-@@ -1252,6 +1263,9 @@ void xe_device_shutdown(struct xe_device *xe)
- 
- 	xe_hwmon_unregister(xe);
- 
-+	/* No defrag moves (GPU copies) across GT shutdown and FLR. */
-+	xe_bo_defrag_suspend(xe);
++static void xe_device_assert_dma_pages_zero(struct xe_device *xe)
++{
++}
++#endif
 +
- 	xe_display_shutdown(xe);
+ static void xe_device_destroy(struct drm_device *dev, void *dummy)
+ {
+ 	struct xe_device *xe = to_xe_device(dev);
+@@ -405,6 +483,8 @@ static void xe_device_destroy(struct drm_device *dev, void *dummy)
  
- 	xe_irq_suspend(xe);
-@@ -1519,9 +1533,12 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
- 	u8 id;
+ 	ttm_device_fini(&xe->ttm);
+ 
++	xe_device_assert_dma_pages_zero(xe);
++
+ 	if (atomic_dec_and_test(&xe_device_count))
+ 		wake_up_var(&xe_device_count);
+ }
+@@ -473,6 +553,10 @@ int xe_device_init_early(struct xe_device *xe)
+ {
  	int err;
  
-+	/* No defrag moves (GPU copies) while suspending or across FLR. */
-+	xe_bo_defrag_suspend(xe);
++	err = xe_device_dma_mapped_pages_init(xe);
++	if (err)
++		return err;
 +
- 	err = xe_pxp_pm_suspend(xe->pxp);
- 	if (err)
--		return err;
-+		goto err_defrag;
+ 	err = ttm_device_init(&xe->ttm, &xe_ttm_funcs, xe->drm.dev,
+ 			      xe->drm.anon_inode->i_mapping,
+ 			      xe->drm.vma_offset_manager,
+diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
+index 6b1e48369bdd..eede8d6f8718 100644
+--- a/drivers/gpu/drm/xe/xe_device.h
++++ b/drivers/gpu/drm/xe/xe_device.h
+@@ -57,6 +57,10 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr);
  
- 	xe_late_bind_pm_suspend(&xe->late_bind);
+ void xe_device_wmb(struct xe_device *xe);
  
-@@ -1569,6 +1586,8 @@ int xe_device_suspend(struct xe_device *xe, bool hibernate, bool flr)
- 	xe_display_pm_resume(xe);
- 	xe_pxp_pm_resume(xe->pxp);
- 	xe_hwmon_suspend_abort(xe);
-+err_defrag:
-+	xe_bo_defrag_resume(xe);
- 	return err;
- }
- 
-@@ -1666,5 +1685,7 @@ int xe_device_resume(struct xe_device *xe, bool flr)
- 	xe_late_bind_pm_resume(&xe->late_bind);
- 	xe_hwmon_resume(xe, false);
- 
-+	xe_bo_defrag_resume(xe);
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++long xe_device_dma_mapped_pages_sum(long __percpu *counters, unsigned int order);
++#endif
 +
- 	return 0;
- }
+ static inline struct xe_file *to_xe_file(const struct drm_file *file)
+ {
+ 	return file->driver_priv;
 diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 48a544dc93ff..3c6c09401f74 100644
+index b1674a9e6c8c..fd163510c8e2 100644
 --- a/drivers/gpu/drm/xe/xe_device_types.h
 +++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -344,6 +344,26 @@ struct xe_device {
- 			spinlock_t lock;
- 			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
- 			struct list_head list;
-+			/**
-+			 * @mem.defrag.worker: Delayed worker that walks
-+			 * @mem.defrag.list trying to reallocate BO backing
-+			 * store at the device's beneficial order.
-+			 */
-+			struct delayed_work worker;
-+			/**
-+			 * @mem.defrag.interval_ms: Reschedule interval for
-+			 * @mem.defrag.worker, in milliseconds.
-+			 */
-+			unsigned int interval_ms;
-+			/**
-+			 * @mem.defrag.suspended: Number of
-+			 * xe_bo_defrag_suspend() calls not yet undone by
-+			 * xe_bo_defrag_resume(). While non-zero the device is
-+			 * suspending, suspended or undergoing FLR and
-+			 * @mem.defrag.worker must not be queued. Protected by
-+			 * @mem.defrag.lock.
-+			 */
-+			unsigned int suspended;
- 		} defrag;
+@@ -311,6 +311,26 @@ struct xe_device {
+ 		struct xe_shrinker *shrinker;
+ 		/** @mem.stolen_mgr: stolen memory manager. */
+ 		struct xe_ttm_stolen_mgr *stolen_mgr;
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++		/**
++		 * @mem.dma_mapped_pages: number of DMA-mapped pages per page
++		 * order currently live for this device, for TTM BOs. A per-CPU
++		 * array of NR_PAGE_ORDERS counters, of which only the sum over
++		 * all CPUs is meaningful as a mapping can be accounted on one
++		 * CPU and unaccounted on another. Only accounted when
++		 * CONFIG_DEBUG_FS is enabled, since it is solely exposed
++		 * through debugfs.
++		 */
++		long __percpu *dma_mapped_pages;
++		/**
++		 * @mem.dma_mapped_pages_svm: number of DMA-mapped pages per
++		 * page order currently live for this device, for SVM ranges
++		 * and userptr VMAs (both share a single drm_gpusvm instance).
++		 * Per-CPU like @mem.dma_mapped_pages. Only accounted when
++		 * CONFIG_DEBUG_FS is enabled.
++		 */
++		long __percpu *dma_mapped_pages_svm;
++#endif
  	} mem;
  
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index 19a46f3907fa..2aa99bf2c4db 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -387,6 +387,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
- 		struct xe_validation_ctx ctx;
+ 	/** @sriov: device level virtualization data */
+diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
+index bc6902b5bf57..3f90b8314132 100644
+--- a/drivers/gpu/drm/xe/xe_svm.c
++++ b/drivers/gpu/drm/xe/xe_svm.c
+@@ -24,6 +24,7 @@
+ #include "xe_tile.h"
+ #include "xe_tlb_inval.h"
+ #include "xe_ttm_vram_mgr.h"
++#include "xe_userptr.h"
+ #include "xe_vm.h"
+ #include "xe_vm_types.h"
+ #include "xe_vram_types.h"
+@@ -850,6 +851,9 @@ static const struct drm_gpusvm_ops gpusvm_ops = {
+ 	.range_alloc = xe_svm_range_alloc,
+ 	.range_free = xe_svm_range_free,
+ 	.invalidate = xe_svm_invalidate,
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++	.dma_map_account = xe_userptr_dma_map_account,
++#endif
+ };
  
- 		reinit_completion(&xe->pm_block);
-+		/* Don't defrag BOs we are about to evict or tear down under. */
-+		xe_bo_defrag_suspend(xe);
- 		if (!xe_pm_needs_bo_evict(xe, action == PM_HIBERNATION_PREPARE))
- 			break;
+ static const unsigned long fault_chunk_sizes[] = {
+@@ -947,8 +951,8 @@ int xe_svm_init(struct xe_vm *vm)
+ 		}
+ 	} else {
+ 		err = drm_gpusvm_init(&vm->svm.gpusvm, "Xe SVM (simple)",
+-				      NULL, 0, 0, 0, NULL,
+-				      NULL, 0);
++				      NULL, 0, 0, 0,
++				      xe_userptr_gpusvm_ops_get(), NULL, 0);
+ 		if (err)
+ 			goto out_err;
+ 	}
+diff --git a/drivers/gpu/drm/xe/xe_svm.h b/drivers/gpu/drm/xe/xe_svm.h
+index ffc1cc808102..f8b908a74ba9 100644
+--- a/drivers/gpu/drm/xe/xe_svm.h
++++ b/drivers/gpu/drm/xe/xe_svm.h
+@@ -249,6 +249,7 @@ struct drm_pagemap *xe_drm_pagemap_from_fd(int fd, u32 region_instance);
  
-@@ -414,6 +416,8 @@ static int xe_pm_notifier_callback(struct notifier_block *nb,
- 	case PM_POST_SUSPEND:
- 		complete_all(&xe->pm_block);
- 		xe_pm_wake_rebind_workers(xe);
-+		/* Also covers a suspend aborted after PM_*_PREPARE. */
-+		xe_bo_defrag_resume(xe);
- 		if (!xe_pm_needs_bo_evict(xe, action == PM_POST_HIBERNATION))
- 			break;
+ #else
+ #include <linux/interval_tree.h>
++#include "xe_userptr.h"
+ #include "xe_vm.h"
  
-@@ -612,6 +616,12 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
- 	xe_pxp_pm_resume(xe->pxp);
- 	xe_hwmon_suspend_abort(xe);
- out:
-+	/*
-+	 * The runtime PM core puts the device back to active without calling
-+	 * xe_pm_runtime_resume(), so re-arm a defrag worker that bailed while
-+	 * we were suspending.
-+	 */
-+	xe_bo_defrag_kick(xe);
- 	xe_rpm_lockmap_release(xe);
- 	xe_pm_write_callback_task(xe, NULL);
- 	return err;
-@@ -700,6 +710,8 @@ int xe_pm_runtime_resume(struct xe_device *xe)
- 	if (IS_VF_CCS_READY(xe))
- 		xe_sriov_vf_ccs_register_context(xe);
+ struct drm_pagemap_addr;
+@@ -296,7 +297,8 @@ int xe_svm_init(struct xe_vm *vm)
+ {
+ #if IS_ENABLED(CONFIG_DRM_GPUSVM)
+ 	return drm_gpusvm_init(&vm->svm.gpusvm, "Xe SVM (simple)",
+-			       NULL, 0, 0, 0, NULL, NULL, 0);
++			       NULL, 0, 0, 0,
++			       xe_userptr_gpusvm_ops_get(), NULL, 0);
+ #else
+ 	return 0;
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
+index 39806ca9f54a..3a3f2ec34fa6 100644
+--- a/drivers/gpu/drm/xe/xe_userptr.c
++++ b/drivers/gpu/drm/xe/xe_userptr.c
+@@ -7,10 +7,75 @@
+ #include "xe_userptr.h"
  
-+	xe_bo_defrag_kick(xe);
+ #include <linux/mm.h>
++#include <linux/percpu.h>
 +
- out:
- 	xe_rpm_lockmap_release(xe);
- 	xe_pm_write_callback_task(xe, NULL);
++#include <drm/drm_pagemap.h>
+ 
+ #include "xe_tlb_inval.h"
+ #include "xe_trace_bo.h"
+ 
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++/*
++ * xe_userptr_dma_map_account() - drm_gpusvm DMA-mapping accounting callback
++ * @gpusvm: The GPU SVM the mapping belongs to
++ * @addr: The address descriptor of the first chunk being (un)mapped
++ * @nr: Number of consecutive chunks of @addr->order, positive when they were
++ *      DMA-mapped, negative when they are being unmapped
++ *
++ * Account, per page order, the system-memory pages DMA-mapped for GPU access
++ * through the drm_gpusvm_pages instance shared by userptr (and, in fault mode,
++ * SVM). Only DRM_INTERCONNECT_SYSTEM entries are real DMA maps and counted;
++ * device interconnect (VRAM, P2P) entries are skipped. The counts are solely
++ * exposed through debugfs, so the callback is only registered when
++ * CONFIG_DEBUG_FS is enabled.
++ */
++void xe_userptr_dma_map_account(struct drm_gpusvm *gpusvm,
++				const struct drm_pagemap_addr *addr,
++				long nr)
++{
++	struct xe_vm *vm = container_of(gpusvm, struct xe_vm, svm.gpusvm);
++	unsigned int order = addr->order;
++
++	if (addr->proto != DRM_INTERCONNECT_SYSTEM)
++		return;
++
++	/*
++	 * The CPU-PTE map order reported by hmm can exceed MAX_PAGE_ORDER
++	 * (e.g. an order-18 1GB mapping), so clamp the array index to avoid an
++	 * out-of-bounds access. Clamping is symmetric across the map and unmap
++	 * calls, so the per-order counters stay balanced.
++	 */
++	order = min(order, (unsigned int)NR_PAGE_ORDERS - 1);
++
++	this_cpu_add(vm->xe->mem.dma_mapped_pages_svm[order],
++		     (long)(1UL << addr->order) * nr);
++}
++
++static const struct drm_gpusvm_ops xe_userptr_gpusvm_ops = {
++	.dma_map_account = xe_userptr_dma_map_account,
++};
++#endif
++
++/**
++ * xe_userptr_gpusvm_ops_get() - Accounting ops for the simple gpusvm instance
++ *
++ * The core drm_gpusvm_pages-only instance used for userptr (and, in fault
++ * mode, shared with SVM) is initialised with these ops so that DMA-mapped
++ * system pages are accounted and exposed through debugfs. Returns NULL when
++ * CONFIG_DEBUG_FS is disabled, in which case no accounting is kept and the
++ * instance is initialised without ops.
++ *
++ * Return: Pointer to the restricted &drm_gpusvm_ops, or NULL.
++ */
++const struct drm_gpusvm_ops *xe_userptr_gpusvm_ops_get(void)
++{
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++	return &xe_userptr_gpusvm_ops;
++#else
++	return NULL;
++#endif
++}
++
+ static void xe_userptr_assert_in_notifier(struct xe_vm *vm)
+ {
+ 	lockdep_assert(lockdep_is_held_type(&vm->svm.gpusvm.notifier_lock, 0) ||
+diff --git a/drivers/gpu/drm/xe/xe_userptr.h b/drivers/gpu/drm/xe/xe_userptr.h
+index 179f2aca26a3..cd343fd3e776 100644
+--- a/drivers/gpu/drm/xe/xe_userptr.h
++++ b/drivers/gpu/drm/xe/xe_userptr.h
+@@ -151,6 +151,12 @@ struct xe_userptr {
+ };
+ 
+ #if IS_ENABLED(CONFIG_DRM_GPUSVM)
++
++#if IS_ENABLED(CONFIG_DEBUG_FS)
++void xe_userptr_dma_map_account(struct drm_gpusvm *gpusvm,
++				const struct drm_pagemap_addr *addr, long nr);
++#endif
++
+ void xe_userptr_remove(struct xe_userptr_vma *uvma);
+ int xe_userptr_setup(struct xe_userptr_vma *uvma, unsigned long start,
+ 		     unsigned long range);
+@@ -161,6 +167,7 @@ int __xe_vm_userptr_needs_repin(struct xe_vm *vm);
+ int xe_vm_userptr_check_repin(struct xe_vm *vm);
+ int xe_vma_userptr_pin_pages(struct xe_userptr_vma *uvma);
+ int xe_vma_userptr_check_repin(struct xe_userptr_vma *uvma);
++const struct drm_gpusvm_ops *xe_userptr_gpusvm_ops_get(void);
+ #else
+ static inline void xe_userptr_remove(struct xe_userptr_vma *uvma) {}
+ 
 -- 
 2.34.1
 
