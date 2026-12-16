@@ -2,51 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446ED606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5FB606A321
 	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iGwoeKxy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hqn69jvk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 072D71125A0;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 206C710E19E;
 	Wed, 16 Dec 2026 13:35:13 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4E95D10E19E
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:34:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 676EE1125A0
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797428099; x=1828964099;
+ t=1797428101; x=1828964101;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=jXy95j5wlwwMS/LRdx49chz0OVVQNAFNK2CtTj8K8hc=;
- b=iGwoeKxybr6uMQX80rLtnSNXX0dYaOuri+gSU8eC5vxvInqVpzfmXdP4
- zAdSlkHETEI88WwHVag4yImdSvzL55Ly3rmuGAFcRFL1fsie5RAD776a8
- X/5/tnSI8CAG513lj/Y9snFMxemyFPuFhMf4VkuaBT2OLuIMci1KYrY4O
- CMuO4ghrWLucxFoaJGg72AThr6oPsx6qBUpZ+t6kNgcZCW138ZYdSkdAY
- DVrg2vpKHtddoVTUh6XyW+ddQQwcyB7CH13lWsJDy0VsNS8V785COlhjI
- m6/y0S+8AGBsCISCIYDFVWGyxA3Zt6SGjBhrplc6mrcs8i/54NPi96KyJ Q==;
-X-CSE-ConnectionGUID: vGQnzKgnT+C43+MDAXAQBA==
-X-CSE-MsgGUID: dN5LuGTgRJarcQWbj48XUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6418763"
+ bh=7lCybyt0LQ07jckoDNOy2WhSc4IKW6DnwhqZAVDiUDc=;
+ b=Hqn69jvks47BH9ZTIYE5EBfAu9buUhEq9wDlFzp9jmHy+Sd0puH9wyeA
+ eVt18ygST8dT9ZRYN0lWzdFLWtYq5QzBkQRxoGyOXRdi9HYZ0Za0VQi21
+ /1Wc2qxgbNFl/ciROKzojNzMAY2gcf6q4mM0qfWaWqyZTg/p/VABzlARf
+ ImRxzXse0r4ZyKxdByX5ltN7ggeRLPWtkdQZ4vb816id8yBFgs20EvTW8
+ R+Y08AnfiLfcx+sMiKsEhcegnhFvLsq8OblCIXvYNeSrzdA2p7RLVCVdP
+ VeiqYDnvJDdXblZeVSyv7xXa9EAM6JRD5zSsKPLpqzcYMaA+yLnqhv/Us w==;
+X-CSE-ConnectionGUID: GurovLe4R16N0gh0YIo3IQ==
+X-CSE-MsgGUID: meAiD/77R16L4HCHoUZuvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6418767"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6418763"
+   d="scan'208";a="6418767"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 05:34:59 -0800
-X-CSE-ConnectionGUID: 7yhJmm7jSEqvUNkXXhYNsQ==
-X-CSE-MsgGUID: Wfe03dNiSZmfJ19c5wlnpA==
+ 16 Dec 2026 05:35:01 -0800
+X-CSE-ConnectionGUID: ekYX0pvNTUGrAfQ8GU3w9g==
+X-CSE-MsgGUID: 39QFoaZFSeSSMLtsxp9WRg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19069394"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19069397"
 Received: from ksatya-dev.iind.intel.com ([10.190.229.72])
- by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:34:57 -0800
+ by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:34:59 -0800
 From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
- =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Subject: [RFC 12/15] drm/xe/vf: Query and register debug state capture buffer
-Date: Wed, 16 Dec 2026 19:04:39 +0530
-Message-ID: <20261216133426.526063-29-satyanarayana.k.v.p@intel.com>
+Subject: [RFC 13/15] drm/xe/guc: Handle GuC debug state capture notification
+ for VF
+Date: Wed, 16 Dec 2026 19:04:40 +0530
+Message-ID: <20261216133426.526063-30-satyanarayana.k.v.p@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
 References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
@@ -71,224 +72,252 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Query size of VF debug error capture buffer to be allocated from GuC
-during VF initialization and allocate buffer for the same. A zero size
-indicates that the PF did not enable the feature and so skip allocation.
-Register the BO with GuC if allocated.
+GuC sends debug state capture notification to a VF when data is ready.
+Install a new handler to process this notification and extract the error
+state capture data.
 
 Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 Cc: Michał Winiarski <michal.winiarski@intel.com>
+Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
 ---
 V1 -> V2:
-- Merge Query and register of VF debug error capture into one commit,
-separating guc log registration (Daniel).
+- Used the same guc handler for both PF and VF (Daniele).
 ---
- drivers/gpu/drm/xe/xe_gt_sriov_vf.c       | 37 +++++++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_vf.h       |  3 ++
- drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h |  7 +++
- drivers/gpu/drm/xe/xe_guc_capture.c       | 66 +++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_guc_capture.h       |  1 +
- drivers/gpu/drm/xe/xe_uc.c                |  5 +-
- 6 files changed, 118 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/abi/guc_log_abi.h | 97 +++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_guc_capture.c  | 52 ++++++++++++++-
+ drivers/gpu/drm/xe/xe_guc_capture.h  |  1 +
+ drivers/gpu/drm/xe/xe_guc_ct.c       |  1 +
+ 4 files changed, 149 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
-index bed947bc8464..bfb5e6d99614 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
-@@ -1747,3 +1747,40 @@ int xe_gt_sriov_vf_register_guc_log_buff(struct xe_gt *gt, u64 addr)
- 				 GUC_KLV_SELF_CFG_H2G_GUC_LOG_BUFF_ADDR_KEY,
- 				 addr);
- }
-+
-+/**
-+ * xe_gt_sriov_vf_guc_debug_state_capture_buff_size() - Get the size of the
-+ * GuC debug state capture buffer.
-+ * @gt: the &xe_gt
-+ * @size: the &size of the GuC debug state capture buffer
-+ *
-+ * With size is zero means either it is not supported or not enabled by PF.
-+ *
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int xe_gt_sriov_vf_guc_debug_state_capture_buff_size(struct xe_gt *gt, u32 *size)
-+{
-+	int key = GUC_KLV_GLOBAL_CFG_GUC_DEBUG_CAPTURE_BUFF_SIZE_KEY;
-+
-+	if (!xe_gt_sriov_vf_debug_log_supported(gt)) {
-+		*size = 0;
-+		return 0;
-+	}
-+
-+	return guc_action_query_single_klv32(&gt->uc.guc, key, size);
-+}
-+
-+/**
-+ * xe_gt_sriov_vf_register_debug_state_capt_buff() - Register the GuC debug
-+ * state capture buffer for VF
-+ * @gt: the &xe_gt
-+ * @addr: the address of the GuC debug state capture buffer
-+ *
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int xe_gt_sriov_vf_register_debug_state_capt_buff(struct xe_gt *gt, u64 addr)
-+{
-+	return xe_guc_self_cfg64(&gt->uc.guc,
-+				 GUC_KLV_SELF_CFG_H2G_DEBUG_STATE_CAPT_BUFF_ADDR_KEY,
-+				 addr);
-+}
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
-index f055f6d3d953..e77dc0fbad65 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
-@@ -48,4 +48,7 @@ bool xe_gt_sriov_vf_debug_log_supported(struct xe_gt *gt);
- int xe_gt_sriov_vf_guc_log_buff_size(struct xe_gt *gt, u32 *size);
- int xe_gt_sriov_vf_register_guc_log_buff(struct xe_gt *gt, u64 addr);
- 
-+int xe_gt_sriov_vf_guc_debug_state_capture_buff_size(struct xe_gt *gt,
-+						     u32 *size);
-+int xe_gt_sriov_vf_register_debug_state_capt_buff(struct xe_gt *gt, u64 addr);
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h
-index e7d7681669a6..57dd543f8d19 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h
-@@ -89,6 +89,13 @@ struct xe_gt_sriov_vf_migration {
- struct xe_gt_sriov_vf_debug_log {
- 	/** @guc_log_enabled: whether GuC log is enabled or not. */
- 	bool guc_log_enabled;
-+	/** @capture: GuC capture configuration. */
-+	struct {
-+		/** @capture.enabled: whether GuC capture is enabled or not. */
-+		bool enabled;
-+		/** @capture.bo: buffer object for GuC capture. */
-+		struct xe_bo *bo;
-+	} capture;
- };
+diff --git a/drivers/gpu/drm/xe/abi/guc_log_abi.h b/drivers/gpu/drm/xe/abi/guc_log_abi.h
+index fbf212d59a40..31d353b6d426 100644
+--- a/drivers/gpu/drm/xe/abi/guc_log_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_log_abi.h
+@@ -9,7 +9,7 @@
+ #include <linux/types.h>
  
  /**
+- * DOC: GuC Log buffer Layout
++ * DOC: GuC Log buffer Layout for native / PF
+  *
+  * The in-memory log buffer layout is as follows::
+  *
+@@ -42,6 +42,44 @@
+  *  +===============================+ Total: GUC_LOG_SIZE
+  */
+ 
++/**
++ * DOC: GuC Log buffer and capture dump state Layout for VF
++ *
++ * The in-memory log buffer layout is as follows::
++ *
++ *  +===============================+         0000h
++ *  |       Debug state header      |           ^
++ *  +-------------------------------+ 32B       |
++ *  |                               |           |
++ *  |           Reserved            |           4KB
++ *  |                               |           |
++ *  |                               |           v
++ *  +===============================+ <--- EVENT_DATA_OFFSET
++ *  |                               |           ^
++ *  |                               |           |
++ *  |                               |           |
++ *  |     Event logs(raw data)      | EVENT_DATA_BUFFER_SIZE
++ *  |                               |           |
++ *  |                               |           |
++ *  |                               |           v
++ *  +===============================+ Total: GUC_LOG_SIZE
++ *
++ *  +===============================+         0000h
++ *  |    Crash dump state header    |           ^
++ *  +-------------------------------+ 32B       |
++ *  |                               |           |
++ *  |            Reserved           |           4KB
++ *  |                               |           |
++ *  |                               |           v
++ *  +===============================+ <--- STATE_CAPTURE_OFFSET
++ *  |                               |           ^
++ *  |                               |           |
++ *  | Error state capture(raw data) | STATE_CAPTURE_BUFFER_SIZE
++ *  |                               |           |
++ *  |                               |           v
++ *  +===============================+ Total: STATE_CAPTURE_SIZE
++ */
++
+ /* GuC logging buffer types */
+ enum guc_log_type {
+ 	GUC_LOG_TYPE_EVENT_DATA,
+@@ -106,4 +144,61 @@ struct guc_log_buffer_state {
+ 	u32 version;
+ } __packed;
+ 
++/**
++ * struct guc_debug_snapshot_buffer_state_vf - guc debug capture snapshot
++ *
++ * Below state structure is used for coordination of retrieval of debug state
++ * capture of debug state from GuC firmware. This is a circular buffer where
++ * start_ptr points to the oldest valid byte and end_ptr points to one past
++ * the newest valid byte. In case if the buffer has wrapped around, wrap_offset
++ * indicates the byte offset one past the last valid byte before the wraparound.
++ * The flags field indicates whether the buffer is full or if an overflow has
++ * occurred. The log_entry_version field indicates the version of the log entry
++ * format.
++ */
++struct guc_debug_snapshot_buffer_state_vf {
++	/** @marker: buffer state start marker */
++	u32 marker[2];
++	/** @version: The version of the this structure */
++	struct {
++		/** @version.minor: Minor version number  */
++		u32 minor:8;
++		/** @version.major: Major version number */
++		u32 major:8;
++		/** @version.reserved: Reserved for future use */
++		u32 reserved:16;
++	} __packed version;
++	/**
++	 * @start_ptr: Byte offset of the first (oldest) valid byte of data
++	 * in the data region.
++	 */
++	u32 start_ptr;
++	/**
++	 * @end_ptr: Byte offset one past the last (newest) valid byte of data
++	 * in the data region.
++	 */
++	u32 end_ptr;
++	/** @size: Log buffer size in bytes */
++	u32 size;
++	/**
++	 * @wrap_offset: wraparound offset.
++	 * Byte offset one past the last valid byte of data before a wraparound.
++	 * If start_ptr >= end_ptr, the valid data is [start_ptr, wrap_offset)
++	 * followed by [0, end_ptr).
++	 */
++	u32 wrap_offset;
++	/**
++	 * @flags: Buffer full or overflow.
++	 * full: When set, start_ptr == end_ptr means the region is full.
++	 * When clear, start_ptr == end_ptr means the region is empty.
++	 * overflow: When set, unread data was overwritten before the snapshot
++	 * was taken, so data has been lost.
++	 */
++	u32 flags;
++#define        GUC_LOG_BUFFER_STATE_FULL       BIT(0)
++#define        GUC_LOG_BUFFER_STATE_OVERFLOW   BIT(1)
++	/** @log_entry_version: The Guc-Log-Entry format version */
++	u32 log_entry_version;
++} __packed;
++
+ #endif
 diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_guc_capture.c
-index 49a15f86eca8..57ebd1129818 100644
+index 57ebd1129818..ea47aa3ee35c 100644
 --- a/drivers/gpu/drm/xe/xe_guc_capture.c
 +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
-@@ -15,11 +15,13 @@
- #include "regs/xe_gt_regs.h"
+@@ -1153,6 +1153,9 @@ guc_capture_log_remove_bytes(struct xe_guc *guc, struct __guc_capture_bufstate *
+ {
+ #define GUC_CAPTURE_LOG_BUF_COPY_RETRY_MAX	3
  
- #include "xe_bo_types.h"
-+#include "xe_bo.h"
- #include "xe_device.h"
- #include "xe_exec_queue_types.h"
- #include "xe_gt.h"
- #include "xe_gt_mcr.h"
- #include "xe_gt_printk.h"
-+#include "xe_gt_sriov_printk.h"
- #include "xe_guc.h"
- #include "xe_guc_capture.h"
- #include "xe_guc_capture_types.h"
-@@ -2174,3 +2176,67 @@ int xe_guc_capture_init(struct xe_guc *guc)
++	struct iosys_map *src = IS_SRIOV_VF(guc_to_xe(guc)) ?
++		&guc_to_gt(guc)->sriov.vf.debug_log.capture.bo->vmap :
++		&guc->log.bo->vmap;
+ 	int fill_size = 0, tries = GUC_CAPTURE_LOG_BUF_COPY_RETRY_MAX;
+ 	int copy_size, avail;
  
- 	return 0;
+@@ -1177,7 +1180,7 @@ guc_capture_log_remove_bytes(struct xe_guc *guc, struct __guc_capture_bufstate *
+ 
+ 		/* Only copy to u32 aligned data */
+ 		copy_size = avail < bytes_needed ? avail - misaligned : bytes_needed;
+-		xe_map_memcpy_from(guc_to_xe(guc), out + fill_size, &guc->log.bo->vmap,
++		xe_map_memcpy_from(guc_to_xe(guc), out + fill_size, src,
+ 				   buf->data_offset + buf->rd, copy_size);
+ 		buf->rd += copy_size;
+ 		fill_size += copy_size;
+@@ -1502,6 +1505,48 @@ static int __guc_capture_flushlog_complete(struct xe_guc *guc)
+ 	return xe_guc_ct_send_g2h_handler(&guc->ct, action, ARRAY_SIZE(action));
  }
-+
-+/**
-+ * xe_guc_capture_vf_init - VF-specific initialization for GuC register
-+ * capture
-+ * @guc: The GuC object
-+ *
-+ * Query the error state capture buffer size for VF and allocate if
-+ * supported.
-+ *
-+ * Returns: 0 if success and negative number if failed.
-+ */
-+int xe_guc_capture_vf_init(struct xe_guc *guc)
+ 
++static void guc_capture_process_output_vf(struct xe_guc *guc)
 +{
-+	struct xe_device *xe = guc_to_xe(guc);
++	struct guc_debug_snapshot_buffer_state_vf log_buf_state_local;
++	struct xe_uc *uc = container_of(guc, typeof(*uc), guc);
++	u32 src_data_offset = XE_GUC_LOG_EVENT_DATA_OFFSET;
++	struct __guc_capture_bufstate buf;
 +	struct xe_gt *gt = guc_to_gt(guc);
-+	struct xe_tile *tile = gt_to_tile(gt);
-+	struct xe_bo *bo;
-+	u32 size;
-+	int err;
++	int ret;
 +
-+	if (!xe_gt_sriov_vf_debug_log_supported(gt))
-+		goto out_unsupported;
++	xe_gt_assert(gt, xe_gt_sriov_vf_debug_log_supported(gt));
++	xe_gt_assert(gt, gt->sriov.vf.debug_log.capture.bo);
++	xe_gt_assert(gt, gt->sriov.vf.debug_log.capture.enabled);
 +
-+	err = xe_gt_sriov_vf_guc_debug_state_capture_buff_size(gt, &size);
-+	if (err)
-+		goto out_err;
++	/*
++	 * Make a copy of the state structure, inside GuC log buffer
++	 * (which is uncached mapped), on the stack to avoid reading
++	 * from it multiple times.
++	 */
++	xe_map_memcpy_from(guc_to_xe(guc), &log_buf_state_local,
++			   &gt->sriov.vf.debug_log.capture.bo->vmap,
++			   0,
++			   sizeof(struct guc_debug_snapshot_buffer_state_vf));
 +
-+	if (!size)
-+		goto out_unsupported;
++	buf.size = log_buf_state_local.size;
++	buf.rd = log_buf_state_local.start_ptr;
++	buf.wr = log_buf_state_local.end_ptr;
++	buf.data_offset = src_data_offset;
 +
-+	err = xe_guc_capture_init(guc);
-+	if (err)
-+		goto out_err;
-+
-+	xe_gt_sriov_info(gt, "Allocating GuC debug capture buffer of size %u\n", size);
-+	bo = xe_managed_bo_create_pin_map(xe, tile, size,
-+					  XE_BO_FLAG_SYSTEM |
-+					  XE_BO_FLAG_GGTT |
-+					  XE_BO_FLAG_GGTT_INVALIDATE |
-+					  XE_BO_FLAG_PINNED_NORESTORE |
-+					  xe_guc_bo_wa_flags(gt));
-+	if (IS_ERR(bo)) {
-+		err = PTR_ERR(bo);
-+		goto out_err;
++	if (!xe_guc_read_stopped(guc)) {
++		do {
++			ret = guc_capture_extract_reglists(guc, &buf);
++			if (ret && ret != -ENODATA)
++				xe_gt_dbg(guc_to_gt(guc), "Capture extraction failed:%d\n", ret);
++		} while (ret >= 0);
 +	}
 +
-+	err = xe_gt_sriov_vf_register_debug_state_capt_buff(gt, xe_bo_ggtt_addr(bo));
-+	if (err)
-+		goto out_err;
-+
-+	gt->sriov.vf.debug_log.capture.bo = bo;
-+	gt->sriov.vf.debug_log.capture.enabled = true;
-+
-+	guc_capture_create_prealloc_nodes(guc);
-+	return 0;
-+
-+out_unsupported:
-+	xe_gt_notice(gt, "Error state captured not enabled by admin\n");
-+	return 0;
-+
-+out_err:
-+	xe_gt_err(gt, "Failed to initialize guc capture for VF\n");
-+	return err;
++	/* Make start_ptr same as end_ptr */
++	xe_map_wr(guc_to_xe(guc), &gt->sriov.vf.debug_log.capture.bo->vmap,
++		  offsetof(struct guc_debug_snapshot_buffer_state_vf,
++			   start_ptr), u32, log_buf_state_local.end_ptr);
 +}
++
+ static void __guc_capture_process_output(struct xe_guc *guc)
+ {
+ 	unsigned int buffer_size, read_offset, write_offset, full_count;
+@@ -1513,6 +1558,11 @@ static void __guc_capture_process_output(struct xe_guc *guc)
+ 	u32 log_buf_state_offset;
+ 	u32 src_data_offset;
+ 
++	if (IS_SRIOV_VF(guc_to_xe(guc))) {
++		guc_capture_process_output_vf(guc);
++		return;
++	}
++
+ 	log_buf_state_offset = sizeof(struct guc_log_buffer_state) * GUC_LOG_TYPE_STATE_CAPTURE;
+ 	src_data_offset = XE_GUC_LOG_STATE_CAPTURE_OFFSET;
+ 
 diff --git a/drivers/gpu/drm/xe/xe_guc_capture.h b/drivers/gpu/drm/xe/xe_guc_capture.h
-index fcd4f1298536..cf33d40ddcfa 100644
+index cf33d40ddcfa..5194294c57eb 100644
 --- a/drivers/gpu/drm/xe/xe_guc_capture.h
 +++ b/drivers/gpu/drm/xe/xe_guc_capture.h
-@@ -59,5 +59,6 @@ void xe_engine_snapshot_capture_for_queue(struct xe_exec_queue *q);
- void xe_guc_capture_steered_list_init(struct xe_guc *guc);
+@@ -60,5 +60,6 @@ void xe_guc_capture_steered_list_init(struct xe_guc *guc);
  void xe_guc_capture_put_matched_nodes(struct xe_guc *guc);
  int xe_guc_capture_init(struct xe_guc *guc);
-+int xe_guc_capture_vf_init(struct xe_guc *guc);
+ int xe_guc_capture_vf_init(struct xe_guc *guc);
++int xe_guc_capture_vf_handler(struct xe_guc *guc, u32 *msg, u32 len);
  
  #endif
-diff --git a/drivers/gpu/drm/xe/xe_uc.c b/drivers/gpu/drm/xe/xe_uc.c
-index 78500aa7a5f8..7e79cea1ef4e 100644
---- a/drivers/gpu/drm/xe/xe_uc.c
-+++ b/drivers/gpu/drm/xe/xe_uc.c
-@@ -14,6 +14,7 @@
- #include "xe_gt_printk.h"
- #include "xe_gt_sriov_vf.h"
- #include "xe_guc.h"
-+#include "xe_guc_capture.h"
- #include "xe_guc_ct.h"
- #include "xe_guc_log.h"
- #include "xe_guc_pc.h"
-@@ -303,7 +304,9 @@ static int vf_uc_load_hw(struct xe_uc *uc)
- 	if (err)
- 		return err;
- 
--	return 0;
-+	err = xe_guc_capture_vf_init(&uc->guc);
-+
-+	return err;
- }
- 
- /*
+diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_ct.c
+index 7b0f49cc4229..aff6a3ce88be 100644
+--- a/drivers/gpu/drm/xe/xe_guc_ct.c
++++ b/drivers/gpu/drm/xe/xe_guc_ct.c
+@@ -1858,6 +1858,7 @@ static int process_g2h_msg(struct xe_guc_ct *ct, u32 *msg, u32 len)
+ 		/* Selftest only at the moment */
+ 		break;
+ 	case XE_GUC_ACTION_STATE_CAPTURE_NOTIFICATION:
++	case GUC_ACTION_GUC2VF_NOTIFY_DEBUG_STATE_CAPTURE:
+ 		ret = xe_guc_error_capture_handler(guc, payload, adj_len);
+ 		break;
+ 	case XE_GUC_ACTION_NOTIFY_FLUSH_LOG_BUFFER_TO_FILE:
 -- 
 2.53.0
 
