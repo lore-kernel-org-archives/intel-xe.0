@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEF4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2234606A321
 	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WvpmfRJ2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ypzvdx2Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 64BA4112909;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 64C9711290A;
 	Wed, 16 Dec 2026 13:35:12 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D6FEA10E19E
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:35:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D2851125A0
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797428105; x=1828964105;
+ t=1797428095; x=1828964095;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=pjUPfuQCBAsZllXmjtJPw8pYwhX/PJYJ7ZYX7TvvVi8=;
- b=WvpmfRJ2v9PSuDkNLIH+o7iWip3+PaI3SJz0UUowj9atZ189+OfjSbe9
- NdFMhE1Ic1lhBQRhU7MPH+LUVq4qOZkXqW3XZaFqK7xzYkueNnai27EFO
- pqelFt4HwLDBkE1ZyptLQ2L+TQfSYfDlM3fCMk+wg9lJESY5VCpjZ5MsU
- qoWJG5GA32mw7eMJ1HisbG5B+qIh8r1kK/uax6pV1w0ITWwO3YGT10qrV
- n7WO7Gi3k1GQEQHGK7xBAbLFuxF2Uz8W2lMc7dDa6wnaXwSpCX81MTG5i
- LBQMi5MWA2aNY9MhY3dj85x+/ygvyB/58v10ZozOC5V/B+x20d21wWTU2 A==;
-X-CSE-ConnectionGUID: WU23wnoUQEyRyPNFbYgV6w==
-X-CSE-MsgGUID: qk55mPHoTZ+7p0sxg/4Jbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6418777"
+ bh=LgNuttRUBJvFrtQ2Ee375XRslSXrT3liRS7o06+FULg=;
+ b=Ypzvdx2YDLjRFj9lmMoNdYFQLjwTUlTo6kV4hCe3g+MkAwX9ZmJ0Z3il
+ 7Y9tQf3J+ssAb/lGwiwFzhW/4sqagUL/lHyxj6opxKvN2Sic1K0r27l5x
+ 3vk12czCUCzP6chQFvQMQtgOjTdDLEQdpXO+pIkH8kR+uDG2xgTqv4biW
+ Ue5SP3a4xxhYfD168Do2JO+fLGMNF5GuRlbcm8YM1NujUUH1DOnCLvXaz
+ WONhmEho80rSvGFNMeiDSnV1mz3Xg/7mH0J0ymWOMbjq6IxDslyqTWn+0
+ GWj4kigwG5GrKk+v/uPZbIvF3pAYUz98j9gjg48xLFUXawvDywoVVdTeW A==;
+X-CSE-ConnectionGUID: rtqi1XiaTSC7+BoBxPnuwQ==
+X-CSE-MsgGUID: WhPHgNlvR/yO0gJI0JI5Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6418756"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6418777"
+   d="scan'208";a="6418756"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 05:35:04 -0800
-X-CSE-ConnectionGUID: 4IIgDu2+Tfa3D1Hy/8UonA==
-X-CSE-MsgGUID: QuUHnZxKS/uYXNRSotEY/w==
+ 16 Dec 2026 05:34:55 -0800
+X-CSE-ConnectionGUID: jW+7uw1hRXG96N3CT4jxNQ==
+X-CSE-MsgGUID: gYp21cP4Sl2S19tXPq9/Tw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19069424"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19069384"
 Received: from ksatya-dev.iind.intel.com ([10.190.229.72])
- by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:35:03 -0800
+ by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:34:53 -0800
 From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
  Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>
-Subject: [RFC 15/15] drm/xe/pf: Enable GuC error state capture for
- auto-provisioned VFs
-Date: Wed, 16 Dec 2026 19:04:42 +0530
-Message-ID: <20261216133426.526063-32-satyanarayana.k.v.p@intel.com>
+Subject: [RFC 10/15] drm/xe/pf: Handle VF debug error state capture during
+ save/restore
+Date: Wed, 16 Dec 2026 19:04:37 +0530
+Message-ID: <20261216133426.526063-27-satyanarayana.k.v.p@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
 References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
@@ -72,12 +72,10 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During initialization, a VF queries the GuC for the size of its error
-state capture buffer. If the PF has not enabled capture, the GuC returns
-zero and the VF skips buffer allocation and registration.
-
-Enable error state capture for auto-provisioned VFs if supported so that
-VFs can collect error state capture.
+Include the per-VF debug error state capture setting in the VF
+provisioning state that is saved and restored. The KLV is emitted
+by default when VFs are provisioned so blobs saved without it keep
+restoring with error capture disabled.
 
 Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
@@ -88,59 +86,78 @@ Cc: Michał Winiarski <michal.winiarski@intel.com>
 V1 -> V2:
 - New commit.
 ---
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c | 34 +++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-index 1dafa2988f0e..eeb4ed70682f 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-@@ -6,7 +6,9 @@
- #include "xe_assert.h"
- #include "xe_device.h"
- #include "xe_gt_sriov_pf_config.h"
-+#include "xe_gt_sriov_pf_helpers.h"
- #include "xe_gt_sriov_pf_policy.h"
-+#include "xe_gt_sriov_printk.h"
- #include "xe_lmtt.h"
- #include "xe_sriov.h"
- #include "xe_sriov_pf_helpers.h"
-@@ -33,6 +35,26 @@ static bool pf_auto_provisioning_mode(struct xe_device *xe)
- 	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_AUTO;
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+index b4ac5b145465..7bf1f288f74f 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+@@ -375,9 +375,30 @@ static u32 encode_config(struct xe_gt *gt, u32 *cfg, const struct xe_gt_sriov_co
+ 		cfg[n++] = 1;
+ 	}
+ 
++	cfg[n++] = PREP_GUC_KLV_TAG(VF_CFG_DEBUG_STATE_CAPTURE_ENABLE);
++	cfg[n++] = config->debug_error_capture;
++
+ 	return n;
  }
  
-+static int pf_set_error_capture_locked(struct xe_gt *gt, unsigned int num_vfs)
++static u32 pf_push_vf_debug_error_capture(struct xe_gt *gt, u32 *cfg, u32 num_dwords)
 +{
-+	int err;
-+	unsigned int n;
++	struct xe_device *xe = gt_to_xe(gt);
++	int n;
++
++	xe_gt_assert(gt, IS_SRIOV_PF(xe));
 +
 +	if (!xe_gt_sriov_pf_debug_log_supported(gt))
-+		return 0;
++		return num_dwords;
 +
-+	for (n = 1; n <= num_vfs; n++) {
-+		err = xe_gt_sriov_pf_config_set_error_capture_locked(gt, n, true);
-+
-+		if (err) {
-+			xe_gt_sriov_err(gt, "Error enabling error state capture to VF%d\n", n);
-+			break;
-+		}
++	for (n = 1; n <= xe_sriov_pf_get_totalvfs(xe); n++) {
++		cfg[num_dwords++] = PREP_GUC_KLV_TAG(VF_CFG_DEBUG_STATE_CAPTURE_ENABLE);
++		cfg[num_dwords++] = true;
 +	}
 +
-+	return err;
++	return num_dwords;
 +}
 +
- static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
+ static int pf_push_full_vf_config(struct xe_gt *gt, unsigned int vfid)
  {
- 	struct xe_gt *gt;
-@@ -43,6 +65,8 @@ static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
- 	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+ 	struct xe_gt_sriov_config *config = pf_pick_vf_config(gt, vfid);
+@@ -416,6 +437,9 @@ static int pf_push_full_vf_config(struct xe_gt *gt, unsigned int vfid)
  
- 	for_each_gt(gt, xe, id) {
-+		err = pf_set_error_capture_locked(gt, num_vfs);
-+		result = result ?: err;
- 		err = xe_gt_sriov_pf_config_set_fair_sched_locked(gt, num_vfs);
- 		result = result ?: err;
- 		err = xe_gt_sriov_pf_config_set_fair_locked(gt, VFID(1), num_vfs);
+ 		/* fake PF GGTT config covers full GGTT range except reserved WOPCM */
+ 		num_dwords += encode_ggtt(cfg + num_dwords, ggtt_start, ggtt_size, true);
++
++		/* Enable debug error state capture for all VFs */
++		pf_push_vf_debug_error_capture(gt, cfg, num_dwords);
+ 	}
+ 
+ 	num_klvs = xe_guc_klv_count(cfg, num_dwords);
+@@ -3282,7 +3306,8 @@ static int pf_validate_vf_config(struct xe_gt *gt, unsigned int vfid)
+ 
+ 	/* also check optional EQ/PT/PRIO */
+ 	valid_any = valid_any || pf_non_default_sched(gt, vfid) ||
+-		xe_gt_sriov_pf_config_get_debug_log_locked(gt, vfid);
++		xe_gt_sriov_pf_config_get_debug_log_locked(gt, vfid) ||
++		xe_gt_sriov_pf_config_get_error_capture_locked(gt, vfid);
+ 
+ 	return valid_all ? 0 : valid_any ? -ENOKEY : -ENODATA;
+ }
+@@ -3389,6 +3414,13 @@ static int pf_restore_vf_config_klv(struct xe_gt *gt, unsigned int vfid,
+ 			return -EKEYREJECTED;
+ 		return xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, value[0]);
+ 
++	case GUC_KLV_VF_CFG_DEBUG_STATE_CAPTURE_ENABLE_KEY:
++		if (len != GUC_KLV_VF_CFG_DEBUG_STATE_CAPTURE_ENABLE_LEN || value[0] > 1)
++			return -EBADMSG;
++		if (!xe_gt_sriov_pf_debug_log_supported(gt))
++			return -EKEYREJECTED;
++		return xe_gt_sriov_pf_config_set_error_capture_locked(gt, vfid, value[0]);
++
+ 	/* auto-generate case statements */
+ #define define_threshold_key_to_provision_case(TAG, NAME, VER...)			\
+ 	case MAKE_GUC_KLV_VF_CFG_THRESHOLD_KEY(TAG):					\
 -- 
 2.53.0
 
