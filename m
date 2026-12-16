@@ -2,43 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBD1606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:00:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RH3sVT6+
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B07606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:08:05 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 10A2A11224C;
-	Wed, 16 Dec 2026 07:00:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B97EE11224C
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 07:00:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 71CB1419F3;
- Wed, 16 Dec 2026 07:00:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425B11F01562;
- Wed, 16 Dec 2026 07:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797404411;
- bh=7F0xKxjS+e5wVBfqyx77jdVIlKltHV47rixmJT9F6fY=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=RH3sVT6+0i4bub36Sj6QVeWWtams14VCzx2Hyj1kxUFCAaphCjUFWRPuMbvzWmwct
- 4LmZofXNb2awlarznFMMP4XI6P/HunRZfWqu8JS0QSSwxHhCq0zsZ72zF45xWl7/sK
- 7iQ5NvGvnN7Wa9CoBdHt+H/2VVJA3aDCe7t1347bv33309qk6cJvpFG94P196eq2Bx
- E2XRx1dekpiQX0aOWeAdtOcT6TEYfu38ZUllyEAS2279am+Geh7wgg16P76KlJ6DfD
- wsiBtPuLWe9qvWoO8rGnf6Yjy6OMT8RYSHpjIyPfFvLziIZpHtjW8v8gUSDwhXWSHx
- Bwce0ZRoC+gGg==
-Message-ID: <sashiko-outbox-272350@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/xe/ras: Use firmware RAS config to downgrade USP
- AER uncorrectable internal error
-To: "Riana Tauro" <riana.tauro@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216064452.2313944-2-riana.tauro@intel.com>
-References: <20261216064452.2313944-2-riana.tauro@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3E50710E79F;
+	Wed, 16 Dec 2026 07:08:05 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7E2810E79F;
+ Wed, 16 Dec 2026 07:08:03 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4661263874615460326=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 07:00:10 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/ttm=2C_drm/xe=3A_Avoid_?=
+ =?utf-8?q?foreground_high-order_reclaim_and_defragment_sub-optimally_backed?=
+ =?utf-8?q?_BOs_=28rev6=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Matthew Brost" <matthew.brost@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 07:08:03 -0000
+Message-ID: <179740488387.8048.13932289143029112150@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261216054429.1443990-1-matthew.brost@intel.com>
+In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,129 +34,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/xe/ras: dropping direct USP AER setup breaks older
-  firmware
-- [Medium] drm/xe/ras: ras_usp_aer_init() skips FW config when USP is
-  hidden
-- [Medium] drm/xe/ras: removing pci_save_state(usp) leaves saved AER
-  state stale
-- [Medium] drm/xe: firmware USP AER config not re-applied after D3cold
-  or S3/S4 resume
---
+--===============4661263874615460326==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 6766cc7b67f8382932b87f9311a6019833c43700
-Author: Riana Tauro <riana.tauro@intel.com>
+== Series Details ==
 
-drm/xe/ras: Use firmware RAS config to downgrade USP AER uncorrectable inte=
-rnal error
+Series: drm/ttm, drm/xe: Avoid foreground high-order reclaim and defragment sub-optimally backed BOs (rev6)
+URL   : https://patchwork.freedesktop.org/series/180217/
+State : success
 
-This commit adds support for the firmware RAS configuration mailbox
-command and switches ras_usp_aer_init() from writing USP AER registers
-directly to requesting the downgrade and unmask through firmware.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-> index a5c9879ad9c49..2ffb6c109dbde 100644
-> --- a/drivers/gpu/drm/xe/xe_ras.c
-> +++ b/drivers/gpu/drm/xe/xe_ras.c
-> @@ -496,49 +496,78 @@ static void get_offline_list(struct xe_device *xe)
-[ ... ]
->  static void ras_usp_aer_init(struct xe_device *xe)
->  {
->  	struct pci_dev *pdev =3D to_pci_dev(xe->drm.dev);
-> +	enum xe_ras_config config;
->  	struct pci_dev *usp;
-> -	u16 aer_cap;
-> -	u32 status;
-> +	int ret;
-> =20
->  	usp =3D xe_pci_get_usp_dev(pdev);
->  	if (!usp)
->  		return;
+CI Bug Log - changes from xe-6384-2c129fcee7c0436f839c78fdb896ca70458ae4c9_BAT -> xe-pw-180217v6_BAT
+====================================================
 
-[Severity: Medium]
-Should ras_usp_aer_init() still return early when xe_pci_get_usp_dev()
-returns NULL?
+Summary
+-------
 
-With register programming moved to firmware via ras_config(), usp is only
-used for the trailing dev_dbg().  In VFIO PF passthrough topologies where
-the GPU endpoint is exposed without the card's internal PCIe switch ports,
-has_sysctrl remains enabled (only IS_SRIOV_VF() clears it), so this check
-skips the firmware command and leaves USP AER uncorrectable internal errors
-fatal and masked even though firmware can configure the USP directly.  If
-two unrelated virtual bridges sit above pdev, dev_dbg(&usp->dev, ...) also
-logs against the wrong device instead of using xe_dbg(xe, ...).
+  **SUCCESS**
 
-[ ... ]
+  No regressions found.
 
-> -	/* Downgrade Uncorrectable Internal Error to non-fatal */
-> -	pci_clear_and_set_config_dword(usp, aer_cap + PCI_ERR_UNCOR_SEVER, PCI_=
-ERR_UNC_INTN, 0);
-> +	/* Downgrade and unmask AER uncorrectable internal non-fatal errors of =
-USP */
-> +	ret =3D ras_config(xe, config, XE_RAS_CONFIG_ACTION_SET);
-> +	if (ret)
-> +		return;
+  
 
-[Severity: Medium]
-Does dropping the direct PCI config space writes break compatibility with
-older System Controller firmware?
+Participating hosts (14 -> 14)
+------------------------------
 
-On platforms with has_sysctrl enabled without require_force_probe, older
-firmware that does not implement XE_SYSCTRL_CMD_RAS_CONFIG (0x0E) causes
-xe_sysctrl_send_command() to return -EIO (or ras_status_to_errno() to
-return -EOPNOTSUPP).  Without falling back to the native USP PCI config
-writes, ras_usp_aer_init() aborts and leaves the uncorrectable internal
-error bit fatal and masked, so a subsequent error triggers a PCIe
-Secondary Bus Reset instead of driver containment and recovery.
+  No changes in participating hosts
 
-> =20
-> -	/* Unmask Uncorrectable Internal Error */
-> -	pci_clear_and_set_config_dword(usp, aer_cap + PCI_ERR_UNCOR_MASK, PCI_E=
-RR_UNC_INTN, 0);
-> +	/* Read the configuration */
-> +	ret =3D ras_config(xe, config, XE_RAS_CONFIG_ACTION_GET);
-> +	if (ret)
-> +		return;
 
-[Severity: Medium]
-Does XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL need to be re-applied
-after D3cold or S3/S4 resume?
+Changes
+-------
 
-ras_usp_aer_init() is only called once during probe from xe_ras_init().
-Both xe_pm_runtime_resume() and xe_device_resume() call
-xe_sysctrl_pm_resume() and reload Ocode firmware after power loss, but
-neither re-issues ras_config().  When the OS lacks native AER control,
-pci_restore_aer_state() cannot restore firmware-owned AER registers, so
-unless firmware persists this setting across power loss, the USP reverts to
-its fatal and masked default after resume.
+  No changes found
 
-> =20
-> -	pci_save_state(usp);
 
-[Severity: Medium]
-Does removing pci_save_state(usp) leave the PCI core's saved AER state
-stale?
+Build changes
+-------------
 
-pci_bus_add_device() and pcie_portdrv_probe() save the power-on AER
-defaults (PCI_ERR_UNC_INTN fatal and masked) before xe probes.  During
-PCIe slot-reset error recovery, pcie_portdrv_slot_reset() calls
-pci_restore_state(usp) -> pci_restore_aer_state(usp), which writes those
-cached PCI_ERR_UNCOR_MASK and PCI_ERR_UNCOR_SEVER values back without
-checking pcie_aer_is_native(), reverting the firmware-applied downgrade.
-Keeping pci_save_state(usp) when usp is non-NULL only reads PCI config
-space and keeps the saved state synchronized.
+  * Linux: xe-6384-2c129fcee7c0436f839c78fdb896ca70458ae4c9 -> xe-pw-180217v6
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216064452.2313=
-944-2-riana.tauro@intel.com?part=3D1
+  IGT_9246: 9246
+  xe-6384-2c129fcee7c0436f839c78fdb896ca70458ae4c9: 2c129fcee7c0436f839c78fdb896ca70458ae4c9
+  xe-pw-180217v6: 180217v6
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180217v6/index.html
+
+--===============4661263874615460326==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/ttm, drm/xe: Avoid foreground high-order reclaim and defragment sub-optimally backed BOs (rev6)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180217/">https://patchwork.freedesktop.org/series/180217/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180217v6/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180217v6/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6384-2c129fcee7c0436f839c78fdb896ca70458ae4c9_BAT -&gt; xe-pw-180217v6_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 14)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6384-2c129fcee7c0436f839c78fdb896ca70458ae4c9 -&gt; xe-pw-180217v6</li>
+</ul>
+<p>IGT_9246: 9246<br />
+  xe-6384-2c129fcee7c0436f839c78fdb896ca70458ae4c9: 2c129fcee7c0436f839c78fdb896ca70458ae4c9<br />
+  xe-pw-180217v6: 180217v6</p>
+
+</body>
+</html>
+
+--===============4661263874615460326==--
