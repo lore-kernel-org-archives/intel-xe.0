@@ -2,44 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D34606A692
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 16:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA44F606A334
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 16:08:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZlb8o1T
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gORKkgsr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC507112ABC;
-	Wed, 16 Dec 2026 16:05:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 89675112AA2;
- Wed, 16 Dec 2026 16:05:33 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4424B43BA7;
- Wed, 16 Dec 2026 16:05:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F281F00936;
- Wed, 16 Dec 2026 16:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797437133;
- bh=Gcrrg1PwhiX5pa2EJaqMnjuBQ10tIKXQaSJqx0b8lZI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=dZlb8o1Tl3unSzdrc54PiF8T7MQWhYR3oJBiIvxbt9loB4lXSNqZN6lgDNobl6oh1
- IT6XMFHk7kZwMnqHWw5cVRPgBQOdhq5DcCBVPNyoq68rpMJnVXADf0wj37SmDuu517
- qjjzrzFWsgf++4AEDbGWmvncTDQv1Y1g2RGCQPUw0HTgoPujO2QsD+8bOw1IDA+Hab
- mie5R1+lQeIeyJbKSdxrlV/5x7Ysn2oeFhteSqle9QuH+sPcEGZLuDoOLoqPQysczE
- U3Nw48gDBhH1N/ewXhj7m7CEwDLE/ZIAt/qtz614iF9Dlv4/qSo9L0DKs0AIGWG59E
- Dc5V1PChJE0bA==
-Message-ID: <sashiko-outbox-273407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/xe/guc: Replace direct pause_submit access
-To: "Nicolas Frattaroli" <nicolas.frattaroli@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
-References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
- <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B1BF8112A8B;
+	Wed, 16 Dec 2026 16:08:07 +0000 (UTC)
+X-Greylist: delayed 910 seconds by postgrey-1.36 at gabe;
+ Wed, 16 Dec 2026 16:08:01 UTC
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com
+ [165.173.180.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9148310E9C4
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 16:08:01 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1797436349; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=Ew+WEX4u8sgbGcc/ZZdu9FAFGy1VANQ9i69zLI5JKivDkNyXSPEIkqFY0umP8NyVo1pXoCz88Y1OhvC+gYwyBLmGPS1p3N2AWWqxG4N/MPADayRchLzV/VrZ79svVmprMYnlR6nK8r7i0Rs2Se70cUZAnv7+IagsLMwnJhG2NOg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1797436349;
+ h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=; 
+ b=Ws8w2dJcg822q+rVtptlBBzAV3uyBr+mLbJJANUNF41xKAuAghzsfBvYMH2ofAH/LXJ9Gi2NI6Xl9GAQw/sLwy5amG/6oBS2Vp3wV30FnSN0/N9NWnTofLi4JrQN1ctOhh4icMUNx4y+TiwxeIGGd1pzhe8Hn2ngTUHGLouKnmA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+ dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=gORKkgsr05ctj6VBsbHdw9YT5wEXC9M9lrRkZeOeUz1YtSh57ZPWChF0bUBTnZ8TBbcmhInh0VXs/LCd7DKiseIHu1Nd/Kg/udbYHfMQ1B5PRrKQks0BogS3K9B46P0n4rnnxqY8vSMJjcUyUPZOLqjOIJycoo68IgKeNOF2GNU=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797436348473745.8537368871908;
+ Wed, 16 Dec 2026 07:52:28 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Date: Wed, 16 Dec 2026 16:51:56 +0100
+Subject: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
+ teardown
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:05:32 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+In-Reply-To: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+To: Matthew Brost <matthew.brost@intel.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ kernel@collabora.com, intel-xe@lists.freedesktop.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,142 +68,243 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: direct sched.base.running dec breaks workqueue
-  stop/start
-- [High] drm/sched: unsynchronized wqueue_stop()/wqueue_start() race and
-  UAF
-- [Medium] drm/xe: patch order after pause_submit removal breaks XE
-  build/bisect
-- [Medium] drm/sched: drm_sched_is_stopped() returns false during
-  teardown
---
+drm_sched_wqueue_stop attempts to use WRITE_ONCE/READ_ONCE to
+communicate the scheduler's paused state. Even if WRITE_ONCE and
+READ_ONCE were safe to use in this way on SMP systems, which they're
+not, a single atomic register does not a mutual exclusion primitive
+make.
 
-commit 925c74acfbf835e0eb5efeff3323cb372c0f7ba2
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+The effect of this is that work_run_job and work_free_job could re-queue
+each other. More pressingly, work_tdr could restart the wqueue entirely,
+as it might trigger a drm scheduler reset. This means that during
+drm_sched_fini, a late running timeout job could re-start the work
+queue, queue jobs, and cause a null pointer dereference on sched_rq in
+the work function.
 
-drm/xe/guc: Replace direct pause_submit access
+To fix this, use SRCU as a handy way to define a critical section during
+wqueue_start which teardown can synchronise with. pause_submit is
+replaced with a "running" atomic, which can emulate both the old (but
+busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
+teardown flag during drm_sched_fini.
 
-This commit replaces Xe's direct write to sched.base.pause_submit in
-guc_exec_queue_init() with atomic_dec_if_positive(&q->guc->sched.base.runni=
-ng)
-after the removal of pause_submit from struct drm_gpu_scheduler.
+To initialise the SRCU, the drm_sched_init function is lightly
+refactored. Doing a debug print during -ENOMEM is generally agreed to be
+not very useful as the print itself will also be unable to allocate, so
+it's removed altogether.
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 0b231228bde8b..f968b3e8a056b 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-> @@ -2183,7 +2183,7 @@ static int guc_exec_queue_init(struct xe_exec_queue=
- *q)
->  		INIT_LIST_HEAD(&q->multi_queue.link);
->  		mutex_lock(&group->list_lock);
->  		if (group->stopped)
-> -			WRITE_ONCE(q->guc->sched.base.pause_submit, true);
-> +			atomic_dec_if_positive(&q->guc->sched.base.running);
->  		list_add_tail(&q->multi_queue.link, &group->list);
->  		mutex_unlock(&group->list_lock);
->  	}
+As a race-free way to ensure works don't get re-queued during
+stopping/starting even outside the teardown case, the work items are
+disabled instead of cancelled.
 
-[Severity: High]
-Does directly decrementing sched.base.running here leave work_run_job and
-work_free_job enabled while running is 0?
+Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+---
+ drivers/gpu/drm/scheduler/sched_main.c | 58 +++++++++++++++++++++++-----------
+ include/drm/gpu_scheduler.h            |  6 ++--
+ 2 files changed, 44 insertions(+), 20 deletions(-)
 
-Commit "drm/sched: Prevent wqueue from restarting during teardown" removed
-the drm_sched_is_stopped() checks from drm_sched_run_job_queue() and
-drm_sched_run_free_queue(), so stopping submission now relies on
-drm_sched_wqueue_stop() pairing the 1 -> 0 transition with
-disable_work_sync() on both work items.
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index 1a40a3549d7a..60bdc687dccf 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -69,6 +69,7 @@
+ #include <linux/export.h>
+ #include <linux/wait.h>
+ #include <linux/sched.h>
++#include <linux/srcu.h>
+ #include <linux/completion.h>
+ #include <linux/dma-resv.h>
+ #include <uapi/linux/sched/types.h>
+@@ -138,8 +139,7 @@ bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
+  */
+ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
+ {
+-	if (!drm_sched_is_stopped(sched))
+-		queue_work(sched->submit_wq, &sched->work_run_job);
++	queue_work(sched->submit_wq, &sched->work_run_job);
+ }
+ 
+ /**
+@@ -148,8 +148,7 @@ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
+  */
+ static void drm_sched_run_free_queue(struct drm_gpu_scheduler *sched)
+ {
+-	if (!drm_sched_is_stopped(sched))
+-		queue_work(sched->submit_wq, &sched->work_free_job);
++	queue_work(sched->submit_wq, &sched->work_free_job);
+ }
+ 
+ /**
+@@ -1110,7 +1109,7 @@ static struct workqueue_struct *drm_sched_alloc_wq(const char *name)
+  */
+ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_args *args)
+ {
+-	int i;
++	int i, ret;
+ 
+ 	sched->ops = args->ops;
+ 	sched->credit_limit = args->credit_limit;
+@@ -1151,26 +1150,34 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
+ 	sched->num_rqs = drm_sched_policy != DRM_SCHED_POLICY_FAIR ?
+ 			 args->num_rqs : 1;
+ 	sched->sched_rq = kzalloc_objs(*sched->sched_rq, args->num_rqs);
+-	if (!sched->sched_rq)
++	if (!sched->sched_rq) {
++		ret = -ENOMEM;
+ 		goto Out_check_own;
++	}
+ 
+ 	for (i = DRM_SCHED_PRIORITY_KERNEL; i < sched->num_rqs; i++) {
+ 		sched->sched_rq[i] = kzalloc_obj(*sched->sched_rq[i]);
+-		if (!sched->sched_rq[i])
++		if (!sched->sched_rq[i]) {
++			ret = -ENOMEM;
+ 			goto Out_unroll;
++		}
+ 		drm_sched_rq_init(sched, sched->sched_rq[i]);
+ 	}
+ 
++	ret = init_srcu_struct(&sched->srcu);
++	if (ret)
++		goto Out_unroll;
++
+ 	init_waitqueue_head(&sched->job_scheduled);
+ 	INIT_LIST_HEAD(&sched->pending_list);
+ 	spin_lock_init(&sched->job_list_lock);
+ 	atomic_set(&sched->credit_count, 0);
++	atomic_set(&sched->running, 1);
+ 	INIT_DELAYED_WORK(&sched->work_tdr, drm_sched_job_timedout);
+ 	INIT_WORK(&sched->work_run_job, drm_sched_run_job_work);
+ 	INIT_WORK(&sched->work_free_job, drm_sched_free_job_work);
+ 	atomic_set(&sched->_score, 0);
+ 	atomic64_set(&sched->job_id_count, 0);
+-	sched->pause_submit = false;
+ 	ewma_drm_sched_avgtime_init(&sched->avg_job_us);
+ 
+ 	sched->ready = true;
+@@ -1184,8 +1191,8 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
+ Out_check_own:
+ 	if (sched->own_submit_wq)
+ 		destroy_workqueue(sched->submit_wq);
+-	dev_err(sched->dev, "%s: Failed to setup GPU scheduler--out of memory\n", __func__);
+-	return -ENOMEM;
++
++	return ret;
+ }
+ EXPORT_SYMBOL(drm_sched_init);
+ 
+@@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+ {
+ 	int i;
+ 
++	atomic_set(&sched->running, -1);
++	/* Wait for all concurrent starts that haven't seen the teardown flag */
++	synchronize_srcu(&sched->srcu);
++
+ 	drm_sched_wqueue_stop(sched);
+ 
+ 	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
+ 	wake_up_all(&sched->job_scheduled);
+ 
+ 	/* Confirm no work left behind accessing device structures */
+-	cancel_delayed_work_sync(&sched->work_tdr);
++	disable_delayed_work_sync(&sched->work_tdr);
+ 
+ 	/* Avoid memory leaks if supported by the driver. */
+ 	if (sched->ops->cancel_job)
+@@ -1244,6 +1255,8 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+ 	kfree(sched->sched_rq);
+ 	sched->sched_rq = NULL;
+ 
++	cleanup_srcu_struct(&sched->srcu);
++
+ 	if (!list_empty(&sched->pending_list))
+ 		dev_warn(sched->dev, "Tearing down scheduler while jobs are pending!\n");
+ }
+@@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+  */
+ void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+ {
+-	WRITE_ONCE(sched->pause_submit, true);
+-	cancel_work_sync(&sched->work_run_job);
+-	cancel_work_sync(&sched->work_free_job);
++	int ret;
++
++	ret = atomic_cmpxchg(&sched->running, 1, 0);
++	if (!ret)
++		return;
++
++	disable_work_sync(&sched->work_run_job);
++	disable_work_sync(&sched->work_free_job);
+ }
+ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+ 
+@@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+  */
+ void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+ {
+-	WRITE_ONCE(sched->pause_submit, false);
+-	queue_work(sched->submit_wq, &sched->work_run_job);
+-	queue_work(sched->submit_wq, &sched->work_free_job);
++	guard(srcu)(&sched->srcu);
++
++	if (atomic_cmpxchg(&sched->running, 0, 1))
++		return;
++
++	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
++	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
+ }
+ EXPORT_SYMBOL(drm_sched_wqueue_start);
+ 
+@@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
+  */
+ bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
+ {
+-	return READ_ONCE(sched->pause_submit);
++	return !atomic_read(&sched->running);
+ }
+ EXPORT_SYMBOL(drm_sched_is_stopped);
+ 
+diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
+index 3b0978fa8cf0..4a20fd571551 100644
+--- a/include/drm/gpu_scheduler.h
++++ b/include/drm/gpu_scheduler.h
+@@ -593,10 +593,11 @@ struct drm_sched_backend_ops {
+  *              guilty and it will no longer be considered for scheduling.
+  * @score: score to help loadbalancer pick a idle sched
+  * @_score: score used when the driver doesn't provide one
++ * @running: 1 if scheduler is running, 0 if paused, negative if tearing down
+  * @ready: marks if the underlying HW is ready to work
+  * @free_guilty: A hit to time out handler to free the guilty job.
+- * @pause_submit: pause queuing of @work_run_job on @submit_wq
+  * @own_submit_wq: scheduler owns allocation of @submit_wq
++ * @srcu: SRCU for guaranteeing exclusion between teardown and wqueue_start
+  * @dev: system &struct device
+  *
+  * One scheduler is implemented for each hardware ring.
+@@ -623,10 +624,11 @@ struct drm_gpu_scheduler {
+ 	int				hang_limit;
+ 	atomic_t                        *score;
+ 	atomic_t                        _score;
++	atomic_t			running;
+ 	bool				ready;
+ 	bool				free_guilty;
+-	bool				pause_submit;
+ 	bool				own_submit_wq;
++	struct srcu_struct		srcu;
+ 	struct device			*dev;
+ };
+ 
 
-When a secondary queue is created while group->stopped is true (for example
-during job timeout handling), leaving the work items enabled causes three
-regressions.  Jobs submitted to the new queue still run and send GuC
-commands while the group is supposed to be stopped.
+-- 
+2.56.1
 
-Later, xe_guc_exec_queue_group_start() calls drm_sched_wqueue_start(), which
-transitions running 0 -> 1 and calls enable_and_queue_work() on work items
-with a disable count of 0, triggering the disable count underflow
-WARN_ONCE() in work_offqd_enable().
-
-In addition, a subsequent drm_sched_wqueue_stop() such as
-guc_exec_queue_stop() during a reset observes running =3D=3D 0 and returns =
-early
-without draining work_run_job or work_free_job, allowing lockless
-pending_list traversal via xe_sched_first_pending_job() to race with
-drm_sched_free_job_work() for a use-after-free.
-
-Should Xe use a DRM scheduler helper that keeps sched->running and the work
-item disable counts synchronized rather than mutating sched->running
-directly?
-
-[Severity: Medium]
-Does updating Xe in a separate commit after commit "drm/sched: Prevent
-wqueue from restarting during teardown" break CONFIG_DRM_XE builds and
-bisectability?
-
-That earlier commit removes pause_submit from struct drm_gpu_scheduler
-without updating guc_exec_queue_init(), so CONFIG_DRM_XE fails to compile at
-that commit and cannot be backported standalone via its stable tag.
-
-Migrating Xe off direct pause_submit access before removing the field (or
-combining both changes in one commit) would keep the tree buildable at every
-step.
-
-[Severity: High]
-In commit "drm/sched: Prevent wqueue from restarting during teardown" earli=
-er
-in this series, can concurrent drm_sched_wqueue_stop() and
-drm_sched_wqueue_start() calls race on sched->running and permanently wedge
-the scheduler?
-
-In Xe, guc_exec_queue_timedout_job() schedules xe_gt_reset_async() (which
-runs xe_guc_submit_stop() -> drm_sched_wqueue_stop() on gt->reset.worker)
-and immediately jumps to rearm calling xe_sched_submission_start() ->
-drm_sched_wqueue_start() on gt->ordered_wq:
-
-CPU0 (gt->reset.worker)           CPU1 (gt->ordered_wq)
-drm_sched_wqueue_stop()
-  cmpxchg(&sched->running, 1, 0)
-                                  drm_sched_wqueue_start()
-                                    cmpxchg(&sched->running, 0, 1)
-                                    enable_and_queue_work(...)
-                                      <-- WARN_ONCE: disable underflow
-  disable_work_sync(...)          <-- disable =3D=3D 1 while running =3D=3D=
- 1
-
-Because there is no mutual exclusion around the state transition and
-disable_work_sync() / enable_and_queue_work(), work_run_job and
-work_free_job end up with a disable count of 1 while sched->running is 1, so
-subsequent drm_sched_wqueue_start() calls return early and the scheduler
-stays stalled.
-
-Concurrent drm_sched_wqueue_stop() callers also race: if CPU0 transitions
-running 1 -> 0 and blocks in disable_work_sync(), a second caller sees
-cmpxchg return 0 and returns immediately while work_run_job or work_free_job
-is still executing, allowing guc_exec_queue_stop() to walk pending_list
-locklessly while drm_sched_free_job_work() frees jobs (use-after-free).
-
-[Severity: Medium]
-Also in commit "drm/sched: Prevent wqueue from restarting during teardown",
-should drm_sched_is_stopped() check atomic_read(&sched->running) <=3D 0
-instead of !atomic_read(&sched->running)?
-
-During teardown, drm_sched_fini() sets sched->running to -1 and leaves it
-negative, so !(-1) evaluates to false.  Callers such as
-xe_sched_process_msg_queue() then treat the tearing-down scheduler as active
-and can still queue work_process_msg, while drm_sched_job_is_signaled() can
-trigger a spurious WARN_ON(!drm_sched_is_stopped(job->sched)).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm-sched-=
-fini-race-v2-0-ca8319d70f99@collabora.com?part=3D2
