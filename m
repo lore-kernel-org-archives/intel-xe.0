@@ -2,49 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1953A606A324
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:54:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19282606A32E
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 07:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0QxLEfA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l+OM8OxB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC1A81124AF;
-	Wed, 16 Dec 2026 07:54:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C15061124AB;
+	Wed, 16 Dec 2026 07:54:41 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C9BDC11249D;
- Wed, 16 Dec 2026 07:54:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 470761124A6;
+ Wed, 16 Dec 2026 07:54:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797407674; x=1828943674;
+ t=1797407671; x=1828943671;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=pf5aNcl4McjLpT715ypNqKTUiJRkG7pQWrPJN8JSTxg=;
- b=M0QxLEfA8ZK79b0cIuS7XFZjUtdwMio41V9RLWTUEcxYluXbaNpRXBpU
- 0F6j4zazZYZPSynUtkdnbxSkr/2KSxJEDn/QH/qCKngRQ86Hppi0ykwiQ
- t6+/ucO+C5+CwJdyWmNVDJxjbhRT2SHPabElI9loy7PlLPBKwta3MqGik
- aulqvqqZUbNKX0lGuaHPHhYbEhnn+05MYJJ8Ja+JDXu/zJA0IktMzQxQe
- TR3Zdxph0xQXWyIX+EV7kPG4r5QSEmP8t+jOcMVKzCseTJqbvN+YvwnBS
- tP/3rurGi6RA8i9XNIGER1t5Ox9QiFDl2Qu3MzivYyU+ECBuWQQWM88Mf A==;
-X-CSE-ConnectionGUID: x69OQqgDTyCTwj5+IpS2TQ==
-X-CSE-MsgGUID: OStJeNYpRamkIqtLNOo4dQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6505866"
+ bh=qFhripk+e7avW3/SUiW7eQI4ahT4aUsILhmB9JHIw+M=;
+ b=l+OM8OxBR/0PkB/mqsgMYgMDRAJ3P+Tc0uxBxWbRUPy2mwC6uviPf5o/
+ cAy1Aev+flBmIwYU2j4tL52IqJVESKVvrCf5YRow0lhZjy/wv1q0LD+wu
+ 6HKNaP7sQhuF6rGlyP7JwpTaYAXDHVhmt3nM0tnm/ccfb0wRsQu9mKtuq
+ XQKRzZChgTv6CssHu3D1mK0JCPsb9tYSXqvTUuS+mXVqsZC8iORa9BANm
+ OQX2ci8JWLvuTrYvHoj6a5uxhJhe0Gwka7KsiS9NM2ge4VEFsZfOjvx3e
+ N88TU+6jFim+GHSTqLZcOjY7GKFAtdJr7+Dh7meZOpUv2SiLkvIaKGx+K A==;
+X-CSE-ConnectionGUID: cU5u0Q3SQpakEicsvBierg==
+X-CSE-MsgGUID: E3JnuJHjTLS6X3oDDBMIIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6505864"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6505866"
+   d="scan'208";a="6505864"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 23:54:32 -0800
-X-CSE-ConnectionGUID: U75YxmAjQGejfsYfyqsamw==
-X-CSE-MsgGUID: mna/erN7Q5KcXJn0YiNePA==
+ 15 Dec 2026 23:54:31 -0800
+X-CSE-ConnectionGUID: wdriM1/2StWJ65bRI8cJnw==
+X-CSE-MsgGUID: pySuyqLGQFCY5xAfswNx3w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17477575"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17477564"
 Received: from mgolanimitul-x299-ud4-pro.iind.intel.com ([10.190.239.114])
- by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 23:54:32 -0800
+ by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 23:54:30 -0800
 From: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	intel-xe@lists.freedesktop.org
-Subject: [RFC v1 3/6] drm/i915/display: Use MMIO commits for VRR with joiner
-Date: Wed, 16 Dec 2026 13:15:40 +0530
-Message-ID: <20261216074543.2320876-4-mitulkumar.ajitkumar.golani@intel.com>
+Subject: [RFC v1 2/6] drm/i915/display: Skip LRR transcoder updates on joiner
+ secondaries
+Date: Wed, 16 Dec 2026 13:15:39 +0530
+Message-ID: <20261216074543.2320876-3-mitulkumar.ajitkumar.golani@intel.com>
 X-Mailer: git-send-email 2.48.1
 In-Reply-To: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
 References: <20261216074543.2320876-1-mitulkumar.ajitkumar.golani@intel.com>
@@ -69,41 +70,38 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With VRR the armed registers of all joined pipes are latched by the
-single TRANS_PUSH on the shared transcoder, so the push must only be
-sent after every joined pipe has written its armed registers.
+The update_lrr block in intel_pipe_fastset() reprograms the transcoder
+vertical timings, the CMTG timings and the VRR timings. All of these are
+transcoder level, but intel_pipe_fastset() runs for every pipe of a
+joined set, so the shared transcoder gets programmed once per pipe.
 
-With DSB commits every joined pipe runs its own DSB asynchronously, and
-nothing orders the secondaries' register writes against the primary's
-push. With MMIO commits skl_commit_modeset_enables() updates the pipes
-one after another in reverse pipe order, so the joiner primary (the
-lowest pipe of the set) is updated last.
+This can already happen today on platforms that always use the VRR
+timing generator, where allow_vblank_delay_fastset() may set update_lrr
+for a joiner configuration.
 
-Use MMIO commits when VRR is enabled with the joiner until the joined
-pipes' DSBs can be properly ordered.
-
-No functional change yet as VRR is not enabled with the joiner.
+Only do the LRR transcoder programming from the joiner primary. The
+per-pipe uses of update_lrr (vblank evasion, active timings update) are
+not affected.
 
 Signed-off-by: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/i915/display/intel_display.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 2e6b0a7de5bbb..7447f5cf89e14 100644
+index 19caae633d29f..2e6b0a7de5bbb 100644
 --- a/drivers/gpu/drm/i915/display/intel_display.c
 +++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -7521,6 +7521,10 @@ intel_atomic_commit_type(struct intel_atomic_state *state,
- 	if (new_crtc_state->do_async_flip)
- 		return INTEL_COMMIT_MMIO;
+@@ -6882,7 +6882,8 @@ static void intel_pipe_fastset(const struct intel_crtc_state *old_crtc_state,
+ 		intel_cmtg_set_m_n(new_crtc_state);
+ 	}
  
-+	/* TODO order the joined pipes' DSBs so that the primary pushes last */
-+	if (new_crtc_state->joiner_pipes && new_crtc_state->vrr.enable)
-+		return INTEL_COMMIT_MMIO;
-+
- 	/* TODO handle VRR with flip queue */
- 	if (intel_flipq_supported(display) &&
- 	    !new_crtc_state->vrr.enable &&
+-	if (new_crtc_state->update_lrr) {
++	if (new_crtc_state->update_lrr &&
++	    !intel_crtc_is_joiner_secondary(new_crtc_state)) {
+ 		intel_set_transcoder_timings_lrr(new_crtc_state, new_crtc_state->cpu_transcoder);
+ 		intel_cmtg_set_timings(new_crtc_state, LRR);
+ 		intel_vrr_set_fixed_rr_timings(new_crtc_state, new_crtc_state->cpu_transcoder);
 -- 
 2.48.1
 
