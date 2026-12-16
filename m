@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E153D606A324
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FB7606A320
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAQxlUQx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNguYA5X
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C9E510E968;
-	Wed, 16 Dec 2026 13:44:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DDDCA1128C7;
+	Wed, 16 Dec 2026 13:45:04 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA0C710E7E7
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:44:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4F3BC10E7E7;
+ Wed, 16 Dec 2026 13:44:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 941B5437E3;
- Wed, 16 Dec 2026 13:44:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695AB1F00936;
- Wed, 16 Dec 2026 13:44:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 391FC4321F;
+ Wed, 16 Dec 2026 13:44:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0001F01567;
+ Wed, 16 Dec 2026 13:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797428692;
- bh=OJmRXgZZjmcFnj1pDB2QNh9w4rfxMnK7/bH3EddOfJQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=RAQxlUQxP+zAd9AZZsV8orxT4IbfjwO27IoMublu7v7oHFa8lA7Xa1xYRXCBPQb1a
- bjot/vx2TeL4alPIhWsaX1zTpvQ/692Pjk5bqc2lviMwWXJcQsowk2TCsNCct96tMf
- NNtQa2TIlr0wbkP56bPT/xQ6lRriVweznHLNMDkAJz/w2jXL5veOp8a7zqllgtaMCN
- XeHikbxsjzinDXjrDTMV108Y2K/5Eo4OVXa1H8ed/9XVO7IGbUBg9ehbf/tfbVJqZq
- VN08tZkxmpVs7cctsQOvxs1mgNe9uAwZ/IxLSXaxsWnY9DDaRMr/aM3qh62tp9b3Hu
- 1YVl4tYwVq0uQ==
-Message-ID: <sashiko-outbox-273091@kernel.org>
+ s=k20260515; t=1797428698;
+ bh=QG3eZCg9hU0XMUiqfjHceN/uPsBzsBy/38DQK+RMyts=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=fNguYA5XNI2VU7QzLZQx+sTZCJtccG2CjlW1DTLVq8aT0LZvLTgLMgmYMShMjl5aB
+ foXpzTlN99ecDp0PkN+TRrBc18hqeX421TFws8K4iTsefQTdEEkpNnd6uXfWDVavYS
+ Af871I7KMeB403feP0864FDhBhm3MTl8MCFMOZh1H4aJ+KwDGIIIQcLuvKO/IPXgD6
+ xy25DQ8u+urz66Vhrwzmj4LDhIGlrPbYIgdcoE18VKViaC7OLuLoDF3oMPooZ9f48L
+ LPE477WIGXGgAcTwHHVn5BnS853KHUv3cIv1JuT7Z4CnN0UknUNap1gAEr+kMg4t7w
+ oLR4mG5iYZqJw==
+Message-ID: <sashiko-outbox-273092@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC 06/15] drm/xe/pf: Handle VF GuC debug log feature during
- save/restore
-To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216133426.526063-23-satyanarayana.k.v.p@intel.com>
-References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
- <20261216133426.526063-23-satyanarayana.k.v.p@intel.com>
+Subject: Re: [PATCH v7 2/2] drm/i915/display: Add quirk for unreliable link
+ status on CH7511
+To: bitey <s.mavlenkov@mail.ru>, intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261216132857.10189-3-s.mavlenkov@mail.ru>
+References: <20261215210122.12329-1-s.mavlenkov@mail.ru>
+ <20261216132857.10189-1-s.mavlenkov@mail.ru>
+ <20261216132857.10189-3-s.mavlenkov@mail.ru>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 13:44:52 +0000
+Date: Wed, 16 Dec 2026 13:44:57 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,75 +55,148 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe/pf: pf_release_debug_log() sends blocking H2G during
-  teardown
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/i915/display: CH7511 OUI byte-order mismatch and missing
+  00:00:00 variant
+- [Medium] drm/i915/display: stale desc.ident leaks CH7511 quirk across
+  DP hotplug
+- [Low] drm/i915/display: CH7511 sink quirk duplicates shared
+  drm_dp_helper table
+- [Low] drm/i915/display: commit message DP-to-HDMI contradicts
+  DP-to-LVDS comments
 --
 
-commit b3d8b504985a71c63990e73b7f332c7226fb0cfb
-Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+commit f15332a544d8d06dda3a22db0ffc0d02fbbff3e7
+Author: bitey <s.mavlenkov@mail.ru>
 
-drm/xe/pf: Handle VF GuC debug log feature during save/restore
+drm/i915/display: Add quirk for unreliable link status on CH7511
 
-This commit includes the per-VF GuC debug log setting in VF config
-save, validation, and restore.
+This commit adds QUIRK_DP_LINK_STATUS_UNRELIABLE for Chrontel CH7511
+sinks and skips the DPCD link status check in
+intel_dp_needs_link_retrain() when the quirk is active.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm=
-/xe/xe_gt_sriov_pf_config.c
-> index 5058b22f38731..7b32cd01430da 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+> Tested on Ivy Bridge (HD Graphics 2500, device 0152) with a CH7511
+> DP-to-HDMI adapter on v7.3, v7.4-rc2 and v7.4-rc7.
+
+[Severity: Low]
+Is the tested CH7511 hardware a DP-to-HDMI adapter or a DP-to-LVDS
+bridge?  Both newly added comments in intel_dp_link_training.c and
+intel_quirks.c describe it as a DP-to-LVDS bridge, contradicting the
+commit message.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
+ers/gpu/drm/i915/display/intel_dp_link_training.c
+> index 1efc78b329a69..a88f2e8cffe95 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
 
 [ ... ]
 
-> @@ -3328,6 +3334,13 @@ static int pf_restore_vf_config_klv(struct xe_gt *=
-gt, unsigned int vfid,
->  			return -EBADMSG;
->  		return pf_provision_preempt_timeout(gt, vfid, value[0]);
+> @@ -2529,6 +2530,17 @@ intel_dp_needs_link_retrain(struct intel_dp *intel=
+_dp)
+>  	if (link_recovery_autoretrain_pending(link_training))
+>  		return true;
 > =20
-> +	case GUC_KLV_VF_CFG_GUC_LOG_ENABLE_KEY:
-> +		if (len !=3D GUC_KLV_VF_CFG_GUC_LOG_ENABLE_LEN || value[0] > 1)
-> +			return -EBADMSG;
-> +		if (!xe_gt_sriov_pf_debug_log_supported(gt))
-> +			return -EKEYREJECTED;
-> +		return xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, value[0]);
+> +	/*
+> +	 * The Chrontel CH7511 DP-to-LVDS bridge does not maintain the DPCD
+> +	 * link status fields after the training pattern is disabled: the
+> +	 * interlane alignment and per-lane status bits all read back as zero
+> +	 * even though the link is up. Skip the link status check for such
+> +	 * sinks, otherwise the bogus status triggers an endless retrain
+> +	 * loop.
+> +	 */
+> +	if (intel_has_dpcd_quirk(intel_dp, QUIRK_DP_LINK_STATUS_UNRELIABLE))
+> +		return false;
 > +
->  	/* auto-generate case statements */
->  #define define_threshold_key_to_provision_case(TAG, NAME, VER...)			\
->  	case MAKE_GUC_KLV_VF_CFG_THRESHOLD_KEY(TAG):					\
+>  	/* Retrain if link not ok */
+>  	return !intel_dp_link_ok(intel_dp, link_status) &&
+>  		!intel_psr_link_ok(intel_dp);
 
 [Severity: Medium]
-Should pf_release_debug_log() avoid sending a blocking GuC H2G during
-pf_release_vf_config()?
+Can stale intel_dp->desc.ident leave QUIRK_DP_LINK_STATUS_UNRELIABLE set
+after unplugging a CH7511 adapter and plugging in a different DP monitor?
 
-In commit "drm/xe/pf: Add sysfs controls for VF GuC log access",
-pf_release_debug_log() unconditionally calls
-xe_gt_sriov_pf_config_set_debug_log_locked():
+On disconnect, intel_dp_detect() does not clear intel_dp->desc or
+intel_dp->quirks.mask.  On reconnect, intel_dp_get_dpcd() does not zero
+intel_dp->desc and ignores a negative return from drm_dp_read_desc(),
+which returns early on AUX failure without clearing desc->ident:
 
-drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:pf_release_debug_log() {
+drivers/gpu/drm/i915/display/intel_dp.c:intel_dp_get_dpcd() {
 	...
-	err =3D xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, false);
-	pf_pick_vf_config(gt, vfid)->debug_log =3D 0;
+		drm_dp_read_desc(&intel_dp->aux, &intel_dp->desc,
+				 drm_dp_is_branch(intel_dp->dpcd));
+
+		intel_init_dpcd_quirks(intel_dp, &intel_dp->desc.ident);
 	...
 }
 
-Unlike the other helpers in pf_release_vf_config(), which only release or
-reset host state, this issues a blocking H2G for every VF.
+If drm_dp_read_desc() fails for the newly attached monitor,
+intel_init_dpcd_quirks() matches the stale CH7511 descriptor and keeps
+QUIRK_DP_LINK_STATUS_UNRELIABLE set, disabling link status checks and
+automatic retraining for an unrelated display.  Clearing intel_dp->desc
+and intel_dp->quirks.mask on disconnect, and zeroing intel_dp->desc before
+drm_dp_read_desc() (or on error), would prevent leaking the quirk across
+hotplug.
 
-Because fini_config() is registered after guc_action_disable_ct(), devm
-LIFO teardown runs fini_config() -> pf_release_vf_config() while CT is
-still marked enabled.  During xe_pci_error_slot_reset() after a Secondary
-Bus Reset wipes GuC, each VF stalls for a 1-second timeout per GT.
+> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/dr=
+m/i915/display/intel_quirks.c
+> index e619b4a1d4079..ee03aa6d4bdfa 100644
+> --- a/drivers/gpu/drm/i915/display/intel_quirks.c
+> +++ b/drivers/gpu/drm/i915/display/intel_quirks.c
 
-Because pf_send_vf_cfg_reset() already resets the VF configuration in GuC,
-pf_release_debug_log() only needs to clear config->debug_log.
+[ ... ]
+
+> @@ -327,6 +335,15 @@ static const struct intel_dpcd_quirk intel_dpcd_quir=
+ks[] =3D {
+>  		.sink_oui =3D SINK_OUI(0x38, 0xec, 0x11),
+>  		.hook =3D quirk_enable_dpcd_backlight,
+>  	},
+> +	/* Chrontel CH7511 DP-to-LVDS bridge */
+> +	{
+> +		.device =3D DEVICE_ID_ANY,
+> +		.subsystem_vendor =3D PCI_ANY_ID,
+> +		.subsystem_device =3D PCI_ANY_ID,
+> +		.sink_oui =3D SINK_OUI(0x2b, 0x02, 0xf0),
+> +		.sink_device_id =3D SINK_DEVICE_ID('C', 'H', '7', '5', '1', '1'),
+
+[Severity: Medium]
+Does SINK_OUI(0x2b, 0x02, 0xf0) reverse the OUI bytes relative to the
+commit message's F0:02:2B, and does it miss CH7511 units that report an
+all-zero OUI?
+
+drm_dp_read_ident() reads DPCD bytes directly into ident->oui without
+byte-swapping, and intel_init_dpcd_quirks() compares sink_oui with an
+exact 3-byte memcmp().  If the tested CH7511 firmware stores its OUI
+little-endian on the wire, that contradicts the commit message and needs
+a comment; otherwise standard MSB-first F0:02:2B units fail to match and
+remain stuck in the retrain loop.
+
+Separately, dpcd_quirk_list[] in drivers/gpu/drm/display/drm_dp_helper.c
+already matches CH7511 bridges reporting OUI(0x00, 0x00, 0x00) with
+DEVICE_ID('C', 'H', '7', '5', '1', '1'), which this exact-OUI entry also
+misses.
+
+> +		.hook =3D quirk_dp_link_status_unreliable,
+> +	},
+>  };
+
+[Severity: Low]
+Should this host-independent sink quirk live in the shared
+dpcd_quirk_list[] in drivers/gpu/drm/display/drm_dp_helper.c (using
+enum drm_dp_quirk and drm_dp_has_quirk()) instead of intel_dpcd_quirks[]?
+
+Every other entry in intel_dpcd_quirks[] matches a specific host PCI
+subsystem ID for an internal panel, whereas this entry uses wildcards for
+all host PCI fields.  Core DRM already hosts a CH7511 entry in
+dpcd_quirk_list[], distinguishes sink from branch descriptors via
+is_branch, and logs the quirk mask in drm_dp_dump_desc().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216133426.5260=
-63-17-satyanarayana.k.v.p@intel.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216132857.1018=
+9-1-s.mavlenkov@mail.ru?part=3D2
