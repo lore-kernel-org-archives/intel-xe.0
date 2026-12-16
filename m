@@ -2,45 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338C0606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 06:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AAC606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 06:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh/26Za5
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iFum48cT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EEB3210E316;
-	Wed, 16 Dec 2026 06:21:44 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D2C1210E1EF;
- Wed, 16 Dec 2026 06:21:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8DB734361D;
- Wed, 16 Dec 2026 06:21:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BA51F01562;
- Wed, 16 Dec 2026 06:21:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797402092;
- bh=qZ6h8hrvV7hpeVpRtzYecic70N4NyFJ8VR30R4N/QNM=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Eh/26Za50sb1hEaEEB9V1+BcRIEyuMcDXEaKjr85ejiaSYRLlvKslyP6xBNM82qHl
- ePSRDRs7Jwr2e9JdnG8uJBTwyWknJvsrBuUZAfpppn7Tw35Svh/najOrUoc2x1d/dr
- plE7huRsGrZ5WWd2vQ8bhs074Cxyop4EEw28xOw/nb6paaWve1XNabHi3/vuJYBEx3
- lnSicnSvaBVxH+YuyIAGYdQTio0xKUbZkWY23JdIWuFK5z3IIDtNJenTCeZ2zuJqY7
- ckEXxPfk5WqCgi3hLq33JJQUTtcJg3MjKKzKb1rhtG8CNn5ZSyHrXUYbHj6bSUv+Ze
- cAadKOZhLtg6w==
-Message-ID: <sashiko-outbox-272292@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 26/29] drm/xe: Finalize defrag-IOVA copies with
- post-copy job
-To: "Matthew Brost" <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216054429.1443990-27-matthew.brost@intel.com>
-References: <20261216054429.1443990-1-matthew.brost@intel.com>
- <20261216054429.1443990-27-matthew.brost@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A2E910E188;
+	Wed, 16 Dec 2026 06:24:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9596310E188
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 06:23:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797402240; x=1828938240;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=8vy64l1bpF9F0b+W5D6dbT0aQQ6ch21Fu6KGUzCTCbM=;
+ b=iFum48cTkP/dYEp813SZ1WmNNCG0H1muqSjEupR0Usd5kUlnjAFCyTM8
+ w8D8c6g94Sc0Ru5ZrtbUz/AOHWJNYqe0rPnCjlf4FKu5RIcnpIn2MCtTR
+ ZMQqToHq599nxSPXItjcXYx2lxocUfH5pyQq5xvk1NBDY69nDkhc1i929
+ tO4OwW3IbazwbIdFeCIM+Di8DSdrMLKZGSBkmx/qqdCBM/ajUJ7TiMjEA
+ f2fDBEqPBY6GBlWnGO2PBIAJeuKbfW4t2l4oAUlNYy8LXRfSoQO614ilJ
+ ZkIyaNqF3qLV7MQ0D1Qneyi8/jaCFnVwVzO5EKOABMHa4SebbKQn694mi Q==;
+X-CSE-ConnectionGUID: mR8v3J16RASJJIWIb3b3hw==
+X-CSE-MsgGUID: fQsfrbWdTOmzf8O1hSehTg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6357452"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6357452"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 22:23:59 -0800
+X-CSE-ConnectionGUID: V9g0xv0FSt6u0B6BCVPLyQ==
+X-CSE-MsgGUID: osJsCdOuRZ6q1p+yO2bGkw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="18885798"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 22:23:59 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 22:23:58 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 22:23:58 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.24) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 22:23:58 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wura2IyNN4psIKpVbM7B29cEsn7VBDlPfGySq0XSbz8IJqfB7eKNwnFd32ijunplQk3mjIGQ5vyJsNAeppM4sQK8lXFQIfVF+EVY4tyH2Vb+b2Z4pr6W80nwPeLPEzVyLR9Gw7MTsL8jVRRObO59iex0CGg1IMRF/P8Z0GeVwqK2ZKmZRGsFZGmGies/wU1gVks0aU9U8cp1Xmf4spq1uGgEgB5lKwV9gWb2aze45SFF5+raopnO9jU54cWC+/LO+7I48uH/Vazasd9TOpNPLXoQDizxkGDSrGFRHzlTGn3nfMd1VBbgpitbKC/12NHfriuuPI8Ymvz6NXhIYgJL9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8vy64l1bpF9F0b+W5D6dbT0aQQ6ch21Fu6KGUzCTCbM=;
+ b=dpodJhITqHVMHI94Mt/dCiyimnyE6qEvXFMIzWmZ0ImfxtUYAuhvrwHuU5O/mzrhcnfHlmMQxaEq29g9Hma3gpVhpo0LsGtBnhaoIewsrj4nKeDX/GkTLtD+D4BPVRJ+6so7joMcAn61D54KuOOjn3BtqJh4RRvcVGem8fOeDwvI3FyEftIVYJYljgCJ/5va9vF1LXJkGYTb3KKYJTgcadH957zIFke6F/gHW4qC2BrrWF8wY2Ut3cB0DjwhNM5c+ufBGWpMD3WFIgUnS74qhE0v2Lglyc7qhZrn3GxJvcfmhbVwGSXlaMVF+iZ6062B2fRrDnJSw1F7vx+UKzLRSg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS0PR11MB7958.namprd11.prod.outlook.com (2603:10b6:8:f9::19) by
+ DS4PR11MB9602.namprd11.prod.outlook.com (2603:10b6:8:34a::11) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Wed, 16 Dec 2026 06:23:51 +0000
+Received: from DS0PR11MB7958.namprd11.prod.outlook.com
+ ([fe80::8cb2:cffc:b684:9a99]) by DS0PR11MB7958.namprd11.prod.outlook.com
+ ([fe80::8cb2:cffc:b684:9a99%6]) with mapi id 15.21.0709.009; Wed, 16 Dec 2026
+ 06:23:51 +0000
+Message-ID: <b71f51a4-15c2-45b1-bf73-2fd1a74bb921@intel.com>
+Date: Wed, 16 Dec 2026 11:53:42 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/xe/ras: Improve error log messages
+To: "Nilawar, Badal" <badal.nilawar@intel.com>, Mallesh Koujalagi
+ <mallesh.koujalagi@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: <rodrigo.vivi@intel.com>, <anshuman.gupta@intel.com>,
+ <karthik.poosa@intel.com>, <sk.anirban@intel.com>, <raag.jadav@intel.com>
+References: <20261215122230.2580833-2-mallesh.koujalagi@intel.com>
+ <2fa7cdfe-02c8-4157-85b1-1b1341de26a6@intel.com>
+ <6946e09a-5a3a-45eb-97d8-3b4bbd5210cb@intel.com>
+Content-Language: en-US
+From: "Tauro, Riana" <riana.tauro@intel.com>
+In-Reply-To: <6946e09a-5a3a-45eb-97d8-3b4bbd5210cb@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0062.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d3::15) To DS0PR11MB7958.namprd11.prod.outlook.com
+ (2603:10b6:8:f9::19)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:21:31 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR11MB7958:EE_|DS4PR11MB9602:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b3acf25-b04a-44c0-8cb2-08df5b3d26d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|18002099003|22082099003|261028144727099003|261026121527099003|261021133027099003|261026130827099003|261026135527099003|261102123227099003|261021123027099003|261022075727099003|261026140227099003|261022113327099003|261021121427099003|261022115727099003|261021130227099003|261022105027099003|261021135927099003|10067099003;
+X-Microsoft-Antispam-Message-Info: AE9jmPGmSZtnXfBzrPcUzm933GLffifjU1cFPCaimt670Sa7IGf2nzAROq+63jyDoliDxn2rWoMdlZ5XwlgLNbqfroet1OeFFh66DDpaHcYN0F+cCZWfSMtaXwuiQrdmiWE2h75IoofwLH7XRWqIeK8KPi0ZlJkA6EF+XWyTWvBySoS7zTAv1z3TAVQKsqH6DlA8uYux4bhQ1to70eccTZtfPjdeA7Bcp0eg5U4ummxbLmL64N2MkgVXwr6WFayXWM1bsiQLclHvFfh0zI6x4mB3qGRYi5jkpzS79Wen4TsGDGC5Vjrm9lxZyQAMXQXBxb9sinJMDg6T3vLc3SGBS9zoRdcmqHvVXy+ZudXc7vVOCck8uFl/XPsqh6iRtog0igNYZp7Du/qLagrq1MIE37nXNasZdyHrqp/fT3v0BH8H5I4xdGG/a24dQgqmBjxmEZlhde/huIpXTKYxed7ytMyEO6bEuGkJcwMabCp8s/fAZz78hyib8oF3KSH8lci+uRBcUFXXWx0mO1i7uIPpBjRaHI+wbiXF7XSSc6NW2WGDO1OplVhwX+RQi4y9Etq6gTSpfRveZrFbJ03TzxF+8ekJSgnEF85jkds6VJWnRIkVl7C5mOQMErsBEfNizG4npVdVrpDpxnmSsbp05KPETYYLfL+fHGO73P76KbTBpqM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR11MB7958.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261021133027099003)(261026130827099003)(261026135527099003)(261102123227099003)(261021123027099003)(261022075727099003)(261026140227099003)(261022113327099003)(261021121427099003)(261022115727099003)(261021130227099003)(261022105027099003)(261021135927099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?U2lKVG4xZjhVUXV5TWUyUDJXNGhRY0hrVnN0MXJMc2prVU15YkptN2FGL0dC?=
+ =?utf-8?B?WWg0b0JQTXBndWZydk11VXAyVkxiV2EvZTdTd0wrTlo5RVZLRFZ6SlNmVlRS?=
+ =?utf-8?B?TTZBY1l0ZW95alBta3ZSV2xQcVBuZEJ4Y3JaNkFBZEgrOVFIZTBMN3Jsa0JS?=
+ =?utf-8?B?VmNkRFQ4T0JGQ08vTGxwa052RUEyZ1FVeGhTOE5leVB6S29MMlhPNEI0cEEx?=
+ =?utf-8?B?bGZmczJqRGw0NVVNaWM2aGYzNkRoSzN3cWF3T2doMk45QjlGMzFUajJ1d3Nk?=
+ =?utf-8?B?eUNBemRkZnljR1ZiYW11NEtUcTVXK2hUaUltSVlMRFBhZHd5L21pbjg5WkNr?=
+ =?utf-8?B?OHJ1cUhaZGwydFRVNU9uUDIyYzNZQzFUNllJZDJZQ29LTDQyNUY2cnBqSDZJ?=
+ =?utf-8?B?MC9SRksyblRyb3VZL1BJbWtvb1MrVGc4clBETG9Cc3VBRFBRdG9uSVhObXM4?=
+ =?utf-8?B?cERqNWx0QlFWUXpodTNsMm5EMVZxMm4rZG5sb3Z0OVhpWEV2VFB6V1NldEZa?=
+ =?utf-8?B?bTYvdmttdUNpdDgxWGhvUlE2REM2SXBoWHJtY2doSG41WDVIWUl6enlyMFJ1?=
+ =?utf-8?B?TDYrQUhmRW1zdVpDYi9jYWVNeG5sS3lsYVJPOUFoNWQ3UUt2UzE0MmVyVlVI?=
+ =?utf-8?B?d0Z1WkFXWndvM0xZSzN3WFVtOUVSOU4reDlMU2swVTdKOHYxdXVielA5NFBB?=
+ =?utf-8?B?U1c3N0puZTRRYkRmQUpBWUh1QWZuWVd0S0lJbE5SV0ExcTNqam14YkIwNG5N?=
+ =?utf-8?B?Mkk0czUwM2lQbDdyRlk0TkRuRXMxSXp3ZXlPenNOZDFsaEJFSDU1WVFDOEhO?=
+ =?utf-8?B?MkxIRzNWQ2prUzB3eHJxZWlQdlJqblczUHdLdk91Z0M5Z3hkYnZiT0VoVVhZ?=
+ =?utf-8?B?aTNmdnV6Y2x2NnVQRDBRQURLTDV5UXR5WFNSTitxeFdVZUV5bFV0N2N6SmlB?=
+ =?utf-8?B?NHMydjhhTDZ0L210cHZPWGJxVUdXZUE4NU9TclFPSWN6T1l6OERuQnVQd3k0?=
+ =?utf-8?B?aXB4U05yT09mM3IzdTk4aG5hYnhIU1Jic1pkM0JheUxsM0RxVmJRUldqNXFl?=
+ =?utf-8?B?czQyekxmdHhLOHNBM0l0SGk5cHp5eWFyQk1adXNTci9QS1JYQVZrRnUwUklC?=
+ =?utf-8?B?ZUVTNHhIL3VnRm41Nnp5MDdiSmlreE9mYUVEbGErLzlGNDZQSTI4VHNYY0RL?=
+ =?utf-8?B?YncwbG5iVTFHcTlLVVJSdWVmckN4cm50MFg2a0xHV1NRaHVsdktNako0Rksr?=
+ =?utf-8?B?OWtCRkRZdkR4UFJhVHo5cU5xWmdqOS9tMUZxUVYwbXJPclAxOElhemZoRDdp?=
+ =?utf-8?B?Y085ZkNKaWFna1Vhd2F0clRvZnZYUi9zc0ovWEdYdm82ZXQvRE5JbHNlR0dh?=
+ =?utf-8?B?eml4YVZ3aVJYc0RYWGVlMEhTU2piSVp1VTFMQUdEMnJqWkQ2UlpsNFJqMnQ0?=
+ =?utf-8?B?QmRNTVZvUVROek5JYlJrSFNGNE9nU1Y0NW9mVHFYeElOMUFGbjYxNUZjZ2hx?=
+ =?utf-8?B?aDRhZ0FFMVREMHlFQ2hsS0Nsa09FU0dCN1BQRWRGNFNscnluVmlVM01mbkFi?=
+ =?utf-8?B?V3NNbWZaWEwxK2U4SzFOb0dwRFBOVjNPTWZ1Q0llc21kVkRDUHBSSDQ3Tmlz?=
+ =?utf-8?B?VHZQeEZ2ZExYVTF1dmNabDk3QVhuTTltR3lVMkl0SXBjYXlvejcvSnIzZnpQ?=
+ =?utf-8?B?a1VwNWNuZUMrMVBGVHVzVHdrVUpXM2h0TEZUaVJvSFowZFFVQmtUdmZEdGhQ?=
+ =?utf-8?B?d1BMaE13UGk5bm1PenliWXVEV2o3TGJPSGUyWXF4Y01RTUdId01hK2hPSXRi?=
+ =?utf-8?B?OExSWWY4MW9FZVNOUnVSb3NmVlNiZXprdy90dXpoeTFmR3RxNnVSd0VVeU5L?=
+ =?utf-8?B?T2w2ZHhWQXFPNnAxTjNiNzFYMWsxVjZPNmVEeWpNQ05vWDBBVGlyMjc1Tkk1?=
+ =?utf-8?B?Vm5YN1FQMXNYdStjVEsxSnJSSE1WdW5XNUVwV2JzblgvdCtXZFh0TWJrTDhP?=
+ =?utf-8?B?a0lpaEFKeHRTK1B0UnFPcHdYMVhTWkxhVGFxZnM3YUlFdjVnaE9kOGFJaUFY?=
+ =?utf-8?B?NnFxdWxuQkorMDhKdXd2MWROSFFiS2VqQjM0MWFRTG9DdG9oczhLRXg3QXpw?=
+ =?utf-8?B?SkRueWFWSFFRVWFZclNXdnNoSlYxSk5HMWJMV2tlSHJjbURpVzJhNzRIckFz?=
+ =?utf-8?B?YW81dWdoMlVNdkdtOGN2ejBja0pFcm9QTE40TEJ6OVFhQnhDL2RXK2NkZTRt?=
+ =?utf-8?B?S25FUEc1bkxLb3YxN0JJQ29BbUg5OU1PWWpaR083QUR4UjE0cE54c3V5b2lz?=
+ =?utf-8?B?NjJQUzJQRDBDWVJxa2QwdVM0RFcyQ2xmdlJEdFNEQktCU1FwQ1NQdz09?=
+X-Exchange-RoutingPolicyChecked: oQdmGla5i0SmaoqdGbgIMbk+lOHniOQHoVhp4qcd5xUONmBKA1KFFARbI/FwAGVWD1RVdo7jbRKmdYtA5+9yB2maIpHKmm0olrVGKNV5AeWcdaCLlY+oMsnguiceoQKlZNlNV0h+TH0vQbg9lPjRkLKx93KJxoAl1BI4sYYlaw1LabZEKcWMFYC4AyJ3JDhMXLg+NECAmWMfDgO7Dvh0ySk2poxTn0INhhte5zHU14IE9Ly/pbh1vSTpW0Qvb8FezDhWSsx5TCrT97AiddSqaY9Y4C8hURZbWCU/ZTr4g+Sf88u0SlBJzudJA6eYFqBzGhCLQUQOCdIG/b29nRyzFg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b3acf25-b04a-44c0-8cb2-08df5b3d26d2
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7958.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:23:51.3928 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: C9xR8k1LA55e+Cb5QQBiz1cBbz1kRvZ3APmbh8qKRqRsFrZb4JA/lu/rC/j0JL8gcLxZmPq71v6aS5weuSgBUw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB9602
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,226 +165,81 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/xe: unrecovered dma_iova_link() failure breaks
-  dma_iova_destroy()
-- [Medium] drm/xe: IOVA defrag finalize jobs lack RPM ref and
-  suspend/FLR/shutdown drain
-- [Medium] drm/xe: per-run IOMMU IOTLB flushes serialized in
-  xe_iova_defrag_job_run()
-- [Medium] drm/xe: xe_bo_defrag_use_iova() doubles IOMMU work when
-  rebind still runs
-- [Low] drm/xe: commit message and comment misstate
-  xe_tt_iova_transfer() timing
---
 
-commit 7daa3848260f0ad188e26a6ec79f90ef453cd992
-Author: Matthew Brost <matthew.brost@intel.com>
+On 16-12-2026 11:34, Nilawar, Badal wrote:
+>
+> On 16-12-2026 10:55, Tauro, Riana wrote:
+>>
+>> On 15-12-2026 17:52, Mallesh Koujalagi wrote:
+>>> Currently, "Unknown" is logged for generic SoC internal and
+>>> device memory errors that do not require special handling, which is
+>>> misleading.
+>>>
+>>> Remove "Unknown" from these messages and include the error category
+>>> for device memory errors to help with debugging.
+>>>
+>>> Fixes: 2dd54f5f3745 ("drm/xe/xe_ras: Report device memory errors 
+>>> using SIGID")
+>>> Fixes: 896311319968 ("drm/xe/xe_ras: Report soc internal errors 
+>>> using SIGID")
+>
+> Why fixes: tags here? Change is not fixing any issue, it is just 
+> logging improvement.
 
-drm/xe: Finalize defrag-IOVA copies with post-copy job
+These are generic errors with a common handling in xe kmd. It shouldn't 
+be printed as
+unknown. Should have a generic print as firmware reports them as 
+belonging to soc
+internal or device memory error class
 
-This commit wires up packed-copy defragmentation for IOVA-mapped BOs by
-mapping only changed pages for the GPU blit, transferring the old TT's
-IOVA reservation to the new TT, and queuing a post-copy dependency job
-to unlink old pages and relink the copied pages at their natural offsets.
-
-> The finalize job tears down the temporary packed mapping,
-> transfers the full old TT reservation to the new one, and
-> relinks the copied pages at natural offsets.
-
-[Severity: Low]
-Is this description accurate about when the IOVA reservation is
-transferred?
-
-xe_tt_iova_transfer() runs synchronously in xe_bo_defrag_iova_copy()
-before the finalize job is armed and pushed, not inside
-xe_iova_defrag_job_run().  The header comment above
-xe_bo_defrag_iova_copy() has the same mismatch.
-
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index 25a31852764c1..22e2c88b69946 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-
-[ ... ]
-
-> +static struct dma_fence *xe_iova_defrag_job_run(struct xe_dep_job *dep_j=
-ob)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * For each changed run, unlink the old pages (still linked from the
-> +	 * adopted reservation).
-> +	 */
-> +	for (r =3D 0; r < job->copy.nr_runs; r++) {
-> +		size_t off =3D (size_t)job->copy.runs[r].start << PAGE_SHIFT;
-> +		size_t len =3D (size_t)job->copy.runs[r].count << PAGE_SHIFT;
-> +
-> +		dma_iova_unlink(dev, &xe_tt->iova, off, len,
-> +				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-> +	}
-> +
-> +	/*
-> +	 * Relink the freshly copied new pages from the snapshot captured at job
-> +	 * creation. The destination tt's page array may have been mutated (or
-> +	 * torn down) by TTM since then, so it is never dereferenced here.
-> +	 * Borrowed pages are shared with the old tt and stay correctly linked
-> +	 * for free, so the snapshot only covers the changed runs.
-> +	 */
-> +	for (l =3D 0; l < job->copy.nr_links; l++) {
-> +		int ret =3D dma_iova_link(dev, &xe_tt->iova,
-> +					job->copy.links[l].phys,
-> +					job->copy.links[l].offset,
-> +					job->copy.links[l].len,
-> +					DMA_BIDIRECTIONAL,
-> +					DMA_ATTR_SKIP_CPU_SYNC);
-> +		/*
-> +		 * Point of no failure: the data is already copied and the
-> +		 * reservation ownership has been transferred. A relink failure
-> +		 * leaves a hole in the mapping; there is no safe recovery, so
-> +		 * just warn.
-> +		 */
-> +		drm_WARN_ON(&xe->drm, ret);
-> +	}
-
-[Severity: High]
-Can a dma_iova_link() failure here leave stale IOMMU PTEs pointing to
-freed pages when the BO is later unmapped?
-
-__dma_iova_link() calls iommu_map_nosync() with GFP_ATOMIC, which can
-fail with -ENOMEM under memory pressure.  Continuing the loop leaves an
-unmapped hole inside xe_tt->iova while xe_tt->iova_linked stays true.
-
-When xe_tt_unmap_iova() later calls dma_iova_destroy() for the full
-reservation size, the IOMMU unmap path (both generic_pt __unmap_range()
-and __iommu_unmap_domain_pgtbl()) stops at the first unmapped hole and
-leaves all trailing PTEs installed, while dma_iova_destroy() still frees
-the IOVA range and TTM returns the pages to the allocator.  On SWIOTLB
-devices, iommu_dma_iova_unlink_range_slow() also returns early at the
-hole, leaking bounce slots for pages past it.
-
-> +
-> +	/* Sync the relinked changed runs into the device's view. */
-> +	for (r =3D 0; r < job->copy.nr_runs; r++) {
-> +		size_t off =3D (size_t)job->copy.runs[r].start << PAGE_SHIFT;
-> +		size_t len =3D (size_t)job->copy.runs[r].count << PAGE_SHIFT;
-> +
-> +		/*
-> +		 * Point of no failure (as with the relink above): warn on a
-> +		 * sync error so a stale IOMMU cache does not fail silently.
-> +		 */
-> +		drm_WARN_ON(&xe->drm, dma_iova_sync(dev, &xe_tt->iova, off, len));
-> +	}
-
-[Severity: Medium]
-Does issuing dma_iova_unlink() and dma_iova_sync() once per changed run
-amplify IOMMU flushes on the BO's kernel-fence critical path?
-
-Every dma_iova_unlink() runs a synchronous iommu_iotlb_sync() under
-domain->cache_lock, and every dma_iova_sync() triggers iommu_sync_map()
-(a synchronous flush per run on caching-mode or virtual IOMMUs).  Because
-all finalize jobs serialize on the single ordered xe-iova-defrag-wq
-before the BO's DMA_RESV_USAGE_KERNEL fence signals, fragmented BOs with
-many alternating borrowed and upgraded chunks stall subsequent
-xe_exec_ioctl() submissions and CPU faults behind 1 + nr_runs unlink
-flushes and nr_runs sync calls.
-
-At minimum, the second loop could coalesce dma_iova_sync() across the
-span from the first changed run to the end of the last one.
-
-[ ... ]
-
-> +	drm_sched_job_arm(&job->dep.drm);
-> +	fence =3D dma_fence_get(&job->dep.drm.s_fence->finished);
-> +	drm_sched_entity_push_job(&job->dep.drm);
-> +
-> +	dma_fence_put(copy_fence);
-> +
-> +	return fence;
-
-[Severity: Medium]
-Can xe_iova_defrag_job_run() execute dma_iova_*() on xe->drm.dev while
-the device is runtime-suspended, undergoing FLR, or suspending?
-
-xe_bo_defrag_suspend() returns as soon as xe_tile_migrate_wait() finishes
-(or immediately when xe_wedged(xe) is true), without draining
-xe->mem.defrag.iova_sched or the non-freezable xe-iova-defrag-wq:
-
-CPU0 (suspend / shutdown)         xe-iova-defrag-wq
-xe_bo_defrag_suspend()
-  xe_tile_migrate_wait()
-    (copy_fence signals)          drm_sched queues finalize job
-  return
-__xe_driver_flr() / suspend       xe_iova_defrag_job_run()
-                                    dma_iova_destroy() <-- IOMMU active
-
-Separately, xe_bo_defrag() drops its runtime PM reference right after
-xe_bo_defrag_iova_copy() returns, and xe_iova_defrag_job holds no
-reference of its own, so runtime suspend can put the GPU into D3 while
-the finalize job is queued or running.  On ATS-enabled IOMMUs,
-dma_iova_destroy() and dma_iova_unlink() then issue Device-TLB
-invalidations to a powered-off or resetting endpoint, causing
-invalidation timeouts.
-
-Holding a runtime PM reference across the finalize job's lifetime and
-draining the finalize scheduler and iova_wq in xe_bo_defrag_suspend()
-(even when wedged) would close both gaps.
-
-[ ... ]
-
-> +static bool xe_bo_defrag_use_iova(struct ttm_buffer_object *ttm_bo,
-> +				  struct ttm_tt *old_tt)
-> +{
-> +	struct xe_ttm_tt *xe_tt, *old_xe_tt;
-> +
-> +	if (!old_tt || !ttm_bo->ttm)
-> +		return false;
-> +
-> +	xe_tt =3D container_of(ttm_bo->ttm, struct xe_ttm_tt, ttm);
-> +	old_xe_tt =3D container_of(old_tt, struct xe_ttm_tt, ttm);
-> +
-> +	/*
-> +	 * The old tt must hold a live IOVA mapping (the packed copy reads its
-> +	 * IOVA and the finalize job transfers its reservation to the new tt),
-> +	 * and the new tt must be eligible to take the temporary copy-step
-> +	 * reservation. Eligibility is a deterministic per-device decision taken
-> +	 * at tt creation, so for a given BO the old and new tt always agree;
-> +	 * the explicit old-tt check guards against ever routing a sg-fallback
-> +	 * old tt into xe_tt_iova_transfer() (which would copy an invalid iova).
-> +	 */
-> +	return xe_tt->iova_eligible && old_xe_tt->use_iova;
-> +}
-
-[Severity: Medium]
-Does selecting the packed-IOVA path unconditionally double IOMMU work
-when GPU rebind still runs and no pages are borrowed?
-
-On L2-flush-optimized hardware (Xe3.5+ iGPUs, where
-xe_device_is_l2_flush_optimized() is true), as well as preempt-fence
-VMs, fault-mode VMs, and unbound BOs, xe_bo_trigger_rebind() still
-invalidates and evicts the BO even when defrag_iova is true.  When a BO
-up to XE_BO_DEFRAG_SIZE_LIMIT is fully upgraded in one pass,
-ttm_tt_owned_pages(ttm_bo->ttm) equals num_pages (zero borrowed pages).
-
-In that case the packed-IOVA path saves neither borrowed-page mappings
-nor GPU rebinds, while allocating a full-size temporary reservation,
-doing twice the dma_iova_link(), unlink, and sync work, and putting full
-IOMMU teardown and relink behind xe-iova-defrag-wq on the BO's kernel
-fence.  Falling back to the full-mapping path when no pages are borrowed
-and rebind cannot be avoided would avoid that overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054429.1443=
-990-1-matthew.brost@intel.com?part=3D26
+>
+> Thanks,
+> Badal
+>
+>>> Cc: Riana Tauro <riana.tauro@intel.com>
+>>> Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+>>
+>> LGTM
+>>
+>> Reviewed-by: Riana Tauro <riana.tauro@intel.com>
+>>
+>>> ---
+>>> v2:
+>>> - Update commit message. (Sashiko, Riana)
+>>> ---
+>>>   drivers/gpu/drm/xe/xe_ras.c | 4 ++--
+>>>   1 file changed, 2 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+>>> index 4c0ac21a114a..f5249b4cd976 100644
+>>> --- a/drivers/gpu/drm/xe/xe_ras.c
+>>> +++ b/drivers/gpu/drm/xe/xe_ras.c
+>>> @@ -664,7 +664,7 @@ static u8 handle_soc_internal_errors(struct 
+>>> xe_device *xe, struct xe_ras_error_a
+>>>       memcpy(&raw_source, source, sizeof(raw_source));
+>>>       xe_log_comp(xe, 
+>>> ras_sev_to_cper_sev(arr->counter.common.severity), SOC_INTERNAL,
+>>>               &arr->counter, sizeof(arr->counter),
+>>> -            "Unknown error detected: 0x%08x\n", raw_source);
+>>> +            "error detected: 0x%08x\n", raw_source);
+>>>       return XE_RAS_RECOVERY_ACTION_RESET;
+>>>   }
+>>>   @@ -720,7 +720,7 @@ static u8 handle_device_memory_errors(struct 
+>>> xe_device *xe, struct xe_ras_error_
+>>>           break;
+>>>       default:
+>>>           xe_log_comp(xe, cper_sev, DEVICE_MEMORY, &arr->counter, 
+>>> sizeof(arr->counter),
+>>> -                "Unknown error detected\n");
+>>> +                "error detected: 0x%08x\n", info->category);
+>>>           return XE_RAS_RECOVERY_ACTION_RESET;
+>>>       }
