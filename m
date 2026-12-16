@@ -2,63 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D127C606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 15:59:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OGNHV/b5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E138F606A331
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 16:00:11 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B4ED112A5D;
-	Wed, 16 Dec 2026 15:59:27 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B8D3B10E49E;
- Wed, 16 Dec 2026 15:59:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797436761; x=1828972761;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=N4dxwT9+hOL01mKUrOjLdQXzZlogyYEYY6h/kgG2Wz4=;
- b=OGNHV/b5izqUYwV45r3H0bP5kRSjNBFJ4Ay24Tz/q6jyiAyp39oa0VQ7
- +FdhhUazmAi8FbXosLcc8R7k5ibuJuByhPAnxPpGJ/0Q1qFXqDrlCLFMd
- go8uzJ3bhRJTkypkk8GtiOJCIfedUgvKlSvscxW77FRf3TTGT3cBVKdaS
- kkxE7ZSKLdwAcOlbO5c0WDO59JbWmIqy9h2l6Z1R5Pnn7YEp4d6UawJl+
- 0i4owT8ZJjWjyAGxMEzDRhTNhyYVdwfy8VwQr/a10Gk2eDkMPKuzPf0qz
- JqzalMP3i6e1aU6q1fAkc4UEYdIrWGX4TJNog4s6iTqnni89qogkGabwt Q==;
-X-CSE-ConnectionGUID: dqFRgSXVSPeazh4b9cBYKA==
-X-CSE-MsgGUID: 37diuyMgTTGmkz+5XywMxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6522588"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6522588"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 07:59:21 -0800
-X-CSE-ConnectionGUID: dgmKNwbcSiCrHFS9k9EnpQ==
-X-CSE-MsgGUID: VWISlUyQT9CJQX/1OTE0/g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19001210"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.111])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 07:59:18 -0800
-Date: Wed, 16 Dec 2026 17:59:14 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Suraj Kandpal <suraj.kandpal@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
- chaitanya.kumar.borah@intel.com, jani.nikula@intel.com
-Subject: Re: [PATCH] drm/i915/display: Join MBUS before writing the new DDB
- allocation
-Message-ID: <ayK1Usx1BmijycsP@intel.com>
-References: <20261216064954.2147507-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98712112A61;
+	Wed, 16 Dec 2026 16:00:11 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 467A610E19A;
+ Wed, 16 Dec 2026 16:00:10 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8145735543040666619=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216064954.2147507-1-suraj.kandpal@intel.com>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe=3A_Read_the_PMT_tele?=
+ =?utf-8?q?metry_samples_as_defined_per_GUID_=28rev6=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 16:00:10 -0000
+Message-ID: <179743681028.12796.1142154686505798740@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261216151220.843098-16-rodrigo.vivi@intel.com>
+In-Reply-To: <20261216151220.843098-16-rodrigo.vivi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,61 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 12:19:55PM +0530, Suraj Kandpal wrote:
-> Bspec says MBUS joining must be configured first and the DBUF
-> reallocated afterwards when going down to a single pipe. On the MMIO
-> commit path intel_pre_update_crtc() already writes PLANE_BUF_CFG via
-> the plane noarm hooks, and that currently happens before
-> intel_dbuf_mbus_pre_ddb_update() sets MBUS_JOIN. So for a split ->
-> joined transition with pipe A/B staying active pipe A gets its >2048 block
-> allocation written while MBUS_CTL still says split.
+--===============8145735543040666619==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-PLANE_BUF_CFG isn't self-arming so the current order should be
-just fine. Are you seeing some kind of issue with the current
-order?
+== Series Details ==
 
-> 
-> Do the MBUS join update before the noarm plane programming.
-> 
-> Bspec: 68868, 68907
-> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-> ---
->  drivers/gpu/drm/i915/display/intel_display.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-> index 19caae633d29..e25e0d539c68 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-> @@ -7260,6 +7260,8 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
->  		}
->  	}
->  
-> +	intel_dbuf_mbus_pre_ddb_update(state);
-> +
->  	/*
->  	 * Whenever the number of active pipes changes, we need to make sure we
->  	 * update the pipes in the right order so that their ddb allocations
-> @@ -7278,8 +7280,6 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
->  		intel_pre_update_crtc(state, crtc);
->  	}
->  
-> -	intel_dbuf_mbus_pre_ddb_update(state);
-> -
->  	while (update_pipes) {
->  		/*
->  		 * Commit in reverse order to make joiner primary
-> -- 
-> 2.34.1
+Series: drm/xe: Read the PMT telemetry samples as defined per GUID (rev6)
+URL   : https://patchwork.freedesktop.org/series/180463/
+State : success
 
--- 
-Ville Syrjälä
-Intel
+== Summary ==
+
+CI Bug Log - changes from xe-6389-22869b3fec425650afa0ee7d87411f33bbff9b37_BAT -> xe-pw-180463v6_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6389-22869b3fec425650afa0ee7d87411f33bbff9b37 -> xe-pw-180463v6
+
+  IGT_9247: 9247
+  xe-6389-22869b3fec425650afa0ee7d87411f33bbff9b37: 22869b3fec425650afa0ee7d87411f33bbff9b37
+  xe-pw-180463v6: 180463v6
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v6/index.html
+
+--===============8145735543040666619==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Read the PMT telemetry samples as defined per GUID (rev6)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180463/">https://patchwork.freedesktop.org/series/180463/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v6/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v6/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6389-22869b3fec425650afa0ee7d87411f33bbff9b37_BAT -&gt; xe-pw-180463v6_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6389-22869b3fec425650afa0ee7d87411f33bbff9b37 -&gt; xe-pw-180463v6</li>
+</ul>
+<p>IGT_9247: 9247<br />
+  xe-6389-22869b3fec425650afa0ee7d87411f33bbff9b37: 22869b3fec425650afa0ee7d87411f33bbff9b37<br />
+  xe-pw-180463v6: 180463v6</p>
+
+</body>
+</html>
+
+--===============8145735543040666619==--
