@@ -2,59 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F33606A32E
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 15:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D127C606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 15:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=bIRUXKKQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OGNHV/b5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1AADB112A5C;
-	Wed, 16 Dec 2026 15:53:02 +0000 (UTC)
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
- [165.173.180.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 640FB112A59;
- Wed, 16 Dec 2026 15:52:55 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1797436353; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=N32usmCZTIw1uDOF7o0CbxvixtMf13mKY0HjuU2H0ecEpEWPKxo93FBubatnbfVZjXcUclzoAVkD/Wk9Unoe5BjlEukrnFZFvk6c3hMLFvWR7ofwjamSIPOU8jVNaLjGYq0dFBixIpgQAsUGQ/3XjSlmY0M5FvYGv3fXMO9+tGQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1797436353;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=ARzkdxBtu+lq9PklBhsqQeHXK1SBParYtn2rO3E94Js=; 
- b=ApV2FB9Ftu9ZOj5ffQrB1CRDM59dBu9/xUm8dyQcm26ZKKcKHZYQo9Smp6m1299j4S/ru/YV/I2dFjPWxwKdaY3yonIaOI5bMeh9Qy5oZcRArQYdlLPs83vmwhzV4lgK6394g7LMhBXEwMKQXE4cRbMnsfAZYCvrOhudofPGFO8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
- dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=bIRUXKKQFgrLP29w5Qg2p9TFWMaBBMmI5fdHgF1LEbZamIKF7KNJVIX/2moMq5FNn0nn6smMrJzpWhP+EpPEHXJVrz11yTNIBNwqYP1Qb1B63VpPwnIUYhbIr8rH01UUF/h24/AoVzTg+gmzGQJipR+UJexrQt9dfa7OLF9LIyI=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=ARzkdxBtu+lq9PklBhsqQeHXK1SBParYtn2rO3E94Js=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797436352906120.68233544964141; 
- Wed, 16 Dec 2026 07:52:32 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Date: Wed, 16 Dec 2026 16:51:57 +0100
-Subject: [PATCH v2 2/2] drm/xe/guc: Replace direct pause_submit access
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9B4ED112A5D;
+	Wed, 16 Dec 2026 15:59:27 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B8D3B10E49E;
+ Wed, 16 Dec 2026 15:59:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797436761; x=1828972761;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=N4dxwT9+hOL01mKUrOjLdQXzZlogyYEYY6h/kgG2Wz4=;
+ b=OGNHV/b5izqUYwV45r3H0bP5kRSjNBFJ4Ay24Tz/q6jyiAyp39oa0VQ7
+ +FdhhUazmAi8FbXosLcc8R7k5ibuJuByhPAnxPpGJ/0Q1qFXqDrlCLFMd
+ go8uzJ3bhRJTkypkk8GtiOJCIfedUgvKlSvscxW77FRf3TTGT3cBVKdaS
+ kkxE7ZSKLdwAcOlbO5c0WDO59JbWmIqy9h2l6Z1R5Pnn7YEp4d6UawJl+
+ 0i4owT8ZJjWjyAGxMEzDRhTNhyYVdwfy8VwQr/a10Gk2eDkMPKuzPf0qz
+ JqzalMP3i6e1aU6q1fAkc4UEYdIrWGX4TJNog4s6iTqnni89qogkGabwt Q==;
+X-CSE-ConnectionGUID: dqFRgSXVSPeazh4b9cBYKA==
+X-CSE-MsgGUID: 37diuyMgTTGmkz+5XywMxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6522588"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6522588"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:59:21 -0800
+X-CSE-ConnectionGUID: dgmKNwbcSiCrHFS9k9EnpQ==
+X-CSE-MsgGUID: VWISlUyQT9CJQX/1OTE0/g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19001210"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.111])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:59:18 -0800
+Date: Wed, 16 Dec 2026 17:59:14 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Suraj Kandpal <suraj.kandpal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
+ chaitanya.kumar.borah@intel.com, jani.nikula@intel.com
+Subject: Re: [PATCH] drm/i915/display: Join MBUS before writing the new DDB
+ allocation
+Message-ID: <ayK1Usx1BmijycsP@intel.com>
+References: <20261216064954.2147507-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
-References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-In-Reply-To: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>, 
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- kernel@collabora.com, intel-xe@lists.freedesktop.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216064954.2147507-1-suraj.kandpal@intel.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,40 +69,60 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pause_submit member of the DRM scheduler struct has been removed. Xe
-is its only direct user outside of sched_main.c, and needs to be fixed
-up.
+On Wed, Dec 16, 2026 at 12:19:55PM +0530, Suraj Kandpal wrote:
+> Bspec says MBUS joining must be configured first and the DBUF
+> reallocated afterwards when going down to a single pipe. On the MMIO
+> commit path intel_pre_update_crtc() already writes PLANE_BUF_CFG via
+> the plane noarm hooks, and that currently happens before
+> intel_dbuf_mbus_pre_ddb_update() sets MBUS_JOIN. So for a split ->
+> joined transition with pipe A/B staying active pipe A gets its >2048 block
+> allocation written while MBUS_CTL still says split.
 
-Replace its current usage with an atomic_dec_if_positive of running,
-which will decrease running from 1 to 0 but not affect the special
-teardown value of -1 (which a simple atomic_set would).
+PLANE_BUF_CFG isn't self-arming so the current order should be
+just fine. Are you seeing some kind of issue with the current
+order?
 
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
----
- drivers/gpu/drm/xe/xe_guc_submit.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 0b231228bde8..f968b3e8a056 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -2183,7 +2183,7 @@ static int guc_exec_queue_init(struct xe_exec_queue *q)
- 		INIT_LIST_HEAD(&q->multi_queue.link);
- 		mutex_lock(&group->list_lock);
- 		if (group->stopped)
--			WRITE_ONCE(q->guc->sched.base.pause_submit, true);
-+			atomic_dec_if_positive(&q->guc->sched.base.running);
- 		list_add_tail(&q->multi_queue.link, &group->list);
- 		mutex_unlock(&group->list_lock);
- 	}
+> 
+> Do the MBUS join update before the noarm plane programming.
+> 
+> Bspec: 68868, 68907
+> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+> ---
+>  drivers/gpu/drm/i915/display/intel_display.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+> index 19caae633d29..e25e0d539c68 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -7260,6 +7260,8 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
+>  		}
+>  	}
+>  
+> +	intel_dbuf_mbus_pre_ddb_update(state);
+> +
+>  	/*
+>  	 * Whenever the number of active pipes changes, we need to make sure we
+>  	 * update the pipes in the right order so that their ddb allocations
+> @@ -7278,8 +7280,6 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
+>  		intel_pre_update_crtc(state, crtc);
+>  	}
+>  
+> -	intel_dbuf_mbus_pre_ddb_update(state);
+> -
+>  	while (update_pipes) {
+>  		/*
+>  		 * Commit in reverse order to make joiner primary
+> -- 
+> 2.34.1
 
 -- 
-2.56.1
-
+Ville Syrjälä
+Intel
