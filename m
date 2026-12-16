@@ -2,56 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E754D606A329
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 21:46:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F3F8606A324
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 21:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EhDHU5c/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nP9PJZtr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3638010EEF0;
-	Wed, 16 Dec 2026 21:46:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1463710EEFB;
+	Wed, 16 Dec 2026 21:46:46 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F080C10E9F8
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 21:46:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 18F2810EA4B
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 21:46:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797457597; x=1828993597;
- h=from:subject:date:message-id:mime-version:
- content-transfer-encoding:to:cc;
- bh=VGo1KIsjnOn7NxEeOcE8UtD+L/gS/lsc5AOlLEnXWl0=;
- b=EhDHU5c/aDWBq05t0uYviONamspdo87YsYAnMBuiUlRDBfK3iK+Kgamq
- KUB94jiKjZannRV3qnGB73dTcqzyqGHf8Esuk+oqBQUS3FRx5l8hX9UCk
- F0r6gnCKwf3ZLzDxb/BhaTtN6ELP+o0X4z9nzeGAyvEoS9s8EC7ZVMNl4
- Yw2Earx/uoAIuJiwrGclOj8ZvlND0K/DJ1q4gE3dqsfhDVMp2LuZgvHXe
- G+sgSljhYV9vStpyp89pEtsw9gMT1Ix+VhBCNIs06A5I1DZe0lLPS3/PC
- F092H6hoa7ENTJrFG42XtOOXsV5hxq26a0pcaFoV6IuCqBg1FbC5k+YWY Q==;
-X-CSE-ConnectionGUID: vl687DsGTByxIR6r0z9DTg==
-X-CSE-MsgGUID: La0OEadtS+iXXqc0EoQzTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6489142"
+ t=1797457598; x=1828993598;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=dQ1ySq0/yJj4oimLX2IONXkcBXm6Bcjocm0JngTF71Y=;
+ b=nP9PJZtryk1l5Mm0P3pB07N28XkLBUNMDg2xXAXaFERP8SvNxUeeLngK
+ EsziPXXKkvgydyRx5XPC8hcOHnF8OAg0hN1ukI+qTFCcOGBS3IagyjBRV
+ J98wyD/vO65Rcoy2OystoPIq4Uv3z75LI9TOEs0bEzOLu7LndqaxltZ2N
+ H906JRDFKxRg09mcKWk+kdu/C6fMrfJRLNvNjT4Yi/+nrcyn6Qa9eUyLU
+ iV06eJrpNk1QidPlnxCuAPucdMfjAZ1Ws9u6cOgOTg8NN3uqRJwCV13vv
+ J2OXnM2/CpGr3A3xDRHJTrqMFQF4EQSS4IWYFhsU3G2H95IDUyfHXfPNO A==;
+X-CSE-ConnectionGUID: +nkRjkLwS9CuSxlMmsoAeQ==
+X-CSE-MsgGUID: /I42OU7vSA2nZIZTqOPm2A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6489143"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6489142"
+   d="scan'208";a="6489143"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 13:46:36 -0800
-X-CSE-ConnectionGUID: 1asWIS1hRGCbSl7oS3KY9A==
-X-CSE-MsgGUID: zAk/IxerQLihH1m5EqYRpw==
+ 16 Dec 2026 13:46:38 -0800
+X-CSE-ConnectionGUID: mnmrAXrcSUGVRxIL7CaXZQ==
+X-CSE-MsgGUID: 07k+AAZyR2iAyJiQ3wgd9w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17343827"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17343833"
 Received: from slindbla-desk.ger.corp.intel.com (HELO [192.168.0.182])
  ([10.245.245.146])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 13:46:36 -0800
+ 16 Dec 2026 13:46:37 -0800
 From: Matthew Auld <matthew.auld@intel.com>
-Subject: [PATCH 0/6] Sticky TT + related bits
-Date: Wed, 16 Dec 2026 21:44:13 +0000
-Message-Id: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
+Date: Wed, 16 Dec 2026 21:44:14 +0000
+Subject: [PATCH 1/6] drm/xe/bo: check placement before early return in
+ xe_bo_migrate()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mz3ZSiXN2SzAJdS1NLYzPjVMvU5EQLJaDqgqLUtMwKsEnRsbW1AF0
- ifThZAAAA
-X-Change-ID: 20261216-drm-tip-959363e9eca8
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-drm-tip-v1-1-0c580467a11d@intel.com>
+References: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
+In-Reply-To: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
  Matthew Brost <matthew.brost@intel.com>, 
@@ -67,35 +66,60 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the first two patches from:
-https://patchwork.freedesktop.org/series/175133/
+xe_bo_migrate() returns 0 early when bo->ttm.resource->mem_type already
+matches mem_type before calling xe_bo_can_migrate(). When a VRAM-only
+user BO is evicted to XE_PL_TT under VRAM pressure, a subsequent
+DRM_XE_VM_BIND_OP_PREFETCH to XE_PL_TT succeeds instead of returning
+-EINVAL and binds live GPU PTEs to the evicted system memory pages. On
+an LR / fault-mode VM, where exec does not re-validate BOs, the GPU can
+then access the VRAM-only BO directly in system memory without restoring
+it to VRAM (or restoring backed-up FlatCCS metadata on platforms where
+xe_bo_needs_ccs_pages() is true).
 
-Needed to rework the first patch, plus did add some more, due to flagged
-issues.
+Validate that mem_type is an allowed placement before the early return,
+while preserving the early 0 return for already-resident ttm_bo_type_sg
+BOs (whose xe_bo_can_migrate() returns false) and keeping the mem_type
+check ahead of xe_bo_is_pinned().
 
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: <stable@vger.kernel.org> # v6.12+
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
 ---
-Matthew Auld (6):
-      drm/xe/bo: check placement before early return in xe_bo_migrate()
-      drm/xe/dma-buf: keep non-p2p imported buffers in system memory
-      drm/xe/vm: make PREFETCH to TT sticky
-      drm/xe/dma-buf: propagate xe_bo_pin_external() errors
-      drm/xe/dma-buf: reject mapping VRAM-pinned BOs for non-p2p importers
-      drm/xe/vm: fix off-by-one in prefetch region assert
+ drivers/gpu/drm/xe/xe_bo.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/xe/xe_bo.c       | 90 ++++++++++++++++++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_bo.h       |  3 ++
- drivers/gpu/drm/xe/xe_bo_types.h |  7 ++++
- drivers/gpu/drm/xe/xe_dma_buf.c  | 40 +++++++++++-------
- drivers/gpu/drm/xe/xe_vm.c       |  7 +++-
- 5 files changed, 128 insertions(+), 19 deletions(-)
----
-base-commit: 94cb7c3fb20081cd23dd84c570b5a245911e1ea5
-change-id: 20261216-drm-tip-959363e9eca8
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index c89b39b503fe..82a32259a731 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -4120,13 +4120,16 @@ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *tctx
+ 	xe_bo_assert_held(bo);
+ 	tctx = tctx ? tctx : &ctx;
+ 
++	if (bo->ttm.type != ttm_bo_type_sg && !xe_bo_can_migrate(bo, mem_type))
++		return -EINVAL;
++
+ 	if (bo->ttm.resource->mem_type == mem_type)
+ 		return 0;
+ 
+ 	if (xe_bo_is_pinned(bo))
+ 		return -EBUSY;
+ 
+-	if (!xe_bo_can_migrate(bo, mem_type))
++	if (bo->ttm.type == ttm_bo_type_sg)
+ 		return -EINVAL;
+ 
+ 	xe_place_from_ttm_type(mem_type, &requested);
+
+-- 
+2.56.1
 
