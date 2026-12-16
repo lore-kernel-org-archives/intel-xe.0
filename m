@@ -2,104 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D74D606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:11:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A310606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=hGxTPA12
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ckMKWj6e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D8BE11128B0;
-	Wed, 16 Dec 2026 13:11:48 +0000 (UTC)
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com
- [209.85.208.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D1CF10F565
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 10:32:17 +0000 (UTC)
-Received: by mail-ed1-f45.google.com with SMTP id
- 4fb4d7f45d1cf-6b587538a37so1886724a12.2
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 02:32:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797417135; cv=none;
- d=google.com; s=arc-20260327;
- b=iFjaOpf04qvUiivYytBlQu0d+F/63ImhfE2U5LWgkM4n5wyvLW286BiEXFtpJqQ401
- eC/wbZaipcfhfgLLw39LXk3FtmOmdaMqh0WoO33vZGBWCQO6m8CYa39zIDpHGaMM12vF
- kjoZ15fV2rvbbdIiRE4EbbKJS7pDMZlYR5W//7MHFDczW75M6lfjzg/SNbhV2z9KjPyr
- HbdIwnZd40FVpjXc/QWU+MYTz+BUU4lM2BAj/HodR938FbzOWi5nW3YCEI+RiXV5I6oP
- CWbdBtOTD3BMKq/H3q2LwiTtj/NJhAtxF7wnNWsZp0A/Q0ZlX2oqlEOrnZAdbnFcRbbJ
- p0xA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Uu8DjbQBYOqfQG6oDXf45LE3MvcIuboOcHg1PhA7fGk=;
- fh=fu7gfFbZI1VY00GquKYnlj77VZjxIIlTb9c4MRbGtoI=;
- b=dD9BKUDDF7d3Pqwao39K5FQk1wD4mOy5RERlGnKR+3P4X/VC/gcGLBWTEySJDSmpMi
- 5SmxhpboieVKSbtt7jwPgLA/baz+e268Or2gxvvkJgOszodvL+pgGIjAE8kfTD5GBR7L
- /+iXozuj2/kcP9Y04C/puV1WDgKZJ+V84IihEDJKM4AGTFo02NYWmn8h1UaceZIUbjeZ
- B7avN0WVKhDPA7TnTLAjM2Lzj4dQ4Ry4UqcpUl8uEkhVIp3EzO1mgeXKDFJhhNihKZtk
- WHarzl0XiqxJxMCYGE862ZduRICZZlxgHICUTxGzg//uwET88zgkw7CTi5gIkjARBHVf
- 70hQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE13110ED8B;
+	Wed, 16 Dec 2026 13:11:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 650F310ED8B
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=nadox.se; s=google; t=1797417135; x=1798021935; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Uu8DjbQBYOqfQG6oDXf45LE3MvcIuboOcHg1PhA7fGk=;
- b=hGxTPA12hcyALA35/pDLyoS4iHk4F0Qef05BGEdUZVqKMLQ35tlqTavUrJ1hIOhTKr
- eEvpAmyNV3gZ2Rr+PLMZzxELNwDVDfz/I5c3MsfNVAaWLE6lcOdkIKNXPqKEIOYQaj3y
- JjC9WOWUQLBfxWvOoTmdXjy3d4E9Tg4ln7VbB8oO1X2UUR7JECU3T3ClgVYFIq5PULTW
- zADSqfQ+xPbcGqMXCIYwyB/zj2kCvttZDxTmkCTUBIkFE+ZE8rYQfyCApaAFAoorVxNZ
- TBcrp5jNnO9N8apqX2nmTLCveXJ/ElFbzDB9/dHB+wEby39YFUjlsYrYTAD9ul3zSpdy
- 4Law==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797417135; x=1798021935;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Uu8DjbQBYOqfQG6oDXf45LE3MvcIuboOcHg1PhA7fGk=;
- b=ErK7NPV0IWsEF5BEH6+OV71RGei2fimfSjKTUDgHClGLpRAcK3fmeAor4bMVNRwdVk
- f4OdK2RX6TPMGHMr+PdQkinkgbUcNkWsI8DOztJIrMcAKcG8jQ4BYYiVYbEcGoW1AkM5
- dPJupUf0lbDkVu6XQkobumdYJXEt8ELnfLSj8d6Fjq+TGQ+OnNVXOPMbiwiEaG8O9e9E
- m6CwQFDY6EF+vMUHAI6OrprNVGbGPL5vW3IE1C/DpQveXcQombo2+XOhAFj1EPcsqb4d
- T3IslcvHkflle5n36LYKO/zA6xcnEAairoQgWvhTghocKyFbw3LUiKh+A2XUMKSMD3aN
- RPkw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFU59QgbcF0s4E3J4NyS3Zterq9EoqKMJr+f5rZS2Vp7KQYx2jbG/D3Bs3VSOiZ7VSGSikaA1Uidw==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFDXqitXP1mYz9EGf3ig40bHJaAIySfqjXTAZMRd7r7VfFkVKms
- OeqWr8HvF2LIWS+ccvWMVLvlz/S95xuPReW3w/Y5TqZa9hnCoxdg6+yTAwF7ehqpkFQYzozmhsS
- +CSlG058xKKkmhCjjQqfFOF7Lcmg8xnEv//gWG0b5
-X-Gm-Gg: AZFdTZc7Ol6NzBCS8o44yw31QpnSuwGk/1bqIIZATDnPKyZC9imTg4NXEnxE9Elgcff
- 2yTpmdfHlZK2Knd2XOzwPHqwlTUYvRYO0N3tVWC87nqwnGszNP/2QSqNKnO/qAmJ3woFSxnRjZF
- Lu0Wx0KGi0oSfGCDYGkm7i9M3Kny4uHXZBQyDQzj0Mvix/kujVygRjSAvwvn8NuhgMbQ9Q2wdic
- cv/bdC4K2tzHE32SKgXTkXDqo3YSNWMhMTnc9gbRRKS990SEP+suaiBEx3FHSlEAB9Nr3DWELFQ
- fZ1NdWRkaCvUVSUhxwFKGOecDlkNdzUTgCs38C/DYs7ksCTmxqPOuc4v1VW4B7eUySnWW6fT7IQ
- q2c5sXrbH6Jt+Sp+MQndt+Cx83FBR1hif2djt9VjaGEG32sUqE3dNFc72gJC+hcqr05oldbaCcv
- AK0ZY3rxmSeHXPUyFog4vUlElY/xrguLAClTCYeVrQ47JmtqXsotBQrRb5qvPrrnVotLlCmsERI
- W70
-X-Received: by 2002:a05:6402:c881:b0:6bc:2073:15d5 with SMTP id
- 4fb4d7f45d1cf-6c92ed30908mr1216722a12.3.1797417134998; Wed, 16 Dec 2026
- 02:32:14 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797426715; x=1828962715;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:content-transfer-encoding:mime-version;
+ bh=ckyPAuKJ5La2p69W2vgeHEipY9JC1TVI3RMG+mD9Nyc=;
+ b=ckMKWj6eQ7K85mJ5MRq8sB1MCJItFBWoN02ZlfVZ6cZs0nafYBssGSiz
+ IfV680wRg0bI3auGC0BXWgSs4ESTS+DZL7Ny5+VTT4HY9shv2cvUqX7mi
+ dXmhkMWLIOIIgo6rwjiz2AlZ5agZTZ1ICoDwrJGbOOJsH0/xweDL6sr42
+ Vsh0DLCJyDljDcB6HY1v8mkoFBhYjo3fnJQaa5liyvRsgMc/juLAmqLAF
+ cAYbDwZ+VVQLvmOB3lVcv9Xu+v850MqT4TaqahkG3R1eZBAI7J40YiE5A
+ 05iZoTAWGaBIYekkNbAVZX2LIJJX/Mjmtg99znpbnFi06QrJ07OKthwGd Q==;
+X-CSE-ConnectionGUID: 4Imc00B+Qh6/Pl9ItrJwIQ==
+X-CSE-MsgGUID: ov2pwj03QPeAQENyPv7QGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6456998"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6456998"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 05:11:55 -0800
+X-CSE-ConnectionGUID: So5bqeZAThW8MHbGVuXzWA==
+X-CSE-MsgGUID: KzKjJMOrRCaA5rIJF1yQZg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17843421"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 05:11:53 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 05:11:53 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 05:11:53 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.66)
+ by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 05:11:52 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EzxxzEFEJWJKDuf9iArEBDkwlrs9bLHTQ7MvG+okONN/0thlSK7QOQDXhDKXtMQbVVWGGE6iUXSioiSySCy4artRM7DdMugZVLY5p0IBmPWMXWyUlKQUd5r1UOec87wpCfYgtfhVD6wr5Dgi+RtEkwl7tzODJX0sEbUePz3YDxB+Az23lHPmuDEkkpNSmwJw8Wbo+/CIIbliHUVSzozw4mfnkIldO30WR34iC8o7ykT1oSFCNecHYknXNz/mVUWa+33XnQu7AR1CWrzCy4tH11/GAffNXQXytCaKoVqeHlmtjd4/44zLbZAMTK4jIgggkqq9FCfqMJ5cTVPfjgLECw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ckyPAuKJ5La2p69W2vgeHEipY9JC1TVI3RMG+mD9Nyc=;
+ b=PtSDLboj0090050Yn6MpHsILpZIub6lo9LFEfEMMT8cCi0oX2dAQ83Nt57g0q6rqL1KOWDZZPdQ3f35HzpuXdc0cb5hFckQuyNezay3pNVpsXAT6uN5x4y0FIpEtz3pvUgKtI+e1a3j6CLKWXLNfuR0DUUHHR9rxv1/0YARDEbeXnqM5KyijYricKN0EIZPeg4MXThWohbojDjPCIbk0q0kUHSk0/koEesb2zpr/ZQsAey5mPZTHJKLF5fPtPNBqsKlKRpmU5w9MQdlyt7golpu6wwr2KwON27TjDqING8993qHGYXD9kGRlMNTWHriW43m6jVZdk+/NHkI5rwNP9g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB5095.namprd11.prod.outlook.com (2603:10b6:510:3b::14)
+ by MW4PR11MB6861.namprd11.prod.outlook.com (2603:10b6:303:213::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 13:11:49 +0000
+Received: from PH0PR11MB5095.namprd11.prod.outlook.com
+ ([fe80::770b:7229:68c0:5ded]) by PH0PR11MB5095.namprd11.prod.outlook.com
+ ([fe80::770b:7229:68c0:5ded%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 13:11:49 +0000
+From: Gustavo Sousa <gustavo.sousa@intel.com>
+To: <sashiko-reviews@lists.linux.dev>, Pallavi Mishra
+ <pallavi.mishra@intel.com>, <intel-xe@lists.freedesktop.org>
+CC: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
+Subject: Re: [PATCH v5 1/1] drm/xe: Read GMD_ID only once
+In-Reply-To: <sashiko-outbox-257412@kernel.org>
+References: <20261208201619.168159-1-pallavi.mishra@intel.com>
+ <20261208201619.168159-2-pallavi.mishra@intel.com>
+ <sashiko-outbox-257412@kernel.org>
+Date: Wed, 16 Dec 2026 10:11:45 -0300
+Message-ID: <8733rxid4e.fsf@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: SJ0PR13CA0168.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c7::23) To PH0PR11MB5095.namprd11.prod.outlook.com
+ (2603:10b6:510:3b::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
- <ayFkUqImPsDgcfkU@intel.com>
- <CAMN5Sjb38h-JtvOT_2j2mwqaXPDoGDNZSx=pUs75y4N0qoY+wQ@mail.gmail.com>
- <ayG9arV1OfGdru4j@intel.com>
-In-Reply-To: <ayG9arV1OfGdru4j@intel.com>
-From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
-Date: Wed, 16 Dec 2026 11:31:55 +0100
-X-Gm-Features: Aa3M54q4cl7ets85TnNjfIDUmsRqisaQVt_SHwIN1YJER_JxlAbQsDKP5vE2vhA
-Message-ID: <CAMN5Sja0OYb6oA1SPcEYUxVFQpZDx1TfgacKE6gn==w20J8aHQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of the
- eDP PLL differs
-To: ville.syrjala@linux.intel.com
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com, 
- joonas.lahtinen@linux.intel.com, tursulin@ursulin.net, airlied@gmail.com, 
- simona@ffwll.ch, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Mailman-Approved-At: Wed, 16 Dec 2026 13:11:43 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB5095:EE_|MW4PR11MB6861:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75d2ca24-02ac-46b0-1274-08df5b76251b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|4143699003|18002099003|22082099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Xk0VGFpoEIeH2XB3jqZ66bW5fNGgIDdmxACsAywfVVyLO4KQAKvYqyZWHhyy+5LNR8sIDVgG2LxDxX0rvghQ3SmhLdDgKnBETATJ8fbyrTcbqg9W299eluryR8WverXjgB9yjEjMkVyhIxT38spgmRKztiJoTLNOX20xxuT1t9e+o7NA4eyN7KudXt7qDpARl/2+zmvM6rSI80eHRYSO/W5wOBywIEZOL/ZRDAL4iOb4GPaniqdQP0yk3TdRJy3eGPQH88C4U2ckF9qHWAr6nBC5ZKg8DPDmSswPFcfYYgQRYQWUqJi2GmZPz+zbkAvlZ40Vz0VmoLB5upEPIsJpMu1F3Qcs8X5xRc2Fz//sXHrZtnhJnMiNvrMydID2RXCDY+sEaq9ZG7ytjbjvsL/0icSL61YuVSQD40Olb0zTmtgcKKqiw3XerfxnVDMS8AIEIickCQ4Gocoqi1Zn1cOm+OaHHuPyLJ/6srqtOOwzV2B0OR08RVr6x/nUKnEGNuU347Mf2exCXHbIfPxRBoQLnmwF2ggpRUobGmJVNREytJ/6Q2AYXb0K+qHrz77cWaPQQ3iXPvJFqd45F7II2DrqvwgCnE0PZgg6Q7JY9Y1E6OM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0PR11MB5095.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VWhJRmcrWWxQNm93d0JyQXVick9Nd2R5ejAwbWJnNHFEdFRrTkREeG1RM1RD?=
+ =?utf-8?B?aEdYTHEwVFZ5VUpXVi93bFZrRldDUGdxcVU0THFCZ2grTjhISlZYTzNncmVJ?=
+ =?utf-8?B?U0dBejY4dU9kdXdkQTBHZEg3NzJVUS8xZkplMEJianMzUGZEb3dxNllueUpo?=
+ =?utf-8?B?SkdKaUQ0Vk5aaG4wbU1nR08yV2R4dWkydGRqaGVBU3NKUG5paGpUTzhUSG9v?=
+ =?utf-8?B?YVcyck5DRE9zd1NORlZ4WVRGOXAybjN1dWJZdER6ZFNhLzJ2Q0QyY1NWbG5H?=
+ =?utf-8?B?a1RBWlN0QnkyVHFlNDAwcGZ0bWZmWUdSY2pCNmw5MHN5MUovV01YU2lHWGM3?=
+ =?utf-8?B?QVB6L0tTS21lWXd5QU5LR29yaVJKRTNLV1JiUWx4K25ZOHovVXBNMzBzSFBi?=
+ =?utf-8?B?bUlacEZBcUFZYnNVazcwOGRUcFJqVXVtTWZiTTdZQVdaVHcyK3pmMElSYm10?=
+ =?utf-8?B?ekRWUGdacGlkMGR0SzdVZWpNT2QxeFk2WCt0T2VTUmc1VTZUblNDNkU0Tzhm?=
+ =?utf-8?B?anJ2dFZ2ZkQybmU3c0pIUEtvYTlZUFMzcDZxRHlTRTNnV3prWjJmd0JQcWt0?=
+ =?utf-8?B?d3RoNmhiWmRQc0RrQTcwYUhUMmQ2RWNURkEwSGY4Slh6TXVTSGlxdnlQZC95?=
+ =?utf-8?B?Z3FvcGNSQjkwcDlmbkE5OVp3NE16Q2lCYU5YY2lteGptUlFodnZEcHdnNXRm?=
+ =?utf-8?B?M3gvY0JLS29JV1VoMVVXczJvdUhjNG91MncvNWxKM3ZDenhRY1VZNzVGWUV2?=
+ =?utf-8?B?NEp0MmtCUWNFc3BHb1k5Q2xBZGYybWdaTHVtU0lCbWpMUG9DNHdtTWZMUEF1?=
+ =?utf-8?B?M2VUbkVYQ2JGZngram00QUg5ellOeFRzRXdHUU9pWFJvcWRKeWJmdERFemdt?=
+ =?utf-8?B?QmlCYmdCeUJqVVIxcmM1TmJYeFg4bUVMUkkzc0wzZ1J1eVI2U1VOVkFTcG5C?=
+ =?utf-8?B?OWM3K2VoOWRzemRTRHpkM083ZHhGZG1VNmJMT3RLWXNLZjU2NFhxbWNsZ2Vt?=
+ =?utf-8?B?cVFrbXd1Sng4a1l6SmtuRVlXbXArNGVoamhmY2UzSUZCRWlsZlRSL0djVzBC?=
+ =?utf-8?B?aDNHUGdQUVlYbS9FRXZPS3gxT1orSHBEM0ZOWDhLVk9uQ2NySkJuM2J4TFlJ?=
+ =?utf-8?B?c2dBcmVRNjRMVHUva3dKTTFtcEVyZVAyZldNaXBFNmVDajZhZlhhVzJSdW5m?=
+ =?utf-8?B?SzRYWEF6RmNKMHV3dVh1WExVUGdBTE9wYkFNbUkxS0s1RDA0STV2WXJRNTN5?=
+ =?utf-8?B?ZUQ2bU10ckV6QkhhSHM3cVFCc0JRa2xHM2VPbDgrREdEV05YV0tyWUU3b2x5?=
+ =?utf-8?B?SGJzVWZsbFZ2bzQ4bUQ1a1RWYmJxb0s1TTVnYm9iOEVnY2hNcnc3VG5jMEY3?=
+ =?utf-8?B?dGJhcHBSRVorRlR5cVZqcjZUWnJMcVllSWdzVFR0Ui9pVExzbmFudytjbnRo?=
+ =?utf-8?B?RTNnNTN3cEFYUVVyU1pWd2puRlMxekx1aWZJT3BLZ0pDSVhKWncrL3VaUERV?=
+ =?utf-8?B?YlRtalppeGRIc29yRkc0MmNXdm9HVlFnTkV0KzZwelNodzlkbGRhdE9uYmpl?=
+ =?utf-8?B?VjBkazYvdW9aMVhNTkZYc3FSQWNHeHFTdE5CNWdpM25OOHpqQzJCVzFVMzhi?=
+ =?utf-8?B?T3hLQThQMXZIalZFdmpldS91M21XQS9ka05RQlEwMmNEWEwvTTA1dit5RzFt?=
+ =?utf-8?B?VzNub3ZZOEtIUjBRQ0tPbXA1dWZHcTF6M25mVGU4dE9BUzQrVXM4TnhoVjFD?=
+ =?utf-8?B?RWNXUVo3YXFGUVR6UytaNy9BWnVOZGd3U3dzQ3RTb2tnU1dFNkdCSGtNb3cw?=
+ =?utf-8?B?SGJoRitSVkZZeDk1TFdpdit1V3BkV3pISEhmWW80eGVpU3U4Qm8vdFk3cFFo?=
+ =?utf-8?B?K0RORG9HMnRwYUhJRlMyVmh6aStpYmFydmQrT0RBbDZGd0pleEpPYWYyQVVB?=
+ =?utf-8?B?S3lmaGlvNVJBWEplWDhTUkpyWHpQRitDckV6WEZZUjZWdVNpV1Y1QmNsbkcw?=
+ =?utf-8?B?QmdyalZSeFMySThSNWFoWEdBZS9mUzZRdGVvMHk2VXEzV21tbVJ1UE5zV0xK?=
+ =?utf-8?B?S2o0WUdQOUtLazZZY0lBOGU3amRDNmV6ZFJtTVplMDhWalc1eU1LaFpOS2Uw?=
+ =?utf-8?B?djJDakRTd3VCbGtId0xGVjRNRzV4Vkpacng1TVpUQkVNNXhhd05hUGdLYUwy?=
+ =?utf-8?B?TG5NNlh5Q0ZNTUlCMllKTXo2L2J6QkhZck9ldjBiN3NadllLOVVoZDFPTmhV?=
+ =?utf-8?B?RVNhY0YxN2c3WkZxbXIzbDlvdHVjKzkxRXo2YW43OTVEL3dPcTU4dkE0cHpU?=
+ =?utf-8?B?aWZrNmFDTnVJKzZMaWw3M2dqbWVlb1VwSUNTRkt1bDNyUzB4U2kzZz09?=
+X-Exchange-RoutingPolicyChecked: VnYfEFO9dhcW+z+tzYxLYorrnQjnGqIcd8wO3c0CaKaCIv+tH0TpRAmAFDGncba0LVzBtsuJGngYMuik4lgzkAvFG8xldmrG4N1HdJYoGRzWGp8lM8RfRBV6+K7Q3xOhST2tJnpAvOccB9ay1nCHiayn2/lKoTsB/w3xkyWg8Kt/tyRg/Jq/ysv57RrP4tq/8+ZF0VXRE7n+X12fXOSgP9iTczT/hNRrTfgqxzpBE8LUv96GsAa3Vy17WkeSPb1DEFtkPnuf2E6YFAgBdG/xvCG+N1otiEKnWAun8afyt8S83Ez6thKECRbWKQ/O0DDpb2lb8tbifn+SiAStGzpxdw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75d2ca24-02ac-46b0-1274-08df5b76251b
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5095.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 13:11:49.8211 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7p8XvtJK/GD8AFBgzPCqDtwISHnMV+HMeigfkmfTxCH7hfqpkfdFWRt97zN7IiGXcpY4SnLD3BTUMH199dmyTQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6861
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,53 +163,86 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 12:21:30AM +0200, Ville Syrj=C3=A4l=C3=A4 wrote:
-> For eDP is should be based on the combination of VBT block 40
-> ssc_bits (we should rename that to ssc_enable) and the DPCD
-> caps. The VBT block 2 ssc stuff is apparently only meant for
-> external DP, which I think we can ignore for now.
+sashiko-bot@kernel.org writes:
 
-Thanks, and thanks for the crtc_state->ssc patch. On this laptop the
-block 40 bit is set for the panel type (panel_type 2, ssc_bits
-0x0004), and the panel has DP_MAX_DOWNSPREAD_0_5.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/xe: SR-IOV VF still re-queries GMD_ID in
+>   xe_gt_sriov_vf_query_config()
+> --
+>
+> commit 0911a62e7eabad93a51bc511eec428f2ae4daf22
+> Author: Pallavi Mishra <pallavi.mishra@intel.com>
+>
+> drm/xe: Read GMD_ID only once
+>
+> This commit saves the raw GMD_ID register value read during IP probing in=
+to
+> gt->info.gmdid when allocating primary and media GTs, and removes the ext=
+ra
+> GMD_ID MMIO reads in gt_init_with_gt_forcewake() and
+> xe_guc_using_main_gamctrl_queues().
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+>> index 9622d7e5ff1c5..3e642a52a90ce 100644
+>> --- a/drivers/gpu/drm/xe/xe_pci.c
+>> +++ b/drivers/gpu/drm/xe/xe_pci.c
+>> @@ -631,7 +631,8 @@ enum xe_gmdid_type {
+>>  	GMDID_MEDIA
+>>  };
+>> =20
+>> -static int read_gmdid(struct xe_device *xe, enum xe_gmdid_type type, u3=
+2 *ver, u32 *revid)
+>> +static int read_gmdid(struct xe_device *xe, enum xe_gmdid_type type,
+>> +		      u32 *ver, u32 *revid, u32 *raw)
+>>  {
+>>  	struct xe_mmio *mmio =3D xe_root_tile_mmio(xe);
+>>  	struct xe_reg gmdid_reg =3D GMD_ID;
+>
+> [ ... ]
+>
+>> @@ -693,6 +694,7 @@ static int read_gmdid(struct xe_device *xe, enum xe_=
+gmdid_type type, u32 *ver, u
+>>  		val =3D xe_mmio_read32(mmio, gmdid_reg);
+>>  	}
+>> =20
+>> +	*raw =3D val;
+>>  	*ver =3D REG_FIELD_GET(GMD_ID_ARCH_MASK, val) * 100 + REG_FIELD_GET(GM=
+D_ID_RELEASE_MASK, val);
+>>  	*revid =3D REG_FIELD_GET(GMD_ID_REVID, val);
+>
+> [Severity: Low]
+> Should SR-IOV VF also stop re-querying GMD_ID in
+> xe_gt_sriov_vf_query_config()?
+>
+> On VFs, read_gmdid() already queries GMD_ID via xe_gt_sriov_vf_gmdid(), b=
+ut
+> xe_gt_sriov_vf_query_config() (called on VF GT init and post-migration
+> fixups) still runs vf_cache_gmdid(), issuing a duplicate GuC MMIO query p=
+er
+> GT to populate gt->sriov.vf.runtime.gmdid.
+>
+> Its only reader is the GMD_ID.addr check in xe_gt_sriov_vf_read32(), whic=
+h
+> has no remaining VF callers.  Commit 9081f8ca2713 ("drm/xe/vf: Cache valu=
+e of
+> the GMDID register") added this cache because GTs were not allocated at p=
+robe,
+> so vf_cache_gmdid() and runtime.gmdid can now be removed.
 
-I have a small series on top of your patch for SKL/KBL:
+This could come as a follow-up change.
 
-1. rename ssc_bits to ssc_enable and parse it per panel
-2. for eDP, set crtc_state->ssc from that bit and the DPCD caps,
-put such a port on DPLL1-3 (DPLL0 drives CDCLK and can't do
-SSC), set DPLL_CTRL1_SSC, read it back in skl_ddi_get_config(),
-and set DP_SPREAD_AMP_0_5 in DP_DOWNSPREAD_CTRL
+--
+Gustavo Sousa
 
-I tested it on the X1 Carbon Gen 6 (KBL) with 7.3.8. At boot the
-readout now matches the computed state (ssc yes, DPLL1, ctrl1 0x13,
-same M/N), so the initial commit is a fastset and the panel stays on.
-A later full modeset also works: link training passes at the first
-try on DPLL1 with SSC.
-
-One question before I send it. The GOP scales M up by about 0.25%
-when SSC is on:
-
-GOP: data_m 5734864, link_m 477905
-i915: data_m 5720564, link_m 476713 (no SSC, same mode and link)
-
-Plain M * 1.0025, rounded, gives data_m 5734865, one off, so the
-initial commit would still be a full modeset. Computing M from a link
-clock 0.25% lower doesn't match either (5734902). The only formula I
-found that gives exactly the GOP values is M * 4204789 / 2^22 (1.0025
-in .22 fixed point, rounded), and that is what I tested. But it's
-from one machine only. Do you know how the GOP computes it? Or is
-there a better way to handle this than copying the GOP's rounding?
-
-The pixel clock readout also has to undo the 0.25%, otherwise it
-comes out at 246114 instead of 245500.
-
-
-Andr=C3=A9
+>
+> --=20
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208201619.16=
+8159-1-pallavi.mishra@intel.com?part=3D1
