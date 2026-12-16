@@ -2,57 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB79606A31F
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 09:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C218606A320
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 09:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YlV+lPfh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mFccEciQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 91C711125F1;
-	Wed, 16 Dec 2026 09:17:43 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 36A2111260E;
- Wed, 16 Dec 2026 09:17:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C617A1125FF;
+	Wed, 16 Dec 2026 09:21:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A2961125FF;
+ Wed, 16 Dec 2026 09:20:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797412658; x=1828948658;
+ t=1797412856; x=1828948856;
  h=from:to:cc:subject:in-reply-to:references:date:
  message-id:mime-version:content-transfer-encoding;
- bh=y+znx8FYr/CF3Na3SS+1kHaf+1pFDHjM+5PZdzK5uHE=;
- b=YlV+lPfhtJOfZn7eD2DfpLtPCrhs6i/wDeFb6jKG8BM0K9oe13zO6w88
- mPxEvK7c71HZXygjPGy73lnB/W3e+k7/VDs5KynYyA6MoIg9u3dA/xXsb
- x6h4zNqYwbga0YAMSgRgtn56adAJNgGW4Q+NvG2Q44OdzLDnwZaf1ctWV
- bg+raDSz/GSZ/zmJ7Cq03Laxa9oOeq8jkMU/GsJVb4aXUc86IPtHbtg7+
- v5aX5Pv8sD4JCvMQAj9qE3u+fAYeoD5eA/iMHKXsN8DV5ZobNq1Uucr9t
- lY0uijmwjwVgMqjD97p1hJzBh1T2/QiK16X4Mj+i9RhEL7nwOq9x5z6qh w==;
-X-CSE-ConnectionGUID: xxKaVNCLRX2ZWB/odDPPNA==
-X-CSE-MsgGUID: ARVgXeQ1RoKeScHKtuh0/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6495648"
+ bh=9NS+TT7EuoYE+LC90fzICZ7MMMNLaG8n8ic9Em95LBw=;
+ b=mFccEciQh/NaWjD7uGVdPth0QeDg1hPLDW/wItOnj0ll3sWHg9I0oZ2C
+ QJzl/xiP+splYB/52M7clXOQUVOMZvUEreLqBMzMmeKfnl9j/fUv6yoyw
+ LZKSC5Yw91DTVOx1YPVoCA7OoIhNx7WNYh6+AoYExeCRTYpEhJMIyCJi2
+ lbI3VKVZjJBOONhpcFidbNILvNG7yVMT2RF6fpv+QU9uch2ikJ7kHD6Sp
+ vR6A1bPFOUPm9pWQNLBXniwQ5hqC84DC30wMBzr2ehp19A+wXZ6TfViIu
+ I1BnSb6nvCvDR3iUGsxlT4pXjk7zkS65YGCckTSwuxkNRle1OrDJd3nN/ Q==;
+X-CSE-ConnectionGUID: jV/z6ACfQ2itdXzPIjGAvQ==
+X-CSE-MsgGUID: pghXecJXSxixGTpsKB8gdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6484813"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6495648"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 01:17:37 -0800
-X-CSE-ConnectionGUID: 4VTS2uTgQn2kgPsceND7Rg==
-X-CSE-MsgGUID: XoGILV8/QFmDY+ADpfkXFw==
+   d="scan'208";a="6484813"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 01:20:56 -0800
+X-CSE-ConnectionGUID: EwOIcIqSRWajL/VHylhvZA==
+X-CSE-MsgGUID: 1cgKvwGhRFyi6XOy3k5rxQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="19278765"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17529873"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost)
  ([10.245.245.20])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 01:17:36 -0800
+ 16 Dec 2026 01:20:55 -0800
 From: Jani Nikula <jani.nikula@linux.intel.com>
 To: Ville Syrjala <ville.syrjala@linux.intel.com>,
  intel-gfx@lists.freedesktop.org
 Cc: intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 2/4] drm/xe: Call
- intel_display_driver_mmio_{suspend_late, resume_early}()
-In-Reply-To: <20261215153745.13501-2-ville.syrjala@linux.intel.com>
+Subject: Re: [PATCH v2 3/4] drm/xe: Enable unclaimed register detection on
+ xe for pre-LNL/BMG
+In-Reply-To: <20261215153745.13501-3-ville.syrjala@linux.intel.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 References: <20261215153745.13501-1-ville.syrjala@linux.intel.com>
- <20261215153745.13501-2-ville.syrjala@linux.intel.com>
-Date: Wed, 16 Dec 2026 11:17:33 +0200
-Message-ID: <14a5abed80f617ae597054bae42775b497c56800@intel.com>
+ <20261215153745.13501-3-ville.syrjala@linux.intel.com>
+Date: Wed, 16 Dec 2026 11:20:52 +0200
+Message-ID: <e0f1200690d277c5aafb4406bcfd36d62c99816a@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -77,64 +77,84 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Tue, 15 Dec 2026, Ville Syrjala <ville.syrjala@linux.intel.com> wrote:
 > From: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 >
-> Add the intel_display_driver_mmio_{suspend_late,resume_early}()
-> calls to xe as well. These just check/clear the unclaimed
-> register detection. On xe let's simply call these back to back
-> with the intel_display_driver_*pm*() functions.
+> Now that the unclaimed register detection code no longer relies
+> on the lock we can enable it on xe, without bringing the lock
+> along for the ride.
 >
-> TODO: see if we can reorganize the i915 code to do things in
-> a similar fashion and then hoover these into the existing
-> intel_display_driver_*pm*() functions.
-
-Yeah, been on my todo list for other things for a while now... not a
-blocker to display module conversion, but it's annoying.
+> xe only supports TGL+ class hardware, so that's all we have
+> to care about here.
+>
+> The first attempt to enable this for all xe supported platforms
+> ended in fire, so let's try to limit this to pre-LNL/BMG at
+> first since those platforms already have unclaimed mmio
+> detection on i915.
+>
+> One weird thing here is that the default value for the modparam
+> still comes from i915's CONFIG_DRM_I915_DEBUG_MMIO. So xe will
+> only get the modparam turned on by default if i915 is also
+> included in the build.
+>
+> Note that BMG has some kind of hardware issue where
+> FPGA_DBG_RM_NOCLAIM is permanently set while PG1 is disabled.
+> So as soon as we allow DC5/6 we can no longer trust the bit
+> to not give false positives. For the time being let's not
+> enable unclaimed register detection on BMG at all. Enabling
+> it when DC5/6 is not possible could be done, but would
+> require some thought. Another option might be to change the
+> DMC firmware to always clear the bit on DC5/6 exit, so the
+> driver wouldn't see it. Currently the BMG DMC firmware never
+> touches FPGA_DBG.
+>
+> On other platforms FPGA_DBG_RM_NOCLAIM works fine during
+> DC5, and just stops detecting unclaimed accesses during DC6.
+> The reason for not detection anything when DC6 is enabled
+> is probably twofold:
+> - if DC6 is actually reached PG0 gets disabled which will
+>   reset FPGA_DBG before it can be read back
+> - the DMC firmware saves/restores FPGA_DBG when DC6
+>   is enabled without applying any kind of mask, so
+>   even if DC6 isn't actually reached the bit will get
+>   written with 1 (which will clear it) if the saved
+>   value had the bit set
+>
+> v2: Exclude BMG since it's misbehaving
+>
+> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 
 Reviewed-by: Jani Nikula <jani.nikula@intel.com>
 
->
-> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 > ---
->  drivers/gpu/drm/xe/display/xe_display.c | 4 ++++
->  1 file changed, 4 insertions(+)
+>  drivers/gpu/drm/i915/display/intel_de.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
 >
-> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe=
-/display/xe_display.c
-> index 9f452a1317f8..9469173bc8da 100644
-> --- a/drivers/gpu/drm/xe/display/xe_display.c
-> +++ b/drivers/gpu/drm/xe/display/xe_display.c
-> @@ -271,6 +271,7 @@ void xe_display_pm_suspend_late(struct xe_device *xe)
->  		return;
->=20=20
->  	intel_display_driver_pm_suspend_late(display, s2idle);
-> +	intel_display_driver_mmio_suspend_late(display);
->  }
->=20=20
->  void xe_display_pm_resume_early(struct xe_device *xe)
-> @@ -280,6 +281,7 @@ void xe_display_pm_resume_early(struct xe_device *xe)
->  	if (!xe->info.probe_display)
->  		return;
->=20=20
-> +	intel_display_driver_mmio_resume_early(display);
->  	intel_display_driver_pm_resume_early(display);
->  }
->=20=20
-> @@ -379,6 +381,7 @@ void xe_display_pm_runtime_suspend_late(struct xe_dev=
-ice *xe)
+> diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i9=
+15/display/intel_de.c
+> index ed91e70fdabb..fd6c1ed26ad4 100644
+> --- a/drivers/gpu/drm/i915/display/intel_de.c
+> +++ b/drivers/gpu/drm/i915/display/intel_de.c
+> @@ -627,12 +627,20 @@ void intel_de_init(struct intel_display *display)
+>  		else
+>  			display->mmio.funcs =3D &i9xx_mmio_funcs;
+>  	} else {
+> -		if (DISPLAY_VER(display) >=3D 30)
+> +		/*
+> +		 * TODO: On BMG FPGA_DBG_RM_NOCLAIM is stuck on
+> +		 * while PG1 is disabled. Thus unclaimed register
+> +		 * detection will give false positives while DC5/6
+> +		 * is possible. For now disable it altogether.
+> +		 */
+> +		if (display->platform.battlemage)
+> +			display->mmio.funcs =3D &i9xx_mmio_funcs;
+> +		else if (DISPLAY_VER(display) >=3D 30)
+>  			display->mmio.funcs =3D &ptl_mmio_funcs;
+>  		else if (DISPLAY_VER(display) >=3D 20)
+>  			display->mmio.funcs =3D &lnl_mmio_funcs;
+>  		else
+> -			display->mmio.funcs =3D &i9xx_mmio_funcs;
+> +			display->mmio.funcs =3D &tgl_mmio_funcs;
 >  	}
 >=20=20
->  	intel_display_driver_pm_runtime_suspend_late(display);
-> +	intel_display_driver_mmio_suspend_late(display);
->  }
->=20=20
->  /* before irq resume */
-> @@ -392,6 +395,7 @@ void xe_display_pm_runtime_resume_early(struct xe_dev=
-ice *xe)
->  	if (xe->d3cold.allowed)
->  		return;
->=20=20
-> +	intel_display_driver_mmio_resume_early(display);
->  	intel_display_driver_pm_runtime_resume_early(display);
->  }
+>  	if (display->mmio.funcs->check_for_unclaimed_mmio)
 
 --=20
 Jani Nikula, Intel
