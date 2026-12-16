@@ -2,43 +2,27 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEEC606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 22:02:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnH5gkRI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F0C606A326
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 22:23:29 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 714C910E425;
-	Wed, 16 Dec 2026 22:02:40 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4D45B10EF45
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 22:02:34 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 01431402F7;
- Wed, 16 Dec 2026 22:02:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58BC1F01562;
- Wed, 16 Dec 2026 22:02:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797458553;
- bh=7sVEq5Fy3mKzToGsdebV+NQaieldyZKk/RV2CCPyPI0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=hnH5gkRIf4he2asODtV54hyAN52V6/mgOfU18j13oDHEhHghHXetQ/TOK7MKbK8h/
- q6Sq6Xt4SKIINFVzeqo/z9ykK9PtNN1ohumeIpWmbGpWElclVmHoxt+Ja8uCAWkRzu
- GIE7pbNpBp5ltDb4SpsZ0zVA21M2eW7JJ/0bu/7pswq6EXCLPU82gNWCqpgQ7OLZgc
- b2lorQk0+cT++SrfY8Pn1NA5yopQn7lMeZV14T9BVnw2k1JSgmN9XnE0iQQIMYz0A6
- TCqXAEhyx4ErCt13Zz6epsFr6sEIASq+2j+fCCnyAi8hjk3CKL5+EDZM988T79JIIl
- RAjZpMrYgbAVw==
-Message-ID: <sashiko-outbox-274079@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] drm/xe/vm: make PREFETCH to TT sticky
-To: "Matthew Auld" <matthew.auld@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216-drm-tip-v1-3-0c580467a11d@intel.com>
-References: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
- <20261216-drm-tip-v1-3-0c580467a11d@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4735410E3E0;
+	Wed, 16 Dec 2026 22:23:29 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1EAE410E3E0;
+ Wed, 16 Dec 2026 22:23:28 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4200028963245899710=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 22:02:33 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Sticky_TT_+_related_bits?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Matthew Auld" <matthew.auld@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 22:23:28 -0000
+Message-ID: <179745980811.15187.12149123491633045858@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
+In-Reply-To: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,108 +32,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: shared bo->sticky_tt clobbered by xe_dma_buf_detach()
-  after TT prefetch
-- [Medium] drm/xe/vm: bo->sticky_tt not rolled back on VM_BIND error
-  unwind
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] drm/xe: out-of-bounds array access in op_lock_and_prep()
-  [1]
---
+--===============4200028963245899710==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit bfbdfc6a3d764444fc1d4ec2f91fda988539da95
-Author: Matthew Auld <matthew.auld@intel.com>
+== Series Details ==
 
-drm/xe/vm: make PREFETCH to TT sticky
+Series: Sticky TT + related bits
+URL   : https://patchwork.freedesktop.org/series/181891/
+State : success
 
-This commit updates op_lock_and_prep() to call xe_bo_migrate_tt_sticky()
-when handling DRM_GPUVA_OP_PREFETCH targeting XE_PL_TT, so prefetched
-buffers remain in system memory across subsequent validations.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-> index c774804ca5567..01f61bd863369 100644
-> --- a/drivers/gpu/drm/xe/xe_vm.c
-> +++ b/drivers/gpu/drm/xe/xe_vm.c
-> @@ -3517,7 +3517,10 @@ static int op_lock_and_prep(struct drm_exec *exec,=
- struct xe_vm *vm,
->  				mem_type =3D region_to_mem_type[region];
->  			}
+CI Bug Log - changes from xe-6394-94cb7c3fb20081cd23dd84c570b5a245911e1ea5_BAT -> xe-pw-181891v1_BAT
+====================================================
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can
-region_to_mem_type[region] read out of bounds [1]?
+Summary
+-------
 
-Earlier in op_lock_and_prep(), the assertion checks
-region <=3D ARRAY_SIZE(region_to_mem_type) instead of using strict less-tha=
-n.
-If userspace passes a region equal to ARRAY_SIZE(region_to_mem_type), the
-check passes and region_to_mem_type[region] reads one element past the end
-of the array, passing a garbage mem_type to xe_bo_migrate().
+  **SUCCESS**
 
-> =20
-> -			err =3D xe_bo_migrate(bo, mem_type, NULL, exec);
-> +			if (mem_type =3D=3D XE_PL_TT)
-> +				err =3D xe_bo_migrate_tt_sticky(bo, NULL, exec);
-> +			else
-> +				err =3D xe_bo_migrate(bo, mem_type, NULL, exec);
+  No regressions found.
 
-[Severity: Medium]
-Can xe_dma_buf_detach() clobber bo->sticky_tt after a PREFETCH to XE_PL_TT?
+  
 
-bo->sticky_tt is a single boolean now shared between non-p2p dma-buf
-attachments and DRM_XE_VM_BIND_OP_PREFETCH.  If an exported VRAM+TT BO is
-prefetched to XE_PL_TT and a non-p2p dma-buf importer later detaches,
-xe_dma_buf_detach() sees no remaining non-p2p attachments and calls
-xe_bo_reset_sticky_placement(bo), clearing bo->sticky_tt.
+Participating hosts (0 -> 0)
+------------------------------
 
-This can also race when the detach happens concurrently, because
-dma_buf_detach() drops dmabuf->resv before calling xe_dma_buf_detach():
+  No changes in participating hosts
 
-CPU0                              CPU1
-dma_buf_detach()
-  dma_resv_lock(dmabuf->resv)
-  list_del(&attach->node)
-  dma_resv_unlock(dmabuf->resv)
-                                  op_lock_and_prep()
-                                    ...
-                                    xe_bo_migrate_tt_sticky(bo, ...)
-                                      bo->sticky_tt =3D true
-  xe_dma_buf_detach()
-    dma_resv_lock(dmabuf->resv)
-    xe_bo_reset_sticky_placement(bo)  <-- clears bo->sticky_tt
 
-On the next xe_bo_validate(), TTM falls back to bo->placement and migrates
-the BO back to VRAM, undoing the prefetch.  Tracking dma-buf and prefetch
-sticky ownership with separate flags, so xe_dma_buf_detach() clears only
-its own bit, would avoid this.
+Changes
+-------
 
-[Severity: Medium]
-Is bo->sticky_tt left set if the VM_BIND ioctl fails and unwinds?
+  No changes found
 
-op_lock_and_prep() sets bo->sticky_tt before later ops in vops->list and
-ops_execute() have succeeded.  If a subsequent op in an array of binds fails
-or ops_execute() returns an error, xe_vma_op_unwind() does nothing for
-DRM_GPUVA_OP_PREFETCH and never restores bo->sticky_tt.
 
-A failed DRM_IOCTL_XE_VM_BIND then leaves bo->sticky_tt set on earlier BOs,
-keeping them in system memory across future exec validations instead of
-returning to VRAM.  Setting bo->sticky_tt at commit time (e.g. in
-vm_bind_ioctl_ops_fini()) or rolling it back on unwind would avoid this.
+Build changes
+-------------
 
-[1] https://sashiko.dev/#/bug/linux-154f4d89-4be6-49da-8a41-d8c96b12998b
+  * Linux: xe-6394-94cb7c3fb20081cd23dd84c570b5a245911e1ea5 -> xe-pw-181891v1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm-tip-v1=
--0-0c580467a11d@intel.com?part=3D3
+  IGT_9248: 9248
+  xe-6394-94cb7c3fb20081cd23dd84c570b5a245911e1ea5: 94cb7c3fb20081cd23dd84c570b5a245911e1ea5
+  xe-pw-181891v1: 181891v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181891v1/index.html
+
+--===============4200028963245899710==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Sticky TT + related bits</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181891/">https://patchwork.freedesktop.org/series/181891/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181891v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181891v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6394-94cb7c3fb20081cd23dd84c570b5a245911e1ea5_BAT -&gt; xe-pw-181891v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (0 -&gt; 0)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6394-94cb7c3fb20081cd23dd84c570b5a245911e1ea5 -&gt; xe-pw-181891v1</li>
+</ul>
+<p>IGT_9248: 9248<br />
+  xe-6394-94cb7c3fb20081cd23dd84c570b5a245911e1ea5: 94cb7c3fb20081cd23dd84c570b5a245911e1ea5<br />
+  xe-pw-181891v1: 181891v1</p>
+
+</body>
+</html>
+
+--===============4200028963245899710==--
