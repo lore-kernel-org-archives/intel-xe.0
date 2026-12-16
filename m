@@ -2,147 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD928606A327
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 15:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B87F606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 15:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UH30Si8i
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JcCU9WRj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A1AC8112A10;
-	Wed, 16 Dec 2026 15:13:32 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D09C112A0F
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 15:13:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CC8F110E40E;
+	Wed, 16 Dec 2026 15:22:13 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA2AF10E40E
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 15:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797433991; x=1828969991;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:content-transfer-encoding:mime-version;
- bh=fbOt90q81FWIhFyUMEYaUKDyMLPmQOe/ypT/5eWJmRQ=;
- b=UH30Si8iRxT/SxOq1XAggUAeFR/LGiD+g2GaJpL45l5h/CtzWqJsKyvG
- CP5r+/uROMu9vf5O2kq1Dst9dS1iLqu1tdmnx1UYf8NbHT4WVHCR9PTU1
- xpq5OZBnUbuej7xYSDOF4ceoWV6tW37Hjl3YBXssOMyiQ1sRtPekcQAeS
- RIpNQ+wgRjQfHSols1dPx7Wm/3DlQktxHKoYh0y2BbJAhqlOQceTbz61o
- aMJadNSERUICq8ev0LRInU78QSH2mOiPatrmz0x8tXNKs49MwXIJJdCpD
- D37YR9UFF4YquujIDjSpzPTguR47XoNsjfBKFzmS36oD55pBcZBAreVp0 A==;
-X-CSE-ConnectionGUID: THrZdIEtSyOXMy8FDz0TTw==
-X-CSE-MsgGUID: 7+RAVm+oSGuRHbnTRoMnLQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6441057"
+ t=1797434529; x=1828970529;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=8vQiFySDrG93ltpKT0KAoZ15FNkOtNuBLLvGWlgvndY=;
+ b=JcCU9WRjMWHRd+Sbw4vtW7L6sHTXCl3TAsV+id4nnbiZqZN7yR39K/SP
+ +Wjcb/IeFg2g1xRPta0RSKphUpHHZANybSFK7lqn/yooDNXNyda3glkZr
+ A7xR9O7fMRB/gEnpXN6M04LIUybom0I8coLOv0EI21bihOlIQoFG9fmlI
+ 5KusskhhC8DjkOvnI1zE4JnWh/S5Bf08apgs5vIjTzQc7h3QHrpzHWUYq
+ UDUKbUqzz7ZgT9b1cQcfOachfLfuQdMMKZc8NkAmSgFGZ+HA1PXZMvUF3
+ aTXhZVWIZhYi2g3Kn8MCdWZjRSbPsXxk+ObgDS1ai9Lrqb/YrqUkEo1uq g==;
+X-CSE-ConnectionGUID: qWhA+Lq3RW+aHpoorWhF0A==
+X-CSE-MsgGUID: MejAL5GcSv6KHUJiaCZ6lQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6548659"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6441057"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 07:13:10 -0800
-X-CSE-ConnectionGUID: yYSP6pg2Soe3oDrPRsEGlA==
-X-CSE-MsgGUID: LT6JMduOSFejK+Z6Gb6YIQ==
+   d="scan'208";a="6548659"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:22:08 -0800
+X-CSE-ConnectionGUID: vHdaCsOGR0WRMfTunMrpJA==
+X-CSE-MsgGUID: 3wlaHh4CQIyEIlCXTJY8OA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17451208"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 07:13:10 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 07:13:10 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 07:13:10 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.13) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 07:13:10 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Nwyu5ks5iAWudXil4dVyG9X3c1339AXkS/a3QEkmOvW7vENG9t+Ptw5BfsNVOT+rlevDpvM0VerryaAkV//big7o3RM73UoxnEgpqb6BaCGE2bZCeFiTSzs7oU5O0okdwQkI/d8K/olhwZQ5TJeJOAPPwu8LAN+5SRanPBGHJFXuMkUl0nRrAEKS1lXHPxBFci4VDeqwB0t05t4cBqSHiLwBE3FjEqgCC2EQPypZud88eQxM9w1/IN68HR0lQw50693SM8JSxw6WkYcDMjcU9epC3rNpyRCWew4TEC8mHQwT6RpEhDpwCdoPutBr2mu6wEJ8tJ7s6EGuQTjmnF2TZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fbOt90q81FWIhFyUMEYaUKDyMLPmQOe/ypT/5eWJmRQ=;
- b=Wpdz/0Gxqz9YWCblY3FfMgDW7RlqKE9aEKhp7ZJG7pPwkOVEptss1nwLi62u01LOrjUCa6tSatiO1kQlZks44kGqNWEh5+dMZHXdcoOERZKivhDz+regCnkg3Xf8/hL6fvx4URGxlRNy9fJ7EhTSmqfhyKSua2uCJUvaHFc4Myf6AYSVQr8JpyulEraF55Y0lbj21Ac1xwpPr/5Qi1CrFP+sSY39CPm3UI2+oXXjOoBEr3lM4v0Rg2Z5qT4A+niOQebQM1hYKFYGDcfa4eEi4V+i/E0M/IMD2Td4BdjxlobIvKzdx1mu9MZfcd97GKdmYMiYpeAzIgUWePg+84NkUQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- CYYPR11MB8385.namprd11.prod.outlook.com (2603:10b6:930:c1::22) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Wed, 16 Dec 2026 15:13:05 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 15:13:05 +0000
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: <intel-xe@lists.freedesktop.org>
-CC: "Michael J . Ruhl" <michael.j.ruhl@intel.com>, Karthik Poosa
- <karthik.poosa@intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
-Subject: [PATCH v6 11/14] drm/xe/debugfs: Read the residencies as PMT samples
-Date: Wed, 16 Dec 2026 10:12:32 -0500
-Message-ID: <20261216151220.843098-27-rodrigo.vivi@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261216151220.843098-16-rodrigo.vivi@intel.com>
-References: <20261216151220.843098-16-rodrigo.vivi@intel.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BY3PR05CA0050.namprd05.prod.outlook.com
- (2603:10b6:a03:39b::25) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17324489"
+Received: from gkczarna.igk.intel.com ([10.211.131.163])
+ by orviesa006.jf.intel.com with ESMTP; 16 Dec 2026 07:22:06 -0800
+From: Tomasz Lis <tomasz.lis@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
+ Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Adam Miszczak <adam.miszczak@linux.intel.com>
+Subject: [PATCH v7] drm/xe: After VF migration, repeat BO mapping in progress
+Date: Wed, 16 Dec 2026 16:23:43 +0100
+Message-ID: <20261216152343.3332262-1-tomasz.lis@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|CYYPR11MB8385:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7f02ead4-c8a7-4a11-9fd3-08df5b8714f9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|1800799024|11063799006|56012099006|261009223027099003|18002099003|22082099003|261021123027099003|261026140227099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: UlXO+gM68zoG8ciHmvb+f2HoYhWWu+/UMKDwz8HvKH6Ap6y3NQV0t39fJhnoAvGbl2Z4fCw5ofEPWohPLmt5CfB9e96vYi9Jd/YtO+63DCBUTIdslNNhCf2s2MDtK3P50gsWzFA2k9GQ1MRrA/hlEvisR7TYbSt8UZ697EhPim13LEU11lZFdr2hm+c64zml1dm4JGNNRc7uxzDQuN/HMnpMSr9zCaFj3SxS1wWPjE0jw/ziU18JvF2IKzfdTVHUCSqeR1IoWemk4eg0GNDO1VsA/WMy/xar9iDnzxnH2XqvuC7wupPEzhYWEtWm86I08NC21+z/J/agCMAptBfyWtD9wuOEIyfp5NnMlqPvO/Rr+k6HHKArxwaWNYAmfsdWbdvMyWmo+xRhvJg/KSsyfGJVnKvSuy7v9FHTTnBX/oFW5fxn4RXlAVVZOE+ym7GNb/DEg51Y4apk7UYb1u8m4joFb3UM+BGwXztmcN20FbOoG+flvcC/UY+KYrwbE0HdeAsvP3AUeOqlq03/XqABQirWa2vT37W0Fbb33GRAYGjbZVVcKnvrP1/nXFYS6Iu7bMH6f+5ZBRiy0eijAMPuW4WqiooqxehyZd74gmBDXR79HbhT9bRZhLvCwlQWL6n1R9hljPpIuN1owkLzQG0L02xp2C7oARZGYVkbJTVKdpw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261022105027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0DWzbYM4cZcG3FxNN5HfA370lnAdMZXHtNOVTpYypJIwj9qdmjqYzDO/ssXl?=
- =?us-ascii?Q?QyBjsjHaTE83mShSM6NsTq+vmGw7dvlViJoX1gmzTLPPHNKn7nanQjfyFCpa?=
- =?us-ascii?Q?DbeZLlwRLkohjAce5IbKoCn3c+lQaLzy8PK8aLoaFtk2PJms0ngd9M8h8UzU?=
- =?us-ascii?Q?z67ZD5IXx8Av+/PfxCmMenxxJBiH+IgFTgEzlXOSdhuSxjxm2/TXI2NY9JmS?=
- =?us-ascii?Q?Rw1iQ9lGsPMG4LQm94EcsU2hEwdPMYm94YxFJiaVpmrRdymDrC91+g9/malk?=
- =?us-ascii?Q?gdPyYxLSQ5cL7NeJnjgEBPkjb0CWbVX8q1Ex3s4NprerxrUqojIvliJj4sVp?=
- =?us-ascii?Q?3keP3CiBGmA+tWl+WrwXRJtDVpKfBaYjFjLJZ1iXBGxnbqI2Yivguo46bc63?=
- =?us-ascii?Q?uYLzcKiOtKoK+MVB/LVeeCsIOCTpHLPX69Wzy7YXJ8ksLfNwb5/XJ1Wn5+xg?=
- =?us-ascii?Q?ITNMuY4sgCIAPjwB/Waj0PenSQndUO+FsEQhoeTkwbWVITMNvFeQ2mW6eA9D?=
- =?us-ascii?Q?mAMqatnd1xN7+hEw/SR5iB6tpkf4f27bPqKYIuFexRPGn8ib7E1UgL/LyvZT?=
- =?us-ascii?Q?GVRajMDbU9jVV8ZRT60K3PitJKyBDt15fbzAWLHMWiTa145fBAXIO2JEc3aD?=
- =?us-ascii?Q?vDAJ9MrgtzbXy4ak7YQo1SLFpgL9Wxu3ub5NyzPPQyzY6Gt1gZ4BN7N2QTua?=
- =?us-ascii?Q?0f1derb4eLx+OHVBGwyJglLVW2hZU8Lst8SNUEdu2A7dDsLoM5HpPwyjV/Dr?=
- =?us-ascii?Q?NyQ0jsBZrx7vzbqkLc87YhP+dp2W20OPZBKMwZVGw5r/o4C9wGuC77MXh9qL?=
- =?us-ascii?Q?zbWBD8AyYzLXJjpRG125iuUuWVVdZg0Zsw9TgKRiJFBGVeHdG0szM2vYMx+H?=
- =?us-ascii?Q?mneceuG6YKelK4ODAcDNhIA5r9Kb1p98mHLfWoUGEfIQyYZqfViHkbDXejZA?=
- =?us-ascii?Q?elAJB4bCyb5H878rSyIcs438AxKsVvFknegT72ybKd6tBcF1CdV0sKnMUeEP?=
- =?us-ascii?Q?GRuRbIfINSfZvErSey7GESCu44F2tFEANxLqTpkJO67mdqfryXgkey/Fo7Ut?=
- =?us-ascii?Q?L6X6Hl9KN/fI090PsOf4p0+kM8BG0/YayUV3K9F8/l+d4xkoTVVhmINhZmb1?=
- =?us-ascii?Q?3g6qpfh05f9GF65bfyExqLiOeCEhf5pPqcDRrX7Yel/0ZjEQO9kE4hptsWJq?=
- =?us-ascii?Q?/CcPgW3pbd7PfcQK0i2soZgrxgbMs9X3gqzxrHBsa5gcKOU3k/uZ/PUCmxOd?=
- =?us-ascii?Q?xIhvUREDoUfInkC6gvI2yUCw79EO8ocwBxqDnyANVi2SdVhCkKgEF9AiKFqN?=
- =?us-ascii?Q?ChhGu+PsHeRYn5iDKqx+LarkVRpeTGK8YBDH17HfKwdNDYTMyfunLNlYeC4Y?=
- =?us-ascii?Q?lAeViRM6Y80Ox2yJl1nc6T6jLlTt2ddWSGDiQ5ebomr5bklfx6iFFAcjKR1G?=
- =?us-ascii?Q?niojKyiifgsjpvvhQpw+tYmIZalyqEUbjkzJ+dbVl9OqlZnLnwnOpuQ+9AX4?=
- =?us-ascii?Q?VvJGV3dNCL1faWnDFZ1Z1hU9q4CL7Ys7jVUKpxndYRD0fUTlEzav8wQqKUMq?=
- =?us-ascii?Q?bpODiXqkhAmj2LkgG9YIQW+NswRoNobiTk0XfnxRpAS6xfuFyujG5LDqkiJb?=
- =?us-ascii?Q?Sf0qHZp6I4jvsDQuEBKHVl5OZAzYEodvgh2hDVgfWYb0y6kZ40vH76lHcdQp?=
- =?us-ascii?Q?OSt7KT+NLvkoaxhUWThigc++wiqZe470OdNxA1NvH2bTZsuB10AYXo9pfT5S?=
- =?us-ascii?Q?QdhJ/Y9D/A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: M06eJ1eu/UiT7pXFSm37PDz5zh0BqiMRxcYaRxOsB0hCWerlQzDRt9M5hKZG/1wlGQrrEgAPDp4qAVuFKgIWKSKJZKOsDIBRdMeevXFmZQI7rmCST7MEvxhHhCY0m7hg8Qq+TVU/Wqeu/cpTnQPzyRuBcZ0+/zNYb+1u7eMhwcwx+EJiFHNFAT8rrsZMk9JmTLVoNv9N0zLcjt/+z4fQ8e6+I0RTxzF0IEAwbKLqG/KhwdMm4m4Ayj3u/G2fYlZ9Dyk0bsS9DTot5olazzeuLF5mv91bQzKC0U6GnafIfMKT0EuCaHBkp4I86wQ/CXbsThQ0yLW4BQEWW9jqjaHqwQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7f02ead4-c8a7-4a11-9fd3-08df5b8714f9
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:13:04.3405 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rY/5d3XnuPB0GWhDrtQ7vkBLsJtpNPKL2053jTkJZaM+3oMTytaYtPuzqiwoSlXJn/dD01ZnjKnyZjvZ+kYj/g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR11MB8385
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -160,239 +69,262 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read the package and PCIe link residencies with xe_pmt_read_sample()
-instead of reading them at fixed offsets. Add their definitions to the
-PUNIT GUIDs, at the offsets read today, and remove the fixed offsets.
+If VF migration happens during BO mapping, it is possible
+that some PTE values were not written at the correct place.
+This can happen because GGTT range, and therefore range of
+assigned PTEs, have changed during the migration.
+Restoring VF state on PF side will ensure that any PTEs
+already set within the previous VM are moved to correct
+positions, but if VM was paused and migrated while setting
+PTEs, it will continue the loop at the old position. The
+GGTT base address is used to select which PTEs to write,
+so setting them again needs to wait until the post-migration
+recovery procedure updates the GGTT base.
 
-No functional change.
+Previously, LRC creation was repeated. This means only BOs
+that were part of exec queues were properly protected from
+VF migration. With this change, as the redo is moved to BO
+creation, all BOs are protected.
 
-v3 (Rodrigo+LLM):
- - Drop the include of regs/xe_pmt.h, not used anymore.
+v2: Removed memirq safety check - looking at current memirq init,
+  no extra check should be necessary.
+v3: Re-added memirq check. Fixed multiple subtractions of
+  GGTT range bounds. Added clear of GGTT entries before retry.
+  Handled issue with signals while inserting GGTT entries.
+v4: Do not re-reserve a node after VF migration was detected,
+  just set all PTEs again. Comment on why the percieved
+  infinite loop is impossible.
+v5: Make wait for recovery non-interruptible, again. Cleanup
+  on case of a wedge, even if it doesn't matter at that point.
+v6: Remove the unnecessary cleanup on wedge, and make even
+  longer comment there instead.
+v7: Divide the series, re-send this as separate patch.
 
-Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
-Reviewed-by: Karthik Poosa <karthik.poosa@intel.com>
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Signed-off-by: Tomasz Lis <tomasz.lis@intel.com>
+Tested-by: Adam Miszczak <adam.miszczak@linux.intel.com> (v1)
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 ---
- drivers/gpu/drm/xe/regs/xe_pmt.h | 12 ----------
- drivers/gpu/drm/xe/xe_debugfs.c  | 41 +++++++++++++-------------------
- drivers/gpu/drm/xe/xe_vsec.c     | 39 ++++++++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_vsec.h     | 18 ++++++++++++++
- 4 files changed, 74 insertions(+), 36 deletions(-)
+ drivers/gpu/drm/xe/xe_exec_queue.c  | 35 +++++-----------
+ drivers/gpu/drm/xe/xe_ggtt.c        | 62 ++++++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_gt_sriov_vf.c |  5 +--
+ drivers/gpu/drm/xe/xe_memirq.c      | 10 ++++-
+ 4 files changed, 74 insertions(+), 38 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/regs/xe_pmt.h b/drivers/gpu/drm/xe/regs/xe_pmt.h
-index b9e2edb38a50..a736146edf90 100644
---- a/drivers/gpu/drm/xe/regs/xe_pmt.h
-+++ b/drivers/gpu/drm/xe/regs/xe_pmt.h
-@@ -17,16 +17,4 @@
- /* for CRI discovery and telemetry are in an indexed window */
- #define CRI_PMT_OFFSET			(SOC_BASE + XE_PMT_BASE_OFFSET)
- 
--/* PMT telemetry sample offsets, see xe_pmt_read() */
--#define BMG_MODS_RESIDENCY_OFFSET		(0x4D0)
--#define BMG_G2_RESIDENCY_OFFSET		(0x530)
--#define BMG_G6_RESIDENCY_OFFSET		(0x538)
--#define BMG_G7_RESIDENCY_OFFSET		(0x4B0)
--#define BMG_G8_RESIDENCY_OFFSET		(0x540)
--#define BMG_G10_RESIDENCY_OFFSET		(0x548)
+diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
+index b1a8ef66ea47..df37ed4a3928 100644
+--- a/drivers/gpu/drm/xe/xe_exec_queue.c
++++ b/drivers/gpu/drm/xe/xe_exec_queue.c
+@@ -432,34 +432,21 @@ static int __xe_exec_queue_init(struct xe_exec_queue *q, u32 exec_queue_flags)
+ 	 * post-migration recovery, as the fixups for the LRC GGTT addresses
+ 	 * depend on the queue being present in the backend tracking structure.
+ 	 *
+-	 * In addition to above, we must wait on inflight GGTT changes to avoid
+-	 * writing out stale values here. Such wait provides a solid solution
+-	 * (without a race) only if the function can detect migration instantly
+-	 * from the moment vCPU resumes execution.
++	 * In addition to above, we must make sure inflight GGTT changes are
++	 * properly handled (with wait and/or repeat) to avoid writing out stale
++	 * values here; but that is handled deeper, within BO pinning code.
+ 	 */
+ 	for (i = 0; i < q->width; ++i) {
+-		struct xe_lrc *__lrc = NULL;
+-		int marker;
 -
--#define BMG_PCIE_LINK_L0_RESIDENCY_OFFSET	(0x570)
--#define BMG_PCIE_LINK_L1_RESIDENCY_OFFSET	(0x578)
--#define BMG_PCIE_LINK_L1_2_RESIDENCY_OFFSET	(0x580)
+-		do {
+-			struct xe_lrc *lrc;
 -
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
-index 25c3f6dcb666..c51b21a0d599 100644
---- a/drivers/gpu/drm/xe/xe_debugfs.c
-+++ b/drivers/gpu/drm/xe/xe_debugfs.c
-@@ -15,7 +15,6 @@
- #include <drm/drm_file.h>
- #include <drm/drm_print.h>
+-			marker = xe_gt_sriov_vf_wait_valid_ggtt(q->gt);
+-
+-			lrc = xe_lrc_create(q->hwe, q->vm, q->replay_state, xe_lrc_ring_size(),
+-					    q->msix_vec, xe_lrc_init_flags(q, exec_queue_flags));
+-			if (IS_ERR(lrc)) {
+-				err = PTR_ERR(lrc);
+-				goto err_lrc;
+-			}
+-
+-			xe_exec_queue_set_lrc(q, lrc, i);
++		struct xe_lrc *lrc;
  
--#include "regs/xe_pmt.h"
+-			if (__lrc)
+-				xe_lrc_put(__lrc);
+-			__lrc = lrc;
++		lrc = xe_lrc_create(q->hwe, q->vm, q->replay_state, xe_lrc_ring_size(),
++				    q->msix_vec, xe_lrc_init_flags(q, exec_queue_flags));
++		if (IS_ERR(lrc)) {
++			err = PTR_ERR(lrc);
++			goto err_lrc;
++		}
+ 
+-		} while (marker != xe_vf_migration_fixups_complete_count(q->gt));
++		xe_exec_queue_set_lrc(q, lrc, i);
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
+index 065247ed358b..199b7a846ea3 100644
+--- a/drivers/gpu/drm/xe/xe_ggtt.c
++++ b/drivers/gpu/drm/xe/xe_ggtt.c
+@@ -23,6 +23,7 @@
  #include "xe_bo.h"
- #include "xe_device.h"
- #include "xe_force_wake.h"
-@@ -149,20 +148,14 @@ static void xe_fault_inject_debugfs_register(struct xe_device *xe,
- 	}
- }
+ #include "xe_gt.h"
+ #include "xe_gt_printk.h"
++#include "xe_gt_sriov_vf.h"
+ #include "xe_gt_types.h"
+ #include "xe_log.h"
+ #include "xe_map.h"
+@@ -36,6 +37,7 @@
+ #include "xe_tile_sriov_vf.h"
+ #include "xe_tlb_inval.h"
+ #include "xe_wa.h"
++#include "xe_wedge.h"
  
--static void read_residency_counter(struct xe_device *xe, u32 offset, const char *name,
--				   struct drm_printer *p)
-+static void read_residency_counter(struct xe_device *xe, enum xe_pmt_sample sample,
-+				   const char *name, struct drm_printer *p)
+ /**
+  * DOC: Global Graphics Translation Table (GGTT)
+@@ -1411,7 +1413,9 @@ static int __xe_ggtt_insert_bo_at(struct xe_ggtt *ggtt, struct xe_bo *bo,
+ 				  u64 start, u64 end, struct drm_exec *exec)
  {
- 	u64 residency = 0;
--	u32 record;
- 	int ret;
+ 	u64 alignment = bo->min_align > 0 ? bo->min_align : XE_PAGE_SIZE;
++	u64 rel_start, rel_end;
+ 	u8 tile_id = ggtt->tile->id;
++	int marker;
+ 	int err;
  
--	if (xe->info.platform == XE_CRESCENTISLAND)
--		record = XE_PMT_CRI_PUNIT;
--	else
--		record = XE_PMT_BMG_PUNIT;
--
--	ret = xe_pmt_read(xe, record, offset, &residency, sizeof(residency));
--	if (ret != sizeof(residency)) {
-+	ret = xe_pmt_read_sample(xe, sample, &residency);
-+	if (ret) {
- 		drm_warn(&xe->drm, "%s counter failed to read, ret %d\n", name, ret);
- 		return;
+ 	if (xe_bo_is_vram(bo) && ggtt->flags & XE_GGTT_FLAGS_64K)
+@@ -1436,6 +1440,8 @@ static int __xe_ggtt_insert_bo_at(struct xe_ggtt *ggtt, struct xe_bo *bo,
+ 		goto out;
  	}
-@@ -307,19 +300,19 @@ static int dgfx_pkg_residencies_show(struct seq_file *m, void *data)
- 	guard(xe_pm_runtime)(xe);
  
- 	static const struct {
--		u32 offset;
-+		enum xe_pmt_sample sample;
- 		const char *name;
- 	} residencies[] = {
--		{BMG_G2_RESIDENCY_OFFSET, "Package G2"},
--		{BMG_G6_RESIDENCY_OFFSET, "Package G6"},
--		{BMG_G7_RESIDENCY_OFFSET, "Package G7"},
--		{BMG_G8_RESIDENCY_OFFSET, "Package G8"},
--		{BMG_G10_RESIDENCY_OFFSET, "Package G10"},
--		{BMG_MODS_RESIDENCY_OFFSET, "Package ModS"}
-+		{XE_PMT_G2_RESIDENCY, "Package G2"},
-+		{XE_PMT_G6_RESIDENCY, "Package G6"},
-+		{XE_PMT_G7_RESIDENCY, "Package G7"},
-+		{XE_PMT_G8_RESIDENCY, "Package G8"},
-+		{XE_PMT_G10_RESIDENCY, "Package G10"},
-+		{XE_PMT_MODS_RESIDENCY, "Package ModS"}
- 	};
++	marker = xe_gt_sriov_vf_wait_valid_ggtt(ggtt->tile->primary_gt);
++
+ 	mutex_lock(&ggtt->lock);
+ 	/*
+ 	 * When inheriting the initial framebuffer, the framebuffer is
+@@ -1445,17 +1451,17 @@ static int __xe_ggtt_insert_bo_at(struct xe_ggtt *ggtt, struct xe_bo *bo,
+ 	 * remainder of GGTT, unaware that the start is reserved by WOPCM.
+ 	 */
+ 	if (start >= ggtt->start)
+-		start -= ggtt->start;
++		rel_start = start - ggtt->start;
+ 	else
+-		start = 0;
++		rel_start = 0;
  
- 	for (int i = 0; i < ARRAY_SIZE(residencies); i++)
--		read_residency_counter(xe, residencies[i].offset, residencies[i].name, &p);
-+		read_residency_counter(xe, residencies[i].sample, residencies[i].name, &p);
+ 	/* Should never happen, but since we handle start, fail graciously for end */
+ 	if (end >= ggtt->start)
+-		end -= ggtt->start;
++		rel_end = end - ggtt->start;
+ 	else
+-		end = 0;
++		rel_end = 0;
  
- 	return 0;
- }
-@@ -334,16 +327,16 @@ static int dgfx_pcie_link_residencies_show(struct seq_file *m, void *data)
- 	guard(xe_pm_runtime)(xe);
+-	end = min(end, ggtt->size);
++	rel_end = min(rel_end, ggtt->size);
  
- 	static const struct {
--		u32 offset;
-+		enum xe_pmt_sample sample;
- 		const char *name;
- 	} residencies[] = {
--		{BMG_PCIE_LINK_L0_RESIDENCY_OFFSET, "PCIE LINK L0 RESIDENCY"},
--		{BMG_PCIE_LINK_L1_RESIDENCY_OFFSET, "PCIE LINK L1 RESIDENCY"},
--		{BMG_PCIE_LINK_L1_2_RESIDENCY_OFFSET, "PCIE LINK L1.2 RESIDENCY"}
-+		{XE_PMT_PCIE_LINK_L0_RESIDENCY, "PCIE LINK L0 RESIDENCY"},
-+		{XE_PMT_PCIE_LINK_L1_RESIDENCY, "PCIE LINK L1 RESIDENCY"},
-+		{XE_PMT_PCIE_LINK_L1_2_RESIDENCY, "PCIE LINK L1.2 RESIDENCY"}
- 	};
+ 	/*
+ 	 * Wa_14028597154: keep PF allocations at least 4MB below the lowest
+@@ -1468,16 +1474,16 @@ static int __xe_ggtt_insert_bo_at(struct xe_ggtt *ggtt, struct xe_bo *bo,
+ 		if (first_vf < XE_GGTT_NUM_4M_CHUNKS) {
+ 			u64 limit = (u64)first_vf * SZ_4M - SZ_4M;
  
- 	for (int i = 0; i < ARRAY_SIZE(residencies); i++)
--		read_residency_counter(xe, residencies[i].offset, residencies[i].name, &p);
-+		read_residency_counter(xe, residencies[i].sample, residencies[i].name, &p);
+-			end = limit > ggtt->start ? min(end, limit - ggtt->start) : 0;
++			rel_end = limit > ggtt->start ? min(rel_end, limit - ggtt->start) : 0;
+ 		}
+ 	}
  
- 	return 0;
- }
-diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
-index a876a6a3f9a6..8fece5ec3422 100644
---- a/drivers/gpu/drm/xe/xe_vsec.c
-+++ b/drivers/gpu/drm/xe/xe_vsec.c
-@@ -831,6 +831,16 @@ static const struct xe_pmt_sample_def bmg_punit_rev1[XE_PMT_SAMPLE_COUNT] = {
- 	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
- 	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
- 	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
-+	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
-+	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
-+	/* ADM_C6_RESIDENCY in this revision */
-+	[XE_PMT_G7_RESIDENCY]			= XE_PMT_SAMPLE(150, 64, 0, 63),
-+	[XE_PMT_G8_RESIDENCY]			= XE_PMT_SAMPLE(168, 64, 0, 63),
-+	[XE_PMT_G10_RESIDENCY]			= XE_PMT_SAMPLE(169, 64, 0, 63),
-+	[XE_PMT_MODS_RESIDENCY]			= XE_PMT_SAMPLE(154, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L0_RESIDENCY]		= XE_PMT_SAMPLE(174, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_RESIDENCY]		= XE_PMT_SAMPLE(175, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_2_RESIDENCY]	= XE_PMT_SAMPLE(176, 64, 0, 63),
- };
+-	if (end < start + xe_bo_size(bo))
++	if (rel_end < rel_start + xe_bo_size(bo))
+ 		err = -ENOSPC;
+ 	else
+ 		err = drm_mm_insert_node_in_range(&ggtt->mm, &bo->ggtt_node[tile_id]->base,
+-						  xe_bo_size(bo), alignment, 0, start, end,
+-						  ggtt_usable_insert_flags(ggtt));
++						  xe_bo_size(bo), alignment, 0, rel_start,
++						  rel_end, ggtt_usable_insert_flags(ggtt));
+ 	if (err) {
+ 		ggtt_node_fini(bo->ggtt_node[tile_id]);
+ 		bo->ggtt_node[tile_id] = NULL;
+@@ -1490,6 +1496,44 @@ static int __xe_ggtt_insert_bo_at(struct xe_ggtt *ggtt, struct xe_bo *bo,
+ 	}
+ 	mutex_unlock(&ggtt->lock);
  
- /* BMG G21 and G31 PUNIT rev2: BMG/PUNIT/BMG_G{2,3}1/rev2/bmg_punit_aggregator.xml */
-@@ -842,6 +852,16 @@ static const struct xe_pmt_sample_def bmg_punit_rev2[XE_PMT_SAMPLE_COUNT] = {
- 	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
- 	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
- 	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
-+	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
-+	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
-+	/* ADM_C6_RESIDENCY in this revision */
-+	[XE_PMT_G7_RESIDENCY]			= XE_PMT_SAMPLE(150, 64, 0, 63),
-+	[XE_PMT_G8_RESIDENCY]			= XE_PMT_SAMPLE(168, 64, 0, 63),
-+	[XE_PMT_G10_RESIDENCY]			= XE_PMT_SAMPLE(169, 64, 0, 63),
-+	[XE_PMT_MODS_RESIDENCY]			= XE_PMT_SAMPLE(154, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L0_RESIDENCY]		= XE_PMT_SAMPLE(174, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_RESIDENCY]		= XE_PMT_SAMPLE(175, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_2_RESIDENCY]	= XE_PMT_SAMPLE(176, 64, 0, 63),
- };
++	if (!err) {
++		/*
++		 * If VF migration happens during BO mapping, some PTE value writes may
++		 * be ignored by HW. This can happen in case GGTT range changed; already
++		 * set PTEs are moved by the VF restore, but xe_ggtt_map_bo() within VM
++		 * may still loop at old position. To be sure, redo all PTE writes.
++		 * Make this a loop as another VF migration could start immediately.
++		 */
++		while (marker != xe_vf_migration_fixups_complete_count(ggtt->tile->primary_gt)) {
++			u16 cache_mode = bo->flags & XE_BO_FLAG_NEEDS_UC ?
++					 XE_CACHE_NONE : XE_CACHE_WB;
++			u16 pat_index = xe_cache_pat_idx(tile_to_xe(ggtt->tile), cache_mode);
++			u64 pte = ggtt->pt_ops->pte_encode_flags(bo, pat_index);
++
++			marker = xe_gt_sriov_vf_wait_valid_ggtt(ggtt->tile->primary_gt);
++			/*
++			 * Only abort fixing the PTEs if we're wedged; if the wait timeouts,
++			 * the cause may be that VF migration recovery was just repeated or
++			 * prolonged, so do not treat that as bailout condition.
++			 *
++			 * If the VF migration was detected, we can be sure that recovery
++			 * will start or already has started. The recovery worker assures
++			 * on finish that this loop will exit - either by marker or by wedge.
++			 * These conditions ensure this will not be an infinite loop.
++			 *
++			 * If the driver got wedged around the VF migration recovery, we have
++			 * no reason to care for a slight chance of not fully correct GGTT
++			 * mapping, so return with success.
++			 */
++			if (xe_wedged(tile_to_xe(ggtt->tile)))
++				break;
++
++			mutex_lock(&ggtt->lock);
++			xe_ggtt_map_bo(ggtt, bo->ggtt_node[tile_id], bo, pte);
++			mutex_unlock(&ggtt->lock);
++		}
++	}
++
+ 	if (!err && bo->flags & XE_BO_FLAG_GGTT_INVALIDATE)
+ 		xe_ggtt_invalidate(ggtt);
  
- /* BMG G21 and G31 PUNIT rev3: BMG/PUNIT/BMG_G{2,3}1/rev3/bmg_punit_aggregator.xml */
-@@ -853,12 +873,31 @@ static const struct xe_pmt_sample_def bmg_punit_rev3[XE_PMT_SAMPLE_COUNT] = {
- 	[XE_PMT_FAN3_PWM]			= XE_PMT_SAMPLE(11, 16, 32, 47),
- 	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
- 	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
-+	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
-+	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
-+	[XE_PMT_G7_RESIDENCY]			= XE_PMT_SAMPLE(150, 64, 0, 63),
-+	[XE_PMT_G8_RESIDENCY]			= XE_PMT_SAMPLE(168, 64, 0, 63),
-+	[XE_PMT_G10_RESIDENCY]			= XE_PMT_SAMPLE(169, 64, 0, 63),
-+	[XE_PMT_MODS_RESIDENCY]			= XE_PMT_SAMPLE(154, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L0_RESIDENCY]		= XE_PMT_SAMPLE(174, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_RESIDENCY]		= XE_PMT_SAMPLE(175, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_2_RESIDENCY]	= XE_PMT_SAMPLE(176, 64, 0, 63),
- };
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+index f28af714e784..d3f4e53788d6 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+@@ -1687,9 +1687,8 @@ int xe_gt_sriov_vf_wait_valid_ggtt(struct xe_gt *gt)
+ 	    !xe_sriov_vf_migration_supported(gt_to_xe(gt)))
+ 		return 0;
  
- /* CRI PUNIT rev0 and rev1: CRI/CRI_X2_PUNIT/rev{0,1}/cri_punit_aggregator.xml */
- static const struct xe_pmt_sample_def cri_punit[XE_PMT_SAMPLE_COUNT] = {
- 	/* The whole SampleGroup, MINOR_VERSION to ENGINEERING_VERSION */
- 	[XE_PMT_PUNIT_VERSION]			= XE_PMT_SAMPLE(20, 64, 0, 63),
-+	/* The BMG offsets, not the ones of this revision */
-+	[XE_PMT_G2_RESIDENCY]			= XE_PMT_SAMPLE(166, 64, 0, 63),
-+	[XE_PMT_G6_RESIDENCY]			= XE_PMT_SAMPLE(167, 64, 0, 63),
-+	[XE_PMT_G7_RESIDENCY]			= XE_PMT_SAMPLE(150, 64, 0, 63),
-+	[XE_PMT_G8_RESIDENCY]			= XE_PMT_SAMPLE(168, 64, 0, 63),
-+	[XE_PMT_G10_RESIDENCY]			= XE_PMT_SAMPLE(169, 64, 0, 63),
-+	[XE_PMT_MODS_RESIDENCY]			= XE_PMT_SAMPLE(154, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L0_RESIDENCY]		= XE_PMT_SAMPLE(174, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_RESIDENCY]		= XE_PMT_SAMPLE(175, 64, 0, 63),
-+	[XE_PMT_PCIE_LINK_L1_2_RESIDENCY]	= XE_PMT_SAMPLE(176, 64, 0, 63),
- };
+-	ret = wait_event_interruptible_timeout(gt->sriov.vf.migration.wq,
+-					       vf_valid_ggtt(gt),
+-					       HZ * 5);
++	ret = wait_event_timeout(gt->sriov.vf.migration.wq,
++				 vf_valid_ggtt(gt), HZ * 5);
+ 	xe_gt_WARN_ON(gt, !ret);
  
- static const struct {
-diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
-index 5c50c1fc1045..eec9b8bb59ab 100644
---- a/drivers/gpu/drm/xe/xe_vsec.h
-+++ b/drivers/gpu/drm/xe/xe_vsec.h
-@@ -18,6 +18,15 @@ struct xe_device;
-  * @XE_PMT_FAN2_PWM: PWM of fan 2
-  * @XE_PMT_FAN3_PWM: PWM of fan 3
-  * @XE_PMT_PUNIT_VERSION: PUNIT firmware version, as struct xe_pcode_version
-+ * @XE_PMT_G2_RESIDENCY: package G2 residency
-+ * @XE_PMT_G6_RESIDENCY: package G6 residency
-+ * @XE_PMT_G7_RESIDENCY: package G7 residency
-+ * @XE_PMT_G8_RESIDENCY: package G8 residency
-+ * @XE_PMT_G10_RESIDENCY: package G10 residency
-+ * @XE_PMT_MODS_RESIDENCY: package ModS residency, ModS_RESIDENCY
-+ * @XE_PMT_PCIE_LINK_L0_RESIDENCY: PCIe link L0 residency
-+ * @XE_PMT_PCIE_LINK_L1_RESIDENCY: PCIe link L1 residency
-+ * @XE_PMT_PCIE_LINK_L1_2_RESIDENCY: PCIe link L1.2 residency
-  * @XE_PMT_SAMPLE_COUNT: number of samples
-  *
-  * Each sample is XE_PMT_ and its name in the PMT definition of the PUNIT
-@@ -31,6 +40,15 @@ enum xe_pmt_sample {
- 	XE_PMT_FAN2_PWM,
- 	XE_PMT_FAN3_PWM,
- 	XE_PMT_PUNIT_VERSION,
-+	XE_PMT_G2_RESIDENCY,
-+	XE_PMT_G6_RESIDENCY,
-+	XE_PMT_G7_RESIDENCY,
-+	XE_PMT_G8_RESIDENCY,
-+	XE_PMT_G10_RESIDENCY,
-+	XE_PMT_MODS_RESIDENCY,
-+	XE_PMT_PCIE_LINK_L0_RESIDENCY,
-+	XE_PMT_PCIE_LINK_L1_RESIDENCY,
-+	XE_PMT_PCIE_LINK_L1_2_RESIDENCY,
- 	XE_PMT_SAMPLE_COUNT,
- };
+ 	return atomic_read(&gt->sriov.vf.migration.fixups_complete_count);
+diff --git a/drivers/gpu/drm/xe/xe_memirq.c b/drivers/gpu/drm/xe/xe_memirq.c
+index 3433518cc095..e46f38f13d19 100644
+--- a/drivers/gpu/drm/xe/xe_memirq.c
++++ b/drivers/gpu/drm/xe/xe_memirq.c
+@@ -524,8 +524,14 @@ bool xe_memirq_guc_sw_int_0_irq_pending(struct xe_memirq *memirq, struct xe_guc
+ {
+ 	struct xe_gt *gt = guc_to_gt(guc);
+ 	u32 offset = xe_gt_is_media_type(gt) ? ilog2(INTR_MGUC) : ilog2(INTR_GUC);
+-	struct iosys_map map = IOSYS_MAP_INIT_OFFSET(&memirq->bo->vmap,
+-						     XE_MEMIRQ_VECTOR_OFFSET(0, offset));
++	struct iosys_map map;
++
++	/* protect for a call during driver probe */
++	if (!iosys_map_is_set(&memirq->source))
++		return false;
++
++	map = IOSYS_MAP_INIT_OFFSET(&memirq->bo->vmap,
++				    XE_MEMIRQ_VECTOR_OFFSET(0, offset));
  
+ 	return memirq_received_noclear(memirq, &map, ilog2(GUC_INTR_SW_INT_0),
+ 				       guc_name(guc));
 -- 
-2.56.0
+2.43.0
 
