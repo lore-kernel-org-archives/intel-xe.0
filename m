@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A72606A320
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E69606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gd0vbVj9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NBEo1icO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0428B1128DA;
-	Wed, 16 Dec 2026 13:34:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2004B1128C7;
+	Wed, 16 Dec 2026 13:35:02 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C98510E968
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:34:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2311E1125A0
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:34:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797428085; x=1828964085;
+ t=1797428089; x=1828964089;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=7GPMB0pbLksW+e7s4AuRVwI6NuafClPBqpq1Yz693dw=;
- b=Gd0vbVj9YwkYoK2FOi7gjHDkDIX2oPEXY0qtvsDV1K2ijFvHssOdZ0vL
- UV5oiqK0o2pDiHCU3wCL8YS7FPUC0/qMrW29prGwkS9hTcDX8446m8Avf
- A6+JO8E29SRiAGheAVL3VFc1qx6N56dunwgHVBFYrCN0nDDvkREhVycPX
- Aiyao9eJl8j4Iu1QSz+ngpyuduhv9leigISmveKpYcwqR1ETvdNnKqMxB
- /p3fAN6T8vR2gEggp2A7L6AnfkelG4ejq01mfrdAtxqYyLpPIM/S67cTQ
- 00aboeCgZw6lgm8LcjNQUAQMwJvk5D5Fxd8JtCyxL+Qh+ANuQDgVeaaCh g==;
-X-CSE-ConnectionGUID: t6SMKBTfQHC+0jt4Cqq/Iw==
-X-CSE-MsgGUID: 4e5A7B0rSOaTt4S4YhLUUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6418741"
+ bh=KVR05BbtA2P1lNz8j5cXSRzHYdt/rbftkV/SwijQDkQ=;
+ b=NBEo1icO66i0jVU+6gCyonnqjjQZSp7wxtfJYObydrdmw+swbEN2WZlb
+ /RdrN8q5bZUeIGvUa4bawiQ1yLVWHVD10qvccP0kCxqFtpB4g9yZGxuZU
+ OigNHh7TiB5AEsQjvjiMAbt0zyehMBNKWm2H3jHAGEWcneA7tw3Hea0TL
+ +j/3M2LDLGBt/M37oE++Q/VQzpPnPtVd3kBpyxeHzhQdiABFi2GZGbMYX
+ 6H5s/3Wc/AM+EhiE92Td2QvLpCS1uxEiiZha1eJMxZ9ODDHW9OOx8IQSr
+ rKyGZt0NtsnTEaYXKks3G3Jwr1gsb2tXqSMwG92Nr5g2zKM21mnwsfRZQ Q==;
+X-CSE-ConnectionGUID: jMf+IQdCTXO1AS1ZqL+qhA==
+X-CSE-MsgGUID: Ua/CXt8sSf6g5DXSNyqIXA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6418743"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6418741"
+   d="scan'208";a="6418743"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 05:34:45 -0800
-X-CSE-ConnectionGUID: Aw1y5tx2SYKb/Ol/0bbLAw==
-X-CSE-MsgGUID: OGdqW8faSZ+8VgvnnhbUgw==
+ 16 Dec 2026 05:34:49 -0800
+X-CSE-ConnectionGUID: u9Lemic3QGiyUKZgr2NL8A==
+X-CSE-MsgGUID: 2H8IMye5SRq9XThrSFkQgw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19069342"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19069361"
 Received: from ksatya-dev.iind.intel.com ([10.190.229.72])
- by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:34:43 -0800
+ by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:34:47 -0800
 From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
  Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Subject: [RFC 05/15] drm/xe/pf: Add sysfs controls for VF GuC log access
-Date: Wed, 16 Dec 2026 19:04:32 +0530
-Message-ID: <20261216133426.526063-22-satyanarayana.k.v.p@intel.com>
+Subject: [RFC 07/15] drm/xe/vf: Query and register VF GuC log buffer
+Date: Wed, 16 Dec 2026 19:04:34 +0530
+Message-ID: <20261216133426.526063-24-satyanarayana.k.v.p@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
 References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
@@ -71,12 +71,10 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow PF administrators to enable or disable GuC log access for
-individual VFs or all VFs through sriov_admin sysfs.
-
-The VF GuC log access can be configured with
-echo <0/1> | sudo tee
-/sys/class/drm/<card>/device/sriov_admin/<vf>/profile/vf_debug_log
+Query size of VF Guc log buffer to be allocated from GuC during VF
+initialization and allocate buffer for the same. A zero size
+indicates that the PF did not enable the feature and so skip
+allocation. Register the BO with GuC if allocated.
 
 Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
@@ -85,319 +83,247 @@ Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
 ---
 V1 -> V2:
-- New commit (Daniele).
+- Merge Query and register of VF GuC log into one commit, separating
+debug capture log registration.
 ---
- .../ABI/testing/sysfs-driver-intel-xe-sriov   | 28 ++++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    | 54 +++++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h    |  4 +
- .../gpu/drm/xe/xe_gt_sriov_pf_config_types.h  |  2 +
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c    | 89 +++++++++++++++++++
- drivers/gpu/drm/xe/xe_sriov_pf_provision.h    |  4 +
- drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c        |  6 ++
- 7 files changed, 187 insertions(+)
+ drivers/gpu/drm/xe/xe_gt_sriov_vf.c       | 35 ++++++++++++
+ drivers/gpu/drm/xe/xe_gt_sriov_vf.h       |  2 +
+ drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h | 10 ++++
+ drivers/gpu/drm/xe/xe_guc.c               |  4 ++
+ drivers/gpu/drm/xe/xe_guc_log.c           | 69 ++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_guc_log.h           |  2 +
+ drivers/gpu/drm/xe/xe_uc.c                |  5 ++
+ 7 files changed, 126 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov b/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
-index 1d6eaff6882f..db23f00d4949 100644
---- a/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
-+++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
-@@ -160,6 +160,34 @@ Description:
- 			-EIO if FW refuses to change the provisioning.
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+index 1f816e33ac14..bed947bc8464 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+@@ -1712,3 +1712,38 @@ bool xe_gt_sriov_vf_debug_log_supported(struct xe_gt *gt)
+ 	xe_gt_sriov_vf_guc_versions(gt, NULL, &guc_version);
+ 	return MAKE_GUC_VER_STRUCT(guc_version) >= MAKE_GUC_VER(1, 48, 0);
+ }
++
++/**
++ * xe_gt_sriov_vf_guc_log_buff_size() - Get the size of the GuC log buffer.
++ * @gt: the &xe_gt
++ * @size: the &size of the GuC log buffer
++ *
++ * With size is zero means either it is not supported or not enabled by PF.
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int xe_gt_sriov_vf_guc_log_buff_size(struct xe_gt *gt, u32 *size)
++{
++	int key = GUC_KLV_GLOBAL_CFG_GUC_LOG_BUFF_SIZE_KEY;
++
++	if (!xe_gt_sriov_vf_debug_log_supported(gt)) {
++		*size = 0;
++		return 0;
++	}
++
++	return guc_action_query_single_klv32(&gt->uc.guc, key, size);
++}
++
++/**
++ * xe_gt_sriov_vf_register_guc_log_buff() - Register GuC log buffer for VF
++ * @gt: the &xe_gt
++ * @addr: the address of the GuC log buffer
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int xe_gt_sriov_vf_register_guc_log_buff(struct xe_gt *gt, u64 addr)
++{
++	return xe_guc_self_cfg64(&gt->uc.guc,
++				 GUC_KLV_SELF_CFG_H2G_GUC_LOG_BUFF_ADDR_KEY,
++				 addr);
++}
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
+index 1f4518858678..f055f6d3d953 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
+@@ -45,5 +45,7 @@ int xe_gt_sriov_vf_wait_valid_ggtt(struct xe_gt *gt);
+ int xe_vf_migration_fixups_complete_count(struct xe_gt *gt);
  
+ bool xe_gt_sriov_vf_debug_log_supported(struct xe_gt *gt);
++int xe_gt_sriov_vf_guc_log_buff_size(struct xe_gt *gt, u32 *size);
++int xe_gt_sriov_vf_register_guc_log_buff(struct xe_gt *gt, u64 addr);
  
-+What:		/sys/bus/pci/drivers/xe/.../sriov_admin/.bulk_profile/vf_debug_log
-+What:		/sys/bus/pci/drivers/xe/.../sriov_admin/vf<n>/profile/vf_debug_log
-+Date:		January 2027
-+KernelVersion:	7.5
-+Contact:	intel-xe@lists.freedesktop.org
-+Description:
-+		These attributes control whether a VF can access its own GuC log.
-+		They are available only when all GTs support VF GuC logging
-+		(GuC 70.85.0 or later). Access is disabled by default. This setting
-+		does not enable debug state capture.
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h
+index 466f0abd9c28..e7d7681669a6 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_types.h
+@@ -83,6 +83,14 @@ struct xe_gt_sriov_vf_migration {
+ 	bool ggtt_need_fixes;
+ };
+ 
++/**
++ * struct xe_gt_sriov_vf_debug_log - VF debug log configuration.
++ */
++struct xe_gt_sriov_vf_debug_log {
++	/** @guc_log_enabled: whether GuC log is enabled or not. */
++	bool guc_log_enabled;
++};
 +
-+		profile/vf_debug_log: (RW) bool
-+			Enable or disable GuC log access for this VF. Reads return
-+			0 or 1, or fail with -EUCLEAN if the GTs disagree.
-+			This attribute is not available for the PF.
+ /**
+  * struct xe_gt_sriov_vf - GT level VF virtualization data.
+  */
+@@ -97,6 +105,8 @@ struct xe_gt_sriov_vf {
+ 	struct xe_gt_sriov_vf_runtime runtime;
+ 	/** @migration: migration data for the VF. */
+ 	struct xe_gt_sriov_vf_migration migration;
++	/** @debug_log: debug log configuration for the VF. */
++	struct xe_gt_sriov_vf_debug_log debug_log;
+ };
+ 
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
+index 43076e9c5f89..ab5cbc8f8298 100644
+--- a/drivers/gpu/drm/xe/xe_guc.c
++++ b/drivers/gpu/drm/xe/xe_guc.c
+@@ -839,6 +839,10 @@ int xe_guc_init(struct xe_guc *guc)
+ 		if (!xe_gt_sriov_vf_debug_log_supported(gt))
+ 			xe_gt_warn(gt, "VF debug logging is only supported >= 1.48.0 compatibility version\n");
+ 
++		ret = xe_guc_log_init(&guc->log);
++		if (ret)
++			goto out;
 +
-+		.bulk_profile/vf_debug_log: (WO) bool
-+			Enable or disable GuC log access for all VFs.
-+
-+		Writes accept standard boolean values and may fail with:
-+			-EINVAL if the value is malformed,
-+			-EIO if FW refuses the change.
-+
-+		If a write fails, changes already applied to other GTs or VFs
-+		are not rolled back. Releasing the VF configuration disables
-+		log access.
-+
-+
- What:		/sys/bus/pci/drivers/xe/.../sriov_admin/vf<n>/stop
- Date:		October 2025
- KernelVersion:	6.19
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-index 2a432e52ae5e..5058b22f3873 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-@@ -2879,6 +2879,59 @@ int xe_gt_sriov_pf_config_set_fair_sched_locked(struct xe_gt *gt, unsigned int n
- 	return result;
+ 		return 0;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_log.c
+index 80d80393b05d..44898ad139a4 100644
+--- a/drivers/gpu/drm/xe/xe_guc_log.c
++++ b/drivers/gpu/drm/xe/xe_guc_log.c
+@@ -19,6 +19,7 @@
+ #include "xe_devcoredump.h"
+ #include "xe_force_wake.h"
+ #include "xe_gt_printk.h"
++#include "xe_gt_sriov_printk.h"
+ #include "xe_gt_types.h"
+ #include "xe_guc.h"
+ #include "xe_map.h"
+@@ -812,14 +813,61 @@ void xe_guc_log_print_lfd(struct xe_guc_log *log, struct drm_printer *p)
+ 	xe_guc_log_snapshot_free(snapshot);
  }
  
 +/**
-+ * xe_gt_sriov_pf_config_set_debug_log_locked() - Set GuC log access for a VF.
-+ * @gt: the PF GT, with the master mutex held
-+ * @vfid: the VF identifier (not PFID)
-+ * @enable: whether to allow access
++ * xe_guc_log_vf_supported() - Check if VF GuC log is supported
++ * @log: &log
 + *
-+ * Return: 0 on success or a negative error code on failure.
++ * Returns: true if VF GuC log is enabled, false otherwise.
 + */
-+int xe_gt_sriov_pf_config_set_debug_log_locked(struct xe_gt *gt, unsigned int vfid, bool enable)
++bool xe_guc_log_vf_supported(struct xe_guc_log *log)
 +{
-+	struct xe_gt_sriov_config *config = pf_pick_vf_config(gt, vfid);
++	struct xe_gt *gt = log_to_gt(log);
++
++	if (!IS_SRIOV_VF(gt_to_xe(gt)))
++		return false;
++
++	return gt->sriov.vf.debug_log.guc_log_enabled;
++}
++
++static size_t guc_log_size(struct xe_gt *gt)
++{
++	u32 size = GUC_LOG_SIZE;
 +	int err;
 +
-+	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
++	if (!IS_SRIOV_VF(gt_to_xe(gt)))
++		return size;
 +
-+	if (!xe_gt_sriov_pf_debug_log_supported(gt))
++	gt->sriov.vf.debug_log.guc_log_enabled = false;
++	err = xe_gt_sriov_vf_guc_log_buff_size(gt, &size);
++	if (err) {
++		xe_gt_err(gt, "Failed to query Guc log size!\n");
++		size = 0;
++		goto out;
++	}
++
++	if (!size) {
++		xe_gt_warn(gt, "VF GuC log not enabled by PF\n");
++		goto out;
++	}
++
++	gt->sriov.vf.debug_log.guc_log_enabled = true;
++	xe_gt_sriov_info(gt, "VF Guc log size is %u\n", size);
++out:
++	return size;
++}
++
+ int xe_guc_log_init(struct xe_guc_log *log)
+ {
+ 	struct xe_device *xe = log_to_xe(log);
+ 	struct xe_gt *gt = log_to_gt(log);
+ 	struct xe_tile *tile = gt_to_tile(gt);
++	size_t size = guc_log_size(gt);
+ 	struct xe_bo *bo;
+ 
+-	bo = xe_managed_bo_create_pin_map(xe, tile, GUC_LOG_SIZE,
++	if (!size)
 +		return 0;
 +
-+	err = pf_push_vf_cfg_u32(gt, vfid, GUC_KLV_VF_CFG_GUC_LOG_ENABLE_KEY, enable);
-+	if (!err) {
-+		config->debug_log = enable;
-+		xe_gt_notice(gt, "VF%d: debug guc log feature %s\n", vfid,
-+			     enable ? "enabled" : "disabled");
-+	} else {
-+		xe_gt_err(gt, "VF%d:  Error in %s debug guc log feature\n", vfid,
-+			  enable ? "enabling" : "disabling");
-+	}
-+
-+	return err;
-+}
++	bo = xe_managed_bo_create_pin_map(xe, tile, size,
+ 					  XE_BO_FLAG_SYSTEM |
+ 					  XE_BO_FLAG_GGTT |
+ 					  XE_BO_FLAG_GGTT_INVALIDATE |
+@@ -871,3 +919,22 @@ bool xe_guc_check_log_buf_overflow(struct xe_guc_log *log, enum guc_log_type typ
+ 
+ 	return overflow;
+ }
 +
 +/**
-+ * xe_gt_sriov_pf_config_get_debug_log_locked() - Get provisioned GuC log access for a VF.
-+ * @gt: the PF GT, with the master mutex held
-+ * @vfid: the VF identifier (not PFID)
++ * xe_guc_log_init_vf() - Initialize the GuC log for a VF.
++ * @log: The log object.
 + *
-+ * Return: true if GuC log access is enabled.
++ * Return: 0 on success, or a negative error code on failure.
 + */
-+bool xe_gt_sriov_pf_config_get_debug_log_locked(struct xe_gt *gt, unsigned int vfid)
++int xe_guc_log_init_vf(struct xe_guc_log *log)
 +{
-+	return pf_pick_vf_config(gt, vfid)->debug_log;
++	struct xe_gt *gt = log_to_gt(log);
++	struct xe_bo *bo = log->bo;
++
++	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
++
++	if (!xe_guc_log_vf_supported(log))
++		return 0;
++
++	return xe_gt_sriov_vf_register_guc_log_buff(gt, xe_bo_ggtt_addr(bo));
 +}
-+
-+static int pf_release_debug_log(struct xe_gt *gt, unsigned int vfid)
-+{
-+	int err;
-+
-+	err = xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, false);
-+	pf_pick_vf_config(gt, vfid)->debug_log = 0;
-+
-+	return err;
-+}
-+
- static int pf_provision_threshold(struct xe_gt *gt, unsigned int vfid,
- 				  enum xe_guc_klv_threshold_index index, u32 value)
- {
-@@ -2986,6 +3039,7 @@ static void pf_release_vf_config(struct xe_gt *gt, unsigned int vfid)
- 	pf_release_config_dbs(gt, config);
- 	pf_reset_config_sched(gt, config);
- 	pf_reset_config_thresholds(gt, config);
-+	pf_release_debug_log(gt, vfid);
- }
+diff --git a/drivers/gpu/drm/xe/xe_guc_log.h b/drivers/gpu/drm/xe/xe_guc_log.h
+index bb6415271e5f..48114580c18f 100644
+--- a/drivers/gpu/drm/xe/xe_guc_log.h
++++ b/drivers/gpu/drm/xe/xe_guc_log.h
+@@ -81,4 +81,6 @@ bool xe_guc_check_log_buf_overflow(struct xe_guc_log *log,
+ 				   enum guc_log_type type,
+ 				   unsigned int full_cnt);
  
- /**
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-index 1e9d8c65531b..c037aaf79531 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-@@ -87,6 +87,10 @@ u32 xe_gt_sriov_pf_config_get_sched_priority(struct xe_gt *gt, unsigned int vfid
- int xe_gt_sriov_pf_config_set_sched_priority(struct xe_gt *gt, unsigned int vfid, u32 priority);
- int xe_gt_sriov_pf_config_set_sched_priority_locked(struct xe_gt *gt, unsigned int vfid,
- 						    u32 priority);
-+
-+int xe_gt_sriov_pf_config_set_debug_log_locked(struct xe_gt *gt, unsigned int vfid, bool enable);
-+bool xe_gt_sriov_pf_config_get_debug_log_locked(struct xe_gt *gt, unsigned int vfid);
-+
- void xe_gt_sriov_pf_config_force_sched_priority_locked(struct xe_gt *gt, u32 priority);
++bool xe_guc_log_vf_supported(struct xe_guc_log *log);
++int xe_guc_log_init_vf(struct xe_guc_log *log);
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_uc.c b/drivers/gpu/drm/xe/xe_uc.c
+index ff13f6e6ccb6..78500aa7a5f8 100644
+--- a/drivers/gpu/drm/xe/xe_uc.c
++++ b/drivers/gpu/drm/xe/xe_uc.c
+@@ -15,6 +15,7 @@
+ #include "xe_gt_sriov_vf.h"
+ #include "xe_guc.h"
+ #include "xe_guc_ct.h"
++#include "xe_guc_log.h"
+ #include "xe_guc_pc.h"
+ #include "xe_guc_rc.h"
+ #include "xe_guc_engine_activity.h"
+@@ -298,6 +299,10 @@ static int vf_uc_load_hw(struct xe_uc *uc)
+ 	if (err)
+ 		return err;
  
- u32 xe_gt_sriov_pf_config_get_threshold(struct xe_gt *gt, unsigned int vfid,
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
-index 75a48d0fa859..642a37d52084 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
-@@ -38,6 +38,8 @@ struct xe_gt_sriov_config {
- 	u32 sched_priority;
- 	/** @thresholds: GuC thresholds for adverse events notifications. */
- 	u32 thresholds[XE_GUC_KLV_NUM_THRESHOLDS];
-+	/** @debug_log: Whether GuC log access is enabled for this VF. */
-+	bool debug_log;
- };
- 
- /**
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-index 0ad1b51142f6..22e808d61abc 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-@@ -611,3 +611,92 @@ int xe_sriov_pf_provision_query_vf_vram(struct xe_device *xe, unsigned int vfid,
- 	*size = total;
++	err = xe_guc_log_init_vf(&uc->guc.log);
++	if (err)
++		return err;
++
  	return 0;
  }
-+
-+static int pf_apply_vf_debug_log(struct xe_device *xe, unsigned int vfid, bool enable)
-+{
-+	struct xe_gt *gt;
-+	unsigned int id;
-+	int result = 0;
-+	int err;
-+
-+	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-+
-+	for_each_gt(gt, xe, id) {
-+		err = xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, enable);
-+		result = result ?: err;
-+	}
-+
-+	return result;
-+}
-+
-+/**
-+ * xe_sriov_pf_provision_bulk_apply_debug_log() - Set GuC log access for all VFs.
-+ * @xe: the PF device
-+ * @enable: whether to allow access
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int xe_sriov_pf_provision_bulk_apply_debug_log(struct xe_device *xe, u32 enable)
-+{
-+	unsigned int totalvfs = xe_sriov_pf_get_totalvfs(xe);
-+	unsigned int n;
-+	int err;
-+
-+	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-+
-+	for (n = 1; n <= totalvfs; n++) {
-+		err = pf_apply_vf_debug_log(xe, VFID(n), enable);
-+		if (err)
-+			return err;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * xe_sriov_pf_provision_apply_vf_debug_log() - Set GuC log access for one VF.
-+ * @xe: the PF device
-+ * @vfid: the VF identifier
-+ * @enable: whether to allow access
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int xe_sriov_pf_provision_apply_vf_debug_log(struct xe_device *xe,
-+					     unsigned int vfid, u32 enable)
-+{
-+	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-+
-+	return pf_apply_vf_debug_log(xe, vfid, enable);
-+}
-+
-+/**
-+ * xe_sriov_pf_provision_query_vf_debug_log() - Query a VF's provisioned
-+ * GuC log access.
-+ * @xe: the PF device
-+ * @vfid: the VF identifier
-+ * @enable: returns whether access is allowed on all GTs
-+ *
-+ * Return: 0 on success, -EUCLEAN if GTs disagree, or -ENODATA if there
-+ * are no GTs.
-+ */
-+int xe_sriov_pf_provision_query_vf_debug_log(struct xe_device *xe,
-+					     unsigned int vfid, u32 *enable)
-+{
-+	struct xe_gt *gt;
-+	unsigned int id;
-+	int count = 0;
-+	bool value;
-+
-+	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-+
-+	for_each_gt(gt, xe, id) {
-+		value = xe_gt_sriov_pf_config_get_debug_log_locked(gt, vfid);
-+		if (!count++)
-+			*enable = value;
-+		else if (value != *enable)
-+			return pf_report_unclean(gt, vfid, "GuC log access", value, *enable);
-+	}
-+
-+	return count ? 0 : -ENODATA;
-+}
-+
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-index b15e4d7ad940..76f50bc4e7cd 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-@@ -28,6 +28,10 @@ int xe_sriov_pf_provision_bulk_apply_vram(struct xe_device *xe, u64 size);
- int xe_sriov_pf_provision_apply_vf_vram(struct xe_device *xe, unsigned int vfid, u64 size);
- int xe_sriov_pf_provision_query_vf_vram(struct xe_device *xe, unsigned int vfid, u64 *size);
- 
-+int xe_sriov_pf_provision_bulk_apply_debug_log(struct xe_device *xe, u32 enable);
-+int xe_sriov_pf_provision_apply_vf_debug_log(struct xe_device *xe, unsigned int vfid, u32 enable);
-+int xe_sriov_pf_provision_query_vf_debug_log(struct xe_device *xe, unsigned int vfid, u32 *enable);
-+
- int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs);
- int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs);
- int xe_sriov_pf_reprovision_default(struct xe_device *xe);
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c b/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
-index ffc3447fc8d7..1a93a9b95779 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
-@@ -46,6 +46,7 @@ static int emit_choice(char *buf, int choice, const char * const *array, size_t
-  *     │   ├── exec_quantum_ms
-  *     │   ├── preempt_timeout_us
-  *     │   ├── sched_priority
-+ *     │   ├── vf_debug_log
-  *     │   └── vram_quota
-  *     ├── pf/
-  *     │   ├── ...
-@@ -62,6 +63,7 @@ static int emit_choice(char *buf, int choice, const char * const *array, size_t
-  *     │       ├── exec_quantum_ms
-  *     │       ├── preempt_timeout_us
-  *     │       ├── sched_priority
-+ *     │       ├── vf_debug_log
-  *     │       └── vram_quota
-  *     ├── vf2/
-  *     :
-@@ -136,6 +138,7 @@ static XE_SRIOV_DEV_ATTR_WO(NAME)
- DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(exec_quantum_ms, eq, u32);
- DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(preempt_timeout_us, pt, u32);
- DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(vram_quota, vram, u64);
-+DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(vf_debug_log, debug_log, u32);
- 
- static const char * const sched_priority_names[] = {
- 	[GUC_SCHED_PRIORITY_LOW] = "low",
-@@ -186,6 +189,7 @@ static struct attribute *bulk_profile_dev_attrs[] = {
- 	&xe_sriov_dev_attr_preempt_timeout_us.attr,
- 	&xe_sriov_dev_attr_sched_priority.attr,
- 	&xe_sriov_dev_attr_vram_quota.attr,
-+	&xe_sriov_dev_attr_vf_debug_log.attr,
- 	NULL
- };
- 
-@@ -247,6 +251,7 @@ static XE_SRIOV_VF_ATTR(NAME)
- DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(exec_quantum_ms, eq, u32, "%u\n");
- DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(preempt_timeout_us, pt, u32, "%u\n");
- DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(vram_quota, vram, u64, "%llu\n");
-+DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(vf_debug_log, debug_log, u32, "%u\n");
- 
- static ssize_t xe_sriov_vf_attr_sched_priority_show(struct xe_device *xe, unsigned int vfid,
- 						    char *buf)
-@@ -294,6 +299,7 @@ static struct attribute *profile_vf_attrs[] = {
- 	&xe_sriov_vf_attr_preempt_timeout_us.attr,
- 	&xe_sriov_vf_attr_sched_priority.attr,
- 	&xe_sriov_vf_attr_vram_quota.attr,
-+	&xe_sriov_vf_attr_vf_debug_log.attr,
- 	NULL
- };
  
 -- 
 2.53.0
