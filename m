@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AD8606A31D
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925D1606A31D
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 13:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imWR5myK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd5uLV7w
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE6E71128F1;
-	Wed, 16 Dec 2026 13:59:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 54906112949;
+	Wed, 16 Dec 2026 13:59:49 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD13E1128F1
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:59:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 621651128F1
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 13:59:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 93B5644DE3;
- Wed, 16 Dec 2026 13:59:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B9091F00936;
- Wed, 16 Dec 2026 13:59:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 42EEA4234B;
+ Wed, 16 Dec 2026 13:59:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087871F01562;
+ Wed, 16 Dec 2026 13:59:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797429557;
- bh=u9Ym6zIi/b0F8yeVUrXQZ637Fl/gRzoBtVnL6gPA4Pk=;
+ s=k20260515; t=1797429583;
+ bh=a/HXMPYJjxSSZY8KFptxVgYYFIO/9nO9SGOZPhn/ar8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=imWR5myK0F9i106TObuFEIj3Qpra7WD9LGhf7WJKWNQ990K0xCzH6+CinQN8EkfyQ
- JiEn2CjLrhCCjRTmnJW6feRrzokQCNRmUXMpzcaaIJmSPQpExtsyIOeN635+V6laZ9
- aGrWRVwG94LNRX72zrxXGJPrXpF2NPKHcNlZIggsdADLJvPfoN4UkaEjMGirlmMNn5
- y671WfIM1yiEjSDqIo62QhkytuCAvmFyhSMctQ4tYnk7BjlgmzP1/vZry8anCtOXld
- 0H+YVKSnhgjQ54JXHYNxwInmdLlce0hRJCjxU0SunodAzDfGQWdKXEUyL7HhNXi+/b
- uGTgIaMYgYbxA==
-Message-ID: <sashiko-outbox-273134@kernel.org>
+ b=Qd5uLV7wrXoY2+9z3XtRK9idjoWyPwCvnS0YPKNwAEvI3n4slq+FrGA26ejorV2iC
+ sr3UpiI2Li5sO/KW9J3LYo8uXjqW49TiC/nh53lp0dwB0NRWCgrrSg5ryHhEvLEh8n
+ 3FyWV+Vuc+Z/+CzZj42bPzjFV7DV5yTPf9vicq6Zbsr0zA4Fjs2t/hENj2r+NBY5s1
+ E17WnhotJrobL87xnsfZTr3qgBbzvyUktn5sjBZfKIhbyz0mJp68iSzn8JTQo9YuLW
+ KaAIeFANvjUrjo1kLAzu2By657cFe20fl/HfUHZgZ2r5Ri86R7z5MS+WwR+jfAsyof
+ shyM+Pu61iLfw==
+Message-ID: <sashiko-outbox-273135@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC 13/15] drm/xe/guc: Handle GuC debug state capture
- notification for VF
+Subject: Re: [RFC 12/15] drm/xe/vf: Query and register debug state capture
+ buffer
 To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261216133426.526063-30-satyanarayana.k.v.p@intel.com>
+In-Reply-To: <20261216133426.526063-29-satyanarayana.k.v.p@intel.com>
 References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
- <20261216133426.526063-30-satyanarayana.k.v.p@intel.com>
+ <20261216133426.526063-29-satyanarayana.k.v.p@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 13:59:16 +0000
+Date: Wed, 16 Dec 2026 13:59:42 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,344 +59,327 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [High] drm/xe: VF debug state capture G2H fails with -EPROTO and kills
-  CT
-- [High] drm/xe: xe_guc_capture_vf_init() leaks capture BOs and drmm
-  state on reset
-- [High] drm/xe: unlocked race between xe_guc_capture_vf_init() and
-  g2h_worker
-- [Medium] drm/xe: guc_capture_process_output_vf() ignores wrap_offset
-  and FULL/OVERFLOW
-- [Medium] drm/xe: guc_capture_process_output_vf() lacks runtime
-  NULL/enabled BO checks
-- [Medium] drm/xe: unvalidated VF header bounds cause OOB read/overflow
-  in capture parser
-- [Medium] drm/xe: devm teardown-order UAF on VF capture.bo before CT
-  and IRQs stop
-- [Medium] drm/xe: missing DMA barriers and start_ptr race in VF capture
-  processing
-- [Low] drm/xe: bitfields, missing bits.h, and inaccurate VF DOC in
-  guc_log_abi.h
-- [Low] drm/xe: unused local variable uc in
-  guc_capture_process_output_vf()
-- [Low] drm/xe: dead xe_guc_capture_vf_handler(), unused uc, and stale
-  commit msg
+- [High] drm/xe: lockless capture init races with G2H in
+  xe_guc_capture_vf_init()
+- [High] drm/xe: devm LIFO unmaps VF capture BO before GuC reset and CT
+  stop
+- [High] drm/xe: self-deadlock on gt->ordered_wq during VF GT reset
+- [High] drm/xe/vf: repeated capture allocations and leaks in
+  vf_uc_load_hw()
+- [High] drm/xe/vf: AB-BA deadlock in gt_reset_worker() via
+  xe_guc_capture_vf_init()
+- [Medium] drm/xe: missing error-path rollback in
+  xe_guc_capture_vf_init()
+- [Medium] drm/xe: unzeroed kernel capture BO registered in
+  xe_guc_capture_vf_init()
+- [Medium] drm/xe: unvalidated capture buffer size in
+  xe_guc_capture_vf_init()
+- [Medium] drm/xe/vf: unvalidated GuC log KLV size can trigger GEM
+  alignment BUG_ON
+- [Medium] drm/xe/vf: capture init error wedges VF and leaves partial
+  guc->capture state
+- [Medium] drm/xe/vf: unlocked MMIO and GGTT reads in
+  xe_guc_capture_vf_init() race
+- [Low] drm/xe: redundant check and wrong notice in
+  xe_guc_capture_vf_init()
 --
 
-commit e5666bc63137a362ef6671ff0040a10a02c7f0e7
+commit 8f35d0318731c1b00d7d1704a76f7c82382256b6
 Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-drm/xe/guc: Handle GuC debug state capture notification for VF
+drm/xe/vf: Query and register debug state capture buffer
 
-This commit defines the VF debug state capture buffer state header in
-guc_log_abi.h, adds guc_capture_process_output_vf() to extract VF error
-capture data, and routes GUC_ACTION_GUC2VF_NOTIFY_DEBUG_STATE_CAPTURE to
-xe_guc_error_capture_handler().
-
-> diff --git a/drivers/gpu/drm/xe/abi/guc_log_abi.h b/drivers/gpu/drm/xe/ab=
-i/guc_log_abi.h
-> index fbf212d59a40e..31d353b6d426a 100644
-> --- a/drivers/gpu/drm/xe/abi/guc_log_abi.h
-> +++ b/drivers/gpu/drm/xe/abi/guc_log_abi.h
-> @@ -42,6 +42,44 @@
->   *  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+ Total: GUC_LOG_SIZE
->   */
-> =20
-> +/**
-> + * DOC: GuC Log buffer and capture dump state Layout for VF
+This commit adds VF helpers to query the GuC debug state capture buffer
+size and register the buffer address, allocates and registers the capture
+BO in xe_guc_capture_vf_init(), and invokes it from vf_uc_load_hw().
 
 [ ... ]
 
-> + *  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+         0000h
-> + *  |    Crash dump state header    |           ^
-> + *  +-------------------------------+ 32B       |
-> + *  |                               |           |
-> + *  |            Reserved           |           4KB
-> + *  |                               |           |
-> + *  |                               |           v
-> + *  +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+ <--- STATE_CAPTURE_OFFSET
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.h b/drivers/gpu/drm/xe/xe_=
+gt_sriov_vf.h
+> index f055f6d3d9539..e77dc0fbad657 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.h
+> @@ -48,4 +48,7 @@ bool xe_gt_sriov_vf_debug_log_supported(struct xe_gt *g=
+t);
+>  int xe_gt_sriov_vf_guc_log_buff_size(struct xe_gt *gt, u32 *size);
+>  int xe_gt_sriov_vf_register_guc_log_buff(struct xe_gt *gt, u64 addr);
+
+[Severity: Medium]
+Can an unaligned or oversized GuC log buffer size returned by
+xe_gt_sriov_vf_guc_log_buff_size() panic the VF kernel during probe?
+
+In commit "drm/xe/vf: Query and register VF GuC log buffer", guc_log_size()
+passes the raw u32 byte count from GuC straight to
+xe_managed_bo_create_pin_map() with XE_BO_FLAG_SYSTEM.  For kernel BOs in
+system memory, xe_bo_init_locked() neither aligns nor rejects a misaligned
+size before calling drm_gem_private_object_init(), which hits
+BUG_ON((size & (PAGE_SIZE - 1)) !=3D 0).  Without an upper-bound check, an
+oversized KLV value can also request an unbounded pinned system and GGTT BO.
 
 [ ... ]
-
-> @@ -106,4 +144,61 @@ struct guc_log_buffer_state {
->  	u32 version;
->  } __packed;
-> =20
-> +/**
-> + * struct guc_debug_snapshot_buffer_state_vf - guc debug capture snapshot
-
-[ ... ]
-
-> +struct guc_debug_snapshot_buffer_state_vf {
-> +	/** @marker: buffer state start marker */
-> +	u32 marker[2];
-> +	/** @version: The version of the this structure */
-> +	struct {
-> +		/** @version.minor: Minor version number  */
-> +		u32 minor:8;
-> +		/** @version.major: Major version number */
-> +		u32 major:8;
-> +		/** @version.reserved: Reserved for future use */
-> +		u32 reserved:16;
-> +	} __packed version;
-
-[ ... ]
-
-> +	u32 flags;
-> +#define        GUC_LOG_BUFFER_STATE_FULL       BIT(0)
-> +#define        GUC_LOG_BUFFER_STATE_OVERFLOW   BIT(1)
-
-[Severity: Low]
-Should version be a plain u32 with GENMASK() definitions instead of C
-bitfields?  C bitfield layout reverses bit positions on big-endian
-architectures, and all other Xe firmware ABI headers avoid them.
-
-In addition, GUC_LOG_BUFFER_STATE_FULL and GUC_LOG_BUFFER_STATE_OVERFLOW use
-BIT(), but guc_log_abi.h does not include linux/bits.h.  The new VF layout
-DOC comment also shows the state header as 32B instead of 36B (9 u32 fields=
-),
-labels the capture header as "Crash dump state header", and names the 4KB
-offset STATE_CAPTURE_OFFSET even though guc_capture_process_output_vf() uses
-XE_GUC_LOG_EVENT_DATA_OFFSET.
 
 > diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_=
 guc_capture.c
-> index 57ebd11298188..ea47aa3ee35c2 100644
+> index 49a15f86eca8e..57ebd11298188 100644
 > --- a/drivers/gpu/drm/xe/xe_guc_capture.c
 > +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
 
 [ ... ]
 
-> @@ -1502,6 +1505,48 @@ static int __guc_capture_flushlog_complete(struct =
-xe_guc *guc)
->  	return xe_guc_ct_send_g2h_handler(&guc->ct, action, ARRAY_SIZE(action));
->  }
-> =20
-> +static void guc_capture_process_output_vf(struct xe_guc *guc)
+> @@ -2174,3 +2176,67 @@ int xe_guc_capture_init(struct xe_guc *guc)
+
+[ ... ]
+
+> +int xe_guc_capture_vf_init(struct xe_guc *guc)
 > +{
-> +	struct guc_debug_snapshot_buffer_state_vf log_buf_state_local;
-> +	struct xe_uc *uc =3D container_of(guc, typeof(*uc), guc);
+> +	struct xe_device *xe =3D guc_to_xe(guc);
+> +	struct xe_gt *gt =3D guc_to_gt(guc);
+> +	struct xe_tile *tile =3D gt_to_tile(gt);
+> +	struct xe_bo *bo;
+> +	u32 size;
+> +	int err;
+> +
+> +	if (!xe_gt_sriov_vf_debug_log_supported(gt))
+> +		goto out_unsupported;
 
 [Severity: Low]
-uc is declared and initialized here, but never used in
-guc_capture_process_output_vf().
+Is this version check redundant with the one inside
+xe_gt_sriov_vf_guc_debug_state_capture_buff_size(), which already sets
+*size =3D 0 and returns 0 when VF debug logging is unsupported?  Jumping to
+out_unsupported here also prints "Error state captured not enabled by admin"
+when the GuC firmware ABI version (< 1.48.0) does not support the feature at
+all.
 
-> +	u32 src_data_offset =3D XE_GUC_LOG_EVENT_DATA_OFFSET;
-> +	struct __guc_capture_bufstate buf;
-> +	struct xe_gt *gt =3D guc_to_gt(guc);
-> +	int ret;
 > +
-> +	xe_gt_assert(gt, xe_gt_sriov_vf_debug_log_supported(gt));
-> +	xe_gt_assert(gt, gt->sriov.vf.debug_log.capture.bo);
-> +	xe_gt_assert(gt, gt->sriov.vf.debug_log.capture.enabled);
+> +	err =3D xe_gt_sriov_vf_guc_debug_state_capture_buff_size(gt, &size);
+> +	if (err)
+> +		goto out_err;
+> +
+> +	if (!size)
+> +		goto out_unsupported;
 
 [Severity: Medium]
-Can guc_capture_process_output_vf() dereference a NULL capture.bo?
+Can an unaligned or oversized capture buffer size from GuC panic the VF in
+drm_gem_private_object_init()?
 
-xe_gt_assert() compiles out when CONFIG_DRM_XE_DEBUG is disabled and does n=
-ot
-return when enabled.  xe_guc_capture_process() only checks guc->capture,
-which xe_guc_capture_vf_init() sets before assigning capture.bo and leaves
-non-NULL if BO allocation or registration fails.  A runtime guard returning
-early when !capture.enabled or !capture.bo is needed before dereferencing
-capture.bo->vmap.
+xe_guc_capture_vf_init() checks only !size before passing the raw u32 byte
+count to xe_managed_bo_create_pin_map() with XE_BO_FLAG_SYSTEM.  For kernel
+BOs in system memory, xe_bo_init_locked() skips the aligned_size !=3D size
+check and passes the raw size to drm_gem_private_object_init(), hitting
+BUG_ON((size & (PAGE_SIZE - 1)) !=3D 0).  With no upper-bound check, a large
+KLV value can also attempt to pin up to nearly 4 GiB (or wrap PAGE_ALIGN()
+to 0 on 32-bit size_t builds).
 
-> +	/*
-> +	 * Make a copy of the state structure, inside GuC log buffer
-> +	 * (which is uncached mapped), on the stack to avoid reading
-> +	 * from it multiple times.
-> +	 */
-> +	xe_map_memcpy_from(guc_to_xe(guc), &log_buf_state_local,
-> +			   &gt->sriov.vf.debug_log.capture.bo->vmap,
-> +			   0,
-> +			   sizeof(struct guc_debug_snapshot_buffer_state_vf));
+> +
+> +	err =3D xe_guc_capture_init(guc);
+> +	if (err)
+> +		goto out_err;
+> +
+> +	xe_gt_sriov_info(gt, "Allocating GuC debug capture buffer of size %u\n"=
+, size);
+> +	bo =3D xe_managed_bo_create_pin_map(xe, tile, size,
+> +					  XE_BO_FLAG_SYSTEM |
+> +					  XE_BO_FLAG_GGTT |
+> +					  XE_BO_FLAG_GGTT_INVALIDATE |
+> +					  XE_BO_FLAG_PINNED_NORESTORE |
+> +					  xe_guc_bo_wa_flags(gt));
+
+[Severity: High]
+Does allocating the capture BO with xe_managed_bo_create_pin_map() inside
+vf_uc_load_hw() invert devres teardown order and cause a use-after-free on
+VF unbind or removal?
+
+vf_guc_fini_hw(), guc_action_disable_ct(), and guc_submit_fini() are
+registered before xe_uc_load_hw() runs (and after a GT reset or resume,
+gt_worker_disable() is already registered too).  Because devres runs
+actions in LIFO order, __xe_bo_unpin_map_no_vm() unpins, removes GGTT PTEs
+for, and frees capture.bo while GuC still holds its registered GGTT address
+and CT/G2H processing is still active, risking both DMA and CPU
+use-after-free.
+
+[Severity: High]
+Can XE_BO_FLAG_GGTT_INVALIDATE here self-deadlock gt->ordered_wq during a VF
+GT reset?
+
+During GT reset recovery, gt_reset_worker() runs on the single-threaded
+gt->ordered_wq and calls vf_gt_restart() -> vf_uc_load_hw() ->
+xe_guc_capture_vf_init() after CT and submission have been enabled.
+__xe_ggtt_insert_bo_at() then calls xe_ggtt_invalidate() ->
+xe_tlb_inval_issue_op_wait(), which queues tlb_inval->fence_tdr on the same
+gt->ordered_wq and waits indefinitely in dma_fence_wait().  If GuC fails to
+reply to the TLB invalidation, fence_tdr can never run because
+gt_reset_worker() occupies gt->ordered_wq, wedging the workqueue forever.
+
+[Severity: High]
+Can performing GFP_KERNEL allocations and TTM BO validation here during a
+VF GT reset cause an AB-BA deadlock with gt_reset_worker()?
+
+CPU0                              CPU1
+----                              ----
+lock(dma_fence on hung GT)
+                                  lock(&xe->val.lock) [exclusive]
+lock(&xe->val.lock)
+                                  wait(dma_fence on hung GT)
+
+ *** DEADLOCK ***
+
+CPU0: gt_reset_worker() -> vf_gt_restart() -> vf_uc_load_hw() ->
+      xe_guc_capture_vf_init() -> xe_managed_bo_create_pin_map() ->
+      xe_bo_create_pin_map_at_novm()
+CPU1: xe_pm_notifier_callback() -> xe_bo_evict_all_user()
+
+In-flight GPU dma_fences on the hung GT cannot signal until
+gt_reset_worker() completes, while xe_managed_bo_create_pin_map() blocks on
+xe->val.lock (and GFP_KERNEL direct reclaim inside WQ_MEM_RECLAIM
+gt_reset_worker() can similarly block on shrinkers waiting on those same
+fences).
 
 [Severity: Medium]
-Can this access hit a use-after-free on capture.bo during VF device removal?
+Should the newly allocated capture BO be zeroed before registering it with
+GuC?
 
-xe_guc_capture_vf_init() allocates capture.bo via
-xe_managed_bo_create_pin_map() during vf_uc_load_hw(), after
-xe_guc_ct_init() has already registered guc_action_disable_ct().  Because
-devm actions run in LIFO order, capture.bo is unmapped and freed before
-ct->g2h_worker is canceled:
+xe_managed_bo_create_pin_map() creates a ttm_bo_type_kernel BO, for which
+ttm_tt_create() omits TTM_TT_FLAG_ZERO_ALLOC and returns unzeroed pages.
+Unlike xe_guc_log_init(), which clears bo->vmap with xe_map_memset(),
+xe_guc_capture_vf_init() hands the unzeroed buffer directly to GuC, exposing
+stale guest memory over DMA and leaving the buffer header and unwritten
+regions with stale contents.
 
-CPU0                            CPU1 (g2h_worker)
-devres_release_all()
-  __xe_bo_unpin_map_no_vm(bo)
-    xe_bo_put(bo)
-                                process_g2h_msg()
-                                  ...
-                                    guc_capture_process_output_vf()
-                                      capture.bo->vmap  <-- use-after-free
-  guc_action_disable_ct()
-    cancel_work_sync(...)
-
-> +	buf.size =3D log_buf_state_local.size;
-> +	buf.rd =3D log_buf_state_local.start_ptr;
-> +	buf.wr =3D log_buf_state_local.end_ptr;
-> +	buf.data_offset =3D src_data_offset;
-
-[Severity: Medium]
-Can unvalidated header values in log_buf_state_local cause an out-of-bounds
-read or buffer overflow in guc_capture_log_remove_bytes()?
-
-Unlike __guc_capture_process_output(), these fields are used without checki=
-ng
-them against xe_bo_size(capture.bo) - XE_GUC_LOG_EVENT_DATA_OFFSET or
-verifying rd <=3D size and wr <=3D size.  If rd > size and rd > wr,
-guc_capture_buf_cnt_to_end() returns a negative int that sign-extends to
-size_t in xe_map_memcpy_from(), overflowing the stack or heap output buffer=
-s.
-xe_guc_capture_vf_init() also only checks size !=3D 0 without ensuring
-size > XE_GUC_LOG_EVENT_DATA_OFFSET.
-
-> +	if (!xe_guc_read_stopped(guc)) {
-> +		do {
-> +			ret =3D guc_capture_extract_reglists(guc, &buf);
-> +			if (ret && ret !=3D -ENODATA)
-> +				xe_gt_dbg(guc_to_gt(guc), "Capture extraction failed:%d\n", ret);
-> +		} while (ret >=3D 0);
+> +	if (IS_ERR(bo)) {
+> +		err =3D PTR_ERR(bo);
+> +		goto out_err;
 > +	}
 > +
-> +	/* Make start_ptr same as end_ptr */
-> +	xe_map_wr(guc_to_xe(guc), &gt->sriov.vf.debug_log.capture.bo->vmap,
-> +		  offsetof(struct guc_debug_snapshot_buffer_state_vf,
-> +			   start_ptr), u32, log_buf_state_local.end_ptr);
+> +	err =3D xe_gt_sriov_vf_register_debug_state_capt_buff(gt, xe_bo_ggtt_ad=
+dr(bo));
+> +	if (err)
+> +		goto out_err;
+> +
+> +	gt->sriov.vf.debug_log.capture.bo =3D bo;
+> +	gt->sriov.vf.debug_log.capture.enabled =3D true;
+> +
+> +	guc_capture_create_prealloc_nodes(guc);
+> +	return 0;
+
+[Severity: High]
+Can lockless initialization and buffer registration here race with live G2H
+capture processing on g2h_worker?
+
+CPU0                              CPU1
+vf_uc_load_hw()
+  xe_guc_enable_communication()
+  xe_guc_submit_enable()
+  xe_guc_capture_vf_init()
+    xe_guc_capture_init()
+      guc->capture =3D drmm_kzalloc()
+                                  g2h_worker -> xe_guc_capture_process()
+                                    reads guc->capture before list init
+    register_debug_state_capt_buff()
+                                  g2h_worker -> xe_guc_capture_process()
+                                    sees NULL capture.bo / empty cachelist
+    capture.bo =3D bo
+    guc_capture_create_prealloc_nodes()
+      list_add(..., &cachelist)   g2h_worker -> list_del()  <-- list corrupt
+
+Because vf_uc_load_hw() enables CT and submission before calling
+xe_guc_capture_vf_init() and struct xe_guc_state_capture has no locking,
+g2h_worker can dereference uninitialized list heads or a NULL capture.bo,
+or corrupt cachelist while preallocated nodes are being added.  On GT reset
+or resume, xe_guc_capture_init() also locklessly overwrites the existing
+guc->capture pointer while g2h_worker is already running.
+
+[Severity: Medium]
+Can the unlocked GuC MMIO requests and GGTT address read here race with
+vf_post_migration_recovery()?
+
+CPU0                              CPU1
+vf_uc_load_hw()
+  xe_guc_enable_communication()
+                                  memirq -> vf_start_migration_recovery()
+                                  vf_post_migration_recovery() [ordered_wq]
+  xe_guc_capture_vf_init()
+    query_single_klv32()            vf_post_migration_resfix_start()
+      xe_guc_mmio_send_recv()         xe_guc_mmio_send_recv()  <-- HxG clash
+    xe_bo_ggtt_addr(bo)             xe_ggtt_shift_nodes()  <-- stale GGTT
+    register_debug_state_capt_buff()
+
+During xe_gt_init() and xe_gt_resume(), vf_uc_load_hw() runs outside
+gt->ordered_wq after memirq is enabled.  Concurrent unlocked
+xe_guc_mmio_send_recv() calls on VF_SW_FLAG / MED_VF_SW_FLAG corrupt
+in-flight HxG requests, and reading xe_bo_ggtt_addr(bo) without migration
+synchronization can register a stale pre-migration GGTT offset with GuC.
+
+> +
+> +out_unsupported:
+> +	xe_gt_notice(gt, "Error state captured not enabled by admin\n");
+> +	return 0;
+> +
+> +out_err:
+> +	xe_gt_err(gt, "Failed to initialize guc capture for VF\n");
+> +	return err;
 > +}
 
 [Severity: Medium]
-Does guc_capture_process_output_vf() drop full capture buffers and corrupt
-wrapped ones by ignoring wrap_offset and flags?
+Does out_err leave guc->capture half-initialized and leak the pinned BO on
+failure?
 
-Per struct guc_debug_snapshot_buffer_state_vf, wrapped data occupies
-[start_ptr, wrap_offset) followed by [0, end_ptr), but guc_capture_buf_cnt()
-and guc_capture_buf_cnt_to_end() wrap at buf->size, reading stale bytes in
-[wrap_offset, size).  When GUC_LOG_BUFFER_STATE_FULL is set with
-start_ptr =3D=3D end_ptr, guc_capture_buf_cnt() returns 0 and
-guc_capture_extract_reglists() immediately returns -ENODATA, discarding the
-full dump.
+If xe_managed_bo_create_pin_map() or
+xe_gt_sriov_vf_register_debug_state_capt_buff() fails after
+xe_guc_capture_init() has assigned guc->capture, out_err returns without
+freeing or clearing guc->capture, leaving max_mmio_per_node at 0 and
+capture.bo NULL while callers gated on if (guc->capture) such as
+xe_guc_capture_process() treat capture as initialized.  If registration
+fails after BO creation, the BO also stays pinned in system memory and GGTT
+until driver unbind while unreachable.
 
-Writing start_ptr =3D end_ptr without clearing GUC_LOG_BUFFER_STATE_FULL al=
-so
-leaves the shared header marked full rather than empty, and
-GUC_LOG_BUFFER_STATE_OVERFLOW is never checked.
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_uc.c b/drivers/gpu/drm/xe/xe_uc.c
+> index 78500aa7a5f89..7e79cea1ef4eb 100644
+> --- a/drivers/gpu/drm/xe/xe_uc.c
+> +++ b/drivers/gpu/drm/xe/xe_uc.c
+
+[ ... ]
+
+> @@ -303,7 +304,9 @@ static int vf_uc_load_hw(struct xe_uc *uc)
+>  	if (err)
+>  		return err;
+> =20
+> -	return 0;
+> +	err =3D xe_guc_capture_vf_init(&uc->guc);
+> +
+> +	return err;
+>  }
+
+[Severity: High]
+Does calling xe_guc_capture_vf_init() from vf_uc_load_hw() leak a pinned
+GGTT BO and thousands of managed allocations on every VF GT reset and
+resume?
+
+vf_uc_load_hw() runs on probe, every GT reset (gt_reset_worker() ->
+vf_gt_restart()), and every system resume (xe_gt_resume() ->
+vf_gt_restart()).  Unlike the VF GuC log path, which allocates once in
+xe_guc_init() and only re-registers in vf_uc_load_hw(),
+xe_guc_capture_vf_init() unconditionally overwrites guc->capture, creates a
+new pinned GGTT BO with a new devm action, and bypasses the
+max_mmio_per_node guard to re-allocate 1,536 capture nodes (6,144
+drmm_kzalloc() calls) each time.  Repeated resets can exhaust VF GGTT space
+and system memory, wedging the VF.
 
 [Severity: Medium]
-Are DMA memory barriers and host-GuC synchronization missing around the
-capture.bo header reads and start_ptr writeback?
+Should a failure in optional VF debug capture initialization fail
+vf_uc_load_hw() and wedge the VF?
 
-capture.bo is allocated with XE_BO_FLAG_SYSTEM, so xe_map_memcpy_from() and
-xe_map_wr() lower to plain memory accesses without barriers.  On
-weakly-ordered architectures, a dma_rmb() is needed after reading
-log_buf_state_local before reading the payload, and a dma_mb() before and
-xe_device_wmb() after writing start_ptr.
-
-Because there is no flush-complete handshake with GuC, unconditionally
-writing log_buf_state_local.end_ptr back to start_ptr can also overwrite an
-updated start_ptr if GuC writes a new capture or overflows while extraction
-is running.
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_capture.h b/drivers/gpu/drm/xe/xe_=
-guc_capture.h
-> index cf33d40ddcfa9..5194294c57eb0 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_capture.h
-> +++ b/drivers/gpu/drm/xe/xe_guc_capture.h
-> @@ -60,5 +60,6 @@ void xe_guc_capture_steered_list_init(struct xe_guc *gu=
-c);
->  void xe_guc_capture_put_matched_nodes(struct xe_guc *guc);
->  int xe_guc_capture_init(struct xe_guc *guc);
->  int xe_guc_capture_vf_init(struct xe_guc *guc);
-
-[Severity: High]
-Does xe_guc_capture_vf_init() (added in commit "drm/xe/vf: Query and regist=
-er
-debug state capture buffer") leak capture BOs and drmm capture state on eve=
-ry
-VF GT reset and suspend/resume?
-
-vf_gt_restart() and xe_gt_resume() call xe_uc_load_hw() -> vf_uc_load_hw() =
-->
-xe_guc_capture_vf_init(), which unconditionally allocates a new
-guc->capture, a new GGTT-pinned capture.bo via xe_managed_bo_create_pin_map=
-(),
-and another set of prealloc nodes without freeing or reusing the prior ones.
-Repeated resets or suspend/resume cycles will exhaust VF GGTT space, and a
-failed xe_gt_sriov_vf_register_debug_state_capt_buff() also leaves the new =
-BO
-pinned until device teardown.
-
-> +int xe_guc_capture_vf_handler(struct xe_guc *guc, u32 *msg, u32 len);
-> =20
->  #endif
-
-[Severity: Low]
-xe_guc_capture_vf_handler() has no definition or caller anywhere in the tre=
-e.
-The commit message also still says "Install a new handler to process this
-notification", which contradicts reusing xe_guc_error_capture_handler() in
-xe_guc_ct.c (and uc in guc_capture_process_output_vf() is left unused).
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_c=
-t.c
-> index 7b0f49cc42291..aff6a3ce88be5 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_ct.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_ct.c
-> @@ -1858,6 +1858,7 @@ static int process_g2h_msg(struct xe_guc_ct *ct, u3=
-2 *msg, u32 len)
->  		/* Selftest only at the moment */
->  		break;
->  	case XE_GUC_ACTION_STATE_CAPTURE_NOTIFICATION:
-> +	case GUC_ACTION_GUC2VF_NOTIFY_DEBUG_STATE_CAPTURE:
->  		ret =3D xe_guc_error_capture_handler(guc, payload, adj_len);
->  		break;
-
-[Severity: High]
-Does routing GUC_ACTION_GUC2VF_NOTIFY_DEBUG_STATE_CAPTURE into
-xe_guc_error_capture_handler() fail with -EPROTO and kill the CT channel on
-every VF capture notification?
-
-GUC2VF_NOTIFY_DEBUG_STATE_CAPTURE_MSG_LEN is GUC_HXG_REQUEST_MSG_MIN_LEN
-(1 dword, header only), so adj_len is 0.  xe_guc_error_capture_handler()
-requires len =3D=3D XE_GUC_ACTION_STATE_CAPTURE_NOTIFICATION_DATA_LEN (1) a=
-nd
-returns -EPROTO without calling xe_guc_capture_process(), causing
-process_g2h_msg() to invoke CT_DEAD(ct, NULL, PROCESS_FAILED).
-
-[Severity: High]
-Can process_g2h_msg() race with xe_guc_capture_vf_init() on guc->capture,
-capture.bo, and guc->capture->cachelist?
-
-vf_uc_load_hw() enables GuC interrupts and CT communication via
-xe_guc_enable_communication() before calling xe_guc_capture_vf_init().
-xe_guc_capture_vf_init() publishes guc->capture and registers the buffer wi=
-th
-GuC before assigning capture.bo and populating cachelist without holding
-ct->lock:
-
-CPU0 (vf_uc_load_hw)            CPU1 (g2h_worker)
-xe_guc_enable_communication()
-xe_guc_capture_vf_init()
-  xe_guc_capture_init()
-  ...
-  capture.bo =3D bo
-  guc_capture_create_prealloc_nodes()
-    list_add(..., &cachelist)
-                                process_g2h_msg() [holds ct->lock]
-                                  ...
-                                    guc_capture_get_prealloc_node()
-                                      list_del(...)  <-- list corruption
-
-If a notification arrives before capture.bo is assigned, g2h_worker also hi=
-ts
-a NULL pointer dereference on capture.bo->vmap.  On VF GT reset or resume,
-overwriting guc->capture and capture.bo while g2h_worker is active can also
-cause torn accesses across old and new BOs.
+Returning a non-zero error from vf_uc_load_hw() during GT reset recovery
+causes gt_reset_worker() to call xe_wedge_declare(), permanently wedging
+the VF over an optional diagnostic feature (unlike guc_log_size(), which
+logs the error and continues with size 0).  In addition, if BO allocation
+or registration fails after xe_guc_capture_init(), guc->capture remains
+non-NULL while capture.bo is NULL and capture.enabled is false.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216133426.5260=
-63-17-satyanarayana.k.v.p@intel.com?part=3D13
+63-17-satyanarayana.k.v.p@intel.com?part=3D12
