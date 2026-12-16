@@ -2,52 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67280606A329
-	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 21:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C289606A32C
+	for <intel-xe@archiver.kernel.org>; Wed, 16 Dec 2026 21:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BKswIohC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B0GNtACT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 28E4110EA4B;
-	Wed, 16 Dec 2026 21:46:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4585010EA7B;
+	Wed, 16 Dec 2026 21:46:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3461810E9F8
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 21:46:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6F8C910EA4B
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 21:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797457603; x=1828993603;
+ t=1797457604; x=1828993604;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=5vrziTPF1NNIXboGiSCUO1zkk3r9o4e8FQoojv5rRbA=;
- b=BKswIohCOSvHsd0wz+arVM/iejeVgXZo8QT8QH38DtKiDmM1/Ef0ImFo
- gnvHsbnAIYllrvOm7Y68ggytq7qHdTswVdjdMEaIhm/VB8/zyc4Fr9ACa
- UkgI7D7QS7JaMN2/bI+dVXQESYmn2WOUeq+03RMt33zgVNya0FaJtriT5
- D9eEV9YcXJO3BY9tSi8mV9Cb9wY/uur6hckLCUZ6NY/w97M7VpQIgB9Qc
- gDfHpYjW6xnBa+m67LTQ2Hf8pNb/2iHdWSHn6X4XixCuWFASM3W8hm3Dc
- xXsEUGQJyDNKkpxeoKOUPhOzB424dqi5JLgGgQmkLQkqIi0XPnYrL6uij w==;
-X-CSE-ConnectionGUID: 0467sSj3QlWUYQnj76OuZg==
-X-CSE-MsgGUID: h8VTehg9QbOKatBeHF/zEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6489147"
+ bh=VlcGBaDZmiN3CTXW7+t1+dySwAVXteTABzj6ksvni4k=;
+ b=B0GNtACTpreQ+qimvVizRrafvVUt7/fQq5zKnWhlITV4JU7ofc+WfhBk
+ dimSXCIgNytwRYF8okkEYk5Hpx5eXhERuOPBMtnTzVoK3LoCHwYROz6Tc
+ VNoCGodjPxhNxWcLhasN65cfT+d/VPr8zqnUkVrBU7eV9nEXgBOHwGCcl
+ n0SBn5GW7yJw5Y+Is8C/KvOAJrTHQorncT2RApAnJKbx3WpHcdYChYHcK
+ d1UDsSAdoP9xpZ4BW/pQC7EeBO5e0cB6qboaNC3btqW/irqr624uYTJ+M
+ PrBtkndGLBi/36my0e/PSLYBPJHXKH3QXC1POLh2sOsH+iycsEsF/ieIh w==;
+X-CSE-ConnectionGUID: aQ8zwUnWTmOdAkrmAdoQ1w==
+X-CSE-MsgGUID: 1ZWpTpXQRJC3uGIYmCZAbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6489148"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6489147"
+   d="scan'208";a="6489148"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 13:46:41 -0800
-X-CSE-ConnectionGUID: GvivLqMhQeGFfmGkxidojA==
-X-CSE-MsgGUID: QG9IGtNoQKq2do+vN22O8w==
+ 16 Dec 2026 13:46:43 -0800
+X-CSE-ConnectionGUID: ph5heK0MSm6Dbda4EgNqoA==
+X-CSE-MsgGUID: J1BM2H0PR2i56MnCuCFMTw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17343854"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17343870"
 Received: from slindbla-desk.ger.corp.intel.com (HELO [192.168.0.182])
  ([10.245.245.146])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 13:46:41 -0800
+ 16 Dec 2026 13:46:42 -0800
 From: Matthew Auld <matthew.auld@intel.com>
-Date: Wed, 16 Dec 2026 21:44:17 +0000
-Subject: [PATCH 4/6] drm/xe/dma-buf: propagate xe_bo_pin_external() errors
+Date: Wed, 16 Dec 2026 21:44:18 +0000
+Subject: [PATCH 5/6] drm/xe/dma-buf: reject mapping VRAM-pinned BOs for
+ non-p2p importers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-drm-tip-v1-4-0c580467a11d@intel.com>
+Message-Id: <20261216-drm-tip-v1-5-0c580467a11d@intel.com>
 References: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
 In-Reply-To: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
 To: intel-xe@lists.freedesktop.org
@@ -72,42 +73,61 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When all attachments are P2P (allow_vram is true), xe_dma_buf_pin()
-calls xe_bo_pin_external() with in_place=false, which invokes
-xe_bo_validate() on the first pin. That validation is interruptible and
-allocates memory, so it can fail with -EINTR, -ERESTARTSYS, or -ENOMEM
-and return without pinning the BO.
+If a BO with VRAM and system placements is pinned in VRAM (for example
+for scanout or by a P2P importer), a dynamic non-P2P importer passes
+xe_dma_buf_attach() because xe_bo_can_migrate(bo, XE_PL_TT) is true. In
+xe_dma_buf_map(), the !xe_bo_is_pinned(bo) guard skips migration and
+falls through to xe_ttm_vram_mgr_alloc_sgt(), returning a PCIe P2P BAR
+sg_table to an importer that does not support P2P DMA.
 
-xe_dma_buf_pin() currently only asserts !ret and unconditionally returns
-0, triggering the assertion on debug builds or reporting success on an
-unpinned BO on release builds. Return the error from
-xe_bo_pin_external() directly.
+Drop the !xe_bo_is_pinned(bo) guard in xe_dma_buf_map():
+xe_bo_migrate_tt_sticky() already returns 0 when the BO is pinned in
+XE_PL_TT and -EBUSY when pinned in VRAM, while xe_bo_validate() already
+returns 0 early for pinned BOs.
 
-Fixes: df636bf28366 ("drm/xe/dma-buf: Allow pinning of p2p dma-buf")
-Cc: <stable@vger.kernel.org> # v6.19+
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: <stable@vger.kernel.org> # v6.12+
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_dma_buf.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/gpu/drm/xe/xe_dma_buf.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-index b23fcfebae5b..5ca06b769ed1 100644
+index 5ca06b769ed1..fef0ef184c4a 100644
 --- a/drivers/gpu/drm/xe/xe_dma_buf.c
 +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-@@ -114,10 +114,7 @@ static int xe_dma_buf_pin(struct dma_buf_attachment *attach)
- 		}
- 	}
+@@ -133,7 +133,7 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+ 	struct xe_bo *bo = gem_to_xe_bo(obj);
+ 	struct drm_exec *exec = XE_VALIDATION_UNSUPPORTED;
+ 	struct sg_table *sgt;
+-	int r = 0;
++	int r;
  
--	ret = xe_bo_pin_external(bo, !allow_vram, exec);
--	xe_assert(xe, !ret);
--
--	return 0;
-+	return xe_bo_pin_external(bo, !allow_vram, exec);
- }
+ 	if (xe_bo_is_purged(bo))
+ 		return ERR_PTR(-ENOENT);
+@@ -141,14 +141,12 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+ 	if (!attach->peer2peer && !xe_bo_can_migrate(bo, XE_PL_TT))
+ 		return ERR_PTR(-EOPNOTSUPP);
  
- static void xe_dma_buf_unpin(struct dma_buf_attachment *attach)
+-	if (!xe_bo_is_pinned(bo)) {
+-		if (!attach->peer2peer)
+-			r = xe_bo_migrate_tt_sticky(bo, NULL, exec);
+-		else
+-			r = xe_bo_validate(bo, NULL, false, exec);
+-		if (r)
+-			return ERR_PTR(r);
+-	}
++	if (!attach->peer2peer)
++		r = xe_bo_migrate_tt_sticky(bo, NULL, exec);
++	else
++		r = xe_bo_validate(bo, NULL, false, exec);
++	if (r)
++		return ERR_PTR(r);
+ 
+ 	switch (bo->ttm.resource->mem_type) {
+ 	case XE_PL_TT:
 
 -- 
 2.56.1
