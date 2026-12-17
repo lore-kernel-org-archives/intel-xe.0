@@ -2,60 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72830606A690
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 13:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7719606A329
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 13:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iY9UBYQt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VugNfR4D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 38E7610E54E;
-	Thu, 17 Dec 2026 13:35:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B0E3D10EFCB;
+	Thu, 17 Dec 2026 13:35:47 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9FA9810E54E
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 13:35:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 42F3510EFCB
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 13:35:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797514535; x=1829050535;
- h=from:subject:date:message-id:mime-version:
- content-transfer-encoding:to:cc;
- bh=pXcewBMFcdtMm3BrwvrCMciaFM9rTorFosO1mC8i6ok=;
- b=iY9UBYQtFEvYkwOS4aev6AygyCGqZP5YfRcvH+ng5piazGQZsfShgtH3
- 7DTov9osU7W7O8cAHHHba8/WKgSUJLbJhXoRJt3WpcgHIGSinGCK08NMY
- +TUmZvG3+mVn+jgIbqvlrFa2KPdP0Ukf6RpDSn8oCD+hqHXExlEoxGxqa
- nEOdVJEcAD31etFojf5JzJx8ru1nBhO5kmJhHYkuz2lXMKhkwWmoz53od
- cyg+yo4/wMIcFtipLap9V6tNq/p9eJnWRaUXWEUKvlyLTjVrYonMLQ98i
- feGhWhpXal4XwcZgcdpfZuAtJffDTmCW1tfgaeXefB4+mJkseNe5rHpff g==;
-X-CSE-ConnectionGUID: WJlXgOHYRzyRfWs04yMD3A==
-X-CSE-MsgGUID: 5addj8aARyqvvDPOERhWaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="170295"
+ t=1797514536; x=1829050536;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=QN1x/z1UIXQW0G0GhFrVyAoA1HK+oXXG55xo5hsZIT8=;
+ b=VugNfR4DzpLageOGoEBMPWcASbr8W82W4siGM9ZTzsZPQ77hi+CwDZle
+ cAeWeh5EEnAOOhQ0Z13d7j4fQ0nWHtMeSNsuwpdD4RlAV7hiA07aujmHQ
+ VTGzjJ22DEeidRNwQGo3fmIWIOjjbt9+BLU7guAkUreqX2um7GlrRi0QS
+ 4i+WnL7aYldo3sUYBh/O1zLtZIgVi2N7yP2P716xasdCnznaNJAr2g/Io
+ lALWanBr5q443RMOVbqADOVX5PFEvJa14goT/18M/hzyVik+2gs0J990J
+ 3vKwKtkdByKSEnHwX8PivD42eWGxbmz6aJM25ZnYgx2vB8QTHxeN9Y4dD w==;
+X-CSE-ConnectionGUID: cXfgIj5eTGGozvTi3zwo8w==
+X-CSE-MsgGUID: p5f187ROSAaScF9rRs9t4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="170298"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="170295"
+   d="scan'208";a="170298"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:35:34 -0800
-X-CSE-ConnectionGUID: u8K4VTz3R7y2upq5ZmNRMw==
-X-CSE-MsgGUID: Om5Ma83RSPmoxPoHED4QXQ==
+ 17 Dec 2026 05:35:36 -0800
+X-CSE-ConnectionGUID: 9yA9ny4WRO2n/2crkr5+wQ==
+X-CSE-MsgGUID: XhFJ+Ff9Tn+x79F98VstRQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19330271"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19330282"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO [192.168.0.182])
  ([10.245.245.233])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:35:33 -0800
+ 17 Dec 2026 05:35:35 -0800
 From: Matthew Auld <matthew.auld@intel.com>
-Subject: [PATCH v2 0/6] Sticky TT + related bits
-Date: Thu, 17 Dec 2026 13:34:56 +0000
-Message-Id: <20261217-drm-tip-v2-0-4a3602c36d82@intel.com>
+Date: Thu, 17 Dec 2026 13:34:58 +0000
+Subject: [PATCH v2 2/6] drm/xe/dma-buf: keep non-p2p imported buffers in
+ system memory
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XMQQ7CIBCF4as0sxYD1GLpynuYLgiMdhILDRCia
- bi72K3L/+Xl2yFhJEwwdTtELJQo+Bby1IFdjH8iI9caJJdKSKGYiyvLtDE96F71qNGaEdp7i/i
- g9yHd59YLpRzi54CL+K3/RhGMM26HkV/U1QjhbuQzvs42rDDXWr9WiDoqngAAAA==
-X-Change-ID: 20261216-drm-tip-959363e9eca8
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-drm-tip-v2-2-4a3602c36d82@intel.com>
+References: <20261217-drm-tip-v2-0-4a3602c36d82@intel.com>
+In-Reply-To: <20261217-drm-tip-v2-0-4a3602c36d82@intel.com>
 To: intel-xe@lists.freedesktop.org
-Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Matthew Auld <matthew.auld@intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Matthew Brost <matthew.brost@intel.com>
 X-Mailer: b4 0.14.3
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -67,49 +66,300 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the first two patches from:
-https://patchwork.freedesktop.org/series/175133/
+When an exported buffer is mapped by a foreign device lacking peer-to-peer
+DMA support (such as an integrated GPU for display offload),
+xe_dma_buf_map() migrates the buffer to XE_PL_TT so that system memory
+pages can be accessed by the importer.
 
-Needed to rework the first patch, plus did add some more, due to flagged
-issues.
+However, since commit 5c87fee3c96c ("drm/xe: Attempt to bring bos back
+to VRAM after eviction"), XE_PL_TT is marked with TTM_PL_FLAG_FALLBACK
+in the buffer's placement. When DMABUF_MOVE_NOTIFY was enabled by
+default (meaning dynamic attachments are no longer pinned on map), the
+next xe_bo_validate() during render submission sees TT as a fallback
+placement and attempts to migrate the buffer back to VRAM. This can lead
+to constant ping-pong.
 
+To fix this, introduce xe_bo_migrate_tt_sticky() which records a
+temporary sticky placement in XE_PL_TT on successful migration.
+Subsequent validations use this sticky placement to keep the buffer
+in system memory until the non-p2p attachment is detached or memory
+pressure forces a fallback to the default placement.
+
+v2:
+  - Only record sticky placement when the BO also has VRAM placements
+  - Only reset sticky placement in xe_bo_migrate() when migrating to a
+    non-TT placement, and update kerneldoc
+  - Assert BO lock is held in xe_bo_reset_sticky_placement()
+  - Also use xe_bo_migrate_tt_sticky() in xe_dma_buf_pin() when
+    !allow_vram
+  - Only reset sticky placement in xe_dma_buf_detach() when detaching a
+    non-p2p attachment
+  - Use a single ttm_bo_validate() call with XE_PL_TT primary and VRAM
+    fallback placements (backed by a bool sticky_tt) to avoid retrying
+    ttm_bo_validate() with a wounded ww_acquire_ctx on eviction
+    contention
+v3:
+  - Mark non-fault-mode drm_gpuvm_bo entries evicted in
+    xe_bo_reset_sticky_placement() when all sticky bits are cleared and
+    the BO is still unpinned in XE_PL_TT, so subsequent submissions
+    migrate it back to VRAM
+  - Convert sticky_tt from a bool to a u8 bitmask with
+    XE_BO_STICKY_TT_DMABUF so callers own independent sticky bits
+
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9415
+Fixes: 5c87fee3c96c ("drm/xe: Attempt to bring bos back to VRAM after eviction")
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+Cc: <stable@vger.kernel.org> # v6.12+
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
 ---
-Changes in v2:
-- Convert sticky_tt to a u8 bitmask (XE_BO_STICKY_TT_DMABUF /
-  XE_BO_STICKY_TT_PREFETCH) so dma-buf detach cannot clear userspace TT
-  prefetch stickiness.
-- Mark non-fault-mode drm_gpuvm_bo entries evicted in
-  xe_bo_reset_sticky_placement() when all sticky bits are cleared while
-  the BO is still unpinned in XE_PL_TT, so subsequent submissions move it
-  back to VRAM.
-- Unwind newly set XE_BO_STICKY_TT_PREFETCH bits on VM_BIND failure or
-  contention/OOM retry while the BO locks are still held.
-- Link to v1: https://lore.kernel.org/r/20261216-drm-tip-v1-0-0c580467a11d@intel.com
-
----
-Matthew Auld (6):
-      drm/xe/bo: check placement before early return in xe_bo_migrate()
-      drm/xe/dma-buf: keep non-p2p imported buffers in system memory
-      drm/xe/vm: make PREFETCH to TT sticky
-      drm/xe/dma-buf: propagate xe_bo_pin_external() errors
-      drm/xe/dma-buf: reject mapping VRAM-pinned BOs for non-p2p importers
-      drm/xe/vm: fix off-by-one in prefetch region assert
-
- drivers/gpu/drm/xe/xe_bo.c       | 109 +++++++++++++++++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_bo.h       |   7 +++
+ drivers/gpu/drm/xe/xe_bo.c       | 104 ++++++++++++++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_bo.h       |   6 +++
  drivers/gpu/drm/xe/xe_bo_types.h |   7 +++
- drivers/gpu/drm/xe/xe_dma_buf.c  |  42 ++++++++++-----
- drivers/gpu/drm/xe/xe_vm.c       |  45 ++++++++++++++--
- drivers/gpu/drm/xe/xe_vm_types.h |   2 +
- 6 files changed, 190 insertions(+), 22 deletions(-)
----
-base-commit: 1f52f7d3c6920cad554e834827b5d66aece98244
-change-id: 20261216-drm-tip-959363e9eca8
+ drivers/gpu/drm/xe/xe_dma_buf.c  |  23 ++++++++-
+ 4 files changed, 136 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 82a32259a731..e9d1368ea118 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -3524,6 +3524,32 @@ void xe_bo_unpin(struct xe_bo *bo)
+ 	xe_bo_unpin_account(bo);
+ }
+ 
++static void xe_bo_sticky_tt_placement(struct xe_bo *bo,
++				      struct ttm_place *places,
++				      struct ttm_placement *placement)
++{
++	unsigned int i, c = 0;
++
++	places[c++] = (struct ttm_place){
++		.mem_type = XE_PL_TT,
++	};
++
++	for (i = 0; i < bo->placement.num_placement; i++) {
++		if (bo->placements[i].mem_type == XE_PL_TT)
++			continue;
++
++		xe_assert(xe_bo_device(bo), c < XE_BO_MAX_PLACEMENTS);
++		places[c] = bo->placements[i];
++		places[c].flags |= TTM_PL_FLAG_FALLBACK;
++		c++;
++	}
++
++	*placement = (struct ttm_placement){
++		.num_placement = c,
++		.placement = places,
++	};
++}
++
+ /**
+  * xe_bo_validate() - Make sure the bo is in an allowed placement
+  * @bo: The bo,
+@@ -3549,11 +3575,19 @@ int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+ 		.no_wait_gpu = false,
+ 		.gfp_retry_mayfail = true,
+ 	};
++	struct ttm_place sticky_places[XE_BO_MAX_PLACEMENTS];
++	struct ttm_placement sticky_placement;
++	struct ttm_placement *placement = &bo->placement;
+ 	int ret;
+ 
+ 	if (xe_bo_is_pinned(bo))
+ 		return 0;
+ 
++	if (bo->sticky_tt) {
++		xe_bo_sticky_tt_placement(bo, sticky_places, &sticky_placement);
++		placement = &sticky_placement;
++	}
++
+ 	if (vm) {
+ 		lockdep_assert_held(&vm->lock);
+ 		xe_vm_assert_held(vm);
+@@ -3565,7 +3599,9 @@ int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+ 	xe_vm_set_validating(vm, allow_res_evict);
+ 	trace_xe_bo_validate(bo);
+ 	xe_validation_assert_exec(xe_bo_device(bo), exec, &bo->ttm.base);
+-	ret = ttm_bo_validate(&bo->ttm, &bo->placement, &ctx);
++	ret = ttm_bo_validate(&bo->ttm, placement, &ctx);
++	if (!ret && bo->sticky_tt && !xe_bo_is_mem_type(bo, XE_PL_TT))
++		xe_bo_reset_sticky_placement(bo, bo->sticky_tt);
+ 	xe_vm_clear_validating(vm, allow_res_evict);
+ 
+ 	return ret;
+@@ -4116,6 +4152,7 @@ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *tctx
+ 	};
+ 	struct ttm_placement placement;
+ 	struct ttm_place requested;
++	int ret;
+ 
+ 	xe_bo_assert_held(bo);
+ 	tctx = tctx ? tctx : &ctx;
+@@ -4150,7 +4187,70 @@ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *tctx
+ 
+ 	if (!tctx->no_wait_gpu)
+ 		xe_validation_assert_exec(xe_bo_device(bo), exec, &bo->ttm.base);
+-	return ttm_bo_validate(&bo->ttm, &placement, tctx);
++	ret = ttm_bo_validate(&bo->ttm, &placement, tctx);
++	if (!ret && mem_type != XE_PL_TT)
++		xe_bo_reset_sticky_placement(bo, bo->sticky_tt);
++	return ret;
++}
++
++/**
++ * xe_bo_migrate_tt_sticky - Migrate an object to TT and record its placement as sticky
++ * @bo: The buffer object to migrate.
++ * @mask: Bitmask of XE_BO_STICKY_TT_* flags identifying the sticky owner(s).
++ * @tctx: The ttm_operation_ctx to use for migration, or NULL for default.
++ * @exec: The drm_exec transaction to use for exhaustive eviction.
++ *
++ * Like xe_bo_migrate() to XE_PL_TT, but on success records @mask in
++ * @bo->sticky_tt so that subsequent validations try to keep the object in TT
++ * instead of falling back to the default placement. The stickiness is removed
++ * if validation falls back to the default placement (e.g. under memory
++ * pressure), on any migration to a non-TT placement, or once all recorded bits
++ * are cleared via xe_bo_reset_sticky_placement().
++ *
++ * Return: 0 on success. Negative error code on failure.
++ */
++int xe_bo_migrate_tt_sticky(struct xe_bo *bo, u8 mask,
++			    struct ttm_operation_ctx *tctx,
++			    struct drm_exec *exec)
++{
++	int ret;
++
++	xe_assert(xe_bo_device(bo), mask);
++
++	ret = xe_bo_migrate(bo, XE_PL_TT, tctx, exec);
++	if (!ret && (bo->flags & XE_BO_FLAG_VRAM_MASK))
++		bo->sticky_tt |= mask;
++	return ret;
++}
++
++/**
++ * xe_bo_reset_sticky_placement - Reset sticky placement bits for an object
++ * @bo: The buffer object whose sticky placement bits should be cleared.
++ * @mask: Bitmask of XE_BO_STICKY_TT_* flags to clear.
++ *
++ * Clear @mask from any sticky placement bits recorded by
++ * xe_bo_migrate_tt_sticky(). Once all sticky bits are cleared, subsequent
++ * validations return to the default placement; if the object is currently
++ * unpinned in XE_PL_TT, mark non-fault-mode GPUVM bindings evicted so the next
++ * submission revalidates it back to its preferred placement.
++ */
++void xe_bo_reset_sticky_placement(struct xe_bo *bo, u8 mask)
++{
++	xe_bo_assert_held(bo);
++
++	if (!bo->sticky_tt)
++		return;
++
++	bo->sticky_tt &= ~mask;
++	if (!bo->sticky_tt && !xe_bo_is_pinned(bo) && bo->ttm.resource &&
++	    xe_bo_is_mem_type(bo, XE_PL_TT)) {
++		struct drm_gpuvm_bo *vm_bo;
++
++		drm_gem_for_each_gpuvm_bo(vm_bo, &bo->ttm.base) {
++			if (!xe_vm_in_fault_mode(gpuvm_to_vm(vm_bo->vm)))
++				drm_gpuvm_bo_evict(vm_bo, true);
++		}
++	}
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 6a1ae07d2904..417e7587b4b2 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -435,8 +435,14 @@ uint64_t vram_region_gpu_offset(struct ttm_resource *res);
+ 
+ bool xe_bo_can_migrate(struct xe_bo *bo, u32 mem_type);
+ 
++#define XE_BO_STICKY_TT_DMABUF		BIT(0)
++
+ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *ctc,
+ 		  struct drm_exec *exec);
++int xe_bo_migrate_tt_sticky(struct xe_bo *bo, u8 mask,
++			    struct ttm_operation_ctx *ctc,
++			    struct drm_exec *exec);
++void xe_bo_reset_sticky_placement(struct xe_bo *bo, u8 mask);
+ int xe_bo_evict(struct xe_bo *bo, struct drm_exec *exec);
+ 
+ int xe_bo_evict_pinned(struct xe_bo *bo);
+diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+index beae25d3ad4b..be0ff038d446 100644
+--- a/drivers/gpu/drm/xe/xe_bo_types.h
++++ b/drivers/gpu/drm/xe/xe_bo_types.h
+@@ -110,6 +110,13 @@ struct xe_bo {
+ 	/** @ccs_cleared: true means that CCS region of BO is already cleared */
+ 	bool ccs_cleared;
+ 
++	/**
++	 * @sticky_tt: Bitmask of XE_BO_STICKY_TT_* flags keeping the BO in
++	 * XE_PL_TT across validations until cleared or forced to fall back
++	 * under memory pressure. Protected by the BO's dma-resv lock.
++	 */
++	u8 sticky_tt;
++
+ 	/** @bb_ccs: BB instructions of CCS read/write. Valid only for VF */
+ 	struct xe_mem_pool_node *bb_ccs[XE_SRIOV_VF_CCS_CTX_COUNT];
+ 
+diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+index 90c9b90de552..49c6d7979e7b 100644
+--- a/drivers/gpu/drm/xe/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+@@ -59,6 +59,23 @@ static void xe_dma_buf_detach(struct dma_buf *dmabuf,
+ 			      struct dma_buf_attachment *attach)
+ {
+ 	struct drm_gem_object *obj = attach->dmabuf->priv;
++	struct xe_bo *bo = gem_to_xe_bo(obj);
++
++	if (!attach->peer2peer) {
++		bool has_non_p2p = false;
++		struct dma_buf_attachment *a;
++
++		dma_resv_lock(dmabuf->resv, NULL);
++		list_for_each_entry(a, &dmabuf->attachments, node) {
++			if (!a->peer2peer) {
++				has_non_p2p = true;
++				break;
++			}
++		}
++		if (!has_non_p2p)
++			xe_bo_reset_sticky_placement(bo, XE_BO_STICKY_TT_DMABUF);
++		dma_resv_unlock(dmabuf->resv);
++	}
+ 
+ 	xe_pm_runtime_put(to_xe_device(obj->dev));
+ }
+@@ -87,7 +104,8 @@ static int xe_dma_buf_pin(struct dma_buf_attachment *attach)
+ 	}
+ 
+ 	if (!allow_vram) {
+-		ret = xe_bo_migrate(bo, XE_PL_TT, NULL, exec);
++		ret = xe_bo_migrate_tt_sticky(bo, XE_BO_STICKY_TT_DMABUF,
++					      NULL, exec);
+ 		if (ret) {
+ 			if (ret != -EINTR && ret != -ERESTARTSYS)
+ 				drm_dbg(&xe->drm,
+@@ -129,7 +147,8 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
+ 
+ 	if (!xe_bo_is_pinned(bo)) {
+ 		if (!attach->peer2peer)
+-			r = xe_bo_migrate(bo, XE_PL_TT, NULL, exec);
++			r = xe_bo_migrate_tt_sticky(bo, XE_BO_STICKY_TT_DMABUF,
++						    NULL, exec);
+ 		else
+ 			r = xe_bo_validate(bo, NULL, false, exec);
+ 		if (r)
+
+-- 
+2.56.1
 
