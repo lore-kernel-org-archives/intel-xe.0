@@ -2,114 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7A1606A329
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 12:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B02A606A329
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 12:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k2bagN/r
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JBau0G1a
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8E89710EFC2;
-	Thu, 17 Dec 2026 12:26:40 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E43BF112FB7
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 12:26:34 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bd46dde6e3so4147045e9.3
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 04:26:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797510393; x=1798115193; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
- b=k2bagN/r2U0XuZJcRVCkVVEXz1tLOH/D9kzMbSpdrmVAttrbjKzvdNeJ/rCqQcy6Ox
- cFZdUmzTvNy34KhVMgJqZf3tADpGfb3AS1VN1gBJOaLcQeTPoKnMQIfVHI4hyP76Rpda
- WvlajJrw02hCg3RGdrDwy3+ba97kLIibxbTrhKeGS4iAXT0tx14mBwlI+vfVGfXh9Mrm
- uKwgVAk2+yYUjv+Gox+abBiFQDxmIuv/7D3C1Gla1XVarRM/RHYhgba0jpLVYjJj6ErK
- p02bHA4dnY5kfWgbMmP+efRE5n3f4hQWm/hPLSCj3IJdcAPOtJIXQ+tCzTwGWf1itp88
- JkxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797510393; x=1798115193;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
- b=ExvLmg/th0XXSirWRdJZV3erZJm6cLUO7wwLBwsEvXN8q7Jm9us1hwqGvP+KgRK+IC
- /EV+qJN3DLYHACbBKEP0HDJ77Y6PVB3jmC1GysWLGL2QEvpURkJIkYXk7APj9rhEj7mm
- vRZtHPzzKi4hXcQQH0no/avJI0YA6ORyuWiJsKodqZXiP1rrOoXfZd+zOkTu5Qs2Q+a3
- tHJJv0oTbNvjouV3WJhF25w06IVEk86j432j2hajeuIB18Sz4l3m6F7z35pTbkqYWCYw
- HLKrtyh09f7a6LUMINwM8gyDk8BxC6gryFv4DHuKgHomTyHjukqnrHhfO3XuAD7m7vrG
- x64w==
-X-Forwarded-Encrypted: i=1;
- AL+hErEaAWOmQlvVhZXYPCZZYdrK7vUF61530rOEx7/SW2LopwJ74WFr9GsdktfNHsnknSPOyGyhVjfr2g==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH1SXNIjY1Wf9Zb2dwDUdwpG/c6ytQnJG9K/+bfqMOp+FKPuRky
- F6Er9kiPG3iOwLMKD8VYMxH1IEeWH+0bVX821T7ljqzhe9rCdExDbvq4
-X-Gm-Gg: AZFdTZfh/RS1usRukn5EM8J9zFT6MpHPQl/y01tRDVKgyY9ZbKDtDae8Z9Sijpvg0Wo
- qkavhCvOd18Myfvmpn9SBp2P0A7SN+ch0gkGIrdTRluErVjtw22NvxagTaf42mwfLlOPUKW/l8X
- gVoTwvLQQ08z2KyazTxvsi6Bm3Tosb2TN93MwKZLD1LRSx8bLzyAbVLjy0ToF61x+GmKLr1eagh
- WxONchDRi0pxRczDcUaIZBLcEeP85JgWFw2h1SiGzSi+83YODxg065Pf6YryVoEEXaasmy15JKn
- ZeTKRX+jAJubHBwC4REUSixadipxAY/3B2HO8AgcHTLmTkPFZCjmHzX3O4RyJjPpxvwDknC98GC
- RZu7sNhdxbqn5g8PtryQ3uwxd+NUTNQmYmgBKNmnlKxH6EpuSSI8EkgIuRxVMOPYnWHJF47J9MR
- +4pMSHYy+ho7FSv6GmLx3bUNmwKZHyIWdqMQQjT8Fq24+v++S8VptXEveyG0ZqjI3z1vYSjc9ZA
- 9rWRLDvvTV3t5N5cERhRsVeYS3X7lk8Wxbmy6y678pHC0QxFdiDwB4HwDfXOmyD+E8W+QaTTR7+
- +hbpaa5yYtwWoAKRcKIFgOD/oGPEZh7L1lZcs2szWPJbj7ovfrJ2Jw==
-X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id
- 5b1f17b1804b1-4bd9e116e16mr32399125e9.25.1797510392944; 
- Thu, 17 Dec 2026 04:26:32 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5bf52882sm12613559f8f.32.2026.12.17.04.26.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 04:26:32 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Mario Limonciello <superm1@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Alex Deucher <alexander.deucher@amd.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Zack Rusin <zack.rusin@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Gurchetan Singh <gurchetansingh@chromium.org>,
- Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>,
- Melissa Wen <melissa.srw@gmail.com>, Min Ma <mamin506@gmail.com>,
- Lizhi Hou <lizhi.hou@amd.com>, Oded Gabbay <ogabbay@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
- Lijo Lazar <lijo.lazar@amd.com>, Ian Forbes <ian.forbes@broadcom.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- virtualization@lists.linux.dev, spice-devel@lists.freedesktop.org,
- rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev
-Subject: Re: [PATCH v3 10/14] drm/vkms: report the device type
-Date: Thu, 17 Dec 2026 13:26:14 +0100
-Message-ID: <ayPU3gowgWOdwRrv@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
-References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
- <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D25D113001;
+	Thu, 17 Dec 2026 12:42:07 +0000 (UTC)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by gabe.freedesktop.org (Postfix) with ESMTP id 424EA10EFD2;
+ Thu, 17 Dec 2026 12:42:00 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D21091476;
+ Thu, 17 Dec 2026 04:41:56 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E118B3F628;
+ Thu, 17 Dec 2026 04:41:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797511319; bh=X9iwW42zBiSwsoK0THft2CAch+txqzyy1YVZu3J1cFw=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=JBau0G1aa0rhSpIL6YBXmGgLDTE3v09f0j+/C2+doiY5Laq5lLraRgit3dXSEzXmo
+ fG8YFxdWpA/gZIKLfqP3e8tSayB6xef4TGCmgYPSGAeurFK+bYItndktml1JvVkPja
+ ZMO2heOdRwsS8rWHsfwFMlXYoKnEIae4k2PKzL5g=
+Message-ID: <59b7eee7-20c8-4186-867f-eb9dc8676681@arm.com>
+Date: Thu, 17 Dec 2026 12:41:56 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/prime: Respect the max segment size in
+ drm_prime_pages_to_sg()
+To: Bagus Hanindhito <hanindhito@bagus.my.id>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
+References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
+ <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
+ <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
+ <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -121,39 +57,142 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 11:52:53PM -0600, Mario Limonciello wrote:
-> Set the DRM device type via drm_dev_set_type() so that the generic
-> dev_type sysfs attribute reports the device as virtual.
+On 2026-12-16 8:27 pm, Bagus Hanindhito wrote:
+> On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
+>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+> [...]
+>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>> can have more and smaller segments than before.
+>>>
+>>> Yeah that is clearly a no-go.
+>> TBH, for the regularity with which this seems to come up, if we don't
+>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>> controller, I wonder whether we shouldn't just do something like the
+>> below...
 > 
-> Signed-off-by: Mario Limonciello <superm1@kernel.org>
-> ---
->  drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Thanks, that would solve the 64 KiB problem. For PCI devices the
+> default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
+> plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
+> then use dma_get_max_seg_size() without hurting drivers that never set
+> it.
 > 
-> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-> index f851cef4ffa68..56984725a4e5f 100644
-> --- a/drivers/gpu/drm/vkms/vkms_drv.c
-> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-> @@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
->  
->  	vkms_config_register_debugfs(vkms_device);
->  
-> +	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
-> +
->  	ret = drm_dev_register(&vkms_device->drm, 0);
->  	if (ret)
->  		goto out_devres;
-> 
-> -- 
-> 2.53.0
-> 
+> One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
+> dev->dma_dev for drivers like udl and gud, so the check would need to
+> look at that device rather than dev->dev.
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+Oh, that's a good point - we should *not* be messing with DMA proxy 
+devices like USB host controllers that are not owned by a DRM driver, so 
+maybe this idea doesn't really work anyway. In fact from memory I think 
+USB 2.0 *is* genuinely limited to 64KB segments, so all the more reason 
+to respect the constraints of dma_dev in case it isn't the GPU/display 
+itself.
+
+Thanks,
+Robin.
+
+> 
+> Christian, thanks for the swiotlb note. I will drop that comment.
+> 
+> If you are both fine with this direction, I can send a v2 as a series
+> with Robin's change first and the drm_prime change on top, and test it
+> on the B70 setup again. Robin, would you rather send your patch
+> yourself, or may I include it with your Signed-off-by?
+> 
+> Thanks,
+> Bagus
+> 
+> On Wed, Dec 16, 2026 at 11:08 AM Robin Murphy <robin.murphy@arm.com> wrote:
+>>
+>> On 16/12/2026 12:14 pm, Christian König wrote:
+>>> On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
+>>>> From: Bagus Hanindhito <hanindhito@bagus.my.id>
+>>>>
+>>>> drm_prime_pages_to_sg() limits the segments of the sg table it builds
+>>>> with dma_max_mapping_size(). That is the largest mapping the DMA backend
+>>>> can handle, and the direct and IOMMU backends return SIZE_MAX for it
+>>>> unless swiotlb bounce buffering is used. The segment size limit that
+>>>> drivers set with dma_set_max_seg_size() is not used, so physically
+>>>> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
+>>>>
+>>>> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
+>>>> padding that iommu_dma_map_sg() adds for the segment boundary can
+>>>> overflow the 32-bit sg->length. Its dma-buf exports of system memory
+>>>> BOs did not get the limit, and a second GPU behind an IOMMU failed to
+>>>> import BOs larger than 4 GiB. A pending xe fix builds that sg table
+>>>> itself [1].
+>>>>
+>>>> Use the smaller of the two limits, min_not_zero() of
+>>>> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
+>>>> the same code in videobuf2 [2].
+>>>>
+>>>> Drivers that do not call dma_set_max_seg_size() get the default limit
+>>>> of 64 KiB, which is also the PCI default, so their exported sg tables
+>>>> can have more and smaller segments than before.
+>>>
+>>> Yeah that is clearly a no-go.
+>> TBH, for the regularity with which this seems to come up, if we don't
+>> anticipate any real DRM device having the DMA limitations of a 1990s ATA
+>> controller, I wonder whether we shouldn't just do something like the
+>> below...
+>>
+>> Cheers,
+>> Robin.
+>>
+>>
+>> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
+>> index 0cdc606af8d1..d52be252fc31 100644
+>> --- a/drivers/gpu/drm/drm_drv.c
+>> +++ b/drivers/gpu/drm/drm_drv.c
+>> @@ -29,6 +29,7 @@
+>>    #include <linux/bitops.h>
+>>    #include <linux/cgroup_dmem.h>
+>>    #include <linux/debugfs.h>
+>> +#include <linux/dma-mapping.h>
+>>    #include <linux/export.h>
+>>    #include <linux/fs.h>
+>>    #include <linux/module.h>
+>> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_device *dev)
+>>          kfree(name);
+>>    }
+>>
+>> +/* Drivers forgetting to set max_seg_size is a common issue */
+>> +static void drm_dev_check_dma_parms(struct device *dev)
+>> +{
+>> +       size_t sz;
+>> +
+>> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) != SZ_64K)
+>> +               return;
+>> +
+>> +       sz = rounddown_pow_of_two(dma_get_seg_boundary(dev));
+>> +       if (sz == SZ_64K)
+>> +               return;
+>> +
+>> +       dma_set_max_seg_size(dev, sz);
+>> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjusted to %zu\n", sz);
+>> +}
+>> +
+>>    /**
+>>     * drm_dev_register - Register DRM device
+>>     * @dev: Device to register
+>> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsigned long flags)
+>>          drm_panic_register(dev);
+>>          drm_client_sysrq_register(dev);
+>>
+>> +       drm_dev_check_dma_parms(dev->dev);
+>> +
+>>          DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
+>>                   driver->name, driver->major, driver->minor,
+>>                   driver->patchlevel,
+>>
+> 
+> Bagus sent from smartphone; Apologize for brevity.
+
