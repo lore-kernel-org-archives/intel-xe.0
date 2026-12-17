@@ -2,44 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B17606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 02:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B470A606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 02:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyMzqeY3
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mMwkgL0R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 49E3710E48D;
-	Thu, 17 Dec 2026 02:22:59 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4904D10E48D
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 02:22:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DF01B44301;
- Thu, 17 Dec 2026 02:22:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8761F00936;
- Thu, 17 Dec 2026 02:22:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797474172;
- bh=kJvCfdKvwz6qt/37J1z3GYT4TF8zXDhsoFl4GNyPNK0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=hyMzqeY3gLml6ZFLPG5m9O4RqCzzpRCHod11LCZ1QwvkKb4ZfhwVEDHqzjqNtMVhQ
- mppmHulc+N4dWSjiZzrIXjUToEpP54z4kC4K402g5YuijVq9N10s4QVfqFS/bJB4j/
- O4lZz2CUIoTQrNtVDeLseoAo8/ME1eG8njL5Mt19F3ogi1bd0jNe5uFHWOlRnndU6c
- wQaZ9RQ1Eo3Ryc6S//MuCK6XdJ2nCMOVM6sDtosdyCJoGlLsHGD7ttvmYAG6NQMITj
- 580cuRLnRV+sdTGcyJjf0EPLfFBZaMF7Ut3XLX1CL4aaV8cK1jQ1UbTJNLo8yqffLI
- WByVPNU4MOU6Q==
-Message-ID: <sashiko-outbox-274360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe: Restore min_freq/max_freq to defaults on zero
- write
-To: "Vinay Belgaumkar" <vinay.belgaumkar@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261217020640.215468-2-vinay.belgaumkar@intel.com>
-References: <20261217020640.215468-2-vinay.belgaumkar@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7A2DB10E002;
+	Thu, 17 Dec 2026 02:28:33 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 95A7B10E002
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 02:28:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797474507; x=1829010507;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=VvlslTTl6gxMgGE1o/cs0jHwgcXY+z6RHEvIWhExqcQ=;
+ b=mMwkgL0Ri5Ofo1BfLRg6U+ir1/LIp6QuMKQFI4GeQXhHFZ4J06R2yTiC
+ v+oPLHSsU9mfivX12hn6y2nVsPrjJAftYZ7S9hnCwB/xtAza2eEze2jku
+ 1aq/91+bJRrHOOFTdRTSYyGa+CpW5GRXvfQOh39jqy0xgVRnrOwuxxOa4
+ EF/X+wxPpwT7DDaQTlTQzTWj41nbEViMOU7w+mbS+6xuJZl3rLDoR1KX1
+ YQuRmW22A4qWvBkdJ3mIguMjyDZx5Uki+rfyWu2ZS/e1aq6ato5I1kKv+
+ SDGRol1EGgmYkXP2bBdWK1/btDyUX484CV1bPkMj9MVjzuectRaUJikgW Q==;
+X-CSE-ConnectionGUID: qYpzSjgxQRmKx4UPgSCzRw==
+X-CSE-MsgGUID: tLUHxGrpReCwMmbtu00gug==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6532359"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6532359"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 18:28:27 -0800
+X-CSE-ConnectionGUID: 1wZ92MW1SjCvrvuCFyOReQ==
+X-CSE-MsgGUID: 0yVKobuNQAeV7XqxdQLZBA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17494075"
+Received: from gfx-coremm-kmd02.iind.intel.com ([10.190.238.86])
+ by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 18:28:25 -0800
+From: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Bommu Krishnaiah <krishnaiah.bommu@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v10] drm/xe/hw_engine_group: Fix resume racing a pending
+ suspend
+Date: Thu, 17 Dec 2026 08:09:48 +0530
+Message-ID: <20261217023948.1647421-1-krishnaiah.bommu@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 02:22:49 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,145 +60,163 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/xe: user_requested_min/max cleared before GuC SLPC update
-  succeeds
-- [Medium] drm/xe: pc_set_min_freq() sets IGNORE_EFFICIENT_FREQUENCY
-  before unset
-- [Medium] drm/xe: pc_adjust_freq_bounds() caches dynamic RPe as
-  default_min_freq
---
+hw_engine_group_resume_lr_jobs_func() calls resume() on every queue with
+lr.suspended set without checking that the queue's suspend has
+completed. resume() requires the suspend to be done and asserts that
+suspend_pending is clear unless the queue is killed, banned or wedged,
+so a queue that still has a suspend in flight when the worker runs trips
+it.
 
-commit 9e7f9f43f493456462b323ce92ed90c945c49070
-Author: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+This is hit around a GT reset: a SUSPEND queued while GuC submission is
+stopped cannot run, yet the wait for it returns early.
 
-drm/xe: Restore min_freq/max_freq to defaults on zero write
+Do not treat a stopped GuC as completion in suspend_wait_*(). Instead
+have the stop remove a SUSPEND that has not run, and a RESUME queued
+ahead of it, so the wait ends when the stop clears suspend_pending and
+the stale RESUME cannot undo the suspend once submission restarts.
+Also end the wait for a queue wedged without a reset, as no stop
+follows to complete its suspend, and mark a queue created while the
+device is being wedged as wedged, as the wedge has already walked the
+queues. Let a wedged, killed or banned queue be resumed while an
+earlier RESUME is still queued.
 
-This commit caches the post-adjustment default minimum and maximum GT
-frequencies in xe_guc_pc and restores them, along with the platform
-default efficient frequency setting, when 0 is written to min_freq or
-max_freq.
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Suggested-by: Matthew Brost <matthew.brost@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Signed-off-by: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/4084
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/5790
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9358
+---
+ drivers/gpu/drm/xe/xe_guc_submit.c      | 37 ++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_hw_engine_group.c |  4 +--
+ 2 files changed, 32 insertions(+), 9 deletions(-)
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_p=
-c.c
-> index 9558d7196a51a..36e3763a17a83 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-> @@ -646,6 +646,16 @@ static int xe_guc_pc_set_min_freq_locked(struct xe_g=
-uc_pc *pc, u32 freq)
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
-> =20
-> +	if (!freq) {
-> +		pc->user_requested_min =3D 0;
-> +
-> +		ret =3D pc_set_min_freq(pc, pc->default_min_freq);
-> +		if (ret)
-> +			return ret;
-> +
-> +		return pc_action_unset_param(pc, SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY=
-);
-> +	}
-> +
->  	ret =3D pc_set_min_freq(pc, freq);
->  	if (ret)
->  		return ret;
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index 2eb2e9ca3464..57ac9b52fbab 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -1417,6 +1417,8 @@ static void disable_scheduling_deregister(struct xe_guc *guc,
+ 			       G2H_LEN_DW_DEREGISTER_CONTEXT, 2);
+ }
+ 
++static void suspend_wait_wake(struct xe_exec_queue *q);
++
+ /**
+  * xe_guc_submit_wedge() - Wedge GuC submission
+  * @guc: the GuC object
+@@ -1442,8 +1444,10 @@ void xe_guc_submit_wedge(struct xe_guc *guc)
+ 	if (xe_wedge_mode_is_no_reset(xe)) {
+ 		mutex_lock(&guc->submission_state.lock);
+ 		xa_for_each(&guc->submission_state.exec_queue_lookup, index, q)
+-			if (xe_exec_queue_get_unless_zero(q))
++			if (xe_exec_queue_get_unless_zero(q)) {
+ 				set_exec_queue_wedged(q);
++				suspend_wait_wake(q);
++			}
+ 		mutex_unlock(&guc->submission_state.lock);
+ 	} else {
+ 		/* Forcefully kill any remaining exec queues, signal fences */
+@@ -2221,6 +2225,9 @@ static int guc_exec_queue_init(struct xe_exec_queue *q)
+ 	mutex_lock(&guc->submission_state.lock);
+ 	if (xe_guc_read_stopped(guc) || vf_recovery(guc))
+ 		xe_sched_stop(sched);
++	/* Wedging has already walked the queues, so it would never wedge this one */
++	if (xe_wedged(guc_to_xe(guc)))
++		set_exec_queue_wedged(q);
+ 	publish_guc_id(guc, q);
+ 	mutex_unlock(&guc->submission_state.lock);
+ 
+@@ -2475,8 +2482,9 @@ static bool __guc_exec_queue_resume(struct xe_exec_queue *q)
+ 	if (last) {
+ 		bool added = guc_exec_queue_try_add_msg(q, msg, RESUME);
+ 
+-		/* slot must be free at 1->0 */
+-		xe_gt_assert(guc_to_gt(guc), added);
++		/* slot must be free at 1->0, unless the queue is torn down */
++		xe_gt_assert(guc_to_gt(guc), added ||
++			     exec_queue_killed_or_banned_or_wedged(q));
+ 	}
+ 	xe_sched_msg_unlock(sched);
+ 
+@@ -2559,7 +2567,7 @@ static void guc_exec_queue_suspend_timeout_ban(struct xe_exec_queue *q)
+ 
+ /*
+  * Wait for @q's own suspend to complete: suspend_pending cleared, or the queue
+- * killed / GuC stopped. With @blocking, wait uninterruptibly and do not handle
++ * killed or wedged. With @blocking, wait uninterruptibly and do not handle
+  * VF recovery (for callers that must complete on behalf of a possibly
+  * cross-process queue); otherwise wait interruptibly.
+  *
+@@ -2590,11 +2598,12 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
+ 	/*
+ 	 * A kill does not clear suspend_pending, the queue may still be running
+ 	 * on the hardware, so exec_queue_killed() is what ends the wait in that
+-	 * case and the queue is torn down asynchronously.
++	 * case and the queue is torn down asynchronously. Likewise for a queue
++	 * wedged without a reset, as no stop follows to complete its suspend.
+ 	 */
+ #define WAIT_COND \
+-	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q) || \
+-	 xe_guc_read_stopped(guc))
++	(!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q) || \
++	 exec_queue_wedged(q))
+ 
+ retry:
+ 	if (blocking) {
+@@ -2787,6 +2796,17 @@ static const struct xe_exec_queue_ops guc_exec_queue_ops = {
+ 	.reset_status = guc_exec_queue_reset_status,
+ };
+ 
++static void guc_exec_queue_cancel_msg_locked(struct xe_guc *guc,
++					     struct xe_sched_msg *msg)
++{
++	if (list_empty(&msg->link))
++		return;
++
++	list_del_init(&msg->link);
++	if (msg->opcode & MSG_PM_REF)
++		xe_pm_runtime_put(guc_to_xe(guc));
++}
++
+ static void guc_exec_queue_stop(struct xe_guc *guc, struct xe_exec_queue *q)
+ {
+ 	struct xe_gpu_scheduler *sched = &q->guc->sched;
+@@ -2801,7 +2821,10 @@ static void guc_exec_queue_stop(struct xe_guc *guc, struct xe_exec_queue *q)
+ 			do_destroy = true;
+ 	}
+ 	xe_sched_msg_lock(sched);
++	guc_exec_queue_cancel_msg_locked(guc, q->guc->static_msgs + STATIC_MSG_SUSPEND);
+ 	if (q->guc->suspend_pending) {
++		/* A RESUME queued ahead of the suspend must not undo it */
++		guc_exec_queue_cancel_msg_locked(guc, q->guc->static_msgs + STATIC_MSG_RESUME);
+ 		set_exec_queue_suspended(q);
+ 		suspend_fence_signal(q);
+ 	}
+diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe/xe_hw_engine_group.c
+index 418ff427ae30..6e54205eb909 100644
+--- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
++++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
+@@ -293,8 +293,8 @@ static int xe_hw_engine_group_suspend_faulting_lr_jobs(struct xe_hw_engine_group
+ 	 *  - suspend_wait_blocking() fails: on a GuC timeout it bans the queue
+ 	 *    and triggers cleanup, so the queue is being torn down; or
+ 	 *  - reset_status() is true: the queue was reset/killed/banned/wedged.
+-	 *    suspend_wait() can return success in this case via its killed/
+-	 *    stopped wait condition while suspend_pending is still set, and the
++	 *    suspend_wait() can return success in this case via its killed or
++	 *    wedged wait condition while suspend_pending is still set, and the
+ 	 *    queue is being torn down anyway, so its state is resolved by
+ 	 *    teardown rather than by a resume here.
+ 	 * In either case leave the queue marked suspended.
+-- 
+2.43.0
 
-[Severity: Medium]
-Does calling pc_set_min_freq() before unsetting
-SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY transiently disable efficient
-frequency and risk leaving it forced on?
-
-pc_set_min_freq() unconditionally sets
-SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY to (freq < xe_guc_pc_get_rpe_freq(pc))
-before updating SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ.  Whenever
-default_min_freq is below the current RPe, a zero write sets
-IGNORE_EFFICIENT_FREQUENCY to 1 immediately before unsetting it, and if
-pc_action_unset_param() fails, GuC SLPC is left with the minimum frequency
-updated and efficient frequency disabled.
-
-Updating SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ directly (or unsetting
-it when no platform override was applied) would avoid the contradictory
-set/unset sequence.
-
-[ ... ]
-
-> @@ -715,6 +725,12 @@ static int xe_guc_pc_set_max_freq_locked(struct xe_g=
-uc_pc *pc, u32 freq)
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
-> =20
-> +	if (!freq) {
-> +		pc->user_requested_max =3D 0;
-> +
-> +		return pc_set_max_freq(pc, pc->default_max_freq);
-> +	}
-> +
->  	ret =3D pc_set_max_freq(pc, freq);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Should pc->user_requested_max (and pc->user_requested_min in
-xe_guc_pc_set_min_freq_locked()) only be cleared after the GuC SLPC
-update succeeds?
-
-Clearing the cached request before pc_set_max_freq(), pc_set_min_freq(),
-or pc_action_unset_param() returns means a failed zero write (for example
--EAGAIN from wait_for_pc_state()) leaves GuC SLPC at the previous limit
-while the driver thinks no user limit is active.  On the next GT reset or
-resume, pc_adjust_requested_freq() will then silently drop the user's
-frequency limit.
-
-[ ... ]
-
-> @@ -955,8 +974,16 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *p=
-c)
->  	 * we aren't expecting high power output across board
->  	 *
->  	 */
-> -	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
-> +	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ) {
->  		ret =3D pc_set_min_freq(pc, BMG_MIN_FREQ);
-> +		if (ret)
-> +			goto out;
-> +
-> +		min_freq =3D BMG_MIN_FREQ;
-> +	}
-> +
-> +	pc->default_min_freq =3D min_freq;
-> +	pc->default_max_freq =3D max_freq;
-> =20
->  out:
->  	return ret;
-
-[Severity: Medium]
-On platforms where pc_adjust_freq_bounds() does not override min_freq,
-does saving pc_get_min_freq() into pc->default_min_freq pin the minimum
-frequency to a stale boot-time RPe on a zero write?
-
-After pc_action_reset(), SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ is
-unset and GuC SLPC initializes task_state_data.freq to dynamic PCODE RPe.
-Writing 0 to min_freq later calls pc_set_min_freq() with that cached
-value, installing a host override that prevents GuC SLPC from following
-downward PCODE RPe changes instead of unsetting
-SLPC_PARAM_GLOBAL_MIN_GT_UNSLICE_FREQ_MHZ.
-
-In addition, if boot-time PCODE RPe is below fused pc->rpn_freq,
-pc_set_min_freq() rejects pc->default_min_freq with -EINVAL when
-restoring defaults.  Tracking whether a platform override was applied
-would let the zero-write path unset the parameter when none was set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217020640.2154=
-68-2-vinay.belgaumkar@intel.com?part=3D1
