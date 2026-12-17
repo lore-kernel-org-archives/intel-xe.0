@@ -2,56 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75134606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 16:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E837F606A333
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 16:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LMWu/35i
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fc+HU7GX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19A58113165;
-	Thu, 17 Dec 2026 16:44:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CFC5811317E
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 16:44:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD729113226;
+	Thu, 17 Dec 2026 16:45:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DC4AF10ECCA
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 16:45:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797525891; x=1829061891;
+ t=1797525953; x=1829061953;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=U119Ju/UIxOcqr45dg9PVyfgW5UASV+oaGjflPyzCe8=;
- b=LMWu/35i4flitTIU62wedPUByRYzTmRZS2xyRfXOQt5tIX9q5xMWusu7
- t9P30zRttpld56N7nhsQmZ3B/mi6wowWfJYAIBjrZQWlT+3O1zT2Y6epj
- faK/4yxbxosYVrf3tuyQqznm4cqZwph+okA0K7lb20Czp0FpkNV6cp25T
- OKrIpKzdlwK8Uqf1HFbBCG90cUQijp574ApelIET9BWZC32KOhviTuR58
- 2vDrPOwCx/vHKurgp85R0tsqqvZ+hOFoXgCookRdusc8wDOevPcGUFzqt
- qWHyj46d6IsaLQzbqHwFGqZRLVrh0/6V0UpglLl1UmkSWiDGTVqErtTLD w==;
-X-CSE-ConnectionGUID: 4yRUVGToQgyIYBeH8JFRNA==
-X-CSE-MsgGUID: BKl/11RgQtiPmF+w28jT1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6669038"
+ bh=4S6DDKmfeEPdHw8H2ornc2SiQOorS+x0Txk48xKi+HU=;
+ b=fc+HU7GXgO5sB1hDVr5O4eiJ4ZQXV0pZ2au0yrnzwlPA6/CW1VrM/KFC
+ uLuGL5XJIPTYKfAaIWfCaX6D3NuSVR6REDZnx6ct6VVyVUEIVw79gCf7s
+ 6zY7oFLyMq+ldHB86/lsKPFwfCkkf3FBs4rXYwDgaUbpvnxLupb21utqC
+ 3Kynr6vweNN85cvBPnBubUUjmDzFwUPpJhalY4i+LTbE5lmc6E0n/PSqH
+ EwY3Q+kOZPB2yE7VwxyDl16LK+A4XKu5QrIFnCQxvqnTaPJ+v0c0JN9Ei
+ /e6T8mU5+Hp6MHQDCeRpGYCyzvBTJrVoKaI07nDEbqs6XPQxzAAldr3dL A==;
+X-CSE-ConnectionGUID: 8YOEYt+HR52NZD8FFdGgxQ==
+X-CSE-MsgGUID: 6pz/QrAaRmeYeMjblJhY1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="801397"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6669038"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 08:44:51 -0800
-X-CSE-ConnectionGUID: W3TPh3gkRGW6mzokh1dQuA==
-X-CSE-MsgGUID: WxBWitY7R0SniUT+7DBfqg==
+   d="scan'208";a="801397"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 08:45:52 -0800
+X-CSE-ConnectionGUID: FcGVdBXJTpOHkf4XBAwR+w==
+X-CSE-MsgGUID: kJr59QgsRWGk7KSbQ2nbjg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17797381"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18487948"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 08:44:48 -0800
+ 17 Dec 2026 08:45:51 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: michal.winiarski@intel.com, piotr.piorkowski@intel.com,
  tejas.upadhyay@intel.com, lukasz.laguna@intel.com
-Subject: [PATCH v2 4/9] drm/xe/vf: Query and reserve bad LMEM pages at init
-Date: Thu, 17 Dec 2026 17:44:07 +0100
-Message-ID: <20261217164428.4126895-5-lukasz.laguna@intel.com>
+Subject: [PATCH v2 5/9] drm/xe/guc: Add PF2VF_OFFLINE_PAGE relay action
+ definitions
+Date: Thu, 17 Dec 2026 17:44:08 +0100
+Message-ID: <20261217164428.4126895-6-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217164428.4126895-1-lukasz.laguna@intel.com>
 References: <20261217164428.4126895-1-lukasz.laguna@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=yes
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,226 +70,108 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the VF2PF_QUERY_BAD_PAGES relay action to fetch the bad LMEM pages
-from the PF and reserve them in the VRAM manager, so they are excluded
-from further allocations.
-
-Retiring the bad pages is best effort. The query is only possible once
-the VF/PF relay is available, so a bad page may already be used by a
-pinned kernel BO and can't be reserved. A failure to query or reserve
-them does not prevent the VF from initializing.
+Add the PF2VF_OFFLINE_PAGE relay request, available from VF/PF ABI
+version 1.1, which allows the PF to notify the VF about a newly
+discovered bad page within its provisioned LMEM range. The VF replies
+with the page retirement status.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 ---
-v2: Make vf_reserve_bad_page() take xe_tile instead of xe_gt (Piotr)
-    Protect against buggy PF (Piotr, Sashiko)
+v2: Change subject prefix from drm/xe/abi to drm/xe/guc (Piotr)
+    Replace enum with macros (Piotr)
 ---
- drivers/gpu/drm/xe/Makefile                   |   1 +
- drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c | 140 ++++++++++++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h |  13 ++
- drivers/gpu/drm/xe/xe_guc.c                   |   3 +
- 4 files changed, 157 insertions(+)
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+ .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index 3bfffdf5cbf6..b669cdb4c976 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -175,6 +175,7 @@ xe-$(CONFIG_UEFI_CPER) += xe_cper.o \
- # graphics virtualization (SR-IOV) support
- xe-y += \
- 	xe_gt_sriov_vf.o \
-+	xe_gt_sriov_vf_bad_pages.o \
- 	xe_guc_relay.o \
- 	xe_memirq.o \
- 	xe_sriov.o \
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
-new file mode 100644
-index 000000000000..8af684caf2fa
---- /dev/null
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
-@@ -0,0 +1,140 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright © 2026 Intel Corporation
+diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+index 4519227e6d90..fad1c652b475 100644
+--- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+@@ -38,6 +38,7 @@
+  * The following actions are supported from VF/PF ABI version 1.1:
+  *
+  *  * `VF2PF_QUERY_BAD_PAGES`_
++ *  * `PF2VF_OFFLINE_PAGE`_
+  */
+ 
+ /**
+@@ -258,6 +259,76 @@
+ #define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
+ #define VF2PF_QUERY_BAD_PAGES_RESPONSE_DATAn_VF_PFNx	GUC_HXG_RESPONSE_MSG_n_DATAn
+ 
++/**
++ * DOC: PF2VF_OFFLINE_PAGE
++ *
++ * This `Relay Message`_ is used by the PF to notify the VF about a newly
++ * discovered bad page within the LMEM range assigned to the VF.
++ *
++ * The PF driver shall use @VF_PFN field to indicate the bad page as a 0-based
++ * page offset within the LMEM range assigned to the VF on the tile associated
++ * with the GuC that relays this message. The @VF_PFN is always in 4K page units.
++ *
++ * The @FLAGS field is reserved for potential future use and shall be zero.
++ *
++ * In the response, the VF driver shall report the immediate @STATUS of the
++ * page retirement, see `GUC_RELAY_OFFLINE_PAGE_STATUS`_.
++ *
++ * This message definition is supported from ABI version 1.1.
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_REQUEST_                                 |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 27:16 | DATA0 = **FLAGS** - reserved (MBZ)                           |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE` = 0x0201     |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 |  31:0 | DATA1 = **VF_PFN** - PFN of the bad page (0-based offset     |
++ *  |   |       | within the LMEM range assigned to the VF)                    |
++ *  +---+-------+--------------------------------------------------------------+
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_RESPONSE_SUCCESS_                        |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  27:0 | DATA0 = **STATUS** - page retirement status                  |
++ *  +---+-------+--------------------------------------------------------------+
 + */
++#define GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE		0x0201u
 +
-+#include <linux/bitfield.h>
++#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN		2u
++#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS		GUC_HXG_REQUEST_MSG_0_DATA0
++#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN		GUC_HXG_REQUEST_MSG_n_DATAn
 +
-+#include "abi/guc_relay_actions_abi.h"
-+
-+#include "xe_assert.h"
-+#include "xe_bo.h"
-+#include "xe_device.h"
-+#include "xe_gt.h"
-+#include "xe_gt_sriov_printk.h"
-+#include "xe_gt_sriov_vf.h"
-+#include "xe_gt_sriov_vf_bad_pages.h"
-+#include "xe_guc_relay.h"
-+#include "xe_sriov.h"
-+#include "xe_sriov_vf.h"
-+#include "xe_tile_sriov_printk.h"
-+#include "xe_ttm_vram_mgr.h"
-+#include "xe_vram_types.h"
-+
-+/* Return: 0 on success, also if the page was already reserved, or a negative error code. */
-+static int vf_reserve_bad_page(struct xe_tile *tile, u32 pfn)
-+{
-+	struct xe_vram_region *vram = tile->mem.vram;
-+	u64 offset = (u64)pfn << XE_PTE_SHIFT;
-+	int err;
-+
-+	xe_tile_sriov_dbg_verbose(tile, "Reserving bad page %#x\n", pfn);
-+
-+	if (unlikely(offset >= vram->usable_size)) {
-+		xe_tile_sriov_notice(tile, "Bad page %#x is outside of LMEM\n", pfn);
-+		return -ERANGE;
-+	}
-+
-+	err = xe_ttm_vram_handle_addr_fault(tile_to_xe(tile),
-+					    vram->dpa_base + ALIGN_DOWN(offset, PAGE_SIZE), true);
-+	if (!err || err == -EEXIST)
-+		return 0;
-+
-+	/*
-+	 * TODO: on -EIO or -ENOMEM trigger VF reset and reserve the known
-+	 * bad pages on reinit, before any allocation
-+	 */
-+	xe_tile_sriov_notice(tile, "Failed to reserve bad page %#x (%pe)\n",
-+			     pfn, ERR_PTR(err));
-+	return err;
-+}
-+
-+/* Return: 0 on success or a negative error code on failure. */
-+static int vf_query_and_reserve_bad_pages(struct xe_gt *gt)
-+{
-+	struct xe_tile *tile = gt_to_tile(gt);
-+	u64 max_pages = tile->mem.vram->usable_size >> XE_PTE_SHIFT;
-+	u32 request[VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_LEN];
-+	u32 response[VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN + 32];
-+	u32 limit = ARRAY_SIZE(response) - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
-+	u32 *pfns = response + VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
-+	u32 count, remaining, num, i;
-+	u32 start = 0;
-+	int ret;
-+
-+	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
-+	xe_gt_assert(gt, limit);
-+
-+	/* this is part of the 1.1 PF/VF ABI */
-+	if (!xe_sriov_vf_is_negotiated(gt_to_xe(gt), 1, 1))
-+		return -ENOPKG;
-+
-+	request[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
-+		     FIELD_PREP(GUC_HXG_MSG_0_TYPE, GUC_HXG_TYPE_REQUEST) |
-+		     FIELD_PREP(GUC_HXG_REQUEST_MSG_0_ACTION,
-+				GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES) |
-+		     FIELD_PREP(VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_0_LIMIT, limit);
-+
-+repeat:
-+	request[1] = FIELD_PREP(VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_START, start);
-+	ret = xe_guc_relay_send_to_pf(&gt->uc.guc.relay,
-+				      request, ARRAY_SIZE(request),
-+				      response, ARRAY_SIZE(response));
-+	if (unlikely(ret < 0))
-+		return ret;
-+
-+	if (unlikely(ret < VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN))
-+		return -EPROTO;
-+
-+	num = ret - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
-+	count = FIELD_GET(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_0_COUNT, response[0]);
-+	remaining = FIELD_GET(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING, response[1]);
-+
-+	xe_gt_sriov_dbg_verbose(gt, "bad pages count=%u start=%u remaining=%u\n",
-+				count, start, remaining);
-+
-+	if (unlikely(count != num))
-+		return -EPROTO;
-+
-+	if (unlikely((u64)start + num + remaining > max_pages))
-+		return -EPROTO;
-+
-+	for (i = 0; i < num; i++)
-+		vf_reserve_bad_page(tile, pfns[i]);
-+
-+	if (remaining) {
-+		/* PF must make progress, otherwise we would loop forever */
-+		if (unlikely(!num))
-+			return -EPROTO;
-+		start += num;
-+		goto repeat;
-+	}
-+
-+	return 0;
-+}
++#define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN		GUC_HXG_MSG_MIN_LEN
++#define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS	GUC_HXG_RESPONSE_MSG_0_DATA0
 +
 +/**
-+ * xe_gt_sriov_vf_bad_pages_query_and_reserve() - Query and reserve bad LMEM pages.
-+ * @gt: the &xe_gt
++ * DOC: GUC_RELAY_OFFLINE_PAGE_STATUS
 + *
-+ * Query the PF for the bad pages of the VF's LMEM on the tile associated with
-+ * the @gt and reserve them in the VRAM manager to prevent the VF from
-+ * allocating them. This is best effort, any failure is only logged.
++ * The page retirement status, as reported by the VF driver in
++ * `PF2VF_OFFLINE_PAGE`_:
 + *
-+ * This function is for VF use only.
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED` = 0 - page was retired
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING` = 1 - page can't be retired now,
++ *     retirement will be retried later
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED` = 2 - page retirement failed
++ *
++ * The status is only used by the PF driver for RAS statistics. Since the VF
++ * is not trusted, the PF driver shall not use it to drive any recovery
++ * decisions.
 + */
-+void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt)
-+{
-+	struct xe_device *xe = gt_to_xe(gt);
-+	int err;
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED		0u
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING		1u
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED		2u
 +
-+	if (!IS_DGFX(xe) || !xe_gt_is_main_type(gt))
-+		return;
-+
-+	err = vf_query_and_reserve_bad_pages(gt);
-+	if (err == -ENOPKG)
-+		xe_gt_sriov_dbg(gt, "Bad pages query not supported by negotiated VF/PF ABI\n");
-+	else if (unlikely(err))
-+		xe_gt_sriov_err(gt, "Failed to query bad pages (%pe), continuing without it\n",
-+				ERR_PTR(err));
-+}
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
-new file mode 100644
-index 000000000000..c62ab3e880ad
---- /dev/null
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+
-+#ifndef _XE_GT_SRIOV_VF_BAD_PAGES_H_
-+#define _XE_GT_SRIOV_VF_BAD_PAGES_H_
-+
-+struct xe_gt;
-+
-+void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt);
-+
-+#endif
-diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
-index 0e7c78092339..f61b78802d28 100644
---- a/drivers/gpu/drm/xe/xe_guc.c
-+++ b/drivers/gpu/drm/xe/xe_guc.c
-@@ -25,6 +25,7 @@
- #include "xe_gt.h"
- #include "xe_gt_printk.h"
- #include "xe_gt_sriov_vf.h"
-+#include "xe_gt_sriov_vf_bad_pages.h"
- #include "xe_gt_throttle.h"
- #include "xe_gt_sriov_pf_migration.h"
- #include "xe_guc_ads.h"
-@@ -1356,6 +1357,8 @@ static int vf_guc_min_load_for_hwconfig(struct xe_guc *guc)
- 	if (ret)
- 		goto err_out;
- 
-+	xe_gt_sriov_vf_bad_pages_query_and_reserve(gt);
-+
- 	return 0;
- 
- err_out:
+ /**
+  * DOC: GuC Relay Debug Actions
+  *
 -- 
 2.43.0
 
