@@ -2,40 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48628606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2DB606A320
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN7ehfhG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II7Z7290
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BAB99112D29;
-	Thu, 17 Dec 2026 05:54:13 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B0FB112D0B;
- Thu, 17 Dec 2026 05:54:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DA9C112591;
+	Thu, 17 Dec 2026 05:54:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 23DE1112D16;
+ Thu, 17 Dec 2026 05:54:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 60B9D44423;
- Thu, 17 Dec 2026 05:54:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5EA71F01564;
- Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 98CBD62035;
+ Thu, 17 Dec 2026 05:54:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3B61F01567;
+ Thu, 17 Dec 2026 05:54:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486841;
- bh=HcLbbRE3CM8mctH+N7t5MIhNVtdYI5iXa0Z5RqakeCE=;
+ s=k20260515; t=1797486850;
+ bh=KBhDQ/tmpDvPBhzryEz66OyzdGhEP5slsxrJoH9Xm18=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=mN7ehfhG/wxFhHF1/B2kD3vUxGOQmlxTyz8qVUBE6Ygi/12xDW1BIVbfZkoyJmacz
- I5Edn+QDZfBahU+6/Z41AwbTFjyFajFaP72mTM0zn9hM57svZppVsWFCak7buA5MnR
- 1NLJPhtXpaK+lmemA7oK3mSYmOAlh6LejrONxQnQI5Kv51hY6ArOsLIrfHdU2WXzZA
- OWrtsjcDRW0TJID+J4Zzj4D/OQrXEMaEMOW268AdVS1PKcClHTknIUpPNR1G+B4+6r
- UwXS2XNZtUQMUx5C8hnEoSqeafZKQ7j3T61Xc1ONicksIaRjbMtcVImSz/sJ1bUpP0
- VaHl1R1FNk0mw==
+ b=II7Z7290RstXWtN+zLvTgv3VTG4VuyLVbkDkFj3G5IIeMTE+8u575OGt4+H3rwYZ8
+ G+noPqdD+metSxAOPZA5FcZ/9uOFunOqwo0YOZ+y7PxA1mcfXKJaBEk7uK/2ZBUgZK
+ FLdGmNDtRasTnQHDPkYSw/mf6ydVBqyPNMdBezlAb3zc3uL1rq3xRi6iipLRQNwPxZ
+ NCBmzXjI/OFAB4LmH2vqPk86yp86P46BFTkTHaSGxgO4wnfX6aSRUJfjNKYVvPxys2
+ 1E+QsJfFqs3ZtHyKUPBbPRnm7X6R2TpqwcLYGsGPCcS0Bdbwnv6hax+7MbkOLGyWWi
+ j7aNF7XnBDc5w==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:55 -0600
-Subject: [PATCH v3 12/14] rust: drm: add DeviceType and
- UnregisteredDevice::set_type()
+Date: Wed, 16 Dec 2026 23:52:57 -0600
+Subject: [PATCH v3 14/14] drm/tyr: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-14-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -89,103 +88,33 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose enum drm_dev_type as drm::DeviceType and provide
-UnregisteredDevice::set_type() wrapping drm_dev_set_type(), so Rust DRM
-drivers can report their device type before registration.
+Set the DRM device type via UnregisteredDevice::set_type() so that the
+generic dev_type sysfs attribute reports Tyr ARM Mali SoC GPUs as
+integrated.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- rust/helpers/drm.c        |  7 +++++++
- rust/kernel/drm/device.rs | 28 ++++++++++++++++++++++++++++
- rust/kernel/drm/mod.rs    |  1 +
- 3 files changed, 36 insertions(+)
+ drivers/gpu/drm/tyr/driver.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/rust/helpers/drm.c b/rust/helpers/drm.c
-index 65f3f22b0e1d2..1767dd7c49954 100644
---- a/rust/helpers/drm.c
-+++ b/rust/helpers/drm.c
-@@ -1,11 +1,18 @@
- // SPDX-License-Identifier: GPL-2.0
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index c2b99d67369f5..73428935f7804 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -148,7 +148,8 @@ fn probe<'bound>(
+             // other threads of execution.
+             unsafe { pdev.dma_set_mask_and_coherent(DmaMask::try_new(pa_bits)?)? };
  
-+#include <drm/drm_device.h>
- #include <drm/drm_gem.h>
- #include <drm/drm_gem_shmem_helper.h>
- #include <drm/drm_vma_manager.h>
+-            let unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
++            let mut unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev, Ok(()))?;
++            unreg_dev.set_type(drm::DeviceType::Integrated);
  
- #ifdef CONFIG_DRM
+             let mmu = Mmu::new(pdev.as_ref(), iomem.as_arc_borrow(), &gpu_info)?;
  
-+__rust_helper void rust_helper_drm_dev_set_type(struct drm_device *dev,
-+						enum drm_dev_type type)
-+{
-+	drm_dev_set_type(dev, type);
-+}
-+
- __rust_helper void rust_helper_drm_gem_object_get(struct drm_gem_object *obj)
- {
- 	drm_gem_object_get(obj);
-diff --git a/rust/kernel/drm/device.rs b/rust/kernel/drm/device.rs
-index 6b88ade28e242..4a368387dd1bc 100644
---- a/rust/kernel/drm/device.rs
-+++ b/rust/kernel/drm/device.rs
-@@ -73,6 +73,26 @@ macro_rules! drm_legacy_fields {
-     }
- }
- 
-+/// Kind of device a [`Device`] drives.
-+///
-+/// Corresponds to the C `enum drm_dev_type`. Exposed to userspace through the
-+/// `"dev_type"` sysfs attribute when set on an [`UnregisteredDevice`] via
-+/// [`UnregisteredDevice::set_type()`].
-+#[repr(u32)]
-+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq)]
-+pub enum DeviceType {
-+    /// The driver does not report the device type.
-+    #[default]
-+    Unknown = bindings::drm_dev_type_DRM_DEV_TYPE_UNKNOWN,
-+    /// An integrated device on the host SoC, for example an APU or SoC
-+    /// GPU/accelerator.
-+    Integrated = bindings::drm_dev_type_DRM_DEV_TYPE_INTEGRATED,
-+    /// A discrete device separate from the host SoC.
-+    Discrete = bindings::drm_dev_type_DRM_DEV_TYPE_DISCRETE,
-+    /// A virtual or software-emulated device.
-+    Virtual = bindings::drm_dev_type_DRM_DEV_TYPE_VIRTUAL,
-+}
-+
- /// A trait implemented by all possible contexts a [`Device`] can be used in.
- ///
- /// A [`Device`] can be in one of the following contexts:
-@@ -259,6 +279,14 @@ pub fn new(
-         // won't be called during its lifetime and that the device is unregistered.
-         Ok(Self(unsafe { ARef::from_raw(raw_drm) }, NotThreadSafe))
-     }
-+
-+    /// Set the device type reported through the `"dev_type"` sysfs attribute.
-+    pub fn set_type(&mut self, dev_type: DeviceType) {
-+        // SAFETY: `self.as_raw()` is a valid pointer to an unregistered `struct drm_device`, and
-+        // `UnregisteredDevice` is `!Send` / `!Sync` with exclusive `&mut self` access, so there
-+        // is no concurrent access to `dev_type`.
-+        unsafe { bindings::drm_dev_set_type(self.as_raw(), dev_type as bindings::drm_dev_type) };
-+    }
- }
- 
- /// A typed DRM device with a specific [`drm::Driver`] implementation and [`DeviceContext`].
-diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
-index fd6ed35bc35a9..fa701eb473d94 100644
---- a/rust/kernel/drm/mod.rs
-+++ b/rust/kernel/drm/mod.rs
-@@ -11,6 +11,7 @@
- 
- pub use self::device::Device;
- pub use self::device::DeviceContext;
-+pub use self::device::DeviceType;
- pub use self::device::Ioctl;
- pub use self::device::Normal;
- pub use self::device::Registered;
 
 -- 
 2.53.0
