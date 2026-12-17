@@ -2,54 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9F9606A32E
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627BC606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B0jKyH+i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksURZvWk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 130A110E4D9;
-	Thu, 17 Dec 2026 10:32:18 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C0CB10E4D9
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 10:32:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797503531; x=1829039531;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=T+ZScrAsIxErK+ZKTviD3q8V1TlirlUirgfGc49XaZM=;
- b=B0jKyH+i9ZMk7GZjIERAxvUaG9a7IaK/hlnY2/IM99IBk2Cpl5hN5jGq
- qwrKNIlfSJc0MsqGNM3HMYK/QcmH/xW4AbPSDj5ji9SNSOUNX0RJDMd18
- fRfNuDxp3nJjZU6OdsgsAcmG0VQQTxQWLMjvBWyiXtWTuVnAkYZVvtbDF
- OCedzlLme7fPNavwLzkRSIETD8btF7v7JyuSSUQavdKA1i26GmwHCQazr
- y7CP8hncRw+yXWa+id7GY5FZ6GPrZWSgm+g+uzA7BOy/H66UIcmT6BZPv
- s34IgEqdFWplev1F3bkSqopZ7ACqYfdb+VfSzHtTTYo5QEN41Zb2f0Pb7 w==;
-X-CSE-ConnectionGUID: /FIjkDzmSBaIwZ9zUJgRwQ==
-X-CSE-MsgGUID: SD8tcFosSseruM5F6w8HUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6542229"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6542229"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 02:32:10 -0800
-X-CSE-ConnectionGUID: wkTgcTcXQwKi6AhvtzW1ng==
-X-CSE-MsgGUID: 9Coa1+ovQcCS+eH0F/qDng==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17498177"
-Received: from jraag-z790m-itx-wifi.iind.intel.com ([10.190.239.23])
- by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 02:32:08 -0800
-From: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
- riana.tauro@intel.com, karthik.poosa@intel.com, sk.anirban@intel.com,
- raag.jadav@intel.com, Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Subject: [PATCH v1] drm/xe/ras: Drop duplicate retired pages registration
-Date: Thu, 17 Dec 2026 16:01:59 +0530
-Message-ID: <20261217103158.2591360-2-mallesh.koujalagi@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A306110EE32;
+	Thu, 17 Dec 2026 10:35:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1240E10EDEB;
+ Thu, 17 Dec 2026 10:35:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 43EC061CF6;
+ Thu, 17 Dec 2026 10:35:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CE01F01564;
+ Thu, 17 Dec 2026 10:35:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797503723;
+ bh=d9acCyZIkpDKB0qxLeXCBZPkxdRLylwAkgzVxKpil7w=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ksURZvWk652fPq0b913rlY4gDqsbNJydAPOjeaoNMjD+Imb/3ZX6Yy5dObJSsz/AE
+ ue8bKMqwOmfiq7T9x2zdHIs8Vu6dEbenbYikl1xbnQNXaNi1IDgl5OCQZTDvnSgzBu
+ c5rWPYgPcE3TAc0ftkgw8cSGVgFdpGyP5AgclvFSaJvM5KcSaOb8uepwwZbopSQ0pn
+ XIhfim38y/Z5zxw5sUZBCQ3CjmLgALe1HppxhYwYK4uNTFM5GfMo7sikA6FV3WetTo
+ RcsB/d+UTeZfE0eplMBJENQUCugPrWyQ5E4wkfxesgHsYANLxb4YGLxtMwOBDz8dco
+ t5SCLugIEvOVw==
+Message-ID: <sashiko-outbox-275060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] gpu/buddy: track the dirty ranges of partially
+ clear blocks
+To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
+ dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
+References: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 10:35:22 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,35 +50,166 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_ras_init() calls xe_drm_ras_register_retired_pages() twice in a row.
-The second call is redundant, so remove it.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpu/buddy: redundant O(E log N) dirty-extent restore/detach
+  churn on trim
+- [Medium] gpu/buddy: stale dirty_extents on OOM rollback in
+  gpu_buddy_block_trim()
+- [Medium] gpu/buddy: unbounded dirty-extent detachment in
+  gpu_buddy_remove_dirty()
+--
 
-Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
----
- drivers/gpu/drm/xe/xe_ras.c | 2 --
- 1 file changed, 2 deletions(-)
+commit e800aba2ff97e974cdfccc75bfe87b9452d00e7a
+Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index bfbe351bd8dc..b759fb11de6d 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -1604,8 +1604,6 @@ int xe_ras_init(struct xe_device *xe)
- 
- 	xe_drm_ras_register_retired_pages(xe);
- 
--	xe_drm_ras_register_retired_pages(xe);
--
- 	/*
- 	 * During probe, process and log any errors detected by firmware while the driver was not
- 	 * loaded. Critical errors such as Punit and CSC are reported through Pcode init failure,
--- 
-2.48.1
+gpu/buddy: track the dirty ranges of partially clear blocks
 
+This patch detaches dirty extents from the dirty tracker onto allocated
+mixed blocks during clear allocations so drivers can iterate and clear
+only the dirty sub-ranges via gpu_buddy_for_each_dirty_range().
+
+> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
+> index a1e9f5ebe05af..fc0318d5cdc75 100644
+> --- a/drivers/gpu/buddy.c
+> +++ b/drivers/gpu/buddy.c
+
+[ ... ]
+
+> +static void gpu_buddy_remove_dirty(struct gpu_buddy *mm,
+> +				   struct gpu_buddy_block *block,
+> +				   unsigned long flags)
+> +{
+> +	u64 start =3D gpu_buddy_block_offset(block);
+> +	u64 size =3D gpu_buddy_block_size(mm, block);
+> +	struct list_head *out =3D NULL;
+> +
+> +	INIT_LIST_HEAD(&block->dirty_extents);
+> +
+> +	if (gpu_buddy_block_is_clear(block))
+> +		return;
+> +
+> +	if (block->has_clear && (flags & GPU_BUDDY_CLEAR_ALLOCATION))
+> +		out =3D &block->dirty_extents;
+> +
+> +	gpu_dirty_tracker_remove_range(&mm->dirty, start, size, out);
+> +}
+
+[Severity: Medium]
+Can detaching an unbounded number of dirty extents on every
+GPU_BUDDY_CLEAR_ALLOCATION pin slab_extents across live BO lifetimes and
+cause allocator-lock latency spikes under fragmentation?
+
+In amdgpu, userspace GEM and KFD VRAM BOs keep
+AMDGPU_GEM_CREATE_VRAM_CLEARED in bo->flags, so amdgpu_vram_mgr_new()
+still sets GPU_BUDDY_CLEAR_ALLOCATION when amdgpu_bo_move() migrates a BO
+into VRAM.  Because the move path blits or copies data without calling
+amdgpu_ttm_clear_buffer() or gpu_buddy_block_free_dirty_ranges(), the
+detached extents stay pinned until amdgpu_vram_mgr_del() frees them.
+
+gpu_dirty_tracker_remove_range() also has no cap on detached extents (up
+to block_size / (2 * chunk_size)), even when a driver falls back to
+whole-block clearing, and gpu_dirty_extents_free() walks that list
+without cond_resched() while holding the allocator lock in __mark_free()
+and gpu_block_free().  Capping the detached extent count, gating
+detachment behind an opt-in or dropping ranges on moves, and yielding on
+large frees would avoid both the slab retention and the lock-hold spikes.
+
+> +
+> +static void gpu_buddy_restore_dirty(struct gpu_buddy *mm,
+> +				    struct gpu_buddy_block *block)
+> +{
+> +	struct gpu_dirty_extent *ext, *tmp;
+> +
+> +	list_for_each_entry_safe(ext, tmp, &block->dirty_extents, link) {
+> +		list_del(&ext->link);
+> +		__gpu_dirty_tracker_mark_dirty(&mm->dirty, ext->start,
+> +					       ext->end - ext->start, ext);
+> +	}
+> +}
+
+[Severity: Medium]
+Does trimming or retrying a fragmented mixed clear allocation cause
+redundant O(E log N) dirty-tracker churn under the allocator lock?
+
+In gpu_buddy_alloc_blocks(), when original_size !=3D size and trimming is
+enabled, gpu_buddy_remove_dirty() detaches all E dirty extents from the
+last mixed block, only for gpu_buddy_block_trim() to immediately call
+gpu_buddy_restore_dirty() and re-insert all E extents before
+__alloc_range() detaches the kept sub-ranges a second time.  The same
+detach-and-restore cycle repeats across failed candidate blocks in
+__alloc_contig_try_harder().
+
+In addition, gpu_buddy_restore_dirty() calls
+__gpu_dirty_tracker_mark_dirty() for each extent, doing three O(log N)
+RB-tree descents per extent even though detached interior extents are
+already sorted and non-adjacent, so only the first and last can merge
+with neighbours in mm->dirty.
+
+[ ... ]
+
+> @@ -1888,22 +2039,21 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
+>  	parent =3D block->parent;
+>  	block->parent =3D NULL;
+> =20
+> -	__mark_free(mm, block, was_clear ? GPU_BLOCK_CLEAR : GPU_BLOCK_DIRTY);
+> +	__mark_free(mm, block, orig_state);
+>  	mm->avail +=3D gpu_buddy_block_size(mm, block);
+> =20
+>  	list_add(&block->tmp_link, &dfs);
+>  	err =3D  __alloc_range(mm, &dfs, new_start, new_size,
+> -			     was_clear ? GPU_BUDDY_CLEAR_ALLOCATION : 0,
+> +			     orig_state !=3D GPU_BLOCK_DIRTY ?
+> +			     GPU_BUDDY_CLEAR_ALLOCATION : 0,
+>  			     blocks, NULL);
+>  	if (err) {
+> +		gpu_buddy_remove_dirty(mm, block,
+> +				       orig_state =3D=3D GPU_BLOCK_MIXED ?
+> +				       GPU_BUDDY_CLEAR_ALLOCATION : 0);
+>  		mark_allocated(mm, block);
+>  		mm->avail -=3D gpu_buddy_block_size(mm, block);
+> -		if (!was_clear) {
+> -			gpu_dirty_tracker_remove_range(&mm->dirty,
+> -						       gpu_buddy_block_offset(block),
+> -						       gpu_buddy_block_size(mm, block));
+> -		}
+> -		if (was_clear)
+> +		if (orig_state =3D=3D GPU_BLOCK_CLEAR)
+>  			block->header |=3D GPU_BUDDY_HEADER_CLEAR;
+>  		list_add(&block->link, blocks);
+>  	}
+
+[Severity: Medium]
+Can this OOM rollback leave block->dirty_extents non-empty yet missing a
+dirty sub-range, causing stale VRAM to go uncleared?
+
+Consider trimming a mixed block [0, 4M) with non-adjacent dirty ranges
+[0, 2M) and [2.5M, 3M) to [0, 3M).  __alloc_range() splits [0, 4M) and
+allocates the fully-dirty left child [0, 2M), removing and freeing its
+dirty extent from mm->dirty because left->has_clear is false.  If
+splitting the right child [2M, 4M) then fails with -ENOMEM, rollback via
+__gpu_buddy_free_list() calls gpu_dirty_tracker_mark_dirty() to re-insert
+[0, 2M); if that slab_extents allocation also fails under OOM, [0, 2M) is
+silently dropped from mm->dirty.  gpu_buddy_remove_dirty() here then
+detaches only [2.5M, 3M) onto block->dirty_extents.
+
+Both gpu_buddy_alloc_blocks() and amdgpu_vram_mgr_new() ignore the error
+from gpu_buddy_block_trim().  With commit "drm/amdgpu: clear only the
+dirty ranges of partially clear blocks", amdgpu_ttm_clear_buffer() sees a
+non-empty dirty_extents list and clears only [2.5M, 3M), leaving dirty
+VRAM [0, 2M) exposed to userspace.  Passing 0 instead of
+GPU_BUDDY_CLEAR_ALLOCATION on this rollback path leaves dirty_extents
+empty and safely falls back to a whole-block clear.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217101736.2110=
+845-1-Arunpravin.PaneerSelvam@amd.com?part=3D1
