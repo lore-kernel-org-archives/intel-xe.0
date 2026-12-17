@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D58606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 00:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEE0606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 00:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CI3eku1V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQgZNt9e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 565C410E889;
-	Thu, 17 Dec 2026 00:36:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2FE7210E889
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 00:36:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87D5810E2F5;
+	Thu, 17 Dec 2026 00:36:41 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F369510E2F5
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 00:36:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 70FE560A78;
- Thu, 17 Dec 2026 00:36:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9A11F00936;
- Thu, 17 Dec 2026 00:36:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DCCAF45A5F;
+ Thu, 17 Dec 2026 00:36:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB4F1F00936;
+ Thu, 17 Dec 2026 00:36:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797467765;
- bh=U2awSrPk+ik9AS8Cxg5py5VwrRteNsVJhdZPG6BLUaU=;
+ s=k20260515; t=1797467795;
+ bh=zul707/SczfImAGgZBo8KNVh0rxJQzcy67OzFo1jWY8=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=CI3eku1VvA6WBnlEuHZaHxEMzJLYg9IZxvqZvE1Hrqqk/XFsCriBjJ/Q0sucFXszS
- TW5hpPzM9QRLzxmUfZjNpVQ5Ov0D+ZrmGwed9N697eq2Vrmyr7E7atyTDabrk+kEzK
- HiU/rp5UGCWhrT4qk1p9U859OXwPSImCS9RqqR6OwC+gLhkkCCOYy4b56nR9TQ2rNT
- F/7eho14tOqRJeUsW+lWTjV6WgxHxHZcS7AhHTBTvuyD4T9h6R9I/NRzIebtk5URAX
- +7zuXgSKYf1F2LBqu+1ri+ksWljxbhl7BjF5IponiNLKDx9htnXuKVeG6JkvcdHREU
- cWpBMKIatJ1dg==
-Message-ID: <sashiko-outbox-274270@kernel.org>
+ b=UQgZNt9euoVvOT6G8i4IIHEz9/DzgoLydEZllgKTdaDiZr5wvPRwBxTX+3yFVlLrd
+ ld13tY4/CueG1CwEiAI5LPv3lpM/QFPDA4sGIuwCo4vkvQB6eKYZBqjQLFZUIuaDwQ
+ 9M9tqgnU7y/6PBojIr3KuJ1UsLpQS+qEN9OCn4KGa/MJG8BbtzxO3RMI/dsYjIXl3e
+ L+/7bQ2QOwg+GI2+Nw//48iVJSyVrSLQ5BTfnk8HtJklfOZ0yGREP71nJXsUVl3YCN
+ wgh6QEj36R0FBnhtpICCLYQcYisdSL+p9OI4VbpKQ5gHYENbvgTtcOKbXw/qS1w1og
+ bT26D9lr7pP1g==
+Message-ID: <sashiko-outbox-274271@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] drm/xe: Move debug configfs entries to
- xe_configfs_debug.c
+Subject: Re: [PATCH 4/7] drm/xe/guc: Add support for NPK as a GuC log target
 To: "Stuart Summers" <stuart.summers@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-In-Reply-To: <20261217002505.916684-11-stuart.summers@intel.com>
+In-Reply-To: <20261217002505.916684-13-stuart.summers@intel.com>
 References: <20261217002505.916684-9-stuart.summers@intel.com>
- <20261217002505.916684-11-stuart.summers@intel.com>
+ <20261217002505.916684-13-stuart.summers@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 00:36:04 +0000
+Date: Thu, 17 Dec 2026 00:36:35 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,151 +58,118 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/xe: double free and invalid kfree() in
-  xe_configfs_debug_release_config()
-- [Medium] drm/xe: breaking configfs paths and gating attributes on
-  CONFIG_DRM_XE_DEBUG
-- [Low] drm/xe: orphaned debug configfs kernel-doc in
-  xe_configfs_debug.c
-- [Low] drm/xe: unused header includes in xe_configfs_debug and caller
-  files
+- [Low] drm/xe: guc_ctl_debug_flags() ignores guc_log_target for
+  non-verbose log level
+- [Low] drm/xe: unlocked read of guc_log_target in guc_log_target_show()
 --
 
-commit 61c941ac509728bceaf4bd1224ff569f20493b74
+commit 2f99b91e2a87b1b7a1d8b745bb707554fd7e51eb
 Author: Stuart Summers <stuart.summers@intel.com>
 
-drm/xe: Move debug configfs entries to xe_configfs_debug.c
+drm/xe/guc: Add support for NPK as a GuC log target
 
-This commit moves nine debug-oriented configfs attributes from
-xe_configfs.c into xe_configfs_debug.c under a new debug/ subgroup gated
-on CONFIG_DRM_XE_DEBUG, and updates callers to include
-xe_configfs_debug.h.
-
-> diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_con=
-figfs.c
-> index 3a05e1cd9ddad..89ea5a94b3816 100644
-> --- a/drivers/gpu/drm/xe/xe_configfs.c
-> +++ b/drivers/gpu/drm/xe/xe_configfs.c
-
-[ ... ]
-
->  static struct configfs_attribute *xe_config_device_attrs[] =3D {
-> -	&attr_ctx_restore_mid_bb,
-> -	&attr_ctx_restore_post_bb,
-> -	&attr_engines_allowed,
-> -	&attr_gt_types_allowed,
-> -	&attr_migrate_ulls_period_ms,
-> -	&attr_survivability_mode,
-> -	&attr_enable_multi_queue,
-> -	&attr_enable_psmi,
-> -	&attr_enable_vram_page_offline,
->  	&attr_bad_page_decay_secs,
-> -	&attr_force_ocode_load,
-> +	&attr_survivability_mode,
->  	NULL,
->  };
-
-[Severity: Medium]
-Does relocating these attributes under debug/ and gating them on
-CONFIG_DRM_XE_DEBUG break existing userspace scripts and tooling?
-Attributes such as engines_allowed, gt_types_allowed, ctx_restore_mid_bb,
-ctx_restore_post_bb, and enable_psmi were already exposed at the top level
-without requiring CONFIG_DRM_XE_DEBUG.
-
-Gating on CONFIG_DRM_XE_DEBUG (which defaults to n and depends on EXPERT
-and !COMPILE_TEST) also couples performance tuning via
-migrate_ulls_period_ms (added in cb85dddfeedf ("drm/xe: add migrate ULLS
-period configfs attribute")) to extra debug overhead, hides the
-enable_vram_page_offline RAS control while bad_page_decay_secs stays
-top-level, and drops xe_configfs_debug.c from allmodconfig/allyesconfig
-compile-test coverage.
+This commit adds a guc_log_target debug configfs attribute to select between
+memory, NPK, or both as the GuC log destination, and passes the configured
+target in guc_ctl_debug_flags().
 
 [ ... ]
 
 > diff --git a/drivers/gpu/drm/xe/xe_configfs_debug.c b/drivers/gpu/drm/xe/=
 xe_configfs_debug.c
-> index 45617282cec54..38c056296b64c 100644
+> index d3d5a7a746b7e..6da6c3454be05 100644
 > --- a/drivers/gpu/drm/xe/xe_configfs_debug.c
 > +++ b/drivers/gpu/drm/xe/xe_configfs_debug.c
-> @@ -3,12 +3,1098 @@
->   * Copyright =C2=A9 2026 Intel Corporation
->   */
-> =20
-> +#include <linux/bitops.h>
->  #include <linux/configfs.h>
->  #include <linux/module.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/find.h>
-> +#include <linux/pci.h>
-> +#include <linux/string.h>
-> =20
-> +#include "abi/guc_log_abi.h"
-> +#include "instructions/xe_mi_commands.h"
-> +#include "xe_configfs.h"
->  #include "xe_configfs_debug.h"
->  #include "xe_configfs_types.h"
-> +#include "xe_gt_types.h"
-> +#include "xe_hw_engine_types.h"
-> +#include "xe_pci_types.h"
-
-[Severity: Low]
-Is the new include of abi/guc_log_abi.h needed here?  Nothing from that
-header is used in xe_configfs_debug.c.
-
-Similarly, xe_configfs_debug.h adds an unused include of linux/bits.h, and
-nine of the updated callers (xe_guc.c, xe_guc_ads.c, xe_hw_engine.c,
-xe_late_bind_fw.c, xe_lrc.c, xe_migrate.c, xe_psmi.c, xe_ras.c, and
-xe_rtp.c) keep an unused include of xe_configfs.h after switching to
-xe_configfs_debug.h.
-
-> +
-> +/**
-> + * DOC: Xe Configfs Debug Attributes
-> + *
-> + * Overview
-> + * =3D=3D=3D=3D=3D=3D=3D=3D
-
-[Severity: Low]
-Should Documentation/gpu/xe/xe_configfs.rst be updated to include
-drivers/gpu/drm/xe/xe_configfs_debug.c?  Right now it only pulls kernel-doc
-from xe_configfs.c, so this new DOC section and the moved debug helper API
-documentation are omitted from the generated Sphinx docs.
 
 [ ... ]
 
-> +/**
-> + * xe_configfs_debug_release_config - release debug-specific config reso=
-urces
-> + * @config: xe config device structure
-> + *
-> + * Frees any memory allocated for debug configfs parameters.
-> + */
-> +void xe_configfs_debug_release_config(struct xe_config_device *config)
+> +static ssize_t guc_log_target_show(struct config_item *item, char *page)
 > +{
-> +	int i;
+> +	struct xe_config_device *dev =3D xe_configfs_subgroup_to_device(item);
 > +
-> +	for (i =3D 0; i < XE_ENGINE_CLASS_MAX; i++) {
-> +		kfree(config->debug.ctx_restore_mid_bb[i].cs);
-> +		kfree(config->debug.ctx_restore_post_bb[i].cs);
-> +	}
+> +	return sprintf(page, "%u\n", dev->debug.guc_log_target);
+> +}
+> +
+> +static ssize_t guc_log_target_store(struct config_item *item, const char=
+ *page, size_t len)
+> +{
+> +	struct xe_config_group_device *dev =3D xe_configfs_subgroup_to_group_de=
+vice(item);
+> +	u8 guc_log_target;
+> +	int ret;
+> +
+> +	ret =3D kstrtou8(page, 0, &guc_log_target);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (guc_log_target > GUC_LOG_TARGET_MAX)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&dev->lock);
+> +	if (xe_configfs_is_bound(dev))
+> +		return -EBUSY;
+> +
+> +	dev->config.debug.guc_log_target =3D guc_log_target;
+> +
+> +	return len;
 > +}
 
-[Severity: High]
-Does this loop cause a double free and invalid kfree() when a configfs
-device group with ctx_restore_mid_bb or ctx_restore_post_bb configured is
-removed?
+[Severity: Low]
+Can guc_log_target_show() race with guc_log_target_store()?
 
-wa_bb_store() allocates a single contiguous buffer anchored at wa_bb[0].cs
-and points wa_bb[1..XE_ENGINE_CLASS_MAX - 1].cs into that same allocation.
-When rmdir tears down the group, i =3D 0 frees the buffer and the remaining
-iterations pass already-freed or interior pointers to kfree(), corrupting
-slab state or crashing the kernel.
+guc_log_target_store() writes dev->config.debug.guc_log_target under
+dev->lock, while guc_log_target_show() reads it unlocked.  Configfs only
+holds a per-fd buffer->mutex and shared frag_sem, so concurrent read() and
+write() on separate file descriptors trigger a KCSAN data race.
 
-Freeing only index 0, as xe_config_device_release() did before, avoids this
-regression.
+Taking dev->lock here, as xe_configfs_get_guc_log_target() does, would
+serialize the read.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
+> index e775b55526c37..613547a1b1aed 100644
+> --- a/drivers/gpu/drm/xe/xe_guc.c
+> +++ b/drivers/gpu/drm/xe/xe_guc.c
+> @@ -80,13 +80,18 @@ static u32 guc_bo_ggtt_addr(struct xe_guc *guc,
+> =20
+>  static u32 guc_ctl_debug_flags(struct xe_guc *guc)
+>  {
+> +	struct pci_dev *pdev =3D to_pci_dev(guc_to_xe(guc)->drm.dev);
+>  	u32 level =3D xe_guc_log_get_level(&guc->log);
+>  	u32 flags =3D 0;
+> =20
+> -	if (!GUC_LOG_LEVEL_IS_VERBOSE(level))
+> +	if (!GUC_LOG_LEVEL_IS_VERBOSE(level)) {
+>  		flags |=3D GUC_LOG_DISABLED;
+> -	else
+> -		flags |=3D FIELD_PREP(GUC_LOG_VERBOSITY, GUC_LOG_LEVEL_TO_VERBOSITY(le=
+vel));
+> +	} else {
+> +		flags |=3D FIELD_PREP(GUC_LOG_VERBOSITY,
+> +				    GUC_LOG_LEVEL_TO_VERBOSITY(level));
+> +		flags |=3D FIELD_PREP(GUC_LOG_DESTINATION,
+> +				    xe_configfs_get_guc_log_target(pdev));
+> +	}
+> =20
+>  	return flags;
+>  }
+
+[Severity: Low]
+Should GUC_LOG_DESTINATION also be set when level is
+GUC_LOG_LEVEL_NON_VERBOSE?
+
+In drivers/gpu/drm/xe/xe_guc_log.h, level 1 (GUC_LOG_LEVEL_NON_VERBOSE) is
+enabled (GUC_LOG_LEVEL_IS_ENABLED(level) is true), whereas
+GUC_LOG_LEVEL_IS_VERBOSE(level) only matches level 2 and above.
+
+Placing GUC_LOG_DESTINATION in the verbose else branch leaves it at 0
+(GUC_LOG_TARGET_MEM) when guc_log_level=3D1 is paired with guc_log_target=
+=3D1 or
+2, silently ignoring NPK.  Gating it on GUC_LOG_LEVEL_IS_ENABLED(level)
+instead would cover non-verbose logging too.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217002505.9166=
-84-9-stuart.summers@intel.com?part=3D2
+84-9-stuart.summers@intel.com?part=3D4
