@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761D8606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E5F606A329
 	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BMv3lgu9
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HDKVGIPh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E742A10FD91;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E287F10FD79;
 	Thu, 17 Dec 2026 04:43:40 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D79D710FD72
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 192AC10F8E2
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797482613;
+ s=mimecast20190719; t=1797482601;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=EW/9q2wW2rdoHLhO9tqED6JZGNpSnOiM+dz02yroTsU=;
- b=BMv3lgu9aLB3s582pFSgOKRldxClGaN5O9+mExYrDr7i4G2C9hqKsPgsN0vQofi+1mom7U
- RWpxPPEGFtMfPRhU1FtEmMJ+cFLS5763HZjBF7K3CLgNZTGdSpp0XH8HHIAqlIKRrUmOfO
- Cwrc/YNow3Aw46izeUquJN7LWbM8RP4=
-Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
- [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=lxhZId24PFepW2rYHrNEhDWxV4gPS8IUwQxCrEqwwSQ=;
+ b=HDKVGIPh1EjcbkEmDpPPpHTn4Zz9UzVQow3owIzdP640ceMnxVlmz9CFelN3csTX0Saj9z
+ tAjM8b1n29yNzNl+Ysj29vI+qmy3astCgzz01KDp6pWBnzy27xQKu3KLIl6+MGOKIMl9Qc
+ X9HPflBWFsLWDuaUFnyg+yBBb0AU+vs=
+Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
+ [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-251-_9EuRTnDPHOd1ne9xu8Bnw-1; Thu, 17 Dec 2026 04:43:31 +0000
-X-MC-Unique: _9EuRTnDPHOd1ne9xu8Bnw-1
-X-Mimecast-MFC-AGG-ID: _9EuRTnDPHOd1ne9xu8Bnw_1797482610
-Received: by mail-lf1-f69.google.com with SMTP id
- 2adb3069b0e04-5c51a191402so94134e87.1
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:31 -0800 (PST)
+ us-mta-687-znyiVmZnNw2allbAEVTDTQ-1; Thu, 17 Dec 2026 04:43:19 +0000
+X-MC-Unique: znyiVmZnNw2allbAEVTDTQ-1
+X-Mimecast-MFC-AGG-ID: znyiVmZnNw2allbAEVTDTQ_1797482598
+Received: by mail-lf1-f70.google.com with SMTP id
+ 2adb3069b0e04-5c54a9849a6so128133e87.2
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797482610; x=1798087410;
+ d=1e100.net; s=20260707; t=1797482598; x=1798087398;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=EW/9q2wW2rdoHLhO9tqED6JZGNpSnOiM+dz02yroTsU=;
- b=0EX8yM/coeiQjrI9nGaqC2GHr7Iz2lwLnZ5bzVtcflEDsn0+/GVN8txtPyt9Tnbe2k
- lqx9nZFPojLvzAo+lhvJFHaqAOZhF8oppv/ZOI4aAEPDbstKZG7MF3mARt/KzGCzrG1C
- EomMBqMkbHmBk1ecppXTRqQpjDdHvnq/Acjmm8nLntP8w6fcmcE0AW0Bn+QKR04J9Pfq
- YQBub5dHtvN2M/qKTf9EoXcB4f04KSySUXEID7mb1UpMl953lWCEY9WAUUgnnAb853Gp
- eltA3Zyxeoej6a8zuRtsJvhJM/V4+1KyMbLBiwrE8uCqv4ptEf7sNKUsMUay2ZVt8I9M
- PIMA==
+ bh=lxhZId24PFepW2rYHrNEhDWxV4gPS8IUwQxCrEqwwSQ=;
+ b=CroglAShhvgYaLmil5V0sgapQwpCjCoHAvn82pOXVTKjU8V8GPHeVN3pj31IdAjp8N
+ mRyRAMRsRTxdEhfDXdcq9V/hOrqiZfS0OhYesEdo4PMOITnFkVccDeR8RYttJNTdLQZj
+ iwhqJsCnoMhg5JUUvqjHqpyw/jIgqgjikBjqYW/JAqZTs1Aup5hvgs+KklnbHgbMeBHu
+ yckHzojbplbsW+b68MABoZABT2oSjy0XldfZLozbdzjjFgVTvcHeIQCGYX3VwYGV2XTh
+ CeB92wZp8TkzP3rXTeeFu5kg1X0BKLObids/LhC8QnY4fcU8n0pV84waksoGf7fekLYi
+ Hykw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGeYC2DYO4f7Uuc77ApAfqxfVza6+tnPsU8wqz8Ll5XM2OZ/epkelnXE6RhPY/Vsu++moRzXjq2qw==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGQVwQkppuo5bDkfS1GmseNPBYp8FNf49h54dFUxq4e4Aybnmvu
- plbub8VBWuPsOcxnH3EtHNKHDgHqXyJV3yYlsff3/pkYTvbqUbvpd8x8uCqCplK71Y8SkiCvke1
- KxHhqzRYtVzzcY+0s0LHEkWUegjxmL0la3lb9QeHCWTHDIAqxn9tv1HMbqD+5FnvivZE=
-X-Gm-Gg: AZFdTZcs1mgUF1Qgl5evsmDWBvdwLkm6CAdKfXeFRP4oEQ1HcJkzvNQpmRA3nLt475A
- yyv8EVqaeoKFYjgjepgABcE78NVwr0kDc1D03cW1+Y+XA04GBIZ5zeukv4X+1xTcrimoqpfLoSL
- s1w/q60OgrSD+5ttEGkmIsMEetkfS9rzhF8lR7yrnRO63DD3eVPhVKcUfkKqzHvto5xCNhc7aiH
- ZYkny3VVXPuXAau0zgJ8jJDqVclSCoE2rq8ZnNOF6JrzR0xl0MNheQ4iGiZbwui0U4r4N0xqkAm
- VyOTJ7hka/BjOU56w0lGbqwF4Ma+xsTs+gVGS2Hu4gLEPGR+DSqqdPycXRGhj8jWX22fMgDR/QW
- GMqc4Hk9hikRRM+RjpHj8RwwShCiWCY0rMyWaz3C+vjCjMOeUn7LxnZX94zRIUFnDEWzIIsT+WQ
- OoVMPa
-X-Received: by 2002:a05:6512:2513:b0:5c5:4dd7:9433 with SMTP id
- 2adb3069b0e04-5c55af2da6emr149253e87.59.1797482609953; 
- Wed, 16 Dec 2026 20:43:29 -0800 (PST)
-X-Received: by 2002:a05:6512:2513:b0:5c5:4dd7:9433 with SMTP id
- 2adb3069b0e04-5c55af2da6emr149236e87.59.1797482609414; 
- Wed, 16 Dec 2026 20:43:29 -0800 (PST)
+ AL+hErGh9td2tH8qZm58A6YWwpMrwn6hguyJ/O3ogd5UPe6SKdb1OXirM9yaSZhlaBHup0pfnBRLm2qmvQ==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG0ZHE0HH1OnR3F5M1/UIjKnp5SzL/xpoE6ykmt/oU1MJV34bMu
+ XJMKrn8jIICNjup9av463oHm1JBwwsBLasVnH5d8dDqhqP4PZzOmxOnKeqEcdU5A+ZLcp486M4Q
+ VkuGamoPqg+hynBM7U4/EEpRTU67PqmB8JwjPUR9mYK+W4rhu7ckD4xiO0gq4t74XHOY=
+X-Gm-Gg: AZFdTZfq/Jmlas+bTB35UxLBY7WokDQtRSo5sYfCeoLUCyBzg0jg9XStAovFYOmMeaj
+ NPuEEbtbqRUtfIDtKMGT5CCN7JI4V4tb1MYQkJWFNQsdc28tGQCVNll45dYFqKF7LZaozIl2jBZ
+ W8gcGxjBNNKB0kTXMK4q9gPTWte+I1nlMfSlr3cfn9+RT0jvTppRqhB4p9lXfVEccZdM7N88PGv
+ rqpNFomo4dX0Exr7ld5ipFmrD0MteFhqSXpcwMQw8Xj3ADHnVMw2LBVnyrWa7/ze+LEIzhxJ2dS
+ yUxrHvrKb8YBfgGazrS+cpKNzy4nCOxrv7RosBubi5/eV8STeCKyADSi4T+lzWHwcaZ0vIRi8gW
+ ui4KeXYtMVLg/fNdZUU/Wc931pKAA3v569gYlJewNScNtjLJrpcu/G7FJ2NxV4zRVIBpH03iWPA
+ pG90Z4
+X-Received: by 2002:a05:6512:3a94:b0:5c5:1042:f2eb with SMTP id
+ 2adb3069b0e04-5c55aed0f12mr169211e87.38.1797482597951; 
+ Wed, 16 Dec 2026 20:43:17 -0800 (PST)
+X-Received: by 2002:a05:6512:3a94:b0:5c5:1042:f2eb with SMTP id
+ 2adb3069b0e04-5c55aed0f12mr169198e87.38.1797482597339; 
+ Wed, 16 Dec 2026 20:43:17 -0800 (PST)
 Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.27
+ 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 20:43:28 -0800 (PST)
+ Wed, 16 Dec 2026 20:43:16 -0800 (PST)
 From: mpenttil@redhat.com
 To: linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
@@ -82,18 +82,19 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
  Michal Hocko <mhocko@suse.com>, Lyude Paul <lyude@redhat.com>,
  Danilo Krummrich <dakr@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v19 17/19] drm/nouveau/dmem: commit migrate_to_ram() only
- after the copy is confirmed
-Date: Thu, 17 Dec 2026 06:42:06 +0200
-Message-ID: <20261217044208.3464597-18-mpenttil@redhat.com>
+ Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Marco Pagani <marpagan@redhat.com>
+Subject: [PATCH v19 13/19] lib/test_hmm: add a new testcase for the migrate on
+ fault
+Date: Thu, 17 Dec 2026 06:42:02 +0200
+Message-ID: <20261217044208.3464597-14-mpenttil@redhat.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217044208.3464597-1-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: QW3EbsgBAEqRAmNWQvkQQNIDDX_CE70iK0m4hwhSj1c_1797482610
+X-Mimecast-MFC-PROC-ID: 2uDIy5jjnWcgPy9LSMf5gd8TIp6OU5ekPRH9eZGB3Rs_1797482598
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -117,304 +118,730 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mika Penttilä <mpenttil@redhat.com>
 
-nouveau_dmem_migrate_to_ram() ignores the nouveau_fence_new() result,
-commits the migration with migrate_vma_pages() before the copy has
-completed, and then waits for the fence, ignoring a timeout. A failed
-fence allocation leaves the fence uninitialized, and a copy that doesn't
-complete in time leaves the process with a page that wasn't fully
-copied. And when the copy can't be queued, finalize maps the unwritten
-destination in place of the device private page, losing its data.
+Enhance the hmm test driver (lib/test_hmm) with a migrate on fault
+case: a single hmm_range_fault() walk with HMM_PFN_REQ_FAULT |
+HMM_PFN_REQ_MIGRATE faults in and collects the range, which is then
+migrated to device private memory and mapped into the dmirror page
+table. The selftest leaves the first two pages unwritten: page 0 (none)
+and page 1 (the zero page) are collected as holes, without faulting.
 
-Allocate the fence before queuing the copy, so that no allocation can
-fail once it runs, and don't queue a copy on a dead channel. If the copy
-can't be queued, free the destination, so that finalize restores the
-device private pte. Wait for the fence, up to its own timeout, and
-commit the migration only once the copy is confirmed: a fence signaled
-with an error, as a channel kill does, doesn't count. Otherwise abort
-it: finalize restores the device private pte with the data intact, and
-the fault returns SIGBUS. The destination page and its DMA mapping may
-still be in use by the copy engine, so they are leaked rather than
-freed: no completion signal can be relied on to free them, as a channel
-teardown signals pending fences without an error. The copy and its fence
-are queued under one hold of the channel lock, as TTM does, so nothing
-is pushed in between, and a killed channel is checked again under it;
-the destination is locked and DMA-mapped before. A fence that can't be
-emitted (a killed channel, or no ring space for a second) leaves the
-copy unconfirmed too. A copy that times out can be aborted again on a
-later fault, each time leaking its page; a GPU in that state needs a
-reset anyway. The early returns after allocating the src/dst arrays now
-free them too.
+A second ioctl, HMM_DMIRROR_MIGRATE_ON_FAULT_WRITE_TO_DEV, asks for
+write as well. With it a selftest migrates a buffer whose pages are all
+shared copy-on-write with a child after fork(), so each needs a write
+fault first: the faults run in one pass, and a single call migrates the
+whole buffer, which the snapshot confirms. Another alternates private
+pages with shared ones and, as a device would, faults again until it can
+write every page: no page reaches the device read-only, and every call
+makes progress.
 
-In testing on a GTX 1080 Ti (over 50 OpenCL runs with migrate on fault,
-and runs without), every copy completed within the wait; the abort path
-was never taken.
+If mmu_interval_read_retry() trips after migrate_vma_pages(), the
+dmirror mapping is skipped and the -EBUSY retry re-walks. Normally the
+trip comes from an unmap or zap: the migration ptes are gone,
+migrate_vma_finalize() releases the destination pages and the retry
+migrates again. Pages committed to device memory without a dmirror
+mapping (e.g. after a huge zero pmd split in migrate_vma_insert_page())
+are still consistent: the range is cleared from the dmirror page table
+before the copy, as our own MIGRATE invalidation is skipped, so no entry
+an earlier read stored can point at a freed source page, nor can a write
+through one be lost to the copy, and a real device would map them on its
+next fault. The selftest doesn't hit that case: the unwritten pages
+share a pmd with written ones, so there is no huge zero pmd.
 
-The leak is just a safety net in experimental code not meant for
-production. Even as such, with lots of testing, it has never been hit.
-If it ever becomes a problem, a later fix will be made, if feasible on
-this hardware.
+The verification read faults such pages in, as dmirror_read() does.
+do_fault_and_migrate() records itself as running the migration, so its
+own MIGRATE invalidation is skipped (see "lib/test_hmm: skip only a
+dmirror's own MIGRATE invalidations"). A fault its walk runs may meet a
+page another dmirror of the device moved to device memory meanwhile: its
+migrate_to_ram() would then run in the same task, and its invalidation
+be skipped as well. So the device keeps a list of its migrating
+dmirrors, and dmirror_devmem_fault() doesn't migrate while the task runs
+one of them: the walk then reports the page as the device's own.
 
-Fixes: c32287471077 ("gpu/drm/nouveau: enable THP support for GPU memory migration")
-Fixes: bfe69ef94aee ("nouveau: simplify nouveau_dmem_migrate_to_ram")
-Fixes: d9b719394a11 ("nouveau/dmem: refactor nouveau_dmem_fault_copy_one()")
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Leon Romanovsky <leonro@nvidia.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Balbir Singh <balbirs@nvidia.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Co-developed-by: Marco Pagani <marpagan@redhat.com>
+Signed-off-by: Marco Pagani <marpagan@redhat.com>
 Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_dmem.c | 175 +++++++++++++++++++++----
- 1 file changed, 149 insertions(+), 26 deletions(-)
+ lib/test_hmm.c                         | 250 ++++++++++++++++++++++--
+ lib/test_hmm_uapi.h                    |  22 ++-
+ tools/testing/selftests/mm/hmm-tests.c | 259 +++++++++++++++++++++++++
+ 3 files changed, 509 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nouveau/nouveau_dmem.c
-index ec6332d7d5b3..218e016475f0 100644
---- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
-@@ -95,8 +95,8 @@ struct nouveau_dmem_dma_info {
- };
+diff --git a/lib/test_hmm.c b/lib/test_hmm.c
+index 914dc212f53e..c25fc6ded0c0 100644
+--- a/lib/test_hmm.c
++++ b/lib/test_hmm.c
+@@ -36,6 +36,7 @@
+ #define DMIRROR_RANGE_FAULT_TIMEOUT	1000
+ #define DEVMEM_CHUNK_SIZE		(256 * 1024 * 1024U)
+ #define DEVMEM_CHUNKS_RESERVE		16
++#define PFNS_ARRAY_SIZE			64
  
  /*
-- * The fence for the copy is emitted after the lock is dropped, by
-- * nouveau_fence_new(): a TTM move queued in between only delays it.
-+ * Queues a copy under the lock. migrate_to_ram() holds the lock across its
-+ * copy and the fence emit instead, as TTM does (nouveau_dmem_copy_folio()).
-  */
- static int nouveau_dmem_copy(struct nouveau_drm *drm, u64 npages,
- 			     enum nouveau_aper dst_aper, u64 dst_addr,
-@@ -181,13 +181,73 @@ static void nouveau_dmem_fence_done(struct nouveau_fence **fence)
- 	}
+  * For device_private pages, dpage is just a dummy struct page
+@@ -95,6 +96,8 @@ struct dmirror {
+ 	__u64			flags;
+ 	/* Task running a migration for this dmirror, see invalidate */
+ 	struct task_struct		*migrating;
++	/* On the device's migrating list while it is (see dmirror_devmem_fault()) */
++	struct list_head		migrating_node;
+ 	/* One ioctl at a time: none runs during a migration of this dmirror */
+ 	struct mutex			ioctl_mutex;
+ };
+@@ -125,6 +128,7 @@ struct dmirror_device {
+ 	unsigned long		cfree;
+ 	struct page		*free_pages;
+ 	struct folio		*free_folios;
++	struct list_head	migrating;	/* dmirrors migrating now */
+ 	spinlock_t		lock;		/* protects the above */
+ };
+ 
+@@ -338,6 +342,40 @@ static void dmirror_do_update(struct dmirror *dmirror, unsigned long start,
+ 		xa_erase(&dmirror->pt, pfn);
  }
  
--static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
--				   struct folio *sfolio, struct folio *dfolio,
--				   struct nouveau_dmem_dma_info *dma_info)
-+/*
-+ * Wait for the copy fence, interrupt driven, up to the fence's own timeout,
-+ * and confirm the copy: a fence signaled with an error, as a channel kill
-+ * does to its pending fences, doesn't confirm it.
-+ *
-+ * Returns 0 on completion, -EBUSY on timeout, -EIO if the fence signaled
-+ * with an error. Consumes the fence reference.
-+ */
-+static int nouveau_dmem_fence_confirm(struct nouveau_fence **fence)
++/* Whether this task runs a migration for a dmirror of the device */
++static bool dmirror_device_migrating(struct dmirror_device *mdevice)
 +{
-+	int ret = nouveau_fence_wait(*fence, true, false);
++	struct dmirror *dmirror;
++	bool ret = false;
 +
-+	if (!ret && dma_fence_get_status(&(*fence)->base) < 0)
-+		ret = -EIO;
-+	nouveau_fence_unref(fence);
++	spin_lock(&mdevice->lock);
++	list_for_each_entry(dmirror, &mdevice->migrating, migrating_node) {
++		if (READ_ONCE(dmirror->migrating) == current) {
++			ret = true;
++			break;
++		}
++	}
++	spin_unlock(&mdevice->lock);
++	return ret;
++}
++
++/* Mark the migration this task runs for the dmirror (see the invalidate) */
++static void dmirror_migrate_begin(struct dmirror *dmirror)
++{
++	WRITE_ONCE(dmirror->migrating, current);
++	spin_lock(&dmirror->mdevice->lock);
++	list_add(&dmirror->migrating_node, &dmirror->mdevice->migrating);
++	spin_unlock(&dmirror->mdevice->lock);
++}
++
++static void dmirror_migrate_end(struct dmirror *dmirror)
++{
++	spin_lock(&dmirror->mdevice->lock);
++	list_del(&dmirror->migrating_node);
++	spin_unlock(&dmirror->mdevice->lock);
++	WRITE_ONCE(dmirror->migrating, NULL);
++}
++
+ static bool dmirror_interval_invalidate(struct mmu_interval_notifier *mni,
+ 				const struct mmu_notifier_range *range,
+ 				unsigned long cur_seq)
+@@ -1017,8 +1055,12 @@ static int dmirror_atomic_map(unsigned long addr, struct page *page,
+ 	return 0;
+ }
+ 
+-static int dmirror_migrate_finalize_and_map(struct migrate_vma *args,
+-					    struct dmirror *dmirror)
++/*
++ * Map the migrated pages into the device's page table. Caller must hold
++ * dmirror->mutex.
++ */
++static int __dmirror_migrate_map_locked(struct migrate_vma *args,
++					struct dmirror *dmirror)
+ {
+ 	unsigned long start = args->start;
+ 	unsigned long end = args->end;
+@@ -1028,9 +1070,6 @@ static int dmirror_migrate_finalize_and_map(struct migrate_vma *args,
+ 	const unsigned long start_pfn = start >> PAGE_SHIFT;
+ 	const unsigned long end_pfn = end >> PAGE_SHIFT;
+ 
+-	/* Map the migrated pages into the device's page tables. */
+-	mutex_lock(&dmirror->mutex);
+-
+ 	for (pfn = start_pfn; pfn < end_pfn; pfn++, src++, dst++) {
+ 		struct page *dpage;
+ 		void *entry;
+@@ -1059,17 +1098,27 @@ static int dmirror_migrate_finalize_and_map(struct migrate_vma *args,
+ 			if (*dst & MIGRATE_PFN_WRITE)
+ 				entry = xa_tag_pointer(entry, DPT_XA_TAG_WRITE);
+ 			entry = xa_store(&dmirror->pt, pfn + i, entry, GFP_ATOMIC);
+-			if (xa_is_err(entry)) {
+-				mutex_unlock(&dmirror->mutex);
++			if (xa_is_err(entry))
+ 				return xa_err(entry);
+-			}
+ 		}
+ 	}
+ 
+-	mutex_unlock(&dmirror->mutex);
+ 	return 0;
+ }
+ 
++static int dmirror_migrate_finalize_and_map(struct migrate_vma *args,
++					    struct dmirror *dmirror)
++{
++	int ret;
++
++	/* Map the migrated pages into the device's page tables. */
++	mutex_lock(&dmirror->mutex);
++	ret = __dmirror_migrate_map_locked(args, dmirror);
++	mutex_unlock(&dmirror->mutex);
 +
 +	return ret;
 +}
 +
-+/*
-+ * The copy could not be confirmed (no fence, timeout, or a fence signaled with
-+ * an error): don't migrate, so finalize restores the original ptes and the
-+ * source stays valid. The copy engine may still be writing the destination,
-+ * and there is no telling when it stops, so keep the destination folios: take
-+ * them out of dst[], so that migrate_vma_pages() doesn't migrate those entries
-+ * and finalize doesn't free them, and keep their allocation reference. The
-+ * caller skips the DMA unmap. Only the destination is written by the copy;
-+ * the source is restored and stays in use.
-+ *
-+ * This is rare: the copy didn't complete within the deadline. Leaking is the
-+ * safe choice then: the engine may still write the destination, and no
-+ * completion signal can be relied on to free it (a channel teardown signals
-+ * pending fences without an error, so a fence callback can't tell a completed
-+ * copy). The leaked destination stays allocated with its DMA mapping. A fence
-+ * that can't be emitted (a killed channel, or no ring space for a second)
-+ * leaves the copy unconfirmed too. A copy that times out, or whose fence
-+ * can't be emitted, can be aborted again on a later fault, each time leaking
-+ * its destination; a GPU in that state needs a reset anyway.
-+ *
-+ * The leak is just a safety net in experimental code not meant for
-+ * production. Even as such, with lots of testing, it has never been hit. If
-+ * it ever becomes a problem, a later fix will be made, if feasible on this
-+ * hardware.
-+ */
-+static void nouveau_dmem_migrate_abort(struct nouveau_drm *drm,
-+				       struct migrate_vma *args)
-+{
-+	unsigned long i;
-+
-+	for (i = 0; i < args->npages; i++) {
-+		struct page *dpage = migrate_pfn_to_page(args->dst[i]);
-+
-+		if (dpage) {
-+			folio_unlock(page_folio(dpage));
-+			args->dst[i] = 0;
-+		}
-+	}
-+	NV_ERROR_ONCE(drm, "svm: copy not confirmed, migration aborted\n");
-+}
-+
-+
-+/* Locks the destination and maps it for the copy, before the copy lock */
-+static int nouveau_dmem_map_folio(struct nouveau_drm *drm, struct folio *dfolio,
-+				  struct nouveau_dmem_dma_info *dma_info)
+ static int dmirror_exclusive(struct dmirror *dmirror,
+ 			     struct hmm_dmirror_cmd *cmd)
  {
- 	struct device *dev = drm->dev->dev;
- 	struct page *dpage = folio_page(dfolio, 0);
--	struct page *spage = folio_page(sfolio, 0);
+@@ -1342,7 +1391,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
  
- 	folio_lock(dfolio);
+ 	ret = 0;
+ 	mmap_read_lock(mm);
+-	WRITE_ONCE(dmirror->migrating, current);
++	dmirror_migrate_begin(dmirror);
+ 	for (addr = start; addr < end; addr = next) {
+ 		vma = vma_lookup(mm, addr);
+ 		if (!vma || !(vma->vm_flags & VM_READ)) {
+@@ -1371,7 +1420,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
+ 		dmirror_migrate_finalize_and_map(&args, dmirror);
+ 		migrate_vma_finalize(&args);
+ 	}
+-	WRITE_ONCE(dmirror->migrating, NULL);
++	dmirror_migrate_end(dmirror);
+ 	mmap_read_unlock(mm);
+ 	mmput(mm);
  
-@@ -196,28 +256,37 @@ static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
- 	dma_info->size = page_size(dpage);
- 	if (dma_mapping_error(dev, dma_info->dma_addr))
- 		return -EIO;
-+	return 0;
-+}
+@@ -1395,7 +1444,7 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
+ 	goto free_mem;
  
--	if (nouveau_dmem_copy(drm, folio_nr_pages(sfolio),
--			      NOUVEAU_APER_HOST, dma_info->dma_addr,
--			      NOUVEAU_APER_VRAM,
--			      nouveau_dmem_page_addr(spage))) {
--		dma_unmap_page(dev, dma_info->dma_addr, page_size(dpage),
--					DMA_BIDIRECTIONAL);
--		return -EIO;
--	}
-+/*
-+ * Queues the copy into a destination mapped by nouveau_dmem_map_folio(), with
-+ * drm->ttm.chan_lock held. migrate_to_ram() keeps the lock across the copy and
-+ * its fence, and unmaps the destination if this fails; teardown eviction
-+ * emits its fence later, as before.
-+ */
-+static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
-+				   struct folio *sfolio,
-+				   struct nouveau_dmem_dma_info *dma_info)
-+{
-+	struct page *spage = folio_page(sfolio, 0);
- 
--	return 0;
-+	return drm->dmem->migrate.copy_func(drm, folio_nr_pages(sfolio),
-+					    NOUVEAU_APER_HOST,
-+					    dma_info->dma_addr,
-+					    NOUVEAU_APER_VRAM,
-+					    nouveau_dmem_page_addr(spage));
+ out:
+-	WRITE_ONCE(dmirror->migrating, NULL);
++	dmirror_migrate_end(dmirror);
+ 	mmap_read_unlock(mm);
+ 	mmput(mm);
+ free_mem:
+@@ -1404,6 +1453,164 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
+ 	return ret;
  }
  
- static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
++static int do_fault_and_migrate(struct dmirror *dmirror, struct hmm_range *range)
++{
++	struct migrate_vma *migrate = range->migrate;
++	unsigned long timeout =
++		jiffies + msecs_to_jiffies(HMM_RANGE_DEFAULT_TIMEOUT);
++	int ret;
++
++	dmirror_migrate_begin(dmirror);
++	do {
++		range->notifier_seq = mmu_interval_read_begin(range->notifier);
++		/* Held for the whole migration, from the walk to finalize */
++		mmap_read_lock(dmirror->notifier.mm);
++
++		/* Fault-in pages for migration */
++		ret = hmm_range_fault(range);
++		if (ret)	/* nothing stays collected on error */
++			goto unlock;
++		migrate_hmm_range_setup(range);
++
++		/*
++		 * Our own MIGRATE invalidation is skipped: clear the range from
++		 * the page table before the copy, so that no write through it
++		 * is lost to the copy and no entry is left at a source page.
++		 */
++		mutex_lock(&dmirror->mutex);
++		dmirror_do_update(dmirror, range->start, range->end);
++		mutex_unlock(&dmirror->mutex);
++
++		pr_debug("Migrating from sys mem to device mem\n");
++
++		dmirror_migrate_alloc_and_copy(migrate, dmirror);
++		migrate_vma_pages(migrate);
++
++		mutex_lock(&dmirror->mutex);
++		if (mmu_interval_read_retry(&dmirror->notifier,
++					    range->notifier_seq))
++			ret = -EBUSY;
++		else
++			ret = __dmirror_migrate_map_locked(migrate, dmirror);
++		mutex_unlock(&dmirror->mutex);
++
++		migrate_vma_finalize(migrate);
++unlock:
++		mmap_read_unlock(dmirror->notifier.mm);
++	} while (ret == -EBUSY && !time_after(jiffies, timeout));
++	dmirror_migrate_end(dmirror);
++
++	return ret;
++}
++
++static int dmirror_fault_and_migrate_to_device(struct dmirror *dmirror,
++					       struct hmm_dmirror_cmd *cmd,
++					       bool write)
++{
++	unsigned long start, size, end, next;
++	unsigned long *src_pfns, *dst_pfns;
++	struct migrate_vma migrate = { 0 };
++	struct hmm_range range = { 0 };
++	struct dmirror_bounce bounce;
++	int ret = 0;
++
++	/* Whole range */
++	start = cmd->addr;
++	size = cmd->npages << PAGE_SHIFT;
++	end = start + size;
++	if (end < start)
++		return -EINVAL;
++
++	if (!mmget_not_zero(dmirror->notifier.mm)) {
++		ret = -EINVAL;
++		goto out;
++	}
++
++	src_pfns = kvzalloc_objs(*src_pfns, PFNS_ARRAY_SIZE,
++				 GFP_KERNEL | __GFP_NOFAIL);
++	dst_pfns = kvzalloc_objs(*dst_pfns, PFNS_ARRAY_SIZE,
++				 GFP_KERNEL | __GFP_NOFAIL);
++
++	migrate.pgmap_owner = dmirror->mdevice;
++	migrate.src = src_pfns;
++	migrate.dst = dst_pfns;
++	migrate.flags = MIGRATE_VMA_SELECT_SYSTEM;
++
++	range.migrate = &migrate;
++	range.hmm_pfns = src_pfns;
++	range.pfn_flags_mask = 0;
++	range.default_flags = HMM_PFN_REQ_FAULT | HMM_PFN_REQ_MIGRATE;
++	if (write)
++		range.default_flags |= HMM_PFN_REQ_WRITE;
++	range.dev_private_owner = dmirror->mdevice;
++	range.notifier = &dmirror->notifier;
++
++	/*
++	 * A walk faults ahead within one pte table, before collecting in it
++	 * (hmm_migrate_fault_ahead()): keep each call within one pmd, so that
++	 * it migrates its whole range. A range must lie in one vma, else
++	 * -ERANGE.
++	 */
++	for (next = start; next < end; next = range.end) {
++		range.start = next;
++		range.end = next + min_t(unsigned long,
++					 pte_table_clamped_end(next, end) - next,
++					 PFNS_ARRAY_SIZE << PAGE_SHIFT);
++
++		pr_debug("Fault and migrate range start:%#lx end:%#lx\n",
++			 range.start, range.end);
++
++		ret = do_fault_and_migrate(dmirror, &range);
++		if (ret)
++			goto out_mmput;
++	}
++
++	/*
++	 * Return the migrated data for verification.
++	 * Only for pages in device zone
++	 */
++	ret = dmirror_bounce_init(&bounce, start, size);
++	if (ret)
++		goto out_mmput;
++
++	next = start;
++	while (1) {
++		mutex_lock(&dmirror->mutex);
++		ret = dmirror_do_read(dmirror, next, end, &bounce);
++		mutex_unlock(&dmirror->mutex);
++		if (ret != -ENOENT)
++			break;
++
++		/*
++		 * Committed to device memory but not mapped after a read_retry
++		 * trip in do_fault_and_migrate(): fault it in, as a device would.
++		 * Repeated invalidations could keep the range unmapped: a fatal
++		 * signal ends the read.
++		 */
++		if (fatal_signal_pending(current)) {
++			ret = -EINTR;
++			break;
++		}
++		next = start + (bounce.cpages << PAGE_SHIFT);
++		ret = dmirror_fault(dmirror, next, end, false);
++		if (ret)
++			break;
++	}
++	if (ret == 0 &&
++	    copy_to_user(u64_to_user_ptr(cmd->ptr), bounce.ptr, bounce.size))
++		ret = -EFAULT;
++
++	cmd->cpages = bounce.cpages;
++	dmirror_bounce_fini(&bounce);
++
++out_mmput:
++	kvfree(src_pfns);
++	kvfree(dst_pfns);
++	mmput(dmirror->notifier.mm);
++out:
++	return ret;
++}
++
+ static void dmirror_mkentry(struct dmirror *dmirror, struct hmm_range *range,
+ 			    unsigned char *perm, unsigned long entry)
  {
- 	struct nouveau_drm *drm = page_to_drm(vmf->page);
- 	struct nouveau_dmem *dmem = drm->dmem;
--	struct nouveau_fence *fence;
-+	struct nouveau_fence *fence = NULL;
- 	struct nouveau_svmm *svmm;
- 	struct page *dpage;
- 	vm_fault_t ret = 0;
--	int err;
-+	int err, fret = 0;
- 	struct migrate_vma args = {
- 		.vma		= vmf->vma,
- 		.pgmap_owner	= drm->dev,
-@@ -262,10 +331,24 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
- 	 * than just one page on CPU fault. When such fault happens it is very
- 	 * likely that more surrounding page will CPU fault too.
- 	 */
--	if (migrate_vma_setup(&args) < 0)
--		return VM_FAULT_SIGBUS;
-+	if (migrate_vma_setup(&args) < 0) {
-+		ret = VM_FAULT_SIGBUS;
-+		goto err;
-+	}
- 	if (!args.cpages)
--		return 0;
-+		goto done;
-+
-+	/* Don't queue a copy on a dead channel: it could only be aborted */
-+	if (atomic_read(&dmem->migrate.chan->killed)) {
-+		ret = VM_FAULT_SIGBUS;
-+		goto done;
-+	}
-+
-+	/* Allocated before the copy is queued: no allocation can fail after */
-+	if (nouveau_fence_create(&fence, dmem->migrate.chan)) {
-+		ret = VM_FAULT_OOM;
-+		goto done;
-+	}
+@@ -1673,6 +1880,14 @@ static long dmirror_fops_unlocked_ioctl(struct file *filp,
+ 		ret = dmirror_migrate_to_device(dmirror, &cmd);
+ 		break;
  
- 	if (order)
- 		dpage = folio_page(vma_alloc_folio(GFP_HIGHUSER | __GFP_ZERO,
-@@ -274,6 +357,7 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
- 		dpage = alloc_page_vma(GFP_HIGHUSER | __GFP_ZERO, vmf->vma,
- 					vmf->address);
- 	if (!dpage) {
-+		kfree(fence);	/* not emitted: not yet a dma_fence */
- 		ret = VM_FAULT_OOM;
- 		goto done;
- 	}
-@@ -286,18 +370,52 @@ static vm_fault_t nouveau_dmem_migrate_to_ram(struct vm_fault *vmf)
- 	svmm = folio_zone_device_data(sfolio);
- 	mutex_lock(&svmm->mutex);
- 	nouveau_svmm_invalidate(svmm, args.start, args.end);
--	err = nouveau_dmem_copy_folio(drm, sfolio, dfolio, &dma_info);
-+	err = nouveau_dmem_map_folio(drm, dfolio, &dma_info);
-+	if (!err) {
-+		/* Held across copy and fence: nothing is pushed in between */
-+		mutex_lock(&drm->ttm.chan_lock);
-+		/* Killed meanwhile: checked again under the lock */
-+		err = atomic_read(&dmem->migrate.chan->killed) ? -EIO :
-+		      nouveau_dmem_copy_folio(drm, sfolio, &dma_info);
-+		if (err) {
-+			mutex_unlock(&drm->ttm.chan_lock);
-+			dma_unmap_page(drm->dev->dev, dma_info.dma_addr,
-+				       dma_info.size, DMA_BIDIRECTIONAL);
++	case HMM_DMIRROR_MIGRATE_ON_FAULT_TO_DEV:
++		ret = dmirror_fault_and_migrate_to_device(dmirror, &cmd, false);
++		break;
++
++	case HMM_DMIRROR_MIGRATE_ON_FAULT_WRITE_TO_DEV:
++		ret = dmirror_fault_and_migrate_to_device(dmirror, &cmd, true);
++		break;
++
+ 	case HMM_DMIRROR_MIGRATE_TO_SYS:
+ 		ret = dmirror_migrate_to_system(dmirror, &cmd);
+ 		break;
+@@ -1795,6 +2010,16 @@ static vm_fault_t dmirror_devmem_fault(struct vm_fault *vmf)
+ 	rpage = folio_zone_device_data(page_folio(vmf->page));
+ 	dmirror = rpage->zone_device_data;
+ 
++	/*
++	 * A fault run by this task's own migrating walk (the page moved to
++	 * device memory meanwhile, e.g. by another dmirror of the device):
++	 * don't migrate it, its invalidation would be skipped as this task's
++	 * own (see dmirror_interval_invalidate()). The walk then reports the
++	 * page as the device's own.
++	 */
++	if (dmirror_device_migrating(dmirror->mdevice))
++		return 0;
++
+ 	/* FIXME demonstrate how we can adjust migrate range */
+ 	order = folio_order(page_folio(vmf->page));
+ 	nr = 1 << order;
+@@ -1913,6 +2138,7 @@ static int dmirror_device_init(struct dmirror_device *mdevice, int id)
+ 	dev = MKDEV(MAJOR(dmirror_dev), id);
+ 	mutex_init(&mdevice->devmem_lock);
+ 	spin_lock_init(&mdevice->lock);
++	INIT_LIST_HEAD(&mdevice->migrating);
+ 
+ 	cdev_init(&mdevice->cdevice, &dmirror_fops);
+ 	mdevice->cdevice.owner = THIS_MODULE;
+diff --git a/lib/test_hmm_uapi.h b/lib/test_hmm_uapi.h
+index ea9b0ec404fb..bd9fe0361285 100644
+--- a/lib/test_hmm_uapi.h
++++ b/lib/test_hmm_uapi.h
+@@ -29,16 +29,18 @@ struct hmm_dmirror_cmd {
+ };
+ 
+ /* Expose the address space of the calling process through hmm device file */
+-#define HMM_DMIRROR_READ		_IOWR('H', 0x00, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_WRITE		_IOWR('H', 0x01, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_MIGRATE_TO_DEV	_IOWR('H', 0x02, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_MIGRATE_TO_SYS	_IOWR('H', 0x03, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_SNAPSHOT		_IOWR('H', 0x04, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_EXCLUSIVE		_IOWR('H', 0x05, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_CHECK_EXCLUSIVE	_IOWR('H', 0x06, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_RELEASE		_IOWR('H', 0x07, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_FLAGS		_IOWR('H', 0x08, struct hmm_dmirror_cmd)
+-#define HMM_DMIRROR_READ_UNLOCKED	_IOWR('H', 0x09, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_READ			_IOWR('H', 0x00, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_WRITE			_IOWR('H', 0x01, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_MIGRATE_TO_DEV		_IOWR('H', 0x02, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_MIGRATE_TO_SYS		_IOWR('H', 0x03, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_SNAPSHOT			_IOWR('H', 0x04, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_EXCLUSIVE			_IOWR('H', 0x05, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_CHECK_EXCLUSIVE		_IOWR('H', 0x06, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_RELEASE			_IOWR('H', 0x07, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_FLAGS			_IOWR('H', 0x08, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_READ_UNLOCKED		_IOWR('H', 0x09, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_MIGRATE_ON_FAULT_TO_DEV	_IOWR('H', 0x0a, struct hmm_dmirror_cmd)
++#define HMM_DMIRROR_MIGRATE_ON_FAULT_WRITE_TO_DEV _IOWR('H', 0x0b, struct hmm_dmirror_cmd)
+ 
+ #define HMM_DMIRROR_FLAG_FAIL_ALLOC	(1ULL << 0)
+ 
+diff --git a/tools/testing/selftests/mm/hmm-tests.c b/tools/testing/selftests/mm/hmm-tests.c
+index 6f2b1950376e..4615557247be 100644
+--- a/tools/testing/selftests/mm/hmm-tests.c
++++ b/tools/testing/selftests/mm/hmm-tests.c
+@@ -333,6 +333,13 @@ static int hmm_migrate_sys_to_dev(int fd,
+ 	return hmm_dmirror_cmd(fd, HMM_DMIRROR_MIGRATE_TO_DEV, buffer, npages);
+ }
+ 
++static int hmm_migrate_on_fault_sys_to_dev(int fd,
++					   struct hmm_buffer *buffer,
++					   unsigned long npages)
++{
++	return hmm_dmirror_cmd(fd, HMM_DMIRROR_MIGRATE_ON_FAULT_TO_DEV, buffer, npages);
++}
++
+ static int hmm_migrate_dev_to_sys(int fd,
+ 				   struct hmm_buffer *buffer,
+ 				   unsigned long npages)
+@@ -937,6 +944,258 @@ TEST_F(hmm, migrate)
+ 	hmm_buffer_free(buffer);
+ }
+ 
++
++/*
++ * Fault and migrate anonymous memory to device private memory.
++ */
++TEST_F(hmm, migrate_on_fault)
++{
++	struct hmm_buffer *buffer;
++	unsigned long npages;
++	unsigned long size;
++	unsigned long i;
++	unsigned char *m;
++	unsigned char prot;
++	int *ptr;
++	int ret;
++	int val;
++
++	npages = ALIGN(HMM_BUFFER_SIZE, self->page_size) >> self->page_shift;
++	ASSERT_NE(npages, 0);
++	size = npages << self->page_shift;
++
++	buffer = hmm_buffer_alloc(size, size,
++				  PROT_READ | PROT_WRITE,
++				  MAP_PRIVATE | MAP_ANONYMOUS, -1);
++	ASSERT_NE(buffer, NULL);
++
++	/* No THP, which would populate the first two pages too */
++	ret = madvise(buffer->ptr, size, MADV_NOHUGEPAGE);
++	ASSERT_EQ(ret, 0);
++
++	/*
++	 * Initialize buffer in system memory but leave the first two pages
++	 * zero: page 0 stays pte_none and page 1 is mapped to the zero page.
++	 * Both are collected as holes and filled with device memory, without
++	 * being faulted in first.
++	 */
++	i = 2 * self->page_size / sizeof(*ptr);
++	for (ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++		ptr[i] = i;
++
++	val = *(int *)(buffer->ptr + self->page_size);
++	ASSERT_EQ(val, 0);
++
++	/* Fault and migrate memory to device. */
++	ret = hmm_migrate_on_fault_sys_to_dev(self->fd, buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++
++	/* Check what the device read. */
++	for (i = 0, ptr = buffer->mirror; i < 2 * self->page_size / sizeof(*ptr); ++i)
++		ASSERT_EQ(ptr[i], 0);
++	for (; i < size / sizeof(*ptr); ++i)
++		ASSERT_EQ(ptr[i], i);
++
++	/* Check the pages were migrated to this device, not just read. */
++	ret = hmm_dmirror_cmd(self->fd, HMM_DMIRROR_SNAPSHOT, buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++	prot = hmm_is_coherent_type(variant->device_number) ?
++	       HMM_DMIRROR_PROT_DEV_COHERENT_LOCAL :
++	       HMM_DMIRROR_PROT_DEV_PRIVATE_LOCAL;
++	m = buffer->mirror;
++	for (i = 0; i < npages; ++i)
++		ASSERT_EQ(m[i] & 0xF0, prot);
++
++	hmm_buffer_free(buffer);
++}
++
++/*
++ * Fault for write and migrate anonymous memory that is shared copy-on-write
++ * with a child after fork(): every page needs a write fault first. The faults
++ * run in one pass, so a single call migrates the whole buffer.
++ */
++TEST_F(hmm, migrate_on_fault_cow)
++{
++	struct hmm_buffer *buffer;
++	unsigned long npages;
++	unsigned long size;
++	unsigned long i;
++	unsigned char *m;
++	unsigned char prot;
++	int pipefd[2];
++	char c = 0;
++	pid_t pid;
++	int *ptr;
++	int ret;
++
++	npages = ALIGN(HMM_BUFFER_SIZE, self->page_size) >> self->page_shift;
++	ASSERT_NE(npages, 0);
++	size = npages << self->page_shift;
++
++	buffer = hmm_buffer_alloc(size, size,
++				  PROT_READ | PROT_WRITE,
++				  MAP_PRIVATE | MAP_ANONYMOUS, -1);
++	ASSERT_NE(buffer, NULL);
++
++	/* Keep the copy-on-write sharing per pte */
++	ret = madvise(buffer->ptr, size, MADV_NOHUGEPAGE);
++	ASSERT_EQ(ret, 0);
++
++	for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++		ptr[i] = i;
++
++	ASSERT_EQ(pipe(pipefd), 0);
++	pid = fork();
++	ASSERT_NE(pid, -1);
++	if (pid == 0) {
++		/* EOF, not a hang, if the parent fails before writing */
++		close(pipefd[1]);
++		/* Nor keep the device open after the parent's teardown */
++		close(self->fd);
++		/* Keep the pages shared until the parent has migrated them */
++		if (read(pipefd[0], &c, 1) != 1)
++			_exit(1);
++		/* The child still has its own copy */
++		for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++			if (ptr[i] != i)
++				_exit(2);
++		_exit(0);
++	}
++
++	close(pipefd[0]);
++
++	/* One call breaks the sharing of every page and migrates it */
++	ret = hmm_dmirror_cmd(self->fd, HMM_DMIRROR_MIGRATE_ON_FAULT_WRITE_TO_DEV,
++			      buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++
++	/* Check what the device read. */
++	for (i = 0, ptr = buffer->mirror; i < size / sizeof(*ptr); ++i)
++		ASSERT_EQ(ptr[i], i);
++
++	/* All of it was migrated to this device, none mapped in place. */
++	ret = hmm_dmirror_cmd(self->fd, HMM_DMIRROR_SNAPSHOT, buffer, npages);
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(buffer->cpages, npages);
++	prot = hmm_is_coherent_type(variant->device_number) ?
++	       HMM_DMIRROR_PROT_DEV_COHERENT_LOCAL :
++	       HMM_DMIRROR_PROT_DEV_PRIVATE_LOCAL;
++	m = buffer->mirror;
++	for (i = 0; i < npages; ++i)
++		ASSERT_EQ(m[i] & 0xF0, prot);
++
++	ASSERT_EQ(write(pipefd[1], &c, 1), 1);
++	ASSERT_EQ(waitpid(pid, &ret, 0), pid);
++	ASSERT_EQ(WIFEXITED(ret), 1);
++	ASSERT_EQ(WEXITSTATUS(ret), 0);
++
++	close(pipefd[1]);
++	hmm_buffer_free(buffer);
++}
++
++/*
++ * Fault for write and migrate pages alternating between private ones and ones
++ * shared copy-on-write with a child. As a device would, fault again until it
++ * can write every page: a write migration never moves a page to the device
++ * read-only, which would take the child's page along, and every call makes
++ * progress. A walk faults the shared pages of a pte table before collecting
++ * anything in it; one past collected entries, in an earlier pte table, takes
++ * another call.
++ */
++TEST_F(hmm, migrate_on_fault_cow_mixed)
++{
++	struct hmm_buffer *buffer;
++	unsigned long npages = 8;
++	unsigned long calls;
++	unsigned long nwrite;
++	unsigned long size;
++	unsigned long i;
++	unsigned char *m;
++	unsigned char prot;
++	int pipefd[2];
++	char c = 0;
++	pid_t pid;
++	int *ptr;
++	int ret;
++
++	size = npages << self->page_shift;
++
++	buffer = hmm_buffer_alloc(size, size,
++				  PROT_READ | PROT_WRITE,
++				  MAP_PRIVATE | MAP_ANONYMOUS, -1);
++	ASSERT_NE(buffer, NULL);
++
++	/* Keep the copy-on-write sharing per pte */
++	ret = madvise(buffer->ptr, size, MADV_NOHUGEPAGE);
++	ASSERT_EQ(ret, 0);
++
++	for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++		ptr[i] = i;
++
++	ASSERT_EQ(pipe(pipefd), 0);
++	pid = fork();
++	ASSERT_NE(pid, -1);
++	if (pid == 0) {
++		close(pipefd[1]);	/* see migrate_on_fault_cow */
++		close(self->fd);
++		if (read(pipefd[0], &c, 1) != 1)
++			_exit(1);
++		/* The child still has its own copy */
++		for (i = 0, ptr = buffer->ptr; i < size / sizeof(*ptr); ++i)
++			if (ptr[i] != i)
++				_exit(2);
++		_exit(0);
++	}
++
++	close(pipefd[0]);
++
++	/* The parent's even pages are private again, the odd ones stay shared */
++	for (i = 0; i < npages; i += 2) {
++		ptr = (int *)((char *)buffer->ptr + (i << self->page_shift));
++		*ptr = (i << self->page_shift) / sizeof(*ptr);
++	}
++
++	prot = hmm_is_coherent_type(variant->device_number) ?
++	       HMM_DMIRROR_PROT_DEV_COHERENT_LOCAL :
++	       HMM_DMIRROR_PROT_DEV_PRIVATE_LOCAL;
++
++	for (calls = 0, nwrite = 0; nwrite < npages && calls < npages; calls++) {
++		ret = hmm_dmirror_cmd(self->fd,
++				      HMM_DMIRROR_MIGRATE_ON_FAULT_WRITE_TO_DEV,
++				      buffer, npages);
++		ASSERT_EQ(ret, 0);
++		for (i = 0, ptr = buffer->mirror; i < size / sizeof(*ptr); ++i)
++			ASSERT_EQ(ptr[i], i);
++
++		ret = hmm_dmirror_cmd(self->fd, HMM_DMIRROR_SNAPSHOT, buffer,
++				      npages);
++		ASSERT_EQ(ret, 0);
++		for (i = 0, nwrite = 0, m = buffer->mirror; i < npages; ++i) {
++			if (m[i] & HMM_DMIRROR_PROT_WRITE)
++				nwrite++;
++			else
++				/* Not writable: then not on the device either */
++				ASSERT_NE(m[i] & 0xF0, prot);
 +		}
 +	}
- 	mutex_unlock(&svmm->mutex);
- 	if (err) {
-+		kfree(fence);	/* not emitted */
-+		/*
-+		 * Nothing was copied: free the destination, so that finalize
-+		 * restores the device private pte instead of mapping it.
-+		 */
-+		folio_unlock(dfolio);
-+		args.dst[0] = 0;
-+		folio_put(dfolio);
- 		ret = VM_FAULT_SIGBUS;
- 		goto done;
- 	}
- 
--	nouveau_fence_new(&fence, dmem->migrate.chan);
-+	/*
-+	 * Commit the migration only once the copy is confirmed. Without a
-+	 * fence the copy can't be confirmed: treat it as failed.
-+	 */
-+	fret = nouveau_fence_emit(fence);
-+	mutex_unlock(&drm->ttm.chan_lock);
-+	if (fret)
-+		nouveau_fence_unref(&fence);
-+	if (!fret)
-+		fret = nouveau_dmem_fence_confirm(&fence);
-+	if (fret) {
-+		/* finalize restores the device private pte, data intact */
-+		nouveau_dmem_migrate_abort(drm, &args);
-+		ret = VM_FAULT_SIGBUS;
-+	} else {
-+		dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
-+			       DMA_BIDIRECTIONAL);
-+	}
- 	migrate_vma_pages(&args);
--	nouveau_dmem_fence_done(&fence);
--	dma_unmap_page(drm->dev->dev, dma_info.dma_addr, dma_info.size,
--				DMA_BIDIRECTIONAL);
- done:
- 	migrate_vma_finalize(&args);
- err:
-@@ -550,10 +668,15 @@ nouveau_dmem_evict_chunk(struct nouveau_dmem_chunk *chunk)
- 			}
- 
- 			dst_pfns[i] = migrate_pfn(page_to_pfn(dpage));
-+			if (nouveau_dmem_map_folio(chunk->drm,
-+						   page_folio(dpage),
-+						   &dma_info[i]))
-+				continue;
-+			mutex_lock(&chunk->drm->ttm.chan_lock);
- 			nouveau_dmem_copy_folio(chunk->drm,
- 				page_folio(migrate_pfn_to_page(src_pfns[i])),
--				page_folio(dpage),
- 				&dma_info[i]);
-+			mutex_unlock(&chunk->drm->ttm.chan_lock);
- 		}
- 	}
- 
++	ASSERT_EQ(nwrite, npages);
++
++	/* All of it ended up on this device */
++	for (i = 0, m = buffer->mirror; i < npages; ++i)
++		ASSERT_EQ(m[i] & 0xF0, prot);
++
++	ASSERT_EQ(write(pipefd[1], &c, 1), 1);
++	ASSERT_EQ(waitpid(pid, &ret, 0), pid);
++	ASSERT_EQ(WIFEXITED(ret), 1);
++	ASSERT_EQ(WEXITSTATUS(ret), 0);
++
++	close(pipefd[1]);
++	hmm_buffer_free(buffer);
++}
++
+ /*
+  * A second open of the device is a second mirror. After reading device
+  * private pages migrated by the first one, it must not keep their backing
 -- 
 2.55.0
 
