@@ -2,28 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03342606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 02:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2BA9606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 02:45:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MekjzkBb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE91210E32D;
-	Thu, 17 Dec 2026 02:44:17 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EF48D10E2A1;
- Thu, 17 Dec 2026 02:44:16 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id B47A710E2A1;
+	Thu, 17 Dec 2026 02:45:48 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1BAFE10E2A1
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 02:45:43 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 41B1F6186E;
+ Thu, 17 Dec 2026 02:45:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBB61F01565;
+ Thu, 17 Dec 2026 02:45:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797475542;
+ bh=wgeE6BTRGtYjDC+KV8sbP0UKFzRXFh/JTvvRjKBz0v4=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=MekjzkBbhDXzJpSRhVejuhL8LHdyz96vLqWeofAWPLbe4rBvJtNSWJtbplrPLXyfV
+ 1G3qrPIB6L5FIa7U+n9YWlCA5w24Rb1EMmIiRAUdCdDylqzNHtSgfn186unmqmEAaa
+ LETNRWgColFJd11QUlwlbzB+3DelRwKpNp38O2B+lzxV4qTWtXrZodH7IF7pMd1yvu
+ YPjnZJ+CoPPh+MyHfSPap6mPEq6gfSRoXqVhPJP0mG8mAJ7Ku9clMxriQ615iCizf9
+ wDLJJSkUwjeG1YsEQ7nnSMuVVCGqDbzAGQF7OAuQwFwZWhTZV+WNk1nXD4JZJ4Yn5e
+ jwTUn4FYrh5zQ==
+Message-ID: <sashiko-outbox-274376@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10] drm/xe/hw_engine_group: Fix resume racing a pending
+ suspend
+To: "Bommu Krishnaiah" <krishnaiah.bommu@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261217023948.1647421-1-krishnaiah.bommu@intel.com>
+References: <20261217023948.1647421-1-krishnaiah.bommu@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe=3A_Only_disable_mu?=
- =?utf-8?q?lti-queue_in_GuC_if_the_hardware_supports_it?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Shuicheng Lin" <shuicheng.lin@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 02:44:16 -0000
-Message-ID: <179747545697.16609.26663937629514072@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261217020257.3915094-2-shuicheng.lin@intel.com>
-In-Reply-To: <20261217020257.3915094-2-shuicheng.lin@intel.com>
+Date: Thu, 17 Dec 2026 02:45:40 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,73 +49,148 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/xe: guc_exec_queue_init() wedges queues without ref or
+  mode/FLR check
+- [High] drm/xe: non-sleeping busy-loop in
+  guc_exec_queue_wait_suspend_done() on VF
+--
 
-Series: drm/xe: Only disable multi-queue in GuC if the hardware supports it
-URL   : https://patchwork.freedesktop.org/series/181913/
-State : warning
+commit 6c9ccaae40404b657da63f8b4114f14e49ab441d
+Author: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
 
-== Summary ==
+drm/xe/hw_engine_group: Fix resume racing a pending suspend
 
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-f56d643d727e9ff0d3bb67916b2e0ac33290c04c
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit d28000de85ed46bf68d49fdbda6a1ffa29315791
-Author: Shuicheng Lin <shuicheng.lin@intel.com>
-Date:   Wed Dec 16 18:02:54 2026 -0800
+This commit removes xe_guc_read_stopped() from the suspend wait
+condition, cancels pending SUSPEND and RESUME messages when stopping an
+exec queue, and marks queues wedged when initialized while the device is
+wedged or woken during a no-reset wedge.
 
-    drm/xe: Only disable multi-queue in GuC if the hardware supports it
-    
-    When multi-queue is disabled via configfs, the multi-queue disable
-    feature KLV is sent to every primary GT. Only GuC builds for multi-queue
-    capable hardware know this KLV. Other builds without the "ignore
-    unsupported KLV" behaviour (e.g. NVL-S) reject it and the load fails:
-    
-      xe 0000:00:02.0: [drm] Tile0: GT0: Using GuC firmware from xe/nvl_guc_70.bin version 70.83.0
-      xe 0000:00:02.0: [drm] *ERROR* SIGID=104 (-EINVAL) Tile0: GT0: GUC: Load failed, GUC_STATUS=0x80007534, time = 10ms, freq = 3100MHz (req 3100MHz)
-      xe 0000:00:02.0: [drm] *ERROR* Tile0: GT0: load failed: status: Reset = 0, BootROM = 0x1A, UKernel = 0x75, MIA = 0x00, Auth = 0x02
-      xe 0000:00:02.0: [drm] *ERROR* Tile0: GT0: illegal workaround KLV data
-      xe 0000:00:02.0: [drm] *ERROR* SIGID=101 FATAL (-EINVAL) PROBE: driver loading failed for device 'd740'
-    
-    Commit 9b15a94a0d44 ("drm/xe/guc: Don't send the multi-queue disable KLV
-    to the media GT") only skipped the media GT, but the primary GT on NVL-S
-    has the same problem.
-    
-    The KLV must only be sent if the hardware supports multi-queue, but that
-    information is lost because disabling multi-queue clears
-    multi_queue_engine_class_mask. Keep the mask as the hardware capability
-    and track the disabled state in a separate flag, which
-    xe_gt_supports_multi_queue() and xe_gt_has_multi_queue() check. Only tell
-    the GuC, via the KLV or GUC_CTL_DISABLE_MULTI_QUEUE, if multi-queue is
-    supported but disabled. This also covers the media GT, so drop the main
-    GT check.
-    
-    Fixes: 73c5a253068e ("drm/xe/configfs: Add enable_multi_queue attribute")
-    Suggested-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-    Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
-    Cc: Matthew Brost <matthew.brost@intel.com>
-    Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-    Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
-+ /mt/dim checkpatch 800b8d4df8f4cdc8de3189daabe4cd8789a13b4e drm-intel
-d28000de85ed drm/xe: Only disable multi-queue in GuC if the hardware supports it
--:15: WARNING:COMMIT_LOG_LONG_LINE: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
-#15: 
-  xe 0000:00:02.0: [drm] Tile0: GT0: Using GuC firmware from xe/nvl_guc_70.bin version 70.83.0
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/4084
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/5790
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9358
 
-total: 0 errors, 1 warnings, 0 checks, 116 lines checked
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index 2eb2e9ca34641..57ac9b52fbab6 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
 
+[ ... ]
 
+> @@ -2221,6 +2225,9 @@ static int guc_exec_queue_init(struct xe_exec_queue=
+ *q)
+>  	mutex_lock(&guc->submission_state.lock);
+>  	if (xe_guc_read_stopped(guc) || vf_recovery(guc))
+>  		xe_sched_stop(sched);
+> +	/* Wedging has already walked the queues, so it would never wedge this =
+one */
+> +	if (xe_wedged(guc_to_xe(guc)))
+> +		set_exec_queue_wedged(q);
+>  	publish_guc_id(guc, q);
+>  	mutex_unlock(&guc->submission_state.lock);
+
+[Severity: High]
+Can setting EXEC_QUEUE_STATE_WEDGED here cause a refcount underflow and
+use-after-free in guc_submit_fini()?
+
+xe_guc_submit_wedge() pairs EXEC_QUEUE_STATE_WEDGED with one
+xe_exec_queue_get_unless_zero() per xarray slot, and guc_submit_fini()
+drops a reference for every wedged slot:
+
+drivers/gpu/drm/xe/xe_guc_submit.c:guc_submit_fini() {
+    ...
+	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
+		if (exec_queue_wedged(q)) {
+			mutex_unlock(&guc->submission_state.lock);
+			xe_exec_queue_put(q);
+			mutex_lock(&guc->submission_state.lock);
+		}
+	}
+    ...
+}
+
+An in-flight DRM_IOCTL_XE_EXEC_QUEUE_CREATE can pass xe_drm_ioctl()'s
+unlocked xe_wedged() check and publish wedged slots here without a wedge
+reference.  On unbind, guc_submit_fini() then drops references it never
+took, causing a use-after-free in xe_file_close().
+
+Checking xe_wedged() also misses three other cases.  xe_pci_reset_prepare()
+holds xe_wedge_get() during a recoverable PCIe FLR, permanently wedging
+queues created in that window.  Default wedge mode kills queues instead of
+setting EXEC_QUEUE_STATE_WEDGED.
+
+Finally, xe_wedge_declare() sets xe->wedged.ref before gt->wedge.worker
+runs xe_guc_submit_wedge(), so xe_wedged() can be true before the xarray
+is walked.  Tracking no-reset wedging with a flag under
+guc->submission_state.lock and taking per-slot references would avoid this.
+
+[ ... ]
+
+> @@ -2590,11 +2598,12 @@ static int guc_exec_queue_wait_suspend_done(struc=
+t xe_exec_queue *q, bool blocki
+>  	/*
+>  	 * A kill does not clear suspend_pending, the queue may still be running
+>  	 * on the hardware, so exec_queue_killed() is what ends the wait in that
+> -	 * case and the queue is torn down asynchronously.
+> +	 * case and the queue is torn down asynchronously. Likewise for a queue
+> +	 * wedged without a reset, as no stop follows to complete its suspend.
+>  	 */
+>  #define WAIT_COND \
+> -	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q) || \
+> -	 xe_guc_read_stopped(guc))
+> +	(!READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q) || \
+> +	 exec_queue_wedged(q))
+> =20
+>  retry:
+>  	if (blocking) {
+
+[Severity: High]
+Can removing xe_guc_read_stopped(guc) from WAIT_COND cause a non-sleeping
+busy-loop on SR-IOV VFs?
+
+On a VF, no-reset wedge mode is unsupported so exec_queue_wedged(q) is
+never set, and gt->wedge.worker shares gt->ordered_wq with migration
+recovery.
+
+If one GT calls xe_wedge_declare() while another is in
+vf_post_migration_recovery(), gt->wedge.worker is blocked behind it, so
+vf_recovery(guc) and xe_wedged(xe) are both true while WAIT_COND stays
+false.  A non-blocking VF caller then loops without sleeping:
+
+drivers/gpu/drm/xe/xe_guc_submit.c:guc_exec_queue_wait_suspend_done() {
+    ...
+	} else if (IS_SRIOV_VF(xe)) {
+		ret =3D wait_event_interruptible_timeout(guc->ct.wq, WAIT_COND ||
+						       vf_recovery(guc), timeout);
+	}
+    ...
+	if (!blocking && vf_recovery(guc) && !xe_wedged(xe))
+		return -EAGAIN;
+
+	if (!ret)
+		return -ETIME;
+	else if (!blocking && IS_SRIOV_VF(xe) && !WAIT_COND)
+		/* Corner case on RESFIX DONE where vf_recovery() changes */
+		goto retry;
+    ...
+}
+
+wait_event_interruptible_timeout() returns timeout (> 0) immediately due
+to vf_recovery(guc), the -EAGAIN check is skipped because xe_wedged(xe) is
+true, and !WAIT_COND jumps back to retry.  This spins at 100% CPU without
+sleeping or handling signals, starving gt->ordered_wq into a soft lockup.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217023948.1647=
+421-1-krishnaiah.bommu@intel.com?part=3D1
