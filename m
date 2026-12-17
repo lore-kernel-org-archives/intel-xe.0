@@ -2,28 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B726606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 07:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A657606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 07:17:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G9dfnW4b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 53EEC112917;
-	Thu, 17 Dec 2026 07:11:44 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B7E5112917;
- Thu, 17 Dec 2026 07:11:43 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============2145134289454320022=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2F8910E813;
+	Thu, 17 Dec 2026 07:17:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE8D410E813
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 07:17:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797491865; x=1829027865;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=oGM5u1y5Jk33/JbsxoK1jTgjNu2b3VrS9HnEQ5NNtfs=;
+ b=G9dfnW4bQM1qWdV2lZaIrNSTnVJRq2ZkkmQ+j5gbfeclXub3u2um2Oqq
+ HTV5s4Mby3WFYwPhKcJaONQsJPPafG5FLkjnWzN7VYXz5AqLIWBGIyweY
+ GWk8MIvgsVBll6smdwkp9xXbg/C798P7tcQSPU3OZcPM1dnYVuogaOgmh
+ 8Qho+MRcwuMTnsSOdSm2YJFk0hdMNh1ewHrEkynzGxtJ+CXmXngxcWuII
+ D5iYePinAXOoDnri0vKCXZHRK5utBKrTXOFhK6EZA+BOxZTD1coUEG0bA
+ zFrRsmGBk4hT5zj5ienNr9RWJ6xfQNF5ImwTds7qiPHu2ZeWowa+G6gNS w==;
+X-CSE-ConnectionGUID: W72Fl+W/SG6ZLUDCqKmSWw==
+X-CSE-MsgGUID: astByl6XRfq+deu2/fxOYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6627001"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6627001"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 23:17:45 -0800
+X-CSE-ConnectionGUID: ETfwpTOwSdGhpcV8SGuDxA==
+X-CSE-MsgGUID: njhTp2vtQtmiAj1CSxPiow==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9097889"
+Received: from gfx-coremm-kmd15.iind.intel.com ([10.223.55.8])
+ by orviesa010.jf.intel.com with ESMTP; 16 Dec 2026 23:17:44 -0800
+From: Nareshkumar Gollakoti <naresh.kumar.g@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: himal.prasad.ghimiray@intel.com, badal.nilawar@intel.com,
+ Nareshkumar Gollakoti <naresh.kumar.g@intel.com>
+Subject: [PATCH v1] Docs/ABI: drm/xe: correct Xe GPU max memory bandwidth unit
+Date: Thu, 17 Dec 2026 12:43:39 +0530
+Message-ID: <20261217071339.2585346-1-naresh.kumar.g@intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/sysctrl=3A_Add_debug?=
- =?utf-8?q?fs_to_read_OCODE_status_=28rev3=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Hiresh Kumar Yadav" <hiresh.kumar.yadav@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 07:11:43 -0000
-Message-ID: <179749150349.18289.748167000061484809@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261217060939.1035576-1-hiresh.kumar.yadav@intel.com>
-In-Reply-To: <20261217060939.1035576-1-hiresh.kumar.yadav@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +59,36 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2145134289454320022==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+The firmware-reported maximum memory bandwidth is expressed in
+megabytes per second, not megabits per second. Correct the documented
+unit to MBps.
 
-== Series Details ==
+Signed-off-by: Nareshkumar Gollakoti <naresh.kumar.g@intel.com>
+---
+ Documentation/ABI/testing/sysfs-driver-intel-xe-gpu | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Series: drm/xe/sysctrl: Add debugfs to read OCODE status (rev3)
-URL   : https://patchwork.freedesktop.org/series/181095/
-State : success
+diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu b/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu
+index 2ff5939af249..c5fa0d76038a 100644
+--- a/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu
++++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-gpu
+@@ -15,7 +15,7 @@ KernelVersion:	7.5
+ Contact:	intel-xe@lists.freedesktop.org
+ Description:
+ 		RO. Maximum achievable memory bandwidth reported by firmware, in
+-		megabits per second (Mbps), as a decimal integer.
++		megabytes per second (MBps), as a decimal integer.
+ 		This is not a measurement of current memory bandwidth usage.
+ 
+ 		This sysfs file is present only on Crescent Island devices.
+-- 
+2.56.1
 
-== Summary ==
-
-CI Bug Log - changes from xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359_BAT -> xe-pw-181095v3_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (0 -> 0)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359 -> xe-pw-181095v3
-
-  IGT_9248: 9248
-  xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359: e1c284b6333c3073b495f3cfb599cee0d4194359
-  xe-pw-181095v3: 181095v3
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181095v3/index.html
-
---===============2145134289454320022==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/sysctrl: Add debugfs to read OCODE status (rev3)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181095/">https://patchwork.freedesktop.org/series/181095/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181095v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181095v3/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359_BAT -&gt; xe-pw-181095v3_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (0 -&gt; 0)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359 -&gt; xe-pw-181095v3</li>
-</ul>
-<p>IGT_9248: 9248<br />
-  xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359: e1c284b6333c3073b495f3cfb599cee0d4194359<br />
-  xe-pw-181095v3: 181095v3</p>
-
-</body>
-</html>
-
---===============2145134289454320022==--
