@@ -2,99 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB244606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05211606A329
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bagus.my.id header.i=@bagus.my.id header.a=rsa-sha256 header.s=google header.b=Vj0jQTK2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huLe/7Ld
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 95C99113123;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 967A4113125;
 	Thu, 17 Dec 2026 14:47:08 +0000 (UTC)
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com
- [209.85.208.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4000910E9FF
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 20:28:08 +0000 (UTC)
-Received: by mail-lj1-f170.google.com with SMTP id
- 38308e7fff4ca-3b2069b8551so596961fa.1
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 12:28:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797452886; cv=none;
- d=google.com; s=arc-20260327;
- b=GHyA41wqkEPP3aG9Xcp79z5DsWPIaGhm88jnIip4ibhXwcmiORMz8c61GVkUsQLDCY
- Yo6p9F7+cfcYERqlGiwbPc2Ypx6Nsr1/4v1cBRNZcCauigF64LI3bT4R0GYuk40VnoZE
- I+G7c3Ps4QFDYyeXzKostoDsN3bJ2moVlFnCxrHJOs/96cRr6+tcQuJKpArspXLSg9Ua
- 3IO2N/teSxAImYXT5S3vqYe4AM/T2BAFL8Nuc2Val67IKIGqUX+yMsl9z2TRFHlvGYWW
- m78e56T+PSgZrkvNnBE6UgeTNpn37HMv8MXPkHMlCrXLIxPCuu4csgscJAaEH4MiEfzX
- QxCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=yulHa629YTNxmHTsO4DJqi1UEowq+I7TS+2CyyjgCWc=;
- fh=xZE5DxoFfYq3b1hhaU5PXcw7d3BbFnrxZeKnHZKNTiU=;
- b=X5h+HtcDZkIF+khqxPHRJKoMHOOmBKXfM9FJLYMDLz8y+TLPheVf4F5ZCKJgZ15Y3M
- NIXUNCLplhmatckTaI6YVtRVEbRvACHjzQSpX85eUgf+4tDBe91tScyOmwMAyF+7ZoLM
- QS7Q3YCNcT+vrUeb9BlP+8NAuWTQeVr8Qw+JC94inUss1qGQdwAnWudPKJd3N4w97FOh
- NRU3iFiP7zjpvmrHqcK1zOGp5Vz92I3y1WqaiAvDiI3m9gZhEYNcE7S5WIT1SQN3e4rQ
- OaX7QJWh7jOMYz7vzislGouHcts3g6c823AwxBGLVVICIGYLaUaEifCvzm9PF0vqK9Lp
- bDDQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=bagus.my.id; s=google; t=1797452886; x=1798057686; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=yulHa629YTNxmHTsO4DJqi1UEowq+I7TS+2CyyjgCWc=;
- b=Vj0jQTK2x5jBDgE72U1JdAy4uob/D9xyHAjuFgi1An9OVKUoqaAdiMTcVhdpYmpYx/
- KG34n35/qOw7sBUpZGLgHUAlbWvrEuEkHSXw2l5WCDcTOtn/7mBkGPCP2gAHpiFQJgYr
- fAw+RkfGX47BwT0QWB1343UBtVbuyTV8kA8Vw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797452886; x=1798057686;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=yulHa629YTNxmHTsO4DJqi1UEowq+I7TS+2CyyjgCWc=;
- b=n/fhh3ITcOXlYV82NBDZtzrk5Q1Wm85mNGTixai/fiZbRr1T7JC7/9NT9vWg9YcnDK
- KTIvfFPQqzCxpH1x+CgtPU70IbI7ijXpnrlCJYVGQhRVPJi5Y/ZgtuChaKYnh/LWwIN/
- WaeEosGvgRrMeJnfoWuxDSt+SrbaL7wOJgQjm6vjeFFS3ufg+JQ0+7a5xx6wvpvhzhjI
- OHO+cE6r8KnuAQ8fhj5v2ubaUqpIpJKPyf6yGzaqPT1X5/DhEpMx++RTjbIHz1vrDnrM
- Z38kIQiUXjg9SdO62751OxaBulsEy2/oa8mi9TpGtICtnjQP2J2eCy9xX2O7qWWIzYLH
- DPJw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFJEd0ifccQ2p+J/L10GQRCfaHeHMrYBBvA0UsI2hVGH3QvOZGA6gbmVdHHT0Di2J/sS08lEy2//w==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFO++9QPiQ63Y4SIVU2GP+YrfWgZaRjhJvWfZy5nJUxELoYIJmT
- 2/Pp1iJ44ubBCy3EW1W4vyElEv/Op2erVpHUJaXvVeHKxDvw9bwdEzX8bC8KCIPNQCg+qa0f6DM
- 4aSAE6/2zYH8o0Dz3tvFdCQ+nZnNr1h+uTRjuVu/NEw==
-X-Gm-Gg: AZFdTZe0pmM8kE6e3AsR0NS2xrfywseeWjpe1wD368lO9V59p+Qv8iQUlYj6xcc3ULY
- Aj1SqRBhzFmeKZF0b+2J6AOQ4a3YVL0YOu52UKjyqG1/ugLGe7QuJYPiAY1MN1wbacPHG/Gp607
- u40nENuovEoYokDpl9YcEsFgJN+SDGhHncIGcoyaQrh7c1ZoJaSat/Iht10IegINo3W1DVpB8eW
- XME1Pl34Rc3faoeb3sAqRWPNWLusgRluqgXZzN9JnDubMvr/gqRK1WzJB6ZurV1Srh4Pk3kQToX
- GLRHVabVfYB/IvDpvkNyjbIKXZBvrFAVYuNc/MJ0qzkZNC3/rulN2n09Bb81BEissVVJZR9zBqA
- 2z0sr3pdahCUJyW2yj+8QXOrUx5J9wpuRrXROcdOSAIEp/p0UH/Z+jHp0
-X-Received: by 2002:a05:651c:2103:b0:3ab:3bf3:1606 with SMTP id
- 38308e7fff4ca-3b9c9ee0b56mr12037811fa.24.1797452886009; Wed, 16 Dec 2026
- 12:28:06 -0800 (PST)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 33C1410E976;
+ Thu, 17 Dec 2026 07:45:01 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 15A61609D3;
+ Thu, 17 Dec 2026 07:45:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797493499;
+ b=K7fC0AA0U/8RalC7cEQmC9wL/TO8Seic18SQQIbG9rgmQIOnpqBtPMRsw8U/NIcLqG6L
+ FRQoAZAIbg6mZnVOPGc6AuW3hscCUdEE2IkFLSz8EmsBPHsOYoxOeogPDGFE95OTRjxhx
+ DXNf5u3jkXFB/jEn23VLL+WN1EWWYGU7g4KqDDQ8v5T4NqgmJEF5GKFHyYaYPu9cdiJfX
+ jkPxbxyC8Mk1kIRdzJDmS2m3OZP1lNc0Ud0pSit9ycadf3I36BG7IKQYTpfFNDY5vt2O6
+ ykkb3LMM/z4f8N9Nx/w186/2oHSYELOcKfynKMpOHjYJCHK5NvdNd2p7HJ5Ps43nwIA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797493499;
+ h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+ Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+ X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+ Content-Transfer-Encoding;
+ bh=HNIEqm6hG4qosF6qmCTfq/lt/TyssQLMEWYjg7xbT3g=;
+ b=AmlFbY5TVz0pgw0WRR8wfEwq8fGJjnjMmScRFQF5nUstXgFSes7AY5H+g7gmjP8Xbp/a
+ YjYALWmK3veK+daWxb2Ux1sjmDxdmndBKmeB/IhzTLXqMUNNJzktYtbQ+hdAOLwb9d4kY
+ Oq8F3cAPXyIW7KKK/o1ytlR4qZeqQezdHemjahndwbE48Nhvk/kiSNL3MjgSTNnPucHyU
+ 5R140ptLumZXYk/ZmlERleH2BhBeLHLwajRsWg2zmbCgWF70O0+5d/LLcdnpqvQ2YKuo3
+ 2qMteLAt5rWRU7uOcgokYHUft/d2KuGKRLb22zWmGUE33JN6FO48wL75Lh84llB+oIg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0B8D11F01564;
+ Thu, 17 Dec 2026 07:44:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797493499;
+ bh=HNIEqm6hG4qosF6qmCTfq/lt/TyssQLMEWYjg7xbT3g=;
+ h=From:To:Cc:Subject:Date:Reply-To;
+ b=huLe/7Ld/sudfN3cjzInv1LoD1JszYjaoF1rRRLMCK7xXvNufYjtZoy6jQ2Yc/NPj
+ FQfH0yiJImOYeTecLnUi7vrHvlc5bUTO3tpxF0zx78SSPVRWDRvjeRhvVLuj0Rbu22
+ yxN1/o55+wH7AS0eijWBJ2yr8LZ5X6eYcMcQwav9DrvjEYt5BFtBSFfFWgLL5jSmwz
+ HZaDJ/IHZQhzDkBeQUirWLWwHE7+TxKR7ebRWEMBbrCcBRdMzXTlnf8GZv9bJeUS4n
+ j2+ChPjhoK22/jdb+Hcne+MqOclUNGS27bjdZj/AVB1XY8cZ5m0LZjKnmnJF+g1ozg
+ uwHo67nItztog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 83C1254ACD;
+ Thu, 17 Dec 2026 07:44:58 +0000 (UTC)
+From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Mika Kahola <mika.kahola@intel.com>, 
+ Qianyou Wu <qianywu@gmail.com>
+Subject: [PATCH RESEND] drm/i915/psr: Quirk SU Y granularity to 8 on Xiaomi
+ Book Pro 14 2026
+Date: Thu, 17 Dec 2026 15:44:57 +0800
+Message-Id: <20261217-xiaomi-psr2-su-gran-resend-1-1797493497@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261216-drm-prime-max-seg-v1-1-7d2d3894730b@bagus.my.id>
- <0ff0f498-d5c9-40a0-8b67-bc84483186b6@amd.com>
- <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
-In-Reply-To: <6ea77e23-d2b7-441b-aee0-3fdeb87a6d2a@arm.com>
-From: Bagus Hanindhito <hanindhito@bagus.my.id>
-Date: Wed, 16 Dec 2026 14:27:30 -0600
-X-Gm-Features: Aa3M54rekEPa0glZy4tFho9mpp70y1d8mhONtShVwamD2sKwZI7mvNkTTp6kIzU
-Message-ID: <CAPAXV5=tTzKEHz3xPi-c-HKxZv3EXet1qi7_CfOdtmzp5rsMow@mail.gmail.com>
-Subject: Re: [PATCH] drm/prime: Respect the max segment size in
- drm_prime_pages_to_sg()
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-xe@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493497; l=7179;
+ i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=tYJGUQOx+K2ZCmBALslegEqKctnn7LvbzpKFy9xm3HY=;
+ b=drLZXx/m4lFDUXIv3G5nBztG6VoNqiNiy7oP9FJz51EYO7ckuC+GWTxKvcoYbO52iRijOcZsp
+ BY7CgmFl1wKAJ3dSn0pAiMbkUn3ylG6cibXe1ekXkJ6iXX8IRfeu9U7
+X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
+ pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
+X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
+ auth_id=1905
+X-Original-From: Qianyou Wu <qianywu@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 14:47:05 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,135 +91,178 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: qianywu@gmail.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 05:08:05PM +0000, Robin Murphy wrote:
-> On 16/12/2026 12:14 pm, Christian K=C3=B6nig wrote:
-> > On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
-[...]
-> > > Drivers that do not call dma_set_max_seg_size() get the default limit
-> > > of 64 KiB, which is also the PCI default, so their exported sg tables
-> > > can have more and smaller segments than before.
-> >
-> > Yeah that is clearly a no-go.
-> TBH, for the regularity with which this seems to come up, if we don't
-> anticipate any real DRM device having the DMA limitations of a 1990s ATA
-> controller, I wonder whether we shouldn't just do something like the
-> below...
+From: Qianyou Wu <qianywu@gmail.com>
 
-Thanks, that would solve the 64 KiB problem. For PCI devices the
-default boundary of 0xffffffff gives 2 GiB, which also keeps a segment
-plus its boundary padding below 4 GiB, so drm_prime_pages_to_sg() could
-then use dma_get_max_seg_size() without hurting drivers that never set
-it.
+The eDP OLED panel on Xiaomi Book Pro 14 2026 (EDID EDO/0x4503,
+"EDO14.55", 3120x2080@120Hz/60Hz, Himax TCON DPCD OUI 94-0b-d5)
+advertises DP_PSR2_SU_Y_GRANULARITY = 4 (DPCD 0x0074 = 0x04), but the
+sink hardware actually requires 8-line vertical alignment for PSR2
+selective updates.
 
-One detail: drm_prime_pages_to_sg() uses drm_dev_dma_dev(dev), which is
-dev->dma_dev for drivers like udl and gud, so the check would need to
-look at that device rather than dev->dev.
+On a Xiaomi Book Pro 14 2026 (8086:b080, subsystem 1d72:2424), any
+partial selective update with y1 or y2 congruent to 4 (mod 8) -- e.g.
+PSR2_MAN_TRK_CTL = 0x8064080f (y = 100..2064) -- immediately produces
+horizontal display corruption and triggers DPCD 0x2006 = 0x01 (PSR link
+CRC error). Enforcing a minimum SU Y granularity of 8 eliminates all
+corruption at both 120 Hz and 60 Hz, including strictly 8-aligned
+(non-16-aligned) updates such as y = 456..1096 and y = 96..1992, while
+keeping Sink PSR error status at 0x0 and entering PSR2 sleep/standby
+normally (2080 is divisible by 8).
 
-Christian, thanks for the swiotlb note. I will drop that comment.
+Replace the earlier QUIRK_DISABLE_PSR2 workaround for Xiaomi Book Pro 14
+2026 with a DPCD quirk (QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8) scoped to
+subsystem 1d72:2424 and sink OUI 94-0b-d5 with DEVICE_ID_ANY (covering
+both 0xb080 and 0xb081 SKUs), restoring PSR2 selective fetch support.
+Since Xiaomi Book Pro 14 2026 was the sole user of QUIRK_DISABLE_PSR2,
+remove the unused quirk as well.
 
-If you are both fine with this direction, I can send a v2 as a series
-with Robin's change first and the drm_prime change on top, and test it
-on the B70 setup again. Robin, would you rather send your patch
-yourself, or may I include it with your Signed-off-by?
+Fixes: 5e79af5db00b ("drm/i915/psr: Disable PSR2 on Xiaomi Book Pro 14 2026 as a quirk")
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/7677
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9575
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9789
+Cc: Jouni Högander <jouni.hogander@intel.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Mika Kahola <mika.kahola@intel.com>
+Cc: <stable@vger.kernel.org> # v7.2+
+Signed-off-by: Qianyou Wu <qianywu@gmail.com>
+---
 
-Thanks,
-Bagus
+Resending cleanly via b4 web submission (the previous copy sent via Gmail API
+had lines >78 chars hard-wrapped, causing git am / CI to fail). No code changes.
 
-On Wed, Dec 16, 2026 at 11:08=E2=80=AFAM Robin Murphy <robin.murphy@arm.com=
-> wrote:
->
-> On 16/12/2026 12:14 pm, Christian K=C3=B6nig wrote:
-> > On 12/16/26 04:49, Bagus Hanindhito via B4 Relay wrote:
-> >> From: Bagus Hanindhito <hanindhito@bagus.my.id>
-> >>
-> >> drm_prime_pages_to_sg() limits the segments of the sg table it builds
-> >> with dma_max_mapping_size(). That is the largest mapping the DMA backe=
-nd
-> >> can handle, and the direct and IOMMU backends return SIZE_MAX for it
-> >> unless swiotlb bounce buffering is used. The segment size limit that
-> >> drivers set with dma_set_max_seg_size() is not used, so physically
-> >> contiguous pages are merged into segments of up to 4 GiB - 4 KiB.
-> >>
-> >> xe sets that limit to 2 GiB - 4 KiB, because with larger segments the
-> >> padding that iommu_dma_map_sg() adds for the segment boundary can
-> >> overflow the 32-bit sg->length. Its dma-buf exports of system memory
-> >> BOs did not get the limit, and a second GPU behind an IOMMU failed to
-> >> import BOs larger than 4 GiB. A pending xe fix builds that sg table
-> >> itself [1].
-> >>
-> >> Use the smaller of the two limits, min_not_zero() of
-> >> dma_max_mapping_size() and dma_get_max_seg_size(), as suggested for
-> >> the same code in videobuf2 [2].
-> >>
-> >> Drivers that do not call dma_set_max_seg_size() get the default limit
-> >> of 64 KiB, which is also the PCI default, so their exported sg tables
-> >> can have more and smaller segments than before.
-> >
-> > Yeah that is clearly a no-go.
-> TBH, for the regularity with which this seems to come up, if we don't
-> anticipate any real DRM device having the DMA limitations of a 1990s ATA
-> controller, I wonder whether we shouldn't just do something like the
-> below...
->
-> Cheers,
-> Robin.
->
->
-> diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
-> index 0cdc606af8d1..d52be252fc31 100644
-> --- a/drivers/gpu/drm/drm_drv.c
-> +++ b/drivers/gpu/drm/drm_drv.c
-> @@ -29,6 +29,7 @@
->   #include <linux/bitops.h>
->   #include <linux/cgroup_dmem.h>
->   #include <linux/debugfs.h>
-> +#include <linux/dma-mapping.h>
->   #include <linux/export.h>
->   #include <linux/fs.h>
->   #include <linux/module.h>
-> @@ -1055,6 +1056,22 @@ static void remove_compat_control_link(struct drm_=
-device *dev)
->         kfree(name);
->   }
->
-> +/* Drivers forgetting to set max_seg_size is a common issue */
-> +static void drm_dev_check_dma_parms(struct device *dev)
-> +{
-> +       size_t sz;
-> +
-> +       if (!dev->dma_parms || dma_get_max_seg_size(dev) !=3D SZ_64K)
-> +               return;
-> +
-> +       sz =3D rounddown_pow_of_two(dma_get_seg_boundary(dev));
-> +       if (sz =3D=3D SZ_64K)
-> +               return;
-> +
-> +       dma_set_max_seg_size(dev, sz);
-> +       dev_warn(dev, "max_seg_size apparently not set by driver; adjuste=
-d to %zu\n", sz);
-> +}
-> +
->   /**
->    * drm_dev_register - Register DRM device
->    * @dev: Device to register
-> @@ -1126,6 +1143,8 @@ int drm_dev_register(struct drm_device *dev, unsign=
-ed long flags)
->         drm_panic_register(dev);
->         drm_client_sysrq_register(dev);
->
-> +       drm_dev_check_dma_parms(dev->dev);
-> +
->         DRM_INFO("Initialized %s %d.%d.%d for %s on minor %d\n",
->                  driver->name, driver->major, driver->minor,
->                  driver->patchlevel,
->
+Re: Jouni's question on how this was figured out -- after narrowing the display
+corruption to PSR2 selective updates (DPCD 0x2006 = 0x01) on 7.3.8, I added a
+small debug module parameter on xe to live-override SU Y granularity (4/8/16/32)
+and other PSR2 knobs, cycled PSR via i915_edp_psr_debug, and correlated
+intel_reg PSR2_MAN_TRK_CTL (0x60910) with DPCD 0x2006 W1C reads over
+/dev/drm_dp_aux0 while moving the cursor. Every partial SU with y1 or y2 == 4
+(mod 8) immediately triggered DPCD 0x2006 = 0x01 and horizontal corruption,
+whereas >= 8 alignment (including non-16 multiples like y=456..1096 and
+y=96..1992) stayed completely clean.
 
-Bagus sent from smartphone; Apologize for brevity.
+Hardware capture notes (Xiaomi Book Pro 14 2026, TM2424, 8086:b080, 1d72:2424):
+  EDID: EDO/0x4503 ("EDO14.55"), 3120x2080@120Hz (vtotal=2232) & 60Hz (vtotal=4464)
+  DPCD 0x0070..0x0074: 03 30 30 0c 04 (PSR2+Y, SU gran req, X=3120, Y=4)
+  DPCD 0x0400..0x0408: 94 0b d5 00 00 00 00 00 00 (Himax TCON OUI 94-0b-d5)
+  Tested A-B-A on drm-tip-equivalent 7.3.8: y_gran=4 corrupts immediately
+  (PSR2_MAN_TRK_CTL=0x8064080f, y=100..2064, DPCD 0x2006=0x01); y_gran=8/16/32
+  clean at both 120Hz (y=456..1096) and 60Hz (y=96..1992), DPCD 0x2006=0x00.
+
+ drivers/gpu/drm/i915/display/intel_psr.c    |  6 ++---
+ drivers/gpu/drm/i915/display/intel_quirks.c | 26 +++++++++++++--------
+ drivers/gpu/drm/i915/display/intel_quirks.h |  2 +-
+ 3 files changed, 20 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index 6c68d63..14e2fdc 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -526,6 +526,9 @@ static void _psr_compute_su_granularity(struct intel_dp *intel_dp,
+ 		y = 1;
+ 
+ exit:
++	if (intel_has_dpcd_quirk(intel_dp, QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8))
++		y = max_t(u8, y, 8);
++
+ 	connector->dp.psr_caps.su_w_granularity = le16_to_cpu(w);
+ 	connector->dp.psr_caps.su_y_granularity = y;
+ }
+@@ -685,9 +688,6 @@ static void _psr_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *co
+ 
+ 	connector->dp.psr_caps.sync_latency = intel_dp_get_sink_sync_latency(intel_dp);
+ 
+-	if (intel_has_quirk(display, QUIRK_DISABLE_PSR2))
+-		return;
+-
+ 	if (DISPLAY_VER(display) >= 9 &&
+ 	    connector->dp.psr_caps.dpcd[0] >= DP_PSR2_WITH_Y_COORD_IS_SUPPORTED) {
+ 		bool y_req = connector->dp.psr_caps.dpcd[1] &
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
+index ec3a79c..f5690a7 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -94,12 +94,6 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
+ 	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
+ }
+ 
+-static void quirk_disable_psr2(struct intel_display *display)
+-{
+-	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
+-	drm_info(display->drm, "PSR2 support not currently available for this setup, applying disable PSR2 quirk\n");
+-}
+-
+ static void quirk_enable_dpcd_backlight(struct intel_dp *intel_dp)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
+@@ -118,6 +112,14 @@ static void quirk_allow_edp_joiner(struct intel_display *display)
+ 	drm_info(display->drm, "Applying allow eDP joiner quirk\n");
+ }
+ 
++static void quirk_psr2_min_su_y_granularity_8(struct intel_dp *intel_dp)
++{
++	struct intel_display *display = to_intel_display(intel_dp);
++
++	intel_set_dpcd_quirk(intel_dp, QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8);
++	drm_info(display->drm, "Applying PSR2 minimum SU Y granularity of 8 quirk\n");
++}
++
+ struct intel_quirk {
+ 	int device;
+ 	int subsystem_vendor;
+@@ -278,10 +280,6 @@ static struct intel_quirk intel_quirks[] = {
+ 	/* HP Pavilion Plus Laptop 14-ew1xxx */
+ 	{ 0x7d55, 0x103c, 0x8c31, quirk_edp_limit_rate_hbr2 },
+ 
+-	/* Xiaomi Book Pro 14 2026 */
+-	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
+-	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
+-
+ 	/* ASUS ROG Strix SCAR 18 G835LXG */
+ 	{ 0x7d67, 0x1043, 0x3b29, quirk_allow_edp_joiner },
+ };
+@@ -327,6 +325,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
+ 		.sink_oui = SINK_OUI(0x38, 0xec, 0x11),
+ 		.hook = quirk_enable_dpcd_backlight,
+ 	},
++	/* Xiaomi Book Pro 14 2026 */
++	{
++		.device = DEVICE_ID_ANY,
++		.subsystem_vendor = 0x1d72,
++		.subsystem_device = 0x2424,
++		.sink_oui = SINK_OUI(0x94, 0x0b, 0xd5),
++		.hook = quirk_psr2_min_su_y_granularity_8,
++	},
+ };
+ 
+ void intel_init_quirks(struct intel_display *display)
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
+index c64d0fc..1bd25a5 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.h
++++ b/drivers/gpu/drm/i915/display/intel_quirks.h
+@@ -22,9 +22,9 @@ enum intel_quirk_id {
+ 	QUIRK_FW_SYNC_LEN,
+ 	QUIRK_EDP_LIMIT_RATE_HBR2,
+ 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
+-	QUIRK_DISABLE_PSR2,
+ 	QUIRK_ENABLE_DPCD_BACKLIGHT,
+ 	QUIRK_ALLOW_EDP_JOINER,
++	QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8,
+ };
+ 
+ void intel_init_quirks(struct intel_display *display);
+-- 
+2.56.1
+
+
+
