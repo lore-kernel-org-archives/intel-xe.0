@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D67B606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A161606A321
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M28XfSBn
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pt4oj4i/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F4DE10F636;
-	Thu, 17 Dec 2026 04:43:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DDBD410FD72;
+	Thu, 17 Dec 2026 04:43:40 +0000 (UTC)
 Received: from us-smtp-delivery-124.mimecast.com
  (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 77EC110ED5D
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F65B10FD72
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 04:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797482604;
+ s=mimecast20190719; t=1797482607;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=KUqKIOJalcKGakKyvet2iLz2ci2vAWFeXNd+paoe8Cs=;
- b=M28XfSBnZexQYZflrBWEAYiUjtWmUAjyrUeWvL5qdD+Gb8nwMfo9KkwBER7DL4xXwCxKTH
- zEUju4zlJtfOwwD53oiB0j+KAq2OryT9z93I+LMjbaxIY6bU6sziFPRbMWW6/hf2V5OVi7
- EpxJMW6Kocb+sNSBHb4nokY5jtTOYR4=
-Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
- [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=quUn8MkbRE4TPv/A0g6+bWfnQU4CdQSes8aXd98/6to=;
+ b=Pt4oj4i/fr4bhuSDLdyUmI2oi59HaubJqApaQcGHY5d0z9Abrmvl5ndoPOr0C424+uSMqA
+ 3q//ownv+Zr8fu1x891s3EIC95rS5qQKT3I8arGLbAdKGdcciMYbCeCf2l9FiCbUjpQfHX
+ Rwi2pIgOFOM0fjUisUSVEhWeJdOKEC4=
+Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com
+ [209.85.208.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-282-3DTWLjpnPQ2xdxWx9qJK_Q-1; Thu, 17 Dec 2026 04:43:23 +0000
-X-MC-Unique: 3DTWLjpnPQ2xdxWx9qJK_Q-1
-X-Mimecast-MFC-AGG-ID: 3DTWLjpnPQ2xdxWx9qJK_Q_1797482602
-Received: by mail-lj1-f198.google.com with SMTP id
- 38308e7fff4ca-3ad907ca4b3so1640311fa.0
- for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:23 -0800 (PST)
+ us-mta-684-aLCE7a2AM96DSKlwmC8JHw-1; Thu, 17 Dec 2026 04:43:25 +0000
+X-MC-Unique: aLCE7a2AM96DSKlwmC8JHw-1
+X-Mimecast-MFC-AGG-ID: aLCE7a2AM96DSKlwmC8JHw_1797482604
+Received: by mail-lj1-f200.google.com with SMTP id
+ 38308e7fff4ca-3ad003ca520so285521fa.0
+ for <intel-xe@lists.freedesktop.org>; Wed, 16 Dec 2026 20:43:25 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797482602; x=1798087402;
+ d=1e100.net; s=20260707; t=1797482604; x=1798087404;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=KUqKIOJalcKGakKyvet2iLz2ci2vAWFeXNd+paoe8Cs=;
- b=aSxP9YfOcQdRhVUWWO6MZ071u15yRBs4O5ZbKycmNcnFqxhhFcTQ6bv8lAzdRqG4YG
- 4VG78IaJZYKy6UW+lNNgHDjsYCFNI9O85JXt67BJvj/tZ0TyX0CusVPjJNg+mTyxHnd+
- PrUs6Q64w+eiqYTDrGC1Qpv/CgWTtcRDccedtQgCKNR9VYgaTEr+dUYJoeC6kzYMrcPb
- Z+masphsJ3c2FmigDYYc6qnzwyf39H91eqENTvAH4JCSTNtNom9gm3sR/sAP+IgbUuiY
- vGah2wMVEOcG6KdfLCwVWfKuM5lwlrJ89aO27G7L6sCjb/LPYNyfAcgvTxkgQz5fUsIi
- Yl0A==
+ bh=quUn8MkbRE4TPv/A0g6+bWfnQU4CdQSes8aXd98/6to=;
+ b=dgGA8xEqGZU1t5CaYVcjxG9GXdcMFlMCTRMvtqlbpmUiwZOAGr6jVpZDiCybWFRcR3
+ lMRSkwM22iC5E9WbOpB1pn7S7HPiNMzhhfuD2hf0feqv+jkGlJV8jPfu5qM9jHjzCpy+
+ Uo+P3+rO+HnG2CCeE7ZkqRvWOWyyT3cXp70MfsHhdsd0DD0HM2QQo6DpIgjYobnOWGUi
+ WXcFAMAQ+ekRykOFJ/DPe4NphQGsvCK3xA9F2qtAgV/E5RvsHVJurM4qL9EAy3XPWrr3
+ h0TcBthGc5mjpj36l1BEpCKe+2tmKwbKSHfC8MJNbOTTOZ29i2SThug3J3B9X/42YtBf
+ FlHg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFd9TLgWI4yQLz1tPCyUKHCCM8l/HuZQipkx0vrxj+X4t/g9+wT+hLYw95j83t7mms9P3jfqlBqwQ==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG6qBFIJ08cfxnTrbHtbSpL/wSdAc7Z2zU2qPPPxxZao+IOm18Z
- /CfowKCTNEifhIzeFdacGK+HuXXrjajHKrvS2FvJATYyEN36orBZFu0SQPecQmZZfD4XYHH2UQF
- RvgGfct7hNOUc8qcvfpmUIiFf+2wrAqOn47ChB8mY8SF/TrTZMlfibFB7JWT+iQMg04E=
-X-Gm-Gg: AZFdTZdm8QzRkbcUnSpy3OlD+/KqYj658uxxl5oXZyQZwuTvvx3hKog2xLI0uTL5vLh
- vCUeJZpnlVixDIj/65O9pMnasJ/NhM1JNWgqFVUQZW6AFqlHJwQD9tZ/OmhCpP9O+gFQTsZJ3qM
- I7ApWC9Wb/XkKE8hsQCOsh4Ijc2sw5jw8mP2HQk87uNytrfI6iNPlBocwvKukECwbzP0ElygiPW
- 8biuD5TuqZWj30DK/wnY2aQLEkIBx6kdKyNqw95aNTmfkfa5Glc+lhSFglJlvbvG//qr2wyoeGP
- ER9JZrCDOb9aNA1kNF2tnudB3gr7PgHA6+J51ibfjn+f+/u57RKFdvHOS8pxqkTW7iZkDqGXPxM
- Bq2ffi+BVdXdNGfxtdjnvehPPtS9aiSXtt46dqSMlIubMr+s3Gl1qIXKLQPRESyQjwvrzjFeeyj
- 7a1Bax
-X-Received: by 2002:a05:6512:6186:b0:5c5:4c60:d536 with SMTP id
- 2adb3069b0e04-5c55ac69384mr170486e87.7.1797482601442; 
- Wed, 16 Dec 2026 20:43:21 -0800 (PST)
-X-Received: by 2002:a05:6512:6186:b0:5c5:4c60:d536 with SMTP id
- 2adb3069b0e04-5c55ac69384mr170470e87.7.1797482600873; 
- Wed, 16 Dec 2026 20:43:20 -0800 (PST)
+ AL+hErF/TD4YC3Gg8jAHevw4f9o/nWcKF1aYGz7ZLl3e5s8Ok9TPDX73j3Zqn3nsh/RWokmo1Gfqo0QoVQ==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFIuMzKkA7z3C9Xj8l8tfaDTS78CzTj3dEODsIg3yKdRrUpOQYR
+ juWvaYYlu4Nmc7oNilWQBwP3gotbGMNyAWurhmUtWwq4nqBHaXvGciAWNrsHe0SfBrR/tLX8NJy
+ 6+QkP56zyslatDB3k6615Kv0Vn4fe+by+28TXA91+gNfk3RJf7lgtz+dUv3x+2acFn6A=
+X-Gm-Gg: AZFdTZf8vZ+SIiiNDD0DTD83odfrhY9vescLIE6PYiIeyNFRE2pd9Y5xiIgQK08ja21
+ ZG2Etjy5Nq3Ga+p8vBZYt2m33FI1T+ttb5YdpDjoBaL5cI9p/Osiw9rg/5u70n9SHo4wNfgaqxC
+ l3or1fKrVdOw3jLK3sox/NxFz7xUuU74rzFR06zO1cCzBYyQcKgd+sV8EGsVfenqneQUFijozVB
+ 4A560iHxQSUgHrnbMlyfGv7HEqsIGXZGTHGt+0EkiZZPQ08o2chsqP62bLbJbJw6CMxPsndS56m
+ wgFE8TiJH/pnP4pU+RhBkYg5jop8KDoaYbqi5Ad9EIs/tjjAOyQ+nFfNJBTnmmjRt8MOA7SG09G
+ F1lDCwA4Kdqi9GiGicS2kZ4RuNLW2hPIX3+QYj3AR4k5uAV9HrYsVnI59NJfHlCgR3TtRqaKBVQ
+ VHyDq4
+X-Received: by 2002:a05:6512:3c94:b0:5c3:5491:b73d with SMTP id
+ 2adb3069b0e04-5c55af2b72amr124858e87.41.1797482604199; 
+ Wed, 16 Dec 2026 20:43:24 -0800 (PST)
+X-Received: by 2002:a05:6512:3c94:b0:5c3:5491:b73d with SMTP id
+ 2adb3069b0e04-5c55af2b72amr124845e87.41.1797482603660; 
+ Wed, 16 Dec 2026 20:43:23 -0800 (PST)
 Received: from fedora (89-27-86-246.bb.dnainternet.fi. [89.27.86.246])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.18
+ 2adb3069b0e04-5c54027220bsm1561933e87.4.2026.12.16.20.43.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 20:43:19 -0800 (PST)
+ Wed, 16 Dec 2026 20:43:23 -0800 (PST)
 From: mpenttil@redhat.com
 To: linux-mm@kvack.org
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
@@ -83,17 +83,16 @@ Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Michal Hocko <mhocko@suse.com>, Lyude Paul <lyude@redhat.com>,
  Danilo Krummrich <dakr@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <shuah@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH v19 14/19] Documentation/mm/hmm: document migration through
- hmm_range_fault()
-Date: Thu, 17 Dec 2026 06:42:03 +0200
-Message-ID: <20261217044208.3464597-15-mpenttil@redhat.com>
+Subject: [PATCH v19 15/19] drm/nouveau: serialize the copy channel users
+Date: Thu, 17 Dec 2026 06:42:04 +0200
+Message-ID: <20261217044208.3464597-16-mpenttil@redhat.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217044208.3464597-1-mpenttil@redhat.com>
 References: <20261217044208.3464597-1-mpenttil@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: PJMsJoQVX-Sr4nT_xOsttZLJrkIwTLdBhzOzP71OdK0_1797482602
+X-Mimecast-MFC-PROC-ID: xWBnhZM_aLDWoEDKoKXXJQbYacpVmQfAJTKTDkS2jvI_1797482604
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -117,195 +116,232 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mika Penttilä <mpenttil@redhat.com>
 
-With this series migrate_vma_setup() collects through the
-hmm_range_fault() page table walk, and drivers can collect directly
-from hmm_range_fault() for migrate on fault. Update hmm.rst to match:
+The migration copy channel is shared by TTM buffer moves and the dmem
+users (CPU faults in migrate_to_ram(), bulk migration and chunk
+eviction). TTM serializes its own moves with cli->mutex, but the dmem
+users take no lock, so they can interleave the copy and clear commands
+they write to the push buffer, and the fences they emit, with each other
+and with TTM moves.
 
-Describe what migrate_vma_setup() collects, and that it doesn't fault
-in missing pages.
+Add drm->ttm.chan_lock for all users of the channel. The dmem wrappers
+nouveau_dmem_copy() and nouveau_dmem_clear() take it around their
+pushes, nouveau_fence_new() around the fence emit on the channel (also
+when suspend idles it), and nouveau_bo_move_m2mf() around the fence
+sync, the copy and the fence emit. It is never held across memory
+allocation: migrate_to_ram() copies under svmm->mutex, and reclaim can
+take svmm->mutex through the mmu notifier. So the fences are allocated
+before taking it. Under it, nouveau_fence_sync() neither waits nor
+allocates: nouveau_bo_move() has waited for the fences of the bo, and
+TTM reserved the fence slot. dmem can't use cli->mutex instead, since
+TTM allocates memory under it.
 
-Correct the lock_page() wording: collection only trylocks the pages,
-and a page that can't be locked is not migrated. Note that
-migrate_vma_setup() now uses the hmm_range_fault() walk.
-
-Add a section on driving the migration collection phase directly from
-hmm_range_fault() via HMM_PFN_REQ_MIGRATE and migrate_hmm_range_setup():
-the range and notifier requirements, how collected entries and holes are
-marked, rollback, skipping only the driver's own MIGRATE invalidation,
-the mmu_interval_read_retry() duty, best effort collection (shared pages
-aren't collected when faulting), the rule not to take, until
-finalizing, a lock that a task faulting on the collected pages may hold,
-and that nothing stays collected on an error.
-
+Fixes: 5be73b690875 ("drm/nouveau/dmem: device memory helpers for SVM")
 Signed-off-by: Mika Penttilä <mpenttil@redhat.com>
 ---
- Documentation/mm/hmm.rst | 136 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 134 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_bo.c    | 36 ++++++++++++++++------
+ drivers/gpu/drm/nouveau/nouveau_dmem.c  | 41 +++++++++++++++++++++----
+ drivers/gpu/drm/nouveau/nouveau_drv.h   |  9 ++++++
+ drivers/gpu/drm/nouveau/nouveau_fence.c |  7 +++++
+ drivers/gpu/drm/nouveau/nouveau_ttm.c   |  1 +
+ 5 files changed, 79 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/mm/hmm.rst b/Documentation/mm/hmm.rst
-index fc1b8dc19825..1a9a55bef6df 100644
---- a/Documentation/mm/hmm.rst
-+++ b/Documentation/mm/hmm.rst
-@@ -348,6 +348,12 @@ between device driver specific code and shared common code:
-    Currently only anonymous private VMA ranges can be migrated to or from
-    system memory and device private memory.
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb92575eb4..7ffbc2645502 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -954,22 +954,36 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict,
+ 			return ret;
+ 	}
  
-+   Nothing is faulted in: present pages are collected, empty entries of
-+   anonymous vmas are collected as holes to be filled with new pages, and
-+   pages that are not present (swapped out, or another device's private
-+   pages) are skipped. Drivers that need missing pages faulted in collect
-+   through hmm_range_fault() instead, see below.
++	/* Allocated here: no allocation under ttm.chan_lock. */
++	ret = nouveau_fence_create(&fence, chan);
++	if (ret)
++		return ret;
 +
-    One of the first steps migrate_vma_setup() does is to invalidate other
-    device's MMUs with the ``mmu_notifier_invalidate_range_start()`` and
-    ``mmu_notifier_invalidate_range_end()`` calls around the page table
-@@ -364,11 +370,14 @@ between device driver specific code and shared common code:
-    entry results in a valid "zero" PFN stored in the ``args->src`` array.
-    This lets the driver allocate device private memory and clear it instead
-    of copying a page of zeros. Valid PTE entries to system memory or
--   device private struct pages will be locked with ``lock_page()``, isolated
-+   device private struct pages will be locked (only trylocked: a page that
-+   can't be locked is not migrated), isolated
-    from the LRU (if system memory since device private pages are not on
-    the LRU), unmapped from the process, and a special migration PTE is
-    inserted in place of the original PTE.
--   migrate_vma_setup() also clears the ``args->dst`` array.
-+   migrate_vma_setup() also clears the ``args->dst`` array. It does all of
-+   this through the hmm_range_fault() page table walk, see "Migration
-+   collection through hmm_range_fault()" below.
+ 	if (drm_drv_uses_atomic_modeset(drm->dev))
+ 		mutex_lock(&cli->mutex);
+ 	else
+ 		mutex_lock_nested(&cli->mutex, SINGLE_DEPTH_NESTING);
  
- 3. The device driver allocates destination pages and copies source pages to
-    destination pages.
-@@ -427,6 +436,129 @@ between device driver specific code and shared common code:
++	/*
++	 * chan is shared with the dmem migration copies. Under the lock
++	 * nouveau_fence_sync() neither waits nor allocates: nouveau_bo_move()
++	 * waited for the fences of the bo (ttm_bo_wait_ctx()), and
++	 * ttm_bo_handle_move_mem() reserved the fence slot.
++	 */
++	mutex_lock(&drm->ttm.chan_lock);
+ 	ret = nouveau_fence_sync(nouveau_bo(bo), chan, true, ctx->interruptible);
+-	if (ret)
+-		goto out_unlock;
+-
+-	ret = drm->ttm.move(chan, bo, bo->resource, new_reg);
+-	if (ret)
+-		goto out_unlock;
+-
+-	ret = nouveau_fence_new(&fence, chan);
+-	if (ret)
++	if (!ret)
++		ret = drm->ttm.move(chan, bo, bo->resource, new_reg);
++	if (ret) {
++		mutex_unlock(&drm->ttm.chan_lock);
++		goto out_free;
++	}
++	ret = nouveau_fence_emit(fence);
++	mutex_unlock(&drm->ttm.chan_lock);
++	if (ret) {
++		nouveau_fence_unref(&fence);
+ 		goto out_unlock;
++	}
  
-    The lock can now be released.
+ 	/* TODO: figure out a better solution here
+ 	 *
+@@ -983,7 +997,11 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict,
+ 	ret = ttm_bo_move_accel_cleanup(bo, &fence->base, evict, false,
+ 					new_reg);
+ 	nouveau_fence_unref(&fence);
++	goto out_unlock;
  
-+Migration collection through hmm_range_fault()
-+==============================================
-+
-+The collection phase of migration (steps 1 and 2 above) can also be driven by
-+hmm_range_fault() directly, sharing its page table walk. This lets a driver
-+fault in and collect a range for migration in one walk, which is useful for
-+migrate on fault.
-+
-+To do so, the driver sets ``HMM_PFN_REQ_MIGRATE`` in ``range->default_flags``
-+and points ``range->migrate`` at a ``struct migrate_vma`` it has filled in
-+(``flags``, ``src``, ``dst``, ``pgmap_owner``; ``src``, ``dst`` and
-+``range->hmm_pfns`` have one entry per page of the range), the rest of it
-+zeroed (``fault_page`` must be NULL). ``range->notifier``
-+must be set and ``range->notifier_seq`` must come from
-+mmu_interval_read_begin(); hmm_range_fault() fills in ``migrate->vma``,
-+``start`` and ``end``. ``migrate->flags`` needs at least one
-+``MIGRATE_VMA_SELECT_*`` bit. The range must lie within a single vma, otherwise
-+``-ERANGE`` is returned (``-EFAULT`` if it starts in a hole). A vma
-+hmm_range_fault() can't walk (``VM_IO``, ``VM_PFNMAP``, not readable) gets
-+``-EFAULT``; other vmas migrate_vma_setup() doesn't handle (hugetlb, DAX,
-+shadow stack) get ``-EINVAL``.
-+
-+The mmap_read_lock() has to be held for the whole migration, since the vma
-+must stay stable. hmm_range_fault_unlocked_timeout() can't be used: it fails
-+without collecting anything (don't call migrate_hmm_range_setup() after it).
-+
-+Usually ``HMM_PFN_REQ_FAULT`` (and ``HMM_PFN_REQ_WRITE``) is set as well, so
-+missing pages are faulted in before being collected.
-+
-+Migration requests come only from ``range->default_flags``:
-+``range->pfn_flags_mask`` must be 0 and ``range->dev_private_owner`` must
-+equal ``migrate->pgmap_owner``. ``range->hmm_pfns`` is cleared before the walk
-+of hmm_range_fault(), so per-pfn input, including ``HMM_PFN_INOUT_FLAGS`` such as
-+``HMM_PFN_DMA_MAPPED``, is not preserved across a migrating call.
-+
-+hmm_range_fault() collects the entries the same way migrate_vma_setup() does,
-+taking a folio reference, locking it and installing a migration PTE. Collected
-+pages are marked with ``HMM_PFN_VALID | HMM_PFN_MIGRATE`` in
-+``range->hmm_pfns``. When a large folio is collected whole, only its first
-+entry is marked, with ``HMM_PFN_COMPOUND`` added, and the following entries are
-+0, as with ``MIGRATE_PFN_COMPOUND`` in ``migrate->src``. An entry with
-+``HMM_PFN_MIGRATE`` but without ``HMM_PFN_VALID`` is a collected hole (empty or
-+zero page) that the driver may fill with a new page. If the page tables change
-+while locks are dropped, entries collected earlier are rolled back when the
-+walk visits them again; entries it doesn't revisit stay collected and are
-+released by migrate_vma_pages() and migrate_vma_finalize().
-+
-+The walk arms an ``MMU_NOTIFY_MIGRATE`` invalidation, with ``migrate->pgmap_owner``
-+as its owner, over the range it collects, and ends it while hmm_range_fault()
-+faults pages in. The driver's interval notifier callback must not call
-+mmu_interval_set_seq() for that invalidation, or every migrating call fails
-+with ``-EBUSY``. It may skip only the invalidation of a migration that this
-+notifier itself is driving: the event, the owner, and that the migration is its
-+own (dmirror_interval_invalidate() in lib/test_hmm.c checks the migrating
-+task). Any other invalidation, also one with the same owner, is handled as
-+usual, or the device keeps mappings of pages that are migrated away. The skip
-+stays in place from hmm_range_fault() until migrate_vma_pages() returns, which
-+invalidates again when it fills holes. While it is in place, the notifier's
-+sequence doesn't advance for this migration, so no other user of the same
-+notifier may run meanwhile (lib/test_hmm.c runs a dmirror's ioctls one at a
-+time), or the migration uses a notifier of its own. The task check also matches
-+a migrate_to_ram() that a fault of the walk itself runs, if another user of the
-+same owner moved the page to device memory meanwhile: the driver's
-+migrate_to_ram() declines then, while the task runs a migration of its own on
-+that device, and the walk reports the page as the caller's device page
-+(dmirror_devmem_fault() in lib/test_hmm.c does so). The driver then clears its
-+own device mappings of the range itself, before copying.
-+
-+As with any hmm_range_fault() use, the driver checks mmu_interval_read_retry()
-+under its own lock before mapping the destination pages on the device. By then
-+migrate_vma_pages() has committed the migration: on a change the driver doesn't
-+map, still calls migrate_vma_finalize(), and retries. A cheaper check
-+(mmu_interval_check_retry()) before the copy can still abort the migration
-+instead, see below.
-+
-+Collection is best effort when migrating: a folio that can't be locked is left
-+as reported, as is a large folio that can't be split; the rest of its pmd
-+range is still walked, while migrate_vma_setup() used to skip it.
-+Entries under another migration are left 0, since waiting for them while
-+holding collected folios could deadlock. For the same reason, once folios have
-+been collected nothing more is faulted, as a fault can run another driver's
-+migrate_to_ram() that might wait for them: such pages are left as reported,
-+while an entry that can't be faulted in at all still fails with ``-EFAULT``.
-+So before collecting anything in a pte table, the walk faults first, in one
-+pass, what that table needs, up to 512 entries (a whole table with 4 KiB
-+pages); what a larger table needs past them is left to a later call. A driver
-+retrying the rest can keep each call within one pte table and 512 pages.
-+With ``HMM_PFN_REQ_WRITE``,
-+a page still left read-only (e.g. shared copy-on-write, past entries collected
-+in an earlier pte table) is not collected either; a later call faults it in,
-+so a driver calls again, typically on the device's next fault, until it gets
-+the access it needs. A write to a read-only vma fails with ``-EPERM`` before
-+anything is collected.
-+Empty entries and the zero page of an anonymous vma are collected as holes, to
-+be filled with device memory, without faulting, except in a vma registered for
-+userfaultfd missing faults. Drivers check ``HMM_PFN_MIGRATE`` (and
-+``HMM_PFN_VALID``, see above) per entry.
-+
-+Faults by other tasks on collected pages wait until the migration is finalized.
-+Between hmm_range_fault() and migrate_vma_finalize() the driver must therefore
-+not take a lock that a task faulting on those pages may hold, e.g. one taken in
-+its migrate_to_ram(). Its notifier lock is taken as usual, e.g. for
-+mmu_interval_read_retry(), but not held across a call that can sleep and
-+invalidate (see migrate_hmm_range_setup()).
-+
-+After hmm_range_fault() returns, the driver calls::
-+
-+    void migrate_hmm_range_setup(struct hmm_range *range);
-+
-+to translate ``range->hmm_pfns`` into ``migrate->src[]`` (``migrate->dst[]`` is
-+zeroed), initialize ``migrate->cpages`` and ``migrate->npages``, and unmap the
-+collected pages as migrate_vma_setup() does (migrate_vma_unmap()). From here on
-+the ``range->migrate`` struct is ready for the rest of the flow (steps 3
-+onwards): the driver either completes the migration, or aborts it by calling
-+migrate_vma_pages() without destination pages (``migrate->dst[]`` left zeroed),
-+and either way calls migrate_vma_finalize().
-+
-+On any error, including ``-EBUSY``, hmm_range_fault() leaves nothing
-+collected: it restores the original PTEs and releases the folios itself, and
-+the driver just retries or gives up. A migrating call does not resume a
-+previous attempt, so the previous one, completed or aborted, must be
-+finished before calling hmm_range_fault() again.
-+
- Exclusive access memory
- =======================
++out_free:
++	/* Not emitted, so not yet a dma_fence to put. */
++	kfree(fence);
+ out_unlock:
+ 	mutex_unlock(&cli->mutex);
+ 	return ret;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_dmem.c b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+index eacac8055834..ec6332d7d5b3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_dmem.c
++++ b/drivers/gpu/drm/nouveau/nouveau_dmem.c
+@@ -75,6 +75,7 @@ struct nouveau_dmem_chunk {
+ struct nouveau_dmem_migrate {
+ 	nouveau_migrate_copy_t copy_func;
+ 	nouveau_clear_page_t clear_func;
++	/* drm->ttm.chan; serialized with TTM by drm->ttm.chan_lock */
+ 	struct nouveau_channel *chan;
+ };
  
+@@ -93,6 +94,34 @@ struct nouveau_dmem_dma_info {
+ 	size_t size;
+ };
+ 
++/*
++ * The fence for the copy is emitted after the lock is dropped, by
++ * nouveau_fence_new(): a TTM move queued in between only delays it.
++ */
++static int nouveau_dmem_copy(struct nouveau_drm *drm, u64 npages,
++			     enum nouveau_aper dst_aper, u64 dst_addr,
++			     enum nouveau_aper src_aper, u64 src_addr)
++{
++	int ret;
++
++	mutex_lock(&drm->ttm.chan_lock);
++	ret = drm->dmem->migrate.copy_func(drm, npages, dst_aper, dst_addr,
++					   src_aper, src_addr);
++	mutex_unlock(&drm->ttm.chan_lock);
++	return ret;
++}
++
++static int nouveau_dmem_clear(struct nouveau_drm *drm, u32 length,
++			      enum nouveau_aper dst_aper, u64 dst_addr)
++{
++	int ret;
++
++	mutex_lock(&drm->ttm.chan_lock);
++	ret = drm->dmem->migrate.clear_func(drm, length, dst_aper, dst_addr);
++	mutex_unlock(&drm->ttm.chan_lock);
++	return ret;
++}
++
+ static struct nouveau_dmem_chunk *nouveau_page_to_chunk(struct page *page)
+ {
+ 	return container_of(page_pgmap(page), struct nouveau_dmem_chunk,
+@@ -168,10 +197,10 @@ static int nouveau_dmem_copy_folio(struct nouveau_drm *drm,
+ 	if (dma_mapping_error(dev, dma_info->dma_addr))
+ 		return -EIO;
+ 
+-	if (drm->dmem->migrate.copy_func(drm, folio_nr_pages(sfolio),
+-					 NOUVEAU_APER_HOST, dma_info->dma_addr,
+-					 NOUVEAU_APER_VRAM,
+-					 nouveau_dmem_page_addr(spage))) {
++	if (nouveau_dmem_copy(drm, folio_nr_pages(sfolio),
++			      NOUVEAU_APER_HOST, dma_info->dma_addr,
++			      NOUVEAU_APER_VRAM,
++			      nouveau_dmem_page_addr(spage))) {
+ 		dma_unmap_page(dev, dma_info->dma_addr, page_size(dpage),
+ 					DMA_BIDIRECTIONAL);
+ 		return -EIO;
+@@ -764,13 +793,13 @@ static unsigned long nouveau_dmem_migrate_copy_one(struct nouveau_drm *drm,
+ 		dma_info->size = page_size(spage);
+ 		if (dma_mapping_error(dev, dma_info->dma_addr))
+ 			goto out_free_page;
+-		if (drm->dmem->migrate.copy_func(drm, folio_nr_pages(page_folio(spage)),
++		if (nouveau_dmem_copy(drm, folio_nr_pages(page_folio(spage)),
+ 			NOUVEAU_APER_VRAM, paddr, NOUVEAU_APER_HOST,
+ 			dma_info->dma_addr))
+ 			goto out_dma_unmap;
+ 	} else {
+ 		dma_info->dma_addr = DMA_MAPPING_ERROR;
+-		if (drm->dmem->migrate.clear_func(drm, page_size(dpage),
++		if (nouveau_dmem_clear(drm, page_size(dpage),
+ 			NOUVEAU_APER_VRAM, paddr))
+ 			goto out_free_page;
+ 	}
+diff --git a/drivers/gpu/drm/nouveau/nouveau_drv.h b/drivers/gpu/drm/nouveau/nouveau_drv.h
+index 5fc75dc750ed..25225a2bc026 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_drv.h
++++ b/drivers/gpu/drm/nouveau/nouveau_drv.h
+@@ -241,6 +241,15 @@ struct nouveau_drm {
+ 			    struct ttm_buffer_object *,
+ 			    struct ttm_resource *, struct ttm_resource *);
+ 		struct nouveau_channel *chan;
++		/*
++		 * Serializes the users of chan, TTM buffer moves and the dmem
++		 * (SVM) migration copies: the commands they write to its push
++		 * buffer and the fences they emit (nouveau_fence_new() takes
++		 * it for chan). Taken under cli->mutex and svmm->mutex. Never
++		 * allocate memory while holding it: reclaim can take
++		 * svmm->mutex through the mmu notifier.
++		 */
++		struct mutex chan_lock;
+ 		struct nvif_object copy;
+ 		int mtrr;
+ 		int type_vram;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_fence.c b/drivers/gpu/drm/nouveau/nouveau_fence.c
+index ddc4fdaecf61..3a1c11b2967f 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_fence.c
++++ b/drivers/gpu/drm/nouveau/nouveau_fence.c
+@@ -423,13 +423,20 @@ int
+ nouveau_fence_new(struct nouveau_fence **pfence,
+ 		  struct nouveau_channel *chan)
+ {
++	struct nouveau_drm *drm = chan->cli->drm;
++	/* The TTM copy channel is shared with dmem, see ttm.chan_lock */
++	bool shared = chan == drm->ttm.chan;
+ 	int ret = 0;
+ 
+ 	ret = nouveau_fence_create(pfence, chan);
+ 	if (ret)
+ 		return ret;
+ 
++	if (shared)
++		mutex_lock(&drm->ttm.chan_lock);
+ 	ret = nouveau_fence_emit(*pfence);
++	if (shared)
++		mutex_unlock(&drm->ttm.chan_lock);
+ 	if (ret)
+ 		nouveau_fence_unref(pfence);
+ 
+diff --git a/drivers/gpu/drm/nouveau/nouveau_ttm.c b/drivers/gpu/drm/nouveau/nouveau_ttm.c
+index cfc0868e2dd3..556907892a4a 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_ttm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_ttm.c
+@@ -348,6 +348,7 @@ nouveau_ttm_init(struct nouveau_drm *drm)
+ 	}
+ 
+ 	mutex_init(&drm->ttm.io_reserve_mutex);
++	mutex_init(&drm->ttm.chan_lock);
+ 	INIT_LIST_HEAD(&drm->ttm.io_reserve_lru);
+ 
+ 	NV_INFO(drm, "VRAM: %d MiB\n", (u32)(drm->gem.vram_available >> 20));
 -- 
 2.55.0
 
