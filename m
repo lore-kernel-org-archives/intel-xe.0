@@ -2,61 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B29C606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 15:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F904606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 15:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OfO0DKvR
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PO450KMz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 260671131C4;
-	Thu, 17 Dec 2026 15:40:18 +0000 (UTC)
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 610C61131C0
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 15:40:11 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 71A7C4E419FF;
- Thu, 17 Dec 2026 15:40:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 3E4E3604ED;
- Thu, 17 Dec 2026 15:40:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id F347B103C1C62; Thu, 17 Dec 2026 16:40:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797522008; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=GsQ19MoKmRsNYz6WnIvqR0cyoCrs8zVOl7zuqJDVI0M=;
- b=OfO0DKvRic52LtMUud5N2ACbk2CTrmU64srW4nuNCLVNI9wHzNNFkBO0xub6pqx4DmgG/7
- H+LaYX7ZWC6JSMMW9GsATk1X1e+dQ0D+q9I5JXknfNC5lPD70a8mKOM90b2xfcl1aQ43bN
- C0+CRi9Hu95IbH1BI2DN7QT2wc99ZkdYTrb7hsVCkv3Hu9JGnCam3mYYY5G+uwk0KFJ39M
- KSPiyte1P8lYCAAoEXcW+2w4oDhlyLQtYQMvc8BI6+0k34tA2KiNCd1dPavn2J+8QsChQn
- e68GZMovcI6EEK9cwlJXSNTCnuF6DU2NPy2dmRSXDUF6e/Eoofh9xoAOlYbTSg==
-Message-ID: <1a35769c-c31c-4b94-882d-5d03bc2e8c56@bootlin.com>
-Date: Thu, 17 Dec 2026 16:39:59 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 272F61131EC;
+	Thu, 17 Dec 2026 15:50:37 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E72A81131D3
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 15:50:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797522631; x=1829058631;
+ h=from:subject:date:message-id:mime-version:
+ content-transfer-encoding:to:cc;
+ bh=Q4Rbb9wbT8kIPnNW335g1LpzWMdQRig6r7oD34jiQmQ=;
+ b=PO450KMzfU8EVU09u2VDwibqATeCiPrp61on89XXK+iVXH6MugOTW67u
+ SEmUe6ixY9FqxSJTmjlqWP68gaGeZIwVwH/yTJJDvHdabbbr5DwbWiTQB
+ Pnh/HGVeAF4LYxK/UVSUs0qcpaxdzzo+pkxicWJziG4NPWh2jYcHr3NaH
+ Ei6s5ZUIo28kzBOW13LOpupOJ5+4MIeh+GvFarwj7n05N0typ7jexJqf3
+ 0MqWDl5Pv1P60mpknj7Q3jpbdQ78ymsqppjUeDuYg3dgjBMmx0DcxIW63
+ XrKh5324tbhwqTJSGF9ONgIiR8XQsxG+7GogiWqnZN8kXQJ8s474ZxP8Z g==;
+X-CSE-ConnectionGUID: OAdPcWOXSAeSANsh82elYA==
+X-CSE-MsgGUID: L0zwQNS3Raipen+Z0LkvzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6525827"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6525827"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 07:50:30 -0800
+X-CSE-ConnectionGUID: DoSJG3XdT82ikr9GIzIuzg==
+X-CSE-MsgGUID: jCBedEHRT+qO1h/H/ECyFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17591686"
+Received: from zzombora-mobl1 (HELO [192.168.0.182]) ([10.245.244.46])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 07:50:30 -0800
+From: Matthew Auld <matthew.auld@intel.com>
+Subject: [PATCH v3 0/6] Sticky TT + related bits
+Date: Thu, 17 Dec 2026 15:49:31 +0000
+Message-Id: <20261217-drm-tip-v3-0-dba2e94b3d37@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v2 00/10] Move DRM helpers out of i915 driver
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>,
- Manasi Navare <navaremanasi@google.com>,
- Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WMyw6CMBBFf4XM2pp2CgVc+R/GRdOOMok80pJGQ
+ /h3CxtJXJ6be84CkQJThEuxQKDEkcchgz4V4Do7PEmwzwwo0ShURvjQi5kn0VatNppacraB/J4
+ CPfi9l273zB3HeQyfPZzUtv43khJSSFc1sjS1VcpfeZjpdXZjD1sj4dGrfx5mr7TaSHTa+AaP3
+ rquX18eGInWAAAA
+X-Change-ID: 20261216-drm-tip-959363e9eca8
+To: intel-xe@lists.freedesktop.org
+Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Matthew Auld <matthew.auld@intel.com>
+X-Mailer: b4 0.14.3
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,35 +67,55 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Split out the first two patches from:
+https://patchwork.freedesktop.org/series/175133/
 
+Needed to rework the first patch, plus did add some more, due to flagged
+issues.
 
-On 11/25/26 15:01, Kory Maincent wrote:
-> This series moves several helpers from the i915 driver into the DRM
-> core helpers.
-> 
-> These helpers were first sent as a preparation for new DRM features in
-> the following patch series:
-> https://patch.msgid.link/20261022-feat_link_cap-v4-0-a4f3f6e8cad9@bootlin.com
-> 
-> However, as these features will take time to be discussed and accepted,
-> the preparation patches have been advised to be sent independently of
-> the original series.
+---
+Changes in v3:
+- When an exernal unpin becomes unpinned, and we can move to VRAM, mark
+  it for eviction, so it can be re-validated.
+- Link to v2: https://lore.kernel.org/r/20261217-drm-tip-v2-0-4a3602c36d82@intel.com
 
-Jani, you asked me to sent this preparation series standalone.
-Is it ok for you to have only one user (i915) of these new helpers for now?
-It is standard, so I think, it should belong to DRM core but I still ask 
-for confirmation.
+Changes in v2:
+- Convert sticky_tt to a u8 bitmask (XE_BO_STICKY_TT_DMABUF /
+  XE_BO_STICKY_TT_PREFETCH) so dma-buf detach cannot clear userspace TT
+  prefetch stickiness.
+- Mark non-fault-mode drm_gpuvm_bo entries evicted in
+  xe_bo_reset_sticky_placement() and on the last unpin in
+  xe_bo_unpin_external() when all sticky bits are cleared and a
+  VRAM-capable BO is still in XE_PL_TT, so subsequent submissions move
+  it back to VRAM.
+- Unwind newly set XE_BO_STICKY_TT_PREFETCH bits on VM_BIND failure or
+  contention/OOM retry while the BO locks are still held.
+- Link to v1: https://lore.kernel.org/r/20261216-drm-tip-v1-0-0c580467a11d@intel.com
 
-Regards,
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+---
+Matthew Auld (6):
+      drm/xe/bo: check placement before early return in xe_bo_migrate()
+      drm/xe/dma-buf: keep non-p2p imported buffers in system memory
+      drm/xe/vm: make PREFETCH to TT sticky
+      drm/xe/dma-buf: propagate xe_bo_pin_external() errors
+      drm/xe/dma-buf: reject mapping VRAM-pinned BOs for non-p2p importers
+      drm/xe/vm: fix off-by-one in prefetch region assert
+
+ drivers/gpu/drm/xe/xe_bo.c       | 119 ++++++++++++++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_bo.h       |   7 +++
+ drivers/gpu/drm/xe/xe_bo_types.h |   7 +++
+ drivers/gpu/drm/xe/xe_dma_buf.c  |  42 +++++++++-----
+ drivers/gpu/drm/xe/xe_vm.c       |  45 +++++++++++++--
+ drivers/gpu/drm/xe/xe_vm_types.h |   2 +
+ 6 files changed, 200 insertions(+), 22 deletions(-)
+---
+base-commit: 8edd09dce60210eccc19c11e1842f281183027a3
+change-id: 20261216-drm-tip-959363e9eca8
 
