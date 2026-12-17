@@ -2,100 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0249F606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:18:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A77A606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b1QNJpUY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPr1LWhZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9409A112F0C;
-	Thu, 17 Dec 2026 10:18:18 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012041.outbound.protection.outlook.com [52.101.53.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9D7910EE3F;
- Thu, 17 Dec 2026 10:18:06 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ASF7GlfeJ8FYbpqMnWeyeTvpTxWmXaOpAR4gh4fHW1DIxHkKsydwBvp3i4sM7sRjJrESRBTgcWj+Zwv/Zr4Z7IvwE5h6YSiGdWIxHhZDs3pPkYWwzkY8iE5E7n+ec6SMMjxLUsnb/Pd1Lw5uulPIT8APnL9s5r01C4e76zPIY5Gg9rkhOviAvc8L3Gi3FBQkdPUn8wo9mHUBR6gHNWPB4OLi0UssevDfemYFOoQXXJCvt60f9Aoq2kg8Tz8jiLdnzKpYSvfYsMfCY85Z3NjJafRQZFwdQA5fc6fMvN5a81/TeDwbUOF7mn744zoblMff9yO4X/1aLJ5oUcBRUg+vhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=txQwrc1QzTRTTc6KNkQY4VXKKfBeOpY+M5iPC5xsVLo=;
- b=slaBSr6iKfKh9QJlB0LDPuhQjuteVoIRHqLr5VC98jhUE0MFLn8FIoirEXs26lw3I+XK79jjtd63uty0cwNhG9RLNsdGgZuZ/HjxKcRFMj2JB31mgZny7yStjXckeXKf4ltvsAPGlfjwUUEcNK82p4hpmUkmYVch26PNtSJS6/OqH6/PggEI9IT2ncOozhGH9ef5iiQMPIKK5Yhayw3Rzgd3CBgPeYoNULl8mwWU6Uj97VP+eh/FYq9XpPRLkgvPVjAAbGp4BmzCGvHHpf5DyBMk9bIWbBJIXyCNnDTefhj2QeL7/M4eST+mNuqpMR854YaPhtne+bJWX8+P2B8mWA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=txQwrc1QzTRTTc6KNkQY4VXKKfBeOpY+M5iPC5xsVLo=;
- b=b1QNJpUYxRr6hco/g3kcp7PZyyY5MEN3Ig/fQcFTXj00jMX4TK0p6ZiUujSa6p1GqXkfCCbkI8oWHgaoqPuAGaHYyZ2yPKCPaiBFjTzV3izQkBJUyUM/L8WQMx/el1DcGwAPEAIiMJzahzYFqmU1akE92eANxTRVZUk37YzbolE=
-Received: from CY8PR12CA0052.namprd12.prod.outlook.com (2603:10b6:930:4c::27)
- by LV9PR12MB9807.namprd12.prod.outlook.com (2603:10b6:408:2eb::14)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 10:18:00 +0000
-Received: from EA8PEPF00000008.namprd05.prod.outlook.com
- (2603:10b6:930:4c:cafe::a) by CY8PR12CA0052.outlook.office365.com
- (2603:10b6:930:4c::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 10:18:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- EA8PEPF00000008.mail.protection.outlook.com (10.167.249.231) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 10:18:00 +0000
-Received: from arun-X570-AORUS-ELITE-WIFI.amd.com (10.180.168.240) by
- satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 17 Dec 2026 04:17:56 -0600
-From: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-To: <matthew.auld@intel.com>, <dri-devel@lists.freedesktop.org>,
- <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
- <amd-gfx@lists.freedesktop.org>
-CC: <christian.koenig@amd.com>, <alexander.deucher@amd.com>,
- <joelagnelf@nvidia.com>, <Pierre-eric.Pelloux-prayer@amd.com>, "Arunpravin
- Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>
-Subject: [PATCH v3 1/2] gpu/buddy: track the dirty ranges of partially clear
- blocks
-Date: Thu, 17 Dec 2026 15:47:35 +0530
-Message-ID: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id B857210E321;
+	Thu, 17 Dec 2026 10:23:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2EFD310E197
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 10:22:55 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1115660619;
+ Thu, 17 Dec 2026 10:22:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A05541F00936;
+ Thu, 17 Dec 2026 10:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797502973;
+ bh=qZEFuQ2o5F0QAXBlo3GppylZ/sPojBldUDbBOmqKpgc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=JPr1LWhZm8jQvGDQfjIwFrHpFiPUgQVPCx2Ln/b7BFvUc3V54qqURkXbWOn6BSikY
+ Pa0TH8SFmHFVpB3OSfbccmYn+YQoLQKJSJiFIRf4ytnAkzLz8pAvUN78Piifg2gB8j
+ Y2gSS4COQOMUu1fwZQL27NTDh4bMQTH7sLYT8w63LosJ5u8qPQdskWryU9KYF/qpPj
+ DO+mKU/VodGy8QGi+ToiovbF1OWSOlFhMj994b48S98UWgEgRMAVN9o5NDHVUMHSMT
+ Yt4DvAX3DLhQ4GVQMQkJznT5W22cs9Vm0V5bqDhcCB6AllNLfxSiSIIyKOxdOlwoV3
+ Oq81pIDXH6hcA==
+Message-ID: <sashiko-outbox-275016@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] CI_ONLY: wedge support
+To: "Arvind Yadav" <arvind.yadav@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261217100015.1950110-1-arvind.yadav@intel.com>
+References: <20261217100015.1950110-1-arvind.yadav@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA8PEPF00000008:EE_|LV9PR12MB9807:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9253987c-28a7-4012-d75e-08df5c270743
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|5023799004|11063799006|6133799003|18002099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261026121527099003|261028144727099003|261022113327099003|261102130727099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: WJc77Ij/tXg804rHqJgr8IpeBF4XW1HDPwvPfxnp4M9tCArZzKNnR0UJFXsssohIi110oorBDxOcpZntDDRl1hFQU8P5Ck64ITXNyqza/z3ViSMCNQGeJB58pzyF6ro1X1lYjKsfVIZS80ZRgv8P5qnD78awP8xAdZZE0EZcgQUfFk0eur4vuRxYsiUgxShZkjG1ZxKNN5yl+q9HcEr7ikfpQur8hCaeVUxnO0slr6BsipQy2g0KquBqsVFWC895Js1yzmpaR7cC+6F2LnHF9WJGM+cdeKCMVzIElwloirkbzNX2Sja9M+Rw/2QZrYXTTGQ5SmPxkQPnLpaIc3OlnAG4frX9GIhYhAeFowtwfappUa9tXKg9668y9cnfqOEIDaRZbGkO6LrXHecwOLSHonMzYWrcetEpP66+HclAHZLtJA03GAiMJ+Ween/2/TDGA5nGUeWvFGQMR++4RbL2Cg/lBwDmZUiyvJIodr64hEBoKZYHoEyrMDZQ0p2LUFrsFx2e8GVfnxokl9rSFggxvymVb4s3CYqSXVyJgJoWQb5sDxri8YvReKMkNS8cg0+cK15OTsLC5vijMz3A5RJKrJZvzLYCTfUuqhah9OaEK9Ch7XCSCi9tx+h7w/z4pwhDsLWH2KWt6f5buvL5LiG7xOGy5xGfoVGjjzpecKIuyNopaOFkg0Tl40t2LXVc1Y7jKVNEnyzSQEHEQ1qEA1DRSQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(5023799004)(11063799006)(6133799003)(18002099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022113327099003)(261102130727099003)(261102123227099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 511fOOjK1oBYpR/LpFkJpFRkvF/MOvi8PiyQRp8oP6Rp4J1Z52o9/MY9hXPdA3ZLH1OQPMMs6W81CfAvyaw4/1BRuEx9X0EY7P3zdxaTa/Um8nOgzB/Af6Zq8+Q+p1Ye7CxfoArkIO0alL9RpX6H3NJfo2f90e386Vj2493791vO0FyEZtnlnuFuo0KWW0PaJX/i1b3H3ZJoYFZ0+v1oxLvK/VTp3i8jEKps0yB08YLYMfix2bGEGm0fU5FAUuhbu4mTwrRyRSM7iLMsy0nWkjE4vxR5rsIoqBQhyrgShv7H7ybR+iIUmJdBYoEFh396usKnVcYlInCfjai2kIqzU91cBv/oWA/t10uK6DrgDBAB3mXGUOC1Yrbqu/5RrI+nD5Kwohv5dvKY4pSRiRAtXRNiuORRMGZJBvV0yxYVFu/+dZzrO+C78Y4MZDlLzJ4R
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:18:00.3895 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9253987c-28a7-4012-d75e-08df5c270743
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: EA8PEPF00000008.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV9PR12MB9807
+Date: Thu, 17 Dec 2026 10:22:53 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,833 +47,867 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a partially clear (mixed) block is allocated, the driver cannot
-tell which parts of it are dirty, so it has to clear the whole block.
-A large block that is mostly clear with only a few dirty parts is then
-cleared in full, which wastes time.
+Thank you for your contribution! Sashiko AI review found 21 potential
+issues to consider:
+- [High] drm/xe: PCIe FLR callbacks race with wedge_work() hardware
+  isolation
+- [High] drm/xe: synchronous CPU PT updates and workers bypass
+  xe_device_io_drain()
+- [High] drm/xe: wedge_work() wakes display before D3cold and stops MEI
+  with IRQs off
+- [High] drm/xe: wedge_work() tears down HECI, IRQs, and bus mastering
+  in survivability
+- [High] drm/xe: runtime PM omits wedge coordination, racing with
+  wedge_work()
+- [Medium] drm/xe: xe_guc_submit_wedge() skips softreset for partially
+  resumed GuC
+- [Medium] drm/xe: __xe_bo_cpu_fault() nests redundant drm_dev_enter()
+  per fault
+- [Medium] drm/xe: xe_bo_vm_dummy_page() drops prefaulting under global
+  rwsem
+- [Medium] drm/xe: io_srcu and ufence_wq share cacheline in struct
+  xe_device
+- [Medium] drm/xe: ggtt_node_remove() ignores runtime PM resume failures
+- [Medium] drm/xe: guc_exec_queue_timedout_job() misses XE_WEDGE_AER
+  state
+- [Medium] drm/xe: xe_irq_resume() allows IRQ MMIO writes during
+  XE_WEDGE_AER
+- [Medium] drm/xe: per-fault drm_dev_is_unplugged() adds SRCU barriers
+  under lock
+- [Medium] drm/xe: xe_pci_resume() err_pci skips MEI detach and leaves
+  display suspended
+- [Medium] drm/xe: xe_pci_resume() enters XE_WEDGE_PM_PCI_ONLY before
+  PCODE/IRQ resume
+- [Medium] drm/xe: skipped wedged resume strands evicted BOs and skips
+  DMA unmap
+- [Medium] drm/xe: xe_svm_copy() adds redundant drm_dev_get/put on
+  cacheline 0
+- [Medium] drm/xe: wedge_work() and xe_device_io_blocked() break
+  no-reset debug mode
+- [Medium] drm/xe: xe_ttm_vram_mgr_new() allows VRAM allocations during
+  XE_WEDGE_AER
+- [Low] drm/xe: placeholder CI_ONLY/NAK commit message omits functional
+  changes
+- [Low] drm/xe: do_compare() runs drm_dev_is_unplugged() SRCU barriers
+  on every wakeup
+--
 
-For a clear allocation, move the dirty extents inside a mixed block
-from the dirty tracker onto the block, so drivers can clear only those.
-Drivers walk them with gpu_buddy_for_each_dirty_range() and free them
-with gpu_buddy_block_free_dirty_ranges(). If saving them fails, the
-whole block is cleared as before.
+commit a4d799197808161f8d9f3a2cad804f69ef57e227
+Author: Arvind Yadav <arvind.yadav@intel.com>
 
-v3:
-  - Use rb_first()/rb_next() and skip empty dirty lists to cut latency.
-  - Move the union after rb/link so the Rust bindings still build;
-    pahole shows the struct size and cache lines are unchanged (sashiko).
-v2:
-  - Keep the block's dirty extents in a list, not an array (Matthew).
-  - Add gpu_buddy_for_each_dirty_range() (Matthew).
+> CI_ONLY: wedge support
+>
+> NAK
+>
+> Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
 
-Co-developed-by: Matthew Auld <matthew.auld@intel.com>
-Signed-off-by: Matthew Auld <matthew.auld@intel.com>
-Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
----
- drivers/gpu/buddy.c                | 235 +++++++++++++++++++++++------
- drivers/gpu/tests/gpu_buddy_test.c | 191 +++++++++++++++++++++++
- include/linux/gpu_buddy.h          | 118 ++++++++++++++-
- 3 files changed, 494 insertions(+), 50 deletions(-)
+[Severity: Low]
+This commit is marked CI_ONLY and NAK and leaves the functional and
+userspace-visible changes across 31 files undocumented (such as the
+io_srcu reader domain, hardware isolation in wedge_work(), the per-BO
+wedged_dummy_page fault handler, and new -ECANCELED/-ENODEV/-EIO error
+returns).  Before merge, the placeholder message should be replaced with a
+proper description of these behavioral changes.
 
-diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
-index a1e9f5ebe05af9a..fc0318d5cdc7531 100644
---- a/drivers/gpu/buddy.c
-+++ b/drivers/gpu/buddy.c
-@@ -173,6 +173,26 @@ next_extent(struct gpu_dirty_tracker *dirty_tracker, u64 offset)
- 	return dirty_extent;
- }
- 
-+static struct gpu_dirty_extent *
-+first_overlap_extent(struct gpu_dirty_tracker *dirty_tracker, u64 start)
-+{
-+	struct gpu_dirty_extent *dirty_extent;
-+
-+	dirty_extent = prev_extent(dirty_tracker, start + 1);
-+	if (!dirty_extent) {
-+		struct rb_node *first = rb_first(&dirty_tracker->root);
-+
-+		return first ? rb_entry(first, struct gpu_dirty_extent, rb) : NULL;
-+	}
-+	if (dirty_extent->end <= start) {
-+		struct rb_node *next = rb_next(&dirty_extent->rb);
-+
-+		return next ? rb_entry(next, struct gpu_dirty_extent, rb) : NULL;
-+	}
-+
-+	return dirty_extent;
-+}
-+
- static void insert_extent(struct gpu_dirty_tracker *dirty_tracker,
- 			  struct gpu_dirty_extent *dirty_extent)
- {
-@@ -236,9 +256,12 @@ static void gpu_dirty_tracker_fini(struct gpu_dirty_tracker *dirty_tracker)
- /*
-  * Mark the range [start, start + size] as dirty. Merge with the neighbour on
-  * each side if they are contiguous, so the tree never holds two adjacent ranges.
-+ * When @reuse is non-NULL, it is consumed as the tree node if no neighbour
-+ * merge occurs (avoiding allocation) and freed otherwise.
-  */
--static void gpu_dirty_tracker_mark_dirty(struct gpu_dirty_tracker *dirty_tracker,
--					 u64 start, u64 size)
-+static void __gpu_dirty_tracker_mark_dirty(struct gpu_dirty_tracker *dirty_tracker,
-+					   u64 start, u64 size,
-+					   struct gpu_dirty_extent *reuse)
- {
- 	struct gpu_dirty_extent *left, *right, *dirty_extent;
- 	u64 end = start + size;
-@@ -260,20 +283,26 @@ static void gpu_dirty_tracker_mark_dirty(struct gpu_dirty_tracker *dirty_tracker
- 		remove_extent(dirty_tracker, right);
- 		left->end = right->end;
- 		extent_free(dirty_tracker, right);
-+		if (reuse)
-+			extent_free(dirty_tracker, reuse);
- 		insert_extent(dirty_tracker, left);
- 	} else if (left) {
- 		/* Extend left neighbour rightwards. */
- 		remove_extent(dirty_tracker, left);
- 		left->end = end;
-+		if (reuse)
-+			extent_free(dirty_tracker, reuse);
- 		insert_extent(dirty_tracker, left);
- 	} else if (right) {
- 		/* Extend right neighbour leftwards. */
- 		remove_extent(dirty_tracker, right);
- 		right->start = start;
-+		if (reuse)
-+			extent_free(dirty_tracker, reuse);
- 		insert_extent(dirty_tracker, right);
- 	} else {
- 		/* Standalone extent. */
--		dirty_extent = extent_alloc(dirty_tracker);
-+		dirty_extent = reuse ?: extent_alloc(dirty_tracker);
- 		if (!dirty_extent) {
- 			pr_warn_once("dirty extent allocation failed, skipping tracker update\n");
- 			return;
-@@ -286,22 +315,43 @@ static void gpu_dirty_tracker_mark_dirty(struct gpu_dirty_tracker *dirty_tracker
- 	dirty_tracker->total_dirty += size;
- }
- 
-+static void gpu_dirty_tracker_mark_dirty(struct gpu_dirty_tracker *dirty_tracker,
-+					 u64 start, u64 size)
-+{
-+	__gpu_dirty_tracker_mark_dirty(dirty_tracker, start, size, NULL);
-+}
-+
-+static void gpu_dirty_extents_free(struct list_head *extents)
-+{
-+	struct gpu_dirty_extent *ext, *tmp;
-+
-+	list_for_each_entry_safe(ext, tmp, extents, link) {
-+		list_del(&ext->link);
-+		kmem_cache_free(slab_extents, ext);
-+	}
-+}
-+
- /*
-  * Remove the range [start, start + size] from the dirty tracker. Punch the
-  * range out of every overlapping dirty extent, splitting one extent in two if
-  * the removed range falls strictly inside it.
-+ *
-+ * If @out is non-NULL, the dirty sub-ranges inside [start, start + size] are
-+ * appended to @out in ascending address order. Interior extents are moved
-+ * directly off the tree with zero allocation; boundary-straddling extents
-+ * allocate a clipped node (at most two). On allocation failure @out is
-+ * emptied so the caller falls back to clearing the whole block.
-  */
- static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_tracker,
--					   u64 start, u64 size)
-+					   u64 start, u64 size,
-+					   struct list_head *out)
- {
- 	struct gpu_dirty_extent *dirty_extent, *next;
- 	u64 end = start + size;
- 
- 	gpu_buddy_assert(size);
- 
--	dirty_extent = prev_extent(dirty_tracker, start + 1);
--	if (!dirty_extent)
--		dirty_extent = next_extent(dirty_tracker, start);
-+	dirty_extent = first_overlap_extent(dirty_tracker, start);
- 
- 	while (dirty_extent && dirty_extent->start < end) {
- 		struct rb_node *next_node = rb_next(&dirty_extent->rb);
-@@ -313,19 +363,20 @@ static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
- 		else
- 			next = NULL;
- 
--		/* Skip a non-overlapping neighbour returned by prev_extent(). */
--		if (extent_end <= start) {
--			dirty_extent = next;
--			continue;
--		}
--
- 		if (extent_start < start && extent_end > end) {
- 			/*
- 			 * Removed range lies strictly inside this dirty extent:
- 			 * split it into the dirty left and right halves.
-+			 * The whole range is dirty, so drop @out to fall back
-+			 * to clearing the entire block without allocating.
- 			 */
- 			struct gpu_dirty_extent *right = extent_alloc(dirty_tracker);
- 
-+			if (out) {
-+				gpu_dirty_extents_free(out);
-+				out = NULL;
-+			}
-+
- 			if (!right) {
- 				pr_warn_once("dirty extent allocation failed, skipping tracker update\n");
- 				dirty_extent = next;
-@@ -343,11 +394,14 @@ static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
- 
- 			dirty_tracker->total_dirty -= size;
- 		} else if (extent_start >= start && extent_end <= end) {
--			/* Extent fully covered: drop it. */
-+			/* Extent fully covered: detach onto @out or drop it. */
- 			remove_extent(dirty_tracker, dirty_extent);
--			extent_free(dirty_tracker, dirty_extent);
--
- 			dirty_tracker->total_dirty -= (extent_end - extent_start);
-+
-+			if (out)
-+				list_add_tail(&dirty_extent->link, out);
-+			else
-+				extent_free(dirty_tracker, dirty_extent);
- 		} else if (extent_start < start) {
- 			/* Extent overlaps from the left: trim its right end. */
- 			remove_extent(dirty_tracker, dirty_extent);
-@@ -355,6 +409,19 @@ static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
- 			insert_extent(dirty_tracker, dirty_extent);
- 
- 			dirty_tracker->total_dirty -= (extent_end - start);
-+
-+			if (out) {
-+				struct gpu_dirty_extent *clip = extent_alloc(dirty_tracker);
-+
-+				if (clip) {
-+					clip->start = start;
-+					clip->end = extent_end;
-+					list_add_tail(&clip->link, out);
-+				} else {
-+					gpu_dirty_extents_free(out);
-+					out = NULL;
-+				}
-+			}
- 		} else {
- 			/* Extent overlaps from the right: trim its left end. */
- 			remove_extent(dirty_tracker, dirty_extent);
-@@ -362,6 +429,19 @@ static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
- 			insert_extent(dirty_tracker, dirty_extent);
- 
- 			dirty_tracker->total_dirty -= (end - extent_start);
-+
-+			if (out) {
-+				struct gpu_dirty_extent *clip = extent_alloc(dirty_tracker);
-+
-+				if (clip) {
-+					clip->start = extent_start;
-+					clip->end = end;
-+					list_add_tail(&clip->link, out);
-+				} else {
-+					gpu_dirty_extents_free(out);
-+					out = NULL;
-+				}
-+			}
- 		}
- 
- 		dirty_extent = next;
-@@ -610,12 +690,63 @@ static struct gpu_buddy_block *gpu_block_alloc(struct gpu_buddy *mm,
- 	return block;
- }
- 
-+/**
-+ * gpu_buddy_block_free_dirty_ranges - release dirty sub-ranges of an allocated block
-+ * @block: allocated block
-+ *
-+ * Frees any detached dirty extents stored on @block once the driver has
-+ * finished clearing them. Safe to call without holding the buddy allocator
-+ * lock while the caller owns @block. Any unreleased extents are also freed
-+ * automatically when @block is returned to the allocator.
-+ */
-+void gpu_buddy_block_free_dirty_ranges(struct gpu_buddy_block *block)
-+{
-+	gpu_buddy_assert(gpu_buddy_block_is_allocated(block));
-+
-+	gpu_dirty_extents_free(&block->dirty_extents);
-+}
-+EXPORT_SYMBOL(gpu_buddy_block_free_dirty_ranges);
-+
- static void gpu_block_free(struct gpu_buddy *mm,
- 			   struct gpu_buddy_block *block)
- {
-+	if (gpu_buddy_block_is_allocated(block) &&
-+	    unlikely(!list_empty(&block->dirty_extents)))
-+		gpu_dirty_extents_free(&block->dirty_extents);
- 	kmem_cache_free(slab_blocks, block);
- }
- 
-+static void gpu_buddy_remove_dirty(struct gpu_buddy *mm,
-+				   struct gpu_buddy_block *block,
-+				   unsigned long flags)
-+{
-+	u64 start = gpu_buddy_block_offset(block);
-+	u64 size = gpu_buddy_block_size(mm, block);
-+	struct list_head *out = NULL;
-+
-+	INIT_LIST_HEAD(&block->dirty_extents);
-+
-+	if (gpu_buddy_block_is_clear(block))
-+		return;
-+
-+	if (block->has_clear && (flags & GPU_BUDDY_CLEAR_ALLOCATION))
-+		out = &block->dirty_extents;
-+
-+	gpu_dirty_tracker_remove_range(&mm->dirty, start, size, out);
-+}
-+
-+static void gpu_buddy_restore_dirty(struct gpu_buddy *mm,
-+				    struct gpu_buddy_block *block)
-+{
-+	struct gpu_dirty_extent *ext, *tmp;
-+
-+	list_for_each_entry_safe(ext, tmp, &block->dirty_extents, link) {
-+		list_del(&ext->link);
-+		__gpu_dirty_tracker_mark_dirty(&mm->dirty, ext->start,
-+					       ext->end - ext->start, ext);
-+	}
-+}
-+
- static struct gpu_buddy_block *
- rbtree_get_free_block(const struct rb_node *node)
- {
-@@ -758,8 +889,14 @@ static void __mark_free(struct gpu_buddy *mm,
- 			struct gpu_buddy_block *block,
- 			enum gpu_block_state block_state)
- {
--	if (gpu_buddy_block_is_allocated(block))
-+	if (gpu_buddy_block_is_allocated(block)) {
-+		if (unlikely(!list_empty(&block->dirty_extents)))
-+			gpu_dirty_extents_free(&block->dirty_extents);
- 		mm->used_scoreboard[gpu_buddy_block_order(block)]--;
-+	}
-+
-+	block->left = NULL;
-+	block->right = NULL;
- 
- 	block->header &= ~GPU_BUDDY_HEADER_STATE;
- 	block->header |= GPU_BUDDY_FREE;
-@@ -1028,6 +1165,7 @@ static int split_block(struct gpu_buddy *mm,
- 				       offset + (mm->chunk_size << block_order));
- 	if (!block->right) {
- 		gpu_block_free(mm, block->left);
-+		block->left = NULL;
- 		return -ENOMEM;
- 	}
- 
-@@ -1192,11 +1330,25 @@ static void __gpu_buddy_free_list(struct gpu_buddy *mm,
- 		 * Coalesce contiguous dirty blocks into one extent update so
- 		 * a multi-block contiguous free costs a single mark_dirty().
- 		 * Flush the pending extent and start over on a gap.
-+		 *
-+		 * On internal rollback (!mark_clear && !mark_dirty), restore
-+		 * detached dirty extents of mixed blocks directly so their
-+		 * clear sub-ranges are preserved.
- 		 */
- 		if (!gpu_buddy_block_is_clear(block)) {
--			if (dirty_size &&
--			    (dirty_start + dirty_size == offset ||
--			     offset + size == dirty_start)) {
-+			if (!mark_clear && !mark_dirty &&
-+			    !list_empty(&block->dirty_extents)) {
-+				if (dirty_size) {
-+					gpu_dirty_tracker_mark_dirty(&mm->dirty,
-+								     dirty_start,
-+								     dirty_size);
-+					dirty_size = 0;
-+				}
-+				gpu_buddy_restore_dirty(mm, block);
-+				block->has_clear = true;
-+			} else if (dirty_size &&
-+				   (dirty_start + dirty_size == offset ||
-+				    offset + size == dirty_start)) {
- 				dirty_start = min(dirty_start, offset);
- 				dirty_size += size;
- 			} else {
-@@ -1634,18 +1786,12 @@ static int __alloc_range(struct gpu_buddy *mm,
- 
- 		if (contains(start, end, block_start, block_end)) {
- 			if (gpu_buddy_block_is_free(block)) {
--				u64 block_offset;
- 				u64 block_size;
- 
- 				block_size = gpu_buddy_block_size(mm, block);
--				block_offset = gpu_buddy_block_offset(block);
--
--				if (!gpu_buddy_block_is_clear(block))
--					gpu_dirty_tracker_remove_range(&mm->dirty,
--								       block_offset,
--								       block_size);
--
-+				gpu_buddy_remove_dirty(mm, block, flags);
- 				mark_allocated(mm, block);
-+
- 				total_allocated += block_size;
- 				mm->avail -= block_size;
- 
-@@ -1827,9 +1973,9 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
- {
- 	struct gpu_buddy_block *parent;
- 	struct gpu_buddy_block *block;
-+	enum gpu_block_state orig_state;
- 	u64 block_start, block_end;
- 	LIST_HEAD(dfs);
--	bool was_clear;
- 	u64 new_start;
- 	int err;
- 
-@@ -1873,12 +2019,17 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
- 
- 	list_del(&block->link);
- 
--	was_clear = gpu_buddy_block_is_clear(block);
--
--	if (!was_clear)
-+	if (gpu_buddy_block_is_clear(block)) {
-+		orig_state = GPU_BLOCK_CLEAR;
-+	} else if (!list_empty(&block->dirty_extents)) {
-+		orig_state = GPU_BLOCK_MIXED;
-+		gpu_buddy_restore_dirty(mm, block);
-+	} else {
-+		orig_state = GPU_BLOCK_DIRTY;
- 		gpu_dirty_tracker_mark_dirty(&mm->dirty,
- 					     gpu_buddy_block_offset(block),
- 					     gpu_buddy_block_size(mm, block));
-+	}
- 
- 	/*
- 	 * Detach the block to prevent recursively freeing this node, and to
-@@ -1888,22 +2039,21 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
- 	parent = block->parent;
- 	block->parent = NULL;
- 
--	__mark_free(mm, block, was_clear ? GPU_BLOCK_CLEAR : GPU_BLOCK_DIRTY);
-+	__mark_free(mm, block, orig_state);
- 	mm->avail += gpu_buddy_block_size(mm, block);
- 
- 	list_add(&block->tmp_link, &dfs);
- 	err =  __alloc_range(mm, &dfs, new_start, new_size,
--			     was_clear ? GPU_BUDDY_CLEAR_ALLOCATION : 0,
-+			     orig_state != GPU_BLOCK_DIRTY ?
-+			     GPU_BUDDY_CLEAR_ALLOCATION : 0,
- 			     blocks, NULL);
- 	if (err) {
-+		gpu_buddy_remove_dirty(mm, block,
-+				       orig_state == GPU_BLOCK_MIXED ?
-+				       GPU_BUDDY_CLEAR_ALLOCATION : 0);
- 		mark_allocated(mm, block);
- 		mm->avail -= gpu_buddy_block_size(mm, block);
--		if (!was_clear) {
--			gpu_dirty_tracker_remove_range(&mm->dirty,
--						       gpu_buddy_block_offset(block),
--						       gpu_buddy_block_size(mm, block));
--		}
--		if (was_clear)
-+		if (orig_state == GPU_BLOCK_CLEAR)
- 			block->header |= GPU_BUDDY_HEADER_CLEAR;
- 		list_add(&block->link, blocks);
- 	}
-@@ -2112,10 +2262,7 @@ int gpu_buddy_alloc_blocks(struct gpu_buddy *mm,
- 			goto err_free;
- 		} while (1);
- 
--		if (!gpu_buddy_block_is_clear(block))
--			gpu_dirty_tracker_remove_range(&mm->dirty,
--						       gpu_buddy_block_offset(block),
--						       gpu_buddy_block_size(mm, block));
-+		gpu_buddy_remove_dirty(mm, block, flags);
- 
- 		mark_allocated(mm, block);
- 		mm->avail -= gpu_buddy_block_size(mm, block);
-diff --git a/drivers/gpu/tests/gpu_buddy_test.c b/drivers/gpu/tests/gpu_buddy_test.c
-index 9aaca2fc6a02fb2..ec2e2fe90bfddd7 100644
---- a/drivers/gpu/tests/gpu_buddy_test.c
-+++ b/drivers/gpu/tests/gpu_buddy_test.c
-@@ -1689,6 +1689,196 @@ static void gpu_test_buddy_alloc_range_clear_guard(struct kunit *test)
- 	gpu_buddy_fini(&mm);
- }
- 
-+static void gpu_test_buddy_mixed_dirty_ranges(struct kunit *test)
-+{
-+	const u64 chunk = SZ_1M, mm_size = 32 * SZ_1M;
-+	struct gpu_buddy_block *block;
-+	struct gpu_dirty_range range;
-+	struct gpu_buddy mm;
-+	u64 expected[][2] = {
-+		{  8 * chunk,  9 * chunk },
-+		{ 10 * chunk, 12 * chunk },
-+		{ 13 * chunk, 14 * chunk },
-+		{ 15 * chunk, 16 * chunk },
-+	};
-+	LIST_HEAD(blocks);
-+	LIST_HEAD(clear_tmp);
-+	LIST_HEAD(dirty_tmp);
-+	unsigned int i, n;
-+	u64 clear_before;
-+
-+	KUNIT_ASSERT_FALSE_MSG(test, gpu_buddy_init(&mm, mm_size, chunk),
-+			       "buddy_init failed\n");
-+
-+	/*
-+	 * Start fully clear, then dirty specific runs around and inside the
-+	 * naturally aligned 8 MiB block [8M, 16M):
-+	 *   [ 7M,  9M) dirty  (straddles left boundary)
-+	 *   [ 9M, 10M) clear
-+	 *   [10M, 12M) dirty  (interior)
-+	 *   [12M, 13M) clear
-+	 *   [13M, 14M) dirty  (interior)
-+	 *   [14M, 15M) clear
-+	 *   [15M, 17M) dirty  (straddles right boundary)
-+	 */
-+	gpu_buddy_reset_clear(&mm, true);
-+	KUNIT_ASSERT_EQ(test, gpu_buddy_clear_avail(&mm), mm_size);
-+
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 7 * chunk, 9 * chunk,
-+							2 * chunk, chunk, &dirty_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 10 * chunk, 12 * chunk,
-+							2 * chunk, chunk, &dirty_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 13 * chunk, 14 * chunk,
-+							chunk, chunk, &dirty_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 15 * chunk, 17 * chunk,
-+							2 * chunk, chunk, &dirty_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	gpu_buddy_free_list(&mm, &dirty_tmp, 0);
-+
-+	/* 7 MiB dirty across 32 MiB -> 25 MiB clear */
-+	KUNIT_EXPECT_EQ(test, gpu_buddy_clear_avail(&mm), mm_size - 7 * chunk);
-+
-+	/* Allocate mixed block [8M, 16M) with CLEAR_ALLOCATION */
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 8 * chunk, 16 * chunk,
-+							8 * chunk, 8 * chunk, &blocks,
-+							GPU_BUDDY_RANGE_ALLOCATION |
-+							GPU_BUDDY_CLEAR_ALLOCATION));
-+	KUNIT_ASSERT_TRUE(test, list_is_singular(&blocks));
-+	block = list_first_entry(&blocks, struct gpu_buddy_block, link);
-+	KUNIT_EXPECT_FALSE(test, gpu_buddy_block_is_clear(block));
-+
-+	/* Verify detached dirty ranges match exactly (left, 2 interior, right) */
-+	n = 0;
-+	gpu_buddy_for_each_dirty_range(&mm, block, &range) {
-+		KUNIT_ASSERT_LT(test, n, ARRAY_SIZE(expected));
-+		KUNIT_EXPECT_EQ(test, range.start, expected[n][0]);
-+		KUNIT_EXPECT_EQ(test, range.end, expected[n][1]);
-+		n++;
-+	}
-+	KUNIT_EXPECT_EQ(test, n, ARRAY_SIZE(expected));
-+
-+	/* [8M, 16M) consumed 3M clear and 5M dirty; 2M dirty remains outside */
-+	KUNIT_EXPECT_EQ(test, gpu_buddy_clear_avail(&mm), mm_size - 8 * chunk - 2 * chunk);
-+
-+	/* Releasing dirty ranges early falls back to whole-block iteration */
-+	gpu_buddy_block_free_dirty_ranges(block);
-+	n = 0;
-+	gpu_buddy_for_each_dirty_range(&mm, block, &range) {
-+		KUNIT_EXPECT_EQ(test, range.start, 8 * chunk);
-+		KUNIT_EXPECT_EQ(test, range.end, 16 * chunk);
-+		n++;
-+	}
-+	KUNIT_EXPECT_EQ(test, n, 1U);
-+
-+	gpu_buddy_free_list(&mm, &blocks, GPU_BUDDY_CLEARED);
-+
-+	/* Fully clear block yields 0 dirty ranges */
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 0, 4 * chunk,
-+							4 * chunk, 4 * chunk, &clear_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION |
-+							GPU_BUDDY_CLEAR_ALLOCATION));
-+	block = list_first_entry(&clear_tmp, struct gpu_buddy_block, link);
-+	KUNIT_EXPECT_TRUE(test, gpu_buddy_block_is_clear(block));
-+	n = 0;
-+	gpu_buddy_for_each_dirty_range(&mm, block, &range)
-+		n++;
-+	KUNIT_EXPECT_EQ(test, n, 0U);
-+	gpu_buddy_free_list(&mm, &clear_tmp, GPU_BUDDY_CLEARED);
-+
-+	/*
-+	 * Trimming a mixed block preserves partial-clear ranges on both the
-+	 * kept blocks and the trimmed-off remainder.
-+	 * Setup [0, 4M): [0, 1M) dirty, [1M, 3M) clear, [3M, 4M) clear.
-+	 */
-+	gpu_buddy_reset_clear(&mm, true);
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 0, chunk,
-+							chunk, chunk, &dirty_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	gpu_buddy_free_list(&mm, &dirty_tmp, 0);
-+
-+	/* Allocate mixed [0, 4M) and trim to [0, 3M) */
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 0, 4 * chunk,
-+							4 * chunk, 4 * chunk, &blocks,
-+							GPU_BUDDY_RANGE_ALLOCATION |
-+							GPU_BUDDY_CLEAR_ALLOCATION));
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_block_trim(&mm, NULL, 3 * chunk, &blocks));
-+
-+	/* Expect [0, 2M) mixed (dirty [0, 1M)) and [2M, 3M) fully clear */
-+	i = 0;
-+	list_for_each_entry(block, &blocks, link) {
-+		if (i == 0) {
-+			KUNIT_EXPECT_EQ(test, gpu_buddy_block_offset(block), 0ULL);
-+			KUNIT_EXPECT_EQ(test, gpu_buddy_block_size(&mm, block), 2 * chunk);
-+			KUNIT_EXPECT_FALSE(test, gpu_buddy_block_is_clear(block));
-+			n = 0;
-+			gpu_buddy_for_each_dirty_range(&mm, block, &range) {
-+				KUNIT_EXPECT_EQ(test, range.start, 0ULL);
-+				KUNIT_EXPECT_EQ(test, range.end, chunk);
-+				n++;
-+			}
-+			KUNIT_EXPECT_EQ(test, n, 1U);
-+		} else {
-+			KUNIT_EXPECT_EQ(test, gpu_buddy_block_offset(block), 2 * chunk);
-+			KUNIT_EXPECT_EQ(test, gpu_buddy_block_size(&mm, block), chunk);
-+			KUNIT_EXPECT_TRUE(test, gpu_buddy_block_is_clear(block));
-+		}
-+		i++;
-+	}
-+	KUNIT_EXPECT_EQ(test, i, 2U);
-+	/* Trimmed-off [3M, 4M) plus [4M, 32M) are all still clear (29 MiB) */
-+	KUNIT_EXPECT_EQ(test, gpu_buddy_clear_avail(&mm), mm_size - 3 * chunk);
-+	gpu_buddy_free_list(&mm, &blocks, GPU_BUDDY_CLEARED);
-+
-+	/*
-+	 * Non-clear allocation of a mixed block skips attaching dirty extents
-+	 * and yields the whole block.
-+	 */
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 0, chunk,
-+							chunk, chunk, &dirty_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	gpu_buddy_free_list(&mm, &dirty_tmp, 0);
-+
-+	/* Verify rollback on partial failure preserves clear_avail */
-+	clear_before = gpu_buddy_clear_avail(&mm);
-+	KUNIT_EXPECT_EQ(test,
-+			gpu_buddy_alloc_blocks(&mm, 0, mm_size, mm_size + chunk,
-+					       chunk, &blocks,
-+					       GPU_BUDDY_CLEAR_ALLOCATION),
-+			-EINVAL);
-+	KUNIT_EXPECT_EQ(test, gpu_buddy_clear_avail(&mm), clear_before);
-+
-+	/* Partial failure after allocating a mixed block (reserve 16M, ask 20M) */
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 16 * chunk, mm_size,
-+							16 * chunk, 16 * chunk, &clear_tmp,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	clear_before = gpu_buddy_clear_avail(&mm);
-+	KUNIT_EXPECT_EQ(test,
-+			gpu_buddy_alloc_blocks(&mm, 0, mm_size, 20 * chunk,
-+					       4 * chunk, &blocks,
-+					       GPU_BUDDY_CLEAR_ALLOCATION),
-+			-ENOSPC);
-+	KUNIT_EXPECT_EQ(test, gpu_buddy_clear_avail(&mm), clear_before);
-+	gpu_buddy_free_list(&mm, &clear_tmp, GPU_BUDDY_CLEARED);
-+
-+	KUNIT_ASSERT_FALSE(test, gpu_buddy_alloc_blocks(&mm, 0, 4 * chunk,
-+							4 * chunk, 4 * chunk, &blocks,
-+							GPU_BUDDY_RANGE_ALLOCATION));
-+	block = list_first_entry(&blocks, struct gpu_buddy_block, link);
-+	n = 0;
-+	gpu_buddy_for_each_dirty_range(&mm, block, &range) {
-+		KUNIT_EXPECT_EQ(test, range.start, 0ULL);
-+		KUNIT_EXPECT_EQ(test, range.end, 4 * chunk);
-+		n++;
-+	}
-+	KUNIT_EXPECT_EQ(test, n, 1U);
-+	gpu_buddy_free_list(&mm, &blocks, 0);
-+
-+	gpu_buddy_fini(&mm);
-+}
-+
- static struct kunit_case gpu_buddy_tests[] = {
- 	KUNIT_CASE(gpu_test_buddy_alloc_limit),
- 	KUNIT_CASE(gpu_test_buddy_alloc_optimistic),
-@@ -1699,6 +1889,7 @@ static struct kunit_case gpu_buddy_tests[] = {
- 	KUNIT_CASE(gpu_test_buddy_alloc_range),
- 	KUNIT_CASE(gpu_test_buddy_alloc_range_bias),
- 	KUNIT_CASE(gpu_test_buddy_alloc_range_clear_guard),
-+	KUNIT_CASE(gpu_test_buddy_mixed_dirty_ranges),
- 	KUNIT_CASE_SLOW(gpu_test_buddy_fragmentation_performance),
- 	KUNIT_CASE_SLOW(gpu_test_buddy_dirty_tracker_performance),
- 	KUNIT_CASE(gpu_test_buddy_alloc_exceeds_max_order),
-diff --git a/include/linux/gpu_buddy.h b/include/linux/gpu_buddy.h
-index 8037f5a0feb1372..1e5367bacfc8415 100644
---- a/include/linux/gpu_buddy.h
-+++ b/include/linux/gpu_buddy.h
-@@ -78,6 +78,23 @@ enum gpu_block_state {
- 	GPU_BLOCK_CLEAR = 2,
- };
- 
-+/**
-+ * struct gpu_dirty_range - a dirty address range inside an allocated block
-+ *
-+ * A dirty range of an allocated block that the driver must clear, populated
-+ * by gpu_buddy_for_each_dirty_range().
-+ *
-+ * @start: absolute start address of the range
-+ * @end: absolute end address of the range
-+ */
-+struct gpu_dirty_range {
-+	u64 start;
-+	u64 end;
-+/* private: */
-+	const struct list_head *__head;
-+	const struct list_head *__pos;
-+};
-+
- /**
-  * struct gpu_buddy_block - Block within a buddy allocator
-  *
-@@ -118,8 +135,6 @@ struct gpu_buddy_block {
- #define GPU_BUDDY_HEADER_ORDER  GENMASK_ULL(5, 0)
- 	u64 header;
- 
--	struct gpu_buddy_block *left;
--	struct gpu_buddy_block *right;
- 	struct gpu_buddy_block *parent;
- /* public: */
- 	void *private; /* owned by creator */
-@@ -137,6 +152,19 @@ struct gpu_buddy_block {
- 		struct list_head link;
- 	};
- /* private: */
-+	/*
-+	 * While SPLIT, left/right hold the child blocks.
-+	 * While ALLOCATED, dirty_extents holds detached gpu_dirty_extent nodes
-+	 * describing the dirty sub-ranges of a partially clear (mixed) block
-+	 * (empty for fully clear or fully dirty blocks).
-+	 */
-+	union {
-+		struct {
-+			struct gpu_buddy_block *left;
-+			struct gpu_buddy_block *right;
-+		};
-+		struct list_head dirty_extents;
-+	};
- 	enum gpu_block_state subtree_block_state;
- 	unsigned int subtree_max_alignment;
- 	struct list_head tmp_link;
-@@ -157,13 +185,18 @@ struct gpu_buddy_block {
-  * struct gpu_dirty_extent - a contiguous dirty address range
-  *
-  * Tracks a single contiguous address range whose memory content is known
-- * to be dirty.  Extents are non-overlapping and stored in an augmented
-- * red-black tree sorted by @start.  The augmented value @subtree_max_size
-- * allows O(log N) search for an extent of at least a given size.
-+ * to be dirty.  When tracking free memory, extents are non-overlapping and
-+ * stored in an augmented red-black tree sorted by @start; @subtree_max_size
-+ * allows O(log N) search for an extent of at least a given size.  When a
-+ * partially clear (mixed) block is allocated, its dirty extents are detached
-+ * onto &gpu_buddy_block.dirty_extents via @link.
-  */
- struct gpu_dirty_extent {
- /* private: */
--	struct rb_node	rb;
-+	union {
-+		struct rb_node	rb;
-+		struct list_head link;
-+	};
- 	u64		start;
- 	u64		end;
- 	u64		subtree_max_size;
-@@ -330,6 +363,79 @@ gpu_buddy_block_size(struct gpu_buddy *mm,
- 	return mm->chunk_size << gpu_buddy_block_order(block);
- }
- 
-+static inline void
-+gpu_buddy_dirty_range_first(struct gpu_buddy *mm,
-+			    struct gpu_buddy_block *block,
-+			    struct gpu_dirty_range *range)
-+{
-+	const struct gpu_dirty_extent *ext;
-+
-+	if (gpu_buddy_block_is_clear(block)) {
-+		range->start = 0;
-+		range->end = 0;
-+		range->__head = NULL;
-+		range->__pos = NULL;
-+		return;
-+	}
-+
-+	if (list_empty(&block->dirty_extents)) {
-+		range->start = gpu_buddy_block_offset(block);
-+		range->end = range->start + gpu_buddy_block_size(mm, block);
-+		range->__head = NULL;
-+		range->__pos = NULL;
-+		return;
-+	}
-+
-+	ext = list_first_entry(&block->dirty_extents,
-+			       struct gpu_dirty_extent, link);
-+	range->start = ext->start;
-+	range->end = ext->end;
-+	range->__head = &block->dirty_extents;
-+	range->__pos = &ext->link;
-+}
-+
-+static inline void
-+gpu_buddy_dirty_range_next(struct gpu_dirty_range *range)
-+{
-+	const struct gpu_dirty_extent *ext;
-+
-+	if (!range->__pos || range->__pos->next == range->__head) {
-+		range->start = 0;
-+		range->end = 0;
-+		range->__head = NULL;
-+		range->__pos = NULL;
-+		return;
-+	}
-+
-+	ext = list_entry(range->__pos->next, struct gpu_dirty_extent, link);
-+	range->start = ext->start;
-+	range->end = ext->end;
-+	range->__pos = &ext->link;
-+}
-+
-+/**
-+ * gpu_buddy_for_each_dirty_range - iterate dirty ranges of an allocated block
-+ * @mm: GPU buddy manager
-+ * @block: allocated block
-+ * @range: pointer to a &struct gpu_dirty_range cursor
-+ *
-+ * Iterates over the dirty address ranges [range->start, range->end) of @block
-+ * in ascending address order:
-+ *  - Fully clear block: 0 iterations.
-+ *  - Partially clear (mixed) block: 1 iteration per dirty sub-range.
-+ *  - Fully dirty block (or non-clear / OOM fallback): 1 iteration covering
-+ *    the entire block.
-+ *
-+ * Safe to call without holding the buddy allocator lock while the caller
-+ * owns @block.
-+ */
-+#define gpu_buddy_for_each_dirty_range(mm, block, range)		\
-+	for (gpu_buddy_dirty_range_first((mm), (block), (range));	\
-+	     (range)->start < (range)->end;				\
-+	     gpu_buddy_dirty_range_next((range)))
-+
-+void gpu_buddy_block_free_dirty_ranges(struct gpu_buddy_block *block);
-+
- int gpu_buddy_init(struct gpu_buddy *mm, u64 size, u64 chunk_size);
- 
- void gpu_buddy_fini(struct gpu_buddy *mm);
+[ ... ]
 
-base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
--- 
-2.53.0
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index c89b39b503fe1..3fb96474f93a8 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
 
+[ ... ]
+
+> @@ -2216,8 +2230,13 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, s=
+truct ttm_operation_ctx *ctx,
+>  /* Call into TTM to populate PTEs, and register bo for PTE removal on ru=
+ntime suspend. */
+>  static vm_fault_t __xe_bo_cpu_fault(struct vm_fault *vmf, struct xe_devi=
+ce *xe, struct xe_bo *bo)
+>  {
+> +	struct xe_device_io io;
+>  	vm_fault_t ret;
+> =20
+> +	/* Retry through the dummy path if reset started during the wait. */
+> +	if (xe_wedged(xe) || xe_device_io_get(xe, &io))
+> +		return VM_FAULT_NOPAGE;
+
+[Severity: Medium]
+Does __xe_bo_cpu_fault() need to call xe_device_io_get() when its only
+callers (xe_bo_cpu_fault_fastpath() and xe_bo_cpu_fault()) already run
+inside drm_dev_enter()?
+
+xe_device_io_get() unconditionally calls drm_dev_enter() and
+srcu_read_lock(&xe->io_srcu), tripling the SRCU memory barriers on every
+CPU BO page fault from 2 to 6 and adding two out-of-line cross-module
+calls.  Taking xe->io_srcu directly here (or via an inner helper) would
+avoid the redundant drm_dev_enter()/drm_dev_exit() pair on the fault hot
+path.
+
+[ ... ]
+
+> @@ -2323,6 +2343,26 @@ static vm_fault_t xe_bo_cpu_fault_fastpath(struct =
+vm_fault *vmf, struct xe_devic
+>  	return ret;
+>  }
+> =20
+> +static vm_fault_t xe_bo_vm_dummy_page(struct vm_fault *vmf, struct xe_bo=
+ *bo)
+> +{
+> +	struct page *page =3D READ_ONCE(bo->wedged_dummy_page);
+> +
+> +	if (!page) {
+> +		struct page *new =3D alloc_page(GFP_KERNEL | __GFP_ZERO);
+> +
+> +		if (new && cmpxchg(&bo->wedged_dummy_page, NULL, new))
+> +			__free_page(new);
+> +
+> +		/* Another fault may have installed the page even if allocation failed=
+. */
+> +		page =3D READ_ONCE(bo->wedged_dummy_page);
+> +		if (!page)
+> +			return VM_FAULT_OOM;
+> +	}
+> +
+> +	/* All offsets of this BO alias the same page until the PTEs are zapped=
+. */
+> +	return vmf_insert_pfn(vmf->vma, vmf->address, page_to_pfn(page));
+> +}
+> +
+>  static vm_fault_t xe_bo_cpu_fault(struct vm_fault *vmf)
+>  {
+>  	struct ttm_buffer_object *tbo =3D vmf->vma->vm_private_data;
+> @@ -2337,8 +2377,21 @@ static vm_fault_t xe_bo_cpu_fault(struct vm_fault =
+*vmf)
+>  	int err =3D 0;
+>  	int idx;
+> =20
+> -	if (xe_wedged(xe) || !drm_dev_enter(&xe->drm, &idx))
+> -		return ttm_bo_vm_dummy_page(vmf, vmf->vma->vm_page_prot);
+> +	if (xe_wedged(xe)) {
+> +		struct address_space *mapping =3D ddev->anon_inode->i_mapping;
+> +
+> +		/* Serialize temporary dummy PTEs with xe_pci_reset_done(). */
+> +		filemap_invalidate_lock_shared(mapping);
+> +		if (xe_wedged(xe)) {
+> +			ret =3D xe_bo_vm_dummy_page(vmf, bo);
+> +			filemap_invalidate_unlock_shared(mapping);
+> +			return ret;
+> +		}
+> +		filemap_invalidate_unlock_shared(mapping);
+> +	}
+
+[Severity: Medium]
+Does replacing ttm_bo_vm_dummy_page() with a single-page vmf_insert_pfn()
+under filemap_invalidate_lock_shared() regress fault latency on wedged or
+unplugged mappings?
+
+ttm_bo_vm_dummy_page() previously prefaulted the entire VMA in one trap
+without taking any device-global rwsem.  Here, every 4 KiB fault takes the
+single device-global anon_inode->i_mapping->invalidate_lock rwsem (even
+under a permanent wedge where xe_pci_reset_done() never runs), turning a
+single 64 MiB mapping into up to 16,384 traps with cross-core rwsem
+contention.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index d1a6ed2d1500c..5974a7266275a 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+
+[ ... ]
+
+> @@ -1547,18 +1572,32 @@ int xe_device_resume(struct xe_device *xe, bool f=
+lr)
+> =20
+>  	xe_sysctrl_pm_resume(xe);
+> =20
+> -	xe_irq_resume(xe);
+> +	/* GT and display resume both require interrupts. */
+> +	err =3D xe_irq_resume(xe);
+> +	if (err)
+> +		return err;
+> =20
+>  	for_each_gt(gt, xe, id) {
+>  		err =3D xe_gt_resume(gt);
+>  		if (err)
+>  			break;
+> +		resumed_gt_mask |=3D BIT(id);
+>  	}
+> =20
+>  	if (flr) {
+>  		if (err)
+>  			return err;
+>  	} else {
+> +		/*
+> +		 * Release deferred recovery before late BO restore can wait
+> +		 * on a migration fence. Only reset GuCs on GTs that
+> +		 * completed resume.
+> +		 */
+> +		xe_wedge_resume(xe, err ? XE_WEDGE_PM_PCI_ONLY : XE_WEDGE_PM_ACTIVE,
+> +				resumed_gt_mask);
+> +		if (xe_wedged_permanent(xe))
+> +			return err ?: -ECANCELED;
+
+[Severity: High]
+Can PCIe FLR callbacks race with wedge_work() hardware isolation?
+
+Unlike __xe_pci_suspend() and xe_pci_resume(), xe_pci_reset_prepare() and
+xe_pci_reset_done() do not hold xe_device_io_get() or pause wedge_work()
+via xe_wedge_suspend()/xe_wedge_resume(), and the flr branch here skips
+xe_wedge_resume() and the xe_wedged_permanent() check:
+
+CPU0 (FLR)                        CPU1 (wedge)
+xe_pci_reset_prepare()
+  xe_wedge_get(xe)
+  xe_device_suspend(..., true)
+                                  xe_wedge_declare()
+                                    schedule_work(&xe->wedged.work)
+<hardware FLR>
+xe_pci_reset_done()
+  xe_device_resume(xe, true)
+    xe_irq_resume(xe)
+                                  wedge_work()
+                                    xe_device_io_drain(xe) (no FLR reader)
+                                    xe_heci_gsc_remove_device()
+                                    xe_irq_suspend(xe)  <-- races with FLR
+                                    pci_clear_master()
+
+Because wedge_work() now actively tears down hardware (GuC softreset,
+HECI, IRQs, forcewake, and PCI bus mastering), an asynchronous wedge
+before or during FLR can issue MMIO during reset or disable IRQs and bus
+mastering mid-resume while xe_pci_reset_done() still completes and lifts
+its wedge ref.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe=
+_device_types.h
+> index b1674a9e6c8c2..e67f7473de4aa 100644
+> --- a/drivers/gpu/drm/xe/xe_device_types.h
+> +++ b/drivers/gpu/drm/xe/xe_device_types.h
+
+[ ... ]
+
+> @@ -376,6 +391,9 @@ struct xe_device {
+>  		} late;
+>  	} pinned;
+> =20
+> +	/** @io_srcu: I/O readers drained by AER and permanent wedge isolation.=
+ */
+> +	struct srcu_struct io_srcu;
+> +
+>  	/** @ufence_wq: user fence wait queue */
+>  	wait_queue_head_t ufence_wq;
+
+[Severity: Medium]
+Can placing io_srcu right before ufence_wq cause cacheline false sharing
+with GPU engine interrupts?
+
+Without CONFIG_LOCKDEP, struct srcu_struct is 32 bytes and
+wait_queue_head_t is 24 bytes, so io_srcu.srcu_ctrp and ufence_wq.lock can
+land in the same 64-byte cacheline.  xe_hw_engine_handle_irq() calls
+wake_up_all(&xe->ufence_wq) on every GPU engine interrupt, which will
+repeatedly invalidate io_srcu for concurrent xe_device_io_get() readers.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
+> index 065247ed358b6..60114c0588ecc 100644
+> --- a/drivers/gpu/drm/xe/xe_ggtt.c
+> +++ b/drivers/gpu/drm/xe/xe_ggtt.c
+
+[ ... ]
+
+> @@ -907,14 +908,31 @@ static void ggtt_node_remove(struct xe_ggtt_node *n=
+ode)
+>  	ggtt_node_fini(node);
+>  }
+> =20
+> +static void ggtt_node_remove(struct xe_ggtt_node *node, bool resume)
+> +{
+> +	struct xe_device *xe =3D tile_to_xe(node->ggtt->tile);
+> +	struct xe_device_io io;
+> +
+> +	if (xe_device_io_get(xe, &io)) {
+> +		__ggtt_node_remove(node, false);
+> +		return;
+> +	}
+> +
+> +	if (resume) {
+> +		scoped_guard(xe_pm_runtime, xe)
+> +			__ggtt_node_remove(node, true);
+> +	} else {
+> +		__ggtt_node_remove(node, true);
+> +	}
+> +	xe_device_io_put(&io);
+> +}
+
+[Severity: Medium]
+Can ggtt_node_remove() still write GGTT PTEs and MMIO when runtime resume
+fails?
+
+scoped_guard(xe_pm_runtime, xe) calls xe_pm_runtime_get(), which discards
+the return value of pm_runtime_resume().  If a permanent wedge is declared
+after xe_device_io_get() succeeds, xe_pm_runtime_resume() aborts with
+-ECANCELED in xe_irq_resume(), yet __ggtt_node_remove() still runs with
+clear_hw =3D true against the unresumed device.  xe_pm_notifier_callback()
+has the same unchecked xe_pm_runtime_get() inside xe_device_io_get().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
+uc_submit.c
+> index a92d990261917..6f5c1c0ee8714 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+
+[ ... ]
+
+> @@ -1439,6 +1447,16 @@ void xe_guc_submit_wedge(struct xe_guc *guc)
+>  	if (!guc->submission_state.initialized)
+>  		return;
+> =20
+> +	/*
+> +	 * System suspend stopped submission. Do not reset a GuC that
+> +	 * failed to resume or whose restart was skipped.
+> +	 */
+> +	if (xe_wedged_permanent(xe) && xe->wedged.pm_state !=3D XE_WEDGE_PM_ACT=
+IVE &&
+> +	    !(xe->wedged.resumed_gt_mask & BIT(guc_to_gt(guc)->info.id))) {
+> +		xe_guc_submit_pause_abort(guc);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Does gating on resumed_gt_mask skip xe_guc_softreset() for a GT that
+failed xe_gt_resume() after GuC was already uploaded?
+
+In xe_device_resume(), resumed_gt_mask only records GTs whose
+xe_gt_resume() returned 0.  If do_gt_restart() fails after
+xe_guc_upload() (for instance in xe_guc_enable_communication() or
+xe_uc_start()), GuC firmware is already running on hardware, but this
+early return skips xe_guc_softreset() and xe_uc_fw_sanitize() while
+wedge_work() proceeds to suspend IRQs and clear bus mastering.  Since
+xe_guc_softreset() already checks xe_uc_fw_is_running(&guc->fw), checking
+whether GuC was actually started would avoid leaving it running.
+
+[ ... ]
+
+> @@ -1765,7 +1783,7 @@ guc_exec_queue_timedout_job(struct drm_sched_job *d=
+rm_job)
+>  			       xe_sched_job_seqno(job), xe_sched_job_lrc_seqno(job),
+>  			       q->guc->id, q->flags);
+> =20
+> -	if (!wedged) {
+> +	if (!wedged && !xe_wedged_permanent(xe)) {
+>  		if (timeout_needs_gt_reset(q, job, skip_timeout_check)) {
+>  			if (!xe_sched_invalidate_job(job, 2)) {
+>  				clear_exec_queue_banned(q);
+
+[Severity: Medium]
+Should this check !xe_device_io_blocked(xe) instead of
+!xe_wedged_permanent(xe)?
+
+prepare_device_for_reset() sets xe->wedged.state to XE_WEDGE_AER rather
+than XE_WEDGE_PERMANENT, then queues gt->wedge.worker on gt->ordered_wq.
+A TDR work item already queued ahead of it on gt->ordered_wq sees
+wedged =3D=3D false and xe_wedged_permanent(xe) =3D=3D false, so it can unb=
+an the
+queue and restart scheduler submission via goto rearm on the retiring AER
+device (or trigger spurious xe_gt_WARN() warnings for kernel/VM queues).
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_irq.c b/drivers/gpu/drm/xe/xe_irq.c
+> index 187140965e93f..4363e48ee9382 100644
+> --- a/drivers/gpu/drm/xe/xe_irq.c
+> +++ b/drivers/gpu/drm/xe/xe_irq.c
+
+[ ... ]
+
+> @@ -860,15 +871,19 @@ void xe_irq_suspend(struct xe_device *xe)
+>  	xe_irq_reset(xe); /* turn irqs off */
+>  }
+> =20
+> -void xe_irq_resume(struct xe_device *xe)
+> +int xe_irq_resume(struct xe_device *xe)
+>  {
+>  	struct xe_gt *gt;
+>  	int id;
+> =20
+> +	guard(mutex)(&xe->irq.state_lock);
+> +
+> +	if (xe_wedged_permanent(xe))
+> +		return -ECANCELED;
+
+[Severity: Medium]
+Can xe_irq_resume() re-enable interrupts and write IRQ registers during
+XE_WEDGE_AER?
+
+Because this checks xe_wedged_permanent(xe) instead of
+xe_device_io_blocked(xe), callers that do not hold xe_device_io_get()
+(such as xe_pm_runtime_resume() or vf_post_migration_rearm()) can pass
+this check while prepare_device_for_reset() is retiring the device in
+XE_WEDGE_AER, setting xe->irq.enabled =3D 1 and issuing IRQ MMIO writes
+against a frozen or disabled PCI device.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pa=
+gefault.c
+> index fdc20ddfac27f..d9052c8f457aa 100644
+> --- a/drivers/gpu/drm/xe/xe_pagefault.c
+> +++ b/drivers/gpu/drm/xe/xe_pagefault.c
+> @@ -517,6 +517,10 @@ static bool xe_pagefault_queue_pop(struct xe_pagefau=
+lt_queue *pf_queue,
+> =20
+>  	guard(spinlock_irq)(&pf_queue->lock);
+> =20
+> +	/* AER and permanent wedge retire this queue. FLR keeps it live. */
+> +	if (xe_device_io_blocked(xe) || drm_dev_is_unplugged(&xe->drm))
+> +		return false;
+
+[Severity: Medium]
+Does calling drm_dev_is_unplugged() inside pf_queue->lock add unnecessary
+SRCU barriers to the GPU pagefault hot path?
+
+drm_dev_is_unplugged() calls drm_dev_enter()/drm_dev_exit(), which execute
+two full smp_mb() barriers on drm_unplug_srcu.  Running this inside the
+device-global IRQ-disabling pf_queue->lock on every popped fault (and
+again after xe_pagefault_service()) extends lock hold time and increases
+contention between xe_pagefault_handler() and up to 8 parallel pagefault
+workers.
+
+[ ... ]
+
+> @@ -677,6 +698,9 @@ static void xe_pagefault_queue_work(struct work_struc=
+t *w)
+>  	u64 cache_start =3D XE_PAGEFAULT_CACHE_START_INVALID, cache_end =3D 0;
+>  	u32 cache_asid =3D 0;
+> =20
+> +	if (xe_device_io_blocked(xe) || drm_dev_is_unplugged(&xe->drm))
+> +		return;
+> +
+>  	/*
+>  	 * A live VM holds a PM reference, but a torn-down VM does not.
+>  	 * Guard the entire worker loop to safely drain stale faults and
+> @@ -702,6 +726,10 @@ static void xe_pagefault_queue_work(struct work_stru=
+ct *w)
+>  		}
+> =20
+>  		err =3D xe_pagefault_service(pf);
+> +		if (xe_device_io_blocked(xe) || drm_dev_is_unplugged(&xe->drm)) {
+> +			xe_pagefault_drop_chain(pf_work, pf);
+> +			break;
+> +		}
+
+[Severity: High]
+Can synchronous CPU page-table updates in this worker bypass
+xe_device_io_drain() and write VRAM/MMIO after PCI isolation?
+
+Unlike the async run_pt_job() path in guc_exec_queue_run_job(),
+xe_cpu_bind_update_pgtables_no_job() does not hold xe_device_io_get(), and
+xe_pagefault_queue_work() only performs unlocked xe_device_io_blocked()
+and racy drm_dev_is_unplugged() checks:
+
+CPU0 (pf_worker)                  CPU1 (AER / wedge_work)
+xe_pagefault_queue_work()
+  xe_device_io_blocked(xe) =3D=3D 0
+                                  xe->wedged.state =3D XE_WEDGE_AER
+                                  xe_device_io_drain(xe) (no reader)
+                                  pci_disable_device(pdev)
+  xe_pagefault_service(pf)
+    ... -> xe_cpu_bind_update_pgtables_no_job()
+      xe_cpu_bind_update_pgtables_execute()  <-- VRAM + VF_CAP_REG MMIO
+
+The same TOCTOU pattern exists in preempt_rebind_work_func(),
+xe_svm_garbage_collector_work_func(), and xe_drm_pagemap_populate_mm().
+Holding xe_device_io_get() around synchronous CPU PT updates (or the
+worker hardware-access scope) would keep xe_device_io_drain() effective.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
+> index 74295da1537de..3db9c4c2859b8 100644
+> --- a/drivers/gpu/drm/xe/xe_pci.c
+> +++ b/drivers/gpu/drm/xe/xe_pci.c
+
+[ ... ]
+
+> @@ -1378,22 +1386,33 @@ static int __xe_pci_suspend(struct device *dev, b=
+ool hibernate)
+>  {
+>  	struct pci_dev *pdev =3D to_pci_dev(dev);
+>  	struct xe_device *xe =3D pdev_to_xe_device(pdev);
+> +	struct xe_device_io io;
+>  	int err;
+> =20
+>  	if (xe_survivability_mode_is_boot_enabled(xe))
+>  		return -EBUSY;
+> =20
+> -	err =3D xe_pm_suspend(xe, hibernate);
+> -	if (err)
+> +	err =3D xe_device_io_get(xe, &io);
+> +	if (!err) {
+> +		err =3D xe_pm_suspend(xe, hibernate);
+> +		xe_device_io_put(&io);
+> +		if (err)
+> +			return err;
+> +	} else if (err !=3D -ECANCELED || !xe_wedged_permanent(xe)) {
+>  		return err;
+> +	}
+> =20
+>  	/*
+> -	 * Enabling D3Cold is needed for S2Idle/S0ix.
+> -	 * It is save to allow here since xe_pm_suspend has evicted
+> -	 * the local memory and the direct complete optimization is disabled.
+> +	 * A permanent wedge stops submission and revokes VRAM mappings.
+> +	 * GPU eviction is no longer possible. Treat VRAM as lost across
+> +	 * D3cold and finish isolation before cutting power.
+>  	 */
+> +	xe_wedge_suspend(xe);
+
+[Severity: High]
+If a permanent wedge is declared during xe_pm_suspend(), can wedge_work()
+power display domains back on right before PCI_D3cold and tear down MEI
+with IRQs already off?
+
+xe_pm_suspend() runs while wedged.pm_state is still XE_WEDGE_PM_ACTIVE,
+suspending GTs, disabling IRQs, and suspending late display power domains:
+
+CPU0 (__xe_pci_suspend)         CPU1 (wedge)
+xe_device_io_get(xe, &io)
+xe_pm_suspend(xe, hibernate)
+  xe_display_pm_suspend()
+  xe_gt_suspend()
+                                xe_wedge_declare()
+                                  deferred_gt =3D false
+                                  schedule_work(&xe->wedged.work)
+  xe_irq_suspend(xe)
+  xe_display_pm_suspend_late()
+xe_device_io_put(&io)
+xe_wedge_suspend(xe)
+  xe_wedge_wait(xe)
+                                wedge_work()
+                                  xe_display_unregister()
+                                    display_power_resume_early() <-- wakes
+                                  xe_heci_gsc_remove_device()    <-- no IRQ
+pci_disable_device(pdev)
+pci_set_power_state(PCI_D3cold)
+
+Because xe_wedge_suspend() does not update pm_state when already wedged,
+wedge_work() runs display_power_resume_early() immediately before D3cold
+and removes the MEI child after xe_irq_suspend() already disabled GSC
+interrupts (while gt->wedge.worker can also race with xe_gt_suspend()).
+
+[ ... ]
+
+> @@ -1421,21 +1442,43 @@ static int xe_pci_resume(struct device *dev)
+> =20
+>  	err =3D pci_set_power_state(pdev, PCI_D0);
+>  	if (err)
+> -		return err;
+> +		goto err_pci;
+> =20
+>  	pci_restore_state(pdev);
+> =20
+>  	err =3D pci_enable_device(pdev);
+>  	if (err)
+> -		return err;
+> +		goto err_pci;
+> =20
+> -	pci_set_master(pdev);
+> +	err =3D xe_device_io_get(xe, &io);
+> +	if (!err) {
+> +		if (!xe_wedged_permanent(xe)) {
+> +			pci_set_master(pdev);
+> +			err =3D xe_pm_resume(xe);
+> +		}
+> +		xe_device_io_put(&io);
+> +	} else {
+> +		pci_clear_master(pdev);
+> +		if (err =3D=3D -ECANCELED && xe_wedged_permanent(xe))
+> +			err =3D 0;
+> +	}
+
+[Severity: Medium]
+Does skipping xe_pm_resume() here (or returning early before
+xe_bo_restore_late() in xe_device_resume()) strand evicted pinned kernel
+BOs on xe->pinned.{early,late}.evicted?
+
+Both xe_bo_notifier_unprepare_all_pinned() on PM_POST_SUSPEND and
+xe_bo_pinned_fini() on device removal only walk the kernel_bo_present
+lists, omitting the evicted lists.  As a result, pinned backup_obj
+allocations remain unfreed after resume, and any surviving evicted pinned
+BO (such as an LRC or OA buffer) is not DMA-unmapped before PCI teardown.
+
+> +	/* Release isolation if we skipped GT restart or failed before it. */
+> +	xe_wedge_resume(xe, XE_WEDGE_PM_PCI_ONLY, 0);
+> +	if (xe_wedged_permanent(xe)) {
+> +		xe_wedge_wait(xe);
+> +		pci_clear_master(pdev);
+> +	}
+
+[Severity: Medium]
+Is it safe to pass XE_WEDGE_PM_PCI_ONLY here when xe_pm_resume() was
+skipped or failed before xe_pcode_ready() and xe_irq_resume()?
+
+With pm_state set to XE_WEDGE_PM_PCI_ONLY, wedge_work() enters its active
+teardown block, calling xe_display_unregister() ->
+display_power_resume_early() without PCODE ready (and after
+pci_clear_master()) and xe_heci_gsc_remove_device() while GSC interrupts
+are still disabled, violating wedge_work()'s own requirement that MEI
+needs the GSC interrupt to stop cleanly.
+
+> +err_pci:
+> +	/* A deferred wedge must detach the suspended MEI child before we retur=
+n. */
+> +	xe_wedge_resume(xe, XE_WEDGE_PM_SUSPENDED, 0);
+> +	if (xe_wedged_permanent(xe))
+> +		xe_wedge_wait(xe);
+> +
+> +	return err;
+
+[Severity: Medium]
+Does passing XE_WEDGE_PM_SUSPENDED on err_pci actually detach the MEI
+child?
+
+In wedge_work(), xe_heci_gsc_remove_device() and xe_display_unregister()
+are skipped whenever pm_state =3D=3D XE_WEDGE_PM_SUSPENDED, so the MEI child
+stays attached and display remains in XE_DISPLAY_SUSPENDED with
+display_pm_suspended_late set.  A later xe_pci_remove() ->
+xe_display_unregister() will then call display_power_resume_early() on the
+unpowered PCI device, and xe_display_shutdown_late() still calls
+intel_display_driver_shutdown_late() without checking display_state.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
+> index bc6902b5bf57b..33dd3fe0fa3ac 100644
+> --- a/drivers/gpu/drm/xe/xe_svm.c
+> +++ b/drivers/gpu/drm/xe/xe_svm.c
+
+[ ... ]
+
+> @@ -743,12 +751,25 @@ static int xe_svm_copy(struct page **pages,
+>  	}
+> =20
+>  err_out:
+> -	/* Wait for all copies to complete */
+> +	/* Only the GT statistics need to remain live across the wait. */
+> +	if (gt) {
+> +		drm_dev_get(&xe->drm);
+> +		xe_device_io_put(&io);
+> +	}
+
+[Severity: Medium]
+Is drm_dev_get()/drm_dev_put() needed on every xe_svm_copy() call?
+
+Each active drm_pagemap backing the migrated pages already holds a
+drm_dev_get() reference via drm_pagemap_dev_hold() until migration
+finishes.  Taking and dropping xe->drm.ref on every SVM copy bounces
+cacheline 0 of struct xe_device (shared with hot read-mostly drm.dev,
+drm.dma_dev, and drm.driver pointers) across cores under concurrent SVM
+migrations, and xe_device_io_get() also nests a redundant drm_dev_enter()
+when called from xe_drm_pagemap_populate_mm().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe=
+_ttm_vram_mgr.c
+> index fb552c60be9bb..6b2921fbc13dd 100644
+> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+
+[ ... ]
+
+> @@ -114,6 +116,9 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_ma=
+nager *man,
+>  	unsigned long lpfn;
+>  	int err;
+> =20
+> +	if (xe_wedged_permanent(xe))
+> +		return -ENODEV;
+
+[Severity: Medium]
+Should this check xe_device_io_blocked(xe) rather than
+xe_wedged_permanent(xe)?
+
+During PCIe AER (XE_WEDGE_AER), an in-flight BO creation or validation
+that already passed xe_drm_ioctl() will bypass this check, allocate VRAM,
+and proceed into xe_bo_move() on the retiring device instead of failing
+immediately with -ENODEV.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wait_user_fence.c b/drivers/gpu/drm/xe=
+/xe_wait_user_fence.c
+> index e241f3ec35475..5b429a49694f7 100644
+> --- a/drivers/gpu/drm/xe/xe_wait_user_fence.c
+> +++ b/drivers/gpu/drm/xe/xe_wait_user_fence.c
+> @@ -14,12 +14,17 @@
+>  #include "xe_macros.h"
+>  #include "xe_exec_queue.h"
+> =20
+> -static int do_compare(u64 addr, u64 value, u64 mask, u16 op)
+> +static int do_compare(struct xe_device *xe, u64 addr, u64 value, u64 mas=
+k, u16 op)
+>  {
+>  	u64 rvalue;
+>  	int err;
+>  	bool passed;
+> =20
+> +	if (drm_dev_is_unplugged(&xe->drm))
+> +		return -ENODEV;
+> +	if (xe_device_io_blocked(xe))
+> +		return -ECANCELED;
+
+[Severity: Low]
+Does calling drm_dev_is_unplugged() in do_compare() add unnecessary SRCU
+barriers on every user-fence wakeup?
+
+drm_dev_is_unplugged() runs drm_dev_enter()/drm_dev_exit() (two full
+smp_mb() barriers) on every initial ioctl call and every spurious
+wake_up_all(&xe->ufence_wq) from xe_hw_engine_handle_irq(), even though
+do_compare() only performs copy_from_user() and xe_device_remove() already
+runs drm_dev_unplug() before waking ufence_wq.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wedge.c b/drivers/gpu/drm/xe/xe_wedge.c
+> index 7d58ca3b2f4b4..4d0c486f02b08 100644
+> --- a/drivers/gpu/drm/xe/xe_wedge.c
+> +++ b/drivers/gpu/drm/xe/xe_wedge.c
+
+[ ... ]
+
+> @@ -112,9 +117,45 @@ void xe_wedge_put(struct xe_device *xe)
+>  	xe_pm_runtime_put(xe);
+>  }
+> =20
+> +static void wedge_declare_gts(struct xe_device *xe)
+> +{
+> +	struct xe_gt *gt;
+> +	u8 id;
+> +
+> +	for_each_initialized_gt(gt, xe, id)
+> +		xe_gt_wedge_declare(gt);
+> +}
+> +
+>  static void wedge_work(struct work_struct *work)
+>  {
+>  	struct xe_device *xe =3D container_of(work, struct xe_device, wedged.wo=
+rk);
+> +	struct xe_gt *gt;
+> +	u8 id;
+> +
+> +	if (xe->wedged.deferred_gt)
+> +		wedge_declare_gts(xe);
+> +
+> +	/* Run GT recovery before draining readers that may be waiting on it. */
+> +	for_each_initialized_gt(gt, xe, id)
+> +		flush_work(&gt->wedge.worker);
+> +
+> +	xe_device_io_drain(xe);
+> +
+> +	if (xe->wedged.pm_state !=3D XE_WEDGE_PM_SUSPENDED) {
+> +		/* A failed GT restart can still leave display and IRQs live. */
+> +		xe_display_shutdown(xe);
+> +		xe_display_unregister(xe);
+
+[Severity: High]
+Can wedge_work() race with runtime PM suspend/resume or issue MMIO while
+the device is in runtime D3hot/D3cold?
+
+Unlike system sleep, xe_pci_runtime_suspend() and xe_pci_runtime_resume()
+do not hold xe_device_io_get() or coordinate via xe_wedge_suspend(), and
+xe_wedge_get() only calls xe_pm_runtime_get_noresume(), which neither
+waits for an in-flight transition nor wakes a runtime-suspended device:
+
+CPU0 (runtime suspend)          CPU1 (wedge_work)
+xe_pm_runtime_suspend()
+  xe_display_pm_runtime_suspend()
+    display_state =3D D3COLD
+  xe_bo_evict_all()
+    -> GPU hang -> xe_wedge_declare()
+                                wedge_work()
+                                  xe_device_io_drain() (no RPM reader)
+                                  xe_display_unregister()
+                                    display_power_resume_early() <-- race
+  xe_display_pm_runtime_suspend_late()
+pci_disable_device(pdev)
+pci_set_power_state(PCI_D3cold)
+
+This also causes unsynchronized data races on xe->display_state and
+xe->display_pm_suspended_late, lets wedge_work() touch display/HECI/PCI
+hardware while already in D3hot/D3cold, and allows xe_pci_runtime_resume()
+to re-enable PCI bus mastering and run partial resume (including
+xe_display_pm_runtime_resume_early() without xe_device_io_get()) on a
+permanently wedged device.
+
+> +
+> +		/* MEI needs the GSC interrupt to stop cleanly. */
+> +		xe_heci_gsc_remove_device(&xe->heci_gsc);
+> +
+> +		xe_irq_suspend(xe);
+> +		for_each_initialized_gt(gt, xe, id)
+> +			xe_force_wake_stop(gt_to_fw(gt));
+> +		pci_clear_master(to_pci_dev(xe->drm.dev));
+> +	}
+
+[Severity: High]
+Does tearing down the MEI GSC auxiliary device, IRQs, and PCI bus
+mastering here break Runtime Survivability firmware flashing?
+
+xe_survivability_mode_runtime_enable() enters Runtime Survivability by
+calling xe_wedge_declare(xe, DRM_WEDGE_RECOVERY_VENDOR), expecting
+userspace (such as fwupd) to flash firmware over the mei-gscfi auxiliary
+device.  Unconditionally calling xe_heci_gsc_remove_device(),
+xe_irq_suspend(), and pci_clear_master() destroys the MEI transport needed
+to recover the card.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wedge.h b/drivers/gpu/drm/xe/xe_wedge.h
+> index edb5174c5a75e..b566b9280ebdc 100644
+> --- a/drivers/gpu/drm/xe/xe_wedge.h
+> +++ b/drivers/gpu/drm/xe/xe_wedge.h
+> @@ -23,7 +23,13 @@ static inline bool xe_wedged(struct xe_device *xe)
+>   */
+>  static inline bool xe_wedged_permanent(struct xe_device *xe)
+>  {
+> -	return atomic_read(&xe->wedged.perm);
+> +	return atomic_read(&xe->wedged.state) =3D=3D XE_WEDGE_PERMANENT;
+> +}
+> +
+> +/* The old AER instance cannot resume I/O. FLR reuses the instance. */
+> +static inline bool xe_device_io_blocked(struct xe_device *xe)
+> +{
+> +	return atomic_read(&xe->wedged.state) !=3D XE_WEDGE_ACTIVE;
+>  }
+
+[Severity: Medium]
+Do wedge_work() and xe_device_io_blocked() break
+XE_WEDGED_MODE_UPON_ANY_HANG_NO_RESET (wedged_mode=3D2)?
+
+That mode is documented to leave the device un-reset and accessible for
+debugging with DRM_WEDGE_RECOVERY_NONE.  However, wedge_work() still tears
+down display, HECI, IRQs, forcewake, bus mastering, and VRAM mmaps without
+checking xe_wedge_mode_is_no_reset(xe), and xe_device_io_blocked() causes
+xe_ttm_access_memory() and xe_bo_vm_access() to fail with -EIO.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217100015.1950=
+110-1-arvind.yadav@intel.com?part=3D1
