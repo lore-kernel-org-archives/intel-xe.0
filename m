@@ -2,127 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E148E606A323
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9FC606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PGPwUP/k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFDItDDu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 941C411312B;
-	Thu, 17 Dec 2026 14:47:10 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012030.outbound.protection.outlook.com
- [40.107.200.30])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4326C112E4A;
- Thu, 17 Dec 2026 09:16:31 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZelO3A2to/0qItTNiW+t1xCFhraZBgxLqUW+MZzKDErlo0QEFmefswp4E6HmgYVIzoFhJgW7+lBGbbJZLY9K+eZSDjmHmwXvxkfouWOkMdkzXdACun2rT3ONoejvFPwAlZLrnbn7S7THDK2ZYATJ33R2+6VqYROtXz43xMokhFgyNiioDmXRkdZgK9SfYg1i5alkvUO842+SPfzSnpyYtGuy7TtYxgiUtjT4IllYXn6pXvBTnKClZ8Zm1HrUwSBgUj/rEA4ujfeOljpkozrY2uK+F4SN3o8nu6TrqAoVq0Sz1mjn5mXBsKLKJkR2I1VVDpYCyMqtSDSRPPxVQZhCCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
- b=OyiCGdmFR+cFYQcEWAO3iF+o9hv7oHoCinypheQwYvKddpXfzifwDqnmLSxuhtJc0JILucqCljlURn2TxV/2CqDICPkVxl2dKN833XzOthQUoTjNeEdePA6Kdldx1S5dGVC6JEYyzRDGOZt8njs5setXoGWEyeFBzqJNImK3bk72b77ptXPoKm3PFjJtqiPsK9EYyxKXW+t0s1Y3g8m1YaUKOqcEIeZ8OvK6/sWnKrJx4XfLE4X9zXTIYc83iWHLUiilZXDyHlxI7LNCzVHgpdEnY3vKSnqhuPUEIRPRAqDL+1ydYnvkt9w1PhesoEGBpwqSCV7uDRLE44uR0viPnQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
- b=PGPwUP/k8FLWO0RVQt8j2+6vCQQyiy/q1jVOxsGjOdYtAQOgzjWS/QGhI/Jd5NG7lp5/1FhJhnFCWqrfXdrS3HqNXLJjMwSe2jlQM8Neb6h1JaYEw8EojAIDDQZlV2gG39Ul7zpSpbzg0G3zQqFu+Mq0LxbK9k09YBML/D2EQMgrt8ZYEzW0fqM08sZJKlbsVBH04MJVWhMsXGLmn4JjmT9EbJoCcYtUUY3HcOWQNrnCfuIJqbat0Afiv8MpbCEGKUBDTk5JRM+ycZtHbi/bMT4cOGffPJLazx4wEEFTVWrzBsMpLs8jdV53hHCEjibXgzHwas3gzM6MlA+EV7K4cQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
- (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 09:16:26 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 09:16:26 +0000
-From: Richard Cheng <icheng@nvidia.com>
-To: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
- dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com,
- djbw@kernel.org, karol.wachowski@linux.intel.com,
- andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org,
- yangxingui@huawei.com, James.Bottomley@HansenPartnership.com,
- mkp@kernel.org, jeff.hugo@oss.qualcomm.com
-Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-cxl@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, mhi@lists.linux.dev,
- linux-crypto@vger.kernel.org, qat-linux@intel.com,
- dmaengine@vger.kernel.org, linux-media@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-wireless@vger.kernel.org, linux-nvme@lists.infradead.org,
- linux-scsi@vger.kernel.org, linux-staging@lists.linux.dev,
- kvm@vger.kernel.org, virtualization@lists.linux.dev,
- intel-xe@lists.freedesktop.org, newtonl@nvidia.com, kristinc@nvidia.com,
- kaihengf@nvidia.com, kobak@nvidia.com, Richard Cheng <icheng@nvidia.com>
-Subject: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
-Date: Thu, 17 Dec 2026 17:16:10 +0800
-Message-ID: <20261217091617.24097-1-icheng@nvidia.com>
-X-Mailer: git-send-email 2.50.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR04CA0010.apcprd04.prod.outlook.com
- (2603:1096:4:197::11) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE65D11312F;
+	Thu, 17 Dec 2026 14:47:13 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 18DE710E976;
+ Thu, 17 Dec 2026 07:45:08 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id F049C40AB5;
+ Thu, 17 Dec 2026 07:45:07 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797493507;
+ b=eEoakEwUCL2NuW4ivMufiPq0kRIgoYZNib6jcOy/F+tAbYe8Orx6JbdeRw8aeDJXZbEc
+ nOLrsWu2H2vhzqztESz4gkWso+eH5njRuWlPaURkOIaj8B1CT3OtcqWKC8RZDcno6tnfx
+ ncE8eH4RRoJtEV5+Fkrxy4oaD03Kub0RQbwGU0lpSOQU+cWLqs6TJgwD6+kAIlmDBM8kc
+ TL+l8ASgAXQo80gbyXvDDeUnYgcThYT71q3WWEL/Cr/opJcxP6VlwrNmuU+IVLHl5NMyS
+ wuntjRgvpX5RJsyX80goo7F/oxjgGqDPRfozM3IstCWWpb+Fpd9pHNPI6/pbECvHgyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797493507;
+ h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+ Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+ X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+ Content-Transfer-Encoding;
+ bh=3BbGw44ScB/8v0BIESX8sT4nRT+hQZ99PADUGpzKrw0=;
+ b=hZ0h3yR9hbT2C4DxpawbjywNamqnQQoOa9OIGTHyJQY2+NGgm+gHqB1Qk++b+FTGrvoQ
+ Hpe7+iNW8Zx6hjfTxD91K8Zz3ByT/6LaV/NqyzDEthxJcQJh2Jl5k8Txk/HucBkXo2yA3
+ 3JE1hfC3BmMtUc9fRqHtc5gQIO4/WSVBAmRCc4ZSdP0PSQUUjIwhfE5JWnCqGDYdjTLDv
+ WyoDvUs0aPbp7rvurrfHK7Um8R6dTFnbgFy+BRe+3NO1Zv019H3Dg1ZBU0jUlhw6cp91w
+ f6+tkB3WKTCs0VjHmDVL+1SjS1W3E8Z7RI42LutxnY8zg6xesejqYg7UIpS9sq0YGHw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 405391F01564;
+ Thu, 17 Dec 2026 07:45:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797493507;
+ bh=3BbGw44ScB/8v0BIESX8sT4nRT+hQZ99PADUGpzKrw0=;
+ h=From:To:Cc:Subject:Date:Reply-To;
+ b=AFDItDDuVICXFz+uBQD71fcDwktC4qhhV+e46YGZsxUHqkPf8//LFZBqCFl6bJ8tQ
+ uj2gr0LP8kuEUqV5xo0VnU32TRq/EdQLipxYFN1yieZnWtMjJF5SnGT7rN9PkY4LOF
+ kofLN6Qmv63STejyhPxoyktvU+68ftgdK07u6bYkIk1XONzzegouxTCzpR4ONob8dz
+ Ib57C0PaJJ6kaJF+pRpvP0xNuikopTdiL3rie5VQgEaDMzAiTZ1GFr0ASy6HCSIiKM
+ eAQuaJE3RBZkvMUVfp+uk5EDduu38ke2dy7uf22icQp68C0zXz/0Ermwwv7LN726cd
+ IBLbwOmP8cXVA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id C63F854ADE;
+ Thu, 17 Dec 2026 07:45:06 +0000 (UTC)
+From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Ankit Nautiyal <ankit.k.nautiyal@intel.com>, Qianyou Wu <qianywu@gmail.com>
+Subject: [PATCH RESEND] drm/i915/dp: Align DSC slice height with SU Y
+ granularity
+Date: Thu, 17 Dec 2026 15:44:59 +0800
+Message-Id: <20261217-i915-dp-dsc-slice-resend-1-1797493497@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
-X-MS-Office365-Filtering-Correlation-Id: e361c40a-391e-4ca5-5cad-08df5c1e6d03
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|921020|10067099003|56012099006|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021135927099003|261021121427099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: yxxOF+/bTM7qkEovq6+zTRltKnNJl13Muqm4tk8acV0ZR1ySt970At+Wh+Mq7hvTxm5N3q9JFJDvvaoQ5u1EJRz4OzkwR0JocfwEHfemW2vxA86Z5WGyI7Y9wQE+laH0cAbBUncxb1CpJKmyvkFzsyoC7HeAd9NhtrCzZJW9Yi5jeOrjjtPSvaJjFWg4850kFrpvky5qfA7CmUR1u/aeToR/Q51p5C6CzVZTQijYNvCLwWVnlrio3MyOQp1xxGtWKR7S3PQgSVTFHsp02NX00AOKr9awBN7ySECyCXWtWNIEqJZQaFCVo4DmIbdAL3wCng8etVcf+bjIP2XcVG0W2+Ln4TA0zwkYL3Ha/GW5MON3ejI9rGRqH+OcFoiv0S3UJjFcaTOMBjok+NSoRcBsljaiJQOyD2fOJD2/T3i1XzoZlTQUptIQvqnDrsUfQtE0isn2TLkHXPupr8eE3Zs8gJ+HrmmF161QELtO2A3lnxmaT+7+UADczuECJlpoHvGerCOzA6doNMVuRMo4ur5OpZ7Eo0uUDlhwGNvOMTYG8LFr9yQchSTfRDoL2/959yykywhvwxCdnIaCWdyVJtGNsbviB8tn8FfSagFGNBcc2z0v2MmLeaG/J4Z/sQ+jl25m38eKl8sHNb5whQAYdfC7sFbt3ZMFqPgpkGky8v1arhwfGYu8Pvs3uuRnYmTAuph+8An1tH5hK3j/x9F+43cMfw==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR12MB903269.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021135927099003)(261021121427099003)(261009223027099003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?sOOYECAxFoNcWFVyjDENtEVmrTSifkwh+9h/t9p69bRTiM+cIyxM4g2QYOzz?=
- =?us-ascii?Q?LcniJLGrqQdISrq4LphATA6NRlr+7vhWxIuf4XfDZpSqsx9pFLgiJM4n+9ae?=
- =?us-ascii?Q?NahZrTtjMVnF/FgFxo91vXKuqBQ18noesGU22fr3+jlOjp1q63OnUD2T0DNf?=
- =?us-ascii?Q?KGzQE24YIcCgcIxx2UBhaKV9er+kVIdkeAjoRSfH14QNOkukS1ArP6/+Lqp0?=
- =?us-ascii?Q?ZFhdzutc431RdiEze9XwQpBQTY5+z7bIe9/lj2nVKiGo3hI0uhv1K0omNrMq?=
- =?us-ascii?Q?sjloRAUO4kSiT05K/yMjK56GPFQt/mUFMpmlSF+6V0x38Pes5RjKrFR89YZL?=
- =?us-ascii?Q?h9lHGxruYmix0qEDYPunBcIQlaMp4hv5nGoKvnSvYXfIeN+a/W2v3Z3q7CuO?=
- =?us-ascii?Q?/ofUQizsGLh1Nr/yxdYTJN9npyriO+vk4FnHc/XrHopq2rqD+2Ir9mcS1TDS?=
- =?us-ascii?Q?DXrMOoVkRQzcQQH0Hzw4R6VAYmcrWGPjAIVFQtIso0tkKGo3A+i9B1E4LbA2?=
- =?us-ascii?Q?a8eV3JUE040jNR6jEpa+1IiVH9qPQkBdpAEFJn77xvf3ulSL46zkIWr6C70F?=
- =?us-ascii?Q?nFJilr5xJ6zQVkCfCql8dqGhf4cfeDhlCp6o+h46uRM6uJNooRmgYAtvpJL2?=
- =?us-ascii?Q?l8kyC6ToCw0Nx6y5dZNZ1VLkmzOT+V3JztIUGSOz5kQrxIfpMXLzEOQRW6FH?=
- =?us-ascii?Q?2FuSqX9APq/iXbdn5NY0yZKw1lfIqwyu/ultqx+OHnkFox6DPFb49nF7ul6d?=
- =?us-ascii?Q?BogBv6+byns0wbxeSXCO7/yfn9vgnl/eIc+uhhvWmrW9Irl/ZAK8zxu7HGFL?=
- =?us-ascii?Q?sb9SXGslFwbczpT5abKhq5syZnn8vM04Cglfr9G6LH4Qk/5mAZfFZgv3KhEc?=
- =?us-ascii?Q?PWkXUjhHyHx91NrOXkiceDwbgdxKCIsTc+cBnqzJ+99EH5JrRhjNnCdPOFqB?=
- =?us-ascii?Q?UkewPIOU9v4CJII1/PdHdL1xBT88EewzmommYpiSansmg9U4Qtgu5zIlhpUo?=
- =?us-ascii?Q?MdncJi4RDK0L9DUP6Zw47Jx36gHjp+WH6ch3uAtEPrlH0hDJeJoRPTykebbP?=
- =?us-ascii?Q?cCn1/T55IL1Xt2icFu8EQtsel+bQOSX8dj4Vw/9SAQPgPNxO4YvX7Gislflq?=
- =?us-ascii?Q?RP6bMhLjHc23nqmqE5SfCifKF0f8eNJwV28SpGjQd7TJCZD03aDS+GG6wO3z?=
- =?us-ascii?Q?1Z4dYR5xib8+aYmQay1Yj2ZsNSxBBjb0lvawLpkSk19Jg4Wv/n4COs1ytzx6?=
- =?us-ascii?Q?9Tv1lU3q01Ya1J3ZfW4Mla+LoX6WBBMkZ6uN5vlS4P6c7C/3lJNPTk/zJ1c7?=
- =?us-ascii?Q?3yGPQ35FsD8g1d8b6uk618/G76hKpkwYXNwrkBgy2YmQU+MaruwZm8fZswga?=
- =?us-ascii?Q?/6vm3JOgQzPcXn7hGa8QPRnXh+Ms8Uv+oYRUy3S9x96COg3wSSBNx+6XFF+i?=
- =?us-ascii?Q?ASNzOXi9upZ209SpbTRftUlceK28XVTEryTz/oNV+xYU2dS6uejMxmCaQ8f6?=
- =?us-ascii?Q?NBaP/F9OT8N9ohYpSz7SdHZXzXwaxdQCRHEEa/AbNvLhGcSkqD8bVvOUf66Q?=
- =?us-ascii?Q?zzy5mzbAcUhF68qAM/yzSjaQ/O5pWnbu1pZnSWF3Jp3JI81RIglLYk5et8ka?=
- =?us-ascii?Q?cRPkwNiBdVQAqaJQ0p7b1WnhgtKOs0a8dmrjG9l1mNYujx5tMI87XWvcynxA?=
- =?us-ascii?Q?HGO9lnEk/0tQXmi1PZ4AqAC2YVMfJTcnRAje5AEwTtZPRRwn8lsJxz6Txb7c?=
- =?us-ascii?Q?ctVIipPF9w=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e361c40a-391e-4ca5-5cad-08df5c1e6d03
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:16:26.0447 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Y0XZF+YOfkuRc/cSATyg9eOfIiIDbS6tsNi9AruUHX3kPWrZ7p7ynxpUH+6DC5DtozBoL2cV3PrVYnvCWDSazg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493506; l=3836;
+ i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=5zzEsYczo0yHKP5gBysaHje1cD5jJC6M5/c4ZPjiEFg=;
+ b=xy+HT9MMNFOO+THh7Im16aKAMhN2nwoFLrXVw+5mLZG4tqQ5WiBLKCPFiN3+WjGSoVf52LBDQ
+ B/sEs7lQ9H/ARvL+E+45HTcfeaNt4CKdno59uwgkFohj/6pUOiu+Ov0
+X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
+ pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
+X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
+ auth_id=1905
+X-Original-From: Qianyou Wu <qianywu@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 14:47:05 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -133,107 +91,102 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: qianywu@gmail.com
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PCI state restoration may proceed even when a device is inaccessible.
-Accessing the device in that state can cause additional errors,
-including Downstream Port Containment (DPC), as observed during
-MSI-X table restoration.
+From: Qianyou Wu <qianywu@gmail.com>
 
-A PCI device may become inaccessible at any time for various reasons,
-including surprise removal, power failure or DPC. Therefore, checking
-device accessibility is inherently racy and can only be done on a
-best-effort basis.
+Since commit b9a2b0944cf7 ("drm/i915/psr: Ensure panel granularity aligns
+with DSC slice height"), psr2_granularity_check() rejects PSR2 selective
+update under DSC whenever vdsc_cfg->slice_height % y_granularity != 0.
+However, intel_dp_get_slice_height(), updated by commit f1dc979b6088
+("drm/i915/dp: Increase slice_height for DP"), starts at 108 and steps
+by 2 without considering the sink's SU Y granularity.
 
-Reset and state restoration can fail independently. This series handles
-the case for restoration failure, while leaving the reset part unchanged.
+On panels such as 3120x2080 (for example, Xiaomi Book Pro 14 2026),
+this selects slice_height = 130 (130 % 4 == 2, and 130 % 8 == 2 with a
+Y granularity of 8), causing psr2_granularity_check() to fail and
+forcing fallback to PSR1 whenever DSC is active (such as in HDR mode).
 
-This patch series guards the restoration of PCI device state with
-accessibility check and propagate the result so callers can decide
-how to handle the situtiation by themselves.
+When the sink supports PSR2 or Panel Replay selective update and vactive
+is divisible by su_y_granularity, first search from roundup(108, step)
+in steps of lcm(2, su_y_granularity) for a divisor below vactive, before
+falling back to the existing search. On 3120x2080 this selects 160
+(13 slices, >= 108, divisible by both 4 and 8), while standard modes
+such as 1080p, 1440p, and 2160p remain unchanged (108, 120, and 108).
 
-The series is categorized in the following way:
+Cc: Jouni Högander <jouni.hogander@intel.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Signed-off-by: Qianyou Wu <qianywu@gmail.com>
+---
 
-Patch 1~2: Report inaccessible device and propagate the result
-           to the caller of restoration operation.
-Patch 3: Pass restoration result to reset_done() and modify
-         the drivers without changing their behavior.
-Patch 4~7: Modify the driver that will affect their original behavior
-           due to inaccessible device.
+Resending cleanly via b4 web submission (the previous copy sent via Gmail API
+had lines >78 chars hard-wrapped, causing git am to fail). No code changes.
 
-Changelog:
+ drivers/gpu/drm/i915/display/intel_dp.c | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-v3 -> v4:
-- Add checks at the beginning and end of pci_restore_state() to cover
-  PCI state restoration to the best effort.
-- Make pci_restore_state() return an integer to indicate the result of
-  state restoration.
-- Pass the restoration result to .reset_done() so driver can avoid
-  accessing an inaccessible device, at the same time preserve the
-  ability to perform cleanup required by .reset_prepare().
-- Update all the drivers to pass the restoration result to .reset_done()
-  and handle the inaccessible device situation by themselves if required.
-
-v3:
-https://lore.kernel.org/all/20261116065229.38194-1-icheng@nvidia.com/
-
-Best regards,
-Richard Cheng.
-
-
-Richard Cheng (7):
-  PCI: Report inaccessible devices during state restoration
-  PCI: Propagate state restoration failures through function reset
-  PCI: Pass state restoration result to reset_done() callbacks
-  cxl/pci: Skip HDM decoder checks on PCI state restoration failure
-  accel/ivpu: Skip hardware resume on PCI state restoration failure
-  scsi: hisi_sas: Handle PCI state restoration failure after reset
-  accel/qaic: Skip MHI restart on PCI state restoration failure
-
- .../accel/habanalabs/common/habanalabs_drv.c  |  2 +-
- drivers/accel/ivpu/ivpu_pm.c                  | 13 +++--
- drivers/accel/ivpu/ivpu_pm.h                  |  2 +-
- drivers/accel/qaic/qaic_drv.c                 | 11 ++--
- drivers/bus/mhi/host/pci_generic.c            |  2 +-
- drivers/crypto/hisilicon/qm.c                 |  2 +-
- drivers/crypto/intel/qat/qat_common/adf_aer.c |  2 +-
- drivers/cxl/pci.c                             |  5 +-
- drivers/dma/idxd/init.c                       |  2 +-
- drivers/media/pci/intel/ipu6/ipu6.c           |  2 +-
- drivers/net/ethernet/amd/pds_core/main.c      |  2 +-
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  2 +-
- .../net/ethernet/hisilicon/hibmcge/hbg_err.c  |  2 +-
- .../net/ethernet/hisilicon/hns3/hns3_enet.c   |  2 +-
- drivers/net/ethernet/intel/fm10k/fm10k_pci.c  |  3 +-
- drivers/net/ethernet/intel/i40e/i40e_main.c   |  3 +-
- drivers/net/ethernet/intel/ice/ice_main.c     |  3 +-
- drivers/net/ethernet/intel/igbvf/netdev.c     |  3 +-
- drivers/net/ethernet/mellanox/mlxsw/pci.c     |  2 +-
- .../ethernet/pensando/ionic/ionic_bus_pci.c   |  2 +-
- drivers/net/wireless/marvell/mwifiex/pcie.c   |  2 +-
- drivers/nvme/host/pci.c                       |  2 +-
- drivers/pci/pci.c                             | 53 +++++++++++++------
- drivers/scsi/hisi_sas/hisi_sas_v3_hw.c        | 11 ++--
- drivers/scsi/qla2xxx/qla_os.c                 |  2 +-
- drivers/staging/media/ipu7/ipu7.c             |  2 +-
- .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  2 +-
- drivers/vfio/pci/mlx5/main.c                  |  2 +-
- drivers/vfio/pci/nvgrace-gpu/main.c           |  2 +-
- drivers/vfio/pci/pds/pci_drv.c                |  2 +-
- drivers/vfio/pci/qat/main.c                   |  2 +-
- drivers/vfio/pci/virtio/main.c                |  2 +-
- drivers/vfio/pci/xe/main.c                    |  2 +-
- drivers/virtio/virtio_pci_common.c            |  2 +-
- include/linux/hisi_acc_qm.h                   |  2 +-
- include/linux/pci.h                           |  6 +--
- 36 files changed, 96 insertions(+), 67 deletions(-)
-
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index bc7d86d..7357969 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -1982,8 +1982,13 @@ static int intel_dp_sink_dsc_version_minor(const u8 dsc_dpcd[DP_DSC_RECEIVER_CAP
+ 		DP_DSC_MINOR_SHIFT;
+ }
+ 
+-static int intel_dp_get_slice_height(int vactive)
++static int intel_dp_get_slice_height(const struct intel_connector *connector,
++				     int vactive)
+ {
++	int su_y_granularity = connector->dp.panel_replay_caps.su_support ?
++		connector->dp.panel_replay_caps.su_y_granularity :
++		(connector->dp.psr_caps.su_support ?
++		 connector->dp.psr_caps.su_y_granularity : 0);
+ 	int slice_height;
+ 
+ 	/*
+@@ -1991,7 +1996,21 @@ static int intel_dp_get_slice_height(int vactive)
+ 	 * lines is an optimal slice height, but any size can be used as long as
+ 	 * vertical active integer multiple and maximum vertical slice count
+ 	 * requirements are met.
++	 *
++	 * When the sink supports PSR2 or Panel Replay selective update, prefer
++	 * a slice height divisible by the sink's SU Y granularity so that
++	 * psr2_granularity_check() does not reject selective update under DSC.
+ 	 */
++	if (su_y_granularity > 1 && vactive % su_y_granularity == 0) {
++		int step = (su_y_granularity & 1) ?
++			su_y_granularity * 2 : su_y_granularity;
++
++		for (slice_height = roundup(108, step); slice_height < vactive;
++		     slice_height += step)
++			if (vactive % slice_height == 0)
++				return slice_height;
++	}
++
+ 	for (slice_height = 108; slice_height <= vactive; slice_height += 2)
+ 		if (vactive % slice_height == 0)
+ 			return slice_height;
+@@ -2020,7 +2039,7 @@ static int intel_dp_dsc_compute_params(const struct intel_connector *connector,
+ 	vdsc_cfg->rc_model_size = DSC_RC_MODEL_SIZE_CONST;
+ 	vdsc_cfg->pic_height = crtc_state->hw.adjusted_mode.crtc_vdisplay;
+ 
+-	vdsc_cfg->slice_height = intel_dp_get_slice_height(vdsc_cfg->pic_height);
++	vdsc_cfg->slice_height = intel_dp_get_slice_height(connector, vdsc_cfg->pic_height);
+ 
+ 	ret = intel_dsc_compute_params(crtc_state);
+ 	if (ret)
 -- 
-2.43.0
+2.56.1
+
+
 
