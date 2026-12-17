@@ -2,145 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68268606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 22:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6617606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 22:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EALjedKm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JU3yAu61
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2FC8A10F0D3;
-	Thu, 17 Dec 2026 22:08:04 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C066B10F0EF
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 22:07:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63D83113435;
+	Thu, 17 Dec 2026 22:19:14 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98B25113438
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 22:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797545278; x=1829081278;
- h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=DI/WOYH1D8TVlsvEMuUZEhO4B2RfGVBjvWCwO3XD8n0=;
- b=EALjedKmojALbIIoErZEZe5EbMMqmKc2tKFNZqpwNkehTO+Odrt8fRNm
- 8ZWj0JpHCDWre2DVAe2UU9h0JpY7eS1G1LRoqAIp84mXI3debQs6eTllp
- wp7xG/YSFAhVtajOaVbd6KJUNzkplbD/HbT6dAWM+DGgxE1ihoLfArQPu
- 9s/Ea2wAZ/oZo5lvbrHNkEnyhl0YbsVqxxXnq+MuNXxrO29LHghu0/c7l
- kewMXod8TfJNM+9jzEU4xOQlVpz16lTvDe5OnEdG85qhp9lIIHB+6PxJy
- guyRT+eLdnlHxuMDCRA9IvRO3evtOpC9ekRYcOkyFUIwWUQMgjKG0vFPZ A==;
-X-CSE-ConnectionGUID: e5n5Fp7WSberVgfOFJpw6A==
-X-CSE-MsgGUID: ngkr+eZHTCquu0FKr9GfIQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6605966"
+ t=1797545949; x=1829081949;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=TzRDK997eSIbzSMFdHxcYaUaKvapjQH0Q/lBBHRdnD8=;
+ b=JU3yAu61u1EIOtA5a2Utn/84tPu80NKzLgbzb+Aiyj6ZKPuCkpJ8Aoyd
+ Q0/hfM13USQpn4rCE8ETzxgSZdyVz2jmWKAaD+qFrF73KPySCoN+Y7leJ
+ RF6kHsmbpmaa57K1Ta0cTqhGO7WIiuITS+IQ9wrtqEpjAWFWpJZG3eIQJ
+ jDL4aucyOR82tPrB71MnJHszKSXRkR7Upx32/4YyojMCgKPY4dMQMvdo4
+ wLeW+vGseagaAeiEXn23uf137iakZ6QHvoRZdnELwIHc4OGI/tR3AYcyt
+ 2GAXLt8gcpd+1yh1qrMpDsahrlydpmJoEx0t8mmYPjOaHFLy0nplHdWk2 g==;
+X-CSE-ConnectionGUID: AeRezrK3SriRAaM2JZSBQA==
+X-CSE-MsgGUID: ywcOsUJSQeq4tSGvbuGjzg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6758245"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6605966"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 14:07:57 -0800
-X-CSE-ConnectionGUID: /qW5p8+LT8imgBXBUQDFWA==
-X-CSE-MsgGUID: SjN82+69Qi+QnRlTwgLF1g==
+   d="scan'208";a="6758245"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 14:19:09 -0800
+X-CSE-ConnectionGUID: SJESujw3T7GUlR5iPOxMnA==
+X-CSE-MsgGUID: BPxCkUUFRN+sZ/54suVG+g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18327598"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 14:07:56 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19461984"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 14:19:08 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 14:07:56 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.58; Thu, 17 Dec 2026 14:19:07 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 14:07:56 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.32)
- by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 14:19:07 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.18) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 14:07:56 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 14:19:07 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MovBJwJMalSuk6D3TdjEWr8U9f2U9H83xQk5nYruKj96Ux2lCVofP7UOI35VRdp9I2e3ovo2lgKI2IflpTWYYfHEGsfHeg1rZ+0s65uAXo06z/aCn/maxAABMFOFrlZ4rg8nrcNm4Dl6WKJoWRIRR2FCJImZZnggnDIe6T2qxg7r74b8My9rimsQ0h+AUd6VhQjDL4KmxUN0E1ijXE3vYlbX9y26YhBHuvm/ToDAeFCLaySxbRYjk7B1mcLyjlVRPbH4iwewUB71jM5StiRrL8ILFm6L/2qkMmUvbwltdXwptgOGY9Xvn9I0RcedqER/95FMDq07ZzLT4Ir3KR68bg==
+ b=jbXy26bqDm30HY6yue1cW/w0NWdA4t/4TRjn/J5yqhkhc/7svIhKQ3IP5TV8BqsCoCxvxewRnTS65/4GLgvNl0yi0WuFSryDyMkGQcLYPyCcNwEbB6wORYVzxuaw7nBfDMVWN28aFJExV4XpcaFRM7yyaY2ACJZoxCkq6IUfcuCLXVacm76ZSumfULwI73PJumhZpdJW0Q2EVSI1zXsFxw/F6xJPRxOspSgYXgswbbtC4DULk0NpjsARLYokp9hFEvQTXMm+yVrLF6jxV2M/HIgXhBN3lklJq0gbGq9iIfcL6mzGWM+n07lscs0zfRtzeElZ5TEQFX+IHpBuTI/9qA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DI/WOYH1D8TVlsvEMuUZEhO4B2RfGVBjvWCwO3XD8n0=;
- b=e/GRP7t9kOeM9uYANheCcOIusinEaaAd7EcuIJNMdi1FXreuI3isIVZFtkpXsQTfQ57CrV0xO+/4zZZa4ksdrhtI0VA4pK+9+woGgB3NIdS1xHx41Lj7oa55+J6jnRERSxRd3kAmgj+Z1KH1Unzd/Ntbh7g2bWvVeHZHaEGHtL1woDVyLPbm/qQEhcVxz2UuPzvrDW+rpsRoZsglId9rDSKBCvnaXg8ihQ8CLZTgntkE8S8MtWWuWtcXaQCQhnIM7YqjxaTOZYbyCHggUxdoyBeZB4cGI+fNZmHUrZZ/CPIyQ5IELvXYnmzbteNxrAs5fHcTRIRyzaKujUDpnr0F5g==
+ bh=TzRDK997eSIbzSMFdHxcYaUaKvapjQH0Q/lBBHRdnD8=;
+ b=i07H/T9b+j0cTT2AYYIVv9pm0dCOswgOiYsohf6rcXH/GAPMeXMUlbBllmEYPmzyPEJ6wPMSfCbn7QowUuXK9ko/L7ySKlBG7BMw/uKfjB5etz7V2e2rAgfruoceWY1z0wykNQsSWbANdQpW+zlhBiNB+21bOMEhitRpxCDMvfCsmHnp+mEmY5EayJSrrxX7rEn3xIJEfhYwaAqHMu+Uc/+4yZwXn2wei55y4G/r7MKES57IYvm3Rn3xCFNeEQnTjJLFGBMl76PKlBLS0djHZzeU+RjB6XvgCtnzvw2sTkPHmuY/kDbuUHIozkuNNEZRZCAxxcGyJoi88veSPacSwg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- DM3PPFC3F0DB79B.namprd11.prod.outlook.com (2603:10b6:f:fc00::f4a)
+Received: from CO1PR11MB4979.namprd11.prod.outlook.com (2603:10b6:303:99::16)
+ by IA1PR11MB8247.namprd11.prod.outlook.com (2603:10b6:208:449::20)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
- 2026 22:07:54 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 22:07:54 +0000
-Date: Thu, 17 Dec 2026 17:07:51 -0500
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
-CC: <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH] drm/xe: Restore min_freq/max_freq to defaults on zero
- write
-Message-ID: <ayRdN4o1N7KimUrR@intel.com>
-References: <20261217020640.215468-2-vinay.belgaumkar@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217020640.215468-2-vinay.belgaumkar@intel.com>
-X-ClientProxiedBy: SJ2P220CA0012.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:5da::9) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 22:18:55 +0000
+Received: from CO1PR11MB4979.namprd11.prod.outlook.com
+ ([fe80::ed0a:e4ab:fde6:edcc]) by CO1PR11MB4979.namprd11.prod.outlook.com
+ ([fe80::ed0a:e4ab:fde6:edcc%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 22:18:55 +0000
+Message-ID: <bf213171-792a-40ce-b5c7-ba2eec4b2ec4@intel.com>
+Date: Thu, 17 Dec 2026 14:18:53 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC 05/15] drm/xe/pf: Add sysfs controls for VF GuC log access
+To: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+ <intel-xe@lists.freedesktop.org>
+CC: =?UTF-8?Q?Piotr_Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
+ =?UTF-8?Q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>
+References: <20261216133426.526063-17-satyanarayana.k.v.p@intel.com>
+ <20261216133426.526063-22-satyanarayana.k.v.p@intel.com>
+Content-Language: en-US
+From: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261216133426.526063-22-satyanarayana.k.v.p@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BY3PR05CA0033.namprd05.prod.outlook.com
+ (2603:10b6:a03:39b::8) To CO1PR11MB4979.namprd11.prod.outlook.com
+ (2603:10b6:303:99::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|DM3PPFC3F0DB79B:EE_
-X-MS-Office365-Filtering-Correlation-Id: 252117c7-56fb-40d1-1eb0-08df5c8a32f9
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|IA1PR11MB8247:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6257d7f7-7968-4e26-fd0e-08df5c8bbcce
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|22082099003|18002099003|10067099003|260925021311599003|261102123227099003|260925022911599003|261021121427099003|260925021911599003|261022105027099003|261026121527099003|261028144727099003|261021123027099003|261026140227099003|11063799006|56012099006|6133799003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: +BRcetx/3/6lQOQkOJb15br8ZWhbdOgD5lNBVmZMYnDaep2nc1VT7h4a/cbtt3bRuvC4TRwlV1I050rjCVvHJ2Iv7hHzJ3lrVHv32arEkN8GLJ8dcbSu178mmbOsCGbKf+ogN7fNa+MVmdPcEBNRCiSVhU4fbDko4upHREN0axbl9wgO8esKMq2+m7/9IUSpNuP+tJiEX1C45qTyyU97R42+/CL3lTJwnYQN7Fvtzs+7wWHtyjraZD7H4dBN4QMXU+EoKWeCtjvpVuGZmuMip2hzOq91/zTnsA9BWB+okhumE3301i9HKSXCbdNFd+R4s/Mkq1o7him3uhP2qEQPlzdDF5w1wZaVmyn+cKmLwb7+1lhQfiZC8dthIaSnQzgAm5ME88ZEf5E3vZREHfClrVhus2ZE5yKdDaR8ZoDLLeNZ24S48r1M1xONfyjO5z9i4CqF7zVXzGrQlONR8gCfuOetore+y45vDhc0tp6qwdkY4R5QhEV1oz9R/CJ1omYcqw0GZM5l2Kig1zwIvnXMpzctcg5k1lSwmxfS0coT4VrviwOktX/eNJHkOeuw0GTy2tHO8DITetKFXArRz9+LFTryqndAwEGpBndVZv26P7tZGs/bCfMW727ChzY4RfZzo4XEBzbfOTbMt87Ahbg8khZMU+Ppc3CWysSCslJQj7I=
+ ARA:13230040|23010399003|366016|376014|1800799024|11063799006|5023799004|4143699003|56012099006|6133799003|18002099003|22082099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +7z7lNVVI9KesoEv0J083gjFpp1bnuwYNwDJT2l3Vq53GcrnV7wIgWnqOfl7OiXOdSCjJvCgtjLvMbtwYPOj7PwaLF0uDT2vvbnOhxQnpqhG0g/P9HvSa9Bk6cHV0Kn+b4IV5Z5XcnGMxKaA2kihzc/v2nsgHRBtoxLlJmgELWlQ+zsfbU6+sesjVwjtZ7mHz2S9e+/RsPx0ISpQmSOk81dgkNmm7Sz/UDboBxmhMCEDanyvxCaYQuAYw8hk8ss3QUyuHr+K15dn/z3WYP8FyyyMT/qhHWRw5B2dJ0NbcIDaHZEMF71WqkMsRtXP5nC8BaWx0azvZrDMJN69i3e1mfveOvo3xDFG7tdOFyXIrwKpMhXTpECCPFYXrPGqgGSjmLgEyWcthfICfmfPiPjMY4Z2Lf/2VAQcQMRMQI1LBe35xjZF5BTOuDAXzfrNSrEr9yWipAUurwynnztYiRktAPl7V5NyZd16G0w2v1BBJQnYuP95dFVqLIB7edYIhRM0wwZ2Nc6k1bVgF+23MYaKY9g8lhLI9MoZrvVVdvsRHf8vl5jJwLiogxv9OqPdamD3F7AI+390KBxOaPpv3c7jLlrmXWVD3VGqrrF9oNqB3v5SKWwCwzZOs2tqxwxoAjw4I7fsQiVlptDX6y0Lx4PYF+SUJIVDCfAlv+fFK/6rHIk=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(260925021311599003)(261102123227099003)(260925022911599003)(261021121427099003)(260925021911599003)(261022105027099003)(261026121527099003)(261028144727099003)(261021123027099003)(261026140227099003)(11063799006)(56012099006)(6133799003)(261009223027099003)(3023799007);
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4979.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(5023799004)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2i/nUrlDiApi3eNwnSvzBprhP704ucmZWBp7qpZNe/LqpLMFw1dQ/ZLtwUdk?=
- =?us-ascii?Q?GJf7yD3k+S2LIDS6MSsJrxgmz2GJKln2XVopt6lmDczaVoqcf5A195Idi1PV?=
- =?us-ascii?Q?hsmPncHr5T+lKPWgkSmRvKDAcPlKUdG7OAQLucx+np3VZDnbHd9a6WMvS+An?=
- =?us-ascii?Q?76fXH48MXIS2xz4FgNQlHDWQKliLJ49UYbRCQzjHZvJEKdaGNALO9KiCBRHD?=
- =?us-ascii?Q?Q1dGm0SEbqbiqUiN34rpxyvbCse8ubo6RViB7A8uFoQpcrQC38cahhFozaKE?=
- =?us-ascii?Q?kZ7bjCJ7DBEW7WccsQqn9O8W9jxN+zp7p8QOnn1o+em7YmSRdZK0DLRYAyrJ?=
- =?us-ascii?Q?yynzwChwAlzexNReBIa4pjvhkQOFbym0mISzWqDeiVY1Dl/f9oE2zBot2rJU?=
- =?us-ascii?Q?0UAT298Ia7vD6k77CxPAUo2SamyXwU2HsbNGKFFZVRa/RIJPlwlld4rUW5BE?=
- =?us-ascii?Q?v8T7edKup6JF4UCkx0X4JUSMhY5za/4mPHWArJXHxnQ82H0hePgG1xhLX73P?=
- =?us-ascii?Q?hWFU6juTnCR7utQGhl00o75V5pX9P4rzdg/qHR+rmUdQPOWomyhwj1EvHiGh?=
- =?us-ascii?Q?2wLRWEhvWoqB0fQLLarkttTepnlhqepN6RceRuOyZsde8Iv9qb33GO/lZo/3?=
- =?us-ascii?Q?uxzHa/GBA6jRfqzPqLTouHCq0zhuqUAmtWPyfFQ3xsWxmH3XnOX/2mrdquQH?=
- =?us-ascii?Q?bCYqCjjrIoiOzq1/iZKzhdynr3AoLZJWuLMLiB8wS8InWT2ZsnetoErsG+dM?=
- =?us-ascii?Q?/YcenlU/jg+wCwcsDOTvnoAUIFfAdS1vO0nPnBn186K9+hbWNVzwr8in0MOO?=
- =?us-ascii?Q?cV2APnhZz6R6qPFgCtZZHsUJI0JHmnz9/SFAOKGUi2rHh/Y4IUV9q1Oagz2L?=
- =?us-ascii?Q?Q30PNR7xl9bHdSRsXOrsx9ekWjRMmiTFFy49+tv6lVlXu2VnRcYito3WFdbL?=
- =?us-ascii?Q?uM0ofhkhZoxYGntsfJU7gXTR0gTj+OJdmrth12IvnJmd3xjpot9QPj6WhvHo?=
- =?us-ascii?Q?ZCc3DGkRS+dc7Cc+Y4mBLwjSzjHUUx8q2Yk5b3xn4VR8noOb2KdDEpN+Y0FL?=
- =?us-ascii?Q?Ikqi2OV85X9CSduA8Kj2I58HwmSnkwRFQ14HtPD+mPgAEU8xCwBM6yNpPLtX?=
- =?us-ascii?Q?UzivEkR6KsijubvJs/A5iFPk0SF3ZG1Lt8Tc97U4RfofFQRfZ9cweeUEOLa9?=
- =?us-ascii?Q?JmhEj2lT/6R0C7PhTgR07aK2aejnRcqesEWXX2hqyo7AADW4n56k4IKeFjxU?=
- =?us-ascii?Q?8Z9+SLBJJ1SaqoctvJpkKQVHX+dl4NQC+CMpeswL3E4jObrVzmB5DgACjC7S?=
- =?us-ascii?Q?bErNbEfAhe80UqSH4pp/CncS6Lyo8T8ZMcZXblLXc2W/vh3Ef1mtu09hvcph?=
- =?us-ascii?Q?BGOHP11yxsVhJXxNS1LwTTt9rk4b9Jq7Cop4qEB5FzFHswUektRtwErXmStr?=
- =?us-ascii?Q?uJ4ZxF97KmLnilq0ACWNRTvRVf37jZCHLqTAq1HU+F3gb4dlubX1MfV2x9Hs?=
- =?us-ascii?Q?s8PjdUnovcAYP1Szx8JJWQMiBitGMIfYCe3Nx0/bTvuT+66jp5EDsU5ETcXL?=
- =?us-ascii?Q?3i87cz56OZS7DRBTNY8eC+H/MBIPkySsbMyLMAQf8zwwdBEFYrvcSJjeskmj?=
- =?us-ascii?Q?eWwCTryW1y9sXkcyxMez8nvyOQuqXef4M7Zs3zB+H5MMp994ua7Z9NKvIkFf?=
- =?us-ascii?Q?TKbPwvsgk+AFVBl3gxl0yBPciRZCQZuXtHeBnbZ8MabA2R6bBhHqcNqC9C5C?=
- =?us-ascii?Q?Btj2We/HaA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: UgEGg82kP5PeZy2kN8r4UcBJaEtTFoYHrnCocWW24Ymz/1ro2Nj88MrjyhJe4QHfUHxC8/6v+yTPbosKayUrr+9H4eCys7NNSZEB+BAUus5hsKXBLeWRnnFE2XkzLPi7dtIGkhVRmOj7WahqXWxMwJApblVBc1xi3qW1H273Zq8geSx63cRWrfBQSy2IH9JYfQV+dfB4EnY83RfECzAuk2P9ftspsoCteTRx5BZVywaVCl2oc65/SUI9Eh8qukwsuMV8nA7y9ZnaCHlt3IE2STCeU72c7bLSk2iyaKWwuGk9sCvZeC9Yv9AIS0G+cIUcRrJBW8BjGXk7jz4+tlMwlg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 252117c7-56fb-40d1-1eb0-08df5c8a32f9
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WFNWcm5OcEhMTXhlRUdkUEd6S3E2enFvUjZack5BZ0tmVzFLV1BYZTRkdm1K?=
+ =?utf-8?B?eXp2b0FRckt5Qm85bkZYanF0c1g5bmRLR1NpdFMybTF5cXZiRlJKNVhRdnlU?=
+ =?utf-8?B?RUExWS9GRmp2bklTMER6aU90QUJjOU9ySFcxRFI1VlpuREVTcUpHUzNSdDBm?=
+ =?utf-8?B?QzQ2SHdqK1pML2VLVlFIVWpiSkovbXRXQmpuSkxEdmZBdm5sRkFXZmd6R0Z4?=
+ =?utf-8?B?b1MrUzJCU3YzRzNZSkJmWXRGeU00eUZRY0lNaWQxcWdwYzY5V0xXSnF4c01n?=
+ =?utf-8?B?OVNnQlNXTkU4dGtPQ05pWm8zeFA1NUdwZ0pRSUxkRWRSZHpyd2JObzhoZFRv?=
+ =?utf-8?B?d2t4VXlKVGxVSzRRUlovM3lSMUtiVnZPaWtCMFB1bWpyZWZQNjlHeHdQK1Ju?=
+ =?utf-8?B?NWwvQ2JiZDJRaHNxYUUweWxGelh3NlpERE1va3Zhc1pISTdvZTRmY0RrTnRL?=
+ =?utf-8?B?bDcwRzY5U3BTSnlJaUVVZzRNSXY2M0Z6L21TdGU3VFlyZUxTVmtIVDlUVFpY?=
+ =?utf-8?B?Q2JHTXlZNXIranNPME1Kbmp0WUVUOWxHWXV6S3VkSUlQTktNMHNTbzVZZ083?=
+ =?utf-8?B?Q2VhM05EalJoRmZOOUMyVE1yZkg4MkhIR2wrTXdoMGpqOVNsRjdQSjRUNXMy?=
+ =?utf-8?B?OFBQbTh0U2FDc2s5aURQTWFvU3ZDNlpSdGFlQStySkFhdm92dDJPcEw2RnZH?=
+ =?utf-8?B?SHRreWZSL1RGOFRqYkVFWjh0OUVxZzRBcmlMUmxCMVVjNHRDZVdia3JFQlpL?=
+ =?utf-8?B?S09FaXRTS3NZdkJtUlIyVEoyVTBMY3FTVDFxbVdoempvZUdRbDFIUU8rYmJk?=
+ =?utf-8?B?UGFwMnl4SUlLVnRTSnMrNlNaTlBCa3ZNRDdEL1RxQ05ZZGVrOHpIUFNhSFMv?=
+ =?utf-8?B?dk9LSFE1WDBObzdEWWh3Z2h2SWgrN3BUaUYyS2h2YmFudU9HWGg2TnRCRWZi?=
+ =?utf-8?B?UTNCenNETVU3LzNvWjdNSjRza05LaU12dy94a2x4WmxGeElJTTRyMFhxbTNG?=
+ =?utf-8?B?MzlSSTdCVzMzZVRtWWRET1ZwN000cnNMSHVwdndLYXp0U3U1K0g4cWhRQ3Ft?=
+ =?utf-8?B?Ri9sVEVQeWljWWwycm84d3ZTMEhLSVVUUWVrRU9YK2dqdHBmOFhHYU9wWU0v?=
+ =?utf-8?B?cFF2MTl6UjRNeklmaGIra1BrdXRHcWdwOFNxNHRORU5rb0RIWmNrSncyQlNQ?=
+ =?utf-8?B?TTdtUmRTZkEvRDhBU0RMN2ZPY3hIQnJKMmt6RFNOQWN0ZERGdzZzRHhQS0po?=
+ =?utf-8?B?c0hQRzh0WmFJTTFMVHE1YXcraEdYOXowMnBwQ2ovZ2p0bjFMSitvN1VVREdW?=
+ =?utf-8?B?WTkxWm5ab3MwYkhlRXlOK21lbDh3WWlDSlRBVUUwbFBGbEhyMUlhSjUyZ0xV?=
+ =?utf-8?B?NTFmUXNoWjg1THlqS1R2Y0Q4a1laditTWlRuSHlSMWl5T1NoRnY1cTdiUk5Q?=
+ =?utf-8?B?eU95eWl4MURyV0h2WDZTcGFBZUp5RDRRZUJkenJVWTBJQVM2NnhhY2l0azVJ?=
+ =?utf-8?B?bjY0NGJQTnI4a3JrUmdrVllxbTU4aXo2ekRzVW1rU2NrbmdsZ1dEcnNuNkRq?=
+ =?utf-8?B?LzN2TUpwUUFXRERYZHY4T3piU1laQ0VqMGxDcG83RDlTeDJYWlBxUS9RaGF2?=
+ =?utf-8?B?cWVkTnNlRlpOaGNJNk1pME82UTZpaVJqOUpZSSt1VWcwWG1JMnpDeWlDZytn?=
+ =?utf-8?B?cDF4cFhiMzRiZ1RzakNJV2lSTVhCQ1AyZUNvRHFoVFdaa29SWjZlNFFRMldY?=
+ =?utf-8?B?ZitnT3NGTWhxMkhqSVUvU1lWVWF6S1NkdGhEVnJjQlV3UFVCNEtRb1JXY2pV?=
+ =?utf-8?B?bnhyaVVWTkR0MThnQXBJZ2xhUkR0SEVpQXdHYlpsVWNPV2NNVXE3ME5hOFRE?=
+ =?utf-8?B?WjNWaysyRXdOUmdyRVkyNk91dXB6eFR4Syt2SEZ5Wm9HdEhrVzMrU2ZwQk5N?=
+ =?utf-8?B?L09ydmhEYVhab0RTclAxM25EdWVQL2UreWNScTdWdjVmczZTUWFTZHhGU2Nl?=
+ =?utf-8?B?U3dxSnNxTTlxNGJaVWlNZm4rbTZCbGJRSVNVaElHMm5DN0tDemdMdzJRZUlU?=
+ =?utf-8?B?czB4Mjg5Y0psdkQ5VUN3eDkrekUvNFkxQSszUm1Xcm9UTVhXMkhlN1hFMDVr?=
+ =?utf-8?B?cnhCLzc1dmxObVdhTndDZWRGTkhaL252V2NoaDFMSmloMGpNUGZNTXMxTmMw?=
+ =?utf-8?B?blp1UHBPL0F0ZmxkTFhoQmZ5SVVwR0RtNVovSzkzekhqenBuM2t3aWt6SlNn?=
+ =?utf-8?B?MURIVEo4M0NpWnk4ZjRrK3RjTE9DVE00L3RNL08vYkJuaWxqbTNDMzdCdFdk?=
+ =?utf-8?B?TzRwM2pzNzFpdGRMclhPWThHRk93R1U0dzFISXliRmZxNjRuS0J6WFcvekhz?=
+ =?utf-8?Q?E/PjtJOJAS6D5Gw0=3D?=
+X-Exchange-RoutingPolicyChecked: MFnqmCcjHP5MDIkAKw17VjcHPpccMFNPfw7EzLUBquo7hssf7ehbNxFL9+7O9jIe6UyHUmlvE54grnt8ITCLduPEG/8huZIZ0dKg8xyV80MZNXQeQ6ITsz6MhPOalf3SKoYYU7yjk/TsHLDiqSs3CEGThwYc3k75JzmvUsQ64VV/nJLxXB+fSCOq9x+btcpF6OPTAyA0Pst/j8NZnWz52mfjDHdIcBcVCCrAyjgArcPzLBjXyYapMLcr02uTOjN0SVTXr9+5xaHNV4lX1hlH0CD79DmZi2jIlJKbhj+Mx96i249bM6S6srTxJ/79i/0Bn2l9G9DtV4o1u4BqYInkjg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6257d7f7-7968-4e26-fd0e-08df5c8bbcce
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4979.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:07:54.2698 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:18:54.8836 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: x/EmBfjRr5KeMqay5H9uFusC0qIs8E6GeI2AvcPEze2J2byHmfnxnqG1qrqQcb4ratMVYPj19z2nIrDjqvqdkg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFC3F0DB79B
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ef8+95/57cMuOn/3ov2f6zTn4b3051RMRnKTCce7uxp1ZYofL2vR0LbNbXJiSadpieN5C8NDemcDPWhbJlAQt0FVUpQYV/kRzLMvFOXbXug=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8247
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -152,162 +166,374 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 06:06:41PM -0800, Vinay Belgaumkar wrote:
-> This also restores the use of efficient freq to the platform default
-> value.
-
-Please improve the commit msg here and don't assume the subject is
-part of it.
 
 
-Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-
-on the idea. But let's please add IGT and ensure sashiko is happy
-with the flow.
-
-Thanks,
-Rodrigo.
-
-> 
-> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+On 12/16/2026 5:34 AM, Satyanarayana K V P wrote:
+> Allow PF administrators to enable or disable GuC log access for
+> individual VFs or all VFs through sriov_admin sysfs.
+>
+> The VF GuC log access can be configured with
+> echo <0/1> | sudo tee
+> /sys/class/drm/<card>/device/sriov_admin/<vf>/profile/vf_debug_log
+>
+> Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+> Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
+> Cc: Michał Winiarski <michal.winiarski@intel.com>
+> Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+>
 > ---
->  drivers/gpu/drm/xe/xe_gt_freq.c      |  4 +--
->  drivers/gpu/drm/xe/xe_guc_pc.c       | 37 ++++++++++++++++++++++++----
->  drivers/gpu/drm/xe/xe_guc_pc_types.h |  4 +++
->  3 files changed, 38 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_gt_freq.c b/drivers/gpu/drm/xe/xe_gt_freq.c
-> index a40dd074106f..ad32082d69df 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_freq.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_freq.c
-> @@ -45,8 +45,8 @@
->   *
->   * **Read-write** attributes:
->   *
-> - * - ``min_freq``: Min frequency request.
-> - * - ``max_freq``: Max frequency request.
-> + * - ``min_freq``: Min frequency request. Write 0 to restore the default.
-> + * - ``max_freq``: Max frequency request. Write 0 to restore the default.
->   *                 If max <= min, then freq_min becomes a fixed frequency
->   *                 request.
->   */
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_pc.c
-> index 9558d7196a51..36e3763a17a8 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
-> @@ -646,6 +646,16 @@ static int xe_guc_pc_set_min_freq_locked(struct xe_guc_pc *pc, u32 freq)
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
->  
-> +	if (!freq) {
-> +		pc->user_requested_min = 0;
+> V1 -> V2:
+> - New commit (Daniele).
+> ---
+>   .../ABI/testing/sysfs-driver-intel-xe-sriov   | 28 ++++++
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    | 54 +++++++++++
+>   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h    |  4 +
+>   .../gpu/drm/xe/xe_gt_sriov_pf_config_types.h  |  2 +
+>   drivers/gpu/drm/xe/xe_sriov_pf_provision.c    | 89 +++++++++++++++++++
+>   drivers/gpu/drm/xe/xe_sriov_pf_provision.h    |  4 +
+>   drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c        |  6 ++
+>   7 files changed, 187 insertions(+)
+>
+> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov b/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
+> index 1d6eaff6882f..db23f00d4949 100644
+> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
+> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
+> @@ -160,6 +160,34 @@ Description:
+>   			-EIO if FW refuses to change the provisioning.
+>   
+>   
+> +What:		/sys/bus/pci/drivers/xe/.../sriov_admin/.bulk_profile/vf_debug_log
+> +What:		/sys/bus/pci/drivers/xe/.../sriov_admin/vf<n>/profile/vf_debug_log
+> +Date:		January 2027
+> +KernelVersion:	7.5
+> +Contact:	intel-xe@lists.freedesktop.org
+> +Description:
+> +		These attributes control whether a VF can access its own GuC log.
+
+This is incorrect, because the VF will be able to access the global GuC 
+log, not a curated version containing only its own information. We 
+should probably specify that this could give a VF access to information 
+about other VFs and that it should therefore only be used in controlled 
+environments.
+
+> +		They are available only when all GTs support VF GuC logging
+> +		(GuC 70.85.0 or later). Access is disabled by default. This setting
+> +		does not enable debug state capture.
 > +
-> +		ret = pc_set_min_freq(pc, pc->default_min_freq);
-> +		if (ret)
-> +			return ret;
+> +		profile/vf_debug_log: (RW) bool
+> +			Enable or disable GuC log access for this VF. Reads return
+> +			0 or 1, or fail with -EUCLEAN if the GTs disagree.
+> +			This attribute is not available for the PF.
 > +
-> +		return pc_action_unset_param(pc, SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY);
+> +		.bulk_profile/vf_debug_log: (WO) bool
+> +			Enable or disable GuC log access for all VFs.
+> +
+> +		Writes accept standard boolean values and may fail with:
+> +			-EINVAL if the value is malformed,
+> +			-EIO if FW refuses the change.
+> +
+> +		If a write fails, changes already applied to other GTs or VFs
+> +		are not rolled back. Releasing the VF configuration disables
+> +		log access.
+> +
+> +
+>   What:		/sys/bus/pci/drivers/xe/.../sriov_admin/vf<n>/stop
+>   Date:		October 2025
+>   KernelVersion:	6.19
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+> index 2a432e52ae5e..5058b22f3873 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+> @@ -2879,6 +2879,59 @@ int xe_gt_sriov_pf_config_set_fair_sched_locked(struct xe_gt *gt, unsigned int n
+>   	return result;
+>   }
+>   
+> +/**
+> + * xe_gt_sriov_pf_config_set_debug_log_locked() - Set GuC log access for a VF.
+> + * @gt: the PF GT, with the master mutex held
+> + * @vfid: the VF identifier (not PFID)
+> + * @enable: whether to allow access
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int xe_gt_sriov_pf_config_set_debug_log_locked(struct xe_gt *gt, unsigned int vfid, bool enable)
+
+Do we want to allow a user to set this even if there are VFs already 
+active? If a PF turns this off after a VF has already checked if the 
+feature is enabled it could cause issues for the VF driver. IMO it's be 
+better to just block any user writing of VF_CFG_GUC_LOG_ENABLE if there 
+are active VFs (we do something similar for the scheduler groups).
+
+> +{
+> +	struct xe_gt_sriov_config *config = pf_pick_vf_config(gt, vfid);
+> +	int err;
+> +
+> +	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
+> +
+> +	if (!xe_gt_sriov_pf_debug_log_supported(gt))
+> +		return 0;
+
+This should probably fail (-ENODEV ?) instead of silently dropping the 
+enabling.
+
+> +
+> +	err = pf_push_vf_cfg_u32(gt, vfid, GUC_KLV_VF_CFG_GUC_LOG_ENABLE_KEY, enable);
+> +	if (!err) {
+> +		config->debug_log = enable;
+> +		xe_gt_notice(gt, "VF%d: debug guc log feature %s\n", vfid,
+> +			     enable ? "enabled" : "disabled");
+
+nit: you could use "str_enabled_disabled(enable)" here
+
+> +	} else {
+> +		xe_gt_err(gt, "VF%d:  Error in %s debug guc log feature\n", vfid,
+> +			  enable ? "enabling" : "disabling");
 > +	}
 > +
->  	ret = pc_set_min_freq(pc, freq);
->  	if (ret)
->  		return ret;
-> @@ -658,7 +668,7 @@ static int xe_guc_pc_set_min_freq_locked(struct xe_guc_pc *pc, u32 freq)
->  /**
->   * xe_guc_pc_set_min_freq - Set the minimal operational frequency
->   * @pc: The GuC PC
-> - * @freq: The selected minimal frequency
-> + * @freq: The selected minimal frequency, or 0 to restore the default
->   *
->   * Returns: 0 on success,
->   *         -EAGAIN if GuC PC not ready (likely in middle of a reset),
-> @@ -715,6 +725,12 @@ static int xe_guc_pc_set_max_freq_locked(struct xe_guc_pc *pc, u32 freq)
->  	if (!pc->freq_ready)
->  		return -EAGAIN;
->  
-> +	if (!freq) {
-> +		pc->user_requested_max = 0;
+> +	return err;
+> +}
 > +
-> +		return pc_set_max_freq(pc, pc->default_max_freq);
+> +/**
+> + * xe_gt_sriov_pf_config_get_debug_log_locked() - Get provisioned GuC log access for a VF.
+> + * @gt: the PF GT, with the master mutex held
+> + * @vfid: the VF identifier (not PFID)
+> + *
+> + * Return: true if GuC log access is enabled.
+> + */
+> +bool xe_gt_sriov_pf_config_get_debug_log_locked(struct xe_gt *gt, unsigned int vfid)
+> +{
+> +	return pf_pick_vf_config(gt, vfid)->debug_log;
+> +}
+> +
+> +static int pf_release_debug_log(struct xe_gt *gt, unsigned int vfid)
+
+Why call this "release"? you're not actually releasing anything here, 
+just turning the feature off. I'd use "reset" like for other configs.
+
+> +{
+> +	int err;
+> +
+> +	err = xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, false);
+> +	pf_pick_vf_config(gt, vfid)->debug_log = 0;
+> +
+> +	return err;
+> +}
+> +
+>   static int pf_provision_threshold(struct xe_gt *gt, unsigned int vfid,
+>   				  enum xe_guc_klv_threshold_index index, u32 value)
+>   {
+> @@ -2986,6 +3039,7 @@ static void pf_release_vf_config(struct xe_gt *gt, unsigned int vfid)
+>   	pf_release_config_dbs(gt, config);
+>   	pf_reset_config_sched(gt, config);
+>   	pf_reset_config_thresholds(gt, config);
+> +	pf_release_debug_log(gt, vfid);
+>   }
+>   
+>   /**
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
+> index 1e9d8c65531b..c037aaf79531 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
+> @@ -87,6 +87,10 @@ u32 xe_gt_sriov_pf_config_get_sched_priority(struct xe_gt *gt, unsigned int vfid
+>   int xe_gt_sriov_pf_config_set_sched_priority(struct xe_gt *gt, unsigned int vfid, u32 priority);
+>   int xe_gt_sriov_pf_config_set_sched_priority_locked(struct xe_gt *gt, unsigned int vfid,
+>   						    u32 priority);
+> +
+> +int xe_gt_sriov_pf_config_set_debug_log_locked(struct xe_gt *gt, unsigned int vfid, bool enable);
+> +bool xe_gt_sriov_pf_config_get_debug_log_locked(struct xe_gt *gt, unsigned int vfid);
+> +
+>   void xe_gt_sriov_pf_config_force_sched_priority_locked(struct xe_gt *gt, u32 priority);
+>   
+>   u32 xe_gt_sriov_pf_config_get_threshold(struct xe_gt *gt, unsigned int vfid,
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
+> index 75a48d0fa859..642a37d52084 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
+> @@ -38,6 +38,8 @@ struct xe_gt_sriov_config {
+>   	u32 sched_priority;
+>   	/** @thresholds: GuC thresholds for adverse events notifications. */
+>   	u32 thresholds[XE_GUC_KLV_NUM_THRESHOLDS];
+> +	/** @debug_log: Whether GuC log access is enabled for this VF. */
+> +	bool debug_log;
+>   };
+>   
+>   /**
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> index 0ad1b51142f6..22e808d61abc 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> @@ -611,3 +611,92 @@ int xe_sriov_pf_provision_query_vf_vram(struct xe_device *xe, unsigned int vfid,
+>   	*size = total;
+>   	return 0;
+>   }
+> +
+> +static int pf_apply_vf_debug_log(struct xe_device *xe, unsigned int vfid, bool enable)
+> +{
+> +	struct xe_gt *gt;
+> +	unsigned int id;
+> +	int result = 0;
+> +	int err;
+> +
+> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> +
+> +	for_each_gt(gt, xe, id) {
+> +		err = xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, enable);
+> +		result = result ?: err;
 > +	}
 > +
->  	ret = pc_set_max_freq(pc, freq);
->  	if (ret)
->  		return ret;
-> @@ -727,7 +743,7 @@ static int xe_guc_pc_set_max_freq_locked(struct xe_guc_pc *pc, u32 freq)
->  /**
->   * xe_guc_pc_set_max_freq - Set the maximum operational frequency
->   * @pc: The GuC PC
-> - * @freq: The selected maximum frequency value
-> + * @freq: The selected maximum frequency value, or 0 to restore the default
->   *
->   * Returns: 0 on success,
->   *         -EAGAIN if GuC PC not ready (likely in middle of a reset),
-> @@ -912,7 +928,7 @@ static bool pc_needs_min_freq_change(struct xe_guc_pc *pc)
->  static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
->  {
->  	int ret;
-> -	u32 min_freq;
-> +	u32 min_freq, max_freq;
->  
->  	lockdep_assert_held(&pc->freq_lock);
->  
-> @@ -925,10 +941,13 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
->  	 * overclocking. Let's adjust it to the Hardware RP0, which is the
->  	 * regular maximum
->  	 */
-> -	if (pc_get_max_freq(pc) > pc->rp0_freq) {
-> +	max_freq = pc_get_max_freq(pc);
-> +	if (max_freq > pc->rp0_freq) {
->  		ret = pc_set_max_freq(pc, pc->rp0_freq);
->  		if (ret)
->  			goto out;
+> +	return result;
+> +}
 > +
-> +		max_freq = pc->rp0_freq;
->  	}
->  
->  	/*
-> @@ -955,8 +974,16 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
->  	 * we aren't expecting high power output across board
->  	 *
->  	 */
-> -	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
-> +	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ) {
->  		ret = pc_set_min_freq(pc, BMG_MIN_FREQ);
-> +		if (ret)
-> +			goto out;
+> +/**
+> + * xe_sriov_pf_provision_bulk_apply_debug_log() - Set GuC log access for all VFs.
+> + * @xe: the PF device
+> + * @enable: whether to allow access
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int xe_sriov_pf_provision_bulk_apply_debug_log(struct xe_device *xe, u32 enable)
+> +{
+> +	unsigned int totalvfs = xe_sriov_pf_get_totalvfs(xe);
+> +	unsigned int n;
+> +	int err;
 > +
-> +		min_freq = BMG_MIN_FREQ;
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +
+> +	for (n = 1; n <= totalvfs; n++) {
+> +		err = pf_apply_vf_debug_log(xe, VFID(n), enable);
+> +		if (err)
+> +			return err;
 > +	}
 > +
-> +	pc->default_min_freq = min_freq;
-> +	pc->default_max_freq = max_freq;
->  
->  out:
->  	return ret;
-> diff --git a/drivers/gpu/drm/xe/xe_guc_pc_types.h b/drivers/gpu/drm/xe/xe_guc_pc_types.h
-> index 711bbcdcb0d3..d3639896589d 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_pc_types.h
-> +++ b/drivers/gpu/drm/xe/xe_guc_pc_types.h
-> @@ -29,6 +29,10 @@ struct xe_guc_pc {
->  	u32 stashed_min_freq;
->  	/** @stashed_max_freq: Stash the current maximum freq */
->  	u32 stashed_max_freq;
-> +	/** @default_min_freq: Default minimum frequency after platform adjustments */
-> +	u32 default_min_freq;
-> +	/** @default_max_freq: Default maximum frequency after platform adjustments */
-> +	u32 default_max_freq;
->  	/** @freq_lock: Let's protect the frequencies */
->  	struct mutex freq_lock;
->  	/** @freq_ready: Only handle freq changes, if they are really ready */
-> -- 
-> 2.53.0
-> 
+> +	return 0;
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_provision_apply_vf_debug_log() - Set GuC log access for one VF.
+> + * @xe: the PF device
+> + * @vfid: the VF identifier
+> + * @enable: whether to allow access
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int xe_sriov_pf_provision_apply_vf_debug_log(struct xe_device *xe,
+> +					     unsigned int vfid, u32 enable)
+> +{
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +
+> +	return pf_apply_vf_debug_log(xe, vfid, enable);
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_provision_query_vf_debug_log() - Query a VF's provisioned
+> + * GuC log access.
+> + * @xe: the PF device
+> + * @vfid: the VF identifier
+> + * @enable: returns whether access is allowed on all GTs
+> + *
+> + * Return: 0 on success, -EUCLEAN if GTs disagree, or -ENODATA if there
+> + * are no GTs.
+> + */
+> +int xe_sriov_pf_provision_query_vf_debug_log(struct xe_device *xe,
+> +					     unsigned int vfid, u32 *enable)
+> +{
+> +	struct xe_gt *gt;
+> +	unsigned int id;
+> +	int count = 0;
+> +	bool value;
+> +
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +
+> +	for_each_gt(gt, xe, id) {
+> +		value = xe_gt_sriov_pf_config_get_debug_log_locked(gt, vfid);
+> +		if (!count++)
+> +			*enable = value;
+> +		else if (value != *enable)
+> +			return pf_report_unclean(gt, vfid, "GuC log access", value, *enable);
+> +	}
+> +
+> +	return count ? 0 : -ENODATA;
+> +}
+> +
+
+Do we also need handling for the debug log KLV in 
+xe_gt_sriov_pf_policy_restart ?
+
+Daniele
+
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
+> index b15e4d7ad940..76f50bc4e7cd 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
+> @@ -28,6 +28,10 @@ int xe_sriov_pf_provision_bulk_apply_vram(struct xe_device *xe, u64 size);
+>   int xe_sriov_pf_provision_apply_vf_vram(struct xe_device *xe, unsigned int vfid, u64 size);
+>   int xe_sriov_pf_provision_query_vf_vram(struct xe_device *xe, unsigned int vfid, u64 *size);
+>   
+> +int xe_sriov_pf_provision_bulk_apply_debug_log(struct xe_device *xe, u32 enable);
+> +int xe_sriov_pf_provision_apply_vf_debug_log(struct xe_device *xe, unsigned int vfid, u32 enable);
+> +int xe_sriov_pf_provision_query_vf_debug_log(struct xe_device *xe, unsigned int vfid, u32 *enable);
+> +
+>   int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs);
+>   int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs);
+>   int xe_sriov_pf_reprovision_default(struct xe_device *xe);
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c b/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
+> index ffc3447fc8d7..1a93a9b95779 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
+> @@ -46,6 +46,7 @@ static int emit_choice(char *buf, int choice, const char * const *array, size_t
+>    *     │   ├── exec_quantum_ms
+>    *     │   ├── preempt_timeout_us
+>    *     │   ├── sched_priority
+> + *     │   ├── vf_debug_log
+>    *     │   └── vram_quota
+>    *     ├── pf/
+>    *     │   ├── ...
+> @@ -62,6 +63,7 @@ static int emit_choice(char *buf, int choice, const char * const *array, size_t
+>    *     │       ├── exec_quantum_ms
+>    *     │       ├── preempt_timeout_us
+>    *     │       ├── sched_priority
+> + *     │       ├── vf_debug_log
+>    *     │       └── vram_quota
+>    *     ├── vf2/
+>    *     :
+> @@ -136,6 +138,7 @@ static XE_SRIOV_DEV_ATTR_WO(NAME)
+>   DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(exec_quantum_ms, eq, u32);
+>   DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(preempt_timeout_us, pt, u32);
+>   DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(vram_quota, vram, u64);
+> +DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(vf_debug_log, debug_log, u32);
+>   
+>   static const char * const sched_priority_names[] = {
+>   	[GUC_SCHED_PRIORITY_LOW] = "low",
+> @@ -186,6 +189,7 @@ static struct attribute *bulk_profile_dev_attrs[] = {
+>   	&xe_sriov_dev_attr_preempt_timeout_us.attr,
+>   	&xe_sriov_dev_attr_sched_priority.attr,
+>   	&xe_sriov_dev_attr_vram_quota.attr,
+> +	&xe_sriov_dev_attr_vf_debug_log.attr,
+>   	NULL
+>   };
+>   
+> @@ -247,6 +251,7 @@ static XE_SRIOV_VF_ATTR(NAME)
+>   DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(exec_quantum_ms, eq, u32, "%u\n");
+>   DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(preempt_timeout_us, pt, u32, "%u\n");
+>   DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(vram_quota, vram, u64, "%llu\n");
+> +DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(vf_debug_log, debug_log, u32, "%u\n");
+>   
+>   static ssize_t xe_sriov_vf_attr_sched_priority_show(struct xe_device *xe, unsigned int vfid,
+>   						    char *buf)
+> @@ -294,6 +299,7 @@ static struct attribute *profile_vf_attrs[] = {
+>   	&xe_sriov_vf_attr_preempt_timeout_us.attr,
+>   	&xe_sriov_vf_attr_sched_priority.attr,
+>   	&xe_sriov_vf_attr_vram_quota.attr,
+> +	&xe_sriov_vf_attr_vf_debug_log.attr,
+>   	NULL
+>   };
+>   
+
