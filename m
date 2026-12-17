@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62874606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 11:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B77606A32C
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 11:31:14 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 261E810E00E;
-	Thu, 17 Dec 2026 11:30:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6A5A910E00E;
+	Thu, 17 Dec 2026 11:31:14 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0EE0010E00E;
- Thu, 17 Dec 2026 11:30:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A479F10E00E;
+ Thu, 17 Dec 2026 11:31:13 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============6580089424346949239=="
+ boundary="===============8053288627085440639=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EFULL=3A_success_for_Add_new_debug_infrastructu?=
- =?utf-8?q?re_for_configfs_=28rev12=29?=
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/ras=3A_Drop_duplicat?=
+ =?utf-8?q?e_retired_pages_registration?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Summers, Stuart" <stuart.summers@intel.com>
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 11:30:47 -0000
-Message-ID: <179750704703.20650.17438561581211720818@4e37c511c3a2>
+Date: Thu, 17 Dec 2026 11:31:13 -0000
+Message-ID: <179750707366.20651.11516026107015124732@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261217002505.916684-9-stuart.summers@intel.com>
-In-Reply-To: <20261217002505.916684-9-stuart.summers@intel.com>
+References: <20261217103158.2591360-2-mallesh.koujalagi@intel.com>
+In-Reply-To: <20261217103158.2591360-2-mallesh.koujalagi@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -41,20 +41,20 @@ X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6580089424346949239==
+--===============8053288627085440639==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
-Series: Add new debug infrastructure for configfs (rev12)
-URL   : https://patchwork.freedesktop.org/series/165879/
+Series: drm/xe/ras: Drop duplicate retired pages registration
+URL   : https://patchwork.freedesktop.org/series/181992/
 State : success
 
 == Summary ==
 
-CI Bug Log - changes from xe-6396-90350af7e4b311272da4fcaef051222b645590e3_FULL -> xe-pw-165879v12_FULL
+CI Bug Log - changes from xe-6400-be513b0023ecc95c7444fce833860e7ff68927f7_BAT -> xe-pw-181992v1_BAT
 ====================================================
 
 Summary
@@ -81,17 +81,17 @@ Changes
 Build changes
 -------------
 
-  * Linux: xe-6396-90350af7e4b311272da4fcaef051222b645590e3 -> xe-pw-165879v12
+  * Linux: xe-6400-be513b0023ecc95c7444fce833860e7ff68927f7 -> xe-pw-181992v1
 
   IGT_9248: 9248
-  xe-6396-90350af7e4b311272da4fcaef051222b645590e3: 90350af7e4b311272da4fcaef051222b645590e3
-  xe-pw-165879v12: 165879v12
+  xe-6400-be513b0023ecc95c7444fce833860e7ff68927f7: be513b0023ecc95c7444fce833860e7ff68927f7
+  xe-pw-181992v1: 181992v1
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165879v12/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181992v1/index.html
 
---===============6580089424346949239==
+--===============8053288627085440639==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -111,16 +111,16 @@ Content-Transfer-Encoding: 7bit
 
 <b>Patch Details</b>
 <table>
-<tr><td><b>Series:</b></td><td>Add new debug infrastructure for configfs (rev12)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/165879/">https://patchwork.freedesktop.org/series/165879/</a></td></tr>
+<tr><td><b>Series:</b></td><td>drm/xe/ras: Drop duplicate retired pages registration</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181992/">https://patchwork.freedesktop.org/series/181992/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165879v12/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-165879v12/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181992v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181992v1/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from xe-6396-90350af7e4b311272da4fcaef051222b645590e3_FULL -&gt; xe-pw-165879v12_FULL</h1>
+    <h1>CI Bug Log - changes from xe-6400-be513b0023ecc95c7444fce833860e7ff68927f7_BAT -&gt; xe-pw-181992v1_BAT</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
@@ -130,13 +130,13 @@ Content-Transfer-Encoding: 7bit
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
-<li>Linux: xe-6396-90350af7e4b311272da4fcaef051222b645590e3 -&gt; xe-pw-165879v12</li>
+<li>Linux: xe-6400-be513b0023ecc95c7444fce833860e7ff68927f7 -&gt; xe-pw-181992v1</li>
 </ul>
 <p>IGT_9248: 9248<br />
-  xe-6396-90350af7e4b311272da4fcaef051222b645590e3: 90350af7e4b311272da4fcaef051222b645590e3<br />
-  xe-pw-165879v12: 165879v12</p>
+  xe-6400-be513b0023ecc95c7444fce833860e7ff68927f7: be513b0023ecc95c7444fce833860e7ff68927f7<br />
+  xe-pw-181992v1: 181992v1</p>
 
 </body>
 </html>
 
---===============6580089424346949239==--
+--===============8053288627085440639==--
