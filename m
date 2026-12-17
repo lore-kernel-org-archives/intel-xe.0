@@ -2,28 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2E7606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D003606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:05:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xaT8p+Cs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C6861112EC3;
-	Thu, 17 Dec 2026 10:01:16 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87D7910EDD2;
- Thu, 17 Dec 2026 10:01:15 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============0291507070331836156=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id C71F210EE11;
+	Thu, 17 Dec 2026 10:05:40 +0000 (UTC)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A028010EDD2
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 10:05:29 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4a358881793so342851f8f.0
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 02:05:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797501928; x=1798106728; darn=lists.freedesktop.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
+ b=xaT8p+CsgA6LLcT6hgvjsz93KNfqCsfoDavgyAfoAEtXFejZrTW1/KyiUMENQY4a5X
+ mA9k+S9g2F4+DHgqQCz6+5lgeDmxKvxxzHhxwIoiHlxV6ngtEbuG9c0adhryBxgw6zne
+ lOo0i/YSzv9UWIG127JO6gk1vjV7GbiCT8BJtqiWPVn8ixPcIM0F1yZOer3V2x/RBnlR
+ iUvQ/OSwoOJaSPTsMXfgwc0SsCr9iZ8Y7OOEL8AK+BNGZ0nKppxL6111wjkxHUbo58K5
+ Dquk8aiVSYyljkRJgnuW/DKjQfBG6m/6TvZ+K9OGnTk1uZbzqB9ZEl1PQrLF5LkLQY7a
+ C9hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797501928; x=1798106728;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
+ b=clt/RDqtSuOm7DjyW6XuRa2zEDvXDigW95cgvDG8GlhzSQllaevilwUD4TOtxlTsMS
+ 0xPPXyaG21BKjRvEPKLl2kclhq9cPt/mZcVVJS0ZdR7dtgT3iK4H89JyJ/thASj1c6rh
+ /p78xrBVrqNEbj06V3sjb/+D0Wh6yW0YMseZqitPIUluj9H3OXe/Ch/u37AhLLNd/8i1
+ nd0DOx/NbD2NxXKqCT6DDb0Sm2cHGN5afBZYGuSDX4TtcuYnIJ28Nkh18bvVkjYg+kqY
+ +svj9kR9h8BFh3Tq7SopP684RMUiPuVEDxf3Kk8yMeqIqlmkMhg7vpmI+NTUz8/05/pe
+ 75Iw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF9R0VjiBcOpMhzZpYim2KysHf+ZcLPZBlQ66SgVZuNwhcTPERcTWYK2VoW0CEjh7Qbl8Oh436ouA==@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF3WtYmv8jkdvw7WcZn4u+dRDTwnUHNB/zwA0EvnuxvJb748ydy
+ DXvQovnCEdthEQyNYUOdSukbdlbmsZdoatAfYtS/hlgarTom3ATdrGiF
+X-Gm-Gg: AZFdTZf3rfOuJhkApqFHrLmruMIOephTgg/yVirrz0SALZ8Cbh65wvPJClOwOaE/Ttw
+ gopdQ6pVUPgi0ZYnkyPTzHMVblZnJL6FJkX+p++SbMf1uU2MVS8XzxcQFeT7ZTUVL7KOv6JTVLa
+ oBgX7ksaSccsQ3XMOIjBMmFi4YWfIv2m/sysdXX3bZZZes4cBk0knm/usEmEYpCUtirlOW6kUn9
+ Fz5n9FD8ZYLkbwV0eTAj9g3uZVr1EEQGf/r6UlR76nlrMZgGiljY9ER65vn7ClmFPDGVbwh4Dp2
+ HMGe3ob6meum8xxJDf4tuaryt0xq6lodjOieCZk594jxsktn3l8C5jt32oAMvgyIhnOm7tBGDvm
+ sRD3St6kxmBLSNO9XvwBp+5ce7ewOLsHhrTxqtMLUm2sPiqqD6LgBP2reRHNxNZoBwnV88VEP44
+ C/96ub88WvjfrseAvn8hpr9kEl3BZAujpQ6EEwwsBxJQRH+uXMsG0/TfuO5MM9Law9ixbCQyNfC
+ Okbb78BCKt2BzQP+TM0X+pNPmuZCUvpJBxus0jXOVhpIzM1KutH9gC/6UrZWeER00V+qPRNm20Y
+ ic+kOnViHXJV1NSLckRDxKX8jaPGkVioAQEAvKVp168OVPWNQoyuKvSkC+VJyjL05oIGe1GNO8W
+ nCSIYWyx7JlOxYSGl6lwNNwkeEqVAdjtZdI97xBBGfMDMXlL2JzGi5EXYfZLXFTTSh5xogsMHRo
+ aNTYCzfyJD0Tqgng==
+X-Received: by 2002:a05:6000:1445:b0:4eb:65e7:b4b6 with SMTP id
+ ffacd0b85a97d-4ec1d987fd0mr2318245f8f.44.1797501927657; 
+ Thu, 17 Dec 2026 02:05:27 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c32805bsm11514839f8f.41.2026.12.17.02.05.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 02:05:27 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:05:23 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Richard Cheng <icheng@nvidia.com>
+Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
+ dave.jiang@intel.com, alison.schofield@intel.com,
+ vishal.l.verma@intel.com, djbw@kernel.org,
+ karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+ ogabbay@kernel.org, yangxingui@huawei.com,
+ James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+ jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
+ carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+ qat-linux@intel.com, dmaengine@vger.kernel.org,
+ linux-media@vger.kernel.org, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
+ linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
+ linux-staging@lists.linux.dev, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
+ newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
+ kobak@nvidia.com
+Subject: Re: [PATCH v4 1/7] PCI: Report inaccessible devices during state
+ restoration
+Message-ID: <ayOz44xa6bs0y2mW@stanley.mountain>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-2-icheng@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EFULL=3A_success_for_gpu/buddy=3A_find_range-bi?=
- =?utf-8?q?ased_blocks_in_the_free_trees?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "William Palacek" <william.palacek@amd.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 10:01:15 -0000
-Message-ID: <179750167554.19775.14756722059130514580@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <cover.1797446027.git.William.Palacek@amd.com>
-In-Reply-To: <cover.1797446027.git.William.Palacek@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217091617.24097-2-icheng@nvidia.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +105,35 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0291507070331836156==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Thu, Dec 17, 2026 at 05:16:11PM +0800, Richard Cheng wrote:
+> In pci_restore_state(), the origin assumption is that the device is
+> accessible throughout restoration process and the caller doesn't know
+> whether it fails or not.
+> 
+> A device can become inaccessible at anytime. Continu restoration can
+> trigger additional errors in such case. Plus reset and state restoration
+> can fail independently, they do not guarantee the success or fail of each
+> other.
+> 
 
-== Series Details ==
+What does this look like to the user?  This sounds like a bug fix but
+there isn't a Fixes tag...
 
-Series: gpu/buddy: find range-biased blocks in the free trees
-URL   : https://patchwork.freedesktop.org/series/181880/
-State : success
+> Check config space accessibility before and after the restoration.
+> Return -EIO if the check fails so the callers can decide how to handle
+> restoration failure.
+> 
+> Signed-off-by: Richard Cheng <icheng@nvidia.com>
 
-== Summary ==
-
-CI Bug Log - changes from xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562_FULL -> xe-pw-181880v1_FULL
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (0 -> 0)
-------------------------------
-
-  No changes in participating hosts
+regards,
+dan carpenter
 
 
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562 -> xe-pw-181880v1
-
-  IGT_9248: 9248
-  xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562: 47af0a7c096b96f8c99eadb2ca15a8e03447a562
-  xe-pw-181880v1: 181880v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181880v1/index.html
-
---===============0291507070331836156==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>gpu/buddy: find range-biased blocks in the free trees</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181880/">https://patchwork.freedesktop.org/series/181880/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181880v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181880v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562_FULL -&gt; xe-pw-181880v1_FULL</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (0 -&gt; 0)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562 -&gt; xe-pw-181880v1</li>
-</ul>
-<p>IGT_9248: 9248<br />
-  xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562: 47af0a7c096b96f8c99eadb2ca15a8e03447a562<br />
-  xe-pw-181880v1: 181880v1</p>
-
-</body>
-</html>
-
---===============0291507070331836156==--
