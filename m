@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF17606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD00606A323
 	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 13:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GKbFvAxO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d17UsLhI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E6251129FD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C99E11306E;
 	Thu, 17 Dec 2026 13:35:56 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DCDC410EFEC
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 13:35:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 20DCA10E54E
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 13:35:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797514545; x=1829050545;
+ t=1797514540; x=1829050540;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=jdcKkA1bp3T/VFAFtgTE9OZ9pieeASVZYDhukl56VZY=;
- b=GKbFvAxOly3Kuccf4SWNblpfRuUfzQrzhIgZETo4t11TSaruZYjxt+MG
- AJWGgyWZVXfmuMuQYiYfvxJmXyeisOpR2YvnM+ISnjl0nLromzP0ElFE/
- vZVo5F2HGTXJEuRiApxEz4wCaqlBcKp7Ydf8T2Q1SBjPJQcaornoBJjVt
- Z/Rq+FRR8sS023qDUULmyAjGMRYBr1DmGTbWC3gewlL1XKpEgW462HetN
- UEqRXNwvV6Gm1xJLE0f0dEIscWUkBoCGD/v3d8bfPxxn35/J1wOyemKMs
- 18EDzsHgbdM+Mvvei/tosDIk0FEqj7AC/vMoKK1PdT8bBsgrBH/ovUqo6 Q==;
-X-CSE-ConnectionGUID: sfWejOjCSzCd7qhzFbbJ8w==
-X-CSE-MsgGUID: 3tlL76EiQ2WGQGJUnQ9fIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="170302"
+ bh=fOBifiQii5fkI/0NMT8thosyAIQFhKgKu39/zioKYN4=;
+ b=d17UsLhIXbJfjAG+atalajAO0RIOwOPwxP1LhFWYVccxY/ag+vL+yt+x
+ prBW2rCQajB0HsR0UoBz2xGl9Ya6UF/yO063IGWt0UV8swS9oHZdoYTdD
+ 4lQyxHtbIxswIvxapsL+TLVlHISZXv+NXrUUuiavdPxnGztFAwYQfwfdu
+ U/0SSlPnxZ4hRWMCZvXdVIZHJ0MPoe8DSo9vfq8xlNFIrhRK19fogYXmF
+ oYCo0+5cM05tP0iH3I3i7nkJwzfirt+MkY6Kf/4IfQVpORlekVvDDVl8p
+ XMErx9bzo93MRNJgxdLn60AZrp+Q2EhnDK/oWgX5d4bGC3vufqQa9qo5c g==;
+X-CSE-ConnectionGUID: SCzWFmQvT8WdWpFEg+W6iA==
+X-CSE-MsgGUID: JT/6YDXGSgaZiP5dvlAYPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="170300"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="170302"
+   d="scan'208";a="170300"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:35:41 -0800
-X-CSE-ConnectionGUID: NlrZLe/XRs2G+wdKZ4e2gQ==
-X-CSE-MsgGUID: +IjZth4RRqmcqUcrIguWYg==
+ 17 Dec 2026 05:35:38 -0800
+X-CSE-ConnectionGUID: SuVkayLRR9ukpDViyjmmUA==
+X-CSE-MsgGUID: vceZVt0vSHW/l/M41lHh9A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19330303"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19330293"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO [192.168.0.182])
  ([10.245.245.233])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:35:40 -0800
+ 17 Dec 2026 05:35:38 -0800
 From: Matthew Auld <matthew.auld@intel.com>
-Date: Thu, 17 Dec 2026 13:35:02 +0000
-Subject: [PATCH v2 6/6] drm/xe/vm: fix off-by-one in prefetch region assert
+Date: Thu, 17 Dec 2026 13:35:00 +0000
+Subject: [PATCH v2 4/6] drm/xe/dma-buf: propagate xe_bo_pin_external() errors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drm-tip-v2-6-4a3602c36d82@intel.com>
+Message-Id: <20261217-drm-tip-v2-4-4a3602c36d82@intel.com>
 References: <20261217-drm-tip-v2-0-4a3602c36d82@intel.com>
 In-Reply-To: <20261217-drm-tip-v2-0-4a3602c36d82@intel.com>
 To: intel-xe@lists.freedesktop.org
@@ -72,32 +72,43 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-region is used as an index into region_to_mem_type[], so
-op_lock_and_prep() should assert region < ARRAY_SIZE(region_to_mem_type)
-rather than <=.
+When all attachments are P2P (allow_vram is true), xe_dma_buf_pin()
+calls xe_bo_pin_external() with in_place=false, which invokes
+xe_bo_validate() on the first pin. That validation is interruptible and
+allocates memory, so it can fail with -EINTR, -ERESTARTSYS, or -ENOMEM
+and return without pinning the BO.
 
-Fixes: 0a34c12449de ("drm/xe: Move migrate to prefetch to op_lock_and_prep function")
+xe_dma_buf_pin() currently only asserts !ret and unconditionally returns
+0, triggering the assertion on debug builds or reporting success on an
+unpinned BO on release builds. Return the error from
+xe_bo_pin_external() directly.
+
+Fixes: df636bf28366 ("drm/xe/dma-buf: Allow pinning of p2p dma-buf")
+Cc: stable@vger.kernel.org # v6.19+
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_vm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_dma_buf.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index c2df8ad29f63..ff57c2ba757a 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -3481,7 +3481,7 @@ static int op_lock_and_prep(struct drm_exec *exec, struct xe_vm *vm,
- 		if (!xe_vma_is_cpu_addr_mirror(vma)) {
- 			region = op->prefetch.region;
- 			xe_assert(vm->xe, region == DRM_XE_CONSULT_MEM_ADVISE_PREF_LOC ||
--				  region <= ARRAY_SIZE(region_to_mem_type));
-+				  region < ARRAY_SIZE(region_to_mem_type));
+diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
+index 49c6d7979e7b..16cc73572f75 100644
+--- a/drivers/gpu/drm/xe/xe_dma_buf.c
++++ b/drivers/gpu/drm/xe/xe_dma_buf.c
+@@ -115,10 +115,7 @@ static int xe_dma_buf_pin(struct dma_buf_attachment *attach)
  		}
+ 	}
  
- 		/*
+-	ret = xe_bo_pin_external(bo, !allow_vram, exec);
+-	xe_assert(xe, !ret);
+-
+-	return 0;
++	return xe_bo_pin_external(bo, !allow_vram, exec);
+ }
+ 
+ static void xe_dma_buf_unpin(struct dma_buf_attachment *attach)
 
 -- 
 2.56.1
