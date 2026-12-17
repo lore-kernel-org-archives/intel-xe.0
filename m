@@ -2,58 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1762606A323
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6E2606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 13:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jIdOlCiC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NrPon9+H
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45C7310EFD6;
-	Thu, 17 Dec 2026 13:38:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1EC4010E424;
+	Thu, 17 Dec 2026 13:38:08 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E42C610E274;
- Thu, 17 Dec 2026 13:37:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F069C10E424;
+ Thu, 17 Dec 2026 13:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797514680; x=1829050680;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=HS1reKiC9gT6nc+BgCSw1edSoNnBlvWqXOu0xsb6U3k=;
- b=jIdOlCiC8jws5y860iIIgzcGZBp4lSmnDiJrBYTx1P2GOyMxDPQmONGi
- v/6kGpNnhWBiVfdIxMzu1OlN7Oe7ega0Cx05DJJTvxLEPm6GdH4bm2qsC
- ybbqig2MnI7PU9FH1HjT0S6Eofe7NDkvL/o0N8CaokQNc8QUPl8avY1Bu
- R+zNFjU7BeoGnBcJVNyUAJH1hcIOe7aqDnpKt0swBT2fWqjdnvCItleoU
- cxuxdas0iyhXtGMOtc9wVoWT9THrvYjElHbik7fjxb0hq3xCnn7zMyk3D
- HymxT41sH9S8ZnLOaIBhaW06Xwp9DL7FakepdqA3Kb0+2HzQxFuTnECqq A==;
-X-CSE-ConnectionGUID: Kr6K7nEESnGcOxQdYIKQwg==
-X-CSE-MsgGUID: bNv9AphCTsiRaKj3fumNbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594085"
+ t=1797514682; x=1829050682;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=urV5VneMlwB+/OP9BP2K8EdgASkLLVoQsiKuv5VT+Bs=;
+ b=NrPon9+H/u3RfVRurduwc4+LLGbVYDI6WFQ/joAjfTq9KEClQAB0kQY6
+ ymcw3tGNdR0gdV3ghOI6blJgKwGBSmg6Ji79QcZuMyrccikzi3SFWCbUb
+ 0OK+dQjFakZLSzFXDIc+4UDHa4v5lslCIYF5u48P1VJp8pofNaUY2vXBi
+ 6FdHAFDwB+SWwEDVAKvseaqidkWSWeu9yMuCvQ9EVwhWIZ3fgIurGbiDW
+ jt3byHFxhcexq7U9ZmPqwAWkiEfCROpdo8v4W8g+eJMgKwbaQNZEfHhZI
+ x7hcj7PzECm8SSsPdzrSQ996gi7w5biIRqZS0XHgQ7TECz5GFuCK2g3PQ w==;
+X-CSE-ConnectionGUID: efo7x0J4RcSdKKMNGVY4lQ==
+X-CSE-MsgGUID: 3HoMWflHQH+hrF83RJs+Ig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6594093"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6594085"
+   d="scan'208";a="6594093"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:38:00 -0800
-X-CSE-ConnectionGUID: 0YuWWwk5QkG0E84sln8SnA==
-X-CSE-MsgGUID: auFztlVDSoCISUdTYgUNEQ==
+ 17 Dec 2026 05:38:02 -0800
+X-CSE-ConnectionGUID: RoE40CoaQdSmelSnHOZVOQ==
+X-CSE-MsgGUID: +MTQFFTwTLewmL43ppjlLw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17733973"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17733987"
 Received: from slindbla-desk.ger.corp.intel.com (HELO fedora)
  ([10.245.245.162])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 05:37:58 -0800
+ 17 Dec 2026 05:38:00 -0800
 From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
  Natalie Vock <nat@pixelcluster.dev>,
  Arun Pravin <arunpravin.paneerselvam@amd.com>,
  Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
  dri-devel@lists.freedesktop.org
-Subject: [PATCH v2 0/6] drm/ttm,
- drm/xe: Rework shrinker backup and fix TTM partial backups
-Date: Thu, 17 Dec 2026 14:37:29 +0100
-Message-ID: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v2 1/6] drm/ttm: Don't mark backed-up shmem folios accessed
+Date: Thu, 17 Dec 2026 14:37:30 +0100
+Message-ID: <20261217133735.39501-2-thomas.hellstrom@linux.intel.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
+References: <20261217133735.39501-1-thomas.hellstrom@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -68,107 +69,53 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the TTM shrinker backs up a ttm_tt, order-0 pages may dip into the
-kernel memory reserves to allocate the shmem destination folios, also
-when writeback isn't requested. That only exchanges TTM pages for dirty
-shmem pages, while shmem metadata memory usage may grow, rather than
-relieving the memory pressure the shrinker is trying to relieve.
+ttm_backup_backup_folio() unconditionally called folio_mark_accessed()
+on the freshly populated shmem folio before copying the BO's data into
+it. This path is only reached from a shrinker, i.e. precisely when the
+system has already decided it needs memory back, and the whole point
+of backing a page up into shmem is to let core mm reclaim it through
+the normal swap/writeback path instead of keeping it pinned as TTM
+memory.
 
-This series makes backup dip into the kernel reserves only while
-requesting writeback of the dirty shmem pages, and never if the
-shrinker context doesn't allow writeback, as in direct reclaim. As a
-consequence, a backup is more likely to stop part way through when
-running out of memory. A failed restore can likewise leave some pages
-resident and some backed up. The ttm_tt has no way to represent such a
-partially backed-up state, so its status and the driver's shrinker
-accounting can become inconsistent, and the expected increase in
-partial backups makes that more important to handle.
+Marking the folio accessed works against that: it sets the referenced
+bit / promotes the folio on the LRU, so a later reclaim scan gives it
+a second chance (or skips it) instead of reclaiming it on sight. This
+is actively counter-productive even when the writeback backup flag is
+set to synchronously flush the folio's content via shmem_write_folio():
+writeback only clears the dirty bit, it does not free the page, so an
+accessed folio just sits there, clean and resident, protected from the
+very reclaim pass it was written back for.
 
-The series therefore introduces TTM_TT_FLAG_PARTIAL, which allows a tt
-to be partially backed up, keeping track of the pages that were
-already backed up and the pages that are still resident, and converts
-the Xe shrinker accounting to track the number of remaining resident
-pages. Finally, the Xe shrinker is made to stop when backup runs out
-of memory, and to only defer shrinking work that a more capable
-reclaim context might be able to do.
+Drop the folio_mark_accessed() call so these folios decay through
+normal LRU aging and become immediate reclaim candidates once written
+back (or once picked up by the system's own asynchronous laundering),
+instead of being artificially kept warm.
 
-Patch 1 stops marking backed-up shmem folios accessed.
-Patch 2 is a pure refactor of the Xe shrinker account helpers.
-Patch 3 introduces TTM_TT_FLAG_PARTIAL and the matching Xe accounting.
-Patch 4 ensures backup only dips into the kernel reserves while
-requesting writeback, splitting the writeback flag into may_writeback
-and force_writeback.
-Patch 5 makes TTM report -ENOMEM from backup, so that the Xe shrinker
-stops rather than trying further bos.
-Patch 6 makes the Xe shrinker defer work only when a more capable
-reclaim context might do it, avoiding excessive deferred shrinking.
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+---
+ drivers/gpu/drm/ttm/ttm_backup.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-v2:
-- Renamed the series from "drm/ttm, drm/xe: Support partially
-  backed-up ttm_tts" to reflect the extended scope.
-- Patch 1: Add Reviewed-by from Matthew Brost.
-- Patch 3: Fix DMA mapping, flag and accounting issues on failed
-  backup and restore. (Sashiko, kernel test robot)
-- Patch 4: Only dip into the kernel reserves with writeback, and only
-  for order-0 pages. (Sashiko, Natalie Vock)
-- Patch 5: New patch. Stop the xe shrinker when backup runs out of
-  memory.
-- Patch 6: New patch. Don't defer xe shrinker work that a more capable
-  reclaim context can't do either.
-
-Not addressed: Sashiko noted that xe_bo_shrink() adds a bo's pages to
-the scanned count before trying to shrink it, so bos that fail with
--EBUSY in the first, non-writeback, xe shrinker pass may use up the
-scan budget and skip the later passes. That behaviour is pre-existing
-and not changed by this series, so it's left for a separate fix.
-
-Testing:
-- W=1 build, checkpatch and kernel-doc are clean.
-- TTM and Xe KUnit tests pass.
-- The partial backup and restore paths are exercised by the
-  shrink-fault-inject* subtests of the xe_bo_shrink IGT test, posted
-  separately, using the TTM backup_fault_inject debugfs attribute. They
-  need CONFIG_FAULT_INJECTION and CONFIG_FAULT_INJECTION_DEBUG_FS. The
-  may_writeback retry in patch 4 is only hit statistically by that test.
-
-IGT test: https://patchwork.freedesktop.org/series/176563/
-
-Test-with: 20261021123315.10033-1-thomas.hellstrom@linux.intel.com
-
-AI tool use: an AI coding assistant was used for review and for
-drafting parts of the implementation and commit messages. The author has
-reviewed and takes responsibility for all of the changes.
-
-Thomas Hellström (6):
-  drm/ttm: Don't mark backed-up shmem folios accessed
-  drm/xe/bo: Pass page and tt counts to the shrinker account helpers
-  drm/ttm, drm/xe: Introduce TTM_TT_FLAG_PARTIAL for partially backed-up
-    tts
-  drm/ttm, drm/xe: Gate reserve-dipping backup on may_writeback
-  drm/ttm: Stop shrinking when out of backup memory
-  drm/xe: Only defer shrinker work a more capable context might do
-
- drivers/gpu/drm/ttm/ttm_backup.c        |   1 -
- drivers/gpu/drm/ttm/ttm_bo.c            |   5 +-
- drivers/gpu/drm/ttm/ttm_bo_util.c       |  16 +-
- drivers/gpu/drm/ttm/ttm_pool.c          | 198 +++++++++++++++++++++---
- drivers/gpu/drm/ttm/ttm_pool_internal.h |   4 +
- drivers/gpu/drm/ttm/ttm_tt.c            |  35 ++++-
- drivers/gpu/drm/xe/tests/xe_bo.c        |   6 +-
- drivers/gpu/drm/xe/xe_bo.c              | 122 +++++++++++----
- drivers/gpu/drm/xe/xe_bo.h              |   7 +-
- drivers/gpu/drm/xe/xe_shrinker.c        | 122 ++++++++++++---
- include/drm/ttm/ttm_bo.h                |   7 +-
- include/drm/ttm/ttm_tt.h                |  53 +++++--
- 12 files changed, 472 insertions(+), 104 deletions(-)
-
+diff --git a/drivers/gpu/drm/ttm/ttm_backup.c b/drivers/gpu/drm/ttm/ttm_backup.c
+index 0c2d53a13b2a..9589067ad8cf 100644
+--- a/drivers/gpu/drm/ttm/ttm_backup.c
++++ b/drivers/gpu/drm/ttm/ttm_backup.c
+@@ -149,7 +149,6 @@ ttm_backup_backup_folio(struct file *backup, struct folio *folio,
+ 		to_nr = min_t(int, nr_pages - i,
+ 			      folio_next_index(to_folio) - (idx + i));
+ 
+-		folio_mark_accessed(to_folio);
+ 		folio_lock(to_folio);
+ 		folio_mark_dirty(to_folio);
+ 
 -- 
 2.56.1
 
