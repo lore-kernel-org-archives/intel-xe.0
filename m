@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A971606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 08:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D92606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 08:13:24 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0B5F010E9A0;
-	Thu, 17 Dec 2026 08:03:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2AE7710EA69;
+	Thu, 17 Dec 2026 08:13:24 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41AF710E990;
- Thu, 17 Dec 2026 08:03:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 665A710EA69;
+ Thu, 17 Dec 2026 08:13:23 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============8734682784936412371=="
+ boundary="===============6264629412160897809=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EFULL=3A_success_for_drm/xe/guc=3A_Handle_conte?=
- =?utf-8?q?xt_fatal_error_G2H_notification_=28rev3=29?=
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Docs/ABI=3A_drm/xe=3A_corre?=
+ =?utf-8?q?ct_Xe_GPU_max_memory_bandwidth_unit?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: tilak.tirumalesh.tangudu@intel.com
+To: "Nareshkumar Gollakoti" <naresh.kumar.g@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 08:03:47 -0000
-Message-ID: <179749462726.18628.127777342771760312@4e37c511c3a2>
+Date: Thu, 17 Dec 2026 08:13:23 -0000
+Message-ID: <179749520341.18628.12953941757685691894@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261216163713.685068-1-tilak.tirumalesh.tangudu@intel.com>
-In-Reply-To: <20261216163713.685068-1-tilak.tirumalesh.tangudu@intel.com>
+References: <20261217071339.2585346-1-naresh.kumar.g@intel.com>
+In-Reply-To: <20261217071339.2585346-1-naresh.kumar.g@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -41,20 +41,20 @@ X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8734682784936412371==
+--===============6264629412160897809==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
-Series: drm/xe/guc: Handle context fatal error G2H notification (rev3)
-URL   : https://patchwork.freedesktop.org/series/180693/
+Series: Docs/ABI: drm/xe: correct Xe GPU max memory bandwidth unit
+URL   : https://patchwork.freedesktop.org/series/181947/
 State : success
 
 == Summary ==
 
-CI Bug Log - changes from xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe_FULL -> xe-pw-180693v3_FULL
+CI Bug Log - changes from xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359_BAT -> xe-pw-181947v1_BAT
 ====================================================
 
 Summary
@@ -81,17 +81,17 @@ Changes
 Build changes
 -------------
 
-  * Linux: xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe -> xe-pw-180693v3
+  * Linux: xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359 -> xe-pw-181947v1
 
   IGT_9248: 9248
-  xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe: 28c99edb8b3f9605c3f094523b09a2b2c20dbcfe
-  xe-pw-180693v3: 180693v3
+  xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359: e1c284b6333c3073b495f3cfb599cee0d4194359
+  xe-pw-181947v1: 181947v1
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180693v3/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181947v1/index.html
 
---===============8734682784936412371==
+--===============6264629412160897809==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -111,16 +111,16 @@ Content-Transfer-Encoding: 7bit
 
 <b>Patch Details</b>
 <table>
-<tr><td><b>Series:</b></td><td>drm/xe/guc: Handle context fatal error G2H notification (rev3)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180693/">https://patchwork.freedesktop.org/series/180693/</a></td></tr>
+<tr><td><b>Series:</b></td><td>Docs/ABI: drm/xe: correct Xe GPU max memory bandwidth unit</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181947/">https://patchwork.freedesktop.org/series/181947/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180693v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180693v3/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181947v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181947v1/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe_FULL -&gt; xe-pw-180693v3_FULL</h1>
+    <h1>CI Bug Log - changes from xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359_BAT -&gt; xe-pw-181947v1_BAT</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
@@ -130,13 +130,13 @@ Content-Transfer-Encoding: 7bit
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
-<li>Linux: xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe -&gt; xe-pw-180693v3</li>
+<li>Linux: xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359 -&gt; xe-pw-181947v1</li>
 </ul>
 <p>IGT_9248: 9248<br />
-  xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe: 28c99edb8b3f9605c3f094523b09a2b2c20dbcfe<br />
-  xe-pw-180693v3: 180693v3</p>
+  xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359: e1c284b6333c3073b495f3cfb599cee0d4194359<br />
+  xe-pw-181947v1: 181947v1</p>
 
 </body>
 </html>
 
---===============8734682784936412371==--
+--===============6264629412160897809==--
