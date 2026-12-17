@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6241606A320
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D8D606A322
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvT0yjDb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AG3W8ur7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89B941120BC;
-	Thu, 17 Dec 2026 05:54:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 433B11126C1;
+	Thu, 17 Dec 2026 05:54:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C4252112A76;
- Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B35A112A47;
+ Thu, 17 Dec 2026 05:54:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A9D9643C31;
- Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E73F1F0156A;
- Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E490F4327D;
+ Thu, 17 Dec 2026 05:54:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0B31F0156F;
+ Thu, 17 Dec 2026 05:54:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486836;
- bh=MKz+Zyxce3oDLkz4NdkpuSNXJzo56N7VlLg3fI0sZVo=;
+ s=k20260515; t=1797486845;
+ bh=sVuyQrfQDjW96xgHM4FUlvj0tMLdVggF/b7PMB7uWUk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=FvT0yjDbq0+C8dCBu5WLVIIR6dcQA/XL4U3RyPvy76BmIdyn6kNX9g575Lp4KZEai
- cEN/zPnqUdvwpG3SfmH7YuRRfAKoUrWcK2S6YdJUyogezh9J9uQce2kf7kEfZQYfrf
- 5mPEb/3iLwCm2nFVMLfxXXQsvxnf6P7vlulYBk594VMHEOmtymvIhDuLlC2V16V9PA
- gIy+c41qmDTzNCLcObOa0Fxg+mvkgQ+b5V/FE2K4OoARlLHGVVh65CwCVYUQcy+7qS
- oAY1SJeTIiN7yM8JJMNFxz/w9+ffXElQuTqlIOIm2Y9NA8T1+NiTqRHkYk+zpCLX6m
- FDr+PP5fP/3PQ==
+ b=AG3W8ur71cDHJWREtVloY86hqCUr9NswLhF288gKqKL4sSy+I8jM3biLpY4kfiEa7
+ SlLPzSbQ4YNYv6phqwWquZ2Llkmtw6/Y2il4tsspTwkL/QSZU9F76fRctzjfQvgvFF
+ V/UhDQtBL8dtgJB0fOa+qmf3AWjvXi2GJ/XEdNVUmAMCs0j5zog4ym9IDJq0iw3FnN
+ ZfYLsNk3P4t6CeHH3h882j3s/nc39PYbFp//6XKNN6hhw2936IJo1KyJmTrdLO8kWQ
+ Zi0uq9r0yErtM9/Lu1ZAt/vIzyMQd7/9+qoVQG85mdbRntc3KC6RZ0TPNmjZJi1k+V
+ TqMZDTgJfyznw==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:54 -0600
-Subject: [PATCH v3 11/14] accel/amdxdna: report the device type
+Date: Wed, 16 Dec 2026 23:52:56 -0600
+Subject: [PATCH v3 13/14] drm/nova: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-13-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -88,33 +88,32 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute on the accel node reports the NPU as
-integrated.
+Set the DRM device type via UnregisteredDevice::set_type() so that the
+generic dev_type sysfs attribute reports Nova GPUs as discrete.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/nova/driver.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-index e4688d7c77e10..fed6e883ffa7a 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-@@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto failed_dev_fini;
- 	}
+diff --git a/drivers/gpu/drm/nova/driver.rs b/drivers/gpu/drm/nova/driver.rs
+index 44a52e60b3c76..ec65626ebd3ba 100644
+--- a/drivers/gpu/drm/nova/driver.rs
++++ b/drivers/gpu/drm/nova/driver.rs
+@@ -71,7 +71,8 @@ fn probe<'bound>(
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+         try_pin_init!(Self::Data {
+             reg <- {
+-                let drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
++                let mut drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
++                drm.set_type(drm::DeviceType::Discrete);
  
-+	drm_dev_set_type(ddev, DRM_DEV_TYPE_INTEGRATED);
-+
- 	ret = drm_dev_register(ddev, 0);
- 	if (ret) {
- 		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
+                 let reg_data = DrmRegData {
+                     api: NovaCoreApi::of(adev)?,
 
 -- 
 2.53.0
