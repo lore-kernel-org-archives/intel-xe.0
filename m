@@ -2,98 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F8E606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:17:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E02606A32C
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 10:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3y4S1JY
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tt7keC/s
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC1AB10E00C;
-	Thu, 17 Dec 2026 10:17:48 +0000 (UTC)
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
- [209.85.221.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 214B110E98B
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 10:17:43 +0000 (UTC)
-Received: by mail-wr1-f45.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so301833f8f.1
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 02:17:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797502661; x=1798107461; darn=lists.freedesktop.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
- b=W3y4S1JYdl186xwQs2gWb036qFOQEplHGQGE3yq6aZ3hIvfLDKVSq5m4L9Iy3DGRep
- 2i7jERWiTqQreR67aMIqdC6htBQ+t/RNQk1KgdWOHfOqcAl13xYo08Q2Etg7b9s9STb0
- xA4bEwlo+QoJCF2I8KiFXEkm978USnkmDtnOC/vhmN6osBr6VHsi+QcY3GacgS2l7s9V
- aQSAl/+batKgpVy39H70mQzMhbBnk/NuYpjdb3AmmOrSu9MH12tPh6UWx/7mNSpXQXec
- 47cSVCVNzbl0PkW3/vgZu2ZKxVKrvRb44P1XDuup1lYJ5csijXZifHYWiowzJijuxUbX
- c4Dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797502661; x=1798107461;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
- b=QVwqoJ1PeAm1Q1DiiA24rSzPGI/Qed0OJi6l/8Q2HQvOAzWTarOXXaRxgdRU+wvFe2
- 3+zZdVH3I5iyC+ftmH1GcM9Y2siWFuG/SHEpBSoPFKe9lRJuK4vWebGbrDpr2yBdZWKT
- p5OhGr16A/gDV1Hu0noe/Dy7jiZsYqv+rLBJRrIdVA/sSrcQHduJU1pv5zCSJlHuWzon
- 9/qFcgRihNnGn6pib6aWWarJITMwWSrGDIn/gwa9kJloaHzjRoyPAVU6ods23EeJHFE3
- LL1EqEBuXRu760LoBEGV+HhttdD9IwNvDVxk80KICv7ayp6tyafes4U6yp3P3ohsdBXE
- bJjg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFA1o/XDvf+E5hgDpd6cosPPg6gjdgSbnhfWzNGetvpzxE45K7kRdbX4tI6RiMdNIMNNXUdgsgVBw==@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHE1cgElHrZA8GtNT9Y2wlXCkmo2UWRJcUib1Dyo3zicOGpnQgt
- io88Dg7v7apFTmq7E8t4FOURMitHtyLxVh7U6TOaK1SyC/yofRQbWUSf
-X-Gm-Gg: AZFdTZc2h7RP+r3F3ODFbPW8XWGIniVn2Br+7qq4+uD9Ep6f8PC0cgYl8yVxlI0p6LH
- aa+6NYPBXI+u1CBD6OPP4eLrsl2sA264ZgKBHs/10xiBeUQi78DxWfSIAujOsD+PZIgNColb96p
- Z7Ayp66cayknmnecAgRa/1iZPrmm+BcdTBxd3v8P/E42R672Gt0Ef7fP2fZxgTgUGsiIsfVyg0a
- Af8afxf7lLPeumC5Eu0ZmJKRGNlKk1XQrUgDBbexWu5rn7miuuawgCWpPgQU5TpZOXlL6Mbv4/U
- maZMPwhKsp5orQP2LWyzL5xk2FODs5KyoZulbfs/sFtbAq/Ell1WDtFA9weL1DgmVf9O7U+G8ik
- H+yUvji7Jd0OYwBETTbq1J6/pWpPwLFULj5+7Lbp9QNemYa33c2uAU1FvX9kX0W8fKrLF0E+P6k
- VgUQre06/tV2XcRKCFTGNg4qSRd94xep4w+Ox+po0McYJBZQmqas75SFOhxtrVMUX9joqpjHPgG
- BoMcDKbBrzZIPWQDnEhtqoQAebz9Efa0aVtkQL0RW6fFla5+69hO4xgCf/M6jozxVb+0TG3XmPv
- 0Z/sMZWpZe+C8dA5xDzM4QWpxj/i5M/R2smaWSAjtXw9qdeJ/4eerra/jZmozBYipglVuYEA6l1
- T5Ewx6ZxRwOt3tD6j4YRFpMJKVVLULpfDKIqPJf5ml1WBED6fglIEhKvkNpYcmZBaDXVvov1sLL
- cGLmFdA38IR/AF4g==
-X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id
- ffacd0b85a97d-4ec1de5bea1mr2425916f8f.30.1797502660830; 
- Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5b89e7f7sm11681823f8f.9.2026.12.17.02.17.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:17:36 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Richard Cheng <icheng@nvidia.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
- dave.jiang@intel.com, alison.schofield@intel.com,
- vishal.l.verma@intel.com, djbw@kernel.org,
- karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
- ogabbay@kernel.org, yangxingui@huawei.com,
- James.Bottomley@hansenpartnership.com, mkp@kernel.org,
- jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
- carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
- qat-linux@intel.com, dmaengine@vger.kernel.org,
- linux-media@vger.kernel.org, netdev@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
- linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
- linux-staging@lists.linux.dev, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
- newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
- kobak@nvidia.com
-Subject: Re: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
-Message-ID: <ayO2wGVKedL8oW7a@stanley.mountain>
-References: <20261217091617.24097-1-icheng@nvidia.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7826E112F01;
+	Thu, 17 Dec 2026 10:18:18 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010037.outbound.protection.outlook.com [52.101.201.37])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 726C210E98B;
+ Thu, 17 Dec 2026 10:18:09 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xLN6Fhn7T2loPL5/XFbj3bw870x986B4kGt3VskwffahJInSrGEE2qtu4j5cKlWH62iYzjDPYnCUYYBdRDlLl3hqSiO7ARAyzsSQZteJjYNLdM/L6MbvcXwyRymEvDlwj2hHPAdRNts81Ns+AYDyMa0RLmVKEErpuR3y1dBBZ2QvKZTFG4FX4Dw3wlZ6mgqKqUMZCn0JFtdsVjiMC8pFl+/sxPiOg3LYuxOHm2R4LHs6PjPhAM4wgrQWSyLKers+KiBmHVzGkqtt6qjYINx3LKT3MIGkCANhdPmUp9SQqP6Pw27dl818RiNoGCjR0F6b8iosWy18KZtWkG5LgMnWAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8gnB2IsAzJ5V4BobZbfoGtJfOwyxKRU1F6oNEN3Hy9c=;
+ b=YXGsUQfseUIRmwZ0kIdTuXndOG9q7iheaodZfVEgnLBDyaeeC/+SYnxW+Wc2Y577wKEoYgwSB7CHJB1QDwSyV/etMVKgqpcXZ9wJE087XGmlE3d3a4C5PkfSM1MrONJbWJfC7d98QtJmCFcKZ+TJCQN4rIL7VJQgsEE1egWipBmtaiOQHBSMpX/EBKcy6mJE9CAeSEJPjvmGWpbet7/ptHXQ9QQ9crH8y4doiMfO0wmdyKqt95fcxUetMa6qqVtiwx4Q7g9TK/SheLj70uThn7ndrQMO8zd2my0ahdBls0fAhKKaHDp5TOlbZYBcg3jU4137Vpiw5mInUiFExZ9Rhg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8gnB2IsAzJ5V4BobZbfoGtJfOwyxKRU1F6oNEN3Hy9c=;
+ b=tt7keC/sx1aY88D4Gb9rP+kuBCrLJ6xUKAb4Gj6nIiTh/5GqyBhnwFCYu3+OHOnbTH7wwqF7qHuvjL0nEgq8pJ6DDZ6tnk2hMv7JtyyPt1U6iuBmgHn+Byw4m4Dd9dZ0YvBHbXfGGWgYciGZ3mzZWkruKEOxIANhS6wJSLulHP8=
+Received: from CY8PR02CA0005.namprd02.prod.outlook.com (2603:10b6:930:4d::9)
+ by IA1PR12MB8287.namprd12.prod.outlook.com (2603:10b6:208:3f5::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
+ 2026 10:18:05 +0000
+Received: from EA8PEPF00000006.namprd05.prod.outlook.com
+ (2603:10b6:930:4d:cafe::4e) by CY8PR02CA0005.outlook.office365.com
+ (2603:10b6:930:4d::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 10:18:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ EA8PEPF00000006.mail.protection.outlook.com (10.167.249.229) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 10:18:04 +0000
+Received: from arun-X570-AORUS-ELITE-WIFI.amd.com (10.180.168.240) by
+ satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 17 Dec 2026 04:17:59 -0600
+From: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+To: <matthew.auld@intel.com>, <dri-devel@lists.freedesktop.org>,
+ <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+ <amd-gfx@lists.freedesktop.org>
+CC: <christian.koenig@amd.com>, <alexander.deucher@amd.com>,
+ <joelagnelf@nvidia.com>, <Pierre-eric.Pelloux-prayer@amd.com>, "Arunpravin
+ Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>
+Subject: [PATCH v3 2/2] drm/amdgpu: clear only the dirty ranges of partially
+ clear blocks
+Date: Thu, 17 Dec 2026 15:47:36 +0530
+Message-ID: <20261217101736.2110845-2-Arunpravin.PaneerSelvam@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
+References: <20261217101736.2110845-1-Arunpravin.PaneerSelvam@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA8PEPF00000006:EE_|IA1PR12MB8287:EE_
+X-MS-Office365-Filtering-Correlation-Id: e83c450d-89b3-4bf1-758d-08df5c2709f9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|5023799004|56012099006|11063799006|261009223027099003|6133799003|22082099003|18002099003|261026121527099003|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|10067099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: EHX8tpNnA6KUV0ajp881R/u4D7L/pJEj9pcRHbSQJL+Jl33Y50DUqnKFC64QFQ2aHPMRA/X8kaYhancyQNbNylW0utsnXAoaN3PgCmlXzUcuF3E9LLLYLvl+pMuerWrTaphd6PRYhkV9u05AlBw0pjQKBymyzBNLUESTjLSCHwEHx18riBRWFOhDHUSOERVlP5+EHWnrBSUALvwRhZk6wncx6PjoGdQwNmYom94ZWhntIq/DTPtuvEvS6lk3D37lCzU1Ydk7HDi3vyS7uV/KuvfND6FnfbxqA8zYLGAceJkI2bta44cyLa3LU+6SDmxWw2tjgpJ1mNUld3A/V4kNwzAy86kVbYQOW5RvdVgoD5LMT0WrOgQnnZEGnLE4rDZRyjM9lnKAlPpZZzMq8al8HqMhAcuNPowKjKjsEaUSTt+pm/NVpDIo/8vRu5w1+fVoLtpbY0Lm2AGDdv8zy3lYMA6vZ4f2SPlEyTr3EKx5Eqpba6R5aEH76+btYMH3c43+9cIrtMU7NY4AdyiGHSIIfTMVVT9nL+pZd16nCleQAKbrnsU7BbsKIK5CviWU0xiItWDODt1/jKgbn10tKqHsBmBLB8pKbxejnlvifULR4BS+0tz2D5Bgraari6dgA3F5TO0AgS90wJE9rMdsAfyt2VO6Vo6ELVC22yfWSEqrq0i0Ug2ywlTG6dJTBkSOUixWjlzAcK0kAWpLLK3M9ylFRQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(5023799004)(56012099006)(11063799006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261026121527099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(10067099003)(261021123027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: YXLXtPkwYUSXxE/zgVFPS0vkopvDubmXyCOjV4KSrF+KEVMgErsVpXlx1r/8W5wKBVRiB7QMQkLuhzq0Zm21A4P7oZxEiMPC6DLUwi5qUhnuv7PF0y1MpHPd5ehsIrTr65J2vD6eO5nT9yi6DNaWrPJfN8Phsvhzdz8z9hk6TKhMDloNqRRfeCK5DWFjLLiFs8EP79TbNMBCrsejK7aBWRig0K+LWrdRLpizQq7F8xWZRIyLKX4zvDeFPHL+BiAlQExxAiQSi5PY+YaBs0Kdw3q7d4D+uHg1Q6prKXz0E6Rrs3AwoNMTXjJb6AJy5ycjsE9GdKIowgAIbFS8g3/HDoplBN9wNt2TdmCpGbpBC8SkAquWfukyVDUX7QiZsfigRwuUn38laANnTPc2XasFk2E/hGRGzkXAPZ2zpbT3G6zTCiiG4SXqSXPp2phew0kM
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:18:04.9619 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e83c450d-89b3-4bf1-758d-08df5c2709f9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: EA8PEPF00000006.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8287
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,46 +108,226 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 05:16:10PM +0800, Richard Cheng wrote:
-> PCI state restoration may proceed even when a device is inaccessible.
-> Accessing the device in that state can cause additional errors,
-> including Downstream Port Containment (DPC), as observed during
-> MSI-X table restoration.
-> 
-> A PCI device may become inaccessible at any time for various reasons,
-> including surprise removal, power failure or DPC. Therefore, checking
-> device accessibility is inherently racy and can only be done on a
-> best-effort basis.
-> 
-> Reset and state restoration can fail independently. This series handles
-> the case for restoration failure, while leaving the reset part unchanged.
-> 
-> This patch series guards the restoration of PCI device state with
-> accessibility check and propagate the result so callers can decide
-> how to handle the situtiation by themselves.
-> 
-> The series is categorized in the following way:
-> 
-> Patch 1~2: Report inaccessible device and propagate the result
->            to the caller of restoration operation.
-> Patch 3: Pass restoration result to reset_done() and modify
->          the drivers without changing their behavior.
-> Patch 4~7: Modify the driver that will affect their original behavior
->            due to inaccessible device.
-> 
+A partially clear VRAM block is cleared in full, even if only a small
+part of it is dirty.
 
-Part way through reviewing these commits, I realized that maybe the
-cover letter explains the motivation and it does...  I guess it's fine.
-What's the story with the MSI-X table restoration?  That one mention
-that something occured is the only description we have of the bug...
+Walk the dirty ranges with gpu_buddy_dirty_range_first() and _next()
+to clear only those, with one job per 256MiB window, carrying the range
+cursor from one window of a block to the next. If selective clearing
+would take more fill packets than both one 256 byte IB pool slot and
+filling the whole window, clear the whole window instead.
 
-regards,
-dan carpenter
+v3:
+  - Floor max_packets at the whole-window packet count (sashiko).
+  - Carry a dirty-range cursor across a block's 256MiB windows (sashiko).
+  - Free the job if amdgpu_ttm_prepare_job() fails (sashiko).
+v2:
+  - Split out of the buddy patch.
+  - Use gpu_buddy_for_each_dirty_range().
+  - Fill the whole window if the packets do not fit in one IB slot.
+
+Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 155 ++++++++++++++++++++++--
+ 1 file changed, 143 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 30ec5cb9ddf5c4c..898803813fa1f91 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -2652,6 +2652,108 @@ static int amdgpu_ttm_fill_mem(struct amdgpu_device *adev,
+ 	return 0;
+ }
+ 
++static void amdgpu_ttm_emit_fill(struct amdgpu_device *adev,
++				 struct amdgpu_ib *ib, u64 addr, u64 size,
++				 u32 max_bytes)
++{
++	while (size) {
++		u32 len = min_t(u64, size, max_bytes);
++
++		amdgpu_emit_fill_buffer(adev, ib, 0, addr, len);
++		addr += len;
++		size -= len;
++	}
++}
++
++/*
++ * Fill the dirty ranges from @cursor inside [start, start + size) with one
++ * job, advancing @cursor past the ranges that end before @start. If
++ * selective filling would take more packets than both one IB pool slot
++ * and filling the whole window, fill the whole window instead. @fence is
++ * set to NULL if nothing in the window is dirty.
++ */
++static int amdgpu_ttm_fill_dirty(struct amdgpu_device *adev,
++				 struct amdgpu_ttm_buffer_entity *entity,
++				 struct gpu_dirty_range *cursor,
++				 u64 start, u64 size,
++				 struct dma_resv *resv,
++				 struct dma_fence **fence,
++				 u64 k_job_id)
++{
++	const struct amdgpu_buffer_funcs *funcs = adev->mman.buffer_funcs;
++	unsigned int num_packets, window_packets, max_packets, num_dw;
++	u64 range_start, range_end, base, end;
++	struct gpu_dirty_range range;
++	struct amdgpu_job *job = NULL;
++	bool fill_window;
++	u32 max_bytes;
++	int r;
++
++	*fence = NULL;
++
++	base = amdgpu_ttm_domain_start(adev, TTM_PL_VRAM);
++	end = start + size;
++	max_bytes = ALIGN_DOWN(funcs->fill_max_bytes, SZ_256);
++	window_packets = DIV_ROUND_UP_ULL(size, max_bytes);
++	max_packets = max_t(unsigned int, SZ_256 / (funcs->fill_num_dw * 4),
++			    window_packets);
++
++	/* Skip the dirty ranges that end before this window */
++	while (cursor->start < cursor->end && cursor->end <= start)
++		gpu_buddy_dirty_range_next(cursor);
++
++	/* Count the fill packets, stop once they exceed max_packets */
++	num_packets = 0;
++	for (range = *cursor; range.start < range.end && range.start < end;
++	     gpu_buddy_dirty_range_next(&range)) {
++		range_start = max(range.start, start);
++		range_end = min(range.end, end);
++		num_packets += DIV_ROUND_UP_ULL(range_end - range_start,
++						max_bytes);
++		if (num_packets > max_packets)
++			break;
++	}
++
++	if (!num_packets)
++		return 0;
++
++	/* Too many packets, fill the whole window instead */
++	fill_window = num_packets > max_packets;
++	if (fill_window)
++		num_packets = window_packets;
++
++	num_dw = ALIGN(num_packets * funcs->fill_num_dw, 8);
++	r = amdgpu_ttm_prepare_job(adev, entity, num_dw, resv,
++				   false, &job, k_job_id);
++	if (r) {
++		/* job is NULL if allocating it failed */
++		if (job)
++			amdgpu_job_free(job);
++		return r;
++	}
++
++	if (fill_window) {
++		/* Fill the whole window */
++		amdgpu_ttm_emit_fill(adev, &job->ibs[0], base + start, size,
++				     max_bytes);
++	} else {
++		/* Fill only the dirty ranges inside the window */
++		for (range = *cursor;
++		     range.start < range.end && range.start < end;
++		     gpu_buddy_dirty_range_next(&range)) {
++			range_start = max(range.start, start);
++			range_end = min(range.end, end);
++			amdgpu_ttm_emit_fill(adev, &job->ibs[0],
++					     base + range_start,
++					     range_end - range_start,
++					     max_bytes);
++		}
++	}
++
++	*fence = amdgpu_ttm_job_submit(adev, entity, job, num_dw);
++	return 0;
++}
++
+ /**
+  * amdgpu_ttm_clear_buffer - fill a buffer with 0
+  * @entity: entity to use
+@@ -2672,6 +2774,9 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+ 			    u64 k_job_id)
+ {
+ 	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
++	struct gpu_buddy *mm = &adev->mman.vram_mgr.mm;
++	struct gpu_buddy_block *dirty_block = NULL;
++	struct gpu_dirty_range dirty = {};
+ 	struct dma_fence *fence = NULL;
+ 	struct amdgpu_res_cursor dst;
+ 	bool vm_needs_flush = false;
+@@ -2685,7 +2790,7 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+ 	mutex_lock(&entity->lock);
+ 	while (dst.remaining) {
+ 		struct dma_fence *next;
+-		uint64_t cur_size, to;
++		u64 cur_size, to;
+ 
+ 		if (consider_clear_status && amdgpu_res_cleared(&dst)) {
+ 			amdgpu_res_next(&dst, dst.size);
+@@ -2695,19 +2800,45 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+ 		/* Never fill more than 256MiB at once to avoid timeouts */
+ 		cur_size = min(dst.size, 256ULL << 20);
+ 
+-		r = amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
+-					  0, false, &cur_size, &to, &vm_needs_flush, false);
+-		if (r)
+-			goto error;
++		/* Only clear the dirty parts of a partially clear block */
++		if (consider_clear_status && dst.mem_type == TTM_PL_VRAM) {
++			/* Carry one dirty-range cursor across a block's windows */
++			if (dst.node != dirty_block) {
++				dirty_block = dst.node;
++				gpu_buddy_dirty_range_first(mm, dirty_block,
++							    &dirty);
++			}
+ 
+-		r = amdgpu_ttm_fill_mem(adev, entity,
+-					0, to, cur_size, resv,
+-					&next, vm_needs_flush, k_job_id);
+-		if (r)
+-			goto error;
++			r = amdgpu_ttm_fill_dirty(adev, entity, &dirty,
++						  dst.start, cur_size, resv,
++						  &next, k_job_id);
++			if (r)
++				goto error;
+ 
+-		dma_fence_put(fence);
+-		fence = next;
++			/* Dirty ranges are not needed once the block is cleared */
++			if (cur_size == dst.size) {
++				gpu_buddy_block_free_dirty_ranges(dst.node);
++				dirty_block = NULL;
++			}
++		} else {
++			r = amdgpu_ttm_map_buffer(entity, &bo->tbo,
++						  bo->tbo.resource, &dst, 0,
++						  false, &cur_size, &to,
++						  &vm_needs_flush, false);
++			if (r)
++				goto error;
++
++			r = amdgpu_ttm_fill_mem(adev, entity,
++						0, to, cur_size, resv,
++						&next, vm_needs_flush, k_job_id);
++			if (r)
++				goto error;
++		}
++
++		if (next) {
++			dma_fence_put(fence);
++			fence = next;
++		}
+ 
+ 		amdgpu_res_next(&dst, cur_size);
+ 	}
+-- 
+2.53.0
 
