@@ -2,50 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403C5606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 16:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6E4606A329
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 16:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LPHgSUD6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MRTk8R7X
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 005FF10EE2F;
-	Thu, 17 Dec 2026 16:44:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 010EC1131FD;
+	Thu, 17 Dec 2026 16:44:51 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6CC4610E5A2
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 16:44:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AF6FB10EF11
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 16:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797525882; x=1829061882;
+ t=1797525884; x=1829061884;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=EyVYPV13Wnu3aOf5ltuMPpBAr6M70bDm/WEXrIuVao4=;
- b=LPHgSUD6XzyzjkP7NZ+sTyB8a86eLsDCaINu4X42CjLq4gMN4KEh1iq6
- pwgG42kJ1bp4nad0gHdM7b5OPwVKGNbI7vQGrELWVXZrmdNDNN3PRObhZ
- tTTSThGAJ5AblBAKlJLaat7bdd/QdnBx5itf0E0BUsJcBHdxzwy5WpP2U
- tGl+ITzizmXkeddyHTTUGP6qJ6Srjm/SHZzhgpS9w3WKfJNyKYfmWvttr
- NsBZXh2q09wKaVwVztVfX/4P720foCgEHCAAK+Kag9DnGdB0H+A6844pu
- vqiIuHJOeKW7BOpiVSVSw6xw/hRebAiYElr7aZtnQ48VTrDRKlbsJs+lw A==;
-X-CSE-ConnectionGUID: tSPd2oGZQOKt89vhBo4MAA==
-X-CSE-MsgGUID: qOXCrxmZTeGpJawvGE+FTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6669027"
+ bh=Rm0R0IRSIZ8M+0m5uiYHQjtIqwBBuAj7/kju17jbDqk=;
+ b=MRTk8R7XLqIwjRfr1SZ0DTS8yYwxtcwcD02EEJM/BQcsvnGEkiUmckRY
+ tJXzL0EQD7Nb4XxtKBk5zd0a9PvCIgRiWHvb2qtsVKJ2qbzaHvaC5zwjZ
+ 9WDfN2h1ufY+3CWo35DooigZ6Vh/7jXusBI6P53YSbOftN7bX6042Pw9V
+ vFjqC4xXabEVLNjqBCcThwyFnsNj1NDGoMMhU08ueWgfkp9k1HRAovrd8
+ 5XeF3wGOZyo0sULUJzv1HkzXDFAgLz/Jf970GLm/QWTDoMRSUmJDywCgs
+ Mq6WAlL0oz9a0NbFSjGbqrDU1tpZfb/wjTjVzoMD51vWOrGgcbfCb71Br Q==;
+X-CSE-ConnectionGUID: yZm4BmQGQz+/BKBnag62WA==
+X-CSE-MsgGUID: z4bWO7mVRdGy7vSKik1IzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6669032"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6669027"
+   d="scan'208";a="6669032"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 08:44:41 -0800
-X-CSE-ConnectionGUID: DqVwy54LSvGBX5F2HwecDQ==
-X-CSE-MsgGUID: Ihb8WouAR4uePcdLFN9tLw==
+ 17 Dec 2026 08:44:42 -0800
+X-CSE-ConnectionGUID: R6iPKdh1QgKmc2v6+1bQtg==
+X-CSE-MsgGUID: 9lxQe1cdQrmo2gzRbcsLBg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17975140"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17975151"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 08:44:38 -0800
+ 17 Dec 2026 08:44:41 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: michal.winiarski@intel.com, piotr.piorkowski@intel.com,
  tejas.upadhyay@intel.com, lukasz.laguna@intel.com
-Subject: [PATCH v2 1/9] drm/xe: Update reset logs in VRAM page offlining
-Date: Thu, 17 Dec 2026 17:44:04 +0100
-Message-ID: <20261217164428.4126895-2-lukasz.laguna@intel.com>
+Subject: [PATCH v2 2/9] drm/xe/vf: Make VF/PF ABI version check public
+Date: Thu, 17 Dec 2026 17:44:05 +0100
+Message-ID: <20261217164428.4126895-3-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217164428.4126895-1-lukasz.laguna@intel.com>
 References: <20261217164428.4126895-1-lukasz.laguna@intel.com>
@@ -69,90 +69,92 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VRAM page offlining helpers return -EIO when a page can't be
-offlined without a reset and log that SBR is requested. In preparation
-for VF support, where these helpers will also be used and the required
-reset is an FLR, leave the choice of reset to the caller: remove
-"requesting SBR" from these logs and demote them to debug, as callers
-already log -EIO. Keep only the reason, so it is still possible to tell
-which case was hit.
+The VF/PF ABI version check will also be needed outside of
+xe_gt_sriov_vf.c. Since the negotiated VF/PF ABI version is stored at
+the device level, convert the check to take xe_device, rename it to
+xe_sriov_vf_is_negotiated(), move it to xe_sriov_vf.c and make it
+public.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 ---
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+v2: Convert function to device-level (Sashiko)
+---
+ drivers/gpu/drm/xe/xe_gt_sriov_vf.c | 12 +-----------
+ drivers/gpu/drm/xe/xe_sriov_vf.c    | 18 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sriov_vf.h    |  1 +
+ 3 files changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index fb552c60be9b..91013e76d550 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -818,8 +818,8 @@ static int xe_ttm_vram_purge_page(struct xe_device *xe, struct xe_bo *bo)
- 	 * The caller's user+pinned check was lockless (mgr->lock only), so an
- 	 * external pin can race in before we get here. Re-validate now that
- 	 * we hold the reservation lock and reject the purge instead of
--	 * unpinning a BO userspace still expects to be resident. Request SBR
--	 * the same way the caller's own critical-BO check does.
-+	 * unpinning a BO userspace still expects to be resident. Fail with
-+	 * -EIO the same way the caller's own critical-BO check does.
- 	 */
- 	if (xe_bo_is_user(bo) && xe_bo_is_pinned(bo)) {
- 		xe_bo_unlock(bo);
-@@ -958,9 +958,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 				    (xe_bo_is_user(pbo) && xe_bo_is_pinned(pbo)))) {
- 				kfree(nentry);
- 				pbo_to_put = pbo;
--				drm_err(&xe->drm,
--					"%s: addr: 0x%llx is critical kernel bo, requesting SBR\n",
--					__func__, addr);
-+				drm_dbg(&xe->drm,
-+					"Page at addr:0x%llx belongs to a critical BO\n",
-+					addr);
- 				break;
- 			}
- 			/* Queue free(to-be-purged) pages */
-@@ -996,7 +996,7 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 	/* Deferred put outside lock to avoid recursive deadlock */
- 	if (pbo_to_put) {
- 		xe_bo_put(pbo_to_put);
--		/* Hint System controller driver for reset with -EIO  */
-+		/* -EIO tells the caller that the device needs a reset */
- 		return -EIO;
- 	}
- 
-@@ -1013,9 +1013,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 		xe_bo_put(pbo);
- 		if (ret == -EIO) {
- 			/* Raced into an external pin after the lockless check above */
--			drm_err(&xe->drm,
--				"%s: addr: 0x%llx became externally pinned, requesting SBR\n",
--				__func__, addr);
-+			drm_dbg(&xe->drm,
-+				"Page at addr:0x%llx became externally pinned\n",
-+				addr);
- 			return ret;
- 		}
- 		if (ret)
-@@ -1047,7 +1047,7 @@ static struct xe_vram_region *xe_ttm_vram_addr_to_region(struct xe_device *xe, u
- 
- 	/*
- 	 * Return an explicit error pointer so the caller knows the addr
--	 * is invalid and should be ignored, NOT SBR.
-+	 * is invalid and should be ignored, NOT reset.
- 	 */
- 	return ERR_PTR(-EOPNOTSUPP);
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+index f28af714e784..8b0b4829f2c7 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+@@ -1013,16 +1013,6 @@ void xe_gt_sriov_vf_migrated_event_handler(struct xe_gt *gt)
+ 	vf_start_migration_recovery(gt);
  }
-@@ -1095,9 +1095,8 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
- 		return PTR_ERR(vr);
- 	}
- 	if (!vr) {
--		drm_err(&xe->drm, "%s:%d GSM addr:%llx error requesting SBR\n",
--			__func__, __LINE__, addr);
--		/* Hint System controller driver for reset with -EIO  */
-+		drm_dbg(&xe->drm, "Address %llx is in the stolen area\n", addr);
-+		/* -EIO tells the caller that the device needs a reset */
- 		return -EIO;
- 	}
- 	vram_mgr = &vr->ttm;
+ 
+-static bool vf_is_negotiated(struct xe_gt *gt, u16 major, u16 minor)
+-{
+-	struct xe_device *xe = gt_to_xe(gt);
+-
+-	xe_gt_assert(gt, IS_SRIOV_VF(xe));
+-
+-	return major == xe->sriov.vf.pf_version.major &&
+-	       minor <= xe->sriov.vf.pf_version.minor;
+-}
+-
+ static int vf_prepare_runtime_info(struct xe_gt *gt, unsigned int num_regs)
+ {
+ 	struct vf_runtime_reg *regs = gt->sriov.vf.runtime.regs;
+@@ -1067,7 +1057,7 @@ static int vf_query_runtime_info(struct xe_gt *gt)
+ 	xe_gt_assert(gt, limit);
+ 
+ 	/* this is part of the 1.0 PF/VF ABI */
+-	if (!vf_is_negotiated(gt, 1, 0))
++	if (!xe_sriov_vf_is_negotiated(gt_to_xe(gt), 1, 0))
+ 		return -ENOPKG;
+ 
+ 	request[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf.c b/drivers/gpu/drm/xe/xe_sriov_vf.c
+index 29894bd081c0..732378c35fb9 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf.c
++++ b/drivers/gpu/drm/xe/xe_sriov_vf.c
+@@ -175,6 +175,24 @@
+  *      |                                               |
+  */
+ 
++/**
++ * xe_sriov_vf_is_negotiated() - Check if the VF/PF ABI version is supported.
++ * @xe: the &xe_device
++ * @major: the major version of the VF/PF ABI
++ * @minor: the minor version of the VF/PF ABI
++ *
++ * This function is for VF use only.
++ *
++ * Return: true if the negotiated VF/PF ABI version supports @major.@minor.
++ */
++bool xe_sriov_vf_is_negotiated(struct xe_device *xe, u16 major, u16 minor)
++{
++	xe_assert(xe, IS_SRIOV_VF(xe));
++
++	return major == xe->sriov.vf.pf_version.major &&
++	       minor <= xe->sriov.vf.pf_version.minor;
++}
++
+ /**
+  * xe_sriov_vf_migration_supported - Report whether SR-IOV VF migration is
+  * supported or not.
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf.h b/drivers/gpu/drm/xe/xe_sriov_vf.h
+index e967d4166a43..94bd0e80c654 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf.h
++++ b/drivers/gpu/drm/xe/xe_sriov_vf.h
+@@ -13,6 +13,7 @@ struct xe_device;
+ 
+ void xe_sriov_vf_init_early(struct xe_device *xe);
+ int xe_sriov_vf_init_late(struct xe_device *xe);
++bool xe_sriov_vf_is_negotiated(struct xe_device *xe, u16 major, u16 minor);
+ bool xe_sriov_vf_migration_supported(struct xe_device *xe);
+ void xe_sriov_vf_migration_disable(struct xe_device *xe, const char *fmt, ...);
+ void xe_sriov_vf_debugfs_register(struct xe_device *xe, struct dentry *root);
 -- 
 2.43.0
 
