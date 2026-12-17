@@ -2,148 +2,145 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4178C606A31D
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 22:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68268606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 22:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vtv1rOMc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EALjedKm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF98111342E;
-	Thu, 17 Dec 2026 22:06:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2FC8A10F0D3;
+	Thu, 17 Dec 2026 22:08:04 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BF44C11342B
- for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 22:06:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C066B10F0EF
+ for <intel-xe@lists.freedesktop.org>; Thu, 17 Dec 2026 22:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797545200; x=1829081200;
+ t=1797545278; x=1829081278;
  h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=Ro9bsRY4tqvyVNgft0t/KoSLDR3afKkmBmj31AYnwI4=;
- b=Vtv1rOMcBxLKO95BybN0uw4b5vywIgprOL5H7i+WZxhJRPGM0A7EebS2
- pn3vUS2Dq3Sjfc27aXgbfPXzUVMpz+N/eifdDwzgUWb5TLwjqV9uxloDA
- O35XqWcTjzKGeoEL3UZ8Vu/MuG9qhtWfguwvYX0m6ozTRANEf7EfPym2l
- EEnr8ukj8JG2+JF2FIMolTMSTzWdoljSE5BJ1GczSx/nMIz3/7kpSSDl3
- 9atwCYtm9CyZq+JyYETZ6rH4/WCPA9nPM03mTSb8FdBLPxcx2jpmeZY30
- gEDmSvmCPvMctJ4lUtpc6+Ms4idde/gl6dN0j+uJ6G4sYo8yWOSF3BQE2 Q==;
-X-CSE-ConnectionGUID: LW0Nzy9gSDW4kjfUysEIjQ==
-X-CSE-MsgGUID: pfgwJSxjSKiax180Uw2EmA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6605820"
+ in-reply-to:mime-version;
+ bh=DI/WOYH1D8TVlsvEMuUZEhO4B2RfGVBjvWCwO3XD8n0=;
+ b=EALjedKmojALbIIoErZEZe5EbMMqmKc2tKFNZqpwNkehTO+Odrt8fRNm
+ 8ZWj0JpHCDWre2DVAe2UU9h0JpY7eS1G1LRoqAIp84mXI3debQs6eTllp
+ wp7xG/YSFAhVtajOaVbd6KJUNzkplbD/HbT6dAWM+DGgxE1ihoLfArQPu
+ 9s/Ea2wAZ/oZo5lvbrHNkEnyhl0YbsVqxxXnq+MuNXxrO29LHghu0/c7l
+ kewMXod8TfJNM+9jzEU4xOQlVpz16lTvDe5OnEdG85qhp9lIIHB+6PxJy
+ guyRT+eLdnlHxuMDCRA9IvRO3evtOpC9ekRYcOkyFUIwWUQMgjKG0vFPZ A==;
+X-CSE-ConnectionGUID: e5n5Fp7WSberVgfOFJpw6A==
+X-CSE-MsgGUID: ngkr+eZHTCquu0FKr9GfIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6605966"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6605820"
+   d="scan'208";a="6605966"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 14:06:40 -0800
-X-CSE-ConnectionGUID: MOwmmA5GR+Co1iW8kXuyfQ==
-X-CSE-MsgGUID: k/FT+B5zTRyRu9BhntX5Sw==
+ 17 Dec 2026 14:07:57 -0800
+X-CSE-ConnectionGUID: /qW5p8+LT8imgBXBUQDFWA==
+X-CSE-MsgGUID: SjN82+69Qi+QnRlTwgLF1g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18327316"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18327598"
 Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 14:06:40 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ 17 Dec 2026 14:07:56 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
  fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 14:06:39 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ 15.2.2562.58; Thu, 17 Dec 2026 14:07:56 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 14:06:39 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.68) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 14:07:56 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.32)
+ by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 14:06:40 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 14:07:56 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TE3W2klsWr5EiQOk25GlN6Z7P3sv4o6LWr/Z23Apef7WsQXgjpU3aIyAYGOwWZnhIBGUWv++zVta2tsxQBCm5zPrS2SMJMmiQ9lENhbfw5pawKup7pfhLqPDcGsV8dzS4YfdQehIK/aHe30vcFsQ9aq39534pkIzUOU1i0iFx+kKbU8AEqRPGSkiJoHEwf/f5/s5zSjiCLCwkB4fWSCyaNr4t+QrezeVIdRjLq6+Tj4gr/S2mAfhaVZl3t8QctJK8A9Wp4bqOOpIXKpPjpQBj5EQLCUYk6OeHdXmwXspQrjwNHtHC+gOeKQ79ykFZgm736+42fMnNnxzCSLk+N7mcg==
+ b=MovBJwJMalSuk6D3TdjEWr8U9f2U9H83xQk5nYruKj96Ux2lCVofP7UOI35VRdp9I2e3ovo2lgKI2IflpTWYYfHEGsfHeg1rZ+0s65uAXo06z/aCn/maxAABMFOFrlZ4rg8nrcNm4Dl6WKJoWRIRR2FCJImZZnggnDIe6T2qxg7r74b8My9rimsQ0h+AUd6VhQjDL4KmxUN0E1ijXE3vYlbX9y26YhBHuvm/ToDAeFCLaySxbRYjk7B1mcLyjlVRPbH4iwewUB71jM5StiRrL8ILFm6L/2qkMmUvbwltdXwptgOGY9Xvn9I0RcedqER/95FMDq07ZzLT4Ir3KR68bg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NAIrmMUxnTvELMJyUO7jMB3t/Tu8BP4mdhDEir26G9g=;
- b=ZI4bL9uvvjW7VB4aENRjNskDIM1WpPo8kT0XwMaQXpaomVIWknC2H5ZfcgtzALSa62uyI/c11Zy655BOrsXaykGCyOLuBFX0tYU+dvXWMO0gjqndOP/w+yAa68EVnNoJ5249LBEV9gSn5shlWsHXdOwHb4wXpHkkJO5zaGudHsdM+cpzVfUT1znHJDC7ZFquonKktFB06mghkOdqq9N2NzwrffD2pYVQdWbxfCD6PU8DJYv/Hjcs0vIC00im8jUSP//XHS3Ioz1jljLrkZFwwxP1TkJy7AJLCs47HndZlSZgvN+Jhjmw0a6RJv0saWrsTQciQB4GSUK9jhOesNqgMQ==
+ bh=DI/WOYH1D8TVlsvEMuUZEhO4B2RfGVBjvWCwO3XD8n0=;
+ b=e/GRP7t9kOeM9uYANheCcOIusinEaaAd7EcuIJNMdi1FXreuI3isIVZFtkpXsQTfQ57CrV0xO+/4zZZa4ksdrhtI0VA4pK+9+woGgB3NIdS1xHx41Lj7oa55+J6jnRERSxRd3kAmgj+Z1KH1Unzd/Ntbh7g2bWvVeHZHaEGHtL1woDVyLPbm/qQEhcVxz2UuPzvrDW+rpsRoZsglId9rDSKBCvnaXg8ihQ8CLZTgntkE8S8MtWWuWtcXaQCQhnIM7YqjxaTOZYbyCHggUxdoyBeZB4cGI+fNZmHUrZZ/CPIyQ5IELvXYnmzbteNxrAs5fHcTRIRyzaKujUDpnr0F5g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by IA3PR11MB8987.namprd11.prod.outlook.com (2603:10b6:208:574::18)
+Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
+ DM3PPFC3F0DB79B.namprd11.prod.outlook.com (2603:10b6:f:fc00::f4a)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 22:06:32 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 22:06:32 +0000
-Date: Thu, 17 Dec 2026 14:06:29 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Matthew Auld <matthew.auld@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v3 3/6] drm/xe/vm: make PREFETCH to TT sticky
-Message-ID: <ayRc5V+q9+be6jIc@gsse-cloud1.jf.intel.com>
-References: <20261217-drm-tip-v3-0-dba2e94b3d37@intel.com>
- <20261217-drm-tip-v3-3-dba2e94b3d37@intel.com>
-Content-Type: text/plain; charset=iso-8859-1
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
+ 2026 22:07:54 +0000
+Received: from DS7PR11MB5990.namprd11.prod.outlook.com
+ ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
+ ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 22:07:54 +0000
+Date: Thu, 17 Dec 2026 17:07:51 -0500
+From: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+CC: <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH] drm/xe: Restore min_freq/max_freq to defaults on zero
+ write
+Message-ID: <ayRdN4o1N7KimUrR@intel.com>
+References: <20261217020640.215468-2-vinay.belgaumkar@intel.com>
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-drm-tip-v3-3-dba2e94b3d37@intel.com>
-X-ClientProxiedBy: SJ0PR05CA0166.namprd05.prod.outlook.com
- (2603:10b6:a03:339::21) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+In-Reply-To: <20261217020640.215468-2-vinay.belgaumkar@intel.com>
+X-ClientProxiedBy: SJ2P220CA0012.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:5da::9) To DS7PR11MB5990.namprd11.prod.outlook.com
+ (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA3PR11MB8987:EE_
-X-MS-Office365-Filtering-Correlation-Id: ca1f10da-0624-4e01-2505-08df5c8a021b
+X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|DM3PPFC3F0DB79B:EE_
+X-MS-Office365-Filtering-Correlation-Id: 252117c7-56fb-40d1-1eb0-08df5c8a32f9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|261009223027099003|261102123227099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: xZiB9QaaEcUCQoqIUQwKW3JmU5wscAnT31cdERcPxtz7MpZoEtaIoGZNQVCLe4I1JZmjWSCRVXXr3D3VNXPzCaVtiiA/TLF3IX4bW5/Ck9hdlUIkvrKHFGqMp6BKn0mZBy0MbBkKVzWnudYEs6yuDia2Iif69uQeQfu9+YSsar3e3dHUy0KdeA2zaU8E21XkWHTCsMrYKpLkIf3VU40JMCYrpDjVOgvF+6ws3A7Xa0dyj/51uZJT6Tr/TDxUDsQVbjez8C7BV66X4PPxJQTm0OzxdRmYcHgV/i2UCHRMARzu4k09XAqpzLwYxpxOMAXyxzallFhXJVu5tWXE5qexsjvfdWjQObAEy8HrZH7q17jtNATUQw9rRvj2wWuXcqfB32vpvQUXAMXxGERZkqKMjOFWOAk0WYnhhrNGX9XkNiWowwJKQyZSiSbREH34qZH5qrz37FI1aeHwTgDVW7+dty2u2Y8zME+qzyv7M5EFSvsM8OUJpCSEpV/3wn/lF2bDhgX3I+dRTN1DZGP428zNn+fSPZs2Wtm4l+uUM21sMEalj06mWK60uBVt+Gl7PJzCBDJcJKdOg9R9MfITOy9d7FsJjHb51SXcZwDY8qvjHdgK6kgrcUpG0sDisMihRgYKn+PoNUnLOB9MlGIR9Et3vlo0qttYyztLoaxEt7ZhAuI=
+ ARA:13230040|366016|1800799024|23010399003|376014|22082099003|18002099003|10067099003|260925021311599003|261102123227099003|260925022911599003|261021121427099003|260925021911599003|261022105027099003|261026121527099003|261028144727099003|261021123027099003|261026140227099003|11063799006|56012099006|6133799003|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info: +BRcetx/3/6lQOQkOJb15br8ZWhbdOgD5lNBVmZMYnDaep2nc1VT7h4a/cbtt3bRuvC4TRwlV1I050rjCVvHJ2Iv7hHzJ3lrVHv32arEkN8GLJ8dcbSu178mmbOsCGbKf+ogN7fNa+MVmdPcEBNRCiSVhU4fbDko4upHREN0axbl9wgO8esKMq2+m7/9IUSpNuP+tJiEX1C45qTyyU97R42+/CL3lTJwnYQN7Fvtzs+7wWHtyjraZD7H4dBN4QMXU+EoKWeCtjvpVuGZmuMip2hzOq91/zTnsA9BWB+okhumE3301i9HKSXCbdNFd+R4s/Mkq1o7him3uhP2qEQPlzdDF5w1wZaVmyn+cKmLwb7+1lhQfiZC8dthIaSnQzgAm5ME88ZEf5E3vZREHfClrVhus2ZE5yKdDaR8ZoDLLeNZ24S48r1M1xONfyjO5z9i4CqF7zVXzGrQlONR8gCfuOetore+y45vDhc0tp6qwdkY4R5QhEV1oz9R/CJ1omYcqw0GZM5l2Kig1zwIvnXMpzctcg5k1lSwmxfS0coT4VrviwOktX/eNJHkOeuw0GTy2tHO8DITetKFXArRz9+LFTryqndAwEGpBndVZv26P7tZGs/bCfMW727ChzY4RfZzo4XEBzbfOTbMt87Ahbg8khZMU+Ppc3CWysSCslJQj7I=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(6133799003)(11063799006)(4143699003)(56012099006);
+ IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(260925021311599003)(261102123227099003)(260925022911599003)(261021121427099003)(260925021911599003)(261022105027099003)(261026121527099003)(261028144727099003)(261021123027099003)(261026140227099003)(11063799006)(56012099006)(6133799003)(261009223027099003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?CrU8PYBpnLrGHw2PZq8+WjvYoCPYtMO4yI5SmESIS7LxKqxJ/IXPV3y+Za?=
- =?iso-8859-1?Q?l3z2Mw9SyZ7VvbpJ06zUwM9Fd6CndVtn2WpVA2w2xOaVdsCAGMxCIc+jFl?=
- =?iso-8859-1?Q?wLTQNYcgoImcYZLZX9c92h/fYNmJ0BJ2SjWlCN/QuiaSPKX/ISBW/ugfXr?=
- =?iso-8859-1?Q?JOCVLgrYdKCdFMczx3CY6Y1Mp/Ecq+AKGn5hIgRsf2scQPQUo0QIMBFNAb?=
- =?iso-8859-1?Q?Y0nwH8QCyqvTNN9Tr0Zg7Z2fzTUgLdAZuoLSLKcs0sNkOJwJcW9Yy1/VmZ?=
- =?iso-8859-1?Q?/1JuKGen0JFrBS3QKpubusWIRoxAEaMLmgpWVCNb2qrb+t3V7J+/928MdB?=
- =?iso-8859-1?Q?ObLcg4KDyM6IgYWCfUzfL3LQQQrGv24C9Dv6R8wV1qG9UdmLP+8OGTO7gd?=
- =?iso-8859-1?Q?N0gRdYL28NaKAmnVSExVXPOlJ2i4SHWOkLpEmMn6djnxINZD5lEIyqaOOI?=
- =?iso-8859-1?Q?esBCO+m81/6o6PhuOLNiFbrAMY0CrvjXgUHGOGmVl2WT9Eu60/JNMWB8CH?=
- =?iso-8859-1?Q?V9fF5L6fEQZoN+oisrCW/RvwgOcihHVbxRYDxQaVBqCwJLWZsbpMJBJDkh?=
- =?iso-8859-1?Q?lqJZhKR794waBpXvv0VZ13sWgCvKPWViE9DPOUyNcoNMRfJliPHfdT1tDy?=
- =?iso-8859-1?Q?zNTVSiYUDDmtOt3ju36hkp5iorCadKwd1ZZe6PH0sUluu9Z3CiOzves4h1?=
- =?iso-8859-1?Q?O8EE+jufFG5CA3kFBg8W3ncZXwGBfMM/h5drW1kjKXYo1gw8DHyhnKi/qs?=
- =?iso-8859-1?Q?kJXuQR5d7zKNjBEZT0ttBgW9Ypmuxdm3BRiOwVj4vXHsHbhDXOEOBJ/wlh?=
- =?iso-8859-1?Q?qZMwd8zBALu/otiCFnWgCEc7EHibLeKQnXv0284hoL/lt4SZDKnX+Cd4S6?=
- =?iso-8859-1?Q?bpH31E6d2c0S3bR717rNvAAs2AfDTBrlXdQXsSqXgDlnttyhMeH2VzlTNQ?=
- =?iso-8859-1?Q?mew5X8lBtrMxxHcxtF+CWi/frirhsntr8UgAm58zrQqxctdym0g1VMeHlT?=
- =?iso-8859-1?Q?S+vclHa+Cg1P2smGfTAqB4Zzuin56IXmltJZOAuJ1uT9aLEBZofJzcwDMB?=
- =?iso-8859-1?Q?hP9je3g6bhBaPasO4ZJA3xlQ8U2qtLXXcMo2zz41SB1y1Ef977LyG9laSl?=
- =?iso-8859-1?Q?gMMcz+WV22356bkD+KzW9i7WoW1GCmsAp6S9vTDaRMRoBWoxRgVfVf6qVY?=
- =?iso-8859-1?Q?mBzApyyn4M0IWztc7/ghQijhLFrdpVdllNqpmzMliWh3vQJG5jk25Nr8PT?=
- =?iso-8859-1?Q?hQjUKuZS2+6ACY27UtEj4BiTsbYhM87kMbToZiHVI0K9wk5Y3mdHbTlOOz?=
- =?iso-8859-1?Q?n7w7X07WIQsdvu7fk50b3932fX8v99Gkzdytdq8UQZd5CoYUyvIbOSU5vN?=
- =?iso-8859-1?Q?A/8Z5ZMJwxThAT6AH1aQG1c6rSxy/Htts869hZEsWpXDpVHlH366YDNal2?=
- =?iso-8859-1?Q?BOZPwdOkkXJVJMapcr2TECoHYigQShO3//ja+nbStZlXrkUl8+g3/vJZV/?=
- =?iso-8859-1?Q?V5ll8GGGSp7ToD/u2tV0EObaJh5Q0zyH43UAzK6qZRaBEPjKQHzzfLpiPg?=
- =?iso-8859-1?Q?LEkgI4MFTj4sltD6wOQwkozSDPD7kZ5K5zve6EhFy6g3R7e+INCzj6T5Cv?=
- =?iso-8859-1?Q?OwK29xq7OH5sAFrXeIp+XTrMDUw7v2a7o8xWzVd06lrd3VAVoLSuUxGhfh?=
- =?iso-8859-1?Q?HZy21DvywcpOd7L0Za0UdR0QKpqxX83MWBL1WtWLcCE1dp7rc9T6TAeFDc?=
- =?iso-8859-1?Q?rtsJod8QKj/0MFYVq4lelV913/5kgwuVHaN/o1rXseC5Tsry0I68xuZrZW?=
- =?iso-8859-1?Q?vx2zBAB11A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: a0TUU40sRwQCX4NIRcgCuxvQ7iJnZv/8BWVuhWdO5jAjRLifip47HULRz9F3+NfIzU4bXOtRk1yG8X/tAaVxiUAhWov6RsBuhFoLrm+34V5DB4C7B8fRaIaJJ3IiBHQyGImn4GwLNPGy+yrBoRruoiftGeBpQTvUpB0jfaDAogtmXVNt86Xi9QGn+CFoAtsV5tebm8moJS5pMO6/nbPQELUq21dH2ZmNvVEbEA0Rwo/U7n2x9bkWb9wK+iPX7mft/xyNY3ZYk9jP4T9lf1egUxSVTDrZ0y7Gbpbl9FV8vkVpBdj/zs67THDuLkzlu9RI1HO8vO684rV/V1/NdMVXcQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca1f10da-0624-4e01-2505-08df5c8a021b
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2i/nUrlDiApi3eNwnSvzBprhP704ucmZWBp7qpZNe/LqpLMFw1dQ/ZLtwUdk?=
+ =?us-ascii?Q?GJf7yD3k+S2LIDS6MSsJrxgmz2GJKln2XVopt6lmDczaVoqcf5A195Idi1PV?=
+ =?us-ascii?Q?hsmPncHr5T+lKPWgkSmRvKDAcPlKUdG7OAQLucx+np3VZDnbHd9a6WMvS+An?=
+ =?us-ascii?Q?76fXH48MXIS2xz4FgNQlHDWQKliLJ49UYbRCQzjHZvJEKdaGNALO9KiCBRHD?=
+ =?us-ascii?Q?Q1dGm0SEbqbiqUiN34rpxyvbCse8ubo6RViB7A8uFoQpcrQC38cahhFozaKE?=
+ =?us-ascii?Q?kZ7bjCJ7DBEW7WccsQqn9O8W9jxN+zp7p8QOnn1o+em7YmSRdZK0DLRYAyrJ?=
+ =?us-ascii?Q?yynzwChwAlzexNReBIa4pjvhkQOFbym0mISzWqDeiVY1Dl/f9oE2zBot2rJU?=
+ =?us-ascii?Q?0UAT298Ia7vD6k77CxPAUo2SamyXwU2HsbNGKFFZVRa/RIJPlwlld4rUW5BE?=
+ =?us-ascii?Q?v8T7edKup6JF4UCkx0X4JUSMhY5za/4mPHWArJXHxnQ82H0hePgG1xhLX73P?=
+ =?us-ascii?Q?hWFU6juTnCR7utQGhl00o75V5pX9P4rzdg/qHR+rmUdQPOWomyhwj1EvHiGh?=
+ =?us-ascii?Q?2wLRWEhvWoqB0fQLLarkttTepnlhqepN6RceRuOyZsde8Iv9qb33GO/lZo/3?=
+ =?us-ascii?Q?uxzHa/GBA6jRfqzPqLTouHCq0zhuqUAmtWPyfFQ3xsWxmH3XnOX/2mrdquQH?=
+ =?us-ascii?Q?bCYqCjjrIoiOzq1/iZKzhdynr3AoLZJWuLMLiB8wS8InWT2ZsnetoErsG+dM?=
+ =?us-ascii?Q?/YcenlU/jg+wCwcsDOTvnoAUIFfAdS1vO0nPnBn186K9+hbWNVzwr8in0MOO?=
+ =?us-ascii?Q?cV2APnhZz6R6qPFgCtZZHsUJI0JHmnz9/SFAOKGUi2rHh/Y4IUV9q1Oagz2L?=
+ =?us-ascii?Q?Q30PNR7xl9bHdSRsXOrsx9ekWjRMmiTFFy49+tv6lVlXu2VnRcYito3WFdbL?=
+ =?us-ascii?Q?uM0ofhkhZoxYGntsfJU7gXTR0gTj+OJdmrth12IvnJmd3xjpot9QPj6WhvHo?=
+ =?us-ascii?Q?ZCc3DGkRS+dc7Cc+Y4mBLwjSzjHUUx8q2Yk5b3xn4VR8noOb2KdDEpN+Y0FL?=
+ =?us-ascii?Q?Ikqi2OV85X9CSduA8Kj2I58HwmSnkwRFQ14HtPD+mPgAEU8xCwBM6yNpPLtX?=
+ =?us-ascii?Q?UzivEkR6KsijubvJs/A5iFPk0SF3ZG1Lt8Tc97U4RfofFQRfZ9cweeUEOLa9?=
+ =?us-ascii?Q?JmhEj2lT/6R0C7PhTgR07aK2aejnRcqesEWXX2hqyo7AADW4n56k4IKeFjxU?=
+ =?us-ascii?Q?8Z9+SLBJJ1SaqoctvJpkKQVHX+dl4NQC+CMpeswL3E4jObrVzmB5DgACjC7S?=
+ =?us-ascii?Q?bErNbEfAhe80UqSH4pp/CncS6Lyo8T8ZMcZXblLXc2W/vh3Ef1mtu09hvcph?=
+ =?us-ascii?Q?BGOHP11yxsVhJXxNS1LwTTt9rk4b9Jq7Cop4qEB5FzFHswUektRtwErXmStr?=
+ =?us-ascii?Q?uJ4ZxF97KmLnilq0ACWNRTvRVf37jZCHLqTAq1HU+F3gb4dlubX1MfV2x9Hs?=
+ =?us-ascii?Q?s8PjdUnovcAYP1Szx8JJWQMiBitGMIfYCe3Nx0/bTvuT+66jp5EDsU5ETcXL?=
+ =?us-ascii?Q?3i87cz56OZS7DRBTNY8eC+H/MBIPkySsbMyLMAQf8zwwdBEFYrvcSJjeskmj?=
+ =?us-ascii?Q?eWwCTryW1y9sXkcyxMez8nvyOQuqXef4M7Zs3zB+H5MMp994ua7Z9NKvIkFf?=
+ =?us-ascii?Q?TKbPwvsgk+AFVBl3gxl0yBPciRZCQZuXtHeBnbZ8MabA2R6bBhHqcNqC9C5C?=
+ =?us-ascii?Q?Btj2We/HaA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: UgEGg82kP5PeZy2kN8r4UcBJaEtTFoYHrnCocWW24Ymz/1ro2Nj88MrjyhJe4QHfUHxC8/6v+yTPbosKayUrr+9H4eCys7NNSZEB+BAUus5hsKXBLeWRnnFE2XkzLPi7dtIGkhVRmOj7WahqXWxMwJApblVBc1xi3qW1H273Zq8geSx63cRWrfBQSy2IH9JYfQV+dfB4EnY83RfECzAuk2P9ftspsoCteTRx5BZVywaVCl2oc65/SUI9Eh8qukwsuMV8nA7y9ZnaCHlt3IE2STCeU72c7bLSk2iyaKWwuGk9sCvZeC9Yv9AIS0G+cIUcRrJBW8BjGXk7jz4+tlMwlg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 252117c7-56fb-40d1-1eb0-08df5c8a32f9
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:06:32.2548 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:07:54.2698 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0LAOwgs8cSE9lhYbmRuxDA25EY0cr6fSPBEGUq7kYGvizANoUJm2eyBSMfJl+wuPEGfSSPQMMH9u6g+lL+WgCA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB8987
+X-MS-Exchange-CrossTenant-UserPrincipalName: x/EmBfjRr5KeMqay5H9uFusC0qIs8E6GeI2AvcPEze2J2byHmfnxnqG1qrqQcb4ratMVYPj19z2nIrDjqvqdkg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFC3F0DB79B
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -162,155 +159,155 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 03:49:34PM +0000, Matthew Auld wrote:
-> When userspace explicitly requests DRM_XE_VM_BIND_OP_PREFETCH to system
-> memory (XE_PL_TT), xe_bo_migrate() moves the buffer object to TT.
-> However, because XE_PL_TT is marked with TTM_PL_FLAG_FALLBACK in the
-> buffer's default placement (introduced in commit 5c87fee3c96c ("drm/xe:
-> Attempt to bring bos back to VRAM after eviction")), any subsequent
-> validation during exec immediately migrates the buffer back to VRAM,
-> completely undoing the userspace prefetch request.
+On Wed, Dec 16, 2026 at 06:06:41PM -0800, Vinay Belgaumkar wrote:
+> This also restores the use of efficient freq to the platform default
+> value.
+
+Please improve the commit msg here and don't assume the subject is
+part of it.
+
+
+Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+
+on the idea. But let's please add IGT and ensure sashiko is happy
+with the flow.
+
+Thanks,
+Rodrigo.
+
 > 
-> Use xe_bo_migrate_tt_sticky() with XE_BO_STICKY_TT_PREFETCH when
-> prefetching to XE_PL_TT so that the buffer remains resident in system
-> memory across subsequent validations, and unwind the prefetch sticky bit
-> if the VM_BIND transaction fails or retries.
-> 
-> v2 (Sashiko):
->   - Track PREFETCH stickiness with a dedicated XE_BO_STICKY_TT_PREFETCH
->     bit so xe_dma_buf_detach() cannot clear a userspace TT prefetch
->   - Track newly set prefetch stickiness per-op with
->     XE_VMA_OP_PREFETCH_STICKY_TT and clear it on VM_BIND failure or
->     contention/OOM retry while the BO locks are still held
-> 
-> Reported-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Fixes: 5c87fee3c96c ("drm/xe: Attempt to bring bos back to VRAM after eviction")
-> Signed-off-by: Matthew Auld <matthew.auld@intel.com>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-
-Sashiko flagged a couple of issues which IMO are non-issues (i.e., on a
-multi-OP VM bind unwinds on errors might have some less than ideal
-behavior but I don't think anything explodes)...
-
-So unless you disagree, I think this is good to merge.
-
-Reviewed-by: Matthew Brost <matthew.brost@intel.com> 
-
-> Cc: <stable@vger.kernel.org> # v6.12+
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
 > ---
->  drivers/gpu/drm/xe/xe_bo.h       |  1 +
->  drivers/gpu/drm/xe/xe_vm.c       | 43 ++++++++++++++++++++++++++++++++++++----
->  drivers/gpu/drm/xe/xe_vm_types.h |  2 ++
->  3 files changed, 42 insertions(+), 4 deletions(-)
+>  drivers/gpu/drm/xe/xe_gt_freq.c      |  4 +--
+>  drivers/gpu/drm/xe/xe_guc_pc.c       | 37 ++++++++++++++++++++++++----
+>  drivers/gpu/drm/xe/xe_guc_pc_types.h |  4 +++
+>  3 files changed, 38 insertions(+), 7 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-> index 417e7587b4b2..05144fa9d8b3 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.h
-> +++ b/drivers/gpu/drm/xe/xe_bo.h
-> @@ -436,6 +436,7 @@ uint64_t vram_region_gpu_offset(struct ttm_resource *res);
->  bool xe_bo_can_migrate(struct xe_bo *bo, u32 mem_type);
+> diff --git a/drivers/gpu/drm/xe/xe_gt_freq.c b/drivers/gpu/drm/xe/xe_gt_freq.c
+> index a40dd074106f..ad32082d69df 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_freq.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_freq.c
+> @@ -45,8 +45,8 @@
+>   *
+>   * **Read-write** attributes:
+>   *
+> - * - ``min_freq``: Min frequency request.
+> - * - ``max_freq``: Max frequency request.
+> + * - ``min_freq``: Min frequency request. Write 0 to restore the default.
+> + * - ``max_freq``: Max frequency request. Write 0 to restore the default.
+>   *                 If max <= min, then freq_min becomes a fixed frequency
+>   *                 request.
+>   */
+> diff --git a/drivers/gpu/drm/xe/xe_guc_pc.c b/drivers/gpu/drm/xe/xe_guc_pc.c
+> index 9558d7196a51..36e3763a17a8 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_pc.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_pc.c
+> @@ -646,6 +646,16 @@ static int xe_guc_pc_set_min_freq_locked(struct xe_guc_pc *pc, u32 freq)
+>  	if (!pc->freq_ready)
+>  		return -EAGAIN;
 >  
->  #define XE_BO_STICKY_TT_DMABUF		BIT(0)
-> +#define XE_BO_STICKY_TT_PREFETCH	BIT(1)
->  
->  int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *ctc,
->  		  struct drm_exec *exec);
-> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-> index c774804ca556..c2df8ad29f63 100644
-> --- a/drivers/gpu/drm/xe/xe_vm.c
-> +++ b/drivers/gpu/drm/xe/xe_vm.c
-> @@ -3517,7 +3517,19 @@ static int op_lock_and_prep(struct drm_exec *exec, struct xe_vm *vm,
->  				mem_type = region_to_mem_type[region];
->  			}
->  
-> -			err = xe_bo_migrate(bo, mem_type, NULL, exec);
-> +			if (mem_type == XE_PL_TT) {
-> +				bool had_sticky = bo->sticky_tt &
-> +						  XE_BO_STICKY_TT_PREFETCH;
+> +	if (!freq) {
+> +		pc->user_requested_min = 0;
 > +
-> +				err = xe_bo_migrate_tt_sticky(bo,
-> +							      XE_BO_STICKY_TT_PREFETCH,
-> +							      NULL, exec);
-> +				if (!err && !had_sticky &&
-> +				    (bo->sticky_tt & XE_BO_STICKY_TT_PREFETCH))
-> +					op->flags |= XE_VMA_OP_PREFETCH_STICKY_TT;
-> +			} else {
-> +				err = xe_bo_migrate(bo, mem_type, NULL, exec);
-> +			}
->  		}
->  		break;
->  	}
-> @@ -3548,6 +3560,21 @@ static int vm_bind_ioctl_ops_prefetch_ranges(struct xe_vm *vm,
->  	return 0;
->  }
->  
-> +static void vm_bind_ioctl_ops_unwind_prefetch(struct xe_vma_ops *vops)
-> +{
-> +	struct xe_vma_op *op;
+> +		ret = pc_set_min_freq(pc, pc->default_min_freq);
+> +		if (ret)
+> +			return ret;
 > +
-> +	list_for_each_entry(op, &vops->list, link) {
-> +		if (op->flags & XE_VMA_OP_PREFETCH_STICKY_TT) {
-> +			struct xe_vma *vma = gpuva_to_vma(op->base.prefetch.va);
-> +
-> +			xe_bo_reset_sticky_placement(xe_vma_bo(vma),
-> +						     XE_BO_STICKY_TT_PREFETCH);
-> +			op->flags &= ~XE_VMA_OP_PREFETCH_STICKY_TT;
-> +		}
+> +		return pc_action_unset_param(pc, SLPC_PARAM_IGNORE_EFFICIENT_FREQUENCY);
 > +	}
-> +}
 > +
->  static int vm_bind_ioctl_ops_lock_and_prep(struct drm_exec *exec,
->  					   struct xe_vm *vm,
->  					   struct xe_vma_ops *vops)
-> @@ -3562,16 +3589,22 @@ static int vm_bind_ioctl_ops_lock_and_prep(struct drm_exec *exec,
->  	list_for_each_entry(op, &vops->list, link) {
->  		err = op_lock_and_prep(exec, vm, vops, op);
->  		if (err)
-> -			return err;
-> +			goto err_unwind;
+>  	ret = pc_set_min_freq(pc, freq);
+>  	if (ret)
+>  		return ret;
+> @@ -658,7 +668,7 @@ static int xe_guc_pc_set_min_freq_locked(struct xe_guc_pc *pc, u32 freq)
+>  /**
+>   * xe_guc_pc_set_min_freq - Set the minimal operational frequency
+>   * @pc: The GuC PC
+> - * @freq: The selected minimal frequency
+> + * @freq: The selected minimal frequency, or 0 to restore the default
+>   *
+>   * Returns: 0 on success,
+>   *         -EAGAIN if GuC PC not ready (likely in middle of a reset),
+> @@ -715,6 +725,12 @@ static int xe_guc_pc_set_max_freq_locked(struct xe_guc_pc *pc, u32 freq)
+>  	if (!pc->freq_ready)
+>  		return -EAGAIN;
+>  
+> +	if (!freq) {
+> +		pc->user_requested_max = 0;
+> +
+> +		return pc_set_max_freq(pc, pc->default_max_freq);
+> +	}
+> +
+>  	ret = pc_set_max_freq(pc, freq);
+>  	if (ret)
+>  		return ret;
+> @@ -727,7 +743,7 @@ static int xe_guc_pc_set_max_freq_locked(struct xe_guc_pc *pc, u32 freq)
+>  /**
+>   * xe_guc_pc_set_max_freq - Set the maximum operational frequency
+>   * @pc: The GuC PC
+> - * @freq: The selected maximum frequency value
+> + * @freq: The selected maximum frequency value, or 0 to restore the default
+>   *
+>   * Returns: 0 on success,
+>   *         -EAGAIN if GuC PC not ready (likely in middle of a reset),
+> @@ -912,7 +928,7 @@ static bool pc_needs_min_freq_change(struct xe_guc_pc *pc)
+>  static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
+>  {
+>  	int ret;
+> -	u32 min_freq;
+> +	u32 min_freq, max_freq;
+>  
+>  	lockdep_assert_held(&pc->freq_lock);
+>  
+> @@ -925,10 +941,13 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
+>  	 * overclocking. Let's adjust it to the Hardware RP0, which is the
+>  	 * regular maximum
+>  	 */
+> -	if (pc_get_max_freq(pc) > pc->rp0_freq) {
+> +	max_freq = pc_get_max_freq(pc);
+> +	if (max_freq > pc->rp0_freq) {
+>  		ret = pc_set_max_freq(pc, pc->rp0_freq);
+>  		if (ret)
+>  			goto out;
+> +
+> +		max_freq = pc->rp0_freq;
 >  	}
 >  
->  #ifdef TEST_VM_OPS_ERROR
->  	if (vops->inject_error &&
-> -	    vm->xe->vm_inject_error_position == FORCE_OP_ERROR_LOCK)
-> -		return -ENOSPC;
-> +	    vm->xe->vm_inject_error_position == FORCE_OP_ERROR_LOCK) {
-> +		err = -ENOSPC;
-> +		goto err_unwind;
-> +	}
->  #endif
->  
->  	return 0;
+>  	/*
+> @@ -955,8 +974,16 @@ static int pc_adjust_freq_bounds(struct xe_guc_pc *pc)
+>  	 * we aren't expecting high power output across board
+>  	 *
+>  	 */
+> -	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ)
+> +	if (pc_needs_min_freq_change(pc) && min_freq < BMG_MIN_FREQ) {
+>  		ret = pc_set_min_freq(pc, BMG_MIN_FREQ);
+> +		if (ret)
+> +			goto out;
 > +
-> +err_unwind:
-> +	vm_bind_ioctl_ops_unwind_prefetch(vops);
-> +	return err;
->  }
+> +		min_freq = BMG_MIN_FREQ;
+> +	}
+> +
+> +	pc->default_min_freq = min_freq;
+> +	pc->default_max_freq = max_freq;
 >  
->  static void op_trace(struct xe_vma_op *op)
-> @@ -3778,6 +3811,8 @@ static struct dma_fence *vm_bind_ioctl_ops_execute(struct xe_vm *vm,
->  		if (IS_ERR(fence)) {
->  			if (PTR_ERR(fence) == -ENODATA)
->  				vm_bind_ioctl_ops_fini(vm, vops, NULL);
-> +			else
-> +				vm_bind_ioctl_ops_unwind_prefetch(vops);
->  			return fence;
->  		}
->  
-> diff --git a/drivers/gpu/drm/xe/xe_vm_types.h b/drivers/gpu/drm/xe/xe_vm_types.h
-> index 9e11c1142c3c..7eb68f10c34f 100644
-> --- a/drivers/gpu/drm/xe/xe_vm_types.h
-> +++ b/drivers/gpu/drm/xe/xe_vm_types.h
-> @@ -520,6 +520,8 @@ enum xe_vma_op_flags {
->  	XE_VMA_OP_PREV_COMMITTED	= BIT(1),
->  	/** @XE_VMA_OP_NEXT_COMMITTED: Next VMA operation committed */
->  	XE_VMA_OP_NEXT_COMMITTED	= BIT(2),
-> +	/** @XE_VMA_OP_PREFETCH_STICKY_TT: Prefetch set sticky TT bit */
-> +	XE_VMA_OP_PREFETCH_STICKY_TT	= BIT(3),
->  };
->  
->  /** enum xe_vma_subop - VMA sub-operation */
-> 
+>  out:
+>  	return ret;
+> diff --git a/drivers/gpu/drm/xe/xe_guc_pc_types.h b/drivers/gpu/drm/xe/xe_guc_pc_types.h
+> index 711bbcdcb0d3..d3639896589d 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_pc_types.h
+> +++ b/drivers/gpu/drm/xe/xe_guc_pc_types.h
+> @@ -29,6 +29,10 @@ struct xe_guc_pc {
+>  	u32 stashed_min_freq;
+>  	/** @stashed_max_freq: Stash the current maximum freq */
+>  	u32 stashed_max_freq;
+> +	/** @default_min_freq: Default minimum frequency after platform adjustments */
+> +	u32 default_min_freq;
+> +	/** @default_max_freq: Default maximum frequency after platform adjustments */
+> +	u32 default_max_freq;
+>  	/** @freq_lock: Let's protect the frequencies */
+>  	struct mutex freq_lock;
+>  	/** @freq_ready: Only handle freq changes, if they are really ready */
 > -- 
-> 2.56.1
+> 2.53.0
 > 
