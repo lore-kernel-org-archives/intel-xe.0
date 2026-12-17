@@ -2,28 +2,27 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42265606A329
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 09:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1512606A338
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 09:41:26 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07A02112E81;
-	Thu, 17 Dec 2026 09:31:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8693D112EB8;
+	Thu, 17 Dec 2026 09:41:26 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 12E26112E7E;
- Thu, 17 Dec 2026 09:31:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 823CE112EB6;
+ Thu, 17 Dec 2026 09:41:25 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============7714035376926131676=="
+ boundary="===============0299710998899618536=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EFULL=3A_success_for_drm/xe=3A_Read_the_PMT_tel?=
- =?utf-8?q?emetry_samples_as_defined_per_GUID_=28rev7=29?=
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_CI=5FONLY=3A_wedge_support?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Rodrigo Vivi" <rodrigo.vivi@intel.com>
+To: "Arvind Yadav" <arvind.yadav@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 09:31:27 -0000
-Message-ID: <179749988707.19742.5776327702044911047@4e37c511c3a2>
+Date: Thu, 17 Dec 2026 09:41:25 -0000
+Message-ID: <179750048552.19775.1404688083699252997@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261216185802.1920764-17-rodrigo.vivi@intel.com>
-In-Reply-To: <20261216185802.1920764-17-rodrigo.vivi@intel.com>
+References: <20261217090713.1931359-1-arvind.yadav@intel.com>
+In-Reply-To: <20261217090713.1931359-1-arvind.yadav@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -41,20 +40,20 @@ X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7714035376926131676==
+--===============0299710998899618536==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
-Series: drm/xe: Read the PMT telemetry samples as defined per GUID (rev7)
-URL   : https://patchwork.freedesktop.org/series/180463/
+Series: CI_ONLY: wedge support
+URL   : https://patchwork.freedesktop.org/series/181974/
 State : success
 
 == Summary ==
 
-CI Bug Log - changes from xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562_FULL -> xe-pw-180463v7_FULL
+CI Bug Log - changes from xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359_BAT -> xe-pw-181974v1_BAT
 ====================================================
 
 Summary
@@ -81,17 +80,17 @@ Changes
 Build changes
 -------------
 
-  * Linux: xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562 -> xe-pw-180463v7
+  * Linux: xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359 -> xe-pw-181974v1
 
   IGT_9248: 9248
-  xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562: 47af0a7c096b96f8c99eadb2ca15a8e03447a562
-  xe-pw-180463v7: 180463v7
+  xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359: e1c284b6333c3073b495f3cfb599cee0d4194359
+  xe-pw-181974v1: 181974v1
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v7/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181974v1/index.html
 
---===============7714035376926131676==
+--===============0299710998899618536==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -111,16 +110,16 @@ Content-Transfer-Encoding: 7bit
 
 <b>Patch Details</b>
 <table>
-<tr><td><b>Series:</b></td><td>drm/xe: Read the PMT telemetry samples as defined per GUID (rev7)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180463/">https://patchwork.freedesktop.org/series/180463/</a></td></tr>
+<tr><td><b>Series:</b></td><td>CI_ONLY: wedge support</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181974/">https://patchwork.freedesktop.org/series/181974/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v7/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180463v7/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181974v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181974v1/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562_FULL -&gt; xe-pw-180463v7_FULL</h1>
+    <h1>CI Bug Log - changes from xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359_BAT -&gt; xe-pw-181974v1_BAT</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
@@ -130,13 +129,13 @@ Content-Transfer-Encoding: 7bit
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
-<li>Linux: xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562 -&gt; xe-pw-180463v7</li>
+<li>Linux: xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359 -&gt; xe-pw-181974v1</li>
 </ul>
 <p>IGT_9248: 9248<br />
-  xe-6392-47af0a7c096b96f8c99eadb2ca15a8e03447a562: 47af0a7c096b96f8c99eadb2ca15a8e03447a562<br />
-  xe-pw-180463v7: 180463v7</p>
+  xe-6398-e1c284b6333c3073b495f3cfb599cee0d4194359: e1c284b6333c3073b495f3cfb599cee0d4194359<br />
+  xe-pw-181974v1: 181974v1</p>
 
 </body>
 </html>
 
---===============7714035376926131676==--
+--===============0299710998899618536==--
