@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6CB606A33F
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 18:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93204606A32E
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 18:56:41 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E76D113356;
-	Thu, 17 Dec 2026 18:55:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 56508113357;
+	Thu, 17 Dec 2026 18:56:41 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E3536113356;
- Thu, 17 Dec 2026 18:55:38 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============1259976735397624488=="
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 428E8113357;
+ Thu, 17 Dec 2026 18:56:40 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/hwmon=3A_Expose_addi?=
- =?utf-8?q?tional_CRI_telemetry_=28rev3=29?=
+Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Sticky_TT_+_related_bits_?=
+ =?utf-8?q?=28rev3=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Poosa, Karthik" <karthik.poosa@intel.com>
+To: "Matthew Auld" <matthew.auld@intel.com>
 Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 18:55:38 -0000
-Message-ID: <179753373892.24092.11202107488896980700@4e37c511c3a2>
+Date: Thu, 17 Dec 2026 18:56:40 -0000
+Message-ID: <179753380026.24092.1690515553179891158@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261217154020.1292492-1-karthik.poosa@intel.com>
-In-Reply-To: <20261217154020.1292492-1-karthik.poosa@intel.com>
+References: <20261217-drm-tip-v3-0-dba2e94b3d37@intel.com>
+In-Reply-To: <20261217-drm-tip-v3-0-dba2e94b3d37@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,108 +35,56 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1259976735397624488==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
 == Series Details ==
 
-Series: drm/xe/hwmon: Expose additional CRI telemetry (rev3)
-URL   : https://patchwork.freedesktop.org/series/181556/
-State : success
+Series: Sticky TT + related bits (rev3)
+URL   : https://patchwork.freedesktop.org/series/181891/
+State : warning
 
 == Summary ==
 
-CI Bug Log - changes from xe-6403-8edd09dce60210eccc19c11e1842f281183027a3_BAT -> xe-pw-181556v3_BAT
-====================================================
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+f56d643d727e9ff0d3bb67916b2e0ac33290c04c
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 85a0f1a811248a1b6f9f4aa5369076470dec102d
+Author: Matthew Auld <matthew.auld@intel.com>
+Date:   Thu Dec 17 15:49:37 2026 +0000
 
-Summary
--------
+    drm/xe/vm: fix off-by-one in prefetch region assert
+    
+    region is used as an index into region_to_mem_type[], so
+    op_lock_and_prep() should assert region < ARRAY_SIZE(region_to_mem_type)
+    rather than <=.
+    
+    Fixes: 0a34c12449de ("drm/xe: Move migrate to prefetch to op_lock_and_prep function")
+    Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+    Cc: Matthew Brost <matthew.brost@intel.com>
+    Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+    Signed-off-by: Matthew Auld <matthew.auld@intel.com>
++ /mt/dim checkpatch e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1 drm-intel
+d599d49f7a0f drm/xe/bo: check placement before early return in xe_bo_migrate()
+886724c06c9f drm/xe/dma-buf: keep non-p2p imported buffers in system memory
+1585055103fd drm/xe/vm: make PREFETCH to TT sticky
+-:29: WARNING:BAD_REPORTED_BY_LINK: Reported-by: should be immediately followed by Closes: or Link: with a URL to the report
+#29: 
+Reported-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Fixes: 5c87fee3c96c ("drm/xe: Attempt to bring bos back to VRAM after eviction")
 
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 14)
-------------------------------
-
-  Missing    (1): bat-nvls-1 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6403-8edd09dce60210eccc19c11e1842f281183027a3 -> xe-pw-181556v3
-
-  IGT_9249: 9249
-  xe-6403-8edd09dce60210eccc19c11e1842f281183027a3: 8edd09dce60210eccc19c11e1842f281183027a3
-  xe-pw-181556v3: 181556v3
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181556v3/index.html
-
---===============1259976735397624488==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+total: 0 errors, 1 warnings, 0 checks, 89 lines checked
+5b3e75801c0e drm/xe/dma-buf: propagate xe_bo_pin_external() errors
+32d65204eaef drm/xe/dma-buf: reject mapping VRAM-pinned BOs for non-p2p importers
+85a0f1a81124 drm/xe/vm: fix off-by-one in prefetch region assert
 
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/hwmon: Expose additional CRI telemetry (rev3)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181556/">https://patchwork.freedesktop.org/series/181556/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181556v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181556v3/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6403-8edd09dce60210eccc19c11e1842f281183027a3_BAT -&gt; xe-pw-181556v3_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 14)</h2>
-<p>Missing    (1): bat-nvls-1 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6403-8edd09dce60210eccc19c11e1842f281183027a3 -&gt; xe-pw-181556v3</li>
-</ul>
-<p>IGT_9249: 9249<br />
-  xe-6403-8edd09dce60210eccc19c11e1842f281183027a3: 8edd09dce60210eccc19c11e1842f281183027a3<br />
-  xe-pw-181556v3: 181556v3</p>
-
-</body>
-</html>
-
---===============1259976735397624488==--
