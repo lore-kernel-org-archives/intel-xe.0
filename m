@@ -2,28 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311BF606A334
-	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 15:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A906606A31D
+	for <intel-xe@archiver.kernel.org>; Thu, 17 Dec 2026 15:15:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFzoVMn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E62D611316F;
-	Thu, 17 Dec 2026 15:15:34 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4EC6F11317B;
- Thu, 17 Dec 2026 15:15:33 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id C0E2911316F;
+	Thu, 17 Dec 2026 15:15:50 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C290911317B;
+ Thu, 17 Dec 2026 15:15:44 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6813A434FD;
+ Thu, 17 Dec 2026 15:15:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBA01F000D9;
+ Thu, 17 Dec 2026 15:15:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797520544;
+ bh=oWoLu4m1P9QXxhJ6iW2HcvPI3eZ70eaniOcmAAmTwrY=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=mtFzoVMnJi6EofVh4qJDW1fOuPBImkjfS9R07/RpInL666XaHVBM2Nw1htvcfG5ms
+ UivTciN+7glZuEyLW3ClUV7d2I9rzDoB1WbUfnZmCwwipFoo2V8SCrKkxUwFbPd9ti
+ uAi8n5jeFN80LEvr9YYI8Czc5n9iw0Hnh9H27FfGZrhjFIIkUGwLT36kG1JFklcNfn
+ LWHKHXy+0boapQzhfI6BP3AvyZr070ERceGymwzg37WJSCD1rbPlx3vVldscU+A0TH
+ kxTKDvNQBk9SN0Z6CLJUcKVuxoIEoaSdxaDlpSYiQyats3qnTRC2TOv9dkmuECGjez
+ /z5zpTV8+8dSg==
+Message-ID: <sashiko-outbox-275535@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND] drm/i915/dp: Align DSC slice height with SU Y
+ granularity
+To: "Qianyou Wu" <qianywu@gmail.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261217-i915-dp-dsc-slice-resend-1-1797493497@gmail.com>
+References: <20261217-i915-dp-dsc-slice-resend-1-1797493497@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2EKUnit=3A_failure_for_drm/xe/i2c=3A_Fix_teardown_rac?=
- =?utf-8?q?e_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Heikki Krogerus" <heikki.krogerus@linux.intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 17 Dec 2026 15:15:33 -0000
-Message-ID: <179752053331.22211.13182282707315752600@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261217144218.428160-1-heikki.krogerus@linux.intel.com>
-In-Reply-To: <20261217144218.428160-1-heikki.krogerus@linux.intel.com>
+Date: Thu, 17 Dec 2026 15:15:43 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,115 +49,140 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/i915/dp: intel_dp_get_slice_height() misselects PR over
+  PSR2 granularity
+- [Medium] drm/i915/dp: unbounded slice_height overflows 16-bit
+  scale_increment_interval
+- [Low] drm/i915/dp: missing Fixes trailer for commit f1dc979b6088
+- [Low] drm/i915/dp: commit message misstates 1080p/2160p slice height
+  for gran 8
+--
 
-Series: drm/xe/i2c: Fix teardown race (rev2)
-URL   : https://patchwork.freedesktop.org/series/181129/
-State : failure
+commit 529af666fde937f8f30f46a3021039b48c8682f5
+Author: Qianyou Wu <qianywu@gmail.com>
 
-== Summary ==
+> drm/i915/dp: Align DSC slice height with SU Y granularity
+>
+> Since commit b9a2b0944cf7 ("drm/i915/psr: Ensure panel granularity aligns
+> with DSC slice height"), psr2_granularity_check() rejects PSR2 selective
+> update under DSC whenever vdsc_cfg->slice_height % y_granularity !=3D 0.
+> However, intel_dp_get_slice_height(), updated by commit f1dc979b6088
+> ("drm/i915/dp: Increase slice_height for DP"), starts at 108 and steps
+> by 2 without considering the sink's SU Y granularity.
+>
+> On panels such as 3120x2080 (for example, Xiaomi Book Pro 14 2026),
+> this selects slice_height =3D 130 (130 % 4 =3D=3D 2, and 130 % 8 =3D=3D 2=
+ with a
+> Y granularity of 8), causing psr2_granularity_check() to fail and
+> forcing fallback to PSR1 whenever DSC is active (such as in HDR mode).
+>
+> When the sink supports PSR2 or Panel Replay selective update and vactive
+> is divisible by su_y_granularity, first search from roundup(108, step)
+> in steps of lcm(2, su_y_granularity) for a divisor below vactive, before
+> falling back to the existing search. On 3120x2080 this selects 160
+> (13 slices, >=3D 108, divisible by both 4 and 8), while standard modes
+> such as 1080p, 1440p, and 2160p remain unchanged (108, 120, and 108).
 
-+ trap cleanup EXIT
-+ kunitconfigs=('/kernel/drivers/gpu/tests/.kunitconfig' '/kernel/drivers/gpu/drm/xe/.kunitconfig' '/kernel/drivers/gpu/drm/tests/.kunitconfig' '/kernel/drivers/gpu/drm/ttm/tests/.kunitconfig' '/kernel/drivers/dma-buf/.kunitconfig')
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/tests/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/tests/.kunitconfig
-[15:14:18] Configuring KUnit Kernel ...
-Generating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[15:14:23] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-[15:14:44] Starting KUnit Kernel (1/1)...
-[15:14:44] ============================================================
-Running tests with:
-$ .kunit/linux kunit.enable=1 mem=1G console=tty kunit_shutdown=halt
-[15:14:44] ================= gpu_buddy (15 subtests) ==================
-[15:14:44] [PASSED] gpu_test_buddy_alloc_limit
-[15:14:44] [PASSED] gpu_test_buddy_alloc_optimistic
-[15:14:44] [PASSED] gpu_test_buddy_alloc_pessimistic
-[15:14:44] [PASSED] gpu_test_buddy_alloc_pathological
-[15:14:44] [PASSED] gpu_test_buddy_alloc_contiguous
-[15:14:44] [PASSED] gpu_test_buddy_alloc_clear
-[15:14:44] [PASSED] gpu_test_buddy_alloc_range
-[15:14:44] [PASSED] gpu_test_buddy_alloc_range_bias
-[15:14:45] [PASSED] gpu_test_buddy_alloc_range_clear_guard
-[15:14:46] [PASSED] gpu_test_buddy_fragmentation_performance
-[15:14:46] [PASSED] gpu_test_buddy_dirty_tracker_performance
-[15:14:46] [PASSED] gpu_test_buddy_alloc_exceeds_max_order
-[15:14:46] [PASSED] gpu_test_buddy_offset_aligned_allocation
-[15:14:46] [PASSED] gpu_test_buddy_subtree_offset_alignment_stress
-[15:14:46] [PASSED] gpu_test_buddy_addr_to_block
-[15:14:46] ==================== [PASSED] gpu_buddy ====================
-[15:14:46] ============================================================
-[15:14:46] Testing complete. Ran 15 tests: passed: 15
-[15:14:46] Elapsed time: 28.127s total, 5.139s configuring, 20.970s building, 1.980s running
+[Severity: Low]
+Is the claim that 1080p and 2160p remain at 108 accurate when
+su_y_granularity is 8?
 
-+ for kcfg in "${kunitconfigs[@]}"
-+ [[ ! -f /kernel/drivers/gpu/drm/xe/.kunitconfig ]]
-+ /kernel/tools/testing/kunit/kunit.py run --kunitconfig /kernel/drivers/gpu/drm/xe/.kunitconfig
-ERROR:root:../drivers/gpu/drm/xe/xe_sync.c: In function ‘xe_sync_entry_add_deps’:
-../drivers/gpu/drm/xe/xe_sync.c:253:60: error: macro "dma_fence_unwrap_for_each" passed 3 arguments, but takes just 2
-  253 |         dma_fence_unwrap_for_each(fence, &iter, sync->fence) {
-      |                                                            ^
-In file included from ../drivers/gpu/drm/xe/xe_sync.c:9:
-../include/linux/dma-fence-unwrap.h:72: note: macro "dma_fence_unwrap_for_each" defined here
-   72 | #define dma_fence_unwrap_for_each(fence, head) \
-      | 
-../drivers/gpu/drm/xe/xe_sync.c:253:9: error: ‘dma_fence_unwrap_for_each’ undeclared (first use in this function); did you mean ‘dma_fence_unwrap_first’?
-  253 |         dma_fence_unwrap_for_each(fence, &iter, sync->fence) {
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
-      |         dma_fence_unwrap_first
-../drivers/gpu/drm/xe/xe_sync.c:253:9: note: each undeclared identifier is reported only once for each function it appears in
-../drivers/gpu/drm/xe/xe_sync.c:253:34: error: expected ‘;’ before ‘{’ token
-  253 |         dma_fence_unwrap_for_each(fence, &iter, sync->fence) {
-      |                                  ^                           ~
-      |                                  ;
-../drivers/gpu/drm/xe/xe_sync.c:240:13: warning: unused variable ‘err’ [-Wunused-variable]
-  240 |         int err = 0;
-      |             ^~~
-../drivers/gpu/drm/xe/xe_sync.c:239:27: warning: unused variable ‘fence’ [-Wunused-variable]
-  239 |         struct dma_fence *fence;
-      |                           ^~~~~
-../drivers/gpu/drm/xe/xe_sync.c:238:33: warning: unused variable ‘iter’ [-Wunused-variable]
-  238 |         struct dma_fence_unwrap iter;
-      |                                 ^~~~
-../drivers/gpu/drm/xe/xe_sync.c:267:1: error: control reaches end of non-void function [-Werror=return-type]
-  267 | }
-      | ^
-cc1: some warnings being treated as errors
-make[7]: *** [../scripts/Makefile.build:290: drivers/gpu/drm/xe/xe_sync.o] Error 1
-make[7]: *** Waiting for unfinished jobs....
-make[6]: *** [../scripts/Makefile.build:572: drivers/gpu/drm/xe] Error 2
-make[5]: *** [../scripts/Makefile.build:572: drivers/gpu/drm] Error 2
-make[4]: *** [../scripts/Makefile.build:572: drivers/gpu] Error 2
-make[3]: *** [../scripts/Makefile.build:572: drivers] Error 2
-make[3]: *** Waiting for unfinished jobs....
-make[2]: *** [/kernel/Makefile:2244: .] Error 2
-make[1]: *** [/kernel/Makefile:248: __sub-make] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
+For vactive =3D 1080 or 2160 with su_y_granularity =3D 8, roundup(108, 8)
+starts at 112 and the loop returns 120 instead of 108.  Those modes only
+stay at 108 when selective update is unsupported or su_y_granularity
+divides 108 (such as 1, 2, or 4).
 
-[15:14:47] Configuring KUnit Kernel ...
-Regenerating .config ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-[15:14:49] Building KUnit Kernel ...
-Populating config with:
-$ make ARCH=um O=.kunit olddefconfig
-Building with:
-$ make all compile_commands.json scripts_gdb ARCH=um O=.kunit --jobs=48
-+ cleanup
-++ stat -c %u:%g /kernel
-+ chown -R 1003:1003 /kernel
+> Cc: Jouni H=C3=B6gander <jouni.hogander@intel.com>
+> Cc: Jani Nikula <jani.nikula@linux.intel.com>
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+> Signed-off-by: Qianyou Wu <qianywu@gmail.com>
 
+[Severity: Low]
+This fixes a regression introduced by commit f1dc979b6088 ("drm/i915/dp:
+Increase slice_height for DP"), which replaced the 4/8-line slice height
+selection with a search from 108 in steps of 2.  Should this include:
 
+  Fixes: f1dc979b6088 ("drm/i915/dp: Increase slice_height for DP")
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index 0c7c57d9f3abf..ee37d2d0444d0 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -1980,8 +1980,13 @@ static int intel_dp_sink_dsc_version_minor(const u=
+8 dsc_dpcd[DP_DSC_RECEIVER_CAP
+>  		DP_DSC_MINOR_SHIFT;
+>  }
+> =20
+> -static int intel_dp_get_slice_height(int vactive)
+> +static int intel_dp_get_slice_height(const struct intel_connector *conne=
+ctor,
+> +				     int vactive)
+>  {
+> +	int su_y_granularity =3D connector->dp.panel_replay_caps.su_support ?
+> +		connector->dp.panel_replay_caps.su_y_granularity :
+> +		(connector->dp.psr_caps.su_support ?
+> +		 connector->dp.psr_caps.su_y_granularity : 0);
+
+[Severity: Medium]
+Can this pick the wrong Y granularity on panels that advertise both Panel
+Replay SU and PSR2 SU with different granularities?
+
+On ADL-P and MTL eDP panels, intel_psr_init() never enables Panel Replay,
+so crtc_state->has_panel_replay is false (as on newer platforms when
+Panel Replay DSC is unsupported).  psr2_granularity_check() then checks
+psr_caps.su_y_granularity instead and can still reject PSR2 SU.
+
+[ ... ]
+
+> @@ -1989,7 +1994,21 @@ static int intel_dp_get_slice_height(int vactive)
+>  	 * lines is an optimal slice height, but any size can be used as long as
+>  	 * vertical active integer multiple and maximum vertical slice count
+>  	 * requirements are met.
+> +	 *
+> +	 * When the sink supports PSR2 or Panel Replay selective update, prefer
+> +	 * a slice height divisible by the sink's SU Y granularity so that
+> +	 * psr2_granularity_check() does not reject selective update under DSC.
+>  	 */
+> +	if (su_y_granularity > 1 && vactive % su_y_granularity =3D=3D 0) {
+> +		int step =3D (su_y_granularity & 1) ?
+> +			su_y_granularity * 2 : su_y_granularity;
+> +
+> +		for (slice_height =3D roundup(108, step); slice_height < vactive;
+> +		     slice_height +=3D step)
+> +			if (vactive % slice_height =3D=3D 0)
+> +				return slice_height;
+> +	}
+
+[Severity: Medium]
+Could searching up to vactive - 1 without an upper bound on slice_height
+overflow the 16-bit vdsc_cfg->scale_increment_interval?
+
+For a valid 3840x4112 mode (vactive =3D 16 * 257) at 8 bpc / 8 bpp with
+su_y_granularity =3D 8, this skips 514 and 1028 and picks slice_height =3D
+2056.  In drm_dsc_compute_rc_parameters(), that shrinks nfl_bpg_offset
+and slice_bpg_offset until scale_increment_interval reaches 66767.
+
+Because scale_increment_interval is a u16, it silently truncates to 1231,
+and intel_dsc_pps_configure() programs the corrupted value into
+DSC_PPS5_SCALE_INC_INT without failing modeset.
+
+This loop also runs on pre-ADL-P platforms where intel_psr2_config_valid()
+disallows DSC with PSR2, so inflating slice_height there brings no SU
+benefit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-i915-dp-ds=
+c-slice-resend-1-1797493497@gmail.com?part=3D1
