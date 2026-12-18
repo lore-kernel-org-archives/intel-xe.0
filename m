@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01ED8606A331
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 06:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3531A606A32C
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 06:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQiC/q4l
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=De5MZIVM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE69310EB17;
-	Fri, 18 Dec 2026 06:23:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EBF3C10EE89;
+	Fri, 18 Dec 2026 06:23:16 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F133D10E6A2;
- Fri, 18 Dec 2026 06:23:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFB2F10EAFB;
+ Fri, 18 Dec 2026 06:23:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797574986; x=1829110986;
+ t=1797574991; x=1829110991;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=aYvQSJYja+cPNM99+D1POMFL8mYaE0MhcKk3IbpSRR4=;
- b=RQiC/q4lyik4BRIXTD9p01CGMFJqN/4lkS7Cu5dUQzEfU6lrm6H9HOwQ
- IcxXVh/Jb9H9PBtdRiMR0hhKMwXOh6afPq3MWW/A7jdM7+xm22JX4Wfbs
- hPDdS2yq1qSoWDeU6/IgIkEZzH1D2CZya+LLHWUbG9JzEqzOmnKUcYo80
- oDI33ZT1s71loADLljzd1FOBUZr1AkNARigmtM9ImsdDLOxZ/r9jKWqAh
- zSnwI0weGYoxeO1yBz+Xa84LQl5gub795t2i+2SGjnbMEYxvpxyNlvZAU
- fQauJes+2Qy0trxIi76b0jH9aNHh1MB+2taLbxQYdES39Unjas7+151Wr A==;
-X-CSE-ConnectionGUID: WDloYc9EQB+K5sAI2wgxbQ==
-X-CSE-MsgGUID: cNEIPAHOR52qYp/dGYwDpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6629342"
+ bh=ON81qc/fo6mujLsjqCY3S1MR68MaGQOBL3d4fEIq5MM=;
+ b=De5MZIVMGOSargL9fgRQXsfJ3NntCeoMKsfbE9DzFZQiAb74Xz0zbdzD
+ oHniWatDczmOhuOX7RR70c0p9gZsa9hMp8Jm3XtEbeYRe9TvQB2lVc264
+ 34PQsevi7PMIZE28w8vRDVlaJ2b6RsQ4pfQsDfauZBrrpju7UmowBdmVA
+ EJMMXL/8w8ayUmXL0WMvilfZV3X8t0IHpwa2yl/8DCB47bvYPsbQBKTQ6
+ oCzsdB1r4qAHh+nur8JWp+Wo617/5MXsC+82YMTDikqNEp97XxA3LHJW3
+ 8+zB+4XVMVlE8UKv+bedi0TdjNoMdga+cGr+dgKbIx1Lc63NPdDldPvxd A==;
+X-CSE-ConnectionGUID: O9iJ9QdxR5SYluORv1itAg==
+X-CSE-MsgGUID: ZSBgVrTxTsOt4PAwmG7D4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6629358"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6629342"
+   d="scan'208";a="6629358"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 22:23:06 -0800
-X-CSE-ConnectionGUID: JfsFcgCzQR6HBRxmylA7JA==
-X-CSE-MsgGUID: h3mlfbi1T9yCoQmFwMPeRg==
+ 17 Dec 2026 22:23:10 -0800
+X-CSE-ConnectionGUID: zQZrPCieTJmkM8T8DaORlw==
+X-CSE-MsgGUID: kWRsMPrlTbWYMqMPSDR4Mg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18066689"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18066728"
 Received: from emr-371.sh.intel.com ([10.112.106.129])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 22:23:01 -0800
+ 17 Dec 2026 22:23:06 -0800
 From: Baoli Zhang <baoli.zhang@linux.intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
@@ -48,10 +48,10 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  himal.prasad.ghimiray@intel.com, honghuan@amd.com,
  maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
  airlied@gmail.com, simona@ffwll.ch, baoli.zhang@linux.intel.com
-Subject: [PATCH v2 3/5] drm/gpusvm: Do not WARN when a user-sized pages array
- cannot be allocated
-Date: Fri, 18 Dec 2026 14:22:41 +0800
-Message-ID: <20261218062243.106482-4-baoli.zhang@linux.intel.com>
+Subject: [PATCH v2 4/5] drm/xe: Fix notifier_lock assert when unbinding a
+ never bound userptr
+Date: Fri, 18 Dec 2026 14:22:42 +0800
+Message-ID: <20261218062243.106482-5-baoli.zhang@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
 References: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
@@ -76,57 +76,66 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Syzkaller hit a warning in kvmalloc() while binding a userptr in xe:
+Syzkaller hit a lockdep assertion on a kernel with CONFIG_PROVE_LOCKING:
 
-  WARNING: mm/slub.c:7023 at __kvmalloc_node_noprof+0x743/0xa40 mm/slub.c:7023, CPU#9: syz.3.4/2783
-  Call Trace:
-   _kvmalloc_array_node_noprof include/linux/slab.h:1374 [inline]
-   drm_gpusvm_get_pages+0x55b/0x1df0 drivers/gpu/drm/drm_gpusvm.c:1504
-   xe_vma_userptr_pin_pages+0x25e/0x370 drivers/gpu/drm/xe/xe_userptr.c:77 [xe]
-   new_vma+0x84f/0xa30 drivers/gpu/drm/xe/xe_vm.c:2662 [xe]
-   vm_bind_ioctl_ops_parse+0xe7c/0x24b0 drivers/gpu/drm/xe/xe_vm.c:2840 [xe]
-   xe_vm_bind_ioctl+0xd29/0x2440 drivers/gpu/drm/xe/xe_vm.c:4077 [xe]
+  WARNING: drivers/gpu/drm/xe/xe_pt.c:2570 at unbind_op_commit+0x5bc/0x6d0 drivers/gpu/drm/xe/xe_pt.c:2570 [xe], CPU#8: syz.3.6/2788
+  ...
+   op_commit+0x796/0xa30 drivers/gpu/drm/xe/xe_pt.c:2630 [xe]
+   xe_pt_update_ops_run+0xfcf/0x1de0 drivers/gpu/drm/xe/xe_pt.c:2841 [xe]
+   ...
+   xe_vm_bind_ioctl+0x1e81/0x2440 drivers/gpu/drm/xe/xe_vm.c:4105 [xe]
 
-drm_gpusvm_get_pages() allocates the pfns and dma_addr arrays with one
-entry per page of the range. For SVM ranges the size is bounded by the
-chunk size, but xe passes the whole userptr VMA, whose size userspace
-chooses and which is only checked against the size of the VM. A large
-enough userptr makes the allocation exceed INT_MAX, which kvmalloc()
-refuses with a warning unless __GFP_NOWARN is given.
+unbind_op_prepare() skips a VMA that isn't bound on the tile, so for a
+userptr it doesn't set needs_svm_lock, and the svm notifier_lock may not
+be taken. But op_commit() calls unbind_op_commit() for the VMA anyway.
+tile_present is already zero there, so it goes on to remove the userptr
+from the invalidated list and asserts that the notifier_lock is held.
+This can happen, for example, when a userptr in a fault mode VM is
+bound without DRM_XE_VM_BIND_FLAG_IMMEDIATE and then unbound, before the
+GPU faults it in, in the same bind ioctl as an operation that does
+update the page tables.
 
-Fix this by passing __GFP_NOWARN to both allocations. The bind still
-fails with -ENOMEM.
+Fix this by touching the userptr state only if the VMA was bound on one
+of the tiles being unbound, which is when unbind_op_prepare() asked for
+the lock. A userptr is only put on the invalidated list in non-fault
+mode, where it is always bound, and xe_userptr_destroy() removes it from
+that list anyway.
 
-Fixes: 9e9787414882 ("drm/xe/userptr: replace xe_hmm with gpusvm")
+Fixes: e8babb280b5e ("drm/xe: Convert multiple bind ops into single job")
 Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/drm_gpusvm.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_pt.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
-index de2fa2684e846..461fac8291cd7 100644
---- a/drivers/gpu/drm/drm_gpusvm.c
-+++ b/drivers/gpu/drm/drm_gpusvm.c
-@@ -1829,7 +1829,7 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
- 			goto set_seqno;
- 	}
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index 0e0bf428df0f7..b35c4901d77e0 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -2625,6 +2625,8 @@ static void unbind_op_commit(struct xe_vm *vm, struct xe_vma *vma,
+ 			     struct dma_fence **fences, int fence_count,
+ 			     enum dma_resv_usage usage, u8 tile_mask)
+ {
++	bool was_present = vma->tile_present & tile_mask;
++
+ 	xe_assert(vm->xe, !xe_vma_is_cpu_addr_mirror(vma));
  
--	pfns = kvmalloc_objs(*pfns, npages);
-+	pfns = kvmalloc_objs(*pfns, npages, GFP_KERNEL | __GFP_NOWARN);
- 	if (!pfns)
- 		return -ENOMEM;
+ 	vma_add_fences(vma, fences, fence_count, usage);
+@@ -2632,7 +2634,13 @@ static void unbind_op_commit(struct xe_vm *vm, struct xe_vma *vma,
+ 	vma->tile_present &= ~tile_mask;
+ 	if (!vma->tile_present) {
+ 		list_del_init(&vma->combined_links.rebind);
+-		if (xe_vma_is_userptr(vma)) {
++		/*
++		 * If the VMA wasn't bound on any of these tiles,
++		 * unbind_op_prepare() skipped it and the svm notifier_lock may
++		 * not be held. A userptr that isn't bound has nothing to
++		 * remove here.
++		 */
++		if (was_present && xe_vma_is_userptr(vma)) {
+ 			xe_svm_assert_held_read_or_inject_write(vm);
  
-@@ -1849,7 +1849,8 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
- 			if (drm_gpusvm_pages_first_dma(&svm_pages[p], NULL))
- 				continue;
- 			svm_pages[p].dma_addr =
--				kvzalloc_objs(*svm_pages[p].dma_addr, npages);
-+				kvzalloc_objs(*svm_pages[p].dma_addr, npages,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 			if (!svm_pages[p].dma_addr) {
- 				err = -ENOMEM;
- 				goto err_free;
+ 			spin_lock(&vm->userptr.invalidated_lock);
 -- 
 2.43.0
 
