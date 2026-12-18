@@ -2,51 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF32F606A685
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 08:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8B4606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 08:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SUJXxfVB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T0BsgNpi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7378310ECEF;
-	Fri, 18 Dec 2026 08:06:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84B9510FDE6;
+	Fri, 18 Dec 2026 08:06:42 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CFB2610E50A;
- Fri, 18 Dec 2026 08:06:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE5E410EC81;
+ Fri, 18 Dec 2026 08:06:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797581186; x=1829117186;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=SKyyrwa31hOwckOEHGeoRITKIpkLMf6VCl/QeOhjojY=;
- b=SUJXxfVBoIEGOmzpgBElmkjXDYuNADWoAk26Z6LAqcT/7Qc7QwTEGwHq
- wpgR+WS2G3ATwJuOzcA06OJsqjmtaQ1sDQT5SLDnPYRXZvK0m+dGSetgr
- npMQb/u039B+2TIzE2ayd4sN7om1d/KRy5CjivODhHOsollMt6WfL2epC
- oBKS4VBOE1T8TGXnylnBMc+JZWFkXZmqCeq156Y0L09EIYjTkTj+lUNSm
- h0YRwRW6MsUN2x82blqaQ4jokdlo3jYnKlhMC8CgP1o54gQA7xcoq9jLG
- LAZ/07kQsu/kdSzaDwu0QcBczvpaZBnzA+lPaJK6PN0HRC369qc51A7Dr g==;
-X-CSE-ConnectionGUID: bLNGBMQ+QZKFZqIm6lfSKg==
-X-CSE-MsgGUID: EuH9afFtRsSsqnpCg6QSEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6637997"
+ t=1797581191; x=1829117191;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=QlFPCjdcby552qrIHglwCUdYloSHE1DJXLUB+fHG86M=;
+ b=T0BsgNpiddRz5Xw/cEEhnY7EMCtV7XAywBjkd8NfnQ5zd8jyS5DrZoEv
+ oGDCeQljGvjtV/2QDUcDZ8FGLK/Ms4js3ypLr33SGdZMLcItnTLdF1/hE
+ EOrzLyZOmy3/Aw8oXTIsMJH71u6aj2P0IAUsbaPSVdYomeJkd7OpVoe4e
+ nifYxFUZ7G0VMIfAcVvYnj1QyR3DAmAu4q5Jtftu4zhdUUMtQTSipvl6O
+ OF/oxzGBBCENR/vStCw8olL2MDoixUF+MfUVkOCFbiJphdtI1JCrWkP3K
+ IUa4Z5WRuWILvOuBVS0YnKAdDbxZUvbebE4M+WGtTzhLTRpOww7vv5Ccs w==;
+X-CSE-ConnectionGUID: VQXBPasbSbOtKf5fptStHQ==
+X-CSE-MsgGUID: YaKRf741TcWUNP1KLwiYmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6638007"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6637997"
+   d="scan'208";a="6638007"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 00:06:26 -0800
-X-CSE-ConnectionGUID: a4eyq2VqTwykf+DXGUsg9g==
-X-CSE-MsgGUID: 3OtWh18FT7GGPB/TSG95FA==
+ 18 Dec 2026 00:06:31 -0800
+X-CSE-ConnectionGUID: siIcG7b+SfygW/iGaVIhDQ==
+X-CSE-MsgGUID: X+dwLYimSr6AKEtX8BQwqg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17838732"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17838754"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by orviesa006.jf.intel.com with ESMTP; 18 Dec 2026 00:06:23 -0800
+ by orviesa006.jf.intel.com with ESMTP; 18 Dec 2026 00:06:29 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
  chaitanya.kumar.borah@intel.com, Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH 0/3] Fix the BIOS FB takeover and handover commit
-Date: Fri, 18 Dec 2026 13:36:15 +0530
-Message-Id: <20261218080618.3325585-1-suraj.kandpal@intel.com>
+Subject: [PATCH 3/3] drm/i915/dp: Recompute after the handover kept the
+ firmware eDP mode
+Date: Fri, 18 Dec 2026 13:36:18 +0530
+Message-Id: <20261218080618.3325585-4-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218080618.3325585-1-suraj.kandpal@intel.com>
+References: <20261218080618.3325585-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,55 +71,66 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a 3840x2400 eDP panel (240/155/144/60 Hz fixed
-modes) and an external 4K60 DP monitor on a Type-C port, the GOP lights
-the eDP panel at 155 Hz on pipe A (a 3840x2160 FB upscaled by the panel
-fitter) and the external monitor on pipe B. Booting on that setup never
-brings up the console. This series fixes the two failures behind that,
-plus one follow-up.
+When the handover commit keeps the fixed mode the firmware is using
+instead of the requested one, the hardware ends up running a different
+mode than the requested mode recorded in the CRTC state. Whether a
+commit counts as a mode change is decided against the requested mode,
+so a later commit asking for that same mode again is not recomputed: it
+passes even though the mode doesn't fit into the available pipes, the
+panel silently stays at the firmware refresh rate, and a later forced
+recompute (eg. on resume) fails.
 
-Commit 1: xe can't take over the BIOS FB at all. It assumes the GOP
-mapped the FB 1:1 and uses its GGTT address (0xfdc00000) as the offset
-into 112 MiB of stolen memory, so creating the BO fails and both
-primary planes get disabled. Read the PTE and subtract the stolen base
-instead, as i915 already does.
-
-Commit 2: with the takeover working, fbdev's first commit fails. fbdev
-picks the panel's preferred 240 Hz mode, which is over the single pipe
-dotclock limit and needs pipes A and B joined, while it also keeps the
-external monitor on pipe B:
-
-  [CRTC:368:pipe B] secondary is enabled as normal CRTC, but [CRTC:200:pipe A] claiming this CRTC for joiner.
-
-After the first modeset it is up to userspace to send a configuration
-that accounts for the joiner, and failing such a commit is fine. The
-handover commit however must not fail. While the panel still runs the
-GOP configuration, which is known to work, don't let it need more pipes
-than the GOP gave it: if the requested fixed mode needs more, keep the
-GOP's fixed mode.
-
-Commit 3: that leaves the hardware running a different mode than the
-requested mode recorded in the CRTC state. A later commit asking for
-that same mode isn't a mode change, so it would pass without a
-recompute while the panel stays at 155 Hz, and a forced recompute later
-(e.g. on resume) would fail. Remember the substitution and force a full
-recompute on the next commit touching the CRTC, so userspace gets a
-real answer.
+Remember that the firmware fixed mode was used and force a full
+recompute on the next commit touching the CRTC, so that whoever asks for
+the requested mode gets a real answer. The flag is not carried over by a
+full recompute, so it goes away as soon as one succeeds.
 
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_display.c       | 4 ++++
+ drivers/gpu/drm/i915/display/intel_display_types.h | 1 +
+ drivers/gpu/drm/i915/display/intel_dp.c            | 1 +
+ 3 files changed, 6 insertions(+)
 
-
-Suraj Kandpal (3):
-  drm/xe: Derive the initial FB stolen offset from its GGTT PTE
-  drm/i915/dp: Don't fail the handover commit over eDP joiner pipes
-  drm/i915/dp: Recompute after the handover kept the firmware eDP mode
-
- drivers/gpu/drm/i915/display/intel_display.c  |  4 ++
- .../drm/i915/display/intel_display_types.h    |  1 +
- drivers/gpu/drm/i915/display/intel_dp.c       | 53 +++++++++++++++++++
- drivers/gpu/drm/xe/display/xe_initial_plane.c | 27 +++++++++-
- 4 files changed, 83 insertions(+), 2 deletions(-)
-
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 91dd9d3c9f35..c4ed24030f3e 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -6632,6 +6632,10 @@ int intel_atomic_check(struct drm_device *dev,
+ 		if (new_crtc_state->inherited != old_crtc_state->inherited)
+ 			new_crtc_state->uapi.mode_changed = true;
+ 
++		/* hw isn't running the requested mode, recompute for real */
++		if (old_crtc_state->fw_fixed_mode)
++			new_crtc_state->uapi.mode_changed = true;
++
+ 		if (new_crtc_state->uapi.scaling_filter !=
+ 		    old_crtc_state->uapi.scaling_filter)
+ 			new_crtc_state->uapi.mode_changed = true;
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index de1fd7e142bd..144277b2f109 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1078,6 +1078,7 @@ struct intel_crtc_state {
+ 	bool fifo_changed; /* FIFO split is changed */
+ 	bool preload_luts;
+ 	bool inherited; /* state inherited from BIOS? */
++	bool fw_fixed_mode; /* hw runs the firmware fixed mode, not the requested mode */
+ 
+ 	/* Ask the hardware to actually async flip? */
+ 	bool do_async_flip;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 1fee6a1f760a..6ff4e69a677c 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -3821,6 +3821,7 @@ static void intel_edp_handover_fixed_mode(struct intel_atomic_state *state,
+ 		    drm_mode_vrefresh(fixed_mode), fw_pipes, DRM_MODE_ARG(fw_mode));
+ 
+ 	drm_mode_copy(adjusted_mode, fw_mode);
++	crtc_state->fw_fixed_mode = true;
+ }
+ 
+ int
 -- 
 2.34.1
 
