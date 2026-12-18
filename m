@@ -2,59 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D8A606A683
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 16:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E01606A681
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 16:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZXvIyvuf
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bJc+MxOC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C7441138AA;
-	Fri, 18 Dec 2026 16:41:21 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EFBE21138AA
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 16:41:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4D33B1138AA;
+	Fri, 18 Dec 2026 16:41:47 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 095581138AA
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 16:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797612076; x=1829148076;
+ t=1797612101; x=1829148101;
  h=message-id:date:mime-version:subject:to:cc:references:
  from:in-reply-to:content-transfer-encoding;
- bh=8kpX8QiFEmqI9CLqN8sk7l+hIlSu9tmnOUrPG/JwCHY=;
- b=ZXvIyvufzV8M8nqwi1BlWjdrSC/UOubBbLpz3DGT2QahCQe7l18/ZrFp
- Tb+gWJgzyJSgKSGqhCAJ3VtvZn9HtHqGsbxEt3HbuKtPOX+yfE+jS0BxR
- STXJ0LFTYBcvFENAS1XgqSPZrp6+Rhp7+CUkRoLCO2xWAQjTEfPhp2iTr
- j2ep9NYBnS4ykI8Sb2wjxzYFEbnCZ7MD/R3FYVRAtkId4WfniJSDwdf4i
- KB4Ua5KOL+D/D0GUA6rTbJUoLjXmmON1HPR+fuMFOjPN/Ckp+fgkPhyK/
- lCetBJDwTUp3BSqQoXw9RE2KVyxz8jf6OahMDfj0IEvTvifugbGHpT64b A==;
-X-CSE-ConnectionGUID: RIPOYoOUQlOr1GIiNatXRQ==
-X-CSE-MsgGUID: jL79mvwLQr6wk3QZyr93zg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6698101"
+ bh=PBqhLNXK+zodfVS7WoZ5Jc6FKTYofsUKR+WscAwKCZ0=;
+ b=bJc+MxOCwjN8gEHs2okhaPqWqSPpjzkQ/uDPLvfEB7Lcq+8lpFtmkKjW
+ 7pS3Fi2Mb/TdInf8V6U+J87wCOHXyBJSDSO4yaf5CSIDv/Gs+T5C4GLGw
+ AHgMBXHHXsqosguXDemu5oRCy11l1Exf413VG5dm31VpxnNGANoY6JZUQ
+ h2usD0Z5uOf3znTTW59urxFLgVCgjv3mApUaxDqZa012IUR3kO+E2hUPl
+ 2JF6yybU/p0l66UZYKdj964rTpOjBfytilIrYjJB9fUR7OC21Kj2Z4BSP
+ lW1bj/w5zlIXM9SltEI9KFUiYIH+WwSNeeC68gFQ5yBqpgpIY3CoPIE8S Q==;
+X-CSE-ConnectionGUID: OnUy6s/2QNKDjwHnErzJZg==
+X-CSE-MsgGUID: R+KIRD/fRqO5M9hyjW8lvw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6783399"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6698101"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 08:41:16 -0800
-X-CSE-ConnectionGUID: j0nkKSBtSKyuwgZo17vaVQ==
-X-CSE-MsgGUID: maXjPrJvS06eKyJpAXoEWw==
+   d="scan'208";a="6783399"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 08:41:40 -0800
+X-CSE-ConnectionGUID: U6z5qgZFRHis67tJmBBfog==
+X-CSE-MsgGUID: z+5AfUDCS5G1/qy/nppIAQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19768317"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18071734"
 Received: from manusebx-mobl.ger.corp.intel.com (HELO [10.245.80.139])
  ([10.245.80.139])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 08:41:14 -0800
-Message-ID: <553a0359-f49a-4b84-8a02-4343e758d30c@linux.intel.com>
-Date: Fri, 18 Dec 2026 17:41:12 +0100
+ 18 Dec 2026 08:41:39 -0800
+Message-ID: <c6c173bd-e56f-4230-96dd-47ae061409fe@linux.intel.com>
+Date: Fri, 18 Dec 2026 17:41:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 05/12] drm/xe/pf: Provision VFs using VGPU profile
+Subject: Re: [PATCH v2 06/12] drm/xe/pf: Reconfigure VFs using VGPU profile
 To: =?UTF-8?Q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
 Cc: Michal Wajdeczko <michal.wajdeczko@intel.com>,
  Rodrigo Vivi <rodrigo.vivi@intel.com>
 References: <20261208100715.967706-1-piotr.piorkowski@intel.com>
- <20261208100715.967706-6-piotr.piorkowski@intel.com>
+ <20261208100715.967706-7-piotr.piorkowski@intel.com>
 Content-Language: en-US
 From: "Bernatowicz, Marcin" <marcin.bernatowicz@linux.intel.com>
-In-Reply-To: <20261208100715.967706-6-piotr.piorkowski@intel.com>
+In-Reply-To: <20261208100715.967706-7-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -82,341 +82,363 @@ Reviewed-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 On 12/8/2026 11:07 AM, Piórkowski, Piotr wrote:
 > From: Michal Wajdeczko <michal.wajdeczko@intel.com>
 >
-> Based on the VGPU Profile name we can find full profile definition
-> and use it to reprovision PF and VFs.
+> Add a function that replaces the current SR-IOV configuration with
+> the one from the VGPU profile: it disables already enabled VFs,
+> provisions the PF and VFs using the profile and enables as many VFs
+> as the profile defines.
 >
-> The selected profile is remembered while in the profile mode. Once
-> the VFs are unprovisioned, either after disabling them or after a
-> failed enabling, the mode changes back to the auto mode, so that VFs
-> enabled later using sriov_numvfs are fairly provisioned again.
+> The reconfiguration is rejected before disabling any VFs if the VGPU
+> profile is unknown, or if any of the VFs is assigned, as we must not
+> disable VFs that are in use. If enabling the profile fails, the VFs
+> provisioning is reverted the same way as in the case of a failed VFs
+> enabling using sriov_numvfs. The profiles are held from the initial
+> check until the profile is used, so that they can't be replaced in
+> the meantime, once replacing them will be possible.
 >
-> Only the VFs from the profile are provisioned, including their
-> execution quantum and preemption timeout, as otherwise the remaining
-> VFs would keep these values and block the fair provisioning. The GGTT
-> and VRAM sizes larger than available for all VFs are rejected upfront,
-> as they would also overflow when aligned and be treated as no
-> allocation.
+> This function will be called from the sysfs and debugfs attributes,
+> which are removed during the driver unbind with the device lock held,
+> so like lock_device_hotplug_sysfs(), restart the syscall instead of
+> waiting for the device lock to avoid a deadlock.
 >
-> v2: - kernel-doc summary update of xe_sriov_pf_unprovision_vfs() moved
->        to the "Add new provisioning mode" patch (Sashiko)
->      - set the profile mode only after successful provisioning and always
->        fall back to the auto mode on failure (Sashiko)
+> v2: - don't allow switching to the auto mode while VFs are being enabled,
+>        as it would release just provisioned VFs resources (Sashiko)
+>      - don't mix goto with scoped_guard() in xe_pci_sriov_reconfigure()
+>        (Sashiko)
+>      - comment that the locking is the same as in sriov_numvfs_store()
+>        (Sashiko)
 >
 > Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 > Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
 > Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 > ---
->   drivers/gpu/drm/xe/xe_sriov_pf_provision.c    | 194 +++++++++++++++++-
->   drivers/gpu/drm/xe/xe_sriov_pf_provision.h    |   1 +
->   .../gpu/drm/xe/xe_sriov_pf_provision_types.h  |   4 +
->   3 files changed, 194 insertions(+), 5 deletions(-)
+>   drivers/gpu/drm/xe/xe_pci_sriov.c             | 102 ++++++++++++++++++
+>   drivers/gpu/drm/xe/xe_pci_sriov.h             |   8 ++
+>   drivers/gpu/drm/xe/xe_sriov_pf_helpers.h      |  14 +++
+>   drivers/gpu/drm/xe/xe_sriov_pf_profiles.c     |  37 +++++++
+>   drivers/gpu/drm/xe/xe_sriov_pf_profiles.h     |   2 +
+>   .../gpu/drm/xe/xe_sriov_pf_profiles_types.h   |   3 +
+>   drivers/gpu/drm/xe/xe_sriov_pf_provision.c    |  22 +++-
+>   7 files changed, 184 insertions(+), 4 deletions(-)
 >
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> index 7645151b944e4..03e62f6b10500 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> @@ -3,6 +3,8 @@
->    * Copyright © 2025 Intel Corporation
+> diff --git a/drivers/gpu/drm/xe/xe_pci_sriov.c b/drivers/gpu/drm/xe/xe_pci_sriov.c
+> index b0cfa6e46d8b1..dd5dd89dfbd95 100644
+> --- a/drivers/gpu/drm/xe/xe_pci_sriov.c
+> +++ b/drivers/gpu/drm/xe/xe_pci_sriov.c
+> @@ -4,7 +4,9 @@
 >    */
 >   
-> +#include "regs/xe_gtt_defs.h"
-> +
+>   #include <linux/bitops.h>
+> +#include <linux/delay.h>
+>   #include <linux/pci.h>
+> +#include <linux/sched/signal.h>
+>   
+>   #include "regs/xe_bars.h"
 >   #include "xe_assert.h"
->   #include "xe_device.h"
->   #include "xe_gt_sriov_pf_config.h"
-> @@ -14,6 +16,7 @@
+> @@ -19,6 +21,7 @@
+>   #include "xe_sriov_pf.h"
+>   #include "xe_sriov_pf_control.h"
+>   #include "xe_sriov_pf_helpers.h"
+> +#include "xe_sriov_pf_profiles.h"
 >   #include "xe_sriov_pf_provision.h"
->   #include "xe_sriov_pf_provision_types.h"
+>   #include "xe_sriov_pf_sysfs.h"
 >   #include "xe_sriov_printk.h"
-> +#include "xe_vram.h"
->   
->   static const char *mode_to_string(enum xe_sriov_provisioning_mode mode)
->   {
-> @@ -43,6 +46,13 @@ static bool pf_custom_provisioning_mode(struct xe_device *xe)
->   	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_CUSTOM;
+> @@ -221,6 +224,41 @@ static int pf_enable_vfs(struct xe_device *xe, int num_vfs)
+>   	return ret;
 >   }
 >   
-> +static bool pf_profile_provisioning_mode(struct xe_device *xe)
+> +static int pf_enable_profile(struct xe_device *xe, const char *profile_name)
 > +{
-> +	xe_assert(xe, IS_SRIOV_PF(xe));
+> +	int name_len = strchrnul(profile_name, '\n') - profile_name;
+> +	int num_vfs, ret;
 > +
-> +	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_PROFILE;
-> +}
+> +	xe_sriov_dbg(xe, "enabling VGPU profile %.*s\n", name_len, profile_name);
 > +
->   static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
->   {
->   	struct xe_gt *gt;
-> @@ -106,6 +116,7 @@ int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
->    * @xe: the PF &xe_device
->    * @num_vfs: the number of VFs to unprovision
->    *
-> + * In the profile mode, this also changes the mode back to the auto mode.
->    * This function can only be called on PF.
->    *
->    * Return: 0 on success or a negative error code on failure.
-> @@ -120,6 +131,20 @@ int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs)
->   		return 0;
->   
->   	pf_unprovision_vfs(xe, num_vfs);
+> +	ret = pf_enable_vfs_prepare(xe);
+> +	if (ret < 0)
+> +		goto failed;
 > +
-> +	/*
-> +	 * The VGPU profile only lasts until its VFs are unprovisioned.
-> +	 * The PF EQ, PT and scheduling priority are expected to be already
-> +	 * restored to defaults by the xe_sriov_pf_reprovision_default().
-> +	 */
-> +	if (pf_profile_provisioning_mode(xe)) {
-> +		xe_sriov_dbg(xe, "mode %s changed to %s\n",
-> +			     mode_to_string(XE_SRIOV_PROVISIONING_MODE_PROFILE),
-> +			     mode_to_string(XE_SRIOV_PROVISIONING_MODE_AUTO));
-> +		xe->sriov.pf.provision.mode = XE_SRIOV_PROVISIONING_MODE_AUTO;
-> +		xe->sriov.pf.provision.profile = NULL;
-> +	}
+> +	ret = xe_sriov_pf_provision_profile(xe, profile_name);
+> +	if (ret < 0)
+> +		goto revert;
+> +	num_vfs = ret;
 > +
->   	return 0;
->   }
->   
-> @@ -178,6 +203,18 @@ static int pf_reset_provisioning(struct xe_device *xe)
->   	return pf_reprovision_default(xe);
->   }
->   
-> +static void pf_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
-> +{
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> +	ret = pf_enable_vfs_commit(xe, num_vfs);
+> +	if (ret < 0)
+> +		goto unprovision;
 > +
-> +	if (mode != xe->sriov.pf.provision.mode)
-> +		xe_sriov_dbg(xe, "mode %s changed to %s by %ps\n",
-> +			     mode_to_string(xe->sriov.pf.provision.mode),
-> +			     mode_to_string(mode), who);
-> +	xe->sriov.pf.provision.mode = mode;
-> +	xe->sriov.pf.provision.profile = NULL;
-> +}
-> +
->   static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
->   {
->   	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-> @@ -193,10 +230,7 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
->   			return err;
->   	}
->   
-> -	xe_sriov_dbg(xe, "mode %s changed to %s by %ps\n",
-> -		     mode_to_string(xe->sriov.pf.provision.mode),
-> -		     mode_to_string(mode), who);
-> -	xe->sriov.pf.provision.mode = mode;
-> +	pf_set_mode(xe, mode, who);
->   	return 0;
->   }
->   
-> @@ -212,6 +246,8 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
->    * VFs resources will be immediately released. If VFs are still enabled, such
->    * mode change is rejected.
->    *
-> + * The PROFILE mode can't be selected here, use xe_sriov_pf_provision_profile().
-> + *
->    * This function can only be called on PF.
->    *
->    * Return: 0 on success or a negative error code on failure.
-> @@ -219,6 +255,7 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
->   int xe_sriov_pf_provision_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode)
->   {
->   	xe_assert(xe, IS_SRIOV_PF(xe));
-> +	xe_assert(xe, mode != XE_SRIOV_PROVISIONING_MODE_PROFILE);
->   
->   	guard(mutex)(xe_sriov_pf_master_mutex(xe));
->   
-> @@ -276,7 +313,10 @@ int xe_sriov_pf_provision_query_modes(struct xe_device *xe, const char ***names,
->   		return -ENOMEM;
->   	pf_enum_modes(xe, array, count);
->   
-> -	active_name = mode_to_string(xe->sriov.pf.provision.mode);
-> +	xe_assert(xe, !pf_profile_provisioning_mode(xe) || xe->sriov.pf.provision.profile);
-> +	active_name = pf_profile_provisioning_mode(xe) ?
-> +		      xe->sriov.pf.provision.profile->name :
-> +		      mode_to_string(xe->sriov.pf.provision.mode);
->   
->   	*active = match_string(array, count, active_name);
->   	*names = array;
-> @@ -585,6 +625,150 @@ static u64 vram_per_tile(struct xe_tile *tile, u64 total)
->   	return div_u64(total, tcount);
->   }
->   
-> +static int pf_check_profile_sizes(struct xe_device *xe, const struct xe_vgpu_profile *profile)
-> +{
-> +	struct xe_tile *tile;
-> +	u64 vram = 0;
-> +	unsigned int id;
-> +
-> +	if (profile->vf.ggtt_size > div_u64(GUC_GGTT_TOP, profile->num_vfs))
-> +		return -E2BIG;
-> +
-> +	if (!xe_device_has_lmtt(xe))
-> +		return 0;
-> +
-> +	for_each_tile(tile, xe, id)
-> +		vram += xe_vram_region_usable_size(tile->mem.vram);
-> +	if (profile->vf.vram_size > div_u64(vram, profile->num_vfs))
-> +		return -E2BIG;
-> +
+> +	xe_sriov_info(xe, "Enabled profile %.*s with %d VF%s\n",
+> +		      name_len, profile_name, ret, str_plural(ret));
 > +	return 0;
-> +}
 > +
-> +static int pf_provision_profile(struct xe_device *xe, const struct xe_vgpu_profile *profile)
-> +{
-> +	struct xe_gt *gt;
-> +	unsigned int id;
-> +	u64 vram;
-> +	int result = 0;
-> +	int err;
-> +
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-> +	xe_sriov_dbg(xe, "provisioning %u VF%s using profile %s\n",
-> +		     profile->num_vfs, str_plural(profile->num_vfs), profile->name);
-> +
-> +	err = pf_check_profile_sizes(xe, profile);
-> +	if (err)
-> +		return err;
-> +
-> +	for_each_gt_with_type(gt, xe, id, BIT(XE_GT_TYPE_MAIN)) {
-> +		err = xe_gt_sriov_pf_config_bulk_set_ggtt_locked(gt, VFID(1), profile->num_vfs,
-> +								 profile->vf.ggtt_size);
-> +		result = result ?: err;
-> +
-> +		if (!xe_device_has_lmtt(xe))
-> +			continue;
-> +
-> +		/* the profile VRAM size is the total size, split between tiles */
-> +		vram = vram_per_tile(gt->tile, profile->vf.vram_size);
-> +		err = xe_gt_sriov_pf_config_bulk_set_lmem_locked(gt, VFID(1), profile->num_vfs,
-> +								 vram);
-> +		result = result ?: err;
-> +	}
-> +
-> +	for_each_gt(gt, xe, id) {
-> +		err = xe_gt_sriov_pf_config_bulk_set_ctxs_locked(gt, VFID(1), profile->num_vfs,
-> +								 profile->vf.num_ctxs);
-> +		result = result ?: err;
-> +		err = xe_gt_sriov_pf_config_bulk_set_dbs_locked(gt, VFID(1), profile->num_vfs,
-> +								profile->vf.num_dbs);
-> +		result = result ?: err;
-> +		err = xe_gt_sriov_pf_config_bulk_set_vfs_exec_quantum_locked(gt, VFID(1),
-> +									     profile->num_vfs,
-> +									     profile->vf.eq);
-> +		result = result ?: err;
-> +		err = xe_gt_sriov_pf_config_bulk_set_vfs_preempt_timeout_locked(gt, VFID(1),
-> +										profile->num_vfs,
-> +										profile->vf.pt);
-> +		result = result ?: err;
-> +	}
-> +
-> +	/*
-> +	 * As of today, this is the only way to change the VFs priority.
-> +	 * It also impacts the PF priority, but it is set right below.
-> +	 */
-> +	err = pf_bulk_apply_priority(xe, profile->vf.priority);
-> +	result = result ?: err;
-> +
-> +	for_each_gt(gt, xe, id) {
-> +		err = xe_gt_sriov_pf_config_set_sched_priority_locked(gt, PFID,
-> +								      profile->pf.priority);
-> +		result = result ?: err;
-> +		err = xe_gt_sriov_pf_config_set_exec_quantum_locked(gt, PFID, profile->pf.eq);
-> +		result = result ?: err;
-> +		err = xe_gt_sriov_pf_config_set_preempt_timeout_locked(gt, PFID, profile->pf.pt);
-> +		result = result ?: err;
-> +	}
-> +
-> +	if (result) {
-> +		xe_assert(xe, result < 0);
-> +		return result;
-> +	}
-> +
-> +	return profile->num_vfs;
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_provision_profile() - Provision VFs using a VGPU profile.
-> + * @xe: the PF &xe_device
-> + * @name: name of the VGPU profile to apply
-> + *
-> + * The VFs must be disabled. Any existing VFs provisioning is released and the
-> + * provisioning mode is changed to the profile mode. It is changed back to the
-> + * auto mode once VFs are unprovisioned, see xe_sriov_pf_unprovision_vfs(),
-> + * or if the provisioning using the profile fails.
-> + *
-> + * Return: number of the VFs in the profile on success,
-> + *         -EBUSY if VFs are enabled, or other negative error code on failure.
-> + */
-> +int xe_sriov_pf_provision_profile(struct xe_device *xe, const char *name)
-> +{
-> +	const struct xe_vgpu_profile *profile;
-> +	int ret;
-> +
-> +	xe_assert(xe, IS_SRIOV_PF(xe));
-> +
-> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> +
-> +	profile = xe_sriov_pf_profiles_find_locked(xe, name);
-> +	if (!profile)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * Start from a clean state, even if we are already in the auto mode,
-> +	 * as VFs could be provisioned using sysfs.
-> +	 */
-> +	ret = pf_reset_provisioning(xe);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = pf_provision_profile(xe, profile);
-> +	if (ret < 0) {
-> +		/*
-> +		 * Don't leave partially applied profile, VFs are still disabled.
-> +		 * Even if the reset fails, VFs resources are already released,
-> +		 * so switch to the auto mode anyway.
-> +		 */
-> +		pf_reset_provisioning(xe);
-> +		pf_set_mode(xe, XE_SRIOV_PROVISIONING_MODE_AUTO, __builtin_return_address(0));
-> +		return ret;
-> +	}
-> +
-> +	pf_set_mode(xe, XE_SRIOV_PROVISIONING_MODE_PROFILE, __builtin_return_address(0));
-> +	xe->sriov.pf.provision.profile = profile;
+> +unprovision:
+> +	xe_sriov_pf_reprovision_default(xe);
+> +	xe_sriov_pf_unprovision_vfs(xe, num_vfs);
+> +revert:
+> +	pf_enable_vfs_revert(xe);
+> +failed:
+> +	xe_sriov_notice(xe, "Failed to enable profile %.*s (%pe)\n",
+> +			name_len, profile_name, ERR_PTR(ret));
 > +	return ret;
 > +}
 > +
->   /**
->    * xe_sriov_pf_provision_bulk_apply_vram() - Change VRAM provisioning for all VFs.
->    * @xe: the PF &xe_device
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-> index 19af49798515f..5d59d27404542 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-> @@ -28,6 +28,7 @@ int xe_sriov_pf_provision_bulk_apply_vram(struct xe_device *xe, u64 size);
->   int xe_sriov_pf_provision_apply_vf_vram(struct xe_device *xe, unsigned int vfid, u64 size);
->   int xe_sriov_pf_provision_query_vf_vram(struct xe_device *xe, unsigned int vfid, u64 *size);
+>   static int pf_disable_vfs(struct xe_device *xe)
+>   {
+>   	struct device *dev = xe->drm.dev;
+> @@ -286,6 +324,70 @@ int xe_pci_sriov_configure(struct pci_dev *pdev, int num_vfs)
+>   		return pf_disable_vfs(xe);
+>   }
 >   
-> +int xe_sriov_pf_provision_profile(struct xe_device *xe, const char *name);
->   int xe_sriov_pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs);
->   int xe_sriov_pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs);
->   int xe_sriov_pf_reprovision_default(struct xe_device *xe);
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-> index c8882474068bd..6ea36e82fb9f4 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision_types.h
-> @@ -8,6 +8,8 @@
->   
->   #include <linux/build_bug.h>
->   
-> +struct xe_vgpu_profile;
+> +/**
+> + * xe_pci_sriov_reconfigure() - Configure SR-IOV using a VGPU profile name.
+> + * @pdev: the Xe PF &pci_dev
+> + * @profile_name: the VGPU profile name to use
+> + *
+> + * Replace any current SR-IOV configuration with the VGPU profile settings.
+> + * Any already enabled VFs will be disabled first, unless they are assigned
+> + * or the VGPU profile is unknown.
+> + *
+> + * This function is intended to be called from the sysfs or debugfs attributes,
+> + * as it may restart the syscall if the device lock is contended.
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_name)
+> +{
+> +	struct xe_device *xe = pdev_to_xe_device(pdev);
+> +	int err;
+> +
+> +	xe_assert(xe, IS_SRIOV_PF(xe));
+> +	xe_assert(xe, profile_name);
+> +
+> +	/*
+> +	 * Don't disable the VFs if we can't enable them using the profile,
+> +	 * and don't let the profile go away until we use it.
+> +	 */
+> +	err = xe_sriov_pf_profiles_hold(xe, profile_name);
+> +	if (err)
+> +		return err;
+> +
+> +	/*
+> +	 * We are called from sysfs and debugfs attributes, which are removed
+> +	 * during the driver unbind with the device lock held, and that removal
+> +	 * waits for us to complete. Like lock_device_hotplug_sysfs() does, don't
+> +	 * wait for the device lock, but restart the syscall instead.
+> +	 */
+> +	if (!device_trylock(&pdev->dev)) {
+> +		xe_sriov_pf_profiles_release(xe);
+> +		usleep_range(5000, 10000);
+> +		return restart_syscall();
+> +	}
+> +
+> +	if (pci_vfs_assigned(pdev)) {
+> +		err = -EBUSY;
+> +	} else {
+> +		/*
+> +		 * Same locking as in sriov_numvfs_store(): the device lock first,
+> +		 * then the PCI rescan/remove lock around the VFs (re)configuration.
+> +		 */
+> +		pci_lock_rescan_remove();
+> +		scoped_guard(xe_pm_runtime, xe) {
+> +			err = pf_disable_vfs(xe);
+> +			if (err)
+> +				break;
+> +			err = pf_enable_profile(xe, profile_name);
+> +		}
+> +		pci_unlock_rescan_remove();
+> +	}
+> +
+> +	device_unlock(&pdev->dev);
+> +	xe_sriov_pf_profiles_release(xe);
+> +	return err;
+> +}
 > +
 >   /**
->    * enum xe_sriov_provisioning_mode - SR-IOV provisioning mode.
->    *
-> @@ -35,6 +37,8 @@ static_assert(XE_SRIOV_PROVISIONING_MODE_AUTO == 0);
->   struct xe_sriov_pf_provision {
->   	/** @mode: selected provisioning mode. */
->   	enum xe_sriov_provisioning_mode mode;
-> +	/** @profile: VGPU profile used in the profile mode, NULL otherwise. */
-> +	const struct xe_vgpu_profile *profile;
+>    * xe_pci_sriov_get_vf_pdev() - Lookup the VF's PCI device using the VF identifier.
+>    * @pdev: the PF's &pci_dev
+> diff --git a/drivers/gpu/drm/xe/xe_pci_sriov.h b/drivers/gpu/drm/xe/xe_pci_sriov.h
+> index b9105d71dbb1e..00957f10dda0b 100644
+> --- a/drivers/gpu/drm/xe/xe_pci_sriov.h
+> +++ b/drivers/gpu/drm/xe/xe_pci_sriov.h
+> @@ -6,16 +6,24 @@
+>   #ifndef _XE_PCI_SRIOV_H_
+>   #define _XE_PCI_SRIOV_H_
+>   
+> +#include <linux/errno.h>
+> +
+>   struct pci_dev;
+>   
+>   #ifdef CONFIG_PCI_IOV
+>   int xe_pci_sriov_configure(struct pci_dev *pdev, int num_vfs);
+> +int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_name);
+>   struct pci_dev *xe_pci_sriov_get_vf_pdev(struct pci_dev *pdev, unsigned int vfid);
+>   #else
+>   static inline int xe_pci_sriov_configure(struct pci_dev *pdev, int num_vfs)
+>   {
+>   	return 0;
+>   }
+> +
+> +static inline int xe_pci_sriov_reconfigure(struct pci_dev *pdev, const char *profile_name)
+> +{
+> +	return -ENODEV;
+> +}
+>   #endif
+>   
+>   #endif
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+> index edee89cd823fa..2e563d695b1f3 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_helpers.h
+> @@ -10,6 +10,7 @@
+>   #include "xe_assert.h"
+>   #include "xe_device.h"
+>   #include "xe_device_types.h"
+> +#include "xe_pci_sriov.h"
+>   #include "xe_sriov.h"
+>   #include "xe_sriov_types.h"
+>   
+> @@ -98,6 +99,19 @@ static inline const char *xe_sriov_pf_sched_priority_unit(u32 priority)
+>   		"(?)";
+>   }
+>   
+> +/**
+> + * xe_sriov_pf_reconfigure() - Configure SR-IOV using a VGPU profile name.
+> + * @xe: the PF &xe_device
+> + * @profile_name: the VGPU profile name to use
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +static inline int xe_sriov_pf_reconfigure(struct xe_device *xe, const char *profile_name)
+> +{
+> +	xe_assert(xe, IS_SRIOV_PF(xe));
+> +	return xe_pci_sriov_reconfigure(to_pci_dev(xe->drm.dev), profile_name);
+> +}
+> +
+>   static inline struct mutex *xe_sriov_pf_master_mutex(struct xe_device *xe)
+>   {
+>   	xe_assert(xe, IS_SRIOV_PF(xe));
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> index 60df62f299bcf..7dfe28589fd11 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> @@ -91,6 +91,43 @@ static unsigned int pf_num_profiles(struct xe_device *xe)
+>   	return list_count_nodes(&xe->sriov.pf.profiles.profiles);
+>   }
+>   
+> +/**
+> + * xe_sriov_pf_profiles_hold() - Hold VGPU profiles if the profile is available.
+> + * @xe: the PF &xe_device
+> + * @name: name of the VGPU profile that must be available
+> + *
+> + * Prevent VGPU profiles from being replaced or deleted, until released by
+> + * xe_sriov_pf_profiles_release(), so the profile can be used later.
+> + *
+> + * Return: 0 on success or -EINVAL if the profile is not available.
+> + */
+> +int xe_sriov_pf_profiles_hold(struct xe_device *xe, const char *name)
+> +{
+> +	xe_assert(xe, IS_SRIOV_PF(xe));
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +
+> +	if (!find_profile(&xe->sriov.pf.profiles.profiles, name))
+> +		return -EINVAL;
+> +
+> +	xe->sriov.pf.profiles.holds++;
+> +	return 0;
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_profiles_release() - Release VGPU profiles.
+> + * @xe: the PF &xe_device
+> + *
+> + * Release VGPU profiles held by xe_sriov_pf_profiles_hold().
+> + */
+> +void xe_sriov_pf_profiles_release(struct xe_device *xe)
+> +{
+> +	xe_assert(xe, IS_SRIOV_PF(xe));
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +
+> +	xe_assert(xe, xe->sriov.pf.profiles.holds);
+> +	xe->sriov.pf.profiles.holds--;
+> +}
+> +
+>   static void pf_delete_profiles(struct xe_device *xe)
+>   {
+>   	xe_assert(xe, IS_SRIOV_PF(xe));
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
+> index 680c584f9ff4d..f917aaad93c15 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
+> @@ -13,6 +13,8 @@ struct xe_device;
+>   struct xe_vgpu_profile;
+>   
+>   int xe_sriov_pf_profiles_init(struct xe_device *xe);
+> +int xe_sriov_pf_profiles_hold(struct xe_device *xe, const char *name);
+> +void xe_sriov_pf_profiles_release(struct xe_device *xe);
+>   void xe_sriov_pf_profiles_print(struct xe_device *xe, struct drm_printer *p);
+>   
+>   size_t xe_sriov_pf_profiles_enum_locked(struct xe_device *xe, const char *names[], size_t size);
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
+> index 77cdcf85e5222..63e9ccd13ec86 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
+> @@ -68,6 +68,9 @@ struct xe_vgpu_profile {
+>   struct xe_sriov_pf_profiles {
+>   	/** @profiles: list of known VGPU profiles */
+>   	struct list_head profiles;
+> +
+> +	/** @holds: number of holds preventing @profiles from being replaced */
+> +	unsigned int holds;
 >   };
 >   
 >   #endif
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> index 03e62f6b10500..9aff4ca5401e6 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+> @@ -11,6 +11,7 @@
+>   #include "xe_gt_sriov_pf_policy.h"
+>   #include "xe_lmtt.h"
+>   #include "xe_sriov.h"
+> +#include "xe_sriov_pf.h"
+>   #include "xe_sriov_pf_helpers.h"
+>   #include "xe_sriov_pf_profiles.h"
+>   #include "xe_sriov_pf_provision.h"
+> @@ -243,8 +244,8 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
+>    * will remain allocated and will not be released upon VFs disabling.
+>    *
+>    * When changing back to AUTO mode, if VFs are not enabled, already allocated
+> - * VFs resources will be immediately released. If VFs are still enabled, such
+> - * mode change is rejected.
+> + * VFs resources will be immediately released. If VFs are still enabled, or
+> + * are being enabled, such mode change is rejected.
+>    *
+>    * The PROFILE mode can't be selected here, use xe_sriov_pf_provision_profile().
+>    *
+> @@ -254,12 +255,25 @@ static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode
+>    */
+>   int xe_sriov_pf_provision_set_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode)
+>   {
+> +	int err;
+> +
+>   	xe_assert(xe, IS_SRIOV_PF(xe));
+>   	xe_assert(xe, mode != XE_SRIOV_PROVISIONING_MODE_PROFILE);
+>   
+> -	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +	/* switching to auto releases VFs resources, don't race with VFs enabling */
+> +	if (mode == XE_SRIOV_PROVISIONING_MODE_AUTO) {
+> +		err = xe_sriov_pf_lockdown(xe);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+> +	scoped_guard(mutex, xe_sriov_pf_master_mutex(xe))
+> +		err = pf_change_mode(xe, mode, __builtin_return_address(0));
+> +
+> +	if (mode == XE_SRIOV_PROVISIONING_MODE_AUTO)
+> +		xe_sriov_pf_end_lockdown(xe);
+>   
+> -	return pf_change_mode(xe, mode, __builtin_return_address(0));
+> +	return err;
+>   }
+>   
+>   static size_t pf_enum_modes(struct xe_device *xe, const char *names[], size_t size)
