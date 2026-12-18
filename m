@@ -2,128 +2,154 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A835606A31D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 05:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6097606A31D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 05:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b8yZf/LO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TSkY+W41
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B2E810E3BD;
-	Fri, 18 Dec 2026 05:13:29 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011005.outbound.protection.outlook.com [52.101.52.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6056E10E3BD;
- Fri, 18 Dec 2026 05:13:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F9EE10F1E5;
+	Fri, 18 Dec 2026 05:19:46 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3CB9E10F1E5
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 05:19:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797571180; x=1829107180;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=HdK7XAryuk8dpSyBzl80kSNpGNs+Qn0x05l76za4bW4=;
+ b=TSkY+W41zVInBklfr4Pel4zW3BOKwtmDvW7krVCTJ+zghiB/WcA6sjYv
+ 4j2SLKGK+P9M8Kk95FPJFUwKaFWUXUQgwIFxGDDgOMTPrhwYzM2k0Gpkh
+ VdIsqTFIv3npEset1OAp0dTi4PSTxMZUy2YW/bZ5q7MSiabq5LaZ4tAQk
+ Gf9VrH/GKBbEm/FBkGC18gcgs90Mg6IrgGAkMEdMHcV8ulAWpMeCDcxX7
+ Gr2wRdBdrhFtogZi5fTUA5qBwtGVbcBAag+ydccv3vNdarNbancS5YrJy
+ 1jLcJY5Ve+Rlfr6DyAMZeSX56LFHABmAy1Hi6xPaV7zdju2nfXXb2puq9 A==;
+X-CSE-ConnectionGUID: NTMH/u2NQgiI6cWXLcdPGA==
+X-CSE-MsgGUID: lTaEVKPOT5uEIMIsQBNi5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6713025"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6713025"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 21:19:40 -0800
+X-CSE-ConnectionGUID: t+kebpDGTHKJblNvNRix/w==
+X-CSE-MsgGUID: OnMggjejRUKITXJ4j16i4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17816701"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 21:19:40 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 21:19:39 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 21:19:39 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.46) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 21:19:39 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wIcU+VV1TaAWPvHOdPWrhgJUnT+qfkXbwoAo8C+Mp/FALhMrP/ZnWCqiB2AszZZNoqHoCBMq4FDk/7C/rfD7EPJr2sU0QT/qQ3JqTDgjPK6ZaHv30WgUb2032pSGMgUJbWT8XUkrQdFaX2p6zv2PKsHYAuWN3B5mnnzjSA96e2i8BYbEctR94BCp0P9t3UMYCFLb4HFndAni7PYGQWYXW3LVY5CedvmQi7ZIp/ehqL+b8n0rvFwLV+cK1K4aGIitpcVRjQq9Ad97NePfvEuCnndzRRnJi/GqDysG3duTlc4tG5X1FuB+7YxatcC/M9p5+PIJMRdP98w+/mM+r6Tcww==
+ b=Qz3NpWH3SyAovc0iHfpTxtkwlhcSHsCvf8310smnMc0kkHoAaLp3im9VpdgJ+CAF4Pt/6MIcxBkt0ulX3o532uIB09TftjD6YclpUI6b+wTiib/tnIO6NHCKU5ZORzDKabpeGQVlxzc88WORrxfjpWZ9hFQ4MMpg25RZgXZup0U6EDWnSMoALjiGzAnlind/eNMTOive6bN/7BCCbUJG+nb9BLK3nMpAimOqBSVY7THjXliRbzHtucyhOgvGAdMqrmEwiIGOHjLRlFtEdKZnb/eU/rkbRD5ppgcsFgQDAOKo1ZiwTiAGBzDkxkaH7g13iT0/Yzs7mujnz3hC/oEzpw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0JldZJsQwcTBXf2JSLAP0iQVKCh/mQ15LMZzu1S+qn4=;
- b=rBa1NlrdtmQnidXCXLOsYMWz9o0O9Luk2wkbPNr+eeoKVMKrGFN19sF5Z9LX5Qu1O9NdN/5eVjPFny1RL7XmhlnujdnPxDuyi8CtolfwgNYu5G7ASv9t1AKPLLW7NSnWNaP7SYs7bByFHFEikSMUyx1DGFCtsGJyKZ05eE4txtDFK5GauMkAKRfat9CmLxcD3uZuL84pvs1FuKoH0YuQriKE0KsRy++B+roAUgEH0lM7UE8dqrbPJMF5/1m/LH/N2v8Vv7hjzMocj5Jg4vRanpn08AUdPLX/8RS+B4VarC+ZpbevNtW/Nm53vneXTpMeIROMzS8fHrJTBu3j6d+Oag==
+ bh=HdK7XAryuk8dpSyBzl80kSNpGNs+Qn0x05l76za4bW4=;
+ b=RtOP+CH8b8Bk9dGzhd9m9VbmA5ZF8Xzvas3J/bbgAp0Z4GQA5Y54j4b91Chctgp4vQVCDfTXXh+3xZCEc0yulb+XfeCEC82AqvVUPBBTNIO3WoU5R/5tZKyAe78/Y56+lon1/klXq7CEvnjUkEjneczsbQujGW8/Njnab8qoNi7ox9Zxo+YIbdtrYKBkPvOomzH7MPSHW/j5aDYuTiWIaCYPWsbuATxMlJvAnEfJed4OFIYTtcVxjvZdfoWDscFLk+ZtESWPcJIIRLPJsdSEB529eQdFMmEJ8BLbYl7TumBEQ3Gb51n9cPiVEqy4YhEQ+HK4MdoPGWMCfXAEi69Yqw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0JldZJsQwcTBXf2JSLAP0iQVKCh/mQ15LMZzu1S+qn4=;
- b=b8yZf/LOGJ72TX2w8qp67DPWIxAyL0AZK0gJ15y32+frqE7vI84XsgL/0D94SidfItEoCTMo96dKEPjer3gxUyb0Afe7mPisln/TuN8FiF1zCWjv9ewTYyRrLSregJNvycToJPJbNSptdsXeSoT1gT4xG9GM2Tm+qoF9djGUa3g=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA4PR12MB461082.namprd12.prod.outlook.com
- (2603:10b6:207:10f::5) by CH3PR12MB8725.namprd12.prod.outlook.com
- (2603:10b6:610:170::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 18 Dec
- 2026 05:13:18 +0000
-Received: from IA4PR12MB461082.namprd12.prod.outlook.com
- ([fe80::e271:aade:e10e:5184]) by IA4PR12MB461082.namprd12.prod.outlook.com
- ([fe80::e271:aade:e10e:5184%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 05:13:18 +0000
-Message-ID: <2bfa6039-a62b-478b-8f58-1ef783ac131c@amd.com>
-Date: Fri, 18 Dec 2026 10:42:45 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/2] gpu/buddy: find range-biased blocks in the free
- trees
-To: Matthew Auld <matthew.auld@intel.com>,
- William Palacek <William.Palacek@amd.com>, dri-devel@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org,
- Sanjay Yadav <sanjay.kumar.yadav@intel.com>,
- Joel Fernandes <joelagnelf@nvidia.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- linux-kernel@vger.kernel.org
-References: <cover.1797446027.git.William.Palacek@amd.com>
- <e9ce65ed1dd3b367419d7bd62d57d3b6c3fbda74.1797446027.git.William.Palacek@amd.com>
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DM3PPF4C5964328.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f1e) by CY5PR11MB6281.namprd11.prod.outlook.com
+ (2603:10b6:930:23::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 05:19:34 +0000
+Received: from DM3PPF4C5964328.namprd11.prod.outlook.com
+ ([fe80::c95e:8f4a:9d93:c91d]) by DM3PPF4C5964328.namprd11.prod.outlook.com
+ ([fe80::c95e:8f4a:9d93:c91d%8]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 05:19:34 +0000
+From: "Upadhyay, Tejas" <tejas.upadhyay@intel.com>
+To: "Laguna, Lukasz" <lukasz.laguna@intel.com>,
+ "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+CC: "Winiarski, Michal" <michal.winiarski@intel.com>, "Piorkowski, Piotr"
+ <piotr.piorkowski@intel.com>
+Subject: RE: [PATCH v2 7/9] drm/xe/vf: Add relay service and handle
+ PF2VF_OFFLINE_PAGE
+Thread-Topic: [PATCH v2 7/9] drm/xe/vf: Add relay service and handle
+ PF2VF_OFFLINE_PAGE
+Thread-Index: AQHdjkYk09Om4vc2IUayh0fp6/U3urdiQSsQ
+Date: Fri, 18 Dec 2026 05:19:34 +0000
+Message-ID: <DM3PPF4C59643285EF07F47E256C5EAF0C9815C2@DM3PPF4C5964328.namprd11.prod.outlook.com>
+References: <20261217164428.4126895-1-lukasz.laguna@intel.com>
+ <20261217164428.4126895-8-lukasz.laguna@intel.com>
+In-Reply-To: <20261217164428.4126895-8-lukasz.laguna@intel.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: Arunpravin Paneer Selvam <arunpravin.paneerselvam@amd.com>
-In-Reply-To: <e9ce65ed1dd3b367419d7bd62d57d3b6c3fbda74.1797446027.git.William.Palacek@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0095.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d4::16) To IA4PR12MB461082.namprd12.prod.outlook.com
- (2603:10b6:207:10f::5)
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM3PPF4C5964328:EE_|CY5PR11MB6281:EE_
+x-ms-office365-filtering-correlation-id: e84dff9e-c182-43e1-a7ad-08df5cc680f9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|376014|366016|18002099003|22082099003|38070700021|10067099003|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261022113327099003|261021123027099003|261026140227099003|261021121427099003|261009223027099003|261009221227099003|6133799003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info: 5ytWaH0asO+b9IUDcw/2y6piYH/ep1ipCj7Wthxeyg6hriq2Exuhsuxtjt0XF+YpISW59N6IajuoPAuLM/EF+C/ej0kWnxqhZhsnPq45mEKAyOWS14G2JYbhD22ay+OlhbKT9ACGK5maGhkg4VxWNQqURisWAEqZMQetm8ji1BmxCsWAdYI5UiUgI+jHjtuskv27NO6EPD9cdJ7OCjEdI7aciyhCXP2Q7X7DAjXI3yzhD+QnsX3r5QsUKtG6hj0sEGqLCqGMYO6omO+0AwkswMXBZ50ogfhiEZy99YFhE0YyaEd3XZNunscmkUBVsP0zsC/fqNGMBdG9S04TvujkcGwePq4aZLXduvDTOSHFdZ0jJMjqiaGZjhGFiCCvw1v+PSxvVuRYhSwZtiXxpbPX2JrkO7O0k8T6A+qmEeWuWPjZ4hpeGixGjQ4NlRkgXcQaCP5Np35njfd9ZLuuKpvFauOzIXK4a+R2N8ypDumrbXpsPCreKqBNEPa/gGxKmcfZPNRnPtG8zQ/XS0xb+2QJL5SHgywxgoEb9bxFRSEcP4NOW7VpaOQgoBThYdkRzNKOpesyklvQr29rZvgdtE5ZXggh7YsDYIpB0QbHZPt5Rp4Utt2CsIkNkAY0ZMmX+mfavPRb85unW0EUQTU0DppUsMB+LmhgO1kGN1/1JH4qxbNunTSxKfRx64lJpVuDTEnyOrv00QRVW6wywnluHa92wJNelWMHz5USqT7uftESF1E=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM3PPF4C5964328.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(18002099003)(22082099003)(38070700021)(10067099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261022113327099003)(261021123027099003)(261026140227099003)(261021121427099003)(261009223027099003)(261009221227099003)(6133799003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?Ava3bP8wbvhQ2wOp688jrU3Rd807JEOXQXy4rPBOSkjpowB9ZnDCZ65zDX?=
+ =?iso-8859-1?Q?NVzMaQxhYCF7RE6/LQ8R6K72wFG99wRJEC5g7JRFYgISJmiQgWk+qUn2s1?=
+ =?iso-8859-1?Q?6QgUfDOxGaQc7uNS6D4INWNhcMPHev8XZabtWI+Gagn+EMXgxls1Igocoy?=
+ =?iso-8859-1?Q?QdgGO7b5mBJupBWi83sIEu3xcCjj263x52Kq5S/J82S+GifSayKKwu7nrs?=
+ =?iso-8859-1?Q?+SuS9J/gPDjEFubet1NS24xMrmQaEp2ihI0shQ6xTMexEP9f9eGF5nFBOs?=
+ =?iso-8859-1?Q?1PWBEnxdNcCI6zRCH42PaY56Vim/1X8/TyKkolPVdGGcNyOaePgCC7RbHa?=
+ =?iso-8859-1?Q?RQC/FzbWrhYn+x7bvYvWI1rq3rZTYLC9nrlq9l9rZtdIiTptKsRkRkkPO3?=
+ =?iso-8859-1?Q?fu3YRTD5VdBJo9uxYAcofaOazPL1oPNLGmc95QpdHHDshFTkrxbBQBXZG9?=
+ =?iso-8859-1?Q?fgLmL80+H/+rgqgfloeSxFB9APQAWBJBadtgiJGB49TpllSEBBZyXulyCh?=
+ =?iso-8859-1?Q?YkB9Xzk2lRCXVNxQiQ3c9t2UDqOnHNny59Tmu4Oy8NYhJRQCKy+tLbw1PU?=
+ =?iso-8859-1?Q?NxhjRowxTAn110eONYPsC4M+7exHva7O+v6X7zjK4pWfVgloPBolNp3X66?=
+ =?iso-8859-1?Q?45VScRjLKxfXBjiuPjmxElVQbNKbcOnWEPD30k4nfFlppFXepbK3mV6x8T?=
+ =?iso-8859-1?Q?MRESLcpGfdkBzaabkXBfOKnNFD4UsyTGHbH5AgIV5TlyAjAhRQ9ApbY4wa?=
+ =?iso-8859-1?Q?/CKhV3h3sgWngjBazXwlLFy6DvUMU9Wke/oqxbr62I3lTh7Dzeda+Efzj2?=
+ =?iso-8859-1?Q?4sNw4qn0Yet1GtisT9w/SO7USnE4Jp1cjPvOph8Xmik6NOaOwOkIzwgbSX?=
+ =?iso-8859-1?Q?aXbVncpTx07W9SA4V5kCbt12RgOUmYrrXSbPuKTrfcO8YbIjW2yB3WOD/D?=
+ =?iso-8859-1?Q?5NWf64UTxqNnuK+nNz7VXRCoTxsvx5xqinFh4vW7AID54bLre1QJ7WjBVX?=
+ =?iso-8859-1?Q?izWp2Znxk7cLuqtW7rfapfLRGvzhL480tb5J2Mc8icZfJuu4vvYi+kjZ/5?=
+ =?iso-8859-1?Q?xgAenqw7za4+T6tTOCG4u/ETsXAmNDGfjNI+ICR4XqIoOPjykCD8VtEH+B?=
+ =?iso-8859-1?Q?yXzN4kewnXIDZAGzJnjTFWGu4Do5pIMSBabGOg9lOkGM+xjQ8ns/yOSDwD?=
+ =?iso-8859-1?Q?LUzztCM4nqckw4xyMO7CFfbFAkCPX4KdcgNh9B0PY6hT/QOzixADVEt8X2?=
+ =?iso-8859-1?Q?oTQvmpMHH97H0cXJ/Bpdc3d1cMJsKLU9p67Bkk7GUWPJBIxmH0L4ROX9Im?=
+ =?iso-8859-1?Q?quEDtMn+iLwmIvnTuSrJuTvezvTZWZYRCWA1wR6B0RRUfrKUl5n0eCvPS2?=
+ =?iso-8859-1?Q?i65LQ6usOuTsgocGtt7EWcDbEni/TDvaf9UMIvmJBeLpgBjAA8YkW9zvgr?=
+ =?iso-8859-1?Q?6JUF/3c9iH873IpauJwNFyK6zFZY5EKfmBMeXBjkz7j7LxUjXokOM+ruKO?=
+ =?iso-8859-1?Q?4HZlF4XFVmeIsk1KMWvMVrKTlOKSKiII3EfMN8plE1skBQuxc/td+u/mTz?=
+ =?iso-8859-1?Q?1lEDOKvoYxc1v4atu1c+g53zk/7x3m5lUKeKx/5K9f+Mxe4oKtFuzFNjjy?=
+ =?iso-8859-1?Q?Sr+tsYWrQn5uCv8XefrrmT3dUIleTVYCcyNZKAKk284yTGkdmpJ5z6XFM/?=
+ =?iso-8859-1?Q?e/ecfdVoVOAofEaM8MSZN+zIruPk/tFN+PZT37pbA2bNRmfgYsSNUqOOrR?=
+ =?iso-8859-1?Q?mnlre7gyGTi4aFBB2k4M8a9VKZRZp6zLu0V64ZhMAZ9RqGQkt7fZ6gsgQi?=
+ =?iso-8859-1?Q?GNL+aVTZow=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB461082:EE_|CH3PR12MB8725:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4581bcdf-d1a5-4e81-b357-08df5cc5a08f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|4143699003|5023799004|11063799006|261009223027099003|56012099006|3023799007|22082099003|18002099003|261028144727099003|261102130727099003|261026140227099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: +DBctVSm7Thfl1eesR0PRHe83QgdWI6R6GqRkEMp/eYyrxDDuIIN/V6j++XRGA+rwvqs72OlvCCutgq6uYMoxDd6PyyWKwOekjEY0LcOPPkFNim6h1nevZ2JISnBf4cDZn/DW7WDwfa6p3bAqlOOIbRhWarido24ignPnEvEjxSUXAyDG+u/H8hoa9Ur2ty8QOGOjAY7acOromWGGr7STdxGI1xmOVA/szMPbC7cRc4q+ew9SOVRxj8+Qi3odrI3O/vVxKAKBmQPa1pAbq5hr1pjG5zOw/hAL15LXhJ2Wbh5aKLpng5up8SGaPYUUbVr7qpterJ4ZewzuX02+E489X1Ja+fpku4/LtLbmwNAWQ/cxJeGehLFCfBTfUWYTkK9/vskw28ojfmxtr87cIPtS+lsI1iyxfpjJtBf7I7YdzGLhlBTGS6UNrNVfmqT+r+KYpEWjBdr5aXSJbtHCcs4XfkRGAMzmkAVbXEWwcemt3n4gRZrVETdCSl0zmdsmW0RxRK5ncRUL29W2WOMueboJHedwbOJcfKTiM7x0xn2RpJa2M6VnOeZmcN+tUYtz45lY26bAPFZExbn5bygUL0tckPI1SSMIWh3koBy8AiPS+aY3m788d//+Lqz6oTit96MmCHfhwIT/ZykkHXk0IX8pO3WKToiPNPtqJZHZc3wWXE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA4PR12MB461082.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(4143699003)(5023799004)(11063799006)(261009223027099003)(56012099006)(3023799007)(22082099003)(18002099003)(261028144727099003)(261102130727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ajUvMUtOLzlnM3pBc3F1TG12NnAwaHpPZFhLWWV2KzQvSW1QR2hVc1ZHWk1T?=
- =?utf-8?B?Q0o0dXRjK0pPSkFqWDBtOEIzMmd6Mjk3ZzZNTHBEWktHenVwSEZtcHBnczNu?=
- =?utf-8?B?TjEvKytYWjhIY2piOVZDbXBBUFlSZWRCbnZWRDFLQWpJckJ2alB3T3IzeHhh?=
- =?utf-8?B?T2JpdDNrWElxWk95QzZaQjRRY2pzbDVvZDdMbW9HRlUwZWg2NXZ5a0R4eThZ?=
- =?utf-8?B?OExHaTdWMFhkSStQdUhITlVSUExJSEduaUtJS2J6NkRQTWtBNjZBV0ZvVzNQ?=
- =?utf-8?B?VXRqYXFocFNEQXRJSEM3b0M4T2J6VFo3NUMxQXI5S3RKOVJKTzBvcURGNVhM?=
- =?utf-8?B?T05IZHl3WVRnT0hHd0NZV2pPNjNWUkh3aWpMTXpRUnBmaTlWQjJhbGhneXlm?=
- =?utf-8?B?UFF5NzhXcGdYc0xMb2hnZXF2TjBhRzBZdTlrVkNQV3dLczd1bzYvdTFWMkw1?=
- =?utf-8?B?ckI0UzhhcDJjbktGc282NW8yZ2NqZGcvRW9hRFJFS2JSWmtDanlEaG54OEwv?=
- =?utf-8?B?SmdwSE9JTXJ1ZnF5djdEQTN6VDJQRDNzZCs5ZGpYbFdCNGVsWkZVSThBNFh1?=
- =?utf-8?B?Uzc0YlNjUWpUMHVjQ2IrOWtPU3lnK0ZKN2NVU2hDTzR1S202NVlNRHo0aW5K?=
- =?utf-8?B?MGVON1ZrZ1NSVmE0WkNwa0pwRG1KY24rRjZUeWxNUlpsTEwwVGNKWXFuUTE0?=
- =?utf-8?B?ZU5kdWNIRStEbVo1RHpWRzJVTVp3ZGt6eTFEdUw0K0JGUk1Nd3o0VC9neE1B?=
- =?utf-8?B?RHU0bHIzaHZ4QjFkaW84K3hnbWJURWg3V2VVNlhIaDFvbjFsQVBXKzhlUUhn?=
- =?utf-8?B?VUhwbnlkSUpEOHlOaGpybFF3NWJvTjhtSlJ3eDZidENGMGEvaTdzck05UHpn?=
- =?utf-8?B?Rlc4KzJORGplbWw2UHdLeDA1Yk5VRmxjNytVK2llc2pvenE3VVk4T0ZqVjY5?=
- =?utf-8?B?RFNTZ0NsekhVQkg0QVB1cHA2KzBzUFpEZTNRWmtHQklScGtuRTZnU1ZlUVFY?=
- =?utf-8?B?T0VvV0hUZ0pVMGJ5MzVOS25lZGtSaUR6ZzhvKysrTS96aFMwSFFRQlE5aHgx?=
- =?utf-8?B?VjdxdDBBa3JWOTNBVHlpOTZ0bW9NRUtCN0MxM3NsMW0vWGkyWW52SXFIY25O?=
- =?utf-8?B?Yk5YRUljN0JhQkpUSnZJVHZaa0kvUFUxS01FdW1LeGsyQXRIV1ZiSUhZSWcx?=
- =?utf-8?B?Z0VOc2N1dmNhVnM0UkRkN3JuVzRWRW9hR3pkMVFuMEZsUUpBL21YK1ZtVnlo?=
- =?utf-8?B?RTVPNTVMS010b1pQVzc2QWtRdHF5bnlsVVJQS255bVBMREl5dTdLNHF5cmJ3?=
- =?utf-8?B?YVFZYTUyT3VRMisrQlRSem1vM2RCMTVrZjVHdXRsUFlkNlJ5Z2pGZ0twOHNP?=
- =?utf-8?B?a1J5VHgyakcwaENnVW1qdlhaRlRTYmtQa1Z6c2UzeS9iSkEwVmZTZ0dhTUtp?=
- =?utf-8?B?ckdjQVYvcFlMUnk5YVRWKzlvSU1FNEtPa2FaTmcxMnFCZUNhTHlVclY1M2U2?=
- =?utf-8?B?SmNUUnVDYVdwaGNURnMremJqQ0gxZThzWlJxajZxUGxjditoenlhUnlTTUVF?=
- =?utf-8?B?ajF3d2VKd29zSnk3ZEoydDNuMjdIQzlxZGhwVlR5Vlo3Y25EdVpLVXRudVMw?=
- =?utf-8?B?QVNkOHEzYXU2Wm9QNHFNS2ZuT0kzMENXbGl6bER1WjVvSk5aQUpXTFpkekVu?=
- =?utf-8?B?NW9XVEpCb1RkQmI0YXNXRWI0L1pTRlZNanF2L1MwZzN5M2RNd1FJZDBMKzhs?=
- =?utf-8?B?VU90Z2NqUXkvUXUzS2JpZzJxeDZqSHhMR0ZiVXBpak8yUU5ucU5RS05kUm50?=
- =?utf-8?B?RmNabytwbVNZR3lLY0VxTkVCVlhSQUNFVXRMQjhwVXZxR21udk1FWEVMbnZJ?=
- =?utf-8?B?OXB0WnVrMGRwZTJ0U0UxbjJFL0NmSUhMWWE1ckJLcU43SlJDemZKL3lScW5E?=
- =?utf-8?B?RmY2RUJqT3ZMQUNLb1BTeDBNVkpaNnBUUWNLeTIvUWYvTWdRWWVOaWNTTFVU?=
- =?utf-8?B?MWk2SiszZitWZyt1UDdsenE0MGdaUlVoTVFQZ05xdGsrb0xrcEtscHQrbUZl?=
- =?utf-8?B?dU1sVmZGdzZvaHBjaUpMbXBieWNHYmJrZU12a0pWVi9OSHhTZXhSVTV1L3pL?=
- =?utf-8?B?Q3hjMHFBemsrU1JWWnBzYm05bzZNei9BYkUybStFdU1ZaERwOU9ZMENiZXRs?=
- =?utf-8?B?c0JUQWpXcXc0WEhUL1NqdkJoUlJqaTVkaUREQXdOeTFWQ0hkY0p2djM4T2Ju?=
- =?utf-8?B?dXJaOXZRNEZleTVGNGdaYnRTek52b0xqL1ZrUTBWNkxDcWIxdlYwNnMzUnF0?=
- =?utf-8?B?N3RtZjZRTUM3WEJEd3BwQXhuTEtleFAyVitUZDJxdVQ0T2RGNUVTdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4581bcdf-d1a5-4e81-b357-08df5cc5a08f
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB461082.namprd12.prod.outlook.com
+X-Exchange-RoutingPolicyChecked: ndSeooV1Gwl6VYVLpRqn69IBcrNOHsoyo+oxqRvncflpXIQmdA7fAse0PmgJb43dSpATBaNOo6nktDlge2ckwP4Z8osna+WmjQDjG/O0H8LLCZSPw73X2sxa/eVNhLBdX1J7edaINDvm37q6j6TRVcIZ6DdQpgn3IPLJ2wA/fb3Ub9Tanptp9Kz38HercSt+CBdjuxa8EWGCfBHZOrEOt/2EybfGrP8XfUHKprig4qmY/lCMdnnkFOZ2yRtNT7ly47NywQgLxdvXhviQYxczBdZknHZmOsrwJ6wlgaE7Vnej2T0Cc0UaMubiUO7Uwb1iZrz36xdsYaDGf0iyLUN82Q==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 05:13:18.5297 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qcUrq+2cf3M1MHy3cTh6IzWATSYXkldBdK+XEltP0LVsVGAIr1CvUKNdQwKPFfiRllYT4pHuYEHY6U+Oj5B/rg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8725
+X-MS-Exchange-CrossTenant-AuthSource: DM3PPF4C5964328.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e84dff9e-c182-43e1-a7ad-08df5cc680f9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 05:19:34.6695 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: zIUVwluKgakOnqHbHqnYsZBgwnR+9Yw7xdhifp89rr+Asq9bw0N4Bqrp4pP3Niv2XNr9rNZwvbfEsSu7ul7aJKZFbpsrRn4Ox4o/7fcgh38=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR11MB6281
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,835 +160,298 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Matthew,
 
-Could you please let me know if you have any concerns or review comments 
-on this patch?
-Since this is a customer-reported bug, we would like to include the fix 
-in the next release.
 
-Thanks,
-Arun.
-
-On 12/17/2026 1:24 AM, William Palacek wrote:
-> When memory is partitioned (NPS2/NPS4), amdgpu restricts every KFD VRAM
-> buffer, and every buffer allocated through a partition's render node, to
-> its partition's range. These allocations slow down as more of the
-> partition is freed as cleared memory.
->
-> The strict pass of __alloc_range_bias() walks the block tree and visits
-> every free block of the other class in the range, and their split
-> ancestors, before it finds space of the requested class.
->
-> Look the block up in the offset-sorted free trees instead. For each
-> order from the requested one up, find the highest free block below the
-> range end that can hold the request. As in alloc_from_freetree(), a
-> top-down request takes the highest such slot across all orders and any
-> other request the lowest order with a fit.
->
-> The clear/dirty guard changes as follows:
->
-> - A request that is not top-down first takes only blocks wholly inside
->    the range whose class suits it, then any block that fits, which may
->    straddle the range edge. subtree_block_state becomes a bitmask of the
->    states in each subtree, so the first pass skips subtrees holding no
->    block of the requested class or mixed.
->
-> - A top-down request, or any request while only one class is free, takes
->    either class at once. A top-down clear request can therefore get dirty
->    memory while cleared memory is free; amdgpu allocates VRAM top-down
->    unless the CPU needs access, and clears such memory for a cleared
->    buffer.
->
-> - Before splitting a free block of mixed class, the first pass takes
->    its highest slot of the request size holding any byte of the
->    requested class, found with a single dirty tracker lookup.
->
-> - While cleared memory is free, a clear request that is not top-down
->    first takes the highest clear block in the lowest order that has one
->    (at the requested order a mixed one also counts), using
->    subtree_block_state to skip subtrees without one.
->
-> - When the first pass finds nothing, the block now comes from the lowest
->    order with a fit, not the highest free slot in the range. Neither
->    version checks class there; in a random allocation test this gave a
->    block wholly of the other class in about 0.8% more of those
->    allocations (two runs of about 170,000).
->
-> Nothing reads subtree_max_free_order afterwards, so stop maintaining it,
-> and restore the original order in gpu_buddy_block_trim(), where the
-> block was detached early only to keep that field consistent.
->
-> Performance, KUnit on UML, mean of three runs: 4096 range allocations of
-> 64 KiB in a 1 GiB range of a 4 GiB manager holding 8192 free 64 KiB
-> blocks interleaved with allocated ones. The free blocks are cleared
-> except in the "no clear memory" lines; "top-down" sets
-> GPU_BUDDY_TOPDOWN_ALLOCATION and "normal" does not.
->
-> Time for the 4096 allocations, drm-misc-next -> v7:
->
->    dirty, normal: 405,121 us -> 219 us (-100%)
->
->    dirty, top-down: 406,113 us -> 152 us (-100%)
->
->    clear request, normal: 504 us -> 118 us (-77%)
->
->    clear request, top-down: 502 us -> 154 us (-69%)
->
->    no clear memory, dirty request: 597 us -> 178 us (-70%)
->
->    no clear memory, dirty request, top-down: 602 us -> 235 us (-61%)
->
->    no clear memory, clear request: 597 us -> 182 us (-70%)
->
->    no clear memory, clear request, top-down: 605 us -> 234 us (-61%)
->
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
-> Co-developed-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-> Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-> Signed-off-by: William Palacek <William.Palacek@amd.com>
+> -----Original Message-----
+> From: Laguna, Lukasz <lukasz.laguna@intel.com>
+> Sent: 17 December 2026 22:14
+> To: intel-xe@lists.freedesktop.org
+> Cc: Winiarski, Michal <michal.winiarski@intel.com>; Piorkowski, Piotr
+> <piotr.piorkowski@intel.com>; Upadhyay, Tejas <tejas.upadhyay@intel.com>;
+> Laguna, Lukasz <lukasz.laguna@intel.com>
+> Subject: [PATCH v2 7/9] drm/xe/vf: Add relay service and handle
+> PF2VF_OFFLINE_PAGE
+>=20
+> So far the VF rejected all relay requests sent by the PF. Add a VF servic=
+e that
+> processes them, and use it to handle PF2VF_OFFLINE_PAGE.
+>=20
+> On PF2VF_OFFLINE_PAGE, reserve the reported page and reply with the
+> retirement status: RETIRED if the page was reserved, FAILED otherwise.
+>=20
+> Reporting PENDING is not supported. The page reservation helper returns
+> success both when the page is reserved immediately and when its reservati=
+on
+> is deferred, so the caller has no way to identify the deferred case and t=
+he
+> existing flow treats both as retired. Follow the same approach on the VF.
+>=20
+> Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 > ---
->
-> Notes:
->      v7:
->      - make subtree_block_state a bitmask, so dirty range searches skip
->        subtrees without dirty or mixed blocks; fixes the case v6 made slower
->        (Arun)
->      - find the slot in a mixed block with one dirty tracker lookup (Arun)
->      - performance numbers in the commit message measured on v7
->      
->      v6:
->      - before splitting a free block of mixed class in the first pass, halve
->        it down to the request size with the dirty tracker, keeping the upper
->        half whenever it is of the requested class or mixed; v5 split toward
->        the highest offset and could hand a dirty request cleared memory and a
->        clear request dirty memory (Arun)
->      - top-down requests, and any request while only one class is free, go
->        straight to the second pass; the clear-first search runs only while
->        cleared memory is free (Arun)
->      - choose between orders as alloc_from_freetree() does: the highest slot
->        across all orders only for top-down requests, otherwise the lowest
->        order with a fit (Arun)
->      - rename rbtree_range_best_block() to rbtree_last_clear_free_block_in()
->        and lo/hi to low/high (Arun)
->      - before/after performance table in the commit message (Arun)
->      
->      v5:
->      - squash the subtree_max_free_order removal (v4 patch 2) into this
->        patch, so the lookup replaces the walk in one step (Arun)
->      
->      v4:
->      - rebased onto Sanjay's "gpu/buddy: Prune exhausted subtrees in
->        range-biased allocation" (5880b69a0b76); patch 2 drops
->        subtree_max_free_order, which nothing reads after this patch
->      - based on Arun's range guard code: a clear request without
->        GPU_BUDDY_TOPDOWN_ALLOCATION first takes the highest clear block in
->        the range (Arun)
->      - that search stops at the first match instead of scoring every clear
->        block, so rbtree_pick_best_class() goes away (Arun)
->      - drop the subtree_has_dirty augment; dirty requests step down past
->        free clear blocks instead (Arun)
->      - return -ENOSPC for start >= end instead of looking up outside the
->        range (sashiko)
->      - the strict pass always runs, as in Arun's guard code; the one-class
->        shortcut from cb0a63f0c96e is dropped (Arun)
->      
->      v3:
->      - rebased onto the merged clear/dirty guard (cb0a63f0c96e) (Arun)
->      - take Arun's free-tree lookup and drop the walk instead of narrowing it
->        (Arun)
->      - strict pass O(log n) for both classes: subtree_block_state for clear
->        requests, new subtree_has_dirty augment for dirty ones
->      - placement now matches the walk exactly, including the guard
->      
->      v2:
->      - rebased onto drm-misc-next (single free tree) (Arun)
->      - take the highest contained block, keeping top-down placement (Arun)
->
->   drivers/gpu/buddy.c       | 429 ++++++++++++++++++++++++++------------
->   include/linux/gpu_buddy.h |  29 +--
->   2 files changed, 308 insertions(+), 150 deletions(-)
->
-> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
-> index a1e9f5ebe05a..d3f67f180a04 100644
-> --- a/drivers/gpu/buddy.c
-> +++ b/drivers/gpu/buddy.c
-> @@ -58,10 +58,9 @@ static struct kmem_cache *slab_extents;
->    *   - subtree_max_alignment: largest natural alignment in the subtree,
->    *     used by aligned/range allocations to skip unsuitable subtrees in
->    *     O(log N).
-> - *   - subtree_block_state: the highest clear class (DIRTY < MIXED < CLEAR)
-> - *     of any block in the subtree, maintained as a max augment. A value of
-> - *     >= MIXED means a clear-or-mixed block exists; == CLEAR means a
-> - *     fully-clear block exists.
-> + *   - subtree_block_state: bitwise OR of each block's state (DIRTY, MIXED,
-> + *     CLEAR) across the subtree, allowing both clear and dirty searches to
-> + *     prune subtrees with no matching blocks in O(log N).
->    *
->    * Block classes
->    * -------------
-> @@ -506,9 +505,9 @@ gpu_block_cached_state(struct gpu_buddy_block *block)
->   
->   static inline void gpu_buddy_augment_compute(struct gpu_buddy_block *block)
->   {
-> -	enum gpu_block_state block_state;
->   	struct gpu_buddy_block *right;
->   	struct gpu_buddy_block *left;
-> +	unsigned int block_state;
->   	unsigned int max_align;
->   
->   	max_align = gpu_buddy_block_offset_alignment(block);
-> @@ -519,7 +518,7 @@ static inline void gpu_buddy_augment_compute(struct gpu_buddy_block *block)
->   		if (left->subtree_max_alignment > max_align)
->   			max_align = left->subtree_max_alignment;
->   
-> -		block_state = max(block_state, left->subtree_block_state);
-> +		block_state |= left->subtree_block_state;
->   	}
->   
->   	right = rb_entry_safe(block->rb.rb_right, struct gpu_buddy_block, rb);
-> @@ -527,7 +526,7 @@ static inline void gpu_buddy_augment_compute(struct gpu_buddy_block *block)
->   		if (right->subtree_max_alignment > max_align)
->   			max_align = right->subtree_max_alignment;
->   
-> -		block_state = max(block_state, right->subtree_block_state);
-> +		block_state |= right->subtree_block_state;
->   	}
->   
->   	block->subtree_max_alignment = max_align;
-> @@ -538,8 +537,8 @@ static void gpu_buddy_augment_propagate(struct rb_node *rb, struct rb_node *stop
->   {
->   	while (rb != stop) {
->   		struct gpu_buddy_block *block;
-> +		unsigned int old_block_state;
->   		unsigned int old_align;
-> -		enum gpu_block_state old_block_state;
->   
->   		block = rb_entry(rb, struct gpu_buddy_block, rb);
->   		old_align = block->subtree_max_alignment;
-> @@ -602,7 +601,6 @@ static struct gpu_buddy_block *gpu_block_alloc(struct gpu_buddy *mm,
->   	block->header = offset;
->   	block->header |= order;
->   	block->parent = parent;
-> -	block->subtree_max_free_order = GPU_BUDDY_NO_FREE_ORDER;
->   
->   	RB_CLEAR_NODE(&block->rb);
->   
-> @@ -628,20 +626,47 @@ rbtree_last_free_block(struct rb_root *root)
->   	return rbtree_get_free_block(rb_last(root));
->   }
->   
-> +/* Return the highest free block with low <= offset <= high. */
-> +static struct gpu_buddy_block *
-> +rbtree_last_free_block_in(struct rb_root *root, u64 low, u64 high)
-> +{
-> +	struct gpu_buddy_block *block, *last = NULL;
-> +	struct rb_node *node = root->rb_node;
+> v2: Clarify in the commit message why PENDING is not reported (Piotr)
+>     Add explicit IS_SRIOV_VF() check in relay_action_handler (Piotr)
+> ---
+>  drivers/gpu/drm/xe/Makefile                   |  1 +
+>  drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c | 53
+> ++++++++++++++++++  drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h |  4
+> ++
+>  drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c   | 56 +++++++++++++++++++
+>  drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h   | 16 ++++++
+>  drivers/gpu/drm/xe/xe_guc_relay.c             |  7 ++-
+>  6 files changed, 135 insertions(+), 2 deletions(-)  create mode 100644
+> drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+>  create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
+>=20
+> diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile in=
+dex
+> b669cdb4c976..a0533d1c4583 100644
+> --- a/drivers/gpu/drm/xe/Makefile
+> +++ b/drivers/gpu/drm/xe/Makefile
+> @@ -176,6 +176,7 @@ xe-$(CONFIG_UEFI_CPER) +=3D xe_cper.o \  xe-y +=3D \
+>  	xe_gt_sriov_vf.o \
+>  	xe_gt_sriov_vf_bad_pages.o \
+> +	xe_gt_sriov_vf_service.o \
+>  	xe_guc_relay.o \
+>  	xe_memirq.o \
+>  	xe_sriov.o \
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+> b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+> index 8af684caf2fa..cf8817e8ca2d 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+> @@ -138,3 +138,56 @@ void
+> xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt)
+>  		xe_gt_sriov_err(gt, "Failed to query bad pages (%pe),
+> continuing without it\n",
+>  				ERR_PTR(err));
+>  }
 > +
-> +	while (node) {
-> +		block = rbtree_get_free_block(node);
-> +		if (gpu_buddy_block_offset(block) > high) {
-> +			node = node->rb_left;
-> +		} else {
-> +			last = block;
-> +			node = node->rb_right;
-> +		}
-> +	}
-> +
-> +	return last && gpu_buddy_block_offset(last) >= low ? last : NULL;
-> +}
-> +
->   static struct gpu_buddy_block *
->   rbtree_last_clear_free_block(struct rb_root *root,
-> -			     enum gpu_block_state min_block_state)
-> +			     unsigned int state_mask)
->   {
->   	struct rb_node *node = root->rb_node;
->   	struct gpu_buddy_block *block = NULL;
->   	struct gpu_buddy_block *root_block;
->   	enum gpu_block_state target_state;
-> +	unsigned int avail;
->   
->   	root_block = rbtree_get_free_block(node);
-> -	if (!root_block || root_block->subtree_block_state < min_block_state)
-> +	if (!root_block)
-> +		return NULL;
-> +
-> +	avail = root_block->subtree_block_state & state_mask;
-> +	if (!avail)
->   		return NULL;
->   
-> -	target_state = root_block->subtree_block_state;
-> +	target_state = (avail & GPU_BLOCK_CLEAR) ? GPU_BLOCK_CLEAR :
-> +		       (avail & GPU_BLOCK_MIXED) ? GPU_BLOCK_MIXED :
-> +						   GPU_BLOCK_DIRTY;
->   
->   	while (node) {
->   		struct gpu_buddy_block *right_block;
-> @@ -650,7 +675,7 @@ rbtree_last_clear_free_block(struct rb_root *root,
->   		node_block = rbtree_get_free_block(node);
->   		right_block = rbtree_get_free_block(node->rb_right);
->   
-> -		if (right_block && right_block->subtree_block_state >= target_state) {
-> +		if (right_block && (right_block->subtree_block_state & target_state)) {
->   			node = node->rb_right;
->   			continue;
->   		}
-> @@ -666,6 +691,56 @@ rbtree_last_clear_free_block(struct rb_root *root,
->   	return block;
->   }
->   
-> +static struct gpu_buddy_block *
-> +rbtree_last_state_free_block_in(struct rb_root *root, u64 low, u64 high,
-> +				unsigned int state_mask,
-> +				unsigned int preferred)
-> +{
-> +	struct gpu_buddy_block *fallback = NULL;
-> +	struct rb_node *node = root->rb_node;
-> +	struct rb_node *prev = NULL;
-> +
-> +	while (node) {
-> +		struct gpu_buddy_block *block;
-> +		bool desc_right, desc_left;
-> +		struct rb_node *next;
-> +		bool pruned;
-> +		u64 offset;
-> +
-> +		block = rbtree_get_free_block(node);
-> +		pruned = !(block->subtree_block_state & state_mask);
-> +		offset = gpu_buddy_block_offset(block);
-> +		desc_right = !pruned && offset <= high;
-> +		desc_left = !pruned && offset >= low;
-> +
-> +		if (prev == rb_parent(node) && desc_right && node->rb_right) {
-> +			/* Visit higher offsets first. */
-> +			next = node->rb_right;
-> +		} else if (prev && prev == node->rb_left) {
-> +			next = rb_parent(node);
-> +		} else {
-> +			if (!pruned && offset >= low && offset <= high &&
-> +			    (gpu_block_cached_state(block) & state_mask)) {
-> +				if (gpu_block_cached_state(block) & preferred)
-> +					return block;
-> +				/* Use fallback only if no preferred block is found. */
-> +				fallback = block;
-> +				state_mask = preferred;
-> +			}
-> +
-> +			if (desc_left && node->rb_left)
-> +				next = node->rb_left;
-> +			else
-> +				next = rb_parent(node);
-> +		}
-> +
-> +		prev = node;
-> +		node = next;
-> +	}
-> +
-> +	return fallback;
-> +}
-> +
->   static void rbtree_insert(struct gpu_buddy *mm,
->   			  struct gpu_buddy_block *block)
->   {
-> @@ -694,8 +769,7 @@ static void rbtree_insert(struct gpu_buddy *mm,
->   		 */
->   		if (node->subtree_max_alignment < block_alignment)
->   			node->subtree_max_alignment = block_alignment;
-> -		if (node->subtree_block_state < block_state)
-> -			node->subtree_block_state = block_state;
-> +		node->subtree_block_state |= block_state;
->   
->   		if (gpu_buddy_block_offset(block) < gpu_buddy_block_offset(node))
->   			link = &parent->rb_left;
-> @@ -718,27 +792,6 @@ static void rbtree_remove(struct gpu_buddy *mm,
->   	RB_CLEAR_NODE(&block->rb);
->   }
->   
-> -static void update_subtree_max_free_order(struct gpu_buddy_block *block)
-> -{
-> -	while (block) {
-> -		s8 max_free;
-> -
-> -		if (gpu_buddy_block_is_free(block))
-> -			max_free = gpu_buddy_block_order(block);
-> -		else if (gpu_buddy_block_is_split(block))
-> -			max_free = max(block->left->subtree_max_free_order,
-> -				       block->right->subtree_max_free_order);
-> -		else
-> -			max_free = GPU_BUDDY_NO_FREE_ORDER;
-> -
-> -		if (block->subtree_max_free_order == max_free)
-> -			break;
-> -
-> -		block->subtree_max_free_order = max_free;
-> -		block = block->parent;
-> -	}
-> -}
-> -
->   static void mark_allocated(struct gpu_buddy *mm,
->   			   struct gpu_buddy_block *block)
->   {
-> @@ -751,7 +804,6 @@ static void mark_allocated(struct gpu_buddy *mm,
->   	mm->used_scoreboard[gpu_buddy_block_order(block)]++;
->   
->   	rbtree_remove(mm, block);
-> -	update_subtree_max_free_order(block);
->   }
->   
->   static void __mark_free(struct gpu_buddy *mm,
-> @@ -773,7 +825,6 @@ static void __mark_free(struct gpu_buddy *mm,
->   	mm->free_scoreboard[gpu_buddy_block_order(block)]++;
->   
->   	rbtree_insert(mm, block);
-> -	update_subtree_max_free_order(block);
->   }
->   
->   static void mark_free(struct gpu_buddy *mm,
-> @@ -893,8 +944,6 @@ int gpu_buddy_init(struct gpu_buddy *mm, u64 size, u64 chunk_size)
->   
->   	size = round_down(size, chunk_size);
->   
-> -	BUILD_BUG_ON(GPU_BUDDY_MAX_ORDER > S8_MAX);
-> -
->   	mm->size = size;
->   	mm->avail = size;
->   	mm->chunk_size = chunk_size;
-> @@ -1262,106 +1311,237 @@ static void __gpu_buddy_undo_splits(struct gpu_buddy *mm,
->   	}
->   }
->   
-> -static bool block_incompatible(struct gpu_buddy_block *block, unsigned int flags)
-> +static struct gpu_buddy_block *
-> +__alloc_range_clear_block(struct gpu_buddy *mm,
-> +			  u64 start, u64 end,
-> +			  unsigned int order,
-> +			  unsigned long flags)
-> +{
-> +	struct gpu_buddy_block *block;
-> +	unsigned int tmp;
-> +	int err;
-> +
-> +	/* Only clear, non-top-down requests benefit from class navigation. */
-> +	if (!(flags & GPU_BUDDY_CLEAR_ALLOCATION) ||
-> +	    (flags & GPU_BUDDY_TOPDOWN_ALLOCATION) ||
-> +	    !gpu_buddy_clear_avail(mm))
-> +		return NULL;
-> +
-> +	for (tmp = order; tmp <= mm->max_order; ++tmp) {
-> +		unsigned int state_mask;
-> +		u64 size;
-> +
-> +		size = mm->chunk_size << tmp;
-> +		if (size > end - start)
-> +			break;
-> +
-> +		state_mask = (tmp == order) ? (GPU_BLOCK_CLEAR | GPU_BLOCK_MIXED) :
-> +					      GPU_BLOCK_CLEAR;
-> +		block = rbtree_last_state_free_block_in(&mm->free_tree[tmp],
-> +							start, end - size,
-> +							state_mask,
-> +							GPU_BLOCK_CLEAR);
-> +		if (block)
-> +			goto split_down;
-> +	}
-> +
-> +	return NULL;
-> +
-> +split_down:
-> +	while (gpu_buddy_block_order(block) != order) {
-> +		err = split_block(mm, block);
-> +		if (unlikely(err))
-> +			goto err_undo;
-> +
-> +		block = block->right;
-> +	}
-> +
-> +	return block;
-> +
-> +err_undo:
-> +	__gpu_buddy_undo_splits(mm, block);
-> +	return ERR_PTR(err);
-> +}
-> +
-> +/*
-> + * Find the highest req_size slot in @block that holds at least one byte of
-> + * the requested state (clear or dirty). Dirty extents are maximal (adjacent
-> + * ones are merged), so the byte just below a dirty extent is clear, and one
-> + * tracker lookup is enough.
+> +/**
+> + * xe_gt_sriov_vf_bad_pages_process_request() - Handle
+> PF2VF_OFFLINE_PAGE.
+> + * @gt: the &xe_gt that received the request
+> + * @msg: the PF2VF_OFFLINE_PAGE request message
+> + * @msg_len: length of the request message (in dwords)
+> + * @response: placeholder for the response message
+> + * @resp_size: length of the response message buffer (in dwords)
+> + *
+> + * Reserve the bad page reported by the PF and reply with the page
+> +retirement
+> + * status.
+> + *
+> + * This function is for VF use only.
+> + *
+> + * Return: length of the response message or a negative error code on fa=
+ilure.
 > + */
-> +static bool
-> +block_last_state_offset(struct gpu_buddy *mm, struct gpu_buddy_block *block,
-> +			u64 req_size, unsigned long flags, u64 *out_offset)
->   {
-> -	bool needs_clear = flags & GPU_BUDDY_CLEAR_ALLOCATION;
-> +	struct gpu_dirty_extent *dirty_extent;
-> +	u64 start, end, high;
-> +
-> +	start = gpu_buddy_block_offset(block);
-> +	end = start + gpu_buddy_block_size(mm, block);
->   
-> -	if (!gpu_buddy_block_is_free(block))
-> +	/* Last dirty extent starting below the end of the block. */
-> +	dirty_extent = prev_extent(&mm->dirty, end);
-> +
-> +	if (flags & GPU_BUDDY_CLEAR_ALLOCATION)
-> +		high = (!dirty_extent || dirty_extent->end < end) ?
-> +		       end : dirty_extent->start;
-> +	else
-> +		high = dirty_extent ? min(dirty_extent->end, end) : 0;
-> +
-> +	if (high <= start)
->   		return false;
->   
-> -	return needs_clear ? !block->has_clear :
-> -			     gpu_buddy_block_is_clear(block);
-> +	*out_offset = round_down(high - 1, req_size);
-> +	return true;
->   }
->   
->   static struct gpu_buddy_block *
-> -__alloc_range_bias(struct gpu_buddy *mm,
-> -		   u64 start, u64 end,
-> -		   unsigned int order,
-> -		   unsigned long flags,
-> -		   bool fallback)
-> +__alloc_range_block(struct gpu_buddy *mm, unsigned int order,
-> +		    u64 start, u64 end, u64 req_size,
-> +		    bool fallback, unsigned long flags,
-> +		    u64 *out_offset)
->   {
-> -	u64 req_size = mm->chunk_size << order;
-> -	struct gpu_buddy_block *block;
-> -	LIST_HEAD(dfs);
-> -	int err;
-> -	int i;
-> +	struct rb_root *root = &mm->free_tree[order];
-> +	struct gpu_buddy_block *last;
-> +	struct rb_node *node;
->   
-> -	end = end - 1;
-> +	if (!fallback) {
-> +		unsigned int mask;
-> +		u64 size;
->   
-> -	/*
-> -	 * This range-constrained search hands back the highest/right-most
-> -	 * address that satisfies the request: the roots are seeded high-to-low
-> -	 * and the right (higher-address) child is descended first, making
-> -	 * top-down the default placement here.
-> -	 */
-> -	for (i = mm->n_roots - 1; i >= 0; --i)
-> -		list_add_tail(&mm->roots[i]->tmp_link, &dfs);
-> +		mask = (flags & GPU_BUDDY_CLEAR_ALLOCATION) ?
-> +		       (GPU_BLOCK_CLEAR | GPU_BLOCK_MIXED) :
-> +		       (GPU_BLOCK_DIRTY | GPU_BLOCK_MIXED);
-> +		size = mm->chunk_size << order;
->   
-> -	do {
-> -		u64 block_start;
-> -		u64 block_end;
-> +		while (end - start >= size) {
-> +			struct gpu_buddy_block *block;
->   
-> -		block = list_first_entry_or_null(&dfs,
-> -						 struct gpu_buddy_block,
-> -						 tmp_link);
-> -		if (!block)
-> +			block = rbtree_last_state_free_block_in(root, start,
-> +								end - size,
-> +								mask, mask);
-> +			if (!block)
-> +				break;
-> +			if (block_last_state_offset(mm, block, req_size,
-> +						    flags, out_offset))
-> +				return block;
-> +			end = gpu_buddy_block_offset(block);
-> +		}
-> +
-> +		return NULL;
-> +	}
-> +
-> +	last = rbtree_last_free_block_in(root, 0, end - 1);
-> +	if (!last)
-> +		return NULL;
-> +
-> +	for (node = &last->rb; node; node = rb_prev(node)) {
-> +		u64 block_offset, block_size, block_end, low, high, offset;
-> +		struct gpu_buddy_block *block;
-> +
-> +		block = rbtree_get_free_block(node);
-> +		block_offset = gpu_buddy_block_offset(block);
-> +		block_size = gpu_buddy_block_size(mm, block);
-> +		block_end = block_offset + block_size;
-> +
-> +		if (block_end <= start)
->   			break;
->   
-> -		list_del(&block->tmp_link);
-> +		/* Fallback: ignore class, take the highest aligned slot in the range. */
-> +		low = max(block_offset, start);
-> +		high = min(block_end, end);
-> +		if (high < req_size)
-> +			continue;
->   
-> -		if (block->subtree_max_free_order < (int)order)
-> +		offset = round_down(high - req_size, req_size);
-> +		if (offset < low)
->   			continue;
->   
-> -		block_start = gpu_buddy_block_offset(block);
-> -		block_end = block_start + gpu_buddy_block_size(mm, block) - 1;
-> +		*out_offset = offset;
-> +		return block;
-> +	}
->   
-> -		if (!overlaps(start, end, block_start, block_end))
-> -			continue;
-> +	return NULL;
-> +}
->   
-> -		if (block_start < start || block_end > end) {
-> -			u64 adjusted_start = max(block_start, start);
-> -			u64 adjusted_end = min(block_end, end);
-> +static struct gpu_buddy_block *
-> +__alloc_range_freetree(struct gpu_buddy *mm,
-> +		       u64 start, u64 end,
-> +		       unsigned int order,
-> +		       unsigned long flags)
-> +{
-> +	u64 req_size = mm->chunk_size << order;
-> +	struct gpu_buddy_block *preferred_block;
-> +	u64 max_offset = 0;
-> +	bool fallback;
+> +int xe_gt_sriov_vf_bad_pages_process_request(struct xe_gt *gt, const u32
+> *msg, u32 msg_len,
+> +					     u32 *response, u32 resp_size) {
+> +	struct xe_device *xe =3D gt_to_xe(gt);
+> +	u32 status;
+> +	u32 pfn;
 > +	int err;
->   
-> -			if (round_down(adjusted_end + 1, req_size) <=
-> -			    round_up(adjusted_start, req_size))
-> -				continue;
-> +	if (start >= end)
-> +		return ERR_PTR(-ENOSPC);
->   
-> -			/*
-> -			 * Strict pass: don't split a partially-overlapping free
-> -			 * block; rejecting its child would strand the split. Let
-> -			 * the fallback pass consume it (either class accepted).
-> -			 */
-> -			if (!fallback && gpu_buddy_block_is_free(block))
-> -				continue;
-> +	/*
-> +	 * A clear request avoids splitting if an exact-size block can serve
-> +	 * it; when it must split, it splits the cleanest block.
-> +	 */
-> +	preferred_block = __alloc_range_clear_block(mm, start, end,
-> +						    order, flags);
-> +	if (preferred_block)
-> +		return preferred_block;
 > +
-> +	/*
-> +	 * First take only blocks that fit inside the range and match the
-> +	 * requested class, then (fallback) any block that fits. Top-down takes
-> +	 * the highest offset over all orders.
-> +	 */
-> +	fallback = (flags & GPU_BUDDY_TOPDOWN_ALLOCATION) ||
-> +		   !(gpu_buddy_clear_avail(mm) && mm->dirty.total_dirty);
-> +	for (;;) {
-> +		unsigned int tmp;
+> +	/* this action is available from ABI 1.1 */
+> +	if (!xe_sriov_vf_is_negotiated(xe, 1, 1))
+> +		return -EACCES;
 > +
-> +		for (tmp = order; tmp <= mm->max_order; ++tmp) {
-> +			struct gpu_buddy_block *block;
-> +			u64 offset;
+> +	if (unlikely(msg_len > PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN))
+> +		return -EMSGSIZE;
+> +	if (unlikely(msg_len < PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN))
+> +		return -EPROTO;
+> +	if (unlikely(resp_size < PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN))
+> +		return -EINVAL;
 > +
-> +			block = __alloc_range_block(mm, tmp, start, end,
-> +						    req_size, fallback,
-> +						    flags, &offset);
-> +			if (block &&
-> +			    (!preferred_block || offset > max_offset)) {
-> +				preferred_block = block;
-> +				max_offset = offset;
-> +				if (!(flags & GPU_BUDDY_TOPDOWN_ALLOCATION))
-> +					break;
-> +			}
->   		}
->   
-> -		if (!fallback && block_incompatible(block, flags))
-> -			continue;
-> +		if (preferred_block || fallback)
-> +			break;
->   
-> -		/* Not pruned at @order, so this block itself is FREE */
-> -		if (contains(start, end, block_start, block_end) &&
-> -		    order == gpu_buddy_block_order(block))
-> -			return block;
-> +		fallback = true;
+> +	if
+> (unlikely(FIELD_GET(PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS,
+> msg[0])))
+> +		return -EPFNOSUPPORT;
+> +
+> +	if (unlikely(!IS_DGFX(xe)))
+> +		return -EOPNOTSUPP;
+> +
+> +	pfn =3D FIELD_GET(PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN,
+> msg[1]);
+> +
+> +	err =3D vf_reserve_bad_page(gt_to_tile(gt), pfn);
+
+Are you considering handling soft-offline and decay for VF owned pages. Fir=
+st time reported address I believe this API will offline, but when second t=
+ime same address reported or not reported based on that VF owned addresses =
+need to bring back or permanent offline. PF owned address decay worker shou=
+ld not handle it as PF is planning to forward all VF owned addresses withou=
+t checking if its already addressed or not. Are we agreeing on this?
+
+Tejas
+> +	status =3D err ? GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED :
+> +		       GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED;
+> +
+> +	response[0] =3D FIELD_PREP(GUC_HXG_MSG_0_ORIGIN,
+> GUC_HXG_ORIGIN_HOST) |
+> +		      FIELD_PREP(GUC_HXG_MSG_0_TYPE,
+> GUC_HXG_TYPE_RESPONSE_SUCCESS) |
+> +
+> FIELD_PREP(PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS, status);
+> +
+> +	return PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN;
+> +}
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+> b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+> index c62ab3e880ad..b854970a1e54 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+> @@ -6,8 +6,12 @@
+>  #ifndef _XE_GT_SRIOV_VF_BAD_PAGES_H_
+>  #define _XE_GT_SRIOV_VF_BAD_PAGES_H_
+>=20
+> +#include <linux/types.h>
+> +
+>  struct xe_gt;
+>=20
+>  void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt);
+> +int xe_gt_sriov_vf_bad_pages_process_request(struct xe_gt *gt, const u32
+> *msg, u32 msg_len,
+> +					     u32 *response, u32 resp_size);
+>=20
+>  #endif
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+> b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+> new file mode 100644
+> index 000000000000..3a10bf4e061f
+> --- /dev/null
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+> @@ -0,0 +1,56 @@
+> +// SPDX-License-Identifier: MIT
+> +/*
+> + * Copyright =C2=A9 2026 Intel Corporation
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +
+> +#include "abi/guc_relay_actions_abi.h"
+> +
+> +#include "xe_assert.h"
+> +#include "xe_device.h"
+> +#include "xe_gt_sriov_printk.h"
+> +#include "xe_gt_sriov_vf_bad_pages.h"
+> +#include "xe_gt_sriov_vf_service.h"
+> +#include "xe_sriov.h"
+> +
+> +/**
+> + * xe_gt_sriov_vf_service_process_request() - Process GT level SR-IOV
+> request message from the PF.
+> + * @gt: the &xe_gt that received the request
+> + * @msg: request message
+> + * @msg_len: length of the request message (in dwords)
+> + * @response: placeholder for the response message
+> + * @resp_size: length of the response message buffer (in dwords)
+> + *
+> + * This function processes `Relay Message`_ request from the PF.
+> + *
+> + * This function is for VF use only.
+> + *
+> + * Return: length of the response message or a negative error code on fa=
+ilure.
+> + */
+> +int xe_gt_sriov_vf_service_process_request(struct xe_gt *gt, const u32 *=
+msg,
+> u32 msg_len,
+> +					   u32 *response, u32 resp_size)
+> +{
+> +	u32 action, data __maybe_unused;
+> +	int ret;
+> +
+> +	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
+> +	xe_gt_assert(gt, msg_len >=3D GUC_HXG_MSG_MIN_LEN);
+> +	xe_gt_assert(gt, FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0]) =3D=3D
+> +GUC_HXG_TYPE_REQUEST);
+> +
+> +	action =3D FIELD_GET(GUC_HXG_REQUEST_MSG_0_ACTION, msg[0]);
+> +	data =3D FIELD_GET(GUC_HXG_REQUEST_MSG_0_DATA0, msg[0]);
+> +	xe_gt_sriov_dbg_verbose(gt, "service action %#x:%u from PF\n",
+> action,
+> +data);
+> +
+> +	switch (action) {
+> +	case GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE:
+> +		ret =3D xe_gt_sriov_vf_bad_pages_process_request(gt, msg,
+> msg_len,
+> +							       response,
+> resp_size);
+> +		break;
+> +	default:
+> +		ret =3D -EOPNOTSUPP;
+> +		break;
 > +	}
->   
-> -		if (!gpu_buddy_block_is_split(block)) {
-> -			err = split_block(mm, block);
-> -			if (unlikely(err))
-> -				goto err_undo;
-> -		}
-> +	if (!preferred_block)
-> +		return ERR_PTR(-ENOSPC);
->   
-> -		list_add(&block->left->tmp_link, &dfs);
-> -		list_add(&block->right->tmp_link, &dfs);
-> -	} while (1);
-> +	while (gpu_buddy_block_order(preferred_block) != order) {
-> +		u64 mid_offset;
 > +
-> +		err = split_block(mm, preferred_block);
-> +		if (unlikely(err))
-> +			goto err_undo;
+> +	return ret;
+> +}
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
+> b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
+> new file mode 100644
+> index 000000000000..d2a0864c234e
+> --- /dev/null
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
+> @@ -0,0 +1,16 @@
+> +/* SPDX-License-Identifier: MIT */
+> +/*
+> + * Copyright =C2=A9 2026 Intel Corporation
+> + */
 > +
-> +		mid_offset = gpu_buddy_block_offset(preferred_block) +
-> +			     (gpu_buddy_block_size(mm, preferred_block) >> 1);
-> +		if (max_offset >= mid_offset)
-> +			preferred_block = preferred_block->right;
-> +		else
-> +			preferred_block = preferred_block->left;
-> +	}
->   
-> -	return ERR_PTR(-ENOSPC);
-> +	return preferred_block;
->   
->   err_undo:
-> -	/*
-> -	 * We really don't want to leave around a bunch of split blocks, since
-> -	 * bigger is better, so make sure we merge everything back before we
-> -	 * free the allocated blocks.
-> -	 */
-> -	__gpu_buddy_undo_splits(mm, block);
-> +	__gpu_buddy_undo_splits(mm, preferred_block);
->   	return ERR_PTR(err);
->   }
->   
-> @@ -1371,18 +1551,7 @@ __gpu_buddy_alloc_range_bias(struct gpu_buddy *mm,
->   			     unsigned int order,
->   			     unsigned long flags)
->   {
-> -	struct gpu_buddy_block *block;
-> -	bool fallback;
-> -
-> -	fallback = !(gpu_buddy_clear_avail(mm) && mm->dirty.total_dirty);
-> -
-> -	block = __alloc_range_bias(mm, start, end, order,
-> -				   flags, fallback);
-> -	if (IS_ERR(block) && !fallback)
-> -		return __alloc_range_bias(mm, start, end, order,
-> -					  flags, true);
-> -
-> -	return block;
-> +	return __alloc_range_freetree(mm, start, end, order, flags);
->   }
->   
->   /* Return the highest-address free block of at least @order. */
-> @@ -1433,6 +1602,7 @@ alloc_from_freetree(struct gpu_buddy *mm,
->   		if (flags & GPU_BUDDY_CLEAR_ALLOCATION) {
->   			for (tmp = order; tmp <= mm->max_order; ++tmp) {
->   				block = rbtree_last_clear_free_block(&mm->free_tree[tmp],
-> +								     GPU_BLOCK_CLEAR |
->   								     GPU_BLOCK_MIXED);
->   				if (block)
->   					break;
-> @@ -1880,17 +2050,13 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
->   					     gpu_buddy_block_offset(block),
->   					     gpu_buddy_block_size(mm, block));
->   
-> -	/*
-> -	 * Detach the block to prevent recursively freeing this node, and to
-> -	 * keep free-order updates from propagating above it until the trim
-> -	 * is done.
-> -	 */
-> -	parent = block->parent;
-> -	block->parent = NULL;
-> -
->   	__mark_free(mm, block, was_clear ? GPU_BLOCK_CLEAR : GPU_BLOCK_DIRTY);
->   	mm->avail += gpu_buddy_block_size(mm, block);
->   
-> +	/* Prevent recursively freeing this node */
-> +	parent = block->parent;
-> +	block->parent = NULL;
+> +#ifndef _XE_GT_SRIOV_VF_SERVICE_H_
+> +#define _XE_GT_SRIOV_VF_SERVICE_H_
 > +
->   	list_add(&block->tmp_link, &dfs);
->   	err =  __alloc_range(mm, &dfs, new_start, new_size,
->   			     was_clear ? GPU_BUDDY_CLEAR_ALLOCATION : 0,
-> @@ -1909,7 +2075,6 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
->   	}
->   
->   	block->parent = parent;
-> -	update_subtree_max_free_order(parent);
->   	return err;
->   }
->   EXPORT_SYMBOL(gpu_buddy_block_trim);
-> diff --git a/include/linux/gpu_buddy.h b/include/linux/gpu_buddy.h
-> index 8037f5a0feb1..0b9f2ecf2d14 100644
-> --- a/include/linux/gpu_buddy.h
-> +++ b/include/linux/gpu_buddy.h
-> @@ -68,14 +68,14 @@
->   #define GPU_BUDDY_TRIM_DISABLE			BIT(5)
->   
->   /*
-> - * Clear/dirty state of a free block. Ordered so a numerically larger value
-> - * is "more clear" (DIRTY < MIXED < CLEAR) which lets subtree_block_state be
-> - * maintained as a simple max-augment over the per-order free tree.
-> + * Clear/dirty state of a free block. Encoded as bit flags so
-> + * subtree_block_state can be maintained as a bitwise-OR mask over
-> + * the per-order free tree.
->    */
->   enum gpu_block_state {
-> -	GPU_BLOCK_DIRTY = 0,
-> -	GPU_BLOCK_MIXED = 1,
-> -	GPU_BLOCK_CLEAR = 2,
-> +	GPU_BLOCK_DIRTY = BIT(0),
-> +	GPU_BLOCK_MIXED = BIT(1),
-> +	GPU_BLOCK_CLEAR = BIT(2),
->   };
->   
->   /**
-> @@ -137,19 +137,12 @@ struct gpu_buddy_block {
->   		struct list_head link;
->   	};
->   /* private: */
-> -	enum gpu_block_state subtree_block_state;
-> +	unsigned int subtree_block_state;
->   	unsigned int subtree_max_alignment;
->   	struct list_head tmp_link;
->   	bool has_clear;
-> -	/*
-> -	 * Largest order of any FREE block in this block's buddy subtree, or
-> -	 * GPU_BUDDY_NO_FREE_ORDER if none. Protected by the driver lock.
-> -	 */
-> -	s8 subtree_max_free_order;
->   };
->   
-> -#define GPU_BUDDY_NO_FREE_ORDER (-1)
-> -
->   /* Order-zero must be at least SZ_4K */
->   #define GPU_BUDDY_MAX_ORDER (63 - 12)
->   
-> @@ -207,10 +200,10 @@ struct gpu_buddy {
->   	struct gpu_dirty_tracker dirty;
->   	/*
->   	 * One RB-tree per order containing all free blocks (clear and
-> -	 * dirty alike).  The augment field subtree_block_state (a max over
-> -	 * the subtree of each block's state) lets clear allocations
-> -	 * find the right-most fully-clear or mixed block in O(log N).
-> -	 * Dirty free blocks coexist here but are also indexed by the
-> +	 * dirty alike).  The augment field subtree_block_state (a bitwise OR
-> +	 * of each block's state over the subtree) lets clear and dirty
-> +	 * allocations prune unsuitable subtrees in O(log N).
-> +	 * Dirty free blocks coexist here and are also indexed by the
->   	 * @dirty tracker for fast dirty allocation lookups.
->   	 */
->   	struct rb_root *free_tree;
+> +#include <linux/types.h>
+> +
+> +struct xe_gt;
+> +
+> +int xe_gt_sriov_vf_service_process_request(struct xe_gt *gt, const u32 *=
+msg,
+> u32 msg_len,
+> +					   u32 *response, u32 resp_size);
+> +
+> +#endif
+> diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c
+> b/drivers/gpu/drm/xe/xe_guc_relay.c
+> index b37f71cf4a57..a0d5e484a492 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_relay.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+> @@ -21,6 +21,7 @@
+>  #include "xe_device_types.h"
+>  #include "xe_gt_sriov_printk.h"
+>  #include "xe_gt_sriov_pf_service.h"
+> +#include "xe_gt_sriov_vf_service.h"
+>  #include "xe_guc.h"
+>  #include "xe_guc_ct.h"
+>  #include "xe_guc_hxg_helpers.h"
+> @@ -698,10 +699,12 @@ static int relay_action_handler(struct xe_guc_relay
+> *relay, u32 origin,
+>  	type =3D FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0]);
+>  	relay_assert(relay, guc_hxg_type_is_action(type));
+>=20
+> -	if (IS_SRIOV_PF(relay_to_xe(relay))) {
+> -		if (type =3D=3D GUC_HXG_TYPE_REQUEST)
+> +	if (type =3D=3D GUC_HXG_TYPE_REQUEST) {
+> +		if (IS_SRIOV_PF(relay_to_xe(relay)))
+>  			ret =3D xe_gt_sriov_pf_service_process_request(gt,
+> origin, msg, len,
+>  								     response,
+> size);
+> +		else if (IS_SRIOV_VF(relay_to_xe(relay)))
+> +			ret =3D xe_gt_sriov_vf_service_process_request(gt, msg,
+> len, response,
+> +size);
+>  		else
+>  			ret =3D -EOPNOTSUPP;
+>  	} else {
+> --
+> 2.43.0
 
