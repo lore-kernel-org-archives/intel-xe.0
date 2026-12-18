@@ -2,157 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE6B606A699
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 13:06:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9A9606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 13:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MQu9owxL
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4lPZQbd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B105B10E659;
-	Fri, 18 Dec 2026 13:06:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EAE7510E659
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 13:06:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A99C10E684;
+	Fri, 18 Dec 2026 13:14:04 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7751A10E64C
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 13:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797599209; x=1829135209;
+ t=1797599637; x=1829135637;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=YuMjgS47CW5ls8yGGrz8ti3QHepSrcWBZwOzizR4+KM=;
- b=MQu9owxL72bB6aJO8zLpcW6s/K2Uk7RXi0GNdSejsNyg54Ptqt3buYvv
- D//flg+DIXD2nUR1dX8lJxvgRawKzUavGAJabbV3LlwDfh40AB0PBQPVd
- N4FkaadFS3MANuoSPtNCXNK0SUWTAL2j6e3ifRAjAKgQoBqOaNPZ+3UVo
- EkcBPqeWqC0Zro2VfZvvvKkFKcXaVqkksof2VGobd+maBiAgxb7ALlEG5
- LZuXkjnldSUBid2LsszMzsUL014rscbjJmNz3B5+O3mk3eQnij0P/rgIZ
- dYWbR5lSd0uDq7Mfg12e/Kb0sYmO6BhuKIAjziTJas7wztPd1eIOEtHNA Q==;
-X-CSE-ConnectionGUID: 9x2oJtWQSMy3BiLEetfEOA==
-X-CSE-MsgGUID: lqec7A7jQmSG+wWgDlQu/Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6675870"
+ bh=38fqa94uiY7FZsF6lLhsCue6Qe6vNzWZgLQ4zet+6wU=;
+ b=J4lPZQbdmlXqBnypXDlmuam8YPCwoMW/EvpzBLOCfvn3YdgJflBbguya
+ Ph7IlFZv2+P2KGX1aT8wtwnaZSj9n0nS3Eo1lvPbSSTEsgg5YjbNxObSK
+ KunzCvZXXWn8eVxWp+oba5y5UlI5mqyyG1/xZxwx1IifN9B3GyUyIH6L4
+ TbyXvpbgjM/7c3o4LNGdNTBk4FmfIM9GxvmR7khnpIUYjFyYsoPyfunK3
+ 2ZSKtKCWn4AoprcYQRlAbwunYmi2wdLyRfnqOpc8uNENSqzfGTE0tKqVJ
+ hox2FnvgkLNkfglq6gOCGXjh1I9JlfncC1YobLGq8DWgQUJBM7Gw1f0gQ w==;
+X-CSE-ConnectionGUID: tDu7hg02SpO8Hw7YiPlkrg==
+X-CSE-MsgGUID: LKyE22pPSoWGBAEon+ogMg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6775439"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6675870"
+   d="scan'208";a="6775439"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 05:06:49 -0800
-X-CSE-ConnectionGUID: wPujr0YAS9yaHc4XA7WNGg==
-X-CSE-MsgGUID: DJWjBHdwS6WcZsSQvwxb0Q==
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 05:13:57 -0800
+X-CSE-ConnectionGUID: fD44xUUpToqGgvQGaxJykA==
+X-CSE-MsgGUID: i5yvcJ1WRnKD1/K0ekRSrQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17736470"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17739179"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 05:06:48 -0800
+ 18 Dec 2026 05:13:56 -0800
 Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 05:06:47 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ 15.2.2562.58; Fri, 18 Dec 2026 05:13:56 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
  FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 05:06:47 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.42) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 05:13:56 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.63) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 05:06:38 -0800
+ 15.2.2562.58; Fri, 18 Dec 2026 05:13:54 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DPkrSNv4y/Uj6NmIHU5EI6U4dqsd7v8fKEs7jtYz8Ly8uS65VA6ZhCRzk+ZwyCVOqUEx11kJTip/k1ao6iepOJ0cyHMXvdTrLpjvfzhJoea5fZUS/Zo8U5/Cw/s8qeQZK9DoC9lWfFZvQNehEaIZ16iNoSPKJSqSTcKH8fxuhdtlgfUceVeXIOOlRFeQxM4BTScB+FjA41OYjV925ZfKRAw4YBKjZGq1QOO9Olw1mKkzS1Zp17u7DABb3PtKNBjVS9/Yh+7MCGDpKu9gSAigU3pL4OcbG71eCwqu7J2OE5NekDKk+Bbcwoly1PLGFRsMRkw/8GdjAKcZQVlTA+/uqg==
+ b=SWSvmYfZZadJTtJwieEV9hNIZ93OG1IPXDJeaIFxc3CxKjX4Ce5JJhaHAVM7J0ogI73bQu2tvYTYmAnZDyd0Eph3l9xSRZpqANDZRMnv2Hq26c+B8Ju2PDsjyb6NeR98/4bUCbcpTmdh/xVO/Bw1ahAf1L1nik2TRjVSjpJmDlOooIl4pw6kjuRGxelU+lKIYZimO0T3IsgjipxtHZY0U7It9oVS2F2WM648vZvo3Qx0Ka8pnzTZQFc0njm8Y5jtlC4z5W1gFhh6N0fAnwWVgA9K0IKs8Bi6SOwATYvf8feQj6+BMTgFwC004F/6mxTt73GKlKFMkFMdIO0g9A4Dqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YuMjgS47CW5ls8yGGrz8ti3QHepSrcWBZwOzizR4+KM=;
- b=estsmkSvU8lmWhLc3Hqhjm7dw7ecTUehXhc50YqfnGYaijcZ9ZBXMHjOIo3v4lYpKmqhT71iTj7HR78z9Vfvy2x17P2Sr+EuMZn28wPWlkDy7how3rkW2MV6dvulgA9KIDleiT7a5DLpCD33VU0oruG4dKBvh4KEqs3e9PkLqjlwW+wJWHx4h2NVwyHkBgb6BNNiu4lIHrAOb0ekKI3U68Uz2J/NfXiOpclOx1rJ7r8M/QUlH1HleeFxSomhOiCLowAlqc0BB9I5VmVTegLpMxnzMdoKoooUiH6O5vH9uyE6IwbkaFVHtdLjcjvtn3dQ/ag+RoP6ryZu/y7T0zN5vg==
+ bh=38fqa94uiY7FZsF6lLhsCue6Qe6vNzWZgLQ4zet+6wU=;
+ b=Lu9cGB+DgFL8y9sOgLx9YONKxz33tAYib9PHU4y2jj1c38NopvKca6ku1EngAJqqCYGcjbprRL4T8QY3OANtg4pXSU9j2Cl6oa/UX+gp2aGIqIxSQ6I32+POh7IsbchiLUuG78jXv1e5am9tSzJeMLW9xzzStlc/MXQ5WffWDE5oSMBewMNELHryKmJ8qAiDZpXo2bC2qLWzOgd7vNgkgboiWPHsze5fgXGUGRnsadhoYE6/4M+dX/TfxjhPEYwuEfBNMdy6yrVecCfxbsctoqMZBosfwTlaVDFo859KAQ55uN7kzwQ6QAmSqpR+4i+Kqk0sBNBK5wh2QnNJsz/Z0w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by FT1PR11MB268872.namprd11.prod.outlook.com (2603:10b6:170:3c::12)
+ by CH3PR11MB8343.namprd11.prod.outlook.com (2603:10b6:610:180::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 13:06:28 +0000
+ 2026 13:13:51 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%7]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 13:06:27 +0000
-Date: Fri, 18 Dec 2026 14:06:22 +0100
+ 13:13:51 +0000
+Date: Fri, 18 Dec 2026 14:13:46 +0100
 From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 To: Lukasz Laguna <lukasz.laguna@intel.com>
 CC: <intel-xe@lists.freedesktop.org>, <michal.winiarski@intel.com>,
  <tejas.upadhyay@intel.com>
-Subject: Re: [PATCH v2 4/9] drm/xe/vf: Query and reserve bad LMEM pages at init
-Message-ID: <20261218130622.drydskkmuqixcm7i@intel.com>
+Subject: Re: [PATCH v2 5/9] drm/xe/guc: Add PF2VF_OFFLINE_PAGE relay action
+ definitions
+Message-ID: <20261218131346.rw4kzr3jdgubou5v@intel.com>
 References: <20261217164428.4126895-1-lukasz.laguna@intel.com>
- <20261217164428.4126895-5-lukasz.laguna@intel.com>
+ <20261217164428.4126895-6-lukasz.laguna@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217164428.4126895-5-lukasz.laguna@intel.com>
-X-ClientProxiedBy: TL2P290CA0013.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:2::7)
- To PH8PR11MB8039.namprd11.prod.outlook.com
+In-Reply-To: <20261217164428.4126895-6-lukasz.laguna@intel.com>
+X-ClientProxiedBy: TLZP290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::10) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|FT1PR11MB268872:EE_
-X-MS-Office365-Filtering-Correlation-Id: d02f5109-bfab-48fd-f54a-08df5d07b9f6
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|CH3PR11MB8343:EE_
+X-MS-Office365-Filtering-Correlation-Id: 591358e3-8082-4637-6eb7-08df5d08c273
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261102123227099003|261022113327099003|261022105027099003|261009221227099003|261021121427099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: CfYG2djSFDlEU5RXGo/y6EOe5DmQfsrHOa5NkYAzGpH/Hr3I31F/yyyJFR6moHpXl011UEOj82B/0/vIFJN7v+6y4P60ftEAsWLZ1WCLOoT5ao1uUfoeNS9QuimrGMNz3+e8eAArHhuDMGS4UzILrcbFeO6i11+zzVPIhVJLF4ZZKZI3kiqmaV+7FVvevY3a69tGXyRX+tVJMg7cbgT/Sb5TwSEI12oxG7vQTU3KpsAV6k+RDcSDhdIXz0Vrr52ua1a+SE+GmZcbHlKrle9ik/STMPJwvNEP7Ie+oORTMB2hFVocrHEOoHbadHjhbNG9IjzgM6/PUBZ8qU1l4pnKvylh+QYtF9XEu/YE+uVTCAEK69HM95mH946DArv5FFdHALSylyfJ0doKg5dBx5w5fNMe//H6K5SY0HKATr+u+ZImFCvenhklTA/M1R746s/FluBZGx8W4m/FzguUsFm+F05HF+LhBqLN2P7w1WHTV3kcHkoS7+ccT5Ft0lVknBopt8C3rA98sS892rZ5Nq//wX8YBBfD+8/DnRyH0QiLQKNIkHFxbxR1UFcmiS/GEYgy+K4LG6IiSt69s9hGYUW0L/NilzJiggiuqaBnF/ZvisxUppTD9+WeB8sUAuiPE54rQkRlf3GjSYhmwTFMRl//du7MpQFcBoGMUspAL/8CDBE=
+ ARA:13230040|376014|1800799024|23010399003|366016|11063799006|56012099006|4143699003|6133799003|18002099003|22082099003|261026121527099003|261022105027099003|261026140227099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: LYsvmc2pPtzoN69MsrBNLlGyUqsp9i7P+7yrsUWunXWb7MJd+D1pUzWJrI0YImKebqK/2lgGYKWOntMP7o4Ebn+KmWLRS5hSaOZYxdl9eHhMt+fD3WFnJ8CtwRVz9Zj60brr22KtCLQ0/nUiqy01gEknnwEV77pf/YY3BpG2w18AtQzXTUiZ7sNIHARObt8x2MLLJD/2BKZUguYF529XwDpq4ScJ63N3v8F68R6F5gkXE8Iyq4CoPMnhA3Z1sRnSFSQmhtbwrdCuA8qm2D5AR2oQ2AmzWDWPhtianfb5dooLUEBqp5BuAFuCC7m1BMWKO3pwRvTHbyuJSSIixLcywIkDE/wg21/PuzAa07f5Chfdb816T6etDMruc3Y+oaOTTHFwdbR5X4zKdsrWUhW4UsEqsq+vu1vijdtsv3ZlVcjfrO/OoUezPELbgq3diFUWiKxGp761frJHMQRI05c/iuQ8qSE2skqQuorpdv/iU7J6vUZxIgjRfdKo9UEwqvRVMGy26B/nvbPlq8XxC5QGd/NjqYLYbrgImhAqPO1zGjPbtOVnMxk8joWg8NR4J1MPw6vIGoEXM0v0Q5v4KD+XReSaq8OLthGoPPeWgGJdqa5ZJpb9S+2WYonaEJEsf6nA8s4xO3xJEzIA/SjPGovlDzQdzj/q1HIpAqk9YcEXOZQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261022113327099003)(261022105027099003)(261009221227099003)(261021121427099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(11063799006)(4143699003)(56012099006);
+ SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(4143699003)(6133799003)(18002099003)(22082099003)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dkZ2T0tnR0ZUQ0d3OTMybDlXOThNbk93U3RCU090NStia2NIa2RHMWs2ZEVQ?=
- =?utf-8?B?Nit4QjRRbU9ROFBEZWNlTXpvbnNZeWdwUW1yOXhqMGdiWUcvWlk1TEZLNmNC?=
- =?utf-8?B?M3BjQmZUT1NMWnkvMVNYbWlwWnhzdmpMcUU4T3g3Z1dpaUl1ZjhSeTRlUnZE?=
- =?utf-8?B?elE0bkZiQzI2SlAxYmc5eHFOc210ZktWRXpTWjZOays2ckl1UmVuOTFIdFRJ?=
- =?utf-8?B?ZU0yaWgxeHR6a3lSeWttbGM0TTZZU0ZIZzFQUVhBLzE0YWt1K1l2TFZUWmJK?=
- =?utf-8?B?Sy92dEk0MU1QTXFvWE55VnY4dS82QmZpaENpbjFhdHhpalhITWFtc2p1RjZ3?=
- =?utf-8?B?Z09iUlQxeDFPcHRqai9JaE05dG9TYXhEYlZzRUdRUzNkSUlhVkJvNUpNa3pp?=
- =?utf-8?B?RzV5anV5eWdrN1E0Y0Yvc1JuSVFtZ2dDTGJNYUcvMWgycFQ5ZWhLdk40b01u?=
- =?utf-8?B?eG9xS3lVS3FYeUVUdERGRCtUUjFyL3JIVnNyWm5qQlN3VE5ZMWdYNFVBc3l3?=
- =?utf-8?B?eHB1aGxTcnlQMW9keThPa3k4S2N5SjgxQlhDUkNESCsrdVJ4SjhWbTNsdk41?=
- =?utf-8?B?eDUyVXhrZzl6Sy9vdGVzNGQzRTFURDlFbWtScE5hUVozdTJPRm5ucHRPaXhv?=
- =?utf-8?B?TGNSaFM1K3ZKRUFNU3BTR3d5RWpVcjhtMkNXT0FyWW9ENGM5L3RMekJlT1BM?=
- =?utf-8?B?TS84SlhmK2hUbytqY0FUVnFHbTlQaTByUWFrMkZxUkRrTHNLS212ekFYRXVy?=
- =?utf-8?B?UVFiMlFIdGpBYkdSbWtONzQ3ZU1PQmZ3UlhxeWZKMmRxUmhtZmt0WkN0QUx5?=
- =?utf-8?B?eHg4VlI0endYcSs4bnNrU0JrME00bTZ5ZklOTkJHZjlqL1BCOGVNVTVlRWk4?=
- =?utf-8?B?M2lBdXRJY1BzZmEveVRITk42ZmVsRU1XUFhWaFdndUN1WDRrSUJTNThEZDd6?=
- =?utf-8?B?VGRpWUVDd3FlZEpoUHpVR0lZYUJTbmVxOWZCR3I4aEUzUGhuMmJOV3dZWDBu?=
- =?utf-8?B?a0pvb0ZsQzdsQi8ybUpNRWR0N2FnZmFnMVo0SXJWa0hoaUFyTisrYkM4UUg5?=
- =?utf-8?B?aXJsY1VoQ083d3NaOGN6SUJha0pvVTZyUmxqeXNXa0tSVzhLamxQNU5sUVZi?=
- =?utf-8?B?MTdDaUxIWkVPeVlySWVFdlFaN29aSmlBMGIvazRoOXhVVnRlK2xBKzREU2gx?=
- =?utf-8?B?TGVSK0VneGY5QjBMeTRtTEFjME9QZGE1MzJscEdHcS9DbTFZRFk4b2FEYTNi?=
- =?utf-8?B?MjdqalMzSGhJS2YyK2hDNEpOcHo1M3dwNEJNQWVwTU0xalBWZmxhS3pBeEpC?=
- =?utf-8?B?amhDaFMxeCtmck5CT1lZUFpzWkJPQUNLRWc5QWhiUjBzejI3eUZ6RWY5UXUx?=
- =?utf-8?B?R3BLblNqcTZwMzkzcXRlSDZraStKb21POUU2M2VJR3pwYm0yUFc2KzhlNmtr?=
- =?utf-8?B?dU9hVmZWRTZqSFVUY0dxcm5FcUFsTm5JOUVDaFRzcHZwS2hTZ09HNFdkcGtJ?=
- =?utf-8?B?Y3BvdkUvQldoMFl3VDZoZFpDNmRLb29XSXQ3UDZvTFBLTGx0Nit5Uis2WlpU?=
- =?utf-8?B?UzRRYm9sVk9QRXY2R2QwcjBSQmZJazlEbWMyZU1FVGdvOXI3RHQ5UmE3MnNs?=
- =?utf-8?B?ak9CQklvMGl3b2xYREN0Sk9uWEw2MEQ3eHRvV2dLa1plbUYvUkREVThwZ0Ra?=
- =?utf-8?B?d1FlZklyTHBxbG00alA1Y3Z6Vk80QmtKcTRVOE1EY0hTTWZCT2NubmsxRk1S?=
- =?utf-8?B?ZjA2UHZ5bW83YXFpV29lbEY0amFRRnZUaWZZMUJ4TXZ5R3RHZDhjL0NzYzcv?=
- =?utf-8?B?aFdQaVA1REx0dVphOCt5bGF0OWh4WS9JVU1ia2xBbTJtY1RPVS81SmVQemhS?=
- =?utf-8?B?d2RXZ0t4bUtZWldKL1owVHRpUGRVVDcwZGNjOHlaNW9KQmdKQVp5M055RkJJ?=
- =?utf-8?B?K0VRZXdGelBaUEVBekxHcEcwY3BIdGJxUjRpZFlUdkZKcjVKcjU1UUVyMmVk?=
- =?utf-8?B?MVBGbmtHRnRHbmM5bjFwbWYwa2hhcHlDM0pvcTFVajh0UXMyakNuSk5aajhM?=
- =?utf-8?B?S01IL0FMYTkxR1hXUnpYL2VPYWU3Z3FNSHV2TGNBS2h3bGhWbWZMNWRnWHBC?=
- =?utf-8?B?M1NRTEdGZHU4OWVPcTd4OG15OHUyRVpUOUpDSjhXVmk0dFYzdDhFMGk5TXlG?=
- =?utf-8?B?Q1IwQjlSdU9XYlBHOGVzVXFsNkxUMWlDL0ZKNmhKMldUVWJxRGxja3NtUzhP?=
- =?utf-8?B?Kyt0QWZYbnBMNnl1ZkxHV1pweTFMNWJwdkoxc1pEajYyNytpRjlURnBnS0Vs?=
- =?utf-8?B?eHRBQ2xHT3U0WjJPQWdaWXZqNGZkNjVOcHRHR3RTaFJ2TTIvaU1wTnl2M3BL?=
- =?utf-8?Q?pzmwL+/1rIKzlGiQ=3D?=
-X-Exchange-RoutingPolicyChecked: kXfpNn9Wqjc6Vt4+B8mI1cJjmmLnfo/LXFVXpMAVofI85LX09nTtyBjZtHUjpPcZlZPhLDexVsXW4VTW04n7shZYioyubenYPCKC9K3xfvRdAKEmIa6Xr3MRcr0JEEqhxnohwjeHv4PMLmiedckYBUdxx+Is4dy2gz8BFVtM+TQp2nWxDVhbpot+opYlE6DG6KmSKHwwvcxBJzYtIoBdjKU7xud8EK6T+Bxym/njQuAi4JWFE5xI0Jf05kiKunRcIfDiWllqeE7r12DyLvjGN67upOhyMo+zWmzcw4z91xg2zOYDOxx+LQfVIndVSut/ipFPx2eG5OD2scAVLIiyJg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: d02f5109-bfab-48fd-f54a-08df5d07b9f6
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WVBoWTJ1c0hvQWc1aElMMnU4L0c5RnF3QVh5NVkxSDlmN05SSVRsdTdORlNx?=
+ =?utf-8?B?aXgvYmNGWm1hSnJaNFFjRS9QeXRHWEc5Z0xWN3M5bjVXRXhzUTlBQUg0bklk?=
+ =?utf-8?B?dXR4Q05YbGF5ckFYb2NBWFJIVDJVV2N0WEk2dk8yRSthQUcreGNsQ3R3Y3lv?=
+ =?utf-8?B?amxHK01vdkxZd0JQQitHeWVsZHN4RU8wcFM4QUo3bG9QRnVWVmRSbm0zaVhI?=
+ =?utf-8?B?OW1DbFZVb0xTNFUzUnBlTzNyUWZpM1JUYVhIMEEwcnVlRmVHbHRQamNJRTcx?=
+ =?utf-8?B?bnpQTUhBSHlZMzF2b0VHVmhsSDNHYWhlNlN5NDZuSi9aL0hVRHdNWnVJNjhF?=
+ =?utf-8?B?aXNpWjFhMFpIbGs3ak1GNWtyOEpUdFlKUUxhTHJsblpMWjBUTFQvVVNsRVk0?=
+ =?utf-8?B?Y1AxYW8yMHBIaThCaWlseHUvNVRWWHZSdDMxRURrZ09vT25yQkloK3ROQjJX?=
+ =?utf-8?B?eGN3UEdNYWY2SW0wNWhuUzkxV1BaY0d0TTN2NTVheG8vdXFHTWw1QXdPQjJm?=
+ =?utf-8?B?MWIyZWQ1TU5VMDlNWXFLYjd3Sk9oWFpNUERjNFFsN1BJNitaNE0rNFVYakFQ?=
+ =?utf-8?B?RkxDakxOaWxpOE1QRjRrQTJ4WnJhU3N2Zkh6ZVZaVmNPTGNUeGx2dnJUR1ow?=
+ =?utf-8?B?RC9kMVZTNlhLWkNoaVNzelNldDFGaGtoMCt6STJybGsyTFFuUU1vZktuNWtN?=
+ =?utf-8?B?SVhsSzd4TitlL0lydUFORTV6UkVhb3hoVTNVM0E3Q1hUcU50bENpeHFoenRT?=
+ =?utf-8?B?SmhXbEdLNFM0Yk13UkFKcXRaNVhXWlVIYThCWjBXTmlUYVFBT0w4Z3pMc2xY?=
+ =?utf-8?B?UmxtcUlLV1lteVVDRlE5TGswZUJnZEw3dVpBMmRKcEJvdzFVVWQvN2hHUlM3?=
+ =?utf-8?B?bFptNExhRm50RDVmTTRFQWlINGVqVG1NNzR5aDdEZ3p2TUdTR3VUbVNidkVp?=
+ =?utf-8?B?RFEzR2hsNUhpYXNTSzgwUGxLTzFDZmwrZUhQV011d1lHUWZQSVk4VGMvQlpi?=
+ =?utf-8?B?dFJEdEl0bFJ4bDJ1UXUrSmJZYjlxaXcrUHVuZ0VIRDZ5dE5MNGVWQXFYT1JG?=
+ =?utf-8?B?TUt6azRiUVdMVVFic21QNDVyY1FSa004dG5UYkxoUTBuNXpLRnNSbWZFMVdy?=
+ =?utf-8?B?Nkl4R0p4ZVJidUJ6UHlXTDFnZGRoSmZoWVE1ZXVIMTdlUTdBWndVY0U1TllU?=
+ =?utf-8?B?MERZV0xjWGQ2azZSbXdJdjRrNnBOR3o2cEpoRjJ1TmZ1eFdDRmtnSzk5MUxW?=
+ =?utf-8?B?bmFOekpiNnZvdUNpeEI4SllrcTRrek9tQzlMYWo0K2pqTmk4MzdLOGp0Y1dF?=
+ =?utf-8?B?N0JPWHZmVTc2aUREcWZ4TFN0dTdtVmRldEtSUUFlMEMvVkJvS29OTjR4ZnZa?=
+ =?utf-8?B?OGM4ZGttWHZBZUdqMWJ0aFhPZjRXVXNQT0lQSUlTWFY3cHFaRm01aG55SmFS?=
+ =?utf-8?B?ZzBjUm92TmdHajZMYWlXdkRUUXE5Mkc5TEZqQ3JVMU1tYnU0ckRpTlhLUHJi?=
+ =?utf-8?B?WGxPQ3BBVk9rWDVpaXpTQzBRZWRPdFdLSTRRc1VyclR2R2ZvNDZQTjZtbUZL?=
+ =?utf-8?B?eWp0aVByRlF2QXUvK2YrSUFHUWkwdE9JaGVGK0k1MWlGUjJvTkxtWHlQdGlP?=
+ =?utf-8?B?R1dhQ2FSNnJxYk1ZRlZDUUNpaEJJOHBrQkxNRmZMSFdjODBUNWYzWTcyZVJt?=
+ =?utf-8?B?M0VOQ29CaWtZZUxGTkJhMFVyNFNOYVA5dWlISTJrMU9SaThVbGI4ZThDaDV6?=
+ =?utf-8?B?WmJqa1MzTDMrUW0zOXp3Q0VxNklUL2trZmpXT3c1VGNldCtwVEdvOXVXZWlC?=
+ =?utf-8?B?UllQcEIyYTRHWmlHYmJXOFNkbWQ1SHpvODRXRFdlaTJITExwUlE4WFB3eHMx?=
+ =?utf-8?B?N21kSlowdWdCd2F2SDdnN3BYRWpORUFDMTBGc1JDTTJkOXBSY2E2WTBSVCtj?=
+ =?utf-8?B?V25SQzRBOXRzZFBvdFZqdWpaSXRvTm1kYXozWlFQbWlSMlhVUWlSUVlkODAy?=
+ =?utf-8?B?OXQveUovaGVOT0ZhcDJ6NzdRaG1SdVVtcUFzN0ZYanptSGp1VXdRclN0RW5C?=
+ =?utf-8?B?Q0NLL3puTmJkdGkyOVdFbnkzNkFUL1E2WGVQdzJGVk40Vit5VmRNT3NFMVkz?=
+ =?utf-8?B?NDdJem5jTkpSN0JBWm1FQVY5S1E1NE84TTlZYUErMzhXalBtNnlKRWFuS1VH?=
+ =?utf-8?B?NE5PamV3Q3ZLNmF5RnVuUjk3WEpPWUhFUytkRVQ1SURjMk8vNmM1cHViR2J1?=
+ =?utf-8?B?ZnErTkx2UmlaTTJiNG5iTEk1ZURya1IvNmhSZEh3cWJ6K3VMalNOYmM5RGF0?=
+ =?utf-8?B?bkpPTEoxellKV0xvMmJudi83OEZpZ2taWnN2Q3Q4YjBJMXNaRkx6L0NsZXEy?=
+ =?utf-8?Q?zKJXFUPnXoBEWfsI=3D?=
+X-Exchange-RoutingPolicyChecked: L8YuJCy40AkLiOZl5IaMaGo/QgwXZyn5+SEygbgL2Ek0JyfwQOg+Qm8/Wm33DgFtQsLJNzINT/d+AptS0IBdqPxVW1j7MnizHiqcMB9Z/4sNA1qvgz0lHmjgYzM6QbkjgNLWHPSg1RktCBTmv6VuBSQdyqEc9fMdjDDmmppi/KM5/cjVOCJ1iWAuBofNWu8OI+L0abynAj9jlle0CSevbkJoOhsd3sS3E1PMAQOjVh5T95MENTYWx2ORj4ltRadEmqN/+QLNerwESh9wnxi3tBAuCJC8vcP85V1YV4wSZ/hBi/s0XtCHLDcfJzdSFwAxEdVPXXGqJHL9cmtSMDn8Tw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 591358e3-8082-4637-6eb7-08df5d08c273
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:06:27.7476 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:13:51.4310 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6RCpv4KoW09u/COW5z5uFtgxzJ49h566lUudiuyRQ9uqnrZ7WqnhGw7Myvzz4vbKWQRLAsBe2OrT8FzXnLk7tvbuy0t+kWws/+/ClWyo4PQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB268872
+X-MS-Exchange-CrossTenant-UserPrincipalName: Kpdfh2fWoGlUijP8GRPe8cmamqR1GENPtoznZEh6vnamOdZMKGzFxdhu0Si/TZ64Rck/QwB6bAi8fvBa5YWutL8PJ1KLnwMtBvLoWkW0qJI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8343
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -171,238 +172,112 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Lukasz Laguna <lukasz.laguna@intel.com> wrote on czw [2026-gru-17 17:44:07 +0100]:
-> Use the VF2PF_QUERY_BAD_PAGES relay action to fetch the bad LMEM pages
-> from the PF and reserve them in the VRAM manager, so they are excluded
-> from further allocations.
-> 
-> Retiring the bad pages is best effort. The query is only possible once
-> the VF/PF relay is available, so a bad page may already be used by a
-> pinned kernel BO and can't be reserved. A failure to query or reserve
-> them does not prevent the VF from initializing.
+Lukasz Laguna <lukasz.laguna@intel.com> wrote on czw [2026-gru-17 17:44:08 +0100]:
+> Add the PF2VF_OFFLINE_PAGE relay request, available from VF/PF ABI
+> version 1.1, which allows the PF to notify the VF about a newly
+> discovered bad page within its provisioned LMEM range. The VF replies
+> with the page retirement status.
 > 
 > Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 > ---
-> v2: Make vf_reserve_bad_page() take xe_tile instead of xe_gt (Piotr)
->     Protect against buggy PF (Piotr, Sashiko)
+> v2: Change subject prefix from drm/xe/abi to drm/xe/guc (Piotr)
+>     Replace enum with macros (Piotr)
 > ---
->  drivers/gpu/drm/xe/Makefile                   |   1 +
->  drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c | 140 ++++++++++++++++++
->  drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h |  13 ++
->  drivers/gpu/drm/xe/xe_guc.c                   |   3 +
->  4 files changed, 157 insertions(+)
->  create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
->  create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+>  .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 71 +++++++++++++++++++
+>  1 file changed, 71 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-> index 3bfffdf5cbf6..b669cdb4c976 100644
-> --- a/drivers/gpu/drm/xe/Makefile
-> +++ b/drivers/gpu/drm/xe/Makefile
-> @@ -175,6 +175,7 @@ xe-$(CONFIG_UEFI_CPER) += xe_cper.o \
->  # graphics virtualization (SR-IOV) support
->  xe-y += \
->  	xe_gt_sriov_vf.o \
-> +	xe_gt_sriov_vf_bad_pages.o \
->  	xe_guc_relay.o \
->  	xe_memirq.o \
->  	xe_sriov.o \
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
-> new file mode 100644
-> index 000000000000..8af684caf2fa
-> --- /dev/null
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
-> @@ -0,0 +1,140 @@
-> +// SPDX-License-Identifier: MIT
-> +/*
-> + * Copyright © 2026 Intel Corporation
+> diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+> index 4519227e6d90..fad1c652b475 100644
+> --- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+> +++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+> @@ -38,6 +38,7 @@
+>   * The following actions are supported from VF/PF ABI version 1.1:
+>   *
+>   *  * `VF2PF_QUERY_BAD_PAGES`_
+> + *  * `PF2VF_OFFLINE_PAGE`_
+>   */
+>  
+>  /**
+> @@ -258,6 +259,76 @@
+>  #define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
+>  #define VF2PF_QUERY_BAD_PAGES_RESPONSE_DATAn_VF_PFNx	GUC_HXG_RESPONSE_MSG_n_DATAn
+>  
+> +/**
+> + * DOC: PF2VF_OFFLINE_PAGE
+> + *
+> + * This `Relay Message`_ is used by the PF to notify the VF about a newly
+> + * discovered bad page within the LMEM range assigned to the VF.
+> + *
+> + * The PF driver shall use @VF_PFN field to indicate the bad page as a 0-based
+> + * page offset within the LMEM range assigned to the VF on the tile associated
+> + * with the GuC that relays this message. The @VF_PFN is always in 4K page units.
+> + *
+> + * The @FLAGS field is reserved for potential future use and shall be zero.
+> + *
+> + * In the response, the VF driver shall report the immediate @STATUS of the
+> + * page retirement, see `GUC_RELAY_OFFLINE_PAGE_STATUS`_.
+> + *
+> + * This message definition is supported from ABI version 1.1.
+> + *
+> + *  +---+-------+--------------------------------------------------------------+
+> + *  |   | Bits  | Description                                                  |
+> + *  +===+=======+==============================================================+
+> + *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
+> + *  |   +-------+--------------------------------------------------------------+
+> + *  |   | 30:28 | TYPE = GUC_HXG_TYPE_REQUEST_                                 |
+> + *  |   +-------+--------------------------------------------------------------+
+> + *  |   | 27:16 | DATA0 = **FLAGS** - reserved (MBZ)                           |
+> + *  |   +-------+--------------------------------------------------------------+
+> + *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE` = 0x0201     |
+> + *  +---+-------+--------------------------------------------------------------+
+> + *  | 1 |  31:0 | DATA1 = **VF_PFN** - PFN of the bad page (0-based offset     |
+> + *  |   |       | within the LMEM range assigned to the VF)                    |
+> + *  +---+-------+--------------------------------------------------------------+
+> + *
+> + *  +---+-------+--------------------------------------------------------------+
+> + *  |   | Bits  | Description                                                  |
+> + *  +===+=======+==============================================================+
+> + *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
+> + *  |   +-------+--------------------------------------------------------------+
+> + *  |   | 30:28 | TYPE = GUC_HXG_TYPE_RESPONSE_SUCCESS_                        |
+> + *  |   +-------+--------------------------------------------------------------+
+> + *  |   |  27:0 | DATA0 = **STATUS** - page retirement status                  |
+> + *  +---+-------+--------------------------------------------------------------+
 > + */
+> +#define GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE		0x0201u
 > +
-> +#include <linux/bitfield.h>
+> +#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN		2u
+> +#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS		GUC_HXG_REQUEST_MSG_0_DATA0
+> +#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN		GUC_HXG_REQUEST_MSG_n_DATAn
 > +
-> +#include "abi/guc_relay_actions_abi.h"
-> +
-> +#include "xe_assert.h"
-> +#include "xe_bo.h"
-> +#include "xe_device.h"
-> +#include "xe_gt.h"
-> +#include "xe_gt_sriov_printk.h"
-> +#include "xe_gt_sriov_vf.h"
-> +#include "xe_gt_sriov_vf_bad_pages.h"
-> +#include "xe_guc_relay.h"
-> +#include "xe_sriov.h"
-> +#include "xe_sriov_vf.h"
-
-The AI is telling me that this header is unnecessary—please check it.
-
-> +#include "xe_tile_sriov_printk.h"
-> +#include "xe_ttm_vram_mgr.h"
-> +#include "xe_vram_types.h"
-> +
-> +/* Return: 0 on success, also if the page was already reserved, or a negative error code. */
-> +static int vf_reserve_bad_page(struct xe_tile *tile, u32 pfn)
-> +{
-> +	struct xe_vram_region *vram = tile->mem.vram;
-> +	u64 offset = (u64)pfn << XE_PTE_SHIFT;
-> +	int err;
-> +
-> +	xe_tile_sriov_dbg_verbose(tile, "Reserving bad page %#x\n", pfn);
-> +
-> +	if (unlikely(offset >= vram->usable_size)) {
-> +		xe_tile_sriov_notice(tile, "Bad page %#x is outside of LMEM\n", pfn);
-> +		return -ERANGE;
-> +	}
-> +
-> +	err = xe_ttm_vram_handle_addr_fault(tile_to_xe(tile),
-> +					    vram->dpa_base + ALIGN_DOWN(offset, PAGE_SIZE), true);
-> +	if (!err || err == -EEXIST)
-> +		return 0;
-> +
-> +	/*
-> +	 * TODO: on -EIO or -ENOMEM trigger VF reset and reserve the known
-> +	 * bad pages on reinit, before any allocation
-> +	 */
-> +	xe_tile_sriov_notice(tile, "Failed to reserve bad page %#x (%pe)\n",
-> +			     pfn, ERR_PTR(err));
-> +	return err;
-> +}
-> +
-> +/* Return: 0 on success or a negative error code on failure. */
-> +static int vf_query_and_reserve_bad_pages(struct xe_gt *gt)
-> +{
-> +	struct xe_tile *tile = gt_to_tile(gt);
-> +	u64 max_pages = tile->mem.vram->usable_size >> XE_PTE_SHIFT;
-> +	u32 request[VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_LEN];
-> +	u32 response[VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN + 32];
-> +	u32 limit = ARRAY_SIZE(response) - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
-> +	u32 *pfns = response + VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
-> +	u32 count, remaining, num, i;
-> +	u32 start = 0;
-> +	int ret;
-> +
-> +	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
-> +	xe_gt_assert(gt, limit);
-> +
-> +	/* this is part of the 1.1 PF/VF ABI */
-> +	if (!xe_sriov_vf_is_negotiated(gt_to_xe(gt), 1, 1))
-> +		return -ENOPKG;
-> +
-> +	request[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
-> +		     FIELD_PREP(GUC_HXG_MSG_0_TYPE, GUC_HXG_TYPE_REQUEST) |
-> +		     FIELD_PREP(GUC_HXG_REQUEST_MSG_0_ACTION,
-> +				GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES) |
-> +		     FIELD_PREP(VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_0_LIMIT, limit);
-> +
-> +repeat:
-> +	request[1] = FIELD_PREP(VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_START, start);
-> +	ret = xe_guc_relay_send_to_pf(&gt->uc.guc.relay,
-> +				      request, ARRAY_SIZE(request),
-> +				      response, ARRAY_SIZE(response));
-> +	if (unlikely(ret < 0))
-> +		return ret;
-> +
-> +	if (unlikely(ret < VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN))
-> +		return -EPROTO;
-> +
-> +	num = ret - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
-> +	count = FIELD_GET(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_0_COUNT, response[0]);
-> +	remaining = FIELD_GET(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING, response[1]);
-> +
-> +	xe_gt_sriov_dbg_verbose(gt, "bad pages count=%u start=%u remaining=%u\n",
-> +				count, start, remaining);
-> +
-> +	if (unlikely(count != num))
-> +		return -EPROTO;
-> +
-> +	if (unlikely((u64)start + num + remaining > max_pages))
-> +		return -EPROTO;
-> +
-> +	for (i = 0; i < num; i++)
-> +		vf_reserve_bad_page(tile, pfns[i]);
-> +
-> +	if (remaining) {
-> +		/* PF must make progress, otherwise we would loop forever */
-> +		if (unlikely(!num))
-> +			return -EPROTO;
-> +		start += num;
-> +		goto repeat;
-> +	}
-> +
-> +	return 0;
-> +}
+> +#define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN		GUC_HXG_MSG_MIN_LEN
+> +#define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS	GUC_HXG_RESPONSE_MSG_0_DATA0
 > +
 > +/**
-> + * xe_gt_sriov_vf_bad_pages_query_and_reserve() - Query and reserve bad LMEM pages.
-> + * @gt: the &xe_gt
+> + * DOC: GUC_RELAY_OFFLINE_PAGE_STATUS
 > + *
-> + * Query the PF for the bad pages of the VF's LMEM on the tile associated with
-> + * the @gt and reserve them in the VRAM manager to prevent the VF from
-> + * allocating them. This is best effort, any failure is only logged.
+> + * The page retirement status, as reported by the VF driver in
+> + * `PF2VF_OFFLINE_PAGE`_:
 > + *
-> + * This function is for VF use only.
+> + *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED` = 0 - page was retired
+> + *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING` = 1 - page can't be retired now,
+> + *     retirement will be retried later
+> + *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED` = 2 - page retirement failed
+> + *
+> + * The status is only used by the PF driver for RAS statistics. Since the VF
+> + * is not trusted, the PF driver shall not use it to drive any recovery
+> + * decisions.
 > + */
-> +void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt)
-> +{
-> +	struct xe_device *xe = gt_to_xe(gt);
-> +	int err;
+> +#define GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED		0u
+> +#define GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING		1u
+> +#define GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED		2u
 > +
-> +	if (!IS_DGFX(xe) || !xe_gt_is_main_type(gt))
-> +		return;
-> +
-> +	err = vf_query_and_reserve_bad_pages(gt);
-> +	if (err == -ENOPKG)
-> +		xe_gt_sriov_dbg(gt, "Bad pages query not supported by negotiated VF/PF ABI\n");
-> +	else if (unlikely(err))
-> +		xe_gt_sriov_err(gt, "Failed to query bad pages (%pe), continuing without it\n",
-> +				ERR_PTR(err));
-> +}
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
-> new file mode 100644
-> index 000000000000..c62ab3e880ad
-> --- /dev/null
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
-> @@ -0,0 +1,13 @@
-> +/* SPDX-License-Identifier: MIT */
-> +/*
-> + * Copyright © 2026 Intel Corporation
-> + */
-> +
-> +#ifndef _XE_GT_SRIOV_VF_BAD_PAGES_H_
-> +#define _XE_GT_SRIOV_VF_BAD_PAGES_H_
-> +
-> +struct xe_gt;
-> +
-> +void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt);
-> +
-> +#endif
-> diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
-> index 0e7c78092339..f61b78802d28 100644
-> --- a/drivers/gpu/drm/xe/xe_guc.c
-> +++ b/drivers/gpu/drm/xe/xe_guc.c
-> @@ -25,6 +25,7 @@
->  #include "xe_gt.h"
->  #include "xe_gt_printk.h"
->  #include "xe_gt_sriov_vf.h"
-> +#include "xe_gt_sriov_vf_bad_pages.h"
->  #include "xe_gt_throttle.h"
->  #include "xe_gt_sriov_pf_migration.h"
->  #include "xe_guc_ads.h"
-> @@ -1356,6 +1357,8 @@ static int vf_guc_min_load_for_hwconfig(struct xe_guc *guc)
->  	if (ret)
->  		goto err_out;
->  
-> +	xe_gt_sriov_vf_bad_pages_query_and_reserve(gt);
-> +
->  	return 0;
->  
->  err_out:
+>  /**
+>   * DOC: GuC Relay Debug Actions
+>   *
 
-I'd like to highlight the migration issue again—sashiko noticed it too!
-
-Additionally, there is an issue with configfs—theoretically, we can modify 
-enable_vram_page_offline via configfs, but this is not handled correctly on VF—please note this.
-
-Thanks
-Piotr
+Please add info about primary GuC
+Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
 > -- 
 > 2.43.0
