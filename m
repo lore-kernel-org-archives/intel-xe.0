@@ -2,152 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDD2606A32D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 22:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003B7606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 22:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDZljRNu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KAolKnxs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2AC4510EB3D;
-	Fri, 18 Dec 2026 22:17:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16DEE10E1CE;
- Fri, 18 Dec 2026 22:17:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B69E110EB41;
+	Fri, 18 Dec 2026 22:21:04 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0349510E396
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 22:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797632266; x=1829168266;
+ t=1797632458; x=1829168458;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=kZ/YOqCUORmXwuM3zaqV91XRJNVfBAbpA0NTAIRpqaI=;
- b=UDZljRNu7jOi/PMxNP53iPcv36/QC9MAPKr9YZx2zcis+w7QGcrSPWSa
- Xte8Ffr5KW7aCLfnfT5tkrZheNdaRxuSwFtmFvDHU3YzhYK+z9EYVtR6o
- U1vlr1EUGxTjRMsaPEj01cddonfc3lE1kDGmz+Em+vaBfZPbcte1l4HVN
- JiQhBqE6av0Wb1WkzeMBcai3LdXobYtkZj0SDWlESqXURS9UBFR5tbztz
- y0On+oAXDvAd2UqlitKpvFyi/FTPEoX99p0t4rgF+yPCWbATcsjX77atx
- n4NwgJuVaxnQTbj39No/3VOqKHdj/tBSZZ/s4Baktr9Sbl/aQpTKib9Ra g==;
-X-CSE-ConnectionGUID: 5hC9T0hESRmQ/VHnYJ1ing==
-X-CSE-MsgGUID: j1tWRVVjT/Kk/j3C0dQaSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6743887"
+ bh=OokhZkNMA1TKed24Mz65fQ169kV3Zn7SpkttIPpJb+I=;
+ b=KAolKnxsh9I6svskiMogpswJahpvE+c21VdIoUX7nHMpg9qJkisp4llO
+ 2kECHHYwKeiwXu3lTKJ4OgtPNZD7oXyKwFQreC92h6Qfv8rSzHPcqzQ1B
+ 9exFDrMatENY3Igq8v6Ik1Qk4DuWKr/JYmsUTKSOi8JdZrXuwE3w0UNe/
+ AYeevawGLKgld3pyDl9wkSrj0MvUbYAT7xFsBwNbsevEsSRyJgILJGzD3
+ o242r4204Pizywl7U6/X9U0+q4Yhg2lrQ7ciS1bKstmUEKrMWDBzSJEeF
+ N25eznHIl32jhxQlVJ1+Ew+Cxf+M4Gsn5HHkX8VCkjjZY9gjUxgjdadY1 Q==;
+X-CSE-ConnectionGUID: 2OjU4L1zS4+2wXEEBSIFPA==
+X-CSE-MsgGUID: X3dnfUXiQ36BIYWD1AmDGA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6744893"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6743887"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 14:17:45 -0800
-X-CSE-ConnectionGUID: wMNa8afgRsqreXlPCP9qLQ==
-X-CSE-MsgGUID: 4Pf7eMlkQrSEFN4QbmGQJA==
+   d="scan'208";a="6744893"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 14:20:57 -0800
+X-CSE-ConnectionGUID: UUYyWbE8SemsdQ3ifNhuiQ==
+X-CSE-MsgGUID: /n8DzfK5Qt+TPg8t7O4r0w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18863047"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 14:17:46 -0800
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18219488"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 14:20:57 -0800
 Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:17:45 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ 15.2.2562.58; Fri, 18 Dec 2026 14:20:57 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
  FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 14:17:44 -0800
-Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.46) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 14:20:57 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.0) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:17:44 -0800
+ 15.2.2562.58; Fri, 18 Dec 2026 14:20:56 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DaLoZ9CiRkq3dOQq8tjI9TUnI8DrP2WI5v3HsHdug+gykIv4NBKX3izpVvjNo5yWFMvg4D/hGURFOu9EOfULYj5jxYCr/Cgjvn/XjsMn+XeHNIh3AoZGsfRETN9KFKfUHJ3EAIw+8zcemsQxVBRXopaouljaZdhWdbfNpswafln2/b+1jKnqNnrtZ3F3QotlpvwQz/97ITv1EoEMUqAu+6SnZVpLm8XLEBYw/Qledq8iKZA0xDeEV8NOnTwOye+TiubfpUr3t6bIj6KTwKJUP8UFfb/t62AEKTDd9CCZ54ZSRjQGLHi/TupdufpJa/ug7aUhqhqfbqLj+XB86gT2RA==
+ b=alsGuSI60hZ8LBN+M/gZ920nheJVrxXEcB2OgqgkssaXUBvtoAe1nQYbPc1tRsC2O2xB+3fL+wXov9uWm3LqzPPtaj09Z6UCwEoPfs3yaQIV8NAN8U6hiVYnogghJGYY9MbmLRS8TRYgW3r25ZzOV21X41IIepkBO7os9/T11PN8FfFbgZQL5KYIlFNaOLMDpIZ4xPwWv+TlN21i85xy5XPMFXlBnlkKjE8q3YqqOcG9KF9mSKQWaMcf0P28rzNbVTbcb2Q6zUzTZ9lu27W6dGuxPq6HsIRYYuNm2tgZMwUst0q1pc9q+4UHEIPJ3eRjCjCEElxI4ctOVffYqw+dkw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kZ/YOqCUORmXwuM3zaqV91XRJNVfBAbpA0NTAIRpqaI=;
- b=mGt3+4u8bLEgXyu1CxtEkNrFGJwKx+6ffY15lsw9dmAf0sS2I5OyFRMYo5YiAUh5dUfMnv89xP4n4QlGGmQZf/9c9ForI08xaZUZ9kSFSJ0fbksLsjpJ/cwUtcw8knMHenGK2U/PrjvD4iBkA7fcwd7TdldzvUWRPLy7EtLgBBcDwk97I2nrpyk7YV/1K5M2JuLI9ta1XoI5NY2sufqVU6XQ5S79lqInu832RGSsmA8YZmHjq5ZVmEBSrYrTZWfD0W5OAqQPaQD0lQJztLhcCPPlkrOIzJkL2a1l8+v8MWkeyaffiGS/QWLhKnnu/YX0ZZv44SUYakAi02zRCL57hA==
+ bh=OokhZkNMA1TKed24Mz65fQ169kV3Zn7SpkttIPpJb+I=;
+ b=WvQQ3R+jeD03yEvEqGLxzUMumB5rqgYNclhfTD9KQuEeiCt1IamDpwdgpk0H9VwEttfaeVKSHFe7lVMbrHw/77tmSHvgKTyxgNOgem6pJBBfTpPW2HyP60bqQ5rzhus/aPHvY8C7TPEglkEb1X1hjiG6QqN6j8bRBNe5iGyltJ5X2U7Rjns/sTByLds7FLzxr+w9huiziy6GZ2e9lU0dyDS/hYPHjVuzD1uFbIAElx3aOASEApYDXiUd1vfNzLg6sVaCFVDUqBdO8+SFIX0DgVFjKJNenv4tnXxKmkekIvpctHiOasRl8IDExSvy8zKGCyNhNf/Aujohx7zSyPfx1g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by MW4PR11MB7101.namprd11.prod.outlook.com (2603:10b6:303:219::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 22:17:40 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 22:17:40 +0000
-Date: Fri, 18 Dec 2026 14:17:38 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Baoli Zhang <baoli.zhang@linux.intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <thomas.hellstrom@linux.intel.com>, <matthew.auld@intel.com>,
- <rodrigo.vivi@intel.com>, <himal.prasad.ghimiray@intel.com>,
- <honghuan@amd.com>, <maarten.lankhorst@linux.intel.com>,
- <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <stable@vger.kernel.org>
-Subject: Re: [PATCH v2 5/5] drm/xe: Don't add fences to the BO of a never
- bound VMA on unbind
-Message-ID: <ayWxAoOICZr8LbVJ@gsse-cloud1.jf.intel.com>
-References: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
- <20261218062243.106482-6-baoli.zhang@linux.intel.com>
-Content-Type: text/plain; charset=us-ascii
+Received: from DS0PR11MB7408.namprd11.prod.outlook.com (2603:10b6:8:136::15)
+ by SA3PR11MB7609.namprd11.prod.outlook.com (2603:10b6:806:319::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 22:20:54 +0000
+Received: from DS0PR11MB7408.namprd11.prod.outlook.com
+ ([fe80::53aa:3f7a:59cd:e057]) by DS0PR11MB7408.namprd11.prod.outlook.com
+ ([fe80::53aa:3f7a:59cd:e057%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 22:20:53 +0000
+Date: Fri, 18 Dec 2026 14:20:51 -0800
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+To: Harish Chegondi <harish.chegondi@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <matthew.d.roper@intel.com>,
+ <sujaritha.sundaresan@intel.com>
+Subject: Re: [PATCH 2/5] drm/xe/eu_stall: Don't clear the buffer address when
+ disabling EU stall
+Message-ID: <ayWxwxdB8N0wpYWE@soc-5CG1426VCC.clients.intel.com>
+References: <cover.1797621892.git.harish.chegondi@intel.com>
+ <72181cfa0f459a0f85086fb7ede1e93b1e1b84fe.1797621892.git.harish.chegondi@intel.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Disposition: inline
-In-Reply-To: <20261218062243.106482-6-baoli.zhang@linux.intel.com>
-X-ClientProxiedBy: MW4PR04CA0195.namprd04.prod.outlook.com
- (2603:10b6:303:86::20) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+In-Reply-To: <72181cfa0f459a0f85086fb7ede1e93b1e1b84fe.1797621892.git.harish.chegondi@intel.com>
+X-ClientProxiedBy: MW4PR04CA0160.namprd04.prod.outlook.com
+ (2603:10b6:303:85::15) To DS0PR11MB7408.namprd11.prod.outlook.com
+ (2603:10b6:8:136::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|MW4PR11MB7101:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3d30a6c1-38bf-4dc4-4647-08df5d54baa5
+X-MS-TrafficTypeDiagnostic: DS0PR11MB7408:EE_|SA3PR11MB7609:EE_
+X-MS-Office365-Filtering-Correlation-Id: 071eb169-24a1-48b6-7b6e-08df5d552e0a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|5023799004|4143699003|6133799003|18002099003|22082099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003|261022105027099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: cdib5YSlHdroHW8HcGYST2VQYL13DpChTisfOK+FNBQBff+Q2fQbeRCCpYiZFO2YgMrzdE06fLI83sPJ3Iih7+jg+IcxYu/G57r5uOV/PBtaTHXrRSRygmPkImKMtU5ggCkDZ6aHzO3h0Q5fx+X7S4lk2N61/SIO4Hgyz+eRqzxxDM23hvXkMgb40USjd1PbRyJfg0R+a38x45iR5Cwrb+GCLmYL+ySqEZXz3xWTMgAt7wAbL9Pkf2sShg1OXwEodcO5faDOwKCrMwFFG4a7NYZJo7aTNWqvTZq+SEQ5HAQya6J3gOMd6y/4MJkiKvP4t50ZIuk4bKEL77OWCqUmOH2HTWxqlpbEN+Od6EoJjWwMP3guGBDUIawOGxvk3cCDZ1S4nIPbRGTms6TLJp4n15hiVnf304e9k0m/veOjXDUeB1/V9+s0RCJKGP0BisU+blIti82CfVkAb3lIaaSynHBbtU2JCBhZ/mlvOLBDc4BlX2aoeO3Jymanlmdx+uP7AQPZlH6vHZwsjKpAM3Q0VJQgiDjrBJERWX0iqrQ4JhY+xcogq5lcMpo3cO7L3nOcbkGNIuT6Td8w08EFBVcGKbQ8G0DajJHb/I9YGmu3YUIG0RjWSf/l6o9dtE9jyi29jd+lRtla42NB9X+2avXQ32PtXoQ0vxvkeyuLskRZsks=
+ ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|261009223027099003|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261009223327099003|261021123027099003|261009221227099003|261009221727099003|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261009220027099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: SQXnt7r74GKUhi0V/NOUhFIxEwjgTHG8liQYHevAD7MmyNx59jGhmxjUWVSxn3zmpbbBrxE6PJTyQ8Gne9GKNQxhkhupPJzX7FaAA4UKKHpNrSA+Vp7kut+8wG9ij2I+My/hB1Ucf8u25s6/U7QhOPJroW49JN6poVmsg80/IKDDnH2QMNvbiYp8TrOWmzeuB3R1Q4oxdNNpvBvMPwKUlJYM/y1RdvuWSmNwtIgyZBwnl4LlYr/iGlTl4mob82jnl33791MCMXWD47uP7KB1cExTyEVwt1zESky7byJk6jqrdXkIdYVMk0iiq8vHgDBswr40lpJnDXy9nO/4Cma4TXHw5+fSdPZn+1SW74nmtUHyn/8/o5wuAI2iku9u5Wj1F1KQzVE7blEl/vfV+Yx7aHtAfgnjY0RXxIb3/xXxONHonl31kFiuWYKLDBE6KkHywkJ4z0hEIY7L2AJ72d//Qg+x0uv4Z66L+a98Qobv9qpnQ2AdIHqGvpBBBkRcnjZbCOxGQsfm0Qvf/GIit6E33f3Zh+bqbh/IszEZjTP6pHd2qfAsttzgSnt7fg0/qUgowZDzizVWiQVf5FxjFmt5SuTAcEGjlDs3s651+uUuWIZY4czB4tQqrZppZk2Kf8RZyZpI7ayrt+AR6rRWE43pDVedeleG+XAIMAX2V6XGV2c=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(5023799004)(4143699003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003)(261022105027099003)(261026121527099003)(261026140227099003);
+ IPV:NLI; SFV:NSPM; H:DS0PR11MB7408.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261009223027099003)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261009223327099003)(261021123027099003)(261009221227099003)(261009221727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261009220027099003)(56012099006)(11063799006)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pXcARRmWquEcL1oZ3EjjrPWCdJfsq5EUVt8vP/iUtnPnieXuImooK10TNII3?=
- =?us-ascii?Q?3xUcWwa/q23tovbGo2eKL58ET4o4IV+2hlFL/bsEwLVbhTJ1AF+MtDP33YEE?=
- =?us-ascii?Q?Cxwguzgxc/G/RrWLOzfZxxDCghozv3xWLgUUkuYeychuBZ4vddPV9O9RLgs5?=
- =?us-ascii?Q?N1tYM+7/BGqYU5I0+1O7Ob+wk0pOZeISUjD4RwY9RQlBKisID7sa4wK9hMLj?=
- =?us-ascii?Q?PT9X6ErOScKqaKyrfczGQe7hlSZ3GuzSzYyxlFBNg2uSF6KNBuA7ZE/wlWgy?=
- =?us-ascii?Q?7gZt/wphoXwCU5tdwHBsrgETaWiElEPvmtov5BB4vcA7A7e8s15G1rh13Qjc?=
- =?us-ascii?Q?aUqXgCibmYl12yKiqjpOrE0XXjsrVN1x37WW/nCxF5czki1JrsmclsgyUGT3?=
- =?us-ascii?Q?ZUoP0PaIKfVsVqzzFDFy7g/1JYmONSOIWyaTYZ+Mes4z3sD/nwEFnupQLRhq?=
- =?us-ascii?Q?IuFCY8VO+0RMUZ8eWLP+bFowS9cKbeotWnfEWZHbSEHBnpi/iIxLmxpGPZ2Q?=
- =?us-ascii?Q?tEzzQvFg+8r+Ga23KnZJqsrYAtv7FJUOcPVGtIOEoHgbeR5/rqATHN10fxJ2?=
- =?us-ascii?Q?9sdtfP2nb/EbFDSvbO5rmgbeLL560mDIFjg3NAEuke4sMpJ3h1sZeiqA7Yel?=
- =?us-ascii?Q?uSQ/lIpCbFVeuUQlVrNuK036RrLJWzSnuz0HvLxUOSGTZ35QKzYbWyUvlKHj?=
- =?us-ascii?Q?HNUqn68pgLpHdobOiiVE0/h+eakXolUNJ2h5WNOCgpFm8m5c79EhoFlR38fT?=
- =?us-ascii?Q?inyakqrHIOEpHdTYX4nQxBGYJkVGRVS4MbXFe1QWquG8QnfdTt88OG26Rb6t?=
- =?us-ascii?Q?yWtR8PetOqdDWSN9oHkynIqGK9nu7XkfhK62qFl41paOzrIgDiM2u+MU3x+A?=
- =?us-ascii?Q?qgGRaHr/xe6q801aMVsPM3Gn83SGkGjaZ+xd/UaJHLvb3FM5ftybo7pRZe3n?=
- =?us-ascii?Q?2gDWRE2lxWXX9/kL8JyNHgtMB3b8WVYQqJ1dMwIl0IUAAEyngdD1wXhsN51r?=
- =?us-ascii?Q?g9/kika063qGFUSauonSUUtRcl+CDXupJ8gPJ7e0bxoSxu32nRUezmuiS2N7?=
- =?us-ascii?Q?PIxZei7vDglrCEecg892+TL09g3nETcOA2TYetMcUQt0bMlTm9X0hCP8vo0R?=
- =?us-ascii?Q?9opyEpcnRpgaTlZWgaNCCR5OqEqWcNNQdyzwg5qnUwREqLB//HN6ER5RfRUX?=
- =?us-ascii?Q?4h3ZuxRGJGn88XK87nZ442x3xzzXftrxNKjmny8PzRIkAUi3baOvtZy+WH/Y?=
- =?us-ascii?Q?YIRXs4ACIKtvizn8nJhweh8cCHMPvJuweeClEPdY1Oqx/nDtV2yiBwgGt/uH?=
- =?us-ascii?Q?OkO2Vy82xzn3Dez4z71fztsK6UO4OcYPq0StVKhtE+VEe/AaUO6GykNQKICq?=
- =?us-ascii?Q?fUZWJqXft//kKghvH5AfnHoCgQ1CtfN5nxt09XQMivR6V6bh4onq65R9bIFK?=
- =?us-ascii?Q?Uof+wPUV55Er8XmIyU+ehW1lryC1n2SdmIYB54uP+D+VIsKZUSoOVr6Y3RzQ?=
- =?us-ascii?Q?IsJdsTmri9qoI79zg3cZL6Xywjbx4KCRlpKy20/LUYHaWCs0TfOylH/hMiM9?=
- =?us-ascii?Q?JhPzP2N4CBlbU4JzD8e8Mog+8YZ/G2HCy2P6ABjQY8+emn/H+mTJjjYKsC5W?=
- =?us-ascii?Q?LXWIDPUmMESKcouMZjcE+5XWNqkz7I1MLkeE3XpApWbNIb0JxqlaPFx7q++m?=
- =?us-ascii?Q?qC7+VHJpOotOSu150bQX7H54+5veWLU5OGddgyDhrFT5D8mtP1/ia5o81LDw?=
- =?us-ascii?Q?oDsMHnP/ww=3D=3D?=
-X-Exchange-RoutingPolicyChecked: gs/gc8UXwd1ZNnd8I0IIz6j3NlmVimwjEHO5UZ7YG8JY1UA1RuhfWfQ03GVQiCCzv0VzfpsB50h62cOZNUzi5JmnokZbyaaedicRHjQgv2p6vX6bTJwuT6+915ru+hEpShxbqaZRBn5HZ0eoxaHrBsmgyEgejwSIMMC/HqIXRS0xznmNbffqt7j+TUfkKnaEZtGqGoe1DejXBm9XddBtjp2qgYnkMEeWvFvC+qtfNsx1AKLR8W0xgZYYmaWnH1OVPO7hrhGzZPCk8ZTGA+lsGK4XdSFM4wzTgdxoTLpkIXllkXRwAzMDp5v+aZXvuDCbjRmDynv+Dto79/w4X+aQGQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d30a6c1-38bf-4dc4-4647-08df5d54baa5
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YjRjbGx2STlDbTYzT1pYZDU3Q0ZMVHdIRDY5bFk4eVlkdlhkOElFWVRxUG0v?=
+ =?utf-8?B?bmZMU290WVdmSHdpV2E2R1VkUlJ1RllHdG5iTExpRjk4Z0F1azdnWTBxbkJS?=
+ =?utf-8?B?Y24rQThWOGJ0d0VHWlZuMjREZFhMZU02Y0NqWUhDaGQxQy96cHJuc3hRNGZk?=
+ =?utf-8?B?T0w2TlRieWpTdy91SjMrQWhSMHBSNXBPZDJyOTR0UkNpcVR4aXVKZ3E1Y1RW?=
+ =?utf-8?B?QytlUng0RkFRdnAwRHFVOUdrSG9MOUpVblhXWmFVaDhNQTdpbm4ycm8yTXEx?=
+ =?utf-8?B?amhCVXFqbkp0RFUvNm5rUmpvMlVXSnVHL0taNi9tTU5JcFlZM3QxcWpGclR2?=
+ =?utf-8?B?SHpUeGxzZ0Nad2RjeklJU0JDVHhabFY0MHhUcUFiaHBybXVxMnQ4OC9vVVFN?=
+ =?utf-8?B?cktMb0FFb1ZnaVZWMnQvZElLWk8vMENWeGVsNTVoWGw1bTVaTk5YYmZLWkd2?=
+ =?utf-8?B?aUFGUTgrdXNPaDZHYzQvRXdQQ2oyRkorc2JSQWRVZXRqN2puSllQcys0eEdp?=
+ =?utf-8?B?aUc2OEdpVEVCVlg0YlVLbWhVME11S0d0WWltMnV6SVkwYkRHWllJQW1JaTFt?=
+ =?utf-8?B?am15ZjAzUmQrOEFOVGVaR1dLT2tZZDRFUk9oc0xOYkMwU0pyWGRiSWJzMktS?=
+ =?utf-8?B?eUFzcWtzbXdrclB6bVlUYnhaNTRpalpNNjdscjBGbTNZM3pIbjVvQld3cXpB?=
+ =?utf-8?B?RWlmUUR5ejhGd2IwRXAzcStYT2NwdDAreW1ld2k1OG1yVmJkaEtEczdiZ2hG?=
+ =?utf-8?B?TFlFYWowWEl3bjVUeGxPQlFjSlhHbStFUzFtK3JkQjIzeG1NdW9EdHcrbGx2?=
+ =?utf-8?B?cVhYOUErUm9janFxRllkZXBhaUI4TkpIUWFvdXY1SlBaRGMyQlE0REYvS3ky?=
+ =?utf-8?B?dXlObUdNaWxpSFFnVFdoQlVQZmtCL0NFNXRwaXpHMlpNc0NSUG4zU2VkYVRP?=
+ =?utf-8?B?MUhJSU44L3JLVCt0eDRmbHdiMExZM3lnMHovKzNOSzAySDhHTUdEc09DZVFu?=
+ =?utf-8?B?NE4rNTZ2NndSN2UrSHZqMVZoVC90TE5tOWtjakQwcjQxaWxBL0VSVjFlZVh3?=
+ =?utf-8?B?bkxWazRsYTVqYXBDbU9LNXBKMDg3ZkUvNmZYMUdYYXU3VUsxN3dXUktrTWIy?=
+ =?utf-8?B?Q1J1N3ZKWlBURVRBUDQrb3oxZFEzUUhmU1l2TWUwQlJsY2kyV0daclhVVXh6?=
+ =?utf-8?B?aExzV1ZtRUpMR25OYTZCNE5uaWhnbkNqSml3aHlNM0tDZlhkMkM5Y1BmNXJ4?=
+ =?utf-8?B?V253cHhRakc0VkE4V3g4RW9IdG5VcmhLNUdqYjBENGYxc2J5cEYyKzFQRnR5?=
+ =?utf-8?B?OHYwZzRoanFlL3pUdGFzMi9tbU1Seit4RHJ1VHRMRjFVT3o1ODBnNjlCTHY2?=
+ =?utf-8?B?RUVRdlhCTUV5Y2N3RU9XVzduazZPSExRSU9KRlY4QXZzK256eDkxNXVWQlY2?=
+ =?utf-8?B?OStua3RiaXNLaW1BNlZQa2JwSEpacFY3RGFWQXNhTm1EdXBmTjg5OGdGMEJR?=
+ =?utf-8?B?eGtVeGIvM0M5MUVhWHdGTVRydFJKYmpqTkRYdEh2R09UWERyZCtuQ3AxYlhr?=
+ =?utf-8?B?d0JJTFBxVUhsNkFnLzNUK2RzYTMxd0dGaTB1ditWdHlnc3ZLWVBwR0tBMlVt?=
+ =?utf-8?B?NklLSFF5bWJIWFRKYzdrRjFqYVdKWGJqM0VSMDVMbFBsaHlkY1pobkVGVkJq?=
+ =?utf-8?B?L0l2eTNUK0MzbGdGTk80ZTA5RUZ0Tk92RHRoWjYvVkFDWnY0aUlkaEVKclF6?=
+ =?utf-8?B?UzlVUDBuTTZEMTBXUi9lb1BQcWZkblluQnk2bVFjRzJyWi9KYTAyYkV4OVI0?=
+ =?utf-8?B?anAzV2toK0VIbGtUY1cyWmNRUWw0STJPUUgwMjExUU5BdUQ2VGhKYm1lbnVV?=
+ =?utf-8?B?RU9IR3VkY0ZXL1dxNjZKTFAxd25UQWRuRUVYSXRJdmtGeWhuZjdtdmtlTVhW?=
+ =?utf-8?B?bEx3ZHB0RERMclFKakxxN0FQNGRCcHRnTGlmU3UyMTRYQlVLMkFrOS9UM0Vi?=
+ =?utf-8?B?Wjd1WmNiRGZOa1BmUTRRUE5YaCtjcUJDNUJWQWNUQWZJV1JSeTVsU0RZVHF6?=
+ =?utf-8?B?dlgvQjkwcG1kbDBIUVV0a3NBSFdEditMb0dpK3ByOERRWVdBNURCOHo5TFRV?=
+ =?utf-8?B?Zlp3VnhiYWkyaEJqWGZCZ2xHdTF4d0QySVkrWEZPaFFTWlYwTzJzYWNXdG1S?=
+ =?utf-8?B?VHJDV2JLWXZHaENqQ0VUdy9GaDY4TEZwdDhOcFFhbFhvREdpOTE0TGcxbjZE?=
+ =?utf-8?B?dlF4U2xRUDc1eTNEeUR0SzFYL2xycll4emhLSm1jS3M2RXRZVmlOelhpWllh?=
+ =?utf-8?B?RWZseVpJb2J2cGFGVWp4VGttSGdhQjNMWGFvV1ZQTWJlaVBSdjBMWm1KelVX?=
+ =?utf-8?Q?wcBEh9Xkrdw65rzr1Hil4YYNugU1nllTKL/Kd?=
+X-Exchange-RoutingPolicyChecked: AMThyZsMQewVIxOb8mc+aHhmmS5HCaczufi+g6N6Riq3eNt61SVnBuauKhJwRvnYP5aUZWtKi+1qudY2TPFWH85GCMCv6Z9YdXsiIrZlYVyEWrRpPqdZQzqkJvG1DUIhGFb/Jgz0IqzG47i3qrfTacFwEsUoErKVLMddEgdDB2xQWIrP7MxBRke5i0LRlv0pfE7ajQaKfsM9qxw7yH0InsWW3uyFWnEN1XYvvBxIVrCc6bGBxPUeT39fy6Fz08l7bsl2p4YNUfYBG/3HGZu3nbdkXZiJKdgjxE97kHTXrY1kBoVXC1uBmIjLcTIOEJKN0yLPpnfQsIr9v9sgYGFm6g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 071eb169-24a1-48b6-7b6e-08df5d552e0a
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7408.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:17:40.1792 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:20:53.8076 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sUz/tYcU/6iR4Tegy1IlhTnHnM5vg+qU+tC3yXpUrvHipD9lSpCIce9VHRPJ+5xUmGI3yB52PcztmrEgSNlF1Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB7101
+X-MS-Exchange-CrossTenant-UserPrincipalName: yTEcgSCsRjpyn3sDatyqzHe/0sO4oZAhlSQR9XnCCt47NUBhBlACafO4gQXq8JHGMlPFyjbzBKXZ2Ptj1XSoO2Ge7rGK1z4o+xVB36sgCOM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB7609
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -162,66 +167,146 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 02:22:43PM +0800, Baoli Zhang wrote:
-> Syzkaller hit the BUG_ON() in dma_resv_add_fence() that catches a fence
-> added without a reserved slot:
-> 
->   kernel BUG at drivers/dma-buf/dma-resv.c:319!
->   RIP: 0010:dma_resv_add_fence+0x783/0x840 drivers/dma-buf/dma-resv.c:319
->   Call Trace:
->    unbind_op_commit+0x34a/0x7f0 drivers/gpu/drm/xe/xe_pt.c:2576 [xe]
->    op_commit+0x796/0xa30 drivers/gpu/drm/xe/xe_pt.c:2650 [xe]
->    xe_pt_update_ops_run+0xfcf/0x1de0 drivers/gpu/drm/xe/xe_pt.c:2861 [xe]
->    ops_execute+0x2f0/0x470 drivers/gpu/drm/xe/xe_vm.c:3446 [xe]
->    vm_bind_ioctl_ops_execute+0x39a/0x770 drivers/gpu/drm/xe/xe_vm.c:3615 [xe]
->    xe_vm_bind_ioctl+0x1ebc/0x2460 drivers/gpu/drm/xe/xe_vm.c:4118 [xe]
-> 
-> unbind_op_prepare() skips a VMA that isn't bound on the tile, so it
-> doesn't reserve fence slots on the VMA's BO. But once any operation in
-> the bind updates the page tables, op_commit() runs for all of them, and
-> unbind_op_commit() adds the bind fences to the BO of an external BO VMA
-> anyway. If the BO's resv has no free slot left, this hits the BUG_ON().
-> 
-> This happens, for example, when a BO is bound to a fault mode VM without
-> DRM_XE_VM_BIND_FLAG_IMMEDIATE and then unbound, before the GPU faults it
-> in, in the same bind ioctl as an unbind of a bound VMA.
-> 
-> Add the fences only if the VMA was bound on one of the tiles, the same
-> condition the userptr handling below already uses. Nothing was unbound
-> from the BO otherwise, so there is nothing for it to wait for.
-> 
-> Fixes: e8babb280b5e ("drm/xe: Convert multiple bind ops into single job")
-> Cc: stable@vger.kernel.org # v6.12+
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+Hi Harish,
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+On Fri, Dec 18, 2026 at 11:29:25AM -0800, Harish Chegondi wrote:
+>Do not clear the EU stall data buffer base address when disabling
+>EU stall sampling. There can be memory writes to the EU stall buffer
+>in progress when EU stall is disabled. Clearing the buffer address in
+>the register can cause any in progress memory writes to error.
+>
+>Instead clear the buffer address and size during close(). This would
+>require forcewake and PM runtime to be released after the base address
+>is cleared in close(). Similarly, acquire the forcewake and PM runtime
+>in open() instead of when enabling EU stall sampling.
+>
+>Signed-off-by: Harish Chegondi <harish.chegondi@intel.com>
 
-> ---
->  drivers/gpu/drm/xe/xe_pt.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-> index b35c4901d77e0..76066cb22fc8b 100644
-> --- a/drivers/gpu/drm/xe/xe_pt.c
-> +++ b/drivers/gpu/drm/xe/xe_pt.c
-> @@ -2629,7 +2629,12 @@ static void unbind_op_commit(struct xe_vm *vm, struct xe_vma *vma,
->  
->  	xe_assert(vm->xe, !xe_vma_is_cpu_addr_mirror(vma));
->  
-> -	vma_add_fences(vma, fences, fence_count, usage);
-> +	/*
-> +	 * Nothing was unbound from the BO of a VMA that isn't bound on any of
-> +	 * these tiles, and unbind_op_prepare() reserved no fence slots for it.
-> +	 */
-> +	if (was_present)
-> +		vma_add_fences(vma, fences, fence_count, usage);
->  
->  	vma->tile_present &= ~tile_mask;
->  	if (!vma->tile_present) {
-> -- 
-> 2.43.0
-> 
+Both comments from Sashiko are applicable, please address them.
+
+>---
+> drivers/gpu/drm/xe/xe_eu_stall.c | 44 ++++++++++++++++++++++----------
+> 1 file changed, 30 insertions(+), 14 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_stall.c
+>index c918fe3851c4..7cb5ed51c95f 100644
+>--- a/drivers/gpu/drm/xe/xe_eu_stall.c
+>+++ b/drivers/gpu/drm/xe/xe_eu_stall.c
+>@@ -694,15 +694,6 @@ static int xe_eu_stall_stream_enable(struct xe_eu_stall_data_stream *stream)
+> 	u16 group, instance;
+> 	int xecore, ret = 0;
+>
+>-	/* Take runtime pm ref and forcewake to disable RC6 */
+>-	xe_pm_runtime_get(gt_to_xe(gt));
+>-	stream->fw_ref = xe_force_wake_get(gt_to_fw(gt), XE_FW_RENDER);
+>-	if (!xe_force_wake_ref_has_domain(stream->fw_ref, XE_FW_RENDER)) {
+>-		xe_gt_err(gt, "Failed to get RENDER forcewake\n");
+>-		xe_pm_runtime_put(gt_to_xe(gt));
+>-		return -ETIMEDOUT;
+>-	}
+>-
+> 	if (XE_GT_WA(gt, 14027054324)) {
+> 		/* Request the firmware to apply the workaround and wait for an ACK */
+> 		xe_mmio_write32(&gt->mmio, SWF_SCRATCHPAD(0), REQ_EUSTALL_ENABLE);
+>@@ -812,6 +803,16 @@ static int xe_eu_stall_stream_init(struct xe_eu_stall_data_stream *stream,
+> 		vaddr_offset = xecore * stream->per_xecore_buf_size;
+> 		xecore_buf->vaddr = stream->bo->vmap.vaddr + vaddr_offset;
+> 	}
+>+
+>+	/* Take runtime pm ref and forcewake to disable RC6 */
+>+	xe_pm_runtime_get(gt_to_xe(gt));
+>+	stream->fw_ref = xe_force_wake_get(gt_to_fw(gt), XE_FW_RENDER);
+>+	if (!xe_force_wake_ref_has_domain(stream->fw_ref, XE_FW_RENDER)) {
+>+		xe_gt_err(gt, "Failed to get RENDER forcewake\n");
+>+		xe_pm_runtime_put(gt_to_xe(gt));
+>+		xe_eu_stall_data_buf_destroy(stream);
+>+		return -ETIMEDOUT;
+>+	}
+> 	return 0;
+> }
+>
+>@@ -871,7 +872,7 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
+>
+> 	stream->enabled = false;
+>
+>-	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
+>+	xe_gt_mcr_multicast_rmw(gt, XEHPC_EUSTALL_BASE, XEHPC_EUSTALL_BASE_ENABLE_SAMPLING, 0);
+>
+> 	cancel_delayed_work_sync(&stream->buf_poll_work);
+>
+>@@ -887,9 +888,23 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
+> 			xe_gt_err(gt, "Timeout polling for EU stall disable ACK from firmware\n");
+> 	}
+>
+>+	return ret;
+>+}
+>+
+>+static int xe_eu_stall_stream_cleanup(struct xe_eu_stall_data_stream *stream)
+
+This does not return anything, so it can be a void function and the ret 
+below can be removed.
+
+>+{
+>+	struct xe_gt *gt = stream->gt;
+>+	int ret = 0;
+>+
+>+	xe_eu_stall_disable_locked(stream);
+>+	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
+>+
+> 	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+> 	xe_pm_runtime_put(gt_to_xe(gt));
+>
+>+	xe_eu_stall_data_buf_destroy(stream);
+>+	xe_eu_stall_stream_free(stream);
+>+
+> 	return ret;
+> }
+>
+>@@ -923,16 +938,15 @@ static int xe_eu_stall_stream_close(struct inode *inode, struct file *file)
+> {
+> 	struct xe_eu_stall_data_stream *stream = file->private_data;
+> 	struct xe_gt *gt = stream->gt;
+>+	int ret;
+>
+> 	mutex_lock(&gt->eu_stall->stream_lock);
+>-	xe_eu_stall_disable_locked(stream);
+>-	xe_eu_stall_data_buf_destroy(stream);
+>-	xe_eu_stall_stream_free(stream);
+>+	ret = xe_eu_stall_stream_cleanup(stream);
+
+void return above
+
+> 	mutex_unlock(&gt->eu_stall->stream_lock);
+>
+> 	drm_dev_put(&gt->tile->xe->drm);
+>
+>-	return 0;
+>+	return ret;
+
+return 0 is good enough, unless you were planning to check something in 
+xe_eu_stall_stream_cleanup()
+
+Rest LGTM,
+
+Regards,
+Umesh
+
+> }
+>
+> static const struct file_operations fops_eu_stall = {
+>@@ -989,6 +1003,8 @@ static int xe_eu_stall_stream_open_locked(struct drm_device *dev,
+>
+> err_destroy:
+> 	xe_eu_stall_data_buf_destroy(stream);
+>+	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+>+	xe_pm_runtime_put(gt_to_xe(gt));
+> err_free:
+> 	xe_eu_stall_stream_free(stream);
+> 	return ret;
+>-- 
+>2.43.0
+>
