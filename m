@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50857606A32D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 19:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB40606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 19:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ongNIC9J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7c7mQzx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C2A2113A5F;
-	Fri, 18 Dec 2026 19:43:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 41B9D113A4E;
+	Fri, 18 Dec 2026 19:43:55 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8EF48113A51
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 19:43:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 52763113A4E
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 19:43:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7733840303;
- Fri, 18 Dec 2026 19:43:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468241F000D9;
- Fri, 18 Dec 2026 19:43:20 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3B7E243B71;
+ Fri, 18 Dec 2026 19:43:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9F51F000D9;
+ Fri, 18 Dec 2026 19:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797623000;
- bh=L8cxyxgMpL4qPNwoDTqhQhUTijQUDUxc0mUiPC2ndvA=;
+ s=k20260515; t=1797623029;
+ bh=9mgb9CXO1fi+4x489WPfGoK61SC/ZX09x6iZVMD1wp8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ongNIC9JdX/t48b4KkIvModpJ7JLhEsiqF3oOjWk3AMIPC58lqwsZn+XmMrYMMDNG
- JxuLX6h0esZzp3G6fiGFj+A3UpmHbwyuiFrHOZG+4IIuwQN4WpT+c5+8ES2ICacFeT
- rdm2IJPjThNun4wAq7qcSqZ7IPTacVqhZKETdZStShVKk9yROwf4eDtKBHquF6ZhW5
- HccYh8OI7ZNCc91ux640tmPgEiK3odzpx+uyGCNbEVywphqqi5wzFi8edqYGW2sSR8
- WIuUshZdNQrjRei6tubnxaXwYUbg1lAxIV/gQf09Dmw1JZjehWxLIjJ3DhdppAgYLy
- 630JCHZUb3Psw==
-Message-ID: <sashiko-outbox-278563@kernel.org>
+ b=J7c7mQzx0MbsF2ctPLzU9NX6wfdzIOJrO2xev8C5VwJlh/6DfmDsbpAf/zR5tFioC
+ rGj7sgTLl0MXlxXLiTZGCIFJyvIQ3ZGtc5Vj2X3BkHpK0KblDekfH5JMYmJQwHTvL2
+ XWdxPYyDvMr1dKHGZMMIj1ipiWsq7wz/8MHSE7vQQrkPhNpIbQjWdl3FpXR5x7xMnK
+ vTNyoIaeg5TZ3nLoZ0AJyjWFJTHOwI/BbLHY6Mu9TfwQuPc/J//WKRN6fIsxgOhqOR
+ lsMUINFQ6qZ2pDyIPw3wZaV7EcX81s+BSap+3cIZpc+y5xQ8ARyHSHVzDhyo54PU4I
+ KwY8erZi27Dnw==
+Message-ID: <sashiko-outbox-278565@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] drm/xe/eu_stall: Enable EU stall data read even if
- EU stall is disabled.
+Subject: Re: [PATCH 3/5] drm/xe/eu_stall: Apply and revert EU stall
+ workarounds in open and close
 To: "Harish Chegondi" <harish.chegondi@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <5edca9da4a6ba7047aa6fe585ead695082516a68.1797621892.git.harish.chegondi@intel.com>
+In-Reply-To: <ca300994ff0dda6555247a261b5ab3d8824f39d2.1797621892.git.harish.chegondi@intel.com>
 References: <cover.1797621892.git.harish.chegondi@intel.com>
- <5edca9da4a6ba7047aa6fe585ead695082516a68.1797621892.git.harish.chegondi@intel.com>
+ <ca300994ff0dda6555247a261b5ab3d8824f39d2.1797621892.git.harish.chegondi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:43:19 +0000
+Date: Fri, 18 Dec 2026 19:43:48 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,100 +52,110 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/xe/eu_stall: undetected reset on disable leaks
-  uninitialized BO memory
-- [Medium] drm/xe/eu_stall: non-blocking read on disabled stream skips
-  HW ptr refresh
+- [Medium] drm/xe/eu_stall: xe_eu_stall_stream_enable() skips WAs after
+  reset/resume
+- [Low] drm/xe/eu_stall: xe_eu_stall_stream_close() returns error
+  ignored by VFS
+- [Low] drm/xe/eu_stall: missing Fixes tag for commit a1e4e62ebc79
 --
 
-commit 153cd7580dcb409bccbd8ae03f702025b7d21a9e
+commit c2be81a7d015f5b71d1e0c6ef485458e36e4351c
 Author: Harish Chegondi <harish.chegondi@intel.com>
 
-drm/xe/eu_stall: Enable EU stall data read even if EU stall is disabled.
+> drm/xe/eu_stall: Apply and revert EU stall workarounds in open and close
+>
+> Apply the workarounds in open() instead of enable(). Revert the
+> workarounds in close() instead of disable(). WA 14027054324 should
+> be reverted only after all the EU stall data has been written to the
+> memory buffer. Since EU stall data can be written to the memory buffer
+> even after EU stall has been disabled, revert WA 14027054324 in close()
+> Similarly, move WA 22016596838 to keep the workarounds together.
+>
+> Signed-off-by: Harish Chegondi <harish.chegondi@intel.com>
 
-This commit moves the stream->enabled check in xe_eu_stall_stream_read()
-into the blocking branch so non-blocking reads are permitted after the EU
-stall stream is disabled, and updates the comments and UAPI documentation.
+[Severity: Low]
+This fixes premature reversion of WA 14027054324 in disable().  Should
+this include:
+
+  Fixes: a1e4e62ebc79 ("drm/xe/eustall: Add WA 14027054324 support for grap=
+hics IP 35.11")
 
 > diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_=
 stall.c
-> index b213b1d89fe4c..5fbf16f827134 100644
+> index 7cb5ed51c95f6..b6ef43b756239 100644
 > --- a/drivers/gpu/drm/xe/xe_eu_stall.c
 > +++ b/drivers/gpu/drm/xe/xe_eu_stall.c
+> @@ -694,22 +694,6 @@ static int xe_eu_stall_stream_enable(struct xe_eu_st=
+all_data_stream *stream)
+>  	u16 group, instance;
+>  	int xecore, ret =3D 0;
+> =20
+> -	if (XE_GT_WA(gt, 14027054324)) {
+> -		/* Request the firmware to apply the workaround and wait for an ACK */
+> -		xe_mmio_write32(&gt->mmio, SWF_SCRATCHPAD(0), REQ_EUSTALL_ENABLE);
+> -		ret =3D xe_mmio_wait32(&gt->mmio, SWF_SCRATCHPAD(0), SWF_EUSTALL_MASK,
+> -				     ACK_EUSTALL_ENABLE, FW_WA_WAIT_TIMEOUT_US, NULL, false);
+> -		if (ret) {
+> -			xe_gt_err(gt, "Timeout polling for EU stall enable ACK from firmware\=
+n");
+> -			xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+> -			xe_pm_runtime_put(gt_to_xe(gt));
+> -			return ret;
+> -		}
+> -	}
+> -	if (XE_GT_WA(gt, 22016596838))
+> -		xe_gt_mcr_multicast_write(gt, ROW_CHICKEN2,
+> -					  REG_MASKED_FIELD_ENABLE(DISABLE_DOP_GATING));
+> -
+>  	for_each_dss_steering(xecore, gt, group, instance) {
+
+[Severity: Medium]
+Will removing WA 14027054324 and WA 22016596838 from
+xe_eu_stall_stream_enable() leave them unapplied after a GT reset or
+system suspend/resume while the stream fd stays open?
+
+When eu_stall_data_buf_poll() detects a reset and read() returns
+-ENODEV, userspace can recover on the existing fd with
+DRM_XE_OBSERVATION_IOCTL_DISABLE followed by
+DRM_XE_OBSERVATION_IOCTL_ENABLE.  A full GT reset wipes GT MCR
+registers such as ROW_CHICKEN2, and do_gt_restart() does not restore
+DISABLE_DOP_GATING or WA 14027054324.  Because xe_eu_stall_apply_was()
+now runs only in xe_eu_stall_stream_init(), EU stall sampling on the
+re-enabled stream will run without the required workarounds.
 
 [ ... ]
 
-> @@ -621,12 +621,11 @@ static ssize_t xe_eu_stall_stream_read(struct file =
-*file, char __user *buf,
->  	if (aligned_count =3D=3D 0)
->  		return -EINVAL;
+> @@ -898,6 +914,7 @@ static int xe_eu_stall_stream_cleanup(struct xe_eu_st=
+all_data_stream *stream)
 > =20
-> -	if (!stream->enabled) {
-> -		xe_gt_dbg(gt, "EU stall data stream not enabled to read\n");
-> -		return -EINVAL;
-> -	}
-> -
->  	if (!(file->f_flags & O_NONBLOCK)) {
-> +		if (!stream->enabled) {
-> +			xe_gt_dbg(gt, "EU stall data stream not enabled to read\n");
-> +			return -EINVAL;
-> +		}
->  		do {
->  			ret =3D wait_event_interruptible(stream->poll_wq, stream->pollin);
->  			if (ret)
+>  	xe_eu_stall_disable_locked(stream);
+>  	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
+> +	ret =3D xe_eu_stall_revert_was(gt);
+> =20
+>  	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+>  	xe_pm_runtime_put(gt_to_xe(gt));
 
-[Severity: High]
-Can a GT reset around disable cause a non-blocking read() on a disabled
-stream to leak uninitialized system memory to userspace?
+[Severity: Low]
+Is there any point in propagating ret from xe_eu_stall_revert_was()
+through xe_eu_stall_stream_cleanup() and xe_eu_stall_stream_close()?
 
-Reset detection only happens in eu_stall_data_buf_poll(), which checks
-XEHPC_EUSTALL_BASE and sets stream->reset_detected.  Once
-xe_eu_stall_disable_locked() cancels stream->buf_poll_work, a reset
-before or during its msleep(POLL_PERIOD_MS) loop goes undetected.
-
-update_eu_stall_buf_write_pointers() then reads 0 from the reset
-XEHPC_EUSTALL_REPORT while xecore_buf->read stays non-zero, so
-buf_data_size() wraps to almost the full buffer (nearly 512 KiB per
-XeCore).
-
-With non-blocking read() now permitted while !stream->enabled,
-xe_eu_stall_stream_read_locked() skips the -ENODEV check and copies
-unwritten stream->bo pages to userspace.  Because ttm_bo_type_kernel is
-not zero-allocated, this discloses uninitialized system RAM.
-
-Checking XEHPC_EUSTALL_BASE for reset in xe_eu_stall_disable_locked()
-before updating write pointers would prevent this.
-
-[Severity: Medium]
-Does the non-blocking read path miss EU stall writes that complete after
-xe_eu_stall_disable_locked() returns?
-
-xe_eu_stall_disable_locked() cancels stream->buf_poll_work and stops
-polling XEHPC_EUSTALL_REPORT as soon as two consecutive 5 ms samples
-return the same data_size.
-
-On the O_NONBLOCK path, xe_eu_stall_stream_read_locked() only reads up
-to the cached xecore_buf->write and never calls
-update_eu_stall_buf_write_pointers() (unlike xe_oa_read()).
-
-Any hardware EU stall writes or overflow-drop bits latched after that
-5 ms loop never update xecore_buf->write or stream->data_drop.mask, so
-subsequent non-blocking reads permanently return -EAGAIN and lose that
-data.
-
-Refreshing hardware write pointers on disabled non-blocking reads would
-capture late writes, provided it avoids polling before the stream has
-ever been enabled and checks for GT resets.
+xe_eu_stall_stream_close() is registered as fops_eu_stall.release, and
+VFS __fput() ignores the return value of file->f_op->release(), so
+-ETIMEDOUT from a firmware disable-ACK timeout is silently discarded
+rather than reported to userspace as DRM_XE_OBSERVATION_IOCTL_DISABLE
+previously did.  Also, xe_eu_stall_stream_enable() and
+xe_eu_stall_disable_locked() now have dead int ret =3D 0 return paths
+that can never be non-zero.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797621892.gi=
-t.harish.chegondi@intel.com?part=3D5
+t.harish.chegondi@intel.com?part=3D3
