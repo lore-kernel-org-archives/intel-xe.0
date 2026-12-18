@@ -2,59 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59EA606A689
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 16:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4692606A68F
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 16:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QF86pwV7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gA8kg+f9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 696A310E725;
-	Fri, 18 Dec 2026 16:12:22 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB14010E701
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 16:12:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 860DC113848;
+	Fri, 18 Dec 2026 16:22:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A5D710E735
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 16:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797610336; x=1829146336;
+ t=1797610964; x=1829146964;
  h=message-id:date:mime-version:subject:to:cc:references:
  from:in-reply-to:content-transfer-encoding;
- bh=jazKE33XcGwqd7W8P6m/cd9nG6TAQyD1lXAWxNlhaYQ=;
- b=QF86pwV7py0m3xRzT3aifZZiPHQdZKI7CXe57oWBK2oqpUYhOk19N/o3
- 0ZCTkvxyZ1hkA2ZHIBCa0ReXuVCTdR21vzLToXk7AzK5zgNUvSjEPIrE+
- 6TIU7Agua6xyKy1tN9ov+8xujOpQIXe045EPGGRv3KD2YfXFDpVtGDwIK
- fl5LlPI3N3TrVeOSxCyaLZQ+9QKs9lcFVCNBap9xpVS5pvQDTjnL7j5l5
- +OMeMI6fnisYwZk7divgTnbKuu2972e+H6//XILNtF9zGzADee2NdlttF
- YsiN/zsZbz/6fB0AgrzJqcPp1ifGfznaiYJKk9PjNPw/x+dct2+dGRJr8 g==;
-X-CSE-ConnectionGUID: R0bTXL3VSVamSGerlfb0rg==
-X-CSE-MsgGUID: K7pPVgZdTniw3cbIO5EGNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6712069"
+ bh=NZ7Gj6wUYcwAZK62rV3z5oluCWA53ATmujqraZGP2jc=;
+ b=gA8kg+f92xmzwPvlEW4OYFmQkqo356sTSjzzbr9FKZzT4jyXxQ9JGkKc
+ 5SeKV+Seg4SkQ0T6WLETrgQwblw9ysy8tsR4QtYDBJNrUt7YOOec/RvWN
+ zaqUkg8MG5rrmfYkGSyOMpkjqazVKD6EUyiZ9Nj3lU34YSN39386nlpaB
+ Iwl9NawnnR12EEhhFJNbaxYrha6d149nDJE5QJyb6TF7IrAn8JddF6yny
+ oD0M+z9hEqPTQ0qSSqUqwxThZ0qBhtL1alCGdzdR+6n0YZRTdZa78VLfL
+ vorJDyOsg+5Xo37s853NTGY/poc9enVsP6LdFVOfA5yMs9jRWxWVzihql Q==;
+X-CSE-ConnectionGUID: YoPj3RQJSOuGUOWlGjHC1A==
+X-CSE-MsgGUID: IE8y3JJjQIGX2X8YKLF2/w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6666816"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6712069"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 08:12:15 -0800
-X-CSE-ConnectionGUID: mGsXzFAGTGqt8lgeZB54gA==
-X-CSE-MsgGUID: UMsmJpQ6TPOnXlDxcSOgzQ==
+   d="scan'208";a="6666816"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 08:22:42 -0800
+X-CSE-ConnectionGUID: LkfN4tJLQeu9b491BrlGqQ==
+X-CSE-MsgGUID: Ttgs/+KrQz280aG0Jl5aFg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18087608"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18301914"
 Received: from manusebx-mobl.ger.corp.intel.com (HELO [10.245.80.139])
  ([10.245.80.139])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 08:12:13 -0800
-Message-ID: <0fc2c731-7b1d-46f5-8a1e-793447479546@linux.intel.com>
-Date: Fri, 18 Dec 2026 17:12:11 +0100
+ 18 Dec 2026 08:22:41 -0800
+Message-ID: <2dd81e92-9b74-47ab-a904-fa94e42f793b@linux.intel.com>
+Date: Fri, 18 Dec 2026 17:22:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 09/12] drm/xe/pf: Prepare to import VGPU Profiles
+Subject: Re: [PATCH v2 12/12] drm/xe/kunit: Test VGPU profiles import
 To: =?UTF-8?Q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>,
  intel-xe@lists.freedesktop.org
-Cc: Michal Wajdeczko <michal.wajdeczko@intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 References: <20261208100715.967706-1-piotr.piorkowski@intel.com>
- <20261208100715.967706-10-piotr.piorkowski@intel.com>
+ <20261208100715.967706-13-piotr.piorkowski@intel.com>
 Content-Language: en-US
 From: "Bernatowicz, Marcin" <marcin.bernatowicz@linux.intel.com>
-In-Reply-To: <20261208100715.967706-10-piotr.piorkowski@intel.com>
+In-Reply-To: <20261208100715.967706-13-piotr.piorkowski@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -80,840 +79,1009 @@ LGTM,
 Reviewed-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 
 On 12/8/2026 11:07 AM, Piórkowski, Piotr wrote:
-> From: Michal Wajdeczko <michal.wajdeczko@intel.com>
+> From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 >
-> We don't want to hardcode VGPU Profiles for each platform in the
-> driver, as those definitions might be either introduced later than
-> the initial platform support or we might want to add new profiles
-> for new workload types. Instead we want to allow to import profile
-> definitions from the external source. For profile encoding we use
-> KLVs, as almost all parameters are already defined as GuC KLVs.
+> The VGPU profiles blob is an ABI between the driver and the tools
+> generating it. Add tests for its decoding and validation: the blob
+> format version, concatenated blobs, unknown, duplicated and missing
+> KLVs, zero values, filtering by the PCI device ID, the all or nothing
+> import, replacing and deleting profiles, and the limits of the blob
+> and profiles.
 >
-> The blob must start with its format version and a blob with an
-> unsupported major version is rejected, while unknown KLVs are
-> ignored to allow importing newer minor versions. Many blobs can be
-> concatenated, each starting with its own format version. Only
-> profiles applicable to the PF PCI device ID are imported, and profiles
-> with more VFs than the PF is allowed to enable, like if limited using
-> max_vfs, are skipped. The import is all or nothing, and both the blob
-> size and the number of profiles are limited.
->
-> Imported profiles can be either added to the already available ones
-> or replace all of them, which also allows to delete all profiles.
-> Profiles can't be replaced while one of them is used to provision
-> the VFs, or held while the VFs are being reconfigured, or by the
-> blob without any profile for this device. Since other profiles can
-> be deleted at any time, copy the profile names when querying the
-> provisioning modes.
->
-> v2: validate the profile also when it is skipped due to the max_vfs
->      limit (Sashiko)
+> v2: - check that profiles over the max_vfs limit are still validated
+>      - check that too long description is rejected (Sashiko)
 >
 > Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
 > Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 > ---
->   Documentation/gpu/xe/index.rst             |   1 +
->   Documentation/gpu/xe/xe_sriov_profiles.rst |  26 +
->   drivers/gpu/drm/xe/xe_sriov_pf_profiles.c  | 651 +++++++++++++++++++++
->   drivers/gpu/drm/xe/xe_sriov_pf_profiles.h  |  10 +
->   drivers/gpu/drm/xe/xe_sriov_pf_provision.c |  17 +-
->   5 files changed, 701 insertions(+), 4 deletions(-)
->   create mode 100644 Documentation/gpu/xe/xe_sriov_profiles.rst
+>   .../drm/xe/tests/xe_sriov_pf_profiles_kunit.c | 968 ++++++++++++++++++
+>   drivers/gpu/drm/xe/xe_sriov_pf_profiles.c     |   4 +
+>   2 files changed, 972 insertions(+)
+>   create mode 100644 drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
 >
-> diff --git a/Documentation/gpu/xe/index.rst b/Documentation/gpu/xe/index.rst
-> index de829aecf8f19..203e45d876354 100644
-> --- a/Documentation/gpu/xe/index.rst
-> +++ b/Documentation/gpu/xe/index.rst
-> @@ -38,3 +38,4 @@ The display, or :ref:`drm-kms`, support for drm/xe is provided by
->      xe_sigid
->      xe_pci_error
->      xe_vsec
-> +   xe_sriov_profiles
-> diff --git a/Documentation/gpu/xe/xe_sriov_profiles.rst b/Documentation/gpu/xe/xe_sriov_profiles.rst
+> diff --git a/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c b/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
 > new file mode 100644
-> index 0000000000000..869eec96eb72d
+> index 0000000000000..9ef017bde2a28
 > --- /dev/null
-> +++ b/Documentation/gpu/xe/xe_sriov_profiles.rst
-> @@ -0,0 +1,26 @@
-> +.. SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +
-> +====================
-> +SR-IOV VGPU Profiles
-> +====================
-> +
-> +.. kernel-doc:: drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> +   :doc: VGPU Profile
-> +
-> +VGPU Profile Blob Format
-> +========================
-> +
-> +.. kernel-doc:: drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> +   :doc: VGPU Profile Blob Format
-> +
-> +.. kernel-doc:: drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h
-> +   :doc: Xe Driver KLVs
-> +
-> +Internal API
-> +============
-> +
-> +.. kernel-doc:: drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> +   :internal:
-> +
-> +.. kernel-doc:: drivers/gpu/drm/xe/xe_sriov_pf_profiles_types.h
-> +   :internal:
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> index 7dfe28589fd11..bc582f15ab885 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> @@ -3,10 +3,17 @@
->    * Copyright © 2026 Intel Corporation
->    */
->   
-> +#include <linux/bitfield.h>
-> +#include <linux/bitmap.h>
-> +#include <linux/ctype.h>
-> +
->   #include <drm/drm_managed.h>
->   
-> +#include "abi/guc_klvs_abi.h"
-> +#include "abi/xe_driver_klvs_abi.h"
->   #include "xe_assert.h"
->   #include "xe_device.h"
-> +#include "xe_guc_klv_helpers.h"
->   #include "xe_sriov.h"
->   #include "xe_sriov_pf_helpers.h"
->   #include "xe_sriov_pf_profiles.h"
-> @@ -83,6 +90,23 @@ static void delete_profiles(struct list_head *head)
->   		vgpu_profile_free(profile);
->   }
->   
-> +static void vgpu_profile_init(struct xe_vgpu_profile *profile)
-> +{
-> +	INIT_LIST_HEAD(&profile->link);
-> +}
-> +
-> +static struct xe_vgpu_profile *vgpu_profile_alloc(void)
-> +{
-> +	struct xe_vgpu_profile *profile;
-> +
-> +	profile = kzalloc_obj(*profile);
-> +	if (!profile)
-> +		return NULL;
-> +
-> +	vgpu_profile_init(profile);
-> +	return profile;
-> +}
-> +
->   static unsigned int pf_num_profiles(struct xe_device *xe)
->   {
->   	xe_assert(xe, IS_SRIOV_PF(xe));
-> @@ -91,6 +115,633 @@ static unsigned int pf_num_profiles(struct xe_device *xe)
->   	return list_count_nodes(&xe->sriov.pf.profiles.profiles);
->   }
->   
-> +/**
-> + * DOC: VGPU Profile Blob Format
-> + *
-> + * The Xe driver can import the VGPU Profile definitions from the binary file.
-> + * The file starts with the blob format version, followed by the VGPU Profile
-> + * definitions, each encoded as set of nested KLVs. Those KLVs are structured
-> + * as follows:
-> + *
-> + *   - XE_KLV_VGPU_BLOB_VERSION
-> + *
-> + *   - XE_KLV_VGPU_PROFILE
-> + *
-> + *     - XE_KLV_VGPU_NAME_ID
-> + *     - XE_KLV_VGPU_DEVIDS
-> + *     - XE_KLV_VGPU_NUM_VFS
-> + *     - XE_KLV_VGPU_DESCRIPTION
-> + *
-> + *     - XE_KLV_VGPU_PF_CONFIG
-> + *
-> + *       - GUC_KLV_VF_CFG_EXEC_QUANTUM
-> + *       - GUC_KLV_VF_CFG_PREEMPT_TIMEOUT
-> + *       - GUC_KLV_VF_CFG_SCHED_PRIORITY
-> + *       - ...
-> + *
-> + *     - XE_KLV_VGPU_VF_CONFIG
-> + *
-> + *       - GUC_KLV_VF_CFG_EXEC_QUANTUM
-> + *       - GUC_KLV_VF_CFG_PREEMPT_TIMEOUT
-> + *       - GUC_KLV_VF_CFG_SCHED_PRIORITY
-> + *       - GUC_KLV_VF_CFG_GGTT_SIZE
-> + *       - GUC_KLV_VF_CFG_LMEM_SIZE
-> + *       - GUC_KLV_VF_CFG_NUM_DOORBELLS
-> + *       - GUC_KLV_VF_CFG_NUM_CONTEXTS
-> + *       - ...
-> + *
-> + *   - XE_KLV_VGPU_PROFILE
-> + *
-> + *     - ...
-> + *
-> + * The blob is a stream of 32-bit dwords in little-endian byte order, with
-> + * the 64-bit values encoded as the lower dword followed by the upper dword.
-> + *
-> + * The XE_KLV_VGPU_DESCRIPTION, the scheduling priorities and the number of
-> + * doorbells are optional, all other listed KLVs are required, except the
-> + * GUC_KLV_VF_CFG_LMEM_SIZE which is required only on devices with VRAM.
-> + * The zero execution quantum or preemption timeout means infinity.
-> + *
-> + * The XE_KLV_VGPU_BLOB_VERSION must be the first KLV. A blob with a different
-> + * major version is rejected. Unknown KLVs are ignored, so a newer minor version
-> + * of the blob can be still imported.
-> + *
-> + * Many blobs can be concatenated and imported at once. Each XE_KLV_VGPU_BLOB_VERSION
-> + * starts a new section of the blob, and applies only to the VGPU Profile
-> + * definitions that follow it, up to the next XE_KLV_VGPU_BLOB_VERSION. This allows
-> + * to import blobs with different minor versions together.
-> + *
-> + * Only profiles applicable to the PCI device ID of the PF are imported, other
-> + * profiles are skipped. This allows to use the same blob for many devices and
-> + * to define a profile with the same name for different devices. Profiles with
-> + * more VFs than the PF is allowed to enable, like if limited using max_vfs, are
-> + * also skipped, but profiles with more VFs than the device supports are invalid.
-> + *
-> + * The imported profiles can either be appended to the already available ones,
-> + * or replace all of them. Profiles can't be replaced while one of them is used
-> + * to provision the VFs, or while VFs are being reconfigured using a profile.
-> + * Profiles are also not replaced if the blob has no profile for this device.
-> + *
-> + * The import is all or nothing: if any of the profiles or sections is invalid,
-> + * no profile from the blob is imported and already available profiles are kept.
-> + * The blob can't be larger than 64 KiB and up to 64 profiles can be available
-> + * in total on a single device.
-> + *
-> + * Each known KLV can be used only once in the VGPU Profile definition and its
-> + * PF and VF configurations, a profile with a duplicated KLV is invalid.
-> + *
-> + * The VF scheduling priority can only be low or normal.
+> +++ b/drivers/gpu/drm/xe/tests/xe_sriov_pf_profiles_kunit.c
+> @@ -0,0 +1,968 @@
+> +// SPDX-License-Identifier: GPL-2.0 AND MIT
+> +/*
+> + * Copyright © 2026 Intel Corporation
 > + */
 > +
-> +#define VGPU_BLOB_VERSION_MAJOR		1
-> +#define VGPU_BLOB_VERSION_MINOR		0
-> +#define VGPU_PROFILES_MAX		64
+> +#include <kunit/test.h>
 > +
-> +static_assert(sizeof(u32) * XE_KLV_VGPU_NAME_ID_MAX_LEN == XE_SRIOV_PF_PROFILE_NAME_SIZE);
+> +#include "xe_kunit_helpers.h"
+> +#include "xe_pci_test.h"
 > +
-> +enum vgpu_profile_field {
-> +	VGPU_FIELD_NAME,
-> +	VGPU_FIELD_DESC,
-> +	VGPU_FIELD_DEVIDS,
-> +	VGPU_FIELD_NUM_VFS,
-> +	VGPU_FIELD_PF_CONFIG,
-> +	VGPU_FIELD_VF_CONFIG,
-> +	VGPU_FIELD_PF_EQ,
-> +	VGPU_FIELD_PF_PT,
-> +	VGPU_FIELD_PF_PRIORITY,
-> +	VGPU_FIELD_VF_EQ,
-> +	VGPU_FIELD_VF_PT,
-> +	VGPU_FIELD_VF_PRIORITY,
-> +	VGPU_FIELD_VF_GGTT,
-> +	VGPU_FIELD_VF_VRAM,
-> +	VGPU_FIELD_VF_CTXS,
-> +	VGPU_FIELD_VF_DBS,
-> +	VGPU_NUM_FIELDS
-> +};
+> +#define TEST_DEVID		0xe211
+> +#define TEST_OTHER_DEVID	0xe212
+> +#define TEST_MAX_VFS		63
+> +#define TEST_UNKNOWN_KEY	0xf0ffu
 > +
-> +struct vgpu_profile_decoder_args {
-> +	struct xe_device *xe;
-> +	struct xe_vgpu_profile *profile;
-> +	DECLARE_BITMAP(seen, VGPU_NUM_FIELDS);
-> +};
-> +
-> +/* any known KLV can be used only once, don't let a duplicate override it */
-> +static int klv_once(struct vgpu_profile_decoder_args *args, enum vgpu_profile_field field)
-> +{
-> +	return __test_and_set_bit(field, args->seen) ? -EUCLEAN : 0;
-> +}
-> +
-> +static int klv_vgpu_pf_config_decoder(void *obj, u16 key, u16 len, const u32 *value)
-> +{
-> +	struct vgpu_profile_decoder_args *args = obj;
-> +	struct xe_vgpu_profile *profile = args->profile;
-> +	int err;
-> +
-> +	switch (key) {
-> +	case GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY:
-> +		err = klv_once(args, VGPU_FIELD_PF_EQ) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->pf.eq);
-> +		break;
-> +	case GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY:
-> +		err = klv_once(args, VGPU_FIELD_PF_PT) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->pf.pt);
-> +		break;
-> +	case GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY:
-> +		err = klv_once(args, VGPU_FIELD_PF_PRIORITY) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->pf.priority);
-> +		break;
-> +	default:
-> +		xe_sriov_dbg_verbose(args->xe, "ignoring KLV %#x %s\n",
-> +				     key, xe_guc_klv_key_to_string(key));
-> +		return 0;
-> +	}
-> +	return err ?: 1;
-> +}
-> +
-> +static int klv_vgpu_vf_config_decoder(void *obj, u16 key, u16 len, const u32 *value)
-> +{
-> +	struct vgpu_profile_decoder_args *args = obj;
-> +	struct xe_vgpu_profile *profile = args->profile;
-> +	int err;
-> +
-> +	switch (key) {
-> +	case GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_EQ) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->vf.eq);
-> +		break;
-> +	case GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_PT) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->vf.pt);
-> +		break;
-> +	case GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_PRIORITY) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->vf.priority);
-> +		break;
-> +	case GUC_KLV_VF_CFG_GGTT_SIZE_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_GGTT) ?:
-> +		      xe_guc_klv_decode_u64(value, len, &profile->vf.ggtt_size);
-> +		break;
-> +	case GUC_KLV_VF_CFG_LMEM_SIZE_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_VRAM) ?:
-> +		      xe_guc_klv_decode_u64(value, len, &profile->vf.vram_size);
-> +		break;
-> +	case GUC_KLV_VF_CFG_NUM_CONTEXTS_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_CTXS) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->vf.num_ctxs);
-> +		break;
-> +	case GUC_KLV_VF_CFG_NUM_DOORBELLS_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_DBS) ?:
-> +		      xe_guc_klv_decode_u32(value, len, &profile->vf.num_dbs);
-> +		break;
-> +	default:
-> +		xe_sriov_dbg_verbose(args->xe, "ignoring KLV %#x %s\n",
-> +				     key, xe_guc_klv_key_to_string(key));
-> +		return 0;
-> +	}
-> +	return err ?: 1;
-> +}
-> +
-> +static int decode_devids(const u32 *value, u16 len, struct xe_vgpu_profile *profile)
-> +{
+> +struct test_blob {
 > +	unsigned int n;
+> +	u32 dw[];
+> +};
 > +
-> +	if (!len)
-> +		return -ENODATA;
-> +	if (len > XE_KLV_VGPU_DEVIDS_MAX_LEN)
-> +		return -E2BIG;
+> +#define TEST_BLOB_MAX_DWORDS	(XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE / sizeof(u32) + 1)
 > +
-> +	profile->devids = kcalloc(len, sizeof(*profile->devids), GFP_KERNEL);
-> +	if (!profile->devids)
-> +		return -ENOMEM;
+> +KUNIT_DEFINE_ACTION_WRAPPER(kvfree_wrapper, kvfree, const void *);
 > +
-> +	for (n = 0; n < len; n++) {
-> +		if (FIELD_GET(XE_KLV_VGPU_DEVIDS_MBZ, value[n]))
-> +			return -EPROTO;
-> +		profile->devids[n] = FIELD_GET(XE_KLV_VGPU_DEVIDS_DEVID, value[n]);
-> +	}
-> +	profile->num_devids = len;
+> +static struct test_blob *new_blob(struct kunit *test)
+> +{
+> +	struct test_blob *b;
 > +
-> +	return 0;
+> +	/* more than 64 KiB, don't require physically contiguous memory */
+> +	b = kvzalloc(struct_size(b, dw, TEST_BLOB_MAX_DWORDS), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, b);
+> +	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, kvfree_wrapper, b), 0);
+> +	return b;
 > +}
 > +
-> +static int klv_vgpu_profile_decoder(void *obj, u16 key, u16 len, const u32 *value)
+> +static void put_klv(struct test_blob *b, u16 key, u16 len, const u32 *value)
 > +{
-> +	struct vgpu_profile_decoder_args *args = obj;
-> +	struct xe_vgpu_profile *profile = args->profile;
-> +	int err;
+> +	if (WARN_ON(b->n + GUC_KLV_LEN_MIN + len > TEST_BLOB_MAX_DWORDS))
+> +		return;
+> +
+> +	b->dw[b->n++] = PREP_GUC_KLV(key, len);
+> +	memcpy(&b->dw[b->n], value, len * sizeof(u32));
+> +	b->n += len;
+> +}
+> +
+> +static void put_u32(struct test_blob *b, u16 key, u32 value)
+> +{
+> +	put_klv(b, key, 1, &value);
+> +}
+> +
+> +static void put_u64(struct test_blob *b, u16 key, u64 value)
+> +{
+> +	u32 dw[] = { lower_32_bits(value), upper_32_bits(value) };
+> +
+> +	put_klv(b, key, ARRAY_SIZE(dw), dw);
+> +}
+> +
+> +static void put_string(struct test_blob *b, u16 key, const char *str)
+> +{
+> +	u16 len = DIV_ROUND_UP(strlen(str) + 1, sizeof(u32));
+> +
+> +	if (WARN_ON(b->n + GUC_KLV_LEN_MIN + len > TEST_BLOB_MAX_DWORDS))
+> +		return;
+> +
+> +	/* the blob could be reused, so clear the NUL terminator and padding */
+> +	b->dw[b->n++] = PREP_GUC_KLV(key, len);
+> +	memset(&b->dw[b->n], 0, len * sizeof(u32));
+> +	memcpy(&b->dw[b->n], str, strlen(str));
+> +	b->n += len;
+> +}
+> +
+> +static unsigned int begin_group(struct test_blob *b)
+> +{
+> +	/* on overflow, return the index that end_group() will ignore */
+> +	if (WARN_ON(b->n + GUC_KLV_LEN_MIN > TEST_BLOB_MAX_DWORDS))
+> +		return TEST_BLOB_MAX_DWORDS;
+> +
+> +	return b->n++;
+> +}
+> +
+> +static void end_group(struct test_blob *b, unsigned int at, u16 key)
+> +{
+> +	if (at < TEST_BLOB_MAX_DWORDS)
+> +		b->dw[at] = PREP_GUC_KLV(key, b->n - at - 1);
+> +}
+> +
+> +static void put_version(struct test_blob *b, u16 major, u16 minor)
+> +{
+> +	put_u32(b, XE_KLV_VGPU_BLOB_VERSION_KEY,
+> +		FIELD_PREP(XE_KLV_VGPU_BLOB_VERSION_MAJOR, major) |
+> +		FIELD_PREP(XE_KLV_VGPU_BLOB_VERSION_MINOR, minor));
+> +}
+> +
+> +struct test_profile {
+> +	const char *name;
+> +	const char *desc;
+> +	const u32 *devids;
+> +	unsigned int num_devids;
+> +	u32 num_vfs;
+> +	u32 pf_priority;
+> +	u32 vf_priority;
+> +	bool unknown_key;
+> +	u16 dup_key;
+> +	u16 dup_pf_key;
+> +	u16 dup_vf_key;
+> +	u16 skip_key;
+> +	u16 skip_pf_key;
+> +	u16 skip_vf_key;
+> +	u16 zero_pf_key;
+> +	u16 zero_vf_key;
+> +};
+> +
+> +static const u32 test_devids[] = { TEST_OTHER_DEVID, TEST_DEVID };
+> +static const u32 test_other_devids[] = { TEST_OTHER_DEVID };
+> +
+> +#define TEST_PROFILE(_name) ((struct test_profile) {		\
+> +	.name = (_name),					\
+> +	.desc = "Test profile",					\
+> +	.devids = test_devids,					\
+> +	.num_devids = ARRAY_SIZE(test_devids),			\
+> +	.num_vfs = 4,						\
+> +	.pf_priority = GUC_SCHED_PRIORITY_NORMAL,		\
+> +	.vf_priority = GUC_SCHED_PRIORITY_LOW,			\
+> +})
+> +
+> +static void put_duplicate(struct test_blob *b, u16 key)
+> +{
+> +	unsigned int group;
 > +
 > +	switch (key) {
 > +	case XE_KLV_VGPU_NAME_ID_KEY:
-> +		if (klv_once(args, VGPU_FIELD_NAME))
-> +			return -EUCLEAN;
-> +		if (len > XE_KLV_VGPU_NAME_ID_MAX_LEN)
-> +			return -ENAMETOOLONG;
-> +		err = xe_guc_klv_decode_string(value, len, &profile->name);
-> +		break;
 > +	case XE_KLV_VGPU_DESCRIPTION_KEY:
-> +		if (klv_once(args, VGPU_FIELD_DESC))
-> +			return -EUCLEAN;
-> +		if (len > XE_KLV_VGPU_DESCRIPTION_MAX_LEN)
-> +			return -E2BIG;
-> +		err = xe_guc_klv_decode_string(value, len, &profile->desc);
+> +		put_string(b, key, "VGPU_2");
 > +		break;
 > +	case XE_KLV_VGPU_DEVIDS_KEY:
-> +		err = klv_once(args, VGPU_FIELD_DEVIDS) ?:
-> +		      decode_devids(value, len, profile);
-> +		break;
-> +	case XE_KLV_VGPU_NUM_VFS_KEY:
-> +		err = klv_once(args, VGPU_FIELD_NUM_VFS) ?:
-> +		      xe_guc_klv_decode_u16(value, len, &profile->num_vfs);
+> +		put_klv(b, key, ARRAY_SIZE(test_devids), test_devids);
 > +		break;
 > +	case XE_KLV_VGPU_PF_CONFIG_KEY:
-> +		err = klv_once(args, VGPU_FIELD_PF_CONFIG) ?:
-> +		      xe_guc_klv_parser(value, len, obj, klv_vgpu_pf_config_decoder);
-> +		break;
 > +	case XE_KLV_VGPU_VF_CONFIG_KEY:
-> +		err = klv_once(args, VGPU_FIELD_VF_CONFIG) ?:
-> +		      xe_guc_klv_parser(value, len, obj, klv_vgpu_vf_config_decoder);
+> +		group = begin_group(b);
+> +		end_group(b, group, key);
+> +		break;
+> +	case GUC_KLV_VF_CFG_GGTT_SIZE_KEY:
+> +	case GUC_KLV_VF_CFG_LMEM_SIZE_KEY:
+> +		put_u64(b, key, SZ_64M);
 > +		break;
 > +	default:
-> +		xe_sriov_dbg_verbose(args->xe, "ignoring KLV %#x %s\n",
-> +				     key, xe_guc_klv_key_to_string(key));
-> +		return 0;
+> +		put_u32(b, key, 1);
+> +		break;
 > +	}
-> +	return err < 0 ? err : 1;
 > +}
 > +
-> +static bool is_reserved_name(const char *name)
+> +static void put_config(struct test_blob *b, u16 key, u64 value, u16 skip_key, u16 zero_key)
 > +{
-> +	static const char * const reserved[] = {
-> +		"auto",
-> +		"custom",
-> +		"profile",
+> +	if (key == skip_key)
+> +		return;
+> +	if (key == zero_key)
+> +		value = 0;
+> +
+> +	if (key == GUC_KLV_VF_CFG_GGTT_SIZE_KEY || key == GUC_KLV_VF_CFG_LMEM_SIZE_KEY)
+> +		put_u64(b, key, value);
+> +	else
+> +		put_u32(b, key, value);
+> +}
+> +
+> +static void put_pf_config(struct test_blob *b, const struct test_profile *tp, u16 key, u64 value)
+> +{
+> +	put_config(b, key, value, tp->skip_pf_key, tp->zero_pf_key);
+> +}
+> +
+> +static void put_vf_config(struct test_blob *b, const struct test_profile *tp, u16 key, u64 value)
+> +{
+> +	put_config(b, key, value, tp->skip_vf_key, tp->zero_vf_key);
+> +}
+> +
+> +static void put_profile(struct test_blob *b, const struct test_profile *tp)
+> +{
+> +	unsigned int profile, config;
+> +
+> +	profile = begin_group(b);
+> +
+> +	if (tp->name)
+> +		put_string(b, XE_KLV_VGPU_NAME_ID_KEY, tp->name);
+> +	if (tp->num_devids)
+> +		put_klv(b, XE_KLV_VGPU_DEVIDS_KEY, tp->num_devids, tp->devids);
+> +	if (tp->skip_key != XE_KLV_VGPU_NUM_VFS_KEY)
+> +		put_u32(b, XE_KLV_VGPU_NUM_VFS_KEY, tp->num_vfs);
+> +	if (tp->desc)
+> +		put_string(b, XE_KLV_VGPU_DESCRIPTION_KEY, tp->desc);
+> +
+> +	config = begin_group(b);
+> +	put_pf_config(b, tp, GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY, 10);
+> +	put_pf_config(b, tp, GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY, 20000);
+> +	put_pf_config(b, tp, GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY, tp->pf_priority);
+> +	if (tp->dup_pf_key)
+> +		put_duplicate(b, tp->dup_pf_key);
+> +	end_group(b, config, XE_KLV_VGPU_PF_CONFIG_KEY);
+> +
+> +	config = begin_group(b);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY, 5);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY, 10000);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY, tp->vf_priority);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_GGTT_SIZE_KEY, SZ_64M);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_LMEM_SIZE_KEY, SZ_1G);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_NUM_CONTEXTS_KEY, 1024);
+> +	put_vf_config(b, tp, GUC_KLV_VF_CFG_NUM_DOORBELLS_KEY, 16);
+> +	if (tp->dup_vf_key)
+> +		put_duplicate(b, tp->dup_vf_key);
+> +	end_group(b, config, XE_KLV_VGPU_VF_CONFIG_KEY);
+> +
+> +	if (tp->unknown_key)
+> +		put_u32(b, TEST_UNKNOWN_KEY, 0);
+> +	if (tp->dup_key)
+> +		put_duplicate(b, tp->dup_key);
+> +
+> +	end_group(b, profile, XE_KLV_VGPU_PROFILE_KEY);
+> +}
+> +
+> +static int import_blob(struct xe_device *xe, const struct test_blob *b)
+> +{
+> +	return xe_sriov_pf_profiles_import(xe, b->dw, b->n * sizeof(u32));
+> +}
+> +
+> +static int replace_blob(struct xe_device *xe, const struct test_blob *b)
+> +{
+> +	return xe_sriov_pf_profiles_replace(xe, b->dw, b->n * sizeof(u32));
+> +}
+> +
+> +static int import_one(struct kunit *test, const struct test_profile *tp)
+> +{
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, tp);
+> +	return import_blob(test->priv, b);
+> +}
+> +
+> +static int replace_one(struct kunit *test, const struct test_profile *tp)
+> +{
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, tp);
+> +	return replace_blob(test->priv, b);
+> +}
+> +
+> +static unsigned int num_profiles(struct xe_device *xe)
+> +{
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +	return pf_num_profiles(xe);
+> +}
+> +
+> +static const struct xe_vgpu_profile *test_find(struct xe_device *xe, const char *name)
+> +{
+> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
+> +	return xe_sriov_pf_profiles_find_locked(xe, name);
+> +}
+> +
+> +static int pf_profiles_test_init(struct kunit *test)
+> +{
+> +	struct xe_pci_fake_data fake = {
+> +		.sriov_mode = XE_SRIOV_MODE_PF,
+> +		.platform = XE_BATTLEMAGE, /* any random DGFX platform with SR-IOV */
+> +		.subplatform = XE_SUBPLATFORM_NONE,
+> +		.graphics_verx100 = 2001,
 > +	};
+> +	struct xe_device *xe;
 > +
-> +	return match_string(reserved, ARRAY_SIZE(reserved), name) >= 0;
+> +	test->priv = &fake;
+> +	xe_kunit_helper_xe_device_test_init(test);
+> +
+> +	xe = test->priv;
+> +	KUNIT_ASSERT_TRUE(test, IS_SRIOV_PF(xe));
+> +	KUNIT_ASSERT_TRUE(test, IS_DGFX(xe));
+> +
+> +	xe->info.devid = TEST_DEVID;
+> +	xe->sriov.pf.device_total_vfs = TEST_MAX_VFS;
+> +	xe->sriov.pf.driver_max_vfs = TEST_MAX_VFS;
+> +	KUNIT_ASSERT_EQ(test, xe_sriov_init(xe), 0);
+> +	KUNIT_ASSERT_EQ(test, num_profiles(xe), 0);
+> +
+> +	return 0;
 > +}
 > +
-> +static bool is_canonical_name(const char *name)
+> +static void import_valid(struct kunit *test)
 > +{
-> +	const size_t maxlen = sizeof(u32) * XE_KLV_VGPU_NAME_ID_MAX_LEN;
-> +	size_t len = strnlen(name, maxlen);
-> +	size_t n;
+> +	struct xe_device *xe = test->priv;
+> +	const struct xe_vgpu_profile *profile;
 > +
-> +	if (!len || len >= maxlen)
-> +		return false;
-> +	for (n = 0; n < len; n++)
-> +		/* kernel ctype also accepts Latin-1, but we want ASCII only */
-> +		if (!isascii(name[n]) || (!isalnum(name[n]) && name[n] != '_'))
-> +			return false;
-> +	return true;
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +
+> +	profile = test_find(xe, "VGPU_1");
+> +	KUNIT_ASSERT_NOT_NULL(test, profile);
+> +	KUNIT_EXPECT_STREQ(test, profile->desc, "Test profile");
+> +	KUNIT_EXPECT_EQ(test, profile->num_vfs, 4);
+> +	KUNIT_EXPECT_EQ(test, profile->num_devids, ARRAY_SIZE(test_devids));
+> +	KUNIT_EXPECT_EQ(test, profile->devids[1], TEST_DEVID);
+> +	KUNIT_EXPECT_EQ(test, profile->pf.eq, 10);
+> +	KUNIT_EXPECT_EQ(test, profile->pf.pt, 20000);
+> +	KUNIT_EXPECT_EQ(test, profile->pf.priority, GUC_SCHED_PRIORITY_NORMAL);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.eq, 5);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.pt, 10000);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.priority, GUC_SCHED_PRIORITY_LOW);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.ggtt_size, SZ_64M);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.vram_size, SZ_1G);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.num_ctxs, 1024);
+> +	KUNIT_EXPECT_EQ(test, profile->vf.num_dbs, 16);
 > +}
 > +
-> +static bool is_valid_description(const char *desc)
+> +static void import_without_version(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), -EPROTO);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void import_version_not_first(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), -EPROTO);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void import_concatenated(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_2");
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	tp.unknown_key = true;
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR + 1);
+> +	put_profile(b, &tp);
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), 2);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 2);
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_1"));
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_2"));
+> +}
+> +
+> +static void import_concatenated_is_atomic(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR + 1, 0);
+> +	put_profile(b, &TEST_PROFILE("VGPU_2"));
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), -EPROTONOSUPPORT);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +
+> +	b->n = 0;
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), -EEXIST);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void import_unsupported_major(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR + 1, 0);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), -EPROTONOSUPPORT);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void import_newer_minor(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	tp.unknown_key = true;
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR + 1);
+> +	put_u32(b, TEST_UNKNOWN_KEY, 0);
+> +	put_profile(b, &tp);
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), 1);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +}
+> +
+> +static void import_other_device(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +	struct xe_device *xe = test->priv;
+> +
+> +	tp.devids = test_other_devids;
+> +	tp.num_devids = ARRAY_SIZE(test_other_devids);
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 0);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void import_same_name_other_device(struct kunit *test)
+> +{
+> +	struct test_profile other = TEST_PROFILE("VGPU_1");
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	other.devids = test_other_devids;
+> +	other.num_devids = ARRAY_SIZE(test_other_devids);
+> +	other.num_vfs = 2;
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &other);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), 1);
+> +	KUNIT_ASSERT_NOT_NULL(test, test_find(xe, "VGPU_1"));
+> +	KUNIT_EXPECT_EQ(test, test_find(xe, "VGPU_1")->num_vfs, 4);
+> +}
+> +
+> +static void import_duplicate_is_atomic(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	put_profile(b, &TEST_PROFILE("VGPU_2"));
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), -EEXIST);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void import_already_imported(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), -EEXIST);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +}
+> +
+> +static void import_duplicate_keys(struct kunit *test)
+> +{
+> +	static const u16 keys[] = {
+> +		XE_KLV_VGPU_NAME_ID_KEY,
+> +		XE_KLV_VGPU_DESCRIPTION_KEY,
+> +		XE_KLV_VGPU_DEVIDS_KEY,
+> +		XE_KLV_VGPU_NUM_VFS_KEY,
+> +		XE_KLV_VGPU_PF_CONFIG_KEY,
+> +		XE_KLV_VGPU_VF_CONFIG_KEY,
+> +	};
+> +	static const u16 pf_keys[] = {
+> +		GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY,
+> +		GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY,
+> +		GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY,
+> +	};
+> +	static const u16 vf_keys[] = {
+> +		GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY,
+> +		GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY,
+> +		GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY,
+> +		GUC_KLV_VF_CFG_GGTT_SIZE_KEY,
+> +		GUC_KLV_VF_CFG_LMEM_SIZE_KEY,
+> +		GUC_KLV_VF_CFG_NUM_CONTEXTS_KEY,
+> +		GUC_KLV_VF_CFG_NUM_DOORBELLS_KEY,
+> +	};
+> +	struct xe_device *xe = test->priv;
+> +	struct test_profile tp;
+> +	unsigned int n;
+> +
+> +	for (n = 0; n < ARRAY_SIZE(keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.dup_key = keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, import_one(test, &tp), -EUCLEAN, "key %#x", keys[n]);
+> +	}
+> +
+> +	for (n = 0; n < ARRAY_SIZE(pf_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.dup_pf_key = pf_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, import_one(test, &tp), -EUCLEAN,
+> +				    "PF key %#x", pf_keys[n]);
+> +	}
+> +
+> +	for (n = 0; n < ARRAY_SIZE(vf_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.dup_vf_key = vf_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, import_one(test, &tp), -EUCLEAN,
+> +				    "VF key %#x", vf_keys[n]);
+> +	}
+> +
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +
+> +	/* unknown KLVs are ignored, even if duplicated */
+> +	tp = TEST_PROFILE("VGPU_1");
+> +	tp.unknown_key = true;
+> +	tp.dup_key = TEST_UNKNOWN_KEY;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +}
+> +
+> +static void import_missing_keys(struct kunit *test)
+> +{
+> +	static const u16 required_pf_keys[] = {
+> +		GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY,
+> +		GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY,
+> +	};
+> +	static const u16 required_vf_keys[] = {
+> +		GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY,
+> +		GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY,
+> +		GUC_KLV_VF_CFG_GGTT_SIZE_KEY,
+> +		GUC_KLV_VF_CFG_LMEM_SIZE_KEY, /* required on DGFX */
+> +		GUC_KLV_VF_CFG_NUM_CONTEXTS_KEY,
+> +	};
+> +	static const u16 optional_vf_keys[] = {
+> +		GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY,
+> +		GUC_KLV_VF_CFG_NUM_DOORBELLS_KEY,
+> +	};
+> +	struct xe_device *xe = test->priv;
+> +	struct test_profile tp;
+> +	unsigned int n;
+> +
+> +	tp = TEST_PROFILE("VGPU_1");
+> +	tp.skip_key = XE_KLV_VGPU_NUM_VFS_KEY;
+> +	KUNIT_EXPECT_EQ(test, replace_one(test, &tp), -ENOKEY);
+> +
+> +	for (n = 0; n < ARRAY_SIZE(required_pf_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.skip_pf_key = required_pf_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, replace_one(test, &tp), -ENOKEY,
+> +				    "PF key %#x", required_pf_keys[n]);
+> +	}
+> +
+> +	for (n = 0; n < ARRAY_SIZE(required_vf_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.skip_vf_key = required_vf_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, replace_one(test, &tp), -ENOKEY,
+> +				    "VF key %#x", required_vf_keys[n]);
+> +	}
+> +
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +
+> +	tp = TEST_PROFILE("VGPU_1");
+> +	tp.skip_pf_key = GUC_KLV_VF_CFG_SCHED_PRIORITY_KEY;
+> +	KUNIT_EXPECT_EQ(test, replace_one(test, &tp), 1);
+> +
+> +	for (n = 0; n < ARRAY_SIZE(optional_vf_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.skip_vf_key = optional_vf_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, replace_one(test, &tp), 1,
+> +				    "VF key %#x", optional_vf_keys[n]);
+> +	}
+> +
+> +	tp = TEST_PROFILE("VGPU_1");
+> +	tp.desc = NULL;
+> +	KUNIT_EXPECT_EQ(test, replace_one(test, &tp), 1);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +}
+> +
+> +static void import_zero_values(struct kunit *test)
+> +{
+> +	static const u16 sched_keys[] = {
+> +		GUC_KLV_VF_CFG_EXEC_QUANTUM_KEY,
+> +		GUC_KLV_VF_CFG_PREEMPT_TIMEOUT_KEY,
+> +	};
+> +	static const u16 size_keys[] = {
+> +		GUC_KLV_VF_CFG_GGTT_SIZE_KEY,
+> +		GUC_KLV_VF_CFG_LMEM_SIZE_KEY, /* required on DGFX */
+> +		GUC_KLV_VF_CFG_NUM_CONTEXTS_KEY,
+> +	};
+> +	struct test_profile tp;
+> +	unsigned int n;
+> +
+> +	for (n = 0; n < ARRAY_SIZE(size_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.zero_vf_key = size_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, replace_one(test, &tp), -ERANGE,
+> +				    "VF key %#x", size_keys[n]);
+> +	}
+> +
+> +	/* zero EQ and PT mean infinity */
+> +	for (n = 0; n < ARRAY_SIZE(sched_keys); n++) {
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.zero_pf_key = sched_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, replace_one(test, &tp), 1,
+> +				    "PF key %#x", sched_keys[n]);
+> +
+> +		tp = TEST_PROFILE("VGPU_1");
+> +		tp.zero_vf_key = sched_keys[n];
+> +		KUNIT_EXPECT_EQ_MSG(test, replace_one(test, &tp), 1,
+> +				    "VF key %#x", sched_keys[n]);
+> +	}
+> +}
+> +
+> +static void import_invalid_num_vfs(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +
+> +	tp.num_vfs = 0;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ERANGE);
+> +
+> +	tp.num_vfs = TEST_MAX_VFS + 1;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ERANGE);
+> +
+> +	tp.num_vfs = TEST_MAX_VFS;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +}
+> +
+> +static void import_over_max_vfs(struct kunit *test)
+> +{
+> +	struct test_profile over = TEST_PROFILE("VGPU_8");
+> +	struct test_profile invalid = TEST_PROFILE("VGPU_X");
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	/* like limited using max_vfs */
+> +	xe->sriov.pf.driver_max_vfs = 4;
+> +	over.num_vfs = 8;
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_4"));
+> +	put_profile(b, &over);
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), 1);
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_4"));
+> +	KUNIT_EXPECT_NULL(test, test_find(xe, "VGPU_8"));
+> +
+> +	/* still more than the device supports */
+> +	invalid.num_vfs = TEST_MAX_VFS + 1;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &invalid), -ERANGE);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +
+> +	/* still validated, even if over the limit */
+> +	over.name = "VGPU_4";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &over), -EEXIST);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +}
+> +
+> +static void import_invalid_pf_priority(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +
+> +	tp.pf_priority = GUC_SCHED_PRIORITY_HIGH + 1;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ERANGE);
+> +
+> +	tp.pf_priority = GUC_SCHED_PRIORITY_HIGH;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +}
+> +
+> +static void import_invalid_vf_priority(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +
+> +	tp.vf_priority = GUC_SCHED_PRIORITY_HIGH;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ERANGE);
+> +
+> +	tp.vf_priority = GUC_SCHED_PRIORITY_NORMAL;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +}
+> +
+> +static void import_invalid_name(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE(NULL);
+> +
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ENOKEY);
+> +
+> +	tp.name = "auto";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EROFS);
+> +
+> +	tp.name = "profile";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EROFS);
+> +
+> +	tp.name = "custom";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EROFS);
+> +
+> +	tp.name = "VGPU_\xc0";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ENOTNAM);
+> +
+> +	tp.name = "VGPU-1";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ENOTNAM);
+> +
+> +	tp.name = "VGPU_NAME_16CHAR";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ENAMETOOLONG);
+> +
+> +	tp.name = "VGPU_NAME_15CHR";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +}
+> +
+> +static void import_invalid_description(struct kunit *test)
 > +{
 > +	const size_t maxlen = sizeof(u32) * XE_KLV_VGPU_DESCRIPTION_MAX_LEN;
-> +	size_t len = strnlen(desc, maxlen);
-> +	size_t n;
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +	char *desc;
 > +
-> +	if (len >= maxlen)
-> +		return false;
-> +	for (n = 0; n < len; n++)
-> +		if (!isascii(desc[n]) || !isprint(desc[n]))
-> +			return false;
-> +	return true;
+> +	tp.desc = "tab\tseparated";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EILSEQ);
+> +
+> +	tp.desc = "non\xa0space";
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EILSEQ);
+> +
+> +	tp.desc = NULL;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
+> +	tp.name = "VGPU_2";
+> +
+> +	desc = kunit_kzalloc(test, maxlen + 1, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, desc);
+> +
+> +	memset(desc, 'x', maxlen);
+> +	tp.desc = desc;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -E2BIG);
+> +
+> +	desc[maxlen - 1] = '\0';
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
 > +}
 > +
-> +static int vgpu_profile_validate(const struct vgpu_profile_decoder_args *args)
+> +static void import_invalid_devids(struct kunit *test)
 > +{
-> +	static const enum vgpu_profile_field required[] = {
-> +		VGPU_FIELD_NAME,
-> +		VGPU_FIELD_DEVIDS,
-> +		VGPU_FIELD_NUM_VFS,
-> +		VGPU_FIELD_PF_EQ,
-> +		VGPU_FIELD_PF_PT,
-> +		VGPU_FIELD_VF_EQ,
-> +		VGPU_FIELD_VF_PT,
-> +		VGPU_FIELD_VF_GGTT,
-> +		VGPU_FIELD_VF_CTXS,
-> +	};
-> +	const struct xe_vgpu_profile *profile = args->profile;
+> +	static const u32 mbz_devids[] = { BIT(16) | TEST_DEVID };
+> +	struct test_profile tp = TEST_PROFILE("VGPU_1");
+> +	u32 *devids;
 > +	unsigned int n;
 > +
-> +	for (n = 0; n < ARRAY_SIZE(required); n++)
-> +		if (!test_bit(required[n], args->seen))
-> +			return -ENOKEY;
+> +	tp.num_devids = 0;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -ENOKEY);
 > +
-> +	/* zero EQ and PT are valid, as they mean infinity */
-> +	if (!profile->num_vfs || !profile->vf.ggtt_size || !profile->vf.num_ctxs)
-> +		return -ERANGE;
-> +	if (profile->pf.priority > GUC_SCHED_PRIORITY_HIGH)
-> +		return -ERANGE;
-> +	/* VFs priority can only be changed using the 'sched_if_idle' policy */
-> +	if (profile->vf.priority > GUC_SCHED_PRIORITY_NORMAL)
-> +		return -ERANGE;
-> +	if (is_reserved_name(profile->name))
-> +		return -EROFS;
-> +	if (!is_canonical_name(profile->name))
-> +		return -ENOTNAM;
-> +	if (profile->desc && !is_valid_description(profile->desc))
-> +		return -EILSEQ;
-> +	return 0;
+> +	tp.devids = mbz_devids;
+> +	tp.num_devids = ARRAY_SIZE(mbz_devids);
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -EPROTO);
+> +
+> +	devids = kunit_kcalloc(test, XE_KLV_VGPU_DEVIDS_MAX_LEN + 1, sizeof(u32), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, devids);
+> +	for (n = 0; n <= XE_KLV_VGPU_DEVIDS_MAX_LEN; n++)
+> +		devids[n] = TEST_DEVID;
+> +
+> +	tp.devids = devids;
+> +	tp.num_devids = XE_KLV_VGPU_DEVIDS_MAX_LEN + 1;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), -E2BIG);
+> +
+> +	tp.num_devids = XE_KLV_VGPU_DEVIDS_MAX_LEN;
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &tp), 1);
 > +}
 > +
-> +static bool vgpu_profile_is_applicable(struct xe_device *xe,
-> +				       const struct xe_vgpu_profile *profile)
+> +static void import_too_many_profiles(struct kunit *test)
 > +{
-> +	u16 devid = xe->info.devid;
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +	char name[XE_SRIOV_PF_PROFILE_NAME_SIZE];
 > +	unsigned int n;
 > +
-> +	for (n = 0; n < profile->num_devids; n++)
-> +		if (profile->devids[n] == devid)
-> +			return true;
-> +	return false;
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	for (n = 0; n < VGPU_PROFILES_MAX; n++) {
+> +		snprintf(name, sizeof(name), "VGPU_%u", n);
+> +		put_profile(b, &TEST_PROFILE(name));
+> +	}
+> +	KUNIT_ASSERT_EQ(test, import_blob(xe, b), VGPU_PROFILES_MAX);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), VGPU_PROFILES_MAX);
+> +
+> +	KUNIT_EXPECT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_MORE")), -ENOSPC);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), VGPU_PROFILES_MAX);
 > +}
 > +
-> +struct vgpu_profiles_import_args {
-> +	struct xe_device *xe;
-> +	struct list_head pending;
-> +	unsigned int skipped;
-> +	bool replace;
+> +static void import_invalid_blob_size(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_1"));
+> +
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_import(xe, b->dw, b->n * sizeof(u32) - 1),
+> +			-EINVAL);
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_import(xe, b->dw,
+> +							  XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE +
+> +							  sizeof(u32)),
+> +			-EFBIG);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static void replace_profiles(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_2")), 1);
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_2"));
+> +	put_profile(b, &TEST_PROFILE("VGPU_3"));
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), 2);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 2);
+> +	KUNIT_EXPECT_NULL(test, test_find(xe, "VGPU_1"));
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_2"));
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_3"));
+> +}
+> +
+> +static void replace_invalid_keeps_profiles(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_2");
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +
+> +	tp.num_vfs = 0;
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &tp);
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), -ERANGE);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_1"));
+> +
+> +	b->n = 0;
+> +	put_profile(b, &TEST_PROFILE("VGPU_2"));
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), -EPROTO);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +}
+> +
+> +static void replace_other_device_keeps_profiles(struct kunit *test)
+> +{
+> +	struct test_profile tp = TEST_PROFILE("VGPU_2");
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +
+> +	tp.devids = test_other_devids;
+> +	tp.num_devids = ARRAY_SIZE(test_other_devids);
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &tp);
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), -ENOENT);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +	KUNIT_EXPECT_NOT_NULL(test, test_find(xe, "VGPU_1"));
+> +
+> +	/* the blob with just a version is not empty either */
+> +	b->n = 0;
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), -ENOENT);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +}
+> +
+> +static void replace_empty_deletes_all(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_2")), 1);
+> +
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_replace(xe, NULL, 0), 0);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +
+> +	/* but empty blob can't be imported */
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_import(xe, NULL, 0), -EPROTO);
+> +}
+> +
+> +static void replace_frees_space(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +	char name[XE_SRIOV_PF_PROFILE_NAME_SIZE];
+> +	unsigned int n;
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	for (n = 0; n < VGPU_PROFILES_MAX; n++) {
+> +		snprintf(name, sizeof(name), "VGPU_%u", n);
+> +		put_profile(b, &TEST_PROFILE(name));
+> +	}
+> +	KUNIT_ASSERT_EQ(test, import_blob(xe, b), VGPU_PROFILES_MAX);
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), VGPU_PROFILES_MAX);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), VGPU_PROFILES_MAX);
+> +}
+> +
+> +static void reset_provision_profile(void *arg)
+> +{
+> +	struct xe_device *xe = arg;
+> +
+> +	xe->sriov.pf.provision.profile = NULL;
+> +}
+> +
+> +static void replace_busy(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +	struct test_blob *b = new_blob(test);
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +	KUNIT_EXPECT_FALSE(test, xe_sriov_pf_profiles_in_use(xe));
+> +
+> +	/* pretend that VFs are provisioned using the profile */
+> +	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, reset_provision_profile, xe), 0);
+> +	xe->sriov.pf.provision.profile = test_find(xe, "VGPU_1");
+> +	KUNIT_ASSERT_NOT_NULL(test, xe->sriov.pf.provision.profile);
+> +	KUNIT_EXPECT_TRUE(test, xe_sriov_pf_profiles_in_use(xe));
+> +
+> +	put_version(b, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
+> +	put_profile(b, &TEST_PROFILE("VGPU_2"));
+> +	KUNIT_EXPECT_EQ(test, replace_blob(xe, b), -EBUSY);
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_replace(xe, NULL, 0), -EBUSY);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 1);
+> +
+> +	/* adding new profiles is still possible */
+> +	KUNIT_EXPECT_EQ(test, import_blob(xe, b), 1);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 2);
+> +}
+> +
+> +static void replace_held(struct kunit *test)
+> +{
+> +	struct xe_device *xe = test->priv;
+> +
+> +	KUNIT_ASSERT_EQ(test, import_one(test, &TEST_PROFILE("VGPU_1")), 1);
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_hold(xe, "VGPU_2"), -EINVAL);
+> +	KUNIT_EXPECT_FALSE(test, xe_sriov_pf_profiles_in_use(xe));
+> +
+> +	KUNIT_ASSERT_EQ(test, xe_sriov_pf_profiles_hold(xe, "VGPU_1"), 0);
+> +	KUNIT_ASSERT_EQ(test, xe_sriov_pf_profiles_hold(xe, "VGPU_1"), 0);
+> +	KUNIT_EXPECT_TRUE(test, xe_sriov_pf_profiles_in_use(xe));
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_replace(xe, NULL, 0), -EBUSY);
+> +
+> +	xe_sriov_pf_profiles_release(xe);
+> +	KUNIT_EXPECT_TRUE(test, xe_sriov_pf_profiles_in_use(xe));
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_replace(xe, NULL, 0), -EBUSY);
+> +
+> +	xe_sriov_pf_profiles_release(xe);
+> +	KUNIT_EXPECT_FALSE(test, xe_sriov_pf_profiles_in_use(xe));
+> +	KUNIT_EXPECT_EQ(test, xe_sriov_pf_profiles_replace(xe, NULL, 0), 0);
+> +	KUNIT_EXPECT_EQ(test, num_profiles(xe), 0);
+> +}
+> +
+> +static struct kunit_case pf_profiles_test_cases[] = {
+> +	KUNIT_CASE(import_valid),
+> +	KUNIT_CASE(import_without_version),
+> +	KUNIT_CASE(import_version_not_first),
+> +	KUNIT_CASE(import_concatenated),
+> +	KUNIT_CASE(import_concatenated_is_atomic),
+> +	KUNIT_CASE(import_unsupported_major),
+> +	KUNIT_CASE(import_newer_minor),
+> +	KUNIT_CASE(import_other_device),
+> +	KUNIT_CASE(import_same_name_other_device),
+> +	KUNIT_CASE(import_duplicate_is_atomic),
+> +	KUNIT_CASE(import_already_imported),
+> +	KUNIT_CASE(import_duplicate_keys),
+> +	KUNIT_CASE(import_missing_keys),
+> +	KUNIT_CASE(import_zero_values),
+> +	KUNIT_CASE(import_invalid_num_vfs),
+> +	KUNIT_CASE(import_over_max_vfs),
+> +	KUNIT_CASE(import_invalid_pf_priority),
+> +	KUNIT_CASE(import_invalid_vf_priority),
+> +	KUNIT_CASE(import_invalid_name),
+> +	KUNIT_CASE(import_invalid_description),
+> +	KUNIT_CASE(import_invalid_devids),
+> +	KUNIT_CASE(import_too_many_profiles),
+> +	KUNIT_CASE(import_invalid_blob_size),
+> +	KUNIT_CASE(replace_profiles),
+> +	KUNIT_CASE(replace_invalid_keeps_profiles),
+> +	KUNIT_CASE(replace_other_device_keeps_profiles),
+> +	KUNIT_CASE(replace_empty_deletes_all),
+> +	KUNIT_CASE(replace_frees_space),
+> +	KUNIT_CASE(replace_busy),
+> +	KUNIT_CASE(replace_held),
+> +	{}
 > +};
 > +
-> +static int pf_validate_vgpu_profile(struct vgpu_profiles_import_args *args,
-> +				    const struct vgpu_profile_decoder_args *decoder_args)
-> +{
-> +	const struct xe_vgpu_profile *profile = decoder_args->profile;
-> +	struct xe_device *xe = args->xe;
+> +static struct kunit_suite pf_profiles_suite = {
+> +	.name = "pf_profiles",
+> +	.test_cases = pf_profiles_test_cases,
+> +	.init = pf_profiles_test_init,
+> +};
 > +
-> +	if (profile->num_vfs > xe->sriov.pf.device_total_vfs)
-> +		return -ERANGE;
-> +	if (xe_device_has_lmtt(xe)) {
-> +		if (!test_bit(VGPU_FIELD_VF_VRAM, decoder_args->seen))
-> +			return -ENOKEY;
-> +		if (!profile->vf.vram_size)
-> +			return -ERANGE;
-> +	}
-> +	if ((!args->replace && find_profile(&xe->sriov.pf.profiles.profiles, profile->name)) ||
-> +	    find_profile(&args->pending, profile->name))
-> +		return -EEXIST;
-> +	return 0;
-> +}
+> +kunit_test_suite(pf_profiles_suite);
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> index bc582f15ab885..ed47e5087c1b3 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
+> @@ -910,3 +910,7 @@ void xe_sriov_pf_profiles_print(struct xe_device *xe, struct drm_printer *p)
+>   		vgpu_profile_print(profile, p);
+>   	}
+>   }
 > +
-> +static int pf_import_vgpu_profile(struct vgpu_profiles_import_args *args,
-> +				  const u32 *value, u16 len)
-> +{
-> +	struct vgpu_profile_decoder_args decoder_args = {};
-> +	struct xe_device *xe = args->xe;
-> +	struct xe_vgpu_profile *profile;
-> +	int ret;
-> +
-> +	profile = vgpu_profile_alloc();
-> +	if (!profile)
-> +		return -ENOMEM;
-> +
-> +	decoder_args.xe = xe;
-> +	decoder_args.profile = profile;
-> +
-> +	ret = xe_guc_klv_parser(value, len, &decoder_args, klv_vgpu_profile_decoder);
-> +	if (ret < 0)
-> +		goto failed;
-> +
-> +	ret = vgpu_profile_validate(&decoder_args);
-> +	if (ret < 0)
-> +		goto failed;
-> +
-> +	if (!vgpu_profile_is_applicable(xe, profile)) {
-> +		xe_sriov_dbg(xe, "skipping profile %s: not applicable\n", profile->name);
-> +		goto skipped;
-> +	}
-> +
-> +	ret = pf_validate_vgpu_profile(args, &decoder_args);
-> +	if (ret < 0)
-> +		goto failed;
-> +
-> +	/* respect the number of VFs limited by the admin, like using max_vfs */
-> +	if (profile->num_vfs > xe_sriov_pf_get_totalvfs(xe)) {
-> +		xe_sriov_dbg(xe, "skipping profile %s: %u VFs over the limit %u\n",
-> +			     profile->name, profile->num_vfs, xe_sriov_pf_get_totalvfs(xe));
-> +		goto skipped;
-> +	}
-> +
-> +	list_add_tail(&profile->link, &args->pending);
-> +	xe_sriov_dbg(xe, "new profile: %s\n", profile->name);
-> +	return 1;
-> +
-> +skipped:
-> +	args->skipped++;
-> +	vgpu_profile_free(profile);
-> +	return 0;
-> +
-> +failed:
-> +	xe_sriov_dbg(xe, "invalid profile %s (%pe)\n",
-> +		     profile->name ?: "<unnamed>", ERR_PTR(ret));
-> +	vgpu_profile_free(profile);
-> +	return ret;
-> +}
-> +
-> +static int klv_profiles_decoder(void *arg, u16 key, u16 len, const u32 *value)
-> +{
-> +	struct vgpu_profiles_import_args *args = arg;
-> +
-> +	switch (key) {
-> +	case XE_KLV_VGPU_PROFILE_KEY:
-> +		return pf_import_vgpu_profile(args, value, len);
-> +	default:
-> +		xe_sriov_dbg_verbose(args->xe, "ignoring KLV %#x %s\n",
-> +				     key, xe_guc_klv_key_to_string(key));
-> +		return 0;
-> +	}
-> +}
-> +
-> +static int pf_check_blob_version(struct xe_device *xe, const u32 *klvs, u32 num_dwords)
-> +{
-> +	u32 major, minor;
-> +
-> +	if (num_dwords < GUC_KLV_LEN_MIN + XE_KLV_VGPU_BLOB_VERSION_LEN ||
-> +	    FIELD_GET(GUC_KLV_0_KEY, klvs[0]) != XE_KLV_VGPU_BLOB_VERSION_KEY ||
-> +	    FIELD_GET(GUC_KLV_0_LEN, klvs[0]) != XE_KLV_VGPU_BLOB_VERSION_LEN) {
-> +		xe_sriov_dbg(xe, "VGPU profiles blob without version\n");
-> +		return -EPROTO;
-> +	}
-> +
-> +	major = FIELD_GET(XE_KLV_VGPU_BLOB_VERSION_MAJOR, klvs[GUC_KLV_LEN_MIN]);
-> +	minor = FIELD_GET(XE_KLV_VGPU_BLOB_VERSION_MINOR, klvs[GUC_KLV_LEN_MIN]);
-> +	xe_sriov_dbg(xe, "VGPU profiles blob version %u.%u\n", major, minor);
-> +
-> +	if (major != VGPU_BLOB_VERSION_MAJOR) {
-> +		xe_sriov_dbg(xe, "VGPU profiles blob version %u.%u not supported (%u.%u)\n",
-> +			     major, minor, VGPU_BLOB_VERSION_MAJOR, VGPU_BLOB_VERSION_MINOR);
-> +		return -EPROTONOSUPPORT;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static bool pf_profiles_in_use(struct xe_device *xe)
-> +{
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-> +
-> +	/* the profile used by the VFs must stay until the VFs are unprovisioned */
-> +	return xe->sriov.pf.provision.profile || xe->sriov.pf.profiles.holds;
-> +}
-> +
-> +/* number of dwords up to the next blob version KLV or the end of the buffer */
-> +static u32 pf_blob_section_len(const u32 *klvs, u32 num_dwords)
-> +{
-> +	u32 n = 0;
-> +
-> +	while (n < num_dwords) {
-> +		if (FIELD_GET(GUC_KLV_0_KEY, klvs[n]) == XE_KLV_VGPU_BLOB_VERSION_KEY)
-> +			break;
-> +		n += GUC_KLV_LEN_MIN + FIELD_GET(GUC_KLV_0_LEN, klvs[n]);
-> +	}
-> +
-> +	/* let the parser complain about the truncated KLV */
-> +	return min(n, num_dwords);
-> +}
-> +
-> +static int pf_parse_blob(struct vgpu_profiles_import_args *args, const u32 *klvs, u32 num_dwords)
-> +{
-> +	struct xe_device *xe = args->xe;
-> +	int total = 0;
-> +	u32 len;
-> +	int ret;
-> +
-> +	do {
-> +		ret = pf_check_blob_version(xe, klvs, num_dwords);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		klvs += GUC_KLV_LEN_MIN + XE_KLV_VGPU_BLOB_VERSION_LEN;
-> +		num_dwords -= GUC_KLV_LEN_MIN + XE_KLV_VGPU_BLOB_VERSION_LEN;
-> +
-> +		len = pf_blob_section_len(klvs, num_dwords);
-> +		ret = xe_guc_klv_parser(klvs, len, args, klv_profiles_decoder);
-> +		if (ret < 0)
-> +			return ret;
-> +		total += ret;
-> +
-> +		klvs += len;
-> +		num_dwords -= len;
-> +	} while (num_dwords);
-> +
-> +	return total;
-> +}
-> +
-> +static int pf_import_profiles(struct xe_device *xe, const u32 *klvs, u32 num_dwords,
-> +			      bool replace)
-> +{
-> +	struct vgpu_profiles_import_args args = { .xe = xe, .replace = replace };
-> +	unsigned int available;
-> +	int ret;
-> +
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-> +
-> +	if (replace && pf_profiles_in_use(xe)) {
-> +		xe_sriov_dbg(xe, "can't replace profiles while they are in use\n");
-> +		return -EBUSY;
-> +	}
-> +
-> +	if (IS_ENABLED(CONFIG_DRM_XE_DEBUG_SRIOV)) {
-> +		struct drm_printer p = xe_dbg_printer(xe);
-> +
-> +		xe_guc_klv_print(klvs, num_dwords, &p);
-> +	}
-> +
-> +	available = replace ? 0 : pf_num_profiles(xe);
-> +
-> +	INIT_LIST_HEAD(&args.pending);
-> +	/* empty blob is only allowed to delete all profiles */
-> +	ret = num_dwords || !replace ? pf_parse_blob(&args, klvs, num_dwords) : 0;
-> +	if (ret >= 0 && available + ret > VGPU_PROFILES_MAX)
-> +		ret = -ENOSPC;
-> +	/* don't delete all profiles by mistake, using the blob for other device */
-> +	if (!ret && replace && num_dwords)
-> +		ret = -ENOENT;
-> +	if (ret < 0) {
-> +		delete_profiles(&args.pending);
-> +		return ret;
-> +	}
-> +
-> +	if (replace)
-> +		delete_profiles(&xe->sriov.pf.profiles.profiles);
-> +	list_splice_tail(&args.pending, &xe->sriov.pf.profiles.profiles);
-> +	xe_sriov_dbg(xe, "%s %d, skipped %u, available %u profiles\n",
-> +		     replace ? "replaced with" : "imported",
-> +		     ret, args.skipped, pf_num_profiles(xe));
-> +	return ret;
-> +}
-> +
-> +static int pf_profiles_import(struct xe_device *xe, const void *buf, size_t len, bool replace)
-> +{
-> +	xe_assert(xe, IS_SRIOV_PF(xe));
-> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> +
-> +	if (len > XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE)
-> +		return -EFBIG;
-> +	if (len % sizeof(u32))
-> +		return -EINVAL;
-> +
-> +	return pf_import_profiles(xe, buf, len / sizeof(u32), replace);
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_profiles_import() - Import VGPU profiles from the buffer.
-> + * @xe: the PF &xe_device
-> + * @buf: the buffer with VGPU profiles
-> + * @len: number of bytes available
-> + *
-> + * The imported profiles are added to the already available profiles.
-> + * Only profiles applicable to this device are imported. If any profile is
-> + * invalid, or has the same name as already available profile, then none of
-> + * the profiles is imported.
-> + *
-> + * Return: number of profiles that has been successfully imported,
-> + *	   or -errno on failure.
-> + */
-> +int xe_sriov_pf_profiles_import(struct xe_device *xe, const void *buf, size_t len)
-> +{
-> +	return pf_profiles_import(xe, buf, len, false);
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_profiles_replace() - Replace VGPU profiles with those from the buffer.
-> + * @xe: the PF &xe_device
-> + * @buf: the buffer with VGPU profiles
-> + * @len: number of bytes available, could be 0 to just delete all profiles
-> + *
-> + * Like xe_sriov_pf_profiles_import() but all already available profiles are
-> + * deleted once the new profiles are successfully imported. If any profile is
-> + * invalid, or there is no profile applicable to this device in the non-empty
-> + * buffer, then already available profiles are kept.
-> + *
-> + * Return: number of profiles that has been successfully imported,
-> + *	   -EBUSY if any profile is in use, -ENOENT if no profile is applicable,
-> + *	   or other -errno on failure.
-> + */
-> +int xe_sriov_pf_profiles_replace(struct xe_device *xe, const void *buf, size_t len)
-> +{
-> +	return pf_profiles_import(xe, buf, len, true);
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_profiles_in_use() - Check if VGPU profiles can't be replaced.
-> + * @xe: the PF &xe_device
-> + *
-> + * The VGPU profiles are in use if VFs are provisioned using one of them, or
-> + * if they are held by xe_sriov_pf_profiles_hold().
-> + *
-> + * Return: true if VGPU profiles are in use and can't be replaced.
-> + */
-> +bool xe_sriov_pf_profiles_in_use(struct xe_device *xe)
-> +{
-> +	xe_assert(xe, IS_SRIOV_PF(xe));
-> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> +
-> +	return pf_profiles_in_use(xe);
-> +}
-> +
->   /**
->    * xe_sriov_pf_profiles_hold() - Hold VGPU profiles if the profile is available.
->    * @xe: the PF &xe_device
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
-> index f917aaad93c15..41dbb6977ddd1 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_profiles.h
-> @@ -6,13 +6,23 @@
->   #ifndef _XE_SRIOV_PF_PROFILES_H_
->   #define _XE_SRIOV_PF_PROFILES_H_
->   
-> +#include <linux/sizes.h>
->   #include <linux/types.h>
->   
-> +/* XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE - Max size of the VGPU profiles blob */
-> +#define XE_SRIOV_PF_PROFILES_BLOB_MAX_SIZE	SZ_64K
-> +
-> +/* XE_SRIOV_PF_PROFILE_NAME_SIZE - Max size of the VGPU profile name, including NUL */
-> +#define XE_SRIOV_PF_PROFILE_NAME_SIZE		16
-> +
->   struct drm_printer;
->   struct xe_device;
->   struct xe_vgpu_profile;
->   
->   int xe_sriov_pf_profiles_init(struct xe_device *xe);
-> +int xe_sriov_pf_profiles_import(struct xe_device *xe, const void *buf, size_t len);
-> +int xe_sriov_pf_profiles_replace(struct xe_device *xe, const void *buf, size_t len);
-> +bool xe_sriov_pf_profiles_in_use(struct xe_device *xe);
->   int xe_sriov_pf_profiles_hold(struct xe_device *xe, const char *name);
->   void xe_sriov_pf_profiles_release(struct xe_device *xe);
->   void xe_sriov_pf_profiles_print(struct xe_device *xe, struct drm_printer *p);
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> index 9aff4ca5401e6..f83a428d0480f 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> @@ -304,8 +304,8 @@ static size_t pf_enum_modes(struct xe_device *xe, const char *names[], size_t si
->    * @names: where to store the allocated array with the provisioning mode names
->    * @active: where to store the index of the active mode in the @names array
->    *
-> - * The provisioning mode names include the names of the available VGPU profiles,
-> - * which remain valid as long as the device is alive.
-> + * The provisioning mode names include the names of the available VGPU profiles.
-> + * All names are copied, as the profiles could be deleted at any time.
->    * The caller must release the @names array using kfree().
->    * This function can only be called on PF.
->    *
-> @@ -313,20 +313,29 @@ static size_t pf_enum_modes(struct xe_device *xe, const char *names[], size_t si
->    */
->   int xe_sriov_pf_provision_query_modes(struct xe_device *xe, const char ***names, int *active)
->   {
-> +	const size_t name_size = XE_SRIOV_PF_PROFILE_NAME_SIZE;
->   	const char *active_name;
->   	const char **array;
-> -	size_t count;
-> +	size_t count, n;
-> +	char *buf;
->   
->   	xe_assert(xe, IS_SRIOV_PF(xe));
->   
->   	guard(mutex)(xe_sriov_pf_master_mutex(xe));
->   
->   	count = pf_enum_modes(xe, NULL, 0);
-> -	array = kcalloc(count, sizeof(*array), GFP_KERNEL);
-> +	array = kcalloc(count, sizeof(*array) + name_size, GFP_KERNEL);
->   	if (!array)
->   		return -ENOMEM;
->   	pf_enum_modes(xe, array, count);
->   
-> +	/* names are stored right after the array of pointers */
-> +	buf = (char *)(array + count);
-> +	for (n = 0; n < count; n++, buf += name_size) {
-> +		strscpy(buf, array[n], name_size);
-> +		array[n] = buf;
-> +	}
-> +
->   	xe_assert(xe, !pf_profile_provisioning_mode(xe) || xe->sriov.pf.provision.profile);
->   	active_name = pf_profile_provisioning_mode(xe) ?
->   		      xe->sriov.pf.provision.profile->name :
+> +#if IS_BUILTIN(CONFIG_DRM_XE_KUNIT_TEST)
+> +#include "tests/xe_sriov_pf_profiles_kunit.c"
+> +#endif
