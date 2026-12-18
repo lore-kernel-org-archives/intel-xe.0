@@ -2,55 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298C1606A682
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 06:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3076606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 07:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G4AK/g++
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMOZuwng
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E24B510E0E4;
-	Fri, 18 Dec 2026 06:58:24 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A882110E0E4
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 06:58:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797577099; x=1829113099;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=7rHgDDhbowLsVx6ACVGk88hII5hT1QCTNt8cy5S/1DU=;
- b=G4AK/g++BWvlXrE9/d4OdJfJjMbjHkuhM2mVgnNhWnKqA6x9jGxl5bMW
- GYl86RChzC8RBnFlk9GGMSCiK2mFspBLkDIrf0QPqS/vOXsqLOOHfg5p4
- ++zaVUXoJf68ERlGUPvKcrXziGyGKldbp03vrzsdTRURBHSNElnriElhq
- sNJT2MqDTFns/wNJEOJu5PXYQ1/L2IqtkOhZnUODmNUtGjcSiwuQ9hFeJ
- wBK98+yA+RZ6dpyG9R0zYg51uHjKJrSyv5pXglz5B+zzuXPq/O4/32pE0
- RRABTEY6hXN55BgWfjXjr0WeGzzSnqWLpbNo1UwZfPbaqxH9htBix80xo A==;
-X-CSE-ConnectionGUID: bSA1pCnqRwWAyOOhnWLUpg==
-X-CSE-MsgGUID: j/sl+A2DSqy18LsD4kfM3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6795338"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6795338"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 22:57:17 -0800
-X-CSE-ConnectionGUID: FvcSc7DDTT6iggoNy89uCw==
-X-CSE-MsgGUID: b7WjThZtSZaJSeFsl+XsqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19615458"
-Received: from varungup-desk.iind.intel.com ([10.190.238.71])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 22:57:15 -0800
-From: Varun Gupta <varun.gupta@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Subject: [PATCH] drm/xe/svm: Skip teardown on xe_pagemap_create() failure
-Date: Fri, 18 Dec 2026 12:27:03 +0530
-Message-ID: <20261218065703.2032822-2-varun.gupta@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id B032F10E29A;
+	Fri, 18 Dec 2026 07:04:49 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BFCD10E29A
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 07:04:43 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id D177145876;
+ Fri, 18 Dec 2026 07:04:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9A91F000D9;
+ Fri, 18 Dec 2026 07:04:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797577482;
+ bh=ScUU0f2WK2rW4BP1q/s33qZ2aEqruym23TOjFv222sE=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=EMOZuwngfyUN+5VVaTc5XiVknnORcoSn3N77rGlg+RxmZ9TUd4+/BWa70a1SH0np6
+ 2q0IXtQPmKsAqMypa4B1QNS9wM/gsSL1UKZHTlfKyMqIsjPh610QLQefKg6qilRmAa
+ 19jkQYId3Zxup7j611JAUJHrYZBETy1bmcW4adv7jkuAoAXL4Ls8tVfdSqYdP9ryLE
+ ssbRLvOfZ9Qdz61638g/6nZ8uiVPXaTzw0ETMZHZDIMksXXNtmL0lv7jwrf6RwCLYq
+ TFkvRn2Qg+6W8f2qVwK9bfnssBRAQkw9/fHe/LFFK8tOwFB4wNrcvWaqUYVbiX0eTQ
+ NGvque94JG6bQ==
+Date: Fri, 18 Dec 2026 09:04:37 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Stuart Summers <stuart.summers@intel.com>
+Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
+ iommu@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
+ rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
+ fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
+ matthew.d.roper@intel.com, matthew.brost@intel.com
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261218070437.GF32164@unreal>
+References: <20261216215837.89235-5-stuart.summers@intel.com>
+ <20261216215837.89235-8-stuart.summers@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,44 +56,77 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When xe_pagemap_create() fails after drm_pagemap_init(), drm_pagemap_put()
-invokes xe_pagemap_destroy_work() and attempts to unmap pages, release
-the memory region, and release the owner even though they were already
-cleaned up or never acquired, triggering devres warnings.
+On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+> with no IOVA allocation or dma_capable() check. A client with a DMA mask
+> narrower than the provider's BAR bus address is handed an address it cannot
+> reach, and silently truncates it.
+> 
+> Return DMA_MAPPING_ERROR if the client can't support the address width
+> requested.
+> 
+> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> ---
+>  block/blk-mq-dma.c                | 16 +++++++++++-----
+>  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
+>  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
+>  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
+>  kernel/dma/direct.c               |  6 +++++-
+>  mm/hmm.c                          |  6 +++++-
+>  6 files changed, 58 insertions(+), 14 deletions(-)
 
-Return early after kfree(xpagemap) when xpagemap->hpa_base is unset.
+<...>
 
-Fixes: 8a52f4d9b1ef ("drm/xe: Use the drm_pagemap cache and shrinker")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Varun Gupta <varun.gupta@intel.com>
----
- drivers/gpu/drm/xe/xe_svm.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+> index 873de20a2247..942674d9c058 100644
+> --- a/include/linux/pci-p2pdma.h
+> +++ b/include/linux/pci-p2pdma.h
+> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
+>   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
+>   *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
+>   * @provider:	P2P provider structure
+> + * @dev:	client device performing the DMA
+>   * @paddr:	physical address to map
+> + * @size:	length of the range
+>   *
+>   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> + *
+> + * Such a transfer bypasses IOVA allocation and DMA address translation, so
+> + * nothing else ensures that the provider's bus address fits within the
+> + * client's DMA mask.
+> + *
+> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
+>   */
+>  static inline dma_addr_t
+> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
+> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
+> +			phys_addr_t paddr, size_t size)
+>  {
+> -	return paddr + provider->bus_offset;
+> +	dma_addr_t addr = paddr + provider->bus_offset;
+> +
+> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> +					   dev->bus_dma_limit))
+> +		return DMA_MAPPING_ERROR;
 
-diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index bc6902b5bf57..bd4a55f40780 100644
---- a/drivers/gpu/drm/xe/xe_svm.c
-+++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -1896,6 +1896,12 @@ static void xe_pagemap_destroy_work(struct work_struct *work)
- 	struct drm_device *drm = xpagemap->dpagemap.drm;
- 	int idx;
- 
-+	/* Skip teardown if xe_pagemap_create() failed before setting hpa_base */
-+	if (!xpagemap->hpa_base) {
-+		kfree(xpagemap);
-+		return;
-+	}
-+
- 	/*
- 	 * Only unmap / release if devm_ release hasn't run yet.
- 	 * Otherwise the devm_ callbacks have already released, or
--- 
-2.43.0
+Like everyone else, I agree with the idea. However, I have a feeling that
+this check is in the wrong place. It would be nicer to ensure that the supplied
+paddr is valid/reachable from the start.
 
+This is especially problematic because pci_p2pdma_bus_addr_map() is usually
+called in a loop and may fail on the final iterations, leaving no opportunity
+to fall back to the CPU path.
+
+Thanks
+
+> +
+> +	return addr;
+>  }
+
+Thanks
