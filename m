@@ -2,43 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4741060A263E
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 10:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC27606A32F
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 10:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxl9BOkN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CC+GC35i
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A033113571;
-	Fri, 18 Dec 2026 10:23:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 54E1A113571
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 10:23:05 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 95444611E1;
- Fri, 18 Dec 2026 10:23:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BE031F008B0;
- Fri, 18 Dec 2026 10:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797589384;
- bh=zYm8q8S0H2YevNI3/X2eCTNz5g94fhb8XzrZMgwPe/I=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Xxl9BOkNcjdTneCn0plON4UPzaOEuJ/JNcFDeYfKnHT1yBUr/EN6ZJwtDYyRoAuJ6
- e/tnBBCvO9O57w5FLRd4zOKr+5S9wWOr+1PeYIeJxy8PL6MBHJOp1Jni3YGlGnqa5a
- XY4nL0JtNGC2KfCI15bNvbOH05GMXVHGc/1akBFwdX5JIsyEUKfAAzqQFM6bE5e6GQ
- lfbVhP6Qzd3gAYdwIIJuIVNcXTDmsB+I4t/+vAa0XV9+esgOVIy17oNaEp96d5v5xn
- wNOqXUJmZ5giV7lABXGOaC7gcCAGR+CL9r0hYlDvUFBRcDszrFQXP2au9DLk2DrGAp
- qUxtyy1UgiP9g==
-Message-ID: <sashiko-outbox-277294@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/xe/svm: Use drm_dbg for get_pages retry exhaustion
-To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id C483010E540;
+	Fri, 18 Dec 2026 10:27:29 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4592F10E540;
+ Fri, 18 Dec 2026 10:27:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797589644; x=1829125644;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version;
+ bh=8H1zBcMToABF/wXIeNirdDk1pFHw3s5FNCOyOjvaxXY=;
+ b=CC+GC35iljSd4YI5SKNg6Ug6wyfkGwKviRObzC+BfJHGcCyGu+PnxJZX
+ J1MYqOZindlndhowkR0eN8NU1v7WFNThcQOs2s/Bg9pkDND0tM4uDJbHn
+ YhKUhh6IvjfZN6Tq7UKtt+zYQRN5AzYa5q1ARYE67qtXE3kiSvkBl8yyl
+ 1mvqFzmsbvUh8f8FJtVKVefrPXv6+c2r2PMvR+XpIRdWyURer/YijUXuy
+ 43vxZMe4cggzLfE7wqNejhTzZPGLA/Z7s3t4R0GDBogm/n4A0cUYmxasM
+ OoHLOh1h1wKClv1KQFYeW46zHpaw9IF1a634cQfnoi1LbLtfE7+LM64pv w==;
+X-CSE-ConnectionGUID: dbP6FW+RTWaPLG4LYGroHA==
+X-CSE-MsgGUID: 7Ne08T8XQseMVVjfcCRYgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6878656"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6878656"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 02:27:24 -0800
+X-CSE-ConnectionGUID: ZqFWElyAQwWEcbPEbOPB6A==
+X-CSE-MsgGUID: ohBtI1Y4QiKpSadZj5ClTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9488746"
+Received: from smoticic-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.124])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 02:27:21 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: Jef ibens <jef.ibens@telenet.be>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261218101551.1564094-3-himal.prasad.ghimiray@intel.com>
-References: <20261218101551.1564094-3-himal.prasad.ghimiray@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com,
+ dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>
+Subject: Re: [RFC] drm/i915/display: Allow per-connector HDMI SPD source
+ identification
+In-Reply-To: <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
+ <35505CA9-C6DB-4DD5-8385-F1996F6E5677@telenet.be>
+Date: Fri, 18 Dec 2026 12:27:18 +0200
+Message-ID: <54ff52e7d90fbdfe43038177907c4946ef331222@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:23:03 +0000
+Content-Type: text/plain
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,66 +69,59 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: commit message claims bounded get_pages retries not
-  present in code
-- [Low] drm/xe: missing Fixes trailer for commit 36ba01e43061 in commit
-  message
---
-
-commit ffde7bc704c9ed5f9515f66425a31d968800c597
-Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-
-> drm/xe/svm: Use drm_dbg for get_pages retry exhaustion
+On Fri, 18 Dec 2026, Jef ibens <jef.ibens@telenet.be> wrote:
+> I would particularly appreciate feedback on whether the maintainers would be open to an upstream solution that:
 >
-> With bounded get_pages retries, non-atomic and prefetch faults can now
-> reach the retry-exhaustion path. Logging there with xe_log_err() lets
-> user-triggerable permanent failures (e.g. truncated memfd) flood dmesg
-> and emit CPER records. Use drm_dbg() and leave severity policy to
-> xe_pagefault_queue_work().
+> Preserves the existing PC identification by default.
+> Allows an explicit opt-in to UNKNOWN identification.
+> Supports configuration before the first HDMI activation at boot.
+> Leaves AVI content-type signalling and all other HDMI metadata unchanged.
+> The submitted one-line change is intended only as a reproducer. I am primarily seeking feedback on the preferred upstream approach before pursuing a complete implementation.
 
-[Severity: Medium]
-Are get_pages retries actually bounded for non-atomic and prefetch
-faults?
+There are a number of factors here.
 
-In __xe_svm_handle_pagefault(), ctx.devmem_only is always false for
-non-atomic faults and non-discrete GPUs because
-xe_vma_need_vram_for_atomic() returns false for them, so the retry
-check stays true and keeps looping to retry:
+I think any configuration of this should be a DRM subsystem wide
+interface, not driver specific. It should be bolted to the generic code,
+so it can be made to work with any driver.
 
-drivers/gpu/drm/xe/xe_svm.c:__xe_svm_handle_pagefault() {
-    ...
-	if (err =3D=3D -EOPNOTSUPP || err =3D=3D -EFAULT || err =3D=3D -EPERM) {
-		ctx.timeslice_ms <<=3D 1;	/* Double timeslice if we have to retry */
-		if (migrate_try_count > 0 || !ctx.devmem_only) {
-    ...
-}
+The configuration should not be, say, a module parameter. You should be
+able to have two displays with different identification.
 
-Because of !ctx.devmem_only, non-atomic and prefetch faults never reach
-the modified else branch.  Is a prerequisite patch bounding get_pages
-retries missing from this series?
+Preserving the state across boots is something the kernel alone can't
+handle. (Unless the option is provided through a module parameter, which
+I've already said shouldn't be done.) Which means the kernel should
+provide the mechanism, and userspace should provide the policy.
 
->
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+"Configuration before the first HDMI activation at boot" is
+interesting. It's a pre-existing problem to provide/change options for a
+driver during module probe or device bind. Module parameters can handle
+this driver wide, but it's not device nor connector specific. They can
+also be cumbersome for users to change. Feels like there should be a
+mechanism for userspace to provide configuration like this during
+probe/bind after the connector shows up but before there's a modeset.
 
-[Severity: Low]
-This looks like a bug fix for user-triggerable error logging on retry
-exhaustion.  Should this include:
+What if the BIOS/GOP or whatever pre-os already enabled the output with
+whatever infoframes? Does it require a full modeset to change the
+identification? What happens if the identification is changed sometime
+after boot? If that is possible, it would be the easiest, and dodge all
+the cumbersome parts about "before the first HDMI activation". Mind you,
+it still requires both kernel and userspace changes.
 
-  Fixes: 36ba01e43061 ("drm/xe/svm: Report terminal page-fault failures usi=
-ng SIGID")
+Cc drm-misc maintainers for input.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218101551.1564=
-094-3-himal.prasad.ghimiray@intel.com?part=3D1
+
+BR,
+Jani.
+
+
+
+-- 
+Jani Nikula, Intel
