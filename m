@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19AB4606A32D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 09:27:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGfkDgLc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D6E606A331
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 09:31:26 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA5EA113519;
-	Fri, 18 Dec 2026 09:27:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6CD5911351C;
- Fri, 18 Dec 2026 09:27:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E57886241F;
- Fri, 18 Dec 2026 09:27:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7251F000D9;
- Fri, 18 Dec 2026 09:27:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797586063;
- bh=4AdODIvjPrQzlSLZIkbA6c/nWTSjDbclt1dNPmS5IbY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QGfkDgLcxGgGQ0xcl4gI5yNA6Y5xtDLJ8BD/ZcoGfiqa1jLEtpxQDvmh2b7u8oAzp
- N3Zs3EE+3+pDxQz/EF3DJjB1dJS2hxd+roHUf0Px/JFLFQIk8bjV0wFmWG9SluNHxN
- IdQYqtdCoc5RKcS/LIVDae3lgRu0ERqwcL2H6Y/aQgmmTgZLSWZBay1DAJyFO+AYd1
- Mrh37ELmlXo5PD8iZpJ+n200YIk8JzLsAtFbroiW3t/AABbon8DUr17O5ULEY9JmCG
- z5FOWj/coaDGmidneF1/lKepHh1TubgJBztcnvD/z5lRgc4k9PA22nxPH+EoyVvwDj
- ZwLJLLqQZ/7Cg==
-Message-ID: <sashiko-outbox-277174@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] accel/qaic: Skip MHI restart on PCI state
- restoration failure
-To: "Richard Cheng" <icheng@nvidia.com>, bhelgaas@google.com, dave@stgolabs.net,
- jic23@kernel.org, dave.jiang@intel.com, alison.schofield@intel.com,
- vishal.l.verma@intel.com, djbw@kernel.org, karol.wachowski@linux.intel.com,
- andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com,
- James.Bottomley@HansenPartnership.com, mkp@kernel.org,
- jeff.hugo@oss.qualcomm.com
-Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com,
- linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-crypto@vger.kernel.org,
- qat-linux@intel.com, dmaengine@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org,
- linux-scsi@vger.kernel.org, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
- newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com,
- vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217091617.24097-8-icheng@nvidia.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-8-icheng@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B31C31134FF;
+	Fri, 18 Dec 2026 09:31:26 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 271C11134FF;
+ Fri, 18 Dec 2026 09:31:26 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============3854025573445362113=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:27:41 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Sync_ti?=
+ =?utf-8?q?led_displays_with_pipelock_=28rev11=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Fri, 18 Dec 2026 09:31:26 -0000
+Message-ID: <179758628615.28288.4319561827728667897@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261218082039.3337621-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261218082039.3337621-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,65 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] accel/qaic: early return in qaic_pm_resume() unbalances
-  pcim_enable_device()
---
+--===============3854025573445362113==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit a91b31748a238c50b63a8b76b0701c6c8ba9693d
-Author: Richard Cheng <icheng@nvidia.com>
+== Series Details ==
 
-accel/qaic: Skip MHI restart on PCI state restoration failure
+Series: drm/i915/display: Sync tiled displays with pipelock (rev11)
+URL   : https://patchwork.freedesktop.org/series/179688/
+State : success
 
-This commit skips restarting MHI in qaic_pci_reset_done() when PCI state
-restoration fails, and returns early from qaic_pm_resume() if
-pci_restore_state() fails.
+== Summary ==
 
-> diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
-> index 52ac1b906171c..383f2b1d2eb31 100644
-> --- a/drivers/accel/qaic/qaic_drv.c
-> +++ b/drivers/accel/qaic/qaic_drv.c
+CI Bug Log - changes from xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e_BAT -> xe-pw-179688v11_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -754,18 +755,20 @@ static int qaic_pm_suspend(struct device *dev)
->  static int qaic_pm_resume(struct device *dev)
->  {
->  	struct qaic_device *qdev =3D pci_get_drvdata(to_pci_dev(dev));
-> -	int ret, restore_status;
-> +	int ret;
-> =20
->  	dev_dbg(dev, "Resuming..\n");
->  	pci_set_power_state(qdev->pdev, PCI_D0);
-> -	restore_status =3D pci_restore_state(qdev->pdev);
-> +	ret =3D pci_restore_state(qdev->pdev);
-> +	if (ret)
-> +		return ret;
->  	ret =3D pci_enable_device(qdev->pdev);
+  **SUCCESS**
 
-[Severity: Medium]
-Does this early return leave pdev->enable_cnt unbalanced?
+  No regressions found.
 
-init_pci() enables the device with pcim_enable_device() without pinning it,
-and qaic_pm_suspend() calls pci_disable_device(), dropping pdev->enable_cnt
-to 0.  Returning early here skips pci_enable_device() while the driver stays
-bound.
+  
 
-When the device is later unbound or removed, devres runs
-pcim_disable_device(), which calls pci_disable_device() unconditionally,
-triggering the "disabling already-disabled device" warning and underflowing
-enable_cnt to -1.
+Participating hosts (15 -> 15)
+------------------------------
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217091617.2409=
-7-1-icheng@nvidia.com?part=3D7
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e -> xe-pw-179688v11
+
+  IGT_9250: 9250
+  xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e
+  xe-pw-179688v11: 179688v11
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179688v11/index.html
+
+--===============3854025573445362113==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/display: Sync tiled displays with pipelock (rev11)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/179688/">https://patchwork.freedesktop.org/series/179688/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179688v11/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-179688v11/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e_BAT -&gt; xe-pw-179688v11_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e -&gt; xe-pw-179688v11</li>
+</ul>
+<p>IGT_9250: 9250<br />
+  xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e<br />
+  xe-pw-179688v11: 179688v11</p>
+
+</body>
+</html>
+
+--===============3854025573445362113==--
