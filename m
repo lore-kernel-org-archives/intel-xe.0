@@ -2,50 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05208606A32D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 10:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8064606A684
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 10:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K/o67wQg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TK2VJgRW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C1DBB11354D;
-	Fri, 18 Dec 2026 10:10:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A173A11354F;
+	Fri, 18 Dec 2026 10:10:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E60011354D
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 10:10:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C3EA11354F
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 10:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797588647; x=1829124647;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=2DAJFxD02jDH3H2qajj8Lqrcp20rSdzww0FQ/RUHGao=;
- b=K/o67wQgZyiBJwFbHLfWjMDn7F+byKoD9ZfA6RXavWj2UpwKE5d9ejlk
- tL29gSP0R2coClx/1bmYxN6wc8pf55oYEZ+I9YWsTZB66qvoHiZp7tQY/
- 7ng1ZxZLGXkKrL33OrnpnUf6qHtEcJZiyDGj6tv6tB72+eNYXtxtp1O6N
- qeNgTSYTcPrciE1YqxNU2wJ71KSmMXsOtkp+3p9NnjG+o8dieQ465lCcd
- wJYz4nN9mSWbezlRCNhrRDpCxeFZ1t4CEuz7vaMhnpM9LW5mX2x03PdKs
- 9AfDRX4aekT+TeJVq9ngC/yuGeR1+E9wVAZDQVkrW+HjDewxBwbyOY9VK A==;
-X-CSE-ConnectionGUID: w+vidFQARw+wk4hja12UMQ==
-X-CSE-MsgGUID: ESN1NmMCTLOj7dGDLtp3qQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6784575"
+ t=1797588652; x=1829124652;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=wGbJf7FJVGK4gt58LKY66SgqjlapYL8JxiT5GAZot2k=;
+ b=TK2VJgRW3fJuP/oQfwkxl7zAb3GLiacEd9S0SsPvGa4HL/6evMQj7XZz
+ UDaBMbkanOu9DiezRpzOtgDR3IcVMQeZP04q4o30/DMcpv2VZgAb8f5Pe
+ TXQ5C7aeowxVJmpNjcUQCe0cbCuZ+pgk+unT4NgkVozigh/racGXPN6Ht
+ NLuovFeH1IApJa6UF0X/0JvYYAx0ZIi4T6aqenYwUHw4a0zqVNziIbKJ9
+ U1JMuE9187WYjATHjeosO8X5u3cUSr8bJBwpGE9PVNF+j8beQlTaRYZUf
+ FmCyMUibP4X9VXYkvAvckB2mFAyMWd1qX7MfpcCVz1XGX99BgCsXTgD8B A==;
+X-CSE-ConnectionGUID: 4exV3gqaTMWo/8I1wg1sOw==
+X-CSE-MsgGUID: qEGTnYFRSTGjyPEdi0Vguw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6784576"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6784575"
+   d="scan'208";a="6784576"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  18 Dec 2026 02:10:47 -0800
-X-CSE-ConnectionGUID: JdtsWCahTF6AuM3JoGJ+Pg==
-X-CSE-MsgGUID: C1OXA/r0SMGw7mLPj7pm+A==
+X-CSE-ConnectionGUID: RWJT8yp9RLO4t8c7kYQuTw==
+X-CSE-MsgGUID: HKndyhDhSzahiiMBaqhnmw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18132049"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18132055"
 Received: from hghimira.iind.intel.com ([10.190.239.34])
- by orviesa001.jf.intel.com with ESMTP; 18 Dec 2026 02:10:44 -0800
+ by orviesa001.jf.intel.com with ESMTP; 18 Dec 2026 02:10:46 -0800
 From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
  Matthew Brost <matthew.brost@intel.com>
-Subject: [PATCH 1/2] drm/xe/svm: Use drm_dbg for get_pages retry exhaustion
-Date: Fri, 18 Dec 2026 15:45:52 +0530
-Message-ID: <20261218101551.1564094-3-himal.prasad.ghimiray@intel.com>
+Subject: [PATCH 2/2] drm/xe/svm: Record pagefault error on get_pages failure
+Date: Fri, 18 Dec 2026 15:45:53 +0530
+Message-ID: <20261218101551.1564094-4-himal.prasad.ghimiray@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218101551.1564094-3-himal.prasad.ghimiray@intel.com>
+References: <20261218101551.1564094-3-himal.prasad.ghimiray@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -66,35 +68,59 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With bounded get_pages retries, non-atomic and prefetch faults can now
-reach the retry-exhaustion path. Logging there with xe_log_err() lets
-user-triggerable permanent failures (e.g. truncated memfd) flood dmesg
-and emit CPER records. Use drm_dbg() and leave severity policy to
-xe_pagefault_queue_work().
+get_pages failures in the SVM fault handler only report the generic
+SVM_SERVICE_FAILED. Add XE_PAGEFAULT_ERROR_SVM_GET_PAGES so the failure
+point is identifiable in the fault print.
 
-Cc: Matthew Brost <matthew.brost@intel.com>
+Suggested-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 ---
- drivers/gpu/drm/xe/xe_svm.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/xe/xe_pagefault.c       | 2 ++
+ drivers/gpu/drm/xe/xe_pagefault_types.h | 5 +++++
+ drivers/gpu/drm/xe/xe_svm.c             | 1 +
+ 3 files changed, 8 insertions(+)
 
+diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
+index fdc20ddfac27..4e93a49a3621 100644
+--- a/drivers/gpu/drm/xe/xe_pagefault.c
++++ b/drivers/gpu/drm/xe/xe_pagefault.c
+@@ -616,6 +616,8 @@ static const char *xe_pagefault_error_to_str(enum xe_pagefault_error error)
+ 		return "SVM_GARBAGE_COLLECTOR";
+ 	case XE_PAGEFAULT_ERROR_SVM_RANGE_NOT_FOUND:
+ 		return "SVM_RANGE_NOT_FOUND";
++	case XE_PAGEFAULT_ERROR_SVM_GET_PAGES:
++		return "SVM_GET_PAGES";
+ 	case XE_PAGEFAULT_ERROR_SVM_REBIND:
+ 		return "SVM_REBIND";
+ 	case XE_PAGEFAULT_ERROR_SVM_NEEDS_VRAM_CHECK:
+diff --git a/drivers/gpu/drm/xe/xe_pagefault_types.h b/drivers/gpu/drm/xe/xe_pagefault_types.h
+index 56defc05922e..dae85afa0a05 100644
+--- a/drivers/gpu/drm/xe/xe_pagefault_types.h
++++ b/drivers/gpu/drm/xe/xe_pagefault_types.h
+@@ -94,6 +94,11 @@ enum xe_pagefault_error {
+ 	 * an SVM range covering the faulted address
+ 	 */
+ 	XE_PAGEFAULT_ERROR_SVM_RANGE_NOT_FOUND,
++	/**
++	 * @XE_PAGEFAULT_ERROR_SVM_GET_PAGES: Failed to collect pages for an
++	 * SVM range
++	 */
++	XE_PAGEFAULT_ERROR_SVM_GET_PAGES,
+ 	/** @XE_PAGEFAULT_ERROR_SVM_REBIND: Failed to rebind an SVM range into page tables */
+ 	XE_PAGEFAULT_ERROR_SVM_REBIND,
+ 	/**
 diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index 0a2e2f847f16..e7ba7b4fc9bc 100644
+index e7ba7b4fc9bc..403e6b539e7b 100644
 --- a/drivers/gpu/drm/xe/xe_svm.c
 +++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -1394,9 +1394,9 @@ static int __xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
- 			range_debug(range, "PAGE FAULT - RETRY PAGES");
- 			goto retry;
- 		} else {
--			xe_log_err(gt, PAGEFAULT, err,
--				   "Get pages failed, retry count exceeded, ASID=%u, GPUVM=%s\n",
--				   vm->usm.asid, vm->svm.gpusvm.name);
-+			drm_dbg(&vm->xe->drm,
-+				"Get pages failed, retry count exceeded, asid=%u, gpusvm=%p, errno=%pe\n",
-+				vm->usm.asid, &vm->svm.gpusvm, ERR_PTR(err));
- 		}
+@@ -1401,6 +1401,7 @@ static int __xe_svm_handle_pagefault(struct xe_vm *vm, struct xe_vma *vma,
  	}
  	if (err) {
+ 		range_debug(range, "PAGE FAULT - FAIL PAGE COLLECT");
++		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_SVM_GET_PAGES);
+ 		goto err_out;
+ 	} else if (IS_ENABLED(CONFIG_DRM_XE_DEBUG_VM)) {
+ 		drm_dbg(&vm->xe->drm, "After page collect data location is %sin \"%s\".\n",
 -- 
 2.43.0
 
