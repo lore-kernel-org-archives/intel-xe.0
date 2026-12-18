@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77195606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB4E606A32E
 	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 08:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UkeZx8CG
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n7mtAD5O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3508B112872;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 519F6112882;
 	Fri, 18 Dec 2026 08:21:41 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2CCF8112615;
- Fri, 18 Dec 2026 08:20:59 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 39FD3112736;
+ Fri, 18 Dec 2026 08:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797582059; x=1829118059;
+ t=1797582066; x=1829118066;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=e+wM5cFSzJfNZpl+y6DTY7QLEMS69oy+ASqKotQiSZk=;
- b=UkeZx8CGSg7JJ0SeAxIOeLDfMjiAb1DPZCOBorBODPZecIHC41DlvXML
- QPkpCClAhwInUgGzHQ8FXbP9qGycNAj3rdJNKjs/ghEuDd+1J4VjtztPf
- w11pLEgU2ISXdQBG1/oOsPUMUpwiuYGYS5Q5mSiab8uQGUI0Ov4Z9Krsc
- VxmuZ3NS0/zMaVSOopmn9B7b7V3Kwpjy5HWonAQHuHqfW3INqhQNPsJiV
- ekmD1iWkdSJtofKRL6gt6pFqWYn1iJiNUUbOd3/n3/LZy3jE+lSn22b/7
- bVYqX0SqUQbqipiSwwb8f2AFFbj/YS/eNoo5sBVNsM915BboRecQBOhpV Q==;
-X-CSE-ConnectionGUID: nRIj8HH/RFWE6UV1ZDhCpw==
-X-CSE-MsgGUID: Kn9duq9LREmx9jsOMX4KJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6628238"
+ bh=fZH+ykN+DBE9X9uHEDtWPX1AcEMaBR1j3FZMJ76AFJ0=;
+ b=n7mtAD5OGc2Rpip0yWBRlgDliKuXSVTt8OtvRefP9RTfxNrkG43qWWdR
+ eVFDBB5J5/WbZlCr6kmKfd48+z5fGh3Nf/yacx5HXqMmOuZKSs297E7Pq
+ OX+GMTSlfwgbGg/xy7OyvW5ud0I2QCz+HgRlxj7Xn83dlRrWALNyAZcw5
+ QYdAuG5VlYoi7sOwNWoWHCoTk7TIYaGMUlt9QHYP+Usel7HyuJ3cyoSE5
+ U5aOV7WcIVDGe8Ku0cFeiec/ygweLUvjqy1FkGVox45ubT7JYFG9MNCO7
+ xhaMZlg+O9gbZp82byRlXYl/3DxUkDO0PWC4WqpFonF7f/fS2u4eSRVJY g==;
+X-CSE-ConnectionGUID: vayg8r2WSAe+WX6iZOCRSw==
+X-CSE-MsgGUID: Hobsag01SU2Iz6j8zDqyoA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6628242"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6628238"
+   d="scan'208";a="6628242"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 00:20:58 -0800
-X-CSE-ConnectionGUID: b2Fu5n56R5GPlkOU0uTcZA==
-X-CSE-MsgGUID: q9yGK0ipQK2xE+8VURmSDQ==
+ 18 Dec 2026 00:21:05 -0800
+X-CSE-ConnectionGUID: c/A+xWpqRaGNuyhBmO+Sww==
+X-CSE-MsgGUID: 8i9DIQTeTiqaDRMwcsZ2Uw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19567151"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19567176"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa012.fm.intel.com with ESMTP; 18 Dec 2026 00:20:57 -0800
+ by fmviesa012.fm.intel.com with ESMTP; 18 Dec 2026 00:21:04 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v11 08/18] drm/i915/pipelock: Keep SSC and CMRR off on
- pipelock tiles
-Date: Fri, 18 Dec 2026 13:50:29 +0530
-Message-Id: <20261218082039.3337621-9-suraj.kandpal@intel.com>
+Subject: [PATCH v11 12/18] drm/i915/pipelock: Turn PSR,
+ panel replay and LOBF off on pipelocked CRTCs
+Date: Fri, 18 Dec 2026 13:50:33 +0530
+Message-Id: <20261218082039.3337621-13-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218082039.3337621-1-suraj.kandpal@intel.com>
 References: <20261218082039.3337621-1-suraj.kandpal@intel.com>
@@ -72,182 +72,112 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A few features can't be used on a pipelocked transcoder:
-
-- SSC, as every port has its own PLL and the PLLs have to match
-- CMRR and DC balance, which mess with the vtotal before the
-  secondary has locked
-
-The PLL and these features are computed before we know which tiles end
-up in a sync group, so keep them off for any DP SST tile on platforms
-with pipelock. Tiled monitors don't use them in practice anyway.
-Add intel_pipelock.[ch] for the pipelock specific code, starting with
-the check for such connectors.
-
-PSR and panel replay can't be used with pipelock either, but they can
-still be turned off once the group is known, so that is left to the
-commit computing the groups.
+PSR, panel replay and LOBF can't be used on a pipelocked transcoder.
+Whether a CRTC is in a pipelock group is only known in the late
+config, so turn them off in their late config when it is.
 
 Bspec: 73521
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
-v3 -> v4:
-- Only check pipelock for SST outputs (Sashiko)
+v9 -> v10:
+- Drop the VSC SDP recompute and the sink panel replay change, they aren't specific to pipelock (Ankit)
 
-v2 -> v3:
-- Turn off PSR and panel replay later, in the group commit (Ankit)
-- Add a TODO to only turn off CMRR and DC balance for pipelocked tiles (Ankit)
+v8 -> v9:
+- New patch, split out of "Compute pipelock groups for DP tiled displays" (Ankit)
 
-v1 -> v2:
-- Add the pipelock documentation in a new patch (Jani)
+ drivers/gpu/drm/i915/display/intel_alpm.c     |  2 ++
+ drivers/gpu/drm/i915/display/intel_pipelock.c |  8 ++++++++
+ drivers/gpu/drm/i915/display/intel_pipelock.h |  2 ++
+ drivers/gpu/drm/i915/display/intel_psr.c      | 11 +++++++++++
+ 4 files changed, 23 insertions(+)
 
- drivers/gpu/drm/i915/Makefile                 |  1 +
- drivers/gpu/drm/i915/display/intel_lt_phy.c   |  5 +++++
- drivers/gpu/drm/i915/display/intel_pipelock.c | 17 +++++++++++++++++
- drivers/gpu/drm/i915/display/intel_pipelock.h | 15 +++++++++++++++
- drivers/gpu/drm/i915/display/intel_vrr.c      | 12 ++++++++++--
- drivers/gpu/drm/xe/Makefile                   |  1 +
- 6 files changed, 49 insertions(+), 2 deletions(-)
- create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.c
- create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.h
-
-diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
-index ba7eecfffdca..a61642c3e71b 100644
---- a/drivers/gpu/drm/i915/Makefile
-+++ b/drivers/gpu/drm/i915/Makefile
-@@ -305,6 +305,7 @@ i915-y += \
- 	display/intel_pch.o \
- 	display/intel_pch_display.o \
- 	display/intel_pch_refclk.o \
-+	display/intel_pipelock.o \
- 	display/intel_plane.o \
- 	display/intel_pmdemand.o \
- 	display/intel_psr.o \
-diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy.c b/drivers/gpu/drm/i915/display/intel_lt_phy.c
-index 86492651b01d..792002098894 100644
---- a/drivers/gpu/drm/i915/display/intel_lt_phy.c
-+++ b/drivers/gpu/drm/i915/display/intel_lt_phy.c
-@@ -20,6 +20,7 @@
- #include "intel_lt_phy.h"
- #include "intel_lt_phy_regs.h"
- #include "intel_panel.h"
+diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
+index 897b24c7fafd..01a8e52f9bb0 100644
+--- a/drivers/gpu/drm/i915/display/intel_alpm.c
++++ b/drivers/gpu/drm/i915/display/intel_alpm.c
+@@ -14,6 +14,7 @@
+ #include "intel_display_utils.h"
+ #include "intel_dp.h"
+ #include "intel_dp_aux.h"
 +#include "intel_pipelock.h"
  #include "intel_psr.h"
- #include "intel_tc.h"
+ #include "intel_psr_regs.h"
+ #include "intel_vrr.h"
+@@ -293,6 +294,7 @@ void intel_alpm_lobf_compute_config_late(struct intel_dp *intel_dp,
+ 		return;
  
-@@ -1338,6 +1339,10 @@ intel_lt_phy_pll_is_ssc_enabled(struct intel_crtc_state *crtc_state,
- 		if (intel_panel_use_ssc(display)) {
- 			struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
- 
-+			if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP) &&
-+			    intel_pipelock_connector_possible(intel_dp->attached_connector))
-+				return false;
-+
- 			return (intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
- 		}
- 	}
+ 	if (crtc_state->has_psr ||
++	    intel_pipelock_enabled(crtc_state) ||
+ 	    !intel_vrr_is_fixed_rr(crtc_state) ||
+ 	    !intel_alpm_lobf_is_window1_sufficient(crtc_state)) {
+ 		crtc_state->has_lobf = false;
 diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/drm/i915/display/intel_pipelock.c
-new file mode 100644
-index 000000000000..67c643b6626c
---- /dev/null
+index c99c44c9194f..097c21bd6400 100644
+--- a/drivers/gpu/drm/i915/display/intel_pipelock.c
 +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
-@@ -0,0 +1,17 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
+@@ -3,6 +3,7 @@
+  * Copyright © 2026 Intel Corporation
+  */
+ 
++#include "intel_display.h"
+ #include "intel_display_core.h"
+ #include "intel_display_types.h"
+ #include "intel_pipelock.h"
+@@ -67,3 +68,10 @@ bool intel_pipelock_connector_possible(const struct intel_connector *connector)
+ 		connector->base.connector_type == DRM_MODE_CONNECTOR_DisplayPort &&
+ 		!connector->mst.dp;
+ }
 +
-+#include "intel_display_core.h"
-+#include "intel_display_types.h"
-+#include "intel_pipelock.h"
-+
-+bool intel_pipelock_connector_possible(const struct intel_connector *connector)
++bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state)
 +{
-+	struct intel_display *display = to_intel_display(connector);
++	struct intel_display *display = to_intel_display(crtc_state);
 +
-+	return HAS_PIPELOCK(display) && connector->base.has_tile &&
-+		connector->base.connector_type == DRM_MODE_CONNECTOR_DisplayPort &&
-+		!connector->mst.dp;
++	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
 +}
 diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.h b/drivers/gpu/drm/i915/display/intel_pipelock.h
-new file mode 100644
-index 000000000000..b08b10f8da34
---- /dev/null
+index b08b10f8da34..ac930dac1bde 100644
+--- a/drivers/gpu/drm/i915/display/intel_pipelock.h
 +++ b/drivers/gpu/drm/i915/display/intel_pipelock.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+
-+#ifndef __INTEL_PIPELOCK_H__
-+#define __INTEL_PIPELOCK_H__
-+
-+#include <linux/types.h>
-+
-+struct intel_connector;
-+
-+bool intel_pipelock_connector_possible(const struct intel_connector *connector);
-+
-+#endif /* __INTEL_PIPELOCK_H__ */
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index d8f17a44dbe6..cb611821e0fe 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.c
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -25,6 +25,7 @@
- #include "intel_dmc.h"
- #include "intel_dmc_regs.h"
- #include "intel_dp.h"
+@@ -9,7 +9,9 @@
+ #include <linux/types.h>
+ 
+ struct intel_connector;
++struct intel_crtc_state;
+ 
+ bool intel_pipelock_connector_possible(const struct intel_connector *connector);
++bool intel_pipelock_enabled(const struct intel_crtc_state *crtc_state);
+ 
+ #endif /* __INTEL_PIPELOCK_H__ */
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index 6c68d63a2c55..dd660cee387a 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -51,6 +51,7 @@
+ #include "intel_dsb.h"
+ #include "intel_frontbuffer.h"
+ #include "intel_hdmi.h"
 +#include "intel_pipelock.h"
  #include "intel_psr.h"
- #include "intel_vrr.h"
- #include "intel_vrr_regs.h"
-@@ -483,6 +484,7 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
- 	struct intel_connector *connector =
- 		to_intel_connector(conn_state->connector);
- 	struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
-+	bool pipelock = intel_pipelock_connector_possible(connector);
- 	int vmin, vmax;
+ #include "intel_psr_regs.h"
+ #include "intel_quirks.h"
+@@ -4727,6 +4728,16 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+ 	int vblank = intel_crtc_vblank_length(crtc_state);
+ 	int wake_lines;
  
- 	if (!HAS_VRR(display))
-@@ -522,8 +524,13 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
- 		 * CMRR is a fixed average Vtotal mode and is only computed on
- 		 * the fixed refresh rate path. It is generic across transcoders
- 		 * and gated on platform support and a valid debugfs ratio.
-+		 *
-+		 * TODO: CMRR and DC balance are kept off for every DP tile, even
-+		 * when the tile isn't used as part of a tiled display. Only turn
-+		 * them off once the tile is in a pipelock group.
- 		 */
--		intel_vrr_cmrr_compute_config(crtc_state);
-+		if (!pipelock)
-+			intel_vrr_cmrr_compute_config(crtc_state);
- 		intel_vrr_compute_fixed_rr_timings(crtc_state);
- 	}
- 
-@@ -536,7 +543,8 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
- 			 adjusted_mode->crtc_vsync_end);
- 	}
- 
--	intel_vrr_dc_balance_compute_config(crtc_state);
-+	if (!pipelock)
-+		intel_vrr_dc_balance_compute_config(crtc_state);
- }
- 
- static int
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index 3bfffdf5cbf6..66805f86ed4e 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -329,6 +329,7 @@ xe-$(CONFIG_DRM_XE_DISPLAY) += \
- 	i915-display/intel_parent.o \
- 	i915-display/intel_pch.o \
- 	i915-display/intel_pfit.o \
-+	i915-display/intel_pipelock.o \
- 	i915-display/intel_plane.o \
- 	i915-display/intel_pmdemand.o \
- 	i915-display/intel_pps.o \
++	if (intel_pipelock_enabled(crtc_state) &&
++	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
++		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pipelock\n");
++		crtc_state->has_psr = false;
++		crtc_state->has_panel_replay = false;
++		crtc_state->has_sel_update = false;
++		crtc_state->enable_psr2_su_region_et = false;
++		crtc_state->enable_psr2_sel_fetch = false;
++	}
++
+ 	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
+ 		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
+ 	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
 -- 
 2.34.1
 
