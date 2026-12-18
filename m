@@ -2,161 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1251E606A32D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 07:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AC4606A32D
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 07:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hi20zYFM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S3zYCzQ0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C877710E104;
-	Fri, 18 Dec 2026 07:15:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49CA010E319;
+	Fri, 18 Dec 2026 07:15:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4F91310E104
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 07:15:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DE12610E104
+ for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 07:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797578112; x=1829114112;
+ t=1797578152; x=1829114152;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=gYG+hl5ptogIRHILpIQwSvSPpo1eL6oSSKnC7C/6P48=;
- b=Hi20zYFM7p6L4z6lyv0cpxqG1xJK9288ZWNTzjw0YL9Dw1E3PhW7XTvM
- +EH2liLCQ59KMKJkBYthLuw4Vh0QYGcomVzjmMJ+wNezgQKmpxhOJjBYw
- +cZ/bF1apcQRfAmmcM7F35YKtCaI7DFujG3GWFWLFtCcumTRIiFJ5fP9b
- FNdj9kCTY+x7dpFUwHAC+0HfCasatObNWO4phNevpgt3YGQByVNZ5grN+
- 05HsiTQ9M2h4L5Rnuat4BXH2PZBe06nYd4WQ4v5nps2m06mu8PwD55/lx
- 7PKvs6pejI1OfHBppMuTFdywsWsWuvT4+cGOKpyqQ31krWbr+zBURP3NQ w==;
-X-CSE-ConnectionGUID: gFHUTvCnRSC9xlExJCEVog==
-X-CSE-MsgGUID: FTWyby1RRP64sfXb5lNdbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6796818"
+ bh=6eXn0Ew8hxhdU9BbjEhr4xMdSn/MupKJo0SItWra3Go=;
+ b=S3zYCzQ0RWxHiiHLGNAO95ywcTXHWgDxvtfv36ly9K0oH/cWhh75zFy2
+ VBgbSxLCxRGa3oBuOouzD/nU/LVKeEESYs/xeXXVKW+2jUOcK24hsk3do
+ MTHEpq7qmoQDe0qqjPW1E2QBmuFEQg8r70vnL32/NjGu86jeWDneiPvKH
+ HYXOztyhadfW3A+FdLMwTn1f9wn2/RYOtHDcr2UuKf9OK3fYjetlMEXOc
+ KOZjpuCaU9kyO1S4AWRTmV3ua2L0zzNKVb3zqQ+7ZTOk1aquMr7T0VEzG
+ CoStcc4/3Qfb4UhJnRSC47giStDw8nJIjvEhCFX8zURntswBkALY45kPZ A==;
+X-CSE-ConnectionGUID: +7fXEcRMTcGzFgywhztvlQ==
+X-CSE-MsgGUID: nkXrD1LPQpGDc2eHiWrEUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6796910"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6796818"
+   d="scan'208";a="6796910"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 23:15:11 -0800
-X-CSE-ConnectionGUID: a0HkHJnRTcudesmexGKZpg==
-X-CSE-MsgGUID: kPxwBxwuRKeUaLvVIqAU1Q==
+ 17 Dec 2026 23:15:51 -0800
+X-CSE-ConnectionGUID: jKAKBmmTSUeyVCgleFmlxQ==
+X-CSE-MsgGUID: GVrTUN++ScuE0NdiR9Lj7Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19619596"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19619866"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 23:15:10 -0800
+ 17 Dec 2026 23:15:52 -0800
 Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 23:15:07 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 23:15:07 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.30) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.58; Thu, 17 Dec 2026 23:15:50 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 23:15:07 -0800
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 23:15:50 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.30) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 23:15:50 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ywXdDFk0DdoztRbAZCl9ML6DO92nv2GFF9IJ1onag4Q1X1qAXKh90SwlwtDMqARx91bk6V2toAjp4Rkw+cI/GcJpp3AyO+Bzp515AH11uO63TfXc6nMGjDTm2iS8frBvKwAQt7IR1KQOEmf9Bx8d1f3fkLEqGPovQwvs1FJqYBWb4TddaWu9/SDfSAzyasG/wyZPdkjY2nEeVDSqgPrHhB6V9VPu5m2p7uJBk9HFSsvKFFt7SxQDQI8C66By1RDoNAyC6B+VdG2NDeJHA9U8TUoa7WUwsZv9wDgbwRXMqf7op9ip+zFkCy5lI+0XolKzsXaS4eOevDyMdMRbPH2SCw==
+ b=RsMM47Cxr0qAphaElE5L/2Uclcj1buCJVb+dnA6QTAjRrW3JwaJivIuZEZNZBvH2KGAQm/em+w9BT4timADeIhj4CtojyqB57vKbA3m4YWrjSf07Up0MhgoGinb6Dr1QYDnVj4oyCDWR2pIRaXCRcUdAts+EqlNi0Hu+0kANgtOcvFdeNQh6ckijuh9iHYJ78+jYLsXuje8UoK0hWndBYiKVxFDFU0KGR63/OvYUkeYalALSVgDW0r+qAYL6d4S6nXnUMK/ITRnT16F6OT32n7B5YxEzKZTrd6waR6nYHquOSeDRjOtQVjR04DufQfZ7SM4S92a6gZDUIoHvaEjqmw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gYG+hl5ptogIRHILpIQwSvSPpo1eL6oSSKnC7C/6P48=;
- b=XH0wRLV+RDp0ww4ZItS56AP5yTZb+9lQAKa+KPGsTXT7JpIlWVjf6aMI3Y4Vp2rzIYr7xCdQFB/1SXO1BqzPazxUVLZmzHYdYXTBBWKqcvseNRpp/LtC/S3ymIg42WtCzNTvg7SVuFh3Rrm8G7p/GEEW8ntwSyVeeqoAnfFzn79iHJN/ogxOiU21P16a0F0ZvBJKXxbtj3BDT87cxK7FckFzSxH8fhwMXnIbgJhLZg7AxmkoquT/pJnDYFORX8nxeajkSKOSR0qI7NHK1tJVKhlE+3cQAmydTJwIbg1FxLDpi6rhNTIXmLf2XLUaie/Q5bTlv97eoT8Dgtd/SH29tg==
+ bh=6eXn0Ew8hxhdU9BbjEhr4xMdSn/MupKJo0SItWra3Go=;
+ b=A8+DNwSjt7/KUMj2oQ/R9kAO+R+Sx7gQkQvrxFsXvd9J5Iqg7ed5VTIFjDkaZMLb3wcXxqgMme09xKfSL8NfZtOk9Czw3Ue+CiU02gdV+gZBLOLZFD3GjQUCKAwbCHjzrfLzP7A9BfCSgNGnVxWBr9M079GGGcRgXCsfVy4ycYOC5/hXP7joxNBNYcc1MxlM3uaLUKarh0LMHE3R70XD0eaO2fmVdca4Z8YKdWosZC9+bXdym5iHmRM/iB4T+N8vgPvElJwbO7SoaedNXktZxegbVYwIaoxqdQf5+VqNYXqb8QVe6xNsH8tF2PKbQMmkazdWHP5D2PRL+VbAmB9a5A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from FT1PR11MB960200.namprd11.prod.outlook.com
- (2603:10b6:170:25::23) by SJ0PR11MB4877.namprd11.prod.outlook.com
- (2603:10b6:a03:2d9::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 07:15:03 +0000
+ (2603:10b6:170:25::23) by SA2PR11MB4844.namprd11.prod.outlook.com
+ (2603:10b6:806:f9::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 07:15:42 +0000
 Received: from FT1PR11MB960200.namprd11.prod.outlook.com
  ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
  ([fe80::cfb1:f811:62bb:fa65%4]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 07:15:03 +0000
-Message-ID: <671b3e73-d8ff-4f35-bac3-fabe656c73cc@intel.com>
-Date: Fri, 18 Dec 2026 12:44:53 +0530
+ 07:15:42 +0000
+Message-ID: <e03d2235-6fbe-43fa-9b80-e958d7210b39@intel.com>
+Date: Fri, 18 Dec 2026 12:45:33 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] drm/xe/hwmon: Expose platform VR and composite
- temperature
+Subject: Re: [PATCH v3 2/2] drm/xe/hwmon: Expose memory voltage
 To: Rodrigo Vivi <rodrigo.vivi@intel.com>
 CC: <intel-xe@lists.freedesktop.org>, <anshuman.gupta@intel.com>,
  <badal.nilawar@intel.com>, <raag.jadav@intel.com>, <riana.tauro@intel.com>,
  <sk.anirban@intel.com>, <mallesh.koujalagi@intel.com>,
  <soham.purkait@intel.com>, <ravi.kishore.koppuravuri@intel.com>
 References: <20261217154020.1292492-1-karthik.poosa@intel.com>
- <20261217154020.1292492-2-karthik.poosa@intel.com>
- <ayRGdrREaxlsVA_n@intel.com>
+ <20261217154020.1292492-3-karthik.poosa@intel.com>
+ <ayRNwIv_OM9uUX0x@intel.com>
 Content-Language: en-US
 From: "Poosa, Karthik" <karthik.poosa@intel.com>
-In-Reply-To: <ayRGdrREaxlsVA_n@intel.com>
+In-Reply-To: <ayRNwIv_OM9uUX0x@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0026.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:178::7) To FT1PR11MB960200.namprd11.prod.outlook.com
+X-ClientProxiedBy: MA5PR01CA0035.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:178::11) To FT1PR11MB960200.namprd11.prod.outlook.com
  (2603:10b6:170:25::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|SJ0PR11MB4877:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2902a2b2-cb85-4708-0578-08df5cd6a25e
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|SA2PR11MB4844:EE_
+X-MS-Office365-Filtering-Correlation-Id: 20e1bcb9-ef11-4fa8-e6a1-08df5cd6b9b0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261021121427099003|261022105027099003|261009223027099003|261026121527099003|261028144727099003|261026140227099003|261102123227099003|6133799003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: 7ce5DG5dv0BUG1UaTONk/6LFAYMixBvPSIB34zNlpTIotO6ZfjQ8RnzW1z/V1wUMH8WxNjmdKK7tmWdHh2hwMp+drkLjDtTtj4TXzkOWEzQuJS4TB3aWrabJtIZNg/2y5vqB+cztEK95ZwEtLspaAFGo6sHL+8sgV35D391MAc8BDWgqr22ha1xQZAmW0cM8dbIjWWqkk+nU0yrpq8WF9/q8c0nAAIAiJ/X1XgNOjZSUJo181Sexxr8+kqlJpT8z4DYV+8pPQ3PW0X5UT543lbITHD+gSP0PLXBwugsc403tXmmF73/VYSPjQ32VXTIIvIE4imiOIq021mMFZkplon2uM6Vj890rS7iCASrLVN6Mm1+qurfBVXD/XL2TFQ8XjVVAb/xpYgY9XPcLbTtV29c3D8ldHD30RX+eutsrM2Q8IuKaytDHngJ2v95MStHgLCW28zDp+GpyGE7Wa0xzl0MJzo6sNIUDJNOrxdKAbajN4VhXfIL+g7XXWkiKODzavjj8sytlfONvUyBm5/YxStUPNBaTtj0wjij137jsqHLTtbgziSn4koGxTxSthASmeZkKKRC2hY8AIoMqVEC0/RmLsMc1eR2SYTIn3Gbn8634eypphSLZ/YFu/L8NXaZ0o4cJwVD46BTF7schjwaeyMFfwy8uzVjiUnvCq08hbTw=
+ ARA:13230040|23010399003|1800799024|366016|376014|11063799006|56012099006|4143699003|6133799003|18002099003|22082099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261009223027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +RPEvlmf9evmpx0/H/NcYk1jnOXgvZtkD8CbwfFwjN5TbRLbSd+Rx+GLK+ZLfoGzhMOEwEBtBu9rO22bWTtklEtfxeNdM7Qmyi9nz+dGF88sC6P3k1R1jC86XWpVq8blk027HTkBOkdLmQQgHmBc6jUp3Yek4ZXzw/P91k2M/ZNfmx+zBWoghxewfZm39wezNTwYG6z7x3L5/E0yxgjg8fd86st3y2/GCwHtWVIqQUI77n193Y8g925DSLuXMj0/4M/uHMeKWMRMgIfhFmmHH8aReyx7KMph8V3A2SP3ReVXJpuECzZY8MY3h7NS0NlceysHMj7Wdvq5ERc1K2E4Xl/3SLSm38srXPSMYF2kU0aiSUjRvMGCnPjgmA+W/dF8HQq1FJDib8twYP9DuWLrdozpuB6JBYKzzAcPXvu58JAfeZJw2qh1p8STemUoEEbKwhkqRWhtCt16BvvtjBkufNaWNLxkvvvodyA+tKW2PexWn8COX+gUm9jBsKuYzMkkEoOZFjBOOTH5he0qFLekwQcP1OU58oBbDOf4FZHVc85eXyN7EaGCwlnuiiEQxGZAjKWE/hLBqEGQcWaylpT0MWlIuL+RnL8Z7vn2pJcBnIAm6Z6Fwx7pjcyGcMcVADpdEDk0hAeCAb+lqmo27yj75himezkHLz9MCOucXueqO6g=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:FT1PR11MB960200.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(4143699003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(11063799006)(56012099006)(4143699003)(6133799003)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YmNXWm9CNlNTaDAvNEd4STBYS3I3UnZBamVmTzU5RGh3c0tscm12QW5RM2lD?=
- =?utf-8?B?S0s5YnFZZHNyNzRNYTNVMFo0OUpvc1dybngzRUUwb3E2bFh1eDB4RWJYRzBE?=
- =?utf-8?B?WTdqYXZ4S242Wkt3OFlIVDBoYlVOU2Q4WTF6WHprZ2x1Z2Ric1lzbkNMcFlF?=
- =?utf-8?B?eTA0SGw1Um4vb1N4S2x5ZDZJeXZuSDN5VnQ5dHFndmVicHo2dDlHTk9ac1hK?=
- =?utf-8?B?a2Jibk1ERWxMbThuK21vWEJkOC9DaExIaUhvbG9lNzB0NWRwQWF5ZVlSYXhR?=
- =?utf-8?B?L1pCM2dSU3dNVXJGWlhHOFZVZWorWUk1MU5admZueFMxcDRSaTdKbkhrd3Fr?=
- =?utf-8?B?VWFWWk5HMHIyU00wL1N4eGlmcUp1MmhIdGEyMms0dkdBYlk1VXlHSVFBUDE0?=
- =?utf-8?B?Skd0TzB6TVA2dUk3M3Jlb04xMlRIOUVoODdZOTVFc2xiNzZNSXpmMjFhVFIv?=
- =?utf-8?B?NmJldFB6R0RHMklrUWJtelY5bmlaZnRhdkh1WVZsU3ZRa29IbXE4V2o0eGVW?=
- =?utf-8?B?TTdzekVpSkR4dUQ1ZGZVWlV1Q3FDNGpzV3RiL3hEZTdpeG13UDkwQlYydUZ6?=
- =?utf-8?B?M2ROMnd0K2NnemVOTTZVMmRkZDdHVzY3bnZZaXBKVXFDQ1VWNE9wVGE4OUl1?=
- =?utf-8?B?Uys1MG14cG1ETWhVOFJFbnliaWhYQkloTWc3eGpDZEZUNVhtZUdzelZ5MmVo?=
- =?utf-8?B?dzU5cXNIN041T2ZzWGtPTHVvR2IwVDZzcG5wWXlkT1NKUHBNbTU5eEtic0tG?=
- =?utf-8?B?ejIvL3NlZTdUZVl5Y0dybkczT09SaVBhV1ZlQjZlOGhpcHVLMHU5Z2dqbmNv?=
- =?utf-8?B?UDBxbG92QVg4bStEc1RqcUJyZXVxQkRKRWN2bk1qWmpNUzNVVzdyWnUzb1VD?=
- =?utf-8?B?TktMSXlQVTdERHl0THh6cFdIamsvMlYyOHFhOFl4VDdkNVFzWFdweTNCakNI?=
- =?utf-8?B?dVRrMzBtOFlKSFUwZnRsU1Q2MEpySEdza2NMdzJwS3NSQjdCSEx0KzZ2cGtH?=
- =?utf-8?B?dCtDZmJScU41SGRyVHlxbTJueXQ3b2hsdSsxdU52azZSb1dPS1hHL2ZJZHdD?=
- =?utf-8?B?Szk5b3ZReWp5N1laYWE0SmU0UXBONEJlN0Fxb0k3Q1VsTWI1andOT2xuQ29U?=
- =?utf-8?B?aEJieFo4dmZpYVVheTZJZW94K0V5bXQ5TVZyOVEzc3lxckh1ckFTem16ZG9M?=
- =?utf-8?B?eWswZmhTTEowZFBRM3E3MHJqSk5kamlxY2dSTHVpWHBscHMvMG5HOTd0c1lG?=
- =?utf-8?B?TUNtVURtSGZWRkp1QjViajc3K0ltMGhLUENiajFvQXJXSUVJMHV3b09JTGhU?=
- =?utf-8?B?US8wSm5pMEJXb1NMTWkxMG1xNEJET0g3QUFzZWgreGNQOVI4ajYzOGVxR2tC?=
- =?utf-8?B?ZnNLek5CbzIxbVVpbWsrbnFTY3hhSnIrNkVpTXUzRFJKOGFjUzExcnJmR0Vx?=
- =?utf-8?B?bW91a1V6dFZtUG9mMVBJejdXUmQveTA2RXFxakR1Zkhad0RpeHhmMUxocGxj?=
- =?utf-8?B?cUxKbnVaTkVTcWhGWk5JZGRvSm1UVHpMY2NBQTJzNGszZXl2VDBpaCtEbzBC?=
- =?utf-8?B?WGNsYk12djJ0Z1ZybDJQbnEwYUhDdEVqTUxEcHRTZlFkTTRnZ0lPTHh4YUhs?=
- =?utf-8?B?dTBiSXk0TG9rdEJVcnorWHlzejc5aHlQd3dSWS8vRkthOXcxUXluN1ltQTlS?=
- =?utf-8?B?RGlzRndoVjliZHBiTVFCTGZxMVZpdW5KZ28wLy9BampQeC9GYWVOSUhkWU1P?=
- =?utf-8?B?S3BNYVRYSDhvcWh1aEJFajA2cEJHMWdOYmEzUFJDUlgrQ0cxdUdjbTA5dEVS?=
- =?utf-8?B?emRrRlQyK0ovQjlVa1h3VmFyeXU1RDlRSHJqc0pBYW1OUkcwaGhNV0JNNU9l?=
- =?utf-8?B?bTV6Z1V2eGJobHNTSnFXMnY3WG93czRDaXcvcnJ5dFpoSG9ubTdVUEpVeXVP?=
- =?utf-8?B?ZHpodFlBcjN2TzZ3MURKTEVhSGl5ak4vbkhCVUZjMkE4WmtHOUdkVXFTT1Ba?=
- =?utf-8?B?NE5aVDVQdGxna2t2WnN3RVpERnZCRVZkVFVnZG16MlNoOFNLejdwYzdDdlBU?=
- =?utf-8?B?bWNENFJwaVVibkQrak84WXdXRzAxSFBkOXAwNHdsZm9TcjgvSDJmU3NlZmoz?=
- =?utf-8?B?RFhGQTEwR1g4blVyMHMvYXAzK2RhMUUrMklXOVhQVjR2K0FVWjNBaDhkejIz?=
- =?utf-8?B?ZUpQUUhReXkyRktyT3o1MVY4Y2ozSmt3NldhRTRtdTFGR0pFL1pPMnl4dWtN?=
- =?utf-8?B?T0FtRWllV1h0YlE1ZHVYSGpPWmZXajVRUUZMSDF4Umx2MzY5OTBYQXZDak9C?=
- =?utf-8?B?ZWx2S2RDMzJXVzcrR0N5SUQ0enJkUVZKV3pwOStRV2Y3UFpVZUFhZz09?=
-X-Exchange-RoutingPolicyChecked: fLnJOfBeVxs4JVGp3R9PwhKT5Ak7eEtgXh8yQzy3wKSNNDthddvu4JcWrJU/GkS3/+DUmEQ5uiZRKzwbsOTggqqTwleDDlDJbNiDTOZ2inB1LWVK7o0oQJ5VpIKrxZWHGt4qk7aEHM10y8hKNcpb6qyiAAAIQA3JKFZcuLVgNnYAmrR3sR39oICgaOe0veune/lS4CHs0l6DpFKIWVkKYa1oF03UsmSabKFAllETtjzpxDsvOq7yJO/OhpyD5pMuFQ+Cu8bgbuaHrJm2qsNJmfdSgWJi9y1W2IaB3V3yKXcnulr22L1VlL+r/WAhzZrIjvjNDsPlcb4x8/bsCJpE7A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2902a2b2-cb85-4708-0578-08df5cd6a25e
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SjR3OHhSUTkwQWdlRTVYc1NBOUh1ZjYySnFzUFU1UEVwRXRqV0VVZW1PUEZD?=
+ =?utf-8?B?dXhpS0R6MEt0WXduajRlZ2JpUFRrdmljQy9TZ3pIcHB2YVEySitXam1Tb0U2?=
+ =?utf-8?B?eUllL0xJRTF0SGgxK1VpakVWVWlJVXBReGxING5STXhwVE4vV25qRndUd1Vu?=
+ =?utf-8?B?cGM1QXFubVpXSTEwYmJWNkUyUVp2Q2dkSWdKNHdoOTBkZXovTzA0R3Fka0ht?=
+ =?utf-8?B?LzY0QUxoVXFjZ25aU1lodSs3cTh1bm9jUWk0OGFqWFMrVjFiVzdUNGxzMzBI?=
+ =?utf-8?B?ZjRsUFh6ZlNtN2lCSFhxTno4cU9xT1c5MkNZbk5aMmQ0akhMTFFSY0VtOUlh?=
+ =?utf-8?B?b0VBa0NIc1FuRW9ja1ZTL2xQTE8vYkVoN0t6SkVpclFrYzgrdXNJbXFWY0s1?=
+ =?utf-8?B?d1dha3pTY0dKdi9BcHJMTElXN1NHUS9Wa3lKS3k4QWVGbVVocW9iV3NhNFFL?=
+ =?utf-8?B?bk13VEN3UEhoVlBpY0MveEZPL3VyRnRXcTkvdGxVb3Vpc1YzZ3c4bmRZcUho?=
+ =?utf-8?B?N2Z6LzBtdTdiem5pMHR1Rk9LcTZxd3FpYmJqV3hnYllXdkFaejRmd1o3SFpk?=
+ =?utf-8?B?RU14cE82bldpREozelROTjZraVRlY2dEQzNTNHNBSVZiNGdHdXQwWWpmdlVP?=
+ =?utf-8?B?dWl3OTlDQzhNQkFyeXVVQ1J3dEova21waTYyNTFiTmR1VW5SbXBwS0ZXeFdr?=
+ =?utf-8?B?dmRITGh5U3VOSXdoWTJ1R2o1ZFlPNkQwdVhCQ2g1SEUzcE9KU3hRdXhlS1Zv?=
+ =?utf-8?B?T3BEbXVaSHE4alJNQzFMV2p4UU9COHQreGpxTzVITTNtdWFtdWtLV3RVd3cz?=
+ =?utf-8?B?ZUpGWG5uVEV6TldlOE5tQmh5aUtQUVhTQVMxckg2R1RUWUV2bEFXaml3b0E1?=
+ =?utf-8?B?M2tQYWlLODJ6YTRrbVJyT0N5SmhBZXl3ZEpBRnIzUjcxaWw3LzNGWERKZ09r?=
+ =?utf-8?B?d21tc1BpNWhUdjRBZ0hONjNNRGN2SmdoN2dBb0VlNmNtZTRMQkRTT3RqRGRw?=
+ =?utf-8?B?RGRMaTdkbUN4bG9NWS9vNzRTYTVKTE1iT25jamR3M2Y3L0xlZGhuUjVHbUF3?=
+ =?utf-8?B?Z3BLWFJ2SlNzS3lhWWZ3OTE2KzUyZGg3TnBkWjkrWVRHMlNGelZTb1k0dm43?=
+ =?utf-8?B?b3QzTzB2ZXlTbDNZY0hiZU8vak1SN05KSXZCcDdoaXZLbVloVDZNb0RCSnJa?=
+ =?utf-8?B?YjB4MlBYdjQwdzd3ckdySzdZamVCSXBpZ2xrcjd0TFBPWFRkcWhBb1lSLzY0?=
+ =?utf-8?B?Y3JTZElNVHhpT3RRdDM0WFF4TDVlU2k0b3Y2Vm0xQ2ZBaSt0NFQzb3YrdlhU?=
+ =?utf-8?B?WXhCRTFEOWxTWmVuVGRQOEVGaVhCZDlGdlROOFNYL3JERHY1TU9zRU9Ja2lJ?=
+ =?utf-8?B?K1lCQk1QQVEzcFdyRS8zS3FzN3pPSjJOR3F2NUpyUkhIU0Zhb0srNVgxZkFH?=
+ =?utf-8?B?QUxEbi9jWmFBbWFyYVlINEQ1eEo3cXZjRVBMWUpHNUttWXpvNWZTUGRCYmts?=
+ =?utf-8?B?TDBaQjFJQUl1aE1RSzBhN3VOOGxYTGN0SkJjdHhydmNvSXhoVnplUWpLc1pJ?=
+ =?utf-8?B?dkd5WVhMYXFzYXM2OWsreUN3bFBLcWtDODZJbEhrQ2RqcG9xTVhqb1doR3NM?=
+ =?utf-8?B?Ym11NmVIcTVXdHJ1U2NXSGk1WEpLOWt4NVJScUJscWo3K1hwcVFHVXdaN3kv?=
+ =?utf-8?B?eWgwMkQ2Z25JWEdCZGRFVzNMS21vWGhqb1crcmZPbkFrdTdOM01NTTloKzlO?=
+ =?utf-8?B?SDRkV2o5S2R3MzRMSmNFSkFwSndGTVRFcmpraWJUMzc5WHpNRU90SW41VmZY?=
+ =?utf-8?B?aVZLdjJYOVVEcXFRRStUUGovdjFFZ1J2aGxnVlp5OUhySjg2dWNiUFh3NE1W?=
+ =?utf-8?B?TjA2KzFibHAxRUtvYmliTkduYjdQK2VOMlZFYzlpeXpGVXNrK0gxZEJiSHVG?=
+ =?utf-8?B?TkRISjk2WEtRYzR4anFkS2VQdkpIYjE4WnVLYVU4aFlTeEtiYjVtMWovbVpV?=
+ =?utf-8?B?Wi9RQ1JpMHM1ZnhiVG1ONXk4bTNMWWNTbmhBcHhYSHdMM0pKcW8wSlczU0I3?=
+ =?utf-8?B?bWx3WmdkbzVPZTEwR1Y5djZYRHgyd1pVbTdid0x6K09USVh6MFFhMXV0Lzc1?=
+ =?utf-8?B?d013MFpLZXhtNmwzR0o5dHIrNDlpNzhkalJ5dFpLa1IxeE5zZUtoWTV4OG15?=
+ =?utf-8?B?RzU3bUFjMjBoQjAxSUt1T3NGK0hoTmVoWEdkNTZXTWIyVFFYL0tZYXB1d3BD?=
+ =?utf-8?B?a1NjbzcrU0crL0g3WmN5M2RENnVZUXFDZytad2xyYTlkTktzSmUydXNDd3o2?=
+ =?utf-8?B?OGJTL0ZtRHk3dTVYazl3L0Y1UFVYM1M2S1FvTlBkbzhDeUxQTWJ5Zz09?=
+X-Exchange-RoutingPolicyChecked: Ao8aGFWRDOStHcE/3Nt3d2wh9twuOhITgMxoD+aXklhQWiJIx9+spv0GMSmX83M7lwMEmRHuPhdrW4/ccl4fBY4XREhRY6K1qGfdSbc1wKdiK2ivUkN7tuc0l5XFenGG/bsbvs8eD8D96KtScKCLuM3/NWFS2Syi9usexe2kYdoPx7fP9EanxVNVelQdfey9CeoGPeG0bZs1DUwOwcWZJGKakxrzY0kfYvsR6TjKTLqbeiZitC6N1gom5PFqx6A43hIgv6zEsrrWXnl50aagliWY9clE822rE4YtIX4SCPOj4XEdcku1rgcqMFebebbtHmPxO8V0iJkjVFSTNisaiQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 20e1bcb9-ef11-4fa8-e6a1-08df5cd6b9b0
 X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:15:03.0092 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:15:42.1076 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UB0yB25GL4TKzucY3v8Rxf9lf1hp4W1uMc9edv5DQujjbjKZnNigUUOtFaobPIN+OUhKewnYIClrYRNiH32YgA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB4877
+X-MS-Exchange-CrossTenant-UserPrincipalName: EYydtmeqKXhM2B8Wj1FOzDTB8j70SXfGk82+ZNtm2I8HLNsuIpwY2XGjSGZ0YcZZg+rqPJjL8Q6aueSHOTnOXw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB4844
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -177,258 +176,183 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On 18-12-2026 02:00, Rodrigo Vivi wrote:
-> On Thu, Dec 17, 2026 at 09:10:19PM +0530, Karthik Poosa wrote:
->> Expose temperatures of platform voltage regulators VR 0-3 and composite
->> temperature, read from PMT telemetry, as temp86_input to temp90_input
->> with labels vr_0 to vr_3 and composite.
->> Channels are placed after the VRAM channels to keep the existing
->> temperature channel numbering unchanged.
+On 18-12-2026 02:31, Rodrigo Vivi wrote:
+> On Thu, Dec 17, 2026 at 09:10:20PM +0530, Karthik Poosa wrote:
+>> Expose memory voltages VCCDRQX, VCCDRQ, read from the PMT telemetry,
+>> as in2_input to in3_input with labels, mem_vccdrqx and mem_vccdrq.
 >>
->> Only input and label are exposed; critical and emergency limits are not.
+>> Each voltage is a 9-bit value in U1.8 format, converted to millivolts.
 >>
->> Supported only on CRI, not on VFs.
+>> Supported on CRI, not on VFs.
 >>
 >> v2:
->>   - Add missing PMT sample offset of composite temperature. (Rodrigo)
+>>   - Change a xe_warn to xe_dbg in xe_hwmon_get_mem_voltage(). (Rodrigo)
 >>   - Change KernelVersion to 7.6 in hwmon documentation. (Rodrigo)
->>   - Changed warning log to debug. (Rodrigo)
->>   - Add a debug log for unsupported PMT temperature channels.
 >>
->> v3: Rebase.
+>> v3:
+>>   - Rebase.
 >>
 >> Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
 >> ---
->>   .../ABI/testing/sysfs-driver-intel-xe-hwmon   | 19 +++++
->>   drivers/gpu/drm/xe/xe_hwmon.c                 | 76 +++++++++++++++++++
->>   drivers/gpu/drm/xe/xe_vsec.c                  |  5 ++
->>   drivers/gpu/drm/xe/xe_vsec.h                  | 10 +++
->>   4 files changed, 110 insertions(+)
+>>   .../ABI/testing/sysfs-driver-intel-xe-hwmon   | 18 +++++++++
+>>   drivers/gpu/drm/xe/xe_hwmon.c                 | 40 ++++++++++++++++++-
+>>   drivers/gpu/drm/xe/xe_vsec.c                  |  2 +
+>>   drivers/gpu/drm/xe/xe_vsec.h                  |  4 ++
+>>   4 files changed, 63 insertions(+), 1 deletion(-)
 >>
 >> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
->> index 81c0c8217d4a..091d7695f5a4 100644
+>> index 091d7695f5a4..b452881bde2c 100644
 >> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
 >> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon
->> @@ -235,6 +235,25 @@ Description:	RO. VRAM channel temperature in millidegree Celsius.
+>> @@ -109,6 +109,24 @@ Description:	RO. Package current voltage in millivolt.
 >>   
 >>   		Only supported for particular Intel Xe graphics platforms.
 >>   
->> +What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/temp[86-90]_input
+>> +What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/in[2-3]_input
 >> +Date:		December 2026
 >> +KernelVersion:	7.6
 >> +Contact:	intel-xe@lists.freedesktop.org
->> +Description:	RO. Platform voltage regulator (VR 0-3) and composite
->> +		temperature respectively in millidegree Celsius.
+>> +Description:	RO. Memory voltage in millivolt: VCCDRQX and VCCDRQ
+>> +		for in2 to in3 respectively.
 >> +
 >> +		Only supported for particular Intel Xe graphics platforms.
 >> +
->> +What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/temp[86-90]_label
+>> +What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/in[2-3]_label
 >> +Date:		December 2026
 >> +KernelVersion:	7.6
 >> +Contact:	intel-xe@lists.freedesktop.org
->> +Description:	RO. Label of the platform voltage regulator and composite
->> +		temperature channels: "vr_0", "vr_1", "vr_2", "vr_3"
->> +		"composite" for temp86 to temp90 respectively.
-> Missing "or" before "composite".
-ok
->
-> The PMT definition names these VRs: GT (VR 0), SA (VR 1), DDRQ (VR 2)
-> and DDRQX (VR 3). Should we use those in the labels, like "vr_gt",
-> "vr_sa", "vr_ddrq", "vr_ddrqx"? Or are you trying to be future proof?
-yes, that is why I kept it generic.
+>> +Description:	RO. Label of the memory voltage channel: "mem_vccdrqx",
+>> +		or "mem_vccdrq" for in2 to in3 respectively.
 >> +
 >> +		Only supported for particular Intel Xe graphics platforms.
 >> +
->>   What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/fan1_input
->>   Date:		March 2025
->>   KernelVersion:	6.16
+>>   What:		/sys/bus/pci/drivers/xe/.../hwmon/hwmon<i>/temp2_crit
+>>   Date:		January 2026
+>>   KernelVersion:	7.0
 >> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
->> index 30b2cbe9ec7a..55d2d4f82d78 100644
+>> index 55d2d4f82d78..75d359745c12 100644
 >> --- a/drivers/gpu/drm/xe/xe_hwmon.c
 >> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
->> @@ -58,6 +58,11 @@ enum xe_hwmon_channel {
->>   	CHANNEL_VRAM_N,
->>   	/* Compile-time upper bound; actual channel count is hwmon->temp.vram_count */
->>   	CHANNEL_VRAM_N_MAX = CHANNEL_VRAM_N + MAX_VRAM_CHANNELS - 1,
->> +	CHANNEL_VR_0,
->> +	CHANNEL_VR_1,
->> +	CHANNEL_VR_2,
->> +	CHANNEL_VR_3,
->> +	CHANNEL_COMPOSITE,
->>   	CHANNEL_MAX,
+>> @@ -73,6 +73,12 @@ enum xe_fan_channel {
+>>   	FAN_MAX,
 >>   };
 >>   
->> @@ -1055,6 +1060,7 @@ static const u32 hwmon_temp_config[CHANNEL_MAX + 1] = {
->>   					 HWMON_T_INPUT | HWMON_T_LABEL,
->>   	[CHANNEL_VRAM_N ... CHANNEL_VRAM_N_MAX] = HWMON_T_CRIT | HWMON_T_EMERGENCY |
->>   							 HWMON_T_INPUT | HWMON_T_LABEL,
->> +	[CHANNEL_VR_0 ... CHANNEL_COMPOSITE] = HWMON_T_INPUT | HWMON_T_LABEL,
->>   	[CHANNEL_MAX] = 0, /* hwmon config terminator */
->>   };
->>   
->> @@ -1080,6 +1086,8 @@ static const struct hwmon_channel_info * const hwmon_info[] = {
->>   	NULL
->>   };
->>   
->> +static int xe_hwmon_temperature_decode(u32 reg_val, long *temperature);
+>> +/* inN channels following the card and pkg voltages */
+>> +enum xe_in_mem_channel {
+>> +	IN_MEM_VCCDRQX = CHANNEL_PKG + 1,
+>> +	IN_MEM_VCCDRQ,
+>> +};
 >> +
->>   static int xe_hwmon_pcode_read_thermal_info(struct xe_hwmon *hwmon)
->>   {
->>   	struct xe_tile *root_tile = xe_device_get_root_tile(hwmon->xe);
->> @@ -1171,6 +1179,59 @@ static u8 xe_hwmon_pcie_temp_index(const struct xe_hwmon *hwmon)
->>   	return TEMP_INDEX_PCIE;
+>>   enum xe_temp_limit {
+>>   	TEMP_LIMIT_PKG_SHUTDOWN,
+>>   	TEMP_LIMIT_PKG_CRIT,
+>> @@ -1076,7 +1082,8 @@ static const struct hwmon_channel_info * const hwmon_info[] = {
+>>   			   HWMON_P_MAX | HWMON_P_RATED_MAX | HWMON_P_LABEL | HWMON_P_CAP |
+>>   			   HWMON_P_CAP_MAX),
+>>   	HWMON_CHANNEL_INFO(curr, HWMON_C_LABEL, HWMON_C_CRIT | HWMON_C_LABEL),
+>> -	HWMON_CHANNEL_INFO(in, HWMON_I_INPUT | HWMON_I_LABEL, HWMON_I_INPUT | HWMON_I_LABEL),
+>> +	HWMON_CHANNEL_INFO(in, HWMON_I_INPUT | HWMON_I_LABEL, HWMON_I_INPUT | HWMON_I_LABEL,
+>> +			   HWMON_I_INPUT | HWMON_I_LABEL, HWMON_I_INPUT | HWMON_I_LABEL),
+>>   	HWMON_CHANNEL_INFO(energy, HWMON_E_INPUT | HWMON_E_LABEL, HWMON_E_INPUT | HWMON_E_LABEL),
+>>   	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MAX, HWMON_F_INPUT | HWMON_F_MAX,
+>>   			   HWMON_F_INPUT | HWMON_F_MAX),
+>> @@ -2051,6 +2058,29 @@ static void xe_hwmon_get_voltage(struct xe_hwmon *hwmon, int channel, long *valu
+>>   	*value = DIV_ROUND_CLOSEST(REG_FIELD_GET(VOLTAGE_MASK, reg_val) * 2500, SF_VOLTAGE);
 >>   }
 >>   
->> +/* Platform VR temperature from PMT in IEEE 754 format. */
->> +static int get_pmt_temp(struct xe_hwmon *hwmon, int channel, long *val)
+>> +/* Memory voltages from PMT VRAM state in U1.8 format. */
+>> +static int xe_hwmon_get_mem_voltage(struct xe_hwmon *hwmon, int channel, long *value)
 >> +{
->> +	enum xe_pmt_sample sample;
 >> +	u64 pmt_val;
->> +	long temperature;
 >> +	int ret;
 >> +
 >> +	if (IS_SRIOV_VF(hwmon->xe) || hwmon->xe->info.platform != XE_CRESCENTISLAND)
 >> +		return -EOPNOTSUPP;
 >> +
->> +	switch (channel) {
->> +	case CHANNEL_VR_0:
->> +		sample = XE_PMT_VR_TEMP_0;
->> +		break;
->> +	case CHANNEL_VR_1:
->> +		sample = XE_PMT_VR_TEMP_1;
->> +		break;
->> +	case CHANNEL_VR_2:
->> +		sample = XE_PMT_VR_TEMP_2;
->> +		break;
->> +	case CHANNEL_VR_3:
->> +		sample = XE_PMT_VR_TEMP_3;
->> +		break;
->> +	case CHANNEL_COMPOSITE:
->> +		sample = XE_PMT_COMPOSITE_TEMP;
->> +		break;
->> +	default:
->> +		xe_dbg(hwmon->xe, "Unsupported temperature channel of PMT: %d\n", channel);
->> +		return -EOPNOTSUPP;
->> +	}
->> +
->> +	ret = xe_pmt_read_sample(hwmon->xe, sample, &pmt_val);
+>> +	ret = xe_pmt_read_sample(hwmon->xe, channel == IN_MEM_VCCDRQX ? XE_PMT_VOLTAGE_VCCDDRQX :
+>> +				 XE_PMT_VOLTAGE_VCCDDRQ, &pmt_val);
 >> +	if (ret) {
->> +		xe_dbg(hwmon->xe, "PMT temp read failed: %d, channel %d\n", ret, channel);
+>> +		xe_dbg(hwmon->xe, "mem voltage read from PMT failed: %d\n", ret);
 >> +		return ret;
 >> +	}
->> +
->> +	if (mmio_temp_valid(hwmon, (u32)pmt_val) &&
->> +	    !xe_hwmon_temperature_decode((u32)pmt_val, &temperature)) {
->> +		if (val)
->> +			*val = temperature;
->> +		xe_dbg(hwmon->xe, "VR temperature for channel %d: %ld\n", channel,
->> +		       temperature);
-> do we really need this one? It prints on every read, and also for
-> composite, which is not a VR.
-kept it for debug,
-but I think we can remove this, if we do continuous reads for monitoring 
-this will flood dmesg.
+>> +	xe_dbg(hwmon->xe, "mem voltage read from PMT : 0x%llx\n", pmt_val);
+> Same as in 1/2: do we really need this one? It prints on every read.
+okay will remove this.
 >
-> With those addressed:
+> With that:
 > Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 >
->
->> +	} else {
->> +		if (val)
->> +			*val = 0;
->> +		return -ENODATA;
->> +	}
+>> +
+>> +	if (value)
+>> +		*value = DIV_ROUND_CLOSEST(pmt_val * SF_VOLTAGE, 1 << 8);
 >> +
 >> +	return 0;
 >> +}
 >> +
->>   static int get_mc_temp(struct xe_hwmon *hwmon, long *val)
+>>   static bool xe_hwmon_temp_probe(struct xe_hwmon *hwmon, int channel)
 >>   {
->>   	struct xe_tile *root_tile = xe_device_get_root_tile(hwmon->xe);
->> @@ -2024,6 +2085,8 @@ static bool xe_hwmon_temp_probe(struct xe_hwmon *hwmon, int channel)
->>   		return hwmon->temp.count && !get_mc_temp(hwmon, NULL);
->>   	case CHANNEL_PCIE:
->>   		return hwmon->temp.count && !get_pcie_temp(hwmon, NULL);
->> +	case CHANNEL_VR_0...CHANNEL_COMPOSITE:
->> +		return !get_pmt_temp(hwmon, channel, NULL);
+>>   	struct xe_mmio *mmio = xe_root_tile_mmio(hwmon->xe);
+>> @@ -2480,6 +2510,8 @@ xe_hwmon_in_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
+>>   	switch (attr) {
+>>   	case hwmon_in_input:
+>>   	case hwmon_in_label:
+>> +		if (channel >= IN_MEM_VCCDRQX && channel <= IN_MEM_VCCDRQ)
+>> +			return !xe_hwmon_get_mem_voltage(hwmon, channel, NULL) ? 0444 : 0;
+>>   		return xe_reg_is_valid(xe_hwmon_get_reg(hwmon, REG_GT_PERF_STATUS,
+>>   				       channel)) ? 0444 : 0;
 >>   	default:
->>   		return false;
->>   	}
->> @@ -2104,6 +2167,7 @@ xe_hwmon_temp_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
->>   		case CHANNEL_MCTRL:
->>   		case CHANNEL_PCIE:
->>   		case CHANNEL_VRAM_N...CHANNEL_VRAM_N_MAX:
->> +		case CHANNEL_VR_0...CHANNEL_COMPOSITE:
->>   			return hwmon->temp.available[channel] ? 0444 : 0;
->>   		default:
->>   			return 0;
->> @@ -2190,6 +2254,8 @@ xe_hwmon_temp_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
->>   			return get_mc_temp(hwmon, val);
->>   		case CHANNEL_PCIE:
->>   			return get_pcie_temp(hwmon, val);
->> +		case CHANNEL_VR_0...CHANNEL_COMPOSITE:
->> +			return get_pmt_temp(hwmon, channel, val);
->>   		case CHANNEL_PKG:
->>   		case CHANNEL_VRAM:
->>   		case CHANNEL_VRAM_N...CHANNEL_VRAM_N_MAX:
->> @@ -2888,6 +2954,16 @@ static int xe_hwmon_read_label(struct device *dev,
->>   			*str = "mctrl";
->>   		else if (channel == CHANNEL_PCIE)
->>   			*str = "pcie";
->> +		else if (channel == CHANNEL_VR_0)
->> +			*str = "vr_0";
->> +		else if (channel == CHANNEL_VR_1)
->> +			*str = "vr_1";
->> +		else if (channel == CHANNEL_VR_2)
->> +			*str = "vr_2";
->> +		else if (channel == CHANNEL_VR_3)
->> +			*str = "vr_3";
->> +		else if (channel == CHANNEL_COMPOSITE)
->> +			*str = "composite";
->>   		else if (in_range(channel, CHANNEL_VRAM_N, hwmon->temp.vram_count))
->>   			*str = hwmon->temp.vram_label[channel - CHANNEL_VRAM_N];
->>   		else
+>> @@ -2492,6 +2524,8 @@ xe_hwmon_in_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+>>   {
+>>   	switch (attr) {
+>>   	case hwmon_in_input:
+>> +		if (channel >= IN_MEM_VCCDRQX && channel <= IN_MEM_VCCDRQ)
+>> +			return xe_hwmon_get_mem_voltage(hwmon, channel, val);
+>>   		xe_hwmon_get_voltage(hwmon, channel, val);
+>>   		return 0;
+>>   	default:
+>> @@ -2977,6 +3011,10 @@ static int xe_hwmon_read_label(struct device *dev,
+>>   			*str = "card";
+>>   		else if (channel == CHANNEL_PKG)
+>>   			*str = "pkg";
+>> +		else if (type == hwmon_in && channel == IN_MEM_VCCDRQX)
+>> +			*str = "mem_vccdrqx";
+>> +		else if (type == hwmon_in && channel == IN_MEM_VCCDRQ)
+>> +			*str = "mem_vccdrq";
+>>   		return 0;
+>>   	default:
+>>   		return -EOPNOTSUPP;
 >> diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
->> index ae545d97fe06..c5c6e336de34 100644
+>> index c5c6e336de34..e6a4b1f024cb 100644
 >> --- a/drivers/gpu/drm/xe/xe_vsec.c
 >> +++ b/drivers/gpu/drm/xe/xe_vsec.c
->> @@ -885,6 +885,11 @@ static const struct xe_pmt_sample_def cri_punit[XE_PMT_SAMPLE_COUNT] = {
->>   	[XE_PMT_PCIE_LINK_L0_RESIDENCY]		= XE_PMT_SAMPLE(110, 64, 0, 63),
->>   	[XE_PMT_PCIE_LINK_L1_RESIDENCY]		= XE_PMT_SAMPLE(111, 64, 0, 63),
->>   	[XE_PMT_PCIE_LINK_L1_2_RESIDENCY]	= XE_PMT_SAMPLE(112, 64, 0, 63),
->> +	[XE_PMT_VR_TEMP_0]			= XE_PMT_SAMPLE(28, 32, 0, 31),
->> +	[XE_PMT_VR_TEMP_1]			= XE_PMT_SAMPLE(28, 32, 32, 63),
->> +	[XE_PMT_VR_TEMP_2]			= XE_PMT_SAMPLE(29, 32, 0, 31),
->> +	[XE_PMT_VR_TEMP_3]			= XE_PMT_SAMPLE(29, 32, 32, 63),
->> +	[XE_PMT_COMPOSITE_TEMP]			= XE_PMT_SAMPLE(34, 32, 0, 31),
+>> @@ -890,6 +890,8 @@ static const struct xe_pmt_sample_def cri_punit[XE_PMT_SAMPLE_COUNT] = {
+>>   	[XE_PMT_VR_TEMP_2]			= XE_PMT_SAMPLE(29, 32, 0, 31),
+>>   	[XE_PMT_VR_TEMP_3]			= XE_PMT_SAMPLE(29, 32, 32, 63),
+>>   	[XE_PMT_COMPOSITE_TEMP]			= XE_PMT_SAMPLE(34, 32, 0, 31),
+>> +	[XE_PMT_VOLTAGE_VCCDDRQX]		= XE_PMT_SAMPLE(7, 9, 32, 40),
+>> +	[XE_PMT_VOLTAGE_VCCDDRQ]		= XE_PMT_SAMPLE(7, 9, 50, 58),
 >>   };
 >>   
 >>   static const struct {
 >> diff --git a/drivers/gpu/drm/xe/xe_vsec.h b/drivers/gpu/drm/xe/xe_vsec.h
->> index bc37e5f0dbda..17b72441855e 100644
+>> index 17b72441855e..8343fecaa520 100644
 >> --- a/drivers/gpu/drm/xe/xe_vsec.h
 >> +++ b/drivers/gpu/drm/xe/xe_vsec.h
->> @@ -27,6 +27,11 @@ struct xe_device;
->>    * @XE_PMT_PCIE_LINK_L0_RESIDENCY: PCIe link L0 residency
->>    * @XE_PMT_PCIE_LINK_L1_RESIDENCY: PCIe link L1 residency
->>    * @XE_PMT_PCIE_LINK_L1_2_RESIDENCY: PCIe link L1.2 residency
->> + * @XE_PMT_VR_TEMP_0: VR temperature 0
->> + * @XE_PMT_VR_TEMP_1: VR temperature 1
->> + * @XE_PMT_VR_TEMP_2: VR temperature 2
->> + * @XE_PMT_VR_TEMP_3: VR temperature 3
->> + * @XE_PMT_COMPOSITE_TEMP: composite temperature
+>> @@ -32,6 +32,8 @@ struct xe_device;
+>>    * @XE_PMT_VR_TEMP_2: VR temperature 2
+>>    * @XE_PMT_VR_TEMP_3: VR temperature 3
+>>    * @XE_PMT_COMPOSITE_TEMP: composite temperature
+>> + * @XE_PMT_VOLTAGE_VCCDDRQX: voltage of VCCDDRQX
+>> + * @XE_PMT_VOLTAGE_VCCDDRQ: voltage of VCCDDRQ
 >>    * @XE_PMT_SAMPLE_COUNT: number of samples
 >>    *
 >>    * Each sample is XE_PMT_ and its name in the PMT definition of the PUNIT
->> @@ -49,6 +54,11 @@ enum xe_pmt_sample {
->>   	XE_PMT_PCIE_LINK_L0_RESIDENCY,
->>   	XE_PMT_PCIE_LINK_L1_RESIDENCY,
->>   	XE_PMT_PCIE_LINK_L1_2_RESIDENCY,
->> +	XE_PMT_VR_TEMP_0,
->> +	XE_PMT_VR_TEMP_1,
->> +	XE_PMT_VR_TEMP_2,
->> +	XE_PMT_VR_TEMP_3,
->> +	XE_PMT_COMPOSITE_TEMP,
+>> @@ -59,6 +61,8 @@ enum xe_pmt_sample {
+>>   	XE_PMT_VR_TEMP_2,
+>>   	XE_PMT_VR_TEMP_3,
+>>   	XE_PMT_COMPOSITE_TEMP,
+>> +	XE_PMT_VOLTAGE_VCCDDRQX,
+>> +	XE_PMT_VOLTAGE_VCCDDRQ,
 >>   	XE_PMT_SAMPLE_COUNT,
 >>   };
 >>   
