@@ -2,43 +2,107 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D94606A32D
-	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 18:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC376606A332
+	for <intel-xe@archiver.kernel.org>; Fri, 18 Dec 2026 18:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PoEJ1xVh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7Rl7QXS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B62210EE02;
-	Fri, 18 Dec 2026 18:12:40 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B371D10EE02
- for <intel-xe@lists.freedesktop.org>; Fri, 18 Dec 2026 18:12:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7181E11395D;
+	Fri, 18 Dec 2026 18:14:26 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A5164113958;
+ Fri, 18 Dec 2026 18:14:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BA53E61B7D;
- Fri, 18 Dec 2026 18:12:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF721F000DB;
- Fri, 18 Dec 2026 18:12:32 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4DD9541FE4;
+ Fri, 18 Dec 2026 18:14:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CE641F000DD;
+ Fri, 18 Dec 2026 18:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797617552;
- bh=M3OBofhz5VsJ/eHVUfVMXEHbd4bx/GY/l4lnpsTACkg=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=PoEJ1xVhEDw+Al69z1Qr7uOlYLKqzzSRSaVKfJrUvm7UqmdcwU/4nXBLiCdRFTg4K
- ognCGjeFwIKbPhIL1tVsPJFwPqWWRxkiUxw7FhBXLkYD056jo6p6CeCmZuhPjeMOzN
- IccMQsJuZyZkcvEKWGN+QfCnFd2ZlynKPQVv79NV/Pm4bKiWhlalLU9IlUPCXCHJDu
- f21sm9SlVLNKOaKR+kIFa0ZlLJWstL5P+YI7ruqWa0v34F2NdcGWSC4NzOmyows2cB
- LC1F0QeZyP6ALUVhXgh4aQPs9V5UvM81e5KGQpYRPQKg7iMeIgk//ebW0c82DOFyVH
- 6RIM/vv0+UhHA==
-Message-ID: <sashiko-outbox-278355@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] drm/xe/hwmon: Enable fan support for CRI
-To: "Karthik Poosa" <karthik.poosa@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261218180151.1933346-2-karthik.poosa@intel.com>
-References: <20261218180151.1933346-1-karthik.poosa@intel.com>
- <20261218180151.1933346-2-karthik.poosa@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797617659;
+ bh=jSHAsHgp4Ok2dBdZYpyiEd8BHO8YDBYLMLDIlQe2wZ8=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=C7Rl7QXS+0TueNjpzBiIy9yKYvnfDy9wXrmh1ma5iMvwx3vOXt13/nTEqHtJClo1B
+ 9JuO0wfMMDPBPsaAyQ2b+Z1+g2DT/os6rQGaGZQr5LvXNBYp5D6zNp2P5sftjqVJUc
+ tYCEXHOBbFvQI2wOm+7bd4G0jNLKCia+WCjxHPE7RVimh/m+Aw/Wdkn1KuWI5ZR5ea
+ FVuzpOCp2XmgIYrfJHO3LECsCN9GpaYWOL6hsOsLmIFgDhctDbjZXa4kDBMk1p9dR+
+ XaCZbUnLvzMbussHYKXo/4MEn8hyVFug2oCt5cKPBhxhUm7JT6DhKbgc80NKK15HKE
+ CbTiBcEegBKLQ==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+ by mailfauth.ams.internal (Postfix) with ESMTP id 93380198004A;
+ Fri, 18 Dec 2026 13:14:14 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+ by ams-compute-01.internal (MEProxy); Fri, 18 Dec 2026 13:14:14 -0500
+X-ME-Sender: <xms:9ncla4kzO57kpxLdwXnsdqg67DOcudKFpVIhpKWMRKWu_Cq_jK40jA>
+ <xme:9ncla_bmRpuU_f3cHlU6r6VSD1FlVkF0nczelvjyqVj025V80jl8OAdBPK0qL-cjV
+ jk0UXG0B-NeJUDLCzExOEy56HmenQkprgJ439tfvhfEh7cONbp7A_2f>
+X-ME-Received: <xmr:9ncla-N3sbOj3EpUSWwOzJJvaHlnRnqT81nZ7VZOqeRzF7hplBf0PYsxVLEZuUaVf7M>
+X-ME-Proxy-Cause: dmFkZTEj+OA3Fsu2l8fw0cT0QChBuLEdw5OIJWLg6Elpi+471P3W/o4vx+t2465RFkghxo
+ hTJk1yhu1X0ZeyKUdNSLhJaNMquOxfS1yUMwzGq0yQdqbeXKPnaHDEFFftkVMiiWytwlEO
+ MO0Kgqc3nbDbeSdmvZyQOMfQ2TZD+oxoYi7UolXtvibL6N8tEL84RtRhaOlYAotjnpAFdP
+ rvq0n4k/jS1rB8WVNygkpjH6G1pSf+3IK8YODpTlJHJQh9dDhloVUZJ4KqvPiZ9tCuxe2v
+ xLpakVZKeSw7LBZWD8QPcIuxjOCyh3cx+htRDIZYBtRXEKXtGO0YLNsNXfUHVuHctGkjR/
+ SiU5DpIIMP+SbiCl/SoduZkdTEToABZNhZtsc+/BriCUCsZiVZjEyMUdfbAGB0ornsFTWu
+ +qTMcA7cO83bWHZxZx8NT8i3+8BtFd5Fb1ja5mtGgTE3L3BY83/UVvrYttFruRFYoAVVEx
+ 37M2t+szJvSweEnaGbyNB0Jnvi0DdUZTz9Lf5InB8yeS/ZfwSfXN4DtDY61nGS8VRwEgDo
+ omHYwxJg0I743o2V32juJbbFnF5E4XdgzlYw6kpQJF+Yd7tInzCEpVf1Z3jBc4zViuISQY
+ C0aycQg+VF2OLYtxsBgL3wih9l0dp8q5IxkMku9zxSRpHYW5x1zLcPA2H2Cw
+X-ME-Proxy: <xmx:9ncla0iFvOC1jl5cL0Ck8OSMV2SUfdlrKOzRzUm28SWUmhZg5BoFjA>
+ <xmx:9nclayPIa8X-ylioYzlpWja1u1St-nq4gFwJ_J9OgZPbm1B7gt3RfA>
+ <xmx:9ncla8p_RFpQ8XUJbZZQLYO6KXMc_51axUqeFBBOY_cgbFQFpoIKyw>
+ <xmx:9nclawLdo8C6XzaZbQ8NAqL1F4pxcBPeASYiPQQ-lHRtnayUqVN1lA>
+ <xmx:9ncla3imGQaYMnA9EzOKkXXFPy-jD03E5lMx53EjmL5iOdUlSGam00wI>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 13:14:06 -0500 (EST)
+Message-ID: <09663d7b-d5aa-43cb-9207-0c9f0a7109e7@kernel.org>
+Date: Fri, 18 Dec 2026 19:14:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:12:31 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 12/14] rust: drm: add DeviceType and
+ UnregisteredDevice::set_type()
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
+ <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Lyude Paul <lyude@redhat.com>, Zack Rusin <zack.rusin@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, David Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
+ <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>,
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>,
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>,
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Lijo Lazar <lijo.lazar@amd.com>, Ian Forbes <ian.forbes@broadcom.com>,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ virtualization@lists.linux.dev, spice-devel@lists.freedesktop.org,
+ rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+ <20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,132 +112,31 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/xe: PCODE MMIO read in xe_info_init() breaks KUnit fake
-  device init
-- [Medium] drm/xe/hwmon: unprivileged CRI pwm reads can hold hwmon_lock
-  20s and flood logs
---
-
-commit b34be84dcb9c25346c14b3b073f66f7fb5e4e304
-Author: Karthik Poosa <karthik.poosa@intel.com>
-
-drm/xe/hwmon: Enable fan support for CRI
-
-This commit enables fan monitoring and conditional fan control support
-for Crescent Island (CRI), adding the CRI fan 3 speed register offset
-and PMT fan PWM sample definitions.
-
-> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-> index 30b2cbe9ec7a8..5d408bf7200bc 100644
-> --- a/drivers/gpu/drm/xe/xe_hwmon.c
-> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
-
-[ ... ]
-
-> @@ -2636,7 +2637,8 @@ static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmo=
-n *hwmon, int channel, long *
-> =20
->  	lockdep_assert_held(&hwmon->hwmon_lock);
-> =20
-> -	if (hwmon->xe->info.platform !=3D XE_BATTLEMAGE)
-> +	if (hwmon->xe->info.platform !=3D XE_BATTLEMAGE &&
-> +	    hwmon->xe->info.platform !=3D XE_CRESCENTISLAND)
->  		return -EOPNOTSUPP;
-> =20
->  	switch (channel) {
-> @@ -2681,6 +2683,7 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr,=
- int channel, long *val)
->  	case hwmon_pwm_input:
->  		switch (hwmon->xe->info.platform) {
->  		case XE_BATTLEMAGE:
-> +		case XE_CRESCENTISLAND:
->  			if (fi->pwm_enable_mode =3D=3D XE_FAN_PWM_UNINITIALIZED)
->  				ret =3D -ENODATA;
->  			else
-
-[Severity: Medium]
-Can unprivileged reads of pwm[1-3] on CRI hold hwmon->hwmon_lock and a
-runtime PM reference for up to 20 seconds and flood dmesg?
-
-pwm[1-3] is world-readable (0644), and xe_hwmon_pwm_read() holds
-hwmon->hwmon_lock (with runtime PM active from xe_hwmon_read()) across
-xe_hwmon_get_pwm_from_pmt() -> xe_pmt_read_sample() -> wait_for_fw().
-
-When OOBMSM late-binding firmware is absent or not yet ready on CRI,
-wait_for_fw() sleeps in 100ms msleep() iterations for up to 20 seconds.
-Because xe_hwmon_suspend() also takes hwmon->hwmon_lock, repeated reads
-can starve hwmon accesses and stall system suspend or FLR.
-
-Each timed-out or signal-interrupted read also emits three unratelimited
-log lines in wait_for_fw(), xe_hwmon_get_pwm_from_pmt(), and
-xe_hwmon_pwm_read().
-
-> diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-> index 74295da1537de..195022eefb35a 100644
-> --- a/drivers/gpu/drm/xe/xe_pci.c
-> +++ b/drivers/gpu/drm/xe/xe_pci.c
-
-[ ... ]
-
-> @@ -1047,6 +1051,25 @@ static int xe_probe_info(struct xe_device *xe,
->  	return 0;
->  }
-> =20
-> +static bool xe_has_fan_control(struct xe_device *xe)
-> +{
-> +	u32 num_fans =3D 0;
-> +	int ret;
+On 12/17/26 6:52 AM, Mario Limonciello wrote:
+> @@ -259,6 +279,14 @@ pub fn new(
+>          // won't be called during its lifetime and that the device is unregistered.
+>          Ok(Self(unsafe { ARef::from_raw(raw_drm) }, NotThreadSafe))
+>      }
 > +
-> +	if (!xe->desc->has_fan_control)
-> +		return false;
-> +
-> +	if (xe->info.platform !=3D XE_CRESCENTISLAND)
-> +		return true;
-> +
-> +	ret =3D xe_pcode_read(xe_device_get_root_tile(xe),
-> +			    PCODE_MBOX(FAN_SPEED_CONTROL, FSC_READ_NUM_FANS, 0), &num_fans,
-> +			    NULL);
-> +	if (ret)
-> +		return false;
-> +	return hweight32(num_fans) ? true : false;
-> +}
-> +
->  /*
->   * Initialize device info content that does require knowledge about
->   * graphics / media IP version.
-> @@ -1154,6 +1177,8 @@ static int xe_info_init(struct xe_device *xe,
->  	for_each_gt(gt, xe, id)
->  		xe->info.gt_count++;
-> =20
-> +	xe->info.has_fan_control =3D xe_has_fan_control(xe);
-> +
->  	return 0;
+> +    /// Set the device type reported through the `"dev_type"` sysfs attribute.
+> +    pub fn set_type(&mut self, dev_type: DeviceType) {
+> +        // SAFETY: `self.as_raw()` is a valid pointer to an unregistered `struct drm_device`, and
+> +        // `UnregisteredDevice` is `!Send` / `!Sync` with exclusive `&mut self` access, so there
+> +        // is no concurrent access to `dev_type`.
+> +        unsafe { bindings::drm_dev_set_type(self.as_raw(), dev_type as bindings::drm_dev_type) };
+> +    }
 >  }
 
-[Severity: Medium]
-Does calling xe_pcode_read() from xe_info_init() cause a NULL pointer
-dereference during KUnit fake device initialization?
+I'd just pass this as Option<DeviceType> to the constructor of UnregisteredDevice.
 
-xe_pci_fake_device_init() calls xe_info_init() without running
-xe_mmio_probe_early(), leaving root_tile->mmio.tile NULL.  On CRI,
-xe_has_fan_control() calls xe_pcode_read() -> xe_mmio_read32() ->
-mmio_available(), which unconditionally dereferences mmio->tile->xe.
-
-Probing FSC_READ_NUM_FANS in xe_probe_info() (recording it in
-struct xe_probed_info) or later in xe_device_probe() would preserve the
-hardware-free contract of xe_info_init().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218180151.1933=
-346-1-karthik.poosa@intel.com?part=3D1
+Thanks,
+Danilo
