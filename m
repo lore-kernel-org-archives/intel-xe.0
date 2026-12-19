@@ -2,55 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A846B606A32F
-	for <intel-xe@archiver.kernel.org>; Sat, 19 Dec 2026 15:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998BF606A32F
+	for <intel-xe@archiver.kernel.org>; Sat, 19 Dec 2026 15:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MRKluDhS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SgKByFCJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D85210F32B;
-	Sat, 19 Dec 2026 15:41:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DD0A10F327;
+	Sat, 19 Dec 2026 15:41:57 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1672610F32C
- for <intel-xe@lists.freedesktop.org>; Sat, 19 Dec 2026 15:41:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3915910F327
+ for <intel-xe@lists.freedesktop.org>; Sat, 19 Dec 2026 15:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797694908; x=1829230908;
+ t=1797694911; x=1829230911;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Hi+gjw3RnsXA/MPe9qqGNkoVxYMIZQi0KEqomnFU20c=;
- b=MRKluDhSYmln4twssmTllypxx29lIwU+Ks1ub+lgabQBGNh/zkSPJKBh
- t8Uwni7VzxO1yO+5/9HCzwapPs8TsB+FaSwKKuSU756iEQ5yDGixm0pcV
- nJinIIFSPiNABeqHnBfiu1ve7XPfcLgOuc8k2lr46hQgh+MoqmgZJgusX
- Ml0gyC+uwGmgTgR9Y+iyktXaw4XcZtYwIWWFxGhjc6Ea2JNwRLs9T1b9N
- aomdnQcMmHDphrrUfrgAU+KrwBUsdgE+3Y39jZjspolpvVKnwRpCCdt/y
- jvroovNwtIcgCIhH746Yt1g8vArUeJdH/e4b2b0L9Hw7aB1oQho92IyGS g==;
-X-CSE-ConnectionGUID: ysOzzt4ZTyutA2GuoFnqtw==
-X-CSE-MsgGUID: 1yV8QRHGQqauZR8BWzseKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6697918"
+ bh=s62w1aWRIgJ4edNvXpsje+S37ICmXUgc/Y5pIAom54o=;
+ b=SgKByFCJv0yjAfsEuhNWqlKXTN70iQ93J2QXSoFHzuine929HYz6tlb+
+ 33TA+jsAIU4Bc4AzrZo/ExpEtMXbyb7zDhhgUDImz+vHkSdRpWnTKOPK9
+ /d80HihA3HrH64K0oTEQEax3FILJIcmdKas9+SVp+P8z7X/rTR3U7oc0y
+ j7/fl9MGg5TItnetjlvyk6l6lyH7wzTbyzR2CU11tvwignbXHENMhF0yE
+ NZ3Et1Tj66m5QxCUn39h6hAPhLZCtIXY9AYPl0sjPPeMAoYZeai07PhBF
+ GHybbjEMjg2Gl/wi9x+Nt65JqS4pcfcJUsqJZHGH1xGzmuSJKamk3u1mr Q==;
+X-CSE-ConnectionGUID: WLfVg1SCQbKy+S4gAUpbcg==
+X-CSE-MsgGUID: TuShAwP0SFa9SIUW7nCc4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6697919"
 X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6697918"
+   d="scan'208";a="6697919"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 19 Dec 2026 07:41:47 -0800
-X-CSE-ConnectionGUID: 6rB6SRBIR6SkImjUv1N9Eg==
-X-CSE-MsgGUID: 2FrO9thTRdq/F9/I2/JElQ==
+ 19 Dec 2026 07:41:51 -0800
+X-CSE-ConnectionGUID: xi94awEsQRiXyCAcfSSxhQ==
+X-CSE-MsgGUID: NoRyIdeHSr+mmA+vP7dZoQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; d="scan'208";a="18005427"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; d="scan'208";a="18005430"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 19 Dec 2026 07:41:46 -0800
+ 19 Dec 2026 07:41:49 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: piotr.piorkowski@intel.com, tejas.upadhyay@intel.com,
  lukasz.laguna@intel.com
-Subject: [PATCH v3 11/13] drm/xe/guc: Don't reply to failed relay events
-Date: Sat, 19 Dec 2026 16:38:58 +0100
-Message-ID: <20261219153903.359273-12-lukasz.laguna@intel.com>
+Subject: [PATCH v3 12/13] drm/xe/guc: Add VF2PF_PAGE_OFFLINE_DONE relay action
+ definitions
+Date: Sat, 19 Dec 2026 16:38:59 +0100
+Message-ID: <20261219153903.359273-13-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219153903.359273-1-lukasz.laguna@intel.com>
 References: <20261219153903.359273-1-lukasz.laguna@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,36 +71,88 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When handling of an incoming relay action fails, an error reply is
-sent back to the sender, regardless of the action type. However, the
-HXG Failure message is only defined as a reply to a request, and an
-event doesn't involve any confirmation. The sender doesn't keep track
-of sent events, so it fails to match the error reply to any pending
-transaction and reports a G2H processing failure.
-
-Don't send the error reply if the failed action is an event.
+Add the VF2PF_PAGE_OFFLINE_DONE relay event, available from VF/PF ABI
+version 1.1, which allows the VF to notify the PF about the final status
+of the page retirement, either when a pending retirement completes or
+when retirement of a page obtained at initialization fails.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
+Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
- drivers/gpu/drm/xe/xe_guc_relay.c | 5 +++++
- 1 file changed, 5 insertions(+)
+v2: Change subject prefix from drm/xe/abi to drm/xe/guc (Piotr)
+---
+ .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 48 ++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
-index 3bc051d0d655..d09c110356c4 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay.c
-+++ b/drivers/gpu/drm/xe/xe_guc_relay.c
-@@ -764,6 +764,11 @@ static void relay_process_incoming_action(struct xe_guc_relay *relay)
- 			     guc_hxg_type_to_string(type), txn->rid, txn->remote,
- 			     ERR_PTR(ret), 4 * txn->request_len, txn->request_buf + txn->offset);
+diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+index 055745978a1c..29216ce34fcb 100644
+--- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+@@ -39,6 +39,7 @@
+  *
+  *  * `VF2PF_QUERY_BAD_PAGES`_
+  *  * `PF2VF_OFFLINE_PAGE`_
++ *  * `VF2PF_PAGE_OFFLINE_DONE`_
+  */
  
-+		if (type == GUC_HXG_TYPE_EVENT) {
-+			relay_release_transaction(relay, txn);
-+			return;
-+		}
+ /**
+@@ -333,10 +334,55 @@
+ #define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN		GUC_HXG_MSG_MIN_LEN
+ #define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS	GUC_HXG_RESPONSE_MSG_0_DATA0
+ 
++/**
++ * DOC: VF2PF_PAGE_OFFLINE_DONE
++ *
++ * This `Relay Message`_ is used by the VF to notify the PF about the final
++ * @STATUS of the page retirement, see `GUC_RELAY_OFFLINE_PAGE_STATUS`_.
++ *
++ * The VF driver shall send this message:
++ *
++ *   - when retirement of a pending page is retried later and finalizes to
++ *     either `GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED`_ or
++ *     `GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED`_,
++ *   - during VF driver initialization, only when retirement of the page
++ *     obtained with `VF2PF_QUERY_BAD_PAGES`_ fails.
++ *
++ * The VF driver shall use @VF_PFN field to identify the page, using the same
++ * value as was used in the `PF2VF_OFFLINE_PAGE`_ or returned by the
++ * `VF2PF_QUERY_BAD_PAGES`_, and shall send this message using the same GuC
++ * that relayed the original message. The @VF_PFN is always in 4K page units.
++ * The PF driver shall drop the message if the page is not known to it.
++ *
++ * This message definition is supported from ABI version 1.1.
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_EVENT_                                   |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 27:16 | DATA0 = **STATUS** - final page retirement status            |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_VF2PF_PAGE_OFFLINE_DONE`         |
++ *  |   |       | = 0x0202                                                     |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 |  31:0 | DATA1 = **VF_PFN** - PFN of the bad page (0-based offset     |
++ *  |   |       | within the LMEM range assigned to the VF)                    |
++ *  +---+-------+--------------------------------------------------------------+
++ */
++#define GUC_RELAY_ACTION_VF2PF_PAGE_OFFLINE_DONE	0x0202u
 +
- 		txn->response_len = prepare_error_reply(txn->response_buf + txn->offset,
- 							txn->remote ?
- 							sanitize_relay_error(error) : error,
++#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_LEN		2u
++#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_0_STATUS	GUC_HXG_EVENT_MSG_0_DATA0
++#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_1_VF_PFN	GUC_HXG_EVENT_MSG_n_DATAn
++
+ /**
+  * DOC: GUC_RELAY_OFFLINE_PAGE_STATUS
+  *
+- * The page status, as reported by the VF driver in `PF2VF_OFFLINE_PAGE`_:
++ * The page status, as reported by the VF driver in `PF2VF_OFFLINE_PAGE`_ and
++ * `VF2PF_PAGE_OFFLINE_DONE`_:
+  *
+  *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED` = 0 - page was retired
+  *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING` = 1 - page can't be retired now,
 -- 
 2.43.0
 
