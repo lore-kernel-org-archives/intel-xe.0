@@ -2,50 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C72606A32F
-	for <intel-xe@archiver.kernel.org>; Sat, 19 Dec 2026 15:39:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB090606A32F
+	for <intel-xe@archiver.kernel.org>; Sat, 19 Dec 2026 15:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fw69e8gL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Toi1Tmm+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 009D410F326;
-	Sat, 19 Dec 2026 15:39:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 825F310F32B;
+	Sat, 19 Dec 2026 15:39:25 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6807B10F31B
- for <intel-xe@lists.freedesktop.org>; Sat, 19 Dec 2026 15:39:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C743C10F325
+ for <intel-xe@lists.freedesktop.org>; Sat, 19 Dec 2026 15:39:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797694754; x=1829230754;
+ t=1797694757; x=1829230757;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=WaByWFar49AS2Ss71TMJqOu2EFw2wySaMxHJGJ6z4FA=;
- b=Fw69e8gLiwpIosvOFK4JT5VbKWtL49Jk1k5ahVdKX8J8Z5B2YDSi28hZ
- O1Lz6l96VWTYmROZZ9IIdjb5jZ/AQAcgohu65uqRyMHTinqW8dlalgGQ1
- xZn1qBchMFFTiVCUXCVdJdJmcBwKXrDwBekFp+GP05DPs/bxo61vH8Nqx
- cGY0gXp5b3fUKD0YAQfJleCG7lMtiOI6XrFjxRf/fB7yCdMWrSVUSyYPK
- vQZGaSOal51ITUX4phUr2GZpqcvQ4r3bsvvyKG+3Sd2siAwkoFkiqCud1
- V/gc9gpsb3fz9xsXVWGfHpu2yEdYXkKfvSxlFJMQ2WAnB1qGAGwmbIqIu w==;
-X-CSE-ConnectionGUID: JSkyiq2CQx2CzgKGYsMi/A==
-X-CSE-MsgGUID: vTJ2X1plRnuBEVoCa5ugKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6757311"
+ bh=KEKse4tqaG/8ku32ChrCuSNZYFK4sCwRYeqYAMk+YpU=;
+ b=Toi1Tmm+KEoibPNtr3yyK0B8VFpVxMhcnFzLQyJ6lLz6LE4M9H/FD/Sf
+ kV+L+TSCrPI/QRNC89okjiEaSUjpz2x2WCFBGhth2nZgwtH4BgEcUY6zh
+ Gof6SIzKQ9ba/JJx52JLeDghVmURee0oAQMT07gQ4zvl4+Rd/Qf3CNBI0
+ yzJu8ZZF70v2z1GIrgsD4ZSeDkCb9m8BoiTBmO8b4Y+AAGgZE+j4c803J
+ qFtk8JrlCW0M113swmjGOYND/vNkqUC+uSvDStuc5fUhvcWRgQSQCwfvU
+ H9x0JkzhdYJQYKJ4ia+XtSDgheFEp5BDLJaqqsrJFSEvUkLtpjQfgmbIZ A==;
+X-CSE-ConnectionGUID: ceqTIiY9SL2MJG84m3/nNQ==
+X-CSE-MsgGUID: nbuiN7lSS0mB9/eywtuY6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6757315"
 X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6757311"
+   d="scan'208";a="6757315"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 19 Dec 2026 07:39:14 -0800
-X-CSE-ConnectionGUID: ox8YptvORW+xEI1EBh4Sxg==
-X-CSE-MsgGUID: /5R1XACtQdSweUz3VRxhmg==
+ 19 Dec 2026 07:39:17 -0800
+X-CSE-ConnectionGUID: Qj8halpaTKqtEKqGw3IMfQ==
+X-CSE-MsgGUID: fMQrz2SsQLyrG0EVNv0BlQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; d="scan'208";a="18200705"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; d="scan'208";a="18200714"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 19 Dec 2026 07:39:13 -0800
+ 19 Dec 2026 07:39:17 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: piotr.piorkowski@intel.com, tejas.upadhyay@intel.com,
  lukasz.laguna@intel.com
-Subject: [PATCH v3 01/13] drm/xe: Update reset logs in VRAM page offlining
-Date: Sat, 19 Dec 2026 16:38:48 +0100
-Message-ID: <20261219153903.359273-2-lukasz.laguna@intel.com>
+Subject: [PATCH v3 02/13] drm/xe/vf: Make VF/PF ABI version check public
+Date: Sat, 19 Dec 2026 16:38:49 +0100
+Message-ID: <20261219153903.359273-3-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219153903.359273-1-lukasz.laguna@intel.com>
 References: <20261219153903.359273-1-lukasz.laguna@intel.com>
@@ -70,111 +70,93 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VRAM page offlining helpers return -EIO when a page can't be
-offlined without a reset and log that SBR is requested. In preparation
-for VF support, where these helpers will also be used and the required
-reset is an FLR, leave the choice of reset to the caller: remove
-"requesting SBR" from these logs and demote them to debug, as callers
-already log -EIO. Keep only the reason, so it is still possible to tell
-which case was hit.
-
-While at it, use the 0x prefix consistently for the addresses in
-xe_ttm_vram_handle_addr_fault().
+The VF/PF ABI version check will also be needed outside of
+xe_gt_sriov_vf.c. Since the negotiated VF/PF ABI version is stored at
+the device level, convert the check to take xe_device, rename it to
+xe_sriov_vf_is_negotiated(), move it to xe_sriov_vf.c and make it
+public.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
-v3: Use 0x prefix consistently for addresses (Piotr)
-    Reword the GSM log to "CCS/GSM/DSM region" (Piotr)
+v2: Convert function to device-level (Sashiko)
 ---
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 29 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/xe/xe_gt_sriov_vf.c | 12 +-----------
+ drivers/gpu/drm/xe/xe_sriov_vf.c    | 18 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sriov_vf.h    |  1 +
+ 3 files changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index fb552c60be9b..0b442aaa6d04 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -818,8 +818,8 @@ static int xe_ttm_vram_purge_page(struct xe_device *xe, struct xe_bo *bo)
- 	 * The caller's user+pinned check was lockless (mgr->lock only), so an
- 	 * external pin can race in before we get here. Re-validate now that
- 	 * we hold the reservation lock and reject the purge instead of
--	 * unpinning a BO userspace still expects to be resident. Request SBR
--	 * the same way the caller's own critical-BO check does.
-+	 * unpinning a BO userspace still expects to be resident. Fail with
-+	 * -EIO the same way the caller's own critical-BO check does.
- 	 */
- 	if (xe_bo_is_user(bo) && xe_bo_is_pinned(bo)) {
- 		xe_bo_unlock(bo);
-@@ -958,9 +958,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 				    (xe_bo_is_user(pbo) && xe_bo_is_pinned(pbo)))) {
- 				kfree(nentry);
- 				pbo_to_put = pbo;
--				drm_err(&xe->drm,
--					"%s: addr: 0x%llx is critical kernel bo, requesting SBR\n",
--					__func__, addr);
-+				drm_dbg(&xe->drm,
-+					"Page at addr:0x%llx belongs to a critical BO\n",
-+					addr);
- 				break;
- 			}
- 			/* Queue free(to-be-purged) pages */
-@@ -996,7 +996,7 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 	/* Deferred put outside lock to avoid recursive deadlock */
- 	if (pbo_to_put) {
- 		xe_bo_put(pbo_to_put);
--		/* Hint System controller driver for reset with -EIO  */
-+		/* -EIO tells the caller that the device needs a reset */
- 		return -EIO;
- 	}
- 
-@@ -1013,9 +1013,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 		xe_bo_put(pbo);
- 		if (ret == -EIO) {
- 			/* Raced into an external pin after the lockless check above */
--			drm_err(&xe->drm,
--				"%s: addr: 0x%llx became externally pinned, requesting SBR\n",
--				__func__, addr);
-+			drm_dbg(&xe->drm,
-+				"Page at addr:0x%llx became externally pinned\n",
-+				addr);
- 			return ret;
- 		}
- 		if (ret)
-@@ -1047,7 +1047,7 @@ static struct xe_vram_region *xe_ttm_vram_addr_to_region(struct xe_device *xe, u
- 
- 	/*
- 	 * Return an explicit error pointer so the caller knows the addr
--	 * is invalid and should be ignored, NOT SBR.
-+	 * is invalid and should be ignored, NOT reset.
- 	 */
- 	return ERR_PTR(-EOPNOTSUPP);
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+index f28af714e784..8b0b4829f2c7 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+@@ -1013,16 +1013,6 @@ void xe_gt_sriov_vf_migrated_event_handler(struct xe_gt *gt)
+ 	vf_start_migration_recovery(gt);
  }
-@@ -1081,7 +1081,7 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
  
- 	/* Assert that the address is PAGE_SIZE aligned */
- 	if (WARN_ON_ONCE(!IS_ALIGNED(addr, PAGE_SIZE))) {
--		drm_err(&xe->drm, "Address %llx is not %lu aligned!\n", addr, PAGE_SIZE);
-+		drm_err(&xe->drm, "Address 0x%llx is not %lu aligned!\n", addr, PAGE_SIZE);
- 		return -EINVAL;
- 	}
+-static bool vf_is_negotiated(struct xe_gt *gt, u16 major, u16 minor)
+-{
+-	struct xe_device *xe = gt_to_xe(gt);
+-
+-	xe_gt_assert(gt, IS_SRIOV_VF(xe));
+-
+-	return major == xe->sriov.vf.pf_version.major &&
+-	       minor <= xe->sriov.vf.pf_version.minor;
+-}
+-
+ static int vf_prepare_runtime_info(struct xe_gt *gt, unsigned int num_regs)
+ {
+ 	struct vf_runtime_reg *regs = gt->sriov.vf.runtime.regs;
+@@ -1067,7 +1057,7 @@ static int vf_query_runtime_info(struct xe_gt *gt)
+ 	xe_gt_assert(gt, limit);
  
-@@ -1091,13 +1091,12 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
- 		 * The addr is outside VRAM and GSM.
- 		 * Log a debug message if needed, and safely exit/ignore.
- 		 */
--		drm_dbg(&xe->drm, "Address %llx is out of bounds, ignoring fault.\n", addr);
-+		drm_dbg(&xe->drm, "Address 0x%llx is out of bounds, ignoring fault\n", addr);
- 		return PTR_ERR(vr);
- 	}
- 	if (!vr) {
--		drm_err(&xe->drm, "%s:%d GSM addr:%llx error requesting SBR\n",
--			__func__, __LINE__, addr);
--		/* Hint System controller driver for reset with -EIO  */
-+		drm_dbg(&xe->drm, "Address 0x%llx is in CCS/GSM/DSM region\n", addr);
-+		/* -EIO tells the caller that the device needs a reset */
- 		return -EIO;
- 	}
- 	vram_mgr = &vr->ttm;
+ 	/* this is part of the 1.0 PF/VF ABI */
+-	if (!vf_is_negotiated(gt, 1, 0))
++	if (!xe_sriov_vf_is_negotiated(gt_to_xe(gt), 1, 0))
+ 		return -ENOPKG;
+ 
+ 	request[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf.c b/drivers/gpu/drm/xe/xe_sriov_vf.c
+index 29894bd081c0..732378c35fb9 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf.c
++++ b/drivers/gpu/drm/xe/xe_sriov_vf.c
+@@ -175,6 +175,24 @@
+  *      |                                               |
+  */
+ 
++/**
++ * xe_sriov_vf_is_negotiated() - Check if the VF/PF ABI version is supported.
++ * @xe: the &xe_device
++ * @major: the major version of the VF/PF ABI
++ * @minor: the minor version of the VF/PF ABI
++ *
++ * This function is for VF use only.
++ *
++ * Return: true if the negotiated VF/PF ABI version supports @major.@minor.
++ */
++bool xe_sriov_vf_is_negotiated(struct xe_device *xe, u16 major, u16 minor)
++{
++	xe_assert(xe, IS_SRIOV_VF(xe));
++
++	return major == xe->sriov.vf.pf_version.major &&
++	       minor <= xe->sriov.vf.pf_version.minor;
++}
++
+ /**
+  * xe_sriov_vf_migration_supported - Report whether SR-IOV VF migration is
+  * supported or not.
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf.h b/drivers/gpu/drm/xe/xe_sriov_vf.h
+index e967d4166a43..94bd0e80c654 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf.h
++++ b/drivers/gpu/drm/xe/xe_sriov_vf.h
+@@ -13,6 +13,7 @@ struct xe_device;
+ 
+ void xe_sriov_vf_init_early(struct xe_device *xe);
+ int xe_sriov_vf_init_late(struct xe_device *xe);
++bool xe_sriov_vf_is_negotiated(struct xe_device *xe, u16 major, u16 minor);
+ bool xe_sriov_vf_migration_supported(struct xe_device *xe);
+ void xe_sriov_vf_migration_disable(struct xe_device *xe, const char *fmt, ...);
+ void xe_sriov_vf_debugfs_register(struct xe_device *xe, struct dentry *root);
 -- 
 2.43.0
 
