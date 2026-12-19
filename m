@@ -2,28 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995F9606A68E
-	for <intel-xe@archiver.kernel.org>; Sat, 19 Dec 2026 01:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814B3606A32D
+	for <intel-xe@archiver.kernel.org>; Sat, 19 Dec 2026 02:48:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JTu8sOim
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50B9410E551;
-	Sat, 19 Dec 2026 01:25:56 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44ADA10E551;
- Sat, 19 Dec 2026 01:25:55 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8697385707115010080=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 39BC310E011;
+	Sat, 19 Dec 2026 02:48:14 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A5CA510E011;
+ Sat, 19 Dec 2026 02:48:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797648488; x=1829184488;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=rgT0JgI+dE0XdZJkrmsjyZY2XvWxXsZTqXXh3qxPD1Q=;
+ b=JTu8sOimYKCE97Fu08ueIl09Olb1yFhm1V5dzFMFw8X600t/B/4QXwT+
+ bpdv4OwwDo5tWuhR30Ctxztf8BBdtaadFi4NdcAbyzgqUHR7EH/jvCViq
+ vUTE4h9JLkO0Q9VoxIVQdqvEW3VZUfkmQLmDp8Rix2zBqq1t2/2gDt1z3
+ 1E4zL4UnxwaWHwwk5lpxah+nTECZoFpHfeEvOEw6rBL3PeMlYOFwwaPN7
+ lDbkPbnL6AkIwSSFFmS9S1xyrRNT9OdQma8xNs2hbwq7CwCZyi7DQy2dP
+ /bMjTyumq50BEM5xndhnZkwPFl2ovxUORtPKofbGBB0dKym3VcxFrVTAl A==;
+X-CSE-ConnectionGUID: Tqu+GBBxQomOiiYNEPj7ww==
+X-CSE-MsgGUID: 0zeJ3eeCTcKNmQp6APAhfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6737617"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6737617"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 18:48:06 -0800
+X-CSE-ConnectionGUID: +Mi6D1GiTmSzmtFOFvr82Q==
+X-CSE-MsgGUID: jYD+2mLPQh2tbkwxVn0AYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="20147591"
+Received: from black.igk.intel.com ([10.91.253.5])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 18:48:04 -0800
+Date: Sat, 19 Dec 2026 03:48:01 +0100
+From: Raag Jadav <raag.jadav@intel.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Ramesh Babu B <ramesh.babu.b@intel.com>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ anshuman.gupta@intel.com, badal.nilawar@intel.com, stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] drm/xe/i2c: Prevent IRQ race and UAF during
+ xe_i2c_remove()
+Message-ID: <ayXwYV_FBxtsUVMl@black.igk.intel.com>
+References: <20261217144218.428160-1-heikki.krogerus@linux.intel.com>
+ <20261217144218.428160-3-heikki.krogerus@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/guc=3A_Test_GuC_v70?=
- =?utf-8?q?=2E86=2E0_for_BMG=2C_NVL-P=2C_CRI_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Julia Filipchuk" <julia.filipchuk@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Sat, 19 Dec 2026 01:25:55 -0000
-Message-ID: <179764355526.35704.12004506965725687763@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261217033026.3889931-2-julia.filipchuk@intel.com>
-In-Reply-To: <20261217033026.3889931-2-julia.filipchuk@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217144218.428160-3-heikki.krogerus@linux.intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +67,44 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8697385707115010080==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Thu, Dec 17, 2026 at 03:42:18PM +0100, Heikki Krogerus wrote:
+> xe_i2c_remove() runs from devres while the xe interrupt handler is
+> still installed, but nothing waits for a handler that is already
+> running:
+> 
+> - xe_i2c_irq_handler() reads xe->i2c twice, once in
+>   xe_i2c_irq_present() and once for xe_i2c_handle_smbus_alert(). If
+>   xe_i2c_remove() clears xe->i2c in between, the handler dereferences
+>   NULL.
+> - A handler that is still running can queue i2c->amc->work after
+>   xe_amc_exit() has freed i2c->amc, or touch struct xe_i2c after
+>   devres has freed it.
 
-== Series Details ==
+This looks can be fixed using disable_work_sync()? xe_i2c_irq_reset()
+already guarantees that the IRQ will not fire while xe_amc_exit() does
+the cleanup.
 
-Series: drm/xe/guc: Test GuC v70.86.0 for BMG, NVL-P, CRI (rev2)
-URL   : https://patchwork.freedesktop.org/series/181917/
-State : success
+> Fix this by having the handler read xe->i2c only once, and by having
+> xe_i2c_remove() first disable the I2C interrupt (with a posting read),
+> then clear xe->i2c, and then wait for running handlers with
+> xe_irq_synchronize_irq() before tearing down the AMC. The wait is
+> skipped when the I2C interrupt was never enabled, for example in boot
+> survivability mode, where xe_irq_install() is never called.
+> 
+> Because xe->i2c is now cleared before xe_amc_exit() removes the AMC
+> alert sysfs file, make amc_alert_reason_show() handle a NULL xe->i2c.
+> device_remove_file() waits for running readers, so struct xe_i2c and
+> i2c->amc stay valid for a reader that saw a non-NULL xe->i2c.
 
-== Summary ==
+You can simply protect amc_alert_reason_show() with drm_dev_enter/exit(),
+this'll make sure the reader is reading from a valid device.
 
-CI Bug Log - changes from xe-6411-02fd2ea91c5337bf82b5d241021b807c029bb938_BAT -> xe-pw-181917v2_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 14)
-------------------------------
-
-  Missing    (1): bat-bmg-1 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6411-02fd2ea91c5337bf82b5d241021b807c029bb938 -> xe-pw-181917v2
-
-  IGT_9252: 9252
-  xe-6411-02fd2ea91c5337bf82b5d241021b807c029bb938: 02fd2ea91c5337bf82b5d241021b807c029bb938
-  xe-pw-181917v2: 181917v2
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181917v2/index.html
-
---===============8697385707115010080==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/guc: Test GuC v70.86.0 for BMG, NVL-P, CRI (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181917/">https://patchwork.freedesktop.org/series/181917/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181917v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181917v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6411-02fd2ea91c5337bf82b5d241021b807c029bb938_BAT -&gt; xe-pw-181917v2_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 14)</h2>
-<p>Missing    (1): bat-bmg-1 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6411-02fd2ea91c5337bf82b5d241021b807c029bb938 -&gt; xe-pw-181917v2</li>
-</ul>
-<p>IGT_9252: 9252<br />
-  xe-6411-02fd2ea91c5337bf82b5d241021b807c029bb938: 02fd2ea91c5337bf82b5d241021b807c029bb938<br />
-  xe-pw-181917v2: 181917v2</p>
-
-</body>
-</html>
-
---===============8697385707115010080==--
+Raag
