@@ -2,163 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE85606A339
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 07:25:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49341606A6A7
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 07:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V7a1Cxg2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCieJvuV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3068710E65E;
-	Mon, 21 Dec 2026 07:25:42 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6EF2B10E65E
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 07:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797837936; x=1829373936;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=KozJvfIrvUlcezfArWRd1XSu/BOIpQYfc1Hgz/VShcQ=;
- b=V7a1Cxg2Fn3qZOySKNwMY+60szRQMUypkuM1dv4ZBwrl/eLwleixKknX
- WTSO/ToJQ4MkcIp3E3nhNrLGyVDt7Ik5Igf0sM+ZqR9yTSgLDl+8x67Qg
- aXKHMmHFTUW/6TX3MqghGRnvSjHJ7Wwe7YM2uDZGj8BorOrvpLSLaFxne
- ObhQBJjmd67NXEQjSgGPZJws1eQvNUY4P02RbbPDcNTV7Usmw2DqCEhmf
- fJw+h1gEyzlNlAz4HKbM1wl1UiaVhwld43rl0Z0m9H0+Rvl8ivwEsclrb
- 1mIwlnqT2twtzs/Cw8sZ/UVuWoYpfd6PnwBS+ftPbs/UZrYfo2P7V9LIL Q==;
-X-CSE-ConnectionGUID: 15g7yiN5T/SmqpXWT5A3Lw==
-X-CSE-MsgGUID: NFTqHWSyTTKNugPmUXP7dQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6797366"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6797366"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 23:25:36 -0800
-X-CSE-ConnectionGUID: G6ZSI6UrSgW+kawfYPK6mg==
-X-CSE-MsgGUID: tQOONMPoQ0yUC0Hm8J8XXg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19369687"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 23:25:35 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 23:25:34 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 20 Dec 2026 23:25:34 -0800
-Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.53) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 23:25:34 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jtK1bgtdXVthtnfbateLY2/+h9Ncx4jSIMwgrQezS6AU3elgCnfUfdeuDXMCNKOOt3tMx2wrPubnK3hqspjNlz4Dr75muE+8OxxmIbuh7c5pNAMpkuVkKx0vcdP6hYNx9jAXcSqxsZ+iwc244bv+S2exsShJFjnWlFISFvpjmUpkQ4PRUoEiE6VJf5R9hLPwYL1LAx7tJaeuH5Y+3XT1pWTuBgFfZNVhXERzBEOnJSyPxVoDzGY0fYHf1+P289vbSOhiWekcMqsGcad3MEwAsTzy9JEma5NiPN2P1qLBdNMphVL9atuXF2rIvQiY3r2WUub+89r/mBipHXwMxYWr4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KozJvfIrvUlcezfArWRd1XSu/BOIpQYfc1Hgz/VShcQ=;
- b=uMKOu0ynTcLPQthu+vYfTQNwGp8bh+sQxw3Vk1LTk3RGoHHuUU6PL1DAeARSVHW2zB1AWviOGXnAuFvlrJN/fqLC3fz/o847b2B9v62TZmw3v8dBip3HiSqyPtzIgMwKNKgmF7DbUjl6l/VvhGfnGwjKGosa5iRnGqQNjTGEu12Pn9w08UsUey+legLuvZtqsilnBNUKZZy0to5RFYPtAN0stFRVrVcljQJFItVNCbQihfUCrrqUfqXKrCy0JOwZ1ldJ6DoRdWcA67Kv+4CIyuDDo8I+z+heL1ENY/INWjwP0enGBsr1oMtjPHCJmtEMJvW6vHGNjW14jqBSqth8Dw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DM3PPF4C5964328.namprd11.prod.outlook.com
- (2603:10b6:f:fc00::f1e) by LV8PR11MB8558.namprd11.prod.outlook.com
- (2603:10b6:408:1ed::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Mon, 21 Dec
- 2026 07:25:27 +0000
-Received: from DM3PPF4C5964328.namprd11.prod.outlook.com
- ([fe80::c95e:8f4a:9d93:c91d]) by DM3PPF4C5964328.namprd11.prod.outlook.com
- ([fe80::c95e:8f4a:9d93:c91d%8]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 07:25:27 +0000
-From: "Upadhyay, Tejas" <tejas.upadhyay@intel.com>
-To: "Laguna, Lukasz" <lukasz.laguna@intel.com>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-CC: "Piorkowski, Piotr" <piotr.piorkowski@intel.com>
-Subject: RE: [PATCH v3 12/13] drm/xe/guc: Add VF2PF_PAGE_OFFLINE_DONE relay
- action definitions
-Thread-Topic: [PATCH v3 12/13] drm/xe/guc: Add VF2PF_PAGE_OFFLINE_DONE relay
- action definitions
-Thread-Index: AQHdj897dB5ZsEMwrEmK8eoXwLVbKbdnGPog
-Date: Mon, 21 Dec 2026 07:25:26 +0000
-Message-ID: <DM3PPF4C5964328E39E200E5405D59A4CD281592@DM3PPF4C5964328.namprd11.prod.outlook.com>
-References: <20261219153903.359273-1-lukasz.laguna@intel.com>
- <20261219153903.359273-13-lukasz.laguna@intel.com>
-In-Reply-To: <20261219153903.359273-13-lukasz.laguna@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM3PPF4C5964328:EE_|LV8PR11MB8558:EE_
-x-ms-office365-filtering-correlation-id: e90fc116-0269-4783-c730-08df5f3395b7
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|10070799003|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|38070700021|10067099003;
-x-microsoft-antispam-message-info: nsFPMO4u+8BXU5ZqI5U0ttYAofQbHT5gr7rXBhoYZ3BsboUA8h3ixxMBVh0+5wb9eaO1u16AGwrGWfrhTbRb2v4hGVv7qPynrgfeU5uwtkap/OF1CFU+trMe2Q7DYDooZnX2Z8HWs/SHPWJK27MUMb/KeRvUiBWiLS/LBuGGcD++vdZW9HcOOEJVnDVl97NelAjZAvu0rls2pVoQGOkRHntnyqwPPQO+9HhV/n0fxd+lG6F062k9vMQI5eWzK/xRLFE/+lF30HG0eBBIsVDVtCfkYb/0O/nG6utVNPaJUXdK047pcMUrkDrNU1cAoep8aA3zhsxkkXOf9fl4ctlUOepNj52qpIwRnKp12fzV3MOxUG5uYThogjb+3pG+GLMdPUubx7rJbd60p6udGDAy5MM3ErhCLBZqNq+U4atgGO5SnD/v4CjKvQSP1k9kfmixQ34kOMAtWwFa7lHwG+rKeHxP9R3+rEXZDJd9pcf+d4d8BGQ85R95k5nCDWWwsgma4XvXA5kzuO/8+gs/19X+Kp5TM/Fxh0Zr4x7sNb3V9IibzFEvUk4HOKLHKIgPO5/Bq1vNy51YW5ym3ujTCBEnDz3BvocRKbpVD2Tuq2azQO0uj0uLxrP85eH7XDTSI06fdVIVjr1FDwNT6UE0igOYIr8PW9EoBdnVLFqMIqo3n4GrjYgVGoPawMrk2IBmac+06WWyu/JmFD8wJCEL/qqn/h9BXHu3JTHE5NmI0ufoZLg=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM3PPF4C5964328.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10070799003)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(38070700021)(10067099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NEVIYUlPMlgxaFIzekR5NjFzR0JDV2ZlcEppRXhLTUM1SHd6WVE1WXFSZFF1?=
- =?utf-8?B?ZEdBWnpxNEZ5YW1BRlRUemowN28xbjdnY3h0WWtUWHFvVVVKbmxQZ2M3QWxX?=
- =?utf-8?B?aldEU2Nxdm11QkdVakNyRlFReGR1bGJ3M2duVjNHVjY2Y3JiNFJnS0w1MWpu?=
- =?utf-8?B?TGt5MHVudVRiZkpSdFNxdTdVT0NqV3orUXFKRlNqOXhJS1BxelNRVFk2cHZU?=
- =?utf-8?B?WHpPNGh6T1lOeXNzWi9wdUN0MGNYOXJGUVZZNk84YW4wTWZCNFQ2NWdtMk9J?=
- =?utf-8?B?dmU3K2lIK3hBNGkvaDNCcEdtZTJMOUhoSzVRaDBOOUFkNXBZNlNiVXBONjFs?=
- =?utf-8?B?MXRIRkpYSFozWHJlT2dRSGJkcVVBb3dpTGhRdUZmSDM0T2dEN2NtLzhtUmZY?=
- =?utf-8?B?eDBoRFRQcjNpWjhEVVNHZmRHNWdKWGxKUDJ4bVZDd05VejBvRmdZODl3Y3Vs?=
- =?utf-8?B?ZnhScHFveUEwa29mRkxZbnJ3RUpteDIwSXpoRlhzRGUrcXZiR0Z6dHZNcmYx?=
- =?utf-8?B?c3hFbkkwbTFub3VtTlRLZWprSzUvMjFWWDNrd0VjTUZpV3hEeFBiR3FMZzZO?=
- =?utf-8?B?MFIrUllKdVVzNU5CcU9raHcxV20ydEQxREFzdzdiT284OXJ4OUY3ZW1lZUVu?=
- =?utf-8?B?NTlER0g5bVF6SXcyZTFMMFdSN2hHZnpQNnNULzZYUmJjSk0rVHU0RmhPbEph?=
- =?utf-8?B?eDkyRzA3eEtvMWpEN00wWlVnUE5OaW4xaWdZRFYvVUFId2h6TjNpZittMGdz?=
- =?utf-8?B?SVZkTE1FVlNjMGVxaWpvWXhDWVdvYlhsdzQ4bWR0UUQvaEQxdTVjekIyekRq?=
- =?utf-8?B?bnVkNFA3NlZuVHpIQXdvMTBYWTVqWXVuYUhGVCtmdGh0NDVmT3Rwa1laR2hY?=
- =?utf-8?B?VFdTa1hZaFQxbWtSUUVTZ3BsQTJLZlJVN0pqeG5iUHprblc1VVdIZHB1bWIz?=
- =?utf-8?B?RkhsYjVyVGo0VXA3cmRiNXd1eFZQcUZSYXZUSHJCM0VqczVVUEM0aXk5N1Fx?=
- =?utf-8?B?TDF4Ym9WZzFQNzdqSjVaeUU3VnBrdWR4bnVoUmdYME10T3VKdlg3cERzd01W?=
- =?utf-8?B?KzRjZ1V5V3JYTGJWczV3a3RFVkJPV1VjRU53UExiQmFUWXFsMW9NWjRHKzBt?=
- =?utf-8?B?OFZ2bG5yeXJheUU0bnVuL2h2c3Z3OTR6V2lqbWsrUHplSVloL2JtMjhyNitS?=
- =?utf-8?B?bjd3aDFFMDlUMzgydFB3czNSOTBESFJXV2JHQm40ZnJ3bWdxT0duVUFzeXJQ?=
- =?utf-8?B?bHRib2RQTG9ZbmYvZ2tmYkR0azFhc0J5MnhJb3o5VGlrVHFxL29KUlBWQ0hF?=
- =?utf-8?B?eERGMGlkM2hQTU5VR3k5UWhRYjRJS1JIUXlEeWRyc2lwRElpNFBSSXlvNG0r?=
- =?utf-8?B?MGtqeE9yd2lXeG9CZTdHRm1Fd3lrR3ZJTXFES2xsSXhGaUcrV1pnMjdua3lN?=
- =?utf-8?B?WmFlblZIc1RWS0Q2UlpTZjBJb0ltV3N5eFpUc2Yvcy81bGNRdzVXaXFCY25G?=
- =?utf-8?B?UnRaR1orL0pPdEFoVGpPaXQ0bFBURHFrZ2tleHNoOXpzLzFRbjhHTE8vNmNW?=
- =?utf-8?B?VUpHT2w3TWVaQTEwRjBnWVUwMUY2TFkwRGRVaTJudTBNZUhONHVKRjl3T2RS?=
- =?utf-8?B?U3FFcjRaR3Nva0ZaaTh5dElmS2dNQVZOSWJwbjlvOUcvNEpscS9DSUJ3ZmxZ?=
- =?utf-8?B?MXNGajBwRGNZWmxESndrR3EyOGZGT2Fld3Vqcjg3cTBHV0g5NDVlTTVqb2FJ?=
- =?utf-8?B?ZW9RQkZGb25TSDdkYm8xU0RmWXl0ZTBwVU1vbmZ5S2NDU2g5NEFzc0ZtZnB4?=
- =?utf-8?B?SWducGl6V1N1d2hxdCtIL3Vnc0QzRUVEUHdySnpJY3dVNTFPek1GbDE0NFN5?=
- =?utf-8?B?cXN0VVlwaWE5UnpOelRqSVREMUs2aHNBa1FYMittQk9jb0xIVmQ0SDd0eWl1?=
- =?utf-8?B?TTB5K0d1bktxUEJKeHFiREVXNDdjcnJyRE1RVytvVXJMN0FqMWxSUnVrRDBR?=
- =?utf-8?B?MTE1bFFBd3lsR3Q4WDQ1bXdpRDcxaVBDaWdyTGJyaHJBc1lTd1FTSnVzTEpD?=
- =?utf-8?B?d0xrNDh4ZW11aWlrQ2pqUTN2NGI0REkxZks4QWI1QnV4UVFnaUk5Q1Arb290?=
- =?utf-8?B?cDJncU1lcXRsMTBpcExwVXpiUXRsTjlPaTVVZnRGSElXamVNTUpFZjVGZngr?=
- =?utf-8?B?ZkptVlUrRVRudXR2cXVMWGFyYmlzcE5rYjE1S2s1cHpObWdVQnkvUG5MWDQ5?=
- =?utf-8?B?T1hxaS8rNE4wbHA0VktjRDZJdzVpK1dWNFU1R3hPeGhDQVpRWmRxcHdFcnV4?=
- =?utf-8?B?VmlQQnR2NWZnRVpidFlDNm5oY0cwc1JjQnFiTEY3bXdvWEwwRlZBQSt2cDN4?=
- =?utf-8?Q?wH5DlSsb1j5P8SDX2pLj8R6ZoYMwd5MAuhriNFnYCPxre?=
-x-ms-exchange-antispam-messagedata-1: iX4CQCk87tBH3w==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id EDF3410E8BA;
+	Mon, 21 Dec 2026 07:57:53 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CEB1110E8BA;
+ Mon, 21 Dec 2026 07:57:47 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6FCE544662;
+ Mon, 21 Dec 2026 07:57:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E5AF1F000D9;
+ Mon, 21 Dec 2026 07:57:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797839867;
+ bh=NS0gNUGVrX3VtUHgHJBf+7bYsckyUFbQ+yieQGh8EDc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=kCieJvuVARKsFde5T/m2tT39UJJ0dDXSyZ9qEyTVECycJ5nrMR8vMOUy9LfTG7zCh
+ vVc1JnLvUR/14dC7q1dTG/cLdY1mlCg8BL0aZfRLy/nkVmlxaa5d7rLdJozBSJxtou
+ xTPZh/wKvgbG8tgroJ8BiGuDIi1COWRWWWeLiBvaaeEzY1uaphnrhAmO8RXngzob6h
+ YDUltYtDrMQimBIOum/HKt8jSUyJfK3W5s8yxpMPHjrslxd4/aj4wxCLH+UWtmLyQ+
+ sPW8XdkftMeeCnjTZul5Cd/XEx3CHBUN+TBVXlI3+ELV4cnggY1PrEUiCv11TV0PgG
+ Ba3WfPkBxG7qA==
+Message-ID: <sashiko-outbox-281158@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 1/2] drm/edid: prefer the highest vrefresh native
+ mode for adaptive sync panels
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <8613e43fc3c2e4454bae0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <7457cbbb3b4f89a7004a2d72b29926e0d2ed3d0d.1797836438.git.cengjianeng@huaqin.corp-partner.google.com>
+ <8613e43fc3c2e4454bae0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: cQQJvIq5cAhe7+4tHzPQcWwk4lmHtUf4Q+RdK3PBFcfBUbeW8Sg80jayN2KVHV4GH57o+2WmkMfnMITgX7k2+a5TL/PFlNNcvZvPFnLhw7kpjMc1TLVLlYqf3j1jmvhlAY0GAz7hBooBr1tSxW3KbD4pe+crCWcjb7t0hGBASx2xCbk3py0EJVZjUiNujAOhXwVa6Hno5pp2IjY18mwjRobtDzKNYNWH6/086X/60OKj2Cm3Vi7lNkC74JaBQQbPLuSAHAvoX6jzGKUNBXnPujsoNYil6fNDCCCNisIUKPcjRUnIfCTF/O2w0LTz5yZo1/eDgLSH6Dd1lBeAVeLzHQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM3PPF4C5964328.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e90fc116-0269-4783-c730-08df5f3395b7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 07:25:26.9287 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 2VCtEd894hC+wz0P1GPhN9hQnhCs2oTzhHSUXki6sDNzI3GZorewIgn+j8oPfthyNcEGD4YpkfzT4P7aTmp872i+s+Cc6yVhV1fpH0pQUlw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8558
-X-OriginatorOrg: intel.com
+Date: Mon, 21 Dec 2026 07:57:46 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -168,97 +51,225 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogTGFndW5hLCBMdWthc3og
-PGx1a2Fzei5sYWd1bmFAaW50ZWwuY29tPg0KPiBTZW50OiAxOSBEZWNlbWJlciAyMDI2IDIxOjA5
-DQo+IFRvOiBpbnRlbC14ZUBsaXN0cy5mcmVlZGVza3RvcC5vcmcNCj4gQ2M6IFBpb3Jrb3dza2ks
-IFBpb3RyIDxwaW90ci5waW9ya293c2tpQGludGVsLmNvbT47IFVwYWRoeWF5LCBUZWphcw0KPiA8
-dGVqYXMudXBhZGh5YXlAaW50ZWwuY29tPjsgTGFndW5hLCBMdWthc3ogPGx1a2Fzei5sYWd1bmFA
-aW50ZWwuY29tPg0KPiBTdWJqZWN0OiBbUEFUQ0ggdjMgMTIvMTNdIGRybS94ZS9ndWM6IEFkZCBW
-RjJQRl9QQUdFX09GRkxJTkVfRE9ORQ0KPiByZWxheSBhY3Rpb24gZGVmaW5pdGlvbnMNCj4gDQo+
-IEFkZCB0aGUgVkYyUEZfUEFHRV9PRkZMSU5FX0RPTkUgcmVsYXkgZXZlbnQsIGF2YWlsYWJsZSBm
-cm9tIFZGL1BGIEFCSQ0KPiB2ZXJzaW9uIDEuMSwgd2hpY2ggYWxsb3dzIHRoZSBWRiB0byBub3Rp
-ZnkgdGhlIFBGIGFib3V0IHRoZSBmaW5hbCBzdGF0dXMgb2YgdGhlDQo+IHBhZ2UgcmV0aXJlbWVu
-dCwgZWl0aGVyIHdoZW4gYSBwZW5kaW5nIHJldGlyZW1lbnQgY29tcGxldGVzIG9yIHdoZW4NCj4g
-cmV0aXJlbWVudCBvZiBhIHBhZ2Ugb2J0YWluZWQgYXQgaW5pdGlhbGl6YXRpb24gZmFpbHMuDQo+
-IA0KPiBTaWduZWQtb2ZmLWJ5OiBMdWthc3ogTGFndW5hIDxsdWthc3oubGFndW5hQGludGVsLmNv
-bT4NCj4gUmV2aWV3ZWQtYnk6IFBpb3RyIFBpw7Nya293c2tpIDxwaW90ci5waW9ya293c2tpQGlu
-dGVsLmNvbT4NCg0KQXJlIHlvdSBub3QgY29uc2lkZXJpbmcgYWRkaW5nIGJlbG93ID8NCi0jZGVm
-aW5lIEdVQ19SRUxBWV9WRVJTSU9OX0xBVEVTVF9NSU5PUgkJCTANCisjZGVmaW5lIEdVQ19SRUxB
-WV9WRVJTSU9OX0xBVEVTVF9NSU5PUgkJCTENCg0KVGVqYXMNCj4gLS0tDQo+IHYyOiBDaGFuZ2Ug
-c3ViamVjdCBwcmVmaXggZnJvbSBkcm0veGUvYWJpIHRvIGRybS94ZS9ndWMgKFBpb3RyKQ0KPiAt
-LS0NCj4gIC4uLi9ncHUvZHJtL3hlL2FiaS9ndWNfcmVsYXlfYWN0aW9uc19hYmkuaCAgICB8IDQ4
-ICsrKysrKysrKysrKysrKysrKy0NCj4gIDEgZmlsZSBjaGFuZ2VkLCA0NyBpbnNlcnRpb25zKCsp
-LCAxIGRlbGV0aW9uKC0pDQo+IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJtL3hlL2Fi
-aS9ndWNfcmVsYXlfYWN0aW9uc19hYmkuaA0KPiBiL2RyaXZlcnMvZ3B1L2RybS94ZS9hYmkvZ3Vj
-X3JlbGF5X2FjdGlvbnNfYWJpLmgNCj4gaW5kZXggMDU1NzQ1OTc4YTFjLi4yOTIxNmNlMzRmY2Ig
-MTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS94ZS9hYmkvZ3VjX3JlbGF5X2FjdGlvbnNf
-YWJpLmgNCj4gKysrIGIvZHJpdmVycy9ncHUvZHJtL3hlL2FiaS9ndWNfcmVsYXlfYWN0aW9uc19h
-YmkuaA0KPiBAQCAtMzksNiArMzksNyBAQA0KPiAgICoNCj4gICAqICAqIGBWRjJQRl9RVUVSWV9C
-QURfUEFHRVNgXw0KPiAgICogICogYFBGMlZGX09GRkxJTkVfUEFHRWBfDQo+ICsgKiAgKiBgVkYy
-UEZfUEFHRV9PRkZMSU5FX0RPTkVgXw0KPiAgICovDQo+IA0KPiAgLyoqDQo+IEBAIC0zMzMsMTAg
-KzMzNCw1NSBAQA0KPiAgI2RlZmluZSBQRjJWRl9PRkZMSU5FX1BBR0VfUkVTUE9OU0VfTVNHX0xF
-Tg0KPiAJR1VDX0hYR19NU0dfTUlOX0xFTg0KPiAgI2RlZmluZSBQRjJWRl9PRkZMSU5FX1BBR0Vf
-UkVTUE9OU0VfTVNHXzBfU1RBVFVTDQo+IAlHVUNfSFhHX1JFU1BPTlNFX01TR18wX0RBVEEwDQo+
-IA0KPiArLyoqDQo+ICsgKiBET0M6IFZGMlBGX1BBR0VfT0ZGTElORV9ET05FDQo+ICsgKg0KPiAr
-ICogVGhpcyBgUmVsYXkgTWVzc2FnZWBfIGlzIHVzZWQgYnkgdGhlIFZGIHRvIG5vdGlmeSB0aGUg
-UEYgYWJvdXQgdGhlDQo+ICtmaW5hbA0KPiArICogQFNUQVRVUyBvZiB0aGUgcGFnZSByZXRpcmVt
-ZW50LCBzZWUNCj4gYEdVQ19SRUxBWV9PRkZMSU5FX1BBR0VfU1RBVFVTYF8uDQo+ICsgKg0KPiAr
-ICogVGhlIFZGIGRyaXZlciBzaGFsbCBzZW5kIHRoaXMgbWVzc2FnZToNCj4gKyAqDQo+ICsgKiAg
-IC0gd2hlbiByZXRpcmVtZW50IG9mIGEgcGVuZGluZyBwYWdlIGlzIHJldHJpZWQgbGF0ZXIgYW5k
-IGZpbmFsaXplcyB0bw0KPiArICogICAgIGVpdGhlciBgR1VDX1JFTEFZX09GRkxJTkVfUEFHRV9T
-VEFUVVNfUkVUSVJFRGBfIG9yDQo+ICsgKiAgICAgYEdVQ19SRUxBWV9PRkZMSU5FX1BBR0VfU1RB
-VFVTX0ZBSUxFRGBfLA0KPiArICogICAtIGR1cmluZyBWRiBkcml2ZXIgaW5pdGlhbGl6YXRpb24s
-IG9ubHkgd2hlbiByZXRpcmVtZW50IG9mIHRoZSBwYWdlDQo+ICsgKiAgICAgb2J0YWluZWQgd2l0
-aCBgVkYyUEZfUVVFUllfQkFEX1BBR0VTYF8gZmFpbHMuDQo+ICsgKg0KPiArICogVGhlIFZGIGRy
-aXZlciBzaGFsbCB1c2UgQFZGX1BGTiBmaWVsZCB0byBpZGVudGlmeSB0aGUgcGFnZSwgdXNpbmcN
-Cj4gK3RoZSBzYW1lDQo+ICsgKiB2YWx1ZSBhcyB3YXMgdXNlZCBpbiB0aGUgYFBGMlZGX09GRkxJ
-TkVfUEFHRWBfIG9yIHJldHVybmVkIGJ5IHRoZQ0KPiArICogYFZGMlBGX1FVRVJZX0JBRF9QQUdF
-U2BfLCBhbmQgc2hhbGwgc2VuZCB0aGlzIG1lc3NhZ2UgdXNpbmcgdGhlIHNhbWUNCj4gK0d1Qw0K
-PiArICogdGhhdCByZWxheWVkIHRoZSBvcmlnaW5hbCBtZXNzYWdlLiBUaGUgQFZGX1BGTiBpcyBh
-bHdheXMgaW4gNEsgcGFnZSB1bml0cy4NCj4gKyAqIFRoZSBQRiBkcml2ZXIgc2hhbGwgZHJvcCB0
-aGUgbWVzc2FnZSBpZiB0aGUgcGFnZSBpcyBub3Qga25vd24gdG8gaXQuDQo+ICsgKg0KPiArICog
-VGhpcyBtZXNzYWdlIGRlZmluaXRpb24gaXMgc3VwcG9ydGVkIGZyb20gQUJJIHZlcnNpb24gMS4x
-Lg0KPiArICoNCj4gKyAqICArLS0tKy0tLS0tLS0rLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0rDQo+ICsgKiAgfCAgIHwgQml0cyAg
-fCBEZXNjcmlwdGlvbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgfA0KPiArICoNCj4gKz09PSs9PT09PT09Kz09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KPiA9PT09PT09PSsNCj4gKyAqICB8IDAgfCAg
-ICAzMSB8IE9SSUdJTiA9IEdVQ19IWEdfT1JJR0lOX0hPU1RfICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICB8DQo+ICsgKiAgfCAgICstLS0tLS0tKy0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tKw0KPiArICogIHwgICB8IDMw
-OjI4IHwgVFlQRSA9IEdVQ19IWEdfVFlQRV9FVkVOVF8gICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIHwNCj4gKyAqICB8ICAgKy0tLS0tLS0rLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0rDQo+ICsgKiAgfCAgIHwgMjc6
-MTYgfCBEQVRBMCA9ICoqU1RBVFVTKiogLSBmaW5hbCBwYWdlIHJldGlyZW1lbnQgc3RhdHVzICAg
-ICAgICAgICAgfA0KPiArICogIHwgICArLS0tLS0tLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSsNCj4gKyAqICB8ICAgfCAgMTU6
-MCB8IEFDVElPTiA9DQo+IF9gR1VDX1JFTEFZX0FDVElPTl9WRjJQRl9QQUdFX09GRkxJTkVfRE9O
-RWAgICAgICAgICB8DQo+ICsgKiAgfCAgIHwgICAgICAgfCA9IDB4MDIwMiAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgfA0KPiArICogICstLS0rLS0t
-LS0tLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLSsNCj4gKyAqICB8IDEgfCAgMzE6MCB8IERBVEExID0gKipWRl9QRk4qKiAtIFBG
-TiBvZiB0aGUgYmFkIHBhZ2UgKDAtYmFzZWQgb2Zmc2V0DQo+IHwNCj4gKyAqICB8ICAgfCAgICAg
-ICB8IHdpdGhpbiB0aGUgTE1FTSByYW5nZSBhc3NpZ25lZCB0byB0aGUgVkYpICAgICAgICAgICAg
-ICAgICAgICB8DQo+ICsgKg0KPiArKy0tLSstLS0tLS0tKy0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0NCj4gKy0tLS0rDQo+ICsgKi8NCj4g
-KyNkZWZpbmUgR1VDX1JFTEFZX0FDVElPTl9WRjJQRl9QQUdFX09GRkxJTkVfRE9ORQkweDAyMDJ1
-DQo+ICsNCj4gKyNkZWZpbmUgVkYyUEZfUEFHRV9PRkZMSU5FX0RPTkVfRVZFTlRfTVNHX0xFTgkJ
-MnUNCj4gKyNkZWZpbmUgVkYyUEZfUEFHRV9PRkZMSU5FX0RPTkVfRVZFTlRfTVNHXzBfU1RBVFVT
-DQo+IAlHVUNfSFhHX0VWRU5UX01TR18wX0RBVEEwDQo+ICsjZGVmaW5lIFZGMlBGX1BBR0VfT0ZG
-TElORV9ET05FX0VWRU5UX01TR18xX1ZGX1BGTg0KPiAJR1VDX0hYR19FVkVOVF9NU0dfbl9EQVRB
-bg0KPiArDQo+ICAvKioNCj4gICAqIERPQzogR1VDX1JFTEFZX09GRkxJTkVfUEFHRV9TVEFUVVMN
-Cj4gICAqDQo+IC0gKiBUaGUgcGFnZSBzdGF0dXMsIGFzIHJlcG9ydGVkIGJ5IHRoZSBWRiBkcml2
-ZXIgaW4gYFBGMlZGX09GRkxJTkVfUEFHRWBfOg0KPiArICogVGhlIHBhZ2Ugc3RhdHVzLCBhcyBy
-ZXBvcnRlZCBieSB0aGUgVkYgZHJpdmVyIGluDQo+ICsgYFBGMlZGX09GRkxJTkVfUEFHRWBfIGFu
-ZA0KPiArICogYFZGMlBGX1BBR0VfT0ZGTElORV9ET05FYF86DQo+ICAgKg0KPiAgICogICAtIF9g
-R1VDX1JFTEFZX09GRkxJTkVfUEFHRV9TVEFUVVNfUkVUSVJFRGAgPSAwIC0gcGFnZSB3YXMgcmV0
-aXJlZA0KPiAgICogICAtIF9gR1VDX1JFTEFZX09GRkxJTkVfUEFHRV9TVEFUVVNfUEVORElOR2Ag
-PSAxIC0gcGFnZSBjYW4ndCBiZQ0KPiByZXRpcmVkIG5vdywNCj4gLS0NCj4gMi40My4wDQoNCg==
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/edid: post-DisplayID fixup scans non-descriptor modes
+- [Medium] drm/edid: per-panel quirk mutates preferred mode for driver
+  VRR policy
+- [Low] drm/edid: DisplayID/vrefresh fixups ignore base_last_mode
+  boundary
+--
+
+commit 3919861955b9ecdeac4a614e9e9d8fc6b6687fbb
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+
+drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+
+This commit adds DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE for five eDP
+panels so that EDID and DisplayID mode probing promotes the highest refresh
+rate descriptor mode at the preferred resolution to DRM_MODE_TYPE_PREFERRED.
+
+> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+> index b57a193df391e..52839dd892c55 100644
+> --- a/drivers/gpu/drm/drm_edid.c
+> +++ b/drivers/gpu/drm/drm_edid.c
+
+[ ... ]
+
+> @@ -312,6 +311,17 @@ static const struct edid_quirk {
+> =20
+>  	/* HP ZR24w DP AUX DPCD access requires probing to prevent corruption. =
+*/
+>  	EDID_QUIRK('H', 'W', 'P', 0x2869, BIT(DRM_EDID_QUIRK_DP_DPCD_PROBE)),
+> +
+> +	/* BOE NE140QD0-ML1: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('B', 'O', 'E', 0x390f, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* BOE NS140WU1-M62: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('B', 'O', 'E', 0x3921, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* CSOT MNE007DX1-3: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('C', 'S', 'W', 0x14a3, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* CSOT MNE007QB5-2: anchor VRR on the highest refresh rate fixed mode =
+*/
+> +	EDID_QUIRK('C', 'S', 'W', 0x14a6, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+> +	/* TMA TM140ADXY03: preferred timing is not the highest refresh rate */
+> +	EDID_QUIRK('T', 'M', 'A', 0x2174, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REF=
+RESH_NATIVE)),
+>  };
+
+[Severity: Medium]
+Should driver VRR anchor policy live in a per-panel quirk in drm_edid.c that
+rewrites DRM_MODE_TYPE_PREFERRED?
+
+Advertising a lower refresh rate as the first detailed timing and a higher
+refresh rate as a secondary detailed timing is spec-compliant EDID behavior.
+Mutating DRM_MODE_TYPE_PREFERRED in core EDID parsing changes the default
+mode reported to userspace across all drivers, forcing the higher refresh
+rate and link power even when VRR or LRR is unsupported or disabled.
+
+Drivers can pick the highest refresh rate mode at the preferred resolution
+as their VRR anchor directly without a per-panel quirk table or altering
+DRM_MODE_TYPE_PREFERRED, as amdgpu_dm_get_highest_refresh_rate_mode() does.
+
+[ ... ]
+
+> @@ -3139,6 +3149,231 @@ static void edid_fixup_preferred(struct drm_conne=
+ctor *connector)
+>  	preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
+>  }
+
+[ ... ]
+
+> +static bool
+> +edid_fixup_preferred_max_vrefresh(struct drm_connector *connector,
+> +				  struct drm_display_mode *first)
+
+[ ... ]
+
+> +	if (candidate =3D=3D preferred_mode)
+> +		return true;
+> +
+> +	drm_dbg_kms(connector->dev,
+> +		    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
+> +		    " replaced by " DRM_MODE_FMT "\n",
+> +		    connector->base.id, connector->name,
+> +		    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(candidate));
+> +
+> +	list_for_each_entry(cur_mode, &connector->probed_modes, head)
+> +		cur_mode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
+> +
+> +	candidate->type |=3D DRM_MODE_TYPE_PREFERRED;
+> +
+> +	return true;
+> +}
+> +
+> +/*
+> + * Handle the preferred mode coming from DisplayID rather than the base =
+EDID
+> + * block. With the highest refresh rate fixup a DisplayID preferred flag=
+ does
+> + * not blindly override the previously picked preferred mode: the new mo=
+de
+> + * only becomes the preferred mode if it matches the resolution (ignoring
+> + * sync polarity) and mode flags of the current preferred mode and has a
+> + * higher refresh rate.
+> + */
+> +static void edid_prefer_displayid_mode(struct drm_connector *connector,
+> +				       struct drm_display_mode *newmode)
+> +{
+> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL;
+> +
+> +	if (!newmode)
+> +		return;
+> +
+> +	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
+> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
+> +			preferred_mode =3D cur_mode;
+> +			break;
+> +		}
+> +	}
+
+[Severity: Low]
+Can edid_prefer_displayid_mode() match a stale preferred mode left on
+connector->probed_modes from an earlier probe?
+
+_drm_edid_connector_add_modes() saves base_last_mode to skip pre-existing
+entries, which can remain when a driver probes twice without draining
+probed_modes (such as psb_intel_lvds_init() before
+psb_intel_lvds_get_modes()).
+
+Because edid_prefer_displayid_mode() walks from the list head rather than
+base_last_mode->next, it can compare incoming DisplayID modes against a
+stale preferred mode and drop DRM_MODE_TYPE_PREFERRED from a valid DisplayID
+preferred mode.
+
+Similarly, edid_fixup_preferred_max_vrefresh() clears
+DRM_MODE_TYPE_PREFERRED from the whole probed_modes list on replacement, but
+leaves pre-existing preferred flags before first intact when
+candidate =3D=3D preferred_mode.
+
+[ ... ]
+
+> @@ -7293,13 +7536,52 @@ static int _drm_edid_connector_add_modes(struct d=
+rm_connector *connector,
+>  	 *
+>  	 * XXX order for additional mode types in extension blocks?
+>  	 */
+> +	base_last_mode =3D connector->probed_modes.prev;
+>  	num_modes +=3D add_detailed_modes(connector, drm_edid);
+> +
+> +	/*
+> +	 * Do this right after the detailed timings were added, so that the
+> +	 * candidates are limited to the panel's own timing descriptors.
+> +	 * Start from the first mode added by add_detailed_modes(), so that
+> +	 * modes already on probed_modes from an earlier probe are not
+> +	 * scanned.
+> +	 */
+> +	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH=
+_NATIVE) &&
+> +	    !list_empty(&connector->probed_modes) &&
+> +	    base_last_mode->next !=3D &connector->probed_modes)
+> +		base_preferred =3D
+> +			edid_fixup_preferred_max_vrefresh(connector,
+> +				list_entry(base_last_mode->next,
+> +					   struct drm_display_mode, head));
+> +
+>  	num_modes +=3D add_cvt_modes(connector, drm_edid);
+>  	num_modes +=3D add_standard_modes(connector, drm_edid);
+>  	num_modes +=3D add_established_modes(connector, drm_edid);
+>  	num_modes +=3D add_cea_modes(connector, drm_edid);
+>  	num_modes +=3D add_alternate_cea_modes(connector, drm_edid);
+> +
+> +	last_mode =3D connector->probed_modes.prev;
+>  	num_modes +=3D add_displayid_detailed_modes(connector, drm_edid);
+> +
+> +	/*
+> +	 * The DisplayID detailed timings are added after the CVT, standard,
+> +	 * established and CEA modes, which do not come from the panel's own
+> +	 * timing descriptors. Restrict the fixup to the modes added by
+> +	 * add_displayid_detailed_modes() so that a non-descriptor mode can
+> +	 * not be promoted to the preferred mode. If the base EDID block had
+> +	 * no preferred mode at all, the base block detailed timings were
+> +	 * never scanned either, so scan from the first descriptor mode
+> +	 * instead of leaving a valid higher refresh rate detailed timing
+> +	 * unpromoted.
+> +	 */
+> +	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH=
+_NATIVE) &&
+> +	    !list_empty(&connector->probed_modes) &&
+> +	    last_mode->next !=3D &connector->probed_modes)
+> +		edid_fixup_preferred_max_vrefresh(connector,
+> +			list_entry(base_preferred ? last_mode->next :
+> +				   base_last_mode->next,
+> +				   struct drm_display_mode, head));
+
+[Severity: Medium]
+When base_preferred is false, can this second
+edid_fixup_preferred_max_vrefresh() call promote a non-descriptor mode to
+DRM_MODE_TYPE_PREFERRED?
+
+Passing base_last_mode->next walks through the CVT, standard, established,
+CEA, and alternate CEA modes added between add_detailed_modes() and
+last_mode.  If DisplayID supplies a 59.94 Hz preferred timing, an
+intermediate 60.00 Hz alternate CEA mode can be promoted over panel timings.
+
+Recording the end of the add_detailed_modes() range and scanning the base
+detailed and DisplayID ranges separately would exclude the non-descriptor
+modes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8613e43fc3c2e4454ba=
+e0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google=
+.com?part=3D1
