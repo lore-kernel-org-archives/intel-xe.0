@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4ABA606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 20:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D0F606A334
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 20:29:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwrNX9Ty
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0PNdciq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8608C10E8A2;
-	Mon, 21 Dec 2026 20:28:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 66B0710EEA7;
+	Mon, 21 Dec 2026 20:29:33 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 51D4A10E8A2
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 20:28:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98C2110EEA9
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 20:29:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6AD6560E1D;
- Mon, 21 Dec 2026 20:28:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEDF1F000D9;
- Mon, 21 Dec 2026 20:28:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 1CC3F60E1D;
+ Mon, 21 Dec 2026 20:29:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B49B31F000D9;
+ Mon, 21 Dec 2026 20:29:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797884923;
- bh=xdZ6JtB0sdYvut9M+ndUvZre2ycx/mLLqjidwiRlGfw=;
+ s=k20260515; t=1797884965;
+ bh=wRY57/lTf/+uOLX/+EOOSSoq67zkYqBwhLJ9nbKR+Nc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=SwrNX9Tyg++sIRsxbHALlukqK/ACAIABaz7Gc7KlMi0OqjiXpeeJZuijiuwCfm/z5
- 0wcZMCnsifANy8SLmtiWxJoEAxUyoCSVBTxRnSnHbTLgTzDDl4uoi+MGUhgRt1q9AO
- JbnYuwND/NseiEYCcm+DJj6Uk3GWj8z+0rsoHhC07KPR9pZgKtW6cdbwDWoKLVun0M
- ECLS99ZiPDxzjv0qbw0GxF4G3XjZ3pNW8jlPBVs0A98G5a1iBjgN3KmJ1row5hn2DZ
- 2qK16p4DH3sY6u0mTZn6fbqCjp/oB+RHQICcjjv5nNKs+1mA7izrz6ZdAdVAp41dQf
- r3A4ms5tSiyjA==
-Message-ID: <sashiko-outbox-283248@kernel.org>
+ b=I0PNdciqR8eeu9fTX0JJHGZcjq+NDcNVwW8WGKWQeBwq6ov6gR4yAP0+CdTaLNlmc
+ jcOXRqE8LatxbhwYeqlLgoT3Nd5uR+DJiGtGXQea6+FTB442mcnH3sh0bVHrLYPdfY
+ UA9sXEmFjyKrnjXgdhz1o5EqL1uKoNRlV5g5AfegepsfsmHANjApJBLxrqr1dEzFWh
+ yHtaC3dIzz0iJciqc4bVy45SFG48Xt9U8nEyUYjyA7JHFR7YVtwdtv6+gzx2oPVI0d
+ 3M44g9G3Qzw5I589tiN0KbtB94Ps6lpd5FceFMo7eJZOLQaTlAAenQA/C2fkWZjVaN
+ T6Z2gN/GJdRtw==
+Message-ID: <sashiko-outbox-283252@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/13] drm/xe/guc: Add VF2PF_QUERY_BAD_PAGES relay
- action definitions
-To: "Lukasz Laguna" <lukasz.laguna@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261221201453.691515-4-lukasz.laguna@intel.com>
-References: <20261221201453.691515-1-lukasz.laguna@intel.com>
- <20261221201453.691515-4-lukasz.laguna@intel.com>
+Subject: Re: [PATCH 2/2] drm/xe/eu_stall: Don't clear the buffer address
+ when disabling EU stall
+To: "Umesh Nerlige Ramappa" <umesh.nerlige.ramappa@intel.com>,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261221191431.2636020-6-umesh.nerlige.ramappa@intel.com>
+References: <20261221191431.2636020-4-umesh.nerlige.ramappa@intel.com>
+ <20261221191431.2636020-6-umesh.nerlige.ramappa@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:28:42 +0000
+Date: Mon, 21 Dec 2026 20:29:25 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,67 +61,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/xe/guc: VF2PF_QUERY_BAD_PAGES uses unsafe positional
-  index pagination
+- [Medium] drm/xe/eu_stall: close() zeroes XEHPC_EUSTALL_BASE and unpins
+  BO without drain
 --
 
-commit 64c8856d96ea5cdab83711dc6f899d133de931b1
-Author: Lukasz Laguna <lukasz.laguna@intel.com>
+commit f8767184648211e533efef351fb1a55b8e8564f0
+Author: Harish Chegondi <harish.chegondi@intel.com>
 
-drm/xe/guc: Add VF2PF_QUERY_BAD_PAGES relay action definitions
+drm/xe/eu_stall: Don't clear the buffer address when disabling EU stall
 
-This commit adds the VF2PF_QUERY_BAD_PAGES relay action ABI definitions
-for VF/PF ABI version 1.1, allowing a VF to query bad LMEM pages within
-its provisioned range.
+This commit stops clearing the EU stall buffer base address in
+XEHPC_EUSTALL_BASE during disable and instead clears it during close(),
+moving runtime PM and forcewake acquisition to stream init and release
+to stream cleanup.
 
-> diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu=
-/drm/xe/abi/guc_relay_actions_abi.h
-> index 6c28346130817..add68a281ca5f 100644
-> --- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-> +++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-
-[ ... ]
-
-> @@ -174,6 +178,89 @@
-> +/**
-> + * DOC: VF2PF_QUERY_BAD_PAGES
+> diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_=
+stall.c
+> index c918fe3851c47..b687d0168e968 100644
+> --- a/drivers/gpu/drm/xe/xe_eu_stall.c
+> +++ b/drivers/gpu/drm/xe/xe_eu_stall.c
 
 [ ... ]
 
-> + * The VF driver may only initiate the query sequence and indicate in th=
-e @START
-> + * field the starting index of the next requested bad page from the list
-> + * maintained by the PF driver.
-> + *
-> + * In the response, the PF driver will return @COUNT bad page PFNs, one =
-per
-> + * dword, along with the number of entries that were not included (@REMA=
-INING).
-> + * If @REMAINING is non-zero, the VF driver shall send another request w=
-ith
-> + * @START advanced by the number of already received entries.
+> @@ -871,7 +875,7 @@ static int xe_eu_stall_disable_locked(struct xe_eu_st=
+all_data_stream *stream)
+> =20
+>  	stream->enabled =3D false;
+> =20
+> -	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
+> +	xe_gt_mcr_multicast_rmw(gt, XEHPC_EUSTALL_BASE, XEHPC_EUSTALL_BASE_ENAB=
+LE_SAMPLING, 0);
+> =20
+>  	cancel_delayed_work_sync(&stream->buf_poll_work);
+> =20
+> @@ -887,10 +891,21 @@ static int xe_eu_stall_disable_locked(struct xe_eu_=
+stall_data_stream *stream)
+>  			xe_gt_err(gt, "Timeout polling for EU stall disable ACK from firmware=
+\n");
+>  	}
+> =20
+> +	return ret;
+> +}
+> +
+> +static void xe_eu_stall_stream_cleanup(struct xe_eu_stall_data_stream *s=
+tream)
+> +{
+> +	struct xe_gt *gt =3D stream->gt;
+> +
+> +	xe_eu_stall_disable_locked(stream);
+> +	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
+> +
+>  	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+>  	xe_pm_runtime_put(gt_to_xe(gt));
+> =20
+> -	return ret;
+> +	xe_eu_stall_data_buf_destroy(stream);
+> +	xe_eu_stall_stream_free(stream);
+>  }
 
 [Severity: Medium]
-As reported by Upadhyay, Tejas on v3 [1], can positional @START index
-pagination skip bad pages if the PF bad-page list changes between
-requests?
+Can xe_eu_stall_stream_cleanup() still clear XEHPC_EUSTALL_BASE and unpin
+stream->bo while EU stall memory writes are in progress?
 
-Unlike VF2PF_QUERY_RUNTIME, the PF's mgr->offlined_pages list is dynamic:
-xe_ttm_vram_decay_gc_worker() asynchronously removes expired soft-offlined
-entries via list_del().  If an entry before @START decays between two
-paginated requests, subsequent entries shift down by one.
+xe_eu_stall_disable_locked() clears XEHPC_EUSTALL_BASE_ENABLE_SAMPLING
+and cancels buf_poll_work without draining in-flight hardware writes.
+When userspace closes an enabled fd directly, cleanup immediately zeroes
+XEHPC_EUSTALL_BASE and unpins stream->bo in xe_eu_stall_data_buf_destroy().
 
-The bad page formerly at @START is then silently skipped, even if it is a
-permanent hard-offlined page, leaving a faulty LMEM page unreserved in the
-VF allocator.  Because this header defines the cross-version VF/PF ABI,
-fixing the wire protocol after ABI 1.1 is frozen would be an ABI break.
-
-Should the ABI either define PF snapshot stability rules across pagination
-or replace @START with a stateless ascending PFN cursor?
-
-[1] https://lore.kernel.org/r/DM3PPF4C596432856354C41B8AC2AAED3CF81592@DM3P=
-PF4C5964328.namprd11.prod.outlook.com
+That leaves the same window where in-progress writes can error or hit
+unmapped and freed backing pages.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221201453.6915=
-15-1-lukasz.laguna@intel.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221191431.2636=
+020-4-umesh.nerlige.ramappa@intel.com?part=3D2
