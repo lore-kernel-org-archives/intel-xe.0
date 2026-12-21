@@ -2,55 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CEC606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 20:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEA0606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 20:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yxgokvbg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O4pUjtlm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D15810EE77;
-	Mon, 21 Dec 2026 20:16:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24D9210EE8F;
+	Mon, 21 Dec 2026 20:16:34 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6551D10EE77
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 20:16:22 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 749B910EE8F
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 20:16:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797884182; x=1829420182;
+ t=1797884185; x=1829420185;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=bQMbbjPeqPRzBEVYhfwDpkWp6L0bUUN736APgmhUCEU=;
- b=YxgokvbgwUKLIDfoYQOPnyEpjUbkznLkxGTHncbfQXFZeU1Ev24qq7/d
- nzp5KY93JNGstVOaRaCWvGxFvLYcHRLueHqHzMPasHIpqQoaaFbc2DDRB
- IcJn9Z7etc4wKgXsx7Q4HxqcAebElv7UDXyu3C+aIfUeilpNSRarvbjeL
- HCEO+f1ohKIjvtKHxjfq6A25LFZrSCxB7tIhBKznh51iOTZYkOJFCCfqu
- DyIHfWq/u6eLz1VHN7FP/IUd5Hq4h7/ipGfohTmh5GAzFDIQ2Bm3AQQJa
- PEvCTUhwtJuiPqi25UO0CQQ/dI6KASf4uXhcvM6yVlJacZZJkVVzYdwy2 A==;
-X-CSE-ConnectionGUID: vphcvjLaSyutMTCcYVU+Ig==
-X-CSE-MsgGUID: JKWc3pyuTKK4OHJj9lGVNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917292"
+ bh=QDs8moS2DdQututwlW4brLcu+Mif/ULMtoiXfYtsLTE=;
+ b=O4pUjtlmJ/eKZ5Sjr3GZaFLizzEd83rZMoUHLgJgJBgV4OzzPY/ym0vJ
+ TcHU7ts10kVIowoXonAj1wR/iO5NWU4DxBQAJSN1p1XMWzCGtemPbvrHz
+ t1/+auCICUMtvWEIkWXSbbQ5GhBq96bY8affLYvrSW+R5DX+mFsXc3Byy
+ ztzisnMeDgS01yqNApuKFO7JvDzw96wQbTB/fVV790HBSCktTjGMTeUdn
+ iB4PcWeUilCL7vqFfTCU4s3qkjj3/fFmIgWOyp20mu6uR3135qYVLBMRh
+ rD+WZJ93l85I/02fPzoQZJS8aw81oKOqXfQeQ8woinLLobgXx+wcws8PW Q==;
+X-CSE-ConnectionGUID: ht2hYhZ9SsqmggNXVSs/Gw==
+X-CSE-MsgGUID: UGLFYB+fRGOlUStOr9ZCjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917299"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6917292"
+   d="scan'208";a="6917299"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 12:16:22 -0800
-X-CSE-ConnectionGUID: A6h9GtqgQB6279FlbRst0w==
-X-CSE-MsgGUID: qdQKSNKrQ1afsTJU4sCIjA==
+ 21 Dec 2026 12:16:25 -0800
+X-CSE-ConnectionGUID: ra5k5GEFQqa+6vTC9UmCJg==
+X-CSE-MsgGUID: 7XesMlt+S42Vi2bIHwlt2Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18732299"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18732310"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 12:16:21 -0800
+ 21 Dec 2026 12:16:24 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: piotr.piorkowski@intel.com, tejas.upadhyay@intel.com,
  lukasz.laguna@intel.com
-Subject: [PATCH v4 07/13] drm/xe/guc: Stop the relay worker on device teardown
-Date: Mon, 21 Dec 2026 21:14:43 +0100
-Message-ID: <20261221201453.691515-8-lukasz.laguna@intel.com>
+Subject: [PATCH v4 08/13] drm/xe: Add helper to restore an offlined VRAM page
+Date: Mon, 21 Dec 2026 21:14:44 +0100
+Message-ID: <20261221201453.691515-9-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221201453.691515-1-lukasz.laguna@intel.com>
 References: <20261221201453.691515-1-lukasz.laguna@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,166 +70,169 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Incoming relay actions are handled by the relay worker, but nothing
-stops it during the device teardown. The worker runs on the SR-IOV
-workqueue, which is drained in fini_sriov(), one of the last drmm
-actions. A queued action may therefore be handled after resources used
-by the action handlers were already released, either by the devm
-actions tearing down the GuC, GT and VRAM, or by the drmm cleanup.
+An offlined VRAM page is released back to the allocator by the decay
+worker, once its soft-offline interval expires.
 
-So far this was not a problem in practice. On the PF, all VFs are
-disabled before the device teardown, so no new requests can arrive from
-them. On the VF, all incoming requests were rejected without touching
-any resources. This changes with the upcoming support for handling
-PF2VF_OFFLINE_PAGE on the VF, which reserves pages in the VRAM manager.
+On a VF, the decay of bad pages is driven by the PF, which tells the VF
+when a page shall be restored. Add a helper that releases the offlined
+page at a given address, or cancels its reservation if it's still
+pending. The page is restored even if it was permanently offlined, as
+the caller decides whether the page is eligible for restore.
 
-Add xe_guc_relay_disable(), which disables the worker and releases all
-pending incoming transactions, and call it for all GTs from a devm
-action registered in the SR-IOV late init, so it runs early in the
-device teardown, before any of those resources are released. The CT is
-still enabled at this point, so any new incoming actions are dropped.
+While at it, extract the release of offlined and queued pages to
+separate functions, so it can be reused by the decay worker, the
+teardown and the new helper.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
+Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
-v4: Handle also the devm-managed window (Piotr)
-    Explain in the commit message why it wasn't a problem so far
----
- drivers/gpu/drm/xe/xe_guc_relay.c       | 32 +++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_guc_relay.h       |  1 +
- drivers/gpu/drm/xe/xe_guc_relay_types.h |  3 +++
- drivers/gpu/drm/xe/xe_sriov.c           | 27 +++++++++++++++++----
- 4 files changed, 59 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 96 +++++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.h |  1 +
+ 2 files changed, 80 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
-index e528d95ba7fe..f12ce6573d99 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay.c
-+++ b/drivers/gpu/drm/xe/xe_guc_relay.c
-@@ -806,6 +806,33 @@ static void relays_worker_fn(struct work_struct *w)
- 		relay_kick_worker(relay);
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+index 0b442aaa6d04..0a4e151054eb 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+@@ -219,6 +219,29 @@ static void xe_ttm_vram_buddy_free(struct xe_ttm_vram_mgr *mgr,
+ 	mgr->visible_avail += used_visible;
  }
+ 
++static void xe_ttm_vram_release_offlined_page(struct xe_ttm_vram_mgr *mgr,
++					      struct xe_ttm_vram_offline_resource *pos)
++{
++	lockdep_assert_held(&mgr->lock);
++
++	list_del(&pos->offlined_link);
++	xe_ttm_vram_buddy_free(mgr, &pos->blocks, pos->used_visible_size);
++	--mgr->n_offlined_pages;
++	kfree(pos);
++}
++
++static void xe_ttm_vram_release_queued_page(struct xe_ttm_vram_mgr *mgr,
++					    struct xe_ttm_vram_offline_resource *pos)
++{
++	lockdep_assert_held(&mgr->lock);
++
++	list_del(&pos->queued_link);
++	/* queued entries have no buddy reservation yet */
++	xe_ttm_vram_buddy_free(mgr, &pos->blocks, 0);
++	--mgr->n_queued_pages;
++	kfree(pos);
++}
++
+ /*
+  * Retry pending page-offline reservations.
+  *
+@@ -399,13 +422,10 @@ static void xe_ttm_vram_decay_gc_worker(struct work_struct *work)
+ 			continue;
+ 		}
+ 
+-		list_del(&pos->offlined_link);
+-		xe_ttm_vram_buddy_free(mgr, &pos->blocks, pos->used_visible_size);
+-		--mgr->n_offlined_pages;
+ 		drm_info(&xe->drm,
+ 			 "decay: reinstated soft-offlined page 0x%llx\n",
+ 			 pos->addr);
+-		kfree(pos);
++		xe_ttm_vram_release_offlined_page(mgr, pos);
+ 	}
+ 
+ 	/* Nothing left to track; re-armed on demand when a new SOFT entry appears */
+@@ -455,19 +475,10 @@ static void xe_ttm_vram_free_bad_pages(struct xe_ttm_vram_mgr *mgr)
+ {
+ 	struct xe_ttm_vram_offline_resource *pos, *n;
+ 
+-	list_for_each_entry_safe(pos, n, &mgr->offlined_pages, offlined_link) {
+-		list_del(&pos->offlined_link);
+-		xe_ttm_vram_buddy_free(mgr, &pos->blocks, pos->used_visible_size);
+-		--mgr->n_offlined_pages;
+-		kfree(pos);
+-	}
+-	list_for_each_entry_safe(pos, n, &mgr->queued_pages, queued_link) {
+-		list_del(&pos->queued_link);
+-		/* queued entries have no buddy reservation yet */
+-		xe_ttm_vram_buddy_free(mgr, &pos->blocks, 0);
+-		--mgr->n_queued_pages;
+-		kfree(pos);
+-	}
++	list_for_each_entry_safe(pos, n, &mgr->offlined_pages, offlined_link)
++		xe_ttm_vram_release_offlined_page(mgr, pos);
++	list_for_each_entry_safe(pos, n, &mgr->queued_pages, queued_link)
++		xe_ttm_vram_release_queued_page(mgr, pos);
+ }
+ 
+ static void xe_ttm_vram_mgr_fini(struct drm_device *dev, void *arg)
+@@ -1113,6 +1124,57 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
+ }
+ EXPORT_SYMBOL(xe_ttm_vram_handle_addr_fault);
  
 +/**
-+ * xe_guc_relay_disable - Stop handling incoming relay actions
-+ * @relay: the &xe_guc_relay
++ * xe_ttm_vram_restore_page - Return an offlined VRAM page to the allocator
++ * @xe: pointer to parent device
++ * @addr: physical address of the page
 + *
-+ * Disable the relay worker, wait for it to finish, and release all pending
-+ * incoming transactions. The worker can't be kicked again, and any new
-+ * incoming actions are dropped.
++ * Release the page at @addr, previously offlined with
++ * xe_ttm_vram_handle_addr_fault(), so it can be allocated again. If the
++ * page reservation is still pending, it is cancelled. The page is
++ * restored even if it was permanently offlined; the caller is responsible
++ * for deciding whether the page is eligible for restore.
 + *
-+ * Must be called before releasing any resources used by the action handlers.
++ * Return: 0 on success, also if the page was not offlined, negative error
++ * code otherwise.
 + */
-+void xe_guc_relay_disable(struct xe_guc_relay *relay)
++int xe_ttm_vram_restore_page(struct xe_device *xe, u64 addr)
 +{
-+	struct relay_transaction *txn;
++	struct xe_ttm_vram_offline_resource *pos;
++	struct xe_ttm_vram_mgr *vram_mgr;
++	struct xe_vram_region *vr;
 +
-+	if (!relay_is_ready(relay))
-+		return;
++	if (WARN_ON_ONCE(!IS_ALIGNED(addr, PAGE_SIZE)))
++		return -EINVAL;
 +
-+	spin_lock(&relay->lock);
-+	relay->drop_incoming = true;
-+	spin_unlock(&relay->lock);
++	vr = xe_ttm_vram_addr_to_region(xe, addr);
++	if (IS_ERR_OR_NULL(vr))
++		return -ENXIO;
 +
-+	disable_work_sync(&relay->worker);
++	vram_mgr = &vr->ttm;
++	addr -= vr->dpa_base;
 +
-+	while ((txn = relay_dequeue_transaction(relay)))
-+		relay_release_transaction(relay, txn);
-+}
++	guard(mutex)(&vram_mgr->lock);
 +
- static int relay_queue_action_msg(struct xe_guc_relay *relay, u32 origin, u32 rid,
- 				  const u32 *msg, u32 len)
- {
-@@ -816,6 +843,11 @@ static int relay_queue_action_msg(struct xe_guc_relay *relay, u32 origin, u32 ri
- 		return PTR_ERR(txn);
- 
- 	spin_lock(&relay->lock);
-+	if (unlikely(relay->drop_incoming)) {
-+		spin_unlock(&relay->lock);
-+		relay_release_transaction(relay, txn);
-+		return 0;
++	list_for_each_entry(pos, &vram_mgr->offlined_pages, offlined_link) {
++		if (pos->addr == addr) {
++			xe_ttm_vram_release_offlined_page(vram_mgr, pos);
++			drm_dbg(&xe->drm, "Page at addr:0x%llx restored\n", addr);
++			return 0;
++		}
 +	}
- 	list_add_tail(&txn->link, &relay->incoming_actions);
- 	spin_unlock(&relay->lock);
- 
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay.h b/drivers/gpu/drm/xe/xe_guc_relay.h
-index 385429aa188a..f71a9b92db78 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay.h
-+++ b/drivers/gpu/drm/xe/xe_guc_relay.h
-@@ -12,6 +12,7 @@
- struct xe_guc_relay;
- 
- int xe_guc_relay_init(struct xe_guc_relay *relay);
-+void xe_guc_relay_disable(struct xe_guc_relay *relay);
- 
- int xe_guc_relay_send_to_pf(struct xe_guc_relay *relay,
- 			    const u32 *msg, u32 len, u32 *buf, u32 buf_size);
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay_types.h b/drivers/gpu/drm/xe/xe_guc_relay_types.h
-index b99a6686416b..b422a045a21f 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay_types.h
-+++ b/drivers/gpu/drm/xe/xe_guc_relay_types.h
-@@ -27,6 +27,9 @@ struct xe_guc_relay {
- 	/** @incoming_actions: list of incoming relay action messages to process. */
- 	struct list_head incoming_actions;
- 
-+	/** @drop_incoming: if set, incoming action messages are dropped instead of queued. */
-+	bool drop_incoming;
 +
- 	/** @pool: pool of the relay message buffers. */
- 	mempool_t pool;
- 
-diff --git a/drivers/gpu/drm/xe/xe_sriov.c b/drivers/gpu/drm/xe/xe_sriov.c
-index 51b683abdb4a..0745a2cae0f4 100644
---- a/drivers/gpu/drm/xe/xe_sriov.c
-+++ b/drivers/gpu/drm/xe/xe_sriov.c
-@@ -12,6 +12,7 @@
- #include "xe_assert.h"
- #include "xe_device.h"
- #include "xe_gt_sriov_vf.h"
-+#include "xe_guc_relay.h"
- #include "xe_mmio.h"
- #include "xe_sriov.h"
- #include "xe_sriov_pf.h"
-@@ -160,6 +161,16 @@ const char *xe_sriov_function_name(unsigned int n, char *buf, size_t size)
- 	return buf;
- }
- 
-+static void fini_relays(void *arg)
-+{
-+	struct xe_device *xe = arg;
-+	struct xe_gt *gt;
-+	unsigned int id;
++	list_for_each_entry(pos, &vram_mgr->queued_pages, queued_link) {
++		if (pos->addr == addr) {
++			xe_ttm_vram_release_queued_page(vram_mgr, pos);
++			drm_dbg(&xe->drm, "Page at addr:0x%llx pending offline cancelled\n", addr);
++			return 0;
++		}
++	}
 +
-+	for_each_gt(gt, xe, id)
-+		xe_guc_relay_disable(&gt->uc.guc.relay);
++	return 0;
 +}
 +
  /**
-  * xe_sriov_init_late() - SR-IOV late initialization functions.
-  * @xe: the &xe_device to initialize
-@@ -168,12 +179,20 @@ const char *xe_sriov_function_name(unsigned int n, char *buf, size_t size)
-  */
- int xe_sriov_init_late(struct xe_device *xe)
- {
-+	int err;
-+
-+	if (!IS_SRIOV(xe))
-+		return 0;
-+
- 	if (IS_SRIOV_PF(xe))
--		return xe_sriov_pf_init_late(xe);
--	if (IS_SRIOV_VF(xe))
--		return xe_sriov_vf_init_late(xe);
-+		err = xe_sriov_pf_init_late(xe);
-+	else
-+		err = xe_sriov_vf_init_late(xe);
-+	if (err)
-+		return err;
+  * xe_ttm_vram_inject_fault - Inject a VRAM page fault for testing
+  * @xe: xe device instance
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+index 0e3081df0e7e..f78261c07d64 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+@@ -33,6 +33,7 @@ u64 xe_ttm_vram_get_cpu_visible_size(struct ttm_resource_manager *man);
+ void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
+ 			  u64 *used, u64 *used_visible);
+ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent);
++int xe_ttm_vram_restore_page(struct xe_device *xe, u64 addr);
+ int xe_ttm_vram_inject_fault(struct xe_device *xe);
+ int xe_ttm_vram_get_retired_pages(struct xe_device *xe, struct drm_ras_retired_pages *list);
  
--	return 0;
-+	/* Stop handling incoming relay actions before the GuC and GT teardown */
-+	return devm_add_action_or_reset(xe->drm.dev, fini_relays, xe);
- }
- 
- /**
 -- 
 2.43.0
 
