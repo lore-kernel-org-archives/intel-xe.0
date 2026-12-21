@@ -2,52 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B48606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 03:47:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DDE606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 05:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KtPytrL3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jOXMpISM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E112510E187;
-	Mon, 21 Dec 2026 03:47:01 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE00A10E187
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 03:46:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC88F10E046;
+	Mon, 21 Dec 2026 05:00:26 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A4B610E00A
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 05:00:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797824816; x=1829360816;
- h=date:from:to:cc:subject:message-id;
- bh=UblpQySx+pVVW9eww5sv9Mif8Rb3TGStej8YfO+bjvw=;
- b=KtPytrL3odUEkBDkteQUUUZwMmdXGr11hlirGJHUE4yYAuVAjjj4zTzr
- KQx2m/eh6+x/jEuv527oVKdTFsvFOaKolSqCA0UBUppzyVDGCJTv8NTWb
- iO/dQ3Qi55SGMcPKb/1OA/hbggbyh/ZGB1yy8/9ayjszkW3SpVChfO8wX
- ZElQIhX5/F8UvdJl6cpxRLMVKzxdKtTXV6H5eadkG9pld5FBnRzgfRj5K
- nS/vnF4ugyeApCC2xIAEzX6WkM81cNagRKWGMY+F9qvOk/9AzQUUwH4l4
- znuJifKOiqeCqZPmFkCJiXl6gUqz5upsRLFQGFLQ7zUlmQR9NaXLMIxWl Q==;
-X-CSE-ConnectionGUID: EnD7MOZCSbSTF//+qcAD2g==
-X-CSE-MsgGUID: hsGZdqMrQeu0qt7R5SetXA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="209277"
+ t=1797829221; x=1829365221;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=Knn0lguaxPNctx9ZOY95U5j1y7jhPOlXBf5LaH9z+K0=;
+ b=jOXMpISMWMSu+0ka80S6pTISA7pVJXO2oANRFKP/xVSg7AOS7byRG4Ch
+ WWNvn5NwBX8bQkiVauEM0dh4LohAWovv+nelgCEEqqXhPSNGtapNPMSiv
+ yIjbuzzbyCv65yZyH/h1QlJukfqBfjV6P5VOtAbp9tzpziwqeyglMej9U
+ CFMk9mnaFpqdkKMQPzjmDWt3+5Xmsf+s/PLRWkRFYahYTMhfdILQesObZ
+ G5MfY7f+zuJ0ZxdrGazqlQZ748rUBGgyBY2cRIce4iXs1+qnUiaQhaBet
+ oZOUl7zSFES7PdMrWXffvz36E7wJNaGxSLxJ5o8nwMrroZs96hCN85gGH w==;
+X-CSE-ConnectionGUID: LnhnmQMTSE6Kzkr+gE2t4w==
+X-CSE-MsgGUID: eXKb+5+GSliKFi23TLL1Rw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6909289"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="209277"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 19:46:55 -0800
-X-CSE-ConnectionGUID: 0Er1Yba2RPud3dSy8RRkXQ==
-X-CSE-MsgGUID: XQ2HQp7bTbGG96a0wU4b4w==
+   d="scan'208";a="6909289"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 20 Dec 2026 21:00:20 -0800
+X-CSE-ConnectionGUID: 9AAYVvzKQz6hL94vtdO3XQ==
+X-CSE-MsgGUID: lIii3td3TMWCa9iyiwhSGg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; d="scan'208";a="18661953"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
- by fmviesa005.fm.intel.com with ESMTP; 20 Dec 2026 19:46:54 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xfUMN-000000001J9-0AUd;
- Mon, 21 Dec 2026 03:46:51 +0000
-Date: Mon, 21 Dec 2026 11:46:29 +0800
-From: kernel test robot <lkp@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Subject: [drm-xe:drm-xe-next] BUILD SUCCESS
- 7a89d49b66e199a4d7dce01f020c37ec93647c09
-Message-ID: <20261221114629.qha9VuIP-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; d="scan'208";a="18512371"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 20 Dec 2026 21:00:20 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 20 Dec 2026 21:00:19 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Sun, 20 Dec 2026 21:00:19 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.23) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 20 Dec 2026 21:00:19 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=byWgNfN7/Iktjd9HJfBDQSjAtzj1O+lw212WFYYPemTyROkftPXHb5527kuRbKhq52r5a2J6AJAu++wzv/xY+m98C0dambYNlskcqA/3iy10fyg0HJ6zMkf7nECmg4Q/IFjZ7GYgEvukSTAfNn0xdSa/D40uZ78PZYx+D7SI/QL1LRqltOq0BU4+gQYF7yxaiLGX7ewtM+2udCWvtOvUyTHdRgnmPcFtjhIqeH4LedNYYgFgAyUMU8w8C/B1xdApX7wIblvdnDKOofUmkh8HgCQ+x5QdGoh5wBhUt/5udOEFpVZ70LC8wTzegZxOrU27086ylX10eCjOQ/d/pLdPVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Knn0lguaxPNctx9ZOY95U5j1y7jhPOlXBf5LaH9z+K0=;
+ b=G556HYTfTGEKYLT1knhXtpPH6pbtwI9jUMTMXBW8rakb9r8SuiriFTOhoI88gGqn1MfTWa8BCZwloKLI4cCfvHMQZi56ImXlGtDjZeFI06+Xxz3q8JEg0Se5dXVfG7xCiSCRld7zv3dL7OPC6Gg6UNo6z+pW5pA5/IEKacLGGLYuIaOBWYajHFA/MuvFVuufCWLJSrZxMahb5TSbyQ8dI39L+o8zdt4e6tTmxsjs6/qWTTsRWS11oOF81BXtfZpt81eVC+D+aHKA/Zo4FylLrJef+TTeBoIiZhQyXORvzJk7QAGhfObOfip69GYZnWvd6IJylMaavWPN3hGsfCeeuw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA0PR11MB7955.namprd11.prod.outlook.com (2603:10b6:208:3dd::6)
+ by SJ5PPF0D0CDCDB9.namprd11.prod.outlook.com
+ (2603:10b6:a0f:fc02::80a) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 05:00:15 +0000
+Received: from IA0PR11MB7955.namprd11.prod.outlook.com
+ ([fe80::6021:79ca:45d2:ae46]) by IA0PR11MB7955.namprd11.prod.outlook.com
+ ([fe80::6021:79ca:45d2:ae46%3]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
+ 05:00:14 +0000
+Message-ID: <e0278dd3-738b-415d-b136-187b8ef0fb89@intel.com>
+Date: Mon, 21 Dec 2026 10:30:07 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/xe/ras: Use firmware RAS config to downgrade USP
+ AER uncorrectable internal error
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261216064452.2313944-2-riana.tauro@intel.com>
+ <sashiko-outbox-272350@kernel.org>
+Content-Language: en-US
+From: "Tauro, Riana" <riana.tauro@intel.com>
+In-Reply-To: <sashiko-outbox-272350@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0283.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:221::16) To IA0PR11MB7955.namprd11.prod.outlook.com
+ (2603:10b6:208:3dd::6)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR11MB7955:EE_|SJ5PPF0D0CDCDB9:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6b3879c9-7efc-4dc1-2156-08df5f1f4c7f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|4143699003|5023799004|6133799003|22082099003|18002099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: WnL7lv15oNs6LDeLpEr+EOG3vDZejyqYFxVOwO7MvFLJFKKOrRiMSkPZh0Z37T2NNVFcVVmSmPiM18zg/qxH3xry/kHy9odS6j4lW/otjn6RiHVYShL8jhNYvy+H0v5xIOrzGqTn8X4WNvyf1D8RcnCU1vjazKR/vR2ixVE9OJccAYz9cQlyBEAcOA1MTaNlWj7jKuIBP0yCLUNRboqMyIosaz5TXCjZ/2NluFdTlC9PZ3bQIO0ggV8gRA1NWak2fzrzdDdmn48Bz+XU5nQIof9fVsJPrl1VGV0DiVRjyiMYpEwFbuH7WOsVLAqgVStQ4owQczyoHReoJqDoFuZ+DOQ7kghxM23VESUUONl4CWj+k9keZGYBVaNASC1NnlcFOjHmdq9KeyLwGYFA0A7cteZT5sXGpn0qdzgAf6zETrkrmgvGzEL4Ex3EFulBiddtLA2CJwlnOMGCZdXYoKCGS3PxUmLBVhI5e1xB/R+cp6pVWWUW8HW+YGPD8Tvyrp3J8vNaNuPyBzjoSq9gULd91vkn8/+qrENkiCkrEVuiWIvhPWciu8maKbJVhyAxXZ3bOTViph88E83xmYgmOLqVbf8D8EXU0iBySL9EBXZR1y90Uz55ugpavfZ2wJ3pr8vV
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA0PR11MB7955.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(5023799004)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Qzl1TWs3bDdBR0hRTXhLMW9YNXZ5ZTUwVWltZUltc2ZoRmxZRjNES0JXMW5M?=
+ =?utf-8?B?aEdoOEJMMW9id0lRNmtnM3MwM1VhU0dkN001V216cWhyeTdaQmJJN1ErRklG?=
+ =?utf-8?B?WmRZMXhhaHBMcjl5Um1wNzI4TDhQbllQc3AwenhsbVBvYmpwN3BoNXR6MCts?=
+ =?utf-8?B?bzJGaEpRaE1tbW90ZkRLZG5RTlIwM25jSEc1UWhuMHBpRkJFTnZ0WDNZOHAw?=
+ =?utf-8?B?S2NjdUVmSkpsZGtMWHg1dWVINjdJcjhjVmF1Sm1IZ1dtSXEwa0FuYnRCM2tj?=
+ =?utf-8?B?cHl1UkJzcW9Hdlh2S0V0QjBZdSswNmEzMHRZdUNCT1NWZ3FZUHFBUEwrcTJC?=
+ =?utf-8?B?bmpVVVhWM2U2SHlYT09Pc253Q3hyV3dTcjdtbTZkbC9XeEJMVGdQaUxqeEZm?=
+ =?utf-8?B?YXIwRmFIa0dHVGNyUHJzbmJNcXc4OS9EU2FHZjVCTVV2QzBoczZyWkpzTVVv?=
+ =?utf-8?B?ckZMWW1WSFpnL0FCelZ1VG5iV2k1bVBLZmxDdXd2Q01WcmN0czBhWFRwRmZM?=
+ =?utf-8?B?QjZTSStmaUg1SEZ0K25nM1B6T1lBa09CVnV4bERNRDF0NkNCWUhrT0cyOXlr?=
+ =?utf-8?B?a1NDZGVHR0IvcStiRDFFbE1qQkp0U0R1MHBqdGhOMnYrbEpDbS9FWnJiZkRI?=
+ =?utf-8?B?WTdNMUpVUWduVnluRzA1V1RsVU9uZm5ZVkVUMDFibUt4NHErVDhEM1Fsa0lQ?=
+ =?utf-8?B?K0xmSWxuc2dDM2ZBTUpLVndWNEFyZG1RR0srb1psKzJSalpSRTVQSW9sc0xJ?=
+ =?utf-8?B?Qk5oeFpwSEY4UjR3ODVpVk1kb2dtbHc0RVlKRHJjN2RHb1lRVU9NM1ZGRTZy?=
+ =?utf-8?B?Wk1XbjBmc2lKcGJJZU4wMEc2Mm1ta1hEQThtTmlVZ1ZIeThqOXZCSFNRT3lY?=
+ =?utf-8?B?bzljdDNjWktTZ3B6cXgraG1IRWtxbzcyWkJvOGJvSEVvZDBLYjdwNE9uZUtD?=
+ =?utf-8?B?STM2WG5jeTlKWmtIb0c5ZGFFOWFVa3NtcEJwTHQzV2JzSnlsS3lUMVJ1MHA4?=
+ =?utf-8?B?eDNhWVpFcGJsb0s5eU5JNDlGT2xiSktCRTQrVDZBTDJFa2cxSXhKdEVvbGZ1?=
+ =?utf-8?B?SWpqcDg4M2thR0xCZDBJdnliamtqNE0zblhINnpoUDVSTUpXNnd3MzRkcGFs?=
+ =?utf-8?B?Q0ZjYkpHd2hUMmNuV3NXYXAvYnF5VXRkN04rMFEwVkcwN0xEL3VqRkc5UkN6?=
+ =?utf-8?B?OUxiVGdJTUtLMHp2aC9uelF4QjNyVTh6d2Fwd0VKVDdGQnV2dGlqUjV2ekpV?=
+ =?utf-8?B?K05yL0JjMXR6SjNibUFLODhJUndpZU9YQ3JqQW1PdmxLTFhHTUlPOHNGUmEw?=
+ =?utf-8?B?VFpUN0lVTzk5MVZDZEJlV2tFbjlHS1lmZmJHaWpxRHZLT3FacVZjMnlpc0dD?=
+ =?utf-8?B?NzV2UXdIVHZxODI5cjh5U09icjN6bGpqSVJ6eEpjRVFINFM2OVRMNU5GYjd5?=
+ =?utf-8?B?eHZ5aWl4cXdTWlRjcXUydTlRRHlLTjQwVkNZNDloM2ZDaXJza3lXWDk4MTdS?=
+ =?utf-8?B?ZEJCZzdxbFR4aFJwNEk4R0doZjlLVXc5M2M5b09xWTRPSUFib095Y2FZbzQw?=
+ =?utf-8?B?bzlRbWV2YUhXNStrOWRKL0MyR2sreEFmVWtBeVpJTXFBRnpYcFExVFl4SXBO?=
+ =?utf-8?B?V01jazBiK0dydlRLbU50dHplYk80TnVSWlN5RnNzZ1U3M2FwQ0ZuU3lFeWlp?=
+ =?utf-8?B?bVdQVHZTdTg2VnBBS1d2clpOekhaZkJ5OEdxQjEwckM3TVNzVE5HMjFnNDFB?=
+ =?utf-8?B?d0F6RTRrdGRBdDE1bHVOMVA1RWpWVkhTdTNVcjF1djQrTUlxRy8rMjFUR3da?=
+ =?utf-8?B?OEtNSk5kTDA3Q0VaUVFIeHR3WTROcXlqRW95WXBnOFF2MnFyYkRCK2lpRnlD?=
+ =?utf-8?B?azNjYlcrZFZqQmtxUzFabzBUNitUKzJ2NVdOVDVIWXlZOXJTdXVGOE1sT0VT?=
+ =?utf-8?B?MWlyNVk2RWUvQXZKcFphWFQxQkRJTDA0dEtrNXQ5bmpxTWd2Y2g1dkQxd3ln?=
+ =?utf-8?B?c1JYM3UyWHJ5cG9zN0RhZjhCclZONEdGQ2NCWHh4eUQ3TjhFbmp6Q0ppS01t?=
+ =?utf-8?B?S3FXaW54MG5jdWpjbjFhZHRzd3NMOUI4VmEwMXNWdDFtZlhxb05BOUFFQUZo?=
+ =?utf-8?B?Vzk1Z09JbTROY1R3MUlwNHJkWmdHaWhDWUwzcGpGTWwzSGNrRCtlRTFXSldU?=
+ =?utf-8?B?bTNFd3JqaDZtczk4cnVVbGVNS3RFVnhtZlY1Q1FkU0tUeStGMjV3T2lXN2xV?=
+ =?utf-8?B?a0E5M2NzZndWRlNzS1pydTcva2VSVUlXK0ZXL3cwVmZGc21ueFlyZC9ncVFI?=
+ =?utf-8?B?cDZjWm52YVZ5bHp1MmVSVlR0eWNwczdtTFRmUWN1TkQ4blhNbytWZz09?=
+X-Exchange-RoutingPolicyChecked: X9/az2qBmnkZa6d62rZRILA/g/qGbkNJ01SSj1jmpb5bN7+DWDQdxtYB1ufg6osrzACVbdQjxO4y1tNZcyz2bEONUUaRzeHdVmC3A7AjLeJR3fghlGEnrKGzMwLbCyO30KdWQKYdEFEBx/L0ano56QmPkW52j0APCRNS6K+t+T4/jXDu4ss6OZlxj8jl5xW9QwL5wCrBZlP6KS03B9r0PpLNRdD85pHHvtBiuErrhqWYMimGFRY3tJwzy3PGdGkeVFsy1SNCJnBX4cJ+teo+HGSFu65WG2lW8GpQcr7OEdUm5RZStfxZPcpVCZ7Fg13WtGZXMEujlWd10Z/ZC9Gm+A==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6b3879c9-7efc-4dc1-2156-08df5f1f4c7f
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB7955.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 05:00:14.5792 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 85o+0+ImQxL1Si9ttbA5nvaQkiB8/YtGEa75cMezKiHPssXFsNb2rzqrFjxh53FRNCIzRfRAKro0o+FXGkRzwA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF0D0CDCDB9
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,340 +163,142 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-tree/branch: https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
-branch HEAD: 7a89d49b66e199a4d7dce01f020c37ec93647c09  drm/xe: Don't add fences to the BO of a never bound VMA on unbind
 
-elapsed time: 3002m
+On 16-12-2026 12:30, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] drm/xe/ras: dropping direct USP AER setup breaks older
+>    firmware
+> - [Medium] drm/xe/ras: ras_usp_aer_init() skips FW config when USP is
+>    hidden
+> - [Medium] drm/xe/ras: removing pci_save_state(usp) leaves saved AER
+>    state stale
+> - [Medium] drm/xe: firmware USP AER config not re-applied after D3cold
+>    or S3/S4 resume
+> --
+>
+> commit 6766cc7b67f8382932b87f9311a6019833c43700
+> Author: Riana Tauro <riana.tauro@intel.com>
+>
+> drm/xe/ras: Use firmware RAS config to downgrade USP AER uncorrectable internal error
+>
+> This commit adds support for the firmware RAS configuration mailbox
+> command and switches ras_usp_aer_init() from writing USP AER registers
+> directly to requesting the downgrade and unmask through firmware.
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+>> index a5c9879ad9c49..2ffb6c109dbde 100644
+>> --- a/drivers/gpu/drm/xe/xe_ras.c
+>> +++ b/drivers/gpu/drm/xe/xe_ras.c
+>> @@ -496,49 +496,78 @@ static void get_offline_list(struct xe_device *xe)
+> [ ... ]
+>>   static void ras_usp_aer_init(struct xe_device *xe)
+>>   {
+>>   	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
+>> +	enum xe_ras_config config;
+>>   	struct pci_dev *usp;
+>> -	u16 aer_cap;
+>> -	u32 status;
+>> +	int ret;
+>>   
+>>   	usp = xe_pci_get_usp_dev(pdev);
+>>   	if (!usp)
+>>   		return;
+> [Severity: Medium]
+> Should ras_usp_aer_init() still return early when xe_pci_get_usp_dev()
+> returns NULL?
+>
+> With register programming moved to firmware via ras_config(), usp is only
+> used for the trailing dev_dbg().  In VFIO PF passthrough topologies where
+> the GPU endpoint is exposed without the card's internal PCIe switch ports,
+> has_sysctrl remains enabled (only IS_SRIOV_VF() clears it), so this check
+> skips the firmware command and leaves USP AER uncorrectable internal errors
+> fatal and masked even though firmware can configure the USP directly.  If
+> two unrelated virtual bridges sit above pdev, dev_dbg(&usp->dev, ...) also
+> logs against the wrong device instead of using xe_dbg(xe, ...).
 
-configs tested: 313
-configs skipped: 2
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+This is being handled in patch 
+https://lore.kernel.org/intel-xe/20261203174452.1398280-6-soham.purkait@intel.com/
 
-tested configs:
-alpha                    allyesconfig    gcc-14
-alpha                       defconfig    clang-22
-alpha        randconfig-2000-20261219    gcc-13.5.0
-alpha        randconfig-2001-20261219    gcc-13.5.0
-alpha        randconfig-2200-20261219    gcc-13.5.0 smatch
-alpha       randconfig-r2103-20261219    clang-24   cocci
-alpha       randconfig-r2108-20261219    gcc-13.5.0 cocci
-arc                      allmodconfig    clang-24
-arc                      allyesconfig    clang-24
-arc                         defconfig    clang-22
-arc          randconfig-2000-20261219    gcc-13.5.0
-arc          randconfig-2001-20261219    gcc-13.5.0
-arc          randconfig-2002-20261219    gcc-13.5.0
-arc          randconfig-2003-20261219    gcc-13.5.0
-arc          randconfig-2004-20261219    gcc-13.5.0
-arc          randconfig-2005-20261219    gcc-13.5.0
-arc          randconfig-2006-20261219    gcc-8.5.0
-arc          randconfig-2007-20261219    gcc-8.5.0
-arc          randconfig-2200-20261219    gcc-13.5.0 smatch
-arc         randconfig-r2303-20261219    gcc-8.5.0  sparse
-arc         randconfig-r2306-20261219    gcc-14     sparse
-arc         randconfig-r2309-20261219    gcc-8.5.0  sparse
-arc                vdk_hs38_defconfig    gcc-16.2.0
-arm                      allyesconfig    clang-24
-arm                         defconfig    clang-22
-arm                multi_v7_defconfig    gcc-16.2.0
-arm          randconfig-2000-20261219    gcc-16.2.0
-arm          randconfig-2001-20261219    gcc-16.2.0
-arm          randconfig-2002-20261219    gcc-16.2.0
-arm          randconfig-2003-20261219    gcc-8.5.0
-arm          randconfig-2004-20261219    gcc-8.5.0
-arm          randconfig-2005-20261219    gcc-8.5.0
-arm          randconfig-2006-20261219    gcc-8.5.0
-arm          randconfig-2200-20261219    gcc-15.3.0 smatch
-arm         randconfig-r2106-20261219    gcc-13.5.0 cocci
-arm                vexpress_defconfig    gcc-16.2.0
-arm                 wpcm450_defconfig    gcc-16.2.0
-arm64                    allmodconfig    clang-24
-arm64                       defconfig    clang-22
-arm64        randconfig-2000-20261219    gcc-16.2.0
-arm64        randconfig-2001-20261219    gcc-16.2.0
-arm64        randconfig-2002-20261219    gcc-16.2.0
-arm64        randconfig-2003-20261219    gcc-9.5.0
-arm64        randconfig-2004-20261219    gcc-9.5.0
-arm64        randconfig-2005-20261219    gcc-9.5.0
-arm64        randconfig-2006-20261219    gcc-9.5.0
-arm64        randconfig-2200-20261219    clang-17   smatch
-arm64       randconfig-r2102-20261219    clang-24   cocci
-arm64       randconfig-r2109-20261219    gcc-13.5.0 cocci
-arm64       randconfig-r2111-20261219    gcc-13.5.0 cocci
-arm64       randconfig-r2301-20261219    gcc-8.5.0  sparse
-csky                     allmodconfig    gcc-16.2.0
-csky                        defconfig    clang-22
-csky         randconfig-2000-20261219    gcc-15.3.0
-csky         randconfig-2001-20261219    gcc-15.3.0
-csky         randconfig-2002-20261219    gcc-9.5.0
-csky         randconfig-2003-20261219    gcc-9.5.0
-csky         randconfig-2200-20261219    gcc-13.5.0 smatch
-csky        randconfig-r2105-20261219    clang-24   cocci
-csky        randconfig-r2305-20261219    gcc-8.5.0  sparse
-hexagon                  alldefconfig    gcc-16.2.0
-hexagon                  allmodconfig    gcc-14
-hexagon                     defconfig    clang-22
-hexagon      randconfig-2000-20261219    gcc-15.3.0
-hexagon      randconfig-2001-20261219    gcc-15.3.0
-hexagon      randconfig-2002-20261219    gcc-8.5.0
-hexagon      randconfig-2003-20261219    gcc-8.5.0
-hexagon      randconfig-2200-20261219    clang-23   smatch
-hexagon     randconfig-r2101-20261219    clang-24   cocci
-hexagon     randconfig-r2300-20261219    gcc-8.5.0  sparse
-i386                     allmodconfig    gcc-14
-i386                     allyesconfig    gcc-14
-i386                        defconfig    clang-22
-i386         randconfig-1000-20261219    gcc-12
-i386         randconfig-1001-20261219    gcc-12
-i386         randconfig-1002-20261219    gcc-12
-i386         randconfig-1003-20261219    gcc-12
-i386         randconfig-2000-20261219    gcc-14
-i386         randconfig-2001-20261219    gcc-14
-i386         randconfig-2002-20261219    gcc-14
-i386         randconfig-2003-20261219    gcc-14
-i386         randconfig-2004-20261219    gcc-14
-i386         randconfig-2005-20261219    gcc-14
-i386         randconfig-2006-20261219    clang-23
-i386         randconfig-2007-20261219    clang-23
-i386         randconfig-2008-20261219    clang-23
-i386         randconfig-2009-20261219    clang-23
-i386         randconfig-2010-20261219    clang-23
-i386         randconfig-2011-20261219    clang-23
-i386         randconfig-2012-20261219    clang-23
-i386         randconfig-2100-20261219    gcc-14     cocci
-i386         randconfig-2101-20261219    gcc-14     cocci
-i386         randconfig-2102-20261219    gcc-14     cocci
-i386         randconfig-2103-20261219    gcc-14     cocci
-i386         randconfig-2104-20261219    gcc-14     cocci
-i386         randconfig-2105-20261219    gcc-14     cocci
-i386         randconfig-2200-20261219    clang-23   smatch
-i386         randconfig-2300-20261219    gcc-14     sparse
-i386         randconfig-2301-20261219    gcc-14     sparse
-i386         randconfig-2302-20261219    gcc-14     sparse
-i386        randconfig-r2110-20261219    gcc-14.4.0 cocci
-i386        randconfig-r2306-20261219    gcc-8.5.0  sparse
-loongarch                allmodconfig    clang-24
-loongarch                   defconfig    gcc-16.2.0
-loongarch    randconfig-2000-20261219    gcc-15.3.0
-loongarch    randconfig-2001-20261219    gcc-15.3.0
-loongarch    randconfig-2002-20261219    gcc-8.5.0
-loongarch    randconfig-2003-20261219    gcc-8.5.0
-loongarch    randconfig-2200-20261219    clang-21   smatch
-loongarch   randconfig-r2303-20261219    gcc-13.5.0 sparse
-loongarch   randconfig-r2311-20261219    gcc-8.5.0  sparse
-m68k                     allmodconfig    gcc-16.2.0
-m68k                     allyesconfig    clang-24
-m68k                        defconfig    gcc-16.2.0
-m68k               m5275evb_defconfig    gcc-16.2.0
-m68k         randconfig-2000-20261219    gcc-13.5.0
-m68k         randconfig-2001-20261219    gcc-13.5.0
-m68k         randconfig-2200-20261219    gcc-16.2.0 smatch
-m68k        randconfig-r2100-20261219    clang-24   cocci
-microblaze               allyesconfig    gcc-16.2.0
-microblaze                  defconfig    gcc-16.2.0
-microblaze   randconfig-2000-20261219    gcc-13.5.0
-microblaze   randconfig-2001-20261219    gcc-13.5.0
-microblaze   randconfig-2200-20261219    gcc-9.5.0  smatch
-microblaze  randconfig-r2106-20261219    gcc-14.4.0 cocci
-microblaze  randconfig-r2109-20261219    gcc-14.4.0 cocci
-microblaze  randconfig-r2308-20261219    gcc-8.5.0  sparse
-mips                     allmodconfig    gcc-16.2.0
-mips                     allyesconfig    gcc-16.2.0
-mips                   ip22_defconfig    gcc-16.2.0
-mips        malta_qemu_32r6_defconfig    gcc-16.2.0
-mips              pic32mzda_defconfig    gcc-16.2.0
-mips         randconfig-2000-20261219    gcc-11.5.0
-mips         randconfig-2001-20261219    gcc-11.5.0
-mips         randconfig-2002-20261219    gcc-11.5.0
-mips         randconfig-2200-20261219    gcc-8.5.0  smatch
-mips        randconfig-r2102-20261219    clang-24   cocci
-mips        randconfig-r2104-20261219    clang-24   cocci
-mips        randconfig-r2111-20261219    gcc-14.4.0 cocci
-mips        randconfig-r2304-20261219    gcc-13.5.0 sparse
-mips        randconfig-r2311-20261219    gcc-14     sparse
-nios2                    allmodconfig    gcc-16.2.0
-nios2                     allnoconfig    gcc-16.2.0
-nios2                       defconfig    gcc-16.2.0
-nios2        randconfig-2000-20261219    gcc-15.3.0
-nios2        randconfig-2001-20261219    gcc-15.3.0
-nios2        randconfig-2002-20261219    gcc-8.5.0
-nios2        randconfig-2003-20261219    gcc-8.5.0
-nios2        randconfig-2200-20261219    gcc-8.5.0  smatch
-nios2       randconfig-r2107-20261219    gcc-13.5.0 cocci
-nios2       randconfig-r2301-20261219    gcc-13.5.0 sparse
-nios2       randconfig-r2307-20261219    gcc-14     sparse
-openrisc                 allmodconfig    gcc-16.2.0
-openrisc                  allnoconfig    gcc-16.2.0
-openrisc                    defconfig    gcc-16.2.0
-openrisc     randconfig-2000-20261219    gcc-11.5.0
-openrisc     randconfig-2001-20261219    gcc-11.5.0
-openrisc     randconfig-2002-20261219    gcc-11.5.0
-openrisc     randconfig-2200-20261219    gcc-16.2.0 smatch
-parisc                   allmodconfig    gcc-16.2.0
-parisc                    allnoconfig    gcc-16.2.0
-parisc                   allyesconfig    clang-24
-parisc                      defconfig    gcc-16.2.0
-parisc       randconfig-2000-20261219    gcc-15.3.0
-parisc       randconfig-2001-20261219    gcc-15.3.0
-parisc       randconfig-2002-20261219    clang-23
-parisc       randconfig-2003-20261219    clang-23
-parisc       randconfig-2200-20261219    gcc-15.3.0 smatch
-parisc64                    defconfig    gcc-16.2.0
-powerpc            adder875_defconfig    gcc-16.2.0
-powerpc                  allmodconfig    gcc-16.2.0
-powerpc                   allnoconfig    gcc-16.2.0
-powerpc            ge_imp3a_defconfig    gcc-16.2.0
-powerpc      randconfig-2000-20261219    clang-24
-powerpc      randconfig-2001-20261219    clang-24
-powerpc      randconfig-2002-20261219    clang-24
-powerpc      randconfig-2003-20261219    clang-23
-powerpc      randconfig-2004-20261219    clang-23
-powerpc      randconfig-2200-20261219    clang-23   smatch
-powerpc     randconfig-r2307-20261219    gcc-8.5.0  sparse
-powerpc             tqm8541_defconfig    gcc-16.2.0
-powerpc64    randconfig-2000-20261219    clang-24
-powerpc64    randconfig-2001-20261219    clang-24
-powerpc64    randconfig-2002-20261219    clang-24
-powerpc64    randconfig-2003-20261219    clang-23
-powerpc64    randconfig-2004-20261219    clang-23
-powerpc64    randconfig-2200-20261219    clang-21   smatch
-powerpc64   randconfig-r2100-20261219    clang-24   cocci
-powerpc64   randconfig-r2304-20261219    gcc-8.5.0  sparse
-riscv                    allmodconfig    clang-24
-riscv                     allnoconfig    gcc-16.2.0
-riscv                    allyesconfig    clang-24
-riscv                       defconfig    gcc-16.2.0
-riscv                       defconfig    gcc-16.2.0
-riscv        randconfig-2000-20261219    gcc-16.2.0
-riscv        randconfig-2001-20261219    gcc-16.2.0
-riscv        randconfig-2002-20261219    gcc-16.2.0
-riscv        randconfig-2003-20261219    gcc-16.2.0
-riscv        randconfig-2004-20261219    gcc-16.2.0
-riscv        randconfig-2005-20261219    gcc-16.2.0
-riscv        randconfig-2006-20261219    gcc-16.2.0
-riscv        randconfig-2007-20261219    gcc-16.2.0
-riscv        randconfig-2200-20261219    gcc-12.5.0 smatch
-riscv       randconfig-r2107-20261219    gcc-14.4.0 cocci
-s390                     allmodconfig    clang-24
-s390                      allnoconfig    gcc-16.2.0
-s390                     allyesconfig    gcc-16.2.0
-s390                        defconfig    gcc-16.2.0
-s390         randconfig-2000-20261219    gcc-12.5.0
-s390         randconfig-2001-20261219    gcc-12.5.0
-s390         randconfig-2002-20261219    gcc-12.5.0
-s390         randconfig-2003-20261219    gcc-12.5.0
-s390         randconfig-2004-20261219    gcc-12.5.0
-s390         randconfig-2005-20261219    gcc-12.5.0
-s390         randconfig-2006-20261219    gcc-16.2.0
-s390         randconfig-2007-20261219    gcc-16.2.0
-s390         randconfig-2200-20261219    clang-17   smatch
-s390        randconfig-r2108-20261219    gcc-14.4.0 cocci
-s390        randconfig-r2110-20261219    gcc-13.5.0 cocci
-s390        randconfig-r2309-20261219    gcc-14     sparse
-s390        randconfig-r2310-20261219    gcc-14     sparse
-sh                       allmodconfig    gcc-14
-sh                        allnoconfig    gcc-16.2.0
-sh                       allyesconfig    clang-24
-sh                          defconfig    clang-24
-sh                  r7780mp_defconfig    gcc-16.2.0
-sh           randconfig-2000-20261219    gcc-16.2.0
-sh           randconfig-2001-20261219    gcc-16.2.0
-sh           randconfig-2002-20261219    gcc-16.2.0
-sh           randconfig-2003-20261219    gcc-16.2.0
-sh           randconfig-2004-20261219    gcc-16.2.0
-sh           randconfig-2005-20261219    gcc-16.2.0
-sh           randconfig-2006-20261219    gcc-16.2.0
-sh           randconfig-2007-20261219    gcc-16.2.0
-sh           randconfig-2200-20261219    gcc-13.5.0 smatch
-sh          randconfig-r2101-20261219    clang-24   cocci
-sh          randconfig-r2103-20261219    clang-24   cocci
-sh          randconfig-r2302-20261219    gcc-13.5.0 sparse
-sparc                    alldefconfig    gcc-16.2.0
-sparc                     allnoconfig    gcc-16.2.0
-sparc                       defconfig    gcc-16.2.0
-sparc        randconfig-2000-20261219    gcc-14
-sparc        randconfig-2001-20261219    gcc-14
-sparc        randconfig-2002-20261219    gcc-15.3.0
-sparc        randconfig-2003-20261219    gcc-15.3.0
-sparc        randconfig-2200-20261219    gcc-16.2.0 smatch
-sparc       randconfig-r2300-20261219    gcc-13.5.0 sparse
-sparc       randconfig-r2310-20261219    gcc-8.5.0  sparse
-sparc64                  allmodconfig    gcc-16.2.0
-sparc64                     defconfig    clang-24
-sparc64      randconfig-2000-20261219    gcc-14
-sparc64      randconfig-2001-20261219    gcc-14
-sparc64      randconfig-2002-20261219    gcc-15.3.0
-sparc64      randconfig-2003-20261219    gcc-15.3.0
-sparc64      randconfig-2200-20261219    clang-24   smatch
-sparc64     randconfig-r2302-20261219    gcc-8.5.0  sparse
-um                       allmodconfig    clang-24
-um                        allnoconfig    gcc-16.2.0
-um                       allyesconfig    gcc-14
-um                          defconfig    clang-24
-um                     i386_defconfig    clang-24
-um           randconfig-2000-20261219    gcc-14
-um           randconfig-2001-20261219    gcc-14
-um           randconfig-2002-20261219    gcc-15.3.0
-um           randconfig-2003-20261219    gcc-15.3.0
-um           randconfig-2200-20261219    gcc-14     smatch
-um          randconfig-r2104-20261219    clang-24   cocci
-um          randconfig-r2105-20261219    clang-24   cocci
-um          randconfig-r2308-20261219    gcc-14     sparse
-um                   x86_64_defconfig    clang-24
-x86_64                   allmodconfig    gcc-14
-x86_64                    allnoconfig    gcc-16.2.0
-x86_64                   allyesconfig    gcc-14
-x86_64                      defconfig    clang-24
-x86_64                          kexec    gcc-14
-x86_64       randconfig-2000-20261219    gcc-14
-x86_64       randconfig-2001-20261219    gcc-14
-x86_64       randconfig-2002-20261219    gcc-14
-x86_64       randconfig-2003-20261219    gcc-14
-x86_64       randconfig-2004-20261219    gcc-14
-x86_64       randconfig-2005-20261219    gcc-14
-x86_64       randconfig-2006-20261219    gcc-14
-x86_64       randconfig-2007-20261219    gcc-14
-x86_64       randconfig-2008-20261219    gcc-14
-x86_64       randconfig-2009-20261219    gcc-14
-x86_64       randconfig-2010-20261219    gcc-14
-x86_64       randconfig-2011-20261219    gcc-14
-x86_64       randconfig-2100-20261219    gcc-14     cocci
-x86_64       randconfig-2101-20261219    gcc-14     cocci
-x86_64       randconfig-2102-20261219    gcc-14     cocci
-x86_64       randconfig-2103-20261219    gcc-14     cocci
-x86_64       randconfig-2104-20261219    gcc-14     cocci
-x86_64       randconfig-2105-20261219    gcc-14     cocci
-x86_64       randconfig-2200-20261219    clang-23   smatch
-x86_64       randconfig-2300-20261219    gcc-14     sparse
-x86_64       randconfig-2301-20261219    gcc-14     sparse
-x86_64       randconfig-2302-20261219    gcc-14     sparse
-x86_64      randconfig-r2305-20261219    gcc-13.5.0 sparse
-x86_64                       rhel-9.4    gcc-14
-x86_64                   rhel-9.4-bpf    clang-23
-x86_64                  rhel-9.4-func    gcc-14
-x86_64            rhel-9.4-kselftests    gcc-14
-x86_64                 rhel-9.4-kunit    clang-23
-x86_64                   rhel-9.4-ltp    clang-23
-x86_64                  rhel-9.4-rust    clang-23
-xtensa                    allnoconfig    gcc-16.2.0
-xtensa                   allyesconfig    gcc-16.2.0
-xtensa          nommu_kc705_defconfig    gcc-16.2.0
-xtensa       randconfig-2000-20261219    gcc-15.3.0
-xtensa       randconfig-2001-20261219    gcc-15.3.0
-xtensa       randconfig-2002-20261219    gcc-15.3.0
-xtensa       randconfig-2003-20261219    gcc-15.3.0
-xtensa       randconfig-2200-20261219    gcc-8.5.0  smatch
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>
+> [ ... ]
+>
+>> -	/* Downgrade Uncorrectable Internal Error to non-fatal */
+>> -	pci_clear_and_set_config_dword(usp, aer_cap + PCI_ERR_UNCOR_SEVER, PCI_ERR_UNC_INTN, 0);
+>> +	/* Downgrade and unmask AER uncorrectable internal non-fatal errors of USP */
+>> +	ret = ras_config(xe, config, XE_RAS_CONFIG_ACTION_SET);
+>> +	if (ret)
+>> +		return;
+> [Severity: Medium]
+> Does dropping the direct PCI config space writes break compatibility with
+> older System Controller firmware?
+>
+> On platforms with has_sysctrl enabled without require_force_probe, older
+> firmware that does not implement XE_SYSCTRL_CMD_RAS_CONFIG (0x0E) causes
+> xe_sysctrl_send_command() to return -EIO (or ras_status_to_errno() to
+> return -EOPNOTSUPP).  Without falling back to the native USP PCI config
+> writes, ras_usp_aer_init() aborts and leaves the uncorrectable internal
+> error bit fatal and masked, so a subsequent error triggers a PCIe
+> Secondary Bus Reset instead of driver containment and recovery.
+>
+>>   
+>> -	/* Unmask Uncorrectable Internal Error */
+>> -	pci_clear_and_set_config_dword(usp, aer_cap + PCI_ERR_UNCOR_MASK, PCI_ERR_UNC_INTN, 0);
+>> +	/* Read the configuration */
+>> +	ret = ras_config(xe, config, XE_RAS_CONFIG_ACTION_GET);
+>> +	if (ret)
+>> +		return;
+> [Severity: Medium]
+> Does XE_RAS_CONFIG_USP_AER_UNCOR_INTERNAL_NONFATAL need to be re-applied
+> after D3cold or S3/S4 resume?
+>
+> ras_usp_aer_init() is only called once during probe from xe_ras_init().
+> Both xe_pm_runtime_resume() and xe_device_resume() call
+> xe_sysctrl_pm_resume() and reload Ocode firmware after power loss, but
+> neither re-issues ras_config().  When the OS lacks native AER control,
+> pci_restore_aer_state() cannot restore firmware-owned AER registers, so
+> unless firmware persists this setting across power loss, the USP reverts to
+> its fatal and masked default after resume.
+
+The GPU firmware changes the aer config space registers.  During runtime 
+suspend/resume,
+PCI core saves the changed state in pci_pm_runtime_suspend and restores 
+on resume.
+
+Similarly S3 flow saves in pci_pm_suspend and flr in 
+pci_dev_save_and_disable().
+
+For AER,  this is re-configured as part of slot_reset
+
+
+>>   
+>> -	pci_save_state(usp);
+> [Severity: Medium]
+> Does removing pci_save_state(usp) leave the PCI core's saved AER state
+> stale?
+>
+> pci_bus_add_device() and pcie_portdrv_probe() save the power-on AER
+> defaults (PCI_ERR_UNC_INTN fatal and masked) before xe probes.  During
+> PCIe slot-reset error recovery, pcie_portdrv_slot_reset() calls
+> pci_restore_state(usp) -> pci_restore_aer_state(usp), which writes those
+> cached PCI_ERR_UNCOR_MASK and PCI_ERR_UNCOR_SEVER values back without
+> checking pcie_aer_is_native(), reverting the firmware-applied downgrade.
+> Keeping pci_save_state(usp) when usp is non-NULL only reads PCI config
+> space and keeps the saved state synchronized.
+
+
+Same as above.
+
+Riana
+
+>
