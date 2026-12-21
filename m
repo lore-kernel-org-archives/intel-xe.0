@@ -2,46 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF7D606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 08:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9106606A336
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 08:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixToykeq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dC+4DCIf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F20E210ED51;
-	Mon, 21 Dec 2026 08:18:25 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4148D10E08F;
- Mon, 21 Dec 2026 08:18:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5E59B60629;
- Mon, 21 Dec 2026 08:18:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01D91F000DA;
- Mon, 21 Dec 2026 08:18:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797841093;
- bh=szDddVQD/R64FIJJiiRTCiILJ6kQRRwZgmPMQ3a41W0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ixToykeqbkCi0GUzOC/ylWMR/xAyFSTodyiQgaBvzcn5fe1nuYYoAQnnPgLqXorRM
- m3aVYAZl9Jf5dUovot6nSPut0F+SSMt/RK8IUxFok+vVZrIOfhAsoF3siQQCJte2Je
- axZo9sGZ0NAk3Xv+QVQhfyT/KLXdsZIMxnHR+PwGSo/o5g2HRKyvtdCl4sqqXO5C0q
- /y90sFyGNhGuXMZNVszv1xfCgxIU7A19sOMDT9bb19BbNVcC0hBP/lS/5TzWpB6TjQ
- VCvFz0DLtJFq5ySRfAZeLIwAwiLQMIERCWf5tmBz7re+7fn3WZTBln3LOYFDIbxRz9
- tThZqqCZ1qdYw==
-Message-ID: <sashiko-outbox-281194@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/2] drm/i915/panel: anchor VRR on the highest
- vrefresh mode of the panel
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <2f7aea45e22177abe6cbc809f4f5df6265c442d2.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <7457cbbb3b4f89a7004a2d72b29926e0d2ed3d0d.1797836438.git.cengjianeng@huaqin.corp-partner.google.com>
- <2f7aea45e22177abe6cbc809f4f5df6265c442d2.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 90AD910EDB3;
+	Mon, 21 Dec 2026 08:19:52 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4387010EDB3
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 08:19:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797841186; x=1829377186;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=b2lGMnE+s3WZ3rrUtWcjQNXwS/mpD8esFvRJq5ykYnc=;
+ b=dC+4DCIfiEABtyRKtZblwrXcBrxLOtIY6jArsKzDwVY0SQaD5Fqtdimg
+ MBND/KBmNeeq0UQgb29iJ2cXBIr+Rc+lRxiJrp7Vs/HtbzFytfQf7GQ78
+ SKQG5SEzSrA2WmeRjiWMhtOacmUSbmeye0UavhPMjBobdbg32pnsSen1i
+ uhltX7cI7usscyunxTHPqevMJLyRXpkdV3qwBRw7DNMjHKz+UJdY1adft
+ ibKyDK3fv3wEkm1lVe11F2vBEh/OIDu0CHhIzoeBCERokKsaNxbZlWP6t
+ QXFPvPziCFszSp0ZdaTlHDekx4vnoG9TEN9c1aPWNQJnxWekPRIldPVFS g==;
+X-CSE-ConnectionGUID: jHGjt+UwTQCC8D9stLPmyQ==
+X-CSE-MsgGUID: AN0DuLiAQ86xSLLQRipaDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6837016"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6837016"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 00:19:46 -0800
+X-CSE-ConnectionGUID: 1eUKxZOURRyFoFxoLNE2TQ==
+X-CSE-MsgGUID: aNBrQUR1Txmkaca8cczEVg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="10212368"
+Received: from hchegond-desk.jf.intel.com ([10.24.80.219])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 00:19:46 -0800
+From: Harish Chegondi <harish.chegondi@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: matthew.d.roper@intel.com, umesh.nerlige.ramappa@intel.com,
+ sujaritha.sundaresan@intel.com, Harish Chegondi <harish.chegondi@intel.com>
+Subject: [PATCH v2 2/4] drm/xe/eu_stall: Don't clear the buffer address when
+ disabling EU stall
+Date: Mon, 21 Dec 2026 00:19:36 -0800
+Message-ID: <9f14ede855f5b8c4266df777d8b3b7a4490473d6.1797839857.git.harish.chegondi@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797839857.git.harish.chegondi@intel.com>
+References: <cover.1797839857.git.harish.chegondi@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:18:12 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,192 +62,137 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/i915/panel: no fallback if VRR anchor fails atomic check
-- [Medium] drm/i915/panel: VRR anchor allows joiner modes that disable
-  VRR/LRR
-- [Medium] drm/i915: panel_anchor_fixed_mode() bypasses
-  intel_mode_valid() checks
-- [Medium] drm/i915: VRR anchor check breaks post-fastboot fastsets and
-  resume
-- [Low] drm/i915/panel: VRR anchoring policy overloaded onto DRM EDID
-  quirk
-- [Low] drm/i915/panel: panel_vrr_stretch_ok() applied to non-quirked
-  panels
---
+Do not clear the EU stall data buffer base address when disabling
+EU stall sampling. There can be memory writes to the EU stall buffer
+in progress when EU stall is disabled. Clearing the buffer address in
+the register can cause any in progress memory writes to error.
 
-commit f02c3d6467b3e24048d360a2f291ad3e289f90c0
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Instead clear the buffer address and size during close(). This would
+require forcewake and PM runtime to be released after the base address
+is cleared in close(). Similarly, acquire the forcewake and PM runtime
+in open() instead of when enabling EU stall sampling.
 
-drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
+Signed-off-by: Harish Chegondi <harish.chegondi@intel.com>
+Fixes: 9a0b11d4cf3b ("drm/xe/eustall: Add support to init, enable and disable EU stall sampling")
+---
+v2: Address review feedback from Umesh and issues reported by Sashiko bot:
+    https://sashiko.dev/#/patchset/cover.1797621892.git.harish.chegondi@intel.com?part=2
+ 
+ drivers/gpu/drm/xe/xe_eu_stall.c | 47 +++++++++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 16 deletions(-)
 
-This commit anchors full modesets on quirked MRR eDP panels to the highest
-refresh rate fixed mode that passes connector mode validation, and adds a
-vblank stretch bounds check in VRR mode selection.
+diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_stall.c
+index c918fe3851c4..b687d0168e96 100644
+--- a/drivers/gpu/drm/xe/xe_eu_stall.c
++++ b/drivers/gpu/drm/xe/xe_eu_stall.c
+@@ -694,15 +694,6 @@ static int xe_eu_stall_stream_enable(struct xe_eu_stall_data_stream *stream)
+ 	u16 group, instance;
+ 	int xecore, ret = 0;
+ 
+-	/* Take runtime pm ref and forcewake to disable RC6 */
+-	xe_pm_runtime_get(gt_to_xe(gt));
+-	stream->fw_ref = xe_force_wake_get(gt_to_fw(gt), XE_FW_RENDER);
+-	if (!xe_force_wake_ref_has_domain(stream->fw_ref, XE_FW_RENDER)) {
+-		xe_gt_err(gt, "Failed to get RENDER forcewake\n");
+-		xe_pm_runtime_put(gt_to_xe(gt));
+-		return -ETIMEDOUT;
+-	}
+-
+ 	if (XE_GT_WA(gt, 14027054324)) {
+ 		/* Request the firmware to apply the workaround and wait for an ACK */
+ 		xe_mmio_write32(&gt->mmio, SWF_SCRATCHPAD(0), REQ_EUSTALL_ENABLE);
+@@ -710,8 +701,6 @@ static int xe_eu_stall_stream_enable(struct xe_eu_stall_data_stream *stream)
+ 				     ACK_EUSTALL_ENABLE, FW_WA_WAIT_TIMEOUT_US, NULL, false);
+ 		if (ret) {
+ 			xe_gt_err(gt, "Timeout polling for EU stall enable ACK from firmware\n");
+-			xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+-			xe_pm_runtime_put(gt_to_xe(gt));
+ 			return ret;
+ 		}
+ 	}
+@@ -812,7 +801,22 @@ static int xe_eu_stall_stream_init(struct xe_eu_stall_data_stream *stream,
+ 		vaddr_offset = xecore * stream->per_xecore_buf_size;
+ 		xecore_buf->vaddr = stream->bo->vmap.vaddr + vaddr_offset;
+ 	}
++
++	/* Take runtime pm ref and forcewake to disable RC6 */
++	xe_pm_runtime_get(gt_to_xe(gt));
++	stream->fw_ref = xe_force_wake_get(gt_to_fw(gt), XE_FW_RENDER);
++	if (!xe_force_wake_ref_has_domain(stream->fw_ref, XE_FW_RENDER)) {
++		xe_gt_err(gt, "Failed to get RENDER forcewake\n");
++		ret = -ETIMEDOUT;
++		goto err_fw;
++	}
+ 	return 0;
++err_fw:
++	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
++	xe_pm_runtime_put(gt_to_xe(gt));
++	xe_eu_stall_data_buf_destroy(stream);
++
++	return ret;
+ }
+ 
+ static __poll_t xe_eu_stall_stream_poll_locked(struct xe_eu_stall_data_stream *stream,
+@@ -871,7 +875,7 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
+ 
+ 	stream->enabled = false;
+ 
+-	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
++	xe_gt_mcr_multicast_rmw(gt, XEHPC_EUSTALL_BASE, XEHPC_EUSTALL_BASE_ENABLE_SAMPLING, 0);
+ 
+ 	cancel_delayed_work_sync(&stream->buf_poll_work);
+ 
+@@ -887,10 +891,21 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
+ 			xe_gt_err(gt, "Timeout polling for EU stall disable ACK from firmware\n");
+ 	}
+ 
++	return ret;
++}
++
++static void xe_eu_stall_stream_cleanup(struct xe_eu_stall_data_stream *stream)
++{
++	struct xe_gt *gt = stream->gt;
++
++	xe_eu_stall_disable_locked(stream);
++	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
++
+ 	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
+ 	xe_pm_runtime_put(gt_to_xe(gt));
+ 
+-	return ret;
++	xe_eu_stall_data_buf_destroy(stream);
++	xe_eu_stall_stream_free(stream);
+ }
+ 
+ static long xe_eu_stall_stream_ioctl_locked(struct xe_eu_stall_data_stream *stream,
+@@ -925,9 +940,7 @@ static int xe_eu_stall_stream_close(struct inode *inode, struct file *file)
+ 	struct xe_gt *gt = stream->gt;
+ 
+ 	mutex_lock(&gt->eu_stall->stream_lock);
+-	xe_eu_stall_disable_locked(stream);
+-	xe_eu_stall_data_buf_destroy(stream);
+-	xe_eu_stall_stream_free(stream);
++	xe_eu_stall_stream_cleanup(stream);
+ 	mutex_unlock(&gt->eu_stall->stream_lock);
+ 
+ 	drm_dev_put(&gt->tile->xe->drm);
+@@ -988,6 +1001,8 @@ static int xe_eu_stall_stream_open_locked(struct drm_device *dev,
+ 	return stream_fd;
+ 
+ err_destroy:
++	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
++	xe_pm_runtime_put(gt_to_xe(gt));
+ 	xe_eu_stall_data_buf_destroy(stream);
+ err_free:
+ 	xe_eu_stall_stream_free(stream);
+-- 
+2.43.0
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
-/i915/display/intel_panel.c
-> index 81e638d0c7b33..2a36609806de5 100644
-> --- a/drivers/gpu/drm/i915/display/intel_panel.c
-> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
-
-[ ... ]
-
-> @@ -82,6 +84,121 @@ static bool is_vrr_compatible(const struct drm_displa=
-y_mode *mode1,
->  			      DRM_MODE_MATCH_3D_FLAGS);
->  }
-
-[ ... ]
-
-> +static const struct drm_display_mode *
-> +panel_anchor_fixed_mode(struct intel_connector *connector)
-> +{
-> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
-> +
-> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
-
-[ ... ]
-
-> +		status =3D connector->base.helper_private->mode_valid ?
-> +			connector->base.helper_private->mode_valid(&connector->base,
-> +								   fixed_mode) :
-> +			MODE_OK;
-> +		if (status !=3D MODE_OK) {
-
-[Severity: Medium]
-Can an anchor that passes connector->base.helper_private->mode_valid() still
-fail later in intel_dp_compute_config() or intel_atomic_check(), breaking a
-valid lower-refresh-rate modeset?
-
-intel_dp_mode_valid_format() is a stateless pre-filter: for eDP with DSC it
-sets dsc without checking compressed link bandwidth against max_rate, and it
-cannot check atomic constraints such as max_requested_bpc, HDR min_bpp,
-global CDCLK, or DBuf/memory bandwidth.
-
-Because intel_panel_compute_config_vrr() overwrites adjusted_mode with the
-anchor and returns before those checks run, a subsequent failure aborts the
-atomic commit with -EINVAL instead of falling back to the requested fixed
-mode.
-
-[Severity: Medium]
-Can panel_anchor_fixed_mode() pick a high-refresh fixed mode that requires
-pipe joining, breaking VRR/LRR or failing a single-pipe modeset?
-
-For eDP panels with panel.vbt.edp.pipe_joiner_enable set,
-intel_dp_mode_valid_format() iterates for_each_joiner_candidate() and can
-return MODE_OK for a mode that only fits with num_joined_pipes > 1.
-
-Replacing a single-pipe lower-refresh request with such an anchor either
-fails in intel_dp_compute_link_config() when the CRTC cannot act as a joiner
-primary or the adjacent pipe is busy, or sets crtc_state->joiner_pipes and
-forces crtc_state->vrr.in_range =3D false in intel_vrr_compute_config(),
-disabling VRR and seamless LRR switching.
-
-[Severity: Medium]
-Does panel_anchor_fixed_mode() bypass device-level limits enforced by
-intel_mode_valid()?
-
-connector->panel.fixed_modes holds raw EDID modes before DRM probing runs
-dev->mode_config.funcs->mode_valid, and intel_dp_mode_valid() only calls
-intel_cpu_transcoder_mode_valid() for minimum blanking.  An anchor candidate
-can therefore skip transcoder upper bounds (htotal_max, vtotal_max), the
-64 us WM_LINETIME check, vscan > 1, and unsupported flags.
-
-In addition, panel_vrr_stretch_ok() returns true early when
-drm_mode_vrefresh(fixed_mode) =3D=3D vrefresh, leaving an unstretched anchor
-with vtotal > VRR_STRETCH_VTOTAL_MAX unchecked.
-
-[ ... ]
-
-> @@ -115,6 +232,9 @@ intel_panel_fixed_mode_vrr(struct intel_connector *co=
-nnector,
->  		    !is_vrr_compatible(fixed_mode, vrr_ref_mode))
->  			continue;
-> =20
-> +		if (!panel_vrr_stretch_ok(fixed_mode, vrefresh))
-> +			continue;
-> +
->  		if (is_best_fixed_mode(connector, vrefresh,
->  				       fixed_mode_vrefresh, best_mode))
->  			best_mode =3D fixed_mode;
-
-[Severity: Low]
-Does the commit message accurately describe the scope of
-panel_vrr_stretch_ok()?
-
-The commit message states that panels without the quirk keep the closest
-fixed mode selection and are otherwise unaffected, and describes the vtotal
-limit only as a fallback guard on the anchor path.  However, this check in
-intel_panel_fixed_mode_vrr() and the 64-bit vtotal calculation in
-intel_panel_compute_config_vrr() apply unconditionally to all VRR panels.
-
-On a non-quirked panel where stretching to a lower in-range refresh rate
-exceeds VRR_STRETCH_VTOTAL_MAX or violates vsync_start >=3D vdisplay,
-intel_panel_fixed_mode_vrr() now skips that candidate and can reject the
-modeset or break a !allow_modeset fastset.  Either the commit message should
-document this change for all VRR panels (or split it out), or the check
-should be scoped as described.
-
-[ ... ]
-
-> @@ -243,18 +363,60 @@ static int intel_panel_compute_config_vrr(struct in=
-tel_atomic_state *state,
->  					  struct intel_connector *connector)
->  {
-
-[ ... ]
-
-> +	if (state->base.allow_modeset &&
-> +	    !(old_crtc_state->inherited && old_crtc_state->hw.enable) &&
-> +	    HAS_LRR(to_intel_display(connector)) &&
-> +	    drm_edid_has_quirk(&connector->base,
-> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-> +	    panel_has_mrr_fixed_modes(connector))
-> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
-
-[Severity: Medium]
-Can this condition break subsequent fastsets after BIOS fastboot, and skip
-anchoring on resume when firmware re-enables eDP?
-
-After the first non-internal commit preserves the BIOS-booted clock family
-(e.g. 60Hz), intel_atomic_check() clears new_crtc_state->inherited.  Any
-later allow_modeset commit that stays at 60Hz while toggling a
-fastset-capable property (such as VRR_ENABLED, scaling_filter, or
-broadcast_rgb) sets mode_changed =3D true and now anchors to the higher clo=
-ck
-family, turning a fastset into an unexpected full modeset.
-
-Conversely, during __intel_display_driver_resume(), if firmware re-enables
-eDP before intel_modeset_setup_hw_state() runs, readout marks the active
-pipe with both hw.enable and inherited set, so resume skips anchoring and
-leaves the pipe on the firmware clock family.
-
-[Severity: Low]
-Should i915 VRR clock-family anchoring policy be gated on the DRM core
-DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE quirk?
-
-That quirk was introduced in commit "drm/edid: prefer the highest vrefresh
-native mode for adaptive sync panels" for EDID preferred-mode parsing, and
-reusing it here turns the shared drm_edid.c quirk table into an i915-specif=
-ic
-anchoring opt-in list (as seen with CSOT MNE007QB5-2).  Compliant MRR+VRR
-panels whose EDID already prefers the highest refresh rate hit the same
-60Hz full-modeset and post-resume clock-family issue without getting
-anchoring, while quirked panels lose the ability to pick a lower-dotclock
-fixed mode via allow_modeset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8613e43fc3c2e4454ba=
-e0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D2
