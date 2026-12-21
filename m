@@ -2,61 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F4606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 06:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD19606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 06:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CNdT6gdO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyKGf3oa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D88410EB50;
-	Mon, 21 Dec 2026 06:51:22 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 063C110EB50
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 06:51:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797835876; x=1829371876;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=RHOo/IUMoOh571ZCdMjDh+HyVF8BhvVcSsZaNF59CCw=;
- b=CNdT6gdOCqVyFGVpBjukX7UgoFU4mRSnZ87g1hIp2xF+aeGadYc5Pjjj
- ske4Gz4vmg23DiW87M6kAZ12cHkvGdxebCe0ADVwu5Sd8zakxl+0h9dmx
- uiOkPcgF0rO+co6dS2tJTJXRtNXb3QqmdJ2IYh7hyPKWtJVyoYWnwedsy
- Ypt3i+HSF1o89zSXB8CvGH0vkeM6vCt6mQdXcWWi3lO+QQrKgpGRR90PQ
- /eYDC9Ir0DROhrMCr/U8cxpvZguL3mdoCwd+Hm8UXcK5c+76cL+nQzvVQ
- tIAjck3GHwapQ4dN0BY9eZiy6lzAqiZ9Ay3T3zt6jSe6+o1Q6DMw4nbGM w==;
-X-CSE-ConnectionGUID: 5L0JkuLrRqCY+Y7bTvCavQ==
-X-CSE-MsgGUID: otnHFQjWStGKHxED/cd0Bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6875991"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6875991"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 22:51:04 -0800
-X-CSE-ConnectionGUID: o1xGqdpwQP+oxgvAXVOIzA==
-X-CSE-MsgGUID: kejjtChuR3CyB1baqWVS/A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18855709"
-Received: from aiddamse-mobl3.gar.corp.intel.com (HELO [10.247.151.202])
- ([10.247.151.202])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 22:51:01 -0800
-Message-ID: <aa6b7096-0da8-45ed-9e7e-c3a458a05bf3@linux.intel.com>
-Date: Mon, 21 Dec 2026 12:20:58 +0530
+	by gabe.freedesktop.org (Postfix) with ESMTP id D1B2F10EB89;
+	Mon, 21 Dec 2026 06:53:46 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B97BC10E188;
+ Mon, 21 Dec 2026 06:53:39 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 6264061381;
+ Mon, 21 Dec 2026 06:53:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71751F000DA;
+ Mon, 21 Dec 2026 06:53:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797836017;
+ bh=psaLmmog2KD4Utz/QsHKemJUOlGKOt04mZX5/yO1tIk=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=HyKGf3oawCL14muPoK1UR5fduiyFCA7dyGxshIvHFoeJgbg6rjD7P2IrX42PNJudv
+ 7Z7kKuFe0xnq9bOl8XjxI3dVDHZzBOat1wYQpguVm/6MxEQzkjL2U0sv9G7G5nDzAk
+ 9LeGESEXHJdCgCoYJANLlu8s+fUBRZozUDHfZS/ZshAeo5TRPINsk5UFL7+2Tlymru
+ BP3GbmqAa0ETh66m4n7GdlUWyQKNrUoKi5kz3a4Y1/gOakbRV/u7e1P7M71nfnErdz
+ 4TE+tgZC2VC+hZwvTwa7SmuXI8FOeI0Vnu+UTXzWdTom8ExfQk6rpYe5BERREP1c/X
+ SKvLczEMJVGyg==
+Message-ID: <sashiko-outbox-281039@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/2] drm/i915/panel: anchor VRR on the highest
+ vrefresh mode of the panel
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <e3e7d6a3164f0c616ad42e983927eda923cde4f1.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+ <e3e7d6a3164f0c616ad42e983927eda923cde4f1.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] drm/xe/vram: Use drm_info for VRAM information
-To: Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
- intel-xe@lists.freedesktop.org
-Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com,
- badal.nilawar@intel.com, riana.tauro@intel.com, karthik.poosa@intel.com,
- sk.anirban@intel.com
-References: <20261221061412.2622343-2-mallesh.koujalagi@intel.com>
-Content-Language: en-US
-From: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
-In-Reply-To: <20261221061412.2622343-2-mallesh.koujalagi@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 06:53:36 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,72 +51,204 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/i915/panel: checking new crtc_state->inherited breaks
+  BIOS fastboot
+- [Medium] drm/i915/panel: mode_valid() anchor check ignores joiner,
+  DSC, commit limits
+- [Low] drm/i915/panel: commit message contradicts anchor selection
+  implementation
+- [Low] drm/i915/panel: panel_vrr_stretch_ok() comment contradicts
+  vsync_start check
+--
 
-On 21-12-2026 11:44, Mallesh Koujalagi wrote:
-> VRAM size and range messages describe the device configuration,
-> not errors. Use drm_info() to avoid reporting them with a SIGID.
+commit 6c7311d997ec050369ef6c30ace15e72e73c934b
+Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+
+drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
+
+This patch anchors full modesets on quirked MRR eDP panels to the highest
+refresh rate fixed mode within the VRR range so subsequent refresh rate
+changes can stay seamless via LRR.
+
+> Each candidate is validated, starting
+> from the highest vrefresh one: if the highest refresh rate mode can not be
+> driven, the next lower refresh rate mode which can still drives the pipe
+> and keeps the seamless switching within the remaining modes.
 >
-> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Cc: Riana Tauro <riana.tauro@intel.com>
-> Cc: Badal Nilawar <badal.nilawar@intel.com>
-> Cc: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
-> Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-> ---
->  drivers/gpu/drm/xe/xe_vram.c | 22 ++++++++++++----------
->  1 file changed, 12 insertions(+), 10 deletions(-)
+> [ ... ]
 >
-> diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
-> index 946970236208..dfaec2d15a50 100644
-> --- a/drivers/gpu/drm/xe/xe_vram.c
-> +++ b/drivers/gpu/drm/xe/xe_vram.c
-> @@ -229,15 +229,17 @@ struct xe_vram_region *xe_vram_region_alloc(struct xe_device *xe, u8 id, u32 pla
->  
->  static void print_vram_region_info(struct xe_device *xe, struct xe_vram_region *vram)
->  {
-> +	struct drm_device *drm = &xe->drm;
-> +
->  	if (vram->io_size < vram->usable_size)
-> -		xe_log_info(xe, VRAM, "Small BAR device\n");
-> -
-> -	xe_log_info(xe, VRAM,
-> -		    "[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU accessible size %pa\n",
-> -		    vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->io_size);
-> -	xe_log_info(xe, VRAM, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
-> -		    vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_physical_size,
-> -		    &vram->io_start, vram->io_start + (u64)vram->io_size);
-> +		drm_info(drm, "Small BAR device\n");
-> +
-> +	drm_info(drm,
-> +		 "[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU accessible size %pa\n",
-> +		 vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->io_size);
-> +	drm_info(drm, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
-> +		 vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_physical_size,
-> +		 &vram->io_start, vram->io_start + (u64)vram->io_size);
->  }
->  
->  static int vram_region_init(struct xe_device *xe, struct xe_vram_region *vram,
-> @@ -324,8 +326,8 @@ int xe_vram_probe(struct xe_device *xe)
->  	err = determine_lmem_bar_size(xe, &lmem_bar);
->  	if (err)
->  		return err;
-> -	xe_log_info(xe, VRAM, "VISIBLE VRAM: start %pa, size %#llx\n",
-> -		    &lmem_bar.io_start, (u64)lmem_bar.io_size);
-> +	drm_info(&xe->drm, "VISIBLE VRAM: start %pa, size %#llx\n",
-> +		 &lmem_bar.io_start, (u64)lmem_bar.io_size);
->  
+> the anchor is decided in one place for
+> both the seamless switch and the first full modeset. Without a
+> vrr_ref_mode, the fixed mode picked is the highest vrefresh one of the
+> family of the requested mode, so that a later seamless switch to a higher
+> vrefresh stays in the same clock family. The highest-vrefresh pick without
+> a vrr_ref_mode is limited to the quirked MRR panels, panels without the
+> quirk keep the closest fixed mode selection and are otherwise unaffected.
 
-Reviewed-by: Aravind Iddamsetty  <aravind.iddamsetty@linux.intel.com>
+[Severity: Low]
+Does the commit message match how the anchor selection is implemented?
 
-Thanks,
-Aravind.
->  	remain_io_size = lmem_bar.io_size;
->  
+panel_anchor_fixed_mode() does not take the requested mode or restrict
+selection to its clock family; it picks the highest-vrefresh valid mode
+across all of connector->panel.fixed_modes in list order rather than
+descending vrefresh order.  Anchoring is also gated on
+state->base.allow_modeset, so a !allow_modeset commit without a compatible
+vrr_ref_mode still falls back to closest-vrefresh selection in
+intel_panel_fixed_mode_vrr(..., NULL).
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
+/i915/display/intel_panel.c
+> index 81e638d0c7b33..2ea44fc1874f5 100644
+> --- a/drivers/gpu/drm/i915/display/intel_panel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
+
+[ ... ]
+
+> +/*
+> + * Stretching the vblank of @fixed_mode down to @vrefresh must stay with=
+in
+> + * the transcoder vtotal limit, and the vsync start must stay inside the
+> + * active area.
+> + */
+> +static bool panel_vrr_stretch_ok(const struct drm_display_mode *fixed_mo=
+de,
+> +				 int vrefresh)
+> +{
+> +	u64 vtotal;
+> +
+> +	if (drm_mode_vrefresh(fixed_mode) =3D=3D vrefresh)
+> +		return true;
+> +
+> +	vtotal =3D DIV_ROUND_CLOSEST_ULL(mul_u32_u32(fixed_mode->clock, 1000),
+> +				       fixed_mode->htotal * vrefresh);
+> +
+> +	return vtotal <=3D VRR_STRETCH_VTOTAL_MAX &&
+> +	       vtotal >=3D fixed_mode->vtotal - fixed_mode->vsync_start +
+> +			 fixed_mode->vdisplay;
+> +}
+
+[Severity: Low]
+Should this comment say "outside the active area"?  The check enforces
+vtotal - (fixed_mode->vtotal - fixed_mode->vsync_start) >=3D vdisplay,
+keeping vsync_start at or after vdisplay in vertical blanking.
+
+[ ... ]
+
+> +static const struct drm_display_mode *
+> +panel_anchor_fixed_mode(struct intel_connector *connector)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		enum drm_mode_status status;
+> +
+> +		if (!intel_vrr_is_in_range(connector, drm_mode_vrefresh(fixed_mode)))
+> +			continue;
+> +
+> +		if (best_mode &&
+> +		    drm_mode_vrefresh(fixed_mode) <=3D drm_mode_vrefresh(best_mode))
+> +			continue;
+> +
+> +		/*
+> +		 * The connector mode_valid() resolves the mode to the closest
+> +		 * fixed mode by integer vrefresh; if that is not this mode,
+> +		 * the validation would be for a different timing. Skip the
+> +		 * candidate instead of trusting the verdict.
+> +		 */
+> +		if (intel_panel_fixed_mode(connector, fixed_mode) !=3D fixed_mode)
+> +			continue;
+> +
+> +		status =3D connector->base.helper_private->mode_valid ?
+> +			connector->base.helper_private->mode_valid(&connector->base,
+> +								   fixed_mode) :
+> +			MODE_OK;
+
+[Severity: Medium]
+Can relying only on connector mode_valid() break valid lower-vrefresh
+modesets or disable LRR?
+
+For eDP, intel_dp_mode_valid_format() loops over for_each_joiner_candidate(=
+),
+so a high-vrefresh fixed mode that requires pipe joiner returns MODE_OK.
+Replacing a single-pipe lower-vrefresh request with that anchor either fails
+if no secondary pipe is free or allocates an extra joined pipe, which causes
+intel_vrr_compute_config() to clear crtc_state->vrr.in_range and disable
+both VRR and LRR.
+
+For eDP DSC, intel_dp_mode_valid_format() only checks
+dsc_max_compressed_bpp && dsc_slice_count without checking compressed link
+bandwidth or per-pipe DSC support.  Stateless mode_valid() also ignores
+per-commit limits such as bw_constrained, max_link_bpp_x16, and
+multi-display CDCLK/bandwidth limits, and intel_dp_compute_config() has no
+fallback to retry the requested lower-vrefresh mode if the anchor fails.
+
+[ ... ]
+
+> @@ -246,11 +366,49 @@ static int intel_panel_compute_config_vrr(struct in=
+tel_atomic_state *state,
+>  	const struct drm_display_mode *fixed_mode =3D NULL;
+>  	int vrefresh, fixed_mode_vrefresh;
+> =20
+> +	/*
+> +	 * On panels whose EDID preferred timing is not the highest refresh
+> +	 * rate one, anchor the pipe on the highest refresh rate fixed mode
+> +	 * on a full modeset. This keeps the pipe on the same clock family as
+> +	 * the seamless switches that follow, including after a suspend/resume
+> +	 * cycle which re-enables the pipe with a full modeset. Seamless
+> +	 * updates keep the previous behaviour, an anchor switch there would
+> +	 * not pass the !allow_modeset fastset checks anyway.
+> +	 *
+> +	 * Seamless refresh rate switching needs LRR, without it the anchor
+> +	 * would only add link and pixel clock power for no benefit.
+> +	 *
+> +	 * A state inherited from the BIOS is not anchored either: keeping the
+> +	 * clock family the firmware set up lets the initial fastset based
+> +	 * commits keep the pipe running without a full modeset.
+> +	 */
+> +	if (state->base.allow_modeset &&
+> +	    !crtc_state->inherited &&
+> +	    HAS_LRR(to_intel_display(connector)) &&
+> +	    drm_edid_has_quirk(&connector->base,
+> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+> +	    panel_has_mrr_fixed_modes(connector))
+> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
+
+[Severity: Medium]
+Should this check old_crtc_state->inherited instead of
+crtc_state->inherited?
+
+In intel_atomic_check(), new_crtc_state->inherited is cleared for every
+non-internal commit before intel_atomic_check_config_and_link() calls
+intel_panel_compute_config_vrr():
+
+drivers/gpu/drm/i915/display/intel_display.c:intel_atomic_check() {
+	...
+	if (!state->internal)
+		new_crtc_state->inherited =3D false;
+
+	if (new_crtc_state->inherited !=3D old_crtc_state->inherited)
+		new_crtc_state->uapi.mode_changed =3D true;
+	...
+}
+
+As a result, !crtc_state->inherited is always true on the first client or
+compositor commit after BIOS readout, so anchoring switches adjusted_mode
+to the higher-vrefresh clock family and forces a full modeset with boot
+flicker instead of a fastset.  Other fastboot checks like
+allow_vblank_delay_fastset() inspect old_crtc_state->inherited.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8c81d177a20c19497e2=
+23f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google=
+.com?part=3D2
