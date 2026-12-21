@@ -2,158 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83DA606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 03:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B560F606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 03:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F6OSQDiE
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPZzylyl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B4FC10E38E;
-	Mon, 21 Dec 2026 03:15:11 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 552B510E38E
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 03:15:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797822905; x=1829358905;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=Olv4uFjqZciIX00FkrybFBAfGkP60BfLIlLWF71Tkjg=;
- b=F6OSQDiEKIl+aAkWKF5nrilbvs5Vi2TO8/wK30Qy6d/I3JJ07oNKFvXh
- 30Smh8EkUWo2V8+d0fguspCkl+7bW2wW1j+GjmzOh7fNQKixOHgJa0G4O
- A0ofzkLwjW5zSWpkdSa7b6oS04AmXEmxjoWPIZ+nqkfhFI4lx/s3Jsf7f
- +HVG6O05Hr4bqyLl5/IKTF9d3ZnKadA+FR9WykKIJ0t3YbtHyro91P2aZ
- Hg29vJjc93RY6RusjwLfzJldq85yXYR0zra9zZc+yxQcBFSRAtGMz8zHo
- Ra1de4HdBf9IqOutO2EXPmEGhFy3qhbBQViCdPziLariiTAktsGwAFz4X A==;
-X-CSE-ConnectionGUID: ie8i+0pGRo2/BZi61HVHWA==
-X-CSE-MsgGUID: aagxcYJ1Shy1rqiD85NCrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6840106"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6840106"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 19:15:04 -0800
-X-CSE-ConnectionGUID: L7oa0UOkSrGqc7o+uuawNQ==
-X-CSE-MsgGUID: t7311TFlT3qS8HHQKxdhNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; d="scan'208";a="18630813"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 20 Dec 2026 19:15:04 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 19:15:04 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 20 Dec 2026 19:15:04 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.56)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 19:15:03 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IR1sRlga1LSSmRfB96k5mA4oiymSS+iYNb1bFFdq8QJM9ByrSqGLBHhvFGaDgOAnNU3ILaUwBVWSWA7L1izsEwk5aEs7arDg+XUlhO2aOIALorUQJabPQ4/+o7hBpSO7xEOayV8p6bycrlTQTy/CS/ZzZI2uS2j8KU62XoBH4NVzEnjBZzav94+u5pia41ZatoJHReBh7HzTrHkzcmOEyqNjRsE9hyPpGPv+kNsOEjkL1QHdCX9NTYMokPhgPvxMlvpBB/TpIOK86OgVE61bWBaEau/w04lkBA4NvCVCKTbWnpq7jlaVOxwsGfGysDIZHXftJ0QQc3OLNjoljW2mXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Olv4uFjqZciIX00FkrybFBAfGkP60BfLIlLWF71Tkjg=;
- b=cFio+8DclfOT8HLCSYayBonP+atGFVFBAqnjWx1VJ2M9b7HNDwWsl4Wd0kd8Sdhg0xEm9YeQ3/a40jTG5jLjB7dsUrCAsEBs6QiaZNoOuCq7H99Gnxm1F5QPNGLYSf8Jl8mtxEDrn/2YWSpfdpmwXscuj/b0hZdXeURhPDvX8s1KeMewyltKmghZWd83GOn2dn6eSPiglVkVpCNz9ELBaAejEva0ikhhyOWABXb14ZA4VotaCknko+k/LJUnMnFlFQODXe7eSLKf6rfr4pojdvxiNwoGKJgMSxiC9o1wF67DIacCbBH91y9Wddbi+YkoQGZVKr7ZZE8/u+5+S65+nw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7821.namprd11.prod.outlook.com (2603:10b6:208:3f0::22)
- by IA1PR11MB6220.namprd11.prod.outlook.com (2603:10b6:208:3e8::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 03:15:00 +0000
-Received: from IA1PR11MB7821.namprd11.prod.outlook.com
- ([fe80::6518:db96:947d:6203]) by IA1PR11MB7821.namprd11.prod.outlook.com
- ([fe80::6518:db96:947d:6203%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 03:15:00 +0000
-Message-ID: <acea4776-e447-483e-9e31-f84595d5ec7b@intel.com>
-Date: Sun, 20 Dec 2026 19:14:57 -0800
-User-Agent: Mozilla Thunderbird
-Subject: =?UTF-8?Q?Re=3A_=E2=9C=97_Xe=2ECI=2EFULL=3A_failure_for_drm/xe/guc?=
- =?UTF-8?Q?=3A_Test_GuC_v70=2E86=2E0_for_BMG=2C_NVL-P=2C_CRI_=28rev2=29?=
-To: <intel-xe@lists.freedesktop.org>
-References: <20261217033026.3889931-2-julia.filipchuk@intel.com>
- <179776513497.37690.4443776617623818029@4e37c511c3a2>
-Content-Language: en-US
-From: Julia Filipchuk <julia.filipchuk@intel.com>
-Organization: Intel
-In-Reply-To: <179776513497.37690.4443776617623818029@4e37c511c3a2>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BY3PR05CA0047.namprd05.prod.outlook.com
- (2603:10b6:a03:39b::22) To IA1PR11MB7821.namprd11.prod.outlook.com
- (2603:10b6:208:3f0::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 28FBA10E3B0;
+	Mon, 21 Dec 2026 03:21:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A727010E3B0;
+ Mon, 21 Dec 2026 03:21:32 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6B07842365;
+ Mon, 21 Dec 2026 03:21:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336FE1F000D9;
+ Mon, 21 Dec 2026 03:21:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797823292;
+ bh=oQVQwsioxNGSMMZZ3q/r1RkF94PGGoqM4TW5yBh11OY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=aPZzylylnOXC6NVXppnaLc2DBi3ejPY1+iQ8h/6WGLYdxO2sIC1Shoq3Uhu1hr1Z9
+ blUs5Wi64JVq1Tb4IRts5jRgpzM8dzGGEFXFEzt+FpwKbR2l+6LlYyrcLBDjM4mHmT
+ XlFybBr9VcWzBnn8Omvy9eOAE81jxHwME47lySfoaS2ikskfJ5QfnP8OewXqcq7rUt
+ HaZm99GOOOVRruMiCFhzNMaoEp4Q/KmJXSWfOwA0R8gayHmQkfNF3u8PK61CBUKzJ5
+ ialgO159qR7S4osYfsNqVZUjmPKpv20FdQDSL1EcjOjE6JUQpiK3wV+mEOToN6daEq
+ Y41RJmwKlrFcQ==
+Message-ID: <sashiko-outbox-280899@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/xe/pf: Reject zero-size VRAM migration packets on
+ restore
+To: "James Widner" <jameswidner2@gmail.com>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261221030758.2621914-1-jameswidner2@gmail.com>
+References: <20261221030758.2621914-1-jameswidner2@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7821:EE_|IA1PR11MB6220:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4171b7b3-788e-4c9a-7619-08df5f1098ed
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: eRZshSTSJtQSWjwKzzpE6OUy7Wucf0cch5plbruVo60EC4oMe3gej2LsKYkxmN8bynUGMAsWNuvC+5XeseFUGrIC2rMaiBMKZqM130AFVOA4+bFqNqVb+0gM8QryEKXQZDBbhseKF8NSaFaYq3+S56U0QqMbcmr0mVnRAYjSERKbDViwrHiZKbtOsCmRwXi0RLjDeOLksCEEOACXOhtKYyreIREsYKzAti54ADY/QNA0EkjGQ+4Nry9IixNqaEizP5Yrub/t3cxBaVpscI31kk/GgJ78lLqqlWsgHaDWEr2Qoh7aU1Ik9P6xmDmS6y/MVprABEEQz5nOIBS0eLu5UIYHh3BlxAGyispr0zMSOYAwAV+J65l6ZaM2eKHXlTFsXPp8IdN02OjRpMScSMrIdjrHt8kuX6xaa/6g2nje7Q5Sgogf8syvZkFdUk9r65SlOHf9iHv3dI+S84TguuBs1bvFu5y5rJ6vBHCIUtxE4OaOeZ4yXcI8scy7qQV7oCaDsIAb/NHzYe477oi/fYC6Wc+9BjckZY7gS8ypud0sAvwwMIxQUz2nDY1sfi36nOMdxVXebjqx/xx71Ma2adMhoaQv++s4jou9FvuM93wey23Hkwf/01lvikDhw52UJ0gq
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA1PR11MB7821.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(56012099006)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZDFWNjZrU29MUG5KMDlFTDVlUmtKakc0alE3bm9JVE5OeGVvNWJiSVAxMXNy?=
- =?utf-8?B?K21NUTJyZDlTbk5yL2xmM1NYOU0wN01lSzk3NGI0cEs4VzFWdVlEUzl4akZ3?=
- =?utf-8?B?S1lEdm50RStIa25WVXNUb2M4Nks1WHBzMmx4bFpYZHkwWmo5TkVKVlcvVnJW?=
- =?utf-8?B?ck4zOGRXSUdnckVYOFhMVmxveDBkbENOckYyTUN5SWttcERHcGRSUnBFc0ZL?=
- =?utf-8?B?cUsycmRsYzhJM3RsbW1SN29TYTZBaENPd2tCRXdSdjFRb1hZNHB1alVKTGxK?=
- =?utf-8?B?Y2xXN0FOWEU3WXI5ZlIvVjZpQXgyT3BER1cySVo3OWx1ZGpmNS9zeDIzd3Z1?=
- =?utf-8?B?QTBwNjU1Skk1ekRZaFZ4VlNnT2U5aTM2RUhIWDl3RGhSbkNjUG1vUDgzcEl1?=
- =?utf-8?B?UjJFTGdmMHVzTjFCZ3FYV1ZYRHgxTVhlbThjd1piUmJ1eUg0Zkk1TUFyYlQ0?=
- =?utf-8?B?c3NZbkpyUHhFVlpXbCtGT21uMDRnV1MxaU9QcnBnc0ZJbU16T25TNFBkQm1D?=
- =?utf-8?B?ZnVnejRMeXBCazNSOEMwampldDRPSXA3NHhBdXI1dFJRWUgxSGZjNHZSWUx3?=
- =?utf-8?B?bng3MG1iaGZNS0dZUDV4WGtkMnpKcGlWQjU3SXNweitwaTZub1JiL0dZdmY5?=
- =?utf-8?B?V2lmOXl1RStENkRzRXNvVlR6ZnJzbmJsbm5ocVh1ZjhLQjFxSDEveVFHNFRo?=
- =?utf-8?B?SVpVeVRxbEpKd2wxSndRS2FFWlcrYmI1OGIyU0hWZTd2ZFE1Q1lQdmFGaXI5?=
- =?utf-8?B?QUxGRkNieEU1ZGkzL2dRYkRFTU1ockJIRkFWaHNDVWI5WHl1QnpmZFFFWHpO?=
- =?utf-8?B?QndNTDNGQnVBUGxXdEhjRU1TcytQS0FnZFZvOWJmNDgzcWFNcFhXekM3c2tV?=
- =?utf-8?B?ZDJUK25oZGhOdjFJdmpnOGdWd0xqS1l3VTlOZDAwaEhobGxrbm9DaGRJamJu?=
- =?utf-8?B?b1pVbkw1NjQrWWNtdllwNEpYZUJ5bXlnZHdIT1hCRFJ1SjhJZjJNZ2tXZ3Y3?=
- =?utf-8?B?K3ErU1ZIL0VNWXpIcXdSQ0JMeS9ZTjVkaEp2UjhvZXZGMmZIMUxoZG90ckJO?=
- =?utf-8?B?eVdRdlVVQkt4NlRZWmhjL3JUNEhtYmRhYnNSOE1EcmJKOW5jaFd3UGVuZFdU?=
- =?utf-8?B?aVZwWitEa0hONmdIR1NhNlR0MHVxczBYSTV5cVFOenVLVWdmcVVjUEpjL0ZL?=
- =?utf-8?B?ZGtaWEdkUGhVMnpNUlFXS3BmSDJmOGNodnBFam8rNnc1QUh3Q25kNXJTdzZi?=
- =?utf-8?B?K0YwdjYzWVJjL0lXUGZscU9oQ09rWGtLYVpCOEs0c1hXKzVGVkhPVGFJdmxh?=
- =?utf-8?B?QS9MUnpqaTREdEVmclhvOVJUUVdzT2pBYVRldkYzekF0ZWwzakhmNUJEbHhm?=
- =?utf-8?B?WXRBVUNSQlJyRTZ1TVZYYnVFMWZ2RXF3bm96aUF3aGxIbWgzenFWaHBscHRP?=
- =?utf-8?B?cUMwdWhORHBEUXNhdWEyQkpycHRHNTZ0MFdTaXIyQUZMM3pVaTRaN0VXNHM4?=
- =?utf-8?B?QmYybUwydUxSbmJaaGhNU3dBNzlaQ3VoaGEvQ0dGdmY1RGdHSEJsMFpWeGlp?=
- =?utf-8?B?WnZiWkpLb25vUmFjT2VZV1RwMnFlQWdxMlEvclFQc2psRmNkdWNPVnEybUJF?=
- =?utf-8?B?YmFieGZkcTdkcVRmamQyWEo4bE1KTUZJTmYrWEcxZlJTUE1uVXhxa05IL3Bm?=
- =?utf-8?B?M2pOY1MwS2tXYnBjUmVMU1ZSa2paMlJ1bUROU1RtRk1CQ04vN3VMazlrTkhO?=
- =?utf-8?B?blNBTVRNWFY5SHM0ckoralV0Z0dwVGJ0dVZLbWIrL0dxRTYxbnVLT0VrTkt2?=
- =?utf-8?B?OGVGbzYyelovTS9EMFYzdDZ4SFlBSUFocGU4MmhuZlkrNVZLc2kxdGpLZTlX?=
- =?utf-8?B?Qm1QOCtKUVdFRSs0WURKbGMzT243OUJSakorNlVXS0lkWWRqQ0tDbGtCaUVL?=
- =?utf-8?B?OUhUbXVYVnBGN2JhUm1lRHBBK1lsWDZMRTVQM3N6YWxJUjN0bTA5ZGE5Q2J3?=
- =?utf-8?B?eWVrWllrQTlTU2x4NHdGSjdNcHdjNnBXYStuV29va0p6VC93VzRoWjIxK0w0?=
- =?utf-8?B?d0RzRmlsVm9CT2Jta2JVRm0zelpIWTNsazRkWW5BNnRmODU4TlpVbWRZNjJ1?=
- =?utf-8?B?N2NqSjR0bFVRQThUcWpFN1dRdVhuM3VoaTUvMzIzaXhWVWlaRXpNZnRoSHNM?=
- =?utf-8?B?NGZoWWlPcWZmUjJ2WW91KytZMWtFWm9uY0sxdzhRUXdFampVblljc05BMThj?=
- =?utf-8?B?VnNVaXdXUHlVcmE0M0JWUXRvRHhkcHhvUXo5YkVLZHdrd09LU2R6Ukw3c2R4?=
- =?utf-8?B?cHpYNHU3aEIwYlEwNU5wS3pqb3Q1QTU3VUFmYXFpVUo0Z3NWU1hEZz09?=
-X-Exchange-RoutingPolicyChecked: mFnb5fdQaZo5XyNR1f2yA9EJ2V6Ne7esylbc+eloywpSPdLYlw2W3IRxGzqnVCY6ZxdLhZAucpQfBMzgK02KPiIfg80kZgwLt2+A+O+dOFPQkFitUR4C2va3MwaABvhPLcwd2ZXNJrg+N/UvJqMFRsq1M3+BMcc+QyzEDvNb9ABnbLuG46Lg+zpLZXPTC2J/46s/m96dX9DLqH+ezPXk4vwp5u4ZI68n4XUO8vplpAc47kxp5xD8oKqCtSx0952Repiv/5qXgojm2UQoaDr0kt1uyzGLVhoF74uZNlSjtTXLe2PQIyO5duKC+e5cfmyG3H3rDuMefLo984CEAr3/LA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4171b7b3-788e-4c9a-7619-08df5f1098ed
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7821.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:15:00.1866 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /h23NLl8rap5oBTPbLbJweJfbnbHXIk30jvjDjG1wnpQmbU2ioFINgAzNaOQDgElZbR/GyzVAd8leynIGUmMaaxMNG/F26NkFKMMIuyFHwU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6220
-X-OriginatorOrg: intel.com
+Date: Mon, 21 Dec 2026 03:21:31 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -163,24 +49,69 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/xe: VRAM-only guard leaves non-VRAM empty/unbacked packets
+  unhandled
+--
 
-Both failures unrelated to run and occurring in runs with previous firmware.
+commit 33521f71ad96931c3e649e2f0763120e63195943
+Author: James Widner <jameswidner2@gmail.com>
 
-On 12/20/2026 3:12 AM, Patchwork wrote:
-> #### Possible regressions ####
-> 
->   * igt@xe_exec_system_allocator@threads-many-stride-new-prefetch:
->     - shard-bmg:          NOTRUN -> [DMESG-FAIL][1]
->    [1]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181917v2/shard-bmg-1/igt@xe_exec_system_allocator@threads-many-stride-new-prefetch.html
-> 
->   * igt@xe_pat@pat-index-auto@dw:
->     - shard-bmg:          NOTRUN -> [INCOMPLETE][2] +1 other test incomplete
->    [2]: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181917v2/shard-bmg-9/igt@xe_pat@pat-index-auto@dw.html
+drm/xe/pf: Reject zero-size VRAM migration packets on restore
+
+This commit adds a check in xe_sriov_pf_migration_restore_produce() to
+reject VRAM migration packets with a zero size or NULL buffer object,
+along with a KUnit test case.
+
+> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_migration.c b/drivers/gpu/drm=
+/xe/xe_sriov_pf_migration.c
+> index 150a241110fbd..76f62ef4d1c13 100644
+> --- a/drivers/gpu/drm/xe/xe_sriov_pf_migration.c
+> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_migration.c
+> @@ -252,6 +252,9 @@ int xe_sriov_pf_migration_restore_produce(struct xe_d=
+evice *xe, unsigned int vfi
+>  	struct xe_gt *gt;
+> =20
+>  	xe_assert(xe, IS_SRIOV_PF(xe));
+> +	if (data->hdr.type =3D=3D XE_SRIOV_PACKET_TYPE_VRAM &&
+> +	    (!data->hdr.size || !data->bo))
+> +		return -EINVAL;
+> =20
+>  	if (data->hdr.type =3D=3D XE_SRIOV_PACKET_TYPE_DESCRIPTOR)
+>  		return pf_handle_descriptor(xe, vfid, data);
+
+[Severity: High]
+Why restrict this check to XE_SRIOV_PACKET_TYPE_VRAM instead of rejecting
+empty or unbacked packets for all non-trailer types?
+
+An unsupported-version XE_SRIOV_PACKET_TYPE_DESCRIPTOR packet with a
+4-byte-aligned non-zero size still reaches pf_handle_descriptor() ->
+xe_sriov_packet_process_descriptor() -> xe_guc_klv_count() with a NULL
+data->vaddr, causing a synchronous NULL pointer dereference in write().
+
+Valid-version zero-size packets also pass pkt_init() (which returns 0 for
+size 0), so checking header errors in xe_sriov_packet_write_single() would
+not catch them.  A zero-size GuC packet hits WARN_ON_ONCE(!size) in
+drm_suballoc_insert(), and a zero-size descriptor skips DEVID/REVID checks.
+
+Inspecting the VRAM-specific union member data->bo directly in this router
+also breaks the encapsulation maintained by pkt_needs_bo() in
+xe_sriov_packet.c.
+
+Rejecting data->hdr.size =3D=3D 0 for non-trailer types in pkt_init() (and
+checking !data->hdr.size || !data->vaddr for non-trailer types here) would
+handle all payload-bearing packet types uniformly at the right layer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221030758.2621=
+914-1-jameswidner2@gmail.com?part=3D1
