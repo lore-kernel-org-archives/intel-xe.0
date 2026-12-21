@@ -2,58 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B509606A334
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 09:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517A5606A339
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 09:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gkkV87cI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k6xe3OmD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C538510E8F8;
-	Mon, 21 Dec 2026 09:45:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 18C6310E8CF;
+	Mon, 21 Dec 2026 09:45:16 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75E8010E8F8
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 09:45:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 012C510E8CF
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 09:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797846306; x=1829382306;
+ t=1797846310; x=1829382310;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=1vblIYqxXEbX4tfufF/hHr5WgrOHOxMeFA37NdIQ4Ps=;
- b=gkkV87cI27jQBQoNKq60tmsQ3xlnF+Gv79l6Inn9JjuwcRR4Y0nMD4BO
- vFx64JEe1k22eGy7PkLo8bTJ/zYHfbyCYCjCX/Nb4xoJyduRUmC02ltJp
- /T5wklH5O4HQsBZrNM1PpuYTRVDZrztAkVFEt+iaR4QmXGiYFvFUO5hBu
- K5OqDLadpU5/uyXZmHP4vIDpCokeHcZfR3SgIE9AefmP8aXzC5PScR1Uh
- p7FcVeEw8J3sSTceVxGCXxPKfaMw7eyyL+qoW1P5Sd4MGwc+T/Slcn9zv
- xIgi+P8c8jcb0YCHryfUYDu5FshY0SNXJ8c3Z1AVKeMjtbUTWH/W43KKi A==;
-X-CSE-ConnectionGUID: y9Hf9dStQAGFh847+Ff/2w==
-X-CSE-MsgGUID: xqeGKfVATguWTYX7vui7dA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6950796"
+ bh=j3rsNgdcFr96/nWf0QsZxBZia7jtEkJ/1aoBt0TykXk=;
+ b=k6xe3OmDfXXKEPBN1hbVuqMZ1x3TEOx/yB6VFrECKSbbPvbWG1d8aEd7
+ rHsVvCENL7CzuQn/pw1G57b89IsjKJiXkyHE2E+tu8SS0yI6muvEHAQHl
+ Gks9Sc+gSth+fvfqmP8sLxjrS607FkRRwBRtZRPT2Le7ypcTKAtbzknNb
+ ENfIHgOIuyA3Njjb1KQGNqNcgqf+q0DP7bNh6Ee27SHn7c/dHOpAnUw/u
+ NYDdIEAyPGmgYuoALliRJT3Zkpra9eU7LjtIaWVJuEqQM6wWT/1CF09GQ
+ bi6mDcgZ2mmRpNglbP5rbRGi9ZG6atU6kIY90ObC6DqxJcYbU3fO09Nyv w==;
+X-CSE-ConnectionGUID: GFqpNfqXQgG0/VbODFh0MQ==
+X-CSE-MsgGUID: iKbEho57QHeTOCasArulIw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6950807"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6950796"
+   d="scan'208";a="6950807"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:45:06 -0800
-X-CSE-ConnectionGUID: LNWVlkEGRgKbrnOn/1EEZw==
-X-CSE-MsgGUID: P1Cevbh1SOm+MxLNZTfzdw==
+ 21 Dec 2026 01:45:09 -0800
+X-CSE-ConnectionGUID: A7hdEzUGQCSJadiRCQsjPw==
+X-CSE-MsgGUID: ZWw5b/FOSCGh+AOJ6h7nTw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18778814"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18778842"
 Received: from rtauro-desk.iind.intel.com ([10.190.238.50])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:45:04 -0800
+ 21 Dec 2026 01:45:08 -0800
 From: Riana Tauro <riana.tauro@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
  aravind.iddamsetty@linux.intel.com, raag.jadav@intel.com,
  badal.nilawar@intel.com, mallesh.koujalagi@intel.com,
  ravi.kishore.koppuravuri@intel.com, rodrigo.vivi@intel.com,
- soham.purkait@intel.com, "Michael J. Ruhl" <michael.j.ruhl@intel.com>
-Subject: [PATCH 3/4] drm/xe: Print device UID and IFWI version at probe
-Date: Mon, 21 Dec 2026 15:14:43 +0530
-Message-ID: <20261221094440.3418509-9-riana.tauro@intel.com>
+ soham.purkait@intel.com
+Subject: [PATCH 4/4] drm/xe/cper: Add fw_id to Intel CPER header
+Date: Mon, 21 Dec 2026 15:14:44 +0530
+Message-ID: <20261221094440.3418509-10-riana.tauro@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261221094440.3418509-6-riana.tauro@intel.com>
 References: <20261221094440.3418509-6-riana.tauro@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -72,218 +73,57 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read the IFWI firmware code and data versions from the OOBMSM GFSP
-telemetry region during early probe for platforms that support it.
-Print this fw version in early probe so that bug reports
-identify the firmware in use.
-
-Also print the device UID and driver source version, reading the UID in
-early probe instead of xe_device_probe().
+Add a fw_id field to the Intel CPER header and fill it with the IFWI
+firmware code and data versions on supported platforms.
 
 Cc: Badal Nilawar <badal.nilawar@intel.com>
-Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Riana Tauro <riana.tauro@intel.com>
 ---
- drivers/gpu/drm/xe/regs/xe_pmt.h     |  3 ++
- drivers/gpu/drm/xe/regs/xe_regs.h    |  3 ++
- drivers/gpu/drm/xe/xe_device.c       | 51 +++++++++++++++++++++++-----
- drivers/gpu/drm/xe/xe_device_types.h |  6 ++++
- drivers/gpu/drm/xe/xe_pci.c          |  2 ++
- drivers/gpu/drm/xe/xe_pci_types.h    |  1 +
- drivers/gpu/drm/xe/xe_vsec.c         |  2 --
- 7 files changed, 58 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/xe/xe_cper.c       | 6 ++++++
+ drivers/gpu/drm/xe/xe_cper_types.h | 5 ++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/regs/xe_pmt.h b/drivers/gpu/drm/xe/regs/xe_pmt.h
-index a736146edf90..3b290b1cce4f 100644
---- a/drivers/gpu/drm/xe/regs/xe_pmt.h
-+++ b/drivers/gpu/drm/xe/regs/xe_pmt.h
-@@ -17,4 +17,7 @@
- /* for CRI discovery and telemetry are in an indexed window */
- #define CRI_PMT_OFFSET			(SOC_BASE + XE_PMT_BASE_OFFSET)
- 
-+#define CRI_IDX_TELEM_DISCOVERY		0x00
-+#define CRI_IDX_TELEM_OOBMSM		0x02
-+
+diff --git a/drivers/gpu/drm/xe/xe_cper.c b/drivers/gpu/drm/xe/xe_cper.c
+index 3dcbceb04c46..4ed3ce8441d5 100644
+--- a/drivers/gpu/drm/xe/xe_cper.c
++++ b/drivers/gpu/drm/xe/xe_cper.c
+@@ -133,6 +133,12 @@ static void cper_init_intel_hdr(struct xe_device *xe, const union xe_cper_error_
+ 		ihdr->validation_bits |= XE_CPER_VALID_DRV_VERSION;
+ 	}
  #endif
-diff --git a/drivers/gpu/drm/xe/regs/xe_regs.h b/drivers/gpu/drm/xe/regs/xe_regs.h
-index 437485b5a0af..652e1c1239a8 100644
---- a/drivers/gpu/drm/xe/regs/xe_regs.h
-+++ b/drivers/gpu/drm/xe/regs/xe_regs.h
-@@ -66,4 +66,7 @@
- 
- #define PVC_RP_STATE_CAP			XE_REG(0x281014)
- 
-+#define IFWI_FW_CODE_VER			XE_REG(0x361614)
-+#define IFWI_FW_DATA_VER			XE_REG(0x36161c)
-+
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index d693ff447d52..e3a0cfd7ce74 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -24,6 +24,7 @@
- #include "display/xe_display.h"
- #include "instructions/xe_gpu_commands.h"
- #include "regs/xe_gt_regs.h"
-+#include "regs/xe_pmt.h"
- #include "regs/xe_regs.h"
- #include "xe_bo.h"
- #include "xe_bo_evict.h"
-@@ -686,6 +687,7 @@ static void vf_update_device_info(struct xe_device *xe)
- 	xe_assert(xe, IS_SRIOV_VF(xe));
- 	/* disable features that are not available/applicable to VFs */
- 	xe->info.probe_display = 0;
-+	xe->info.has_fw_ver = 0;
- 	xe->info.has_heci_cscfi = 0;
- 	xe->info.has_heci_gscfi = 0;
- 	xe->info.has_i2c = 0;
-@@ -714,6 +716,45 @@ static int xe_device_vram_alloc(struct xe_device *xe)
- 	return 0;
- }
- 
-+static void get_ifwi_ver(struct xe_device *xe)
-+{
-+	struct xe_mmio *mmio = xe_root_tile_mmio(xe);
-+
-+	xe_assert(xe, xe->info.has_soc_remapper_telem);
-+
-+	xe->soc_remapper.set_telem_region(xe, CRI_IDX_TELEM_OOBMSM);
-+	xe->fw_code_ver = xe_mmio_read64_2x32(mmio, IFWI_FW_CODE_VER);
-+	xe->fw_data_ver = xe_mmio_read32(mmio, IFWI_FW_DATA_VER);
-+	xe->soc_remapper.set_telem_region(xe, CRI_IDX_TELEM_DISCOVERY);
-+}
-+
-+static void probe_uid_fw_info(struct xe_device *xe)
-+{
-+	char buf[128];
-+	int len = 0;
-+
-+	if (xe->info.has_device_uid) {
-+		xe->device_uid = xe_mmio_read64_2x32(xe_root_tile_mmio(xe), CRI_DEVICE_UID);
-+		len += scnprintf(buf + len, sizeof(buf) - len, "device_uid=%016llx ",
-+				 xe->device_uid);
-+	}
 +
 +	if (xe->info.has_fw_ver) {
-+		get_ifwi_ver(xe);
-+		len += scnprintf(buf + len, sizeof(buf) - len, "fw_ver=%016llx-%08x ",
-+				 xe->fw_code_ver, xe->fw_data_ver);
++		snprintf(ihdr->fw_id, sizeof(ihdr->fw_id), "%016llx-%08x",
++			 xe->fw_code_ver, xe->fw_data_ver);
++		ihdr->validation_bits |= XE_CPER_VALID_FW_ID;
 +	}
-+
-+#ifdef MODULE
-+	if (THIS_MODULE->srcversion)
-+		len += scnprintf(buf + len, sizeof(buf) - len, "driver_ver=%s ",
-+				 THIS_MODULE->srcversion);
-+#endif
-+
-+	if (len)
-+		xe_info(xe, "%s\n", buf);
-+}
-+
- /**
-  * xe_device_probe_early: Device early probe
-  * @xe: xe device instance
-@@ -746,6 +787,8 @@ int xe_device_probe_early(struct xe_device *xe)
- 	if (err)
- 		return err;
- 
-+	probe_uid_fw_info(xe);
-+
- 	/*
- 	 * Check for pcode uncore_init status to confirm if the SoC
- 	 * initialization is complete. Until done, any MMIO or lmem access from
-@@ -908,12 +951,6 @@ static int xe_debug_page_size_alloc_ctrl_init(struct xe_device *xe)
  }
- #endif
  
--static void xe_uid_probe(struct xe_device *xe)
--{
--	if (xe->info.has_device_uid)
--		xe->device_uid = xe_mmio_read64_2x32(xe_root_tile_mmio(xe), CRI_DEVICE_UID);
--}
--
- static void xe_device_force_wake_stop(struct xe_device *xe)
- {
- 	struct xe_gt *gt;
-@@ -930,8 +967,6 @@ int xe_device_probe(struct xe_device *xe)
- 	int err;
- 	u8 id;
+ static void cper_init_record_hdr(struct xe_device *xe, u8 severity,
+diff --git a/drivers/gpu/drm/xe/xe_cper_types.h b/drivers/gpu/drm/xe/xe_cper_types.h
+index 5cfa32c75764..6da32d6dbf8a 100644
+--- a/drivers/gpu/drm/xe/xe_cper_types.h
++++ b/drivers/gpu/drm/xe/xe_cper_types.h
+@@ -27,6 +27,7 @@
+ #define XE_CPER_VALID_SIG_ID		0x0004
+ #define XE_CPER_VALID_PCI_BDF		0x0008
+ #define XE_CPER_VALID_DRV_VERSION	0x0010
++#define XE_CPER_VALID_FW_ID		0x0020
  
--	xe_uid_probe(xe);
--
- 	err = xe_pat_init_early(xe);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 774bca3e6889..4fe5753a6be2 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -184,6 +184,8 @@ struct xe_device {
- 		u8 has_fixed_vram_channels:1;
- 		/** @info.has_flat_ccs: Whether flat CCS metadata is used */
- 		u8 has_flat_ccs:1;
-+		/** @info.has_fw_ver: Device has firmware version information */
-+		u8 has_fw_ver:1;
- 		/** @info.has_gsc_nvm: Device has gsc non-volatile memory */
- 		u8 has_gsc_nvm:1;
- 		/** @info.has_heci_cscfi: device has heci cscfi */
-@@ -270,6 +272,10 @@ struct xe_device {
- 
- 	/** @device_uid: unique 64-bit GPU SOC identifier */
- 	u64 device_uid;
-+	/** @fw_code_ver: IFWI firmware code version */
-+	u64 fw_code_ver;
-+	/** @fw_data_ver: IFWI firmware data version */
-+	u32 fw_data_ver;
- 
- 	/** @survivability: survivability information for device */
- 	struct xe_survivability survivability;
-diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-index 8ca68dbf9af3..47bd647d8e63 100644
---- a/drivers/gpu/drm/xe/xe_pci.c
-+++ b/drivers/gpu/drm/xe/xe_pci.c
-@@ -494,6 +494,7 @@ static const struct xe_device_desc cri_desc = {
- 	.has_driver_cper = true,
- 	.has_drm_ras = true,
- 	.has_flat_ccs = false,
-+	.has_fw_ver = true,
- 	.has_gsc_nvm = 1,
- 	.has_i2c = true,
- 	.has_mbx_power_limits = true,
-@@ -832,6 +833,7 @@ static int xe_info_init_early(struct xe_device *xe,
- 	xe->info.has_fixed_vram_channels = desc->has_fixed_vram_channels;
- 	/* runtime fusing may force flat_ccs to disabled later */
- 	xe->info.has_flat_ccs = desc->has_flat_ccs;
-+	xe->info.has_fw_ver = desc->has_fw_ver;
- 	xe->info.has_mbx_power_limits = desc->has_mbx_power_limits;
- 	xe->info.has_mbx_thermal_info = desc->has_mbx_thermal_info;
- 	xe->info.has_gsc_nvm = desc->has_gsc_nvm;
-diff --git a/drivers/gpu/drm/xe/xe_pci_types.h b/drivers/gpu/drm/xe/xe_pci_types.h
-index c00f0638906b..da90e25eab87 100644
---- a/drivers/gpu/drm/xe/xe_pci_types.h
-+++ b/drivers/gpu/drm/xe/xe_pci_types.h
-@@ -48,6 +48,7 @@ struct xe_device_desc {
- 	u8 has_fan_control:1;
- 	u8 has_fixed_vram_channels:1;
- 	u8 has_flat_ccs:1;
-+	u8 has_fw_ver:1;
- 	u8 has_gsc_nvm:1;
- 	u8 has_heci_gscfi:1;
- 	u8 has_heci_cscfi:1;
-diff --git a/drivers/gpu/drm/xe/xe_vsec.c b/drivers/gpu/drm/xe/xe_vsec.c
-index ae545d97fe06..746840241562 100644
---- a/drivers/gpu/drm/xe/xe_vsec.c
-+++ b/drivers/gpu/drm/xe/xe_vsec.c
-@@ -176,9 +176,7 @@ static struct intel_vsec_platform_info xe_vsec_info[] = {
- #define BMG_OOBMSM_0_WATCHER_OFFSET	0x18D8
- #define BMG_OOBMSM_1_TELEMETRY_OFFSET	0x1000
- 
--#define CRI_IDX_TELEM_DISCOVERY		0x00
- #define CRI_IDX_TELEM_PUNIT		0x01
--#define CRI_IDX_TELEM_OOBMSM		0x02
- #define CRI_IDX_CRASHLOG_PUNIT		0x03
- #define CRI_IDX_WATCHER_OOBMSM		0x03  /* PUNIT and OOBMSM share this index */
- #define CRI_IDX_CRASHLOG_OOBMSM		0x04
+ /*
+  * Intel CPER GUID Namespace — RFC 9562 UUIDv5 (SHA-1 name-based)
+@@ -103,8 +104,10 @@ struct xe_cper_intel_hdr {
+ 	char pci_bdf[16];
+ 	/** @drv_version: Driver source version string (THIS_MODULE->srcversion) */
+ 	char drv_version[25];
++	/** @fw_id: IFWI version string */
++	char fw_id[256];
+ 	/** @reserved: Reserved for future use, must be zero */
+-	u8 reserved[258];
++	u16 reserved;
+ 	/** @einfo_size: Size of xe_cper_intel_info */
+ 	u16 einfo_size;
+ 	/** @reserved1: Reserved for future use, must be zero */
 -- 
 2.47.1
 
