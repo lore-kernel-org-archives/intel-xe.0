@@ -2,44 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EF3606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 17:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC63260C28A1
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZcUbJol
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U5EKylP5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 86BA910F7E1;
-	Mon, 21 Dec 2026 17:08:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EBCD610F7B3;
- Mon, 21 Dec 2026 17:08:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8D671446D9;
- Mon, 21 Dec 2026 17:08:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DAD1F000DA;
- Mon, 21 Dec 2026 17:08:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797872899;
- bh=2hh/7Z1USSDPc3vcU6tfL7rWRlngf9ACELYxhtOnZuI=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cZcUbJolnJUO8eMhjgyosXb+x+GlPQPX6Mi/n2wnmBadCZZzkR65O9vOOeinrYqJf
- L2ZASuy9YL/mdbz7nS3jHDBwc2q0soRaJM/ZoxGAmtWF8tq4O2HKx741/Wly+bmVkO
- xZNAa8IJ7iPkkhG2ecL3icHWYdzJX13VebNiClefZHddZ6Vcnd79qXROENvf0V6g/c
- g77Ujz1OnEHAuxHRwl7jbzg6l4ugcy+ljilGXLHzrXTjN1Rpc0BalTllvRbldPZW17
- NJH66uf7urrYd1gv7lajQgGIiffjeih5EIlIDvZ2YOia1SRFFaQ620fm2OLgLQxlCY
- vaEgbAzFDi1ag==
-Message-ID: <sashiko-outbox-281994@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] drm/i915/pmdemand: Replace firmware PM Demand
- values on first modeset
-To: "Vidya Srinivas" <vidya.srinivas@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261221163905.2214677-1-vidya.srinivas@intel.com>
-References: <20261221163905.2214677-1-vidya.srinivas@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9287E10EE4B;
+	Mon, 21 Dec 2026 17:42:00 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5767B10EE4B
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 17:41:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797874914; x=1829410914;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=NmG69LXUDrTFrDVyR5q0Aa6z7NhwusQTgsT2EWbsXPY=;
+ b=U5EKylP5f8pDYvxHoaWoTf1jtAW1Ziu4fo76+usXXc/WGGxxSOCT+Ggg
+ vJv91JhupwaYQkEaEYABfdsn6CUUpL7kH+x0z7LWq6RW6BNvKPHW/Kmks
+ r48gy0R50Mt6r4Hx8QHyU6jj5V+/aN9a4JkIgUufF1OT1rE9U4SNwMDjY
+ rGDDB1b9oe6S23xDMMGKGkR90sOcrouI9GOG+q/QvrawBW3b5973hFlaC
+ CsvCz4/FsdRuh6u6BotViQajNEjzDfst+UO1TOr0BUc5Al9pvr+FssdJq
+ uxqr3lN2Zl4fodGYqjanR3y47u0RUBjnT8fmksCqIpc1DLYlIr5/A14zw w==;
+X-CSE-ConnectionGUID: 79bixv5pS4uZMr+C4RZhcA==
+X-CSE-MsgGUID: E6denN3KQMqnznr6RhVfBA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6853488"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6853488"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 09:41:53 -0800
+X-CSE-ConnectionGUID: +YtJY6LDTyKSL4C6slaSEw==
+X-CSE-MsgGUID: 2C/gVwATQMqHKBZz3qOmVw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18695599"
+Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.152])
+ ([10.245.245.152])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 09:41:52 -0800
+Message-ID: <3459c5ff-5776-4f74-8ba4-6e6063f68099@intel.com>
+Date: Mon, 21 Dec 2026 17:41:49 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:08:18 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 6/7] drm/xe: Add a Kconfig default preempt timeout for
+ compute engines
+To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Matt Roper <matthew.d.roper@intel.com>
+References: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
+ <20261214112718.4100250-15-himal.prasad.ghimiray@intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261214112718.4100250-15-himal.prasad.ghimiray@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,277 +69,180 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/i915/pmdemand: flawed fw_params clear check sticks or
-  clears prematurely
-- [Medium] drm/i915/pmdemand: pulling all CRTCs risks EBUSY and misses
-  post-boot
-- [Medium] drm/i915/pmdemand: allow_modeset guard misses fastboot
-  takeover commits
-- [Medium] drm/i915/pmdemand: intel_pmdemand_post_plane_update() skips
-  fw_params flush
-- [Medium] drm/i915/pmdemand: early exit on joiner secondary skips
-  serialization
-- [Medium] drm/i915/pmdemand: async lockless fw_params clear races with
-  atomic check
-- [Medium] drm/i915: intel_pmdemand_fw_params_pending() omits
-  allow_modeset check
-- [Low] drm/i915/pmdemand: missing Fixes trailer for commit e0aee99015a7
---
-
-commit bf2becdc66fd898a010c75f2379314670c7fad0f
-Author: Vidya Srinivas <vidya.srinivas@intel.com>
-
-> drm/i915/pmdemand: Replace firmware PM Demand values on first modeset
->
-> When the firmware lit pipe is taken over without a full modeset of all
-> CRTCs (e.g. to keep the boot logo), PM Demand keeps the values firmware
-> programmed. On PTL that is QCLK GV BW 0xffff, which keeps SAGV disabled
-> and memory at its max frequency (~800 mW extra at idle).
->
-> Values read out at probe can only be lowered by a serialized commit
-> (all CRTCs in the state), other commits use the current register value
-> as a floor. If userspace only touches the inherited pipe, that never
-> happens and the firmware values stay until suspend/resume.
->
-> Pull all CRTCs into the first userspace modeset so it is serialized,
-> and compute a real QGV peak BW for it. Skip while another active pipe
-> is still inherited to not force a modeset on it, and keep retrying
-> until a non-max QCLK GV BW has been written.
->
-> Signed-off-by: Vidya Srinivas <vidya.srinivas@intel.com>
-
-[Severity: Low]
-This fixes a regression introduced when commit e0aee99015a7 ("drm/i915:
-Rework global state serializaiton") stopped adding all CRTCs in
-intel_atomic_serialize_global_state() without updating
-intel_atomic_global_state_is_serialized().  Should this include:
-
-  Fixes: e0aee99015a7 ("drm/i915: Rework global state serializaiton")
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_pmdemand.c b/drivers/gpu/=
-drm/i915/display/intel_pmdemand.c
-> index f96545a5b8819..2925205e1ff9d 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pmdemand.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pmdemand.c
-
-[ ... ]
-
-> @@ -316,6 +319,65 @@ static bool intel_pmdemand_needs_update(struct intel=
-_atomic_state *state)
->  	return intel_pmdemand_connector_needs_update(state);
->  }
-> =20
-> +/*
-> + * Firmware may leave PM Demand at its max (QCLK GV BW 0xffff keeps SAGV
-> + * off). Those values can only be lowered by a serialized commit (all
-> + * CRTCs in the state), otherwise the current register value acts as a
-> + * floor. If the firmware lit pipe is taken over without such a commit,
-> + * the firmware values stay until the next suspend/resume.
-> + */
-> +bool intel_pmdemand_fw_params_pending(struct intel_atomic_state *state)
-> +{
-> +	struct intel_display *display =3D to_intel_display(state);
+On 14/12/2026 11:27, Himal Prasad Ghimiray wrote:
+> Compute contexts using thread-group preemption can only be preempted
+> once the thread groups already dispatched complete, so preemption
+> latency is the remaining run time of those thread groups. With the
+> 640ms default, well behaved compute work is reset whenever another
+> context needs the engine. The preemption granularity is selected by
+> userspace per context, so this is not specific to one platform.
+> 
+> Add DRM_XE_PREEMPT_TIMEOUT_CCS, defaulting to 7.5s as recommended by
+> the compute side and matching i915's DRM_I915_PREEMPT_TIMEOUT_COMPUTE,
+> and use it as the initial preempt timeout of the compute engine class
+> on all platforms, and of the render engine class on GTs without CCS
+> where compute work runs on RCS.
+> 
+> A compute job can sit unscheduled behind another context for up to
+> that preempt timeout, so default the compute job timeout to the preempt
+> timeout plus one second, but no less than 5s and no more than
+> DRM_XE_JOB_TIMEOUT_MAX, to keep it from being reported as hung (8.5s
+> with the defaults).
+> 
+> Both can still be changed at runtime through the sysfs
+> preempt_timeout_us and job_timeout_ms knobs.
+> 
+> v2:
+> - Also apply to RCS on GTs without CCS
+> - Add Kconfig range for DRM_XE_PREEMPT_TIMEOUT_CCS (Sashiko)
+> - Round up the derived job timeout using the margin define (Sashiko)
+> - Update Kconfig help texts (Sashiko)
+> - Use DIV_ROUND_UP_ULL() to avoid a 32-bit overflow (Sashiko)
+> - Mention the 5s job timeout floor (Sashiko)
+> 
+> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+> ---
+>   drivers/gpu/drm/xe/Kconfig.profile | 22 +++++++++++++++++++++-
+>   drivers/gpu/drm/xe/xe_hw_engine.c  | 19 +++++++++++++++++--
+>   drivers/gpu/drm/xe/xe_hw_engine.h  |  5 +++++
+>   3 files changed, 43 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+> index dd3985e502b8..d4f9d0453333 100644
+> --- a/drivers/gpu/drm/xe/Kconfig.profile
+> +++ b/drivers/gpu/drm/xe/Kconfig.profile
+> @@ -16,7 +16,8 @@ config DRM_XE_JOB_TIMEOUT_MIN
+>   	  job_timeout_ms knob, regardless of privileges.
+>   
+>   	  Note: the job timeout default (5000 ms) is hardcoded in the driver
+> -	  and is not configurable here. Use the sysfs job_timeout_ms knob at
+> +	  and is not configurable here, except for engine classes using
+> +	  DRM_XE_PREEMPT_TIMEOUT_CCS. Use the sysfs job_timeout_ms knob at
+>   	  runtime to change the engine-class default.
+>   config DRM_XE_TIMESLICE_MAX
+>   	int "Hard upper limit for timeslice duration (us)"
+> @@ -52,6 +53,25 @@ config DRM_XE_PREEMPT_TIMEOUT
+>   
+>   	  The range userspace may write via sysfs is bounded by
+>   	  DRM_XE_PREEMPT_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MAX.
+> +config DRM_XE_PREEMPT_TIMEOUT_CCS
+> +	int "Default preempt timeout for compute engines (us, jiffy granularity)"
+> +	default 7500000 # microseconds
+> +	range DRM_XE_PREEMPT_TIMEOUT_MIN DRM_XE_PREEMPT_TIMEOUT_MAX
+> +	help
+> +	  Initial preemption timeout (in microseconds) for the compute engine
+> +	  class, and for the render engine class on GTs without compute
+> +	  engines, used instead of DRM_XE_PREEMPT_TIMEOUT.
 > +
-> +	return HAS_PMDEMAND(display) && !state->internal &&
-> +		READ_ONCE(display->pmdemand.fw_params) &&
-> +		intel_atomic_global_state_is_serialized(state);
-> +}
-
-[Severity: Medium]
-Should intel_pmdemand_fw_params_pending() also check
-state->base.allow_modeset?
-
-intel_atomic_global_state_is_serialized() returns true whenever every
-CRTC is in the commit, regardless of allow_modeset.  On a 4-display
-setup on a 4-pipe system while fw_params is true, every non-modeset page
-flip will trigger intel_bw_atomic_check() and
-intel_pmdemand_atomic_check() to duplicate four global states (bw,
-pmdemand, dbuf, cdclk), recalculate QGV points, and lock and swap both
-bw and pmdemand global states on every frame.
-
+> +	  Compute contexts using thread-group preemption can only be
+> +	  preempted once the dispatched thread groups complete, so a short
+> +	  timeout resets well behaved compute work under concurrency.
 > +
-> +/* Pull all CRTCs into the first userspace modeset to replace them. */
-> +int intel_pmdemand_add_crtcs_for_fw_params(struct intel_atomic_state *st=
-ate)
-> +{
-> +	struct intel_display *display =3D to_intel_display(state);
-> +	struct intel_crtc *crtc;
-> +	int ret;
+> +	  The default job timeout of these engine classes is this value plus
+> +	  1s, but no less than 5000 ms and no more than DRM_XE_JOB_TIMEOUT_MAX.
 > +
-> +	if (!HAS_PMDEMAND(display) || state->internal ||
-> +	    !state->base.allow_modeset ||
-> +	    !READ_ONCE(display->pmdemand.fw_params))
-> +		return 0;
+> +	  It can be changed at runtime via the sysfs preempt_timeout_us knob
+> +	  and must be within DRM_XE_PREEMPT_TIMEOUT_MIN and
+> +	  DRM_XE_PREEMPT_TIMEOUT_MAX.
+>   config DRM_XE_PREEMPT_TIMEOUT_MAX
+>   	int "Hard upper limit for preempt timeout (us)"
+>   	default 10000000 # microseconds
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
+> index 7f304b9fe0e1..17c16edbcb48 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+> @@ -516,6 +516,7 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
+>   				 enum xe_hw_engine_id id)
+>   {
+>   	const struct engine_info *info;
+> +	bool compute;
+>   
+>   	if (WARN_ON(id >= ARRAY_SIZE(engine_infos) || !engine_infos[id].name))
+>   		return;
+> @@ -545,14 +546,26 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
+>   	hwe->engine_id = id;
+>   
+>   	hwe->eclass = &gt->eclass[hwe->class];
+> +	/* Without CCS, compute workloads run on RCS */
+> +	compute = hwe->class == XE_ENGINE_CLASS_COMPUTE ||
+> +		  (hwe->class == XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
+>   	if (!hwe->eclass->sched_props.job_timeout_ms) {
+> -		hwe->eclass->sched_props.job_timeout_ms = 5 * 1000;
+> +		/* A compute job may wait out another context's preempt timeout before running */
+> +		hwe->eclass->sched_props.job_timeout_ms =
+> +			compute ?
+> +			min_t(u32, XE_HW_ENGINE_JOB_TIMEOUT_MAX,
+> +			      max_t(u32, 5 * 1000,
+> +				    DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC) +
+> +				    XE_PREEMPT_TIMEOUT_MARGIN_MS)) :
+> +			5 * 1000;
 
-[Severity: Medium]
-Does the !state->base.allow_modeset check miss fastboot takeover commits
-that do not set DRM_MODE_ATOMIC_ALLOW_MODESET?
+Maybe split this up a bit? I think easier to read:
 
-When userspace takes over a firmware-lit pipe with allow_modeset =3D=3D
-false, intel_crtc_check_fastset() clears uapi.mode_changed so
-drm_atomic_check_only() lets the commit succeed.  Because the other
-inactive CRTCs were skipped here, their pipe_sagv_reject bits from
-intel_bw_update_hw_state() remain set and firmware's 0xffff QCLK GV BW
-stays in hardware indefinitely unless a later allow_modeset commit runs.
+u32 job_timeout_ms = 5 * 1000;
 
-> +
-> +	/*
-> +	 * Don't pull in another pipe still lit by firmware, that would
-> +	 * force a modeset on it. Retry once userspace has taken it over.
-> +	 */
-> +	for_each_intel_crtc(display, crtc) {
-> +		const struct intel_crtc_state *crtc_state;
-> +
-> +		if (intel_atomic_get_new_crtc_state(state, crtc))
-> +			continue;
-> +
-> +		ret =3D drm_modeset_lock(&crtc->base.mutex,
-> +				       state->base.acquire_ctx);
-> +		if (ret)
-> +			return ret;
-> +
-> +		crtc_state =3D to_intel_crtc_state(crtc->base.state);
-> +		if (crtc_state->hw.active && crtc_state->inherited)
-> +			return 0;
-> +	}
+if (compute) {
+         /*
+          * A compute job may wait out another context's preempt
+          * timeout before running.
+          */
+         u32 preempt_ms =
+                 DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS,
+                                  USEC_PER_MSEC);
 
-[Severity: Medium]
-Can a firmware-lit pipe joiner configuration cause this loop to return
-early and skip serialization?
+         job_timeout_ms = max(job_timeout_ms,
+                              preempt_ms + XE_PREEMPT_TIMEOUT_MARGIN_MS);
+         job_timeout_ms = min_t(u32, job_timeout_ms,
+                                XE_HW_ENGINE_JOB_TIMEOUT_MAX);
+}
+hwe->eclass->sched_props.job_timeout_ms = job_timeout_ms;
 
-intel_atomic_check() calls intel_pmdemand_add_crtcs_for_fw_params()
-before intel_atomic_check_config() -> intel_joiner_add_affected_crtcs().
-Userspace only includes the primary pipe in its first modeset, so the
-joiner secondary pipe is not yet in state, still has hw.active and
-inherited set, and triggers the early return.  The secondary pipe is
-pulled in later and loses its inherited flag, leaving all active pipes
-taken over without adding the remaining inactive pipes and keeping
-hardware floored at 0xffff.
 
-> +
-> +	for_each_intel_crtc(display, crtc) {
-> +		struct intel_crtc_state *crtc_state =3D
-> +			intel_atomic_get_crtc_state(&state->base, crtc);
-> +
-> +		if (IS_ERR(crtc_state))
-> +			return PTR_ERR(crtc_state);
-> +	}
-> +
-> +	return 0;
-> +}
 
-[Severity: Medium]
-Does pulling all CRTCs into userspace allow_modeset commits reintroduce
-cross-CRTC -EBUSY failures while leaving post-boot single-CRTC modesets
-unable to lower PM Demand registers?
+>   		hwe->eclass->sched_props.job_timeout_min = XE_HW_ENGINE_JOB_TIMEOUT_MIN;
+>   		hwe->eclass->sched_props.job_timeout_max = XE_HW_ENGINE_JOB_TIMEOUT_MAX;
+>   		hwe->eclass->sched_props.timeslice_us = 1 * 1000;
+>   		hwe->eclass->sched_props.timeslice_min = XE_HW_ENGINE_TIMESLICE_MIN;
+>   		hwe->eclass->sched_props.timeslice_max = XE_HW_ENGINE_TIMESLICE_MAX;
+> -		hwe->eclass->sched_props.preempt_timeout_us = XE_HW_ENGINE_PREEMPT_TIMEOUT;
+> +		hwe->eclass->sched_props.preempt_timeout_us =
+> +			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
+> +			XE_HW_ENGINE_PREEMPT_TIMEOUT;
+>   		hwe->eclass->sched_props.preempt_timeout_min = XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN;
+>   		hwe->eclass->sched_props.preempt_timeout_max = XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX;
+>   
+> @@ -1027,6 +1040,8 @@ int xe_hw_engines_init_early(struct xe_gt *gt)
+>   
+>   	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
+>   	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
+> +	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
+> +	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
+>   
+>   	for (i = 0; i < ARRAY_SIZE(gt->hw_engines); i++)
+>   		hw_engine_init_early(gt, &gt->hw_engines[i], i);
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.h b/drivers/gpu/drm/xe/xe_hw_engine.h
+> index 33d787636654..b08194e08006 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.h
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.h
+> @@ -38,6 +38,11 @@ struct xe_exec_queue;
+>   #else
+>   #define XE_HW_ENGINE_PREEMPT_TIMEOUT (640 * 1000)
+>   #endif
+> +#ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
+> +#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
+> +#else
+> +#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS (7500 * 1000)
+> +#endif
+>   /* Slack for GuC to reset a non-yielding context and run the waiting job before its TDR fires */
+>   #define XE_PREEMPT_TIMEOUT_MARGIN_MS 1000
+>   #ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_MIN
 
-When another active non-inherited CRTC has a pending flip while
-fw_params is still true, adding it to a nonblocking allow_modeset commit
-causes stall_checks() in drm_atomic_helper_setup_commit() to fail with
--EBUSY.  That is the interference commit e0aee99015a7 ("drm/i915: Rework
-global state serializaiton") removed from
-intel_atomic_serialize_global_state().
-
-Because intel_atomic_global_state_is_serialized() still checks that
-every CRTC is in state even though intel_pmdemand_atomic_check() already
-calls intel_atomic_serialize_global_state() on allow_modeset commits,
-fixing PM Demand serialization directly would also allow post-boot
-single-CRTC modesets (such as hot-unplugging a display) to lower PM
-Demand registers.
-
-[ ... ]
-
-> @@ -672,4 +736,9 @@ void intel_pmdemand_post_plane_update(struct intel_at=
-omic_state *state)
-> =20
->  	intel_pmdemand_program_params(display, new_pmdemand_state, NULL,
->  				      intel_atomic_global_state_is_serialized(state));
-
-[Severity: Medium]
-Can intel_pmdemand_post_plane_update() return early on
-!intel_pmdemand_state_changed() before flushing firmware registers or
-clearing fw_params?
-
-If earlier non-serialized commits lowered software pmdemand_state->params
-while hardware stayed floored at firmware's 0xffff (or on resume when
-restored params match hardware readout after
-intel_pmdemand_init_pmdemand_params() sets fw_params =3D true), a later
-serialized commit computes matching software params.  The early return
-then skips intel_pmdemand_program_params() and leaves hardware stuck at
-0xffff and fw_params stuck true.
-
-Bypassing the !intel_pmdemand_state_changed() check when
-intel_pmdemand_fw_params_pending(state) is true would flush the stale
-hardware registers and clear fw_params.
-
-> +
-> +	/* Keep retrying while SAGV is still blocked (e.g. pipe still inherited=
-) */
-> +	if (intel_atomic_global_state_is_serialized(state) &&
-> +	    new_pmdemand_state->params.qclk_gv_bw !=3D U16_MAX)
-> +		WRITE_ONCE(display->pmdemand.fw_params, false);
->  }
-
-[Severity: High]
-Can fw_params stay permanently stuck true when SAGV is legitimately
-blocked, or clear prematurely during intel_initial_commit()?
-
-mtl_find_qgv_points() sets qgv_point_peakbw =3D U16_MAX whenever
-intel_crtc_can_enable_sagv() returns false (such as enable_sagv=3D0, an
-interlaced mode, or plane watermarks rejecting SAGV).  In those
-configurations fw_params never clears, so every subsequent allow_modeset
-commit and legacy KMS ioctl (which defaults allow_modeset =3D true in
-drm_atomic_commit_init()) pulls all CRTCs into state, risking -EBUSY on
-unrelated flipping displays and globally serializing commits.
-
-In addition, omitting !state->internal lets intel_initial_commit()
-(which includes all CRTCs while active pipes are still inherited) clear
-fw_params prematurely when bw_state->qgv_point_peakbw is still
-uninitialized at 0.  If intel_pmdemand_program_params() aborts because
-intel_pmdemand_check_prev_transaction() fails, fw_params is also cleared
-without writing the registers.
-
-[Severity: Medium]
-Can clearing display->pmdemand.fw_params asynchronously in commit_work
-race with a concurrent nonblocking modeset on another CRTC?
-
-CPU0 (Commit 1 / kworker)           CPU1 (Commit 2, Pipe B)
-intel_atomic_commit(Pipe A)
-  pull in all CRTCs (A, B, ...)
-  swap state, queue commit_work
-  drm_modeset_drop_locks()
-                                    intel_atomic_check(Pipe B)
-                                      READ_ONCE(fw_params) =3D=3D true
-                                      pull in Pipe A  <-- stale
-                                    drm_atomic_helper_setup_commit()
-                                      stall_checks(Pipe A)  <-- -EBUSY
-intel_atomic_commit_tail()
-  intel_pmdemand_post_plane_update()
-    WRITE_ONCE(fw_params, false)
-
-Because Commit 1 drops modeset locks before commit_work clears
-fw_params, a concurrent nonblocking allow_modeset commit targeting only
-inactive Pipe B pulls active Pipe A into its state and fails with
--EBUSY.  Within a single intel_atomic_check(), fw_params is also read
-locklessly three separate times, so commit_work can flip it mid-check.
-
-Tracking fw_params inside struct intel_pmdemand_state so it swaps
-synchronously in intel_atomic_swap_state() would avoid both the stale
-post-swap window and the intra-check race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221163905.2214=
-677-1-vidya.srinivas@intel.com?part=3D1
