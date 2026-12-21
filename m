@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C49606A330
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 16:55:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93520606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 16:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UQz7GQ1h
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c1AQM0w0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A217D10F7A7;
-	Mon, 21 Dec 2026 16:55:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DC7E10F7A7;
+	Mon, 21 Dec 2026 16:56:30 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B6D0C10F7A7
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 16:55:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B36B110F7A7
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 16:56:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797872112; x=1829408112;
+ t=1797872184; x=1829408184;
  h=message-id:date:mime-version:subject:to:cc:references:
  from:in-reply-to:content-transfer-encoding;
- bh=rAtYcMl4FHFM4r1xaJZk1wSpP7Qwy6szrZ5oG81KDCI=;
- b=UQz7GQ1hHSEoZPot3+DFXTgzL5iXt+rJ31K+OTFljkWro4vfiHO/n3hr
- zOfD3t5Ak9NpRbdy5C+jGRBSyWWZfTY4jiBJdNjgzvMrLcpFSc/w0O1SR
- QXbiMJFb9DZITD0/r/auaiVFNOBLTXZ01l9q4UgC4Muh9sDf5MYJhtaDk
- 1FOaxmNyaQzQWZEZjCPX7YQinsppdXMe+rx2SQzMFK5bhXRlh9qzUd5kj
- 58HaXznBtx4fxZaoq878FmZisg5Isb6TUNZ+rInll/Ks8HrdZSUx882BD
- VhwTwHQ0SWCuE1tGOwYnBjDNy99puPxKrBXp13QyYDMreWY4sg3+/yNKo w==;
-X-CSE-ConnectionGUID: nzirZCrzRpydrNs133Kndg==
-X-CSE-MsgGUID: VMMWZvjORAmOcJKj5BuSQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6968975"
+ bh=Lc9jVL62r7gFTHpbSPADBFoLupYdiyn8RLQjJfc8Kr8=;
+ b=c1AQM0w0aAoUJp/AWYZOPx88RPiaj1yEYKxbhkTGCKir8woEEGuZluKw
+ JlXpv4JrkCaIXVAuzOdx2896YCHJ0YNb4f3MbF2yi40bB13krzvzADYOS
+ xQLQQ6OxhxjUAux1/rA5+iEZPytSumrB6VC7q4ETweDaB3oUAcrRaSYKB
+ +RbHvM9M+BKZ0C/GEiBqfgSjvRWtXqQMI+844+NVY8+NTgFbwsJ14pZ/Q
+ F9A0nfItRKcQlK+oSuC4KAmKTzcb4rHIdkq49aDMj5++J44uo/AeiG+9o
+ mNoBGoxfDtczJ4E8Ou/0fUyvSBgznKGJcngHKybMAypSfmkdqkaDteIva w==;
+X-CSE-ConnectionGUID: 75oRWBX/RsOSPkNZyM4/0A==
+X-CSE-MsgGUID: CjciP/72QeqEWwv2p8ihFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6969031"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6968975"
+   d="scan'208";a="6969031"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 08:55:12 -0800
-X-CSE-ConnectionGUID: umXRPtVHT7C5+FAdHrVAiQ==
-X-CSE-MsgGUID: mRj4fW7pRACXjTFciXMyNQ==
+ 21 Dec 2026 08:56:24 -0800
+X-CSE-ConnectionGUID: 3uqLkjMeS6eZ9mtm+FMDbA==
+X-CSE-MsgGUID: 6NekI6ItTt+7TxurffklZA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18685115"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18685307"
 Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.152])
  ([10.245.245.152])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 08:55:10 -0800
-Message-ID: <da9eabc0-93f0-418b-ac65-c95fd3e786c4@intel.com>
-Date: Mon, 21 Dec 2026 16:55:07 +0000
+ 21 Dec 2026 08:56:22 -0800
+Message-ID: <3c33aec7-cd46-4f86-b339-57b2a2087b19@intel.com>
+Date: Mon, 21 Dec 2026 16:56:20 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/7] drm/xe: Scale schedule-disable waits with the
- preempt timeout
+Subject: Re: [PATCH v4 5/7] Revert "drm/xe/cri: Increase default CCS preempt
+ timeout to 7.5s"
 To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
  intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
@@ -54,10 +54,10 @@ Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Matt Roper <matthew.d.roper@intel.com>
 References: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
- <20261214112718.4100250-13-himal.prasad.ghimiray@intel.com>
+ <20261214112718.4100250-14-himal.prasad.ghimiray@intel.com>
 Content-Language: en-GB
 From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261214112718.4100250-13-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261214112718.4100250-14-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -78,20 +78,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 14/12/2026 11:27, Himal Prasad Ghimiray wrote:
-> A schedule disable is only acked by GuC once the context is preempted,
-> which may take up to its preempt timeout. The TDR and deregister paths
-> wait a fixed 5s for that ack and trigger a GT reset when it expires, so
-> a preempt timeout above 5s, whether from the engine class default or
-> sysfs, turns every timed out job of such a context into a GT reset.
+> This reverts commit 2868e2fa60eb.
 > 
-> Wait 5s plus the queue's preempt timeout, as
-> guc_exec_queue_wait_suspend_done() already does.
-> 
-> v2:
-> - Keep the full 5s GuC response slack and use usecs_to_jiffies() to
->    avoid a 32-bit overflow (Sashiko)
-> - Drop the stale exec queue property reference (Sashiko)
+> Thread-group preemption is selected by userspace per context and is not
+> specific to CRI, so instead of  CRI-only override replaces it with a
+> Kconfig default for the compute engine class on all platforms.
 > 
 > Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
 Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+
