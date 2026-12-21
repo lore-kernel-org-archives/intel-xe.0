@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9106606A336
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 08:19:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A68606A336
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 08:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dC+4DCIf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LEbjgOjo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 90AD910EDB3;
-	Mon, 21 Dec 2026 08:19:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0CCC810ED7D;
+	Mon, 21 Dec 2026 08:19:57 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4387010EDB3
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 08:19:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6119510ED79
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 08:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797841186; x=1829377186;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=b2lGMnE+s3WZ3rrUtWcjQNXwS/mpD8esFvRJq5ykYnc=;
- b=dC+4DCIfiEABtyRKtZblwrXcBrxLOtIY6jArsKzDwVY0SQaD5Fqtdimg
- MBND/KBmNeeq0UQgb29iJ2cXBIr+Rc+lRxiJrp7Vs/HtbzFytfQf7GQ78
- SKQG5SEzSrA2WmeRjiWMhtOacmUSbmeye0UavhPMjBobdbg32pnsSen1i
- uhltX7cI7usscyunxTHPqevMJLyRXpkdV3qwBRw7DNMjHKz+UJdY1adft
- ibKyDK3fv3wEkm1lVe11F2vBEh/OIDu0CHhIzoeBCERokKsaNxbZlWP6t
- QXFPvPziCFszSp0ZdaTlHDekx4vnoG9TEN9c1aPWNQJnxWekPRIldPVFS g==;
-X-CSE-ConnectionGUID: jHGjt+UwTQCC8D9stLPmyQ==
-X-CSE-MsgGUID: AN0DuLiAQ86xSLLQRipaDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6837016"
+ t=1797841191; x=1829377191;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=cAs61raECu4w5zwN6+hVqTIlW2rk3jGvi7+eC4uAjjo=;
+ b=LEbjgOjocrVVQlCmtsl+O95vUzT4iKcVKUPdcWSRD1R0uLT3SgZF6Nvq
+ XXvsLoXPyYMHOivlzv1LrgkbYjo0gePQrwAgrFNVDQsKMEBBK+ScYF/FJ
+ 4MT4xulG0pWr3VTgBGFV0r7JfbzASPanTZNUugJ/3uxdhJAsuLJUT8aG4
+ EW3bT4klpbdQkh96ZYpOi6OG6rnVmg1lFtmBGdpOY2rK0uhbND6028e3C
+ t1XIc2hPfbMESqADOz/EjWSZDSNPecAkobUF5XEcwkLd07yTSwmSbnn1J
+ 0ybMKWv/aF0XI8PIbqoqTtxbApjFPo5ft0zbQ7HcJB3lL57Hlg65D3Lp6 w==;
+X-CSE-ConnectionGUID: LZPkqKdcRKaX5mrmA2IP/w==
+X-CSE-MsgGUID: atVpRsMDQT2QXCtMpX9acQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6837014"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6837016"
+   d="scan'208";a="6837014"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 00:19:46 -0800
-X-CSE-ConnectionGUID: 1eUKxZOURRyFoFxoLNE2TQ==
-X-CSE-MsgGUID: aNBrQUR1Txmkaca8cczEVg==
+ 21 Dec 2026 00:19:45 -0800
+X-CSE-ConnectionGUID: gQfIxJA1SMKbbeTu0CgXKw==
+X-CSE-MsgGUID: v7RZNbxDQs+eXg/8vcP3Yg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="10212368"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="10212362"
 Received: from hchegond-desk.jf.intel.com ([10.24.80.219])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  21 Dec 2026 00:19:46 -0800
@@ -43,13 +43,10 @@ From: Harish Chegondi <harish.chegondi@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: matthew.d.roper@intel.com, umesh.nerlige.ramappa@intel.com,
  sujaritha.sundaresan@intel.com, Harish Chegondi <harish.chegondi@intel.com>
-Subject: [PATCH v2 2/4] drm/xe/eu_stall: Don't clear the buffer address when
- disabling EU stall
-Date: Mon, 21 Dec 2026 00:19:36 -0800
-Message-ID: <9f14ede855f5b8c4266df777d8b3b7a4490473d6.1797839857.git.harish.chegondi@intel.com>
+Subject: [PATCH v2 0/4] Support disabling of EU stall sampling at anytime
+Date: Mon, 21 Dec 2026 00:19:34 -0800
+Message-ID: <cover.1797839857.git.harish.chegondi@intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797839857.git.harish.chegondi@intel.com>
-References: <cover.1797839857.git.harish.chegondi@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -63,136 +60,51 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Do not clear the EU stall data buffer base address when disabling
-EU stall sampling. There can be memory writes to the EU stall buffer
-in progress when EU stall is disabled. Clearing the buffer address in
-the register can cause any in progress memory writes to error.
+Ideally, EU stall sampling should be disabled after the completion of
+the workload being sampled. However, the userspace can disable it
+anytime. If EU stall sampling is disabled in the middle of the
+workload execution, it can cause issues with some HW transactions
+in progress such as a TDL cache flush and EU stall data writes to
+the memory buffer. In order for in progress transactions to continue
+even after EU stall sampling has been disabled, TDL clock gating has
+been disabled in a separate patch series:
+https://patchwork.freedesktop.org/series/182071/
 
-Instead clear the buffer address and size during close(). This would
-require forcewake and PM runtime to be released after the base address
-is cleared in close(). Similarly, acquire the forcewake and PM runtime
-in open() instead of when enabling EU stall sampling.
+This patch series addresses the issues that can happen when
+EU stall transactions complete after EU stall has been disabled.
+After EU stall has been disabled, the driver should let any
+new EU stall data to be written to the memory buffer.
 
-Signed-off-by: Harish Chegondi <harish.chegondi@intel.com>
-Fixes: 9a0b11d4cf3b ("drm/xe/eustall: Add support to init, enable and disable EU stall sampling")
----
-v2: Address review feedback from Umesh and issues reported by Sashiko bot:
-    https://sashiko.dev/#/patchset/cover.1797621892.git.harish.chegondi@intel.com?part=2
- 
- drivers/gpu/drm/xe/xe_eu_stall.c | 47 +++++++++++++++++++++-----------
- 1 file changed, 31 insertions(+), 16 deletions(-)
+v2: 1. Addressed review comments and Sashiko feedback from v1
+    2. Dropped these two patches from this series. Will send them out
+	later as a separate series:
+	drm/xe/eu_stall: After disable, poll write ptrs until they stop
+			changing
+	drm/xe/eu_stall: Enable EU stall data read even if EU stall is
+			disabled.
+    3. Split this patch into two different patches for each workaround
+	drm/xe/eu_stall: Apply and revert EU stall workarounds in open and
+			close
 
-diff --git a/drivers/gpu/drm/xe/xe_eu_stall.c b/drivers/gpu/drm/xe/xe_eu_stall.c
-index c918fe3851c4..b687d0168e96 100644
---- a/drivers/gpu/drm/xe/xe_eu_stall.c
-+++ b/drivers/gpu/drm/xe/xe_eu_stall.c
-@@ -694,15 +694,6 @@ static int xe_eu_stall_stream_enable(struct xe_eu_stall_data_stream *stream)
- 	u16 group, instance;
- 	int xecore, ret = 0;
- 
--	/* Take runtime pm ref and forcewake to disable RC6 */
--	xe_pm_runtime_get(gt_to_xe(gt));
--	stream->fw_ref = xe_force_wake_get(gt_to_fw(gt), XE_FW_RENDER);
--	if (!xe_force_wake_ref_has_domain(stream->fw_ref, XE_FW_RENDER)) {
--		xe_gt_err(gt, "Failed to get RENDER forcewake\n");
--		xe_pm_runtime_put(gt_to_xe(gt));
--		return -ETIMEDOUT;
--	}
--
- 	if (XE_GT_WA(gt, 14027054324)) {
- 		/* Request the firmware to apply the workaround and wait for an ACK */
- 		xe_mmio_write32(&gt->mmio, SWF_SCRATCHPAD(0), REQ_EUSTALL_ENABLE);
-@@ -710,8 +701,6 @@ static int xe_eu_stall_stream_enable(struct xe_eu_stall_data_stream *stream)
- 				     ACK_EUSTALL_ENABLE, FW_WA_WAIT_TIMEOUT_US, NULL, false);
- 		if (ret) {
- 			xe_gt_err(gt, "Timeout polling for EU stall enable ACK from firmware\n");
--			xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
--			xe_pm_runtime_put(gt_to_xe(gt));
- 			return ret;
- 		}
- 	}
-@@ -812,7 +801,22 @@ static int xe_eu_stall_stream_init(struct xe_eu_stall_data_stream *stream,
- 		vaddr_offset = xecore * stream->per_xecore_buf_size;
- 		xecore_buf->vaddr = stream->bo->vmap.vaddr + vaddr_offset;
- 	}
-+
-+	/* Take runtime pm ref and forcewake to disable RC6 */
-+	xe_pm_runtime_get(gt_to_xe(gt));
-+	stream->fw_ref = xe_force_wake_get(gt_to_fw(gt), XE_FW_RENDER);
-+	if (!xe_force_wake_ref_has_domain(stream->fw_ref, XE_FW_RENDER)) {
-+		xe_gt_err(gt, "Failed to get RENDER forcewake\n");
-+		ret = -ETIMEDOUT;
-+		goto err_fw;
-+	}
- 	return 0;
-+err_fw:
-+	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
-+	xe_pm_runtime_put(gt_to_xe(gt));
-+	xe_eu_stall_data_buf_destroy(stream);
-+
-+	return ret;
- }
- 
- static __poll_t xe_eu_stall_stream_poll_locked(struct xe_eu_stall_data_stream *stream,
-@@ -871,7 +875,7 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
- 
- 	stream->enabled = false;
- 
--	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
-+	xe_gt_mcr_multicast_rmw(gt, XEHPC_EUSTALL_BASE, XEHPC_EUSTALL_BASE_ENABLE_SAMPLING, 0);
- 
- 	cancel_delayed_work_sync(&stream->buf_poll_work);
- 
-@@ -887,10 +891,21 @@ static int xe_eu_stall_disable_locked(struct xe_eu_stall_data_stream *stream)
- 			xe_gt_err(gt, "Timeout polling for EU stall disable ACK from firmware\n");
- 	}
- 
-+	return ret;
-+}
-+
-+static void xe_eu_stall_stream_cleanup(struct xe_eu_stall_data_stream *stream)
-+{
-+	struct xe_gt *gt = stream->gt;
-+
-+	xe_eu_stall_disable_locked(stream);
-+	xe_gt_mcr_multicast_write(gt, XEHPC_EUSTALL_BASE, 0);
-+
- 	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
- 	xe_pm_runtime_put(gt_to_xe(gt));
- 
--	return ret;
-+	xe_eu_stall_data_buf_destroy(stream);
-+	xe_eu_stall_stream_free(stream);
- }
- 
- static long xe_eu_stall_stream_ioctl_locked(struct xe_eu_stall_data_stream *stream,
-@@ -925,9 +940,7 @@ static int xe_eu_stall_stream_close(struct inode *inode, struct file *file)
- 	struct xe_gt *gt = stream->gt;
- 
- 	mutex_lock(&gt->eu_stall->stream_lock);
--	xe_eu_stall_disable_locked(stream);
--	xe_eu_stall_data_buf_destroy(stream);
--	xe_eu_stall_stream_free(stream);
-+	xe_eu_stall_stream_cleanup(stream);
- 	mutex_unlock(&gt->eu_stall->stream_lock);
- 
- 	drm_dev_put(&gt->tile->xe->drm);
-@@ -988,6 +1001,8 @@ static int xe_eu_stall_stream_open_locked(struct drm_device *dev,
- 	return stream_fd;
- 
- err_destroy:
-+	xe_force_wake_put(gt_to_fw(gt), stream->fw_ref);
-+	xe_pm_runtime_put(gt_to_xe(gt));
- 	xe_eu_stall_data_buf_destroy(stream);
- err_free:
- 	xe_eu_stall_stream_free(stream);
+Harish Chegondi (4):
+  drm/xe/mcr: Add a function for multicast Read-Modify-Write
+  drm/xe/eu_stall: Don't clear the buffer address when disabling EU
+    stall
+  drm/xe/eustall: Apply and revert WA 22016596838 in open and close
+  drm/xe/eu_stall: Apply and revert WA 14027054324 in open and close
+
+ drivers/gpu/drm/xe/xe_eu_stall.c | 93 +++++++++++++++++++++-----------
+ drivers/gpu/drm/xe/xe_gt_mcr.c   | 42 +++++++++++++++
+ drivers/gpu/drm/xe/xe_gt_mcr.h   |  3 ++
+ 3 files changed, 108 insertions(+), 30 deletions(-)
+
 -- 
 2.43.0
 
