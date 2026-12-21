@@ -2,59 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517A5606A339
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 09:45:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB73606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 09:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k6xe3OmD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P53TJAwU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18C6310E8CF;
-	Mon, 21 Dec 2026 09:45:16 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 012C510E8CF
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 09:45:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F38110E8E7;
+	Mon, 21 Dec 2026 09:51:16 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1519D10E8C5
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 09:51:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797846310; x=1829382310;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=j3rsNgdcFr96/nWf0QsZxBZia7jtEkJ/1aoBt0TykXk=;
- b=k6xe3OmDfXXKEPBN1hbVuqMZ1x3TEOx/yB6VFrECKSbbPvbWG1d8aEd7
- rHsVvCENL7CzuQn/pw1G57b89IsjKJiXkyHE2E+tu8SS0yI6muvEHAQHl
- Gks9Sc+gSth+fvfqmP8sLxjrS607FkRRwBRtZRPT2Le7ypcTKAtbzknNb
- ENfIHgOIuyA3Njjb1KQGNqNcgqf+q0DP7bNh6Ee27SHn7c/dHOpAnUw/u
- NYDdIEAyPGmgYuoALliRJT3Zkpra9eU7LjtIaWVJuEqQM6wWT/1CF09GQ
- bi6mDcgZ2mmRpNglbP5rbRGi9ZG6atU6kIY90ObC6DqxJcYbU3fO09Nyv w==;
-X-CSE-ConnectionGUID: GFqpNfqXQgG0/VbODFh0MQ==
-X-CSE-MsgGUID: iKbEho57QHeTOCasArulIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6950807"
+ t=1797846670; x=1829382670;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=bmlLBB6UgTAp749UXdeR2eYWBgc+QUrsinO27V1Ls/I=;
+ b=P53TJAwUvvPG+ZsoXFT8PSMn1yA6DJCg1YCZeOLerVV2ph5ea9lO0xSS
+ n8Y1LoEPVjvkvodzf9KbiGT97peyna/sBF0403pf9HE8jrINpQj+ezIQ3
+ 0YihTiiN4lla9zQJSgUCfbFHHwym0PyCMuXhMHvIPYU4tVxYJ2IjZ+AEQ
+ VmP8zaAVUQIKwZiHCxts/i9YS4XmvWUYOgYsQ4FU4SPm+lZCMv23RDUSY
+ k7wlCtxn5kz2fXZMZMW3W7Yy3R95Eh3W8bQqNt5/lm+3+8w0gjeVVMTg3
+ KkO9U8ghUdis0BPw303YfL4FXGcz+m0uY6/vcy80N1kxx5YFCjdSxm3w7 w==;
+X-CSE-ConnectionGUID: M2OIqGqRTy2OTh+XVEQdaQ==
+X-CSE-MsgGUID: Xr7HSNrfQRevAxqFYOwhNw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6931318"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6950807"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:45:09 -0800
-X-CSE-ConnectionGUID: A7hdEzUGQCSJadiRCQsjPw==
-X-CSE-MsgGUID: ZWw5b/FOSCGh+AOJ6h7nTw==
+   d="scan'208";a="6931318"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:51:10 -0800
+X-CSE-ConnectionGUID: hjwmvUvIRB61w31tdJxjRQ==
+X-CSE-MsgGUID: zyOyDftwSPWwKIrfm5ITFQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18778842"
-Received: from rtauro-desk.iind.intel.com ([10.190.238.50])
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18592737"
+Received: from sinjan-super-server.iind.intel.com ([10.190.239.39])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:45:08 -0800
-From: Riana Tauro <riana.tauro@intel.com>
+ 21 Dec 2026 01:51:07 -0800
+From: Karthik Poosa <karthik.poosa@intel.com>
 To: intel-xe@lists.freedesktop.org
-Cc: riana.tauro@intel.com, anshuman.gupta@intel.com,
- aravind.iddamsetty@linux.intel.com, raag.jadav@intel.com,
- badal.nilawar@intel.com, mallesh.koujalagi@intel.com,
- ravi.kishore.koppuravuri@intel.com, rodrigo.vivi@intel.com,
- soham.purkait@intel.com
-Subject: [PATCH 4/4] drm/xe/cper: Add fw_id to Intel CPER header
-Date: Mon, 21 Dec 2026 15:14:44 +0530
-Message-ID: <20261221094440.3418509-10-riana.tauro@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261221094440.3418509-6-riana.tauro@intel.com>
-References: <20261221094440.3418509-6-riana.tauro@intel.com>
+Cc: rodrigo.vivi@intel.com, anshuman.gupta@intel.com, badal.nilawar@intel.com,
+ raag.jadav@intel.com, soham.purkait@intel.com, riana.tauro@intel.com,
+ mallesh.koujalagi@intel.com, ravi.kishore.koppuravuri@intel.com,
+ sk.anirban@intel.com, Karthik Poosa <karthik.poosa@intel.com>
+Subject: [PATCH v4 0/2] drm/xe/hwmon: Expose additional CRI telemetry
+Date: Mon, 21 Dec 2026 15:22:50 +0530
+Message-Id: <20261221095252.2775507-1-karthik.poosa@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,64 +62,50 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a fw_id field to the Intel CPER header and fill it with the IFWI
-firmware code and data versions on supported platforms.
+This series exposes additional Crescent Island telemetry through Xe hwmon.
 
-Cc: Badal Nilawar <badal.nilawar@intel.com>
-Signed-off-by: Riana Tauro <riana.tauro@intel.com>
----
- drivers/gpu/drm/xe/xe_cper.c       | 6 ++++++
- drivers/gpu/drm/xe/xe_cper_types.h | 5 ++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+The first patch adds temperature channels for VR 0-3 and the composite
+temperature, with labels. These follow the VRAM channels to preserve
+existing temperature channel numbering; critical and emergency limits are
+not exposed.
 
-diff --git a/drivers/gpu/drm/xe/xe_cper.c b/drivers/gpu/drm/xe/xe_cper.c
-index 3dcbceb04c46..4ed3ce8441d5 100644
---- a/drivers/gpu/drm/xe/xe_cper.c
-+++ b/drivers/gpu/drm/xe/xe_cper.c
-@@ -133,6 +133,12 @@ static void cper_init_intel_hdr(struct xe_device *xe, const union xe_cper_error_
- 		ihdr->validation_bits |= XE_CPER_VALID_DRV_VERSION;
- 	}
- #endif
-+
-+	if (xe->info.has_fw_ver) {
-+		snprintf(ihdr->fw_id, sizeof(ihdr->fw_id), "%016llx-%08x",
-+			 xe->fw_code_ver, xe->fw_data_ver);
-+		ihdr->validation_bits |= XE_CPER_VALID_FW_ID;
-+	}
- }
- 
- static void cper_init_record_hdr(struct xe_device *xe, u8 severity,
-diff --git a/drivers/gpu/drm/xe/xe_cper_types.h b/drivers/gpu/drm/xe/xe_cper_types.h
-index 5cfa32c75764..6da32d6dbf8a 100644
---- a/drivers/gpu/drm/xe/xe_cper_types.h
-+++ b/drivers/gpu/drm/xe/xe_cper_types.h
-@@ -27,6 +27,7 @@
- #define XE_CPER_VALID_SIG_ID		0x0004
- #define XE_CPER_VALID_PCI_BDF		0x0008
- #define XE_CPER_VALID_DRV_VERSION	0x0010
-+#define XE_CPER_VALID_FW_ID		0x0020
- 
- /*
-  * Intel CPER GUID Namespace — RFC 9562 UUIDv5 (SHA-1 name-based)
-@@ -103,8 +104,10 @@ struct xe_cper_intel_hdr {
- 	char pci_bdf[16];
- 	/** @drv_version: Driver source version string (THIS_MODULE->srcversion) */
- 	char drv_version[25];
-+	/** @fw_id: IFWI version string */
-+	char fw_id[256];
- 	/** @reserved: Reserved for future use, must be zero */
--	u8 reserved[258];
-+	u16 reserved;
- 	/** @einfo_size: Size of xe_cper_intel_info */
- 	u16 einfo_size;
- 	/** @reserved1: Reserved for future use, must be zero */
+The second patch adds the VCCDRQX and VCCDRQ memory voltages as in2_input
+and in3_input, with labels. The 9-bit U1.8 values are converted to
+millivolts.
+
+Note: this patch depends on https://patchwork.freedesktop.org/series/180463/
+
+Both features are not supported on VFs.
+
+v2:
+ - Add missing PMT sample offset for composite temperature. (Rodrigo)
+ - Update hwmon documentation KernelVersion to 7.6. (Rodrigo)
+ - Change xe_warn to xe_dbg for memory voltage reads. (Rodrigo)
+ - Add debug log for unsupported PMT temperature channels.
+
+v3:
+ - Rebase.
+
+v4:
+ - Address review comments from Rodrigo.
+
+Karthik Poosa (2):
+  drm/xe/hwmon: Expose platform VR and composite temperature
+  drm/xe/hwmon: Expose memory voltage
+
+ .../ABI/testing/sysfs-driver-intel-xe-hwmon   |  37 ++++++
+ drivers/gpu/drm/xe/xe_hwmon.c                 | 113 +++++++++++++++++-
+ drivers/gpu/drm/xe/xe_vsec.c                  |   7 ++
+ drivers/gpu/drm/xe/xe_vsec.h                  |  14 +++
+ 4 files changed, 170 insertions(+), 1 deletion(-)
+
 -- 
-2.47.1
+2.34.1
 
