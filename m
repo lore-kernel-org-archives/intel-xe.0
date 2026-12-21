@@ -2,64 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC63260C28A1
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EDE61673FC
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U5EKylP5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9287E10EE4B;
-	Mon, 21 Dec 2026 17:42:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5767B10EE4B
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 17:41:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797874914; x=1829410914;
- h=message-id:date:mime-version:subject:to:cc:references:
- from:in-reply-to:content-transfer-encoding;
- bh=NmG69LXUDrTFrDVyR5q0Aa6z7NhwusQTgsT2EWbsXPY=;
- b=U5EKylP5f8pDYvxHoaWoTf1jtAW1Ziu4fo76+usXXc/WGGxxSOCT+Ggg
- vJv91JhupwaYQkEaEYABfdsn6CUUpL7kH+x0z7LWq6RW6BNvKPHW/Kmks
- r48gy0R50Mt6r4Hx8QHyU6jj5V+/aN9a4JkIgUufF1OT1rE9U4SNwMDjY
- rGDDB1b9oe6S23xDMMGKGkR90sOcrouI9GOG+q/QvrawBW3b5973hFlaC
- CsvCz4/FsdRuh6u6BotViQajNEjzDfst+UO1TOr0BUc5Al9pvr+FssdJq
- uxqr3lN2Zl4fodGYqjanR3y47u0RUBjnT8fmksCqIpc1DLYlIr5/A14zw w==;
-X-CSE-ConnectionGUID: 79bixv5pS4uZMr+C4RZhcA==
-X-CSE-MsgGUID: E6denN3KQMqnznr6RhVfBA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6853488"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6853488"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 09:41:53 -0800
-X-CSE-ConnectionGUID: +YtJY6LDTyKSL4C6slaSEw==
-X-CSE-MsgGUID: 2C/gVwATQMqHKBZz3qOmVw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18695599"
-Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.152])
- ([10.245.245.152])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 09:41:52 -0800
-Message-ID: <3459c5ff-5776-4f74-8ba4-6e6063f68099@intel.com>
-Date: Mon, 21 Dec 2026 17:41:49 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E70110F917;
+	Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87A0F10EE40
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 17:42:27 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 0BC3062673;
+ Mon, 21 Dec 2026 17:42:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4E91F000D9;
+ Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797874946;
+ bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=K7PIvg1NSwP0jQd6sjBxe2Dy5pKEHKFZEjOa/VySw+BEHmr6QbLnN23BqdJe1Ldor
+ ZXsrvLAd/wMhOHIVatLN3bTHbzeh9m9AKpv1lwBxfjPtWTzMqVhsWL6o7SfX5GIGn3
+ +Q16zw+Z5uOWlrPJSJMCZPiOFMvn45R5+igHoWP/rnBY338u53skOi49CtX5vW4Epa
+ /C12GOnRtGA8L43X74yS4d4cMfpbhnvR4Ptd/Qymjt/kF1M13V6W6N15BGe9rzamNG
+ fMAAcvaEnvebgVyzkT00DOd3p3KO6GapvAMMrXVDe7iUheMSNckp/QxnoKa6timP6T
+ oJgVGsMrDMznQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
+ Shameer Kolothum <skolothumtho@nvidia.com>,
+ Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>,
+ kvm@vger.kernel.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Sasha Levin <sashal@kernel.org>,
+ alex.williamson@redhat.com
+Subject: [PATCH AUTOSEL 7.3] vfio/xe: Add CRI and NVL device IDs
+Date: Mon, 21 Dec 2026 12:04:28 -0500
+Message-ID: <20261221171316.1184659-953-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] drm/xe: Add a Kconfig default preempt timeout for
- compute engines
-To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
- intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Matt Roper <matthew.d.roper@intel.com>
-References: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
- <20261214112718.4100250-15-himal.prasad.ghimiray@intel.com>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <20261214112718.4100250-15-himal.prasad.ghimiray@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,179 +61,211 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/2026 11:27, Himal Prasad Ghimiray wrote:
-> Compute contexts using thread-group preemption can only be preempted
-> once the thread groups already dispatched complete, so preemption
-> latency is the remaining run time of those thread groups. With the
-> 640ms default, well behaved compute work is reset whenever another
-> context needs the engine. The preemption granularity is selected by
-> userspace per context, so this is not specific to one platform.
-> 
-> Add DRM_XE_PREEMPT_TIMEOUT_CCS, defaulting to 7.5s as recommended by
-> the compute side and matching i915's DRM_I915_PREEMPT_TIMEOUT_COMPUTE,
-> and use it as the initial preempt timeout of the compute engine class
-> on all platforms, and of the render engine class on GTs without CCS
-> where compute work runs on RCS.
-> 
-> A compute job can sit unscheduled behind another context for up to
-> that preempt timeout, so default the compute job timeout to the preempt
-> timeout plus one second, but no less than 5s and no more than
-> DRM_XE_JOB_TIMEOUT_MAX, to keep it from being reported as hung (8.5s
-> with the defaults).
-> 
-> Both can still be changed at runtime through the sysfs
-> preempt_timeout_us and job_timeout_ms knobs.
-> 
-> v2:
-> - Also apply to RCS on GTs without CCS
-> - Add Kconfig range for DRM_XE_PREEMPT_TIMEOUT_CCS (Sashiko)
-> - Round up the derived job timeout using the margin define (Sashiko)
-> - Update Kconfig help texts (Sashiko)
-> - Use DIV_ROUND_UP_ULL() to avoid a 32-bit overflow (Sashiko)
-> - Mention the 5s job timeout floor (Sashiko)
-> 
-> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-> ---
->   drivers/gpu/drm/xe/Kconfig.profile | 22 +++++++++++++++++++++-
->   drivers/gpu/drm/xe/xe_hw_engine.c  | 19 +++++++++++++++++--
->   drivers/gpu/drm/xe/xe_hw_engine.h  |  5 +++++
->   3 files changed, 43 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
-> index dd3985e502b8..d4f9d0453333 100644
-> --- a/drivers/gpu/drm/xe/Kconfig.profile
-> +++ b/drivers/gpu/drm/xe/Kconfig.profile
-> @@ -16,7 +16,8 @@ config DRM_XE_JOB_TIMEOUT_MIN
->   	  job_timeout_ms knob, regardless of privileges.
->   
->   	  Note: the job timeout default (5000 ms) is hardcoded in the driver
-> -	  and is not configurable here. Use the sysfs job_timeout_ms knob at
-> +	  and is not configurable here, except for engine classes using
-> +	  DRM_XE_PREEMPT_TIMEOUT_CCS. Use the sysfs job_timeout_ms knob at
->   	  runtime to change the engine-class default.
->   config DRM_XE_TIMESLICE_MAX
->   	int "Hard upper limit for timeslice duration (us)"
-> @@ -52,6 +53,25 @@ config DRM_XE_PREEMPT_TIMEOUT
->   
->   	  The range userspace may write via sysfs is bounded by
->   	  DRM_XE_PREEMPT_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MAX.
-> +config DRM_XE_PREEMPT_TIMEOUT_CCS
-> +	int "Default preempt timeout for compute engines (us, jiffy granularity)"
-> +	default 7500000 # microseconds
-> +	range DRM_XE_PREEMPT_TIMEOUT_MIN DRM_XE_PREEMPT_TIMEOUT_MAX
-> +	help
-> +	  Initial preemption timeout (in microseconds) for the compute engine
-> +	  class, and for the render engine class on GTs without compute
-> +	  engines, used instead of DRM_XE_PREEMPT_TIMEOUT.
-> +
-> +	  Compute contexts using thread-group preemption can only be
-> +	  preempted once the dispatched thread groups complete, so a short
-> +	  timeout resets well behaved compute work under concurrency.
-> +
-> +	  The default job timeout of these engine classes is this value plus
-> +	  1s, but no less than 5000 ms and no more than DRM_XE_JOB_TIMEOUT_MAX.
-> +
-> +	  It can be changed at runtime via the sysfs preempt_timeout_us knob
-> +	  and must be within DRM_XE_PREEMPT_TIMEOUT_MIN and
-> +	  DRM_XE_PREEMPT_TIMEOUT_MAX.
->   config DRM_XE_PREEMPT_TIMEOUT_MAX
->   	int "Hard upper limit for preempt timeout (us)"
->   	default 10000000 # microseconds
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
-> index 7f304b9fe0e1..17c16edbcb48 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
-> @@ -516,6 +516,7 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
->   				 enum xe_hw_engine_id id)
->   {
->   	const struct engine_info *info;
-> +	bool compute;
->   
->   	if (WARN_ON(id >= ARRAY_SIZE(engine_infos) || !engine_infos[id].name))
->   		return;
-> @@ -545,14 +546,26 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
->   	hwe->engine_id = id;
->   
->   	hwe->eclass = &gt->eclass[hwe->class];
-> +	/* Without CCS, compute workloads run on RCS */
-> +	compute = hwe->class == XE_ENGINE_CLASS_COMPUTE ||
-> +		  (hwe->class == XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
->   	if (!hwe->eclass->sched_props.job_timeout_ms) {
-> -		hwe->eclass->sched_props.job_timeout_ms = 5 * 1000;
-> +		/* A compute job may wait out another context's preempt timeout before running */
-> +		hwe->eclass->sched_props.job_timeout_ms =
-> +			compute ?
-> +			min_t(u32, XE_HW_ENGINE_JOB_TIMEOUT_MAX,
-> +			      max_t(u32, 5 * 1000,
-> +				    DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC) +
-> +				    XE_PREEMPT_TIMEOUT_MARGIN_MS)) :
-> +			5 * 1000;
+From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-Maybe split this up a bit? I think easier to read:
+[ Upstream commit 60519dd563d91369bfae59f37895459a542eff66 ]
 
-u32 job_timeout_ms = 5 * 1000;
+Crescent Island (CRI), Nova Lake-S (NVL-S) and Nova Lake-P (NVL-P)
+support SR-IOV in the Xe driver. Add their PCI IDs to the xe-vfio-pci
+device table, so that the generated vfio_pci module aliases allow
+userspace to select this variant driver for their VFs.
 
-if (compute) {
-         /*
-          * A compute job may wait out another context's preempt
-          * timeout before running.
-          */
-         u32 preempt_ms =
-                 DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS,
-                                  USEC_PER_MSEC);
+Also reordered the table entries.
 
-         job_timeout_ms = max(job_timeout_ms,
-                              preempt_ms + XE_PREEMPT_TIMEOUT_MARGIN_MS);
-         job_timeout_ms = min_t(u32, job_timeout_ms,
-                                XE_HW_ENGINE_JOB_TIMEOUT_MAX);
-}
-hwe->eclass->sched_props.job_timeout_ms = job_timeout_ms;
+Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Cc: Michał Winiarski <michal.winiarski@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Yishai Hadas <yishaih@nvidia.com>
+Cc: Shameer Kolothum <skolothumtho@nvidia.com>
+Cc: Kevin Tian <kevin.tian@intel.com>
+Cc: Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Reviewed-by: Michał Winiarski <michal.winiarski@intel.com>
+Link: https://lore.kernel.org/r/20261014131849.157593-2-satyanarayana.k.v.p@intel.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
+LLM Generated explanations, may be completely bogus:
 
+**Recommendation: YES for 7.3.6.** This is a device-ID-only patch to a
+driver that already exists here, and the xe PF driver in this tree
+already marks all three platforms SR-IOV capable. Nothing else is needed
+for it to apply and build.
 
->   		hwe->eclass->sched_props.job_timeout_min = XE_HW_ENGINE_JOB_TIMEOUT_MIN;
->   		hwe->eclass->sched_props.job_timeout_max = XE_HW_ENGINE_JOB_TIMEOUT_MAX;
->   		hwe->eclass->sched_props.timeslice_us = 1 * 1000;
->   		hwe->eclass->sched_props.timeslice_min = XE_HW_ENGINE_TIMESLICE_MIN;
->   		hwe->eclass->sched_props.timeslice_max = XE_HW_ENGINE_TIMESLICE_MAX;
-> -		hwe->eclass->sched_props.preempt_timeout_us = XE_HW_ENGINE_PREEMPT_TIMEOUT;
-> +		hwe->eclass->sched_props.preempt_timeout_us =
-> +			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
-> +			XE_HW_ENGINE_PREEMPT_TIMEOUT;
->   		hwe->eclass->sched_props.preempt_timeout_min = XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN;
->   		hwe->eclass->sched_props.preempt_timeout_max = XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX;
->   
-> @@ -1027,6 +1040,8 @@ int xe_hw_engines_init_early(struct xe_gt *gt)
->   
->   	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
->   	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
-> +	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
-> +	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
->   
->   	for (i = 0; i < ARRAY_SIZE(gt->hw_engines); i++)
->   		hw_engine_init_early(gt, &gt->hw_engines[i], i);
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.h b/drivers/gpu/drm/xe/xe_hw_engine.h
-> index 33d787636654..b08194e08006 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine.h
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine.h
-> @@ -38,6 +38,11 @@ struct xe_exec_queue;
->   #else
->   #define XE_HW_ENGINE_PREEMPT_TIMEOUT (640 * 1000)
->   #endif
-> +#ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
-> +#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
-> +#else
-> +#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS (7500 * 1000)
-> +#endif
->   /* Slack for GuC to reset a non-yielding context and run the waiting job before its TDR fires */
->   #define XE_PREEMPT_TIMEOUT_MARGIN_MS 1000
->   #ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_MIN
+## Phase 1: Commit message
+- **1.1** Record: [vfio/xe] [add] adds the Crescent Island (CRI), Nova
+  Lake-S (NVL-S) and Nova Lake-P (NVL-P) PCI IDs to the xe-vfio-pci
+  variant driver table.
+- **1.2** Record: tags are SoB from Satyanarayana K V P (Intel) and from
+  Alex Williamson, the VFIO maintainer. Reviewed-by is Michał Winiarski,
+  who wrote xe-vfio-pci. The Link: points at the lore submission. There
+  are Cc's to the NVIDIA and Intel VFIO people, kvm and intel-xe. No
+  Reported-by, Tested-by, Fixes or stable tag.
+- **1.3** Record: these platforms already support SR-IOV in xe, but
+  their VFs don't get the vfio_pci aliases. So userspace that picks a
+  variant driver by modalias (libvirt managed hostdev, for example)
+  can't select xe-vfio-pci for them. The fallback is plain vfio-pci,
+  which has no VF live migration and no PF notification on VF reset. The
+  table was also reordered.
+- **1.4** Record: not a hidden bug fix. It is the standard "new device
+  IDs for an existing driver" case.
+
+## Phase 2: Diff
+- **2.1** Record: one file, `drivers/vfio/pci/xe/main.c`, +4/-1. Only
+  the `xe_vfio_pci_table[]` initializer changes. Surgical.
+- **2.2** Record: before, the table held PTL, WCL and BMG. After, it
+  holds BMG, CRI, NVLS, NVLP, PTL and WCL. BMG only moved. The only
+  effect is new module aliases and new driver_override matches.
+- **2.3** Record: category (h), hardware enablement through a device ID
+  table.
+- **2.4** Record: obviously correct, since all it does is expand macros
+  that already exist. The new IDs can't affect any other device, so
+  regression risk is close to zero.
+
+## Phase 3: Git history
+- **3.1** Record: the table came from 1f5556ec8b9ef ("vfio/xe: Add
+  device specific vfio_pci driver variant…", merged through drm-
+  next-2025-12-05). Its pre-image (PTL/WCL/BMG) is byte-identical in
+  this tree. `has_sriov` was enabled for CRI in 5e0de2dfbc1bd (drm-
+  next-2025-12-03) and for NVL-S/NVL-P in 86ebfbf1fb152 ("drm/xe/sriov:
+  Mark NVL as SR-IOV capable", next-20260519). Both are present in
+  7.3.6.
+- **3.2** Record: no Fixes: tag. Not applicable.
+- **3.3** Record: standalone, single patch (`[PATCH]`, not part of a
+  series). The only post-v7.3 change in this tree under
+  `drivers/vfio/pci/xe/` is 210156f67547a, which is unrelated.
+- **3.4** Record: the author is an Intel xe SR-IOV contributor. The
+  reviewer is the driver's author, and the maintainer applied it.
+- **3.5** Record: there are no dependencies. `INTEL_CRI_IDS`,
+  `INTEL_NVLS_IDS` and `INTEL_NVLP_IDS` exist in
+  `include/drm/intel/pciids.h:891-918`. `git apply --check` succeeds
+  with offset -1.
+
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` by subject found no local commit, because the
+  patch isn't in local master. I fetched the thread by message-id with
+  `lei`. Alex replied "LGTM. Michał?", then Michał gave his Reviewed-by,
+  then Alex wrote "Applied to vfio next branch for v7.4." There was one
+  revision and no objections.
+- **4.2** Record: the VFIO maintainer and the xe-vfio-pci author both
+  reviewed it. kvm and intel-xe were Cc'd. Intel CI (BAT, FULL, KUnit)
+  reported success.
+- **4.3** Record: no bug report. This is enablement.
+- **4.4** Record: standalone patch.
+- **4.5** Record: there was no stable discussion in the thread.
+
+## Phase 5: Code semantics
+- **5.1** Record: no functions change. Only data changes.
+- **5.2–5.4** Record: the table only matters to PCI matching and
+  modalias generation. The VF probe path is `xe_vfio_pci_init_dev()` →
+  `xe_vfio_pci_vf_init()`, which needs `xe_sriov_vfio_get_pf()`. VFs can
+  only exist when the PF is bound to xe, so this can't put a device into
+  a broken state. Migration is offered only when
+  `xe_sriov_pf_migration_supported()` says so, and that check is generic
+  (memirq), not tied to a platform list.
+- **5.5** Record: in this tree the xe PF table (`xe_pci.c:532-537`)
+  already lists all six platform families. This patch brings the vfio
+  table in line with it.
+
+## Phase 6: This tree
+- **6.1** Record: the tree is v7.3.6. The variant driver, the ID macros
+  and SR-IOV support for all three platforms are all present.
+- **6.2** Record: the patch applies cleanly (offset -1).
+- **6.3** Record: no earlier version of this change is present.
+
+## Phase 7: Subsystem
+- **7.1** Record: VFIO PCI variant driver for Intel GPUs. Peripheral: it
+  only matters for Intel GPU SR-IOV virtualization.
+- **7.2** Record: active driver, with several fixes since it was added.
+
+## Phase 8: Impact and risk
+- **8.1** Record: affects users of CRI, NVL-S or NVL-P who assign SR-IOV
+  VFs to VMs.
+- **8.2** Record: without the patch, these VFs fall back to generic
+  vfio-pci and lose migration support. CRI and NVL-P still need
+  `force_probe` for the PF in this tree, so in practice the main
+  beneficiary is NVL-S.
+- **8.3** Record: missing functionality, not a crash. Severity is
+  moderate for the affected users.
+- **8.4** Record: benefit is hardware enablement. Risk is very low (4
+  table lines, no logic change).
+
+## Phase 9: Synthesis
+- **9.1** Evidence for: a pure device-ID addition to an existing driver.
+  The PF side already supports these platforms here, the patch applies
+  cleanly, and it was reviewed by the maintainer and the driver author.
+  Evidence against: it is not a bug fix, the platforms are new, and two
+  of them are still force-probe only. Unresolved: whether real users on
+  7.3.y will run these platforms under VFIO.
+- **9.2** Stable rules:
+  1. Obviously correct and tested: PASS (trivial, Intel CI green).
+  2. Fixes a real issue: PASS under the device-ID exception.
+  3. Important issue: FAIL as a bug, but the exception covers it.
+  4. Small: PASS (+4/-1).
+  5. No new features or APIs: PASS (new IDs only).
+  6. Applies to this tree: PASS.
+- **9.3** Record: exception category is "new device IDs for an existing
+  driver".
+- **9.4** Decision: YES.
+
+## Verification
+- [Phase 1] Parsed the tags: Reviewed-by from Michał Winiarski, SoB from
+  Alex Williamson, Link: to lore. No Fixes, Reported-by or stable tag.
+- [Phase 2] Diff touches only `xe_vfio_pci_table[]` (+4/-1).
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on `xe_pci.c`
+  puts SR-IOV for CRI at 5e0de2dfbc1bd and for NVL at 86ebfbf1fb152,
+  both in this tree. The variant driver is 1f5556ec8b9ef, with the same
+  PTL/WCL/BMG table.
+- [Phase 3] `grep pciids.h`: all three new ID macros exist (lines 891,
+  901, 909).
+- [Phase 4] Read the thread via `lei q
+  m:20261014131849.157593-2-satyanarayana.k.v.p@intel.com`: Alex LGTM,
+  Michał R-b, "Applied to vfio next branch for v7.4", no objections, CI
+  success.
+- [Phase 4] `b4 dig -c <subject>` failed because the commit isn't in
+  local master. I used the lei lookup above instead.
+- [Phase 5] Read `xe_vfio_pci_vf_init()` and
+  `xe_sriov_pf_migration_supported()`: the probe needs an xe-bound PF,
+  and migration support has no platform list.
+- [Phase 6] `git apply --check` on the hunk: applies with offset -1.
+- [Phase 8] `nvlp_desc` and `cri_desc` have `require_force_probe = true`
+  in this tree. `nvls_desc` has no such line.
+- UNVERIFIED: how many 7.3.y users actually deploy these platforms with
+  VF passthrough.
+
+**YES**
+
+ drivers/vfio/pci/xe/main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
+index fa6a29d8dfd2c..7dab3e024aa8a 100644
+--- a/drivers/vfio/pci/xe/main.c
++++ b/drivers/vfio/pci/xe/main.c
+@@ -577,9 +577,12 @@ static void xe_vfio_pci_remove(struct pci_dev *pdev)
+ }
+ 
+ static const struct pci_device_id xe_vfio_pci_table[] = {
++	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_CRI_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLS_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLP_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_PTL_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_WCL_IDS(INTEL_PCI_VFIO_DEVICE),
+-	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(pci, xe_vfio_pci_table);
+-- 
+2.53.0
 
