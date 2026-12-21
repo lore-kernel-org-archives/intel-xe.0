@@ -2,51 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8729A606A337
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 20:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927C5606A334
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 20:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0WKcXkw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=htBzvH/7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4C1E410EE52;
-	Mon, 21 Dec 2026 20:15:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57BDB10EEC0;
+	Mon, 21 Dec 2026 20:15:11 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C981710EC3F
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 20:15:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D4A710EC72
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 20:15:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797884100; x=1829420100;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=kfXCYql4LIaUGunyJaxGAPDCj/HS4Ws1JywN61ebJdY=;
- b=H0WKcXkwDtDZq8quq/LPYl7bohnNWo1x9VXXChCPrtFzo3/j/c441/ze
- G3CZADvxNqA7C87QCsgR6b+r7EMIi5Be9oiaxgVIp9dQYq0J7ucv9iS3q
- 6Qe1toiN8F/+e0HNTzzbuS7bGUm7pDuCMmgDnS2581RZLHn3djW+EKNyb
- zzvW+Vhhuj5DLjCNpNDD3wnwwFULClXYYjvF8g8GAqPeewVH61AAoOmhT
- C5e2lQ7XYC36a8iCFmmTEDsA16CkNXgYFD62cvdXzonLEDX1TmJXoo9FL
- 6wIhsnrOoVgCYsc0SLrFkF0mwfiKOLVRkqUghkrUFl4Kht8mnjOlo7tNg g==;
-X-CSE-ConnectionGUID: ZCxciHbDQRSf3oWesZc4SA==
-X-CSE-MsgGUID: SVVqGRhiSZyK6Xa4Ku2UWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6903596"
+ t=1797884103; x=1829420103;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=/xVgIL4YrvSGH0XyZk6af826W4c14Vx1jqacSKzn+kU=;
+ b=htBzvH/7i+/jp/5H7mF5VLUmISET+8k1/JPkVO+Afl5CHlyGsquceB3w
+ D1zKYPbA2CX4OaJVIs0A1bY2cpMrNC1JFelZ3+LGwZ5NPOBxyQYZHAZsW
+ qjLnmwSeftfSKdgd2/c3XEYGeU0rX8j3CNBIAre7rSFXfIOWf5FSJaJMJ
+ dWc/KWkWdoXXwsje4aT3viDPuD/ReKNT9PvHFhyNHiRcKxCGeahW8iMtF
+ 2unBVM1yTRKddzRs26b+Lev7+rfj8G/ItfX5o4z47ebWPlbY97yLO/aOO
+ L2HCvXOqhRhBVCq7S4WGrmyLXMrsI5xfZrw0DBdq/fJvf6rnj1vmwDho1 w==;
+X-CSE-ConnectionGUID: cNbql8MZQ9SIveUEOzDXnA==
+X-CSE-MsgGUID: 03cqGzfrRW+3eKiaOc7eVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6903604"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6903596"
+   d="scan'208";a="6903604"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 12:15:00 -0800
-X-CSE-ConnectionGUID: osvIFu+HRvaUsWcrU941KA==
-X-CSE-MsgGUID: KTGhKebbSeWp/+IimApgmw==
+ 21 Dec 2026 12:15:03 -0800
+X-CSE-ConnectionGUID: xseRCb5RTnuBPe9tHODgCg==
+X-CSE-MsgGUID: WYmmDXzfQjWRL6vL1jVT2A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19563516"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19563546"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 12:14:59 -0800
+ 21 Dec 2026 12:15:02 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: piotr.piorkowski@intel.com, tejas.upadhyay@intel.com,
  lukasz.laguna@intel.com
-Subject: [PATCH v4 00/13] drm/xe/vf: Add support for LMEM page offlining
-Date: Mon, 21 Dec 2026 21:14:36 +0100
-Message-ID: <20261221201453.691515-1-lukasz.laguna@intel.com>
+Subject: [PATCH v4 01/13] drm/xe: Update reset logs in VRAM page offlining
+Date: Mon, 21 Dec 2026 21:14:37 +0100
+Message-ID: <20261221201453.691515-2-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221201453.691515-1-lukasz.laguna@intel.com>
+References: <20261221201453.691515-1-lukasz.laguna@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -61,87 +63,119 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the VF side of LMEM page offlining. It relies on the PF to track
-the bad LMEM pages and report them to the VF.
+The VRAM page offlining helpers return -EIO when a page can't be
+offlined without a reset and log that SBR is requested. In preparation
+for VF support, where these helpers will also be used and the required
+reset is an FLR, leave the choice of reset to the caller: remove
+"requesting SBR" from these logs and demote them to debug, as callers
+already log -EIO. Keep only the reason, so it is still possible to tell
+which case was hit.
 
-The VF learns about bad pages in two ways:
+While at it, use the 0x prefix consistently for the addresses in
+xe_ttm_vram_handle_addr_fault().
 
-- At init, it queries them with VF2PF_QUERY_BAD_PAGES and reserves
-  them in the VRAM manager. Each page that fails to be reserved is
-  reported to the PF as FAILED with VF2PF_PAGE_OFFLINE_DONE.
+Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
+Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+---
+v3: Use 0x prefix consistently for addresses (Piotr)
+    Reword the GSM log to "CCS/GSM/DSM region" (Piotr)
+---
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 29 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
-- At runtime, the PF notifies it about a newly discovered bad page
-  using PF2VF_OFFLINE_PAGE with the RESERVE flag. The VF reserves the
-  page and replies with the retirement status.
-
-The PF also drives the decay of soft-offlined pages. Once the
-soft-offline interval of a page expires, the PF asks the VF to restore
-it using PF2VF_OFFLINE_PAGE with the RESTORE flag. The VF returns
-the page to the VRAM manager and replies with the restore status.
-
-The new relay actions are part of VF/PF ABI 1.1. The ABI version is
-shared with the PF, so it is not bumped in this series and the VF side
-stays inactive until the PF support lands and bumps it.
-
-Known limitations:
-
-- The init query needs the VF/PF relay, which is only available once
-  GuC communication is enabled. By then some pinned kernel BOs are
-  already allocated in VRAM, and a bad page within one of them can't
-  be reserved. Recovering from that, by resetting the VF and reserving
-  the known bad pages before any allocation, is left as a TODO.
-
-- Bad pages are only queried at probe. They are not queried again
-  after a GT reset, VF FLR or VF migration. Handling this is left for
-  a follow-up.
-
-Lukasz Laguna (13):
-  drm/xe: Update reset logs in VRAM page offlining
-  drm/xe/vf: Make VF/PF ABI version check public
-  drm/xe/guc: Add VF2PF_QUERY_BAD_PAGES relay action definitions
-  drm/xe/vf: Query and reserve bad LMEM pages at init
-  drm/xe/vf: Document that page offlining configfs is ignored
-  drm/xe/guc: Add PF2VF_OFFLINE_PAGE relay action definitions
-  drm/xe/guc: Stop the relay worker on device teardown
-  drm/xe: Add helper to restore an offlined VRAM page
-  drm/xe/guc: Reserve relay pool element for PF requests on VF
-  drm/xe/vf: Add relay service and handle PF2VF_OFFLINE_PAGE
-  drm/xe/guc: Don't reply to failed relay events
-  drm/xe/guc: Add VF2PF_PAGE_OFFLINE_DONE relay action definitions
-  drm/xe/vf: Report page retirement status to the PF
-
- drivers/gpu/drm/xe/Makefile                   |   2 +
- .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 227 +++++++++++++++
- drivers/gpu/drm/xe/tests/xe_guc_relay_test.c  |   6 +-
- drivers/gpu/drm/xe/xe_configfs.c              |   6 +-
- drivers/gpu/drm/xe/xe_gt_sriov_vf.c           |  12 +-
- drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c | 271 ++++++++++++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h |  17 ++
- drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c   |  56 ++++
- drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h   |  16 ++
- drivers/gpu/drm/xe/xe_guc.c                   |   3 +
- drivers/gpu/drm/xe/xe_guc_relay.c             |  54 +++-
- drivers/gpu/drm/xe/xe_guc_relay.h             |   1 +
- drivers/gpu/drm/xe/xe_guc_relay_types.h       |   3 +
- drivers/gpu/drm/xe/xe_ras.c                   |  28 +-
- drivers/gpu/drm/xe/xe_sriov.c                 |  27 +-
- drivers/gpu/drm/xe/xe_sriov_vf.c              |  18 ++
- drivers/gpu/drm/xe/xe_sriov_vf.h              |   1 +
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c          | 125 +++++---
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.h          |   1 +
- 19 files changed, 807 insertions(+), 67 deletions(-)
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
-
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+index fb552c60be9b..0b442aaa6d04 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+@@ -818,8 +818,8 @@ static int xe_ttm_vram_purge_page(struct xe_device *xe, struct xe_bo *bo)
+ 	 * The caller's user+pinned check was lockless (mgr->lock only), so an
+ 	 * external pin can race in before we get here. Re-validate now that
+ 	 * we hold the reservation lock and reject the purge instead of
+-	 * unpinning a BO userspace still expects to be resident. Request SBR
+-	 * the same way the caller's own critical-BO check does.
++	 * unpinning a BO userspace still expects to be resident. Fail with
++	 * -EIO the same way the caller's own critical-BO check does.
+ 	 */
+ 	if (xe_bo_is_user(bo) && xe_bo_is_pinned(bo)) {
+ 		xe_bo_unlock(bo);
+@@ -958,9 +958,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+ 				    (xe_bo_is_user(pbo) && xe_bo_is_pinned(pbo)))) {
+ 				kfree(nentry);
+ 				pbo_to_put = pbo;
+-				drm_err(&xe->drm,
+-					"%s: addr: 0x%llx is critical kernel bo, requesting SBR\n",
+-					__func__, addr);
++				drm_dbg(&xe->drm,
++					"Page at addr:0x%llx belongs to a critical BO\n",
++					addr);
+ 				break;
+ 			}
+ 			/* Queue free(to-be-purged) pages */
+@@ -996,7 +996,7 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+ 	/* Deferred put outside lock to avoid recursive deadlock */
+ 	if (pbo_to_put) {
+ 		xe_bo_put(pbo_to_put);
+-		/* Hint System controller driver for reset with -EIO  */
++		/* -EIO tells the caller that the device needs a reset */
+ 		return -EIO;
+ 	}
+ 
+@@ -1013,9 +1013,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
+ 		xe_bo_put(pbo);
+ 		if (ret == -EIO) {
+ 			/* Raced into an external pin after the lockless check above */
+-			drm_err(&xe->drm,
+-				"%s: addr: 0x%llx became externally pinned, requesting SBR\n",
+-				__func__, addr);
++			drm_dbg(&xe->drm,
++				"Page at addr:0x%llx became externally pinned\n",
++				addr);
+ 			return ret;
+ 		}
+ 		if (ret)
+@@ -1047,7 +1047,7 @@ static struct xe_vram_region *xe_ttm_vram_addr_to_region(struct xe_device *xe, u
+ 
+ 	/*
+ 	 * Return an explicit error pointer so the caller knows the addr
+-	 * is invalid and should be ignored, NOT SBR.
++	 * is invalid and should be ignored, NOT reset.
+ 	 */
+ 	return ERR_PTR(-EOPNOTSUPP);
+ }
+@@ -1081,7 +1081,7 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
+ 
+ 	/* Assert that the address is PAGE_SIZE aligned */
+ 	if (WARN_ON_ONCE(!IS_ALIGNED(addr, PAGE_SIZE))) {
+-		drm_err(&xe->drm, "Address %llx is not %lu aligned!\n", addr, PAGE_SIZE);
++		drm_err(&xe->drm, "Address 0x%llx is not %lu aligned!\n", addr, PAGE_SIZE);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -1091,13 +1091,12 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
+ 		 * The addr is outside VRAM and GSM.
+ 		 * Log a debug message if needed, and safely exit/ignore.
+ 		 */
+-		drm_dbg(&xe->drm, "Address %llx is out of bounds, ignoring fault.\n", addr);
++		drm_dbg(&xe->drm, "Address 0x%llx is out of bounds, ignoring fault\n", addr);
+ 		return PTR_ERR(vr);
+ 	}
+ 	if (!vr) {
+-		drm_err(&xe->drm, "%s:%d GSM addr:%llx error requesting SBR\n",
+-			__func__, __LINE__, addr);
+-		/* Hint System controller driver for reset with -EIO  */
++		drm_dbg(&xe->drm, "Address 0x%llx is in CCS/GSM/DSM region\n", addr);
++		/* -EIO tells the caller that the device needs a reset */
+ 		return -EIO;
+ 	}
+ 	vram_mgr = &vr->ttm;
 -- 
 2.43.0
 
