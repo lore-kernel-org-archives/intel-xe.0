@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55048606A31A
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 15:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBE8606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 15:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eO4VnR5n
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBaf5xFm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1A26610F735;
-	Mon, 21 Dec 2026 15:51:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 96A1910E4A7;
+	Mon, 21 Dec 2026 15:51:45 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 06D5F10E8F1
- for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 15:51:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7151310E9C0
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 15:51:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797868284; x=1829404284;
+ t=1797868287; x=1829404287;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=GX12UaRz8OVlVNk8/Wbz9T3PO/onZ/E0g5VJ7JbLWsc=;
- b=eO4VnR5n4YE1/IAUP5Dz2dKKhkQ682afeGYZzMt509+15rG0Tsps4MLo
- Fdm1c8kmA1z89o/WAkvqI9tQnDePxBAgS5q62W6Qb15oQ2TCZHOD1SpEJ
- 5XZPOAejgqt7aehs5o5IlViMkXLkwIks1uc4y6P3/abLcA+yItyLxDCfH
- ISCno7BgR5JU0S/VyZwPq4stRxhUGcp2SgfQpzsQp8lMHGw4/ya8kBGC1
- GbaQCqAfZWsMEP/NpAejUWf88oaM0bpaXfbguoV/uB/PTSN1lqU9PEm/7
- ZcllBqtXxm6ORpYXGinJSA4XwKbslV8zplqJtGDLVElOEY55V60CShLZf Q==;
-X-CSE-ConnectionGUID: +anySJY3T8eFp8U1SqNo2A==
-X-CSE-MsgGUID: ZdxPEKJKShiZ3VazJe4AyQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6933867"
+ bh=FzXLj1qHrN2VcXlcwvMNJ9cwI6NZ59gWAgPBFYUw0Kg=;
+ b=BBaf5xFmPbnP/+I1PBbsWkpTwMHEYLikCS37fwiRR7vrBYZScl4Rpi4h
+ zZ32kVaqEGsdYIiriCpRaRMPU4GkEtD4Hw1NgXAjHQ+xIyt63ZF0dNaT3
+ Ju48gjgeq1H8oMsmyDjwJaZQn2v3fgaT8kEm0sWTLQQmsECsmva4OV2l8
+ wIllbMhmaGPuU9TIksbR8r01XwmstDEaNnchiPStfLe9IL0y8NESfwTOS
+ XDVjY46ChWRlVDlAtF4KZFoAEBotGoOOUnVq644YmcNX4oBSPUXKne+qI
+ ykcLjF2/l8KlkTWkES6OH7eQpL323cpRQwXvdy70reIYDkObpbnS4hAM0 Q==;
+X-CSE-ConnectionGUID: AMvzDBY/TAaNWnVxeeE06Q==
+X-CSE-MsgGUID: aOvnz2w2R12jS43i41L9aQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6933873"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6933867"
+   d="scan'208";a="6933873"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 07:51:23 -0800
-X-CSE-ConnectionGUID: EJdVP4wNSbCn7qj8XqULlw==
-X-CSE-MsgGUID: 7XOGH97UQqekDcjBQuM0qA==
+ 21 Dec 2026 07:51:25 -0800
+X-CSE-ConnectionGUID: ZlQJn9YlR16ypalsYBcSBA==
+X-CSE-MsgGUID: WF0wrhS/QduqCcyvOllsfQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18844865"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18844892"
 Received: from slindbla-desk.ger.corp.intel.com (HELO [192.168.0.182])
  ([10.245.245.152])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 07:51:22 -0800
+ 21 Dec 2026 07:51:24 -0800
 From: Matthew Auld <matthew.auld@intel.com>
-Date: Mon, 21 Dec 2026 15:49:30 +0000
-Subject: [PATCH 3/6] drm/xe/pagefault: mask access_type for read-only VMA check
+Date: Mon, 21 Dec 2026 15:49:32 +0000
+Subject: [PATCH 5/6] drm/xe/pagefault: free unchained slot after requeuing
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-numa-userptr-fault-mode-v1-3-643450ccc271@intel.com>
+Message-Id: <20261221-numa-userptr-fault-mode-v1-5-643450ccc271@intel.com>
 References: <20261221-numa-userptr-fault-mode-v1-0-643450ccc271@intel.com>
 In-Reply-To: <20261221-numa-userptr-fault-mode-v1-0-643450ccc271@intel.com>
 To: Matthew Brost <matthew.brost@intel.com>, 
@@ -71,35 +71,40 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_guc_pagefault_handler() packs XE_PAGEFAULT_ACCESS_PREFETCH
-into pf->consumer.access_type alongside the 2-bit access type.
-xe_pagefault_service() compares the unmasked field against
-XE_PAGEFAULT_ACCESS_TYPE_READ (0). With this it looks like read prefetch
-faults on read-only VMAs are rejected with -EPERM.
+xe_pagefault_queue_unchain_requeue() marks pf->consumer.alloc_state as
+XE_PAGEFAULT_ALLOC_STATE_FREE before calling xe_pagefault_queue_add().
+Because pf resides inside pf_queue->data, pf_queue->head can land on pf's
+own slot when scanning for a free entry, tripping xe_assert(xe, lpf != pf)
+and invoking an overlapping memcpy(pf, pf, sizeof(*pf)).
 
-Extract the access type with FIELD_GET(XE_PAGEFAULT_ACCESS_TYPE_MASK, ...)
-before checking against XE_PAGEFAULT_ACCESS_TYPE_READ.
+Keep pf in XE_PAGEFAULT_ALLOC_STATE_CHAINED across
+xe_pagefault_queue_add() so the scan skips its slot, and mark it
+XE_PAGEFAULT_ALLOC_STATE_FREE afterwards.
 
-Fixes: 714ee6754ac5 ("drm/xe/xe_pagefault: Disallow writes to read-only VMAs")
+Fixes: f2b4b3f81466 ("drm/xe: Chain page faults via queue-resident cache to avoid fault storms")
 Signed-off-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_pagefault.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_pagefault.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
-index b63975e7d58b..a2d951dc2bdf 100644
+index 68caa6e8f66d..516370ad38c6 100644
 --- a/drivers/gpu/drm/xe/xe_pagefault.c
 +++ b/drivers/gpu/drm/xe/xe_pagefault.c
-@@ -319,7 +319,8 @@ static int xe_pagefault_service(struct xe_pagefault *pf)
- 	}
+@@ -417,12 +417,12 @@ xe_pagefault_queue_unchain_requeue(struct xe_pagefault_queue *pf_queue,
  
- 	if (xe_vma_read_only(vma) &&
--	    pf->consumer.access_type != XE_PAGEFAULT_ACCESS_TYPE_READ) {
-+	    FIELD_GET(XE_PAGEFAULT_ACCESS_TYPE_MASK,
-+		      pf->consumer.access_type) != XE_PAGEFAULT_ACCESS_TYPE_READ) {
- 		err = -EPERM;
- 		xe_pagefault_set_error(pf, XE_PAGEFAULT_ERROR_READ_ONLY_VIOLATION);
- 		goto unlock_vm;
+ 	xe_gt_stats_incr(gt, XE_GT_STATS_ID_CHAIN_MISMATCH_PAGEFAULT_COUNT, 1);
+ 
+-	pf->consumer.alloc_state = XE_PAGEFAULT_ALLOC_STATE_FREE;
+ 	lpf = xe_pagefault_queue_add(pf_queue, pf);
+ 	if (lpf) {
+ 		lpf->consumer.next = NULL;
+ 		lpf->consumer.fault_type_level |= XE_PAGEFAULT_REQUEUE_MASK;
+ 	}
++	pf->consumer.alloc_state = XE_PAGEFAULT_ALLOC_STATE_FREE;
+ 
+ 	return next;
+ }
 
 -- 
 2.56.1
