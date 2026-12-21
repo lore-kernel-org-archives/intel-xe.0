@@ -2,46 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BA3606A336
-	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 06:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CFA606A31A
+	for <intel-xe@archiver.kernel.org>; Mon, 21 Dec 2026 06:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntRA0ruk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hei1VMPT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2D9DC10E193;
-	Mon, 21 Dec 2026 06:16:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06F9A10E0DA;
+	Mon, 21 Dec 2026 06:20:33 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E8ADC10E012;
- Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B20BC10E0DA
+ for <intel-xe@lists.freedesktop.org>; Mon, 21 Dec 2026 06:20:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 85FD7404A1;
- Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445701F000DC;
- Mon, 21 Dec 2026 06:16:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8133B43BDD;
+ Mon, 21 Dec 2026 06:20:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531991F000D9;
+ Mon, 21 Dec 2026 06:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797833795;
- bh=w3FRWVSth0PFmynEICv2Yo2wM5xIeKM8uEcKqw+nDqI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ntRA0rukNA8fsZWaUB6zUP37pGn6WTc6WtpI9B0IF39LZEWR0vf1rMgzMbhBixgJQ
- gg9vtNTi1IqMYCuzDZArSGUCd6f1CjmGG/bLo/J4X8Hfa3YDOwwQ1Y/FAoDlIlDfeL
- JLI/Z34lqrb6TCEh7gC6auJ1EF+ul7c36Q4zYxuEncqR8CihQy86ECqXu2yb/iWDhF
- G26pMoXHNStws0noUEfnlCHEmhtJ/zadvYvuaFMQSa4fAsVegcbFMIS2aMosFEP3mW
- o3FiqA5bncW4yLMkqtb2Yuz/8VZUY8Pv+lTy0U+A0TscgFiD4qm6S1NOwfujOcnJat
- BWNYdCFEgCfzw==
-Message-ID: <sashiko-outbox-281011@kernel.org>
+ s=k20260515; t=1797834026;
+ bh=MKeH3hFsKLThOL8FdFZq8yA71rnE1X2OJ4sbcOpg2QQ=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=hei1VMPTKVXsbYWicYOO0lpIoT+X1KTI0dTKZnmdusZWCS7oYrZmv37ZHvze8M1vV
+ 2aniddJ6v1G+8uOz5RZ11tV1sfTjsptWSUor5BrbrrEIu8fPNF/e9bKavHeqDzJ9RZ
+ FH3zyfA3cJBujToE+8UA2GSc5xB/9djmgTH8xX9nP3d6EDHF+nNZkUAKp8wQQhcPuP
+ +BnFAhHNGIorBjJqfvUiZA+cu6E0I2bUUt5bfJ2lzqr4tt57LaFlW792QcSMSajLXh
+ 3aFDY3BG2aTX8zXcWnZbdH3vstF3zqD5ImpumlfnCwMYOVSts/fiOjMuhfWjRgxBTg
+ PGZhwOrXeex7A==
+Message-ID: <sashiko-outbox-281013@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+Subject: Re: [PATCH v1] drm/xe/vram: Use drm_info for VRAM information
+To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <2dc04ed6ba30719b40205122d13629357c3df75c.1797831054.git.cengjianeng@huaqin.corp-partner.google.com>
- <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
+In-Reply-To: <20261221061412.2622343-2-mallesh.koujalagi@intel.com>
+References: <20261221061412.2622343-2-mallesh.koujalagi@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 06:16:34 +0000
+Date: Mon, 21 Dec 2026 06:20:25 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,154 +50,87 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/edid: edid_prefer_displayid_mode() scans non-descriptor
-  modes
-- [Medium] drm/edid: invalid preferred mode short-circuits
-  edid_prefer_displayid_mode()
+- [Low] drm/xe: missing VRAM prefix in print_vram_region_info()
+  drm_info() logs
+- [Low] drm/xe: missing Fixes trailer for commit 95ef64e67a23
 --
 
-commit ab2115e62e35f8b59532d3bc8dcd5687632cb7d1
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+commit 4f9e0eba26fb4bf6f4623b64f3eab533ddf6e04c
+Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 
-drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+> drm/xe/vram: Use drm_info for VRAM information
+>
+> VRAM size and range messages describe the device configuration,
+> not errors. Use drm_info() to avoid reporting them with a SIGID.
+>
+> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> Cc: Riana Tauro <riana.tauro@intel.com>
+> Cc: Badal Nilawar <badal.nilawar@intel.com>
+> Cc: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
+> Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
 
-This commit adds the DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE EDID
-quirk for several eDP panels so that mode probing promotes the highest
-refresh rate mode matching the preferred mode's resolution to be
-preferred, covering both base EDID detailed timings and DisplayID
-timings.
+[Severity: Low]
+This looks like a bug fix for reporting VRAM configuration messages with
+a SIGID.  Should this include:
 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b57a193df391e..193003ce8c472 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
+  Fixes: 95ef64e67a23 ("drm/xe/vram: Report VRAM errors using structured xe=
+_log API")
 
-[ ... ]
-
-> @@ -3139,6 +3149,236 @@ static void edid_fixup_preferred(struct drm_conne=
-ctor *connector)
-
-[ ... ]
-
-> +static void edid_prefer_displayid_mode(struct drm_connector *connector,
-> +				       struct drm_display_mode *newmode)
-> +{
-> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL;
+> diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
+> index 9469702362081..dfaec2d15a506 100644
+> --- a/drivers/gpu/drm/xe/xe_vram.c
+> +++ b/drivers/gpu/drm/xe/xe_vram.c
+> @@ -229,15 +229,17 @@ struct xe_vram_region *xe_vram_region_alloc(struct =
+xe_device *xe, u8 id, u32 pla
+> =20
+>  static void print_vram_region_info(struct xe_device *xe, struct xe_vram_=
+region *vram)
+>  {
+> +	struct drm_device *drm =3D &xe->drm;
 > +
-> +	if (!newmode)
-> +		return;
+>  	if (vram->io_size < vram->usable_size)
+> -		xe_log_info(xe, VRAM, "Small BAR device\n");
+> -
+> -	xe_log_info(xe, VRAM,
+> -		    "[%u]: Actual physical size %pa, usable size exclude stolen %pa, C=
+PU accessible size %pa\n",
+> -		    vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->=
+io_size);
+> -	xe_log_info(xe, VRAM, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx=
+]\n",
+> -		    vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_phys=
+ical_size,
+> -		    &vram->io_start, vram->io_start + (u64)vram->io_size);
+> +		drm_info(drm, "Small BAR device\n");
 > +
-> +	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-> +			preferred_mode =3D cur_mode;
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (!preferred_mode) {
-> +		struct drm_display_mode *best =3D NULL;
-> +
-> +		/* Honour a valid DisplayID preferred flag, but never fabricate
-> +		 * a preferred mode the EDID did not ask for.
-> +		 */
-> +		if (!(newmode->type & DRM_MODE_TYPE_PREFERRED) ||
-> +		    !mode_is_valid_timing(newmode)) {
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +			return;
-> +		}
-> +
-> +		/* Modes added before this one may include a higher refresh
-> +		 * rate timing of the same resolution; prefer the highest one
-> +		 * instead of the first DisplayID preferred flag.
-> +		 */
-> +		list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-> +			if (cur_mode->hdisplay !=3D newmode->hdisplay ||
-> +			    cur_mode->vdisplay !=3D newmode->vdisplay)
-> +				continue;
-> +
-> +			if (!mode_flags_match(cur_mode, newmode))
-> +				continue;
-> +
-> +			if (!mode_is_valid_timing(cur_mode))
-> +				continue;
-> +
-> +			if (!best || mode_vrefresh_gt(cur_mode, best))
-> +				best =3D cur_mode;
-> +		}
-> +
-> +		if (best && mode_vrefresh_gt(best, newmode)) {
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +			best->type |=3D DRM_MODE_TYPE_PREFERRED;
-> +		}
-> +		return;
-> +	}
+> +	drm_info(drm,
+> +		 "[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU =
+accessible size %pa\n",
+> +		 vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->io_=
+size);
+> +	drm_info(drm, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
+> +		 vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_physica=
+l_size,
+> +		 &vram->io_start, vram->io_start + (u64)vram->io_size);
+>  }
 
-[Severity: Medium]
-Can this loop promote a non-descriptor mode over a DisplayID detailed
-timing descriptor?
+[Severity: Low]
+Should these drm_info() format strings restore the "VRAM" prefix?
 
-By the time add_displayid_detailed_modes() runs in
-_drm_edid_connector_add_modes(), connector->probed_modes already holds
-CVT, standard, established, CEA, and alternate CEA modes.
-
-If the base EDID block marked no preferred mode, scanning all of
-probed_modes here can strip DRM_MODE_TYPE_PREFERRED from the DisplayID
-timing and promote a higher-refresh non-descriptor mode (such as an
-alternate CEA mode) with incompatible blanking for a fixed-mode eDP panel.
-
-> +	if (!mode_is_valid_timing(preferred_mode)) {
-> +		/* The current preferred mode is invalid and will be pruned
-> +		 * later; keep a valid DisplayID preferred flag so that the
-> +		 * connector does not end up without a preferred mode.
-> +		 */
-> +		if (!mode_is_valid_timing(newmode))
-> +			newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +		return;
-> +	}
-> +
-> +	/* The quirk overrides the DisplayID preferred flag with the highest
-> +	 * refresh rate fixup, drop the flag from the incoming mode.
-> +	 */
-> +	newmode->type &=3D ~DRM_MODE_TYPE_PREFERRED;
-> +
-> +	if (newmode->hdisplay !=3D preferred_mode->hdisplay ||
-> +	    newmode->vdisplay !=3D preferred_mode->vdisplay)
-> +		return;
-> +
-> +	if (!mode_flags_match(newmode, preferred_mode))
-> +		return;
-> +
-> +	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_m=
-ode))
-> +		return;
-
-[Severity: Medium]
-Does leaving DRM_MODE_TYPE_PREFERRED on an invalid preferred_mode
-short-circuit every subsequent DisplayID timing?
-
-Because edid_prefer_displayid_mode() stops at the first
-DRM_MODE_TYPE_PREFERRED entry in connector->probed_modes, an invalid base
-EDID mode (e.g. hsync_start > hsync_end after drm_mode_detailed() clamps
-hsync_end) stays at the head and hits this early return for every timing.
-
-As a result, higher-refresh DisplayID modes are never promoted, multiple
-DisplayID modes can keep DRM_MODE_TYPE_PREFERRED, and drivers that read
-probed_modes before basic validation prunes invalid modes (such as
-intel_panel_add_edid_preferred_mode()) still select the invalid base mode.
-
-Also, the !mode_is_valid_timing(preferred_mode) check below is dead code
-because this branch already returned on the same condition.
+xe_log_info(xe, VRAM, ...) prepended "VRAM: ", which is why commit
+95ef64e67a23 ("drm/xe/vram: Report VRAM errors using structured xe_log
+API") dropped it here.  With drm_info(), probe now logs bare "[0]: Actual
+physical size ..." and "[0]: DPA range: ..." lines without VRAM context.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/4361f6687ba52b1ec24=
-8eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221061412.2622=
+343-2-mallesh.koujalagi@intel.com?part=3D1
