@@ -2,28 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11760606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A41606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:56:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJZme4Gn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C8FF610FC05;
-	Tue, 22 Dec 2026 18:54:42 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BE1510FBE9;
- Tue, 22 Dec 2026 18:54:42 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6B1AF10FC13;
+	Tue, 22 Dec 2026 18:56:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A0C010FC11;
+ Tue, 22 Dec 2026 18:55:55 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2F45D60E88;
+ Tue, 22 Dec 2026 18:55:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B44621F000D9;
+ Tue, 22 Dec 2026 18:55:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797965753;
+ bh=E1xyTX6jeC35+NxVqo2vwSn4efx1AnNqu6zWkEq9IVg=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=cJZme4GncX7Z9DFNsoJ7BWGx6IfvZEg1HOI2PPr8c3sj36wPhCVqkwt+NvEYlrajO
+ v0MyWu3gnocSOdLItWf/FWo3lwJKb+cyjKTaaDqm1PdDGuJLNqlRe6ad+DGkKyQwCp
+ HgVQmCKJX3FoFKL17edsQnPDIOoQY9CiSKNlqgHZi814WxkjYQGwZdeOIZlcCkJzOz
+ DyREndGAbadSx/UqqxcSe6ykWPPvXdJCLx6OMZOZWyPbCAE1Vji0YnPTxhDjm9fYet
+ QOeDEUGc1Iys0Kw4coofePMSaG3Nj3mekU3iTqfvCCYmUFnd/mHt1t9p1vLjkMROcn
+ jXd10aooPPlVA==
+Message-ID: <sashiko-outbox-284855@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 19/20] drm/i915/alpm: Introduce has_alpm to decouple
+ from pr/psr2/lobf
+To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222183110.3466923-20-animesh.manna@intel.com>
+References: <20261222183110.3466923-1-animesh.manna@intel.com>
+ <20261222183110.3466923-20-animesh.manna@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Enable_DP2=2E1_alpm_=28re?=
- =?utf-8?q?v8=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Animesh Manna" <animesh.manna@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 22 Dec 2026 18:54:42 -0000
-Message-ID: <179796568217.49710.2260204173214446302@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222183110.3466923-1-animesh.manna@intel.com>
-In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
+Date: Tue, 22 Dec 2026 18:55:53 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,101 +50,182 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/i915/alpm: fastset toggling has_alpm skips port and PHY
+  LFPS setup
+- [High] drm/i915/alpm: DP_RECEIVER_ALPM_CONFIG and PR_ALPM_CTL not
+  cleared on DP PR disable
+- [Medium] drm/i915/psr: sink DP_RECEIVER_ALPM_CONFIG left set on DP PR
+  ALPM disable
+- [Medium] drm/i915/psr: intel_psr_min_guardband() inflates guardband
+  when DP ALPM cannot fit
+--
 
-Series: Enable DP2.1 alpm (rev8)
-URL   : https://patchwork.freedesktop.org/series/156416/
-State : warning
-
-== Summary ==
-
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-f56d643d727e9ff0d3bb67916b2e0ac33290c04c
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit 7c31f030ecf6d43292003d5cd667c62d5445027a
+commit bf27c05b28d376d7e1abbcbe91fb992940d83059
 Author: Animesh Manna <animesh.manna@intel.com>
-Date:   Wed Dec 23 00:00:26 2026 +0530
 
-    drm/i915/dp: Enable AS SDP for DP Panel Replay with AUX-less ALPM
-    
-    AS SDP for Panel Replay with AUX-less ALPM and the related
-    DP_FIXED_VTOTAL_AS_SDP_EN_IN_PR_ACTIVE setting are limited to eDP by
-    intel_psr_needs_alpm_aux_less(). DP Panel Replay can now use AUX-less
-    ALPM as well, so base these on the ALPM state instead.
-    
-    has_alpm is decided only in the late compute config, after AS SDP has
-    been computed. Use alpm_state.aux_less_possible to decide whether AS
-    SDP is needed, and has_alpm for the link training DPCD setting, which
-    happens with the final state.
-    
-    intel_psr_needs_alpm_aux_less() is now used only within intel_psr.c,
-    so make it static.
-    
-    Cc: Jouni Högander <jouni.hogander@intel.com>
-    Signed-off-by: Animesh Manna <animesh.manna@intel.com>
-    Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
-+ /mt/dim checkpatch e01fa3523da0eecd03ae028b0ad9f5114de8580a drm-intel
-7bc44a40be4d drm/i915/alpm: Program zero-based LFPS half cycle duration
--:60: WARNING:LONG_LINE: line length of 139 exceeds 100 columns
-#60: FILE: drivers/gpu/drm/i915/display/intel_psr_regs.h:343:
-+#define  PORT_ALPM_LFPS_CTL_LFPS_HALF_CYCLE_DURATION(val)	REG_FIELD_PREP(PORT_ALPM_LFPS_CTL_LFPS_HALF_CYCLE_DURATION_MASK, (val) - 1)
+drm/i915/alpm: Introduce has_alpm to decouple from pr/psr2/lobf
 
--:63: WARNING:LONG_LINE: line length of 145 exceeds 100 columns
-#63: FILE: drivers/gpu/drm/i915/display/intel_psr_regs.h:345:
-+#define  PORT_ALPM_LFPS_CTL_FIRST_LFPS_HALF_CYCLE_DURATION(val)	REG_FIELD_PREP(PORT_ALPM_LFPS_CTL_FIRST_LFPS_HALF_CYCLE_DURATION_MASK, (val) - 1)
+This commit introduces crtc_state->has_alpm in
+intel_alpm_compute_config_late() to track ALPM enablement separately from
+Panel Replay, PSR2, and LOBF, allowing DP2.1 Panel Replay to run with or
+without AUX-less ALPM.
 
--:66: WARNING:LONG_LINE: line length of 144 exceeds 100 columns
-#66: FILE: drivers/gpu/drm/i915/display/intel_psr_regs.h:347:
-+#define  PORT_ALPM_LFPS_CTL_LAST_LFPS_HALF_CYCLE_DURATION(val)	REG_FIELD_PREP(PORT_ALPM_LFPS_CTL_LAST_LFPS_HALF_CYCLE_DURATION_MASK, (val) - 1)
+> diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/=
+i915/display/intel_alpm.c
+> index b9f729dc1a69e..0b17f24549566 100644
+> --- a/drivers/gpu/drm/i915/display/intel_alpm.c
+> +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
+> @@ -37,11 +37,12 @@ bool intel_alpm_aux_less_wake_supported(struct intel_=
+dp *intel_dp)
+>  	return intel_dp->alpm_dpcd & DP_ALPM_AUX_LESS_CAP;
+>  }
+> =20
+> -bool intel_alpm_is_alpm_aux_less(struct intel_dp *intel_dp,
+> -				 const struct intel_crtc_state *crtc_state)
+> +bool intel_alpm_is_aux_less(struct intel_dp *intel_dp,
+> +			    const struct intel_crtc_state *crtc_state)
+>  {
+> -	return intel_psr_needs_alpm_aux_less(intel_dp, crtc_state) ||
+> -		(crtc_state->has_lobf && intel_alpm_aux_less_wake_supported(intel_dp));
+> +	return crtc_state->has_alpm &&
+> +	       (crtc_state->has_panel_replay ||
+> +		(crtc_state->has_lobf && intel_alpm_aux_less_wake_supported(intel_dp))=
+);
+>  }
 
-total: 0 errors, 3 warnings, 0 checks, 27 lines checked
-8a8173a464b1 drm/i915/alpm: Program zero-based silence period
--:54: WARNING:LONG_LINE: line length of 108 exceeds 100 columns
-#54: FILE: drivers/gpu/drm/i915/display/intel_psr_regs.h:333:
-+#define  PORT_ALPM_CTL_SILENCE_PERIOD(val)	REG_FIELD_PREP(PORT_ALPM_CTL_SILENCE_PERIOD_MASK, (val) - 1)
+[Severity: High]
+Can a fastset transition has_alpm from false to true without programming
+the port and PHY LFPS registers?
 
-total: 0 errors, 1 warnings, 0 checks, 22 lines checked
-5d4b4a968108 drm/dp: Add DPCD definitions for DP2.1 ALPM capability
-189b2e76ce00 drm/dp: Add DPCD definition for USB4 CL1 exit time
-4d59f99b2afb drm/i915/alpm: Move alpm sink capability readout into a separate function
-0ebd0c1b2f49 drm/i915/alpm: alpm_init() for DP2.1
-1b89423c7c9f drm/i915/alpm: Enable debugfs for DP2.1
-b2fbe001c6d1 drm/i915/alpm: Refactor Auxless wake time calculation
-ad554a07d312 drm/i915/alpm: Auxless wake time calculation for Xe3p
-9166786327cf drm/i915/alpm: Modify AUX_LESS_WAKE_TIME bitfield for Xe3p
--:97: WARNING:LONG_LINE: line length of 114 exceeds 100 columns
-#97: FILE: drivers/gpu/drm/i915/display/intel_psr_regs.h:306:
-+#define  ALPM_CTL_AUX_LESS_WAKE_TIME_XE3P(val)		REG_FIELD_PREP(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P, val)
+intel_alpm_port_configure() and PHY MAC_TRANSMIT_LFPS setup only run on
+full modesets in mtl_ddi_prepare_link_retrain(), while
+intel_pipe_config_compare() does not compare has_alpm.
 
-total: 0 errors, 1 warnings, 0 checks, 57 lines checked
-ff7e45bd9395 drm/i915/alpm: Account for USB4 CL1 exit time in AUX-less wake time
-47a860cb99ad drm/i915/alpm: Half LFPS cycle calculation
-77055fb73461 drm/i915/alpm: Modify LFPS_CYCLE_COUNT bitfield for Xe3p
--:58: WARNING:LONG_LINE: line length of 174 exceeds 100 columns
-#58: FILE: drivers/gpu/drm/i915/display/intel_psr_regs.h:345:
-+#define  PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_XE3P(val)		REG_FIELD_PREP(PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MASK_XE3P, (val) - PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MIN)
+On DISPLAY_VER >=3D 30 with an AUX-less ALPM sink, an initial VRR modeset
+leaves has_alpm false and zeroes PORT_ALPM_CTL and PORT_ALPM_LFPS_CTL.
+Disabling VRR later keeps vrr.guardband unchanged, passes fastset checks,
+and enables AUX-less ALPM in ALPM_CTL and DP_RECEIVER_ALPM_CONFIG.
 
-total: 0 errors, 1 warnings, 0 checks, 31 lines checked
-325af5ee1883 drm/i915/alpm: Program LTTPR count for DP 2.1 ALPM
-49271089a183 drm/i915/alpm: Enable MAC Transmitting LFPS for LT PHY
-5119221b6e9b drm/i915/alpm: Compute and program switch to active latency
-121ea1b0900b drm/i915/alpm: Replace is_edp() with alpm_is_possible()
-0f88466121d8 drm/i915/alpm: Compute ALPM config before PSR config
-9c9dec91d676 drm/i915/alpm: Introduce has_alpm to decouple from pr/psr2/lobf
-7c31f030ecf6 drm/i915/dp: Enable AS SDP for DP Panel Replay with AUX-less ALPM
+Without port and PHY LFPS setup, the link cannot transmit LFPS wake
+signals, causing main-link wake failures or a blank display.  Comparing
+has_alpm in intel_pipe_config_compare() would force a full modeset when
+ALPM state changes.
 
+[ ... ]
 
+> @@ -906,13 +918,12 @@ void intel_alpm_enable_sink(struct intel_dp *intel_=
+dp,
+>  {
+>  	u8 val;
+> =20
+> -	if (!intel_psr_needs_alpm(intel_dp, crtc_state) && !crtc_state->has_lob=
+f)
+> +	if (!crtc_state->has_alpm)
+>  		return;
+> =20
+>  	val =3D DP_ALPM_ENABLE | DP_ALPM_LOCK_ERROR_IRQ_HPD_ENABLE;
+> =20
+> -	if (crtc_state->has_panel_replay || (crtc_state->has_lobf &&
+> -					     intel_alpm_aux_less_wake_supported(intel_dp)))
+> +	if (intel_alpm_is_aux_less(intel_dp, crtc_state))
+>  		val |=3D DP_ALPM_MODE_AUX_LESS;
+> =20
+>  	drm_dp_dpcd_write_byte(&intel_dp->aux, DP_RECEIVER_ALPM_CONFIG, val);
+
+[Severity: Medium]
+Does returning early here leave DP_RECEIVER_ALPM_CONFIG enabled on an
+external DP sink when switching to Panel Replay without ALPM?
+
+intel_psr_disable_locked() only clears DP_RECEIVER_ALPM_CONFIG when
+!intel_dp->psr.panel_replay_enabled.  Because an external DP monitor is
+not power-cycled across modesets, switching to a UHBR or short-vblank
+Panel Replay mode without ALPM leaves sink and source ALPM state mismatched.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
+915/display/intel_psr.c
+> index 35825f637cdf0..147c6b24cfd89 100644
+> --- a/drivers/gpu/drm/i915/display/intel_psr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
+> @@ -2392,7 +2392,8 @@ static void intel_psr_disable_locked(struct intel_d=
+p *intel_dp)
+>  	if (intel_dp_is_edp(intel_dp))
+>  		intel_snps_phy_update_psr_power_state(&dp_to_dig_port(intel_dp)->base,=
+ false);
+> =20
+> -	if (intel_dp->psr.panel_replay_enabled && intel_dp_is_edp(intel_dp))
+> +	/* DP Panel Replay may use ALPM as well, see intel_psr_needs_alpm() */
+> +	if (intel_dp->psr.panel_replay_enabled)
+>  		intel_alpm_disable(intel_dp);
+> =20
+>  	/* Disable PSR on Sink */
+
+[Severity: High]
+Does intel_alpm_disable() here leave PR_ALPM_CTL stale on the source and
+DP_RECEIVER_ALPM_CONFIG enabled on the sink for DP Panel Replay?
+
+intel_alpm_disable() only clears ALPM_CTL_ALPM_ENABLE and
+ALPM_CTL_LOBF_ENABLE in ALPM_CTL, and the sink DP_RECEIVER_ALPM_CONFIG
+clear below is skipped when panel_replay_enabled is true.
+
+When an external DP2.1 sink switches to Panel Replay without ALPM (such as
+at a UHBR link rate), lnl_alpm_configure() and intel_alpm_enable_sink()
+both return early on !crtc_state->has_alpm, leaving stale PR_ALPM_CTL bits
+and an active sink ALPM configuration mismatched with the source.
+
+[ ... ]
+
+> @@ -4782,15 +4802,18 @@ void intel_psr_compute_config_late(struct intel_d=
+p *intel_dp,
+>  int intel_psr_min_guardband(struct intel_crtc_state *crtc_state)
+>  {
+>  	struct intel_display *display =3D to_intel_display(crtc_state);
+> +	bool is_edp =3D intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP);
+>  	int psr_min_guardband;
+>  	int wake_lines;
+> =20
+> -	if (!intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP))
+> -		return 0;
+> -
+> -	if (crtc_state->has_panel_replay)
+> +	/*
+> +	 * ALPM is optional for DP Panel Replay. Reserve the AUX-less wake
+> +	 * lines if AUX-less ALPM is possible, so that ALPM can be used.
+> +	 */
+> +	if (crtc_state->has_panel_replay &&
+> +	    (is_edp || crtc_state->alpm_state.aux_less_possible))
+>  		wake_lines =3D crtc_state->alpm_state.aux_less_wake_lines;
+> -	else if (crtc_state->has_sel_update)
+> +	else if (is_edp && crtc_state->has_sel_update)
+>  		wake_lines =3D DISPLAY_VER(display) < 20 ?
+>  			     psr2_block_count_lines(crtc_state->alpm_state.io_wake_lines,
+>  						    crtc_state->alpm_state.fast_wake_lines) :
+
+[Severity: Medium]
+Can this inflate vrr.guardband to the maximum when aux_less_wake_lines
+does not fit in the mode's vblank?
+
+For DP Panel Replay, _panel_replay_compute_config() does not verify that
+aux_less_wake_lines fits in vblank.  On a short-vblank mode exceeding
+intel_vrr_max_guardband(), vrr.guardband is clamped to the maximum even
+though intel_psr_needs_alpm() later disables ALPM.
+
+That ties vrr.guardband to vrr.vmin, causing seamless LRR refresh-rate
+transitions on DISPLAY_VER >=3D 30 to fail PIPE_CONF_CHECK_I(vrr.guardband)
+and fall back to full modesets for no ALPM benefit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
+923-1-animesh.manna@intel.com?part=3D19
