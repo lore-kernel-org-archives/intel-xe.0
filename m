@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A5606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 14:48:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZjqsTRB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771CB606A337
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 15:12:49 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9B1E310FB34;
-	Tue, 22 Dec 2026 14:48:37 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 674E610FB2D;
- Tue, 22 Dec 2026 14:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797950912; x=1829486912;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=4eQAk+7MgdsAaglPKCBup928Sbb9MabCLppN6LamSqk=;
- b=PZjqsTRBnH52welAbGHGVBj5FOjGebqyFgyCetXnhBdNnLIceMMsCa17
- Sj3Ud3d+wvQlyPCT7xPqlYiW0fNB3zGqM1M/bXmmewmZqbhDilsqbGxiy
- /3O9U+4Tol/YJ48QjqkgGRTr891r/7B2xVDqgSAS31GomDxutm822n6rB
- msx5oi90Rh3/YyjrpSa3+9EhQpiuJLDrlky2+rHYA0NBWQWegHA9NeVyN
- 3Lt8CoZfHWbQtijfgckekZz0o+Zo3yEQb1IM+I2D/RyZxseIrm0t0q19+
- xYqbWejYHEIljQLvNYbWP9CVQFxYGyv9UjY5JnEZwTlHlufXzaTHb4eRK Q==;
-X-CSE-ConnectionGUID: Au9tOQ7eTA+SfIQpMgDWYg==
-X-CSE-MsgGUID: A8vbDWRCTTiY+Jb2q4UENQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6993111"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6993111"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 06:48:31 -0800
-X-CSE-ConnectionGUID: 0BTG7tAAQ0Se+iSrGbY2GQ==
-X-CSE-MsgGUID: HvN+2JjyTjGFguY4zWxBLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="21008402"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.95])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 06:48:29 -0800
-From: Ville Syrjala <ville.syrjala@linux.intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org,
- Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
- Julien Pause <julien@julienpause.com>
-Subject: [PATCH] drm/i915/vrr: Don't touch VRR timing registers on pre-MTL+HDMI
-Date: Tue, 22 Dec 2026 16:48:25 +0200
-Message-ID: <20261222144825.18196-1-ville.syrjala@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 393DA10E843;
+	Tue, 22 Dec 2026 15:12:49 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BD02C10E843;
+ Tue, 22 Dec 2026 15:12:47 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============9079750584002539348=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/psr=3A_Fix_full_up?=
+ =?utf-8?q?date_area_with_panel_fitting_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 22 Dec 2026 15:12:47 -0000
+Message-ID: <179795236776.49273.5978483895582990411@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261222141658.2229883-1-jouni.hogander@intel.com>
+In-Reply-To: <20261222141658.2229883-1-jouni.hogander@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,68 +33,245 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+--===============9079750584002539348==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Apparently some ICL machines (eg. HP Laptop 15-dw2xxx) can still
-hang when writing the VRR timing registers when using an HDMI output.
-commit 93f3a267c3dd ("drm/i915/vrr: Configure VRR timings after
-enabling TRANS_DDI_FUNC_CTL") fixed this for DP, but apparently
-it's not sufficient for HDMI on some machines.
+== Series Details ==
 
-Sadly I wasn't able to reproduce this locally, but I don't have
-the exact same machine. What I have is a Dell XPS 13 7390 2-in-1
-which doesn't even have a real HDMI output, but I hacked the code
-to add a fake one. No idea why some machines are more hangy
-than others.
+Series: drm/i915/psr: Fix full update area with panel fitting (rev2)
+URL   : https://patchwork.freedesktop.org/series/181207/
+State : success
 
-Avoid the problem by skipping the entire VRR state computation
-for HDMI outputs on pre-MTL systems. HDMI+VRR timing generator
-doesn't work on pre-MTL anyway, so computing the state is
-pointless, and with no VRR state computed none of the VRR
-timing registers will be written (only TRANS_VRR_CTL will be
-written with 0, which is apparently fine).
+== Summary ==
 
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Tested-by: Julien Pause <julien@julienpause.com>
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/18124
-Fixes: dda7dcd9da73 ("drm/i915/vrr: Use fixed timings for platforms that support VRR")
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
----
- drivers/gpu/drm/i915/display/intel_vrr.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+CI Bug Log - changes from xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b_BAT -> xe-pw-181207v2_BAT
+====================================================
 
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index 7aa1a3c9c111..9fc17fb9194b 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.c
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -490,6 +490,18 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
- 	if (!HAS_VRR(display))
- 		return;
- 
-+	/*
-+	 * HDMI + VRR timing generator not supported prior to MTL, so
-+	 * no point in computing any VRR state. Also some ICL machines
-+	 * (eg. HP Laptop 15-dw2xxx) hang if VRR timing registers are
-+	 * written while using an HDMI output, even if TRANS_DDI_FUNC_CTL
-+	 * has already been enabled. Skipping the state computation
-+	 * skips all writes to VRR timing registers.
-+	 */
-+	if (DISPLAY_VER(display) < 14 &&
-+	    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_HDMI))
-+		return;
-+
- 	if (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE)
- 		return;
- 
--- 
-2.56.1
+Summary
+-------
 
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+New tests
+---------
+
+  New tests have been introduced between xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b_BAT and xe-pw-181207v2_BAT:
+
+### New IGT tests (11) ###
+
+  * igt@xe_query@multigpu-query-config:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.04] s
+
+  * igt@xe_query@multigpu-query-cs-cycles:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.08] s
+
+  * igt@xe_query@multigpu-query-engines:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.04] s
+
+  * igt@xe_query@multigpu-query-gt-list:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.05] s
+
+  * igt@xe_query@multigpu-query-hwconfig:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.06] s
+
+  * igt@xe_query@multigpu-query-invalid-cs-cycles:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.05] s
+
+  * igt@xe_query@multigpu-query-invalid-extension:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.05] s
+
+  * igt@xe_query@multigpu-query-invalid-query:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.06] s
+
+  * igt@xe_query@multigpu-query-invalid-size:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.05] s
+
+  * igt@xe_query@multigpu-query-mem-usage:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.04] s
+
+  * igt@xe_query@multigpu-query-topology:
+    - Statuses : 1 pass(s)
+    - Exec time: [0.05] s
+
+  
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b -> xe-pw-181207v2
+
+  IGT_9260: 9260
+  xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b: ffab2645526f3da8ceadfe6d7bc43830411fce2b
+  xe-pw-181207v2: 181207v2
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181207v2/index.html
+
+--===============9079750584002539348==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/psr: Fix full update area with panel fitting (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181207/">https://patchwork.freedesktop.org/series/181207/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181207v2/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181207v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b_BAT -&gt; xe-pw-181207v2_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>New tests</h2>
+<p>New tests have been introduced between xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b_BAT and xe-pw-181207v2_BAT:</p>
+<h3>New IGT tests (11)</h3>
+<ul>
+<li>
+<p>igt@xe_query@multigpu-query-config:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.04] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-cs-cycles:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.08] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-engines:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.04] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-gt-list:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.05] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-hwconfig:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.06] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-invalid-cs-cycles:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.05] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-invalid-extension:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.05] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-invalid-query:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.06] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-invalid-size:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.05] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-mem-usage:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.04] s</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_query@multigpu-query-topology:</p>
+<ul>
+<li>Statuses : 1 pass(s)</li>
+<li>Exec time: [0.05] s</li>
+</ul>
+</li>
+</ul>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b -&gt; xe-pw-181207v2</li>
+</ul>
+<p>IGT_9260: 9260<br />
+  xe-6435-ffab2645526f3da8ceadfe6d7bc43830411fce2b: ffab2645526f3da8ceadfe6d7bc43830411fce2b<br />
+  xe-pw-181207v2: 181207v2</p>
+
+</body>
+</html>
+
+--===============9079750584002539348==--
