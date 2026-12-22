@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E74606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A39D606A334
 	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PcH77zl2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CJKNp5V+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D538410FBF1;
-	Tue, 22 Dec 2026 18:32:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1EA0510FC05;
+	Tue, 22 Dec 2026 18:32:08 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9BF3510EF1A;
- Tue, 22 Dec 2026 18:32:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2617F10EF1A;
+ Tue, 22 Dec 2026 18:31:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964322; x=1829500322;
+ t=1797964316; x=1829500316;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=vdDLxT28b+rzR2CsLtUly4pZtioAecNmvSQj4LDf2Po=;
- b=PcH77zl2OeDDRqcdx3QqH6DXQ0muqIjaZ6DiPTIAw/YNB4Ze+QIMXHE6
- tIbeDG1jL5uc107ZHUuzyEcTxl2Jvdgmkuwy2YS6gVK/umxjVsxCa8CuJ
- 2L3uBslNhe56r/FC7UpkmIMJBG+woCTH6mOlYetijVB65yP7NaZ1vcsH3
- QcOU7vjzPmYkDWjLvEYB74+vXmPo2LQ9MJ9F4fMIcZ3q0BtCg6w9qOQj2
- aBRR3m9MgfXdPDt8EErsj4nCtsz+vf75YaXDZWyEzqZOEYbRYLppwdPBa
- oAnQ14PAHABAIG2wvVADpaE2znm+jNsfP0iY0Kb9wd36pANnaQ46Jj221 A==;
-X-CSE-ConnectionGUID: sGdXR+8gRk2f1/Q2/UhDCQ==
-X-CSE-MsgGUID: 8XqrUXlmRai1Ho1pZJc+iQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041134"
+ bh=H/m1jLJvczuwlgx2nak0k+76iMt24b7ozSO9D44ZaxA=;
+ b=CJKNp5V+Std5Vw9hvaVsgJ4uggUQbNxl+Il4W5GoRFsaHc4OPY7mLAlg
+ ccqI9htxI/SQJXOdFecr1y5UemRexE1Ne/G/H5nW9uNViSI4gd2z4LVOf
+ Hq8xLiPSMK1uJ3u0fDztY6s3PN2DbkALLwfUDuRRhMZQwGbKA4lPbVle+
+ 3/5S+3JupQBEqEpLNU7Ew/oZX0xIxUxXmgVPdyOE/mboY1DfaoZIJbsFO
+ eXZn/rHXOZwy7WwPcmcrlHQJ9mPndPpavUsjuQ4WAdBZY9lME8kTrt8gj
+ yjPuUakbQOKf5/RaiI2Vm2K8h/h5NM7ibtYMJP+0YeGap8UZOK5Tz0i16 w==;
+X-CSE-ConnectionGUID: 5HgZq7aTS/qLeGlc0OmOig==
+X-CSE-MsgGUID: D/dpJ/dpR4OBlXlFjiSwdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041103"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041134"
+   d="scan'208";a="7041103"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:32:01 -0800
-X-CSE-ConnectionGUID: O4DZVeHVRmKQx5CoGdN/LQ==
-X-CSE-MsgGUID: q89MGHvCTXahJ3V8CVh6Dw==
+ 22 Dec 2026 10:31:56 -0800
+X-CSE-ConnectionGUID: CQ7FJx5hTZqHmXocRKmQog==
+X-CSE-MsgGUID: U9g7NpncTreAg9kuP0zB4Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244160"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244119"
 Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:59 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:54 -0800
 From: Animesh Manna <animesh.manna@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
  Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 15/20] drm/i915/alpm: Enable MAC Transmitting LFPS for LT
- PHY
-Date: Wed, 23 Dec 2026 00:00:21 +0530
-Message-ID: <20261222183110.3466923-16-animesh.manna@intel.com>
+Subject: [PATCH v8 13/20] drm/i915/alpm: Modify LFPS_CYCLE_COUNT bitfield for
+ Xe3p
+Date: Wed, 23 Dec 2026 00:00:19 +0530
+Message-ID: <20261222183110.3466923-14-animesh.manna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
@@ -67,119 +67,68 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable MAC to transmit LFPS via LT PHY during aux-less alpm.
+The LFPS_CYCLE_COUNT bitfield in PORT_ALPM_LFPS_CTL is widened from
+4 bits (27:24) to 7 bits (30:24) starting from Xe3p. Add the wider
+register mask and field macro, and program the cycle count using the
+appropriate macro based on the display version.
 
-v2:
-- Correct commit description. [Suraj]
-- Remove loop as no dependency on the transmitter LT_PHY_CMN_CTL0. [Suraj]
-v3: Cosmetic changes. [Suraj]
-v4:
-- Add Bspec reference. [Jouni]
-- Rename intel_xe3plpd_mac_transmit_lfps() to
-  intel_lt_mac_transmit_lfps(). [Jouni]
-- Rename LT_PHY_CMN_LFPS_ENABLE to LT_PHY_CMN_MAC_TRANSMIT_LFPS to
-  follow Bspec. [Jouni]
+v2: Split in a separate patch. [Jouni]
+v3: Display version 35 is Xe3p, not xe3lpd. Fix the naming in the
+    commit message and in the macros. [Suraj]
 
-Bspec: 74500
 Cc: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Signed-off-by: Animesh Manna <animesh.manna@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_ddi.c      |  5 +++-
- drivers/gpu/drm/i915/display/intel_lt_phy.c   | 27 +++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_lt_phy.h   |  2 ++
- .../gpu/drm/i915/display/intel_lt_phy_regs.h  |  3 +++
- 4 files changed, 36 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_alpm.c     | 9 ++++++++-
+ drivers/gpu/drm/i915/display/intel_psr_regs.h | 2 ++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
-index 983c9758706b..148168ea0d81 100644
---- a/drivers/gpu/drm/i915/display/intel_ddi.c
-+++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -3838,7 +3838,10 @@ static void mtl_ddi_prepare_link_retrain(struct intel_dp *intel_dp,
- 	 *     ii. Enable MAC Transmits LFPS in the "PHY Common Control 0" PIPE
- 	 *         register
- 	 */
--	intel_lnl_mac_transmit_lfps(encoder, crtc_state);
-+	if (HAS_LT_PHY(display))
-+		intel_lt_mac_transmit_lfps(encoder, crtc_state);
-+	else
-+		intel_lnl_mac_transmit_lfps(encoder, crtc_state);
- }
+diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
+index d8d34c6a590d..ec3aad5180dc 100644
+--- a/drivers/gpu/drm/i915/display/intel_alpm.c
++++ b/drivers/gpu/drm/i915/display/intel_alpm.c
+@@ -756,13 +756,20 @@ void intel_alpm_port_configure(struct intel_dp *intel_dp,
  
- static void intel_ddi_prepare_link_retrain(struct intel_dp *intel_dp,
-diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy.c b/drivers/gpu/drm/i915/display/intel_lt_phy.c
-index 792002098894..c0212bd16e8b 100644
---- a/drivers/gpu/drm/i915/display/intel_lt_phy.c
-+++ b/drivers/gpu/drm/i915/display/intel_lt_phy.c
-@@ -5,6 +5,7 @@
+ 	if (intel_alpm_is_alpm_aux_less(intel_dp, crtc_state)) {
+ 		int lfps_cycle = get_lfps_cycle_count(crtc_state);
++		u32 lfps_cycle_val;
++
++		if (DISPLAY_VER(display) >= 35)
++			lfps_cycle_val = PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_XE3P(lfps_cycle);
++		else
++			lfps_cycle_val = PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT(lfps_cycle);
  
- #include <drm/drm_print.h>
- 
-+#include "intel_alpm.h"
- #include "intel_cx0_phy.h"
- #include "intel_cx0_phy_regs.h"
- #include "intel_ddi.h"
-@@ -2362,3 +2363,29 @@ void intel_lt_phy_verify_plls(struct intel_display *display)
- 	intel_lt_phy_pll_verify_tables(display, xe3plpd_lt_edp_tables);
- 	intel_lt_phy_pll_verify_tables(display, xe3plpd_lt_hdmi_tables);
- }
+ 		alpm_ctl_val = PORT_ALPM_CTL_ALPM_AUX_LESS_ENABLE |
+ 			PORT_ALPM_CTL_MAX_PHY_SWING_SETUP(15) |
+ 			PORT_ALPM_CTL_MAX_PHY_SWING_HOLD(0) |
+ 			PORT_ALPM_CTL_SILENCE_PERIOD(
+ 				crtc_state->alpm_state.silence_period_sym_clocks);
+-		lfps_ctl_val = PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT(lfps_cycle) |
 +
-+/*
-+ * According to HAS we need to enable MAC Transmitting LFPS in the "PHY Common
-+ * Control 0" PIPE register in case of AUX Less ALPM is going to be used. This
-+ * function is doing that and is called by link retrain sequence.
-+ */
-+void intel_lt_mac_transmit_lfps(struct intel_encoder *encoder,
-+				const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-+	struct ref_tracker *wakeref;
-+	u8 owned_lane_mask;
-+
-+	if (!intel_alpm_is_alpm_aux_less(intel_dp, crtc_state))
-+		return;
-+
-+	wakeref = intel_lt_phy_transaction_begin(encoder);
-+
-+	owned_lane_mask = intel_lt_phy_get_owned_lane_mask(encoder);
-+
-+	intel_lt_phy_rmw(encoder, owned_lane_mask, LT_PHY_CMN_CTL_0,
-+			 LT_PHY_CMN_MAC_TRANSMIT_LFPS,
-+			 LT_PHY_CMN_MAC_TRANSMIT_LFPS, MB_WRITE_COMMITTED);
-+
-+	intel_lt_phy_transaction_end(encoder, wakeref);
-+}
-diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy.h b/drivers/gpu/drm/i915/display/intel_lt_phy.h
-index 16de39484779..1c3e9e200749 100644
---- a/drivers/gpu/drm/i915/display/intel_lt_phy.h
-+++ b/drivers/gpu/drm/i915/display/intel_lt_phy.h
-@@ -49,5 +49,7 @@ void intel_xe3plpd_pll_enable(struct intel_encoder *encoder,
- 			      const struct intel_dpll_hw_state *dpll_hw_state);
- void intel_xe3plpd_pll_disable(struct intel_encoder *encoder);
- void intel_lt_phy_verify_plls(struct intel_display *display);
-+void intel_lt_mac_transmit_lfps(struct intel_encoder *encoder,
-+				const struct intel_crtc_state *crtc_state);
- 
- #endif /* __INTEL_LT_PHY_H__ */
-diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy_regs.h b/drivers/gpu/drm/i915/display/intel_lt_phy_regs.h
-index ff6d7829dbb9..a48da8315413 100644
---- a/drivers/gpu/drm/i915/display/intel_lt_phy_regs.h
-+++ b/drivers/gpu/drm/i915/display/intel_lt_phy_regs.h
-@@ -35,6 +35,9 @@
- #define LT_PHY_TXY_CTL10_MAC(idx)	_MMIO(LT_PHY_TXY_CTL10(idx))
- #define  LT_PHY_TX_LANE_ENABLE		REG_BIT8(0)
- 
-+#define LT_PHY_CMN_CTL_0		(0x800)
-+#define  LT_PHY_CMN_MAC_TRANSMIT_LFPS	REG_BIT8(1)
-+
- /* LT Phy Vendor Register */
- #define LT_PHY_VDR_0_CONFIG	0xC02
- #define  LT_PHY_VDR_DP_PLL_ENABLE	REG_BIT(7)
++		lfps_ctl_val = lfps_cycle_val |
+ 			PORT_ALPM_LFPS_CTL_LFPS_HALF_CYCLE_DURATION(
+ 				crtc_state->alpm_state.lfps_half_cycle_num_of_syms) |
+ 			PORT_ALPM_LFPS_CTL_FIRST_LFPS_HALF_CYCLE_DURATION(
+diff --git a/drivers/gpu/drm/i915/display/intel_psr_regs.h b/drivers/gpu/drm/i915/display/intel_psr_regs.h
+index 50ed0b5b7ba9..81eefcafb796 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_psr_regs.h
+@@ -339,8 +339,10 @@
+ #define PORT_ALPM_LFPS_CTL(port)				_MMIO_PORT(port, _PORT_ALPM_LFPS_CTL_A, _PORT_ALPM_LFPS_CTL_B)
+ #define  PORT_ALPM_LFPS_CTL_LFPS_START_POLARITY			REG_BIT(31)
+ #define  PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MASK		REG_GENMASK(27, 24)
++#define  PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MASK_XE3P		REG_GENMASK(30, 24)
+ #define  PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MIN		7
+ #define  PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT(val)		REG_FIELD_PREP(PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MASK, (val) - PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MIN)
++#define  PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_XE3P(val)		REG_FIELD_PREP(PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MASK_XE3P, (val) - PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT_MIN)
+ /*
+  * The LFPS half cycle duration fields (including the first and last half
+  * cycle) are zero-based, i.e. the value programmed is N_Symbol - 1.
 -- 
 2.43.0
 
