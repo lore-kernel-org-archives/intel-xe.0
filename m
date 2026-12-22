@@ -2,157 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262BA606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 23:33:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B04D606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 23:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GZ2UJ3/B
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mwbavGB1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DCC9810EABC;
-	Tue, 22 Dec 2026 23:33:35 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 869E710EABC;
- Tue, 22 Dec 2026 23:33:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D03010F0EC;
+	Tue, 22 Dec 2026 23:48:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 37BD210EA49
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 23:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797982410; x=1829518410;
+ t=1797983334; x=1829519334;
  h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=kxk+s9f6lQIxki4Hu9rGM3Kj8EU5bCqlw1ExZNtYiyU=;
- b=GZ2UJ3/Blfvn3itrDG5nGbLPDnxk7+CRUYjBbJWD712yfB6Ngq5MFs+v
- fvBE9f+J0/UktyQSSPlwp1WYhLdAwrsfP/FZ2bHs9LRxlJMkSkcxNYFpl
- AN4z6y1Zs20vP7CNCGSIh4RloJ8DSM6NYp3npSojBUhBOkvOyAugFc/Px
- MVmBXL1p1xolzxjYMv12RQRIkxYnmeWomxB52vBo0NrDUiCELZsrierl1
- zhpHobTVDAb76IxE6QOAxHAdzfSZJ7n3e4IAJBP+qlIPJRJlcI3Gegs13
- dClCCKaKUskrugAVi1Q092xXwKWjCOqIawfd5F/I8JGENytf0+Kp1ulUt A==;
-X-CSE-ConnectionGUID: fMXrNIcDRMKFRAYopnXU2A==
-X-CSE-MsgGUID: g3dM1sbaTg6IAD9GYLRs6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1042584"
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=boru2xSK6uwYnkNf6FCz8A63tRRwTxAvJ/bpO7jwLgE=;
+ b=mwbavGB1wzlMTfp3VetGoFlkyxZ7809MnC1oqIsDU97cq2+I4//c9lAZ
+ b/GZwrdYIf3m3nUpNe8+B/dnqq3mlvZdFHc0MpS0IRSup0BCuqQLf50iI
+ eYnGtqckYZeLd2eihMCszo6ozu6CVYlsfbltxogmlievA8ANn1p1G02O8
+ 78W4WGV/Lgf0RIPfc86oGUSioo5qYzwnjGyOnATqnTNg0ounARdpDwAKN
+ 4/X9PtA//jXikZ1R6J2Q03xtuQoVCxxbUQTa6WDsTaOZ2eFJBJeysRrYu
+ 7LDRVVRrtowMESe5DgTO3bAAw4UkbhoqYIs3ERDEM8Rkt6+gZ+Y1Lb5ko g==;
+X-CSE-ConnectionGUID: LvIFAMs3Sj2c6wYS/djyAw==
+X-CSE-MsgGUID: g+rAygkrSBOdBHAVfgUK9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7014386"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="1042584"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 15:33:30 -0800
-X-CSE-ConnectionGUID: 4EwMnzAWT12DQjI6g/sbvw==
-X-CSE-MsgGUID: ls+wBsP0Txu4KHoN3hdMUg==
+   d="scan'208";a="7014386"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 15:48:53 -0800
+X-CSE-ConnectionGUID: i9bEnB44SXiJbMjtneLTTQ==
+X-CSE-MsgGUID: PElpgxSuQ3euMK38QFQEFA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="20812809"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 15:33:29 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19251612"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 15:48:53 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 15:33:28 -0800
+ 15.2.2562.58; Tue, 22 Dec 2026 15:48:52 -0800
 Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 15:33:28 -0800
-Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.7) by
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 15:48:52 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.54) by
  edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 15:33:28 -0800
+ 15.2.2562.58; Tue, 22 Dec 2026 15:48:52 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hS60k1EKc6tEDIdCovo0ej8kWAQFfhub4rTlRLLAhGcD39CsJXl3TMFxQHLS6ak3nVPL0cpnjYz2yb2Y0XrvawYApSdlgBAYT5kOs6CcRRD7hbV1qVVNLXsF0Dtujs5qR8a9pQL7YDoKnUgazmA6iu/bsh8Oh3jvfj7x1Myeim4BzrK5ZkPvlHy4x4mg/S6/7wSh0g7ABJeTGOajRbiPiU+KrgUmZVw1VT+pH33F89JIZmeCeY8xz7vvrJiPwYcCioNGcfTiEfBHgMD0qEdCKjKmaWe+dF339kB2DCbiMr4V0piigi/dbtCZzbkUYGLVCCgo94W0GWtm2TzPS+7/lw==
+ b=Fty9fXBbLKfQ4LdTw/LSZhBuc8n/fN0uvYjnhnw01oAbOiL85L7+VvaX48GfmgEb39G11PxS+dNM06SP+EnsIzmdIlp7+lszZfpj70qeMmCY7DKvTv06Wnux30wlEfwkDR5iCQJYcrsTXjlBlrZZ59z5iPLByKZ5hmiTlfWnX3iKBrnojw7Jnjsl0hbKMeUBoTU7k6sE9SSuyJOJLSyfiJ3ZnhzlEBXlHB8hiO4eYEpOIbt6jwNZE3xXSoNu2pooIi2sHvioEvduIkByTX6NPxNIOTwtnQWYN/kZnQlLkGUx+gk2YcdA5qckULLE9ZdM8fGE3NJhO3FCpWgoo0d0xw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nkHzTOfl+OBFhDXa8HNWrZ/XjhE9TgWG4hY93obWu2A=;
- b=K/EbhndDhfwI8Jw519bqGfZpqO0VD0LlcLGac+TCE9R4K+LnX3COdYZvoiMD6q+6X/7I6Fizm+vTrpq/8hSwh2H+2z5TG7dyFS2szHRRHzKxtEAYb4eyjAobrYkQxkf8tzjYz/YioPilASUaosiW2QgN3sPsX1mXWeKshVcO8RxEQHBCm0OUQ9hEB2i+AGErNFEhkaouYDoqpOKm9MpMgbX7RnTYzxa4Fq5139UFEG7ThGp3HXpxuvJdCQY86y+GR9KI4ZGMwnNbgoV8UGuPxw8LcNkPEOLl7a5Xe4sx+COs0j064doSdDhZqab4PENZ/OIx0aU+Y4bch5JK/exJ7A==
+ bh=UeJNhpEzz9tIl/XEOJg2VMQBNizf01XrBJkR2v213FQ=;
+ b=yhlVrH9NHNPKks9CHEaPcj8pkbBkyXvqpEtAjG14EROWxvV0seaYtRREstitIOtWRj1klWOCAx1etCnWaufBsQDOy12/Z/7NTijeWX8L8MVyPgtJnf950QiLiutjm83stBC468c6S8Gw8uaEtxIHbZydVn/C8MKPOwNyHRPKeUFvXClx4oV0Q5ElG59sr4Lu5Uzn1J+5zBBDSG5p8CniXZUJkH9Z2qdRL7BdPgfY2s+X342rWg2+qu2ZFzYMm9GCYDYn2zcKhWGgNXfzjJd3p5uWCP4t0jUCPNSTkqM+uvIC2HEZssvW2Yoj75ifMuIlwKciovgUAtwvvxgiVfwKhg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB7408.namprd11.prod.outlook.com (2603:10b6:8:136::15)
- by MW3PR11MB4651.namprd11.prod.outlook.com (2603:10b6:303:2c::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 23:33:21 +0000
-Received: from DS0PR11MB7408.namprd11.prod.outlook.com
- ([fe80::53aa:3f7a:59cd:e057]) by DS0PR11MB7408.namprd11.prod.outlook.com
- ([fe80::53aa:3f7a:59cd:e057%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 23:33:21 +0000
-Date: Tue, 22 Dec 2026 15:33:18 -0800
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <tapani.palli@intel.com>, <lionel.g.landwerlin@intel.com>,
- <jose.souza@intel.com>
-Subject: Re: [PATCH 1/3] drm/xe: Track active whitelist entries
-Message-ID: <aysIvjICRCuGe4Cz@soc-5CG1426VCC.clients.intel.com>
-References: <cover.1796855765.git.rodrigo.vivi@intel.com>
- <b699d54e8eca6b448bb8494fab8bdf3e011cfde2.1796855765.git.rodrigo.vivi@intel.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by MW6PR11MB8440.namprd11.prod.outlook.com (2603:10b6:303:242::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Tue, 22 Dec
+ 2026 23:48:47 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 23:48:47 +0000
+Date: Tue, 22 Dec 2026 15:48:44 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: Daniel Charles <daniel.charles@intel.com>, <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH v7 3/3] drm/xe: Synchronously wait for queue kill on FD
+ close
+Message-ID: <aysMXH1agwFkDe9O@gsse-cloud1.jf.intel.com>
+References: <20261209015854.144585-1-daniel.charles@intel.com>
+ <20261209015854.144585-4-daniel.charles@intel.com>
+ <sashiko-outbox-257891@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <b699d54e8eca6b448bb8494fab8bdf3e011cfde2.1796855765.git.rodrigo.vivi@intel.com>
-X-ClientProxiedBy: MW4PR04CA0124.namprd04.prod.outlook.com
- (2603:10b6:303:84::9) To DS0PR11MB7408.namprd11.prod.outlook.com
- (2603:10b6:8:136::15)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-257891@kernel.org>
+X-ClientProxiedBy: MW4PR03CA0328.namprd03.prod.outlook.com
+ (2603:10b6:303:dd::33) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB7408:EE_|MW3PR11MB4651:EE_
-X-MS-Office365-Filtering-Correlation-Id: 126baab7-1323-493e-c8bf-08df6083f6d6
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|MW6PR11MB8440:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b71094f-dd21-4c57-5e53-08df60861eb6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|261021123027099003|261009223027099003|10067099003|261021121427099003|5023799004|11063799006|260925021311599003|4143699003|260925021911599003|260925022911599003|56012099006|261022075727099003|261102123227099003|6133799003|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: FXzzOaeRZ/4AEdB/OTyW6izWJD6Y8inwABSElonJCywK6ET2Xom8Q5Hpqx8i6QUH/oa4jZ99Xc6XRTO7b0JYgovXSIa7zRPOQjERSwy/mhlXvCIvblv5JOUjKS/4pzgAOxt8HcTX99Md+1NjiND0VACfQoxVxEAKsUv/DUSu2G9SZI1GW20kd9lJ/IGvRYZJcHzxV4WuNMCcnaZ6BN4+tDFaBTJaI52ehwtBdeYZcnhV6SSzR/VORkPxATjoR35Od2bcThoeF5U/EFdqRZUGZpq58Fb9xwaebc3n6suuYS37TNlMCM3aESFjTfEgS77W+7wq0VXLh8iAr0OEfAQQSSUwf0zI+tJ0y2ORuAwk3WP4o+3+DFg/PB87N0q7yzMG46rQQoO7oSOcAi+kjmFWYrD9XIc6hvtdbq09NZhNU6yTkgP39sJcmUCZzJGVJmkfTfv4zT3YrBmKM9RJpLce+v53ysUOf9XJEqbtFV6pAhgIcTxYxeOw88N0uzfteEV0kDLTU5z5q8k2pptwRUWzrOoXK1PrOX6xil8TDMokw+pfoK0Uw3/B8+nImwmnPC8i6uXHwmkYRxvQHELd3Ssc/Ouj6+gg6irk8u7jdypvYmxbq8Vyjji4ERpP0zoH1Bf9KEu0BzdD2JdgNw2T5sPE2USysaGwsgH0ud0YjaKpq2s=
+ ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|261021121427099003|10067099003|261021123027099003|261026140227099003|261009223027099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|261026121527099003|6133799003|4143699003|56012099006|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info: BhftITKj8GFDB9uR8bBUz2vM4np2ro8z1hyl3B5VQZi3txoX669UESFwwSMaMI1qI1WYwJicWCIqOFcBkT2yPtrjPKKvHZfTm4NGbtOAbm0H4lDNjibiL8x7MfEsKh5mw00t/TTVxwwFW+4OZXFFzrFovJGywJs0Js3rDcgbIfvczEae1iiyFPNA4t7NI0pp8ocVX2PgM3nHMTh2znFC9sf8ftPePmyCKYbBf0XaoJBzNl/yIbVbNo80g8qdGbkOml6rJzXBkAmCYZ4fDJEF7cSMBlj2FZFh2DyFoDcLtQk8DKCaCZUSXUjiEa/d1ePbEWfH9g3zC6+Wz5hHOyzZA/H/WpYHMwT3OXBH8xhpUiyRY74SnEsh/Sc9/tD4uvilRGoy190ceChh/n/KsQvdh/xAeqNZ5rehRa5itdVUHEf2R0hdaP8yrFzfB7fiPZvFY3IuTdk6qWKJgWtigJLKS7N2bxvaRyMhqB90q64TjhkhocOdKQsn5Refcp+bzMyMOA16VMqx5LlwrKion8ushEGSK1AA2R5y3UEAnRpggkUrbDX+ggKmBvmOLcSLdDcnEb3Egb/vJpK3+7pZodxk3bK3/SVKC93bj1gtlKpNfYg=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR11MB7408.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(261021123027099003)(261009223027099003)(10067099003)(261021121427099003)(5023799004)(11063799006)(260925021311599003)(4143699003)(260925021911599003)(260925022911599003)(56012099006)(261022075727099003)(261102123227099003)(6133799003)(18002099003)(22082099003);
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(261021121427099003)(10067099003)(261021123027099003)(261026140227099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261026121527099003)(6133799003)(4143699003)(56012099006)(5023799004)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UTVUVE5tZVlGaVRsWjlNVWNTMHlZUW4yZFMwNFJoRTh4WURxbUpiUTRiOU9h?=
- =?utf-8?B?YmJOS3lVOHl0NDNNM1hlcDMvWGQ2SUNvb1dDUDhQQmxDTFVPZ2tUbUp6KzEy?=
- =?utf-8?B?bDB0dnFicTdBemh2TlpXTmsvUERJcDlmRVh1a2VsSFN2dCtNdFhMeTVDa3ZB?=
- =?utf-8?B?YmJKM0tlWEtpVFFKa1Y4TWN0TjlvT3dWNHdNQUtBSE93eUpmRFBMR2RtSXI5?=
- =?utf-8?B?ZFM1cy81cUdFbm0rZDRseEVFVFBYSVZyek5WNENIS0V3OFBWajNjeXN2ZzZX?=
- =?utf-8?B?TnpBVjRIdzRqd28yZzZSa09BYlhlOGpVQVZSd25lUVFnQmZBK0NFNnpuVWdp?=
- =?utf-8?B?bEZuRUwwVGk4dGcyQ1hxUy96NDc1b2h3a281Nm9LNU9ZeVFBemtPNXNNWFNa?=
- =?utf-8?B?ZS91dVh2QkZrMmNnTlBJRG9OVzI0TC9PZHhSMlZaOEZFSWlvWEtieXJEdlhN?=
- =?utf-8?B?clFwSVdwUjFFWG01M21xTktkczdsdDdQeUN6ZjNpSzdFMGlRblZXYkczQ0Zi?=
- =?utf-8?B?YVdBSU83cWhYcTgzTXpqSCtjVDNHYUlZK1JwV1JRMEFvemhpUUxwWlBzdUp3?=
- =?utf-8?B?eHU1T201ZEFhT0l3cjU0NHlFcTJjODNvY3h5YURBMERZTDA0NmFIc0dDVDFh?=
- =?utf-8?B?RzFjWW53K3dERS9tUk9Ed1p4aHZYR2l4U1IxdWhVaTZHQzFTNnF3djRMVW00?=
- =?utf-8?B?OU5hbjhqcy9nNTVic09Hb09vSndFL292M2NZQUlmOTA0azhWak14ekJMRmds?=
- =?utf-8?B?TDNQNFphOXJtUzBVblVNYU1WeFFyM3h5MjZkT1NOQ0R6cnNBZEJucXZFMjFq?=
- =?utf-8?B?ZGhGeVlrTVZxdXZiYkRhRkVwZzlWb0RsaVIvQ2hKaC90TU1PTlRZVkpnelYv?=
- =?utf-8?B?YWZOYzNFUHJTb08vSE5WSVd5SGluamZnNnoxWkVuOWhIUTJUT3FNUjdLQWxN?=
- =?utf-8?B?dDV3Z0V4RkxhMlFwcVpUVW0zNWRDRjdwa0MwaVBTRGIxZitncVd4Q0trdVZk?=
- =?utf-8?B?V2hxTU42U0FvUVR1b2JLS3lRN0xYNHZSRGtRYVpNaFA3aEJneHRnLzRWODNV?=
- =?utf-8?B?b1FDbnZyU0x4VEpuSDd3VVowd2RVSkhtNjFJOEdVSTFkK1BEU2tQdm1xYWg0?=
- =?utf-8?B?akM4elJtODdRTWVZZnJvR2RjWGVpUTVaakdOKzhCekZ3dXlNc3F6S2NJa3Q3?=
- =?utf-8?B?YTB1QnN1K3JJM1ZMOC9BUHczRGMxTG54UXlEeERuWkUrb0dsMGhOL3F1Yndt?=
- =?utf-8?B?ZkxibFlzVVlVRzg5SzVYQk16RGdkMitJSnhqQU1QYjhCVHhpK2czd1E0ekJC?=
- =?utf-8?B?RXhNNWhmNTRtU2t4L1dMZEdiQ0Vnckc1SWVJeFovVmhKY29rQjBjaWhwR29a?=
- =?utf-8?B?K0VFMFZGLzhCSmJqR1hDb1UzVUVHUWpQQ3Y2emtkcTc2RFJ4c1Jzdlkxc1U0?=
- =?utf-8?B?VDcyenJkMVFwN2x6SlovVmZrWElVOHpKTDdMNHJrTFNpVFBvWkd2UUxCamJy?=
- =?utf-8?B?UUJkc0M4TzdtSExpVnpzcWlrRmdJbmllS0pIV0tOWm9QS1lQMWxYb09rTUJa?=
- =?utf-8?B?SWtSeVBaTm9XTW9ObzN4cW9KNW5DRmlsWFE2SWJxSVZsa0hYVjgzdVc2SVZ6?=
- =?utf-8?B?VTE5WUpZczN4ODZ3OHlENVBqL1o5VnNENG9TZzc4YlFGUEpxVnowek9BZ2Mv?=
- =?utf-8?B?MmRUOXRCR0JHU0l5c2EzNnRhYXlWZUdMdkdnWkpZU3dqckt6TzZ1UytXTUhF?=
- =?utf-8?B?YzVacDdHOVJ5UWpQbERnankxcjNKbXZvOTVWTTZheTh1RFpZdExHTGtzL2dq?=
- =?utf-8?B?STN0WGNaUUhHTG56RUVKZzJsSlpCVE5WYjdubElnbmZ6dGZQY2lxNWd6RzND?=
- =?utf-8?B?bHR6aHljd1g5VnZLdzZiSEpSVGFQVnFkM1RRUXZPZ1Q1dkswUGttNGI3ZUFv?=
- =?utf-8?B?cTJuSUh6aStCK3lxb3lBMlE5LzQ0TVZWcUNnL0h2WENxVitsSnlqc1VxMTk0?=
- =?utf-8?B?V3BLT3NDY0RST0xXQ1k5dWZSOE5rMkh6RFhjRzdwblppSmhSQmpOTisvZU1y?=
- =?utf-8?B?bEtxUytOMzJ6ckVyeUN1WWxiR05mM3V6VE0zL2pCdTRwc3lZeEh0WTM5eWc2?=
- =?utf-8?B?c1pwOVAvblYwRUFYTlRReW1RdW9meU41TGtZbnROTEtHZXI3RXlaS2x3ZUcy?=
- =?utf-8?B?T0hPVHZMWktCWk9FYklRdWJHM0pmN2RVRVVMYnNuUXNDdjhTb08yaENMV2Ft?=
- =?utf-8?B?eU5NYzBHTGdEejE4OFE5cjhBYk1qS3R2VXlvMFQxRTdxNXFpc0IxV3NWTHJx?=
- =?utf-8?B?Y2xIanR1aGJOdGdzVUJIOVBKQVlVUEFOb2JKSU9TUWpSYVkyODJYeUxHVjdV?=
- =?utf-8?Q?RHffQuEWYYCI63mYsYNQOriQkfLKw4sIJrXvf?=
-X-Exchange-RoutingPolicyChecked: JrQyk8m8nFOrJyXVC32Lna0y5l9cSqrTpI7Ry6OysCG+SfTPXXuIb2PEqSYiZiN6zalmHNZYw3KVAEmq1e+dXOftObUml+zJdErbPNWik/XNm0JmEQk838OuosWLvvuLhfs2oNpzi4auDKkXIO5TnDUcvRnLjIvFTp9nLEQ9EC8SUjGAyurG2T4xlmGaT0IhUjL/vcNYlMfAxcRa3RqDHebcD1/W+ku3GshRGZlqzRZOYynVNqpoOZDvYoyDMyoYkLS1F84lsU+oVwy5D601R4jvo/ORoNHpCJbP5ugHzwEUEdBNAKKgfcAtqd7eWDrA7XDjRhP1BwYVSYTntZACIQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 126baab7-1323-493e-c8bf-08df6083f6d6
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7408.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?182gOXrjnk+9NhGV4aMTN2ZLl9dobHd/NtpX4yTKX5K/jyJ1QnNPZ+8NOv?=
+ =?iso-8859-1?Q?IE1s6Z5QRuuHaS8yXWeL1irp3LWIm6zcxq2rBHxu+4y85a2sYAAsm6CxS0?=
+ =?iso-8859-1?Q?6i0N5yRJNwH/NvpFEKFZVERTNsk0SbrP11nkLTY7mun4I6LB4BuEYwU20x?=
+ =?iso-8859-1?Q?qX40EfhpkSm0j4UlD3f5QOAWKJEBA3LzOq3uyYwQmC12/gMRg9YDz6StBP?=
+ =?iso-8859-1?Q?bafbMddItEA/6jr+9f1u+0XUJ3fns5dNBHJzD21uCf1SOZcaIVzLUFzLx5?=
+ =?iso-8859-1?Q?2WGs5I4hdSdpnBTLd+IAVAQ5a7gObCoDmt3P7TZkvG59gBo1Bjw/+5XJEQ?=
+ =?iso-8859-1?Q?7XLhHWtln+Es3SyYV5zcmytnM11N/QHOtSA6pBbCA+5+fv8IfT0NcjeBRw?=
+ =?iso-8859-1?Q?+xNj8KnXzWfAV4Cy9g4AcrbbjOtUjy3gyL3o3d0LKj9bofXfXe0ceogmj3?=
+ =?iso-8859-1?Q?5rD8TS+Rf0TysCXXgB7/9XT+eBba6al2fFMb+4MmT6xlFDe+hfyoxPqHHA?=
+ =?iso-8859-1?Q?An/l4FykWiwnFqZ+FyGsOsHf67e5bptwmyZ2iUdi21ISfmRTljlJGMpPzQ?=
+ =?iso-8859-1?Q?5BvS64Lq3uYtgv4DNpKQvbREJZfODqV07x8lUyPnq3xgVKpWfS3NTkifKL?=
+ =?iso-8859-1?Q?hrmDwZMvcoTXnaA2v+6sIiCepPj+kxkSW5/E/Kg4eu+KKp6FhBuO3Zyavf?=
+ =?iso-8859-1?Q?bsKYYLYx3xfLaHpAySfrLXqnDakCBO1kVYO+w2DpuyJbspICWGbSeQupd4?=
+ =?iso-8859-1?Q?JfjcmsbI+D3g4y0cnLB4PEs5FNtpqhujBuNOR5a34+xwPMIYGoVjRMwiFZ?=
+ =?iso-8859-1?Q?+qjC85iOh9u9oTvWpv9InLQG2WN3gnhxoLdgyYbj9ipaBkL82fQejenGMt?=
+ =?iso-8859-1?Q?KxO9zKzAw1b8TtM1WlTSeaUnogaTUpt5yZ/4uaQUf/2mQa0CazUnLQhBQK?=
+ =?iso-8859-1?Q?nD9w5guzTmNr0os+55nW4jXYj3lSzHuMuPs+8HlPcMTGeeBX1ZnzQGeHve?=
+ =?iso-8859-1?Q?E+h7gknWd1RGbnRzQe+LpyrmaIWOfU4+aIPEvNuarNnmoc/u99L53RV0CR?=
+ =?iso-8859-1?Q?9t3qBdy2iHSxGsCDxxID3P4hES19DyuLKh/Fu7Cu3F1wyQXWzrBDixFSDG?=
+ =?iso-8859-1?Q?6OHiP5NcbMEC+kQsV3zv+mm3HJhG5fqysZMqu2viIb4+hjy6nNfFczsLD8?=
+ =?iso-8859-1?Q?6OWX1kJM4cPjnijDQsHmpARTgVtO/L/FCeMDvYq0A8emRBdwYKRG7YXU9u?=
+ =?iso-8859-1?Q?ULO4uYrCbEy2EYPWqa6uwPJrypC5gFDgZYXfJVyl4Nyy2GlzL1NChA8CAd?=
+ =?iso-8859-1?Q?tDpnq2Yg+ktp6r9nqfSlVICX0CAckoy+kXSDBBTCW6gAqo3TBxRRuNtmwN?=
+ =?iso-8859-1?Q?3EJtRt+HLMPS2maHoGvDpWnEmZvSAPMW8P8ER4N6eE2yYS2QUtmP1HJHjX?=
+ =?iso-8859-1?Q?6D7ev466l26lcFFzhXI8xsgXeKZzsn9/xiKRd05ZGm+zyUVF1Rc7mr2PDP?=
+ =?iso-8859-1?Q?wODhS58N4mRY7GuprboIoT184LsILOp1qUf850B4ExRXqlovjQ0KbbyNpQ?=
+ =?iso-8859-1?Q?mCE8fPLsmpElb54M9TJOWaI38C8whrQ29nC/F/mR6dH8yR7/Br6a8MNF6v?=
+ =?iso-8859-1?Q?aVWZ1JmUKwNwqkPhyiLWl2v8vHqcMX1rdwsafxZ0tKXAO1IS3WUH85hToM?=
+ =?iso-8859-1?Q?rI/+YcUPOEYmfldxn8gi+Wd5wsKRcIsv8GYDSgS+g6ojrUgZWdw2a2P2Ww?=
+ =?iso-8859-1?Q?1sjn8QZpsrrx9G0X4NDrIJk6lCeO7Y/Zz2GMOIcup5SIJvMG26MPEz2EG+?=
+ =?iso-8859-1?Q?iMN+0t9zheO3c3ftDEBv+sl/hPPmxXw=3D?=
+X-Exchange-RoutingPolicyChecked: OgNBKXLRFPcd2fhLdB/LS5AVcvrs548XB8p0xQloiS3MIMKa29w21gSm/z5NSVKGKt/lTCNM4/lHgNy32knwSE+jZW/g9wDk4M8wuW/jsWBplKrAqTWQbNXv3Yc8ovzokENTXNdXy56mqnyBmluru7CeFmogj9NpLec30RpwqTwjBtg2Us9E8Hh98Ggmm51aX57YetrFHMO59lpW9uFbNdFTZ6KMalBnRv6gZgCYRRsxXLRtJBCG0/KnTjA5xWTKBw1NkW3N/kwn/lq9r/jPTFgDdlWdqUcOA003cQB5yUUFvnnoX7N5/oFx44pKWUy5e1DHa5BPbWM9BdoOnnsDEw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b71094f-dd21-4c57-5e53-08df60861eb6
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 23:33:20.9839 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 23:48:46.9370 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QMdNgfenanETHYAlCSbTFhNom5S1ocnjAFZaRbkeEy67+3iUUwYJ8EJbaabhvqYzSL5OBjyy0/YiQ+f1TMGlBzbCUqDZJr5RDRGFxN2oFcc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR11MB4651
+X-MS-Exchange-CrossTenant-UserPrincipalName: jcEFJ8aDRvxw2X0+q4T1BqZQzxVgWCP/rrsLLFG137Arbpk8Eih82y8zEPvvQCx3l9rWRgidGjtJpScIdfcUww==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR11MB8440
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -164,141 +156,435 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 05:40:06PM -0500, Rodrigo Vivi wrote:
->Some whitelist entries are workarounds, like Wa_14024997852, but unlike
->the other tables nothing tracks which ones are active. Track them and
->show them in the workarounds debugfs.
->
->Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+On Wed, Dec 09, 2026 at 02:30:35AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 12 potential
+> issues to consider:
+> - [High] drm/xe: kill_sync() races with clear-before-set in
+>   disable_scheduling()
+> - [High] drm/xe: kill_sync() can return before in-flight run_job/resume
+>   enables GuC
+> - [High] drm/xe: guc_exec_queue_kill_sync() times out after VF migration
+>   recovery
+> - [High] drm/xe: killing a multi-queue secondary disables the live
+>   primary queue
+> - [High] drm/xe: guc_exec_queue_kill_sync() returns before pending GT
+>   reset halts GPU
+> - [Medium] drm/xe: fixed 5s kill_sync() timeout ignores
+>   preempt_timeout_us on suspend
+> - [Medium] drm/xe: missing vf_recovery and wedge guards in
+>   guc_exec_queue_kill_sync()
+> - [Medium] drm/xe: guc_exec_queue_kill_sync() exits early during VF
+>   migration recovery
+> - [Medium] drm/xe: missing unplug check in guc_exec_queue_kill_sync()
+> - [Medium] drm/xe: missing release-acquire on
+>   submission_state.initialized for kill_wq
+> - [Medium] drm/xe: spurious and GT-wide kill_wq broadcast wakeups in
+>   handle_sched_done()
+> - [Low] drm/xe: redundant kill_wq contradicts kerneldoc and adds
+>   spurious wakeups
+> --
+> 
+> commit e3640489da8086504ca44ac8221773cdf941f1fb
+> Author: Daniel Charles <daniel.charles@intel.com>
+> 
+> drm/xe: Synchronously wait for queue kill on FD close
+> 
+> This patch splits FD close teardown into two passes so all exec queues are
+> killed in parallel before waiting for GuC scheduling to stop via a new
+> xe_exec_queue_kill_sync() callback backed by a dedicated kill_wq wait queue.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+> > index 0f3309c7a3f1a..9a8c13180db69 100644
+> > --- a/drivers/gpu/drm/xe/xe_device.c
+> > +++ b/drivers/gpu/drm/xe/xe_device.c
+> > @@ -196,8 +196,13 @@ static void xe_file_close(struct drm_device *dev, struct drm_file *file)
+> >  		if (q->vm && q->hwe->hw_engine_group)
+> >  			xe_hw_engine_group_del_exec_queue(q->hwe->hw_engine_group, q);
+> >  		xe_exec_queue_kill(q);
+> > +	}
+> > +
+> > +	xa_for_each(&xef->exec_queue.xa, idx, q) {
+> > +		xe_exec_queue_kill_sync(q);
+> >  		xe_exec_queue_put(q);
+> >  	}
+> > +
+> >  	xa_for_each(&xef->vm.xa, idx, vm)
+> >  		xe_vm_close_and_put(vm);
+> 
+> [Severity: High]
+> Can killing a multi-queue secondary queue here (or in
+> xe_exec_queue_destroy_ioctl()) disable a still-live primary queue?
+> 
 
-LGTM,
+I think this part is fine + intent. See my reply to the previous patch.
 
-Reviewed-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+> Deferring xe_exec_queue_put() to the second loop leaves q->refcount non-zero
+> when STATIC_MSG_KILL runs, exposing __guc_exec_queue_process_msg_kill() from
+> commit "drm/xe: Disable scheduling early on FD close to avoid CAT error
+> cascade".  That handler resolves primary = xe_exec_queue_multi_queue_primary(q)
+> unconditionally and calls disable_scheduling(primary, true) even when only a
+> secondary was killed.
+> 
+> That overwrites the live primary's preemption timeout to 1 us, trips the
+> !exec_queue_pending_disable(q) assertion in guc_exec_queue_run_job(), and
+> causes submit_exec_queue() to send GUC_CONTEXT_ENABLE while
+> GUC_CONTEXT_DISABLE is still pending.
+> 
 
-Thanks,
-Umesh
->---
-> drivers/gpu/drm/xe/xe_gt_types.h      |  2 ++
-> drivers/gpu/drm/xe/xe_reg_whitelist.c |  7 +++++--
-> drivers/gpu/drm/xe/xe_reg_whitelist.h |  2 --
-> drivers/gpu/drm/xe/xe_wa.c            | 13 +++++++++++--
-> 4 files changed, 18 insertions(+), 6 deletions(-)
+Yea, the assert in run_job isn't quite right... That would need to be
+tweaked or we'd have to have __guc_exec_queue_process_msg_kill set
+killed on the primary queue too.
+
+> [ ... ]
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+> > index f28af714e7849..3241a7e261005 100644
+> > --- a/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+> > +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf.c
+> > @@ -981,6 +981,7 @@ static void vf_start_migration_recovery(struct xe_gt *gt)
+> >  		smp_wmb();	/* Ensure above writes visible before wake */
+> >  
+> >  		xe_guc_ct_wake_waiters(&gt->uc.guc.ct);
+> > +		xe_guc_submit_wake_kill_waiters(&gt->uc.guc);
+
+I said this in previous rev - xe_guc_submit_wake_kill_waiters isn't need
+just make this normal CT waiter like anything else.
+
+> 
+> [Severity: Medium]
+> Should VF migration recovery wake guc_exec_queue_kill_sync() and let it exit
+> early via vf_recovery(guc)?
+> 
+> Unlike a GT reset or device wedge, VF migration preserves GuC contexts and
+> vf_post_migration_recovery() resumes them via GUC_ACTION_VF2GUC_RESFIX_DONE
+> before vf_post_migration_kickstart() unpauses schedulers to run CLEANUP or
+> TDR.  If xe_file_close() exits kill_sync early on a long-running VM,
+> xe_vm_close() does not wait on job fences or CT TLB invalidations (which
+> return -ECANCELED during recovery) and frees the page tables before
+> RESFIX_DONE, letting GuC schedule the migrated context against freed memory.
+> 
+> Note that waiting across VF recovery also requires replaying KILL on unpause
+> so idle killed queues do not time out once recovery finishes.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+> > index 6c938aa4e1545..bf220b98c26fc 100644
+> > --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> > +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> > @@ -326,6 +326,7 @@ int xe_guc_submit_init(struct xe_guc *guc)
+> >  	gt->exec_queue_ops = &guc_exec_queue_ops;
+> >  
+> >  	xa_init(&guc->submission_state.exec_queue_lookup);
+> > +	init_waitqueue_head(&guc->submission_state.kill_wq);
+> >  
+> >  	primelockdep(guc);
+> >  
+> > @@ -560,6 +561,26 @@ static bool vf_recovery(struct xe_guc *guc)
+> >  	return xe_gt_recovery_pending(guc_to_gt(guc));
+> >  }
+> >  
+> > +static void guc_wake_kill_waiters(struct xe_guc *guc)
+> > +{
+> > +	/* wq_has_sleeper() implies a full barrier, pairing with the waiter */
+> > +	if (wq_has_sleeper(&guc->submission_state.kill_wq))
+> > +		wake_up_all(&guc->submission_state.kill_wq);
+> > +}
+> > +
+> > +/**
+> > + * xe_guc_submit_wake_kill_waiters() - Wake exec queue kill_sync waiters
+> > + * @guc: the &xe_guc
+> > + *
+> > + * Wake any exec queue kill_sync waiters so they re-evaluate their wait
+> > + * condition, e.g. after VF migration recovery has started.
+> > + */
+> > +void xe_guc_submit_wake_kill_waiters(struct xe_guc *guc)
+> > +{
+> > +	if (guc->submission_state.initialized)
+> > +		guc_wake_kill_waiters(guc);
+> > +}
+> 
+> [Severity: Medium]
+> Does xe_guc_submit_wake_kill_waiters() need acquire-release ordering on
+> guc->submission_state.initialized?
+> 
+
+Again just use xe_guc_ct_wake_waiters and drop
+xe_guc_submit_wake_kill_waiters.
+
+> During VF probe, xe_irq_install() and xe_memirq_init_guc() run before
+> xe_guc_submit_init(), so vf_mem_irq_handler() can invoke
+> vf_start_migration_recovery() -> xe_guc_submit_wake_kill_waiters() in
+> hardirq context concurrently with xe_guc_submit_init().  When CONFIG_LOCKDEP
+> is disabled, primelockdep() is a no-op and there is no release barrier
+> between init_waitqueue_head(&guc->submission_state.kill_wq) and
+> guc->submission_state.initialized = true.
+> 
+> On weakly ordered architectures, the IRQ handler can observe
+> initialized == true while kill_wq.head.next is still NULL, making
+> waitqueue_active() return true and crashing in __wake_up_common().  Using
+> smp_store_release() and smp_load_acquire() on initialized (or initializing
+> kill_wq before xe_irq_install()) would close this race.
+> 
+> [ ... ]
+> 
+> > @@ -2347,6 +2369,28 @@ static void guc_exec_queue_kill(struct xe_exec_queue *q)
+> >  	xe_guc_exec_queue_trigger_cleanup(q);
+> >  }
+> >  
+> > +static void guc_exec_queue_kill_sync(struct xe_exec_queue *q)
+> > +{
+> > +	struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
+> > +	struct xe_guc *guc = exec_queue_to_guc(primary);
+> > +	long ret;
+> > +
+> > +	xe_assert(guc_to_xe(guc), exec_queue_killed(q));
+> > +
+> > +	ret = wait_event_timeout(guc->submission_state.kill_wq,
+
+Again use existing CT WQ.
+
+> > +				 (!exec_queue_enabled(primary) &&
+> > +				  !exec_queue_pending_disable(primary) &&
+> > +				  !exec_queue_pending_enable(primary)) ||
+> > +				 xe_guc_read_stopped(guc) ||
+> > +				 vf_recovery(guc) ||
+> > +				 exec_queue_wedged(primary), HZ * 5);
+> 
+> [Severity: High]
+> Can guc_exec_queue_kill_sync() return prematurely during the window between
+> clear_exec_queue_enabled() and set_exec_queue_pending_disable()?
 >
->diff --git a/drivers/gpu/drm/xe/xe_gt_types.h b/drivers/gpu/drm/xe/xe_gt_types.h
->index cc7d6adb6aec..4b566d25eaec 100644
->--- a/drivers/gpu/drm/xe/xe_gt_types.h
->+++ b/drivers/gpu/drm/xe/xe_gt_types.h
->@@ -389,6 +389,8 @@ struct xe_gt {
-> 		unsigned long *lrc;
-> 		/** @wa_active.oob: bitmap with active OOB workarounds */
-> 		unsigned long *oob;
->+		/** @wa_active.whitelist: bitmap with active whitelist entries */
->+		unsigned long *whitelist;
-> 		/**
-> 		 * @wa_active.oob_initialized: mark oob as initialized to help
-> 		 * detecting misuse of XE_GT_WA() - it can only be called on
->diff --git a/drivers/gpu/drm/xe/xe_reg_whitelist.c b/drivers/gpu/drm/xe/xe_reg_whitelist.c
->index cab1b578ca0e..f0de1ffb3e59 100644
->--- a/drivers/gpu/drm/xe/xe_reg_whitelist.c
->+++ b/drivers/gpu/drm/xe/xe_reg_whitelist.c
->@@ -43,7 +43,7 @@ static bool match_multi_queue_class(const struct xe_device *xe,
-> 	return xe_gt_supports_multi_queue(gt, hwe->class);
-> }
+
+In disable_scheduling / disable_scheduling_deregister,
+set_exec_queue_pending_disable and clear_exec_queue_enabled need their
+ordering inverted.
+ 
+> Both disable_scheduling() and disable_scheduling_deregister() clear
+> EXEC_QUEUE_STATE_ENABLED before setting EXEC_QUEUE_STATE_PENDING_DISABLE:
+> 
+> CPU0 (xe_file_close)                CPU1 (submit_wq)
+> xe_exec_queue_kill(q)
+> guc_exec_queue_kill_sync(q)
+>                                     disable_scheduling(primary, true)
+>                                       clear_exec_queue_enabled(primary)
+>   wait_event_timeout() sees all 3
+>     scheduling bits 0               <-- premature return
+>   xe_vm_close_and_put(vm)             set_exec_queue_pending_disable(primary)
+>     xe_vm_pt_destroy(vm)              xe_guc_ct_send(GUC_CONTEXT_DISABLE)
+> 
+> This lets xe_file_close() tear down VM page tables before GuC has even been
+> sent GUC_CONTEXT_DISABLE, reproducing the CAT errors and engine resets (and
+> on LR preempt-fence VMs, xe_exec_queue_kill() already signals q->lr.pfence
+> with -ENOENT).  Setting PENDING_DISABLE before clearing ENABLED and testing
+> all three bits in one atomic_read() would avoid the transient all-zero state.
+> 
+> [Severity: High]
+> Can guc_exec_queue_kill_sync() also return while an in-flight
+> guc_exec_queue_run_job() or __guc_exec_queue_process_msg_resume() is about
+> to enable scheduling?
 >
->-VISIBLE_IF_KUNIT const struct xe_rtp_table_sr register_whitelist = XE_RTP_TABLE_SR(
->+const struct xe_rtp_table_sr register_whitelist = XE_RTP_TABLE_SR(
-> 	{ XE_RTP_NAME("WaAllowPMDepthAndInvocationCountAccessFromUMD, 1408556865"),
-> 	  XE_RTP_RULES(GRAPHICS_VERSION_RANGE(1200, 1210), ENGINE_CLASS(RENDER)),
-> 	  XE_RTP_ACTIONS(WHITELIST(PS_INVOCATION_COUNT,
->@@ -212,12 +212,15 @@ static int whitelist_apply_to_hwe(struct xe_hw_engine *hwe, struct xe_reg_sr *in
-> void xe_reg_whitelist_process_engine(struct xe_hw_engine *hwe)
-> {
-> 	struct xe_rtp_process_ctx ctx = XE_RTP_PROCESS_CTX_INITIALIZER(hwe);
->+	struct xe_rtp_process_ctx oa_ctx = XE_RTP_PROCESS_CTX_INITIALIZER(hwe);
-> 	int first_oa_slot;
+
+This is a pretty convoluted race but seemly possible.
+
+I guess in worst possible case we'd accidentially return early on
+guc_exec_queue_kill_sync and possibly take a GPU page fault. This isn't
+fatal, just not ideal. So I think we can live with this race.
+
+> guc_exec_queue_run_job() checks exec_queue_killed() only once before
+> register_exec_queue() and emit_job(), and submit_exec_queue() never
+> re-checks it before sending GUC_CONTEXT_ENABLE:
+> 
+> CPU0 (xe_file_close)                CPU1 (submit_wq)
+>                                     guc_exec_queue_run_job(job)
+>                                       checks !killed (still false)
+>                                       register_exec_queue() ...
+> xe_exec_queue_kill(q)
+>   queues STATIC_MSG_KILL
+> guc_exec_queue_kill_sync(q)
+>   all 3 scheduling bits are 0       <-- returns before KILL runs
+> xe_vm_close_and_put(vm)
+>   xe_vm_pt_destroy(vm)
+>                                       submit_exec_queue(q, job)
+>                                         send GUC_CONTEXT_ENABLE
+> 
+> Because submit_wq is ordered, STATIC_MSG_KILL sits behind the active run_job
+> or RESUME item while all three scheduling bits are still 0, allowing page
+> tables to be destroyed before GuC enables the context.
+> 
+> [Severity: High]
+> Will guc_exec_queue_kill_sync() time out after VF migration recovery
+> completes on an idle, previously enabled queue?
+> 
+> If VF migration starts between xe_exec_queue_kill() and
+> xe_exec_queue_kill_sync(), __guc_exec_queue_process_msg_kill() drops
+> STATIC_MSG_KILL on vf_recovery(guc) (or
+> guc_exec_queue_revert_pending_state_change() reverts PENDING_DISABLE back to
+> EXEC_QUEUE_STATE_ENABLED without marking a KILL replay).  When recovery
+> finishes, guc_exec_queue_unpause() has no KILL replay and
+> xe_guc_exec_queue_trigger_cleanup() is a no-op with an empty pending_list.
+> 
+> guc_exec_queue_kill_sync() then stalls for 5 seconds per affected queue,
+> triggers a spurious GT reset, and returns with the queue still enabled.
+> 
+
+This one look right. VF migration looks to be broken...
+
+We'd likely need some state replay a KILL message.
+
+> [Severity: Medium]
+> What happens if xe_file_close() runs after drm_dev_unplug() in
+> xe_device_remove() and before devres_release_all() runs guc_submit_fini()?
+> 
+> Once dev->unplugged is set, __guc_exec_queue_process_msg_kill() returns
+> early on !bound and guc_exec_queue_timedout_job() returns early on
+> !drm_dev_enter(), leaving EXEC_QUEUE_STATE_ENABLED set with no kill_wq
+> wakeup.  If xe_bo_pci_dev_remove_all() takes 5 seconds or more,
+> guc_exec_queue_kill_sync() times out and calls xe_gt_reset_async(q->gt) on
+> the unplugged device, where gt_reset_worker() runs MMIO forcewake and
+> do_gt_reset() without checking drm_dev_enter().  Checking
+> drm_dev_is_unplugged() here and waking kill_wq after drm_dev_unplug() would
+> avoid this.
+
+Right, I think kill_sync needs hotplug protection and bail if the device
+is unplugged.
+
+> 
+> [Severity: High]
+
+Convoluted race, I don't think we need to worried about.
+
+> Is it safe for guc_exec_queue_kill_sync() to return as soon as
+> xe_guc_read_stopped(guc) is set or xe_gt_reset_async() is queued, without
+> waiting for do_gt_reset() to halt the GPU?
+> 
+> guc_submit_reset_prepare() sets submission_state.stopped and wakes kill_wq
+> before gt->reset.worker even runs.  For long-running and fault-mode VMs,
+> xe_vm_resv(vm) holds no unsignaled job or preempt fences after
+> xe_exec_queue_kill(), so xe_file_close() immediately runs xe_pt_clear() and
+> xe_vm_pt_destroy() to free page-table and user BO backing memory while the
+> un-reset GPU is still executing the context, causing GPU DMA use-after-free
+> and CAT/IOMMU faults.  Waiting for the reset (for example via
+> xe_gt_wait_for_reset() or xe_guc_submit_reset_wait()) would ensure hardware
+> execution has stopped before VM teardown.
 >
->+	xe_rtp_process_ctx_enable_active_tracking(&ctx, hwe->gt->wa_active.whitelist,
->+						  register_whitelist.n_entries);
-> 	xe_rtp_process_to_sr(&ctx, &register_whitelist, &hwe->reg_whitelist, false);
-> 	first_oa_slot = whitelist_apply_to_hwe(hwe, &hwe->reg_whitelist, &hwe->reg_sr, 0);
->
->-	xe_rtp_process_to_sr(&ctx, &oa_whitelist, &hwe->oa_whitelist, false);
->+	xe_rtp_process_to_sr(&oa_ctx, &oa_whitelist, &hwe->oa_whitelist, false);
->
-> 	/*
-> 	 * Save oa nonpriv registers to hwe->oa_sr, from which oa registers are whitelisted
->diff --git a/drivers/gpu/drm/xe/xe_reg_whitelist.h b/drivers/gpu/drm/xe/xe_reg_whitelist.h
->index c0248063d515..0110d499b9c5 100644
->--- a/drivers/gpu/drm/xe/xe_reg_whitelist.h
->+++ b/drivers/gpu/drm/xe/xe_reg_whitelist.h
->@@ -14,9 +14,7 @@ struct xe_hw_engine;
-> struct xe_reg_sr;
-> struct xe_reg_sr_entry;
->
->-#if IS_ENABLED(CONFIG_DRM_XE_KUNIT_TEST)
-> extern const struct xe_rtp_table_sr register_whitelist;
->-#endif
->
-> void xe_reg_whitelist_process_engine(struct xe_hw_engine *hwe);
->
->diff --git a/drivers/gpu/drm/xe/xe_wa.c b/drivers/gpu/drm/xe/xe_wa.c
->index 32e7e2ba5a64..ff0d976afcb8 100644
->--- a/drivers/gpu/drm/xe/xe_wa.c
->+++ b/drivers/gpu/drm/xe/xe_wa.c
->@@ -24,6 +24,7 @@
-> #include "xe_hw_engine_types.h"
-> #include "xe_mmio.h"
-> #include "xe_platform_types.h"
->+#include "xe_reg_whitelist.h"
-> #include "xe_rtp.h"
-> #include "xe_sriov.h"
-> #include "xe_step.h"
->@@ -944,14 +945,15 @@ int xe_wa_device_init(struct xe_device *xe)
-> int xe_wa_gt_init(struct xe_gt *gt)
-> {
-> 	struct xe_device *xe = gt_to_xe(gt);
->-	size_t n_oob, n_lrc, n_engine, n_gt, total;
->+	size_t n_oob, n_lrc, n_engine, n_gt, n_whitelist, total;
-> 	unsigned long *p;
->
-> 	n_gt = BITS_TO_LONGS(gt_was.n_entries);
-> 	n_engine = BITS_TO_LONGS(engine_was.n_entries);
-> 	n_lrc = BITS_TO_LONGS(lrc_was.n_entries);
-> 	n_oob = BITS_TO_LONGS(oob_was.n_entries);
->-	total = n_gt + n_engine + n_lrc + n_oob;
->+	n_whitelist = BITS_TO_LONGS(register_whitelist.n_entries);
->+	total = n_gt + n_engine + n_lrc + n_oob + n_whitelist;
->
-> 	p = drmm_kzalloc(&xe->drm, sizeof(*p) * total, GFP_KERNEL);
-> 	if (!p)
->@@ -964,6 +966,8 @@ int xe_wa_gt_init(struct xe_gt *gt)
-> 	gt->wa_active.lrc = p;
-> 	p += n_lrc;
-> 	gt->wa_active.oob = p;
->+	p += n_oob;
->+	gt->wa_active.whitelist = p;
->
-> 	return 0;
-> }
->@@ -1009,6 +1013,11 @@ int xe_wa_gt_dump(struct xe_gt *gt, struct drm_printer *p)
-> 	for_each_set_bit(idx, gt->wa_active.oob, oob_was.n_entries)
-> 		if (oob_was.entries[idx].name)
-> 			drm_printf_indent(p, 1, "%s\n", oob_was.entries[idx].name);
->+
->+	drm_puts(p, "\n");
->+	drm_printf(p, "Whitelist Workarounds\n");
->+	for_each_set_bit(idx, gt->wa_active.whitelist, register_whitelist.n_entries)
->+		drm_printf_indent(p, 1, "%s\n", register_whitelist.entries[idx].name);
-> 	return 0;
-> }
->
->-- 
->2.56.0
->
+> > +	if (!ret) {
+> > +		xe_gt_warn(q->gt, "Queue kill failed to respond, guc_id=%d\n",
+> > +			   primary->guc->id);
+> > +		xe_gt_reset_async(q->gt);
+> > +	}
+> > +}
+> 
+> [Severity: Medium]
+> Is a hardcoded HZ * 5 timeout sufficient when a SUSPEND message is already
+> in flight on submit_wq?
+> 
+> __guc_exec_queue_process_msg_suspend() can sleep for up to
+> q->vm->preempt.min_run_period_ms and then calls disable_scheduling(q, false),
+> which honors q->sched_props.preempt_timeout_us (configurable up to 10
+> seconds via sysfs).  When their sum exceeds 5 seconds,
+> guc_exec_queue_kill_sync() times out spuriously and triggers a GT reset
+> disrupting unrelated workloads.  Accounting for both values as
+> guc_exec_queue_wait_suspend_done() does would avoid false timeouts.
+> 
+
+Prexisting and Himal is looking at fixing this a seperate series.
+
+> [Severity: Medium]
+> Should this timeout path guard xe_gt_reset_async() with !vf_recovery(guc)
+> and !exec_queue_wedged(primary)?
+> 
+
+This is correct, xe_gt_reset_async shouldn't be called on those
+conditions.
+
+> If vf_recovery(guc) becomes true right at timeout, xe_gt_reset_async() calls
+> xe_guc_submit_reset_prepare(), which hits xe_gt_WARN_ON(guc_to_gt(guc),
+> vf_recovery(guc)) and returns 0 without setting submission_state.stopped.
+> xe_gt_reset_async() then queues gt->reset.worker with stopped == 0, tripping
+> the stopped == 1 assertions in xe_guc_submit_stop()/xe_guc_submit_start()
+> and underflowing stopped to -1.
+> 
+> Similarly, if exec_queue_wedged(primary) is set in no-reset wedge mode at
+> timeout, xe_gt_reset_async() sets stopped = 1 before gt_reset_worker() exits
+> early on xe_wedged(), leaving submission_state.stopped stuck at 1.
+> 
+> [ ... ]
+> 
+> > @@ -3482,6 +3528,7 @@ static void handle_sched_done(struct xe_guc *guc, struct xe_exec_queue *q,
+> >  		clear_exec_queue_pending_enable(q);
+> >  		smp_wmb();
+> >  		wake_up_all(&guc->ct.wq);
+> > +		guc_wake_kill_waiters(guc);
+> >  	} else {
+> >  		bool was_pending;
+> >  
+> > @@ -3527,6 +3574,7 @@ static void handle_sched_done(struct xe_guc *guc, struct xe_exec_queue *q,
+> >  		 */
+> >  		smp_wmb();
+> >  		wake_up_all(&guc->ct.wq);
+> > +		guc_wake_kill_waiters(guc);
+> >  	}
+> >  }
+> 
+> [Severity: Medium]
+
+Drop guc_wake_kill_waiters as discussed.
+
+> Does calling guc_wake_kill_waiters() unconditionally in both branches of
+> handle_sched_done() cause spurious wakeups and lock contention under
+> ct->lock?
+> 
+> In the runnable_state == 1 branch, EXEC_QUEUE_STATE_ENABLED remains set so
+> guc_exec_queue_kill_sync()'s wait condition cannot become true; every enable
+> G2H while any FD is closing triggers a spurious broadcast wakeup of kill_wq.
+> In the runnable_state == 0 branch, broadcasting wake_up_all() on a single
+> GT-wide kill_wq for every disable G2H (including non-killed LR suspends and
+> secondary queues) wakes all M concurrently closing processes while ct->lock
+> is held by receive_g2h(), causing O(M^2 * K) wakeups and kill_wq.lock
+> contention that stalls GT CT traffic.
+> 
+> [ ... ]
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_guc_types.h b/drivers/gpu/drm/xe/xe_guc_types.h
+> > index 6da43691e54c5..0f8d1a5e3aea7 100644
+> > --- a/drivers/gpu/drm/xe/xe_guc_types.h
+> > +++ b/drivers/gpu/drm/xe/xe_guc_types.h
+> > @@ -93,6 +93,12 @@ struct xe_guc {
+> >  		atomic_t reset_blocked;
+> >  		/** @submission_state.lock: protects submission state */
+> >  		struct mutex lock;
+> > +		/**
+> > +		 * @submission_state.kill_wq: wait queue for exec queue kill_sync
+> > +		 * waiters, kept separate from &xe_guc_ct.wq so that waking them
+> > +		 * from the G2H handler does not wake every CT waiter.
+> > +		 */
+> > +		wait_queue_head_t kill_wq;
+> 
+> [Severity: Low]
+> As reported by Matthew Brost on v3 [1], is a dedicated kill_wq needed here
+> instead of reusing guc->ct.wq?
+> 
+
+Yes, this is must fix.
+
+Matt
+
+> The kerneldoc comment says kill_wq is kept separate so waking kill_sync
+> waiters from the G2H handler does not wake every CT waiter, but
+> handle_sched_done() still unconditionally calls wake_up_all(&guc->ct.wq)
+> immediately before guc_wake_kill_waiters(guc) in both branches (as do
+> guc_submit_reset_prepare() and vf_start_migration_recovery()).  Every other
+> scheduling-state waiter in xe_guc_submit.c waits on guc->ct.wq, and
+> xe_gt_wedge_declare() already wakes guc->ct.wq via
+> guc_submit_reset_prepare().
+> 
+> [1] https://lore.kernel.org/r/atJPKWl8hPAfPm3k@gsse-cloud1.jf.intel.com
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261209015854.144585-1-daniel.charles@intel.com?part=3
