@@ -2,28 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF75E606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0A0606A683
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:17:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZT0KdBwI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8E65610EE31;
-	Tue, 22 Dec 2026 18:16:21 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EA1B410EE31;
- Tue, 22 Dec 2026 18:16:20 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id E1B5310EE31;
+	Tue, 22 Dec 2026 18:16:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 29DA58995F
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 18:16:48 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id D991043BA4;
+ Tue, 22 Dec 2026 18:16:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4DF1F000D9;
+ Tue, 22 Dec 2026 18:16:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797963407;
+ bh=DGWkFCmOuDSiJYMGZNZrAQaSk80iObPbcXGik2KUfW0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ZT0KdBwIlg3jnSPozMVKs7ZSc2tedd1NY0LfF0pL/H7k0fRvbBpVW+iqpjQFos9IW
+ GrhYG8bDDub0m9G1rdAfnBl+MK8U3dUPLqhRIjw9roFDttm4mHdxkdv51V491ikoS1
+ mpZeWLqD0h+1zTK/hxWeYpJXFR2DJgB/aVy5AIGUWOVAbD0ixhzIvAgE+mtS99x56q
+ va4etdw1Ddu8qSMciAJV4JO8y51awCTvG0LnbgAwulW0WXa97I+XHzl0NbchcUQQl+
+ cVepG+q4ae5oTE2GuzMeYiL2Sy5VDXi9bTUlY6ljoeagu5ZU4amJseXVNCbcXmBncr
+ erqsgsPQtfJXg==
+Message-ID: <sashiko-outbox-284794@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 05/13] drm/xe/vf: Query and reserve bad LMEM pages at
+ init
+To: "Lukasz Laguna" <lukasz.laguna@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261222175933.888879-6-lukasz.laguna@intel.com>
+References: <20261222175933.888879-1-lukasz.laguna@intel.com>
+ <20261222175933.888879-6-lukasz.laguna@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/xe/vf=3A_Add_support_?=
- =?utf-8?q?for_LMEM_page_offlining_=28rev5=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Lukasz Laguna" <lukasz.laguna@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 22 Dec 2026 18:16:20 -0000
-Message-ID: <179796338095.50151.17914222338020897209@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222175933.888879-1-lukasz.laguna@intel.com>
-In-Reply-To: <20261222175933.888879-1-lukasz.laguna@intel.com>
+Date: Tue, 22 Dec 2026 18:16:47 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,89 +49,95 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/xe: u64-to-u32 truncation of start in
+  vf_query_and_reserve_bad_pages()
+--
 
-Series: drm/xe/vf: Add support for LMEM page offlining (rev5)
-URL   : https://patchwork.freedesktop.org/series/181239/
-State : warning
-
-== Summary ==
-
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-f56d643d727e9ff0d3bb67916b2e0ac33290c04c
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit 219ce89f39e03ff1a8ecc28a55a4b5ab3cced94f
+commit 6340c010575be8cfc6836c80355e9d88df8a8c44
 Author: Lukasz Laguna <lukasz.laguna@intel.com>
-Date:   Tue Dec 22 18:59:30 2026 +0100
 
-    drm/xe/vf: Report page retirement status to the PF
-    
-    At init, the VF reserves the bad pages received from the PF, but the PF
-    never learns which of them could not be reserved.
-    
-    Add a helper to send VF2PF_PAGE_OFFLINE_DONE and use it after the query
-    to report each page that failed to be retired. Pages that were reserved
-    are not reported, as the PF treats them as retired unless told otherwise.
-    
-    Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
-    Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-    Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-+ /mt/dim checkpatch e01fa3523da0eecd03ae028b0ad9f5114de8580a drm-intel
-822ac8b0a605 drm/xe: Update reset logs in VRAM page offlining
-efb8f6f52a8f drm/xe/vf: Make VF/PF ABI version check public
-9c2d42e5316f drm/xe/vf: Document that page offlining configfs is ignored
-d832dd1e7d0d drm/xe/guc: Add VF2PF_QUERY_BAD_PAGES relay action definitions
--:103: CHECK:CAMELCASE: Avoid CamelCase: <GUC_HXG_REQUEST_MSG_n_DATAn>
-#103: FILE: drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h:252:
-+#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_START	GUC_HXG_REQUEST_MSG_n_DATAn
+drm/xe/vf: Query and reserve bad LMEM pages at init
 
--:112: CHECK:CAMELCASE: Avoid CamelCase: <GUC_HXG_RESPONSE_MSG_n_DATAn>
-#112: FILE: drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h:261:
-+#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
+This commit adds VF support to query bad LMEM pages from the PF via the
+VF2PF_QUERY_BAD_PAGES relay action and reserve them in the VRAM manager
+during initialization.
 
-total: 0 errors, 0 warnings, 2 checks, 99 lines checked
-ab907deae971 drm/xe/vf: Query and reserve bad LMEM pages at init
--:33: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
-#33: 
-new file mode 100644
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c b/drivers/gpu/=
+drm/xe/xe_gt_sriov_vf_bad_pages.c
+> new file mode 100644
+> index 0000000000000..048ad71ed010c
+> --- /dev/null
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+> @@ -0,0 +1,151 @@
 
-total: 0 errors, 1 warnings, 0 checks, 186 lines checked
-4aebd2f83ecf drm/xe/guc: Add PF2VF_OFFLINE_PAGE relay action definitions
--:111: CHECK:CAMELCASE: Avoid CamelCase: <GUC_HXG_REQUEST_MSG_n_DATAn>
-#111: FILE: drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h:334:
-+#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN		GUC_HXG_REQUEST_MSG_n_DATAn
+[ ... ]
 
-total: 0 errors, 0 warnings, 1 checks, 115 lines checked
-623a9923c2cd drm/xe/guc: Stop the relay worker on device teardown
-bce666edaa35 drm/xe: Add helper to restore an offlined VRAM page
-eecfe442d2bb drm/xe/guc: Reserve relay pool element for PF requests on VF
-423a40b01b8c drm/xe/vf: Add relay service and handle PF2VF_OFFLINE_PAGE
--:176: WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
-#176: 
-new file mode 100644
+> +static int vf_query_and_reserve_bad_pages(struct xe_gt *gt)
+> +{
+> +	struct xe_tile *tile =3D gt_to_tile(gt);
+> +	u64 max_pages =3D tile->mem.vram->usable_size >> XE_PTE_SHIFT;
+> +	u64 next;
+> +	u32 request[VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_LEN];
+> +	u32 response[VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN + 32];
+> +	u32 limit =3D ARRAY_SIZE(response) - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG=
+_MIN_LEN;
+> +	u32 *pfns =3D response + VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN;
+> +	u32 count, remaining, num, i;
+> +	u32 start =3D 0;
 
-total: 0 errors, 1 warnings, 0 checks, 224 lines checked
-a37d1c49123a drm/xe/guc: Don't reply to failed relay events
-17fc66b88812 drm/xe/guc: Add VF2PF_PAGE_OFFLINE_DONE relay action definitions
--:77: CHECK:CAMELCASE: Avoid CamelCase: <GUC_HXG_EVENT_MSG_n_DATAn>
-#77: FILE: drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h:382:
-+#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_1_VF_PFN	GUC_HXG_EVENT_MSG_n_DATAn
+[ ... ]
 
-total: 0 errors, 0 warnings, 1 checks, 63 lines checked
-219ce89f39e0 drm/xe/vf: Report page retirement status to the PF
+> +	for (i =3D 0, next =3D start; i < num; i++) {
+> +		if (unlikely(!vf_is_valid_pfn(tile, pfns[i])))
+> +			return -ERANGE;
+> +		/* PFNs must be ascending and not lower than START */
+> +		if (unlikely(pfns[i] < next))
+> +			return -EPROTO;
+> +		next =3D (u64)pfns[i] + 1;
+> +	}
+> +
+> +	if (unlikely(next + remaining > max_pages))
+> +		return -EPROTO;
+> +
+> +	for (i =3D 0; i < num; i++)
+> +		vf_reserve_bad_page(tile, pfns[i]);
+> +
+> +	if (remaining) {
+> +		/* PF must make progress, otherwise we would loop forever */
+> +		if (unlikely(!num))
+> +			return -EPROTO;
+> +		start =3D next;
+> +		goto repeat;
+> +	}
 
+[Severity: Low]
+As reported by Piotr Pi=C3=B3rkowski on v1 [1], can the u64-to-u32 assignme=
+nt
+to start silently wrap to 0 and cause an infinite loop?
 
+vf_get_lmem_info() stores the 64-bit GUC_KLV_VF_CFG_LMEM_SIZE_KEY value
+in tile->mem.vram->usable_size without an upper bound.  If a buggy PF
+reports more than 16 TiB of LMEM and replies with pfns[i] =3D=3D U32_MAX and
+remaining > 0, next becomes 0x100000000ULL and passes the max_pages check.
+
+Assigning start =3D next then truncates start to 0 and jumps back to repeat,
+looping forever during VF probe while holding forcewake.  Rejecting
+next > U32_MAX (or capping max_pages to (u64)U32_MAX + 1) would prevent
+the wraparound.
+
+[1] https://lore.kernel.org/r/20261214130442.vcvzf4pu4utarfd4@intel.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222175933.8888=
+79-1-lukasz.laguna@intel.com?part=3D5
