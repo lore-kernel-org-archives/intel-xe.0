@@ -2,159 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E750606A33A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:39:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3slg1xY
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 405C6606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:49:58 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F29AF10E9CC;
-	Tue, 22 Dec 2026 16:39:47 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1A8F10E9CC
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 16:39:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797957582; x=1829493582;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=9dAmrCyomqX9pgV7/5Oa4PLGexMVOV5rJ5/63/LpQwM=;
- b=J3slg1xYeEgygIeamskmUxmxmsNcYxGCRUL+WDmuvFjOCzhvPX0b67GD
- z9vZTbCKryW7Ftaz5ZMu/ptbm8Dv93xtUQI+Y2hWELa1shNecKH4U5/tv
- Nr9pinxy1QH+MPEsQFAd0q0OFsf4Zc4KrPOsgsw8ojVzyP33hfj1PKE24
- nU5eAgAdZNKNq3djY35abk0zfYP/B/qRnGoIGUusLAztTFQrlDl1O0VFv
- ula+EWG1HvTrxvDtAGtWrBZcBQZzVoiuEi0k8bkksGofvNJvOkfDFSinC
- +PWVXxCXNgV7D3COtRwuBCRgTL5A5ei4s6bkbeg3mymAoNcCnR+RTPLzM g==;
-X-CSE-ConnectionGUID: 3xSONt4uRwCQJeNCtGcqJw==
-X-CSE-MsgGUID: 1FjfS1gZS0Sm9lW/oCBbtQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6956572"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6956572"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 08:39:42 -0800
-X-CSE-ConnectionGUID: 1cvuWgywR8iree1nXJieKA==
-X-CSE-MsgGUID: bKrclT1SSbqWCULbKRPzSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20807450"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 08:39:41 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 08:39:40 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 08:39:40 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.65) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 08:39:39 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=toipC90scKHRIE0h0JcOgyiqfKFou6i4mgH0R8SCUFbg8Ou6OQUBdZsg6PnxhptiV0LhLNsKzIBnRPq9rIReThrdUOZxWOMU89uLBL4mYFGJSUdl8eY2hs1aZCEhg6kxvP6Dl96m62Vksd874B6yBMOuwBYaatz6S6qzOz0XYjDQMz541gRcpZG0C39/i+qrcuuADcK24BvNBzOPNB5kJtht6rJAKDDGBQ4P4Yfusq4w1vEpDBtPvqJSVKlCv2gWEQFOkb/HdyAxYeuwAEBB/YOp5vTwnixGwwtDO+xb+AVLi/Vd6S+sO0rDIlbzECPJuG/beS6R3R6LybIRwEvzFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9dAmrCyomqX9pgV7/5Oa4PLGexMVOV5rJ5/63/LpQwM=;
- b=CYPmUDDG7DfbAWI81+c83w4J2GPWVS2r5r4K/63i5I8PUD7JOoBU4BsOa+YIz4sVtLOjOpjXUk9lAmm8HzwtEZMIOk6r/pmvPlb5d4EMYdbk2DmjagNfULpeo6czrnFVakOn/f/nuQ6UtHp/fw94qk20eawMQAx65lggMcerx7lmbzTKVUUFjYYHnU5EIRR+PqA2pAeRIyRsPvnZeV3oLLnaUbE6aO1iynpgqDah5EX5aQGjZ2Ze/atc3fc5v948f63m6YFqVEPguHuLjX/7RTxWbatFj/rMkLSiZhwFoCQ4Ev+bLYGAwTUt9WPFszrlNsycEW2yEl3nJfuJRjgm6A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a) by LV2PR11MB096679.namprd11.prod.outlook.com
- (2603:10b6:408:413::24) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
- 2026 16:39:38 +0000
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962]) by DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962%8]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 16:39:38 +0000
-Message-ID: <f1af3906-25a9-423d-a6b1-65d50afbae28@intel.com>
-Date: Tue, 22 Dec 2026 22:09:31 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/7] drm/xe/oa: Restore the exec queue's own preempt
- timeout and timeslice
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261222153843.2172841-9-himal.prasad.ghimiray@intel.com>
- <20261222153843.2172841-11-himal.prasad.ghimiray@intel.com>
- <sashiko-outbox-284543@kernel.org>
-Content-Language: en-US
-From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-In-Reply-To: <sashiko-outbox-284543@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0160.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1ba::8) To DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 01D8710FB7D;
+	Tue, 22 Dec 2026 16:49:58 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6AFF410FB7D;
+ Tue, 22 Dec 2026 16:49:56 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============3036798090481030421=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF691668CDD:EE_|LV2PR11MB096679:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ba6ccf7-10c6-4cdc-69b1-08df604a2b4c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|261009223027099003|261021121427099003|10067099003|261028144727099003|261022105027099003|261026140227099003|261102123227099003|261026121527099003|11063799006|56012099006|261022075727099003|4143699003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: hRQCz9xSFWhIcJ/ANs4YGTj0DDR1lXHiMl8Ij90DwuyU+32TvAeD3GmmAOVN2RNlF/tmRh5yCJKlY4ND1Ulng2zevUw9QDCg5NUTsMln+mQMaa7oAEJ5C12kfdNigkEklP71O21EV2pJKmW+djxAEOGblttl/Btkz/ftg9EggcwbX+ufo9tzmtKMP0Azu++gAfPj+H/JDWPAIVazkyXe2OqRDik2CuWvDcAtNO5f0/GjWzQM8OZtljAGciAyX0leCiVzOYvCueiyut2NvzGEtheYsOxjoNBYBRjXqDk47jNT+vYvX5kD6Sb+lKHfkVGIPYzdCmEsd2l50wpHcaur2tLiUqa7A8AlW3f2xt3SuYVedWsLeKfLKImOL0vv9yYRhLzqL/qD5hBEkImdfj1UBCtwWVRduLih0PtqMz5jA+9Bi9WfbZrJSCOZL3zGHUYwpqYZe9ipW6AYU2Vnu3H4NvRNWYYfLCh15UYCxXt2PXmwk2CYITWXzHneK46rM8r5PwQEcjTEMKOGwatBiJ06CqI7nVJ8A8yTVMtjETXnBsNzZPeUPkRnPrPsEKlM3pEKzUp8YJISOM4fHdOD16CrQW8q88dk/hScPZ0ay32tP0KERS4oEbaDnPY5f/KeoaKHPnsHr9KimSyTh+zMS3iTYIkYyuUs7Dm9uEcE958OYuY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS4PPF691668CDD.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261009223027099003)(261021121427099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261026121527099003)(11063799006)(56012099006)(261022075727099003)(4143699003)(22082099003)(18002099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cGFKSlI3UkRLeXdmT0w2OVVLc0RENmJRL09NTGhGWUpBOXlmY3JFTFA4emRB?=
- =?utf-8?B?R3NyeGRCUDZSSWQ2WEIyR0w0VnJQSU1XRy9FWVpEaStmeWd2VnFSV2R5aGFy?=
- =?utf-8?B?dzRGSWRvWDRQMytzRzZ4czdvakpTcVZSZ2lKRVFaYXZIMmFsbFhLc3IwQ0tm?=
- =?utf-8?B?U3huT2ZVSzcyejQzS1MybExRWlkwbDJuOGFVMnZTejJROGFqT2w4ZWg0dEpS?=
- =?utf-8?B?ejY1KzAzWEJYbHVrU294OFE1OFBuRnhidUsyVkIwbGpXTGJpMmZFNWYwTUww?=
- =?utf-8?B?WEZzWFc0TkVRYnM0S3ZWdTdvaGhIQXpPWERPeUF0MHVaZVZGMEt5S0dyZ0FH?=
- =?utf-8?B?ZnZab1JzUWl6Q0p6VzFCNWRrbllSM1dlWHlNeGY3K0dvUVJkVWhXRVVBS2ov?=
- =?utf-8?B?ZjgvZ2VDN0Z4NVZDdzl1clpDMU1VRVlnb09QQ0xVN1hQb1hvVE5XbXFqNHZB?=
- =?utf-8?B?YUNGM0RVSkxyVHNaNUFvQ1EybVV1dS9YVGpCdUZHbk83MUJRYU9JckhqVVp0?=
- =?utf-8?B?THIrRDFsRzlnSWlMaHdpaEpPa2RqV3poVDlrazJKR1l2MTFmWXh2ckQzb2Js?=
- =?utf-8?B?b01XSVB6dFR6Qy9mSk5qY2lHbUdNWE1lcTkxN0FxQnRjNW9MNThEZXpSNHEr?=
- =?utf-8?B?bzF3RlF1aFJiUEkrZDFZN1NKeGFuQ1NJOU1yQXpJcTM2amh4TkhKMmZYdW9E?=
- =?utf-8?B?RW56UGIrczVjb2lVNmIxSzBTVGFFV2xaSzhPdjdtZk5IM0xyRFBVWENCV0l3?=
- =?utf-8?B?Nk12NXo0ODZONnYrREFkWTZscllSMS9aUWF1bE81UmdYSVV1UGhXNkhYcHBF?=
- =?utf-8?B?Mk1Zb3pSNExCQUQ3ZThWVzhkZHAyd3JHY1dkYWZZOGJJQ2ZlSUhVY2lkNmgr?=
- =?utf-8?B?QkYxNmcvcURoN3EvbEJrK3FWYStTTE1rMWRreHJRL1B6YXJQdGhXWjBrRWJv?=
- =?utf-8?B?dmdqRHhScGZqYmlEZzFaajlyQVVweTlWK1RrS2lKYUJVWXpkV0pyOGY3T1Ju?=
- =?utf-8?B?VzBOdWlZQ1diSC9RRDdIN2VmeHBXdGVmaGx0ZEdTbnJsZW9OM3dHS3JENm5Z?=
- =?utf-8?B?QnFkU1hxajJhVktFaTdFL01KeEZWWmpFR3ZZRXR6YVlscmFNeUplb3JXOEFY?=
- =?utf-8?B?Y1hwWTJ2NENSVGV6UHRkQm9LWVNUdlNQZGRXK1VuMFI1Z0lhdkJoVzliaGt3?=
- =?utf-8?B?MjJwcmtSY3QvNloxSlM0R081WEFMeU80RjFYSzNJTGlzdHgremt6cWpvUVZZ?=
- =?utf-8?B?RGUwVmZrc25GMlZ0Y0xVUWpuUmw1aHJGN2pJR1dYUW4rQkdYenlVMkRtcE5w?=
- =?utf-8?B?MUxic0ZhZjBWRlg0U3VEWWRxbTRUUlVBRFd5R1V5YktKTCtVZURCOWZDOG5L?=
- =?utf-8?B?c0QzY0pjOU10Mm1henJnNjRrSzZ0eFhscUhBL3phVlhGLy93ZENHdEtZSjRu?=
- =?utf-8?B?UEJqeXE0Z3phc0QrL05wMnNWRlpRa3haNjhTbnVHUjRJcGFpQmhLL2xhS0Ny?=
- =?utf-8?B?ZWxla1NNQjNmMDFsb2hlNmtNMldvUVFVNngxcjkyUThFU3hpRkVWRUt4RnhQ?=
- =?utf-8?B?UHc5Z3RRYWdGaCtQNHhLRDNtQ3o1TmRseTJNOS9YZEZnd2tVdEk1eTZha2VK?=
- =?utf-8?B?bmFCVzRiRTIwVmIzWEVBNFZGM2NmL2JRNU1lMFlLWG9maHowY1JTam80bExO?=
- =?utf-8?B?QUFuRlJiS0p5Y0tFaFNOeWd1SnI1MWE5b3ZLZ1VPbUdqSmNmNGE3ZWVJZ3dZ?=
- =?utf-8?B?OWlFOFR2UDBDakVPbVhUajlKa0pWbmE2ZTlRalFPMjA5S2k2NTN3VHJ4NnJW?=
- =?utf-8?B?aEJHY0hwMFdPMVUrNU1CTWxKZUZBT0hya3dydmp5bDQxU1ZobFJjSVAyK0pF?=
- =?utf-8?B?RG81N2FEMkdEd05zeGNzQ1h6cjlFU0ZKT3lqZHdFYUVXY0lrdzNOMm5BMHhP?=
- =?utf-8?B?ditrTDNyRENOT1YwdUpIVlBzS1FsNGxlOFd3UjZvdlRXYkJNQStscXBvVEUr?=
- =?utf-8?B?RERNalZsTzFnd3hNWG40dFhmNHEyN2tQTWdvay9MQWFraENQQkRzKzRteXZ5?=
- =?utf-8?B?QlExRHM1azZ2cWxmYUJGc0pZMjdnbU9lNE5uaHZZRWpjc0htcDJ1bG5rWHYx?=
- =?utf-8?B?dTFhN2I5dE1haDdURWJaeUtkRkRFUlRQZGRsWTV6UGM4T200eVVuL3VxcGk5?=
- =?utf-8?B?TzRuczE2UUxEL0Fzd0NKNzlpLzFDeDFWbDJzNWdDZVJFakthZnZSM3JadHhl?=
- =?utf-8?B?VEFpQ3NoVTVNZ2dWbmd1eDlMRkNyUEdpMitxQmNFeVdDOTNyK3ltV1AwYVBD?=
- =?utf-8?B?QzBxazRJaW1IUkxia05wcnJvSDlPcEd6cmorclNCSE4ydUVqOVJnOGVhSUVt?=
- =?utf-8?Q?fRUtD/LsRywTaQ6s=3D?=
-X-Exchange-RoutingPolicyChecked: igsCrG9yF3SNHb5oG53VvFiFDpTsg4V8faogIGH4syrDMYhp2hKZj2nfpg3eCQLAO/KBdtG1MBIowSqxrkbxt5Mvge6xJVpjpoWDIHctA+7/Y0fTvXYxGPBonLzcpsAv0khUbtt0he8TH+PQoDlibAxna1rR5QQrxmHoM6lLG+Cg/i1aqrqqycxOv/KTrLQKgy5OjTL4mhcjsxK8lfA0oxQDey5G7Z03ZVc4W1V8OzTd/SKEtKrJMZK83u4zikkZaruEGGNAs6Fcs7asGTjDCetHGaGh2qh7dyPszsBAGKkAzbKm9xtAr7TtdmvdsF0oy/16Qt7C8iyPbdRNPa61Qw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ba6ccf7-10c6-4cdc-69b1-08df604a2b4c
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF691668CDD.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 16:39:38.3553 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MEOTtYaGOUYbb68GxC5D/bCADLQV06BUoTzZOXM2Bxc4rLgD+aHCn6bBo/NWI7fa7aOeOvKtsYq3bq4gjxBMSbBUBg2l6Yu+QMfPNJ7rgTY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR11MB096679
-X-OriginatorOrg: intel.com
+Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EBAT=3A_failure_for_drm/xe=3A_Generic_compute_p?=
+ =?utf-8?q?reempt_timeout_with_robust_TDR_handling_=28rev5=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Himal prasad Ghimiray" <himal.prasad.ghimiray@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 22 Dec 2026 16:49:56 -0000
+Message-ID: <179795819643.49709.3580219282393559293@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261222153843.2172841-9-himal.prasad.ghimiray@intel.com>
+In-Reply-To: <20261222153843.2172841-9-himal.prasad.ghimiray@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -164,72 +33,65 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--===============3036798090481030421==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+== Series Details ==
+
+Series: drm/xe: Generic compute preempt timeout with robust TDR handling (rev5)
+URL   : https://patchwork.freedesktop.org/series/180973/
+State : failure
+
+== Summary ==
+
+ERROR: The runconfig 'xe-6437-89c8c2a4b6e6b91fd2f1f29afc5fb537bed2df00_BAT' does not exist in the database
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180973v5/index.html
+
+--===============3036798090481030421==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
 
-On 22-12-2026 21:14, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/xe/oa: failed sched_props restore leaves exec_q stuck at
->   0
-> --
->
-> commit 46fdc56a7f4e7cc0cc325bccd831b7c7a1ddd881
-> Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->
-> drm/xe/oa: Restore the exec queue's own preempt timeout and timeslice
->
-> This commit saves the exec queue's timeslice and preempt timeout in
-> xe_oa_stream_init() when no_preempt is set and restores those saved values
-> in xe_oa_enable_preempt_timeslice() instead of the engine class defaults.
->
->> diff --git a/drivers/gpu/drm/xe/xe_oa.c b/drivers/gpu/drm/xe/xe_oa.c
->> index 2b88f3fa210d9..081ff077ab455 100644
->> --- a/drivers/gpu/drm/xe/xe_oa.c
->> +++ b/drivers/gpu/drm/xe/xe_oa.c
-> [ ... ]
->
->> @@ -1956,6 +1956,12 @@ static int xe_oa_stream_init(struct xe_oa_stream *stream,
->>  	stream->periodic = param->period_exponent >= 0;
->>  	stream->period_exponent = param->period_exponent;
->>  	stream->no_preempt = param->no_preempt;
->> +	if (stream->no_preempt) {
->> +		/* Restored on disable, the queue's values may differ from the engine class */
->> +		stream->saved_timeslice_us = stream->exec_q->sched_props.timeslice_us;
->> +		stream->saved_preempt_timeout_us =
->> +			stream->exec_q->sched_props.preempt_timeout_us;
->> +	}
->>  	stream->wait_num_reports = param->wait_num_reports;
->>  
->>  	stream->xef = xe_file_get(param->xef);
-> [Severity: Medium]
-> Can saving these values on struct xe_oa_stream permanently lose exec_q's
-> original scheduling properties if restoring them fails?
->
-> guc_exec_queue_set_timeslice() and guc_exec_queue_set_preempt_timeout()
-> can fail with -ENOMEM, leaving exec_q->sched_props at 0.  Because
-> xe_oa_disable_locked() clears stream->enabled even on error, neither a
-> retry nor xe_oa_destroy_locked() re-attempts the restore before teardown.
->
-> Once that stream is closed, exec_q stays unpreemptible or non-timesliced
-> for the rest of its lifetime, and any later no_preempt OA stream on the
-> same exec_q snapshots 0 here instead of recovering non-zero defaults.
->
-> Storing the saved values on struct xe_exec_queue instead of
-> struct xe_oa_stream would preserve them across stream lifetimes.
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
 
-The restore can only fail if allocating the small sched message fails,
-and the existing code already leaves the queue at 0 in that case when
-restoring the class defaults. This patch doesn't change that, and I'd
-rather not add OA-only state to every exec queue for it.
 
->
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Generic compute preempt timeout with robust TDR handling (rev5)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180973/">https://patchwork.freedesktop.org/series/180973/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
 
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180973v5/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180973v5/index.html</a></td></tr>
+
+</table>
+
+
+    <p>ERROR: The runconfig 'xe-6437-89c8c2a4b6e6b91fd2f1f29afc5fb537bed2df00_BAT' does not exist in the database</p>
+
+</body>
+</html>
+
+--===============3036798090481030421==--
