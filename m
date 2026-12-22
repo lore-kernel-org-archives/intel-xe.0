@@ -2,50 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3200606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF3A606A333
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JBjZV9rn
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HzNpzzeC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9708C10E09C;
-	Tue, 22 Dec 2026 18:31:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8CC6D10FBF7;
+	Tue, 22 Dec 2026 18:32:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A843C10E09C;
- Tue, 22 Dec 2026 18:31:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F90689EFF;
+ Tue, 22 Dec 2026 18:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964314; x=1829500314;
+ t=1797964308; x=1829500308;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=g+oywbKrXK0D38+upgFFggwa3A+jVSkTjAchF/KvQMo=;
- b=JBjZV9rnsz/5tQr0lJIGbertpXeTA2oJeViKhvNmkweUTUgNCqGpBuTN
- uIW/Ny2Aj0uCuVRx5V2M27cllem3HDFkuzN5VQQx8Ievv/oaSX5NBoe0/
- Ib48XvwtWXzBjn2z6GxBOBpHpmPtAhCk6X+n2Wth+cpdY6klzcHzamOQR
- LnQA2n3uBDg7tO2/aBWxbxK5hVMeHaEQSoL5spUcEuf0qUVp4LvXnn3on
- 3Qo0Z1Pbj920ZKVoaKg/t9MBH3RMhQ0PuXXsOJ9HvT/WoFhJswXLq6G5q
- FziqmpDOzSqjgt8q8p+2X/HII5PijBMSRLV1kniOuLxIsQILir7G/3pnI A==;
-X-CSE-ConnectionGUID: NA4KNKCnSwCUst+3zKAoTw==
-X-CSE-MsgGUID: EwZeuKKGTUyOO7paMiSlYw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041090"
+ bh=keEkns/VbLlFzKSAdSjedqg6580YtehAGoG6AHA5dLQ=;
+ b=HzNpzzeCVPXZi4ZLjB0Xg46CxHwQkEczZMiD1fZg+MRggvEC+26L8t7t
+ ilvXogCdas3+QD0sXMS8csXUq+k2zIphOkeKglraTNVbsFDx1ZPXPRkHm
+ SyBt1Uih3v3MjUAHruCEogaXYG//pS4uJ1AY96Z3Wx0EIFGUDl6RUxiAL
+ Lwql5s/6fkVbskaj4BkZS1fkrTx9jejVIHW9IG1xdV/tmxeVm961EsVYw
+ ZR/Q9JiLD9Bfx3+ZHtoOW3DjamR+mpZ/OATQgKXIUuGmHdO6DVtY8f5ab
+ ro4nOdCDGmulNFFkAPiTrFSTC2mT9yLsqBH+X7+AuepZvsVLNJnFJaeFf w==;
+X-CSE-ConnectionGUID: jto30IfOQ72swta/SN0pZw==
+X-CSE-MsgGUID: Tm3d9Kv7QmisHizNv2kvtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041088"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041090"
+   d="scan'208";a="7041088"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:31:53 -0800
-X-CSE-ConnectionGUID: A4Hbt5UqTYizDY3OYeqbrQ==
-X-CSE-MsgGUID: lEung9FNQo2tPrJlhsYzTg==
+ 22 Dec 2026 10:31:48 -0800
+X-CSE-ConnectionGUID: 9Dq5xyhRS3KVlrXdbL2ejQ==
+X-CSE-MsgGUID: vyZI5WE7TFOcdcP6lhZ38g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244088"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244045"
 Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:51 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:46 -0800
 From: Animesh Manna <animesh.manna@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
  Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 12/20] drm/i915/alpm: Half LFPS cycle calculation
-Date: Wed, 23 Dec 2026 00:00:18 +0530
-Message-ID: <20261222183110.3466923-13-animesh.manna@intel.com>
+Subject: [PATCH v8 10/20] drm/i915/alpm: Modify AUX_LESS_WAKE_TIME bitfield
+ for Xe3p
+Date: Wed, 23 Dec 2026 00:00:16 +0530
+Message-ID: <20261222183110.3466923-11-animesh.manna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
@@ -66,158 +67,107 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for half LFPS cycle calculation for DP2.1 ALPM as dependent
-parameters got changed.
+The AUX_LESS_WAKE_TIME bitfield in ALPM_CTL is widened from 6 bits to
+8 bits starting from Xe3p (display version 35). Add the register mask
+and field macro for the wider bitfield and program the wake time using
+the appropriate macro based on the display version. Also use the wider
+limit when validating the computed wake lines and for the safest params
+fallback.
 
-For DP minimum LFPS count is set to minimum 16.
+v2: Modify AUX_LESS_WAKE_TIME bitfield for xe3lpd. [Suraj]
+v3: Separate out AUX_LESS_WAKE_TIME bitfield change into its own
+patch. [Jouni]
+v4: Use the wider bitfield limit in aux-less wake time computation
+and safest params. [Jouni, sashiko]
+v5:
+- Display version 35 is Xe3p, not xe3lpd. Fix the naming in the
+  commit message and in the macros. [Suraj]
+- Use REG_FIELD_MAX() for the aux-less wake lines limit. [Jouni]
 
-Also use the link symbol clock instead of the link rate when computing
-the half LFPS cycle in symbols. Both are the same for 8b/10b, which was
-the only case so far with eDP, but they differ for 128b/132b.
-
-v1: Initial version.
-v2: Avoid returning early. [Jani]
-v3: Use intel_crtc_has_type(). [Suraj]
-v4: Split in separate function based on HAS_LT_PHY() check. [Jouni]
-v5: Use lt_ prefix for the HAS_LT_PHY() specific helper. [Jouni]
-v6:
-- Squash "drm/i915/alpm: Modify LFPS cycle count for DP ALPM", so that
-  the LFPS period change comes together with the switch to
-  get_lfps_cycle_count() and intel_dp_link_symbol_clock(). [Jouni]
-- Set the DP LFPS period also in the non LT PHY helper, min/max were
-  left uninitialized for non-eDP outputs. [Sashiko]
-
+Bspec: 71477
 Cc: Jouni Högander <jouni.hogander@intel.com>
 Signed-off-by: Animesh Manna <animesh.manna@intel.com>
 Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c | 66 ++++++++++++++++++-----
- 1 file changed, 53 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/i915/display/intel_alpm.c     | 22 +++++++++++++++----
+ drivers/gpu/drm/i915/display/intel_psr_regs.h |  2 ++
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 25a220c91283..d8d34c6a590d 100644
+index 571f1641f194..d1911aa4d70b 100644
 --- a/drivers/gpu/drm/i915/display/intel_alpm.c
 +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -25,7 +25,8 @@
- 				(SILENCE_PERIOD_MAX_TIME -	\
- 				 SILENCE_PERIOD_MIN_TIME) / 2)
- 
--#define LFPS_CYCLE_COUNT 10
-+#define LFPS_CYCLE_COUNT	10
-+#define LFPS_CYCLE_COUNT_DP	16
- 
- bool intel_alpm_aux_wake_supported(struct intel_dp *intel_dp)
- {
-@@ -107,24 +108,52 @@ static int get_silence_period_symbols(const struct intel_crtc_state *crtc_state)
- 		1000 / 1000;
+@@ -220,6 +220,14 @@ static int _lnl_compute_aux_less_wake_time(struct intel_dp *intel_dp,
+ 			    establishment_period, 1000);
  }
  
--static void get_lfps_cycle_min_max_time(const struct intel_crtc_state *crtc_state,
--					int *min, int *max)
-+static void lnl_get_lfps_period_min_max_time(const struct intel_crtc_state *crtc_state,
-+					     int *min, int *max)
- {
--	if (crtc_state->port_clock < 540000) {
--		*min = 65 * LFPS_CYCLE_COUNT;
--		*max = 75 * LFPS_CYCLE_COUNT;
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP)) {
-+		if (crtc_state->port_clock < 540000) {
-+			*min = 65 * LFPS_CYCLE_COUNT;
-+			*max = 75 * LFPS_CYCLE_COUNT;
-+		} else {
-+			*min = 140;
-+			*max = 800;
-+		}
- 	} else {
-+		*min = 320;
-+		*max = 1600;
-+	}
++static int get_aux_less_wake_lines_max(struct intel_display *display)
++{
++	if (DISPLAY_VER(display) >= 35)
++		return REG_FIELD_MAX(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P);
++
++	return REG_FIELD_MAX(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK);
 +}
 +
-+static void lt_get_lfps_period_min_max_time(const struct intel_crtc_state *crtc_state,
-+					    int *min, int *max)
-+{
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP)) {
- 		*min = 140;
- 		*max = 800;
-+	} else {
-+		*min = 320;
-+		*max = 1600;
- 	}
- }
+ static int
+ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+ 				  struct intel_crtc_state *crtc_state)
+@@ -236,7 +244,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
  
-+static void get_lfps_period_min_max_time(const struct intel_crtc_state *crtc_state,
-+					 int *min, int *max)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+
-+	if (HAS_LT_PHY(display))
-+		lt_get_lfps_period_min_max_time(crtc_state, min, max);
-+	else
-+		lnl_get_lfps_period_min_max_time(crtc_state, min, max);
-+}
-+
- static int get_lfps_cycle_time(const struct intel_crtc_state *crtc_state)
- {
- 	int tlfps_cycle_min, tlfps_cycle_max;
+ 	lfps_half_cycle = get_lfps_half_cycle_clocks(crtc_state);
  
--	get_lfps_cycle_min_max_time(crtc_state, &tlfps_cycle_min,
--				    &tlfps_cycle_max);
-+	get_lfps_period_min_max_time(crtc_state, &tlfps_cycle_min,
-+				     &tlfps_cycle_max);
+-	if (aux_less_wake_lines > ALPM_CTL_AUX_LESS_WAKE_TIME_MASK ||
++	if (aux_less_wake_lines > get_aux_less_wake_lines_max(display) ||
+ 	    silence_period < 1 ||
+ 	    silence_period > PORT_ALPM_CTL_SILENCE_PERIOD_MASK + 1 ||
+ 	    lfps_half_cycle < 1 ||
+@@ -244,7 +252,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+ 		return false;
  
- 	return tlfps_cycle_min +  (tlfps_cycle_max - tlfps_cycle_min) / 2;
- }
-@@ -133,16 +162,25 @@ static int get_lfps_cycle_max_time(const struct intel_crtc_state *crtc_state)
- {
- 	int tlfps_cycle_min, tlfps_cycle_max;
+ 	if (display->params.psr_safest_params)
+-		aux_less_wake_lines = ALPM_CTL_AUX_LESS_WAKE_TIME_MASK;
++		aux_less_wake_lines = get_aux_less_wake_lines_max(display);
  
--	get_lfps_cycle_min_max_time(crtc_state, &tlfps_cycle_min,
--				    &tlfps_cycle_max);
-+	get_lfps_period_min_max_time(crtc_state, &tlfps_cycle_min,
-+				     &tlfps_cycle_max);
- 
- 	return tlfps_cycle_max;
- }
- 
-+static int get_lfps_cycle_count(const struct intel_crtc_state *crtc_state)
-+{
-+	if (!intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP))
-+		return LFPS_CYCLE_COUNT_DP;
-+
-+	return LFPS_CYCLE_COUNT;
-+}
-+
- static int get_lfps_half_cycle_clocks(const struct intel_crtc_state *crtc_state)
- {
--	return get_lfps_cycle_time(crtc_state) * crtc_state->port_clock / 1000 /
--		1000 / (2 * LFPS_CYCLE_COUNT);
-+	return get_lfps_cycle_time(crtc_state) *
-+		intel_dp_link_symbol_clock(crtc_state->port_clock) / 1000 /
-+		1000 / (2 * get_lfps_cycle_count(crtc_state));
- }
- 
- #define ML_PHY_LOCK_LEN		252
-@@ -717,12 +755,14 @@ void intel_alpm_port_configure(struct intel_dp *intel_dp,
- 		return;
- 
+ 	crtc_state->alpm_state.aux_less_wake_lines = aux_less_wake_lines;
+ 	crtc_state->alpm_state.silence_period_sym_clocks = silence_period;
+@@ -635,10 +643,16 @@ static void lnl_alpm_configure(struct intel_dp *intel_dp,
+ 	 * check panel support at this point.
+ 	 */
  	if (intel_alpm_is_alpm_aux_less(intel_dp, crtc_state)) {
-+		int lfps_cycle = get_lfps_cycle_count(crtc_state);
++		int wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
 +
- 		alpm_ctl_val = PORT_ALPM_CTL_ALPM_AUX_LESS_ENABLE |
- 			PORT_ALPM_CTL_MAX_PHY_SWING_SETUP(15) |
- 			PORT_ALPM_CTL_MAX_PHY_SWING_HOLD(0) |
- 			PORT_ALPM_CTL_SILENCE_PERIOD(
- 				crtc_state->alpm_state.silence_period_sym_clocks);
--		lfps_ctl_val = PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT(LFPS_CYCLE_COUNT) |
-+		lfps_ctl_val = PORT_ALPM_LFPS_CTL_LFPS_CYCLE_COUNT(lfps_cycle) |
- 			PORT_ALPM_LFPS_CTL_LFPS_HALF_CYCLE_DURATION(
- 				crtc_state->alpm_state.lfps_half_cycle_num_of_syms) |
- 			PORT_ALPM_LFPS_CTL_FIRST_LFPS_HALF_CYCLE_DURATION(
+ 		alpm_ctl = ALPM_CTL_ALPM_ENABLE |
+ 			ALPM_CTL_ALPM_AUX_LESS_ENABLE |
+-			ALPM_CTL_AUX_LESS_SLEEP_HOLD_TIME_50_SYMBOLS |
+-			ALPM_CTL_AUX_LESS_WAKE_TIME(crtc_state->alpm_state.aux_less_wake_lines);
++			ALPM_CTL_AUX_LESS_SLEEP_HOLD_TIME_50_SYMBOLS;
++
++		if (DISPLAY_VER(display) < 35)
++			alpm_ctl |= ALPM_CTL_AUX_LESS_WAKE_TIME(wake_lines);
++		else
++			alpm_ctl |= ALPM_CTL_AUX_LESS_WAKE_TIME_XE3P(wake_lines);
+ 
+ 		if (intel_dp->as_sdp_supported)
+ 			intel_alpm_configure_pr_as_sdp(intel_dp, crtc_state);
+diff --git a/drivers/gpu/drm/i915/display/intel_psr_regs.h b/drivers/gpu/drm/i915/display/intel_psr_regs.h
+index 7241965d8da6..50ed0b5b7ba9 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_psr_regs.h
+@@ -301,7 +301,9 @@
+ #define  ALPM_CTL_EXTENDED_FAST_WAKE_MIN_LINES		5
+ #define  ALPM_CTL_EXTENDED_FAST_WAKE_TIME(lines)	REG_FIELD_PREP(ALPM_CTL_EXTENDED_FAST_WAKE_TIME_MASK, (lines) - ALPM_CTL_EXTENDED_FAST_WAKE_MIN_LINES)
+ #define  ALPM_CTL_AUX_LESS_WAKE_TIME_MASK		REG_GENMASK(5, 0)
++#define  ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P		REG_GENMASK(7, 0)
+ #define  ALPM_CTL_AUX_LESS_WAKE_TIME(val)		REG_FIELD_PREP(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK, val)
++#define  ALPM_CTL_AUX_LESS_WAKE_TIME_XE3P(val)		REG_FIELD_PREP(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P, val)
+ 
+ #define _ALPM_CTL2_A	0x60954
+ #define ALPM_CTL2(dev_priv, tran)	_MMIO_TRANS2(dev_priv, tran, _ALPM_CTL2_A)
 -- 
 2.43.0
 
