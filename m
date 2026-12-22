@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425E3606A334
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A1E606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deM1xU6y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntxxoPmR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ED11510F019;
-	Tue, 22 Dec 2026 18:47:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 934F310FC27;
+	Tue, 22 Dec 2026 18:49:05 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45E7A10E5F6;
- Tue, 22 Dec 2026 18:47:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2059E10FC0D;
+ Tue, 22 Dec 2026 18:48:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 004764382B;
- Tue, 22 Dec 2026 18:47:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AD81F000DA;
- Tue, 22 Dec 2026 18:47:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0269D451F2;
+ Tue, 22 Dec 2026 18:48:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54461F000DE;
+ Tue, 22 Dec 2026 18:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797965222;
- bh=nrBrBvEZu8jY9RdicgHJhwuPCqGtFZrYbKgYc9RAdPk=;
+ s=k20260515; t=1797965334;
+ bh=nrs/hU+ZPeCuzmHfMzbzZxkibImypjUWVw+XhT2r1+w=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=deM1xU6yK0FYXGu7QxkXEK1jI3rZAliYBjxpxtpM0Dk6E669qTpBkH5a4LsO2n7WW
- CxROMuYeKeQP3tsXgM010BqGkfxG0WpXYBQB6nZVOALg2/G8BvyV3c0mSzn1DpTcxo
- do3zZ589ldKfJi0dLzJHTJIS8RgG0DUoY+jyc2SGsdlGLgNIWxLuiqF7CiPkRNyJUC
- LfYTRBhHjJxphVkPXDLq7K9jS1mUQ3VQZoSq5RvKvHWm/8ProqnfCx+p7VNZVeXzVW
- 1kBwI5p9Id4mgThWnEskRM0a3i0S1hdmxRD+rBk663TO+BbUOmKBO2U8NvzmJyu2tQ
- PqYlO5Gu2grkg==
-Message-ID: <sashiko-outbox-284843@kernel.org>
+ b=ntxxoPmRysW1ML/QQqJks8s2kT30rP62bFjo6TxIK6sd63/syFf89XQZTPe5UIQvs
+ bsVkZukNcUgMaaTC+FJt51OL/n+3nKT56VOIEaOP0AwiusW6oKeeki885bzh8WlVa7
+ U4QTTZIPkCe8gtAO1CUExxkdt+k/hy4WuHf7g/KZCKqyZZKWL41ie4twDUqDIABhhG
+ iX2aPSdqtuOFT+yPL14PrimJOYNrZkbJd4LHAL/TsfTNXFWtT9Y6jmE30K1kfJbxyy
+ nsZLVc3almq8mDuq05n30AwQ8SBZ7R7q81gpeRBnjFWc71Ae6GQ73VaukODkQRAhdD
+ rYCYFJTK5Geww==
+Message-ID: <sashiko-outbox-284846@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 14/20] drm/i915/alpm: Program LTTPR count for DP 2.1
- ALPM
+Subject: Re: [PATCH v8 15/20] drm/i915/alpm: Enable MAC Transmitting LFPS
+ for LT PHY
 To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222183110.3466923-15-animesh.manna@intel.com>
+In-Reply-To: <20261222183110.3466923-16-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
- <20261222183110.3466923-15-animesh.manna@intel.com>
+ <20261222183110.3466923-16-animesh.manna@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:47:02 +0000
+Date: Tue, 22 Dec 2026 18:48:54 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,66 +61,81 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/i915: intel_dp_update_lttpr_count() writes zero or stale
-  LTTPR count
+- [Medium] drm/i915: missing TBT alt mode guard in
+  intel_lt_mac_transmit_lfps()
 --
 
-commit bd54c888fb60b67f696297d1179e58d1a5c58332
+commit 712fabf0602c7e9421c9c39e49e41617af80457d
 Author: Animesh Manna <animesh.manna@intel.com>
 
-drm/i915/alpm: Program LTTPR count for DP 2.1 ALPM
+drm/i915/alpm: Enable MAC Transmitting LFPS for LT PHY
 
-This commit writes the total LTTPR count to DPCD DP_TOTAL_LTTPR_CNT before
-link training on DP links and programs the LTTPR count into ALPM_CTL2 on
-display version 20 and newer.
+This commit adds intel_lt_mac_transmit_lfps() to set
+LT_PHY_CMN_MAC_TRANSMIT_LFPS in LT_PHY_CMN_CTL_0 during link retraining
+when AUX-less ALPM is enabled on LT PHY platforms.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b329a69..1226ff9c83a38 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -2279,6 +2279,24 @@ intel_dp_128b132b_link_train(struct intel_dp *inte=
-l_dp,
->  	return passed;
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy.c b/drivers/gpu/dr=
+m/i915/display/intel_lt_phy.c
+> index 86492651b01d5..5b26957d7fb9b 100644
+> --- a/drivers/gpu/drm/i915/display/intel_lt_phy.c
+> +++ b/drivers/gpu/drm/i915/display/intel_lt_phy.c
+
+[ ... ]
+
+> @@ -2357,3 +2358,29 @@ void intel_lt_phy_verify_plls(struct intel_display=
+ *display)
+>  	intel_lt_phy_pll_verify_tables(display, xe3plpd_lt_edp_tables);
+>  	intel_lt_phy_pll_verify_tables(display, xe3plpd_lt_hdmi_tables);
 >  }
-> =20
-> +static void intel_dp_update_lttpr_count(struct intel_dp *intel_dp)
-> +{
-> +	u8 val;
 > +
-> +	/*
-> +	 * Program only for DP and return if LTTPR revision is less than 0x20
-> +	 * where 0:3 represents minor rev and 4:7 represent major rev
-> +	 */
-> +	if (intel_dp_is_edp(intel_dp) ||
-> +	    intel_dp->lttpr_common_caps[0] < 0x20)
+> +/*
+> + * According to HAS we need to enable MAC Transmitting LFPS in the "PHY =
+Common
+> + * Control 0" PIPE register in case of AUX Less ALPM is going to be used=
+. This
+> + * function is doing that and is called by link retrain sequence.
+> + */
+> +void intel_lt_mac_transmit_lfps(struct intel_encoder *encoder,
+> +				const struct intel_crtc_state *crtc_state)
+> +{
+> +	struct intel_dp *intel_dp =3D enc_to_intel_dp(encoder);
+> +	struct ref_tracker *wakeref;
+> +	u8 owned_lane_mask;
+> +
+> +	if (!intel_alpm_is_alpm_aux_less(intel_dp, crtc_state))
 > +		return;
 > +
-> +	val =3D intel_dp->lttpr_common_caps[DP_PHY_REPEATER_CNT -
-> +					  DP_LT_TUNABLE_PHY_REPEATER_FIELD_DATA_STRUCTURE_REV];
-> +	if (drm_dp_dpcd_write_byte(&intel_dp->aux, DP_TOTAL_LTTPR_CNT, val) < 0)
-> +		lt_dbg(intel_dp, DP_PHY_DPRX, "Failed to write total LTTPR count\n");
+> +	wakeref =3D intel_lt_phy_transaction_begin(encoder);
+> +
+> +	owned_lane_mask =3D intel_lt_phy_get_owned_lane_mask(encoder);
+> +
+> +	intel_lt_phy_rmw(encoder, owned_lane_mask, LT_PHY_CMN_CTL_0,
+> +			 LT_PHY_CMN_MAC_TRANSMIT_LFPS,
+> +			 LT_PHY_CMN_MAC_TRANSMIT_LFPS, MB_WRITE_COMMITTED);
+> +
+> +	intel_lt_phy_transaction_end(encoder, wakeref);
 > +}
 
 [Severity: Medium]
-Can intel_dp_update_lttpr_count() write zero or a stale value to
-DP_TOTAL_LTTPR_CNT when no non-transparent LTTPRs are active?
+Should intel_lt_mac_transmit_lfps() return early when
+intel_tc_port_in_tbt_alt_mode() is true?
 
-When intel_dp_init_lttpr_phys() falls back to transparent mode,
-intel_dp_reset_lttpr_count() zeroes only DP_PHY_REPEATER_CNT and leaves
-lttpr_common_caps[0] >=3D 0x20 intact.  If intel_dp_read_dprx_caps() fails,
-lttpr_common_caps also retains stale data from a previously connected sink.
+In TC_PORT_TBT_ALT mode, xelpdp_tc_phy_connect() returns without taking TC
+PHY ownership, so sibling helpers like intel_lt_phy_set_signal_levels() skip
+LT PHY message bus accesses.
 
-intel_dp_start_link_train() clamps errors to lttpr_count =3D 0 and still ca=
-lls
-intel_dp_update_lttpr_count(), writing 0x00 or a stale count to
-DP_TOTAL_LTTPR_CNT.  This can misconfigure LTTPR state or break link traini=
-ng
-on docks that reject LTTPR DPCD writes when no LTTPRs are active.
+Here, intel_lt_phy_get_owned_lane_mask() returns INTEL_LT_PHY_BOTH_LANES for
+any port not in DP alt mode.  intel_lt_phy_rmw() then issues retried reads,
+writes, and bus resets on both lanes of an unowned PHY, stalling link
+training with timeouts and logging message bus errors.
 
-Passing lttpr_count from intel_dp_start_link_train() and returning early
-when lttpr_count <=3D 0 would avoid these writes.
+While intel_alpm_is_alpm_aux_less() is still gated on eDP at this commit,
+later patches in this series such as commit "drm/i915/alpm: Replace is_edp()
+with alpm_is_possible()" enable AUX-less ALPM for external DP over USB4/TBT
+without adding a TBT alt mode check here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
-923-1-animesh.manna@intel.com?part=3D14
+923-1-animesh.manna@intel.com?part=3D15
