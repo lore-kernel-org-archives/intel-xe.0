@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD45F606A334
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0FB606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJGWzQBn
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4GaLGc0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7F00410FB8A;
-	Tue, 22 Dec 2026 16:50:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B35F110FB7E;
+	Tue, 22 Dec 2026 16:50:30 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BA7810FB7E
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 16:50:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3F85D10FB81
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 16:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797958214; x=1829494214;
+ t=1797958219; x=1829494219;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=M38oIJYMlv+U0bSMCMTEhW0FPYvjIi2j2Kz3rB45ImI=;
- b=YJGWzQBnmalqJ0MsA5jvWUOG3oF29hJBuoFB9zOGnjRfBGdi21kWbmxe
- +C8OdAk+XBeO1mVNqq6fvDjOfgz9TWCGGemgZwmywO+hml1jwhxLAGK+a
- woxtx977NmT5UQzFBuJs+WaYZA1eGsHIjiW0c/TPYFrRdUGZMcqhigZWM
- T3cd+lhX692LByu2ojuRpVlzSwdJzTsJJanjytawRcasaGYqKEcwLW9yh
- SKM6xlM6eGLh6wutPWbBw7N2kFuo6HXtfOMIJJz4QbOke/y9HIpVjMYW2
- eAgdtWGs8269IDpoZDFDc9MXSMDv8gfxDDR7loaGnF9kMylU4IxqBqzg6 g==;
-X-CSE-ConnectionGUID: aYiPeFrWQoa5jqoavERg8A==
-X-CSE-MsgGUID: L89CIeTBQQCRyLOzN7TLBQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7007291"
+ bh=4c2ZadVtgxSJ0UT31reeuHSx+sOskqfMWNXD0hJrIk8=;
+ b=b4GaLGc0396JABCJZ/ot9a8vfAnzvl0mcNhuyeSEPsra5U+YnKnGgUoc
+ 3QoSN9TRNrj7zzr9Ec6m5QIKQMPblibS9iA1sMd9Wt5ZjzpOHRo3CqQN9
+ gHvgRoZMjsS5/yAx1E7/YhKmUlPf8ow4FJSLNAWVJTfScfy+SrvJ9fXj9
+ UG3yKdgoLIma/L+b52PwB2FwQwyjZr56UKktyCB47h2WBn48kfI1sHPLs
+ 5Eqrw4fGhe4UwqZ6bM2rY0f+ILeFXy6NBrz6J1Otj81sL17s8vkekfEZu
+ 4KD57ERBEcpP9bHeJjI1GdnHl5RvXHye+hQvG3IhUeu5BqIm+5EF4gIFP Q==;
+X-CSE-ConnectionGUID: 7F+p9uPaRWWkXjm9MS6khA==
+X-CSE-MsgGUID: N9RtFw4eS8uDv+mAS8tnUw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7007301"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7007291"
+   d="scan'208";a="7007301"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 08:50:14 -0800
-X-CSE-ConnectionGUID: FI35O7+qS6SIAmXMb/s7TA==
-X-CSE-MsgGUID: ukRvY1r7QeGbYfzZ7PcnRQ==
+ 22 Dec 2026 08:50:18 -0800
+X-CSE-ConnectionGUID: Q8a7Hg/rTkGQUiaUdh9Mog==
+X-CSE-MsgGUID: U6Z/CAbER8y839Je2wLkAw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20810284"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20810294"
 Received: from hghimira.iind.intel.com ([10.190.239.34])
- by fmviesa011.fm.intel.com with ESMTP; 22 Dec 2026 08:50:12 -0800
+ by fmviesa011.fm.intel.com with ESMTP; 22 Dec 2026 08:50:16 -0800
 From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
@@ -45,10 +45,10 @@ Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Auld <matthew.auld@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Subject: [PATCH v6 3/8] drm/xe: Let the TDR wait out the preempt timeout
- before escalating
-Date: Tue, 22 Dec 2026 22:25:22 +0530
-Message-ID: <20261222165518.2200388-13-himal.prasad.ghimiray@intel.com>
+Subject: [PATCH v6 5/8] drm/xe: Scale schedule-disable waits with the preempt
+ timeout
+Date: Tue, 22 Dec 2026 22:25:24 +0530
+Message-ID: <20261222165518.2200388-15-himal.prasad.ghimiray@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
 References: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
@@ -72,176 +72,75 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A job queued behind a context that is slow to preempt, e.g. an LR
-compute kernel, can legitimately wait up to that context's preempt
-timeout. When this exceeds the job timeout, the TDR of the waiting
-non-LR job fires first, sees the job as not started and escalates to a
-GT reset, killing healthy queues.
+A schedule disable is only acked by GuC once the context is preempted,
+which may take up to its preempt timeout. The TDR and deregister paths
+wait a fixed 5s for that ack and trigger a GT reset when it expires, so
+a preempt timeout above 5s, whether from the engine class default or
+sysfs, turns every timed out job of such a context into a GT reset.
 
-Rearm the TDR while a job has made no progress (not started or stuck
-context timestamp) until the engine class preempt timeout, plus the
-margin GuC needs to reset the holder and run the job, has elapsed.
+Wait 5s plus the queue's preempt timeout, as
+guc_exec_queue_wait_suspend_done() already does.
 
 v2:
-- Use the max preempt timeout of RCS and CCS for either class (Sashiko)
-- Track hold-off by elapsed time instead of TDR count (Sashiko)
-- Skip hold-off for a zero job timeout (Sashiko)
-- Reset hold-off on job (re)submission (Sashiko)
-
-v3:
-- Add XE_PREEMPT_TIMEOUT_MARGIN_MS to the hold-off bound (Sashiko)
-
-v4:
-- Move the hold-off bound into xe_exec_queue_preempt_hold_off_us() for
-  reuse by OA (Sashiko)
-- Escalate once the hold-off bound has elapsed, not one TDR later (Sashiko)
+- Keep the full 5s GuC response slack and use usecs_to_jiffies() to
+  avoid a 32-bit overflow (Sashiko)
+- Drop the stale exec queue property reference (Sashiko)
 
 Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_exec_queue.c      | 29 +++++++++++++++++++++++++
- drivers/gpu/drm/xe/xe_exec_queue.h      |  2 ++
- drivers/gpu/drm/xe/xe_guc_submit.c      | 25 +++++++++++++++++++++
- drivers/gpu/drm/xe/xe_sched_job_types.h |  3 +++
- 4 files changed, 59 insertions(+)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
-index 196de68d9d8e..656b740d90d9 100644
---- a/drivers/gpu/drm/xe/xe_exec_queue.c
-+++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-@@ -1599,6 +1599,35 @@ bool xe_exec_queue_is_lr(struct xe_exec_queue *q)
- 		!(q->flags & EXEC_QUEUE_FLAG_VM);
- }
- 
-+/**
-+ * xe_exec_queue_preempt_hold_off_us() - Longest time GuC may keep a job off the engine
-+ * @q: The exec_queue
-+ *
-+ * GuC may keep a job of @q unscheduled while it preempts another context, which
-+ * takes up to that context's preempt timeout plus the time to reset it and run
-+ * the job.
-+ *
-+ * Return: The hold-off bound in microseconds.
-+ */
-+u64 xe_exec_queue_preempt_hold_off_us(struct xe_exec_queue *q)
-+{
-+	struct xe_hw_engine_class_intf *eclass = q->gt->eclass;
-+	u32 preempt_us = READ_ONCE(q->hwe->eclass->sched_props.preempt_timeout_us);
-+
-+	/* GuC may serialize RCS and CCS, so either class can hold off the other */
-+	if (q->class == XE_ENGINE_CLASS_RENDER ||
-+	    q->class == XE_ENGINE_CLASS_COMPUTE) {
-+		u32 rcs_us =
-+			READ_ONCE(eclass[XE_ENGINE_CLASS_RENDER].sched_props.preempt_timeout_us);
-+		u32 ccs_us =
-+			READ_ONCE(eclass[XE_ENGINE_CLASS_COMPUTE].sched_props.preempt_timeout_us);
-+
-+		preempt_us = max3(preempt_us, rcs_us, ccs_us);
-+	}
-+
-+	return (u64)preempt_us + XE_PREEMPT_TIMEOUT_MARGIN_MS * USEC_PER_MSEC;
-+}
-+
- /**
-  * xe_exec_queue_is_idle() - Whether an exec_queue is idle.
-  * @q: The exec_queue
-diff --git a/drivers/gpu/drm/xe/xe_exec_queue.h b/drivers/gpu/drm/xe/xe_exec_queue.h
-index d48775ef6baf..f53e89559cd3 100644
---- a/drivers/gpu/drm/xe/xe_exec_queue.h
-+++ b/drivers/gpu/drm/xe/xe_exec_queue.h
-@@ -117,6 +117,8 @@ static inline struct xe_exec_queue *xe_exec_queue_multi_queue_primary(struct xe_
- 
- bool xe_exec_queue_is_lr(struct xe_exec_queue *q);
- 
-+u64 xe_exec_queue_preempt_hold_off_us(struct xe_exec_queue *q);
-+
- bool xe_exec_queue_is_idle(struct xe_exec_queue *q, int extra_jobs);
- 
- void xe_exec_queue_kill(struct xe_exec_queue *q);
 diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 7ffeb9a5f1d9..8b6d1f30196e 100644
+index 8b6d1f30196e..38fe7f5223bd 100644
 --- a/drivers/gpu/drm/xe/xe_guc_submit.c
 +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -1340,6 +1340,7 @@ guc_exec_queue_run_job(struct drm_sched_job *drm_job)
- 			register_exec_queue(q, GUC_CONTEXT_NORMAL);
- 		if (!job->restore_replay)
- 			q->ring_ops->emit_job(job);
-+		job->held_off_since = 0;
- 		submit_exec_queue(q, job);
- 		job->restore_replay = false;
+@@ -1375,6 +1375,15 @@ static void handle_deregister_done(struct xe_guc *guc, struct xe_exec_queue *q);
+ 		GUC_CONTEXT_##enable_disable,				\
  	}
-@@ -1476,6 +1477,23 @@ static bool guc_submit_hint_wedged(struct xe_guc *guc)
  
- #define ADJUST_FIVE_PERCENT(__t)	mul_u64_u32_div(__t, 105, 100)
- 
-+static bool job_held_off_by_preemption(struct xe_exec_queue *q,
-+				       struct xe_sched_job *job, u32 timeout_ms)
++/* GuC may take up to the preempt timeout to ack a schedule disable */
++static long sched_disable_wait_timeout(struct xe_exec_queue *q)
 +{
-+	ktime_t now = ktime_get();
++	struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
 +
-+	/* A zero job timeout would rearm the TDR back to back */
-+	if (!timeout_ms)
-+		return false;
-+
-+	/* The job had already waited timeout_ms when its TDR first fired */
-+	if (!job->held_off_since)
-+		job->held_off_since = ktime_sub(now, ms_to_ktime(timeout_ms));
-+
-+	return ktime_us_delta(now, job->held_off_since) <
-+	       (s64)xe_exec_queue_preempt_hold_off_us(q);
++	return HZ * 5 +
++		usecs_to_jiffies(READ_ONCE(primary->sched_props.preempt_timeout_us));
 +}
 +
- static bool check_timeout(struct xe_exec_queue *q, struct xe_sched_job *job)
+ static void disable_scheduling_deregister(struct xe_guc *guc,
+ 					  struct xe_exec_queue *q)
  {
- 	struct xe_gt *gt = guc_to_gt(exec_queue_to_guc(q));
-@@ -1485,6 +1503,9 @@ static bool check_timeout(struct xe_exec_queue *q, struct xe_sched_job *job)
- 	u64 running_time_ms;
+@@ -1390,7 +1399,7 @@ static void disable_scheduling_deregister(struct xe_guc *guc,
+ 				  !exec_queue_pending_disable(q)) ||
+ 					 xe_guc_read_stopped(guc) ||
+ 					 vf_recovery(guc),
+-				 HZ * 5);
++				 sched_disable_wait_timeout(q));
+ 	if (!ret && !vf_recovery(guc)) {
+ 		struct xe_gpu_scheduler *sched = &q->guc->sched;
  
- 	if (!xe_sched_job_started(job)) {
-+		if (job_held_off_by_preemption(q, job, timeout_ms))
-+			return false;
-+
- 		xe_gt_warn(gt, "Check job timeout: seqno=%u, lrc_seqno=%u, guc_id=%d, not started",
- 			   xe_sched_job_seqno(job), xe_sched_job_lrc_seqno(job),
- 			   q->guc->id);
-@@ -1495,6 +1516,9 @@ static bool check_timeout(struct xe_exec_queue *q, struct xe_sched_job *job)
- 
- 	ctx_timestamp = lower_32_bits(xe_lrc_timestamp(q->lrc[0]));
- 	if (ctx_timestamp == job->sample_timestamp) {
-+		if (job_held_off_by_preemption(q, job, timeout_ms))
-+			return false;
-+
- 		if (IS_SRIOV_VF(gt_to_xe(gt)))
- 			xe_gt_notice(gt, "Check job timeout: seqno=%u, lrc_seqno=%u, guc_id=%d, timestamp stuck",
- 				     xe_sched_job_seqno(job),
-@@ -1507,6 +1531,7 @@ static bool check_timeout(struct xe_exec_queue *q, struct xe_sched_job *job)
- 		return xe_sched_invalidate_job(job, 0);
- 	}
- 
-+	job->held_off_since = 0;
- 	job->sample_timestamp = ctx_timestamp;
- 	ctx_job_timestamp = xe_lrc_ctx_job_timestamp(q->lrc[0]);
- 
-diff --git a/drivers/gpu/drm/xe/xe_sched_job_types.h b/drivers/gpu/drm/xe/xe_sched_job_types.h
-index c8cdbe68843f..b7a78dead363 100644
---- a/drivers/gpu/drm/xe/xe_sched_job_types.h
-+++ b/drivers/gpu/drm/xe/xe_sched_job_types.h
-@@ -7,6 +7,7 @@
- #define _XE_SCHED_JOB_TYPES_H_
- 
- #include <linux/kref.h>
-+#include <linux/ktime.h>
- 
- #include <drm/gpu_scheduler.h>
- 
-@@ -96,6 +97,8 @@ struct xe_sched_job {
- 	u32 migrate_flush_flags;
- 	/** @sample_timestamp: Sampling of job timestamp in TDR */
- 	u64 sample_timestamp;
-+	/** @held_off_since: start of the current TDR hold-off without job progress, 0 if none */
-+	ktime_t held_off_since;
- 	/** @ulls: ULLS state of this job */
- 	enum xe_ulls_state ulls;
- 	/** @ring_ops_flush_tlb: The ring ops need to flush TLB before payload. */
+@@ -1734,7 +1743,8 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
+ 						 (!exec_queue_pending_enable(primary) &&
+ 						  !exec_queue_pending_disable(primary)) ||
+ 						 xe_guc_read_stopped(guc) ||
+-						 vf_recovery(guc), HZ * 5);
++						 vf_recovery(guc),
++						 sched_disable_wait_timeout(primary));
+ 			if (vf_recovery(guc))
+ 				goto handle_vf_resume;
+ 			if (!ret || xe_guc_read_stopped(guc))
+@@ -1756,7 +1766,8 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
+ 					 !xe_uc_fw_is_running(&guc->fw) ||
+ 					 !exec_queue_pending_disable(primary) ||
+ 					 xe_guc_read_stopped(guc) ||
+-					 vf_recovery(guc), HZ * 5);
++					 vf_recovery(guc),
++					 sched_disable_wait_timeout(primary));
+ 		if (vf_recovery(guc))
+ 			goto handle_vf_resume;
+ 		if (!ret || xe_guc_read_stopped(guc)) {
 -- 
 2.43.0
 
