@@ -2,45 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34138606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 17:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667B8606A333
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 17:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLJTsubN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VRIjOK91
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC56D10E9F2;
-	Tue, 22 Dec 2026 17:18:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B8F110E9F2
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 17:18:02 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 43F86440A1;
- Tue, 22 Dec 2026 17:18:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1527A1F000D9;
- Tue, 22 Dec 2026 17:18:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797959882;
- bh=qGZGXDrutNVYcF8jzDLQwkKsDwHdmEsrJcXqzhTJGXw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=dLJTsubNaAm0cMjhkrOhLSCwGnPge4gN2w9+m7eviNkWAEZDtlgbb1u3zwelrlgYf
- ihB46Tsw/GzAiYoKBWOJX/AS8zYxbD+G+ajXUte54q2Zz6aI5IZq/OCg0uuiLZKPoT
- R84MrIuX/DkWbFF8sJtfG7OLjflejhvaec0Q7FPspWKt6RwrqP57KJinHyKHYp5OSk
- 0kXNqt3LxTK+I7dCIq1QgfO6r6ZISRYzSjwGU8KmarnM7FRgK6UpvM80qoq4/TJTgI
- v11x4zohJFL44gmgoA1NX2TtnEb9wFWUCzZSuAoyVZNPFdhN3Ubqr0cgWnNPHyOtiK
- LJJuUXo3GRPfQ==
-Message-ID: <sashiko-outbox-284704@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 8/8] drm/xe: Kick timed out jobs off the engine with
- the minimum preempt timeout
-To: "Himal Prasad Ghimiray" <himal.prasad.ghimiray@intel.com>,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261222165518.2200388-18-himal.prasad.ghimiray@intel.com>
-References: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
- <20261222165518.2200388-18-himal.prasad.ghimiray@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2C66710E5BD;
+	Tue, 22 Dec 2026 17:22:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 58CF210E5BD
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 17:21:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797960117; x=1829496117;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=LTmssJ+GCgfPQWwbuFnu1MrU9vgftBOwUyZTF4oAi38=;
+ b=VRIjOK91RMUD24poo4zGbwfzCvWqOre4uUfNMV/yb9Kel8jogarfIL5G
+ ZuxY+VYhAfqRVuSXbvXtx+Cjir+HuvSNTrknBd2LDm+fxfpg1GMVxhsm0
+ OlbFvIx7RvnjWLF2bDuv5BR6uV2vpRM1pZTJcLZddr423M/mGmwdVIhWw
+ dqrFmtJI/sKH4JK9q+bWQYAierUlEuJ80fB0rKiCvCfheGSWZo0LvWQh+
+ CzKC2u3ZOxvR/U9WDtVWLFdYM+xHGa04CMz+FQ6oZyiE++11JQfxcQ72X
+ pFM74iU3cG7TvD/pqJlSA1uPsbQQL5Hq4oI/VBorpSkywSy4OJVEBiD8v A==;
+X-CSE-ConnectionGUID: BnTGl+wdT9mn3ZPVG7qZcg==
+X-CSE-MsgGUID: ggnpSeyETdmfqCX4b4rVJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6998663"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6998663"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 09:21:57 -0800
+X-CSE-ConnectionGUID: mxlbStdOSTyRDLmdMFzRqw==
+X-CSE-MsgGUID: Vz+NmSAkT4KrSdFpu8ONXA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="10665861"
+Received: from amilburn-desk.amilburn-desk (HELO [10.245.244.51])
+ ([10.245.244.51])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 09:21:56 -0800
+Message-ID: <81128f9d-95de-4a31-b457-041c47ec14c5@intel.com>
+Date: Tue, 22 Dec 2026 17:21:53 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:18:01 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 5/8] drm/xe/ttm: Back each VRAM zone with its own buddy
+ allocator
+To: =?UTF-8?Q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: Matthew Brost <matthew.brost@intel.com>
+References: <20261208120838.1094716-1-piotr.piorkowski@intel.com>
+ <20261208120838.1094716-6-piotr.piorkowski@intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261208120838.1094716-6-piotr.piorkowski@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,63 +66,65 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: skip_timeout_check sticks min preempt timeout on
-  reusable primary
---
+On 08/12/2026 12:08, Piórkowski, Piotr wrote:
+> From: Piotr Piórkowski <piotr.piorkowski@intel.com>
+> 
+> Replace the region-wide mgr->mm with one gpu_buddy per
+> xe_ttm_vram_mgr_zone. An allocation whose [fpfn, lpfn) covers a whole
+> zone is now served by that zone's buddy without
+> GPU_BUDDY_RANGE_ALLOCATION, while narrower ranges (e.g. CPU visible
+> allocations on small BAR) still use range allocation inside the zone
+> that contains them.
+> 
+> Buddy block offsets become zone relative, so add
+> xe_ttm_vram_mgr_block_offset() and xe_ttm_vram_mgr_block_size() and
+> carry the zone through xe_res_cursor, SVM pfn population and RAS page
+> offlining.
+> 
+> Clamping a placement to a zone can leave an empty range, e.g. when the
+> CPU visible range on small BAR ends below the zone. Reject it early with
+> -E2BIG instead of underflowing the size check and the zone relative
+> offsets.
+> 
+> DRM_XE_DEVICE_QUERY_MEM_REGIONS and the PF free LMEM accounting now take
+> size and usage from the tile's general pool rather than from the whole
+> TTM manager, and CPU visible usage is tracked per zone.
+> 
+> All zones of a region still share one TTM manager and LRU, so eviction
+> for one zone walks BOs of the other zones as well. They are skipped by
+> xe_ttm_vram_mgr_intersects() and xe_ttm_vram_mgr_compatible() by
+> comparing the place with the zone of the resource, without walking its
+> blocks. An allocation larger than the free space, or the free CPU visible
+> space, of its zone fails early.
+> 
+> Every tile still has a single zone, so no functional change is expected.
+> 
+> v5:
+>   - Take the zone layout from the manager instead of the region pools, and
+>     report usage per pool through its zone (Matthew Auld).
+>   - Reword commit message (Matthew Auld).
+>   - Move the zero lpfn fix in intersects/compatible to a separate patch.
+>   - Find the zone for a range in a single pass.
+>   - Compare the place with the zone of the resource in intersects/compatible
+>     before walking the blocks, and fail early when the zone has not enough
+>     free space or, for a CPU visible allocation, not enough free CPU
+>     visible space.
+> 
+> v6:
+>   - Don't trigger eviction when the placement can't fit in a single zone
+>     or needs a larger alignment than the zone offset provides (Sashiko).
+> 
+> Suggested-by: Matthew Brost <matthew.brost@intel.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-commit c3710fc71174dccc03173585314b7c4fc52f6423
-Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-
-drm/xe: Kick timed out jobs off the engine with the minimum preempt timeout
-
-This commit changes guc_exec_queue_timedout_job() to request immediate
-schedule disable whenever the timed out queue is the primary queue, while
-retaining skip_timeout_check in the condition.
-
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_g=
-uc_submit.c
-> index 7e63d6c649c51..85c541dd82c30 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-> @@ -1746,7 +1746,8 @@ guc_exec_queue_timedout_job(struct drm_sched_job *d=
-rm_job)
->  			if (!ret || xe_guc_read_stopped(guc))
->  				goto trigger_reset;
-> =20
-> -			disable_scheduling(primary, skip_timeout_check);
-> +			/* The minimum preempt timeout sticks, keep it off a reusable primary=
- */
-> +			disable_scheduling(primary, skip_timeout_check || q =3D=3D primary);
-
-[Severity: Medium]
-Can keeping skip_timeout_check here still stick the minimum preemption
-timeout on a reusable multi-queue primary?
-
-When q =3D=3D primary, skip_timeout_check is redundant, so it only affects a
-multi-queue secondary (q !=3D primary).  There, skip_timeout_check reflects
-q's own state or group->banned rather than whether primary is retiring.
-
-Destroying an active secondary via xe_exec_queue_destroy_ioctl() while
-primary is idle calls guc_exec_queue_kill(q), running secondary TDR with
-skip_timeout_check set.  disable_scheduling(primary, true) then applies
-set_min_preemption_timeout() to an unbanned, registered primary.
-
-Because primary is idle, xe_guc_exec_queue_group_trigger_cleanup() does not
-run TDR on it, so later submissions skip register_exec_queue() and reuse
-primary with the 1 us timeout stuck, causing premature GuC engine resets.
-Passing q =3D=3D primary (or checking primary's own state) avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222165518.2200=
-388-10-himal.prasad.ghimiray@intel.com?part=3D8
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
