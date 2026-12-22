@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541F6606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613D2606A333
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A8420iTe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FNAjxM1V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF69F10EF1A;
-	Tue, 22 Dec 2026 18:32:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0535F10FC08;
+	Tue, 22 Dec 2026 18:32:20 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C70DB10FC04;
- Tue, 22 Dec 2026 18:32:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB9F410FBFE;
+ Tue, 22 Dec 2026 18:32:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964327; x=1829500327;
+ t=1797964332; x=1829500332;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Sot/j41V4kuFPJD8xFWOENVgLrDWpMfodMI4H7Uvnjs=;
- b=A8420iTeiyNmWkKYWnsC5sM6TjN1baoyCB6kb4MvXy/vBP4MgcRvp8ED
- OF1fgNhQq+W1+DN56p+3UHKC8kD9ee+MmkZM/8uFUqY7c+m+ebR4nzl/H
- 6rRVCdkGN6AnmMCok4l+9HcINZnMicyEWFTMaG4l82dsIFVhkeOneFQ+d
- 9QzGmoX701yXSq47wvvBqGdinxmhL6arPhGgmjhOg4pnfEVq/Z/F3z28g
- NtU7kEh9IFzN+YfjIH1ENjjjtPO76Z0YZyXAbxkkLmdbWnLDBws0L8xdA
- Eb8NXezRQnN/B64xPJl8NUDgHodO1srjEfmhU8dG8HD5FkrHcXxnVriR5 A==;
-X-CSE-ConnectionGUID: Wgo3OWsdR4+v94L12KV9HQ==
-X-CSE-MsgGUID: g5ayjbYtTGyfFzcR0Ekpkg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041168"
+ bh=id3y4F2Gbk4bDpmTieHl6pP1vazGxx1WKMYSUTQP+OA=;
+ b=FNAjxM1VdEz66ncRG/lsmHr4zXZurs3zlLrf43FyvLbQYldoXAmW082K
+ otasfokSVX0FpFPmdNFA6BKFNy9pMspQi0HPV1QEtG6ggrM2puagZBR1z
+ LJW9NhF9mRG7acjWMMPQg8S8V3OJQ4ww2PRC+wnDC31ziauK+Awd+RFCX
+ Pzhk6PMNLm04Mv5TDVLjxr0BVWKYAemkmrO6c0iWOvOP2CHOVKQW/Kzbf
+ BNwSWxvHd93HZkzjEmgFDImmXhDkTO4V7mY5LzWNbU4D5vtuaDAY//+m9
+ KwUJ1tX8vea+1QcSB3iGzs0Yxu8U8RwwwnVUfsepWQLPbCO02OVGqtF+m w==;
+X-CSE-ConnectionGUID: cjHS6C47TdSyapeSgbgHGQ==
+X-CSE-MsgGUID: FUsazSoqQx+kX7SJbvxm4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041192"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041168"
+   d="scan'208";a="7041192"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:32:06 -0800
-X-CSE-ConnectionGUID: /7WoPqiST3eut1sK/TIt9g==
-X-CSE-MsgGUID: 5Hm0WkB/SFmmgGNm02lZDw==
+ 22 Dec 2026 10:32:12 -0800
+X-CSE-ConnectionGUID: v7/78x/wT86Hl8Vz/S9WKg==
+X-CSE-MsgGUID: qeqytq6rRM+2/KrNfYolkg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244200"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244213"
 Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:32:05 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:32:10 -0800
 From: Animesh Manna <animesh.manna@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
  Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 17/20] drm/i915/alpm: Replace is_edp() with
- alpm_is_possible()
-Date: Wed, 23 Dec 2026 00:00:23 +0530
-Message-ID: <20261222183110.3466923-18-animesh.manna@intel.com>
+Subject: [PATCH v8 19/20] drm/i915/alpm: Introduce has_alpm to decouple from
+ pr/psr2/lobf
+Date: Wed, 23 Dec 2026 00:00:25 +0530
+Message-ID: <20261222183110.3466923-20-animesh.manna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
@@ -72,134 +72,337 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a separate alpm_is_possible() which will check for alpm
-capability from dpcd info.
+For DP2.1, ALPM (Advanced Link Power Management) is optional: Panel
+Replay can be supported without ALPM. Until now ALPM enablement was
+derived implicitly from other features - eDP Panel Replay and PSR2
+always implied ALPM (intel_psr_needs_alpm()), while LOBF was tracked
+separately via has_lobf - so this scattered, feature-coupled logic
+cannot express "Panel Replay without ALPM".
 
-ALPM is possible if the sink supports AUX-wake or AUX-less ALPM. With
-LTTPRs present only AUX-less ALPM is possible, so both the sink and the
-LTTPRs must support AUX-less ALPM.
+Introduce a single crtc_state->has_alpm flag as the source of truth for
+whether ALPM is enabled. It is set in one place, in the new
+intel_alpm_compute_config_late(), once the final PSR, Panel Replay and
+LOBF state is known. ALPM is used if LOBF is enabled or if
+intel_psr_needs_alpm() tells the PSR mode needs it:
 
-DP2.1 ALPM is not supported on UHBR (128b/132b) link rates on the NVL
-platform. Report ALPM as not possible in intel_alpm_is_possible() for
-external DP running at a UHBR rate on display version 35, so that ALPM
-and the features relying on it are not enabled in that case. eDP is
-excluded so eDP ALPM keeps working at any link rate.
+ - eDP Panel Replay and PSR2 always use ALPM.
+ - DP Panel Replay uses ALPM only if AUX-less ALPM is possible and its
+   wake time fits, otherwise Panel Replay is used without ALPM.
 
-LOBF enable is only called based on has_lobf in the crtc state, which is
-computed using alpm_is_possible(), so drop the capability check from
-there.
+intel_alpm_compute_config_late() also does the late LOBF checks that
+intel_alpm_lobf_compute_config_late() did before.
 
-LOBF disable is called for the encoders of the new crtc state, which may
-differ from the encoder LOBF was enabled on. alpm.lock is initialized
-only if the source supports ALPM, so check the source support there
-instead of is_edp() to avoid locking an uninitialized mutex. The sink
-capabilities are not checked, as they are reset on hot-unplug before
-LOBF is disabled and checking them would leave ALPM_CTL enabled.
+Use has_alpm in the ALPM configure and sink enable paths, and require
+it in intel_alpm_is_aux_less() (renamed from
+intel_alpm_is_alpm_aux_less()) so that AUX-less ALPM programming,
+including the AS SDP part of PR_ALPM_CTL and the MAC transmit LFPS, is
+skipped when ALPM is not used. Require the ALPM DPCD caps for AUX-less
+ALPM on eDP as well.
 
-v2: Drop DISPLAY_VER() check as intel_alpm_source_supported
-already checking and populating dpcd info. [Jouni]
+As DP Panel Replay can now use ALPM, disable ALPM on the source when
+disabling Panel Replay on DP as well, and reserve the AUX-less wake
+lines in the PSR minimum guardband for DP Panel Replay when AUX-less
+ALPM is possible, so that the optimized guardband doesn't prevent using
+ALPM.
+
+v2:
+- Set has_alpm in one place in intel_alpm_compute_config_late(). [Jouni]
+- Don't let selective update overwrite has_alpm. [sashiko]
+- Don't leave has_alpm set when PSR features are dropped late. [sashiko]
+- Keep clearing the port ALPM registers when ALPM is not used. [sashiko]
+- Require has_alpm for AUX-less ALPM programming. [sashiko]
+- Keep ALPM enabled for PSR2 regardless of the ALPM DPCD caps.
 v3:
-- Check ALPM capability bits of sink and LTTPR. [sashiko]
-- Drop alpm_is_possible() check from LOBF enable/disable. [Jouni, sashiko]
-v4:
-- Squash "Disallow ALPM for UHBR link rate" to avoid allowing ALPM on
-  UHBR link rates in between. [Jouni]
-- Check source ALPM support in LOBF disable to avoid locking an
-  uninitialized alpm.lock. [sashiko]
+- Hide the PSR details into intel_psr_needs_alpm(). [Jouni]
+- Disable ALPM when disabling DP Panel Replay. [sashiko]
+- Reserve AUX-less wake lines in the PSR minimum guardband for DP Panel
+  Replay. [sashiko]
 
 Cc: Jouni Högander <jouni.hogander@intel.com>
 Signed-off-by: Animesh Manna <animesh.manna@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c | 41 +++++++++++++++++++----
- drivers/gpu/drm/i915/display/intel_alpm.h |  2 ++
- 2 files changed, 37 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/i915/display/intel_alpm.c     | 47 ++++++++++++-------
+ drivers/gpu/drm/i915/display/intel_alpm.h     |  8 ++--
+ drivers/gpu/drm/i915/display/intel_cx0_phy.c  |  2 +-
+ .../drm/i915/display/intel_display_types.h    |  1 +
+ drivers/gpu/drm/i915/display/intel_dp.c       |  2 +-
+ drivers/gpu/drm/i915/display/intel_lt_phy.c   |  2 +-
+ drivers/gpu/drm/i915/display/intel_psr.c      | 41 ++++++++++++----
+ 7 files changed, 69 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index fd929e384f81..8ba7809c2357 100644
+index 91bc6da724b8..0c1d7d5438ac 100644
 --- a/drivers/gpu/drm/i915/display/intel_alpm.c
 +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -102,6 +102,32 @@ void intel_alpm_init(struct intel_dp *intel_dp)
- 	intel_dp->alpm.transcoder = INVALID_TRANSCODER;
+@@ -38,11 +38,12 @@ bool intel_alpm_aux_less_wake_supported(struct intel_dp *intel_dp)
+ 	return intel_dp->alpm_dpcd & DP_ALPM_AUX_LESS_CAP;
  }
  
-+bool intel_alpm_is_possible(struct intel_dp *intel_dp,
+-bool intel_alpm_is_alpm_aux_less(struct intel_dp *intel_dp,
+-				 const struct intel_crtc_state *crtc_state)
++bool intel_alpm_is_aux_less(struct intel_dp *intel_dp,
 +			    const struct intel_crtc_state *crtc_state)
+ {
+-	return intel_psr_needs_alpm_aux_less(intel_dp, crtc_state) ||
+-		(crtc_state->has_lobf && intel_alpm_aux_less_wake_supported(intel_dp));
++	return crtc_state->has_alpm &&
++	       (crtc_state->has_panel_replay ||
++		(crtc_state->has_lobf && intel_alpm_aux_less_wake_supported(intel_dp)));
+ }
+ 
+ static bool intel_alpm_source_supported(struct intel_dp *intel_dp)
+@@ -516,8 +517,8 @@ static bool intel_alpm_lobf_is_window1_sufficient(struct intel_crtc_state *crtc_
+ 	return window1 > crtc_state->alpm_state.check_entry_lines;
+ }
+ 
+-void intel_alpm_lobf_compute_config_late(struct intel_dp *intel_dp,
+-					 struct intel_crtc_state *crtc_state)
++static void intel_alpm_lobf_compute_config_late(struct intel_dp *intel_dp,
++						struct intel_crtc_state *crtc_state)
+ {
+ 	struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
+ 	int waketime_in_lines, first_sdp_position;
+@@ -610,14 +611,26 @@ void intel_alpm_compute_config(struct intel_dp *intel_dp,
+ 
+ 	crtc_state->alpm_state.aux_wake_possible = true;
+ 	crtc_state->alpm_state.aux_less_possible =
+-		DISPLAY_VER(display) >= 20 &&
+-		(intel_dp_is_edp(intel_dp) ||
+-		 (intel_alpm_is_possible(intel_dp, crtc_state) &&
+-		  intel_alpm_aux_less_wake_supported(intel_dp)));
++		DISPLAY_VER(display) >= 20 && intel_alpm_is_possible(intel_dp, crtc_state) &&
++		(intel_dp_is_edp(intel_dp) || intel_alpm_aux_less_wake_supported(intel_dp));
+ 
+ 	intel_alpm_lobf_compute_config(intel_dp, crtc_state);
+ }
+ 
++/*
++ * Decide whether ALPM is enabled once PSR, Panel Replay and LOBF have been
++ * finalized. ALPM is used for LOBF and for the PSR modes needing it, see
++ * intel_psr_needs_alpm().
++ */
++void intel_alpm_compute_config_late(struct intel_dp *intel_dp,
++				    struct intel_crtc_state *crtc_state)
 +{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+	u8 lttpr_alpm_caps;
++	intel_alpm_lobf_compute_config_late(intel_dp, crtc_state);
 +
-+	if (!(intel_dp->alpm_dpcd & (DP_ALPM_CAP | DP_ALPM_AUX_LESS_CAP)))
-+		return false;
-+
-+	/* DP2.1 ALPM is not supported on UHBR (128b/132b) link rates on NVL. */
-+	if (DISPLAY_VER(display) == 35 && !intel_dp_is_edp(intel_dp) &&
-+	    intel_dp_is_uhbr(crtc_state))
-+		return false;
-+
-+	if (drm_dp_lttpr_count(intel_dp->lttpr_common_caps) <= 0)
-+		return true;
-+
-+	/* With LTTPRs only AUX-less ALPM is possible and LTTPRs must support it */
-+	lttpr_alpm_caps =
-+		intel_dp->lttpr_common_caps[DP_LTTPR_ALPM_CAPABILITIES -
-+					    DP_LT_TUNABLE_PHY_REPEATER_FIELD_DATA_STRUCTURE_REV];
-+
-+	return intel_alpm_aux_less_wake_supported(intel_dp) &&
-+	       lttpr_alpm_caps & DP_LTTPR_AUX_LESS_ALPM_SUPPORTED;
++	crtc_state->has_alpm = crtc_state->has_lobf ||
++		intel_psr_needs_alpm(intel_dp, crtc_state);
 +}
 +
- static int get_silence_period_symbols(const struct intel_crtc_state *crtc_state)
+ static u32 get_pr_alpm_as_sdp_transmission_time(const struct intel_crtc_state *crtc_state)
  {
- 	return SILENCE_PERIOD_TIME * intel_dp_link_symbol_clock(crtc_state->port_clock) /
-@@ -545,7 +571,7 @@ void intel_alpm_lobf_compute_config(struct intel_dp *intel_dp,
- 	if (intel_dp->alpm.sink_alpm_error)
- 		return;
- 
--	if (!intel_dp_is_edp(intel_dp))
-+	if (!intel_alpm_is_possible(intel_dp, crtc_state))
- 		return;
- 
- 	if (DISPLAY_VER(display) < 20)
-@@ -837,7 +863,12 @@ void intel_alpm_lobf_disable(const struct intel_crtc_state *new_crtc_state)
- 
+ 	u8 as_sdp_setup_time = intel_dp_as_sdp_transmission_time();
+@@ -762,7 +775,7 @@ void intel_alpm_pr_as_sdp_update(const struct intel_crtc_state *crtc_state)
  		intel_dp = enc_to_intel_dp(encoder);
  
--		if (!intel_dp_is_edp(intel_dp))
-+		/*
-+		 * alpm.lock is initialized only if the source supports ALPM.
-+		 * Don't check sink ALPM caps here, they are reset on disconnect
-+		 * before LOBF is disabled.
-+		 */
-+		if (!intel_alpm_source_supported(intel_dp))
+ 		if (!intel_dp->as_sdp_supported ||
+-		    !intel_alpm_is_alpm_aux_less(intel_dp, crtc_state))
++		    !intel_alpm_is_aux_less(intel_dp, crtc_state))
  			continue;
  
  		mutex_lock(&intel_dp->alpm.lock);
-@@ -878,10 +909,8 @@ void intel_alpm_lobf_enable(const struct intel_crtc_state *new_crtc_state)
+@@ -779,8 +792,7 @@ static void lnl_alpm_configure(struct intel_dp *intel_dp,
+ 	u32 alpm_ctl, alpm_ctl2;
+ 	int lttpr_count;
  
- 		intel_dp = enc_to_intel_dp(encoder);
+-	if (DISPLAY_VER(display) < 20 || (!intel_psr_needs_alpm(intel_dp, crtc_state) &&
+-					  !crtc_state->has_lobf))
++	if (DISPLAY_VER(display) < 20 || !crtc_state->has_alpm)
+ 		return;
  
--		if (intel_dp_is_edp(intel_dp)) {
--			intel_alpm_enable_sink(intel_dp, new_crtc_state);
--			intel_alpm_configure(intel_dp, new_crtc_state);
--		}
-+		intel_alpm_enable_sink(intel_dp, new_crtc_state);
-+		intel_alpm_configure(intel_dp, new_crtc_state);
- 	}
- }
+ 	mutex_lock(&intel_dp->alpm.lock);
+@@ -788,7 +800,7 @@ static void lnl_alpm_configure(struct intel_dp *intel_dp,
+ 	 * Panel Replay on eDP is always using ALPM aux less. I.e. no need to
+ 	 * check panel support at this point.
+ 	 */
+-	if (intel_alpm_is_alpm_aux_less(intel_dp, crtc_state)) {
++	if (intel_alpm_is_aux_less(intel_dp, crtc_state)) {
+ 		int wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
  
+ 		alpm_ctl = ALPM_CTL_ALPM_ENABLE |
+@@ -844,7 +856,7 @@ void intel_alpm_port_configure(struct intel_dp *intel_dp,
+ 	if (DISPLAY_VER(display) < 20)
+ 		return;
+ 
+-	if (intel_alpm_is_alpm_aux_less(intel_dp, crtc_state)) {
++	if (intel_alpm_is_aux_less(intel_dp, crtc_state)) {
+ 		int lfps_cycle = get_lfps_cycle_count(crtc_state);
+ 		u32 lfps_cycle_val;
+ 
+@@ -908,13 +920,12 @@ void intel_alpm_enable_sink(struct intel_dp *intel_dp,
+ {
+ 	u8 val;
+ 
+-	if (!intel_psr_needs_alpm(intel_dp, crtc_state) && !crtc_state->has_lobf)
++	if (!crtc_state->has_alpm)
+ 		return;
+ 
+ 	val = DP_ALPM_ENABLE | DP_ALPM_LOCK_ERROR_IRQ_HPD_ENABLE;
+ 
+-	if (crtc_state->has_panel_replay || (crtc_state->has_lobf &&
+-					     intel_alpm_aux_less_wake_supported(intel_dp)))
++	if (intel_alpm_is_aux_less(intel_dp, crtc_state))
+ 		val |= DP_ALPM_MODE_AUX_LESS;
+ 
+ 	drm_dp_dpcd_write_byte(&intel_dp->aux, DP_RECEIVER_ALPM_CONFIG, val);
 diff --git a/drivers/gpu/drm/i915/display/intel_alpm.h b/drivers/gpu/drm/i915/display/intel_alpm.h
-index 1cb226bc342a..24c319bc5eff 100644
+index be9b4d761c13..a35a98a55a8d 100644
 --- a/drivers/gpu/drm/i915/display/intel_alpm.h
 +++ b/drivers/gpu/drm/i915/display/intel_alpm.h
-@@ -17,6 +17,8 @@ struct intel_crtc;
- 
- int intel_alpm_init_dpcd(struct intel_dp *intel_dp);
- void intel_alpm_init(struct intel_dp *intel_dp);
-+bool intel_alpm_is_possible(struct intel_dp *intel_dp,
+@@ -31,14 +31,14 @@ void intel_alpm_lobf_enable(const struct intel_crtc_state *new_crtc_state);
+ void intel_alpm_lobf_debugfs_add(struct intel_connector *connector);
+ bool intel_alpm_aux_wake_supported(struct intel_dp *intel_dp);
+ bool intel_alpm_aux_less_wake_supported(struct intel_dp *intel_dp);
+-bool intel_alpm_is_alpm_aux_less(struct intel_dp *intel_dp,
+-				 const struct intel_crtc_state *crtc_state);
++bool intel_alpm_is_aux_less(struct intel_dp *intel_dp,
 +			    const struct intel_crtc_state *crtc_state);
- bool intel_alpm_compute_params(struct intel_dp *intel_dp,
- 			       struct intel_crtc_state *crtc_state);
- void intel_alpm_lobf_compute_config(struct intel_dp *intel_dp,
+ bool intel_alpm_pr_as_sdp_skip_frames_enabled(struct intel_dp *intel_dp,
+ 					      const struct intel_crtc_state *crtc_state);
+ void intel_alpm_pr_as_sdp_update(const struct intel_crtc_state *crtc_state);
+ void intel_alpm_disable(struct intel_dp *intel_dp);
+ bool intel_alpm_get_error(struct intel_dp *intel_dp);
+-void intel_alpm_lobf_compute_config_late(struct intel_dp *intel_dp,
+-					 struct intel_crtc_state *crtc_state);
++void intel_alpm_compute_config_late(struct intel_dp *intel_dp,
++				    struct intel_crtc_state *crtc_state);
+ int intel_alpm_lobf_min_guardband(struct intel_crtc_state *crtc_state);
+ #endif
+diff --git a/drivers/gpu/drm/i915/display/intel_cx0_phy.c b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
+index d13bb3b2750a..d3fe517af21f 100644
+--- a/drivers/gpu/drm/i915/display/intel_cx0_phy.c
++++ b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
+@@ -3454,7 +3454,7 @@ void intel_lnl_mac_transmit_lfps(struct intel_encoder *encoder,
+ 	u8 owned_lane_mask;
+ 
+ 	if (DISPLAY_VER(display) < 20 ||
+-	    !intel_alpm_is_alpm_aux_less(enc_to_intel_dp(encoder), crtc_state))
++	    !intel_alpm_is_aux_less(enc_to_intel_dp(encoder), crtc_state))
+ 		return;
+ 
+ 	owned_lane_mask = intel_cx0_get_owned_lane_mask(encoder);
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index 6140e4e374a9..50285fc86563 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1478,6 +1478,7 @@ struct intel_crtc_state {
+ 		bool aux_wake_possible;
+ 		bool aux_less_possible;
+ 	} alpm_state;
++	bool has_alpm;
+ 
+ 	/* to track changes in plane color blocks */
+ 	bool plane_color_changed;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 0c77a4ee8006..449faa7a65ec 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -7659,7 +7659,7 @@ int intel_dp_compute_config_late(struct intel_encoder *encoder,
+ 	if (ret)
+ 		return ret;
+ 
+-	intel_alpm_lobf_compute_config_late(intel_dp, crtc_state);
++	intel_alpm_compute_config_late(intel_dp, crtc_state);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy.c b/drivers/gpu/drm/i915/display/intel_lt_phy.c
+index c0212bd16e8b..1ebf90a03f63 100644
+--- a/drivers/gpu/drm/i915/display/intel_lt_phy.c
++++ b/drivers/gpu/drm/i915/display/intel_lt_phy.c
+@@ -2376,7 +2376,7 @@ void intel_lt_mac_transmit_lfps(struct intel_encoder *encoder,
+ 	struct ref_tracker *wakeref;
+ 	u8 owned_lane_mask;
+ 
+-	if (!intel_alpm_is_alpm_aux_less(intel_dp, crtc_state))
++	if (!intel_alpm_is_aux_less(intel_dp, crtc_state))
+ 		return;
+ 
+ 	wakeref = intel_lt_phy_transaction_begin(encoder);
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index 43ebdd5e1af9..4fab25e8ddd3 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -2394,7 +2394,8 @@ static void intel_psr_disable_locked(struct intel_dp *intel_dp)
+ 	if (intel_dp_is_edp(intel_dp))
+ 		intel_snps_phy_update_psr_power_state(&dp_to_dig_port(intel_dp)->base, false);
+ 
+-	if (intel_dp->psr.panel_replay_enabled && intel_dp_is_edp(intel_dp))
++	/* DP Panel Replay may use ALPM as well, see intel_psr_needs_alpm() */
++	if (intel_dp->psr.panel_replay_enabled)
+ 		intel_alpm_disable(intel_dp);
+ 
+ 	/* Disable PSR on Sink */
+@@ -4707,14 +4708,33 @@ void intel_psr_connector_debugfs_add(struct intel_connector *connector)
+ 				    connector, &i915_psr_status_fops);
+ }
+ 
++/*
++ * Whether the final PSR/Panel Replay configuration uses ALPM. To be called
++ * after intel_psr_compute_config_late().
++ */
+ bool intel_psr_needs_alpm(struct intel_dp *intel_dp, const struct intel_crtc_state *crtc_state)
+ {
++	int wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
++
++	if (!crtc_state->has_psr)
++		return false;
++
+ 	/*
+ 	 * eDP Panel Replay uses always ALPM
+ 	 * PSR2 uses ALPM but PSR1 doesn't
+ 	 */
+-	return intel_dp_is_edp(intel_dp) && (crtc_state->has_sel_update ||
+-					     crtc_state->has_panel_replay);
++	if (intel_dp_is_edp(intel_dp))
++		return crtc_state->has_sel_update || crtc_state->has_panel_replay;
++
++	/*
++	 * ALPM is optional for DP Panel Replay. Use it only if AUX-less ALPM
++	 * is possible and its wake time fits into vblank.
++	 */
++	return crtc_state->has_panel_replay &&
++	       crtc_state->alpm_state.aux_less_possible &&
++	       _wake_lines_fit_into_vblank(crtc_state,
++					   intel_crtc_vblank_length(crtc_state),
++					   wake_lines);
+ }
+ 
+ bool intel_psr_needs_alpm_aux_less(struct intel_dp *intel_dp,
+@@ -4742,7 +4762,7 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+ 
+ 	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
+ 		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
+-	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
++	else if (intel_dp_is_edp(intel_dp) && crtc_state->has_sel_update)
+ 		wake_lines = DISPLAY_VER(display) < 20 ?
+ 			     psr2_block_count_lines(crtc_state->alpm_state.io_wake_lines,
+ 						    crtc_state->alpm_state.fast_wake_lines) :
+@@ -4794,15 +4814,18 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+ int intel_psr_min_guardband(struct intel_crtc_state *crtc_state)
+ {
+ 	struct intel_display *display = to_intel_display(crtc_state);
++	bool is_edp = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP);
+ 	int psr_min_guardband;
+ 	int wake_lines;
+ 
+-	if (!intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP))
+-		return 0;
+-
+-	if (crtc_state->has_panel_replay)
++	/*
++	 * ALPM is optional for DP Panel Replay. Reserve the AUX-less wake
++	 * lines if AUX-less ALPM is possible, so that ALPM can be used.
++	 */
++	if (crtc_state->has_panel_replay &&
++	    (is_edp || crtc_state->alpm_state.aux_less_possible))
+ 		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
+-	else if (crtc_state->has_sel_update)
++	else if (is_edp && crtc_state->has_sel_update)
+ 		wake_lines = DISPLAY_VER(display) < 20 ?
+ 			     psr2_block_count_lines(crtc_state->alpm_state.io_wake_lines,
+ 						    crtc_state->alpm_state.fast_wake_lines) :
 -- 
 2.43.0
 
