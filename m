@@ -2,28 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12638606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B792606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:53:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxRsJrN1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C98E410E0F9;
-	Tue, 22 Dec 2026 18:52:25 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0EF610E04A;
- Tue, 22 Dec 2026 18:52:24 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4915562102562477199=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F7BF10E431;
+	Tue, 22 Dec 2026 18:53:22 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB6A310E403;
+ Tue, 22 Dec 2026 18:53:15 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 86AF443E0D;
+ Tue, 22 Dec 2026 18:53:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F231F000D9;
+ Tue, 22 Dec 2026 18:53:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797965595;
+ bh=LkFscp8p1KCGAc/PIAOGgBonR8zUS0EQpBXx4eClCuI=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=HxRsJrN1Q4gX7l8wny28LjUSHReggRhYmWpjBD3XtuNRcheusZAlVgH9/phw8dPVZ
+ ijhHH5rdDPETuExWOGiK7yJAfxmToMPrp3TgKc1gTmto3MdeNVNdHE2M4UMjeat0PA
+ yYWBLhZ19yED14yDomJTztfJwpEloP0Mxxf28zStWLGIV9BSmcc5q7TthmC4lWZRPT
+ 3QkCnwtfQ+zzl3YW0CsoOkJsKvZBP62kMJRIf4D7CWcaUS7k1OhCEFM/vARxzr6IfP
+ FAk4vyEeGmjPM2BxqMnROJ7dgLsX8egUg6RxeOP4UydSUCc3ipASF/lP/NuxfvrTwB
+ Tvsop3yu1660g==
+Message-ID: <sashiko-outbox-284851@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 17/20] drm/i915/alpm: Replace is_edp() with
+ alpm_is_possible()
+To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222183110.3466923-18-animesh.manna@intel.com>
+References: <20261222183110.3466923-1-animesh.manna@intel.com>
+ <20261222183110.3466923-18-animesh.manna@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/vf=3A_Add_support_fo?=
- =?utf-8?q?r_LMEM_page_offlining_=28rev5=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Lukasz Laguna" <lukasz.laguna@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 22 Dec 2026 18:52:24 -0000
-Message-ID: <179796554491.50151.7910158122373638660@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222175933.888879-1-lukasz.laguna@intel.com>
-In-Reply-To: <20261222175933.888879-1-lukasz.laguna@intel.com>
+Date: Tue, 22 Dec 2026 18:53:14 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +50,215 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4915562102562477199==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/i915/alpm: PORT_ALPM_* macros compute invalid MMIO offsets
+  for TC ports
+- [Medium] drm/i915/alpm: intel_alpm_lobf_disable() uses new_crtc_state
+- [Medium] drm/i915/alpm: intel_alpm_is_possible() ignores
+  transparent-mode LTTPRs
+- [Medium] drm/i915/alpm: sink_alpm_error never reset on external DP
+  hot-unplug
+- [Medium] drm/i915/alpm: intel_alpm_is_possible() allows AUX-wake ALPM
+  on external DP
+- [Low] drm/i915/alpm: redundant DPCD check in
+  intel_alpm_lobf_compute_config()
+- [Low] drm/i915/alpm: missing LTTPR rev check before
+  DP_LTTPR_ALPM_CAPABILITIES
+--
 
-== Series Details ==
+commit 9d80424d45272b24268e86dc02045416706e63bc
+Author: Animesh Manna <animesh.manna@intel.com>
 
-Series: drm/xe/vf: Add support for LMEM page offlining (rev5)
-URL   : https://patchwork.freedesktop.org/series/181239/
-State : success
+drm/i915/alpm: Replace is_edp() with alpm_is_possible()
 
-== Summary ==
+This commit adds intel_alpm_is_possible() to check sink, LTTPR, and
+platform ALPM capabilities, and replaces the eDP-only guards in the LOBF
+compute, enable, and disable paths.
 
-CI Bug Log - changes from xe-6439-7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7_BAT -> xe-pw-181239v5_BAT
-====================================================
+> diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/=
+i915/display/intel_alpm.c
+> index c60fdc05983c2..a2a6b55dc1d53 100644
+> --- a/drivers/gpu/drm/i915/display/intel_alpm.c
+> +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
+> @@ -101,6 +101,32 @@ void intel_alpm_init(struct intel_dp *intel_dp)
+>  	intel_dp->alpm.transcoder =3D INVALID_TRANSCODER;
+>  }
+> =20
+> +bool intel_alpm_is_possible(struct intel_dp *intel_dp,
+> +			    const struct intel_crtc_state *crtc_state)
+> +{
+> +	struct intel_display *display =3D to_intel_display(intel_dp);
+> +	u8 lttpr_alpm_caps;
+> +
+> +	if (!(intel_dp->alpm_dpcd & (DP_ALPM_CAP | DP_ALPM_AUX_LESS_CAP)))
+> +		return false;
 
-Summary
--------
+[Severity: Medium]
+Can intel_alpm_is_possible() allow AUX-wake ALPM on an external DP sink?
 
-  **SUCCESS**
+In DP 2.1, external DP only supports AUX-less ALPM (DP_ALPM_AUX_LESS_CAP),
+while DP_ALPM_CAP is eDP AUX-wake ALPM.  If an external DP sink advertises
+DP_ALPM_CAP without DP_ALPM_AUX_LESS_CAP and no LTTPRs are present,
+intel_alpm_is_possible() returns true and intel_alpm_lobf_enable()
+programs unsupported AUX-wake ALPM/LOBF on both the sink and transcoder.
 
-  No regressions found.
+Requiring intel_alpm_aux_less_wake_supported(intel_dp) when
+!intel_dp_is_edp(intel_dp) would prevent this.
 
-  
+> +
+> +	/* DP2.1 ALPM is not supported on UHBR (128b/132b) link rates on NVL. */
+> +	if (DISPLAY_VER(display) =3D=3D 35 && !intel_dp_is_edp(intel_dp) &&
+> +	    intel_dp_is_uhbr(crtc_state))
+> +		return false;
+> +
+> +	if (drm_dp_lttpr_count(intel_dp->lttpr_common_caps) <=3D 0)
+> +		return true;
 
-Participating hosts (15 -> 15)
-------------------------------
+[Severity: Medium]
+Does returning true for drm_dp_lttpr_count() <=3D 0 bypass LTTPR validation
+when LTTPRs operate in transparent mode or return an error?
 
-  No changes in participating hosts
+When intel_dp_init_lttpr_phys() falls back to transparent mode or detects
+more than 8 LTTPRs, intel_dp_reset_lttpr_count() zeroes
+DP_PHY_REPEATER_CNT while leaving intel_dp_lttpr_transparent_mode_enabled()
+true.  intel_alpm_is_possible() then treats the link as having no LTTPRs,
+skipping DP_LTTPR_AUX_LESS_ALPM_SUPPORTED and causing lnl_alpm_configure()
+to program ALPM_CTL2_NUMBER_OF_LTTPR(0) and wrong wake timings.
 
+Checking intel_dp_lttpr_transparent_mode_enabled() and rejecting negative
+drm_dp_lttpr_count() values would avoid enabling ALPM on unsupported LTTPR
+topologies.
 
-Changes
--------
+> +
+> +	/* With LTTPRs only AUX-less ALPM is possible and LTTPRs must support i=
+t */
+> +	lttpr_alpm_caps =3D
+> +		intel_dp->lttpr_common_caps[DP_LTTPR_ALPM_CAPABILITIES -
+> +					    DP_LT_TUNABLE_PHY_REPEATER_FIELD_DATA_STRUCTURE_REV];
+> +
+> +	return intel_alpm_aux_less_wake_supported(intel_dp) &&
+> +	       lttpr_alpm_caps & DP_LTTPR_AUX_LESS_ALPM_SUPPORTED;
+> +}
 
-  No changes found
+[Severity: Low]
+Should intel_alpm_is_possible() verify intel_dp->lttpr_common_caps[0] >=3D
+0x20 before reading DP_LTTPR_ALPM_CAPABILITIES?
 
+DP_LTTPR_ALPM_CAPABILITIES (0xf0009) was added in DP 2.1, while
+intel_dp_read_lttpr_common_caps() accepts rev 0x14 LTTPRs.  A non-compliant
+rev 0x14 LTTPR with bit 0 set in that reserved byte would be treated as
+supporting AUX-less ALPM even though intel_dp_update_lttpr_count() skips
+programming DP_TOTAL_LTTPR_CNT when lttpr_common_caps[0] < 0x20.
 
-Build changes
--------------
+[ ... ]
 
-  * Linux: xe-6439-7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7 -> xe-pw-181239v5
+> @@ -543,7 +569,7 @@ void intel_alpm_lobf_compute_config(struct intel_dp *=
+intel_dp,
+>  	if (intel_dp->alpm.sink_alpm_error)
+>  		return;
+> =20
+> -	if (!intel_dp_is_edp(intel_dp))
+> +	if (!intel_alpm_is_possible(intel_dp, crtc_state))
+>  		return;
+> =20
+>  	if (DISPLAY_VER(display) < 20)
 
-  IGT_9260: 9260
-  xe-6439-7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7: 7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7
-  xe-pw-181239v5: 181239v5
+[Severity: High]
+Do PORT_ALPM_CTL() and PORT_ALPM_LFPS_CTL() compute invalid MMIO offsets
+for PORT_TC1..PORT_TC4 now that LOBF is enabled on external DP ports?
 
-== Logs ==
+On display version >=3D 20, per-port PICA registers place PORT_TC1..PORT_TC4
+at 0x16f200..0x16f800 before PORT_A (0x16fa00) and PORT_B (0x16fc00), as in
+__xe2lpd_port_idx().  In drivers/gpu/drm/i915/display/intel_psr_regs.h,
+PORT_ALPM_CTL() and PORT_ALPM_LFPS_CTL() use _MMIO_PORT() from 0x16fa2c /
+0x16fa30, which evaluates to 0x17002c..0x170630 for PORT_TC1..PORT_TC4.
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181239v5/index.html
+When intel_alpm_port_configure() runs on an external Type-C DP port on NVL,
+it performs unclaimed MMIO writes past the PICA port block and leaves the
+real AUX-less ALPM and LFPS timing registers unprogrammed.
 
---===============4915562102562477199==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+[Severity: Medium]
+Is intel_dp->alpm.sink_alpm_error ever cleared when an external DP monitor
+is unplugged?
 
+intel_dp_short_pulse() latches sink_alpm_error =3D true whenever
+intel_alpm_get_error() sees a lock timeout or an AUX read error on
+DP_RECEIVER_ALPM_STATUS.  On disconnect, intel_dp_detect() resets alpm_dpcd
+and alpm_usb4_cl1_exit_time, but leaves sink_alpm_error set, permanently
+disabling LOBF for any monitor later connected to that port until driver
+reload.
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+[Severity: Low]
+Further down in intel_alpm_lobf_compute_config(), the check for
+intel_alpm_aux_wake_supported(intel_dp) ||
+intel_alpm_aux_less_wake_supported(intel_dp) is now redundant because
+intel_alpm_is_possible() already checks DP_ALPM_CAP |
+DP_ALPM_AUX_LESS_CAP.  Can that duplicate check be dropped?
 
+[ ... ]
 
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/vf: Add support for LMEM page offlining (rev5)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181239/">https://patchwork.freedesktop.org/series/181239/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
+> @@ -835,7 +861,12 @@ void intel_alpm_lobf_disable(const struct intel_crtc=
+_state *new_crtc_state)
+> =20
+>  		intel_dp =3D enc_to_intel_dp(encoder);
+> =20
+> -		if (!intel_dp_is_edp(intel_dp))
+> +		/*
+> +		 * alpm.lock is initialized only if the source supports ALPM.
+> +		 * Don't check sink ALPM caps here, they are reset on disconnect
+> +		 * before LOBF is disabled.
+> +		 */
+> +		if (!intel_alpm_source_supported(intel_dp))
+>  			continue;
+> =20
+>  		mutex_lock(&intel_dp->alpm.lock);
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181239v5/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181239v5/index.html</a></td></tr>
+[Severity: Medium]
+Does keeping new_crtc_state in intel_alpm_lobf_disable() leave ALPM_CTL
+enabled on CRTC disable and race with intel_alpm_disable() on DP-to-DP
+modesets?
 
-</table>
+intel_pre_plane_update() passes new_crtc_state to
+intel_alpm_lobf_disable().  On CRTC disable (such as hot-unplug) or a
+switch to HDMI, new_crtc_state->uapi.encoder_mask is empty or omits the
+old DP encoder, so ALPM_CTL is not cleared before
+intel_crtc_disable_planes().
 
+On display version >=3D 35, switching a CRTC from DP encoder E1 (LOBF activ=
+e)
+to DP encoder E2 (has_lobf false) locks E2->alpm.lock instead of
+E1->alpm.lock and writes new_crtc_state->cpu_transcoder, racing with a
+concurrent short HPD on E1:
 
-    <h1>CI Bug Log - changes from xe-6439-7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7_BAT -&gt; xe-pw-181239v5_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6439-7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7 -&gt; xe-pw-181239v5</li>
-</ul>
-<p>IGT_9260: 9260<br />
-  xe-6439-7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7: 7c6e1a769c31a769ccbd6a9a14a5e9a7eb8335a7<br />
-  xe-pw-181239v5: 181239v5</p>
+CPU0 (modeset E1 -> E2)           CPU1 (short HPD on E1)
+intel_alpm_lobf_disable()
+  mutex_lock(&E2->alpm.lock)
+                                  intel_dp_short_pulse(E1)
+                                    intel_alpm_disable(E1)
+                                      mutex_lock(&E1->alpm.lock)
+                                      val =3D intel_de_read(ALPM_CTL)
+  intel_de_write(ALPM_CTL, 0)
+                                      intel_de_write(ALPM_CTL, ...)
+                                        <-- clobbers zero write
 
-</body>
-</html>
+Because the two paths hold different mutexes, intel_de_rmw() in
+intel_alpm_disable() can overwrite the zero write with stale ALPM_CTL bits.
 
---===============4915562102562477199==--
+Even when the loop runs on the right encoder (such as a fastset disable),
+intel_alpm_lobf_disable() never resets intel_dp->alpm.transcoder to
+INVALID_TRANSCODER.  Passing old_crtc_state and resetting alpm.transcoder
+(or calling intel_alpm_disable()) would address all three issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
+923-1-animesh.manna@intel.com?part=3D17
