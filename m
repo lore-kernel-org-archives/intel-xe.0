@@ -2,28 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 405C6606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411F6606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:50:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8R8r7wp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 01D8710FB7D;
-	Tue, 22 Dec 2026 16:49:58 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6AFF410FB7D;
- Tue, 22 Dec 2026 16:49:56 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============3036798090481030421=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 03BCA10FB82;
+	Tue, 22 Dec 2026 16:50:15 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1407510FB7E
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 16:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797958208; x=1829494208;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=i02X9V6QfIqFdtmcxBeaLF1rqIpDoYzmEvRkWtufwnA=;
+ b=Q8R8r7wppxbLLO1Uw6wOhJSfVMaLS349YcI7r1LMvxgyBiBwvF3dAzSg
+ a3zF/jkKMHpyF09HBA/FMvxGpnmbzY0Mi5elhWw1GgINH/LyS3ZFY9+Wa
+ gVq+XL/4ni5Le70pghduo4qq6ziJIMogf+rRfmYaWSZZQwQv4yhum7wDy
+ 88dfzKpGOCpmC6HP+ZbpucR++IgPIpH+lm+IQDTKgly2vgTojidyyJNoQ
+ rHLmHFe5wSxp04QtYnvjfcpIWLCOYt6hLXPEBEgz90+WVu6FWwX58hRAz
+ w4k7R3jjmlytLafT9TdIkkL90FL34n3uGuqLWPQ7Aacu/Syq43Qq24DpR w==;
+X-CSE-ConnectionGUID: 5p8UgGkuTEegwd8LRLoc4g==
+X-CSE-MsgGUID: mgpxKFqPR+yIUC5+mnhk0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7007279"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7007279"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 08:50:08 -0800
+X-CSE-ConnectionGUID: +Uhjig54QiGFzeWrvvr5Mw==
+X-CSE-MsgGUID: J4Tb0gWWQbOSiKUDbmnGtw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20810255"
+Received: from hghimira.iind.intel.com ([10.190.239.34])
+ by fmviesa011.fm.intel.com with ESMTP; 22 Dec 2026 08:50:06 -0800
+From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Subject: [PATCH v6 0/8] drm/xe: Generic compute preempt timeout with robust
+ TDR handling
+Date: Tue, 22 Dec 2026 22:25:19 +0530
+Message-ID: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EBAT=3A_failure_for_drm/xe=3A_Generic_compute_p?=
- =?utf-8?q?reempt_timeout_with_robust_TDR_handling_=28rev5=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Himal prasad Ghimiray" <himal.prasad.ghimiray@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 22 Dec 2026 16:49:56 -0000
-Message-ID: <179795819643.49709.3580219282393559293@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222153843.2172841-9-himal.prasad.ghimiray@intel.com>
-In-Reply-To: <20261222153843.2172841-9-himal.prasad.ghimiray@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,65 +62,68 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3036798090481030421==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Compute contexts using thread-group preemption can only be preempted
+once the thread groups already dispatched complete, so a short preempt
+timeout resets well behaved compute work under concurrency. Commit
+2868e2fa60eb ("drm/xe/cri: Increase default CCS preempt timeout to
+7.5s") addressed this for CRI only. However, the preemption granularity
+is selected by userspace per context and is not tied to a platform, so
+the same problem applies everywhere compute runs.
 
-== Series Details ==
+That commit also exposed a fragility in the TDR: it assumes a job that
+has not started within the job timeout means GuC stopped scheduling.
+Once the preempt timeout exceeds the job timeout, a healthy job waiting
+behind a context that is slow to preempt escalates to a GT reset and
+takes unrelated queues down with it
+(igt@xe_exec_threads@threads-hang-basic). The same happens on any
+platform if an administrator raises preempt_timeout_us through sysfs.
 
-Series: drm/xe: Generic compute preempt timeout with robust TDR handling (rev5)
-URL   : https://patchwork.freedesktop.org/series/180973/
-State : failure
+This series makes the long compute preempt timeout generic and makes
+hang detection robust against it, regardless of how the timeouts are
+configured.
 
-== Summary ==
+-v2/v3:
+Handle sashiko comments
 
-ERROR: The runconfig 'xe-6437-89c8c2a4b6e6b91fd2f1f29afc5fb537bed2df00_BAT' does not exist in the database
+-v4
+Added new patch
 
-== Logs ==
+-v5
+cleanup and doc update
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180973v5/index.html
+-v6
+sashiko addressal and new patch for OA preemption hold off
 
---===============3036798090481030421==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Himal Prasad Ghimiray (8):
+  drm/xe: Keep preempt timeout below job timeout for non-LR exec queues
+  drm/xe/oa: Restore the exec queue's own preempt timeout and timeslice
+  drm/xe: Let the TDR wait out the preempt timeout before escalating
+  drm/xe/oa: Wait out the preemption hold-off when draining the stream
+  drm/xe: Scale schedule-disable waits with the preempt timeout
+  Revert "drm/xe/cri: Increase default CCS preempt timeout to 7.5s"
+  drm/xe: Add a Kconfig default preempt timeout for compute engines
+  drm/xe: Kick timed out jobs off the engine with the minimum preempt
+    timeout
 
+ drivers/gpu/drm/xe/Kconfig.profile      | 26 ++++++++++++-
+ drivers/gpu/drm/xe/xe_exec_queue.c      | 49 ++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_exec_queue.h      |  2 +
+ drivers/gpu/drm/xe/xe_guc_submit.c      | 45 +++++++++++++++++++++--
+ drivers/gpu/drm/xe/xe_hw_engine.c       | 35 +++++++++++++-----
+ drivers/gpu/drm/xe/xe_hw_engine.h       |  7 ++++
+ drivers/gpu/drm/xe/xe_oa.c              | 12 +++++-
+ drivers/gpu/drm/xe/xe_oa_types.h        |  6 +++
+ drivers/gpu/drm/xe/xe_sched_job_types.h |  3 ++
+ 9 files changed, 167 insertions(+), 18 deletions(-)
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+-- 
+2.43.0
 
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Generic compute preempt timeout with robust TDR handling (rev5)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180973/">https://patchwork.freedesktop.org/series/180973/</a></td></tr>
-<tr><td><b>State:</b></td><td>failure</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180973v5/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-180973v5/index.html</a></td></tr>
-
-</table>
-
-
-    <p>ERROR: The runconfig 'xe-6437-89c8c2a4b6e6b91fd2f1f29afc5fb537bed2df00_BAT' does not exist in the database</p>
-
-</body>
-</html>
-
---===============3036798090481030421==--
