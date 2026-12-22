@@ -2,55 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0967F606A334
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C344606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C/o0xGeZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mnqneiKo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C008510FBB1;
-	Tue, 22 Dec 2026 18:01:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E2F1810FBD1;
+	Tue, 22 Dec 2026 18:01:14 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3109910EFE8
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 18:01:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8738710FBC0
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 18:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797962463; x=1829498463;
+ t=1797962469; x=1829498469;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=3O4s+TwK8eklaifXLXjON4se8ICyKGz6vcEVzQZ1mWs=;
- b=C/o0xGeZ9wB0vo4QYRT6wCZyU3rjQVIo0lbjc6LZkrXfN957m8/Z5xjQ
- txxmTPu6JTTBw62mcWW/+nIDlKcxRE8ryLQ467544+1DoYW1gHVugKpbq
- 7Sd57WOb3gEmmgKkSIMxIW0tOtsG5vhmPMKCs8ZWd6iBhm8dxFkGW+H0O
- IqKOqYxV3HIqk4k8Mnd3J7BQKPSG8+qJbvm5qpY+OQTVyH8nDuR/OuDqN
- Yg2yeSEBBhnW5t72P8+6i79DuagNn/IgI8tLJ9cfNbmuUW1lA9TcBDjDa
- oZvTMD+NcfsPWsDqtIoSKdjMH7aTSKUz0U+hnK6dpRlaIe05UVf+QZgbV A==;
-X-CSE-ConnectionGUID: Ko/LjqQJQQmhE8YnAj0GSA==
-X-CSE-MsgGUID: FyheBYr8Sai312M10v4m2A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6965888"
+ bh=hnZIln814YXsHhExXyRtrzdeOJSDjveDNjCZ0OoR6zw=;
+ b=mnqneiKoS5wDWMs6q7YWKevVfdDenJnCp+A+cqr8CIOqdLUDcOYrlB6q
+ NNSyfDiHNDhDbTwUkLrDR766dPBrrk0rr5/Gn0HHoa2JbBkjxQvw7Qjj+
+ ZLCyf9jA/qCYiPzDt9DJCdLnA/ahR0FUMDAAxsKzRTXmCutPrlDBX7sFg
+ ogAsKXcBh8my7K2+NZf261SXif3VckUvM1e5WMGjRyKkP4mahhqkt40NA
+ 4CCuzlIDpYqrf+rQMfEt33tb2a34hc3fFlT0n35f6LKrIEoBUEpovW4zX
+ OtwNQj8vvCTlrQl51LlxOtO+Sc78Qt76Wa2cm1fh88EnF4TG17F4eWyV3 Q==;
+X-CSE-ConnectionGUID: 9sJHsI+fTOGFAALAc2EbdA==
+X-CSE-MsgGUID: JKWjG7j7RJOBQfveya8yKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6965900"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6965888"
+   d="scan'208";a="6965900"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:01:02 -0800
-X-CSE-ConnectionGUID: c0sWaVjMQ7yYVf1M4sqWcg==
-X-CSE-MsgGUID: w5X9a1HvS3m84BSOh44ZIA==
+ 22 Dec 2026 10:01:09 -0800
+X-CSE-ConnectionGUID: zx4boChvQJOChpOnQW7H9A==
+X-CSE-MsgGUID: nT+v1bmuSZatg27PrvR5pw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="20763034"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="20763053"
 Received: from dev-150.igk.intel.com (HELO localhost) ([10.91.214.40])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:01:01 -0800
+ 22 Dec 2026 10:01:07 -0800
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: piotr.piorkowski@intel.com, tejas.upadhyay@intel.com,
  lukasz.laguna@intel.com
-Subject: [PATCH v5 07/13] drm/xe/guc: Stop the relay worker on device teardown
-Date: Tue, 22 Dec 2026 18:59:24 +0100
-Message-ID: <20261222175933.888879-8-lukasz.laguna@intel.com>
+Subject: [PATCH v5 09/13] drm/xe/guc: Reserve relay pool element for PF
+ requests on VF
+Date: Tue, 22 Dec 2026 18:59:26 +0100
+Message-ID: <20261222175933.888879-10-lukasz.laguna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222175933.888879-1-lukasz.laguna@intel.com>
 References: <20261222175933.888879-1-lukasz.laguna@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,84 +71,88 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Incoming relay actions are handled by the relay worker, but nothing
-stops it during the device teardown. The worker runs on the SR-IOV
-workqueue, which is drained in fini_sriov(), one of the last drmm
-actions. A queued action may therefore be handled after the drmm cleanup
-already released the relay itself or resources used by the action
-handlers.
+The relay mempool reserves one element for outgoing messages and one
+for each remote that can send requests. So far the VF didn't handle
+any requests from the PF, so no element was reserved for them and the
+VF pool had a single element.
 
-So far this was not a problem in practice. On the PF, all VFs are
-disabled before the device teardown, so no new requests can arrive from
-them. On the VF, no requests were sent by the PF. This changes with the
-upcoming support for handling PF2VF_OFFLINE_PAGE on the VF, which
-reserves pages in the VRAM manager.
-
-Register a devm action in xe_guc_relay_init() that disables the worker
-and releases all pending incoming transactions. It's registered before
-the CT's, so it runs after the CT is stopped, when no new incoming
-actions can be queued, and before any drmm cleanup.
-
-The devm actions registered in between may still run while an action is
-handled, so handlers touching device resources must use drm_dev_enter().
+In preparation for the VF handling PF requests, rename
+relay_get_totalvfs() to relay_get_num_remotes() and make it return 1
+on the VF, so the VF reserves an element for requests from the PF.
+Otherwise, under memory pressure, a request from the PF could fail to
+be allocated while the only element is used by an outgoing message.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
+Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 ---
-v4: Handle also the devm-managed window (Piotr)
-    Explain in the commit message why it wasn't a problem so far
-v5: Go back to the v3 approach and require handlers to use drm_dev_enter()
-    to cover the devm-managed window
----
- drivers/gpu/drm/xe/xe_guc_relay.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/tests/xe_guc_relay_test.c |  6 +++---
+ drivers/gpu/drm/xe/xe_guc_relay.c            | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
+diff --git a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
+index 13701451b923..71773ce4b259 100644
+--- a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
++++ b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
+@@ -17,7 +17,7 @@
+ #define TEST_ACTION	0xa
+ #define TEST_DATA(n)	(0xd0 + (n))
+ 
+-static int replacement_relay_get_totalvfs(struct xe_guc_relay *relay)
++static int replacement_relay_get_num_remotes(struct xe_guc_relay *relay)
+ {
+ 	return TEST_VFID;
+ }
+@@ -39,8 +39,8 @@ static int relay_test_init(struct kunit *test)
+ 	KUNIT_ASSERT_EQ(test, xe_sriov_init(xe), 0);
+ 
+ 	relay = &xe_device_get_gt(xe, 0)->uc.guc.relay;
+-	kunit_activate_static_stub(test, relay_get_totalvfs,
+-				   replacement_relay_get_totalvfs);
++	kunit_activate_static_stub(test, relay_get_num_remotes,
++				   replacement_relay_get_num_remotes);
+ 
+ 	KUNIT_ASSERT_EQ(test, xe_guc_relay_init(relay), 0);
+ 	KUNIT_EXPECT_TRUE(test, relay_is_ready(relay));
 diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
-index e528d95ba7fe..18165f5ce26c 100644
+index 18165f5ce26c..774e43c5b5f9 100644
 --- a/drivers/gpu/drm/xe/xe_guc_relay.c
 +++ b/drivers/gpu/drm/xe/xe_guc_relay.c
-@@ -34,6 +34,7 @@
- #define RELAY_TIMEOUT_MSEC	(2500)
+@@ -70,13 +70,13 @@ static struct xe_device *relay_to_xe(struct xe_guc_relay *relay)
+ #define relay_notice(relay, msg...)	relay_ratelimit_printk((relay), notice, msg)
+ #define relay_debug(relay, msg...)	relay_ratelimit_printk((relay), dbg_verbose, msg)
  
- static void relays_worker_fn(struct work_struct *w);
-+static void __fini_relay_worker(void *arg);
- 
- static struct xe_guc *relay_to_guc(struct xe_guc_relay *relay)
+-static int relay_get_totalvfs(struct xe_guc_relay *relay)
++static int relay_get_num_remotes(struct xe_guc_relay *relay)
  {
-@@ -366,7 +367,11 @@ int xe_guc_relay_init(struct xe_guc_relay *relay)
+ 	struct xe_device *xe = relay_to_xe(relay);
+ 	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
  
- 	relay_debug(relay, "using mempool with %d elements\n", relay->pool.min_nr);
- 
--	return drmm_add_action_or_reset(&xe->drm, __fini_relay, relay);
-+	err = drmm_add_action_or_reset(&xe->drm, __fini_relay, relay);
-+	if (err)
-+		return err;
-+
-+	return devm_add_action_or_reset(xe->drm.dev, __fini_relay_worker, relay);
- }
- ALLOW_ERROR_INJECTION(xe_guc_relay_init, ERRNO); /* See xe_pci_probe() */
- 
-@@ -806,6 +811,21 @@ static void relays_worker_fn(struct work_struct *w)
- 		relay_kick_worker(relay);
+-	KUNIT_STATIC_STUB_REDIRECT(relay_get_totalvfs, relay);
+-	return IS_SRIOV_VF(xe) ? 0 : pci_sriov_get_totalvfs(pdev);
++	KUNIT_STATIC_STUB_REDIRECT(relay_get_num_remotes, relay);
++	return IS_SRIOV_VF(xe) ? 1 : pci_sriov_get_totalvfs(pdev);
  }
  
-+static void __fini_relay_worker(void *arg)
-+{
-+	struct xe_guc_relay *relay = arg;
-+	struct relay_transaction *txn;
-+
-+	/*
-+	 * The CT's devm action is registered later and thus runs earlier, so the
-+	 * CT is already stopped and no new incoming actions can be queued.
-+	 */
-+	disable_work_sync(&relay->worker);
-+
-+	while ((txn = relay_dequeue_transaction(relay)))
-+		relay_release_transaction(relay, txn);
-+}
-+
- static int relay_queue_action_msg(struct xe_guc_relay *relay, u32 origin, u32 rid,
- 				  const u32 *msg, u32 len)
- {
+ static bool relay_is_ready(struct xe_guc_relay *relay)
+@@ -360,7 +360,7 @@ int xe_guc_relay_init(struct xe_guc_relay *relay)
+ 			     XE_RELAY_DIAG_RATELIMIT_BURST);
+ 
+ 	err = mempool_init_kmalloc_pool(&relay->pool, XE_RELAY_MEMPOOL_MIN_NUM +
+-					relay_get_totalvfs(relay),
++					relay_get_num_remotes(relay),
+ 					sizeof(struct relay_transaction));
+ 	if (err)
+ 		return err;
+@@ -975,7 +975,7 @@ int xe_guc_relay_process_guc2pf(struct xe_guc_relay *relay, const u32 *msg, u32
+ 	origin = FIELD_GET(GUC2PF_RELAY_FROM_VF_EVENT_MSG_1_VFID, msg[1]);
+ 	rid = FIELD_GET(GUC2PF_RELAY_FROM_VF_EVENT_MSG_2_RELAY_ID, msg[2]);
+ 
+-	if (unlikely(origin > relay_get_totalvfs(relay)))
++	if (unlikely(origin > relay_get_num_remotes(relay)))
+ 		return -ENOENT;
+ 
+ 	err = relay_process_msg(relay, origin, rid,
 -- 
 2.43.0
 
