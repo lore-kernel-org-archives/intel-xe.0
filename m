@@ -2,158 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8923606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 12:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBC0606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 12:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MfrFCqmg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H/3t8nFZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8907810E707;
-	Tue, 22 Dec 2026 12:46:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5027110E707
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 12:46:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C3E2110EE9D;
+	Tue, 22 Dec 2026 12:51:56 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 36B1710EE9D
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 12:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797943574; x=1829479574;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=j+SKQjNY7uZ7T1ztaibunL/6ABiXFrpXVch7Y9MhM9c=;
- b=MfrFCqmgdAC2JtImqTgrS/mAgRCv2kbcZL5tNP+EAlXikzYu2R4X8QE/
- dewVU/TYCKxdXW4zs+PzIBn8GJzrRmdUfMI5F3jR19JIYQBtQm6XO7Lu6
- eqFajcL6WLzimmu8MY99znCpDgvUiM+ainwwhPk82dEp8yL7cnmk+cKi/
- 5u93D9pX9wIugm5xbBfK7ghJp/wvL4NKGbchGymJHi8mPlMJtzRVBK6JD
- 1rvF0RjSG5d5KIBqlWYcNkK5+lN4fPK4Q7gDm9Fw7AJfHwzGeKGGQBJdy
- UwUsO72/CmUgu9NVfVBTgApfMTqyP2t8B/rcMSZ2JQAXkFQVHuHXml0Aq A==;
-X-CSE-ConnectionGUID: Hmj5N5maSwWIDCcHqRhXmQ==
-X-CSE-MsgGUID: Sstix5lbS3aXfrRBUf4qow==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6932613"
+ t=1797943912; x=1829479912;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=bx2d4uO2AnYCTFEw1cJ5TMs1k3qwmA2E4Thiur5pAoI=;
+ b=H/3t8nFZ4Pjbv+l/9zd8dZgLx1imEQ+ASNNvduBGLVPT1Z/NUNYD6jlv
+ E5qQelhJ6TLSJAuYXl+3BddNFzwmKsSQ0j2KOHZwaQ+yK0SnaG0zGvUA/
+ xv+5Bz8Ch5j5yjoa/q81Co2lffeBbBhFce0GEtPzvtQhXwXUbT5QWZwtC
+ N1QY6drh/eZBwYG9QrKuJNstHj8ejSWKyzAwpGCaMuy3x9ydKUqsGzxnx
+ 3Y1Ft+Rpea3csyP3SbDCXaAJYcFGNXNbiCaPA5tc0yDrWvt7dqn9QMkdF
+ Ca2kPYf1sUZoF4l/W2WnS9PapfXVd8CQrdKd9LxwcaEZbgIw0wG04OA3j w==;
+X-CSE-ConnectionGUID: qKSKkoxQRf2lJ1ill9BH/Q==
+X-CSE-MsgGUID: RnFb5dxZTiSTR3llHfX27w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6986660"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6932613"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 04:46:13 -0800
-X-CSE-ConnectionGUID: jWf1OALrSpaMznWO6czmTw==
-X-CSE-MsgGUID: vGLyV8TvRb6Z4CM06jWCBg==
+   d="scan'208";a="6986660"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 04:51:51 -0800
+X-CSE-ConnectionGUID: BPH8sqzoS7aJziFihfnMuQ==
+X-CSE-MsgGUID: piN1XzZVR2u1vOKg/+YUlQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="18754601"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 04:46:13 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20749914"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 04:51:50 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 04:46:12 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.58; Tue, 22 Dec 2026 04:51:49 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 04:46:12 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.16) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 04:51:49 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.20) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 04:46:11 -0800
+ 15.2.2562.58; Tue, 22 Dec 2026 04:51:49 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FHVeVFnnRXW3qRNkkfarwu0IfkZD5k1bI8Pdo9Tya0eNaIochQDLSub7GFiVSqcCZHWltO8yxVGVtITt6qJUywLinZO8I11215tsyblqERVdvMfdHmA/D2DN38zUxDfrG/wrEXTdlrC3cffpcdJygrhsJRK38UlKdZZQZRaW5AWRxzRqLCfeSD9j3cjMkDxo+C6abVDuFyt4XeSyTJ2+dTfkBDgnAzwupkqJ/EhBZQb78w49cnboL+YTgOPtCcOJ8y7gCMKqWtNE0AK7nbTeCoebs2fvJLc/SH67P0Ilyi20yPdvsAXQq5Fb1SbLIWaW+49yrENx/4AHz3Mv/4F16Q==
+ b=YcHGVl7AGR/tOJXofdQy7kJEjipnf8DlFHTQYbXMqZwwpNFQlBL7SGV90FIozRYwmfxQHdZvp8bpEunsVRV1GQVw4D21MRyzHogXGTJuArvv4dtahyhb0hHIDzY49tog2fXR2Nm1iWLJQ73w4bur5vt7uf8c1Kl55jFNNr9vgBWJHPBek4w6U4YrkI84zbOWu0t4zPdpTfxlOYh2ToxyihVB06wZmdfexTeWJ2I4HsHVst9wNwX3Q8oc2bmEB+1NHbG7lNh250lMbmAB6sfnhJn9S31w7jSYrJTz1eUTuA/Mqdhvk/cr4RKlXkJNnMVH4R+l/4H5z1FlKWYCz2g+rw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j+SKQjNY7uZ7T1ztaibunL/6ABiXFrpXVch7Y9MhM9c=;
- b=gvCL+IqT20AQHBBc5M6NYbQG1yomMUwQAk2C7aLIYnont7xQJBDjqejAUyLuilLLMxPFQgYEeVHiR6+8T9lEFPQ03aPLvUqoloGHrVbd8sTtCSm5xc+HRc4QrgPoROr6JAKIi4q1Zb24dq88LikV/EDN+JjGyepkCa9W5wE/ResbTLrRrIZwNNV3MiUr2ZqY8hHTWqOVsipKGcyzHVnVMKR6sPOIAEjruTBZj89o2it6ty9enfH9aoFoFhxo/zOTI4XAho4g9AVFfNt0wo31rqARIuB38Xq2jxXFMXH0J1oM2sLpqSPn9dJ6dwQ3/dG8maxeWTle9+rnZ57CA6CPaw==
+ bh=bx2d4uO2AnYCTFEw1cJ5TMs1k3qwmA2E4Thiur5pAoI=;
+ b=vzkF6+wv3LqeH+beWJHr8j4eQ2nJ60yMwrYJtlBFs6kJxeOypyEEFan4KD29VSauu2UKPmateMILUSi7JkozH1ykNPKiLtwLY5vKLQSPwIH2L7uS7dhH1JBEisxL1EVROK8d9JuG0DjRJ8ZD6Zjy6AVqbzN2FCJPzyz1y6XjVw9G131UR3ZFrsUhorX1N2+Asmk8C+OntmcCTfTiLxtegkF3HS2vXdJy+zlomsxwTYlNJpuuW5wcz7tsKzNBt4MQcC20Uwm7FlUzSTAXJ/i9kW+NZj1rWyU//2sF6CCvdQN5JkwqGAbngLb8x9P3U9U4IQsPUvJZhYKArdUsNcSQHA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a) by PH7PR11MB6031.namprd11.prod.outlook.com
- (2603:10b6:510:1d2::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 12:46:07 +0000
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962]) by DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962%8]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 12:46:07 +0000
-Message-ID: <64840bd5-f378-4c26-a526-4c837a4d39ef@intel.com>
-Date: Tue, 22 Dec 2026 18:16:00 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] drm/xe: Add a Kconfig default preempt timeout for
- compute engines
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261214112718.4100250-9-himal.prasad.ghimiray@intel.com>
- <20261214112718.4100250-15-himal.prasad.ghimiray@intel.com>
- <sashiko-outbox-268445@kernel.org>
-Content-Language: en-US
-From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-In-Reply-To: <sashiko-outbox-268445@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0145.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1b9::7) To DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a)
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
+ by DS4PPF00BBED10C.namprd11.prod.outlook.com (2603:10b6:f:fc02::5)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
+ 2026 12:51:46 +0000
+Received: from PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
+ ([fe80::42df:f465:90a8:df92%7]) with mapi id 15.21.0731.009; Tue, 22 Dec 2026
+ 12:51:46 +0000
+Date: Tue, 22 Dec 2026 13:51:41 +0100
+From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
+To: Tejas Upadhyay <tejas.upadhyay@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <himal.prasad.ghimiray@intel.com>,
+ Lukasz Laguna <lukasz.laguna@intel.com>, Matthew Brost
+ <matthew.brost@intel.com>
+Subject: Re: [PATCH 4/6] drm/xe/guc: Tell whether a relay message to a VF was
+ sent
+Message-ID: <20261222125141.4horvj5imb57apst@intel.com>
+References: <20261221100005.980988-8-tejas.upadhyay@intel.com>
+ <20261221100005.980988-12-tejas.upadhyay@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221100005.980988-12-tejas.upadhyay@intel.com>
+X-ClientProxiedBy: TLZP290CA0006.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::16) To PH8PR11MB8039.namprd11.prod.outlook.com
+ (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF691668CDD:EE_|PH7PR11MB6031:EE_
-X-MS-Office365-Filtering-Correlation-Id: af19129f-f58c-484c-3035-08df60298c6f
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|DS4PPF00BBED10C:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8c6a5bc0-a6d0-4cd0-5714-08df602a5638
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|4143699003|56012099006|11063799006|18002099003|22082099003|6133799003|261009223027099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: LceQw9mWUDlBq4GBfqTgxOlZlTA2BypBI2GZuu6bjJr90rS7bC2eIhWNmi73Nllbbf0ZPSlgGlkCCGOSP74CWUHlF7ftWJ2wZf7PEyN5i8WGYZT63koRhvUso0wbQsSXcwmBIBxGxtO3J6n0hm1vcFIZCsspnOdDNAU1XNypcteZHUQOgGjhNMuJxzc/QLA0s59K7WVNUTxfPflzNhstdgtAehOvInfcwxnLSUkQHDdLHfHLUQyo6e8yghlD1yq2fK3fBQF/arVaw5A4cjpofEWl7umfqzp1qhJug0eZeqLDfOgGCXJSbqOtIbdjhQbp1A4ns/iyt0SuULJxptblWkQuvYKPcCSapcHBZC6Xv0E8xwxTi6t5Qo4UtKhfxD0j78KIy30ZZm+7ydRiydQaHK0EPZyJ5v6p1zuwyiKmOq14nUrXE87ewdfEo/OkBN4G7jS3ZHygV6W6xbuO/xNZY+PKEMX1viyxmlMnCftdX+f7voC9CEaxo293aw3Q9LTfGRKMDqGQ58wyxh6hxbGxWyVtlYDbjsbtSVfgCeFWFn6b5dzXGyKs4pBUiF7InNQLjuRus6NBmK4y6B4OjuKlS/6n4EiNaYA8Rc8TyjocAz9S64HnWD9X7J9Vo+aeqebkWBDo24E06ltlH/x4ZYEMr8cOUvhuAoxi0ss7g4GpPR0=
+ ARA:13230040|23010399003|1800799024|366016|376014|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|11063799006|4143699003|56012099006|10067099003|18002099003|22082099003|6133799003;
+X-Microsoft-Antispam-Message-Info: TjWx/tk+EqPIfcSg9kaiPZhTr3LZ/ABy87HjvV/Y/CdeORJmI/9m1q9PWZMl/3AeHaiSosINqKIaMQPqsSBTlnAIwENllUtVvRaQ249aK3KCwCkdWw3OjT/GV+e/T2kavwsT0TpGMsxuvL0ietchESXWZUqEpf4ot878EUeDtP1YQYvm4xm5L4cUkTpIyCiPUaUNE0rYdXWsxY1Rdw5rPk1G8Ibbe5djoz5P0svQSWzH1lHnGBXhCkGO86bugeZFW/m7wxFbWy2C78rCBmMiZ3HTQIM99B1vJky5GzLH5ejYeMeSSHhSy0vjB/Z+rn3w8hjd/Xn/1IXlxNsRlEFhm4IAIWh++kHzZZYcH9cYHIetuH1gB3wDV44aeibXD1Xmy+ie2I4BjnTJ6bKxIxnLtEooXF+pjSqsaOFbjdHFkYUXTPl/BBBeYGRgAHjeoZRCEdAJwDp9ikh4sG69tiUg1aHwU/5eGIUSGJKPJLnb/PcffAcqJeoz53iUKURhC84sw4z5iyFEzcPxMRLJrjLO80hZa/CW2CPI8DNcDpB5u7ePdhYyRGjDwFWOymO0N7LyA5WbITEbLLmHHXLR0EPnQo/E8flvUq7MboP15rast+tP4zz6yG9AV/OgGlIrLYQDFTXn3OBCJvw5Csb045gndS3cMEOt8bFOO/JrkMKzm2g=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS4PPF691668CDD.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(6133799003)(261009223027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261102123227099003)(10067099003);
+ IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(11063799006)(4143699003)(56012099006)(10067099003)(18002099003)(22082099003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N2FURmRCSVUrakp3ejUra0RyTkhleW5nVmdWU0VPQkQvOGxXU2JDOWx0TFMr?=
- =?utf-8?B?YkVzUGQzaGNlQjdQVmFIWDQ4NURhZzlBb3B4dGRSekZwZzFxNHNEQ3c5enFF?=
- =?utf-8?B?eEZOdHdxemF5U2lTUW10QnRvWVhudkJlWTFBeGdjZFQ2VzRqVGRVVnJlUzZl?=
- =?utf-8?B?ODJmMTQyb3UxZUJRVUxJYjUwUHRPZ0pWaDhkVFpCd3c5cnplcjBWdnQwUkc2?=
- =?utf-8?B?Mk9DZ1BHT0NGWXhQQzhnUkc3aGxPRHMxUWYrejZFZjRuekxyUWVOTWNZanVF?=
- =?utf-8?B?anFrWGxsR2sveWhGU2JCbTg0WUhudlF0bmlGcUZ6NExUS09QR1BGRktzZ1Vh?=
- =?utf-8?B?UitMUkl4TXlLR2REZFpMeU9mVkpybEpULzVLQkJoMWVDdkpKbDZUVGZic2tY?=
- =?utf-8?B?M1JzUUJwVllXQWF3LzhLVDhObnR1UUx5UXA0R2FUUGRDUXRXTEFmTlUreG9r?=
- =?utf-8?B?c0JPVFBTalFXc3JOOVIwd2tSS1VabTIvWVVBTHpwdUlqMytuc0tqRjd3R2pE?=
- =?utf-8?B?RWJEMTJqbXN1Wjh5T0ZHTXBNTzZiTnFYWCthbXViK1V3a3Q3R0J5L1l2elo1?=
- =?utf-8?B?RUxvMzRvUHJtK3pDeW8zUkdiRkg4ODBCY1h3ditkbzR1dlJRZTB2Yy9lSnc3?=
- =?utf-8?B?WG02UXk2bFk2cnZPcnhuVWhEV1UvSHRSZS84eFBNdUorU2dRTkFxdkxmZDJm?=
- =?utf-8?B?clhnRGZEN0FXQ1Urakl6cm03UVV5UTd3MW1vQktSZWxXdGJXZC9XUjBIVHFr?=
- =?utf-8?B?VHExUC9QVEFpSjdSRFdMMGJWd3dxQlZySjd2MjZtcjZrMmZZajZUb2YrRHBq?=
- =?utf-8?B?VHBveXpiKzFreFE1NGQ1dDNJOW5NMzJ2S0lkSFRldC95OE5uck5kMll2dnU5?=
- =?utf-8?B?ck5NNC9iMkRmaHpxU2lvSWdJSXhwRThBSmExdlhHaEk0b1JlOHhGcDhxdkZF?=
- =?utf-8?B?QkhpRFplcUIxT1dOYmRuQmN1TGJROVlCQTZLMnpVbVZVWU1wZmhTZTl3VjVV?=
- =?utf-8?B?TFNmVWdrZ1d2UXp3dEM1UjMzZjV6K3NHM2RPTC9WeWpIaHZra1BlTXpxclJr?=
- =?utf-8?B?YjBQSWhIL1ozSVh5T0V3UlFiTXBNMytaejRvTGxZTW9ieEtWOUF2eGNMN1V4?=
- =?utf-8?B?bHdxTkUvN0Q2MGJzSFlFdnFCbHlob3Jyd1JrWFJmTFFJOWZpeGN2RzBBbTFL?=
- =?utf-8?B?VlJ0dlBPSllNOG1FNmJrMWtyMDl4SzZzRHJIYVZnYUVHcDRqWUtFZElIbFNv?=
- =?utf-8?B?N2lHWmNtdWQrcUx6cUJWU0VjZW5jdEdkOVJqVG53YktaWmI1SFVOaHR3S01q?=
- =?utf-8?B?Y3RqRGFJTDhhRVFQOWNyMDdUUmpDdDc0Zm5PcncxcUl6RDY2RFBqQWZibm1R?=
- =?utf-8?B?VE5yQ1VZRmFydkgxS2MvVXF2NHdoUjRVY1hsaE9wd2lBMFdGZG9nekZGZzIr?=
- =?utf-8?B?WWVxRVdSU0Fpd2g4N3pFWjcvRkp1ZXVBYjNxblBmN1VhTGgxcFE1Wlp0S1I2?=
- =?utf-8?B?R01ic0t5RGsydEk4bnhkMWJzZ2diMlRiMUhHekhKcW5mRXA5ZkFuREk2eEJ4?=
- =?utf-8?B?emVYSzlTVFFxYmJSR0QxajVpZWRTOC85eFJZd0FtS1Rsbk81QUdXOW1vSFZv?=
- =?utf-8?B?bFExdytQaWw1b2x5WDBwUTN2RTJ1OXNhdDdUeTl0bW55cEFwRXkyRXRzQTVC?=
- =?utf-8?B?U3FWanRMbVM5TGpwdjlUTXQvQzVDaE94UHhreEV1RFJFQ0d1SWJYdUY4ZGNO?=
- =?utf-8?B?WTZrNXk5NkZTY3RPWTljeCs1T0pBTGhPVmJJZEd2a3lUV3VpS0Q3aEg3RUlX?=
- =?utf-8?B?K0o0c1NhWXdabWVFUXdDMXorRkdSeUt6dzkveEtrOUJqR200My91TWpjSEpR?=
- =?utf-8?B?NW1qSS8vTGFwSjlpcFFlMFFSaWw0QWdUUlZHL28vYUhvRGw1amdEM3ZZbkJ2?=
- =?utf-8?B?V2dvVHV1bjNNdkJXYjYxU25aT1huTjB1OU9kTy9WcVM0dWZRNnFVQ2xDSnlL?=
- =?utf-8?B?cWdPR3haRWNRcXlZMUR0eURTWWozN2lxQTB6OXpxbkNrcXVHSVNNcTJCSklL?=
- =?utf-8?B?cjFXRk94SVd4aVRvdVUzWkV1dXhhWUFIOUo1Y0FoUkZoaFJZWjU0enVWSWZr?=
- =?utf-8?B?bXhLNEdtQUEwdUpyMUcyaFN0d1pDU3h2bnIyQkpUc09ra3hwbVlHYW00M3A4?=
- =?utf-8?B?QmZ6WmtWRzFCbHZXUkNsZUVjLzNyNUVaY3BVMVVRZ0NJUWxLS1h0cFRNK2hG?=
- =?utf-8?B?RDhVcDRYZnpZUzQwZUYyWC9pdC9McDJmaXlzbE5ucG5wc2ExN25pWW1FQXpM?=
- =?utf-8?B?eEpaVzNDQytpWU1YaU9MVkVXVUhuMnhwaWc4N0xBQWdUdkc4c2ZId1dpZTli?=
- =?utf-8?Q?YS8RkEPVBlA3YQvg=3D?=
-X-Exchange-RoutingPolicyChecked: VFa/LdtdMShT0FNeCJIScK4XcdGhARS2unFuWyWwk8kUWCF3E3GxmRBTZOnmPtEvmPQC30bVLOCZEz0y0CK2aqLA9f5pdtpHVSBxeD+S84adQpS9lyVeCAH5mV2TuekeKHWJOD6IiJWZSaABtwdcByU9yyGd8gY8twhmPaxV2Ac0KXzn/6zIlUI5NVHT+PneKoled2Mt4z/K2gqPXxl6bZe4DoDmBrxhFTtBbFLCcSnlM5J4ztInalcZYOHLsUO3dgW1FNJD8VORq0WsGNWYqm4cdKJqFCAbXnB1q6F7oNB4CTM/wmvujYc0sVMUz1RfuPobaVoNBCBRqV+WWvxTng==
-X-MS-Exchange-CrossTenant-Network-Message-Id: af19129f-f58c-484c-3035-08df60298c6f
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF691668CDD.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WnZqcUJWOENZNFhPYXZpcVdwTnBGSEFVSzlyM2FjYzExTDUxSVZrcDJkT1o5?=
+ =?utf-8?B?RVFmM1k2RXZWTXVWMmRwcURWY2Y0SjA4UGhFNEFyV3c3M2drTElBS3MrWmha?=
+ =?utf-8?B?aWRmTVFJYjJXRTVRZHl2VFpNR29ocjBuQzhZUVpLSmRkSTNwYiticldKVUdP?=
+ =?utf-8?B?VjYrd0RST3ZHa3BRYkZ0dFQ3WThUM0xsMjlTTGRTcExUTGJOQWxsTFVxV1Zn?=
+ =?utf-8?B?Y1h6eGVGMlNJRVk5TGNBZVJXSnZpRnRMUFhWZVg3WDcvUGNBUVV2NWlqSDd1?=
+ =?utf-8?B?VVhJYjYwc0wrWHJWUVdNK2NkQm5vMnFIUFJTRUVPekJxbVEvbmprZW8zcTF2?=
+ =?utf-8?B?OElTY0c3SVhTSElmeDlrT3ZQU3NURWJsNXNseUsrVWJDdVJKd2s1ZlRaYmdE?=
+ =?utf-8?B?N0JIUXQ1MzJvOGRjTnhESU1yZy8zemhQeS9mZHp5K2JiWENMcjBUTElDdFMr?=
+ =?utf-8?B?bXhOUmVCcWYvSHUzRm9nbGVxUHRyVFNrWnlDOWV3cGpKNU9QcFE1TE5RT1lu?=
+ =?utf-8?B?RDAzUnFJR3AyUVNtSDNWN3BkaVNWUjIrdVdYVVVWZ0xYYndYc1RBTGVFd3dJ?=
+ =?utf-8?B?bTZJTFcrckM2dU1tYTYwMy80dWh5T05GTnlXeUlYN3NRZ3VmZzQ5L2JTbzFT?=
+ =?utf-8?B?TzRvNjVaTFM2bUozRTczRU93c0hzQ2FSZVpTQWU1ZzlodERxVkR2SjROaURy?=
+ =?utf-8?B?UC9ld2lCc0RvQUxydjIvMW9PTS9VekdLVE14NTdCZFAwc3BWSlhOL0U5dE5m?=
+ =?utf-8?B?YTZ2cHM5MnRSZUhJNlFvK3o5R0FoV2JqZ1hXMmJ0eHRsZzk4RG1Ra3UzcGdH?=
+ =?utf-8?B?Uk9TRE5xc1phcW1nWitibXhreXROa08vbUE3KzRobS9PSzJsNEMvSG1TL1or?=
+ =?utf-8?B?Q1FkcUNaMGV1MXZEeThIbFA2dDZQTkhSK0tLSG12dDBHa3R5WWsrN1MzWTg2?=
+ =?utf-8?B?WCsxVnVzc1VNRGxsTFIyWGZWU2s5QXovMlRrRUdaTkhnQ21LZGh1NUorT21r?=
+ =?utf-8?B?SEVOVmRoNDlicXJvOGo2eUhmNEt0MVBWanFHT2luUEJybHp3OWRDVm9NUXNH?=
+ =?utf-8?B?RE1qeit3ekJyeFR2eWdHaHRobVNZbDRBUmk2UnV0OUk0ekpBN1ZKSlZmdm44?=
+ =?utf-8?B?NkN5THlrYmY0NDd3dU81ZFRsejRRMWU5b1ZDTHBWUkFJNTRPQjRTNVFEREVY?=
+ =?utf-8?B?TUtoSEtWOGtJcFRkT3hGNGFDWnNoV3JkOU5oVWE5YXFtbklUajBYdGQzNDJO?=
+ =?utf-8?B?SHNkVndZWFcvVE1pY1FtWU9ONG9uNEplTWVEVUUwR1gxdWNzcTJaTVFETno4?=
+ =?utf-8?B?bWJ5di95OEh2UG5KaW1lYnhleDkvcDl1VkFxTDh2S3JUZHNkQUZnVFBXdm9G?=
+ =?utf-8?B?Q2lXZkgvYTFMK3FzUGhDcFFyelVWaVNRemR1YkRnYysrTE1ENWYyTkhUQWUv?=
+ =?utf-8?B?L2phV3A3byt6K2t4Um9oU0N2VTlIRDBrR0ZESzVwVUswMXBscElKK0ZCYmhu?=
+ =?utf-8?B?WWRFNVpiOXZsb1VGcG1QTGJOWTFJQTdLOUhLbEN0UFZIcklvbDY3NWhNQVdY?=
+ =?utf-8?B?cEhiOFpjN0dWMjFqZ0FxcFFDVG1obVBlVUhDdnVLcWFZQUp0cFdYTnA5VkJC?=
+ =?utf-8?B?NnhpUERXdktibXRDMDhRUmtKM1o5VEdnZ2RQbE5sVitqSUhqeGprUEFjNlFy?=
+ =?utf-8?B?eTNjZE9FSi9hV0NjTkEzNmh6MzErN3FwZGc1VEdMdTZUeUlxQnJKZlRZN08r?=
+ =?utf-8?B?NVZSTWRsYUFGNTFjWk4vQnFDMDQxNFh3L1NtNHpjZnpjNkI5d0RIOElGUHFw?=
+ =?utf-8?B?Y0VHR3k2Smx0b3lrL0N1V2JQeEZEOUtJbUttbVkwdXlBZ2s0M3BIT3c0d1BI?=
+ =?utf-8?B?OWJpTmdzUHN3S210TmhJYXhXUlB4USttK0JlQmd2bVR3dGNCM1g5SW1iQ2Mw?=
+ =?utf-8?B?SEpXWDByN0ErMm1haTRnMHFWZmwwYWJYeTkyTUF5dGJIUDJiUWVuWUQ5TE5o?=
+ =?utf-8?B?d3dEdG40WTcvYmh3ZWRiMGdWUFdYMzQxdnRXMnlDTzB3c0FaUGJGOGdGYVZs?=
+ =?utf-8?B?RzVCUFJEQlc1RjNiN0RickdRc2tnZVZ2VzRJWE5tdElFZnlrdFpOWFFkOFZE?=
+ =?utf-8?B?TitoVlN1WHhNQ081UnM1SlNjYWZoK0lIV21vZFYwdGg1cExGWmhZL0tmQk12?=
+ =?utf-8?B?QVBlTGRkNTdoMHVwaXZLR1ZCK3BLOTZXQzhiVWN5cFVCVC9xL1Y2VGpFUGxI?=
+ =?utf-8?B?YzFpVWJRenlqaWV5R0ZZdDg2dVNnQkZJRmFvY0RQRTUrd1o1NGIrTU9YRlR6?=
+ =?utf-8?B?RTl1blBraGtQUWRMZHVzaUFRRUk0eG5VdWlvRy9nWElBZHp1ckc2MUdFSGtD?=
+ =?utf-8?Q?ojNs/2c6BYvU1odY=3D?=
+X-Exchange-RoutingPolicyChecked: TNU4OwSaDi+ZRjufo9E7utVu7c/8bsjTRzry9GI+NkoVKo5SHayLPrWJWQ39y/0QiOlyeulzbAVzYNuc/Hz3D9Zpckf+W7Myrbyu5AI/9FAx/UKGgUdg4isLpp4+HQr0+z1EkqgzGcVhVXg7Ysx2Fohw7wYkY5p/CiHUqNzN1RHnYaBxlZgoUZhYiSKC97/I9InS9P4w4bLi9JlIO42oERubQU1ckMDIsCt34Aj8hyzCkFlgIQqkvh6UVgjeTecJipW7VhDdAWiAxZJ1AFF1Zbfw0DB7Oe/lP9iV6kupzwgvHpAk/hi3l33pVHZhKUu9gYOWx8Svmv2eZ4e1JD+ukw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8c6a5bc0-a6d0-4cd0-5714-08df602a5638
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:46:07.7060 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:51:46.3170 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0oIvoezuEmr1WzFnU/ksPu3tbQrsUNbvGEYerX0o53TofZI+idAXWPwQmm+CfZ+aulZch6isS8WiROeF5SecTP8XXwALG1Yfgq1XuYHuNOw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6031
+X-MS-Exchange-CrossTenant-UserPrincipalName: HnCxXpAlyXkyzfPnuWrxzhp5oozUC2J6M9lR3dSb9T/zOJtr92bmtBP3plwuL1EnDcFihmy0E+0SRaxYan/XLcjI0M9ef22tgPNVVEF+T54=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF00BBED10C
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -165,113 +165,178 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Tejas Upadhyay <tejas.upadhyay@intel.com> wrote on pon [2026-gru-21 15:30:09 +0530]:
+> xe_guc_relay_send_to_vf() reports a failure reply from the VF and a
+> failure to send the message the same way, as a negative error code. A
+> caller that must only retry when the VF never got the message can't
+> tell the two apart.
+> 
+> Add xe_guc_relay_send_to_vf_sent(), which also reports whether the
+> message was handed over to the GuC.
+> 
+> Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+> ---
+>  drivers/gpu/drm/xe/tests/xe_guc_relay_test.c |  2 +-
+>  drivers/gpu/drm/xe/xe_guc_relay.c            | 44 +++++++++++++++++---
+>  drivers/gpu/drm/xe/xe_guc_relay.h            |  2 +
+>  3 files changed, 42 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
+> index 71773ce4b259..a533e9897879 100644
+> --- a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
+> +++ b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
+> @@ -501,7 +501,7 @@ static void xe_rejects_send_if_not_ready(struct kunit *test)
+>  	u32 len = ARRAY_SIZE(msg);
+>  
+>  	KUNIT_ASSERT_EQ(test, -ENODEV, xe_guc_relay_send_to_pf(relay, msg, len, NULL, 0));
+> -	KUNIT_ASSERT_EQ(test, -ENODEV, relay_send_to(relay, TEST_VFID, msg, len, NULL, 0));
+> +	KUNIT_ASSERT_EQ(test, -ENODEV, relay_send_to(relay, TEST_VFID, msg, len, NULL, 0, NULL));
+>  }
+>  
+>  static struct kunit_case no_relay_test_cases[] = {
+> diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
+> index cf7ea72f7797..beaf0b2826c8 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_relay.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+> @@ -426,7 +426,7 @@ static void relay_testonly_nop(struct xe_guc_relay *relay)
+>  
+>  static int relay_send_message_and_wait(struct xe_guc_relay *relay,
+>  				       struct relay_transaction *txn,
+> -				       u32 *buf, u32 buf_size)
+> +				       u32 *buf, u32 buf_size, bool *sent)
+>  {
+>  	unsigned long timeout = msecs_to_jiffies(RELAY_TIMEOUT_MSEC);
+>  	u32 *msg = &txn->request_buf[txn->offset];
+> @@ -452,6 +452,8 @@ static int relay_send_message_and_wait(struct xe_guc_relay *relay,
+>  	ret = relay_send_transaction(relay, txn);
+>  	if (unlikely(ret < 0))
+>  		goto unlink;
+> +	if (sent)
+> +		*sent = true;
+>  
+>  wait:
+>  	n = wait_for_completion_timeout(&txn->done, timeout);
+> @@ -498,11 +500,14 @@ static int relay_send_message_and_wait(struct xe_guc_relay *relay,
+>  }
+>  
+>  static int relay_send_to(struct xe_guc_relay *relay, u32 target,
+> -			 const u32 *msg, u32 len, u32 *buf, u32 buf_size)
+> +			 const u32 *msg, u32 len, u32 *buf, u32 buf_size, bool *sent)
+>  {
+>  	struct relay_transaction *txn;
+>  	int ret;
+>  
+> +	if (sent)
+> +		*sent = false;
+> +
+>  	relay_assert(relay, len >= GUC_RELAY_MSG_MIN_LEN);
+>  	relay_assert(relay, len <= GUC_RELAY_MSG_MAX_LEN);
+>  	relay_assert(relay, FIELD_GET(GUC_HXG_MSG_0_ORIGIN, msg[0]) == GUC_HXG_ORIGIN_HOST);
+> @@ -517,13 +522,15 @@ static int relay_send_to(struct xe_guc_relay *relay, u32 target,
+>  
+>  	switch (FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0])) {
+>  	case GUC_HXG_TYPE_REQUEST:
+> -		ret = relay_send_message_and_wait(relay, txn, buf, buf_size);
+> +		ret = relay_send_message_and_wait(relay, txn, buf, buf_size, sent);
+>  		break;
+>  	case GUC_HXG_TYPE_FAST_REQUEST:
+>  		relay_assert(relay, !GUC_HXG_TYPE_FAST_REQUEST);
+>  		fallthrough;
+>  	case GUC_HXG_TYPE_EVENT:
+>  		ret = relay_send_transaction(relay, txn);
+> +		if (sent && ret >= 0)
+> +			*sent = true;
+
+What happens if the first send succeeds (setting *sent = true), then the
+VF replies with GUC_HXG_TYPE_NO_RESPONSE_RETRY (txn->reply == -EAGAIN,
+meaning the VF did not process the request and asked us to resend), and
+after jumping back to resend: the second relay_send_transaction() fails?
+
+Wouldn't we jump to unlink and return an error with *sent still left as
+true from the first attempt, even though the VF never acted on the
+message? Maybe we should reset *sent = false right after the resend:
+label (and perhaps cover this in xe_guc_relay_test.c)?
 
 
-On 14-12-2026 17:04, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/xe: 7.5s CCS preempt timeout inflates RCS TDR and leaks
->   snapshots
-> --
->
-> commit b095fbc9015053b25abe663de7648324cdd54c7b
-> Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->
-> drm/xe: Add a Kconfig default preempt timeout for compute engines
->
-> This commit adds CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS (defaulting to 7.5s)
-> for the compute engine class, and for the render engine class on GTs
-> without CCS, and scales their default job_timeout_ms to match.
->
->> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
->> index 7f304b9fe0e1c..17c16edbcb48e 100644
->> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
->> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
-> [ ... ]
->> @@ -545,14 +546,26 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
->>  	hwe->engine_id = id;
->>  
->>  	hwe->eclass = &gt->eclass[hwe->class];
->> +	/* Without CCS, compute workloads run on RCS */
->> +	compute = hwe->class == XE_ENGINE_CLASS_COMPUTE ||
->> +		  (hwe->class == XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
->>  	if (!hwe->eclass->sched_props.job_timeout_ms) {
->> -		hwe->eclass->sched_props.job_timeout_ms = 5 * 1000;
->> +		/* A compute job may wait out another context's preempt timeout before running */
->> +		hwe->eclass->sched_props.job_timeout_ms =
->> +			compute ?
->> +			min_t(u32, XE_HW_ENGINE_JOB_TIMEOUT_MAX,
->> +			      max_t(u32, 5 * 1000,
->> +				    DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC) +
->> +				    XE_PREEMPT_TIMEOUT_MARGIN_MS)) :
->> +			5 * 1000;
->>  		hwe->eclass->sched_props.job_timeout_min = XE_HW_ENGINE_JOB_TIMEOUT_MIN;
->>  		hwe->eclass->sched_props.job_timeout_max = XE_HW_ENGINE_JOB_TIMEOUT_MAX;
->>  		hwe->eclass->sched_props.timeslice_us = 1 * 1000;
->>  		hwe->eclass->sched_props.timeslice_min = XE_HW_ENGINE_TIMESLICE_MIN;
->>  		hwe->eclass->sched_props.timeslice_max = XE_HW_ENGINE_TIMESLICE_MAX;
->> -		hwe->eclass->sched_props.preempt_timeout_us = XE_HW_ENGINE_PREEMPT_TIMEOUT;
->> +		hwe->eclass->sched_props.preempt_timeout_us =
->> +			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
->> +			XE_HW_ENGINE_PREEMPT_TIMEOUT;
->>  		hwe->eclass->sched_props.preempt_timeout_min = XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN;
->>  		hwe->eclass->sched_props.preempt_timeout_max = XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX;
-> [Severity: Medium]
-> Does raising the default CCS preempt_timeout_us to 7.5s while keeping RCS
-> job_timeout_ms at 5s leak devcoredump snapshots and inflate RCS hang
-> recovery on GTs with CCS engines?
->
-> Because job_held_off_by_preemption() unconditionally pulls CCS's
-> preempt_timeout_us into RCS TDR checks, an RCS job waiting on a CCS
-> preemption at 5s is now held off by default.  Before check_timeout()
-> rearms, guc_exec_queue_timedout_job() captures a snapshot:
->
-> drivers/gpu/drm/xe/xe_guc_submit.c:guc_exec_queue_timedout_job() {
-> 	...
-> 	if (!xe_device_is_in_reset(xe) && !exec_queue_killed(q) && !xe->devcoredump.captured &&
-> 	    !xe_guc_capture_get_matching_and_lock(q)) {
-> 		...
-> 		xe_engine_snapshot_capture_for_queue(q);
-> 	}
->
-> 	if (!skip_timeout_check && !check_timeout(q, job))
-> 		goto rearm;
-> 	...
-> }
->
-> If the held-off job then finishes cleanly, xe_devcoredump() never runs and
-> snapshot.hwe[id] and matched_node stay populated while captured stays
-> false.  A later TDR on another engine class overwrites snapshot.hwe[id]
-> with NULL without freeing it and overwrites matched_node, leaking both.
+>  		break;
+>  	default:
+>  		ret = -EINVAL;
+> @@ -554,7 +561,34 @@ int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target,
+>  {
+>  	relay_assert(relay, IS_SRIOV_PF(relay_to_xe(relay)));
+>  
+> -	return relay_send_to(relay, target, msg, len, buf, buf_size);
+> +	return relay_send_to(relay, target, msg, len, buf, buf_size, NULL);
+> +}
+> +
+> +/**
+> + * xe_guc_relay_send_to_vf_sent() - Send a message to the VF and track its dispatch.
+> + * @relay: the &xe_guc_relay which will send the message
+> + * @target: target VF number
+> + * @msg: request message to be sent
+> + * @len: length of the request message (in dwords, can't be 0)
+> + * @buf: placeholder for the response message
+> + * @buf_size: size of the response message placeholder (in dwords)
+> + * @sent: set to true once the message was handed over to the GuC
+> + *
+> + * Like xe_guc_relay_send_to_vf(), but also tells whether the VF may have
+> + * received the message, which the return value alone can't, since a failure
+> + * reply from the VF and a failure to send are both negative error codes.
+> + *
+> + * This function can only be used by the driver running in the SR-IOV PF mode.
+> + *
+> + * Return: Non-negative response length (in dwords) or
+> + *         a negative error code on failure.
+> + */
+> +int xe_guc_relay_send_to_vf_sent(struct xe_guc_relay *relay, u32 target,
+> +				 const u32 *msg, u32 len, u32 *buf, u32 buf_size, bool *sent)
+> +{
+> +	relay_assert(relay, IS_SRIOV_PF(relay_to_xe(relay)));
+> +
+> +	return relay_send_to(relay, target, msg, len, buf, buf_size, sent);
+>  }
+>  #endif
+>  
+> @@ -576,7 +610,7 @@ int xe_guc_relay_send_to_pf(struct xe_guc_relay *relay,
+>  {
+>  	relay_assert(relay, IS_SRIOV_VF(relay_to_xe(relay)));
+>  
+> -	return relay_send_to(relay, PFID, msg, len, buf, buf_size);
+> +	return relay_send_to(relay, PFID, msg, len, buf, buf_size, NULL);
+>  }
+>  
+>  static int relay_handle_reply(struct xe_guc_relay *relay, u32 origin,
+> diff --git a/drivers/gpu/drm/xe/xe_guc_relay.h b/drivers/gpu/drm/xe/xe_guc_relay.h
+> index 385429aa188a..05ebd3e30e23 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_relay.h
+> +++ b/drivers/gpu/drm/xe/xe_guc_relay.h
+> @@ -21,6 +21,8 @@ int xe_guc_relay_process_guc2vf(struct xe_guc_relay *relay, const u32 *msg, u32
+>  #ifdef CONFIG_PCI_IOV
+>  int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target,
+>  			    const u32 *msg, u32 len, u32 *buf, u32 buf_size);
+> +int xe_guc_relay_send_to_vf_sent(struct xe_guc_relay *relay, u32 target,
+> +				 const u32 *msg, u32 len, u32 *buf, u32 buf_size, bool *sent);
 
 
-b6f68cd253fe ("drm/xe/guc: Skip unallocated LRCs in exec queue snapshot")
-should handle it.
+Please add a matching stub for xe_guc_relay_send_to_vf_sent() in the
+#else block below (setting *sent = false if non-NULL and returning
+-ENODEV).
 
+Thanks,
+Piotr
 
+>  int xe_guc_relay_process_guc2pf(struct xe_guc_relay *relay, const u32 *msg, u32 len);
+>  #else
+>  static inline int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target,
+> -- 
+> 2.52.0
+> 
 
-
->
-> On SR-IOV VFs, a hung non-context-switching RCS shader also sees recovery
-> grow from 10s to 15s: check_timeout() clears job->held_off_since at 5s
-> when sample_timestamp is U64_MAX, so at 10s job_held_off_by_preemption()
-> credits only 5s against the 7.5s timeout and rearms for a third cycle.
->
-> Unstarted RCS hang recovery also doubles from 5s to 10s even with no CCS
-> activity, and neither Kconfig.profile nor the commit message mentions
-> that DRM_XE_PREEMPT_TIMEOUT_CCS affects RCS TDR on GTs with CCS engines.
-
-The RCS and VF latency increase is the same tradeoff discussed in the
-previous review: it only applies to jobs that never start or a hung
-context on a VF, and it is bounded by one extra job timeout step.
-
->
-
+-- 
