@@ -2,59 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48DA606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0B6606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 16:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMm9/yFt
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kDo8hvGv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8D72010FB88;
-	Tue, 22 Dec 2026 16:50:31 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 51C3410FB88
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 16:50:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797958223; x=1829494223;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=R84B7LZKsi1F2z0sKlQ4ADiDl+nexWbteMh3CbISgyQ=;
- b=FMm9/yFtpJuSvOUIU6Brp81V2Ft10TZi4ANgukKPzmPi6UDDLZz6qYq7
- 3/qv2pkfccckLzVvQtddsC2NTdZZk3cVpZDHru0gj5hFwH5NhCXd9Mo3u
- KgF9+Qvu2cTZLtr7FW890+yMFKHAkUtzJoqCej1RVFqCpEFKZBwWQXUSq
- TpyQtAQbv2PysqleMRtd+RO4LTZRcy4q1Dkdp6tJjcterym7XeRJOinW2
- uneZjaJ+mpR/cJ5I4Rvk03zTFnh7CfzZj1arQw4uY/gZXlSbibF0vyaCX
- BehXzEBenH/Ri69/Vr20zcxW/LV3oBvBrsF4WHKb5rvl7LiiDgVNlEK7o w==;
-X-CSE-ConnectionGUID: hkHOAcD2Q+uvMKQ4oNSJOw==
-X-CSE-MsgGUID: II2KyXPgQ8C/tcedI8t06g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7007316"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7007316"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 08:50:22 -0800
-X-CSE-ConnectionGUID: zRMnXDmrRr624gLzdiy8NQ==
-X-CSE-MsgGUID: lSHxEMTBQpGxjqmXrJ08FA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20810300"
-Received: from hghimira.iind.intel.com ([10.190.239.34])
- by fmviesa011.fm.intel.com with ESMTP; 22 Dec 2026 08:50:20 -0800
-From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Subject: [PATCH v6 7/8] drm/xe: Add a Kconfig default preempt timeout for
- compute engines
-Date: Tue, 22 Dec 2026 22:25:26 +0530
-Message-ID: <20261222165518.2200388-17-himal.prasad.ghimiray@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
-References: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23B0C10EA27;
+	Tue, 22 Dec 2026 16:58:02 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E3A910ED67
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 16:57:55 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id D04F9C072B7;
+ Tue, 22 Dec 2026 16:57:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 60979602E5;
+ Tue, 22 Dec 2026 16:57:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id E6614103C1215; Tue, 22 Dec 2026 17:57:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797958668; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=M+dQwGFlfou7t9D3qv74O1QOnJXx3HsO7F5V00j9tps=;
+ b=kDo8hvGvPJH8qpKN+eBd/CHIflLIiMCXDci4B7vEFw6+yMZEPVKBzHPJCz/uOjnyspRDES
+ cNv7bArIabm8nTLWgROnTnBD8bt0IbrzAmjUZlrDG4wdr6fk3Q6rUox+Ox+kxhulXkiSxF
+ X4rYHRAtacDNutNqbgciL94CGDXjiH55Yr1evpEFCOMlHC4E2kroKMKMfdQ803c1259P4U
+ nqWc1OX6M/z4hh6TC40TtU9ils84NISGteFBG5eDzA7g3pqnjy9Gz1+q8yx9Fe5Yt7EvbQ
+ zzgPq12E4PkTujl8ZYXN3cmPS15SssYAjN+DqzCFtFaZtiSzCIeqxZnH7QLj4Q==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 01/10] drm/dp: Move max DPRX link rate helper out of
+ i915
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>, 
+ Manasi Navare <navaremanasi@google.com>, 
+ Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
+References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
+ <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
+Date: Tue, 22 Dec 2026 17:57:35 +0100
+Message-Id: <179795865565.362218.9987237846579725559.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,177 +69,103 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Compute contexts using thread-group preemption can only be preempted
-once the thread groups already dispatched complete, so preemption
-latency is the remaining run time of those thread groups. With the
-640ms default, well behaved compute work is reset whenever another
-context needs the engine. The preemption granularity is selected by
-userspace per context, so this is not specific to one platform.
+Hi Kory,
 
-Add DRM_XE_PREEMPT_TIMEOUT_CCS, defaulting to 7.5s as recommended by
-the compute side and matching i915's DRM_I915_PREEMPT_TIMEOUT_COMPUTE,
-and use it as the initial preempt timeout of the compute engine class
-on all platforms, and of the render engine class on GTs without CCS
-where compute work runs on RCS.
+> Move the drm_dprx_max_rate() helper from the i915 driver into the
+> generic DRM helpers. It returns the maximum DPRX link rate, either from
+> the DP tunnel capabilities when bandwidth allocation is enabled or from
+> the DPCD DP_MAX_LINK_RATE register.
+>
+> Keep the Intel eDP HBR2 limitation quirk handling in the driver.
+>
+> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+>
+> diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
+> index c22a62169920..b090769071a4 100644
+> --- a/drivers/gpu/drm/display/drm_dp_helper.c
+> +++ b/drivers/gpu/drm/display/drm_dp_helper.c
+> @@ -37,6 +37,7 @@
+>
+>  #include <drm/display/drm_dp_helper.h>
+>  #include <drm/display/drm_dp_mst_helper.h>
+> +#include <drm/display/drm_dp_tunnel.h>
 
-A compute job can sit unscheduled behind another context for up to
-that preempt timeout, so default the compute job timeout to the preempt
-timeout plus one second, but no less than 5s and no more than
-DRM_XE_JOB_TIMEOUT_MAX, to keep it from being reported as hung (8.5s
-with the defaults).
+Looks like this patch is making drm_dp_helper depend on drm_dp_tunnel in
+the code, but not in Kconfig. Did you try an allmodconfig build?
 
-On GTs with both RCS and CCS, GuC may run them one at a time, so this
-value also bounds how long the RCS TDR waits for a job that has not
-started before escalating to a GT reset.
+Also, there is already the reverse dependency in Kconfig:
 
-Both can still be changed at runtime through the sysfs
-preempt_timeout_us and job_timeout_ms knobs.
+  config DRM_DISPLAY_DP_TUNNEL
+          bool
+          select DRM_DISPLAY_DP_HELPER
 
-v2:
-- Also apply to RCS on GTs without CCS
-- Add Kconfig range for DRM_XE_PREEMPT_TIMEOUT_CCS (Sashiko)
-- Round up the derived job timeout using the margin define (Sashiko)
-- Update Kconfig help texts (Sashiko)
-- Use DIV_ROUND_UP_ULL() to avoid a 32-bit overflow (Sashiko)
-- Mention the 5s job timeout floor (Sashiko)
+So I think this patch would create a circular dependency, no?
 
-v3:
-- Split up the default job timeout computation (Matt Auld)
-- Document that this bounds the RCS TDR hold-off (Sashiko)
+>  #include <drm/drm_edid.h>
+>  #include <drm/drm_fixed.h>
+>  #include <drm/drm_print.h>
+> @@ -4912,3 +4913,13 @@ int drm_dp_max_dprx_data_rate(int max_link_rate, int max_lanes)
+>  				  1000000 * 8);
+>  }
+>  EXPORT_SYMBOL(drm_dp_max_dprx_data_rate);
+> +
+> +int drm_dprx_max_rate(const struct drm_dp_tunnel *tunnel,
+> +		      const u8 dpcd[DP_RECEIVER_CAP_SIZE])
+> +{
+> +	if (tunnel && drm_dp_tunnel_bw_alloc_is_enabled(tunnel))
+> +		return drm_dp_tunnel_max_dprx_rate(tunnel);
+> +	else
+> +		return drm_dp_bw_code_to_link_rate(dpcd[DP_MAX_LINK_RATE]);
+> +}
+> +EXPORT_SYMBOL_GPL(drm_dprx_max_rate);
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+> index ef164a797618..96379c18b8cd 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -159,28 +159,6 @@ int intel_dp_link_symbol_clock(int rate)
+>  	return DIV_ROUND_CLOSEST(rate * 10, intel_dp_link_symbol_size(rate));
+>  }
+>
+> -static int max_dprx_rate(struct intel_dp *intel_dp)
+> -{
+> -	struct intel_display *display = to_intel_display(intel_dp);
+> -	int max_rate;
+> -
+> -	if (intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
+> -		max_rate = drm_dp_tunnel_max_dprx_rate(intel_dp->tunnel);
+> -	else
+> -		max_rate = drm_dp_bw_code_to_link_rate(intel_dp->dpcd[DP_MAX_LINK_RATE]);
+> -
+> -	/*
+> -	 * Some platforms + eDP panels may not reliably support HBR3
+> -	 * due to signal integrity limitations, despite advertising it.
+> -	 * Cap the link rate to HBR2 to avoid unstable configurations for the
+> -	 * known machines.
+> -	 */
+> -	if (intel_dp_is_edp(intel_dp) && intel_has_quirk(display, QUIRK_EDP_LIMIT_RATE_HBR2))
+> -		max_rate = min(max_rate, 540000);
+> -
+> -	return max_rate;
+> -}
 
-Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
----
- drivers/gpu/drm/xe/Kconfig.profile | 26 +++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_hw_engine.c  | 28 ++++++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_hw_engine.h  |  5 +++++
- 3 files changed, 56 insertions(+), 3 deletions(-)
+It would be nice to split this in two: move the code to dp_helper with
+minimal changes to intel_dp.c, then inline max_dprx_rate() into the
+caller. This would make the diff more readable.
 
-diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
-index dd3985e502b8..3ccd4fbb73db 100644
---- a/drivers/gpu/drm/xe/Kconfig.profile
-+++ b/drivers/gpu/drm/xe/Kconfig.profile
-@@ -16,7 +16,8 @@ config DRM_XE_JOB_TIMEOUT_MIN
- 	  job_timeout_ms knob, regardless of privileges.
- 
- 	  Note: the job timeout default (5000 ms) is hardcoded in the driver
--	  and is not configurable here. Use the sysfs job_timeout_ms knob at
-+	  and is not configurable here, except for engine classes using
-+	  DRM_XE_PREEMPT_TIMEOUT_CCS. Use the sysfs job_timeout_ms knob at
- 	  runtime to change the engine-class default.
- config DRM_XE_TIMESLICE_MAX
- 	int "Hard upper limit for timeslice duration (us)"
-@@ -52,6 +53,29 @@ config DRM_XE_PREEMPT_TIMEOUT
- 
- 	  The range userspace may write via sysfs is bounded by
- 	  DRM_XE_PREEMPT_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MAX.
-+config DRM_XE_PREEMPT_TIMEOUT_CCS
-+	int "Default preempt timeout for compute engines (us, jiffy granularity)"
-+	default 7500000 # microseconds
-+	range DRM_XE_PREEMPT_TIMEOUT_MIN DRM_XE_PREEMPT_TIMEOUT_MAX
-+	help
-+	  Initial preemption timeout (in microseconds) for the compute engine
-+	  class, and for the render engine class on GTs without compute
-+	  engines, used instead of DRM_XE_PREEMPT_TIMEOUT.
-+
-+	  Compute contexts using thread-group preemption can only be
-+	  preempted once the dispatched thread groups complete, so a short
-+	  timeout resets well behaved compute work under concurrency.
-+
-+	  The default job timeout of these engine classes is this value plus
-+	  1s, but no less than 5000 ms and no more than DRM_XE_JOB_TIMEOUT_MAX.
-+
-+	  On GTs with both render and compute engines, GuC may run them one
-+	  at a time, so this value also bounds how long the render TDR waits
-+	  for a job that has not started before escalating to a GT reset.
-+
-+	  It can be changed at runtime via the sysfs preempt_timeout_us knob
-+	  and must be within DRM_XE_PREEMPT_TIMEOUT_MIN and
-+	  DRM_XE_PREEMPT_TIMEOUT_MAX.
- config DRM_XE_PREEMPT_TIMEOUT_MAX
- 	int "Hard upper limit for preempt timeout (us)"
- 	default 10000000 # microseconds
-diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
-index 7f304b9fe0e1..2056a5f1e354 100644
---- a/drivers/gpu/drm/xe/xe_hw_engine.c
-+++ b/drivers/gpu/drm/xe/xe_hw_engine.c
-@@ -516,6 +516,7 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
- 				 enum xe_hw_engine_id id)
- {
- 	const struct engine_info *info;
-+	bool compute;
- 
- 	if (WARN_ON(id >= ARRAY_SIZE(engine_infos) || !engine_infos[id].name))
- 		return;
-@@ -545,14 +546,35 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
- 	hwe->engine_id = id;
- 
- 	hwe->eclass = &gt->eclass[hwe->class];
-+	/* Without CCS, compute workloads run on RCS */
-+	compute = hwe->class == XE_ENGINE_CLASS_COMPUTE ||
-+		  (hwe->class == XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
- 	if (!hwe->eclass->sched_props.job_timeout_ms) {
--		hwe->eclass->sched_props.job_timeout_ms = 5 * 1000;
-+		u32 job_timeout_ms = 5 * 1000;
-+
-+		if (compute) {
-+			/*
-+			 * A compute job may wait out another context's preempt
-+			 * timeout before running.
-+			 */
-+			u32 preempt_ms = DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS,
-+							  USEC_PER_MSEC);
-+
-+			job_timeout_ms = max(job_timeout_ms,
-+					     preempt_ms + XE_PREEMPT_TIMEOUT_MARGIN_MS);
-+			job_timeout_ms = min_t(u32, job_timeout_ms,
-+					       XE_HW_ENGINE_JOB_TIMEOUT_MAX);
-+		}
-+
-+		hwe->eclass->sched_props.job_timeout_ms = job_timeout_ms;
- 		hwe->eclass->sched_props.job_timeout_min = XE_HW_ENGINE_JOB_TIMEOUT_MIN;
- 		hwe->eclass->sched_props.job_timeout_max = XE_HW_ENGINE_JOB_TIMEOUT_MAX;
- 		hwe->eclass->sched_props.timeslice_us = 1 * 1000;
- 		hwe->eclass->sched_props.timeslice_min = XE_HW_ENGINE_TIMESLICE_MIN;
- 		hwe->eclass->sched_props.timeslice_max = XE_HW_ENGINE_TIMESLICE_MAX;
--		hwe->eclass->sched_props.preempt_timeout_us = XE_HW_ENGINE_PREEMPT_TIMEOUT;
-+		hwe->eclass->sched_props.preempt_timeout_us =
-+			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
-+			XE_HW_ENGINE_PREEMPT_TIMEOUT;
- 		hwe->eclass->sched_props.preempt_timeout_min = XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN;
- 		hwe->eclass->sched_props.preempt_timeout_max = XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX;
- 
-@@ -1027,6 +1049,8 @@ int xe_hw_engines_init_early(struct xe_gt *gt)
- 
- 	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
- 	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
-+	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
-+	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
- 
- 	for (i = 0; i < ARRAY_SIZE(gt->hw_engines); i++)
- 		hw_engine_init_early(gt, &gt->hw_engines[i], i);
-diff --git a/drivers/gpu/drm/xe/xe_hw_engine.h b/drivers/gpu/drm/xe/xe_hw_engine.h
-index 33d787636654..b08194e08006 100644
---- a/drivers/gpu/drm/xe/xe_hw_engine.h
-+++ b/drivers/gpu/drm/xe/xe_hw_engine.h
-@@ -38,6 +38,11 @@ struct xe_exec_queue;
- #else
- #define XE_HW_ENGINE_PREEMPT_TIMEOUT (640 * 1000)
- #endif
-+#ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
-+#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
-+#else
-+#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS (7500 * 1000)
-+#endif
- /* Slack for GuC to reset a non-yielding context and run the waiting job before its TDR fires */
- #define XE_PREEMPT_TIMEOUT_MARGIN_MS 1000
- #ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_MIN
+Otherwise looks good.
+
+Luca
+
 -- 
-2.43.0
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
