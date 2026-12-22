@@ -2,58 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AAA6606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9E2606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 18:38:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RRIR8Fbt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUWwABU9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 250FA10FC1A;
-	Tue, 22 Dec 2026 18:32:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D90210FC0F;
- Tue, 22 Dec 2026 18:32:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964335; x=1829500335;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=qVaxWHniNzwY3/HD/scpFMkceaADV4QtqVpZAzyfpmY=;
- b=RRIR8Fbt+NzkA5EPPw0k8CMBs+vAFO+UHEJbqygIYXxpaEAIIw5f1Zef
- fW/rnAaGvS9sbWCFMlOXosNV9mt7nftXxW0ycE/ZZ6KdPFRV02Jee+Xj7
- Zqdmu76Vt/opiSTTcuLxhd/G3FCwqDNAiyMDaFAi68vfK4XAz40fL3bfY
- AeMT5pwHRvh0EGoYdByZm7hZ8AT2orqwMIYrWRn9kVX15YzBnzFdefSb7
- 8mlVxqqWHQn/z/pkUICMDi9QstTT8u5D/EhX4Y6ftO48jHjjDBRIX5exz
- DBsIdUv0pPG1SNRVAtSZ+MVkCsuhn5FJh8Uv0x78vDXGlyexyTYd3gYz8 g==;
-X-CSE-ConnectionGUID: fY7oq/4+SZCULR3xgN1YcQ==
-X-CSE-MsgGUID: MmJQT/gPRRSzhCfZlI06uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041211"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041211"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:32:14 -0800
-X-CSE-ConnectionGUID: s5SyXz3vQ2GPCkh3rbxEfg==
-X-CSE-MsgGUID: XICXCRYXSZO8uwGp8xDv7A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244217"
-Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:32:12 -0800
-From: Animesh Manna <animesh.manna@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
- Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 20/20] drm/i915/dp: Enable AS SDP for DP Panel Replay with
- AUX-less ALPM
-Date: Wed, 23 Dec 2026 00:00:26 +0530
-Message-ID: <20261222183110.3466923-21-animesh.manna@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 368B410EE38;
+	Tue, 22 Dec 2026 18:38:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A3CA610E405;
+ Tue, 22 Dec 2026 18:38:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B47ED60CC4;
+ Tue, 22 Dec 2026 18:38:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E4911F000D9;
+ Tue, 22 Dec 2026 18:38:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797964712;
+ bh=wg4xaTqsCeFslz8tU3SIBEWhzoci3NT89Hg7YpisPrc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=iUWwABU9Ux31ivA2ksw94r00nD9wViuo6tt03AViqXwDG7F+VegFAXU/dy/gwy2HQ
+ sDTyPmSAyz5Jqhkpzerwu1jEduF0eb2PBonKsvsz1jndqYASQlz010XoHkbnqAOC84
+ e8WH95EvtTx65LBR4xcbtzyzYsP0jT74+mymTWV7sjNF2VuSmNDfGc03pmq9Y95i4W
+ hcg09KG1eq3wU1nOTSGjKX3KSPd8l3HlCnz/990t8a5k5st6mTSN3OvostyKX8b0Tj
+ vrm6j+G2B+9ILFqaWrAjIWHw9F2dsHjsMhllztTsprMXkK6WvZTIVNF8ARmIOGwwF7
+ xGqHN2jHy1pKQ==
+Message-ID: <sashiko-outbox-284819@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 08/20] drm/i915/alpm: Refactor Auxless wake time
+ calculation
+To: "Animesh Manna" <animesh.manna@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222183110.3466923-9-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
+ <20261222183110.3466923-9-animesh.manna@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 18:38:31 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,94 +50,86 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AS SDP for Panel Replay with AUX-less ALPM and the related
-DP_FIXED_VTOTAL_AS_SDP_EN_IN_PR_ACTIVE setting are limited to eDP by
-intel_psr_needs_alpm_aux_less(). DP Panel Replay can now use AUX-less
-ALPM as well, so base these on the ALPM state instead.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/i915/alpm: get_establishment_period() drops 2x tCDS
+  multiplier
+--
 
-has_alpm is decided only in the late compute config, after AS SDP has
-been computed. Use alpm_state.aux_less_possible to decide whether AS
-SDP is needed, and has_alpm for the link training DPCD setting, which
-happens with the final state.
+commit 83d300396db5d81c90e614c3e7357f89d8df9b49
+Author: Animesh Manna <animesh.manna@intel.com>
 
-intel_psr_needs_alpm_aux_less() is now used only within intel_psr.c,
-so make it static.
+drm/i915/alpm: Refactor Auxless wake time calculation
 
-Cc: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Animesh Manna <animesh.manna@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
----
- drivers/gpu/drm/i915/display/intel_dp.c               | 4 +++-
- drivers/gpu/drm/i915/display/intel_dp_link_training.c | 2 +-
- drivers/gpu/drm/i915/display/intel_psr.c              | 4 ++--
- drivers/gpu/drm/i915/display/intel_psr.h              | 2 --
- 4 files changed, 6 insertions(+), 6 deletions(-)
+This commit splits the AUX-less wake time calculation in
+_lnl_compute_aux_less_wake_time() into get_tphy2_p2_to_p0() and
+get_establishment_period() helpers in preparation for Xe3p changes.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 449faa7a65ec..2de9723ef8de 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -3318,7 +3318,9 @@ static bool intel_dp_needs_as_sdp(struct intel_dp *intel_dp,
- 	if (drm_dp_is_branch(intel_dp->dpcd))
- 		return false;
- 
--	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state) &&
-+	/* has_alpm is not final yet, so check if AUX-less ALPM is possible */
-+	if (crtc_state->has_panel_replay &&
-+	    crtc_state->alpm_state.aux_less_possible &&
- 	    !intel_psr_pr_async_video_timing_supported(intel_dp))
- 		return true;
- 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 88ef55459b59..bc792fd2e600 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -1132,7 +1132,7 @@ static bool
- intel_dp_pr_with_as_sdp_enabled(struct intel_dp *intel_dp,
- 				const struct intel_crtc_state *crtc_state)
- {
--	return intel_psr_needs_alpm_aux_less(intel_dp, crtc_state) &&
-+	return crtc_state->has_panel_replay && crtc_state->has_alpm &&
- 		(crtc_state->infoframes.enable &
- 		 intel_hdmi_infoframe_enable(DP_SDP_ADAPTIVE_SYNC));
- }
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 4fab25e8ddd3..bdc85fd71584 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -4737,8 +4737,8 @@ bool intel_psr_needs_alpm(struct intel_dp *intel_dp, const struct intel_crtc_sta
- 					   wake_lines);
- }
- 
--bool intel_psr_needs_alpm_aux_less(struct intel_dp *intel_dp,
--				   const struct intel_crtc_state *crtc_state)
-+static bool intel_psr_needs_alpm_aux_less(struct intel_dp *intel_dp,
-+					  const struct intel_crtc_state *crtc_state)
- {
- 	return intel_dp_is_edp(intel_dp) && crtc_state->has_panel_replay;
- }
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.h b/drivers/gpu/drm/i915/display/intel_psr.h
-index d545fdaa0de7..0489306a061c 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.h
-+++ b/drivers/gpu/drm/i915/display/intel_psr.h
-@@ -80,8 +80,6 @@ int intel_psr_min_set_context_latency(const struct intel_crtc_state *crtc_state)
- void intel_psr_connector_debugfs_add(struct intel_connector *connector);
- void intel_psr_debugfs_register(struct intel_display *display);
- bool intel_psr_needs_alpm(struct intel_dp *intel_dp, const struct intel_crtc_state *crtc_state);
--bool intel_psr_needs_alpm_aux_less(struct intel_dp *intel_dp,
--				   const struct intel_crtc_state *crtc_state);
- void intel_psr_compute_config_late(struct intel_dp *intel_dp,
- 				   struct intel_crtc_state *crtc_state);
- int intel_psr_min_guardband(struct intel_crtc_state *crtc_state);
--- 
-2.43.0
+> diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/=
+i915/display/intel_alpm.c
+> index 9dbd6d9bd6150..300ea34b3a01f 100644
+> --- a/drivers/gpu/drm/i915/display/intel_alpm.c
+> +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
+> @@ -110,6 +110,25 @@ static int get_lfps_half_cycle_clocks(const struct i=
+ntel_crtc_state *crtc_state)
+>  		1000 / (2 * LFPS_CYCLE_COUNT);
+>  }
+> =20
+> +static int get_tphy2_p2_to_p0(const struct intel_crtc_state *crtc_state)
+> +{
+> +	return 12 * 1000;
+> +}
+> +
+> +static int get_establishment_period(const struct intel_crtc_state *crtc_=
+state)
+> +{
+> +	int t1 =3D 50 * 1000;
+> +	int tps4 =3D 252;
+> +	/* port_clock is link rate in 10kbit/s units */
+> +	int tml_phy_lock =3D 1000 * 1000 * tps4 / crtc_state->port_clock;
+> +	int num_ml_phy_lock, tcds;
+> +
+> +	num_ml_phy_lock =3D 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
+> +	tcds =3D num_ml_phy_lock * tml_phy_lock;
+> +
+> +	return SILENCE_PERIOD_TIME + t1 + tcds;
+> +}
+> +
+>  /*
+>   * AUX-Less Wake Time =3D CEILING( ((PHY P2 to P0) + tLFPS_Period, Max+
+>   * tSilence, Max+ tPHY Establishment + tCDS) / tline)
+> @@ -131,17 +150,11 @@ static int get_lfps_half_cycle_clocks(const struct =
+intel_crtc_state *crtc_state)
+>   */
+>  static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state=
+ *crtc_state)
+>  {
+> -	int tphy2_p2_to_p0 =3D 12 * 1000;
+> -	int t1 =3D 50 * 1000;
+> -	int tps4 =3D 252;
+> -	/* port_clock is link rate in 10kbit/s units */
+> -	int tml_phy_lock =3D 1000 * 1000 * tps4 / crtc_state->port_clock;
+> -	int num_ml_phy_lock =3D 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
+> -	int t2 =3D num_ml_phy_lock * tml_phy_lock;
+> -	int tcds =3D 2 * t2;
 
+[Severity: High]
+Does get_establishment_period() accidentally drop the 2x multiplier on
+tcds?
+
+This reverts commit 0f1447018365 ("drm/i915/alpm: Fix tCDS multiplier in
+AUX-less wake time"), underestimating aux_less_wake_lines programmed into
+ALPM_CTL by lnl_alpm_configure() and risking Panel Replay flickering.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222183110.3466=
+923-1-animesh.manna@intel.com?part=3D8
