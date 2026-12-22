@@ -2,145 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF15F606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 14:19:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B2D606A31A
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 14:26:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jmio9dxP
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ACjWecnB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7671710E4C0;
-	Tue, 22 Dec 2026 14:19:32 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A9A510E4C0
- for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 14:19:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7628D10EFF3;
+	Tue, 22 Dec 2026 14:26:21 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C028210FB15
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 14:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797949167; x=1829485167;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=DUCtDS9/0O47ynzitjJ2l+jJR8u6pw+egS5t5aRlUIU=;
- b=Jmio9dxPKQpdzlSay93c40DY4eSmDbQtTxSZBN5MLwsaTzsukY9QmN+b
- 0npDtbojDGbIkDBgaaegblSDhJ5+d3x3TcVnfwXp1771uBtxnhViS55jT
- 45ZEyZDQamWvOT8ign2ltzmnRSxQZBhxdkUov61uArE2OrgH+8CT6wF0u
- 8smRsafiIo5T0akP6iI/zy36Dp7+m19HpGvS1h/DhH6xaccpStvjJeyxj
- ZHZMi0lkddKsmTA+W2FG1VTbqWfDQYbt+Dlsk1mraiJi8bhKIKeIUCICF
- elMGM94Wbe0ZPNYpD5BD7Y/FMtTHUHakZTJLTbtcQdVH6f1wSFwBhcwwd A==;
-X-CSE-ConnectionGUID: VwVhwdtcRciLKSHaD7s7kw==
-X-CSE-MsgGUID: Eb3XiNI3SySKAjUUS2ibTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7073792"
+ t=1797949575; x=1829485575;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=ZeJFPoCDc4aVcFssvgfTIEyKX85MBYuAVEanMttsG28=;
+ b=ACjWecnBiQQWkkFTBXKpfGis1HVTMFiKOElTtf7mzaACw8tCC+LJkfqF
+ haaKQUTjpZDGpDpqJVsxWSEDa/XwGf4mgqSJwm2P88rp4vx5XPGuDEqG7
+ IwrqeNKKqzAYMNk1WQb91Q12kRTq22MstTSLjjeDBtr1qFTZGSMx1Udw0
+ cNWNtGTZxI7i7Iw92sO4F74XbEtrsvf2Nr3ncZwqmAtAp7Svpuq3Gen1f
+ CnLoinwFi2Ti23zVmwhpF0FOzPwEXDZPfsZqF2xohq3CUN4DSgz9XCUyL
+ d3aCT4B8Dgy78SJnO2jVJuipXHi/dCH4bWMZC6f+r7iWhOuwCSV8y/A7O g==;
+X-CSE-ConnectionGUID: KMmq7PrORoqGQ6DcqhCEng==
+X-CSE-MsgGUID: 7FPPtsx4QdWH+0zaNVQFuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6945031"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7073792"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 06:19:27 -0800
-X-CSE-ConnectionGUID: b6xPpzZfS2iuSYQA2+QDWA==
-X-CSE-MsgGUID: Iapn3OKHSZm+YJ0cA2xs7Q==
+   d="scan'208";a="6945031"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 06:26:14 -0800
+X-CSE-ConnectionGUID: iViJ4TRyQcSWBC+J3v6QWA==
+X-CSE-MsgGUID: 1dWtDth8R/a43VQl+6bDtg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20708269"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 06:19:26 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 06:19:25 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 06:19:25 -0800
-Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.64) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 06:19:25 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZN7b20hy2rWo7T8aLkDdQjd4uvTsYnrqcTtRbHbudCGTA3cS9HEE2c/ewZPTE/6gDF0seEplD9OfB9TXJKge8Fih4XZrPSULv0gF+seJqlevUyPVW9hxtmZ++E1K5AS9FssrZu5xFocNye/5JNhlV3aJgZib/7ndgy4X5A6o4IVz/tbgvTaQL5gGUwEYsgfj4p3RKX3PwAIqzVE+5qSjD0kw3iKs1fvPZBByhXSX1eE6SnJHi7MOyZTvlh+rkI9lKsq37Rliy34KP1Lf0CtHFfeYLdI0/aiAfDYPRmoNmNfgycfUQzHijX9g6Z+Os7qdhyVuzvpotNXu3qlsi3K5Kg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DUCtDS9/0O47ynzitjJ2l+jJR8u6pw+egS5t5aRlUIU=;
- b=TXc1VGHl7Oyq2b/KMgoDMK4xEoKx4R/o5bYp6soYHli9PA3j2fJbRA1WilKjfZWmBMxKAQj26tefexVxPtZZvf7Y6Mbn248l5S1BK7Y6A0EqIMVHIs3x948RstozTi/ydVS2vCjh7zgQoQpf1G9oCwhtw2i2WP/dIXcvODg+ficU5coVyfvpQocqWl7P7VTTnkORbeiptSju6gQBYHAs9/WgoG0G99BjpMyRdYIGj60j/V9hs4s7MBUvxc3CZ1Zk4AXxSxLmG+v+SxhefI7KZWrA3LYk8y1XjMvAIXJmj5zzAg8HDu3ofO6LVZtKGErAKnAfaEN5QGcVpLPD5ClEVw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB5095.namprd11.prod.outlook.com (2603:10b6:510:3b::14)
- by DS0PR11MB9502.namprd11.prod.outlook.com (2603:10b6:8:295::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 14:19:18 +0000
-Received: from PH0PR11MB5095.namprd11.prod.outlook.com
- ([fe80::770b:7229:68c0:5ded]) by PH0PR11MB5095.namprd11.prod.outlook.com
- ([fe80::770b:7229:68c0:5ded%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 14:19:18 +0000
-From: Gustavo Sousa <gustavo.sousa@intel.com>
-To: <intel-xe@lists.freedesktop.org>
-CC: Matt Roper <matthew.d.roper@intel.com>
-Subject: Re: [PATCH v2] drm/xe/xe3p: Interpret resource copy fuse as mask of
- sub-copies
-In-Reply-To: <20261221-xe3p-res-copy-fuse-subcopy-v2-1-37959a03188f@intel.com>
-References: <20261221-xe3p-res-copy-fuse-subcopy-v2-1-37959a03188f@intel.com>
-Date: Tue, 22 Dec 2026 11:19:14 -0300
-Message-ID: <87sdzppfdp.fsf@intel.com>
-Content-Type: text/plain
-X-ClientProxiedBy: BY3PR05CA0012.namprd05.prod.outlook.com
- (2603:10b6:a03:254::17) To PH0PR11MB5095.namprd11.prod.outlook.com
- (2603:10b6:510:3b::14)
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="18943367"
+Received: from amilburn-desk.amilburn-desk (HELO [10.245.244.51])
+ ([10.245.244.51])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 06:26:14 -0800
+Message-ID: <9ff1ac56-1e31-47cb-9d92-2792043dd464@intel.com>
+Date: Tue, 22 Dec 2026 14:26:11 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB5095:EE_|DS0PR11MB9502:EE_
-X-MS-Office365-Filtering-Correlation-Id: 019264b2-b31a-465b-ca26-08df603690e1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|366016|1800799024|18002099003|22082099003|10067099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261026121527099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: wkw0eKsHckij2RQYhF9qVbrRGQlE/RsC2XHoX2TWMZ7xsU3SeV/AH1EFtWLyXb3yRIGbVhOQ8kn32lHHjs+ucRbW/NJByOXseiguhsnTdf/+pbU2Z9/EfF5YnWNnQfGK6Q/vCjwNuYvwQwxsAEvktI8CHEcXZ83F2BB+6RJ/jg7KNxkhcgvpWPgasPxtquM+v5pXR3pOuCjAI7ZFu5UYBrITK2fLdhzthnQE7HFjlQ+ZJthUMGgVema/6FAls+sfY8lpR/1ollhHWInMRYcqchXIMaEmQxlP2+5fNOM7z4z1412C45w8BcFDVgNuUyVohQ/Fc9V/LSITiio5PhjoZWnrqtfuUZFNjw7Q3xq2pDtS6wu3RtZilIQkwrMLtygRIofLmK43k7mgYO+W97GzdDsgNKMrZZTOP8Wgd1l1lr/T+fjxla1bcqcF4M6+yQMLUFtzZiXuEUMCm2gnj9M4Zyj5JKfYbRcHRxHZl5KIk/lo+QsqRAOiZ26FoN+O95TAQQCE9Ub0DfmLGRyqsBpNogbPVnw2TGRt7/qfu9mtLPH49DJcZO1LVAL/KoEIkgMieWwDiYcFs0mgzKda1zv57dPtRzVRP8qrUo3M1X1p8iYFykfti4SPmfwv6l89O4FL
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR11MB5095.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026121527099003)(56012099006)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ypN+0qVr0muWfc6i5l+tIm2XW2uYh8ocdZFnA8yArdm5RNqM2m3UuHKiSwcv?=
- =?us-ascii?Q?Ra0juF2+m8x7LrEKChYYNNvSiGUeGRiRraXoTcv5XxyS2nWiBY65IoC+zJ8z?=
- =?us-ascii?Q?SYzdpKhzGCZ3zCprOUp5BX44qn7V1MeH8cM0G14y8e1ZDcOgIaf2amfuUACM?=
- =?us-ascii?Q?kp+SQmFJFplQSUPFFSrR5xUvMgtYS5cSgkKbUJ+Ww84Hum0UmkORtGsQ2WIa?=
- =?us-ascii?Q?M6gVnKwXXnkHubQ80mNYunYTEfyT/meRdPcpyzMGe49ZFDJqnPMoTAGG+sOt?=
- =?us-ascii?Q?N0BWip55Q1Aotxn4PXkFMI3EfNWpkng0KAN0vdw+FSjXuUPz4uBFIYyNfICE?=
- =?us-ascii?Q?QDCdbKDpeUAd90BqtCnZ/nXMCpC8fGiN53GlScywsCsR7kRRUU3+PFESLho1?=
- =?us-ascii?Q?cJ4O8Nw5dyuVs83X7aqf0KwvKHieyxXWZKcWfJv1TjsM1daDPRCuRHyiGcXV?=
- =?us-ascii?Q?jOnfkO/UheRk6h02+q/zeRJaxLIFrscacBmQCo1AfVuX8WBeQoFCW4H3UbY+?=
- =?us-ascii?Q?P6hfEGFQad622+RvbPJjzHmJNM3yXhruEl+QKpqepE82AOejK/+DnWYw0Ti9?=
- =?us-ascii?Q?EjON6ThBnQXFQrg4WXZ8Gc4eZzc1GesTau0bFYjwr4jmtrzyGG55CK6kcHzH?=
- =?us-ascii?Q?c96wotXPyL2vwBlx9ldDXpTawlK9qbdrEKde/2p6MwQ7PeXQSFbE73FCNseS?=
- =?us-ascii?Q?jCpZlr4P+HsroGf5Ejr+40ye4xn7kv73jmg3IZCcGPEa7H8+rwyz1J4MoJqu?=
- =?us-ascii?Q?OaLFvi9GM9eG+SMTBAmFTxeZCUcqzZp04GI4Xu2hZAYJBabBThuQ+OXeVGQO?=
- =?us-ascii?Q?43dSZSV8f4SOIlXrGZyg5DPEEoK+81s00bCQjY47qtHLNQ3Jg2494fhlP1b2?=
- =?us-ascii?Q?aPvDWLAU+7rauel2r8C0Xta9CHDxz16LlHIDQoO1xTxb68XeF2awyK1JayBF?=
- =?us-ascii?Q?JncVBN/AcR9OyB9WHM+hGBePGxDhntA4aBpM+gniUt+bAM9N9Q5mP5qPEA/C?=
- =?us-ascii?Q?40gSlDjDIWPzQjuBsxSWXWjgoZZcDO8UnTa8Q43xm8N4aTsXOidUFsHi/nID?=
- =?us-ascii?Q?kkBcZ2AKPrTa9aXPUqD896RG5zQ/ZAeJM4asKU2cUfLoCD4uwhOsv0D31fCJ?=
- =?us-ascii?Q?dyLQppSBSfKAcqFkMrmFjQ7NF60WWvyhoDsiFkD+TBCogEKHp9tJigBe1Bb1?=
- =?us-ascii?Q?obHdi+X4Xdh4sqN5TS36sO7+doQCxQny0zqePPSZdOmislovsbVNFDHguv9u?=
- =?us-ascii?Q?uRM40haKVyUSWSYO0bex8CJHkRN7jlcQZxvbyKNEogOrdvuwvIqCgrmuutfM?=
- =?us-ascii?Q?YQgMrpZp+OE5wYgbSHwqW2kqHxxaZAL2NAI8gzKUvr8BjJ4MLX/OpmVJ40o+?=
- =?us-ascii?Q?vvpGMLtG+dMbr2JkFUBB9c09TCS6llvOG7TV6Y3ZOsunsbR4c/6wU0PVdwIZ?=
- =?us-ascii?Q?uCcTZ23TB5MtQM1eX9L3vemxjKSuKp4wK0EyWFNrqnYQOaVZPHMZvVgoES0a?=
- =?us-ascii?Q?dJwg1Ybn9rM5+chzpAT52TdoBh73iR6OHLUW7SD9+vENoa54rgIz5JuZf7Gi?=
- =?us-ascii?Q?wMTzTO4G+h4aj0cxYWowRhlEtkIXitnUHeERlgSAOZVP5DLx0eJ2hJQsZMpv?=
- =?us-ascii?Q?EHMTONFH0S85v4yZXtjly9WSGHcEl+eTjZKKV0Cz40WHMjEzeszmFrJcXtOc?=
- =?us-ascii?Q?9sRuiYx3670bX/qC3Sts1yxvBlJp5CaVM0BPRI3Ww0JLn5Io2nb7OZl/V25X?=
- =?us-ascii?Q?DSaMTxi3DA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Hfm/IFUqP0RrVXGi5fQe/7/6NMePe7B3AY6uy8JatKb+BRUzSOsbv+4xbGJTOY0JYtvxUxn8qi12aK+NpW9NtTcVamNVdYIW9tRkNa5rflRQkjf7quokIvMj/4D6fq7nNyVmzQbf7JtW3lgfiAFFtbrDeaifiGCqCDNcGHyxH8IuYgc3zf9c97jUNB+lYq2vRE4IyUe74l4zkuht3t+J3cuwEF2hap21dCs7uGPA/PFbn89l9gSGxmasqZ/G/eO24lyFwPsUa4cNx0UAObiVZighXWJ1u1b5C5C7j7JRZOBnnMU2vZxffjais+iyeC12rRpUFKV4DkbTXNp//MRndA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 019264b2-b31a-465b-ca26-08df603690e1
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5095.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:19:18.6537 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: L3wCARv6erlvWmPwG3dWljQ/05lM1xfHKiOMBTLgv8gfQNuxH9SNQv63aq/DTDSN44kjLCH38IX933ZSfjfWMA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB9502
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 6/8] drm/xe/vram: Allow splitting a region into pools
+To: =?UTF-8?Q?Pi=C3=B3rkowski=2C_Piotr?= <piotr.piorkowski@intel.com>,
+ intel-xe@lists.freedesktop.org
+Cc: Matthew Brost <matthew.brost@intel.com>
+References: <20261208120838.1094716-1-piotr.piorkowski@intel.com>
+ <20261208120838.1094716-7-piotr.piorkowski@intel.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261208120838.1094716-7-piotr.piorkowski@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -151,65 +66,288 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gustavo Sousa <gustavo.sousa@intel.com> writes:
+On 08/12/2026 12:08, Piórkowski, Piotr wrote:
+> From: Piotr Piórkowski <piotr.piorkowski@intel.com>
+> 
+> Add xe_ttm_vram_mgr_add_zone() and xe_vram_pool_create() to carve a
+> dedicated zone out of a tile VRAM region before its manager is
+> initialized. zones[0], and with it the general pool, is shrunk by the
+> same size, and the manager later creates a separate buddy allocator for
+> the new zone.
+> 
+> Buddy offsets are zone relative, so the general pool can only use 1G
+> pages if its zone starts at a 1G aligned offset. Carve the new zone out
+> of the top of the region, so the general pool keeps starting at 0.
+> 
+> The BAR maps a region from its bottom, so on small BAR only the bottom
+> is CPU visible. A zone is a single range, so only one zone can span both
+> the CPU visible and the non-visible part. Keep that zone the general
+> one: on small BAR, carve the new zone out of the bottom of the region,
+> it has to fit in the CPU visible range and leave some of it to the
+> general pool. Kernel allocations need CPU access, so this keeps a kernel
+> pool CPU visible, at the cost of 1G pages in the general pool.
 
-> There was a Bspec update to the RESOURCE_COPY_ENABLE register noting
-> that the fuse value is a bitmask of sub-copies.  Reflect that update
-> in our driver by updating read_rescopy_fuses() treat any non-zero
-> value as an indication that the resource copy is present.
->
-> Bspec: 74623
-> Fixes: dd7707871f1e ("drm/xe/xe3p: Read resource copy presence from fuse register")
-> Reviewed-by: Matt Roper <matthew.d.roper@intel.com>
-> Signed-off-by: Gustavo Sousa <gustavo.sousa@intel.com>
+I have some early local WIP patches to try to teach GPU buddy a non-zero 
+offset (gpu_buddy_init_offset), which I think would help here. Plus I 
+think maybe leads to other cleanup/simplification.
 
-Pushed to drm-xe-next. Thanks Matt for the review.
+> 
+> The general pool always exists, so only a kernel pool can be created.
+> 
+> The new pool is not used until the caller publishes it in the tile,
+> e.g. in tile->mem.kernel_vram. Nothing calls xe_vram_pool_create() yet,
+> a follow-up change will use it to reserve kernel-only VRAM.
+> 
+> v5:
+>   - Do the split in the VRAM manager zones, the pool only points to the
+>     new zone (Matthew Auld).
+>   - Reword commit message (Matthew Auld).
+>   - Log the new pool with xe_log_info() like the rest of the VRAM setup.
+>   - Keep only the general pool across the end of the CPU visible range,
+>     a new zone has to fit below it.
+>   - Only allow creating a kernel pool.
+> 
+> v6:
+>   - Carve the new zone out of the top of the region, unless on small BAR,
+>     so the general pool keeps 1G pages (Sashiko).
+> 
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Matthew Brost <matthew.brost@intel.com>
+> Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
---
-Gustavo Sousa
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 
 > ---
-> Changes in v2:
-> - Rebase onto latest drm-tip.
-> - Link to v1: https://patch.msgid.link/20261109-xe3p-res-copy-fuse-subcopy-v1-1-b00100deb1ff@intel.com
-> ---
->  drivers/gpu/drm/xe/xe_hw_engine.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
-> index 959661ecb1a2..83bf5b649825 100644
-> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
-> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
-> @@ -891,12 +891,12 @@ static u32 read_rescopy_fuses(struct xe_gt *gt)
->  				 xe_mmio_read32(&gt->mmio, RESOURCE_COPY_ENABLE));
->  
->  	/*
-> -	 * Although the register field is 16-bits wide, we don't expect to ever
-> -	 * see more than one resource copy engine (BCS0 in bit 0) enabled.
-> +	 * There is only one resource copy and each bit in the mask
-> +	 * represents a sub-copy.  We detect the presence of the
-> +	 * resource copy engine by checking that at least one sub-copy
-> +	 * is present.
->  	 */
-> -	xe_gt_WARN(gt, fuse & GENMASK(15, 1), "Unexpected resource copy fuse (%#x)\n", fuse);
-> -
-> -	return fuse & BIT(0);
-> +	return fuse ? 0x1 : 0x0;
->  }
->  
->  static void read_copy_fuses(struct xe_gt *gt)
->
-> ---
-> base-commit: 5225e9c039454a90a54581bbf9964542b4e8423a
-> change-id: 20261109-xe3p-res-copy-fuse-subcopy-89e6351e3a3a
->
-> Best regards,
-> --  
-> Gustavo Sousa <gustavo.sousa@intel.com>
+>   drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 59 +++++++++++++++++
+>   drivers/gpu/drm/xe/xe_ttm_vram_mgr.h |  2 +
+>   drivers/gpu/drm/xe/xe_vram.c         | 97 +++++++++++++++++++++++++++-
+>   drivers/gpu/drm/xe/xe_vram.h         |  2 +
+>   4 files changed, 159 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+> index 0efc0a9e8d1d5..0c31dcd78eeea 100644
+> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+> @@ -626,6 +626,65 @@ void xe_ttm_vram_mgr_setup_zones(struct xe_ttm_vram_mgr *mgr, u64 size)
+>   	mgr->num_zones = 1;
+>   }
+>   
+> +/**
+> + * xe_ttm_vram_mgr_add_zone - Carve a new zone out of a region
+> + * @mgr: the VRAM manager, not initialized yet
+> + * @size: size of the new zone
+> + * @top: carve the new zone out of the top of zones[0], not the bottom
+> + *
+> + * Carve the new zone out of zones[0] and shrink zones[0] by the same size.
+> + * With @top, the new zone is carved out of the top of zones[0], so zones[0]
+> + * keeps its offset, see %XE_TTM_VRAM_MGR_ZONE_ALIGN. As the zone offset has to
+> + * be aligned, a new zone at the top extends up to the end of zones[0] if that
+> + * end is not aligned. Without @top, the new zone is carved out of the bottom
+> + * of zones[0].
+> + *
+> + * Return: the new zone, or NULL if it cannot be added, e.g. because the
+> + * manager is already initialized, all zones are in use, @size is not aligned
+> + * to %XE_TTM_VRAM_MGR_ZONE_ALIGN or zone 0 is not larger than @size.
+> + */
+> +struct xe_ttm_vram_mgr_zone *
+> +xe_ttm_vram_mgr_add_zone(struct xe_ttm_vram_mgr *mgr, u64 size, bool top)
+> +{
+> +	struct xe_ttm_vram_mgr_zone *zone0 = &mgr->zones[0];
+> +	struct xe_ttm_vram_mgr_zone *zone;
+> +	u64 offset, end;
+> +
+> +	/* The zones can only change while nothing can be allocated from them */
+> +	if (ttm_resource_manager_used(&mgr->manager))
+> +		return NULL;
+> +
+> +	/* A manager without zones, e.g. of the device aggregate, cannot split */
+> +	if (!mgr->num_zones || mgr->num_zones >= XE_TTM_VRAM_MGR_MAX_ZONES)
+> +		return NULL;
+> +
+> +	if (!size || !IS_ALIGNED(size, XE_TTM_VRAM_MGR_ZONE_ALIGN) ||
+> +	    size >= zone0->size)
+> +		return NULL;
+> +
+> +	end = zone0->offset + zone0->size;
+> +	if (top) {
+> +		offset = ALIGN_DOWN(end - size, XE_TTM_VRAM_MGR_ZONE_ALIGN);
+> +		/* zones[0] can't be left empty */
+> +		if (offset <= zone0->offset)
+> +			return NULL;
+> +		size = end - offset;
+> +	} else {
+> +		offset = zone0->offset;
+> +	}
+> +
+> +	zone = &mgr->zones[mgr->num_zones++];
+> +	*zone = (struct xe_ttm_vram_mgr_zone) {
+> +		.offset = offset,
+> +		.size = size,
+> +	};
+> +	if (!top)
+> +		zone0->offset += size;
+> +	zone0->size -= size;
+> +
+> +	return zone;
+> +}
+> +
+>   /**
+>    * xe_ttm_vram_mgr_addr_to_zone - Find the zone containing an address
+>    * @mgr: the VRAM manager
+> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+> index 5d100759a9727..a0cf9ba99d658 100644
+> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
+> @@ -17,6 +17,8 @@ struct xe_vram_region;
+>   int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram);
+>   void xe_ttm_vram_mgr_setup_zones(struct xe_ttm_vram_mgr *mgr, u64 size);
+>   struct xe_ttm_vram_mgr_zone *
+> +xe_ttm_vram_mgr_add_zone(struct xe_ttm_vram_mgr *mgr, u64 size, bool top);
+> +struct xe_ttm_vram_mgr_zone *
+>   xe_ttm_vram_mgr_addr_to_zone(struct xe_ttm_vram_mgr *mgr, u64 addr);
+>   void xe_ttm_vram_debugfs_init(struct xe_device *xe, struct dentry *root);
+>   int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
+> diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
+> index e6b64faab824f..a74cf941495f9 100644
+> --- a/drivers/gpu/drm/xe/xe_vram.c
+> +++ b/drivers/gpu/drm/xe/xe_vram.c
+> @@ -42,6 +42,18 @@ static const char *stringify_vram_binding(enum xe_vram_binding binding)
+>   	return "Unknown";
+>   }
+>   
+> +static const char *stringify_vram_pool_purpose(enum xe_vram_pool_purpose purpose)
+> +{
+> +	switch (purpose) {
+> +	case XE_VRAM_POOL_GENERAL:
+> +		return "General";
+> +	case XE_VRAM_POOL_KERNEL:
+> +		return "Kernel";
+> +	}
+> +
+> +	return "Unknown";
+> +}
+> +
+>   static bool resource_is_valid(struct pci_dev *pdev, int bar)
+>   {
+>   	if (!pci_resource_flags(pdev, bar))
+> @@ -308,7 +320,8 @@ struct xe_vram_pool *xe_vram_region_alloc_general_pool(struct xe_vram_region *vr
+>    * xe_vram_tile_alloc_kernel - Initialize the kernel VRAM pool of a tile
+>    * @tile: the &xe_tile, with its general purpose VRAM pool already allocated
+>    *
+> - * Kernel allocations use the general-purpose pool by default.
+> + * Kernel allocations use the general pool by default. A kernel only pool with
+> + * a zone of its own can be created with xe_vram_pool_create().
+>    *
+>    * Return: 0 on success, negative error code on failure.
+>    */
+> @@ -382,6 +395,88 @@ static int vram_region_init(struct xe_device *xe, struct xe_vram_region *vram,
+>   	return 0;
+>   }
+>   
+> +/**
+> + * xe_vram_pool_create - Create a VRAM pool backed by a dedicated zone
+> + * @vram: the tile VRAM region
+> + * @purpose: what allocations from the new pool are for
+> + * @size: size of the new pool
+> + *
+> + * Carve a zone of @size out of @vram, see xe_ttm_vram_mgr_add_zone(), and
+> + * create a pool backed by it. Only possible before the region manager is
+> + * initialized.
+> + *
+> + * The new zone is carved out of the top of the region, so the general pool
+> + * keeps starting at 0 and its blocks stay aligned for 1G pages, see
+> + * %XE_TTM_VRAM_MGR_ZONE_ALIGN.
+> + *
+> + * On small BAR, the BAR maps the region from its bottom, so only the general
+> + * pool, which spans the rest of the region, may cross the end of the CPU
+> + * visible range. The new zone is carved out of the bottom of the region, has
+> + * to fit in the CPU visible range and leave some of it to the general pool.
+> + * This keeps a kernel pool CPU visible, as kernel allocations need CPU access,
+> + * but the general pool no longer starts at 0 and can't use 1G pages.
+> + *
+> + * The general pool always exists, so only a kernel pool can be created.
+> + *
+> + * The caller has to publish the pool in the tile, e.g. in
+> + * &xe_tile.mem.kernel_vram for a kernel-only pool, before any allocation
+> + * uses it.
+> + *
+> + * Return: the new pool, or NULL if it cannot be created.
+> + */
+> +struct xe_vram_pool *xe_vram_pool_create(struct xe_vram_region *vram,
+> +					 enum xe_vram_pool_purpose purpose, u64 size)
+> +{
+> +	struct xe_ttm_vram_mgr_zone *zone0 = &vram->ttm.zones[0];
+> +	struct xe_device *xe = vram->xe;
+> +	struct xe_ttm_vram_mgr_zone *zone;
+> +	struct xe_vram_pool *pool;
+> +	bool small_bar;
+> +
+> +	switch (purpose) {
+> +	case XE_VRAM_POOL_KERNEL:
+> +		break;
+> +	default:
+> +		xe_log_err(xe, VRAM, -EINVAL, "%s[%u]: cannot create a %s VRAM pool\n",
+> +			   stringify_vram_binding(vram->binding), vram->id,
+> +			   stringify_vram_pool_purpose(purpose));
+> +		return NULL;
+> +	}
+> +
+> +	/* Rejected by xe_ttm_vram_mgr_add_zone() as well, checked first for the math below */
+> +	if (!vram->ttm.num_zones || !size || size >= zone0->size)
+> +		return NULL;
+> +
+> +	/* On small BAR, only the general pool may cross the end of the CPU visible range */
+> +	small_bar = vram->io_size < vram->usable_size;
+> +	if (small_bar && zone0->offset + size >= vram->io_size) {
+> +		xe_log_err(xe, VRAM, -ENOSPC,
+> +			   "%s[%u]: no room for a %s VRAM pool of 0x%llx bytes in the CPU visible range\n",
+> +			   stringify_vram_binding(vram->binding), vram->id,
+> +			   stringify_vram_pool_purpose(purpose), size);
+> +		return NULL;
+> +	}
+> +
+> +	pool = vram_pool_alloc(vram, purpose, NULL);
+> +	if (!pool)
+> +		return NULL;
+> +
+> +	zone = xe_ttm_vram_mgr_add_zone(&vram->ttm, size, !small_bar);
+> +	if (!zone) {
+> +		drmm_kfree(&xe->drm, pool);
+> +		return NULL;
+> +	}
+> +	pool->zone = zone;
+> +
+> +	xe_log_info(xe, VRAM,
+> +		    "%s[%u]: created %s VRAM pool in zone %u: offset=0x%llx size=0x%llx\n",
+> +		    stringify_vram_binding(vram->binding), vram->id,
+> +		    stringify_vram_pool_purpose(purpose),
+> +		    (unsigned int)(zone - vram->ttm.zones), zone->offset, zone->size);
+> +
+> +	return pool;
+> +}
+> +
+>   /**
+>    * xe_vram_pool_place - Fill in the TTM placement of a pool
+>    * @pool: the VRAM pool
+> diff --git a/drivers/gpu/drm/xe/xe_vram.h b/drivers/gpu/drm/xe/xe_vram.h
+> index 904a52c54d578..62de2abb0a172 100644
+> --- a/drivers/gpu/drm/xe/xe_vram.h
+> +++ b/drivers/gpu/drm/xe/xe_vram.h
+> @@ -21,6 +21,8 @@ int xe_vram_probe(struct xe_device *xe);
+>   struct xe_vram_region *xe_vram_region_alloc_device(struct xe_device *xe);
+>   struct xe_vram_region *xe_vram_region_alloc_tile(struct xe_device *xe, u8 id);
+>   struct xe_vram_pool *xe_vram_region_alloc_general_pool(struct xe_vram_region *vram);
+> +struct xe_vram_pool *xe_vram_pool_create(struct xe_vram_region *vram,
+> +					 enum xe_vram_pool_purpose purpose, u64 size);
+>   int xe_vram_tile_alloc_kernel(struct xe_tile *tile);
+>   
+>   void xe_vram_pool_place(const struct xe_vram_pool *pool, struct ttm_place *place);
+
