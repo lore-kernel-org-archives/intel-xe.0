@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE66606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 13:17:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDD8606A339
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 13:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AQrQKYRm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VlcIWUwY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E23A10FAE9;
-	Tue, 22 Dec 2026 13:17:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F6DE10FAE0;
+	Tue, 22 Dec 2026 13:17:14 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2109B10E563;
- Tue, 22 Dec 2026 13:17:07 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1CCF110FAE0;
+ Tue, 22 Dec 2026 13:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797945427; x=1829481427;
+ t=1797945429; x=1829481429;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=ujHfTcDaG43CYo18//2IWtnfPFdo5DQFdQTsbRGaidA=;
- b=AQrQKYRmA4eKDgEliitYYdhYr+g25uNUSyEFBFnp21MN/774vwLiLkyr
- CizNtYOD2hQStpAk1sDBhCXWw+s+OGtrtWwNbSeZYWW89phbRaTIr5A0f
- mqErVp6FK/QfRQ+crH/epDKxU6/otdFBoiOxA6iCh39TnebNFaLGSnTWi
- wpB6BI9TMevI4kbbqlZ7PiKtPgUZNpFke7tIPYSVs6EmwmQpXPvNZ+Zej
- SFfhBArPYZX6fPEQUnCluZ2FHy9i4pX33S8ciI9jmVtFq3Ikhkgd+wIxy
- GRKAZAAEsDLr1jPWz+2S1BBzodQkhtuoXi2Xnxe2Hq+F33eIfWSFbEQcB Q==;
-X-CSE-ConnectionGUID: Dd7hit43Q0Cq7miZVdpcOg==
-X-CSE-MsgGUID: VOV7aUp4Sb62BTX7TYmLHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055085"
+ bh=6adgtkidp+OOAEN7kb/8ALrQtJKrZKLlDjy798iCtjY=;
+ b=VlcIWUwYOKB/zzcCSPrixet/01MXy6dQKIbXfUi01Ke36i4Iej3YTxwl
+ eOJoty9GkaLLU8Lm2jrXKqsvzeYjqifblUK0vxQq8y0MQHEHsrpIM1Ny4
+ WsUFfEYm0lP/YkXuWolW4A3VkM21htV32Ieqesuydf8IcrNMRu1KOCW/o
+ HDwpwpnOeKAhxjInobz7obI1Un1FABhPmK4UBeRO1DLq3sfmYMO6c2+4L
+ oKGUik4e5NHxO0KGoqf3vr/SiB+ivCc4acMZEyFDfPhHlacxvno04i3kZ
+ q9kK/kJvHW1us/6AIclJUIDfR0R5oybHGb5bBZFIvV4M/l4sap4Dg4PbX Q==;
+X-CSE-ConnectionGUID: FsXGuIYfS9ecp91fmIiS3Q==
+X-CSE-MsgGUID: IT12ztnHQjS1SIvd2yuTLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055088"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7055085"
+   d="scan'208";a="7055088"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 05:17:07 -0800
-X-CSE-ConnectionGUID: yUjweaxKRLGtPezP8To+Mg==
-X-CSE-MsgGUID: Xn/MN+zRTR2ERTR8ZYYj8Q==
+ 22 Dec 2026 05:17:08 -0800
+X-CSE-ConnectionGUID: bJ+PcQ/wTFCcbmrGKBW0Xg==
+X-CSE-MsgGUID: rTXJzLEBRge7F1fc7wdbvA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20992941"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="20992949"
 Received: from abityuts-desk1.ger.corp.intel.com (HELO fedora)
  ([10.245.244.55])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 05:17:05 -0800
+ 22 Dec 2026 05:17:07 -0800
 From: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
@@ -49,10 +49,10 @@ Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
  dri-devel@lists.freedesktop.org
-Subject: [PATCH v3 3/7] drm/ttm,
- drm/xe: Introduce TTM_TT_FLAG_PARTIAL for partially backed-up tts
-Date: Tue, 22 Dec 2026 14:16:29 +0100
-Message-ID: <20261222131633.187645-4-thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v3 4/7] drm/ttm,
+ drm/xe: Gate reserve-dipping backup on may_writeback
+Date: Tue, 22 Dec 2026 14:16:30 +0100
+Message-ID: <20261222131633.187645-5-thomas.hellstrom@linux.intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222131633.187645-1-thomas.hellstrom@linux.intel.com>
 References: <20261222131633.187645-1-thomas.hellstrom@linux.intel.com>
@@ -77,766 +77,295 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Backup failures can leave a ttm_tt partially backed up: some pages
-swapped to shmem while others remain resident. Previously,
-ttm_tt_backup() would set TTM_TT_FLAG_BACKED_UP regardless, which
-made the resource unevictable and prevented the shrinker from
-targeting it for continued backup.
+Backup of order-0 pages may dip into the kernel memory reserves,
+regardless of whether writeback is requested. Without writeback, that
+only exchanges TTM pages for dirty shmem pages, while shmem metadata
+memory usage may grow, rather than relieving the memory pressure that
+the shrinker is trying to relieve.
 
-Introduce TTM_TT_FLAG_PARTIAL to distinguish this state. A partial tt:
-- Does NOT have PRIV_POPULATED set (it's not fully populated)
-- Does NOT have BACKED_UP set (it's not fully backed up)
-- Stays on the normal LRU (not unevictable)
-- Can be targeted by the shrinker for continued backup
-- Must be restored (not plain-allocated) when repopulating
+Ensure that we only dip into the kernel reserves while requesting
+writeback of the dirty shmem pages. If the shrinker context is such
+that writeback is not allowed, don't dip into the kernel reserves.
 
-On re-entry, ttm_pool_backup() skips already-backed-up handles and
-the caching/DMA setup that was done on the first pass.
+To that end, split the writeback flag into two:
+- may_writeback: Writeback is allowed, and backup may then dip into the
+  kernel reserves, but only with writeback.
+- force_writeback: The old writeback flag, renamed.
 
-Track the number of still-resident pages in ttm_tt::remaining_pages.
-ttm_pool_restore_abort() recounts them, since an aborted restore may
-leave more pages resident than before. xe accounts shrinker pages of
-a partial tt by remaining_pages: shrinking subtracts the change in
-remaining_pages rather than tt->num_pages, repopulating adds back only
-the pages that were subtracted, and destroying a partial tt subtracts
-the pages still resident. A tt stays counted as populated by the
-shrinker while it has accounted pages.
-
-A backup that fails before making any progress still converts the
-resident pages to cached and unmaps them, so such a tt is marked partial
-as well, keeping the flags consistent with the page state. A restore
-abort now only runs after the early -EBUSY checks in ttm_pool_backup(),
-so that it can't leave DMA mappings behind. xe accounts the pages made
-resident by a failed restore.
-
-If restoring a fully backed-up tt fails after making pages resident,
-mark it partial and return the bo to the evictable LRU, so that the
-shrinker can reclaim those pages.
-
-xe must treat a partial tt as holding data when moving the bo, so that
-moves out of system memory restore it rather than discarding it.
-
-Likewise, xe_bo_has_pages() must treat a partial tt as having pages, so
-that the fdinfo memory statistics keep counting the bo as resident. The
-NUMA debug dump counts only the resident pages of a partial tt, since
-the backed-up entries in its page array are backup handles, and reports
-the number of backed-up pages separately. A fully backed-up tt is
-reported as swapped/purged, as already documented.
+The xe shrinker sets may_writeback whenever writeback is allowed, also
+in the early passes where force_writeback is cleared.
 
 v3:
-- Treat a partial tt as having pages in xe_bo_has_pages(), and count
-  only its resident pages in the NUMA debug dump. (Sashiko)
-- Document that a tt is marked partial also if no page could be backed
-  up, and that resident pages are copied on repopulation. (Sashiko)
+- Also gate __GFP_HIGH, which gives access to part of the kernel
+  reserves regardless of __GFP_NOMEMALLOC. (Sashiko)
+- With force_writeback, back up order-0 pages directly with reserve
+  access rather than first trying without. (Sashiko)
+- Document that writeout failures aren't detected, so backup keeps
+  using the reserves. (Sashiko)
 
 v2:
-- Fix a DMA mapping leak when the restore abort preceded an early
-  -EBUSY return in ttm_pool_backup(). (Sashiko)
-- Mark the tt partial also when backup fails before making any
-  progress. (Sashiko)
-- Recount remaining_pages after a failed restore, including sub-pages
-  restored by an interrupted restore, and account the resident pages
-  in xe. (Sashiko)
-- Fix unused variable warnings on non-x86. (kernel test robot)
+- Only dip into the kernel reserves with writeback. (Sashiko, Natalie
+  Vock)
+- Only allow order-0 pages to use the kernel reserves. (Sashiko)
+- Set may_writeback also in the early xe shrinker passes, and drop the
+  allow_writeback parameter. (Sashiko)
+- Keep backing up the remaining sub-pages after a partial high-order
+  backup failure.
+- Use alloc_gfp rather than a separate bool. (Natalie Vock)
+- Rewrite the commit message.
 
 Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_bo.c            |   5 +-
- drivers/gpu/drm/ttm/ttm_bo_util.c       |   6 +-
- drivers/gpu/drm/ttm/ttm_pool.c          | 162 +++++++++++++++++++++++-
- drivers/gpu/drm/ttm/ttm_pool_internal.h |   4 +
- drivers/gpu/drm/ttm/ttm_tt.c            |  35 ++++-
- drivers/gpu/drm/xe/xe_bo.c              | 102 +++++++++++----
- drivers/gpu/drm/xe/xe_bo.h              |   4 +-
- include/drm/ttm/ttm_tt.h                |  49 ++++++-
- 8 files changed, 319 insertions(+), 48 deletions(-)
+ drivers/gpu/drm/ttm/ttm_bo_util.c |  3 +-
+ drivers/gpu/drm/ttm/ttm_pool.c    | 51 ++++++++++++++++++++++++-------
+ drivers/gpu/drm/xe/xe_bo.c        |  6 ++--
+ drivers/gpu/drm/xe/xe_bo.h        |  7 +++--
+ drivers/gpu/drm/xe/xe_shrinker.c  | 10 +++---
+ include/drm/ttm/ttm_bo.h          |  7 +++--
+ include/drm/ttm/ttm_tt.h          |  8 +++--
+ 7 files changed, 67 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
-index 53c68e29ebc2..3c2f4297e20a 100644
---- a/drivers/gpu/drm/ttm/ttm_bo.c
-+++ b/drivers/gpu/drm/ttm/ttm_bo.c
-@@ -1524,9 +1524,8 @@ int ttm_bo_populate(struct ttm_buffer_object *bo,
- 
- 	swapped = ttm_tt_is_swapped(tt);
- 	ret = ttm_tt_populate(bdev, tt, ctx);
--	if (ret)
--		return ret;
- 
-+	/* A failed restore may leave the tt partial, hence evictable. */
- 	if (swapped && !ttm_tt_is_swapped(tt) && !bo->pin_count &&
- 	    bo->resource) {
- 		spin_lock(&bdev->lru_lock);
-@@ -1535,7 +1534,7 @@ int ttm_bo_populate(struct ttm_buffer_object *bo,
- 		spin_unlock(&bdev->lru_lock);
- 	}
- 
--	return 0;
-+	return ret;
- }
- EXPORT_SYMBOL(ttm_bo_populate);
- 
 diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_bo_util.c
-index 8c5de3a0506f..d2fba06c9b4b 100644
+index d2fba06c9b4b..544ced7cbb14 100644
 --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
 +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-@@ -1163,7 +1163,7 @@ long ttm_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
- 			     {.purge = flags.purge,
- 			      .writeback = flags.writeback});
+@@ -1161,7 +1161,8 @@ long ttm_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
  
--	if (lret > 0) {
-+	if (lret > 0 && !ttm_tt_is_partial(bo->ttm)) {
+ 	lret = ttm_tt_backup(bdev, bo->ttm, (struct ttm_backup_flags)
+ 			     {.purge = flags.purge,
+-			      .writeback = flags.writeback});
++			      .may_writeback = flags.may_writeback,
++			      .force_writeback = flags.force_writeback});
+ 
+ 	if (lret > 0 && !ttm_tt_is_partial(bo->ttm)) {
  		spin_lock(&bdev->lru_lock);
- 		ttm_resource_del_bulk_move_unevictable(bo->resource, bo);
- 		ttm_resource_move_to_lru_tail(bo->resource);
-@@ -1190,7 +1190,9 @@ EXPORT_SYMBOL(ttm_bo_shrink);
-  */
- bool ttm_bo_shrink_suitable(struct ttm_buffer_object *bo, struct ttm_operation_ctx *ctx)
- {
--	return bo->ttm && ttm_tt_is_populated(bo->ttm) && !bo->pin_count &&
-+	return bo->ttm &&
-+		(ttm_tt_is_populated(bo->ttm) || ttm_tt_is_partial(bo->ttm)) &&
-+		!bo->pin_count &&
- 		(!ctx->no_wait_gpu ||
- 		 dma_resv_test_signaled(bo->base.resv, DMA_RESV_USAGE_BOOKKEEP));
- }
 diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 6894536e85ce..7d228b78cc7a 100644
+index 7d228b78cc7a..dde98c33b2f6 100644
 --- a/drivers/gpu/drm/ttm/ttm_pool.c
 +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -629,7 +629,8 @@ static int ttm_pool_restore_commit(struct ttm_pool_tt_restore *restore,
- 			 * using clever logic, but ATM we don't care, as
- 			 * we prioritize releasing memory ASAP. Note that
- 			 * here, the old retained page is always write-back
--			 * cached.
-+			 * cached and not DMA-mapped. The commit below
-+			 * installs the new page and its DMA address.
- 			 */
- 			ttm_pool_split_for_swap(restore->pool, p);
- 			copy_highpage(restore->alloced_page + i, p);
-@@ -896,7 +897,7 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- {
- 	struct ttm_pool_alloc_state alloc;
- 
--	if (WARN_ON(ttm_tt_is_backed_up(tt)))
-+	if (WARN_ON(ttm_tt_is_backed_up(tt) || ttm_tt_is_partial(tt)))
- 		return -EINVAL;
- 
- 	ttm_pool_alloc_state_init(tt, &alloc);
-@@ -925,7 +926,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	struct ttm_pool_alloc_state alloc;
- 	int ret;
- 
--	if (WARN_ON(!ttm_tt_is_backed_up(tt)))
-+	if (WARN_ON(!ttm_tt_is_backed_up(tt) && !ttm_tt_is_partial(tt)))
- 		return -EINVAL;
- 
- 	if (!restore) {
-@@ -968,6 +969,23 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
- }
- 
-+/**
-+ * ttm_pool_restore_has_resident() - Whether an interrupted restore has
-+ * made pages resident
-+ * @tt: The struct ttm_tt.
-+ *
-+ * Return: true if an interrupted restore of @tt has committed or
-+ * restored pages that would be kept on ttm_pool_restore_abort().
-+ */
-+bool ttm_pool_restore_has_resident(const struct ttm_tt *tt)
-+{
-+	const struct ttm_pool_tt_restore *restore = tt->restore;
-+
-+	return restore && (restore->alloced_pages ||
-+			   (ttm_pool_restore_valid(restore) &&
-+			    restore->restored_pages));
-+}
-+
- /**
-  * ttm_pool_free - Free the backing pages from a ttm_tt object
+@@ -1182,7 +1182,8 @@ static void ttm_pool_restore_abort(struct ttm_tt *tt)
+  * If backup of a page fails for whatever reason, @ttm will still be
+  * partially backed up, retaining those pages for which backup fails.
+  * In that case, this function can be retried, possibly after freeing up
+- * memory resources.
++ * memory resources. Backup only dips into the kernel reserves while
++ * requesting writeback, and only if @flags->may_writeback is set.
   *
-@@ -1001,7 +1019,7 @@ void ttm_pool_drop_backed_up(struct ttm_tt *tt)
- 	struct ttm_pool_tt_restore *restore;
- 	pgoff_t start_page = 0;
- 
--	WARN_ON(!ttm_tt_is_backed_up(tt));
-+	WARN_ON(!ttm_tt_is_backed_up(tt) && !ttm_tt_is_partial(tt));
- 
- 	restore = tt->restore;
- 
-@@ -1040,6 +1058,114 @@ void ttm_pool_drop_backed_up(struct ttm_tt *tt)
- 	ttm_pool_free_range(NULL, tt, ttm_cached, start_page, tt->num_pages);
- }
- 
-+/**
-+ * ttm_pool_resident_pages() - Count the pages of a tt that are resident
-+ * @tt: The struct ttm_tt.
-+ *
-+ * Return: The number of pages in @tt->pages that are neither empty nor
-+ * backed-up handles, plus the sub-pages already restored into the
-+ * in-flight page of an interrupted restore.
-+ */
-+pgoff_t ttm_pool_resident_pages(const struct ttm_tt *tt)
-+{
-+	const struct ttm_pool_tt_restore *restore = tt->restore;
-+	pgoff_t i, nr = 0;
-+
-+	/* Restored in-flight sub-pages are still handle(0) in @tt->pages. */
-+	if (ttm_pool_restore_valid(restore))
-+		nr = restore->restored_pages;
-+
-+	for (i = 0; i < tt->num_pages; i++) {
-+		struct page *p = tt->pages[i];
-+
-+		if (p && !ttm_backup_page_ptr_is_handle(p))
-+			nr++;
-+	}
-+
-+	return nr;
-+}
-+
-+/**
-+ * ttm_pool_restore_abort() - Abort an ongoing restore of a partial tt
-+ * @tt: The struct ttm_tt with an active restore.
-+ *
-+ * Abort a partially completed restore, leaving the tt in a consistent
-+ * state for a subsequent backup. The uncommitted in-flight page is
-+ * DMA-unmapped and split; restored sub-pages are kept, unused ones freed.
-+ * Non-cached committed pages are converted to write-back so the
-+ * partial-backup invariant (all resident pages are cached) is maintained.
-+ * Committed pages are left DMA-mapped for the backup path to handle.
-+ * Since restored pages are now resident, &ttm_tt.remaining_pages is
-+ * updated to reflect the number of resident pages.
-+ */
-+static void ttm_pool_restore_abort(struct ttm_tt *tt)
-+{
-+	struct ttm_pool_tt_restore *restore = tt->restore;
-+	pgoff_t i, nr;
-+
-+	if (!restore)
-+		return;
-+
-+	/* Handle the uncommitted in-flight page. */
-+	if (ttm_pool_restore_valid(restore)) {
-+		struct page *page = restore->alloced_page;
-+
-+		nr = 1UL << restore->order;
-+
-+		if (tt->dma_address)
-+			ttm_pool_unmap(restore->pool, restore->first_dma, nr);
-+
-+#ifdef CONFIG_X86
-+		if (restore->page_caching != ttm_cached && !PageHighMem(page))
-+			set_pages_wb(page, nr);
-+#endif
-+		ttm_pool_split_for_swap(restore->pool, page);
-+
-+		for (i = 0; i < restore->restored_pages; i++)
-+			restore->snapshot_alloc.pages[i] = page + i;
-+
-+		/*
-+		 * Clear stale DMA addresses for the in-flight sub-pages.
-+		 * These pages were never committed via
-+		 * ttm_pool_allocated_page_commit(), so tt->dma_address[]
-+		 * contains stale values that the backup path would
-+		 * incorrectly try to unmap. All @nr entries are stale,
-+		 * including restored ones: commit is all-or-nothing per
-+		 * compound, and the whole compound was unmapped above.
-+		 */
-+		if (tt->dma_address) {
-+			pgoff_t off = restore->snapshot_alloc.pages -
-+				      tt->pages;
-+
-+			memset(&tt->dma_address[off], 0,
-+			       nr * sizeof(*tt->dma_address));
-+		}
-+
-+		for (i = restore->restored_pages; i < nr; i++)
-+			__free_pages_gpu_account(page + i, 0, false);
-+	}
-+
-+	/*
-+	 * Don't DMA-unmap committed restored pages here; their DMA
-+	 * addresses are in tt->dma_address[] and the backup path
-+	 * will unmap them.
-+	 */
-+
-+	/* Convert non-cached committed pages to write-back. */
-+#ifdef CONFIG_X86
-+	if (tt->caching != ttm_cached) {
-+		pgoff_t mid = restore->snapshot_alloc.caching_divide - tt->pages;
-+
-+		if (mid > 0)
-+			set_pages_array_wb(tt->pages, mid);
-+	}
-+#endif
-+
-+	kfree(restore);
-+	tt->restore = NULL;
-+	tt->remaining_pages = ttm_pool_resident_pages(tt);
-+}
-+
- /**
-  * ttm_pool_backup() - Back up or purge a struct ttm_tt
-  * @pool: The pool used when allocating the struct ttm_tt.
-@@ -1080,11 +1206,18 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
- 	    ttm_pool_uses_dma_alloc(pool) || ttm_tt_is_backed_up(tt))
- 		return -EBUSY;
- 
-+	/*
-+	 * Only abort after the early exits above: an aborted restore leaves
-+	 * its committed pages DMA-mapped for the loops below to unmap.
-+	 */
-+	ttm_pool_restore_abort(tt);
-+
- #ifdef CONFIG_X86
- 	/* Anything returned to the system needs to be cached. Walk allocations
- 	 * skipping NULL pages and issue set_pages_array_wb() per contiguous run.
-+	 * Resident pages of a partial tt are already cached.
- 	 */
--	if (tt->caching != ttm_cached) {
-+	if (!ttm_tt_is_partial(tt) && tt->caching != ttm_cached) {
- 		pgoff_t run_start = 0, run_count = 0;
- 
- 		for (i = 0; i < tt->num_pages; i += num_pages) {
-@@ -1120,9 +1253,18 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
- 
- 			order = ttm_pool_page_order(pool, page);
- 			num_pages = 1UL << order;
--			if (tt->dma_address)
-+			if (tt->dma_address && tt->dma_address[i]) {
- 				ttm_pool_unmap(pool, tt->dma_address[i],
- 					       num_pages);
-+				/*
-+				 * Don't unmap again on partial re-entry.
-+				 * Pages left resident are never re-mapped;
-+				 * restore copies them into newly mapped
-+				 * pages.
-+				 */
-+				memset(&tt->dma_address[i], 0,
-+				       num_pages * sizeof(*tt->dma_address));
-+			}
- 			if (flags->purge) {
- 				shrunken += num_pages;
- 				page->private = 0;
-@@ -1136,6 +1278,14 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
- 	if (flags->purge)
- 		return shrunken;
- 
-+	/*
-+	 * The resident pages are now cached and unmapped, which is the state
-+	 * of a partial tt. Mark it as such already, so that the tt stays
-+	 * consistent also if not a single page can be backed up.
-+	 */
-+	tt->page_flags &= ~TTM_TT_FLAG_PRIV_POPULATED;
-+	tt->page_flags |= TTM_TT_FLAG_PARTIAL;
-+
- 	if (ttm_pool_uses_dma32(pool))
- 		gfp = GFP_DMA32;
- 	else
-diff --git a/drivers/gpu/drm/ttm/ttm_pool_internal.h b/drivers/gpu/drm/ttm/ttm_pool_internal.h
-index cbb17a2129fe..ae79c165a766 100644
---- a/drivers/gpu/drm/ttm/ttm_pool_internal.h
-+++ b/drivers/gpu/drm/ttm/ttm_pool_internal.h
-@@ -30,4 +30,8 @@ static inline unsigned int ttm_pool_beneficial_order(struct ttm_pool *pool)
-  */
- bool ttm_backup_fault_inject_folio(void);
- 
-+bool ttm_pool_restore_has_resident(const struct ttm_tt *tt);
-+
-+pgoff_t ttm_pool_resident_pages(const struct ttm_tt *tt);
-+
- #endif
-diff --git a/drivers/gpu/drm/ttm/ttm_tt.c b/drivers/gpu/drm/ttm/ttm_tt.c
-index b645a1818184..6b561d70c9d5 100644
---- a/drivers/gpu/drm/ttm/ttm_tt.c
-+++ b/drivers/gpu/drm/ttm/ttm_tt.c
-@@ -188,7 +188,7 @@ void ttm_tt_fini(struct ttm_tt *ttm)
- 		fput(ttm->swap_storage);
- 	ttm->swap_storage = NULL;
- 
--	if (ttm_tt_is_backed_up(ttm))
-+	if (ttm_tt_is_backed_up(ttm) || ttm_tt_is_partial(ttm))
- 		ttm_pool_drop_backed_up(ttm);
- 	if (ttm->backup) {
- 		ttm_backup_fini(ttm->backup);
-@@ -289,7 +289,18 @@ long ttm_tt_backup(struct ttm_device *bdev, struct ttm_tt *tt,
- 	ret = ttm_pool_backup(&bdev->pool, tt, &flags);
- 	if (ret > 0) {
- 		tt->page_flags &= ~TTM_TT_FLAG_PRIV_POPULATED;
--		tt->page_flags |= TTM_TT_FLAG_BACKED_UP;
-+		if (ret >= tt->remaining_pages)
-+			tt->remaining_pages = 0;
-+		else
-+			tt->remaining_pages -= ret;
-+
-+		if (tt->remaining_pages) {
-+			tt->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
-+			tt->page_flags |= TTM_TT_FLAG_PARTIAL;
-+		} else {
-+			tt->page_flags &= ~TTM_TT_FLAG_PARTIAL;
-+			tt->page_flags |= TTM_TT_FLAG_BACKED_UP;
-+		}
- 	}
- 
- 	return ret;
-@@ -300,10 +311,22 @@ int ttm_tt_restore(struct ttm_device *bdev, struct ttm_tt *tt,
+  * Return: Number of pages actually backed up or freed, or negative
+  * error code on error.
+@@ -1192,7 +1193,7 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
  {
- 	int ret = ttm_pool_restore_and_alloc(&bdev->pool, tt, ctx);
+ 	struct file *backup = tt->backup;
+ 	struct page *page;
+-	gfp_t alloc_gfp;
++	gfp_t alloc_gfp, reserve_gfp;
+ 	gfp_t gfp;
+ 	int ret = 0;
+ 	pgoff_t shrunken = 0;
+@@ -1291,7 +1292,22 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	else
+ 		gfp = GFP_HIGHUSER;
  
--	if (ret)
-+	if (ret) {
+-	alloc_gfp = GFP_KERNEL | __GFP_HIGH | __GFP_NOWARN | __GFP_RETRY_MAYFAIL;
++	/*
++	 * Don't dip into kernel reserves, including the part __GFP_HIGH
++	 * gives access to, unless @flags->may_writeback is set.
++	 *
++	 * Note that writeout failures aren't detected, so backup keeps
++	 * dipping into the reserves also if the backed-up pages stay
++	 * resident. This happens if shmem_write_folio() returns
++	 * AOP_WRITEPAGE_ACTIVATE, for example if swap is full or zswap
++	 * can't store the page and its writeback is disabled, and with
++	 * asynchronously reported write errors, for example from zram
++	 * running out of memory. Since swap space availability is checked
++	 * before backing up, this is considered rare enough to not
++	 * warrant handling.
++	 */
++	reserve_gfp = GFP_KERNEL | __GFP_HIGH | __GFP_NOWARN |
++		      __GFP_RETRY_MAYFAIL;
+ 
+ 	num_pages = tt->num_pages;
+ 
+@@ -1316,12 +1332,14 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		npages = 1UL << order;
+ 
+ 		/*
+-		 * We don't allow dipping kernel reserves for high order backup
++		 * Only order-0 pages are allowed to dip into reserves. With
++		 * writeback forced, the allocator tries above the watermarks
++		 * before dipping, so go directly for the reserves.
+ 		 */
+-		if (order)
+-			alloc_gfp |= __GFP_NOMEMALLOC;
++		if (!order && flags->may_writeback && flags->force_writeback)
++			alloc_gfp = reserve_gfp;
+ 		else
+-			alloc_gfp &= ~__GFP_NOMEMALLOC;
++			alloc_gfp = (reserve_gfp & ~__GFP_HIGH) | __GFP_NOMEMALLOC;
+ 
+ 		/*
+ 		 * Back up the compound atomically at its native order. If
+@@ -1331,10 +1349,21 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_tt *tt,
+ 		if (unlikely(i + npages > num_pages))
+ 			break;
+ 
+-		handle = ttm_backup_backup_folio(backup, page_folio(page),
+-						 order, flags->writeback, i,
+-						 gfp, alloc_gfp,
+-						 &nr_backed);
++retry:
 +		/*
-+		 * Let the shrinker reclaim pages made resident by the
-+		 * failed restore, and let drivers account for them.
++		 * Dipping into the kernel reserves implies writeback, so the
++		 * folio doesn't just add to the memory pressure.
 +		 */
-+		if (ttm_tt_is_backed_up(tt) &&
-+		    ttm_pool_restore_has_resident(tt)) {
-+			tt->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
-+			tt->page_flags |= TTM_TT_FLAG_PARTIAL;
++		handle = ttm_backup_backup_folio(backup, page_folio(page), order,
++						 flags->force_writeback ||
++						 alloc_gfp == reserve_gfp,
++						 i, gfp, alloc_gfp, &nr_backed);
++		if (unlikely(handle == -ENOMEM && !order &&
++			     alloc_gfp != reserve_gfp && flags->may_writeback)) {
++			alloc_gfp = reserve_gfp;
++			goto retry;
 +		}
-+		if (ttm_tt_is_partial(tt))
-+			tt->remaining_pages = ttm_pool_resident_pages(tt);
- 		return ret;
-+	}
- 
--	tt->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
-+	tt->page_flags &= ~(TTM_TT_FLAG_BACKED_UP | TTM_TT_FLAG_PARTIAL);
- 
- 	return 0;
- }
-@@ -404,7 +427,9 @@ int ttm_tt_populate(struct ttm_device *bdev,
- 		goto error;
- 
- 	ttm->page_flags |= TTM_TT_FLAG_PRIV_POPULATED;
--	ttm->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
-+	ttm->page_flags &= ~(TTM_TT_FLAG_BACKED_UP | TTM_TT_FLAG_PARTIAL);
-+	/* A failed restore recounts remaining_pages in ttm_tt_restore(). */
-+	ttm->remaining_pages = ttm->num_pages;
- 	if (unlikely(ttm->page_flags & TTM_TT_FLAG_SWAPPED)) {
- 		ret = ttm_tt_swapin(ttm);
- 		if (unlikely(ret != 0)) {
++
+ 		/*
+ 		 * Zero progress on this compound (whether order 0 or a
+ 		 * high-order compound that failed before backing up even
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index e1cb3a775484..5d5162b02dc2 100644
+index 5d5162b02dc2..48b70038b5d5 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -585,6 +585,26 @@ static void update_global_total_pages(struct ttm_device *ttm_dev,
- #endif
- }
- 
-+/*
-+ * Account for the change in resident pages of @tt after a shrink or purge
-+ * attempt. Note that the resident page count may also increase if a
-+ * previously interrupted restore was aborted.
-+ */
-+static void xe_ttm_tt_account_shrunk(struct ttm_device *ttm_dev,
-+				     struct ttm_tt *tt, pgoff_t old_remaining)
-+{
-+	pgoff_t new_remaining = ttm_tt_remaining_pages(tt);
-+	long shrunk = (long)old_remaining - (long)new_remaining;
-+
-+	if (!shrunk)
-+		return;
-+
-+	/* A tt is counted in populated_tts while it has accounted pages. */
-+	xe_ttm_tt_account_subtract(ttm_to_xe_device(ttm_dev), tt, shrunk,
-+				   !!old_remaining - !!new_remaining);
-+	update_global_total_pages(ttm_dev, -shrunk);
-+}
-+
- static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
- 				       u32 page_flags)
- {
-@@ -678,20 +698,38 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
- 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
- 		return 0;
- 
--	if (ttm_tt_is_backed_up(tt) && !xe_tt->purgeable) {
-+	/*
-+	 * A purgeable backed-up tt was purged and holds neither pages nor
-+	 * handles. Partial tts are never purgeable: madvise only marks
-+	 * populated tts purgeable, and the shrinker purges those fully.
-+	 */
-+	if ((ttm_tt_is_backed_up(tt) || ttm_tt_is_partial(tt)) &&
-+	    !xe_tt->purgeable) {
-+		pgoff_t remaining = ttm_tt_remaining_pages(tt);
-+		long backed_up_pages = tt->num_pages - remaining;
-+
- 		err = ttm_tt_restore(ttm_dev, tt, ctx);
-+		if (!err) {
-+			xe_tt->purgeable = false;
-+			xe_ttm_tt_account_add(ttm_to_xe_device(ttm_dev), tt,
-+					      backed_up_pages, !remaining);
-+			update_global_total_pages(ttm_dev, backed_up_pages);
-+		} else {
-+			/* A failed restore may have made pages resident. */
-+			xe_ttm_tt_account_shrunk(ttm_dev, tt, remaining);
-+		}
- 	} else {
- 		ttm_tt_clear_backed_up(tt);
- 		err = ttm_pool_alloc(&ttm_dev->pool, tt, ctx);
-+		if (!err) {
-+			xe_tt->purgeable = false;
-+			xe_ttm_tt_account_add(ttm_to_xe_device(ttm_dev), tt,
-+					      tt->num_pages, 1);
-+			update_global_total_pages(ttm_dev, tt->num_pages);
-+		}
- 	}
--	if (err)
--		return err;
- 
--	xe_tt->purgeable = false;
--	xe_ttm_tt_account_add(ttm_to_xe_device(ttm_dev), tt, tt->num_pages, 1);
--	update_global_total_pages(ttm_dev, tt->num_pages);
--
--	return 0;
-+	return err;
- }
- 
- static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
-@@ -711,6 +749,15 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- 
- static void xe_ttm_tt_destroy(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- {
-+	/* Resident pages of a partially backed-up tt are still accounted. */
-+	if (ttm_tt_is_partial(tt)) {
-+		long remaining = ttm_tt_remaining_pages(tt);
-+
-+		xe_ttm_tt_account_subtract(ttm_to_xe_device(ttm_dev), tt,
-+					   remaining, !!remaining);
-+		update_global_total_pages(ttm_dev, -remaining);
-+	}
-+
- 	ttm_tt_fini(tt);
- 	kfree(tt);
- }
-@@ -1169,7 +1216,8 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		return ret;
- 	}
- 
--	tt_has_data = ttm && (ttm_tt_is_populated(ttm) || ttm_tt_is_swapped(ttm));
-+	tt_has_data = ttm && (ttm_tt_is_populated(ttm) || ttm_tt_is_swapped(ttm) ||
-+			      ttm_tt_is_partial(ttm));
- 
- 	move_lacks_source = !old_mem || (handle_system_ccs ? (!bo->ccs_cleared) :
- 					 (!mem_type_is_vram(old_mem_type) && !tt_has_data));
-@@ -1459,7 +1507,7 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 			       unsigned long *scanned)
- {
- 	struct xe_device *xe = ttm_to_xe_device(bo->bdev);
--	struct ttm_tt *tt = bo->ttm;
-+	pgoff_t old_remaining;
- 	long lret;
- 
- 	/* Fake move to system, without copying data. */
-@@ -1478,16 +1526,14 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 		ttm_bo_move_null(bo, new_resource);
- 	}
- 
--	*scanned += bo->ttm->num_pages;
-+	old_remaining = ttm_tt_remaining_pages(bo->ttm);
-+	*scanned += old_remaining;
+@@ -1530,7 +1530,6 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
+ 	*scanned += old_remaining;
  	lret = ttm_bo_shrink(ctx, bo, (struct ttm_bo_shrink_flags)
  			     {.purge = true,
- 			      .writeback = false,
+-			      .writeback = false,
  			      .allow_move = false});
  
--	if (lret > 0) {
--		xe_ttm_tt_account_subtract(xe, bo->ttm, bo->ttm->num_pages, 1);
--		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
--	}
-+	xe_ttm_tt_account_shrunk(bo->bdev, bo->ttm, old_remaining);
- 
- 	return lret;
- }
-@@ -1538,6 +1584,7 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
- 	struct ttm_place place = {.mem_type = bo->resource->mem_type};
- 	struct xe_bo *xe_bo = ttm_to_xe_bo(bo);
- 	struct xe_device *xe = ttm_to_xe_device(bo->bdev);
-+	pgoff_t old_remaining;
- 	bool needs_rpm;
- 	long lret = 0L;
- 
-@@ -1568,7 +1615,8 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
- 	if (needs_rpm && !xe_pm_runtime_get_if_active(xe))
- 		goto out_unref;
- 
--	*scanned += tt->num_pages;
-+	old_remaining = ttm_tt_remaining_pages(tt);
-+	*scanned += old_remaining;
+ 	xe_ttm_tt_account_shrunk(bo->bdev, bo->ttm, old_remaining);
+@@ -1619,8 +1618,9 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
+ 	*scanned += old_remaining;
  	lret = ttm_bo_shrink(ctx, bo, (struct ttm_bo_shrink_flags)
  			     {.purge = false,
- 			      .writeback = flags.writeback,
-@@ -1576,10 +1624,7 @@ long xe_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
+-			      .writeback = flags.writeback,
+-			      .allow_move = true});
++			      .allow_move = true,
++			      .may_writeback = flags.may_writeback,
++			      .force_writeback = flags.force_writeback});
  	if (needs_rpm)
  		xe_pm_runtime_put(xe);
  
--	if (lret > 0) {
--		xe_ttm_tt_account_subtract(xe, tt, tt->num_pages, 1);
--		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
--	}
-+	xe_ttm_tt_account_shrunk(bo->bdev, tt, old_remaining);
- 
- out_unref:
- 	xe_bo_put(xe_bo);
-@@ -4358,8 +4403,10 @@ static void xe_bo_count_numa_pages(struct ttm_tt *tt, unsigned long *nodes)
- {
- 	pgoff_t i;
- 
-+	/* Backed-up pages of a partially backed-up tt are handles. */
- 	for (i = 0; i < tt->num_pages; ++i)
--		nodes[page_to_nid(tt->pages[i])]++;
-+		if (!ttm_backup_page_ptr_is_handle(tt->pages[i]))
-+			nodes[page_to_nid(tt->pages[i])]++;
- }
- 
- static void xe_bo_print_numa_info_locked(struct xe_bo *bo, unsigned long *nodes,
-@@ -4392,12 +4439,13 @@ static void xe_bo_print_numa_info_locked(struct xe_bo *bo, unsigned long *nodes,
- 	 * Purging via xe_ttm_bo_purge() guts the bo without setting any
- 	 * swapped or backed-up flag on the tt.
- 	 */
--	if (xe_bo_is_purged(bo) || (tt && ttm_tt_is_swapped(tt))) {
-+	if (xe_bo_is_purged(bo) ||
-+	    (tt && (ttm_tt_is_swapped(tt) || ttm_tt_is_backed_up(tt)))) {
- 		drm_puts(p, "pages: swapped/purged\n");
- 		return;
- 	}
- 
--	if (tt && !ttm_tt_is_populated(tt)) {
-+	if (tt && !ttm_tt_is_populated(tt) && !ttm_tt_is_partial(tt)) {
- 		drm_puts(p, "pages: not populated\n");
- 		return;
- 	}
-@@ -4413,6 +4461,10 @@ static void xe_bo_print_numa_info_locked(struct xe_bo *bo, unsigned long *nodes,
- 	}
- 
- 	drm_printf(p, "total: %lu\n", total);
-+	if (tt && ttm_tt_is_partial(tt))
-+		drm_printf(p, "backed up: %lu\n",
-+			   (unsigned long)(tt->num_pages -
-+					   ttm_tt_remaining_pages(tt)));
- }
- 
- /**
-@@ -4425,7 +4477,9 @@ static void xe_bo_print_numa_info_locked(struct xe_bo *bo, unsigned long *nodes,
-  * driver-allocated system pages, the number of pages residing on each
-  * NUMA node. If the bo's pages are currently swapped out, backed up or
-  * purged by the shrinker, the bo is reported as swapped/purged, and if
-- * they are not populated, as not populated. For sg bos, typically
-+ * they are not populated, as not populated. If the bo's pages are partially
-+ * backed up, only the resident pages are counted per node, followed by the
-+ * number of backed-up pages. For sg bos, typically
-  * imported dma-bufs, the backing pages are owned by the exporter and are
-  * reported as unknown. The information is gathered under the bo's
-  * dma_resv lock and thus represents a consistent snapshot.
 diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 6a1ae07d2904..8b984e2911c1 100644
+index 8b984e2911c1..8394ee5277a8 100644
 --- a/drivers/gpu/drm/xe/xe_bo.h
 +++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -490,7 +490,9 @@ static inline bool xe_bo_has_valid_ccs_bb(struct xe_bo *bo)
+@@ -624,11 +624,14 @@ static inline unsigned int xe_sg_segment_size(struct device *dev)
+ /**
+  * struct xe_bo_shrink_flags - flags governing the shrink behaviour.
+  * @purge: Only purging allowed. Don't shrink if bo not purgeable.
+- * @writeback: Attempt to immediately move content to swap.
++ * @may_writeback: Writeback is allowed. Backup may then dip into the
++ * kernel reserves, but only with writeback. See struct ttm_backup_flags.
++ * @force_writeback: Attempt to immediately move content to swap.
+  */
+ struct xe_bo_shrink_flags {
+ 	u32 purge : 1;
+-	u32 writeback : 1;
++	u32 may_writeback : 1;
++	u32 force_writeback : 1;
+ };
  
- static inline bool xe_bo_has_pages(struct xe_bo *bo)
- {
--	if ((bo->ttm.ttm && ttm_tt_is_populated(bo->ttm.ttm)) ||
-+	/* A partially backed-up tt still holds resident pages. */
-+	if ((bo->ttm.ttm && (ttm_tt_is_populated(bo->ttm.ttm) ||
-+			     ttm_tt_is_partial(bo->ttm.ttm))) ||
- 	    xe_bo_is_vram(bo))
- 		return true;
+ void xe_bo_bump_lru_locked(struct xe_bo *bo);
+diff --git a/drivers/gpu/drm/xe/xe_shrinker.c b/drivers/gpu/drm/xe/xe_shrinker.c
+index 64e5e684f591..28dbc0291a7a 100644
+--- a/drivers/gpu/drm/xe/xe_shrinker.c
++++ b/drivers/gpu/drm/xe/xe_shrinker.c
+@@ -180,7 +180,8 @@ static int __xe_shrinker_walk(struct xe_shrinker *shrinker,
+  * Try shrinking idle objects without writeback first, then if not sufficient,
+  * try also non-idle objects and finally if that's not sufficient either,
+  * add writeback. This avoids stalls and explicit writebacks with light or
+- * moderate memory pressure.
++ * moderate memory pressure. If allowed by @flags, backups dipping into the
++ * kernel reserves are written back also in the earlier passes.
+  */
+ static int xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 			    struct ttm_operation_ctx *ctx,
+@@ -194,7 +195,7 @@ static int xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 	int ret;
  
+ 	swap(no_wait_gpu, ctx->no_wait_gpu);
+-	save_flags.writeback = false;
++	save_flags.force_writeback = false;
+ 	ret = __xe_shrinker_walk(shrinker, ctx, save_flags, min_age,
+ 				 to_scan, scanned, freed);
+ 	swap(no_wait_gpu, ctx->no_wait_gpu);
+@@ -208,7 +209,7 @@ static int xe_shrinker_walk(struct xe_shrinker *shrinker,
+ 			return ret;
+ 	}
+ 
+-	if (flags.writeback)
++	if (flags.force_writeback)
+ 		ret = __xe_shrinker_walk(shrinker, ctx, flags, min_age,
+ 					 to_scan, scanned, freed);
+ 
+@@ -435,7 +436,8 @@ static unsigned long xe_shrinker_scan(struct shrinker *shrink, struct shrink_con
+ 	struct xe_bo_shrink_flags shrink_flags = {
+ 		.purge = false,
+ 		/* Don't request writeback without __GFP_IO. */
+-		.writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
++		.may_writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
++		.force_writeback = !ctx.no_wait_gpu && (sc->gfp_mask & __GFP_IO),
+ 	};
+ 	bool runtime_pm;
+ 
+diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+index 53d130a02111..cd2c0158eeaf 100644
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -249,15 +249,18 @@ s64 ttm_lru_walk_for_evict(struct ttm_lru_walk *walk, struct ttm_device *bdev,
+ /**
+  * struct ttm_bo_shrink_flags - flags to govern the bo shrinking behaviour
+  * @purge: Purge the content rather than backing it up.
+- * @writeback: Attempt to immediately write content to swap space.
+  * @allow_move: Allow moving to system before shrinking. This is typically
+  * not desired for zombie- or ghost objects (with zombie object meaning
+  * objects with a zero gem object refcount)
++ * @may_writeback: Writeback is allowed. Backup may then dip into the
++ * kernel reserves, but only with writeback. See struct ttm_backup_flags.
++ * @force_writeback: Attempt to immediately write content to swap space.
+  */
+ struct ttm_bo_shrink_flags {
+ 	u32 purge : 1;
+-	u32 writeback : 1;
+ 	u32 allow_move : 1;
++	u32 may_writeback : 1;
++	u32 force_writeback : 1;
+ };
+ 
+ long ttm_bo_shrink(struct ttm_operation_ctx *ctx, struct ttm_buffer_object *bo,
 diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
-index 406437ad674b..ddc9e25c10dd 100644
+index ddc9e25c10dd..2bb14b2ed0de 100644
 --- a/include/drm/ttm/ttm_tt.h
 +++ b/include/drm/ttm/ttm_tt.h
-@@ -88,7 +88,17 @@ struct ttm_tt {
- 	 * used to assure pgprot always matches.
- 	 *
- 	 * TTM_TT_FLAG_BACKED_UP: TTM internal only. This is set if the
--	 * struct ttm_tt has been (possibly partially) backed up.
-+	 * struct ttm_tt has been fully backed up.
-+	 *
-+	 * TTM_TT_FLAG_PARTIAL: TTM internal only. This is set if the
-+	 * struct ttm_tt has been partially backed up, meaning some pages
-+	 * have been swapped to the backup but some real pages remain.
-+	 * Unlike BACKED_UP, a partial tt stays on the normal LRU and
-+	 * can be targeted for continued backup. It is also set if backup
-+	 * failed before a single page was backed up, since the resident
-+	 * pages are then already DMA-unmapped and write-back cached.
-+	 * Resident pages are reallocated and copied when the tt is
-+	 * populated again.
- 	 *
- 	 * TTM_TT_FLAG_PRIV_POPULATED: TTM internal only. DO NOT USE. This is
- 	 * set by TTM after ttm_tt_populate() has successfully returned, and is
-@@ -101,11 +111,14 @@ struct ttm_tt {
- #define TTM_TT_FLAG_EXTERNAL_MAPPABLE	BIT(3)
- #define TTM_TT_FLAG_DECRYPTED		BIT(4)
- #define TTM_TT_FLAG_BACKED_UP	        BIT(5)
-+#define TTM_TT_FLAG_PARTIAL		BIT(6)
- 
--#define TTM_TT_FLAG_PRIV_POPULATED	BIT(6)
-+#define TTM_TT_FLAG_PRIV_POPULATED	BIT(7)
- 	uint32_t page_flags;
- 	/** @num_pages: Number of pages in the page array. */
- 	uint32_t num_pages;
-+	/** @remaining_pages: Number of resident (non-backed-up) pages. */
-+	pgoff_t remaining_pages;
- 	/** @sg: for SG objects via dma-buf. */
- 	struct sg_table *sg;
- 	/** @dma_address: The DMA (bus) addresses of the pages. */
-@@ -157,10 +170,10 @@ static inline bool ttm_tt_is_swapped(const struct ttm_tt *tt)
- }
- 
+@@ -319,12 +319,16 @@ unsigned long ttm_tt_pages_limit(void);
  /**
-- * ttm_tt_is_backed_up() - Whether the ttm_tt backed up
-+ * ttm_tt_is_backed_up() - Whether the ttm_tt is fully backed up
-  * @tt: The struct ttm_tt.
-  *
-- * Return: true if swapped or backed up, false otherwise.
-+ * Return: true if fully backed up, false otherwise.
+  * struct ttm_backup_flags - Flags to govern backup behaviour.
+  * @purge: Free pages without backing up. Bypass pools.
+- * @writeback: Attempt to copy contents directly to swap space, even
++ * @may_writeback: Writeback is allowed. Backup may then dip into the
++ * kernel reserves, but only while requesting writeback of the resulting
++ * dirty shmem pages. If not set, kernel reserves are never used.
++ * @force_writeback: Attempt to copy contents directly to swap space, even
+  * if that means blocking on writes to external memory.
   */
- static inline bool ttm_tt_is_backed_up(const struct ttm_tt *tt)
- {
-@@ -168,15 +181,37 @@ static inline bool ttm_tt_is_backed_up(const struct ttm_tt *tt)
- }
+ struct ttm_backup_flags {
+ 	u32 purge : 1;
+-	u32 writeback : 1;
++	u32 may_writeback : 1;
++	u32 force_writeback : 1;
+ };
  
- /**
-- * ttm_tt_clear_backed_up() - Clear the ttm_tt backed-up status
-+ * ttm_tt_is_partial() - Whether the ttm_tt is partially backed up
-+ * @tt: The struct ttm_tt.
-+ *
-+ * Return: true if partially backed up, false otherwise.
-+ */
-+static inline bool ttm_tt_is_partial(const struct ttm_tt *tt)
-+{
-+	return tt->page_flags & TTM_TT_FLAG_PARTIAL;
-+}
-+
-+/**
-+ * ttm_tt_remaining_pages() - Remaining non-backed-up pages
-+ * @tt: The struct ttm_tt.
-+ *
-+ * Return: The number of pages that are still resident and not backed up.
-+ */
-+static inline pgoff_t ttm_tt_remaining_pages(const struct ttm_tt *tt)
-+{
-+	return tt->remaining_pages;
-+}
-+
-+/**
-+ * ttm_tt_clear_backed_up() - Clear the ttm_tt backed-up and partial status
-  * @tt: The struct ttm_tt.
-  *
-- * Drivers can use this functionto clear the backed-up status,
-+ * Drivers can use this function to clear the backed-up status,
-  * for example before destroying or re-validating a purged tt.
-  */
- static inline void ttm_tt_clear_backed_up(struct ttm_tt *tt)
- {
--	tt->page_flags &= ~TTM_TT_FLAG_BACKED_UP;
-+	tt->page_flags &= ~(TTM_TT_FLAG_BACKED_UP | TTM_TT_FLAG_PARTIAL);
- }
- 
- /**
+ long ttm_tt_backup(struct ttm_device *bdev, struct ttm_tt *tt,
 -- 
 2.56.1
 
