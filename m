@@ -2,28 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBDA606A31A
-	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 01:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C857C606A337
+	for <intel-xe@archiver.kernel.org>; Tue, 22 Dec 2026 02:08:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RWCfvMvT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5C68310EF4E;
-	Tue, 22 Dec 2026 01:34:24 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 31E4610EF4E;
- Tue, 22 Dec 2026 01:34:23 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============0472636769249839660=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82CF310E46C;
+	Tue, 22 Dec 2026 02:08:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 96E8910E46C
+ for <intel-xe@lists.freedesktop.org>; Tue, 22 Dec 2026 02:08:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797905325; x=1829441325;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=3NrE94uwXulSiVX+lfIhI5VVEcf/1+uqHE/Hqeg9teA=;
+ b=RWCfvMvThwLB27m9nM9ML4DKUDaBHpju0psLXT5Mj1ebdYmSjf78bIJA
+ u8Grz/Vsgxn0Hpy5CrUBnMeJMeenriZwXC5vBELNayR3xE6czoM+9DXkp
+ LgsA+rBkKJhXqOj9nQmqDcM0vcNpo0q7ykWnf+uMV8i5283OMPi8Ufm94
+ sOjX+hRT1PveJGgEpALM0Y1BxJ2so7Z19LFFaOzUfy9u3v2sxpcf+vG64
+ F3lYZMXOSjmVP069FwiC5QjrCArivvnzQY1TdpGG87HFkWyKGW6ro2lb+
+ OxyXiVRE7din+jup9SJCE5uYebwktAjzsrQcPxXzS3OuZhHQoheNk/J1p A==;
+X-CSE-ConnectionGUID: /RjC93CiS/2gZPIw2YcqRg==
+X-CSE-MsgGUID: ZIQVVHJKTwSGDL0e3Sx93g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7016591"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7016591"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 18:08:44 -0800
+X-CSE-ConnectionGUID: TUiMeZtNQAO0vdgAi+8DAA==
+X-CSE-MsgGUID: jd14wD/zSUivqFO4pIHTcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19000209"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 18:08:44 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: stable@vger.kernel.org,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Subject: [PATCH] drm/xe: Bind prefetched SVM ranges under the range lock
+Date: Mon, 21 Dec 2026 18:08:39 -0800
+Message-Id: <20261222020839.1756597-1-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/vram=3A_Use_drm=5Fin?=
- =?utf-8?q?fo_for_VRAM_information_=28rev3=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Mallesh Koujalagi" <mallesh.koujalagi@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Tue, 22 Dec 2026 01:34:23 -0000
-Message-ID: <179790326319.46390.9609291009571683732@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222005110.2630921-2-mallesh.koujalagi@intel.com>
-In-Reply-To: <20261222005110.2630921-2-mallesh.koujalagi@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +61,231 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0472636769249839660==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+When a prefetch-only VM bind IOCTL downgrades vm->lock to read mode,
+page faults (which also take vm->lock in read mode) can run concurrently
+with the prefetch. The prefetch collects pages for each SVM range under
+range->lock, drops the lock, and then binds the ranges later in the
+IOCTL pipeline from vm_bind_ioctl_ops_execute(). In between, a page
+fault can take range->lock and call xe_svm_range_get_pages() on the
+same range, replacing the range's pages while bind_range_prepare() ->
+xe_pt_prepare_bind() is walking them, resulting in a use-after-free.
+Threading the prefetch widened the window, but the inline prefetch path
+is affected too whenever vm->lock is downgraded.
 
-== Series Details ==
+Fix this by binding each range in prefetch_thread_func() via
+xe_vm_range_rebind() while still holding range->lock, waiting for the
+bind to complete before dropping the lock, as the page fault handler
+does. Once all ranges are bound, drop them from the prefetch op so the
+deferred IOCTL bind step skips them. Prefetch workers run on behalf of
+the IOCTL thread, which holds vm->lock in read mode and waits on them
+via flush_work(), so annotate a read acquisition of vm->lock for lockdep
+in the worker.
 
-Series: drm/xe/vram: Use drm_info for VRAM information (rev3)
-URL   : https://patchwork.freedesktop.org/series/182313/
-State : success
+Also add a lockdep assertion to the SVM range bind / unbind prepare
+paths in xe_pt.c requiring either vm->lock in write mode or the range
+lock, to catch this class of bug.
 
-== Summary ==
+Fixes: 53e76bde11df ("drm/xe: Allow prefetch-only VM bind IOCTLs to use VM read lock")
+Fixes: 65d3bfa42c14 ("drm/xe: Thread prefetch of SVM ranges")
+Cc: stable@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+---
+ drivers/gpu/drm/xe/xe_pt.c | 15 +++++++
+ drivers/gpu/drm/xe/xe_vm.c | 87 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 101 insertions(+), 1 deletion(-)
 
-CI Bug Log - changes from xe-6430-933739299592ba400b6724366b9969e15610ebb5_BAT -> xe-pw-182313v3_BAT
-====================================================
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index 76066cb22fc8..6df3c8a7d4ca 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -2215,6 +2215,18 @@ static int bind_op_prepare(struct xe_vm *vm, struct xe_tile *tile,
+ 	return err;
+ }
+ 
++/*
++ * SVM range pages can be changed by any thread holding the range lock (e.g. a
++ * page fault calling get_pages), so the range must be stable via either
++ * vm->lock in write mode or the range lock.
++ */
++static void xe_pt_assert_range_stable(struct xe_vm *vm,
++				      struct xe_svm_range *range)
++{
++	lockdep_assert(lockdep_is_held_type(&vm->lock, 0) ||
++		       lockdep_is_held(&range->lock));
++}
++
+ static int bind_range_prepare(struct xe_vm *vm, struct xe_tile *tile,
+ 			      struct xe_vm_pgtable_update_ops *pt_update_ops,
+ 			      struct xe_vma *vma, struct xe_svm_range *range)
+@@ -2223,6 +2235,7 @@ static int bind_range_prepare(struct xe_vm *vm, struct xe_tile *tile,
+ 		to_current_pt_op(pt_update_ops);
+ 	int err;
+ 
++	xe_pt_assert_range_stable(vm, range);
+ 	xe_tile_assert(tile, xe_vma_is_cpu_addr_mirror(vma));
+ 
+ 	vm_dbg(&xe_vma_vm(vma)->xe->drm,
+@@ -2345,6 +2358,8 @@ static int unbind_range_prepare(struct xe_vm *vm,
+ 	struct xe_vm_pgtable_update_op *pt_op =
+ 		to_current_pt_op(pt_update_ops);
+ 
++	xe_pt_assert_range_stable(vm, range);
++
+ 	if (!(range->tile_present & BIT(tile->id)))
+ 		return 0;
+ 
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index 489fc951a81a..376ccbf8d086 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -3269,9 +3269,47 @@ struct prefetch_thread {
+ 	struct xe_vma *vma;
+ 	struct xe_svm_range *svm_range;
+ 	struct drm_pagemap *dpagemap;
++	u8 tile_mask;
++	bool bind;
+ 	int err;
+ };
+ 
++static int prefetch_range_bind(struct xe_vm *vm, struct xe_vma *vma,
++			       struct xe_svm_range *svm_range, u8 tile_mask)
++{
++	struct xe_validation_ctx vctx;
++	struct drm_exec exec;
++	struct dma_fence *fence;
++	int err = 0;
++
++	lockdep_assert_held(&svm_range->lock);
++
++	xe_validation_guard(&vctx, &vm->xe->val, &exec, (struct xe_val_flags) {}, err) {
++		err = xe_vm_drm_exec_lock(vm, &exec);
++		drm_exec_retry_on_contention(&exec);
++		if (err)
++			break;
++
++		xe_vm_set_validation_exec(vm, &exec);
++		fence = xe_vm_range_rebind(vm, vma, svm_range, tile_mask);
++		xe_vm_set_validation_exec(vm, NULL);
++		if (IS_ERR(fence)) {
++			drm_exec_retry_on_contention(&exec);
++			err = PTR_ERR(fence);
++			xe_validation_retry_on_oom(&vctx, &err);
++			break;
++		}
++	}
++	if (err)
++		return err;
++
++	/* Wait under the range lock so the pages can't change underneath us */
++	dma_fence_wait(fence, false);
++	dma_fence_put(fence);
++
++	return 0;
++}
++
+ static void prefetch_thread_func(struct prefetch_thread *thread)
+ {
+ 	struct xe_vma *vma = thread->vma;
+@@ -3322,14 +3360,39 @@ static void prefetch_thread_func(struct prefetch_thread *thread)
+ 		return;
+ 	}
+ 	xe_svm_range_debug(svm_range, "PREFETCH - RANGE GET PAGES DONE");
++
++	if (!thread->bind)
++		return;
++
++	err = prefetch_range_bind(vm, vma, svm_range, thread->tile_mask);
++	if (err) {
++		drm_dbg(&vm->xe->drm, "Bind failed, asid=%u, gpusvm=%p, errno=%pe\n",
++			vm->usm.asid, &vm->svm.gpusvm, ERR_PTR(err));
++		/*
++		 * Don't tell user space to retry, rather let page faults fixup
++		 * the pages.
++		 */
++		if (err == -EAGAIN)
++			err = -ENODATA;
++		thread->err = err;
++		return;
++	}
++	xe_svm_range_debug(svm_range, "PREFETCH - RANGE BIND DONE");
+ }
+ 
+ static void prefetch_work_func(struct work_struct *w)
+ {
+ 	struct prefetch_thread *thread =
+ 		container_of(w, struct prefetch_thread, work);
++	struct xe_vm *vm __maybe_unused = xe_vma_vm(thread->vma);
+ 
++	/*
++	 * The IOCTL thread holds vm->lock in read mode on our behalf and waits
++	 * for this work via flush_work(), annotate this for lockdep.
++	 */
++	rwsem_acquire_read(&vm->lock.dep_map, 0, 1, _THIS_IP_);
+ 	prefetch_thread_func(thread);
++	rwsem_release(&vm->lock.dep_map, _THIS_IP_);
+ }
+ 
+ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+@@ -3343,11 +3406,18 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+ 	struct prefetch_thread stack_thread, *thread, *prefetches;
+ 	unsigned long i;
+ 	int err = 0, idx = 0;
+-	bool skip_threads;
++	bool skip_threads, bind;
+ 
+ 	if (!xe_vma_is_cpu_addr_mirror(vma))
+ 		return 0;
+ 
++	/*
++	 * If vm->lock is held in read mode, page faults can race with us and
++	 * call get_pages on the same ranges, so the bind must be done under
++	 * the range lock rather than later in the pipeline.
++	 */
++	bind = vops->flags & XE_VMA_OPS_FLAG_DOWNGRADE_LOCK;
++
+ 	ctx.read_only = xe_vma_read_only(vma);
+ 	ctx.devmem_possible = devmem_possible;
+ 	ctx.check_pages_threshold = devmem_possible ? SZ_64K : 0;
+@@ -3378,6 +3448,8 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+ 		thread->vma = vma;
+ 		thread->svm_range = svm_range;
+ 		thread->dpagemap = dpagemap;
++		thread->tile_mask = op->tile_mask;
++		thread->bind = bind;
+ 		thread->err = 0;
+ 
+ 		if (skip_threads) {
+@@ -3400,6 +3472,19 @@ static int prefetch_ranges(struct xe_vm *vm, struct xe_vma_ops *vops,
+ 		kvfree(prefetches);
+ 	}
+ 
++	/*
++	 * Ranges are bound, drop them and their PT op accounting so the IOCTL
++	 * bind step skips them. If no PT ops remain, ops_execute() returns
++	 * -ENODATA and the IOCTL signals syncs via vm_bind_ioctl_signal_fences(),
++	 * preserving in-fence and bind queue ordering.
++	 */
++	if (!err && bind) {
++		xe_vma_ops_incr_pt_update_ops(vops, op->tile_mask,
++					      -(int)op->prefetch_range.ranges_count);
++		xe_vma_svm_prefetch_ranges_fini(op);
++		op->prefetch_range.ranges_count = 0;
++	}
++
+ 	return err;
+ }
+ 
+-- 
+2.34.1
 
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6430-933739299592ba400b6724366b9969e15610ebb5 -> xe-pw-182313v3
-
-  IGT_9258: 9258
-  xe-6430-933739299592ba400b6724366b9969e15610ebb5: 933739299592ba400b6724366b9969e15610ebb5
-  xe-pw-182313v3: 182313v3
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182313v3/index.html
-
---===============0472636769249839660==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/vram: Use drm_info for VRAM information (rev3)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182313/">https://patchwork.freedesktop.org/series/182313/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182313v3/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182313v3/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6430-933739299592ba400b6724366b9969e15610ebb5_BAT -&gt; xe-pw-182313v3_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6430-933739299592ba400b6724366b9969e15610ebb5 -&gt; xe-pw-182313v3</li>
-</ul>
-<p>IGT_9258: 9258<br />
-  xe-6430-933739299592ba400b6724366b9969e15610ebb5: 933739299592ba400b6724366b9969e15610ebb5<br />
-  xe-pw-182313v3: 182313v3</p>
-
-</body>
-</html>
-
---===============0472636769249839660==--
