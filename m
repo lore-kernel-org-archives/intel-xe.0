@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AE6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69664606A336
 	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g3UCsPB8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XFnCf3vO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B09E810F1B2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B68E310F1B3;
 	Wed, 23 Dec 2026 11:22:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 520CE10E0D7
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C05810F147
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798024953; x=1829560953;
+ t=1798024964; x=1829560964;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=r+80JrrUJCPMZyYp6c6BtqxK9HCo3cW74XIIiKSawXg=;
- b=g3UCsPB847gQx5TKfyyUZ4pbLvzeL5WT2ExNvjp4HmBP0iYii38Swy1w
- tQDTwLhVoO6S4MmzqbiihT03XRVc4tDJG4rKVvJkwJeVkD3EqrvYxaBwR
- mZSU8eKwX0eGIO+KD4oxXeRBkreyQhilqyebfa3JeDeLyQKKPr6huFSHH
- URAlLakacvsWVLXV6uS9d46BYJxQPsuL/DE3ChyLdoX6NZj0pXCmCy9PR
- EBgPfDmkimgQleNQY6EgicdPWG1GCOISrrmIqsr3d6g27/zHr8hv5YAsp
- 9z4p/yKLHsu9imQLHmflgQ8LRTvLxfdyQBqO2o3/L7GiDdMx7Vm6jAhGY w==;
-X-CSE-ConnectionGUID: HeyhurGYQTSouiyGBzWnVA==
-X-CSE-MsgGUID: OfZHE9UcT1S3x3wzHozdyg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179119"
+ bh=Kn7OE9+n/C6cnfd4CqpcWQ2R01ErYhRhz9GVAyLzk30=;
+ b=XFnCf3vO9T8zLnbm5xSNkuEVGgudXoVl6V3aN1REUCHC8ue+3UPbQUL6
+ 0XwJI1Ts1FxAxZOLU0mOiP/N7Z6N3+R3tOG5xca9XWA5WW1hvDN/SC/HO
+ f0YlJZvrnPqM+UWdqg+czZQECe0eRk8I4nWsMsXDDmJBm9bFa4zgaGxxy
+ KQEuwq2YxkdFBARhVq4oi8iGdESa6HLaHW0L7qKelOkOVlDPLyn5jzrQJ
+ XEcQf+ZTkg+8pQJE54bOqpEAFg5nHNv4BqVdQHU13oc/rimDkccJD6lyz
+ voGnSymfw8QE4pm78ID9i4XA3OQhJv+78wMBC4vgE/3WHsH36XQ42dlym w==;
+X-CSE-ConnectionGUID: VrRpwpY6TsS94mO2rrf4Dw==
+X-CSE-MsgGUID: 2D2McpiUTp6S3L0F6k0LrQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179135"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179119"
+   d="scan'208";a="7179135"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:22:27 -0800
-X-CSE-ConnectionGUID: jMabQCC5QgauskuSHVULCQ==
-X-CSE-MsgGUID: mE/Or/n7SEuTLJ/wL0yPvQ==
+ 23 Dec 2026 03:22:28 -0800
+X-CSE-ConnectionGUID: FMpCVbMVS3iHi2u60kWX5w==
+X-CSE-MsgGUID: FGNT0rN1QEquAlUJzy/4SA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215200"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215201"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:19:32 -0800
+ 23 Dec 2026 03:19:33 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
-Subject: [PATCH v2 03/19] [DO_NOT_MERGE] drm/xe/vf: Document that page
- offlining configfs is ignored
-Date: Wed, 23 Dec 2026 16:49:01 +0530
-Message-ID: <20261223111900.1055181-24-tejas.upadhyay@intel.com>
+Subject: [PATCH v2 04/19] [DO_NOT_MERGE] drm/xe/guc: Add VF2PF_QUERY_BAD_PAGES
+ relay action definitions
+Date: Wed, 23 Dec 2026 16:49:02 +0530
+Message-ID: <20261223111900.1055181-25-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
@@ -74,157 +74,120 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 
-On VFs, page offlining is controlled by the PF, which tracks the bad
-pages and reports them to the VF. The enable_vram_page_offline and
-bad_page_decay_secs configfs attributes are ignored there, but configfs
-can't reliably hide them for VFs, as a VF assigned to a VM can't be
-identified before probe.
-
-Document that these attributes are ignored on VFs. Resolve the page
-offlining policy in a single helper at the beginning of RAS init, so
-it no longer depends on the has_sysctrl early return, and log there
-that the configfs policy is ignored on VFs. Don't read the bad page
-decay interval from configfs on VFs either, so the VRAM manager never
-arms the local decay worker there.
-
-Add xe_device_has_vram_page_offline() to check for page offlining
-support in a single place.
+Add the VF2PF_QUERY_BAD_PAGES relay request, available from VF/PF ABI
+version 1.1, which allows the VF to query the PF for bad pages within
+its provisioned LMEM range.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 ---
- drivers/gpu/drm/xe/xe_configfs.c     |  6 ++++--
- drivers/gpu/drm/xe/xe_device.h       |  9 +++++++++
- drivers/gpu/drm/xe/xe_ras.c          | 24 ++++++++++++++++--------
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 10 +++++++++-
- 4 files changed, 38 insertions(+), 11 deletions(-)
+ .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 87 +++++++++++++++++++
+ 1 file changed, 87 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-index 3a05e1cd9dda..f2267eb1a9b7 100644
---- a/drivers/gpu/drm/xe/xe_configfs.c
-+++ b/drivers/gpu/drm/xe/xe_configfs.c
-@@ -163,7 +163,8 @@
+diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+index 6c2834613081..b8d53da9683e 100644
+--- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+@@ -34,6 +34,10 @@
   *
-  *      # echo 0 > /sys/kernel/config/xe/0000:03:00.0/enable_vram_page_offline
-  *
-- * This attribute can only be set on CRI before binding to the device.
-+ * This attribute can only be set on CRI before binding to the device. It is
-+ * ignored on VFs, where page offlining is controlled by the PF.
-  *
-  * Bad page decay:
-  * ---------------
-@@ -174,7 +175,8 @@
-  *
-  *      # echo 3600 > /sys/kernel/config/xe/0000:03:00.0/bad_page_decay_secs
-  *
-- * This attribute can only be set on CRI before binding to the device.
-+ * This attribute can only be set on CRI before binding to the device. It is
-+ * ignored on VFs, where page offlining is controlled by the PF.
-  *
-  * Allowed engines:
-  * ----------------
-diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
-index 6b1e48369bdd..63efbfb071c2 100644
---- a/drivers/gpu/drm/xe/xe_device.h
-+++ b/drivers/gpu/drm/xe/xe_device.h
-@@ -190,6 +190,15 @@ static inline bool xe_device_has_mert(const struct xe_device *xe)
- 	return xe->info.has_mert;
- }
+  *  * `VF2PF_HANDSHAKE`_
+  *  * `VF2PF_QUERY_RUNTIME`_
++ *
++ * The following actions are supported from VF/PF ABI version 1.1:
++ *
++ *  * `VF2PF_QUERY_BAD_PAGES`_
+  */
  
-+static inline bool xe_device_has_vram_page_offline(const struct xe_device *xe)
-+{
-+	/*
-+	 * TODO: Replace with xe->info.has_vram_page_offline once the feature flag is
-+	 * plumbed through device info.
-+	 */
-+	return xe->info.platform == XE_CRESCENTISLAND;
-+}
-+
- static inline bool xe_device_is_in_reset(struct xe_device *xe)
- {
- 	return atomic_read(&xe->in_reset);
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index b759fb11de6d..4df96bf1abb5 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -19,6 +19,8 @@
- #include "xe_pm.h"
- #include "xe_printk.h"
- #include "xe_ras.h"
-+#include "xe_sriov.h"
-+#include "xe_sriov_printk.h"
- #include "xe_survivability_mode.h"
- #include "xe_sysctrl.h"
- #include "xe_sysctrl_event_types.h"
-@@ -1557,6 +1559,19 @@ void xe_ras_set_aer_internal_error(struct xe_device *xe)
- 	xe->ras.state.aer_internal_error = true;
- }
+ /**
+@@ -174,6 +178,89 @@
+ #define VF2PF_QUERY_RUNTIME_RESPONSE_DATAn_REG_OFFSETx	GUC_HXG_RESPONSE_MSG_n_DATAn
+ #define VF2PF_QUERY_RUNTIME_RESPONSE_DATAn_REG_VALUEx	GUC_HXG_RESPONSE_MSG_n_DATAn
  
-+static bool resolve_enable_vram_page_offline(struct xe_device *xe)
-+{
-+	if (!xe_device_has_vram_page_offline(xe))
-+		return false;
++/**
++ * DOC: VF2PF_QUERY_BAD_PAGES
++ *
++ * This `Relay Message`_ is used by the VF to query bad pages within its
++ * assigned LMEM range.
++ *
++ * Bad pages are LMEM pages that were found to be faulty and shall not be used.
++ * The PF driver owns the information about all bad pages and, for the LMEM
++ * range provisioned to the VF, reports them as 0-based page offsets @VF_PFN
++ * within that range, so the VF driver can avoid allocating those pages.
++ * The @VF_PFN is always in 4K page units.
++ *
++ * The bad pages are reported for the LMEM of the tile associated with the GuC
++ * that relays this message, which shall be the primary GuC of that tile.
++ *
++ * The VF driver may only initiate the query sequence and indicate in the @START
++ * field the lowest @VF_PFN to be reported.
++ *
++ * In the response, the PF driver will return @COUNT bad page PFNs, one per
++ * dword, in ascending order and not lower than @START, along with the number
++ * of bad pages above the last returned one that were not included
++ * (@REMAINING). If @REMAINING is non-zero, the VF driver shall send another
++ * request with @START set to the last received @VF_PFN plus one.
++ *
++ * If the PF driver doesn't track bad pages, it shall reply with @COUNT and
++ * @REMAINING set to 0.
++ *
++ * The VF driver can use @LIMIT field to limit number of returned entries.
++ * If @LIMIT is unset then PF decides about number of returned entries.
++ *
++ * This message definition is supported from ABI version 1.1.
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_REQUEST_                                 |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 27:16 | DATA0 = **LIMIT** - limit number of returned entries         |
++ *  |   |       | (use zero to not enforce any limits on the response)         |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES` = 0x0200  |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 |  31:0 | DATA1 = **START** - lowest VF_PFN to be reported             |
++ *  +---+-------+--------------------------------------------------------------+
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_RESPONSE_SUCCESS_                        |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  27:0 | DATA0 = **COUNT** - number of entries included in response   |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 |  31:0 | DATA1 = **REMAINING** - number of remaining entries          |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 2 |  31:0 | DATA2 = **VF_PFN** - PFN of the first bad page (0-based      |
++ *  |   |       | offset within the LMEM range assigned to the VF)             |
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   |       |                                                              |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | n |  31:0 | DATAn = **VF_PFN** - PFN of the next bad page                |
++ *  +---+-------+--------------------------------------------------------------+
++ */
++#define GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES		0x0200u
 +
-+	if (IS_SRIOV_VF(xe)) {
-+		xe_sriov_dbg(xe, "page offlining is controlled by the PF, configfs policy is ignored\n");
-+		return true;
-+	}
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_LEN		2u
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_0_LIMIT	GUC_HXG_REQUEST_MSG_0_DATA0
++#define   VF2PF_QUERY_BAD_PAGES_NO_LIMIT		0u
++#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_START	GUC_HXG_REQUEST_MSG_n_DATAn
 +
-+	return xe_configfs_get_enable_vram_page_offline(to_pci_dev(xe->drm.dev));
-+}
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN	(GUC_HXG_MSG_MIN_LEN + 1u)
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MAX_LEN	\
++		(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN + VF2PF_QUERY_BAD_PAGES_MAX_COUNT)
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_0_COUNT	GUC_HXG_RESPONSE_MSG_0_DATA0
++#define   VF2PF_QUERY_BAD_PAGES_MIN_COUNT		0
++#define   VF2PF_QUERY_BAD_PAGES_MAX_COUNT		\
++		(GUC_RELAY_MSG_MAX_LEN - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN)
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
++#define VF2PF_QUERY_BAD_PAGES_RESPONSE_DATAn_VF_PFNx	GUC_HXG_RESPONSE_MSG_n_DATAn
 +
  /**
-  * xe_ras_init - Initialize Xe RAS
-  * @xe: xe device instance
-@@ -1570,20 +1585,13 @@ int xe_ras_init(struct xe_device *xe)
- 	struct xe_ras_state *state = &xe->ras.state;
- 	int ret;
- 
--	state->enable_vram_page_offline = true;
-+	state->enable_vram_page_offline = resolve_enable_vram_page_offline(xe);
- 
- 	xe_drm_ras_init(xe);
- 
- 	if (!xe->info.has_sysctrl)
- 		return 0;
- 
--	/*
--	 * TODO: Replace with xe->info.has_vram_page_offline once the feature flag is
--	 * plumbed through device info.
--	 */
--	xe->ras.state.enable_vram_page_offline =
--		xe_configfs_get_enable_vram_page_offline(to_pci_dev(xe->drm.dev));
--
- 	if (IS_ENABLED(CONFIG_PCIEAER))
- 		ras_usp_aer_init(xe);
- 
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index 0b442aaa6d04..59f9d771e50c 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -495,6 +495,14 @@ static void xe_ttm_vram_mgr_fini(struct drm_device *dev, void *arg)
- 	ttm_set_driver_manager(&xe->ttm, mgr->mem_type, NULL);
- }
- 
-+static u32 resolve_bad_page_decay_secs(struct xe_device *xe)
-+{
-+	if (!xe_device_has_vram_page_offline(xe) || IS_SRIOV_VF(xe))
-+		return 0;
-+
-+	return xe_configfs_get_bad_page_decay_secs(to_pci_dev(xe->drm.dev));
-+}
-+
- int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
- 			   u32 mem_type, u64 size, u64 io_size,
- 			   u64 default_page_size)
-@@ -513,7 +521,7 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
- 	INIT_LIST_HEAD(&mgr->offlined_pages);
- 	INIT_LIST_HEAD(&mgr->queued_pages);
- 	INIT_DELAYED_WORK(&mgr->decay_gc_work, xe_ttm_vram_decay_gc_worker);
--	decay_secs = xe_configfs_get_bad_page_decay_secs(to_pci_dev(xe->drm.dev));
-+	decay_secs = resolve_bad_page_decay_secs(xe);
- 	/* secs_to_jiffies() multiplies in u32 and would overflow */
- 	mgr->decay_interval_jiffies = (unsigned long)decay_secs * HZ;
- 	mgr->default_page_size = default_page_size;
+  * DOC: GuC Relay Debug Actions
+  *
 -- 
 2.52.0
 
