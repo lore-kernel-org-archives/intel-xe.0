@@ -2,103 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842B0606A31A
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 20:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08154606A33B
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 23:04:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Pc9dxJw7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=88NX7YNJ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Pc9dxJw7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=88NX7YNJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eOu0la9Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 49CA810E7F6;
-	Wed, 23 Dec 2026 20:53:58 +0000 (UTC)
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 91BDB10E7F6;
- Wed, 23 Dec 2026 20:53:46 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id 8CDDF221B2;
- Wed, 23 Dec 2026 20:53:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1798059207; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=BnT7RiIDylHvwX5Sb2nmYhqZmFw596Rp4jRIY0uqmHc=;
- b=Pc9dxJw738696s/1tWeE0iBjKP/P9fTMUfNzpnMNKiVsVUeIAOSTL1gPthpdwaJhlVIAyx
- i5gJnoOoUjMUSTYu6qIy1B/3E5HH2ShohT8/YoQKP7FhcC9fSp7P+2jM5TvcJwEymhCURz
- E9mgahGIwT+jLefEgRtFHNPUovirxcU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1798059207;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=BnT7RiIDylHvwX5Sb2nmYhqZmFw596Rp4jRIY0uqmHc=;
- b=88NX7YNJt4WF7p+0AON7Q/7mZJov6YhzrLM1GNBaAwH2k2tYoVinVh2H5MMqBDSXj6Kf0e
- OKd+q+jff1V3hABA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
- t=1798059207; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=BnT7RiIDylHvwX5Sb2nmYhqZmFw596Rp4jRIY0uqmHc=;
- b=Pc9dxJw738696s/1tWeE0iBjKP/P9fTMUfNzpnMNKiVsVUeIAOSTL1gPthpdwaJhlVIAyx
- i5gJnoOoUjMUSTYu6qIy1B/3E5HH2ShohT8/YoQKP7FhcC9fSp7P+2jM5TvcJwEymhCURz
- E9mgahGIwT+jLefEgRtFHNPUovirxcU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_ed25519; t=1798059207;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
- mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=BnT7RiIDylHvwX5Sb2nmYhqZmFw596Rp4jRIY0uqmHc=;
- b=88NX7YNJt4WF7p+0AON7Q/7mZJov6YhzrLM1GNBaAwH2k2tYoVinVh2H5MMqBDSXj6Kf0e
- OKd+q+jff1V3hABA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D3FEB13523;
- Wed, 23 Dec 2026 20:53:26 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id KqPTLsY0LGucRAAAD6G6ig
- (envelope-from <tzimmermann@suse.de>); Wed, 23 Dec 2026 20:53:26 +0000
-Date: Wed, 23 Dec 2026 21:53:25 +0100
-From: Thomas Zimmermann <tzimmermann@suse.de>
-To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dim-tools@lists.freedesktop.org
-Subject: [PULL] drm-misc-fixes
-Message-ID: <20261223205325.GA13314@linux.fritz.box>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7DEF10E32B;
+	Wed, 23 Dec 2026 23:04:26 +0000 (UTC)
+Received: from mgamail.intel.com (unknown [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ED01F10E32B
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 23:04:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798067060; x=1829603060;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=iUrMSkEJ/0axGT5vKjofFxzp2gFuaSeZaiI4w/413WM=;
+ b=eOu0la9Zi66UJZjC7OKQ29XzC3QLAkFPsiEHs5p+6KsQ0FWH6c246k8s
+ gs5shWfJubckF28iChKUIKAzK0noi5O5QwEocsW5cBMdCYinoypbLPnEe
+ QREEKBQNGc7fnhMDGRb25Lro9O9hlbx9vhJRoWYisykzKVLMmjTImXVvQ
+ +t5XQkYEMsr+VQgV4tw2Y6JDLtarTFoqv03GkCjOJqleovyVQQZQ3ntrZ
+ EKhalPiDNGTFPfxV24E4+Q4f3d5Umt2S3iNlxrfuQILgWKmeQOum13AiV
+ MXZ/e8SDsxqaNFIJA/wto3ZbUkgoJSJbSgUCNzGYWbpIPWSOsp24razZ2 Q==;
+X-CSE-ConnectionGUID: C/9hxQqTRBSWwj0okh0P2A==
+X-CSE-MsgGUID: qgQGmUt2Ru2kwby2X9KRmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7181846"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7181846"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 23 Dec 2026 15:04:02 -0800
+X-CSE-ConnectionGUID: 6Cv7hSXpSkuvgFlYFoJjWA==
+X-CSE-MsgGUID: t8GNbqMTSGSfXKUeLk/BFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="21057906"
+Received: from dceraolo-desk1.fm.intel.com (HELO dceraolo-desk1)
+ ([10.121.64.151])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 23 Dec 2026 15:04:01 -0800
+From: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+ Alan Previn <alan.previn.teres.alexis@intel.com>,
+ Julia Filipchuk <julia.filipchuk@intel.com>
+Subject: [PATCH v5 0/7] Add support for WCL GSC FW
+Date: Wed, 23 Dec 2026 23:03:45 +0000
+Message-ID: <20261223230344.241619-9-daniele.ceraolospurio@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -13.30
-X-Spamd-Result: default: False [-13.30 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MIME_TRACE(0.00)[0:+]; RCVD_VIA_SMTP_AUTH(0.00)[];
- MISSING_XM_UA(0.00)[]; RCPT_COUNT_TWELVE(0.00)[16];
- ARC_NA(0.00)[]; FREEMAIL_TO(0.00)[gmail.com,ffwll.ch];
- FREEMAIL_ENVRCPT(0.00)[gmail.com];
- DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
- FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
- TO_DN_SOME(0.00)[]; RCVD_TLS_ALL(0.00)[];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; RCVD_COUNT_TWO(0.00)[2];
- DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:url,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,91 +62,48 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ho Ho Ho,
+The GSC FW team has decided to fork the PTL FW and have a dedicated
+build for WCL. The PTL FW will keep working on WCL, but the newer WCL
+FW image is recommended; the WCL FW will not work on PTL.
+To support a different FW just for WCL, we need to be able to
+distinguish WCL from PTL and be able to fall back to the PTL FW
+on WCL if the WCL FW is not found.
+We also need to expland the existing check for PXP support to chech
+the other version numbers and not just the build one, because the
+WCL GSC build number starts back at the beginning (with a new minor).
 
-A pull request on Christmas night,
-fixing problems left and right.
+v2: rebase
+v3: add PXP fix, rename series, make WCL GSC def patch official
+v4: address Sashiko issues, minor cleanups
+v5: more Sashiko fixes
 
-This is the weekly PR from the drm-misc-fixes branch. I'm sending this out a bit earlier than usual, so that is doesn't interfere with the upcoming holidays. Next week will go back to the regular schedule.
+Cc: Alan Previn <alan.previn.teres.alexis@intel.com>
+Cc: Julia Filipchuk <julia.filipchuk@intel.com>
 
-Best regards
-Thomas
+Daniele Ceraolo Spurio (7):
+  drm/xe/pxp: Fix PTL GSC version check for PXP support
+  drm/xe: Define WCL as a PTL subplatform
+  drm/xe/uc: Add FW file fallback support
+  drm/xe/uc: mark GSC as only available on the media GT
+  drm/xe/uc: Drop gsc uc name from definition table
+  drm/xe/uc: Support fetching different FW files per-subplatform
+  drm/xe/gsc: define GSC for WCL
 
-
-drm-misc-fixes-2026-12-23:
-Short summary of fixes pull:
-
-amdxdna:
-- Fix several use-after-free problems
-
-core:
-- sched: Preserve entity->rq when no schedulers are ready
-- vblank: Fix vblank count jumps
-
-vkms:
-- Do not lock up with multi-CRTC commits
-The following changes since commit d5e920f93daaafb80aa52a2b915e7c722705de71:
-
-  drm/vkms: widen the packed pixel offset to size_t (2026-12-17 09:24:27 +0100)
-
-are available in the Git repository at:
-
-  https://gitlab.freedesktop.org/drm/misc/kernel.git tags/drm-misc-fixes-2026-12-23
-
-for you to fetch changes up to a937be36652714990f2cef7c31e5e321345414a8:
-
-  accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu() (2026-12-22 08:43:38 -0800)
-
-----------------------------------------------------------------
-Short summary of fixes pull:
-
-amdxdna:
-- Fix several use-after-free problems
-
-core:
-- sched: Preserve entity->rq when no schedulers are ready
-- vblank: Fix vblank count jumps
-
-vkms:
-- Do not lock up with multi-CRTC commits
-
-----------------------------------------------------------------
-Kory Maincent (1):
-      drm: of: Fix drm_of_get_data_lanes_count_remote() return value documentation
-
-Li Sheng (1):
-      drm/sched: Preserve entity->rq when no schedulers are ready
-
-Oarora Etimis (1):
-      drm/vkms: fix CPU lockup when a commit spans two CRTCs
-
-Quinn Valencia Cecil (1):
-      drm/vblank: Fix vblank count jumps from early restore timestamps
-
-Ziyue Luo (2):
-      accel/amdxdna: Fix hwctx use-after-free in amdxdna_cmd_submit()
-      accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu()
-
- drivers/accel/amdxdna/aie2_ctx.c         | 42 +++++++++++++++++++++++++++-----
- drivers/accel/amdxdna/aie2_message.c     | 34 ++++----------------------
- drivers/accel/amdxdna/amdxdna_ctx.c      |  3 ++-
- drivers/accel/amdxdna/amdxdna_ctx.h      | 12 ++++++++-
- drivers/gpu/drm/drm_of.c                 |  4 +--
- drivers/gpu/drm/drm_vblank.c             | 21 +++++++++++++---
- drivers/gpu/drm/scheduler/sched_entity.c | 14 ++++++-----
- drivers/gpu/drm/vkms/vkms_crtc.c         | 18 +++-----------
- 8 files changed, 85 insertions(+), 63 deletions(-)
+ drivers/gpu/drm/xe/xe_gsc.c            |   7 --
+ drivers/gpu/drm/xe/xe_pci.c            |   6 ++
+ drivers/gpu/drm/xe/xe_platform_types.h |   1 +
+ drivers/gpu/drm/xe/xe_pxp.c            |  39 ++++++--
+ drivers/gpu/drm/xe/xe_uc_fw.c          | 127 ++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_uc_fw_types.h    |   9 ++
+ 6 files changed, 146 insertions(+), 43 deletions(-)
 
 -- 
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
+2.53.0
+
