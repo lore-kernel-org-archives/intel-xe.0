@@ -2,54 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BF6606A683
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2A7606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ns4z82V9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JFcOVC43
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DD5110F147;
-	Wed, 23 Dec 2026 11:22:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B529B10E2E6;
+	Wed, 23 Dec 2026 11:22:57 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 768AA10F151
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4E8310F1AF
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798024958; x=1829560958;
+ t=1798024968; x=1829560968;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=vs7n0Fb2YoldsrbcBPIY7SZPqrOCEM13A7ALXNfl84s=;
- b=Ns4z82V90tBWIV/tZQ40qri3rB28m2ZLQm4eI/Vl8yRmsqCOEKOlvXBf
- ub8hkOvKzLlXArIKlPMgJ4fu2f9H8RdiqPTrMnM+Fb5CEirjaqUlOn4PB
- zUskUe4+DLVirVm1Y3Gqqidlhz236lxAHb7wg+CFvfh6r0WubHl/4fC/I
- OVOy0NNKszWAt/g36AkHB1W4M/9N5cTbL23Pec2whcj8o4BuFIbWAr8SC
- WDs2ar1nYLKDeK+/BPqzU+fCBkjd9ouWtcuLjWIgubKCVjmDAQ8Az5dto
- HDSPX3aNho5OXm+tH8mcH1SqGVLBIXzNc8obRXDdPQw1B3pQ1aRzN+o8/ A==;
-X-CSE-ConnectionGUID: KDjNxR94QKitcYlBhPBMFg==
-X-CSE-MsgGUID: zAG3FN3VRsmQdnR5GJ917A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179129"
+ bh=aAQXjXMB5wnZxyiD+/peula8gWQcxy2c/sbbPlSUOL0=;
+ b=JFcOVC43e6FEadX+ZKU7dw5lX+v6a/GrSSHKgyKH07vrcUdFByQLvuGt
+ 79bgDolx8/PtrhlqqPaX1tC+uripsT3Y+BOzYWREw3//dYtQCDilAojFt
+ 3/Zj7Mhutt2B5No7WdtGI53VVrebkHHObOCfgDkC7hby718kp2/vDnHRq
+ gcNtVb8jbAPURVhhxJczNwyXOlKwmxgEyZiC49Y4OiYH4wpUykJK/4QO/
+ lyhLpYhDQB5lPp9Ih4V0410FUgU0Xrlobl0ifrbsg4uGYPu+cyUXrndmf
+ qnSkGar5mJ8f2lVICq72I01DwaM4Doy7HqGaHpMt10DEGoPRevqiOVjLw Q==;
+X-CSE-ConnectionGUID: V4oz4C89SlyhXv2O7QSKHw==
+X-CSE-MsgGUID: 0S3wtpmSTAK96NLIAja39g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179136"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179129"
+   d="scan'208";a="7179136"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:22:27 -0800
-X-CSE-ConnectionGUID: q5ObGR0MSQa+ZSj27zGUag==
-X-CSE-MsgGUID: H4q2bJ6rROWLffatXjYF+w==
+ 23 Dec 2026 03:22:28 -0800
+X-CSE-ConnectionGUID: 5DL8D2j7Qm6HQEQDr+gezQ==
+X-CSE-MsgGUID: lvi+8UZJS+OuOtkxtbJDyQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215194"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215207"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:19:27 -0800
+ 23 Dec 2026 03:19:37 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v2 01/19] [DO_NOT_MERGE] drm/xe: Update reset logs in VRAM
- page offlining
-Date: Wed, 23 Dec 2026 16:48:59 +0530
-Message-ID: <20261223111900.1055181-22-tejas.upadhyay@intel.com>
+Subject: [PATCH v2 06/19] [DO_NOT_MERGE] drm/xe/guc: Add PF2VF_OFFLINE_PAGE
+ relay action definitions
+Date: Wed, 23 Dec 2026 16:49:04 +0530
+Message-ID: <20261223111900.1055181-27-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
@@ -76,109 +76,141 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 
-The VRAM page offlining helpers return -EIO when a page can't be
-offlined without a reset and log that SBR is requested. In preparation
-for VF support, where these helpers will also be used and the required
-reset is an FLR, leave the choice of reset to the caller: remove
-"requesting SBR" from these logs and demote them to debug, as callers
-already log -EIO. Keep only the reason, so it is still possible to tell
-which case was hit.
-
-While at it, use the 0x prefix consistently for the addresses in
-xe_ttm_vram_handle_addr_fault().
+Add the PF2VF_OFFLINE_PAGE relay request, available from VF/PF ABI
+version 1.1, which allows the PF to ask the VF either to retire a newly
+discovered bad page within its provisioned LMEM range, or to restore a
+page once its soft-offline interval expired. The VF replies with the
+page retirement or restore status.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 ---
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 29 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 97 +++++++++++++++++++
+ 1 file changed, 97 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index fb552c60be9b..0b442aaa6d04 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -818,8 +818,8 @@ static int xe_ttm_vram_purge_page(struct xe_device *xe, struct xe_bo *bo)
- 	 * The caller's user+pinned check was lockless (mgr->lock only), so an
- 	 * external pin can race in before we get here. Re-validate now that
- 	 * we hold the reservation lock and reject the purge instead of
--	 * unpinning a BO userspace still expects to be resident. Request SBR
--	 * the same way the caller's own critical-BO check does.
-+	 * unpinning a BO userspace still expects to be resident. Fail with
-+	 * -EIO the same way the caller's own critical-BO check does.
- 	 */
- 	if (xe_bo_is_user(bo) && xe_bo_is_pinned(bo)) {
- 		xe_bo_unlock(bo);
-@@ -958,9 +958,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 				    (xe_bo_is_user(pbo) && xe_bo_is_pinned(pbo)))) {
- 				kfree(nentry);
- 				pbo_to_put = pbo;
--				drm_err(&xe->drm,
--					"%s: addr: 0x%llx is critical kernel bo, requesting SBR\n",
--					__func__, addr);
-+				drm_dbg(&xe->drm,
-+					"Page at addr:0x%llx belongs to a critical BO\n",
-+					addr);
- 				break;
- 			}
- 			/* Queue free(to-be-purged) pages */
-@@ -996,7 +996,7 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 	/* Deferred put outside lock to avoid recursive deadlock */
- 	if (pbo_to_put) {
- 		xe_bo_put(pbo_to_put);
--		/* Hint System controller driver for reset with -EIO  */
-+		/* -EIO tells the caller that the device needs a reset */
- 		return -EIO;
- 	}
+diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+index b8d53da9683e..1b5215218aec 100644
+--- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
++++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
+@@ -38,6 +38,7 @@
+  * The following actions are supported from VF/PF ABI version 1.1:
+  *
+  *  * `VF2PF_QUERY_BAD_PAGES`_
++ *  * `PF2VF_OFFLINE_PAGE`_
+  */
  
-@@ -1013,9 +1013,9 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 		xe_bo_put(pbo);
- 		if (ret == -EIO) {
- 			/* Raced into an external pin after the lockless check above */
--			drm_err(&xe->drm,
--				"%s: addr: 0x%llx became externally pinned, requesting SBR\n",
--				__func__, addr);
-+			drm_dbg(&xe->drm,
-+				"Page at addr:0x%llx became externally pinned\n",
-+				addr);
- 			return ret;
- 		}
- 		if (ret)
-@@ -1047,7 +1047,7 @@ static struct xe_vram_region *xe_ttm_vram_addr_to_region(struct xe_device *xe, u
+ /**
+@@ -202,6 +203,9 @@
+  * (@REMAINING). If @REMAINING is non-zero, the VF driver shall send another
+  * request with @START set to the last received @VF_PFN plus one.
+  *
++ * Bad pages that change while the query is in progress are reported to the VF
++ * with `PF2VF_OFFLINE_PAGE`_, so the same page may be reported by both.
++ *
+  * If the PF driver doesn't track bad pages, it shall reply with @COUNT and
+  * @REMAINING set to 0.
+  *
+@@ -261,6 +265,99 @@
+ #define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
+ #define VF2PF_QUERY_BAD_PAGES_RESPONSE_DATAn_VF_PFNx	GUC_HXG_RESPONSE_MSG_n_DATAn
  
- 	/*
- 	 * Return an explicit error pointer so the caller knows the addr
--	 * is invalid and should be ignored, NOT SBR.
-+	 * is invalid and should be ignored, NOT reset.
- 	 */
- 	return ERR_PTR(-EOPNOTSUPP);
- }
-@@ -1081,7 +1081,7 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
- 
- 	/* Assert that the address is PAGE_SIZE aligned */
- 	if (WARN_ON_ONCE(!IS_ALIGNED(addr, PAGE_SIZE))) {
--		drm_err(&xe->drm, "Address %llx is not %lu aligned!\n", addr, PAGE_SIZE);
-+		drm_err(&xe->drm, "Address 0x%llx is not %lu aligned!\n", addr, PAGE_SIZE);
- 		return -EINVAL;
- 	}
- 
-@@ -1091,13 +1091,12 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
- 		 * The addr is outside VRAM and GSM.
- 		 * Log a debug message if needed, and safely exit/ignore.
- 		 */
--		drm_dbg(&xe->drm, "Address %llx is out of bounds, ignoring fault.\n", addr);
-+		drm_dbg(&xe->drm, "Address 0x%llx is out of bounds, ignoring fault\n", addr);
- 		return PTR_ERR(vr);
- 	}
- 	if (!vr) {
--		drm_err(&xe->drm, "%s:%d GSM addr:%llx error requesting SBR\n",
--			__func__, __LINE__, addr);
--		/* Hint System controller driver for reset with -EIO  */
-+		drm_dbg(&xe->drm, "Address 0x%llx is in CCS/GSM/DSM region\n", addr);
-+		/* -EIO tells the caller that the device needs a reset */
- 		return -EIO;
- 	}
- 	vram_mgr = &vr->ttm;
++/**
++ * DOC: PF2VF_OFFLINE_PAGE
++ *
++ * This `Relay Message`_ is used by the PF to ask the VF to retire or restore
++ * a page within the LMEM range assigned to the VF.
++ *
++ * The PF driver shall use @VF_PFN field to indicate the page as a 0-based
++ * page offset within the LMEM range assigned to the VF on the tile associated
++ * with the GuC that relays this message, which shall be the primary GuC of that
++ * tile. The @VF_PFN is always in 4K page units.
++ *
++ * The PF driver shall set exactly one of the following @FLAGS:
++ *
++ *   - _`PF2VF_OFFLINE_PAGE_FLAG_RESERVE` - the page was found to be bad, the
++ *     VF driver shall reserve it in its allocator to retire it,
++ *   - _`PF2VF_OFFLINE_PAGE_FLAG_RESTORE` - the PF's soft-offline interval for
++ *     the page expired, the VF driver shall return the page to its allocator,
++ *     also if its retirement is still pending.
++ *
++ * In the response, the VF driver shall report the immediate @STATUS of the
++ * request, see `GUC_RELAY_OFFLINE_PAGE_STATUS`_:
++ *
++ *   - for `PF2VF_OFFLINE_PAGE_FLAG_RESERVE`_ - the page retirement status,
++ *     either `GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED`_,
++ *     `GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING`_ or
++ *     `GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED`_,
++ *   - for `PF2VF_OFFLINE_PAGE_FLAG_RESTORE`_ - the page restore status, either
++ *     `GUC_RELAY_OFFLINE_PAGE_STATUS_RESTORED`_, also if the page was already
++ *     available, or `GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED`_.
++ *
++ * This message definition is supported from ABI version 1.1.
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_REQUEST_                                 |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 27:16 | DATA0 = **FLAGS** - request type                             |
++ *  |   |       |   - bit 0 = `PF2VF_OFFLINE_PAGE_FLAG_RESERVE`_               |
++ *  |   |       |   - bit 1 = `PF2VF_OFFLINE_PAGE_FLAG_RESTORE`_               |
++ *  |   |       |   - other bits are reserved (MBZ)                            |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE` = 0x0201     |
++ *  +---+-------+--------------------------------------------------------------+
++ *  | 1 |  31:0 | DATA1 = **VF_PFN** - PFN of the page to retire or restore    |
++ *  |   |       | (0-based offset within the LMEM range assigned to the VF)    |
++ *  +---+-------+--------------------------------------------------------------+
++ *
++ *  +---+-------+--------------------------------------------------------------+
++ *  |   | Bits  | Description                                                  |
++ *  +===+=======+==============================================================+
++ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_RESPONSE_SUCCESS_                        |
++ *  |   +-------+--------------------------------------------------------------+
++ *  |   |  27:0 | DATA0 = **STATUS** - page retirement or restore status       |
++ *  +---+-------+--------------------------------------------------------------+
++ */
++#define GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE		0x0201u
++
++#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN		2u
++#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS		GUC_HXG_REQUEST_MSG_0_DATA0
++#define   PF2VF_OFFLINE_PAGE_FLAG_RESERVE		(0x1u << 0)
++#define   PF2VF_OFFLINE_PAGE_FLAG_RESTORE		(0x1u << 1)
++#define PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN		GUC_HXG_REQUEST_MSG_n_DATAn
++
++#define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN		GUC_HXG_MSG_MIN_LEN
++#define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS	GUC_HXG_RESPONSE_MSG_0_DATA0
++
++/**
++ * DOC: GUC_RELAY_OFFLINE_PAGE_STATUS
++ *
++ * The page status, as reported by the VF driver in `PF2VF_OFFLINE_PAGE`_:
++ *
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED` = 0 - page was retired
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING` = 1 - page can't be retired now,
++ *     retirement will be retried later
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED` = 2 - page retirement or restore
++ *     failed
++ *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_RESTORED` = 3 - page was restored and is
++ *     available for allocation
++ *
++ * The status is only used by the PF driver for RAS statistics. Since the VF
++ * is not trusted, the PF driver shall not use it to drive any recovery
++ * decisions.
++ */
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED		0u
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING		1u
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED		2u
++#define GUC_RELAY_OFFLINE_PAGE_STATUS_RESTORED		3u
++
+ /**
+  * DOC: GuC Relay Debug Actions
+  *
 -- 
 2.52.0
 
