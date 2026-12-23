@@ -2,44 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA94D606A333
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 04:33:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZBlswvw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D941606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 04:56:47 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7128810E82F;
-	Wed, 23 Dec 2026 04:33:42 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92B0810E5E7;
- Wed, 23 Dec 2026 04:33:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1791260D57;
- Wed, 23 Dec 2026 04:33:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98EF21F000D9;
- Wed, 23 Dec 2026 04:33:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798000415;
- bh=4JJEE4Avw0mHqFsLEEIjJZ2gDW593Ch+dFcYlWjExzg=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=kZBlswvwV9H54FWmTjwb+IcuY5wUw2LCI7dYsAni/D4RJk2YabcY/ecpFTvd5ZiEc
- AFyBP+0+mDgAGA4Pzr6nFB9jYkoXODJmAFNydyyJ0HkhzvhGhDXvwLRxSskBnYqN6Z
- A/9DTaSA3Tdb+NGHoCeRgOByvCi5fyztdtqiefHhlM3S7aF7NSzT+MTKMc82urjOZo
- j73YUCJQILfYAbZd3pas2ahxIxUv7FWQEKACZR8AyZUdvt50JV2qWXlg9qrWipP2Et
- mys31TUMSLcwHCWaLl/s4ooVIL1o1TYvLFMD6MlxlJmyOwJ9M/5Prptk+8pZ9HMOFC
- WUMflhgE7LWaw==
-Message-ID: <sashiko-outbox-285500@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] drm/i915/dp: Filter UHBR13.5 on Type-C ports
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223-uhbr13-v2-2-b75b5c02e0bf@intel.com>
-References: <20261223-uhbr13-v2-0-b75b5c02e0bf@intel.com>
- <20261223-uhbr13-v2-2-b75b5c02e0bf@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23CEB10E174;
+	Wed, 23 Dec 2026 04:56:47 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5757410E10E;
+ Wed, 23 Dec 2026 04:56:46 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6388976666622816697=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:33:35 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/svm=3A_Avoid_drm=5Fp?=
+ =?utf-8?q?agemap=5Fput=28=29_on_xe=5Fpagemap=5Fcreate=28=29_failure?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Varun Gupta" <varun.gupta@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 23 Dec 2026 04:56:46 -0000
+Message-ID: <179800180635.52214.9296724155919962179@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261223032437.2992500-2-varun.gupta@intel.com>
+In-Reply-To: <20261223032437.2992500-2-varun.gupta@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,148 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/i915/dp: stale UHBR13.5 rate reaches TBT clock select on
-  link reset
-- [Medium] drm/i915/dp: unlocked tc->mode and cable_uhbr13_5 reads in
-  rate filter
-- [Medium] drm/i915/tc: stale cable_uhbr13_5 cached across DP-alt swaps
---
+--===============6388976666622816697==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 9eb87c29ce0922a479f6704e356418535d945de9
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+== Series Details ==
 
-drm/i915/dp: Filter UHBR13.5 on Type-C ports
+Series: drm/xe/svm: Avoid drm_pagemap_put() on xe_pagemap_create() failure
+URL   : https://patchwork.freedesktop.org/series/182531/
+State : success
 
-This patch reads the TCSS_DDI_STATUS cable UHBR13.5 bit when connecting a
-Type-C port in DP-alt mode and filters 1350000 out of the common DP link
-rates when the port is in TBT-alt mode or the DP-alt cable does not report
-UHBR13.5 support.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index d7a7435866a82..e144b567e6af0 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -651,7 +651,27 @@ intel_dp_set_source_rates(struct intel_dp *intel_dp)
->  	intel_dp->num_source_rates =3D size;
->  }
-> =20
-> -static int intersect_rates(const int *source_rates, int source_len,
-> +static bool intel_dp_source_rate_allowed(struct intel_dp *intel_dp, int =
-rate)
-> +{
-> +	struct intel_digital_port *dig_port =3D dp_to_dig_port(intel_dp);
-> +
-> +	if (rate !=3D 1350000)
-> +		return true;
-> +
-> +	/* There is no TBT PLL clock for UHBR13.5, only for UHBR10 and UHBR20 */
-> +	if (intel_tc_port_in_tbt_alt_mode(dig_port))
-> +		return false;
+CI Bug Log - changes from xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a_BAT -> xe-pw-182531v1_BAT
+====================================================
 
-[Severity: Medium]
-As reported by Kandpal, Suraj on v1 [1], can a stale 1350000 rate still
-reach TBT clock selection across a DP-alt to TBT-alt transition?
+Summary
+-------
 
-When a CRTC is active at 1350000 in DP-alt mode and the cable is unplugged,
-intel_dp_detect() leaves 1350000 cached in intel_dp->link.caps while
-intel_tc_port_link_reset() queues link_reset_work.  During
-reset_link_commit(), atomic check still sees TC_PORT_DP_ALT and keeps 13500=
-00.
+  **SUCCESS**
 
-During commit tail, intel_ddi_post_pll_disable() drops the DP-alt link and
-intel_ddi_pre_pll_enable() reconnects in TC_PORT_TBT_ALT.  Then
-intel_mtl_pll_enable_clock() -> intel_mtl_tbt_clock_select() gets 1350000,
-hitting MISSING_CASE(clock) and selecting XELPDP_DDI_CLOCK_SELECT_TBT_162.
+  No regressions found.
 
-> +
-> +	/* The cable has to report UHBR13.5 support for DP-alt mode */
-> +	if (intel_tc_port_in_dp_alt_mode(dig_port) &&
-> +	    !intel_tc_port_cable_supports_uhbr13_5(dig_port))
-> +		return false;
-> +
-> +	return true;
-> +}
+  
 
-[Severity: Medium]
-Does intel_dp_source_rate_allowed() race with Type-C mode updates by
-reading tc->mode and tc->cable_uhbr13_5 without holding tc->lock?
+Participating hosts (15 -> 15)
+------------------------------
 
-intel_dp_detect() releases tc->lock (and queues disconnect_phy_work when
-tc->link_refcount is zero) before intel_dp_detect_dpcd() reaches
-intel_dp_source_rate_allowed().  If disconnect_phy_work runs in between,
-both mode checks return false and 1350000 is allowed:
+  No changes in participating hosts
 
-CPU0                              kworker
-intel_dp_detect()
-  intel_digital_port_connected()
-    /* unlocks tc->lock, queues
-       disconnect_phy_work */
-  intel_dp_detect_dpcd()
-    ...
-                                  intel_tc_port_disconnect_phy_work()
-                                    mutex_lock(&tc->lock)
-                                    tc->mode =3D TC_PORT_DISCONNECTED
-                                    mutex_unlock(&tc->lock)
-    intel_dp_source_rate_allowed()
-      in_tbt_alt_mode() -> false
-      in_dp_alt_mode()  -> false
-      return true;  <-- data race, fails open
 
-tc->mode is also read twice across the TBT-alt and DP-alt checks, so a
-mode change between them lets both return false.  In addition,
-tc_phy_connect() sets tc->mode before read_pin_configuration() refreshes
-tc->cable_uhbr13_5, while tc_phy_disconnect() never clears it.
+Changes
+-------
 
-Admitting 1350000 wrongly can fail link training on a non-UHBR13.5 DP-alt
-cable or hit MISSING_CASE(clock) in intel_mtl_tbt_clock_select() on a TBT
-link.  Checking mode and cable_uhbr13_5 together under tc->lock and
-failing closed when disconnected would avoid these races.
+  No changes found
 
-[ ... ]
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i9=
-15/display/intel_tc.c
-> index f878494bcb388..921806ebde207 100644
-> --- a/drivers/gpu/drm/i915/display/intel_tc.c
-> +++ b/drivers/gpu/drm/i915/display/intel_tc.c
+Build changes
+-------------
 
-[ ... ]
+  * IGT: IGT_9260 -> IGT_9261
+  * Linux: xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a -> xe-pw-182531v1
 
->  static void read_pin_configuration(struct intel_tc_port *tc)
->  {
->  	tc->pin_assignment =3D get_pin_assignment(tc);
->  	tc->max_lane_count =3D get_max_lane_count(tc);
-> +	tc->cable_uhbr13_5 =3D get_cable_uhbr13_5(tc);
->  }
+  IGT_9260: 9260
+  IGT_9261: 9261
+  xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a: e01fa3523da0eecd03ae028b0ad9f5114de8580a
+  xe-pw-182531v1: 182531v1
 
-[Severity: Medium]
-Can tc->cable_uhbr13_5 stay stale across a DP-alt to DP-alt cable swap?
+== Logs ==
 
-tc->cable_uhbr13_5 is only refreshed in read_pin_configuration() on PHY
-connect or readout.  If a DP-alt cable is swapped while tc->link_refcount
-is non-zero before link_reset_work runs, intel_tc_port_needs_reset() sees
-tc_phy_get_target_mode(tc) =3D=3D tc->mode and skips resetting the PHY.
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182531v1/index.html
 
-intel_dp_detect() -> intel_dp_update_sink_caps() then caches link rates in
-intel_dp->link.caps using the previous cable's flag.  This either allows
-UHBR13.5 on an unsupported cable, failing link training, or blocks
-UHBR13.5 on a capable cable.
+--===============6388976666622816697==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-[1] https://lore.kernel.org/r/DS4PPFE901A304FA3BA7439BF2C2091C3E1E35D2@DS4P=
-PFE901A304F.namprd11.prod.outlook.com
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-uhbr13-v2-=
-0-b75b5c02e0bf@intel.com?part=3D2
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/svm: Avoid drm_pagemap_put() on xe_pagemap_create() failure</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182531/">https://patchwork.freedesktop.org/series/182531/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182531v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182531v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a_BAT -&gt; xe-pw-182531v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9260 -&gt; IGT_9261</li>
+<li>Linux: xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a -&gt; xe-pw-182531v1</li>
+</ul>
+<p>IGT_9260: 9260<br />
+  IGT_9261: 9261<br />
+  xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a: e01fa3523da0eecd03ae028b0ad9f5114de8580a<br />
+  xe-pw-182531v1: 182531v1</p>
+
+</body>
+</html>
+
+--===============6388976666622816697==--
