@@ -2,61 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6794F606A333
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD73D606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KHEDDEBH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHfMsUKP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 31E5A10F1AD;
-	Wed, 23 Dec 2026 11:23:32 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 668CC10F1A1
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798024974; x=1829560974;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=pSlKyWmHGhw2aPzZwBajnjHxEcZFjje3EUi4XaZ7TJk=;
- b=KHEDDEBHLnrbb1qjw6g4WzdtxiiL0u00xDCjsD4x/uegLDrvGdGZ1cVU
- pcPOJJh+u4LPnCwvi2gb8Vz98so8anUafm2K4lDDvHtjt1m2IpZANIHwZ
- FI/UbedkZvXZCiGROGgwS/UAHlYO4GEdXlL173v9q+WE9qxPAsplAZ1LR
- iJBtkwt5TF7f5j9bIEezusKBI8+YiaY97hva+kPUXcveGdTLfk444d7c8
- 4OcfJ2cwreI68ietld7js/SdJUGAovY1oDXIXKBw51J9JKuevT5WKrFtR
- dDNWwcam+RRlqNZEdqQZl/kXSYcagyQFDvL+pKL7wrGpj+/659kL4lhOl A==;
-X-CSE-ConnectionGUID: Se+JwtnrTc6jGscCDjfO8w==
-X-CSE-MsgGUID: k3q63xnwQhK3S1rdiPTvkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179148"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179148"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:22:28 -0800
-X-CSE-ConnectionGUID: /hYPrQQkQcuDvfzzL1UzJw==
-X-CSE-MsgGUID: nWM+yV/YSU+b9s22HUc8yQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215217"
-Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
- ([10.190.239.37])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:19:48 -0800
-From: Tejas Upadhyay <tejas.upadhyay@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
- Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v2 11/19] [DO_NOT_MERGE] drm/xe/guc: Don't reply to failed
- relay events
-Date: Wed, 23 Dec 2026 16:49:09 +0530
-Message-ID: <20261223111900.1055181-32-tejas.upadhyay@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 55B3310E0D7;
+	Wed, 23 Dec 2026 11:34:20 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 584C010E84D
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:34:14 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id F0B3E42DB4;
+ Wed, 23 Dec 2026 11:34:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17D31F000D9;
+ Wed, 23 Dec 2026 11:34:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798025653;
+ bh=5puOZnjEkRU/cvdyvrbieA8v0JVN5Hzz1C7OWbgKCeE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=nHfMsUKPjWfN/f0IpvkR6V04AKKXOpxcg+1CPrNa75KKIq591mDZeu+/9mLEE5wvf
+ MsJ297gAOBTwU77iEunfP5EgyNQlLQC9Ihw5pKZJ3uUOTU4Q1laKFEXj6lxDfD8n8s
+ 59cxdRvCAqf7r/pzKvJh1ekgYElaLQKcrBSVAti9P+W7SWoKPVM9G3Y2nHULjQbr8l
+ 98WfBCy25B/NgH2W0f77phXLwrMK4oBw0eqrEl54XFTZZACVm9QanllmuB73ucUyyD
+ MwfikdCCH7w1GTL4Np8bmuFtBE5HgsseHlc1WH0JLfk6pb+1sMxk+oowOLHaoqRLcW
+ GRXuLknQYWXow==
+Message-ID: <sashiko-outbox-285998@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 03/19] [DO_NOT_MERGE] drm/xe/vf: Document that page
+ offlining configfs is ignored
+To: "Tejas Upadhyay" <tejas.upadhyay@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261223111900.1055181-24-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
+ <20261223111900.1055181-24-tejas.upadhyay@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 11:34:13 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,49 +49,69 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lukasz Laguna <lukasz.laguna@intel.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/xe: xe_device_has_vram_page_offline() misses open-coded
+  debugfs checks
+--
 
-When handling of an incoming relay action fails, an error reply is
-sent back to the sender, regardless of the action type. However, the
-HXG Failure message is only defined as a reply to a request, and an
-event doesn't involve any confirmation. The sender doesn't keep track
-of sent events, so it fails to match the error reply to any pending
-transaction and reports a G2H processing failure.
+commit c908ec42f8eedf77e863556dd65f2111e6de9c19
+Author: Lukasz Laguna <lukasz.laguna@intel.com>
 
-Don't send the error reply if the failed action is an event.
+drm/xe/vf: Document that page offlining configfs is ignored
 
-Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-Fixes: 811fe9f556fc ("drm/xe/guc: Introduce Relay Communication for SR-IOV")
----
- drivers/gpu/drm/xe/xe_guc_relay.c | 5 +++++
- 1 file changed, 5 insertions(+)
+This commit documents that the VRAM page offlining configfs attributes are
+ignored on VFs, resolves the page offlining and bad page decay policies in
+dedicated helpers, and adds xe_device_has_vram_page_offline() to check for
+page offlining support in a single place.
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
-index e5d8619ce364..fdfb5ad65559 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay.c
-+++ b/drivers/gpu/drm/xe/xe_guc_relay.c
-@@ -762,6 +762,11 @@ static void relay_process_incoming_action(struct xe_guc_relay *relay)
- 			     guc_hxg_type_to_string(type), txn->rid, txn->remote,
- 			     ERR_PTR(ret), 4 * txn->request_len, txn->request_buf + txn->offset);
- 
-+		if (type == GUC_HXG_TYPE_EVENT) {
-+			relay_release_transaction(relay, txn);
-+			return;
-+		}
-+
- 		txn->response_len = prepare_error_reply(txn->response_buf + txn->offset,
- 							txn->remote ?
- 							sanitize_relay_error(error) : error,
--- 
-2.52.0
+> diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_devic=
+e.h
+> index 6b1e48369bdd5..63efbfb071c2d 100644
+> --- a/drivers/gpu/drm/xe/xe_device.h
+> +++ b/drivers/gpu/drm/xe/xe_device.h
+> @@ -190,6 +190,15 @@ static inline bool xe_device_has_mert(const struct x=
+e_device *xe)
+>  	return xe->info.has_mert;
+>  }
+> =20
+> +static inline bool xe_device_has_vram_page_offline(const struct xe_devic=
+e *xe)
+> +{
+> +	/*
+> +	 * TODO: Replace with xe->info.has_vram_page_offline once the feature f=
+lag is
+> +	 * plumbed through device info.
+> +	 */
+> +	return xe->info.platform =3D=3D XE_CRESCENTISLAND;
+> +}
+> +
+>  static inline bool xe_device_is_in_reset(struct xe_device *xe)
+>  {
+>  	return atomic_read(&xe->in_reset);
 
+[Severity: Low]
+Should xe_ttm_vram_debugfs_init() and is_crescent_island_pf() also use
+xe_device_has_vram_page_offline()?
+
+xe_ttm_vram_debugfs_init() in drivers/gpu/drm/xe/xe_ttm_vram_mgr.c still
+open-codes the XE_CRESCENTISLAND check before creating vram_bad_pages, and
+is_crescent_island_pf() in drivers/gpu/drm/xe/xe_debugfs.c does the same
+to gate inject_mempage_offline and inject_mempage_offline_trigger.
+
+Enabling page offlining for a future platform in
+xe_device_has_vram_page_offline() would silently leave those debugfs
+interfaces disabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223111900.1055=
+181-21-tejas.upadhyay@intel.com?part=3D3
