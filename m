@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3A0606A333
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 03:40:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGr9emLc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93DB606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 04:10:06 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D5A2510E03F;
-	Wed, 23 Dec 2026 03:40:41 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B879B10E03F
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 03:40:35 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 78F6E61CD9;
- Wed, 23 Dec 2026 03:40:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2801F00AEB;
- Wed, 23 Dec 2026 03:40:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797997234;
- bh=Ss778wtjCliAwSHSvUOkJzvzGsX2og9+NwIN5tp5eic=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=GGr9emLccqEwGY62hH7+RbBtW7/+JyFk+gzW7OCh3AkVf40lMgQqwMCfeaYAwJPtd
- r+bmyFHi1EhTECLwUzH0HaKAUi2V3CKzB4Cyvl6zyXRjFKl612SjVRNsXxn5MfGcTz
- I4d2w5k9eStbHDXW6I+vVf38UUvp935XEkxMKaESFlfbfSWRgSCEQZxLQzqQamudz4
- RoXrjNc0Z4NGr5xTXa3BQCoLeOav89dMKkDR2Mp7kn/NGBCgBQ+kOFXgbP+RPVY0fJ
- lrnHPGwEpvC+/GS4eJMXkK9JuqXWMlJvAsgO5WUy+cVBtiLhbNLp1Hd73HaetZP7zu
- sqCAcxVLmRAew==
-Message-ID: <sashiko-outbox-285394@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/xe/svm: Avoid drm_pagemap_put() on
- xe_pagemap_create() failure
-To: "Varun Gupta" <varun.gupta@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261223032437.2992500-2-varun.gupta@intel.com>
-References: <20261223032437.2992500-2-varun.gupta@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B95B10E03F;
+	Wed, 23 Dec 2026 04:10:06 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3FA8310E03F;
+ Wed, 23 Dec 2026 04:10:05 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8616104770063356507=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:40:33 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Use_crt?=
+ =?utf-8?q?c-=3Epipe_for_pmdemand_port_clock_readout?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Arun R Murthy" <arun.r.murthy@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 23 Dec 2026 04:10:05 -0000
+Message-ID: <179799900525.52214.2861611377374279679@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261223030124.3789228-1-arun.r.murthy@intel.com>
+In-Reply-To: <20261223030124.3789228-1-arun.r.murthy@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,76 +33,114 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/xe: use-after-free of vr in xe_peer_to_dev() during
-  device teardown
---
+--===============8616104770063356507==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit d685a3d2cf42fbbbae617c26b77161b9d61912cf
-Author: Varun Gupta <varun.gupta@intel.com>
+== Series Details ==
 
-drm/xe/svm: Avoid drm_pagemap_put() on xe_pagemap_create() failure
+Series: drm/i915/display: Use crtc->pipe for pmdemand port clock readout
+URL   : https://patchwork.freedesktop.org/series/182529/
+State : success
 
-This commit moves drm_pagemap_init() after devm_memremap_pages() in
-xe_pagemap_create() so failure paths can unwind directly without calling
-drm_pagemap_put().  It also updates xe_peer_to_dev() to obtain the
-struct device through xpagemap->vr->xe instead of dpagemap.drm.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-> index 0a2e2f847f16b..bebf461215cb5 100644
-> --- a/drivers/gpu/drm/xe/xe_svm.c
-> +++ b/drivers/gpu/drm/xe/xe_svm.c
-> @@ -881,7 +881,7 @@ static void xe_svm_put_pagemaps(struct xe_vm *vm)
->  static struct device *xe_peer_to_dev(struct drm_pagemap_peer *peer)
->  {
->  	if (peer->private =3D=3D XE_PEER_PAGEMAP)
-> -		return container_of(peer, struct xe_pagemap, peer)->dpagemap.drm->dev;
-> +		return container_of(peer, struct xe_pagemap, peer)->vr->xe->drm.dev;
-> =20
->  	return container_of(peer, struct xe_vm, svm.peer)->xe->drm.dev;
->  }
+CI Bug Log - changes from xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a_BAT -> xe-pw-182529v1_BAT
+====================================================
 
-[Severity: Medium]
-Can this dereference a freed struct xe_vram_region during device teardown?
+Summary
+-------
 
-xe_device_init_early() registers xe_device_destroy(), which drains
-xe->destroy_wq, before xe_vram_region_alloc() allocates vr with
-drmm_kzalloc().  Because drm_managed_release() runs in reverse order, vr
-is freed before xe->destroy_wq is drained.
+  **SUCCESS**
 
-When a device is unplugged, drm_pagemap_release() queues
-xpagemap->destroy_work on xe->destroy_wq and concurrently queues
-drm_pagemap_dev_unhold_work() on system_dfl_wq.  Until destroy_work calls
-drm_pagemap_release_owner(), another GPU or VM can traverse xpagemap->peer:
+  No regressions found.
 
-CPU0 (system_dfl_wq)              CPU1 (other Xe GPU / VM)
-drm_pagemap_dev_unhold_work()
-  drm_dev_put()
-    drm_managed_release()
-      free_dr(vr)
-                                  drm_pagemap_acquire_owner()
-                                    xe_has_interconnect()
-                                      xe_peer_to_dev()
-                                        xpagemap->vr->xe
-                                          <-- use-after-free
-      xe_device_destroy()
-        destroy_workqueue(xe->destroy_wq)
+  
 
-Previously dpagemap.drm->dev remained valid until after
-xe_device_destroy() drained xe->destroy_wq.  Dereferencing the freed vr
-can cause a kernel oops.  Storing struct xe_device * directly in
-struct xe_pagemap would avoid dereferencing vr here.
+Participating hosts (15 -> 15)
+------------------------------
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223032437.2992=
-500-2-varun.gupta@intel.com?part=3D1
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9260 -> IGT_9261
+  * Linux: xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a -> xe-pw-182529v1
+
+  IGT_9260: 9260
+  IGT_9261: 9261
+  xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a: e01fa3523da0eecd03ae028b0ad9f5114de8580a
+  xe-pw-182529v1: 182529v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182529v1/index.html
+
+--===============8616104770063356507==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/display: Use crtc-&gt;pipe for pmdemand port clock readout</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182529/">https://patchwork.freedesktop.org/series/182529/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182529v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182529v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a_BAT -&gt; xe-pw-182529v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9260 -&gt; IGT_9261</li>
+<li>Linux: xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a -&gt; xe-pw-182529v1</li>
+</ul>
+<p>IGT_9260: 9260<br />
+  IGT_9261: 9261<br />
+  xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a: e01fa3523da0eecd03ae028b0ad9f5114de8580a<br />
+  xe-pw-182529v1: 182529v1</p>
+
+</body>
+</html>
+
+--===============8616104770063356507==--
