@@ -2,42 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC1E606A31A
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 02:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92654606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 03:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyQiAVgT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEOoQofn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C879310E324;
-	Wed, 23 Dec 2026 02:56:45 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46FFD10E324
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 02:56:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9F3E56122E;
- Wed, 23 Dec 2026 02:56:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429FB1F000D9;
- Wed, 23 Dec 2026 02:56:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797994599;
- bh=ASYfTrkzC+Wnf7+pE19mMeSZwKsQ6f1MDLKEMWgh99w=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=eyQiAVgT8d3MaYz0si8H1/q8ymg7cbHoQ7BhGN2TeFSO7mJsvBYg7TbMbSkqmtj6f
- Uy2HtmLoRRl291r+S750V0DuhEZz0ToNSLYpBLPLU19WLZ+C5/Efwlmuk/wpJK11Zc
- q6IgnRI3fckS0kzY0NT1nze6VCIjvKJ/r78YrMXqBB3QeSj2z7ijYrQX/2mO2aU3dp
- PImd1YwzKH83u3KX1obYzMu6+DVvqAjJs7KXlj/I2zKJi3K/gfFPC4S04PXcz0MwB3
- Y/KuAgpnBuZ/0ItBIjU67Zh1VJ1HJwzPCaGxd51b6W4Kmwac0QRaGSzM7Jx4eplmqV
- 3oEGtlJAsEy+Q==
-Message-ID: <sashiko-outbox-285308@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe/ggtt: Defer GGTT node removal across system suspend
-To: "Zongyao Bai" <zongyao.bai@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261223024102.3711778-1-zongyao.bai@intel.com>
-References: <20261223024102.3711778-1-zongyao.bai@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0336910E5B1;
+	Wed, 23 Dec 2026 03:05:31 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C79F10E03F;
+ Wed, 23 Dec 2026 03:05:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797995125; x=1829531125;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=9GUCdjY8W/4FTu3IebpGosKnDT5wFt0bcEglawsHDvg=;
+ b=GEOoQofnQ6R/LaNpyCE+yLt80yqvIb3/2v12aWwdcNAkGubdmvtuiZlF
+ wwd9gbKOhDWILZGRdbCKfqYKuBQDtdQisnj1yaEwfImuSWY72/bL0a2go
+ Hau9d6Vxp/bgqW/HVXvlmkN9wfgYMpr7Oksekkbf/LVHrTGEfB/5o2JGo
+ ZItgBGuHEOjV1DfDkPbPxR6UjBMtHF4SgDpQo2eEw1tZOOvDxdqwTKkxl
+ uhuI7umw7+Lh05hf4Gp1JJP8OsDVZ+P3cIu88mBFn1BZ4lLf9tw6ri1pm
+ wCQsX7jYoMos61Dr1HfRzjdZnc7UXwenuii8b2n4/TicLnyfFmSya6F7b A==;
+X-CSE-ConnectionGUID: V/DJuBZjSEGg4sfUVO/ZJg==
+X-CSE-MsgGUID: /9gmkb8dSW2RoX+UmkhMxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="238571"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="238571"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 19:05:25 -0800
+X-CSE-ConnectionGUID: 4Lws9GOsTvmZ3S0yRXZSvg==
+X-CSE-MsgGUID: gE+4BhPARcK5+dQjzavHsg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="21137138"
+Received: from linux.intel.com ([10.54.29.200])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 19:05:24 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+ by linux.intel.com (Postfix) with ESMTP id 5D94E20B8CEE;
+ Tue, 22 Dec 2026 19:05:21 -0800 (PST)
+Message-ID: <0cf07d5d-0c76-4705-a2c3-baa3a6454cbb@linux.intel.com>
+Date: Wed, 23 Dec 2026 11:05:20 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:56:38 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] drm/xe: Fix binding a DONTNEED VMA whose BO has no
+ pages
+To: intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
+ rodrigo.vivi@intel.com, airlied@gmail.com, simona@ffwll.ch,
+ arvind.yadav@intel.com, himal.prasad.ghimiray@intel.com
+References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+Content-Language: en-US
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,158 +69,82 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/xe/ggtt: premature TLB invalidation in
-  xe_ggtt_resume_early()
-- [Medium] drm/xe/ggtt: direct_complete on iGPU bypasses
-  xe_ggtt_suspend()
-- [Low] drm/xe/ggtt: unlocked ggtt->flags read in
-  __xe_ggtt_insert_bo_at()
---
 
-commit 9ef11b4a57c543c9bf630eb02359c22ca137ed5d
-Author: Zongyao Bai <zongyao.bai@intel.com>
+Please don't apply this version.   Sashiko's review found issues, and I 
+will study it and send a v3 later.
 
-drm/xe/ggtt: Defer GGTT node removal across system suspend
+Sorry for that.
 
-This commit defers GGTT node removals requested during system suspend or
-FLR until early resume so deferred BO teardown does not access a powered
-off device.
-
-> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
-e.c
-> index d1a6ed2d1500c..95922e8c73ba9 100644
-> --- a/drivers/gpu/drm/xe/xe_device.c
-> +++ b/drivers/gpu/drm/xe/xe_device.c
-
-[ ... ]
-
-> @@ -1467,6 +1468,13 @@ int xe_device_suspend(struct xe_device *xe, bool h=
-ibernate, bool flr)
->  	for_each_gt(gt, xe, id)
->  		xe_force_wake_assert_settled(gt_to_fw(gt));
-> =20
-> +	/*
-> +	 * From here on the HW may be powered off at any time, while deferred
-> +	 * teardown work can still run: stop touching the HW from GGTT removals.
-> +	 */
-> +	for_each_tile(tile, xe, id)
-> +		xe_ggtt_suspend(tile->mem.ggtt);
-> +
->  	xe_irq_suspend(xe);
-
-[Severity: Medium]
-Can an integrated GPU bypass xe_ggtt_suspend() during s2idle or S3 via
-direct_complete?
-
-xe_pm_runtime_init() only sets DPM_FLAG_NO_DIRECT_COMPLETE when IS_DGFX(xe)
-is true, and xe_pm_ops has no .prepare callback.  When an iGPU is already
-runtime-suspended on system suspend, device_suspend() disables runtime PM
-and skips xe_device_suspend(), leaving XE_GGTT_FLAGS_SUSPENDED clear.
-
-If an unfrozen work item then calls xe_ggtt_node_remove(),
-ggtt_node_remove_work_func() runs xe_pm_runtime_get(), which ignores the
--EACCES from pm_runtime_resume(), and proceeds to clear PTEs and touch MMIO
-on the powered-off device.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-> index 065247ed358b6..1ecc999f2b385 100644
-> --- a/drivers/gpu/drm/xe/xe_ggtt.c
-> +++ b/drivers/gpu/drm/xe/xe_ggtt.c
-
-[ ... ]
-
-> @@ -943,6 +996,47 @@ void xe_ggtt_node_remove(struct xe_ggtt_node *node, =
-bool invalidate)
->  	}
->  }
-> =20
-> +/**
-> + * xe_ggtt_suspend - Stop touching the HW on GGTT node removal
-> + * @ggtt: the &xe_ggtt
-> + *
-> + * To be called once the GT is stopped and before the device is powered =
-off.
-> + * Node removals requested afterwards are deferred until xe_ggtt_resume_=
-early().
-> + */
-> +void xe_ggtt_suspend(struct xe_ggtt *ggtt)
-> +{
-> +	guard(mutex)(&ggtt->lock);
-> +	ggtt->flags |=3D XE_GGTT_FLAGS_SUSPENDED;
-> +}
-
-[Severity: Low]
-Does modifying ggtt->flags here and in xe_ggtt_resume_early() introduce a
-data race with __xe_ggtt_insert_bo_at()?
-
-__xe_ggtt_insert_bo_at() reads ggtt->flags & XE_GGTT_FLAGS_64K before
-acquiring ggtt->lock and without READ_ONCE().  Previously ggtt->flags was
-only written at init and teardown, so live updates during suspend, resume,
-or FLR can race with concurrent BO insertions under KCSAN.
-
-Moving the XE_GGTT_FLAGS_64K check inside the ggtt->lock critical section
-in __xe_ggtt_insert_bo_at() avoids the race.
-
-> +
-> +/**
-> + * xe_ggtt_resume_early - Complete the node removals deferred by suspend
-> + * @ggtt: the &xe_ggtt
-> + *
-> + * To be called once the HW is accessible, before restoring BOs and
-> + * reinitializing the GTs, so that a failure in those steps doesn't leave
-> + * removals piling up.
-> + */
-> +void xe_ggtt_resume_early(struct xe_ggtt *ggtt)
-> +{
-> +	struct xe_ggtt_node *node, *tmp;
-> +	bool invalidate =3D false;
-> +
-> +	guard(mutex)(&ggtt->lock);
-> +
-> +	ggtt->flags &=3D ~XE_GGTT_FLAGS_SUSPENDED;
-> +
-> +	list_for_each_entry_safe(node, tmp, &ggtt->pending_clear, pending_link)=
- {
-> +		list_del(&node->pending_link);
-> +		invalidate |=3D ggtt_node_remove_locked(node);
-> +	}
-> +
-> +	if (invalidate) {
-> +		xe_ggtt_invalidate(ggtt);
-> +		xe_ggtt_invalidate_engine(ggtt);
-> +	}
-> +}
-
-[Severity: Medium]
-Is it safe to call xe_ggtt_invalidate() and xe_ggtt_invalidate_engine()
-here before xe_gt_resume_early() and xe_gt_resume()?
-
-xe_guc_ct_disable() disables GuC CT without clearing h2g.info.broken, which
-is only reset in __xe_guc_ct_start() during xe_gt_resume().  On multi-queue
-GTs after a broken H2G channel, __guc_ct_send_locked() returns -ECONNABORTED
-and triggers xe_gt_WARN() in ggtt_invalidate_gt_engine_tlb().
-
-Even without a broken channel, GuC CT is disabled here and non-VF resume
-takes XE_FW_GT forcewake and writes TLB invalidation MMIO before
-xe_gt_resume_early().  Clearing XE_GGTT_FLAGS_SUSPENDED early also exposes
-concurrent ggtt_node_remove() calls during resume to the same CT state.
-
-As xe_ggtt_resume() notes, TLBs are cold and GuC is not yet running before
-xe_gt_resume(), so TLB invalidations can be skipped during early resume.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223024102.3711=
-778-1-zongyao.bai@intel.com?part=3D1
+On 12/23/2026 10:07 AM, Baoli Zhang wrote:
+> When part of a DONTNEED VMA is unbound after the shrinker moved its BO
+> to system memory, the remaining prev and next VMAs are bound without
+> validating the BO, and that BO has no sg table.
+>
+> Patch 1 fixes the resulting NULL sg table dereference in
+> xe_pt_stage_bind(), with the helper Matt suggested: a BO in XE_PL_SYSTEM
+> is bound like a purged one. Patch 2 fixes a page fault loop on
+> fault-mode VMs that shows up once patch 1 is in: the remnants were
+> marked valid even though they have no pages.
+>
+> The IGT is "tests/intel/xe_madvise: Add tests for partial unbind of a
+> DONTNEED VMA", reviewed by Matt:
+> https://lore.kernel.org/all/20261218063317.109394-1-baoli.zhang@linux.intel.com/
+>
+> Tested on NVL-H (8086:d742) with drm-xe-next 98209c0af1b6, KASAN and
+> swap enabled:
+>
+>                                     drm-xe-next  + patch 1   + patch 1-2
+>    partial-unbind-dontneed-rebind          pass                     pass
+>    ...-rebind-scratch                      pass                     pass
+>    ...-shrunk                              oops                     pass
+>    ...-shrunk-mixed                        oops                     pass
+>    ...-shrunk-scratch                      oops                     pass
+>    fault-mode VM, unbind the middle        oops   exec stalls       pass
+>    of the VMA, then WILLNEED and a
+>    GPU write to both remnants
+>
+> - oops: the WARNING at xe_res_cursor.h:219 in xe_pt_stage_bind(),
+>    followed by a KASAN null-ptr-deref.
+> - exec stalls: the GPU keeps faulting on the remnants, about 290k VMA
+>    page faults in 5 seconds.
+> - With both patches, the five IGT subtests passed 20 rounds in a row,
+>    all of xe_madvise passed (13 pass, 3 skip; the atomic-* tests need
+>    VRAM), and there was nothing in dmesg.
+> - The fault-mode case is a standalone test program, not in IGT.
+> - Not tested: a scratch fault-mode VM. NVL can't create one; only LNL,
+>    BMG and PTL set needs_scratch.
+> - Both patches build with allmodconfig and W=1, each on its own.
+>
+> Changes in v2:
+> - Patch 1: instead of clearing the PTEs of any VMA that isn't WILLNEED,
+>    bind a BO in XE_PL_SYSTEM like a purged one, through a new
+>    xe_bo_is_no_dma() helper (Matt). It is also used in
+>    xelp_pte_encode_vma(), so a scratch VM gets scratch PTEs rather than
+>    PRESENT PTEs to address 0.
+> - Patch 2 is new. v1 cleared the PTEs of the remnants but left them
+>    marked valid, so on a fault-mode VM they were never faulted in (found
+>    by Sashiko).
+> - Rebased on drm-xe-next.
+>
+> v1: https://lore.kernel.org/all/20261217013224.2207406-1-baoli.zhang@linux.intel.com/
+>
+> Baoli Zhang (2):
+>    drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
+>    drm/xe: Leave a remap remnant without pages invalidated on a
+>      fault-mode VM
+>
+>   drivers/gpu/drm/xe/xe_bo.h | 17 +++++++++++++++++
+>   drivers/gpu/drm/xe/xe_pt.c | 39 ++++++++++++++++++++++++++------------
+>   drivers/gpu/drm/xe/xe_vm.c |  5 +++--
+>   3 files changed, 47 insertions(+), 14 deletions(-)
+>
+>
+> base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
