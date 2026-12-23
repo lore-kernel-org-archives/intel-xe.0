@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AEF606A31A
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E217606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deR/lVHH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcSxd/ts
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8966F10E4F9;
-	Wed, 23 Dec 2026 11:41:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 437B610E4F9
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:41:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2576910E31A;
+	Wed, 23 Dec 2026 11:42:19 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0808D10E31A
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:42:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 58BA2600B9;
- Wed, 23 Dec 2026 11:41:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B341F000D9;
- Wed, 23 Dec 2026 11:41:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B383F405A6;
+ Wed, 23 Dec 2026 11:42:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8361E1F000D9;
+ Wed, 23 Dec 2026 11:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798026075;
- bh=jeNGfA+U1diko5XzWvkduNtpk6tWH307B0D5iP5T7pM=;
+ s=k20260515; t=1798026132;
+ bh=TJ1sxpqiGCGQSb0WQYjqwt6964M/DA24/hkNmYJ9xWA=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=deR/lVHHS+S6r86Ha/sQdFyN9DygIpRmDwA5OmSlro750yE1XmBlxsLTmy3PyuxHQ
- IU0PHzj3qzWnFgs9rVba3720ONHYZNhrQuxtdzXA2i6DC7A+Ix1Be3dN4BVv+BRmhJ
- Lj3cyOMQ77oS3pUB3IzlmzjOB2md8f6dSpHCoo1at2ePPEI9I0gxHDVxevLzthm7lJ
- 6ZpzW575bd8em0eV7i0V9OVPoZOpU0e84R1AWr0yYxAKxvn4GS3qhAzlbY9RyfsM4J
- iL2eqSICEJ5bS8HfouPXk0CETYVM5VRgtoskVD3uDL3fIJQL5uH1GigJQuK5XrJ0Bc
- lu8M5rkKwvTvQ==
-Message-ID: <sashiko-outbox-286010@kernel.org>
+ b=GcSxd/tse4NQ1373AaoaKVYt8/YRPzMEDlGMy+bk8P04h3gkJ35u0Q+Ooa1ViaHXC
+ S0EvlYEINZu3dNHmR6yLhQNJ6JYPtVXd4nCS8S4To3QnF8ORyZ0pR9AeLcABKCU3uN
+ k5AOHBUzcpgrj1Q+d15M4H4gVRDUKWue98CFrqrpAe5ZTTFm6if0ruZn4YQXondzhd
+ g68j6jH8BiuOn0iPK2i26/CptkJrJNxhE7RZu8rlR4EKkn4TR06e/XDUR1+eEqlt7Y
+ 7GRaI2s723hggDtYf9HHQlFGiBNXYhAe8wJaep2S+nNOmGJKlyAeIj5BxUdGTHQb09
+ YzZr2EJlV+Sxw==
+Message-ID: <sashiko-outbox-286013@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/19] drm/xe/pf: Handle VF2PF_QUERY_BAD_PAGES relay
- action
+Subject: Re: [PATCH v2 19/19] drm/xe/pf: Include VF-owned bad pages in the
+ retired VRAM pages
 To: "Tejas Upadhyay" <tejas.upadhyay@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261223111900.1055181-36-tejas.upadhyay@intel.com>
+In-Reply-To: <20261223111900.1055181-40-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
- <20261223111900.1055181-36-tejas.upadhyay@intel.com>
+ <20261223111900.1055181-40-tejas.upadhyay@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:41:14 +0000
+Date: Wed, 23 Dec 2026 11:42:12 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,77 +60,145 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/xe/pf: pf_process_bad_pages_query_msg() crashes on origin
-  =3D=3D 0
-- [Medium] drm/xe/pf: device-wide master_lock in relay worker causes HOL
-  blocking
+- [High] drm/xe: VF guest can indefinitely hold PF master_lock via GuC
+  relay replies
+- [Medium] drm/xe: race omitting VF bad pages during LMEM release in
+  retired-page walks
 --
 
-commit 07600be4563665e074317bcd47d95669936afb73
+commit a9d1ead149beabf5b25f0852dfa57ecc2f93b865
 Author: Tejas Upadhyay <tejas.upadhyay@intel.com>
 
-drm/xe/pf: Handle VF2PF_QUERY_BAD_PAGES relay action
+drm/xe/pf: Include VF-owned bad pages in the retired VRAM pages
 
-This commit adds PF-side handling for the VF2PF_QUERY_BAD_PAGES GuC relay
-action, returning a VF's recorded bad LMEM PFNs in batches on the primary GT
-when VRAM page offlining is supported.
+This commit adds xe_gt_sriov_pf_bad_pages_walk() to iterate over VF-owned
+bad pages tracked by the PF and appends them to the drm-ras retired pages
+list and the vram_bad_pages debugfs output after dropping the VRAM manager
+locks.
 
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c b/drivers/gpu/dr=
-m/xe/xe_gt_sriov_pf_service.c
-> index fba2d5e1e94c8..fa3a7019de6d3 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
+> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c b/drivers/gpu/=
+drm/xe/xe_gt_sriov_pf_bad_pages.c
+> index 0b734bc932ec9..ba9c7f50c5e7e 100644
+> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
+> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
 
 [ ... ]
 
-> @@ -356,6 +358,51 @@ static int pf_process_runtime_query_msg(struct xe_gt=
- *gt, u32 origin,
->  	return VF2PF_QUERY_RUNTIME_RESPONSE_MSG_MIN_LEN + ret * hxg_sizeof(stru=
-ct reg_data);
+> @@ -503,6 +515,40 @@ int xe_gt_sriov_pf_bad_pages_process_done(struct xe_=
+gt *gt, u32 origin,
+>  	return 0;
 >  }
 > =20
-> +/* Return: length of the response message or a negative error code on fa=
-ilure. */
-> +static int pf_process_bad_pages_query_msg(struct xe_gt *gt, u32 origin,
-> +					  const u32 *msg, u32 msg_len, u32 *response, u32 resp_size)
+> +/**
+> + * xe_gt_sriov_pf_bad_pages_walk() - Walk the bad pages tracked in VF LM=
+EM.
+> + * @gt: the primary &xe_gt of the tile
+> + * @dpa_base: device physical address of the tile's VRAM region
+> + * @fn: callback invoked for each page, with its last known retirement s=
+tatus
+> + * @arg: argument passed to @fn
+> + *
+> + * The pages are reported in PAGE_SIZE units, like the pages offlined by=
+ the PF.
+> + *
+> + * This function can only be called on PF, without the VRAM manager lock=
+ held.
+> + *
+> + * Return: 0 on success or the first error returned by @fn.
+> + */
+> +int xe_gt_sriov_pf_bad_pages_walk(struct xe_gt *gt, u64 dpa_base,
+> +				  xe_gt_sriov_pf_bad_page_fn fn, void *arg)
 > +{
+> +	unsigned int n, totalvfs =3D xe_gt_sriov_pf_get_totalvfs(gt);
+> +	struct xe_gt_sriov_pf_bad_page *page;
+> +	int err;
+> +
+> +	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
+
+[Severity: High]
+Can an untrusted VF cause xe_gt_sriov_pf_bad_pages_walk() to hang
+indefinitely on xe_gt_sriov_pf_master_mutex(gt)?
+
+pf_notify_vf() and pf_restore_vf() hold the device-wide PF master mutex
+across pf_send_offline_page() -> xe_guc_relay_send_to_vf_sent() ->
+relay_send_message_and_wait().  In relay_send_message_and_wait(), a VF
+reply of GUC_HXG_TYPE_NO_RESPONSE_BUSY (-EBUSY) or
+GUC_HXG_TYPE_NO_RESPONSE_RETRY (-EAGAIN) restarts the wait or resend loop
+with no retry limit or overall timeout:
+
+drivers/gpu/drm/xe/xe_guc_relay.c:relay_send_message_and_wait() {
+	...
+	if (unlikely(txn->reply)) {
+		reinit_completion(&txn->done);
+		if (txn->reply =3D=3D -EAGAIN)
+			goto resend;
+		if (txn->reply =3D=3D -EBUSY) {
+			relay_testonly_nop(relay);
+			goto wait;
+		}
+	...
+}
+
+Once a bad-page notification or decay restore is sent to a guest VF, the
+guest can keep replying BUSY or RETRY before the 2500 ms timeout expires
+and hold the PF master mutex forever.  That permanently wedges DRM RAS
+retired-page queries, vram_bad_pages debugfs reads, SR-IOV management, and
+device removal in an unkillable sleep.
+
+Bounding the retries or total deadline in relay_send_message_and_wait(),
+or avoiding holding the master mutex across synchronous VF relay waits,
+would prevent a guest from starving the host.
 
 [ ... ]
 
-> +	/* without page offlining there are no bad pages to report */
-> +	if (xe_device_has_vram_page_offline(xe))
-> +		ret =3D xe_gt_sriov_pf_config_query_lmem_bad_pages(gt, origin, start, =
-limit,
-> +								 pfns, &remaining);
+> diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe=
+_ttm_vram_mgr.c
+> index 1e17cde7c55fa..e5b0b7754b93a 100644
+> --- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+> +++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+
+[ ... ]
+
+> @@ -772,7 +808,7 @@ int xe_ttm_vram_get_retired_pages(struct xe_device *x=
+e, struct drm_ras_retired_p
+>  		}
+>  	}
+> =20
+> -	return 0;
+> +	return xe_ttm_vram_walk_vf_bad_pages(xe, retired_vf_page_add, list);
+>  }
 
 [Severity: Medium]
-Can this trigger a NULL pointer dereference in the PF kernel if origin is 0?
+Can a VF bad page be omitted from the retired-pages snapshot if VF LMEM is
+released between the PF and VF walks?
 
-xe_guc_relay_process_guc2pf() only checks the upper bound on origin, so a
-non-conforming GuC event with origin =3D=3D 0 can negotiate ABI 1.1 in
-xe->sriov.pf.vfs[0] and reach pf_process_bad_pages_query_msg().
+xe_ttm_vram_get_retired_pages() drops mgr->lock at the end of the tile loop
+before xe_gt_sriov_pf_bad_pages_walk() acquires master_mutex, and
+vram_bad_pages_show() has the same unlocked gap.  If VF LMEM is released or
+reprovisioned in that window, xe_gt_sriov_pf_bad_pages_release() moves the
+VF's bad pages into the PF lists and frees them from the VF list:
 
-xe_gt_sriov_pf_config_query_lmem_bad_pages() only warns on vfid =3D=3D 0 via
-xe_gt_assert(), and xe_gt_sriov_pf_bad_pages_init() only initializes
-pf_bad_pages_list() for slots 1..totalvfs.  Traversing the zero-initialized
-list head at index 0 in xe_gt_sriov_pf_bad_pages_query() dereferences NULL.
+CPU0                              CPU1
+xe_ttm_vram_get_retired_pages()
+  lock(&mgr->lock)
+  walk PF lists (page P absent)
+  unlock(&mgr->lock)
+                                  xe_gt_sriov_pf_bad_pages_release()
+                                    /* holds master_mutex */
+                                    xe_ttm_vram_reserve_vf_page()
+                                      lock(&mgr->lock)
+                                      add P to PF list
+                                      unlock(&mgr->lock)
+                                    pf_free_bad_pages()  /* removes P */
+xe_gt_sriov_pf_bad_pages_walk()
+  lock(master_mutex)
+  walk VF lists (P already gone)  <-- P omitted from snapshot
+  unlock(master_mutex)
 
-[Severity: Medium]
-Does taking xe_gt_sriov_pf_master_mutex() inside the relay worker cause
-head-of-line blocking for other VFs on this GT?
-
-Unlike existing relay handlers, xe_gt_sriov_pf_config_query_lmem_bad_pages()
-calls xe_gt_sriov_pf_bad_pages_query(), which acquires the device-wide
-xe->sriov.pf.master_lock.  That mutex is held across slow multi-VF operatio=
-ns
-such as xe_gt_sriov_pf_config_bulk_set_lmem().
-
-Because relays_worker_fn() processes all VFs' relay requests on a GT serial=
-ly
-against RELAY_TIMEOUT_MSEC (2500 ms), blocking here stalls unrelated VFs and
-can cause their relay requests to time out with -ETIME.  Protecting
-bad_pages.list with a dedicated lock would avoid serializing on master_lock.
+Because xe_gt_sriov_pf_bad_pages_release() already nests mgr->lock inside
+master_mutex, holding master_mutex across both the PF and VF walks on the
+PF would close this window without inverting lock order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223111900.1055=
-181-21-tejas.upadhyay@intel.com?part=3D15
+181-21-tejas.upadhyay@intel.com?part=3D19
