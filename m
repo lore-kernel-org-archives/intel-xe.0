@@ -2,53 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C24606A333
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC874606A33A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkuGTXP0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFtMufjV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7087910F191;
-	Wed, 23 Dec 2026 11:22:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 70A0810E0D7;
+	Wed, 23 Dec 2026 11:22:47 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D6A1510E801
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 64A0910F147
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798024953; x=1829560953;
+ t=1798024958; x=1829560958;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=pDn7fyZNsDqM9mHVcXRx0S4jrNGU/1gZJpfXXPaQkks=;
- b=TkuGTXP06HezitgKp+uiKR/PlBuoGSALqAziH0vx9M7gvlZy3hpMW7XV
- xvkuUP4xSYQ0k0qfe0UShy9LrkEhnBY3ewKww7xMh8BRtE9xs1I6Cyw5s
- ZMxQawpZs8b/vH5yaYnVxAKSjS3JB0PsEAEmkMWX7jIlyPCk2faFDurGT
- zTEfZMDdui8zK1w9PLuXCgifYM5v9F8L3rEBZE8FKnZ0pl3v2bADDSzMt
- 8YWtQWrCszcHP48bd2O+JCJw0KYgprBAx3bEA23nkm4mrtPNMZhH4k+2h
- KYXjbojHv3DPhHrXt6A4r//9ICmtXdqNmDJpGBtUrwoifn+OzRlmXYgKr g==;
-X-CSE-ConnectionGUID: H9GqqEh2Rn2bHPukcwCkIg==
-X-CSE-MsgGUID: 9Ide1LaWTbyJYKP7egyNvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179121"
+ bh=qlrER5Ofdrokt0U4EkuqmQtg3T5QSUq82+VRzuv0L/A=;
+ b=CFtMufjVRkGSojOFp9o2xNH3kthoXYkoro7GKowv0/fW6yW3VnTpTpBi
+ 7ncl9/vv5nnxIOzXgWTiSeiTm+BRaBAvBJX2R6B5wNjoE82cN5FTMHVP4
+ 97m6y132/wZshIzE3Xrzx9Xqiuvo37nKZQ71JgAZRCydclcv2lXeEQHph
+ i8iKq6a3CNmqMv+PGzgqpF7Xv+IT7nKb6BuC6jAdu29bQlFC4UwxsW19L
+ NGJ15O/X3ibTtOCw4xFOmS9iJ3vbHKnDaccFI2eLBRIUXWns8GxJH+UqQ
+ ltD/p9tBDaMkNq5du1gOqQb76mUzGIQbLMV8qM47nzbewoutWpZA8ZaMf w==;
+X-CSE-ConnectionGUID: JbgV24vYSyy0dKTyNJwntA==
+X-CSE-MsgGUID: +vX8nFvfQ3mVVsNYux83gg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179124"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179121"
+   d="scan'208";a="7179124"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  23 Dec 2026 03:22:27 -0800
-X-CSE-ConnectionGUID: KREAGg57TbStYvbE/AlOyw==
-X-CSE-MsgGUID: G91xU1NcQwOuDQmkivxqnw==
+X-CSE-ConnectionGUID: 5z1sABrGSbm2lBvhAAcm+g==
+X-CSE-MsgGUID: Ythmi6R3R0KlqLJr5MgVdg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215224"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215231"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:19:54 -0800
+ 23 Dec 2026 03:19:58 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v2 14/19] drm/xe/pf: Track bad pages in VF LMEM
-Date: Wed, 23 Dec 2026 16:49:12 +0530
-Message-ID: <20261223111900.1055181-35-tejas.upadhyay@intel.com>
+Subject: [PATCH v2 16/19] drm/xe/pf: Notify VFs about new bad pages in their
+ LMEM
+Date: Wed, 23 Dec 2026 16:49:14 +0530
+Message-ID: <20261223111900.1055181-37-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
@@ -73,662 +74,483 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a bad VRAM page belongs to the LMEM object provisioned to a VF, the
-PF must not purge that object nor reserve the page in its own VRAM
-manager: the range is no longer PF-managed memory and the VF is the one
-that has to retire the page in its own VRAM manager.
+VF2PF_QUERY_BAD_PAGES only lets a VF learn about bad pages when it
+initializes. A page that goes bad while the VF is running stays in use
+by the VF until its next probe, reset or FLR.
 
-Mark VF LMEM objects with a dedicated BO flag when they are created, so
-the reservation path recognizes them even before the object is assigned
-to the VF config, and instead of purging, keep a per-VF record of the VF
-PFN and of the page address. The VF PFN is the 0-based offset, in 4K
-units, within the VF's LMEM on that tile, which is what the VF needs to
-compute its own address of the page, regardless of its PAGE_SIZE. The
-records are kept sorted by VF PFN.
+Push newly recorded bad pages to the owning VF with PF2VF_OFFLINE_PAGE
+and the RESERVE flag, from a worker outside of the RAS path, and record
+the immediate status the VF replies with. The master mutex is held while
+sending, so the VF LMEM can't be reprovisioned meanwhile. Only VFs that
+negotiated ABI 1.1 are notified; others pick the page up from
+VF2PF_QUERY_BAD_PAGES on their next init. If the notification fails, for
+example while the GuC is being reset, it is retried later.
 
-The records are protected by the PF master mutex, which also serializes
-them with the LMEM (re)provisioning. If the VF LMEM object was released
-by the time the page is recorded, the page is reserved by the PF as any
-other bad page.
+A page is reported as pending until the VF knows about it. Pages returned
+by VF2PF_QUERY_BAD_PAGES are considered retired and are not notified
+again, since the VF retires them at init and reports only failures. This
+also resets a stale status after the VF was reset or reloaded.
 
-Since VF PFNs are only meaningful for the LMEM object they were computed
-for, drop the records when that object is released. The released pages
-would otherwise return to the PF VRAM manager as free memory, so reserve
-them there once the object is released.
+Also handle VF2PF_PAGE_OFFLINE_DONE, which requires the PF to dispatch
+relay events coming from VFs. The VF sends it when a pending page is
+finally retired or failed, and at init when a page obtained with
+VF2PF_QUERY_BAD_PAGES can't be retired. The event shall be relayed by the
+primary GuC of the tile, and a page is matched by the VF, that tile and
+the VF PFN. Only a pending page can become retired, while any page can
+fail.
 
-A repeated report of an already recorded page is reported back as
--EEXIST, so the existing RAS flow promotes it to a permanent offline in
-firmware, like for PF-owned pages.
-
-Expose the recorded pages through
-xe_gt_sriov_pf_config_query_lmem_bad_pages() so they can be returned to
-the VF on VF2PF_QUERY_BAD_PAGES, in ascending order starting from a given
-VF PFN.
+The status reported by the VF is RAS telemetry only; the PF takes no
+policy decision based on it, as the VF is not trusted.
 
 Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 ---
- drivers/gpu/drm/xe/Makefile                   |   1 +
- drivers/gpu/drm/xe/xe_bo.h                    |   1 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf.c           |   5 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c | 235 ++++++++++++++++++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h |  28 +++
- .../drm/xe/xe_gt_sriov_pf_bad_pages_types.h   |  39 +++
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    |  52 +++-
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h    |   3 +
- drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h     |   4 +
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c          |  48 +++-
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.h          |   1 +
- 11 files changed, 414 insertions(+), 3 deletions(-)
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
- create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
+ drivers/gpu/drm/xe/xe_gt_sriov_pf.c           |   2 +
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c | 210 +++++++++++++++++-
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h |   3 +
+ .../drm/xe/xe_gt_sriov_pf_bad_pages_types.h   |   4 +
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c   |  36 +++
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h   |   9 +
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h     |   2 +
+ drivers/gpu/drm/xe/xe_guc_relay.c             |   2 +
+ 8 files changed, 264 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index 4628c43d5904..58c90a16b036 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -186,6 +186,7 @@ xe-y += \
- 
- xe-$(CONFIG_PCI_IOV) += \
- 	xe_gt_sriov_pf.o \
-+	xe_gt_sriov_pf_bad_pages.o \
- 	xe_gt_sriov_pf_config.o \
- 	xe_gt_sriov_pf_control.o \
- 	xe_gt_sriov_pf_migration.o \
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 05144fa9d8b3..7903cf89d94d 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -56,6 +56,7 @@
- #define XE_BO_FLAG_FORCE_USER_VRAM	BIT(25)
- #define XE_BO_FLAG_NO_COMPRESSION	BIT(26)
- #define XE_BO_FLAG_NEEDS_1G		BIT(27)
-+#define XE_BO_FLAG_SRIOV_VF_LMEM	BIT(28)
- 
- /* this one is trigger internally only */
- #define XE_BO_FLAG_INTERNAL_TEST	BIT(30)
 diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf.c
-index 7868056841b3..4652cb51d8df 100644
+index 4652cb51d8df..ba5b00cb2176 100644
 --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf.c
 +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf.c
-@@ -10,6 +10,7 @@
- 
- #include "xe_gt.h"
- #include "xe_gt_sriov_pf.h"
-+#include "xe_gt_sriov_pf_bad_pages.h"
- #include "xe_gt_sriov_pf_config.h"
- #include "xe_gt_sriov_pf_control.h"
- #include "xe_gt_sriov_pf_helpers.h"
-@@ -88,6 +89,10 @@ int xe_gt_sriov_pf_init_early(struct xe_gt *gt)
- 	if (err)
- 		return err;
- 
-+	err = xe_gt_sriov_pf_bad_pages_init(gt);
-+	if (err)
-+		return err;
+@@ -63,6 +63,8 @@ static void pf_fini_workers(struct xe_gt *gt)
+ 		/* release an rpm reference taken on the worker's behalf */
+ 		xe_pm_runtime_put(gt_to_xe(gt));
+ 	}
 +
- 	pf_init_workers(gt);
++	xe_gt_sriov_pf_bad_pages_stop(gt);
+ }
  
- 	return 0;
+ /**
 diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
-new file mode 100644
-index 000000000000..f04e4fd798e3
---- /dev/null
+index f04e4fd798e3..6b6d953b03fa 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
 +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
-@@ -0,0 +1,235 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
+@@ -3,10 +3,13 @@
+  * Copyright © 2026 Intel Corporation
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/slab.h>
+ 
+ #include <drm/drm_managed.h>
+ 
++#include "abi/guc_relay_actions_abi.h"
 +
-+#include <linux/slab.h>
+ #include "xe_bo.h"
+ #include "xe_device.h"
+ #include "xe_gt.h"
+@@ -14,9 +17,28 @@
+ #include "xe_gt_sriov_pf_config.h"
+ #include "xe_gt_sriov_pf_helpers.h"
+ #include "xe_gt_sriov_printk.h"
++#include "xe_guc_relay.h"
++#include "xe_pm.h"
+ #include "xe_res_cursor.h"
++#include "xe_sriov_pf_service.h"
+ #include "xe_ttm_vram_mgr.h"
+ 
++#define PF_BAD_PAGES_RETRY_DELAY	HZ
 +
-+#include <drm/drm_managed.h>
-+
-+#include "xe_bo.h"
-+#include "xe_device.h"
-+#include "xe_gt.h"
-+#include "xe_gt_sriov_pf_bad_pages.h"
-+#include "xe_gt_sriov_pf_config.h"
-+#include "xe_gt_sriov_pf_helpers.h"
-+#include "xe_gt_sriov_printk.h"
-+#include "xe_res_cursor.h"
-+#include "xe_ttm_vram_mgr.h"
-+
-+static struct list_head *pf_bad_pages_list(struct xe_gt *gt, unsigned int vfid)
++static const char *status_to_string(u32 status)
 +{
-+	return &gt->sriov.pf.vfs[vfid].bad_pages.list;
++	switch (status) {
++	case GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED:
++		return "retired";
++	case GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING:
++		return "pending";
++	case GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED:
++		return "failed";
++	default:
++		return "<invalid>";
++	}
 +}
 +
-+static struct xe_gt_sriov_pf_bad_page *pf_find_bad_page(struct xe_gt *gt, unsigned int vfid,
-+							u32 vf_pfn)
+ static struct list_head *pf_bad_pages_list(struct xe_gt *gt, unsigned int vfid)
+ {
+ 	return &gt->sriov.pf.vfs[vfid].bad_pages.list;
+@@ -78,6 +100,8 @@ static int pf_add_bad_page(struct xe_gt *gt, struct xe_bo *bo, u64 addr,
+ 
+ 	new->vf_pfn = offset >> XE_PTE_SHIFT;
+ 	new->addr = addr;
++	/* not retired until the VF knows about it */
++	new->status = GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING;
+ 
+ 	if (pf_find_bad_page(gt, vfid, new->vf_pfn)) {
+ 		xe_gt_sriov_notice(gt, "VF%u bad page %#x reported again\n", vfid, new->vf_pfn);
+@@ -125,10 +149,14 @@ int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr)
+ 	scoped_guard(mutex, xe_gt_sriov_pf_master_mutex(gt))
+ 		err = pf_add_bad_page(gt, bo, addr, new);
+ 
+-	if (err)
++	if (err) {
+ 		kfree(new);
++		return err;
++	}
++
++	mod_delayed_work(gt_to_xe(gt)->sriov.wq, &gt->sriov.pf.workers.bad_pages, 0);
+ 
+-	return err;
++	return 0;
+ }
+ 
+ static void pf_free_bad_pages(struct xe_gt *gt, unsigned int vfid)
+@@ -180,6 +208,10 @@ void xe_gt_sriov_pf_bad_pages_release(struct xe_gt *gt, unsigned int vfid)
+  * @pfns: placeholder for VF-relative PFNs (in 4K units), in ascending order
+  * @remaining: placeholder for the number of pages above the last copied one
+  *
++ * The VF retires the returned pages at init and reports only failures with
++ * VF2PF_PAGE_OFFLINE_DONE, so they are considered retired and the VF is not
++ * notified about them again.
++ *
+  * This function can only be called on PF.
+  *
+  * Return: number of copied entries.
+@@ -195,21 +227,178 @@ int xe_gt_sriov_pf_bad_pages_query(struct xe_gt *gt, unsigned int vfid,
+ 	list_for_each_entry(page, pf_bad_pages_list(gt, vfid), link) {
+ 		if (page->vf_pfn < start)
+ 			continue;
+-		if (count < limit)
++		if (count < limit) {
++			page->status = GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED;
++			page->notified = true;
+ 			pfns[count++] = page->vf_pfn;
+-		else
++		} else {
+ 			left++;
++		}
+ 	}
+ 
+ 	*remaining = left;
+ 	return count;
+ }
+ 
++/* Return: page status reported by the VF or a negative error code on failure. */
++static int pf_send_offline_page(struct xe_gt *gt, unsigned int vfid, u32 vf_pfn)
 +{
-+	struct xe_gt_sriov_pf_bad_page *page;
++	u32 request[PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN];
++	u32 response[PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN];
++	u32 status;
++	int ret;
 +
 +	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
 +
-+	list_for_each_entry(page, pf_bad_pages_list(gt, vfid), link)
-+		if (page->vf_pfn == vf_pfn)
-+			return page;
++	/* VF is not running or doesn't support it, it will query us at init */
++	if (!xe_sriov_pf_service_is_negotiated(gt_to_xe(gt), vfid, 1, 1))
++		return -ENOLINK;
 +
-+	return NULL;
++	request[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
++		     FIELD_PREP(GUC_HXG_MSG_0_TYPE, GUC_HXG_TYPE_REQUEST) |
++		     FIELD_PREP(GUC_HXG_REQUEST_MSG_0_ACTION,
++				GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE) |
++		     FIELD_PREP(PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS,
++				PF2VF_OFFLINE_PAGE_FLAG_RESERVE);
++	request[1] = FIELD_PREP(PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN, vf_pfn);
++
++	ret = xe_guc_relay_send_to_vf(&gt->uc.guc.relay, vfid,
++				      request, ARRAY_SIZE(request),
++				      response, ARRAY_SIZE(response));
++	if (ret < 0)
++		return ret;
++	if (ret != PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN)
++		return -EPROTO;
++
++	status = FIELD_GET(PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS, response[0]);
++	if (status > GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED)
++		return -EPROTO;
++
++	return status;
 +}
 +
-+/* @addr is relative to the tile's VRAM region, like the BO's buddy blocks. */
-+static int pf_lmem_offset(struct xe_bo *bo, u64 addr, u64 *offset)
++/* Return: true if the VF has to be notified again later. */
++static bool pf_notify_vf(struct xe_gt *gt, unsigned int vfid)
 +{
-+	struct xe_res_cursor cur;
-+	u64 base = 0;
++	struct xe_gt_sriov_pf_bad_page *page;
++	int ret;
 +
-+	xe_res_first(bo->ttm.resource, 0, xe_bo_size(bo), &cur);
-+	while (cur.remaining) {
-+		u64 start = xe_res_dma(&cur);
++	/* held while sending, so the VF LMEM can't be reprovisioned meanwhile */
++	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
 +
-+		if (addr >= start && addr < start + cur.size) {
-+			*offset = base + addr - start;
-+			return 0;
++	list_for_each_entry(page, pf_bad_pages_list(gt, vfid), link) {
++		if (page->notified)
++			continue;
++
++		ret = pf_send_offline_page(gt, vfid, page->vf_pfn);
++		if (ret == -ENOLINK) {
++			/* the VF will query the page at its next init */
++			page->notified = true;
++			continue;
++		}
++		if (ret < 0) {
++			xe_gt_sriov_dbg(gt, "Failed to notify VF%u about bad page %#x (%pe)\n",
++					vfid, page->vf_pfn, ERR_PTR(ret));
++			return true;
 +		}
 +
-+		base += cur.size;
-+		xe_res_next(&cur, cur.size);
++		page->notified = true;
++		page->status = ret;
++		xe_gt_sriov_info(gt, "VF%u bad page %#x %s\n",
++				 vfid, page->vf_pfn, status_to_string(ret));
 +	}
 +
-+	return -ENXIO;
++	return false;
 +}
 +
-+static int pf_add_bad_page(struct xe_gt *gt, struct xe_bo *bo, u64 addr,
-+			   struct xe_gt_sriov_pf_bad_page *new)
++static void pf_bad_pages_notify_func(struct work_struct *w)
++{
++	struct xe_gt *gt = container_of(to_delayed_work(w), typeof(*gt),
++					sriov.pf.workers.bad_pages);
++	unsigned int n, totalvfs = xe_gt_sriov_pf_get_totalvfs(gt);
++	bool retry = false;
++
++	guard(xe_pm_runtime)(gt_to_xe(gt));
++
++	for (n = 1; n <= totalvfs; n++)
++		retry |= pf_notify_vf(gt, n);
++
++	/* e.g. the VF didn't reply in time or the GuC is being reset */
++	if (retry)
++		queue_delayed_work(gt_to_xe(gt)->sriov.wq, &gt->sriov.pf.workers.bad_pages,
++				   PF_BAD_PAGES_RETRY_DELAY);
++}
++
++/**
++ * xe_gt_sriov_pf_bad_pages_process_done() - Handle VF2PF_PAGE_OFFLINE_DONE.
++ * @gt: the &xe_gt that received the event
++ * @origin: VF number that sent the event
++ * @msg: event message
++ * @msg_len: length of the event message (in dwords)
++ *
++ * The event shall be relayed by the primary GuC of the tile. Only a pending
++ * page can become retired, while any page can fail. The reported status is
++ * used for telemetry only, as the VF is not trusted.
++ *
++ * This function can only be called on PF.
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int xe_gt_sriov_pf_bad_pages_process_done(struct xe_gt *gt, u32 origin,
++					  const u32 *msg, u32 msg_len)
 +{
 +	struct xe_gt_sriov_pf_bad_page *page;
-+	unsigned int vfid;
-+	u64 offset;
-+	int err;
++	u32 status, vf_pfn;
 +
-+	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
++	if (!xe_sriov_pf_service_is_negotiated(gt_to_xe(gt), origin, 1, 1))
++		return -EACCES;
 +
-+	vfid = xe_gt_sriov_pf_config_find_lmem_owner(gt, bo);
-+	if (!vfid)
-+		return -ENOENT;
++	if (unlikely(!xe_device_has_vram_page_offline(gt_to_xe(gt))))
++		return -EOPNOTSUPP;
 +
-+	err = pf_lmem_offset(bo, addr, &offset);
-+	if (err)
-+		return err;
++	if (unlikely(!xe_gt_is_main_type(gt)))
++		return -EPROTO;
 +
-+	new->vf_pfn = offset >> XE_PTE_SHIFT;
-+	new->addr = addr;
++	if (unlikely(msg_len > VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_LEN))
++		return -EMSGSIZE;
++	if (unlikely(msg_len < VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_LEN))
++		return -EPROTO;
 +
-+	if (pf_find_bad_page(gt, vfid, new->vf_pfn)) {
-+		xe_gt_sriov_notice(gt, "VF%u bad page %#x reported again\n", vfid, new->vf_pfn);
-+		return -EEXIST;
++	status = FIELD_GET(VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_0_STATUS, msg[0]);
++	vf_pfn = FIELD_GET(VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_1_VF_PFN, msg[1]);
++
++	if (status != GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED &&
++	    status != GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED)
++		return -EPROTO;
++
++	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
++
++	page = pf_find_bad_page(gt, origin, vf_pfn);
++	if (!page) {
++		xe_gt_sriov_dbg(gt, "VF%u reported unknown bad page %#x\n",
++				origin, vf_pfn);
++		return 0;
 +	}
 +
-+	/* VF2PF_QUERY_BAD_PAGES reports PFNs in ascending order */
-+	list_for_each_entry(page, pf_bad_pages_list(gt, vfid), link)
-+		if (page->vf_pfn > new->vf_pfn)
-+			break;
-+	list_add_tail(&new->link, &page->link);
-+	xe_gt_sriov_notice(gt, "VF%u bad page %#x at %#llx\n", vfid, new->vf_pfn, addr);
++	if (status == GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED &&
++	    page->status != GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING)
++		return 0;
++
++	page->status = status;
++	xe_gt_sriov_info(gt, "VF%u bad page %#x %s\n",
++			 origin, vf_pfn, status_to_string(status));
 +
 +	return 0;
 +}
 +
-+/**
-+ * xe_gt_sriov_pf_bad_pages_add() - Track a bad page in the VF's LMEM.
-+ * @gt: the primary &xe_gt of the tile
-+ * @bo: the referenced VF LMEM &xe_bo containing the bad page
-+ * @addr: bad page address, relative to the tile's VRAM region
-+ *
-+ * The PF never purges or reserves VF LMEM, it only records the page and
-+ * reports it to the owning VF, which retires the page on its own.
-+ *
-+ * This function can only be called on PF.
-+ *
-+ * Return: 0 if the page was recorded for the first time, -EEXIST if the page
-+ * was already recorded, -ENOENT if @bo no longer backs any VF LMEM, or a
-+ * negative error code on failure.
-+ */
-+int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr)
-+{
-+	struct xe_gt_sriov_pf_bad_page *new;
-+	int err;
+ static void pf_bad_pages_fini(struct drm_device *drm, void *arg)
+ {
+ 	struct xe_gt *gt = arg;
+ 	unsigned int n, totalvfs = xe_gt_sriov_pf_get_totalvfs(gt);
+ 
++	/* pf_fini_workers() is not registered yet if the probe fails early */
++	xe_gt_sriov_pf_bad_pages_stop(gt);
 +
-+	xe_gt_assert(gt, IS_SRIOV_PF(gt_to_xe(gt)));
-+	xe_gt_assert(gt, xe_device_has_vram_page_offline(gt_to_xe(gt)));
-+	xe_gt_assert(gt, xe_gt_is_main_type(gt));
+ 	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
+ 
+ 	for (n = 1; n <= totalvfs; n++)
+@@ -231,5 +420,18 @@ int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt)
+ 	for (n = 1; n <= totalvfs; n++)
+ 		INIT_LIST_HEAD(pf_bad_pages_list(gt, n));
+ 
++	INIT_DELAYED_WORK(&gt->sriov.pf.workers.bad_pages, pf_bad_pages_notify_func);
 +
-+	new = kzalloc_obj(*new);
-+	if (!new)
-+		return -ENOMEM;
-+
-+	scoped_guard(mutex, xe_gt_sriov_pf_master_mutex(gt))
-+		err = pf_add_bad_page(gt, bo, addr, new);
-+
-+	if (err)
-+		kfree(new);
-+
-+	return err;
-+}
-+
-+static void pf_free_bad_pages(struct xe_gt *gt, unsigned int vfid)
-+{
-+	struct xe_gt_sriov_pf_bad_page *page, *next;
-+
-+	list_for_each_entry_safe(page, next, pf_bad_pages_list(gt, vfid), link) {
-+		list_del(&page->link);
-+		kfree(page);
-+	}
-+}
+ 	return drmm_add_action_or_reset(&gt_to_xe(gt)->drm, pf_bad_pages_fini, gt);
+ }
 +
 +/**
-+ * xe_gt_sriov_pf_bad_pages_release() - Hand bad pages of the released VF LMEM over to the PF.
-+ * @gt: the primary &xe_gt of the tile
-+ * @vfid: the VF identifier
-+ *
-+ * Once the VF LMEM object is released, its bad pages would return to the PF
-+ * VRAM manager as free memory, so reserve them there like any other bad page.
-+ * The VF PFNs are only valid for the LMEM object they were computed for, so
-+ * the per-VF records are dropped.
-+ *
-+ * This function can only be called on PF with the master mutex held, after
-+ * the VF LMEM object was released.
-+ */
-+void xe_gt_sriov_pf_bad_pages_release(struct xe_gt *gt, unsigned int vfid)
-+{
-+	struct xe_gt_sriov_pf_bad_page *page;
-+	int err;
-+
-+	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
-+
-+	list_for_each_entry(page, pf_bad_pages_list(gt, vfid), link) {
-+		err = xe_ttm_vram_reserve_vf_page(gt_to_tile(gt), page->addr, false);
-+		if (err && err != -EEXIST)
-+			xe_gt_sriov_notice(gt, "Failed to reserve VF%u bad page at %#llx (%pe)\n",
-+					   vfid, page->addr, ERR_PTR(err));
-+	}
-+
-+	pf_free_bad_pages(gt, vfid);
-+}
-+
-+/**
-+ * xe_gt_sriov_pf_bad_pages_query() - Get bad pages in the VF's LMEM.
-+ * @gt: the primary &xe_gt of the tile
-+ * @vfid: the VF identifier
-+ * @start: lowest VF PFN to report (in 4K units)
-+ * @limit: maximum number of entries to copy
-+ * @pfns: placeholder for VF-relative PFNs (in 4K units), in ascending order
-+ * @remaining: placeholder for the number of pages above the last copied one
-+ *
-+ * This function can only be called on PF.
-+ *
-+ * Return: number of copied entries.
-+ */
-+int xe_gt_sriov_pf_bad_pages_query(struct xe_gt *gt, unsigned int vfid,
-+				   u32 start, u32 limit, u32 *pfns, u32 *remaining)
-+{
-+	struct xe_gt_sriov_pf_bad_page *page;
-+	u32 count = 0, left = 0;
-+
-+	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
-+
-+	list_for_each_entry(page, pf_bad_pages_list(gt, vfid), link) {
-+		if (page->vf_pfn < start)
-+			continue;
-+		if (count < limit)
-+			pfns[count++] = page->vf_pfn;
-+		else
-+			left++;
-+	}
-+
-+	*remaining = left;
-+	return count;
-+}
-+
-+static void pf_bad_pages_fini(struct drm_device *drm, void *arg)
-+{
-+	struct xe_gt *gt = arg;
-+	unsigned int n, totalvfs = xe_gt_sriov_pf_get_totalvfs(gt);
-+
-+	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
-+
-+	for (n = 1; n <= totalvfs; n++)
-+		pf_free_bad_pages(gt, n);
-+}
-+
-+/**
-+ * xe_gt_sriov_pf_bad_pages_init() - Initialize PF data for VF-owned bad pages.
++ * xe_gt_sriov_pf_bad_pages_stop() - Stop notifying VFs about new bad pages.
 + * @gt: the &xe_gt
 + *
 + * This function can only be called on PF.
-+ *
-+ * Return: 0 on success or a negative error code on failure.
 + */
-+int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt)
++void xe_gt_sriov_pf_bad_pages_stop(struct xe_gt *gt)
 +{
-+	unsigned int n, totalvfs = xe_gt_sriov_pf_get_totalvfs(gt);
-+
-+	for (n = 1; n <= totalvfs; n++)
-+		INIT_LIST_HEAD(pf_bad_pages_list(gt, n));
-+
-+	return drmm_add_action_or_reset(&gt_to_xe(gt)->drm, pf_bad_pages_fini, gt);
++	disable_delayed_work_sync(&gt->sriov.pf.workers.bad_pages);
 +}
 diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
-new file mode 100644
-index 000000000000..56cfe6c8194a
---- /dev/null
+index 56cfe6c8194a..b811d2feb40b 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
 +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
-@@ -0,0 +1,28 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+
-+#ifndef _XE_GT_SRIOV_PF_BAD_PAGES_H_
-+#define _XE_GT_SRIOV_PF_BAD_PAGES_H_
-+
-+#include <linux/errno.h>
-+#include <linux/types.h>
-+
-+struct xe_bo;
-+struct xe_gt;
-+
-+#ifdef CONFIG_PCI_IOV
-+int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt);
-+int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr);
-+void xe_gt_sriov_pf_bad_pages_release(struct xe_gt *gt, unsigned int vfid);
-+int xe_gt_sriov_pf_bad_pages_query(struct xe_gt *gt, unsigned int vfid,
-+				   u32 start, u32 limit, u32 *pfns, u32 *remaining);
-+#else
-+static inline int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr)
-+{
-+	return -ENODEV;
-+}
-+#endif
-+
-+#endif
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
-new file mode 100644
-index 000000000000..cdb5b6051de1
---- /dev/null
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
-@@ -0,0 +1,39 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+
-+#ifndef _XE_GT_SRIOV_PF_BAD_PAGES_TYPES_H_
-+#define _XE_GT_SRIOV_PF_BAD_PAGES_TYPES_H_
-+
-+#include <linux/list.h>
-+#include <linux/types.h>
-+
-+/**
-+ * struct xe_gt_sriov_pf_bad_page - VF-owned bad page tracked by the PF.
-+ *
-+ * While the VF LMEM is provisioned, the PF only does accounting for these
-+ * pages and never reserves them in its own VRAM manager. Retirement is done
-+ * by the VF owning the page.
-+ */
-+struct xe_gt_sriov_pf_bad_page {
-+	/** @link: link into &xe_gt_sriov_pf_bad_pages.list */
-+	struct list_head link;
-+	/** @addr: page address, relative to the tile's VRAM region */
-+	u64 addr;
-+	/** @vf_pfn: 4K page number within the VF's LMEM on this tile */
-+	u32 vf_pfn;
-+};
-+
-+/**
-+ * struct xe_gt_sriov_pf_bad_pages - Per-VF bad pages in the VF's LMEM.
-+ */
-+struct xe_gt_sriov_pf_bad_pages {
-+	/**
-+	 * @list: list of &xe_gt_sriov_pf_bad_page sorted by VF PFN, protected
-+	 * by the PF master mutex
-+	 */
-+	struct list_head list;
-+};
-+
-+#endif
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-index 2841fb96ecfb..3b2e7f3210ec 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-@@ -16,6 +16,7 @@
- #include "xe_device.h"
- #include "xe_ggtt.h"
- #include "xe_gt.h"
-+#include "xe_gt_sriov_pf_bad_pages.h"
- #include "xe_gt_sriov_pf_config.h"
- #include "xe_gt_sriov_pf_helpers.h"
- #include "xe_gt_sriov_pf_policy.h"
-@@ -1737,6 +1738,7 @@ static int pf_provision_vf_lmem(struct xe_gt *gt, unsigned int vfid, u64 size)
- 		if (xe_device_has_lmtt(xe))
- 			pf_reset_vf_lmtt(xe, vfid);
- 		pf_release_vf_config_lmem(gt, config);
-+		xe_gt_sriov_pf_bad_pages_release(gt, vfid);
- 	}
- 	xe_gt_assert(gt, !config->lmem_obj);
+@@ -14,10 +14,13 @@ struct xe_gt;
  
-@@ -1751,7 +1753,8 @@ static int pf_provision_vf_lmem(struct xe_gt *gt, unsigned int vfid, u64 size)
- 					 (alignment == SZ_2M ? XE_BO_FLAG_NEEDS_2M : 0) |
- 					 XE_BO_FLAG_PINNED |
- 					 XE_BO_FLAG_PINNED_LATE_RESTORE |
--					 XE_BO_FLAG_FORCE_USER_VRAM);
-+					 XE_BO_FLAG_FORCE_USER_VRAM |
-+					 XE_BO_FLAG_SRIOV_VF_LMEM);
- 	if (IS_ERR(bo))
- 		return PTR_ERR(bo);
- 
-@@ -1954,6 +1957,51 @@ struct xe_bo *xe_gt_sriov_pf_config_get_lmem_obj(struct xe_gt *gt, unsigned int
- 	return xe_bo_get(pf_get_vf_config_lmem_obj(gt, vfid));
- }
- 
-+/**
-+ * xe_gt_sriov_pf_config_find_lmem_owner() - Find the VF whose LMEM is backed by a BO.
-+ * @gt: the primary &xe_gt of the tile
-+ * @bo: the &xe_bo to look for
-+ *
-+ * This function can only be called on PF with the master mutex held.
-+ *
-+ * Return: VF identifier, or 0 if @bo doesn't back the LMEM of any VF.
-+ */
-+unsigned int xe_gt_sriov_pf_config_find_lmem_owner(struct xe_gt *gt, struct xe_bo *bo)
-+{
-+	unsigned int n, totalvfs = xe_gt_sriov_pf_get_totalvfs(gt);
-+
-+	xe_gt_assert(gt, xe_gt_is_main_type(gt));
-+	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
-+
-+	for (n = 1; n <= totalvfs; n++)
-+		if (pf_pick_vf_config(gt, n)->lmem_obj == bo)
-+			return n;
-+
-+	return 0;
-+}
-+
-+/**
-+ * xe_gt_sriov_pf_config_query_lmem_bad_pages() - Get bad pages in VF's LMEM.
-+ * @gt: the primary &xe_gt of the tile
-+ * @vfid: the VF identifier (can't be PF)
-+ * @start: lowest VF PFN to report
-+ * @limit: maximum number of entries to copy
-+ * @pfns: placeholder for VF-relative PFNs (0-based within the VF's LMEM)
-+ * @remaining: placeholder for the number of pages above the last copied one
-+ *
-+ * This function can only be called on PF.
-+ *
-+ * Return: number of copied entries.
-+ */
-+int xe_gt_sriov_pf_config_query_lmem_bad_pages(struct xe_gt *gt, unsigned int vfid,
-+					       u32 start, u32 limit, u32 *pfns, u32 *remaining)
-+{
-+	xe_gt_assert(gt, vfid);
-+	xe_gt_assert(gt, xe_gt_is_main_type(gt));
-+
-+	return xe_gt_sriov_pf_bad_pages_query(gt, vfid, start, limit, pfns, remaining);
-+}
-+
- static u64 pf_query_free_lmem(struct xe_gt *gt)
+ #ifdef CONFIG_PCI_IOV
+ int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt);
++void xe_gt_sriov_pf_bad_pages_stop(struct xe_gt *gt);
+ int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr);
+ void xe_gt_sriov_pf_bad_pages_release(struct xe_gt *gt, unsigned int vfid);
+ int xe_gt_sriov_pf_bad_pages_query(struct xe_gt *gt, unsigned int vfid,
+ 				   u32 start, u32 limit, u32 *pfns, u32 *remaining);
++int xe_gt_sriov_pf_bad_pages_process_done(struct xe_gt *gt, u32 origin,
++					  const u32 *msg, u32 msg_len);
+ #else
+ static inline int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr)
  {
- 	struct xe_tile *tile = gt->tile;
-@@ -2987,6 +3035,8 @@ static void pf_release_vf_config(struct xe_gt *gt, unsigned int vfid)
- 			released = pf_release_vf_config_lmem(gt, config);
- 			if (released && xe_device_has_lmtt(xe))
- 				pf_update_vf_lmtt(xe, vfid);
-+			if (released)
-+				xe_gt_sriov_pf_bad_pages_release(gt, vfid);
- 		}
- 	}
- 	pf_release_config_ctxs(gt, config);
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-index 1e9d8c65531b..4f090ac11afc 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-@@ -50,6 +50,9 @@ int xe_gt_sriov_pf_config_set_lmem_locked(struct xe_gt *gt, unsigned int vfid, u
- int xe_gt_sriov_pf_config_bulk_set_lmem_locked(struct xe_gt *gt, unsigned int vfid,
- 					       unsigned int num_vfs, u64 size);
- struct xe_bo *xe_gt_sriov_pf_config_get_lmem_obj(struct xe_gt *gt, unsigned int vfid);
-+unsigned int xe_gt_sriov_pf_config_find_lmem_owner(struct xe_gt *gt, struct xe_bo *bo);
-+int xe_gt_sriov_pf_config_query_lmem_bad_pages(struct xe_gt *gt, unsigned int vfid,
-+					       u32 start, u32 limit, u32 *pfns, u32 *remaining);
- 
- u32 xe_gt_sriov_pf_config_get_exec_quantum(struct xe_gt *gt, unsigned int vfid);
- int xe_gt_sriov_pf_config_set_exec_quantum(struct xe_gt *gt, unsigned int vfid, u32 exec_quantum);
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h
-index 6296483c44ec..a0b0e7f9a6ef 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h
-@@ -8,6 +8,7 @@
- 
- #include <linux/types.h>
- 
-+#include "xe_gt_sriov_pf_bad_pages_types.h"
- #include "xe_gt_sriov_pf_config_types.h"
- #include "xe_gt_sriov_pf_control_types.h"
- #include "xe_gt_sriov_pf_migration_types.h"
-@@ -33,6 +34,9 @@ struct xe_gt_sriov_metadata {
- 
- 	/** @migration: per-VF migration data. */
- 	struct xe_gt_sriov_migration_data migration;
-+
-+	/** @bad_pages: per-VF bad pages in the VF's LMEM. */
-+	struct xe_gt_sriov_pf_bad_pages bad_pages;
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
+index cdb5b6051de1..d113d76154f9 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages_types.h
+@@ -23,6 +23,10 @@ struct xe_gt_sriov_pf_bad_page {
+ 	u64 addr;
+ 	/** @vf_pfn: 4K page number within the VF's LMEM on this tile */
+ 	u32 vf_pfn;
++	/** @status: last known retirement status (see GUC_RELAY_OFFLINE_PAGE_STATUS) */
++	u32 status;
++	/** @notified: the VF was notified or will learn about the page at its init */
++	bool notified;
  };
  
  /**
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index 6acd5c5cf13b..2326829d16cf 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -21,6 +21,7 @@
- #include "xe_configfs.h"
- #include "xe_device.h"
- #include "xe_exec_queue.h"
-+#include "xe_gt_sriov_pf_bad_pages.h"
- #include "xe_lrc.h"
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
+index fa3a7019de6d..d8d78bffcb16 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.c
+@@ -13,6 +13,7 @@
+ #include "xe_assert.h"
+ #include "xe_gt.h"
  #include "xe_mmio.h"
- #include "xe_pm.h"
-@@ -934,17 +935,20 @@ static struct xe_bo *xe_ttm_vram_block_owner_get(struct xe_device *xe,
- 	return xe_bo_get_unless_zero(bo) ? bo : NULL;
++#include "xe_gt_sriov_pf_bad_pages.h"
+ #include "xe_gt_sriov_printk.h"
+ #include "xe_gt_sriov_pf_config.h"
+ #include "xe_gt_sriov_pf_service.h"
+@@ -449,6 +450,41 @@ int xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+ 	return ret;
  }
- 
-+/* @vf_lmem: let the PF track pages of a VF LMEM object instead of purging it */
- static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 					    struct xe_ttm_vram_mgr *vram_mgr, struct gpu_buddy *mm,
--					    bool permanent)
-+					    bool permanent, bool vf_lmem)
- {
- 	struct xe_ttm_vram_offline_resource *nentry;
- 	struct xe_bo *pbo_to_put = NULL;
-+	struct xe_bo *vf_pbo = NULL;
- 	struct xe_bo *pbo = NULL;
- 	struct gpu_buddy_block *block;
- 	u64 size = PAGE_SIZE;
- 	int ret = 0;
- 
-+retry:
- 	scoped_guard(mutex, &vram_mgr->lock) {
- 		if (xe_ttm_vram_page_already_processed(vram_mgr, addr))
- 			return -EEXIST;
-@@ -968,6 +972,13 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 		if (block) {
- 			pbo = xe_ttm_vram_block_owner_get(xe, block);
- 
-+			/* VF LMEM is retired by the VF, PF never purges or reserves it */
-+			if (pbo && vf_lmem && (pbo->flags & XE_BO_FLAG_SRIOV_VF_LMEM)) {
-+				kfree(nentry);
-+				vf_pbo = pbo;
-+				break;
-+			}
-+
- 			/*
- 			 * Critical kernel BO? Best-effort check without resv lock;
- 			 * worst case a concurrent pin causes reset path unnecessarily.
-@@ -1013,6 +1024,17 @@ static int xe_ttm_vram_reserve_page_at_addr(struct xe_device *xe, u64 addr,
- 	}
- 
- 	/* Deferred put outside lock to avoid recursive deadlock */
-+	if (vf_pbo) {
-+		ret = xe_gt_sriov_pf_bad_pages_add(vf_pbo->tile->primary_gt, vf_pbo, addr);
-+		xe_bo_put(vf_pbo);
-+		/* the VF LMEM was released meanwhile, the page is now PF memory */
-+		if (ret == -ENOENT) {
-+			vf_lmem = false;
-+			goto retry;
-+		}
-+		return ret;
-+	}
-+
- 	if (pbo_to_put) {
- 		xe_bo_put(pbo_to_put);
- 		/* -EIO tells the caller that the device needs a reset */
-@@ -1128,10 +1150,32 @@ int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent
- 	}
- 
- 	/* Reserve page at address */
--	return xe_ttm_vram_reserve_page_at_addr(xe, addr - vr->dpa_base, vram_mgr, mm, permanent);
-+	return xe_ttm_vram_reserve_page_at_addr(xe, addr - vr->dpa_base, vram_mgr, mm, permanent,
-+						true);
- }
- EXPORT_SYMBOL(xe_ttm_vram_handle_addr_fault);
  
 +/**
-+ * xe_ttm_vram_reserve_vf_page() - Reserve a bad page of a released VF LMEM.
-+ * @tile: the &xe_tile whose VRAM contains the page
-+ * @addr: bad page address, relative to the tile's VRAM region
-+ * @permanent: true if the page must never be eligible for decay-based
-+ * reinstatement
++ * xe_gt_sriov_pf_service_process_event - Service GT level SR-IOV event message from the VF.
++ * @gt: the &xe_gt that provides the service
++ * @origin: VF number that sent the event
++ * @msg: event message
++ * @msg_len: length of the event message (in dwords)
 + *
-+ * Reserve a bad page that was tracked for a VF, once the VF LMEM object is
-+ * released, like any other bad page of the PF. If the blocks of the released
-+ * object are not freed yet, the reservation is completed once they are.
++ * This function processes `Relay Message`_ event from the VF.
 + *
 + * Return: 0 on success or a negative error code on failure.
 + */
-+int xe_ttm_vram_reserve_vf_page(struct xe_tile *tile, u64 addr, bool permanent)
++int xe_gt_sriov_pf_service_process_event(struct xe_gt *gt, u32 origin,
++					 const u32 *msg, u32 msg_len)
 +{
-+	struct xe_ttm_vram_mgr *vram_mgr = &tile->mem.vram->ttm;
++	u32 action;
++	int ret;
 +
-+	return xe_ttm_vram_reserve_page_at_addr(tile_to_xe(tile), ALIGN_DOWN(addr, PAGE_SIZE),
-+						vram_mgr, &vram_mgr->mm, permanent, false);
++	xe_gt_assert(gt, msg_len >= GUC_HXG_MSG_MIN_LEN);
++	xe_gt_assert(gt, FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0]) == GUC_HXG_TYPE_EVENT);
++
++	action = FIELD_GET(GUC_HXG_EVENT_MSG_0_ACTION, msg[0]);
++	xe_gt_sriov_dbg_verbose(gt, "service event %#x from VF%u\n", action, origin);
++
++	switch (action) {
++	case GUC_RELAY_ACTION_VF2PF_PAGE_OFFLINE_DONE:
++		ret = xe_gt_sriov_pf_bad_pages_process_done(gt, origin, msg, msg_len);
++		break;
++	default:
++		ret = -EOPNOTSUPP;
++		break;
++	}
++
++	return ret;
 +}
 +
  /**
-  * xe_ttm_vram_restore_page - Return an offlined VRAM page to the allocator
-  * @xe: pointer to parent device
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-index f78261c07d64..fd8148265b05 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-@@ -34,6 +34,7 @@ void xe_ttm_vram_get_used(struct ttm_resource_manager *man,
- 			  u64 *used, u64 *used_visible);
- int xe_ttm_vram_handle_addr_fault(struct xe_device *xe, u64 addr, bool permanent);
- int xe_ttm_vram_restore_page(struct xe_device *xe, u64 addr);
-+int xe_ttm_vram_reserve_vf_page(struct xe_tile *tile, u64 addr, bool permanent);
- int xe_ttm_vram_inject_fault(struct xe_device *xe);
- int xe_ttm_vram_get_retired_pages(struct xe_device *xe, struct drm_ras_retired_pages *list);
+  * xe_gt_sriov_pf_service_print_runtime - Print PF runtime data shared with VFs.
+  * @gt: the &xe_gt
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h
+index 10b02c9b651c..394dc42075b6 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_service.h
+@@ -21,6 +21,8 @@ int xe_gt_sriov_pf_service_print_runtime(struct xe_gt *gt, struct drm_printer *p
+ int xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+ 					   const u32 *msg, u32 msg_len,
+ 					   u32 *response, u32 resp_size);
++int xe_gt_sriov_pf_service_process_event(struct xe_gt *gt, u32 origin,
++					 const u32 *msg, u32 msg_len);
+ #else
+ static inline int
+ xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+@@ -29,6 +31,13 @@ xe_gt_sriov_pf_service_process_request(struct xe_gt *gt, u32 origin,
+ {
+ 	return -EPROTO;
+ }
++
++static inline int
++xe_gt_sriov_pf_service_process_event(struct xe_gt *gt, u32 origin,
++				     const u32 *msg, u32 msg_len)
++{
++	return -EPROTO;
++}
+ #endif
  
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h
+index a0b0e7f9a6ef..3f0bcc961c89 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_types.h
+@@ -45,6 +45,8 @@ struct xe_gt_sriov_metadata {
+ struct xe_gt_sriov_pf_workers {
+ 	/** @restart: worker that executes actions post GT reset */
+ 	struct work_struct restart;
++	/** @bad_pages: worker that notifies VFs about new bad pages in their LMEM */
++	struct delayed_work bad_pages;
+ };
+ 
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
+index fdfb5ad65559..c3af4128ad72 100644
+--- a/drivers/gpu/drm/xe/xe_guc_relay.c
++++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+@@ -705,6 +705,8 @@ static int relay_action_handler(struct xe_guc_relay *relay, u32 origin,
+ 			ret = xe_gt_sriov_vf_service_process_request(gt, msg, len, response, size);
+ 		else
+ 			ret = -EOPNOTSUPP;
++	} else if (type == GUC_HXG_TYPE_EVENT && IS_SRIOV_PF(relay_to_xe(relay))) {
++		ret = xe_gt_sriov_pf_service_process_event(gt, origin, msg, len);
+ 	} else {
+ 		ret = -EOPNOTSUPP;
+ 	}
 -- 
 2.52.0
 
