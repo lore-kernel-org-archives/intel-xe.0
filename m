@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E84606A31F
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 23:04:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hOPoEZFR
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DC0606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 23:11:15 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E642310EB35;
-	Wed, 23 Dec 2026 23:04:48 +0000 (UTC)
-Received: from mgamail.intel.com (unknown [192.198.163.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 511F010EB20
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 23:04:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798067081; x=1829603081;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=/ZK9Gi+PC8wPjtnII9q+6DtIPY70YHIHQk0epPFnyKg=;
- b=hOPoEZFRIWeS1dc/lZYNEqXm1aGafDMylmKb2+/d1N+7SrHg76kmdJs7
- 6RkrBKUYPINOd+4N3OzuXMPmkoEfV1IeiGwVFZ6Uzt4FT/4D+M1Xa44DS
- b1XkxCGAHt8U5+A9VFnmyo5ntPF1ydT223WYAgn+qa7D8TCS3omhdSdZe
- T0rMU0fhDGO+bIe9xgKLeuVXpNNZ/xe/nJv4C6F2JQjjRNJnJsxuscF6N
- rqST1tZjVlMhpinudFetSlpgrD8wsuWGs4Q0ahd9HehuCPfCEbBUgS2AK
- WOi0o7mg+H0a/TcvEHYwkdF/ar23qQ7eAE9LrIXxngJlxX3ZNsg3Q3+Va Q==;
-X-CSE-ConnectionGUID: LQ7ScjPXRy2KmTSWWrvMpA==
-X-CSE-MsgGUID: Prjp4e/+QlmmV0krq41AxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7181855"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7181855"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 15:04:07 -0800
-X-CSE-ConnectionGUID: 1KarQYITR22Ksm0cf7vWEg==
-X-CSE-MsgGUID: +F5EojWGSKGXtzjbY3OXyg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="21057967"
-Received: from dceraolo-desk1.fm.intel.com (HELO dceraolo-desk1)
- ([10.121.64.151])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 15:04:06 -0800
-From: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
- Alan Previn <alan.previn.teres.alexis@intel.com>,
- Julia Filipchuk <julia.filipchuk@intel.com>
-Subject: [PATCH v5 6/7] drm/xe/uc: Support fetching different FW files
- per-subplatform
-Date: Wed, 23 Dec 2026 23:03:51 +0000
-Message-ID: <20261223230344.241619-15-daniele.ceraolospurio@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223230344.241619-9-daniele.ceraolospurio@intel.com>
-References: <20261223230344.241619-9-daniele.ceraolospurio@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9665E10E640;
+	Wed, 23 Dec 2026 23:11:15 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A65F310E640;
+ Wed, 23 Dec 2026 23:11:14 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Add_support_for_WCL_GSC_F?=
+ =?utf-8?q?W_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Daniele Ceraolo Spurio" <daniele.ceraolospurio@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Wed, 23 Dec 2026 23:11:14 -0000
+Message-ID: <179806747467.55525.16634363729780968043@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261223230344.241619-9-daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261223230344.241619-9-daniele.ceraolospurio@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,115 +33,97 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-WCL is a PTL subplatform with a different GSC FW, so we need to be able
-to differentiate between the 2 platforms at fetch time.
-For now we only support a FW being used on either a specific subplatform
-or all of them since that's the only use-case we have, but we can extend
-this in the future if needed.
-Only the GSC macros have been modified for now to accept a subplatform
-parameter. Since the next patch will add a new GSC define that will
-require to add an extra tab before the version, we add that tab here
-since we're modifying those lines anyway.
+== Series Details ==
 
-Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Cc: Alan Previn <alan.previn.teres.alexis@intel.com>
-Cc: Julia Filipchuk <julia.filipchuk@intel.com>
----
- drivers/gpu/drm/xe/xe_uc_fw.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+Series: Add support for WCL GSC FW (rev3)
+URL   : https://patchwork.freedesktop.org/series/180559/
+State : warning
 
-diff --git a/drivers/gpu/drm/xe/xe_uc_fw.c b/drivers/gpu/drm/xe/xe_uc_fw.c
-index fb697f0b6260..189173b1886d 100644
---- a/drivers/gpu/drm/xe/xe_uc_fw.c
-+++ b/drivers/gpu/drm/xe/xe_uc_fw.c
-@@ -94,6 +94,7 @@
- 
- struct uc_fw_entry {
- 	enum xe_platform platform;
-+	enum xe_subplatform subplatform;
- 	enum xe_gt_type gt_type;
- 
- 	struct {
-@@ -114,6 +115,7 @@ struct fw_blobs_by_type {
-  * Add an "ANY" define just to convey the meaning it's given here.
-  */
- #define XE_GT_TYPE_ANY XE_GT_TYPE_UNINITIALIZED
-+#define XE_SUBPLATFORM_ANY XE_SUBPLATFORM_UNINITIALIZED
- 
- #define XE_GUC_FIRMWARE_DEFS(fw_def, mmp_ver, major_ver)					\
- 	fw_def(NOVALAKE_P,	GT_TYPE_MAIN,	major_ver(xe,	guc,	nvlpg,	70, 83, 0))	\
-@@ -147,11 +149,11 @@ struct fw_blobs_by_type {
- 
- /* for the GSC FW we match the compatibility version and not the release one */
- #define XE_GSC_FIRMWARE_DEFS(fw_def, major_ver)		\
--	fw_def(NOVALAKE_P,	GT_TYPE_MEDIA,	major_ver(xe,	nvl,	108, 1, 0))	\
--	fw_def(NOVALAKE_S,	GT_TYPE_MEDIA,	major_ver(xe,	nvl,	108, 1, 0))	\
--	fw_def(PANTHERLAKE,	GT_TYPE_MEDIA,	major_ver(xe,	ptl,	105, 1, 0))	\
--	fw_def(LUNARLAKE,	GT_TYPE_MEDIA,	major_ver(xe,	lnl,	104, 1, 0))	\
--	fw_def(METEORLAKE,	GT_TYPE_MEDIA,	major_ver(i915,	mtl,	102, 1, 0))
-+	fw_def(NOVALAKE_P,	ANY,			major_ver(xe,	nvl,	108, 1, 0))	\
-+	fw_def(NOVALAKE_S,	ANY,			major_ver(xe,	nvl,	108, 1, 0))	\
-+	fw_def(PANTHERLAKE,	ANY,			major_ver(xe,	ptl,	105, 1, 0))	\
-+	fw_def(LUNARLAKE,	ANY,			major_ver(xe,	lnl,	104, 1, 0))	\
-+	fw_def(METEORLAKE,	ANY,			major_ver(i915,	mtl,	102, 1, 0))
- 
- #define MAKE_FW_PATH(dir__, uc__, shortname__, version__)			\
- 	__stringify(dir__) "/" __stringify(shortname__) "_" __stringify(uc__) version__ ".bin"
-@@ -179,16 +181,25 @@ struct fw_blobs_by_type {
+== Summary ==
+
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+f56d643d727e9ff0d3bb67916b2e0ac33290c04c
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 2b9b8d00cdee9a6f331e84b4500556b3a3f30eef
+Author: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+Date:   Wed Dec 23 23:03:52 2026 +0000
+
+    drm/xe/gsc: define GSC for WCL
+    
+    The WCL GSC has the same compatibility version as the PTL one. The PTL
+    GSC works on WCL, but not the other way around, so the new define is
+    restricted to the WCL subplatform while the old one is left working on
+    all PTL and derivatives.
+    
+    Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+    Cc: Alan Previn <alan.previn.teres.alexis@intel.com>
+    Cc: Julia Filipchuk <julia.filipchuk@intel.com>
++ /mt/dim checkpatch 0b89fc9f83f8fadce1bf8f4211239ef280d39a68 drm-intel
+c8d0060c4e6b drm/xe/pxp: Fix PTL GSC version check for PXP support
+dbf4b03e6d23 drm/xe: Define WCL as a PTL subplatform
+c7288560a3c1 drm/xe/uc: Add FW file fallback support
+23ea98be36b6 drm/xe/uc: mark GSC as only available on the media GT
+6e027ca19a8f drm/xe/uc: Drop gsc uc name from definition table
+-:42: WARNING:MACRO_ARG_UNUSED: Argument 'a' is not used in function-like macro
+#42: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:165:
++#define fw_filename_gsc(dir_, shortname_, a, b, c)				\
++	MAKE_FW_PATH(dir_, gsc, shortname_, "_" __stringify(b))
+
+-:42: WARNING:MACRO_ARG_UNUSED: Argument 'c' is not used in function-like macro
+#42: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:165:
++#define fw_filename_gsc(dir_, shortname_, a, b, c)				\
++	MAKE_FW_PATH(dir_, gsc, shortname_, "_" __stringify(b))
+
+-:53: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'a' - possible side-effects?
+#53: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:177:
++#define uc_fw_entry_gsc(dir_, shortname_, a, b, c)				\
++	{ fw_filename_gsc(dir_, shortname_, a, b, c),				\
  	  a, b, c }
- 
- /* All blobs need to be declared via MODULE_FIRMWARE() */
--#define XE_UC_MODULE_FIRMWARE(platform__, gt_type__, fw_filename)		\
+
+-:53: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'b' - possible side-effects?
+#53: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:177:
++#define uc_fw_entry_gsc(dir_, shortname_, a, b, c)				\
++	{ fw_filename_gsc(dir_, shortname_, a, b, c),				\
+ 	  a, b, c }
+
+-:53: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'c' - possible side-effects?
+#53: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:177:
++#define uc_fw_entry_gsc(dir_, shortname_, a, b, c)				\
++	{ fw_filename_gsc(dir_, shortname_, a, b, c),				\
+ 	  a, b, c }
+
+total: 0 errors, 2 warnings, 3 checks, 36 lines checked
+dfac8fad1b72 drm/xe/uc: Support fetching different FW files per-subplatform
+-:63: WARNING:MACRO_ARG_UNUSED: Argument 'platform__' is not used in function-like macro
+#63: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:184:
 +#define XE_UC_MODULE_FIRMWARE(platform__, gt_type_or_subplat__, fw_filename)	\
  	MODULE_FIRMWARE(fw_filename);
- 
- #define XE_UC_FW_ENTRY(platform__, gt_type__, entry__)				\
- 	{									\
- 		.platform = XE_ ## platform__,					\
-+		.subplatform = XE_SUBPLATFORM_ANY,				\
- 		.gt_type = XE_ ## gt_type__,					\
- 		entry__,							\
- 	},
- 
-+#define XE_GSC_FW_ENTRY(platform__, subplatform__, entry__)			\
-+	{									\
-+		.platform = XE_ ## platform__,					\
-+		.subplatform = XE_SUBPLATFORM_ ## subplatform__,		\
-+		.gt_type = XE_GT_TYPE_MEDIA,					\
-+		entry__,							\
-+	},
-+
- XE_GUC_FIRMWARE_DEFS(XE_UC_MODULE_FIRMWARE,
- 		     fw_filename_mmp_ver, fw_filename_major_ver)
- XE_HUC_FIRMWARE_DEFS(XE_UC_MODULE_FIRMWARE,
-@@ -247,7 +258,7 @@ uc_fw_auto_select(struct xe_device *xe, struct xe_uc_fw *uc_fw)
- 				     uc_fw_entry_no_ver)
- 	};
- 	static const struct uc_fw_entry entries_gsc[] = {
--		XE_GSC_FIRMWARE_DEFS(XE_UC_FW_ENTRY, uc_fw_entry_gsc)
-+		XE_GSC_FIRMWARE_DEFS(XE_GSC_FW_ENTRY, uc_fw_entry_gsc)
- 	};
- 	static const struct fw_blobs_by_type blobs_all[XE_UC_FW_NUM_TYPES] = {
- 		[XE_UC_FW_TYPE_GUC] = { entries_guc, ARRAY_SIZE(entries_guc) },
-@@ -270,6 +281,10 @@ uc_fw_auto_select(struct xe_device *xe, struct xe_uc_fw *uc_fw)
- 		if (p != entries[i].platform)
- 			continue;
- 
-+		if (entries[i].subplatform != XE_SUBPLATFORM_ANY &&
-+		    entries[i].subplatform != xe->info.subplatform)
-+			continue;
-+
- 		if (entries[i].gt_type != XE_GT_TYPE_ANY &&
- 		    entries[i].gt_type != gt->info.type)
- 			continue;
--- 
-2.53.0
+
+-:63: WARNING:MACRO_ARG_UNUSED: Argument 'gt_type_or_subplat__' is not used in function-like macro
+#63: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:184:
++#define XE_UC_MODULE_FIRMWARE(platform__, gt_type_or_subplat__, fw_filename)	\
+ 	MODULE_FIRMWARE(fw_filename);
+
+-:63: WARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon
+#63: FILE: drivers/gpu/drm/xe/xe_uc_fw.c:184:
++#define XE_UC_MODULE_FIRMWARE(platform__, gt_type_or_subplat__, fw_filename)	\
+ 	MODULE_FIRMWARE(fw_filename);
+
+total: 0 errors, 3 warnings, 0 checks, 74 lines checked
+2b9b8d00cdee drm/xe/gsc: define GSC for WCL
+
 
