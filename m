@@ -2,60 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD99606A31A
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022BC606A31A
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AWTPO3eL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X7K5pKKt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE30B10E801;
-	Wed, 23 Dec 2026 11:23:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BFA1710E103;
+	Wed, 23 Dec 2026 11:23:22 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B7D3710F1A1
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F1B5310F151
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798024968; x=1829560968;
+ t=1798024979; x=1829560979;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=qlRgQy7lXZ+D6i/PnZsfeluQFp/+249ungKrEFVxLnw=;
- b=AWTPO3eLSgojHhut6G6qyE/5kZyrL2S6P6ra76HqnmDreROrn7X5+Qt9
- hnWIB8DqIR8zvq8y5gQaevQJ7Kq2fMCemyzApWJYoN6rE6qTb+TJGYYZY
- yXPpYngJMvt4JGEjRCGUNc+/bnFrfa+sc+kxbcPVtZyCbb9JzpphPsLsb
- E7RaSa0PSaMNz9RVjKsmGBxQYxfe/pR5800lQrbTL89morl/7d0gjs03s
- iNBbW2NqnEiWq5GqYZYIadafkpnB/W+xH7Ac61r5czRXxRI+uVD8iQODS
- wW/AAKE++6dWwXAcMgqzM/XsmDznujOeAAk0lVvj4BVbCTBeG0vQ+2puO g==;
-X-CSE-ConnectionGUID: dIXtCdT1SDq82AmvYWA/EQ==
-X-CSE-MsgGUID: MuiosM4jSAOhfE30thfx6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179140"
+ bh=ulI+WpQJyTVU1xI3Wi7MUh0XC4339872NssVJjJXg24=;
+ b=X7K5pKKt3ZHNIhJ9Bm+j+SLA+yFP1QwEiQgvG8Q+mCXmql5+Y7QtBMkB
+ vRA6wInVcmtsi8F4UEroCCQzoXUNRtUi8/8qHjZ+5H0IqaOyz4nAf7LLR
+ qCYVQUI7fjVvdAjjyArs0xHALUe5PZX7kXivbodKkyTwYP1mQc2+2VPpl
+ RRxeDaIdsYgWEFO73D/hjpYIMvlC6CIfapy5BcydDTadjFKiabJSgYHkz
+ oAO/LK2GamxnvDLMfwdkxXkgmu/XnK9Hu6MZ+Hp5/20BB3QxjmyQthzZV
+ qe9d3uHym6p8VAKlVseLnd+tPRwzPdzOgJeLFUTpOTXQf6+WsotJybVWw w==;
+X-CSE-ConnectionGUID: ndhAtVJKSUKe5e+gT4Bw0w==
+X-CSE-MsgGUID: 6NtF/sKUTA2LUJWxGteluA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179151"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179140"
+   d="scan'208";a="7179151"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:22:28 -0800
-X-CSE-ConnectionGUID: we4ABMgTSLqcN2B2tI/wzA==
-X-CSE-MsgGUID: l1tZFBAZToqUJif5ebCv4A==
+ 23 Dec 2026 03:22:29 -0800
+X-CSE-ConnectionGUID: tKtxRvWZTJu6e/Oexu5CUw==
+X-CSE-MsgGUID: o/2tg4YmSA6T51vClUcKQg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215214"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215246"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:19:43 -0800
+ 23 Dec 2026 03:20:04 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v2 09/19] [DO_NOT_MERGE] drm/xe/guc: Reserve relay pool
- element for PF requests on VF
-Date: Wed, 23 Dec 2026 16:49:07 +0530
-Message-ID: <20261223111900.1055181-30-tejas.upadhyay@intel.com>
+Subject: [PATCH v2 19/19] drm/xe/pf: Include VF-owned bad pages in the retired
+ VRAM pages
+Date: Wed, 23 Dec 2026 16:49:17 +0530
+Message-ID: <20261223111900.1055181-40-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -74,91 +73,216 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lukasz Laguna <lukasz.laguna@intel.com>
+The drm-ras retired pages node and the vram_bad_pages debugfs file only
+list the pages offlined or queued by the PF VRAM managers. Bad pages in
+VF LMEM are tracked separately by the PF, which never reserves them while
+the VF LMEM is provisioned, so they are missing.
 
-The relay mempool reserves one element for outgoing messages and one
-for each remote that can send requests. So far the VF didn't handle
-any requests from the PF, so no element was reserved for them and the
-VF pool had a single element.
+Add xe_gt_sriov_pf_bad_pages_walk() to walk the bad pages tracked for
+the VFs on a tile, with their device address and the last known
+retirement status, and use it on the PF to append these pages to both,
+in the same PAGE_SIZE units as the pages offlined by the PF. The records
+are protected by the PF master mutex, so the walk is done after the VRAM
+manager locks are dropped.
 
-In preparation for the VF handling PF requests, rename
-relay_get_totalvfs() to relay_get_num_remotes() and make it return 1
-on the VF, so the VF reserves an element for requests from the PF.
-Otherwise, under memory pressure, a request from the PF could fail to
-be allocated while the only element is used by an outgoing message.
-
-Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-Reviewed-by: Piotr Piorkowski <piotr.piorkowski@intel.com>
+Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 ---
- drivers/gpu/drm/xe/tests/xe_guc_relay_test.c |  6 +++---
- drivers/gpu/drm/xe/xe_guc_relay.c            | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c | 46 ++++++++++++++++
+ drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h | 14 +++++
+ drivers/gpu/drm/xe/xe_ttm_vram_mgr.c          | 54 ++++++++++++++++++-
+ 3 files changed, 112 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
-index 13701451b923..71773ce4b259 100644
---- a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
-+++ b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
-@@ -17,7 +17,7 @@
- #define TEST_ACTION	0xa
- #define TEST_DATA(n)	(0xd0 + (n))
- 
--static int replacement_relay_get_totalvfs(struct xe_guc_relay *relay)
-+static int replacement_relay_get_num_remotes(struct xe_guc_relay *relay)
- {
- 	return TEST_VFID;
- }
-@@ -39,8 +39,8 @@ static int relay_test_init(struct kunit *test)
- 	KUNIT_ASSERT_EQ(test, xe_sriov_init(xe), 0);
- 
- 	relay = &xe_device_get_gt(xe, 0)->uc.guc.relay;
--	kunit_activate_static_stub(test, relay_get_totalvfs,
--				   replacement_relay_get_totalvfs);
-+	kunit_activate_static_stub(test, relay_get_num_remotes,
-+				   replacement_relay_get_num_remotes);
- 
- 	KUNIT_ASSERT_EQ(test, xe_guc_relay_init(relay), 0);
- 	KUNIT_EXPECT_TRUE(test, relay_is_ready(relay));
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
-index 18165f5ce26c..774e43c5b5f9 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay.c
-+++ b/drivers/gpu/drm/xe/xe_guc_relay.c
-@@ -70,13 +70,13 @@ static struct xe_device *relay_to_xe(struct xe_guc_relay *relay)
- #define relay_notice(relay, msg...)	relay_ratelimit_printk((relay), notice, msg)
- #define relay_debug(relay, msg...)	relay_ratelimit_printk((relay), dbg_verbose, msg)
- 
--static int relay_get_totalvfs(struct xe_guc_relay *relay)
-+static int relay_get_num_remotes(struct xe_guc_relay *relay)
- {
- 	struct xe_device *xe = relay_to_xe(relay);
- 	struct pci_dev *pdev = to_pci_dev(xe->drm.dev);
- 
--	KUNIT_STATIC_STUB_REDIRECT(relay_get_totalvfs, relay);
--	return IS_SRIOV_VF(xe) ? 0 : pci_sriov_get_totalvfs(pdev);
-+	KUNIT_STATIC_STUB_REDIRECT(relay_get_num_remotes, relay);
-+	return IS_SRIOV_VF(xe) ? 1 : pci_sriov_get_totalvfs(pdev);
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
+index 0b734bc932ec..ba9c7f50c5e7 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.c
+@@ -99,6 +99,18 @@ static int pf_lmem_offset(struct xe_bo *bo, u64 addr, u64 *offset)
+ 	return -ENXIO;
  }
  
- static bool relay_is_ready(struct xe_guc_relay *relay)
-@@ -360,7 +360,7 @@ int xe_guc_relay_init(struct xe_guc_relay *relay)
- 			     XE_RELAY_DIAG_RATELIMIT_BURST);
++static enum drm_ras_retired_page_status pf_ras_status(u32 status)
++{
++	switch (status) {
++	case GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING:
++		return DRM_RAS_RETIRED_PAGE_STATUS_PENDING;
++	case GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED:
++		return DRM_RAS_RETIRED_PAGE_STATUS_FAILED;
++	default:
++		return DRM_RAS_RETIRED_PAGE_STATUS_RETIRED;
++	}
++}
++
+ static int pf_add_bad_page(struct xe_gt *gt, struct xe_bo *bo, u64 addr,
+ 			   struct xe_gt_sriov_pf_bad_page *new)
+ {
+@@ -503,6 +515,40 @@ int xe_gt_sriov_pf_bad_pages_process_done(struct xe_gt *gt, u32 origin,
+ 	return 0;
+ }
  
- 	err = mempool_init_kmalloc_pool(&relay->pool, XE_RELAY_MEMPOOL_MIN_NUM +
--					relay_get_totalvfs(relay),
-+					relay_get_num_remotes(relay),
- 					sizeof(struct relay_transaction));
- 	if (err)
- 		return err;
-@@ -975,7 +975,7 @@ int xe_guc_relay_process_guc2pf(struct xe_guc_relay *relay, const u32 *msg, u32
- 	origin = FIELD_GET(GUC2PF_RELAY_FROM_VF_EVENT_MSG_1_VFID, msg[1]);
- 	rid = FIELD_GET(GUC2PF_RELAY_FROM_VF_EVENT_MSG_2_RELAY_ID, msg[2]);
++/**
++ * xe_gt_sriov_pf_bad_pages_walk() - Walk the bad pages tracked in VF LMEM.
++ * @gt: the primary &xe_gt of the tile
++ * @dpa_base: device physical address of the tile's VRAM region
++ * @fn: callback invoked for each page, with its last known retirement status
++ * @arg: argument passed to @fn
++ *
++ * The pages are reported in PAGE_SIZE units, like the pages offlined by the PF.
++ *
++ * This function can only be called on PF, without the VRAM manager lock held.
++ *
++ * Return: 0 on success or the first error returned by @fn.
++ */
++int xe_gt_sriov_pf_bad_pages_walk(struct xe_gt *gt, u64 dpa_base,
++				  xe_gt_sriov_pf_bad_page_fn fn, void *arg)
++{
++	unsigned int n, totalvfs = xe_gt_sriov_pf_get_totalvfs(gt);
++	struct xe_gt_sriov_pf_bad_page *page;
++	int err;
++
++	guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
++
++	for (n = 1; n <= totalvfs; n++) {
++		list_for_each_entry(page, pf_bad_pages_list(gt, n), link) {
++			err = fn(arg, dpa_base + ALIGN_DOWN(page->addr, PAGE_SIZE), PAGE_SIZE,
++				 pf_ras_status(page->status));
++			if (err)
++				return err;
++		}
++	}
++
++	return 0;
++}
++
+ static void pf_bad_pages_fini(struct drm_device *drm, void *arg)
+ {
+ 	struct xe_gt *gt = arg;
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
+index 26bc97fede8e..31694d6e7754 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_bad_pages.h
+@@ -9,9 +9,15 @@
+ #include <linux/errno.h>
+ #include <linux/types.h>
  
--	if (unlikely(origin > relay_get_totalvfs(relay)))
-+	if (unlikely(origin > relay_get_num_remotes(relay)))
- 		return -ENOENT;
++#include <uapi/drm/drm_ras.h>
++
+ struct xe_bo;
+ struct xe_gt;
  
- 	err = relay_process_msg(relay, origin, rid,
++/* @dpa is the device physical address of the page */
++typedef int (*xe_gt_sriov_pf_bad_page_fn)(void *arg, u64 dpa, u64 size,
++					  enum drm_ras_retired_page_status status);
++
+ #ifdef CONFIG_PCI_IOV
+ int xe_gt_sriov_pf_bad_pages_init(struct xe_gt *gt);
+ void xe_gt_sriov_pf_bad_pages_stop(struct xe_gt *gt);
+@@ -22,12 +28,20 @@ int xe_gt_sriov_pf_bad_pages_query(struct xe_gt *gt, unsigned int vfid,
+ 				   u32 start, u32 limit, u32 *pfns, u32 *remaining);
+ int xe_gt_sriov_pf_bad_pages_process_done(struct xe_gt *gt, u32 origin,
+ 					  const u32 *msg, u32 msg_len);
++int xe_gt_sriov_pf_bad_pages_walk(struct xe_gt *gt, u64 dpa_base,
++				  xe_gt_sriov_pf_bad_page_fn fn, void *arg);
+ #else
+ static inline int xe_gt_sriov_pf_bad_pages_add(struct xe_gt *gt, struct xe_bo *bo, u64 addr,
+ 					       bool permanent)
+ {
+ 	return -ENODEV;
+ }
++
++static inline int xe_gt_sriov_pf_bad_pages_walk(struct xe_gt *gt, u64 dpa_base,
++						xe_gt_sriov_pf_bad_page_fn fn, void *arg)
++{
++	return 0;
++}
+ #endif
+ 
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+index 1e17cde7c55f..e5b0b7754b93 100644
+--- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
++++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
+@@ -718,6 +718,42 @@ u64 xe_ttm_vram_get_avail(struct ttm_resource_manager *man)
+ 	return avail;
+ }
+ 
++/* Bad pages in VF LMEM are tracked by the PF, but retired by the VFs. */
++static int xe_ttm_vram_walk_vf_bad_pages(struct xe_device *xe,
++					 xe_gt_sriov_pf_bad_page_fn fn, void *arg)
++{
++	struct xe_tile *tile;
++	u8 id;
++	int ret;
++
++	if (!IS_SRIOV_PF(xe) || !xe_device_has_vram_page_offline(xe))
++		return 0;
++
++	for_each_tile(tile, xe, id) {
++		if (!tile->mem.vram)
++			continue;
++
++		ret = xe_gt_sriov_pf_bad_pages_walk(tile->primary_gt,
++						    tile->mem.vram->dpa_base, fn, arg);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static int retired_vf_page_add(void *arg, u64 dpa, u64 size,
++			       enum drm_ras_retired_page_status status)
++{
++	struct drm_ras_retired_page page = {
++		.address = dpa,
++		.size = size,
++		.status = status,
++	};
++
++	return drm_ras_retired_pages_add(arg, &page);
++}
++
+ /**
+  * xe_ttm_vram_get_retired_pages - Get a snapshot of the retired VRAM pages
+  * @xe: xe device instance
+@@ -772,7 +808,7 @@ int xe_ttm_vram_get_retired_pages(struct xe_device *xe, struct drm_ras_retired_p
+ 		}
+ 	}
+ 
+-	return 0;
++	return xe_ttm_vram_walk_vf_bad_pages(xe, retired_vf_page_add, list);
+ }
+ 
+ static int xe_ttm_vram_purge_page(struct xe_device *xe, struct xe_bo *bo)
+@@ -1291,6 +1327,20 @@ int xe_ttm_vram_inject_fault(struct xe_device *xe)
+ }
+ EXPORT_SYMBOL(xe_ttm_vram_inject_fault);
+ 
++static int vram_bad_vf_page_show(void *arg, u64 dpa, u64 size,
++				 enum drm_ras_retired_page_status status)
++{
++	static const char status_char[] = {
++		[DRM_RAS_RETIRED_PAGE_STATUS_RETIRED] = 'R',
++		[DRM_RAS_RETIRED_PAGE_STATUS_PENDING] = 'P',
++		[DRM_RAS_RETIRED_PAGE_STATUS_FAILED] = 'F',
++	};
++
++	seq_printf(arg, "0x%016llx : 0x%016llx : %c\n", dpa >> PAGE_SHIFT, size,
++		   status_char[status]);
++	return 0;
++}
++
+ static int vram_bad_pages_show(struct seq_file *m, void *unused)
+ {
+ 	struct xe_device *xe = m->private;
+@@ -1330,7 +1380,7 @@ static int vram_bad_pages_show(struct seq_file *m, void *unused)
+ 		mutex_unlock(&mgr->lock);
+ 	}
+ 
+-	return 0;
++	return xe_ttm_vram_walk_vf_bad_pages(xe, vram_bad_vf_page_show, m);
+ }
+ DEFINE_SHOW_ATTRIBUTE(vram_bad_pages);
+ 
 -- 
 2.52.0
 
