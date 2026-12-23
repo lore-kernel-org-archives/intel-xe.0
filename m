@@ -2,45 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C821E606A31A
-	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 09:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCF1606A333
+	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 10:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZMx5zv/
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=W1iAHRu6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 82CA310EFD3;
-	Wed, 23 Dec 2026 09:56:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D3ECA10E363;
- Wed, 23 Dec 2026 09:56:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id F0DB7601EE;
- Wed, 23 Dec 2026 09:56:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6951F000D9;
- Wed, 23 Dec 2026 09:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798019770;
- bh=MNiiKPZxrmgEnGumWnmTmmF4O1Y/yNd+ejRKQvhL5vA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=iZMx5zv/d6FqKlqpSxoYmc2oH2tgTyzz7T+z3mfJsTVxaWgAuZGpo18X9VfoXuPaE
- RR3wPUl0VxxcFVjn3htzsG77u7oTJx7vKITg5HzKaXuH3gmA5G/CtkpNNRcXO/R7ID
- yXHP6ZKqFx4Q+at8t63p+t3hSQzUvN9tvkSqJZRgR5QNM98tI2O9I+fBjck5RW+eN3
- 0Vp89mDrlN/XV1zG/gV5lA/jcVX8uBZ1czJ0BGX0VZ3JzdyTOvRHniG3Ek2vh2jYs4
- Rn6uYuEIw0/LxrkcllC/Gb42SU8v3+N9bzBx5YtHXfkbpJeiLGfoYRCdtsX/WcTOE6
- JODmURR9jW0BA==
-Message-ID: <sashiko-outbox-285884@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] drm/xe/display: Bind the initial FB at the
- firmware's GGTT address
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261223093947.2381297-5-suraj.kandpal@intel.com>
-References: <20261223093947.2381297-1-suraj.kandpal@intel.com>
- <20261223093947.2381297-5-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 32D9910F083;
+	Wed, 23 Dec 2026 10:18:08 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A5B510F083;
+ Wed, 23 Dec 2026 10:18:02 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 796C74E414D4;
+ Wed, 23 Dec 2026 10:18:00 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 345506088F;
+ Wed, 23 Dec 2026 10:18:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 57FF5103C100A; Wed, 23 Dec 2026 11:17:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1798021078; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=bm3kFdqKS1F63kl2+UPXm+n94xteiroKbb/ecmT08OU=;
+ b=W1iAHRu6CGYdtrDtDb3U4Rzoh4BYmL07mghjqH2slO9647zJu5Z36qitiFXCe6FewrBngX
+ FVnHEUrWEPK4C1YB7oNnDTbJ7Ru5PBKChZM2NHCCC/qaayj5Z5Gu2CatnWtCXEHXogzjIr
+ uBKlLflgQ6hXMRuJZ8X7u3R0vix83b1FvNbxSBTi6WcpEZEuX6MBwOFxPLkeHSoAoXS+5a
+ sM9RV5wTCDm9cYloYUYb1V/JtMnXyRFNZ8ODkieQetmGGz+W4K30bnOcUaLX9pv2Wd1SXL
+ j58+DnUgX/6kKokU7gsGJHV1HGXlQTQbLx665+tQtPv67zXIGdx30GPPY2BwNA==
+Message-ID: <45dfb446-3857-4b05-a513-6ceca38033a7@bootlin.com>
+Date: Wed, 23 Dec 2026 11:17:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:56:10 +0000
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v2 01/10] drm/dp: Move max DPRX link rate helper out of
+ i915
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Louis Chauvet <louis.chauvet@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>,
+ Manasi Navare <navaremanasi@google.com>,
+ Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
+ <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
+ <179795865565.362218.9987237846579725559.b4-review@b4>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179795865565.362218.9987237846579725559.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,103 +69,86 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: initial_plane_bo() may bind stolen BO outside BAR 2
-  aperture
-- [Medium] drm/xe: initial_plane_bo() high GGTT binding fragments SR-IOV
-  PF pool
-- [Medium] drm/xe: error teardown clears live scanout GGTT PTEs before
-  plane disable
-- [Low] drm/xe: commit message misstates i915 initial_plane_vma() GGTT
-  placement
---
 
-commit 5540209c28a06799890737cd485690061c083a01
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/xe/display: Bind the initial FB at the firmware's GGTT address
+On 12/22/26 17:57, Luca Ceresoli wrote:
+> Hi Kory,
+> 
+>> Move the drm_dprx_max_rate() helper from the i915 driver into the
+>> generic DRM helpers. It returns the maximum DPRX link rate, either from
+>> the DP tunnel capabilities when bandwidth allocation is enabled or from
+>> the DPCD DP_MAX_LINK_RATE register.
+>>
+>> Keep the Intel eDP HBR2 limitation quirk handling in the driver.
+>>
+>> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+>>
+>> diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
+>> index c22a62169920..b090769071a4 100644
+>> --- a/drivers/gpu/drm/display/drm_dp_helper.c
+>> +++ b/drivers/gpu/drm/display/drm_dp_helper.c
+>> @@ -37,6 +37,7 @@
+>>
+>>   #include <drm/display/drm_dp_helper.h>
+>>   #include <drm/display/drm_dp_mst_helper.h>
+>> +#include <drm/display/drm_dp_tunnel.h>
+> 
+> Looks like this patch is making drm_dp_helper depend on drm_dp_tunnel in
+> the code, but not in Kconfig. Did you try an allmodconfig build?
+ >
+> Also, there is already the reverse dependency in Kconfig:
+> 
+>    config DRM_DISPLAY_DP_TUNNEL
+>            bool
+>            select DRM_DISPLAY_DP_HELPER
+> 
+> So I think this patch would create a circular dependency, no?
 
-This commit switches initial_plane_bo() to xe_bo_create_pin_map_at_ggtt_nov=
-m()
-so the initial framebuffer is bound at the firmware's GGTT address instead =
-of
-an arbitrary GGTT offset, and logs the resulting binding.
+There shouldn't be a circular dependency, the patch adds no Kconfig 
+config. The code dependency is optional, drm_dp_tunnel.h provides static 
+inline no-op stubs when CONFIG_DRM_DISPLAY_DP_TUNNEL=n and the full 
+functions when CONFIG_DRM_DISPLAY_DP_TUNNEL=y
+I verified with an allmodconfig build, it compiles cleanly.
 
-> Bind it at the GGTT address the firmware used instead, like i915 does.
+...
 
-[Severity: Low]
-Is this description of i915 accurate?  In
-drivers/gpu/drm/i915/i915_initial_plane.c:initial_plane_vma(), i915 sets
-base =3D 0 first (while reserving plane_config->base to avoid overlapping
-live scanout PTEs) and only falls back to plane_config->base if pinning
-at 0 fails.
+>> -static int max_dprx_rate(struct intel_dp *intel_dp)
+>> -{
+>> -	struct intel_display *display = to_intel_display(intel_dp);
+>> -	int max_rate;
+>> -
+>> -	if (intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
+>> -		max_rate = drm_dp_tunnel_max_dprx_rate(intel_dp->tunnel);
+>> -	else
+>> -		max_rate = drm_dp_bw_code_to_link_rate(intel_dp->dpcd[DP_MAX_LINK_RATE]);
+>> -
+>> -	/*
+>> -	 * Some platforms + eDP panels may not reliably support HBR3
+>> -	 * due to signal integrity limitations, despite advertising it.
+>> -	 * Cap the link rate to HBR2 to avoid unstable configurations for the
+>> -	 * known machines.
+>> -	 */
+>> -	if (intel_dp_is_edp(intel_dp) && intel_has_quirk(display, QUIRK_EDP_LIMIT_RATE_HBR2))
+>> -		max_rate = min(max_rate, 540000);
+>> -
+>> -	return max_rate;
+>> -}
+> 
+> It would be nice to split this in two: move the code to dp_helper with
+> minimal changes to intel_dp.c, then inline max_dprx_rate() into the
+> caller. This would make the diff more readable.
+Ok if you prefer I will.
 
-> diff --git a/drivers/gpu/drm/xe/display/xe_initial_plane.c b/drivers/gpu/=
-drm/xe/display/xe_initial_plane.c
-> index 95c07b0303960..90943a41499dc 100644
-> --- a/drivers/gpu/drm/xe/display/xe_initial_plane.c
-> +++ b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-> @@ -120,8 +120,8 @@ initial_plane_bo(struct xe_device *xe,
->  			    dma_addr, &phys_base);
->  	}
-> =20
-> -	bo =3D xe_bo_create_pin_map_at_novm(xe, tile0, size, phys_base,
-> -					  ttm_bo_type_kernel, flags, 0, false);
-> +	bo =3D xe_bo_create_pin_map_at_ggtt_novm(xe, tile0, size, phys_base, ba=
-se,
-> +					       ttm_bo_type_kernel, flags, 0, false);
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
-[Severity: High]
-Can this bind a stolen BO outside the PCI BAR 2 aperture on pre-1270
-integrated GPUs?
-
-When xe_ttm_stolen_cpu_access_needs_ggtt(xe) is true, stolen memory CPU
-access goes through PCI BAR 2 (mgr->io_base, typically 256 MiB), but
-neither initial_plane_bo() nor xe_bo_ggtt_insert_at() caps placement to
-pci_resource_len(pdev, 2) (unlike i915's PIN_MAPPABLE).
-
-xe_bo_create_pin_map_at_aligned() then calls xe_bo_vmap(bo) ->
-__xe_ttm_stolen_io_mem_reserve_stolen(), adding xe_bo_ggtt_addr(bo) to
-mgr->io_base without checking BAR 2 length.  If firmware placed the FB
-above BAR 2, ioremap_wc() maps past the BAR and can corrupt MMIO or RAM.
-
-[Severity: Medium]
-Does binding at the firmware GGTT address fragment the SR-IOV PF
-shareable GGTT pool?
-
-On SR-IOV PF devices, VF ranges come top-down from the shareable pool, so
-ggtt_usable_insert_flags() forces DRM_MM_INSERT_LOW for PF allocations.
-Because xe_bo_ggtt_insert_at() tries [base, base + size) before [0, base),
-a high firmware FB address bypasses DRM_MM_INSERT_LOW.
-
-When xe_display_bo_fbdev_bios_fb_takeover() keeps the original BO for
-fbdev (on DGFX or stolen-preferred platforms), that high GGTT node stays
-pinned indefinitely and can cause VF GGTT provisioning to fail.
-
-[Severity: Medium]
-Can error teardown clear live scanout GGTT PTEs while the primary plane is
-still active?
-
-With bo bound in-place at [base, base + size), if xe_bo_pin() or
-xe_bo_vmap() fails in xe_bo_create_pin_map_at_aligned(), dropping the BO
-reference runs xe_ggtt_remove_bo() -> ggtt_node_remove() ->
-xe_ggtt_clear().
-
-During xe_display_init_early(), XE_GGTT_FLAGS_ONLINE is already set while
-ggtt->scratch is still NULL, so xe_ggtt_clear() writes zeroed non-present
-PTEs across the live scanout range.  intel_find_initial_plane_obj() only
-disables the plane after returning NULL, causing display GGTT/DMAR faults.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223093947.2381=
-297-1-suraj.kandpal@intel.com?part=3D4
