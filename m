@@ -2,54 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68CE606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB52606A31A
 	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CzFiB+6o
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eSTN2DoB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 86FE810F191;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9882410F1A1;
 	Wed, 23 Dec 2026 11:22:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87AE010F1A1
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 997F810F1A3
  for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1798024963; x=1829560963;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=YTs4sECJdZxZ31aCMWwNXUGQS2i2HHA3+8SFwz9S+fA=;
- b=CzFiB+6o12YXS9Oj/imOls9YBNX8BMTqRxJxbDcPuBkVmCGQ3VX6Uu/o
- o62sq3dDfnD3j5iFrUcniQsEyKbKlgFtP+/TRvNjELLEhmr58ctsEgQL7
- 0xqrVKsQT4hmOgeEtpQqx0jGlcS6+LwuCbxB6uaKa7w18mFFmUiDGeIas
- +QOv8X+QafEHoHj4aZlig7MjZNivMONiZgU3KFe22Roa+j5/Hrd56Eq1o
- euxCwpcVhKyU5I6trfoONDWmY794i4u9w4vB4ScYgK+DzVxg2MiCALGAb
- n8RKyAdWoFNCrtEiZyJTV0MtQ1n0jqJFrYVYxTdy8ViFmqiLBbq5/CMLi A==;
-X-CSE-ConnectionGUID: LKKE7Kd0RRmfNiRUAS1FCg==
-X-CSE-MsgGUID: JSChqMinRHaNVCOIk5lpnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179131"
+ bh=AO7UTdYmF19xQ7dI8cgiIgOHyvWdXINOzw5ElgzJ/oI=;
+ b=eSTN2DoBskF4yvLCU147cqGXMoSTD1jXoPvkdumllMFGQKg59t8k1LmU
+ 9edTkAXKn8FJcQTOAV0Bez0/spCuBK1ASI2+71SMDRyd1EF/QF2/0GelK
+ Lb4rwtytFTxqHKMOBcR4B9rI3jcEhEof0y3A30o02xfKN9qirlfHrYEsA
+ 9SMYMQohtBNLdR6fDxrBeFm+GXwGWRf1EfZ6fr/4fXZ6Pd7jejEFB3gIR
+ 8zNgq3Di3thIlRuLly+3VGaJNkoEGDH4eiVEOuE+G5zN08resEOklRi4s
+ anTho7wfxFPcKJqReUBwFV/qv9T1NmQGL7TykZeFR6C3VEkbqaMQ9yn/x A==;
+X-CSE-ConnectionGUID: Z+x6qy1jQV+LLeH+5PqjXw==
+X-CSE-MsgGUID: vWiEeR7yRQuyCj0gqDQNXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179133"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179131"
+   d="scan'208";a="7179133"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  23 Dec 2026 03:22:28 -0800
-X-CSE-ConnectionGUID: U/RZV6guS1W78QEQ7Y+Uug==
-X-CSE-MsgGUID: GpIdg2elTeiM9wuv3xG3tw==
+X-CSE-ConnectionGUID: 7cZ8wpVVRHSCZREnqY7Myg==
+X-CSE-MsgGUID: ASh0QsTxSxCfJ6OlGx7Y2w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215239"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215212"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:20:00 -0800
+ 23 Dec 2026 03:19:39 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
- Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v2 17/19] drm/xe/guc: Tell whether a relay message to a VF was
- sent
-Date: Wed, 23 Dec 2026 16:49:15 +0530
-Message-ID: <20261223111900.1055181-38-tejas.upadhyay@intel.com>
+ =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
+Subject: [PATCH v2 07/19] [DO_NOT_MERGE] drm/xe/guc: Stop the relay worker on
+ device teardown
+Date: Wed, 23 Dec 2026 16:49:05 +0530
+Message-ID: <20261223111900.1055181-28-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
@@ -73,172 +72,82 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_guc_relay_send_to_vf() reports a failure reply from the VF and a
-failure to send the message the same way, as a negative error code. A
-caller that must only retry when the VF never got the message can't
-tell the two apart.
+From: Lukasz Laguna <lukasz.laguna@intel.com>
 
-Add xe_guc_relay_send_to_vf_sent(), which also reports whether the
-message was handed over to the GuC. If the VF asks for the message to be
-resent, it didn't act on it, so the message is only reported as sent once
-it was resent.
+Incoming relay actions are handled by the relay worker, but nothing
+stops it during the device teardown. The worker runs on the SR-IOV
+workqueue, which is drained in fini_sriov(), one of the last drmm
+actions. A queued action may therefore be handled after the drmm cleanup
+already released the relay itself or resources used by the action
+handlers.
 
-Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+So far this was not a problem in practice. On the PF, all VFs are
+disabled before the device teardown, so no new requests can arrive from
+them. On the VF, no requests were sent by the PF. This changes with the
+upcoming support for handling PF2VF_OFFLINE_PAGE on the VF, which
+reserves pages in the VRAM manager.
+
+Register a devm action in xe_guc_relay_init() that disables the worker
+and releases all pending incoming transactions. It's registered before
+the CT's, so it runs after the CT is stopped, when no new incoming
+actions can be queued, and before any drmm cleanup.
+
+The devm actions registered in between may still run while an action is
+handled, so handlers touching device resources must use drm_dev_enter().
+
+Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
+Fixes: 811fe9f556fc ("drm/xe/guc: Introduce Relay Communication for SR-IOV")
 ---
- drivers/gpu/drm/xe/tests/xe_guc_relay_test.c |  2 +-
- drivers/gpu/drm/xe/xe_guc_relay.c            | 47 +++++++++++++++++---
- drivers/gpu/drm/xe/xe_guc_relay.h            | 12 +++++
- 3 files changed, 55 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_relay.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
-index 71773ce4b259..a533e9897879 100644
---- a/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
-+++ b/drivers/gpu/drm/xe/tests/xe_guc_relay_test.c
-@@ -501,7 +501,7 @@ static void xe_rejects_send_if_not_ready(struct kunit *test)
- 	u32 len = ARRAY_SIZE(msg);
- 
- 	KUNIT_ASSERT_EQ(test, -ENODEV, xe_guc_relay_send_to_pf(relay, msg, len, NULL, 0));
--	KUNIT_ASSERT_EQ(test, -ENODEV, relay_send_to(relay, TEST_VFID, msg, len, NULL, 0));
-+	KUNIT_ASSERT_EQ(test, -ENODEV, relay_send_to(relay, TEST_VFID, msg, len, NULL, 0, NULL));
- }
- 
- static struct kunit_case no_relay_test_cases[] = {
 diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
-index c3af4128ad72..31c6b283b0ec 100644
+index e528d95ba7fe..18165f5ce26c 100644
 --- a/drivers/gpu/drm/xe/xe_guc_relay.c
 +++ b/drivers/gpu/drm/xe/xe_guc_relay.c
-@@ -424,7 +424,7 @@ static void relay_testonly_nop(struct xe_guc_relay *relay)
+@@ -34,6 +34,7 @@
+ #define RELAY_TIMEOUT_MSEC	(2500)
  
- static int relay_send_message_and_wait(struct xe_guc_relay *relay,
- 				       struct relay_transaction *txn,
--				       u32 *buf, u32 buf_size)
-+				       u32 *buf, u32 buf_size, bool *sent)
+ static void relays_worker_fn(struct work_struct *w);
++static void __fini_relay_worker(void *arg);
+ 
+ static struct xe_guc *relay_to_guc(struct xe_guc_relay *relay)
  {
- 	unsigned long timeout = msecs_to_jiffies(RELAY_TIMEOUT_MSEC);
- 	u32 *msg = &txn->request_buf[txn->offset];
-@@ -447,9 +447,14 @@ static int relay_send_message_and_wait(struct xe_guc_relay *relay,
- 	spin_unlock(&relay->lock);
+@@ -366,7 +367,11 @@ int xe_guc_relay_init(struct xe_guc_relay *relay)
  
- resend:
-+	/* the remote asked to resend, so it didn't act on the previous message */
-+	if (sent)
-+		*sent = false;
- 	ret = relay_send_transaction(relay, txn);
- 	if (unlikely(ret < 0))
- 		goto unlink;
-+	if (sent)
-+		*sent = true;
+ 	relay_debug(relay, "using mempool with %d elements\n", relay->pool.min_nr);
  
- wait:
- 	n = wait_for_completion_timeout(&txn->done, timeout);
-@@ -496,11 +501,14 @@ static int relay_send_message_and_wait(struct xe_guc_relay *relay,
+-	return drmm_add_action_or_reset(&xe->drm, __fini_relay, relay);
++	err = drmm_add_action_or_reset(&xe->drm, __fini_relay, relay);
++	if (err)
++		return err;
++
++	return devm_add_action_or_reset(xe->drm.dev, __fini_relay_worker, relay);
+ }
+ ALLOW_ERROR_INJECTION(xe_guc_relay_init, ERRNO); /* See xe_pci_probe() */
+ 
+@@ -806,6 +811,21 @@ static void relays_worker_fn(struct work_struct *w)
+ 		relay_kick_worker(relay);
  }
  
- static int relay_send_to(struct xe_guc_relay *relay, u32 target,
--			 const u32 *msg, u32 len, u32 *buf, u32 buf_size)
-+			 const u32 *msg, u32 len, u32 *buf, u32 buf_size, bool *sent)
- {
- 	struct relay_transaction *txn;
- 	int ret;
- 
-+	if (sent)
-+		*sent = false;
++static void __fini_relay_worker(void *arg)
++{
++	struct xe_guc_relay *relay = arg;
++	struct relay_transaction *txn;
 +
- 	relay_assert(relay, len >= GUC_RELAY_MSG_MIN_LEN);
- 	relay_assert(relay, len <= GUC_RELAY_MSG_MAX_LEN);
- 	relay_assert(relay, FIELD_GET(GUC_HXG_MSG_0_ORIGIN, msg[0]) == GUC_HXG_ORIGIN_HOST);
-@@ -515,13 +523,15 @@ static int relay_send_to(struct xe_guc_relay *relay, u32 target,
- 
- 	switch (FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0])) {
- 	case GUC_HXG_TYPE_REQUEST:
--		ret = relay_send_message_and_wait(relay, txn, buf, buf_size);
-+		ret = relay_send_message_and_wait(relay, txn, buf, buf_size, sent);
- 		break;
- 	case GUC_HXG_TYPE_FAST_REQUEST:
- 		relay_assert(relay, !GUC_HXG_TYPE_FAST_REQUEST);
- 		fallthrough;
- 	case GUC_HXG_TYPE_EVENT:
- 		ret = relay_send_transaction(relay, txn);
-+		if (sent && ret >= 0)
-+			*sent = true;
- 		break;
- 	default:
- 		ret = -EINVAL;
-@@ -552,7 +562,34 @@ int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target,
- {
- 	relay_assert(relay, IS_SRIOV_PF(relay_to_xe(relay)));
- 
--	return relay_send_to(relay, target, msg, len, buf, buf_size);
-+	return relay_send_to(relay, target, msg, len, buf, buf_size, NULL);
++	/*
++	 * The CT's devm action is registered later and thus runs earlier, so the
++	 * CT is already stopped and no new incoming actions can be queued.
++	 */
++	disable_work_sync(&relay->worker);
++
++	while ((txn = relay_dequeue_transaction(relay)))
++		relay_release_transaction(relay, txn);
 +}
 +
-+/**
-+ * xe_guc_relay_send_to_vf_sent() - Send a message to the VF and track its dispatch.
-+ * @relay: the &xe_guc_relay which will send the message
-+ * @target: target VF number
-+ * @msg: request message to be sent
-+ * @len: length of the request message (in dwords, can't be 0)
-+ * @buf: placeholder for the response message
-+ * @buf_size: size of the response message placeholder (in dwords)
-+ * @sent: set to true once the message was handed over to the GuC
-+ *
-+ * Like xe_guc_relay_send_to_vf(), but also tells whether the VF may have
-+ * received the message, which the return value alone can't, since a failure
-+ * reply from the VF and a failure to send are both negative error codes.
-+ *
-+ * This function can only be used by the driver running in the SR-IOV PF mode.
-+ *
-+ * Return: Non-negative response length (in dwords) or
-+ *         a negative error code on failure.
-+ */
-+int xe_guc_relay_send_to_vf_sent(struct xe_guc_relay *relay, u32 target,
-+				 const u32 *msg, u32 len, u32 *buf, u32 buf_size, bool *sent)
-+{
-+	relay_assert(relay, IS_SRIOV_PF(relay_to_xe(relay)));
-+
-+	return relay_send_to(relay, target, msg, len, buf, buf_size, sent);
- }
- #endif
- 
-@@ -574,7 +611,7 @@ int xe_guc_relay_send_to_pf(struct xe_guc_relay *relay,
+ static int relay_queue_action_msg(struct xe_guc_relay *relay, u32 origin, u32 rid,
+ 				  const u32 *msg, u32 len)
  {
- 	relay_assert(relay, IS_SRIOV_VF(relay_to_xe(relay)));
- 
--	return relay_send_to(relay, PFID, msg, len, buf, buf_size);
-+	return relay_send_to(relay, PFID, msg, len, buf, buf_size, NULL);
- }
- 
- static int relay_handle_reply(struct xe_guc_relay *relay, u32 origin,
-diff --git a/drivers/gpu/drm/xe/xe_guc_relay.h b/drivers/gpu/drm/xe/xe_guc_relay.h
-index 385429aa188a..f5baedb0fd27 100644
---- a/drivers/gpu/drm/xe/xe_guc_relay.h
-+++ b/drivers/gpu/drm/xe/xe_guc_relay.h
-@@ -21,6 +21,8 @@ int xe_guc_relay_process_guc2vf(struct xe_guc_relay *relay, const u32 *msg, u32
- #ifdef CONFIG_PCI_IOV
- int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target,
- 			    const u32 *msg, u32 len, u32 *buf, u32 buf_size);
-+int xe_guc_relay_send_to_vf_sent(struct xe_guc_relay *relay, u32 target,
-+				 const u32 *msg, u32 len, u32 *buf, u32 buf_size, bool *sent);
- int xe_guc_relay_process_guc2pf(struct xe_guc_relay *relay, const u32 *msg, u32 len);
- #else
- static inline int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target,
-@@ -28,6 +30,16 @@ static inline int xe_guc_relay_send_to_vf(struct xe_guc_relay *relay, u32 target
- {
- 	return -ENODEV;
- }
-+
-+static inline int xe_guc_relay_send_to_vf_sent(struct xe_guc_relay *relay, u32 target,
-+					       const u32 *msg, u32 len, u32 *buf, u32 buf_size,
-+					       bool *sent)
-+{
-+	if (sent)
-+		*sent = false;
-+	return -ENODEV;
-+}
-+
- static inline int xe_guc_relay_process_guc2pf(struct xe_guc_relay *relay, const u32 *msg, u32 len)
- {
- 	return -ENODEV;
 -- 
 2.52.0
 
