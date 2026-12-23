@@ -2,54 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F08606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB9A606A337
 	for <intel-xe@archiver.kernel.org>; Wed, 23 Dec 2026 11:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNWXpecZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzHmxYFM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D355D10E2E6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC2A410F151;
 	Wed, 23 Dec 2026 11:23:22 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EA1BF10E801
- for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1A7D10F1A3
+ for <intel-xe@lists.freedesktop.org>; Wed, 23 Dec 2026 11:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798024979; x=1829560979;
+ t=1798024973; x=1829560973;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=M2XLtV1hYp1G4TLbhmGimbssgYDEfPRevbPFF9g/QIo=;
- b=cNWXpecZLeb4B63c51kO8ikgeh86gEBb1DIb0xxbyYy5crqcn/gO/oQT
- eWOoWvxq7yB6f9rhjSXWDyGl40VE2EoB0PDJsMaDgno/w0Cnd7vZM0jcw
- SfmF1LGJOHzWppDXqNTu0g4gq7cAajJfTeMPEFt4wwPl/L5+rYxefHACq
- jj1sCsSi+pMRnYqxRb2mp1HjAumfHmmVfL8n0V1ocnuFYOHnF600HEJUU
- 52mXfo//3YFI7CuwUMgxRsDwJZn7jbtP1uhDzxYaIY5oqzoWqWM27vRjv
- T3k4OlMIWYBqNF5TFSaojY3xVod+3cmr8aqrKEqpyF2xzKAoJiPQEbdoX g==;
-X-CSE-ConnectionGUID: vdKd7J0/QYyhpggowFy/6w==
-X-CSE-MsgGUID: 6cXMwBknRpC02M0VBUL4eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179147"
+ bh=1GY0jxD0iViF6k6shJO8Dk6Sz8qxZjtKSbwJKMjCjPI=;
+ b=gzHmxYFMuAh4Ccd1yR+5WuGKFL1EfwiX6Fc/rIQSZemFo6FwQjWjKrYf
+ U2r3i3gZJ1/ehGL7yuxe63aiDqU5E6o8WeYFrXPKbM3fL0Zpit0ndz17a
+ 8WuTf0NJ4//9ElGxPRSkWDL30KoEBRq++QwHmS8tjU66xWPNEoCB4XAGF
+ B/uvUvaZpyyFJZJe2Otx6vm/924h63HE8A74fhXu76q+B5RMRMLR1R90m
+ I0PdC87V/be0gyrTPERSI7KyTLvCBuN9xSBwGl7re2ru0AKRT8fJPt5AK
+ ilEzZaoITi5lTpnCw7SZBXoca8ZGTc69dEIUUpmdg11yzW1kOmMoPSt4C A==;
+X-CSE-ConnectionGUID: LeGj7hQ9Teev1tnhwfcLDw==
+X-CSE-MsgGUID: pQx3I2QTQyOZ0/lYlCShgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7179143"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7179147"
+   d="scan'208";a="7179143"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  23 Dec 2026 03:22:28 -0800
-X-CSE-ConnectionGUID: BaHLRrGsQEu7oU7Ek5ynyA==
-X-CSE-MsgGUID: SmuO7ZC6T8q+53lHKnWqVw==
+X-CSE-ConnectionGUID: tcmDT6AsQLSB8ZXQv59jfg==
+X-CSE-MsgGUID: WsQXvClLTmunwFUSBnMyvw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215219"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="21215215"
 Received: from tejasupa-desk.iind.intel.com (HELO tejasupa-desk)
  ([10.190.239.37])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 03:19:50 -0800
+ 23 Dec 2026 03:19:45 -0800
 From: Tejas Upadhyay <tejas.upadhyay@intel.com>
 To: intel-xe@lists.freedesktop.org
 Cc: himal.prasad.ghimiray@intel.com, Lukasz Laguna <lukasz.laguna@intel.com>,
  Matthew Brost <matthew.brost@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Tejas Upadhyay <tejas.upadhyay@intel.com>
-Subject: [PATCH v2 12/19] [DO_NOT_MERGE] drm/xe/guc: Add
- VF2PF_PAGE_OFFLINE_DONE relay action definitions
-Date: Wed, 23 Dec 2026 16:49:10 +0530
-Message-ID: <20261223111900.1055181-33-tejas.upadhyay@intel.com>
+Subject: [PATCH v2 10/19] [DO_NOT_MERGE] drm/xe/vf: Add relay service and
+ handle PF2VF_OFFLINE_PAGE
+Date: Wed, 23 Dec 2026 16:49:08 +0530
+Message-ID: <20261223111900.1055181-31-tejas.upadhyay@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
 References: <20261223111900.1055181-21-tejas.upadhyay@intel.com>
@@ -76,87 +76,296 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Lukasz Laguna <lukasz.laguna@intel.com>
 
-Add the VF2PF_PAGE_OFFLINE_DONE relay event, available from VF/PF ABI
-version 1.1, which allows the VF to notify the PF about the final status
-of the page retirement, either when a pending retirement completes or
-when retirement of a page obtained at initialization fails.
+So far the VF rejected all relay requests sent by the PF. Add a VF
+service that processes them, and use it to handle PF2VF_OFFLINE_PAGE.
+
+On PF2VF_OFFLINE_PAGE with the RESERVE flag, reserve the reported page
+and reply with the retirement status: RETIRED if the page was reserved,
+FAILED otherwise.
+
+Reporting PENDING is not supported. The page reservation helper returns
+success both when the page is reserved immediately and when its
+reservation is deferred, so the caller has no way to identify the
+deferred case and the existing flow treats both as retired. Follow the
+same approach on the VF.
+
+On PF2VF_OFFLINE_PAGE with the RESTORE flag, release the page reserved
+in the VRAM manager, or cancel its reservation if it's still pending.
+Reply with RESTORED, also if the page was not reserved, FAILED
+otherwise.
 
 Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 ---
- .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 48 ++++++++++++++++++-
- 1 file changed, 47 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/Makefile                   |  1 +
+ drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c | 97 +++++++++++++++++++
+ drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h |  4 +
+ drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c   | 56 +++++++++++
+ drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h   | 16 +++
+ drivers/gpu/drm/xe/xe_guc_relay.c             |  7 +-
+ 6 files changed, 179 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+ create mode 100644 drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
 
-diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-index 1b5215218aec..9f27b30cf801 100644
---- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-+++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-@@ -39,6 +39,7 @@
-  *
-  *  * `VF2PF_QUERY_BAD_PAGES`_
-  *  * `PF2VF_OFFLINE_PAGE`_
-+ *  * `VF2PF_PAGE_OFFLINE_DONE`_
-  */
+diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
+index cff377033287..4628c43d5904 100644
+--- a/drivers/gpu/drm/xe/Makefile
++++ b/drivers/gpu/drm/xe/Makefile
+@@ -176,6 +176,7 @@ xe-$(CONFIG_UEFI_CPER) += xe_cper.o \
+ xe-y += \
+ 	xe_gt_sriov_vf.o \
+ 	xe_gt_sriov_vf_bad_pages.o \
++	xe_gt_sriov_vf_service.o \
+ 	xe_guc_relay.o \
+ 	xe_memirq.o \
+ 	xe_sriov.o \
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+index 048ad71ed010..d7bd2b2a4145 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.c
+@@ -5,6 +5,8 @@
  
- /**
-@@ -336,10 +337,55 @@
- #define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN		GUC_HXG_MSG_MIN_LEN
- #define PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS	GUC_HXG_RESPONSE_MSG_0_DATA0
+ #include <linux/bitfield.h>
  
++#include <drm/drm_drv.h>
++
+ #include "abi/guc_relay_actions_abi.h"
+ 
+ #include "xe_assert.h"
+@@ -50,6 +52,24 @@ static int vf_reserve_bad_page(struct xe_tile *tile, u32 pfn)
+ 	return err;
+ }
+ 
++/* Return: 0 on success, also if the page was not reserved, or a negative error code. */
++static int vf_restore_bad_page(struct xe_tile *tile, u32 pfn)
++{
++	struct xe_vram_region *vram = tile->mem.vram;
++	u64 offset = (u64)pfn << XE_PTE_SHIFT;
++	int err;
++
++	xe_tile_assert(tile, vf_is_valid_pfn(tile, pfn));
++	xe_tile_sriov_dbg_verbose(tile, "Restoring bad page %#x\n", pfn);
++
++	err = xe_ttm_vram_restore_page(tile_to_xe(tile),
++				       vram->dpa_base + ALIGN_DOWN(offset, PAGE_SIZE));
++	if (unlikely(err))
++		xe_tile_sriov_notice(tile, "Failed to restore bad page %#x (%pe)\n",
++				     pfn, ERR_PTR(err));
++	return err;
++}
++
+ /* Return: 0 on success or a negative error code on failure. */
+ static int vf_query_and_reserve_bad_pages(struct xe_gt *gt)
+ {
+@@ -149,3 +169,80 @@ void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt)
+ 		xe_gt_sriov_err(gt, "Failed to query bad pages (%pe), continuing without it\n",
+ 				ERR_PTR(err));
+ }
++
 +/**
-+ * DOC: VF2PF_PAGE_OFFLINE_DONE
++ * xe_gt_sriov_vf_bad_pages_process_request() - Handle PF2VF_OFFLINE_PAGE.
++ * @gt: the &xe_gt that received the request
++ * @msg: the PF2VF_OFFLINE_PAGE request message
++ * @msg_len: length of the request message (in dwords)
++ * @response: placeholder for the response message
++ * @resp_size: length of the response message buffer (in dwords)
 + *
-+ * This `Relay Message`_ is used by the VF to notify the PF about the final
-+ * @STATUS of the page retirement, see `GUC_RELAY_OFFLINE_PAGE_STATUS`_.
++ * Depending on the request flags, either reserve the bad page reported by the
++ * PF and reply with the page retirement status, or release the page and reply
++ * with the page restore status.
 + *
-+ * The VF driver shall send this message:
++ * This function is for VF use only.
 + *
-+ *   - when retirement of a pending page is retried later and finalizes to
-+ *     either `GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED`_ or
-+ *     `GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED`_,
-+ *   - during VF driver initialization, only when retirement of the page
-+ *     obtained with `VF2PF_QUERY_BAD_PAGES`_ fails.
-+ *
-+ * The VF driver shall use @VF_PFN field to identify the page, using the same
-+ * value as was used in the `PF2VF_OFFLINE_PAGE`_ or returned by the
-+ * `VF2PF_QUERY_BAD_PAGES`_, and shall send this message using the same GuC
-+ * that relayed the original message. The @VF_PFN is always in 4K page units.
-+ * The PF driver shall drop the message if the page is not known to it.
-+ *
-+ * This message definition is supported from ABI version 1.1.
-+ *
-+ *  +---+-------+--------------------------------------------------------------+
-+ *  |   | Bits  | Description                                                  |
-+ *  +===+=======+==============================================================+
-+ *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
-+ *  |   +-------+--------------------------------------------------------------+
-+ *  |   | 30:28 | TYPE = GUC_HXG_TYPE_EVENT_                                   |
-+ *  |   +-------+--------------------------------------------------------------+
-+ *  |   | 27:16 | DATA0 = **STATUS** - final page retirement status            |
-+ *  |   +-------+--------------------------------------------------------------+
-+ *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_VF2PF_PAGE_OFFLINE_DONE`         |
-+ *  |   |       | = 0x0202                                                     |
-+ *  +---+-------+--------------------------------------------------------------+
-+ *  | 1 |  31:0 | DATA1 = **VF_PFN** - PFN of the bad page (0-based offset     |
-+ *  |   |       | within the LMEM range assigned to the VF)                    |
-+ *  +---+-------+--------------------------------------------------------------+
++ * Return: length of the response message or a negative error code on failure.
 + */
-+#define GUC_RELAY_ACTION_VF2PF_PAGE_OFFLINE_DONE	0x0202u
++int xe_gt_sriov_vf_bad_pages_process_request(struct xe_gt *gt, const u32 *msg, u32 msg_len,
++					     u32 *response, u32 resp_size)
++{
++	struct xe_device *xe = gt_to_xe(gt);
++	u32 status;
++	u32 flags;
++	u32 pfn;
++	int err;
++	int idx;
 +
-+#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_LEN		2u
-+#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_0_STATUS	GUC_HXG_EVENT_MSG_0_DATA0
-+#define VF2PF_PAGE_OFFLINE_DONE_EVENT_MSG_1_VF_PFN	GUC_HXG_EVENT_MSG_n_DATAn
++	/* this action is available from ABI 1.1 */
++	if (!xe_sriov_vf_is_negotiated(xe, 1, 1))
++		return -EACCES;
 +
- /**
-  * DOC: GUC_RELAY_OFFLINE_PAGE_STATUS
-  *
-- * The page status, as reported by the VF driver in `PF2VF_OFFLINE_PAGE`_:
-+ * The page status, as reported by the VF driver in `PF2VF_OFFLINE_PAGE`_ and
-+ * `VF2PF_PAGE_OFFLINE_DONE`_:
-  *
-  *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED` = 0 - page was retired
-  *   - _`GUC_RELAY_OFFLINE_PAGE_STATUS_PENDING` = 1 - page can't be retired now,
++	if (unlikely(!xe_device_has_vram_page_offline(xe)))
++		return -EOPNOTSUPP;
++
++	if (unlikely(!xe_gt_is_main_type(gt)))
++		return -EPROTO;
++
++	if (unlikely(msg_len > PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN))
++		return -EMSGSIZE;
++	if (unlikely(msg_len < PF2VF_OFFLINE_PAGE_REQUEST_MSG_LEN))
++		return -EPROTO;
++	if (unlikely(resp_size < PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN))
++		return -EINVAL;
++
++	flags = FIELD_GET(PF2VF_OFFLINE_PAGE_REQUEST_MSG_0_FLAGS, msg[0]);
++	if (unlikely(flags & ~(PF2VF_OFFLINE_PAGE_FLAG_RESERVE |
++			       PF2VF_OFFLINE_PAGE_FLAG_RESTORE)))
++		return -EPFNOSUPPORT;
++	if (unlikely(flags != PF2VF_OFFLINE_PAGE_FLAG_RESERVE &&
++		     flags != PF2VF_OFFLINE_PAGE_FLAG_RESTORE))
++		return -EPROTO;
++
++	pfn = FIELD_GET(PF2VF_OFFLINE_PAGE_REQUEST_MSG_1_VF_PFN, msg[1]);
++	if (unlikely(!vf_is_valid_pfn(gt_to_tile(gt), pfn)))
++		return -ERANGE;
++
++	if (!drm_dev_enter(&xe->drm, &idx))
++		return -ENODEV;
++
++	if (flags == PF2VF_OFFLINE_PAGE_FLAG_RESERVE) {
++		err = vf_reserve_bad_page(gt_to_tile(gt), pfn);
++		status = err ? GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED :
++			       GUC_RELAY_OFFLINE_PAGE_STATUS_RETIRED;
++	} else {
++		err = vf_restore_bad_page(gt_to_tile(gt), pfn);
++		status = err ? GUC_RELAY_OFFLINE_PAGE_STATUS_FAILED :
++			       GUC_RELAY_OFFLINE_PAGE_STATUS_RESTORED;
++	}
++
++	drm_dev_exit(idx);
++
++	response[0] = FIELD_PREP(GUC_HXG_MSG_0_ORIGIN, GUC_HXG_ORIGIN_HOST) |
++		      FIELD_PREP(GUC_HXG_MSG_0_TYPE, GUC_HXG_TYPE_RESPONSE_SUCCESS) |
++		      FIELD_PREP(PF2VF_OFFLINE_PAGE_RESPONSE_MSG_0_STATUS, status);
++
++	return PF2VF_OFFLINE_PAGE_RESPONSE_MSG_LEN;
++}
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+index c62ab3e880ad..b854970a1e54 100644
+--- a/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_bad_pages.h
+@@ -6,8 +6,12 @@
+ #ifndef _XE_GT_SRIOV_VF_BAD_PAGES_H_
+ #define _XE_GT_SRIOV_VF_BAD_PAGES_H_
+ 
++#include <linux/types.h>
++
+ struct xe_gt;
+ 
+ void xe_gt_sriov_vf_bad_pages_query_and_reserve(struct xe_gt *gt);
++int xe_gt_sriov_vf_bad_pages_process_request(struct xe_gt *gt, const u32 *msg, u32 msg_len,
++					     u32 *response, u32 resp_size);
+ 
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+new file mode 100644
+index 000000000000..3a10bf4e061f
+--- /dev/null
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.c
+@@ -0,0 +1,56 @@
++// SPDX-License-Identifier: MIT
++/*
++ * Copyright © 2026 Intel Corporation
++ */
++
++#include <linux/bitfield.h>
++
++#include "abi/guc_relay_actions_abi.h"
++
++#include "xe_assert.h"
++#include "xe_device.h"
++#include "xe_gt_sriov_printk.h"
++#include "xe_gt_sriov_vf_bad_pages.h"
++#include "xe_gt_sriov_vf_service.h"
++#include "xe_sriov.h"
++
++/**
++ * xe_gt_sriov_vf_service_process_request() - Process GT level SR-IOV request message from the PF.
++ * @gt: the &xe_gt that received the request
++ * @msg: request message
++ * @msg_len: length of the request message (in dwords)
++ * @response: placeholder for the response message
++ * @resp_size: length of the response message buffer (in dwords)
++ *
++ * This function processes `Relay Message`_ request from the PF.
++ *
++ * This function is for VF use only.
++ *
++ * Return: length of the response message or a negative error code on failure.
++ */
++int xe_gt_sriov_vf_service_process_request(struct xe_gt *gt, const u32 *msg, u32 msg_len,
++					   u32 *response, u32 resp_size)
++{
++	u32 action, data __maybe_unused;
++	int ret;
++
++	xe_gt_assert(gt, IS_SRIOV_VF(gt_to_xe(gt)));
++	xe_gt_assert(gt, msg_len >= GUC_HXG_MSG_MIN_LEN);
++	xe_gt_assert(gt, FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0]) == GUC_HXG_TYPE_REQUEST);
++
++	action = FIELD_GET(GUC_HXG_REQUEST_MSG_0_ACTION, msg[0]);
++	data = FIELD_GET(GUC_HXG_REQUEST_MSG_0_DATA0, msg[0]);
++	xe_gt_sriov_dbg_verbose(gt, "service action %#x:%u from PF\n", action, data);
++
++	switch (action) {
++	case GUC_RELAY_ACTION_PF2VF_OFFLINE_PAGE:
++		ret = xe_gt_sriov_vf_bad_pages_process_request(gt, msg, msg_len,
++							       response, resp_size);
++		break;
++	default:
++		ret = -EOPNOTSUPP;
++		break;
++	}
++
++	return ret;
++}
+diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
+new file mode 100644
+index 000000000000..d2a0864c234e
+--- /dev/null
++++ b/drivers/gpu/drm/xe/xe_gt_sriov_vf_service.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: MIT */
++/*
++ * Copyright © 2026 Intel Corporation
++ */
++
++#ifndef _XE_GT_SRIOV_VF_SERVICE_H_
++#define _XE_GT_SRIOV_VF_SERVICE_H_
++
++#include <linux/types.h>
++
++struct xe_gt;
++
++int xe_gt_sriov_vf_service_process_request(struct xe_gt *gt, const u32 *msg, u32 msg_len,
++					   u32 *response, u32 resp_size);
++
++#endif
+diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
+index 774e43c5b5f9..e5d8619ce364 100644
+--- a/drivers/gpu/drm/xe/xe_guc_relay.c
++++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+@@ -20,6 +20,7 @@
+ #include "xe_device_types.h"
+ #include "xe_gt_sriov_printk.h"
+ #include "xe_gt_sriov_pf_service.h"
++#include "xe_gt_sriov_vf_service.h"
+ #include "xe_guc.h"
+ #include "xe_guc_ct.h"
+ #include "xe_guc_hxg_helpers.h"
+@@ -696,10 +697,12 @@ static int relay_action_handler(struct xe_guc_relay *relay, u32 origin,
+ 	type = FIELD_GET(GUC_HXG_MSG_0_TYPE, msg[0]);
+ 	relay_assert(relay, guc_hxg_type_is_action(type));
+ 
+-	if (IS_SRIOV_PF(relay_to_xe(relay))) {
+-		if (type == GUC_HXG_TYPE_REQUEST)
++	if (type == GUC_HXG_TYPE_REQUEST) {
++		if (IS_SRIOV_PF(relay_to_xe(relay)))
+ 			ret = xe_gt_sriov_pf_service_process_request(gt, origin, msg, len,
+ 								     response, size);
++		else if (IS_SRIOV_VF(relay_to_xe(relay)))
++			ret = xe_gt_sriov_vf_service_process_request(gt, msg, len, response, size);
+ 		else
+ 			ret = -EOPNOTSUPP;
+ 	} else {
 -- 
 2.52.0
 
