@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2E9606A31F
-	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 09:03:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D847Hump
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E427B606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 09:10:32 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B406710EBC2;
-	Thu, 24 Dec 2026 09:03:09 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2DD9610FD68;
- Thu, 24 Dec 2026 09:02:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798102948; x=1829638948;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=77Pmx8Mbe9goqO+Z74OGMkrpQGj+0zJ9n8FWiseUdNc=;
- b=D847Humpb8e4c6DUWr06+ljPC+UJjllLLeE4iqXjQgWenNw39bCKl/gS
- mvpJwniHSgbYSqWIwCFp5fLo9+BvAmr2HYUhPoYEHmD7UWStEHc9Ioq1U
- g0pz9wiHFTkR10HtpfNAIlljZiZBehkLhZCCY5+rtlyG1uGZka7ZB4qnI
- Po34JmN1tG6EALEbrirQsh7ZjtOe4f48+AGIvpMHSkENOWcVEiYtqDs1L
- Pf6Ex80AJ7Mc/LLmV06vb/gUfGgp4jFAVcFaQoKl4jDqwElJRgmN8g4i6
- Y9Zd7XGS7DQtdfd53bUI41IGoaE+to9veb9xuJDCjrNmhmYU7qNYd3vQN g==;
-X-CSE-ConnectionGUID: tOiQEe1zRIuZEWnvA7EsQA==
-X-CSE-MsgGUID: F52I/5R6RiejoUaafNnbTA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354316"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7354316"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 24 Dec 2026 01:02:28 -0800
-X-CSE-ConnectionGUID: dNqpO8s2QNiHptCFSwoHVw==
-X-CSE-MsgGUID: hcsa3TFPSxm5OtcTtnY5rw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274835"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:26 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 24 Dec 2026 14:26:58 +0530
-Subject: [PATCH v8 13/19] drm/i915/dp: Select the symbol TG Data M/N
- matching the active PLL
+	by gabe.freedesktop.org (Postfix) with ESMTP id A5D8710FE02;
+	Thu, 24 Dec 2026 09:10:32 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 493F510FE07;
+ Thu, 24 Dec 2026 09:10:31 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-13-c193173c6215@intel.com>
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/dp=3A_Add_suppor?=
+ =?utf-8?q?t_for_the_DP_symbol_based_timing_generator_=28rev8=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Arun R Murthy" <arun.r.murthy@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 24 Dec 2026 09:10:31 -0000
+Message-ID: <179810343129.57289.6639769877558355579@4e37c511c3a2>
+X-Patchwork-Hint: ignore
 References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
- suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,109 +33,92 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Data M/N of the DP symbol based timing generator accounts for the
-spread of the PLL, so it must match if the PLL actually used has SSC
-enabled. That isn't the case for the TBT PLL, which is used without SSC
-when a Type-C port is in the TBT alt mode, and it is known only once the
-active PLL is selected, which for a Type-C port happens when enabling it.
-With a mismatch the symbol timing generator drifts relative to the pixel
-clock.
+== Series Details ==
 
-Select the Data M/N computed for the SSC disabled or enabled case
-whenever the active port DPLL is selected.
+Series: drm/i915/dp: Add support for the DP symbol based timing generator (rev8)
+URL   : https://patchwork.freedesktop.org/series/177001/
+State : warning
 
-v8: Split the DPLL hook and the fastset handling to separate patches
-    (Chaitanya)
+== Summary ==
 
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
- drivers/gpu/drm/i915/display/intel_dp.c       | 27 +++++++++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_dp.h       |  1 +
- drivers/gpu/drm/i915/display/intel_dpll_mgr.c |  4 ++++
- 3 files changed, 32 insertions(+)
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+f56d643d727e9ff0d3bb67916b2e0ac33290c04c
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 51ef36285a0dc1364880bc442d9ffd7f41e85bc9
+Author: Arun R Murthy <arun.r.murthy@intel.com>
+Date:   Thu Dec 24 14:27:04 2026 +0530
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 8ba83ad1c0dc7565eb75018c98944d4d9aef11b4..10e145d89cc138cc57f0fcd642f8a3bf41d967af 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -4026,6 +4026,33 @@ static int intel_dp_cmp_u128(const u64 a[2], const u64 b[2])
- 	return 0;
- }
- 
-+/* Set the active Data M/N from the SSC disabled (0) / enabled (1) variant */
-+static void intel_dp_symbol_tg_set_mn(struct intel_dp_symbol_tg *tg, bool ssc_enabled)
-+{
-+	const struct intel_dp_symbol_tg_mn *mn = &tg->mn[ssc_enabled];
-+
-+	tg->data_m[0] = mn->data_m[0];
-+	tg->data_m[1] = mn->data_m[1];
-+	tg->data_n[0] = mn->data_n[0];
-+	tg->data_n[1] = mn->data_n[1];
-+}
-+
-+/*
-+ * Select the Data M/N matching the SSC state of the active PLL, from the
-+ * variants computed by intel_dp_compute_symbol_tg().
-+ */
-+void intel_dp_symbol_tg_select_mn(struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+	struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
-+
-+	if (!tg->enable)
-+		return;
-+
-+	intel_dp_symbol_tg_set_mn(tg, intel_dpll_hw_state_ssc_enabled(display,
-+								      &crtc_state->dpll_hw_state));
-+}
-+
- /* Compute the DP link layer (LL) symbol based timing generator parameters */
- int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
- 			       struct intel_crtc_state *crtc_state,
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
-index 325ad3e03d9cb3498d46774733ec91bdb49228dc..ad8ccdecc49a057a8009acdfa638ed3b1b5c9bf2 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp.h
-@@ -233,6 +233,7 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
- 				  int dsc_slice_count,
- 				  enum intel_output_format output_format,
- 				  int link_bpp_x16, unsigned long bw_overhead_flags);
-+void intel_dp_symbol_tg_select_mn(struct intel_crtc_state *crtc_state);
- int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
- 			       struct intel_crtc_state *crtc_state,
- 			       const struct drm_connector_state *conn_state);
-diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-index 91df89a321327a0c94d98f37d0ba32a88b92296d..b99cf41c2646b2e83b8e8763f2b256f8658f857c 100644
---- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-+++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-@@ -35,6 +35,7 @@
- #include "intel_display_utils.h"
- #include "intel_dkl_phy.h"
- #include "intel_dkl_phy_regs.h"
-+#include "intel_dp.h"
- #include "intel_dpio_phy.h"
- #include "intel_dpll.h"
- #include "intel_dpll_mgr.h"
-@@ -3314,6 +3315,9 @@ void icl_set_active_port_dpll(struct intel_crtc_state *crtc_state,
- 
- 	crtc_state->intel_dpll = port_dpll->pll;
- 	crtc_state->dpll_hw_state = port_dpll->hw_state;
-+
-+	/* The DP symbol TG Data M/N depends on if the active PLL uses SSC */
-+	intel_dp_symbol_tg_select_mn(crtc_state);
- }
- 
- static void icl_update_active_dpll(struct intel_atomic_state *state,
+    drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
+    
+    Add the i915_dp_disable_symbol_tg debugfs file to the DP connectors, to
+    use the pixel based timing generator instead of the symbol based one for
+    the stream of that connector. This allows testing and falling back per
+    connector, for instance for a single MST stream or sink.
+    
+    v6: The global knob was dropped (Jani N), see the enable patch
+    v8: Add the knob back as a per connector one, as it allows testing and
+        falling back per connector (Chaitanya)
+    
+    Bspec: 68922
+    Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
++ /mt/dim checkpatch 93af8c8d341bdfb08d720c08c30929639d3ae3ce drm-intel
+5900b4867a85 drm/i915/dp: Factor out the DSC slice count and link bpp lookup
+51edf0a9e28f drm/i915/display: Add the DP link layer symbol timing generator registers
+bda0fc346119 drm/i915/display: Add the DP symbol timing generator crtc state
+-:48: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'name' - possible side-effects?
+#48: FILE: drivers/gpu/drm/i915/display/intel_display.c:5317:
++#define PIPE_CONF_CHECK_LLX(name) do { \
++	if (current_config->name != pipe_config->name) { \
++		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
++				     "(expected 0x%016llx, found 0x%016llx)", \
++				     current_config->name, \
++				     pipe_config->name); \
++		ret = false; \
++	} \
++} while (0)
 
--- 
-2.25.1
+-:48: CHECK:MACRO_ARG_PRECEDENCE: Macro argument 'name' may be better as '(name)' to avoid precedence issues
+#48: FILE: drivers/gpu/drm/i915/display/intel_display.c:5317:
++#define PIPE_CONF_CHECK_LLX(name) do { \
++	if (current_config->name != pipe_config->name) { \
++		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
++				     "(expected 0x%016llx, found 0x%016llx)", \
++				     current_config->name, \
++				     pipe_config->name); \
++		ret = false; \
++	} \
++} while (0)
+
+total: 0 errors, 0 warnings, 2 checks, 78 lines checked
+3f840bcd377b drm/i915/display: Add HAS_DP_SYMBOL_TG()
+2ac04ff2fd65 drm/dp: Add a helper for the DP BW margin overhead
+0432e427a298 drm/i915/dp: Pass the stream timings to the BW calculations
+b560a19fdc41 drm/i915/dp: Account for the symbol TG in the SST BW calculations
+aae9617f3d8e drm/i915/dp: Check the symbol TG fit in the remaining SST BW paths
+febe385e47c9 drm/i915/dp: Account for the symbol TG in the MST BW calculations
+b7c7914847a2 drm/i915/dp: Compute the DP symbol based timing generator parameters
+b72d8dc96814 drm/i915/dp: Don't compute the Min Hblank with the symbol TG
+bb543be47b5d drm/i915/dpll: Add a hook to query if a DPLL state has SSC enabled
+b3fb423c0e1f drm/i915/dp: Select the symbol TG Data M/N matching the active PLL
+50f2c9775db1 drm/i915/display: Keep the symbol TG Data M/N across fastsets
+135f7c57143d drm/i915/display: Program the DP symbol based timing generator
+25d271fcf572 drm/i915/audio: Program the Hblank Early count for the symbol TG
+d15912c1778d drm/i915/dp: Don't limit the Link M/N ratio with the symbol TG
+db64b475ff06 drm/i915/dp: Enable the DP symbol TG
+51ef36285a0d drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
+
 
