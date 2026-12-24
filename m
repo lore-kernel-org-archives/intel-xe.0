@@ -2,55 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74938606A31F
-	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 03:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E38606A31F
+	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 03:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UXzafNfY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EqzYm3/m
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2622810E779;
-	Thu, 24 Dec 2026 03:26:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6709910E9D8;
+	Thu, 24 Dec 2026 03:26:25 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8683010E449;
- Thu, 24 Dec 2026 03:26:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B039210E53B;
+ Thu, 24 Dec 2026 03:26:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798082769; x=1829618769;
- h=from:subject:date:message-id:mime-version:
- content-transfer-encoding:to:cc;
- bh=V8QEHoInl8EauAV1LpOvMZ5KToN/IjPTudTp+5yf0t0=;
- b=UXzafNfYYcB9U7FhKR/SbGoo/PxH5kPwdu2cZGZEgyon12yRLm0zFYOX
- 4d4+VdlD9XriUNcL+qogiA2Wpxi4OaO3G1hfHvbWDudNJkFLmbflTrGp9
- hLEyq5Wo+tNpAjkuxz5IkDLZFSfdtUFgSMxrbaEIr+z+moA0/s7+gX2mE
- 9S7gjLIQoYyQbQ4WJL6Vf3IgunB2zrYQSOoyHNrNy3Zrp1ZCX2mCyKstM
- e8wjHstsLg/hwOodZKBsRTg5/QGTjbpGWN7PAuE/dvwTUTWue3cy5YqzR
- lSYvOBakb8yLikGgJ/+T3qTm+yMyZ+zz8rPyBqA78Xh2HHUI6z5uicq8Y A==;
-X-CSE-ConnectionGUID: zomKsDxDTo2ViVGSsYdiLg==
-X-CSE-MsgGUID: SwPK+JznR72nWvh8rkw/sg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7238586"
+ t=1798082774; x=1829618774;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=O42uctvVhOgmOzqbrPz6iN3vE+73tOdvHb9De5lSDmM=;
+ b=EqzYm3/mG9XnCUaX+6+a1R7/O9oclJGJ5mffzzVtuk8FXOgf/H0QOKlW
+ I8D4QQ6q+xM7kztvQSx4TCjGjl8PNn6v2RWm9Xsy/MU95HVFo0aZUzooQ
+ sNs3kvJXHSg1QI4Eg5lsG6A8VFTfgieG5f5cA40CppnHiupdKau7MLrF8
+ 5XZZ2Q87iPU3DO/n6GFvZbLqnapwmptZ4qMWrWcSwyHdETYlG3Hz4NAuq
+ Ov/O8bmwxqfpTEl8ZYKCVRehHn+J5ZN0EWkF21oTI9vdDJXTUR6wqKOH7
+ o3SKBCWcxUpyLUF61QYhKQHwaeS4YWX1t/eLmddwsIUXDosvu8wSj6tKm A==;
+X-CSE-ConnectionGUID: UHRhik0JRRGhN2xCa+6j3Q==
+X-CSE-MsgGUID: 9w2zBJrpTVGb3RLFo8m3IA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7238590"
 X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7238586"
+   d="scan'208";a="7238590"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 19:26:09 -0800
-X-CSE-ConnectionGUID: RaUzfM7sSmqSJ5bDn+aeTA==
-X-CSE-MsgGUID: avrAbrNtQpeIo/lUQ1Pj4w==
+ 23 Dec 2026 19:26:13 -0800
+X-CSE-ConnectionGUID: QwZDS5ZoR+qnEO3HqCKwCQ==
+X-CSE-MsgGUID: ti0mDlspTbKRWcTTUYagvw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="19719065"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="19719075"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa001.jf.intel.com with ESMTP; 23 Dec 2026 19:26:06 -0800
+ by orviesa001.jf.intel.com with ESMTP; 23 Dec 2026 19:26:10 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Subject: [PATCH v3 0/5] drm/i915/dp: Add UHBR13.5 link rate for NVL+ platforms
-Date: Thu, 24 Dec 2026 08:50:56 +0530
-Message-Id: <20261224-uhbr13-v3-0-8b24f26b0992@intel.com>
+Date: Thu, 24 Dec 2026 08:50:58 +0530
+Subject: [PATCH v3 2/5] drm/i915/dp: Filter UHBR13.5 on Type-C ports
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJiPLGsC/2WMQQ6CMBBFr0JmbU07SAuuvIdxYcsgkyg1LTYaw
- t0tLAyJy/fz35sgUmCKcCwmCJQ4sh8ylLsCXH8dbiS4zQwoUStURrx6G1Qp9MFIh1WtTWMhn5+
- BOn6vofMlc89x9OGzdpNa1r9EUkKKtm6aunPaKNOeeBjpvnf+AUsi4UbD8qdh1qypbOUkkrTdV
- pvn+Qt4CgHF0wAAAA==
-X-Change-ID: 20261217-uhbr13-6470c258679b
+Message-Id: <20261224-uhbr13-v3-2-8b24f26b0992@intel.com>
+References: <20261224-uhbr13-v3-0-8b24f26b0992@intel.com>
+In-Reply-To: <20261224-uhbr13-v3-0-8b24f26b0992@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
  dri-devel@lists.freedesktop.org
 Cc: Uma Shankar <uma.shankar@intel.com>, suraj.kandpal@intel.com, 
@@ -74,65 +71,144 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On NVL+ platforms (display version 35 and later) UHBR13.5 is supported and
-this series adds the support. Also adds an option to override the support
-of the link rate for eDP and DP from the VBT. VBT 263+ has bits to disable
-the link rate on per port basis, i915 overrides the supported link rates
-with the VBT mentioned rates.
+UHBR13.5 needs extra care on Type-C ports:
 
-On Type-C ports in DP-alt mode UHBR13.5 additionally depends on the cable,
-which reports its support in TCSS_DDI_STATUS bit 29 (Bspec: 69594), so the
-rate is filtered out when the cable doesn't support it.
+- There is no TBT clock for UHBR13.5 in the DDI clock select field, only
+  UHBR10 (312.5 MHz) and UHBR20 (625 MHz), so UHBR13.5 can't be used while
+  the port is in TBT-alt mode.
+- In DP-alt mode the cable has to report UHBR13.5 support in
+  TCSS_DDI_STATUS "Cable UHBR135" (bit 29). Read it when the port is
+  connected and don't use UHBR13.5 if the cable doesn't support it.
 
+v2: Check bit29 for cable UHBR13.5 support (Suraj)
+v3: Check the mode and the cable together under tc->lock and fail closed
+    when the port isn't connected, read the cable capability on demand
+    instead of caching it, as it isn't refreshed on a cable swap (Sashiko)
+
+Bspec: 69594
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
-Changes in v3:
-- Patch "Apply the VBT data rate override to all DP ports": mask the
-  source rates with the override instead of filtering the sink rates, as
-  the eDP rate select method indexes into the sink rate table. Also
-  honour it for the inherited link rate and the force link rate debugfs,
-  and ignore it if it would mask all the common rates.
-- Patch "Filter UHBR13.5 on Type-C ports": check the TypeC mode and the
-  cable together under the TypeC port lock, fail closed when the port
-  isn't connected, and read the cable capability on demand instead of
-  caching it, as it isn't refreshed on a cable swap.
-- Add a patch to limit eDP to HBR3 on the LT PHY, as its eDP PLL tables
-  have no UHBR entries.
-- Add a patch to not use UHBR13.5 across a Type-C link reset to TBT-alt,
-  where the port is still in DP-alt mode during the atomic check.
-- Link to v2: https://lore.kernel.org/r/20261223-uhbr13-v2-0-b75b5c02e0bf@intel.com
-
-Changes in v2:
-- Add a new patch to filter UHBR13.5 on Type-C ports based on the cable
-  capability (TCSS_DDI_STATUS).
-- Limit the UHBR13.5 source rates to display version 35+ (Xe3p, NVL and
-  later) instead of 30+, as it isn't supported on PTL/WCL; rename the rate
-  array to xe3p_rates.
-- Patch "Apply the VBT data rate override to all DP ports" is unchanged.
-- Link to v1: https://lore.kernel.org/r/20261217-uhbr13-v1-0-d8998fc6717d@intel.com
-
----
-Arun R Murthy (5):
-      drm/i915/dp: Apply the VBT data rate override to all DP ports
-      drm/i915/dp: Filter UHBR13.5 on Type-C ports
-      drm/i915/dp: Limit eDP to HBR3 on the LT PHY
-      drm/i915/dp: Add UHBR13.5 to the source rates on display version 35+
-      drm/i915/dp: Don't use UHBR13.5 across a Type-C link reset to TBT-alt
-
- drivers/gpu/drm/i915/display/intel_bios.c         |  4 +-
- drivers/gpu/drm/i915/display/intel_bios.h         |  4 +-
  drivers/gpu/drm/i915/display/intel_display_regs.h |  1 +
- drivers/gpu/drm/i915/display/intel_dp.c           | 98 ++++++++++++++++-------
- drivers/gpu/drm/i915/display/intel_dp.h           |  2 +
- drivers/gpu/drm/i915/display/intel_dp_link_caps.c |  9 ++-
- drivers/gpu/drm/i915/display/intel_tc.c           | 55 +++++++++++++
+ drivers/gpu/drm/i915/display/intel_dp.c           | 14 ++++++--
+ drivers/gpu/drm/i915/display/intel_tc.c           | 40 +++++++++++++++++++++++
  drivers/gpu/drm/i915/display/intel_tc.h           |  1 +
- 8 files changed, 139 insertions(+), 35 deletions(-)
----
-base-commit: e01fa3523da0eecd03ae028b0ad9f5114de8580a
-change-id: 20261217-uhbr13-6470c258679b
+ 4 files changed, 54 insertions(+), 2 deletions(-)
 
-Best regards,
+diff --git a/drivers/gpu/drm/i915/display/intel_display_regs.h b/drivers/gpu/drm/i915/display/intel_display_regs.h
+index 679ec7bb595a465a89ca3fd1354a4cd8e36deaea..c13c9a259ef47c5468d5b8a9b7b3b2360e1427ea 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_display_regs.h
+@@ -3248,6 +3248,7 @@ enum skl_power_gate {
+ #define TCSS_DDI_STATUS(tc)			_MMIO(_PICK_EVEN(tc, \
+ 								 _TCSS_DDI_STATUS_1, \
+ 								 _TCSS_DDI_STATUS_2))
++#define  TCSS_DDI_STATUS_CABLE_UHBR13_5		REG_BIT(29)
+ #define  TCSS_DDI_STATUS_PIN_ASSIGNMENT_MASK	REG_GENMASK(28, 25)
+ /* See enum intel_tc_pin_assignment for the pin assignment field values. */
+ #define  TCSS_DDI_STATUS_READY			REG_BIT(2)
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 390eb2c8237d51131eef07c4a0457c8d4f13fb46..58ff43435cf29aade12a41c7dd567cdbf19d8367 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -643,6 +643,15 @@ bool intel_dp_vbt_rate_allowed(struct intel_dp *intel_dp, int rate)
+ 	return !intel_bios_encoder_reject_dp_rate(encoder->devdata, rate);
+ }
+ 
++static bool intel_dp_source_rate_allowed(struct intel_dp *intel_dp, int rate)
++{
++	if (rate != 1350000)
++		return true;
++
++	/* UHBR13.5 depends on the TypeC mode and on the cable */
++	return intel_tc_port_uhbr13_5_allowed(dp_to_dig_port(intel_dp));
++}
++
+ static int intersect_rates(struct intel_dp *intel_dp,
+ 			   const int *source_rates, int source_len,
+ 			   const int *sink_rates, int sink_len,
+@@ -652,8 +661,9 @@ static int intersect_rates(struct intel_dp *intel_dp,
+ 
+ 	while (i < source_len && j < sink_len) {
+ 		if (source_rates[i] == sink_rates[j]) {
+-			if (!apply_vbt_override ||
+-			    intel_dp_vbt_rate_allowed(intel_dp, source_rates[i])) {
++			if (intel_dp_source_rate_allowed(intel_dp, source_rates[i]) &&
++			    (!apply_vbt_override ||
++			     intel_dp_vbt_rate_allowed(intel_dp, source_rates[i]))) {
+ 				if (WARN_ON(k >= DP_MAX_SUPPORTED_RATES))
+ 					return k;
+ 				common_rates[k] = source_rates[i];
+diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
+index 63191cae6fff4b35ba5afe50d89a32ad04ddd75c..9164e01f56f1022f8f59af905c5009736208825a 100644
+--- a/drivers/gpu/drm/i915/display/intel_tc.c
++++ b/drivers/gpu/drm/i915/display/intel_tc.c
+@@ -392,6 +392,24 @@ static int get_max_lane_count(struct intel_tc_port *tc)
+ 	return icl_get_max_lane_count(tc);
+ }
+ 
++static bool get_cable_uhbr13_5(struct intel_tc_port *tc)
++{
++	struct intel_display *display = to_intel_display(tc->dig_port);
++	enum tc_port tc_port = intel_encoder_to_tc(&tc->dig_port->base);
++	u32 val;
++
++	if (DISPLAY_VER(display) < 35 || tc->mode != TC_PORT_DP_ALT)
++		return false;
++
++	with_intel_display_power(display, POWER_DOMAIN_DISPLAY_CORE)
++		val = intel_de_read(display, TCSS_DDI_STATUS(tc_port));
++
++	drm_WARN_ON(display->drm, val == 0xffffffff);
++	assert_tc_cold_blocked(tc);
++
++	return val != 0xffffffff && (val & TCSS_DDI_STATUS_CABLE_UHBR13_5);
++}
++
+ static void read_pin_configuration(struct intel_tc_port *tc)
+ {
+ 	tc->pin_assignment = get_pin_assignment(tc);
+@@ -408,6 +426,28 @@ int intel_tc_port_max_lane_count(struct intel_digital_port *dig_port)
+ 	return tc->max_lane_count;
+ }
+ 
++/*
++ * UHBR13.5 can be used in DP-alt mode only if the cable supports it, and there
++ * is no TBT clock for it. Check the mode and the cable together, reading the
++ * cable capability on demand as it can change without a mode change, failing
++ * closed unless the port is connected in a mode supporting it.
++ */
++bool intel_tc_port_uhbr13_5_allowed(struct intel_digital_port *dig_port)
++{
++	struct intel_tc_port *tc = to_tc_port(dig_port);
++	bool allowed;
++
++	if (!intel_encoder_is_tc(&dig_port->base))
++		return true;
++
++	mutex_lock(&tc->lock);
++	allowed = tc->mode == TC_PORT_LEGACY ||
++		  (tc->mode == TC_PORT_DP_ALT && get_cable_uhbr13_5(tc));
++	mutex_unlock(&tc->lock);
++
++	return allowed;
++}
++
+ enum intel_tc_pin_assignment
+ intel_tc_port_get_pin_assignment(struct intel_digital_port *dig_port)
+ {
+diff --git a/drivers/gpu/drm/i915/display/intel_tc.h b/drivers/gpu/drm/i915/display/intel_tc.h
+index dcf2e2013eb259b6ade4b689ff7f665c723a1025..a5dc6d9b530c21a204cd16f38678b12f4c081204 100644
+--- a/drivers/gpu/drm/i915/display/intel_tc.h
++++ b/drivers/gpu/drm/i915/display/intel_tc.h
+@@ -87,6 +87,7 @@ bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_port);
+ bool intel_tc_port_in_dp_alt_mode(struct intel_digital_port *dig_port);
+ bool intel_tc_port_in_legacy_mode(struct intel_digital_port *dig_port);
+ bool intel_tc_port_handles_hpd_glitches(struct intel_digital_port *dig_port);
++bool intel_tc_port_uhbr13_5_allowed(struct intel_digital_port *dig_port);
+ 
+ bool intel_tc_port_connected(struct intel_encoder *encoder);
+ 
+
 -- 
-Arun R Murthy <arun.r.murthy@intel.com>
+2.25.1
 
