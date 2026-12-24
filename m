@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1A4606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 06:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9AA606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 06:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I8phWRij
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCmocIEG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E7DEF10E11E;
-	Thu, 24 Dec 2026 06:53:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0A6A10E5E6;
+	Thu, 24 Dec 2026 06:55:13 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 054CA10E11E
- for <intel-xe@lists.freedesktop.org>; Thu, 24 Dec 2026 06:53:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A881610E7C9
+ for <intel-xe@lists.freedesktop.org>; Thu, 24 Dec 2026 06:55:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798095234; x=1829631234;
+ t=1798095308; x=1829631308;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=mibtiMhgJGHLf9LvMDDztk3WZU/NfH14Dm+pLKFBOVs=;
- b=I8phWRijMisI+LTz5y5hjjUY97WwRASvtKKEL9faxpkzoUDGzv/HHJgB
- 0Cxu1C0vASYT5zrxDXnmR5OF7jhAxuht9zMsz3zkzXYAW4FIOTham55oV
- kfs2+hyTM1btzoM3n1jQHWOG5lZ/HUpKAeg4W4n6yrIS8WwjgWvpFjNfp
- ycXEbMrFN23DO9Kp5AKF4TPOzudsCApsjt9GHJjmlR+tsf2Aigq8wIic5
- pvHqG2Hs0gLcfK42XnN6K6fL/fbq3DoA3Kb2zqDBWIdy6TdRxXU2wqTJs
- +VZhvO8rXaYcYWbJIiqp6Ymb0zIYjs+3cdEkogFTfyFrwl8sG2a7bi48C A==;
-X-CSE-ConnectionGUID: gm2HlDZiQsOGbxKb0NFg7w==
-X-CSE-MsgGUID: lhu4zRr4QbuEnQ3tqYXj1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7075769"
+ bh=WCqt/BLsdpNBzmmESqSjSStljKA5fvEaHdCKKb09vHM=;
+ b=NCmocIEG5NW+UH0T3nXZZaoxHuEZYN43xBnMBEfANL6VlrjHXNj0Sp92
+ N9Y8YzeFC6dYuvXqmFae8OvpyYJOs+RpXd3KVS17p4I3t3yRjzuxi7B5+
+ sv7rnBTd/xWX4k9MTtOf0b/rUL9nkokY+RGETSTKrsDbPnVuIsoMLa0h0
+ JL85IqembsVQI6Fbme9AoteFz5dsveTJmPqVdt3G1p2fsIgLcslZbnP65
+ km3sz7j5DEMD7Xn4tZWLMHDac6hbZtYggjGZRus5n3ym6tzbDcYKfR51i
+ 5/2yCodH+yyfRiSYtR/OE2h22IPYJdSxgAPvlffjy0wZFqGTppjAUwi65 w==;
+X-CSE-ConnectionGUID: OilSOTt4SYmcQFO80jyy8A==
+X-CSE-MsgGUID: VDtK24fXQw+plNwi6MV19g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7075899"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7075769"
+   d="scan'208";a="7075899"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 22:53:39 -0800
-X-CSE-ConnectionGUID: PbELPMf3RKe4Vp1vfjZSUA==
-X-CSE-MsgGUID: v2MWoDEPTpG/Z0cTe5Fr4A==
+ 23 Dec 2026 22:55:07 -0800
+X-CSE-ConnectionGUID: cyk/viiTQ1i4A/z93b5OFQ==
+X-CSE-MsgGUID: sQOocjNgS/iqRRc59Tu0QQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="19347391"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="19347636"
 Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 22:53:40 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ 23 Dec 2026 22:55:07 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 22:53:38 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 23 Dec 2026 22:55:06 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 22:53:38 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.35) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 22:55:06 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.29) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 22:53:38 -0800
+ 15.2.2562.58; Wed, 23 Dec 2026 22:55:05 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dkm8Hr/JOne4eO2fjDJZ8hUxc29Ux7No6ydF0/BHr7BaMNU6Gj6dQVZKh7QBiLiXUjLa3ndY6JimgNNQYBo7meU5itVDYMkro5T15vlgPSF4Z/8mbGFwBv64zrMlnFNHKNeenmUpJSghwefG8MTSIVEzBIgyFH5UxBMB+w+oJ2WeqTkQ2URqWIAaWUDLkZU/ktUcgsAbUaud6G7r9DRXhsAYuyh0za2QZyEXfCwVs7EhXnyVAH3YmhF1B7dF+Z/P+ixtZu0EWb238dP3Iw3dUfTMotAKQx2Ulj00EC12dHZ26ff5b6qocrsCMIqc3BuDND+CYyc4OcRsQSz3l8igNA==
+ b=DmDJsYNeUBKrOtpWBcRsSD6uRF/PQGcJzDP7OHVkx4fPd9Mk/Ykj64ZfbVREtGC7tlGlcBg1QVXu4HMKWkC972p6/hk0PD1lzvtWYrudY9Fc2pOmgBMC/n5ah/mS3/GGU27pxnfQ1sfMZTPVxlqsiZuaZ6+EYCEbtk6xn9pD2CvrsR4mQfs/X5A1KW0wpura21eqEI1wUhbEXWqGgdhSyOIiJxodSmh9WBjabAKgRq7mNPzAS9iOJ1JL87yb/5JuFX4w96DlwfWt79mEUkvf177IU+AX+2WI2909jwAkbIviiXff7OvjWBaiDpFlziQqgTd2iCHCaukNA55ewA0+PQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mibtiMhgJGHLf9LvMDDztk3WZU/NfH14Dm+pLKFBOVs=;
- b=I/mx4N49rEeYtgr+tsXpIzdJ/hSVrD1Hb0nTvZ4DyVPgouq7+DEbcn9V8XMAW+HP1rY/yil1jzpV/UwOvAv9Bc21kNSq23ITRElWMh+9U0SJzVJ/t/pC5Vj+GbDG7LNYrHd9sO9BPATiSDiDhkNfRP/9SP6gdItKYFJ7hUnbugEpCGewxI5gXABv6zCzDgH83vcVT8bTtPAZ9dgM3meLRa/v5lx86lurOX5qz8g/uI/+2KhLDYncUxsNliZ1c9JXUTalPtEXaVKZkvzrHu64C9LjbIPcRXN4XsC0xt4IU4ubUmJNFV8StwDt3GAWlTOSJ7/Y8FngZiQR7FN8NnaA6Q==
+ bh=WCqt/BLsdpNBzmmESqSjSStljKA5fvEaHdCKKb09vHM=;
+ b=EZaax4h6/0d/7rmmvOYNWk3KQDzECx36Kby1zWH+5a4NHj9hNiYrJYraHXRBo+KbqIW7CFaFF8Pu3ldpIbVz5772NixNVioHRNfgo+AjBtCojN/Pa+sr0DwFgpKC4vsxP4IbDBnOjJTouPlpWqify/aJaZCQ6TkHXYlzRIIXUCx4AzxP13sWGwh6/o6wZe1LPheYB6wQBU+l6jFBqeEtIjfDCue8jDCxQRYQnZ9Ndzicqe2IvHtzYLsZ7dqPMFZYoEON2QnLkZRQ8oKST1MRs50dqjEI0MPd4Bnqbi6hcDPVgqeaoVOxTaN8YmXKS6/wl+Y+lofBV6Gg+hDfdZe9bQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,80 +67,82 @@ Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
  by PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 06:53:36 +0000
+ 2026 06:54:58 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 06:53:35 +0000
-Date: Wed, 23 Dec 2026 22:53:32 -0800
+ 06:54:58 +0000
+Date: Wed, 23 Dec 2026 22:54:56 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Varun Gupta <varun.gupta@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <thomas.hellstrom@linux.intel.com>,
- <himal.prasad.ghimiray@intel.com>, <arvind.yadav@intel.com>
-Subject: Re: [PATCH v3] drm/xe/svm: Avoid drm_pagemap_put() on
- xe_pagemap_create() failure
-Message-ID: <ayzBbC757HpeXuIA@gsse-cloud1.jf.intel.com>
-References: <20261223065230.579895-2-varun.gupta@intel.com>
+To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+ <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Auld <matthew.auld@intel.com>
+Subject: Re: [PATCH v6 7/8] drm/xe: Add a Kconfig default preempt timeout for
+ compute engines
+Message-ID: <ayzBwAjiGe07yOJ/@gsse-cloud1.jf.intel.com>
+References: <20261222165518.2200388-10-himal.prasad.ghimiray@intel.com>
+ <20261222165518.2200388-17-himal.prasad.ghimiray@intel.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223065230.579895-2-varun.gupta@intel.com>
-X-ClientProxiedBy: BYAPR11CA0006.namprd11.prod.outlook.com
- (2603:10b6:a03:80::45) To CO1PR11MB4787.namprd11.prod.outlook.com
+In-Reply-To: <20261222165518.2200388-17-himal.prasad.ghimiray@intel.com>
+X-ClientProxiedBy: SJ0PR03CA0377.namprd03.prod.outlook.com
+ (2603:10b6:a03:3a1::22) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH0PR11MB7710:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9abbdf50-6ade-4128-8362-08df618aa140
+X-MS-Office365-Filtering-Correlation-Id: e6b2fd4c-3e12-49cb-daf3-08df618ad315
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|366016|23010399003|1800799024|376014|18002099003|22082099003|261022105027099003|261026140227099003|10067099003|261009223027099003|261021123027099003|261102123227099003|261028144727099003|261021121427099003|261022075727099003|6133799003|11063799006|56012099006|5023799004;
-X-Microsoft-Antispam-Message-Info: yumHW34J0fd+xh0qD0PQVkQUZm3zQ8IetCfi09bPvRJGyx3Aue5RvL+XpCIXWoR5wfTbis4iBaiokJVqrejzleA7MuSkCLtE43PKxjcPxeelk/7Zx1NBC+eiyXwbIA//7IpdI3WXGVAkO1tQoOCZEXLuDj9alI303gREKlLwxLSMM+y6bgEkBOGCABBSb9vTMeZwebmAC/J6TR1BDxpy4dMBu7+VVEA+t+loerA48odnNlDmrFrvezUlp5STkw55Vd8sqrFkSNWznlA+eWNgTqbgSQkljFMUfZpzYAxvFMgjwB2th2JTIQYSWpiHgysnvzrzyBYJyTy5YOQhYq4ofibPWmy1k75t2twVKTPmFxt1QlDi1tl2bGHBhHXGYgUB03Yk+3X1r/6GprxHOBEeqXhpyaOWvhxNyLqR4falC0OiQYMbDhlxPxFEFkklpsE4+Pu+ReL4hnG51VZTfvc+7LFnIoeNMtW62p8pUkems4PbIAARy+KYstM23Jrre2OOIz3DIDprjY+/UycwZIleU4bPxTFk/fcEcQKMDd6iThd/RH1X0xx6VpC2B8loCXu1vtqK91wLAZaF8XbBIB4qo3pM6H1e7pag990o9piVriWAkPe9IEBt16jULES6Jcvb0yOu3brxDlZOU233BBtAZIMqhwMHGLvKKu4U3xrjoug=
+ ARA:13230040|261223233116899003|366016|23010399003|1800799024|376014|18002099003|22082099003|261022105027099003|261026140227099003|10067099003|261009223027099003|261021123027099003|261009221727099003|261009220027099003|261009223327099003|261009221227099003|261102123227099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|6133799003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info: oYG+dRFm6KWzDYGwWiWay8rntEJaM1Ad6t5nPc5VCpDxq59hslJzjREQ2YDGJPhAUMML1v5365EUsLFgAqLJXz0XyEwrJcm2iqFmgrGlC9bjrnkox6Z+d3HScWyFp7V4XA6OWqnGpIrsexAD2Ks96sF82uYoZ0OJaag/IOXu87zMaqa22ph6+yiMm/HoaeLqO3fy6BbzbgyORd/i397N/X0QiuCcQai/ToTtd+aQ8/dDhrU+41q2nKsuj8tLcyZoYQP4piF33pmYzkO7Sm0SpaTho7H1eJ7wqF3Qwm/tq+Bh3E6+kYhc6lceatFIYA19eKGJE5RLZNhCRLe5elQghrK/mT71dh2yiUtlv9JA3k8p6W5MXnR+BXlNoSnYKbEDPBe8XykHVD4EQsGeE+1pRylFrRim9nbKuM+2KstP1VpZ2i3KEnVnn6dQqmSr51N1DCb3d17XW2wGNjJRQ/eHOYHYxQyJv33k7sPZJmQzb7T5nXVMahyshAoKZ6bRYIpp3/2r6gaLDUiZn6Gki6jU/uV+4KSNTeVCCVzHuQH9Ddv1bIFsEWYI/wdpNWKBauwLIysFEazooctzzk8GJCTC8QeNsgRyasqYjhK9FXCIEApnQ7r2GaPnmeBXpyJKPk3LKFMgA3l6W3uWz6r8aIyagfpuWEGkwqaKgp2RNlFu4J0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(261026140227099003)(10067099003)(261009223027099003)(261021123027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022075727099003)(6133799003)(11063799006)(56012099006)(5023799004);
+ SFS:(13230040)(261223233116899003)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(261026140227099003)(10067099003)(261009223027099003)(261021123027099003)(261009221727099003)(261009220027099003)(261009223327099003)(261009221227099003)(261102123227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(6133799003)(11063799006)(4143699003)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?xo5LkCrADrGvTEm3gGVgIyKrPyKRl7OYulL+jb7s4fjv7mmB58ClA/Z8yT4R?=
- =?us-ascii?Q?V+YMX96Dmqpm8H9Rw/mwex8tlxyrRAmobVUwpVhdDOb/helE148vBuvDR7kD?=
- =?us-ascii?Q?Ua044G5tMncybIAaDoZ118pv1zF0jxdz7Hwur7fIqz6CAQ7cHP1lLld/XuVO?=
- =?us-ascii?Q?0ndYbIXnPe62blTb4W4zucbYsv2Ht3cREO/ogJ8nkRW/pi6alyg11fFRWrSu?=
- =?us-ascii?Q?fAcepCUviYivONtiydCTiMWJdCMYr+bTPZTdoteYvYWW5Cbd4dj5e2kldkX9?=
- =?us-ascii?Q?fAAEe+vfJdbvl8YmarhNZa0vHpSBVZhZkXVB1kHL5sXm5PDhV0Vc8JsGLGi9?=
- =?us-ascii?Q?blrshPZw7p5d7G+E+pHWrvlAvyBzlWFysHCl6Y9I1eJkXVSrZmm8tAe5RulZ?=
- =?us-ascii?Q?Yh5yvmzkDUtEc5ISxrkAH607NLqQ5B/27ynV66SY4Duik49idNk/3HciQkE2?=
- =?us-ascii?Q?7M09Iv7O053kejgo52Knp85ZBv35kx5BHg9d8uJ9M5ZBX8nyyTRQjg6drkaM?=
- =?us-ascii?Q?A6LDoKsAoc5iAxC1ZbtO7kx2i68gMYmXBvhY/E2Q/1W9Sr0uasUmhAxIvSjs?=
- =?us-ascii?Q?O7mWnaYCKKd5uUB8yQ/6q6jPVw6hFQk1wS3qWKecZsab8L2bj9IalUelZvqO?=
- =?us-ascii?Q?R5SaQSkEOlrcjHukx8occllHKYdLAmL15mHXua60sZhjS8xPvoR8yU2ca2+S?=
- =?us-ascii?Q?7NIXy80FQpojm9qWQZA3ZjXnT3UT9QhamP47KjT5kZGwxDA9u7WHr/ZGI4+1?=
- =?us-ascii?Q?kDyzVH2erKF+FRT6+gjQOT7eAQMdONwX7hnTZ9v0mmyxiQ6Io/BzEBZuy4Hu?=
- =?us-ascii?Q?YiPaUbkB6cmBM4mOJA8Gfcd9FDDg293jNuaveCg27xKZhMLQvppvFSaU2UT6?=
- =?us-ascii?Q?JDqXsADDRqcrd5Qdis+RDYnNkkMBqdHqWNwcCP/EC7TRrOz04TzU6ax7xoP6?=
- =?us-ascii?Q?M+gkSkMhoR5eAoF+LcOi/d/L9zlov1pqnhPQXiVgpX2fMbBLxY+WG8MhZyJP?=
- =?us-ascii?Q?qv9btep3Sn7AmLRcX9lWERAuRO/aWy92QzuS+2RpMdRKSuS1vQ34k85G7ZtI?=
- =?us-ascii?Q?7Qhkbk46ZxXHfkD7j7QdpaM+Q/u0ZxWxR92AUhGDsSWV9+YIRcaKp0D0GUg9?=
- =?us-ascii?Q?0F/C1pOMm+YEyzbIo2g+Pn/f2hJWrjBqZFU//bmhPq39TWO1VM+5eeoSSuoB?=
- =?us-ascii?Q?bo9/s0eo1wkA66bFp+J090Cghx7L8aBxgBiOvlvE9/f1h3Vwd5ar4zOCdjOu?=
- =?us-ascii?Q?69XSge6BvrHkGlpbqcZ8y2tJxXlvht1xcSj951Hn6M+6KSUbhMazAWzX+c6n?=
- =?us-ascii?Q?gXoQyYlTIte4/bZfbb13lipr5oqIui0ZvjQMNzLkwFbUtrJ8o5JM4A44+gpn?=
- =?us-ascii?Q?DG5ZDWX75y1Zik8TkWc38WxsGI5WXICdoDf7DUtaSJmVcd6y7hbJyWhQxTQ7?=
- =?us-ascii?Q?1/No0k31L4ZdaPn/wHaBtU1ZuSBgFjDeELTiRrEiJQfX3p1kNBJgm8/UMtVw?=
- =?us-ascii?Q?202antSELbn8SekCOeQ/+XfFB8ogJuO3ZUxjera0l5yAlIQ9V8ZBMTv1/mJI?=
- =?us-ascii?Q?NPvqlbMYnhVFUe3l/13vuhQFubTs3oKYjupSxR0rwqOIlbchlvBocmjF3gET?=
- =?us-ascii?Q?A4Z2lvaabVeq/t1Ue61fRvQWN9pnISRU/6Jhxe1pQeZuiOkhEGVxXI1tWqSq?=
- =?us-ascii?Q?UzaxFOvCneqYtgduH0SeMMlRlosJHAvHh1jxGIQ2nhzMbroREVHtwPjQnUBw?=
- =?us-ascii?Q?NTqj49GLD+nZzDHOAhCI09oV/yvU+Y0=3D?=
-X-Exchange-RoutingPolicyChecked: I7PPcIbtiC0acapQkhJQSLo3ASUiwOk22HR6xZfEMEORWhMQJEmjZmYtRGGf5BPh9SSRfdcLZZCAggOjBG2mK+jMdh7hDkl8pSDO3Vr+DC6HB+leNby1iNWtURWPyAxcn63/Fv8V239TLqEREZ5ADIqolMRJxH+xZNOMMRnOzP7LNSyYe7XVewDXGFomDlLgpumqYsQpiVIfti1hJmKfEwJYFs2rAvWafSpdBWgiEqJSXRlvKsNcrTDlOH6OLfPlEfmB6dbJLYyC2ZCLR+qZvWZvA17lSTbuqiBcllRRxh8MN0SMihGRl0tMn0pNTzGM1bF2frHjeDMPNhHQ8FNm6Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9abbdf50-6ade-4128-8362-08df618aa140
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BDLDbNGY7mXF58kx6ppK6F+QbbTAEwZccy6oyhM/PUNv1M+nRxODE1Y1udC2?=
+ =?us-ascii?Q?Ig9QumGCqFdvN8CtYpi0YHdXvUxJo93xD0I+mzdDqnqySHGNj4LqbSg8D/bV?=
+ =?us-ascii?Q?mgORsK48IpDyH09HbR+FpbhAH+7HX85I3GuDEQuOoZYfeoXuurQAKUKIGVgG?=
+ =?us-ascii?Q?6d0nse2LSj0BG+VZ+1FCJRfMk9R9Wa4nbkWiKrv1nAK1l4uGx+8eG+HEx2x5?=
+ =?us-ascii?Q?pqRk9Ur+XFIr77XydIaCkjCkRNDIJmsQtD2RxqevLfDiOERoOBI0XzsYcnOs?=
+ =?us-ascii?Q?a3Tl8g4Af+a9FmWkOjrteJgpOgyQtajzI2uYe2Y1u1C3qoQmLOdSjgp7oVDN?=
+ =?us-ascii?Q?OABcxq3lrZWO9qvgGXa0rzLlA2Na+5TVJM63J7nhAuahj5x42IoDHqWOkdVD?=
+ =?us-ascii?Q?MyU/2ANh26Dwp5tGuK3tU4GhVc7JXPOXviBrM1HQXNg1/iz83/JGm2R+leW4?=
+ =?us-ascii?Q?vEbzIYw+2ycOKzzgefgvy8dnv1SH0IkrPLODmXUcyYrV/Qvo8UC5ITFNcV5M?=
+ =?us-ascii?Q?qNubqNYDufTFbmQAmqNCOIomH0mq2IMy5hKR32ymeD5fhy4kULCAOKCIAIEL?=
+ =?us-ascii?Q?++S1J2ZeX634WI2Y8lPi2s1f0C6Qh5ecwbAAvM5GupqlXr8tt2aFPyMqw8k/?=
+ =?us-ascii?Q?cffrJTwigtRrid22mkxwa8CU7PBNiQ7M195QKq1JelPrcP9OWSohaOJHDb8G?=
+ =?us-ascii?Q?PiqEtXBY/xI/sgst3Zu2jcLLfUnPa2ipN+e69+BMFRLurlP8Ax8zCR8214ZJ?=
+ =?us-ascii?Q?AeAmxpWGODiyu5QKZX89V3sMTIVF8uyvCVHAZwzyFlInEbgWSQ1d14G/99ni?=
+ =?us-ascii?Q?+afAULjRU6AHUbJC7DogJGbPA++7c2efz7xVBHPhv2fB8+bU358HdeRKbNPm?=
+ =?us-ascii?Q?AE+N6Ypt56nE4zudFVRMNw9K81dlUZvFHqQnhS8TSnDGRe86HFbaov57hW7C?=
+ =?us-ascii?Q?sx2RUAlH4lXEVLUp2GzsKMXRo0kg5TIV4PkybeERyu+6Ej8a0AvQWnEKSGlt?=
+ =?us-ascii?Q?rh7G+5Xc3C4gQr1x4taUBJ7cNe6CGjEuuc7k9gD6A7h3VJZZkBc2T4Dodijv?=
+ =?us-ascii?Q?TCofZnF0IJ7LqFU/3YUEJVf2khfpLuN6L9QG0twTe/UgpaRoaIKQ9LmX+MQp?=
+ =?us-ascii?Q?GyC6uydF5dIQvnJgajeKnvng8QL5JONJCO1b+5Fmks1PcUn88dlX0P0g7011?=
+ =?us-ascii?Q?vSXr3KBm/mawTVZZUv18TxAA6CkDjosHNvdtP9YUeICAeIwqa0os2QoEGnwv?=
+ =?us-ascii?Q?XcFZ2RVakhH2EPhU+G39fije0lfLRvpfVL4muUg5PW2ZSkby2948/OYcwNuy?=
+ =?us-ascii?Q?u60/o41Wrg1RAwa6MKtf8wNasBwHaPt+Vs4oHVw8BtVl+ml7RGAoLngTWVnl?=
+ =?us-ascii?Q?X6wBfvQ2dytdcUIEZSpMA7UT2pcvwfI1llGhe4nFHzXQU+0vR044QBy23shp?=
+ =?us-ascii?Q?UZ8dTV6vYEO+xPsE9Gsq1J1pFZbdnq/VgBMQmypKT09Dvd0uUOMoKCjghQpZ?=
+ =?us-ascii?Q?9sTUlu4RVEHFsTnvdWIQUaVyGRn82gQI4SP633jPh2iVd3+QJ/hvClhBv3J4?=
+ =?us-ascii?Q?8mIWAySFeJLsugMSW6Fwc2UL371v01x8sJ1Y6b9plFF6gL/oBp6/MRjcTKQi?=
+ =?us-ascii?Q?rkYaIXuhu7wyW6JS91bz7TEb5TyAUevqmHFzWDzMwXb0m0whLnb0nvjw315d?=
+ =?us-ascii?Q?UJELZeoorbP0n/IfIEqczun4DHNoHoBb72XHpsd2soXda/G3gfQWCxv4fgmx?=
+ =?us-ascii?Q?EekGvcJ61MP3e5KwzqNU7E1+NY+ybvo=3D?=
+X-Exchange-RoutingPolicyChecked: RpZPsvuxAf1jaGjF3ZWu/HmGE2yAx+NnxpBMd0uejgoGOgyc3IzsGcQhHEE5muITzicQPUWYXdMeToqnU8GCNyR/ubO5CsOI3ejhJkdzLZ6T/YHa0GvMjBgLsYOZnM6rj27gCZ4Ql5mAwzY/cJ+B4A2SNJFHmSfKuS9ys22B3BCRKc6U7XTJHNlp0HcHJ6pU1AfQpru+EW7VxTYYL7KXO0NBHuI2EOX+lsH44Vpl+KnVduykLUZxkqokPrvXT4IbBtuenbBAFjin22Zlm+xGVgiyqW4pf9jdAEkx2AQdyDpsRV9zX43QYOEhqU5ym8upn2YUWF0kzPIDg0Z68eGSZg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6b2fd4c-3e12-49cb-daf3-08df618ad315
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 06:53:35.0417 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 06:54:58.6922 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0C4J9ZcNi6h0kXewaYoDXvUFC97N8wcfTsmoiS3ZLam1wLS4MlqBwV8XRN8ad7QV7ZmbHSnQ8/iziq2fXJT45w==
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ht9jTQ4mGuw9kzG4aaSFUjTzPwmiwZvOnGuG8p0ibhptW8D3u4rmDG9UzNDZhpgQtGaOWvZGpRULPj/6+L2mZw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB7710
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -160,115 +162,174 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 12:22:30PM +0530, Varun Gupta wrote:
-> When xe_pagemap_create() fails after drm_pagemap_init(), the error path
-> releases any acquired resources and then calls drm_pagemap_put(), which
-> invokes xe_pagemap_destroy_work() and attempts to unmap pages, release
-> the memory region, and release the owner again, triggering devres
-> warnings and a duplicate owner release.
+On Tue, Dec 22, 2026 at 10:25:26PM +0530, Himal Prasad Ghimiray wrote:
+> Compute contexts using thread-group preemption can only be preempted
+> once the thread groups already dispatched complete, so preemption
+> latency is the remaining run time of those thread groups. With the
+> 640ms default, well behaved compute work is reset whenever another
+> context needs the engine. The preemption granularity is selected by
+> userspace per context, so this is not specific to one platform.
 > 
-> Move drm_pagemap_init() after devm_memremap_pages() so failure paths
-> unwind directly without calling drm_pagemap_put(). Since dpagemap.drm
-> is not yet set during drm_pagemap_acquire_owner(), store the xe device
-> in struct xe_pagemap and use it in xe_peer_to_dev() instead.
+> Add DRM_XE_PREEMPT_TIMEOUT_CCS, defaulting to 7.5s as recommended by
+> the compute side and matching i915's DRM_I915_PREEMPT_TIMEOUT_COMPUTE,
+> and use it as the initial preempt timeout of the compute engine class
+> on all platforms, and of the render engine class on GTs without CCS
+> where compute work runs on RCS.
 > 
-> v2: Move drm_pagemap_init() after devm_memremap_pages() instead of
->     special-casing xe_pagemap_destroy_work() (Himal).
-> v3: Use xpagemap->xe in xe_peer_to_dev(); vr may be freed before
->     destroy_wq is drained. (Sashiko)
+> A compute job can sit unscheduled behind another context for up to
+> that preempt timeout, so default the compute job timeout to the preempt
+> timeout plus one second, but no less than 5s and no more than
+> DRM_XE_JOB_TIMEOUT_MAX, to keep it from being reported as hung (8.5s
+> with the defaults).
 > 
-> Suggested-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-> Fixes: 8a52f4d9b1ef ("drm/xe: Use the drm_pagemap cache and shrinker")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Varun Gupta <varun.gupta@intel.com>
+> On GTs with both RCS and CCS, GuC may run them one at a time, so this
+> value also bounds how long the RCS TDR waits for a job that has not
+> started before escalating to a GT reset.
+> 
+> Both can still be changed at runtime through the sysfs
+> preempt_timeout_us and job_timeout_ms knobs.
+> 
+> v2:
+> - Also apply to RCS on GTs without CCS
+> - Add Kconfig range for DRM_XE_PREEMPT_TIMEOUT_CCS (Sashiko)
+> - Round up the derived job timeout using the margin define (Sashiko)
+> - Update Kconfig help texts (Sashiko)
+> - Use DIV_ROUND_UP_ULL() to avoid a 32-bit overflow (Sashiko)
+> - Mention the 5s job timeout floor (Sashiko)
+> 
+> v3:
+> - Split up the default job timeout computation (Matt Auld)
+> - Document that this bounds the RCS TDR hold-off (Sashiko)
+> 
+> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
 Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 
 > ---
->  drivers/gpu/drm/xe/xe_svm.c | 22 +++++++++++-----------
->  drivers/gpu/drm/xe/xe_svm.h |  2 ++
->  2 files changed, 13 insertions(+), 11 deletions(-)
+>  drivers/gpu/drm/xe/Kconfig.profile | 26 +++++++++++++++++++++++++-
+>  drivers/gpu/drm/xe/xe_hw_engine.c  | 28 ++++++++++++++++++++++++++--
+>  drivers/gpu/drm/xe/xe_hw_engine.h  |  5 +++++
+>  3 files changed, 56 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-> index bc6902b5bf57..bdd5cfb38e83 100644
-> --- a/drivers/gpu/drm/xe/xe_svm.c
-> +++ b/drivers/gpu/drm/xe/xe_svm.c
-> @@ -881,7 +881,7 @@ static void xe_svm_put_pagemaps(struct xe_vm *vm)
->  static struct device *xe_peer_to_dev(struct drm_pagemap_peer *peer)
+> diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+> index dd3985e502b8..3ccd4fbb73db 100644
+> --- a/drivers/gpu/drm/xe/Kconfig.profile
+> +++ b/drivers/gpu/drm/xe/Kconfig.profile
+> @@ -16,7 +16,8 @@ config DRM_XE_JOB_TIMEOUT_MIN
+>  	  job_timeout_ms knob, regardless of privileges.
+>  
+>  	  Note: the job timeout default (5000 ms) is hardcoded in the driver
+> -	  and is not configurable here. Use the sysfs job_timeout_ms knob at
+> +	  and is not configurable here, except for engine classes using
+> +	  DRM_XE_PREEMPT_TIMEOUT_CCS. Use the sysfs job_timeout_ms knob at
+>  	  runtime to change the engine-class default.
+>  config DRM_XE_TIMESLICE_MAX
+>  	int "Hard upper limit for timeslice duration (us)"
+> @@ -52,6 +53,29 @@ config DRM_XE_PREEMPT_TIMEOUT
+>  
+>  	  The range userspace may write via sysfs is bounded by
+>  	  DRM_XE_PREEMPT_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MAX.
+> +config DRM_XE_PREEMPT_TIMEOUT_CCS
+> +	int "Default preempt timeout for compute engines (us, jiffy granularity)"
+> +	default 7500000 # microseconds
+> +	range DRM_XE_PREEMPT_TIMEOUT_MIN DRM_XE_PREEMPT_TIMEOUT_MAX
+> +	help
+> +	  Initial preemption timeout (in microseconds) for the compute engine
+> +	  class, and for the render engine class on GTs without compute
+> +	  engines, used instead of DRM_XE_PREEMPT_TIMEOUT.
+> +
+> +	  Compute contexts using thread-group preemption can only be
+> +	  preempted once the dispatched thread groups complete, so a short
+> +	  timeout resets well behaved compute work under concurrency.
+> +
+> +	  The default job timeout of these engine classes is this value plus
+> +	  1s, but no less than 5000 ms and no more than DRM_XE_JOB_TIMEOUT_MAX.
+> +
+> +	  On GTs with both render and compute engines, GuC may run them one
+> +	  at a time, so this value also bounds how long the render TDR waits
+> +	  for a job that has not started before escalating to a GT reset.
+> +
+> +	  It can be changed at runtime via the sysfs preempt_timeout_us knob
+> +	  and must be within DRM_XE_PREEMPT_TIMEOUT_MIN and
+> +	  DRM_XE_PREEMPT_TIMEOUT_MAX.
+>  config DRM_XE_PREEMPT_TIMEOUT_MAX
+>  	int "Hard upper limit for preempt timeout (us)"
+>  	default 10000000 # microseconds
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
+> index 7f304b9fe0e1..2056a5f1e354 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
+> @@ -516,6 +516,7 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
+>  				 enum xe_hw_engine_id id)
 >  {
->  	if (peer->private == XE_PEER_PAGEMAP)
-> -		return container_of(peer, struct xe_pagemap, peer)->dpagemap.drm->dev;
-> +		return container_of(peer, struct xe_pagemap, peer)->xe->drm.dev;
+>  	const struct engine_info *info;
+> +	bool compute;
 >  
->  	return container_of(peer, struct xe_vm, svm.peer)->xe->drm.dev;
->  }
-> @@ -1960,17 +1960,14 @@ static struct xe_pagemap *xe_pagemap_create(struct xe_device *xe, struct xe_vram
->  	dpagemap = &xpagemap->dpagemap;
->  	INIT_WORK(&xpagemap->destroy_work, xe_pagemap_destroy_work);
->  	xpagemap->vr = vr;
-> +	xpagemap->xe = xe;
->  	xpagemap->peer.private = XE_PEER_PAGEMAP;
+>  	if (WARN_ON(id >= ARRAY_SIZE(engine_infos) || !engine_infos[id].name))
+>  		return;
+> @@ -545,14 +546,35 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
+>  	hwe->engine_id = id;
 >  
-> -	err = drm_pagemap_init(dpagemap, pagemap, &xe->drm, &xe_drm_pagemap_ops);
-> -	if (err)
-> -		goto out_no_dpagemap;
-> -
->  	res = devm_request_free_mem_region(dev, &iomem_resource,
->  					   vr->usable_size);
->  	if (IS_ERR(res)) {
->  		err = PTR_ERR(res);
-> -		goto out_err;
-> +		goto out_free;
->  	}
->  
->  	err = drm_pagemap_acquire_owner(&xpagemap->peer, &xe_owner_list,
-> @@ -1989,18 +1986,21 @@ static struct xe_pagemap *xe_pagemap_create(struct xe_device *xe, struct xe_vram
->  		err = PTR_ERR(addr);
->  		goto out_no_pages;
->  	}
+>  	hwe->eclass = &gt->eclass[hwe->class];
+> +	/* Without CCS, compute workloads run on RCS */
+> +	compute = hwe->class == XE_ENGINE_CLASS_COMPUTE ||
+> +		  (hwe->class == XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
+>  	if (!hwe->eclass->sched_props.job_timeout_ms) {
+> -		hwe->eclass->sched_props.job_timeout_ms = 5 * 1000;
+> +		u32 job_timeout_ms = 5 * 1000;
 > +
-> +	err = drm_pagemap_init(dpagemap, pagemap, &xe->drm, &xe_drm_pagemap_ops);
-> +	if (err)
-> +		goto out_no_dpagemap;
+> +		if (compute) {
+> +			/*
+> +			 * A compute job may wait out another context's preempt
+> +			 * timeout before running.
+> +			 */
+> +			u32 preempt_ms = DIV_ROUND_UP_ULL(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS,
+> +							  USEC_PER_MSEC);
 > +
->  	xpagemap->hpa_base = res->start;
->  	return xpagemap;
+> +			job_timeout_ms = max(job_timeout_ms,
+> +					     preempt_ms + XE_PREEMPT_TIMEOUT_MARGIN_MS);
+> +			job_timeout_ms = min_t(u32, job_timeout_ms,
+> +					       XE_HW_ENGINE_JOB_TIMEOUT_MAX);
+> +		}
+> +
+> +		hwe->eclass->sched_props.job_timeout_ms = job_timeout_ms;
+>  		hwe->eclass->sched_props.job_timeout_min = XE_HW_ENGINE_JOB_TIMEOUT_MIN;
+>  		hwe->eclass->sched_props.job_timeout_max = XE_HW_ENGINE_JOB_TIMEOUT_MAX;
+>  		hwe->eclass->sched_props.timeslice_us = 1 * 1000;
+>  		hwe->eclass->sched_props.timeslice_min = XE_HW_ENGINE_TIMESLICE_MIN;
+>  		hwe->eclass->sched_props.timeslice_max = XE_HW_ENGINE_TIMESLICE_MAX;
+> -		hwe->eclass->sched_props.preempt_timeout_us = XE_HW_ENGINE_PREEMPT_TIMEOUT;
+> +		hwe->eclass->sched_props.preempt_timeout_us =
+> +			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
+> +			XE_HW_ENGINE_PREEMPT_TIMEOUT;
+>  		hwe->eclass->sched_props.preempt_timeout_min = XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN;
+>  		hwe->eclass->sched_props.preempt_timeout_max = XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX;
 >  
-> +out_no_dpagemap:
-> +	devm_memunmap_pages(dev, pagemap);
->  out_no_pages:
->  	drm_pagemap_release_owner(&xpagemap->peer);
->  out_no_owner:
->  	devm_release_mem_region(dev, res->start, res->end - res->start + 1);
-> -out_err:
-> -	drm_pagemap_put(dpagemap);
-> -	return ERR_PTR(err);
-> -
-> -out_no_dpagemap:
-> +out_free:
->  	kfree(xpagemap);
->  	return ERR_PTR(err);
->  }
-> diff --git a/drivers/gpu/drm/xe/xe_svm.h b/drivers/gpu/drm/xe/xe_svm.h
-> index ffc1cc808102..9c013dcf10a7 100644
-> --- a/drivers/gpu/drm/xe/xe_svm.h
-> +++ b/drivers/gpu/drm/xe/xe_svm.h
-> @@ -80,6 +80,7 @@ static inline void xe_svm_range_put(struct xe_svm_range *range)
->   * @peer: Used for pagemap owner computation.
->   * @hpa_base: The host physical address base for the managemd memory.
->   * @vr: Backpointer to the xe_vram region.
-> + * @xe: Backpointer to the xe device.
->   */
->  struct xe_pagemap {
->  	struct dev_pagemap pagemap;
-> @@ -88,6 +89,7 @@ struct xe_pagemap {
->  	struct drm_pagemap_peer peer;
->  	resource_size_t hpa_base;
->  	struct xe_vram_region *vr;
-> +	struct xe_device *xe;
->  };
+> @@ -1027,6 +1049,8 @@ int xe_hw_engines_init_early(struct xe_gt *gt)
 >  
->  /**
+>  	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
+>  	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
+> +	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS < XE_HW_ENGINE_PREEMPT_TIMEOUT_MIN);
+> +	BUILD_BUG_ON(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS > XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX);
+>  
+>  	for (i = 0; i < ARRAY_SIZE(gt->hw_engines); i++)
+>  		hw_engine_init_early(gt, &gt->hw_engines[i], i);
+> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.h b/drivers/gpu/drm/xe/xe_hw_engine.h
+> index 33d787636654..b08194e08006 100644
+> --- a/drivers/gpu/drm/xe/xe_hw_engine.h
+> +++ b/drivers/gpu/drm/xe/xe_hw_engine.h
+> @@ -38,6 +38,11 @@ struct xe_exec_queue;
+>  #else
+>  #define XE_HW_ENGINE_PREEMPT_TIMEOUT (640 * 1000)
+>  #endif
+> +#ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
+> +#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS
+> +#else
+> +#define XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS (7500 * 1000)
+> +#endif
+>  /* Slack for GuC to reset a non-yielding context and run the waiting job before its TDR fires */
+>  #define XE_PREEMPT_TIMEOUT_MARGIN_MS 1000
+>  #ifdef CONFIG_DRM_XE_PREEMPT_TIMEOUT_MIN
 > -- 
 > 2.43.0
 > 
