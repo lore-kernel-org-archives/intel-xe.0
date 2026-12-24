@@ -2,28 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C245606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 04:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDCB606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 04:49:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0W8WnRH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06CC110E485;
-	Thu, 24 Dec 2026 04:49:22 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3844310E485;
- Thu, 24 Dec 2026 04:49:21 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4748285412555040469=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 142D310E622;
+	Thu, 24 Dec 2026 04:49:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB5F310E17F;
+ Thu, 24 Dec 2026 04:49:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798087759; x=1829623759;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=mTexSXNxjqY+Pb5GT5NaWA3yhnq925eE1GociIk8b3g=;
+ b=H0W8WnRH2nnV8hhAlhlULp5itlJnVS1/NRmhvSGCxxjgxcwmmKM1DfEE
+ GdoHUC+c4Eoz/RHPawXRUcahMxhUkZ/BvZRxC9ucOkp6cC6WyHvk5uIde
+ yReUYExmZ2f2yy6Qotv9sXSCvBsWHrW4zFu7iOkh4JcwQkCn4omkfl6be
+ Ua11ZNeZYSvOcCQOhsJXj+JM0yXdawR3NbqMTy3c+Nweww1NbC/Bm2HHD
+ HInCoiSvpL4iACzN8EqZ0gkEY3yaZ7GQNExBzIo8H0IjVvZdhfGLO8TA1
+ z1JQJGVkScUWILhnRDxcI6WVQ2zX7yiJs+tOKJg7iRlKC192oCxUTwWns w==;
+X-CSE-ConnectionGUID: kKUdlQx5SFSE/7EVj65RlA==
+X-CSE-MsgGUID: VBX/j6lgRqapvlBVaVekvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7202449"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7202449"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 23 Dec 2026 20:49:19 -0800
+X-CSE-ConnectionGUID: 0bha7AwEQcyg3pY/Ey11OQ==
+X-CSE-MsgGUID: IdAtznvNQmOP2u+zjKWFFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="19976898"
+Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
+ by fmviesa006.fm.intel.com with ESMTP; 23 Dec 2026 20:49:17 -0800
+From: Suraj Kandpal <suraj.kandpal@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: ankit.k.nautiyal@intel.com, chaitanya.kumar.borah@intel.com,
+ Suraj Kandpal <suraj.kandpal@intel.com>
+Subject: [PATCH v2] drm/i915/dp: Retry reading the EDID of a connected sink
+Date: Thu, 24 Dec 2026 10:19:13 +0530
+Message-Id: <20261224044913.3058476-1-suraj.kandpal@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223063751.2047775-1-suraj.kandpal@intel.com>
+References: <20261223063751.2047775-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Don=27t?=
- =?utf-8?q?_report_pipe_A_for_disabled_encoders_in_readout?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Murthy, Arun R" <arun.r.murthy@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 24 Dec 2026 04:49:21 -0000
-Message-ID: <179808776122.56004.6983901462475953591@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261224032726.143857-1-arun.r.murthy@intel.com>
-In-Reply-To: <20261224032726.143857-1-arun.r.murthy@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,114 +61,128 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4748285412555040469==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Some DP sinks NACK EDID reads for a while after their link was trained,
+even though they already answer DPCD reads. On some 4K DP monitor
+behind an LTTPR on a DP-alt port, every EDID read about 100 ms after the
+link was trained gets an I2C NACK. The connector then only gets the
+640x480 failsafe mode until a later probe happens to read the EDID.
+drm_edid_read_ddc() retries the transfers only for a few milliseconds.
+If the DPCD says that a sink is connected and the failed read got I2C
+NACKs or DEFERs, retry it a few times, 100 ms apart, before giving up.
+Reset the NACK and DEFER counts before each read, so the retry and the
+DP compliance code only see the last read. Sinks whose EDID can be read
+right away are not affected, and neither are a corrupt EDID, a
+disconnect or a forced off connector, as those don't NACK. For a sink
+that keeps NACKing, the detection takes 300 ms longer.
 
-== Series Details ==
+Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+---
+v1 -> v2:
+- Only retry if the failed read got I2C NACKs or DEFERs, and reset
+  their counts before each read (Sashiko)
 
-Series: drm/i915/display: Don't report pipe A for disabled encoders in readout
-URL   : https://patchwork.freedesktop.org/series/182607/
-State : success
+ drivers/gpu/drm/i915/display/intel_dp.c | 40 +++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 6 deletions(-)
 
-== Summary ==
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index a4c70a8133df..a752ab29887c 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -6372,11 +6372,17 @@ bool intel_digital_port_connected(struct intel_encoder *encoder)
+ 	return ret;
+ }
+ 
++#define INTEL_DP_EDID_READ_TRIES	4
++#define INTEL_DP_EDID_READ_RETRY_MS	100
++
+ static const struct drm_edid *
+-intel_dp_get_edid(struct intel_dp *intel_dp)
++intel_dp_get_edid(struct intel_dp *intel_dp, bool retry)
+ {
++	struct intel_display *display = to_intel_display(intel_dp);
+ 	struct intel_connector *connector = intel_dp->attached_connector;
+ 	const struct drm_edid *fixed_edid = connector->panel.fixed_edid;
++	const struct drm_edid *drm_edid;
++	int tries = retry ? INTEL_DP_EDID_READ_TRIES : 1;
+ 
+ 	/* Use panel fixed edid if we have one */
+ 	if (fixed_edid) {
+@@ -6387,7 +6393,28 @@ intel_dp_get_edid(struct intel_dp *intel_dp)
+ 		return drm_edid_dup(fixed_edid);
+ 	}
+ 
+-	return drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
++	while (true) {
++		/* Count the NACKs and DEFERs of the last read only */
++		if (retry) {
++			intel_dp->aux.i2c_nack_count = 0;
++			intel_dp->aux.i2c_defer_count = 0;
++		}
++
++		drm_edid = drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
++
++		/*
++		 * Only a sink that NACKed or deferred the read may answer later.
++		 * A corrupt EDID, a disconnect or a forced off connector won't get
++		 * any better.
++		 */
++		if (drm_edid || !--tries ||
++		    (!intel_dp->aux.i2c_nack_count && !intel_dp->aux.i2c_defer_count))
++			return drm_edid;
++
++		drm_dbg_kms(display->drm, "[CONNECTOR:%d:%s] EDID read failed, retrying\n",
++			    connector->base.base.id, connector->base.name);
++		msleep(INTEL_DP_EDID_READ_RETRY_MS);
++	}
+ }
+ 
+ static void
+@@ -6478,7 +6505,7 @@ intel_dp_update_420(struct intel_dp *intel_dp)
+ }
+ 
+ static void
+-intel_dp_set_edid(struct intel_dp *intel_dp)
++intel_dp_set_edid(struct intel_dp *intel_dp, bool retry)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
+ 	struct intel_connector *connector = intel_dp->attached_connector;
+@@ -6486,7 +6513,7 @@ intel_dp_set_edid(struct intel_dp *intel_dp)
+ 	bool vrr_capable;
+ 
+ 	intel_dp_unset_edid(intel_dp);
+-	drm_edid = intel_dp_get_edid(intel_dp);
++	drm_edid = intel_dp_get_edid(intel_dp, retry);
+ 	connector->detect_edid = drm_edid;
+ 
+ 	/* Below we depend on display info having been updated */
+@@ -6740,7 +6767,8 @@ intel_dp_detect(struct drm_connector *_connector,
+ 	intel_dp->aux.i2c_nack_count = 0;
+ 	intel_dp->aux.i2c_defer_count = 0;
+ 
+-	intel_dp_set_edid(intel_dp);
++	/* only retry if the DPCD says there is a sink */
++	intel_dp_set_edid(intel_dp, status == connector_status_connected);
+ 	if (intel_dp_is_edp(intel_dp) || connector->detect_edid)
+ 		status = connector_status_connected;
+ 
+@@ -6782,7 +6810,7 @@ intel_dp_force(struct drm_connector *_connector)
+ 	if (connector->base.status != connector_status_connected)
+ 		return;
+ 
+-	intel_dp_set_edid(intel_dp);
++	intel_dp_set_edid(intel_dp, false);
+ 
+ 	intel_dp_dpcd_set_probe(intel_dp, false);
+ }
+-- 
+2.34.1
 
-CI Bug Log - changes from xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68_BAT -> xe-pw-182607v1_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 15)
-------------------------------
-
-  No changes in participating hosts
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * IGT: IGT_9261 -> IGT_9262
-  * Linux: xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68 -> xe-pw-182607v1
-
-  IGT_9261: 9261
-  IGT_9262: 9262
-  xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68: 0b89fc9f83f8fadce1bf8f4211239ef280d39a68
-  xe-pw-182607v1: 182607v1
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182607v1/index.html
-
---===============4748285412555040469==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/display: Don&#x27;t report pipe A for disabled encoders in readout</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182607/">https://patchwork.freedesktop.org/series/182607/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182607v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-182607v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68_BAT -&gt; xe-pw-182607v1_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9261 -&gt; IGT_9262</li>
-<li>Linux: xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68 -&gt; xe-pw-182607v1</li>
-</ul>
-<p>IGT_9261: 9261<br />
-  IGT_9262: 9262<br />
-  xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68: 0b89fc9f83f8fadce1bf8f4211239ef280d39a68<br />
-  xe-pw-182607v1: 182607v1</p>
-
-</body>
-</html>
-
---===============4748285412555040469==--
