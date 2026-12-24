@@ -2,28 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E427B606A31A
-	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 09:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E14606A31A
+	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 09:11:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLJYgJvI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A5D8710FE02;
-	Thu, 24 Dec 2026 09:10:32 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 493F510FE07;
- Thu, 24 Dec 2026 09:10:31 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8D67B10FE02;
+	Thu, 24 Dec 2026 09:11:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3B2F10FE02;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AE7934445B;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698F61F000D9;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798103478;
+ bh=36awEGJKOXajResmYcq4QV2jipO3qIFZmmd3g6r6KKI=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=jLJYgJvIEyvarXcpKKmP89ThHGjq1RTqdDbanHa3Jy2x2lkD70AXIlNKCxwv7ers7
+ PEIkyzd95LuUQFm2qesClXxmXI4XVWylha7b9EXUFzk1gSwi/VMiN4I5AOyMYVJPg4
+ DXhEDaWBtYcKkm0uqIi8p24X3IXuWpnp6C3u+0994Wqt7MSukDSluGR6NCM0ZWk0gA
+ 1Oy9QnWxcDuOQ9HFt1+gRlaFROCJbi2JuR4yLRArJ7KesBs46bOJ97t7GUgaf4BCDY
+ kqDbgM+4lLddEPU1edS01Xwrn5Z2xUaL09VLdgui9eo4DezsxbBmFxURLNQ0Jv2bk7
+ ZRr9Nw9FUMDJQ==
+Message-ID: <sashiko-outbox-287107@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 03/19] drm/i915/display: Add the DP symbol timing
+ generator crtc state
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-3-c193173c6215@intel.com>
+References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+ <20261224-vlk-64036-dp-symbol-tg-v8-3-c193173c6215@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_drm/i915/dp=3A_Add_suppor?=
- =?utf-8?q?t_for_the_DP_symbol_based_timing_generator_=28rev8=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Arun R Murthy" <arun.r.murthy@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Thu, 24 Dec 2026 09:10:31 -0000
-Message-ID: <179810343129.57289.6639769877558355579@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+Date: Thu, 24 Dec 2026 09:11:17 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,92 +50,86 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/i915/display: asymmetric dp_symbol_tg gate in
+  intel_pipe_config_compare()
+- [Low] drm/i915/display: leaked PIPE_CONF_CHECK_LLX macro in
+  intel_display.c
+--
 
-Series: drm/i915/dp: Add support for the DP symbol based timing generator (rev8)
-URL   : https://patchwork.freedesktop.org/series/177001/
-State : warning
-
-== Summary ==
-
-+ KERNEL=/kernel
-+ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
-Cloning into 'mt'...
-warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
-+ git -C mt rev-list -n1 origin/master
-f56d643d727e9ff0d3bb67916b2e0ac33290c04c
-+ cd /kernel
-+ git config --global --add safe.directory /kernel
-+ git log -n1
-commit 51ef36285a0dc1364880bc442d9ffd7f41e85bc9
+commit 3cee985f41c4317ab58f6dcb1321398cf5a85eff
 Author: Arun R Murthy <arun.r.murthy@intel.com>
-Date:   Thu Dec 24 14:27:04 2026 +0530
 
-    drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
-    
-    Add the i915_dp_disable_symbol_tg debugfs file to the DP connectors, to
-    use the pixel based timing generator instead of the symbol based one for
-    the stream of that connector. This allows testing and falling back per
-    connector, for instance for a single MST stream or sink.
-    
-    v6: The global knob was dropped (Jani N), see the enable patch
-    v8: Add the knob back as a per connector one, as it allows testing and
-        falling back per connector (Chaitanya)
-    
-    Bspec: 68922
-    Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
-+ /mt/dim checkpatch 93af8c8d341bdfb08d720c08c30929639d3ae3ce drm-intel
-5900b4867a85 drm/i915/dp: Factor out the DSC slice count and link bpp lookup
-51edf0a9e28f drm/i915/display: Add the DP link layer symbol timing generator registers
-bda0fc346119 drm/i915/display: Add the DP symbol timing generator crtc state
--:48: CHECK:MACRO_ARG_REUSE: Macro argument reuse 'name' - possible side-effects?
-#48: FILE: drivers/gpu/drm/i915/display/intel_display.c:5317:
-+#define PIPE_CONF_CHECK_LLX(name) do { \
-+	if (current_config->name != pipe_config->name) { \
-+		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
-+				     "(expected 0x%016llx, found 0x%016llx)", \
-+				     current_config->name, \
-+				     pipe_config->name); \
-+		ret = false; \
-+	} \
-+} while (0)
+drm/i915/display: Add the DP symbol timing generator crtc state
 
--:48: CHECK:MACRO_ARG_PRECEDENCE: Macro argument 'name' may be better as '(name)' to avoid precedence issues
-#48: FILE: drivers/gpu/drm/i915/display/intel_display.c:5317:
-+#define PIPE_CONF_CHECK_LLX(name) do { \
-+	if (current_config->name != pipe_config->name) { \
-+		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
-+				     "(expected 0x%016llx, found 0x%016llx)", \
-+				     current_config->name, \
-+				     pipe_config->name); \
-+		ret = false; \
-+	} \
-+} while (0)
+This commit adds the DP link layer symbol timing generator parameters to
+struct intel_crtc_state, dumps them in intel_crtc_state_dump(), and
+compares them in intel_pipe_config_compare().
 
-total: 0 errors, 0 warnings, 2 checks, 78 lines checked
-3f840bcd377b drm/i915/display: Add HAS_DP_SYMBOL_TG()
-2ac04ff2fd65 drm/dp: Add a helper for the DP BW margin overhead
-0432e427a298 drm/i915/dp: Pass the stream timings to the BW calculations
-b560a19fdc41 drm/i915/dp: Account for the symbol TG in the SST BW calculations
-aae9617f3d8e drm/i915/dp: Check the symbol TG fit in the remaining SST BW paths
-febe385e47c9 drm/i915/dp: Account for the symbol TG in the MST BW calculations
-b7c7914847a2 drm/i915/dp: Compute the DP symbol based timing generator parameters
-b72d8dc96814 drm/i915/dp: Don't compute the Min Hblank with the symbol TG
-bb543be47b5d drm/i915/dpll: Add a hook to query if a DPLL state has SSC enabled
-b3fb423c0e1f drm/i915/dp: Select the symbol TG Data M/N matching the active PLL
-50f2c9775db1 drm/i915/display: Keep the symbol TG Data M/N across fastsets
-135f7c57143d drm/i915/display: Program the DP symbol based timing generator
-25d271fcf572 drm/i915/audio: Program the Hblank Early count for the symbol TG
-d15912c1778d drm/i915/dp: Don't limit the Link M/N ratio with the symbol TG
-db64b475ff06 drm/i915/dp: Enable the DP symbol TG
-51ef36285a0d drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 91dd9d3c9f351..402b42ad35162 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5306,6 +5306,16 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+>  	} \
+>  } while (0)
+> =20
+> +#define PIPE_CONF_CHECK_LLX(name) do { \
+> +	if (current_config->name !=3D pipe_config->name) { \
+> +		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
+> +				     "(expected 0x%016llx, found 0x%016llx)", \
+> +				     current_config->name, \
+> +				     pipe_config->name); \
+> +		ret =3D false; \
+> +	} \
+> +} while (0)
+> +
 
+[Severity: Low]
+Should PIPE_CONF_CHECK_LLX also be undefined in the #undef block at the
+end of intel_pipe_config_compare()?  The sibling PIPE_CONF_CHECK_LLI
+macro is undefined there, so leaving PIPE_CONF_CHECK_LLX defined leaks
+the function-local macro into the rest of intel_display.c.
 
+[ ... ]
+
+> @@ -5483,6 +5493,17 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+> =20
+>  	PIPE_CONF_CHECK_I(min_hblank);
+> =20
+> +	PIPE_CONF_CHECK_BOOL(dp_symbol_tg.enable);
+> +	if (pipe_config->dp_symbol_tg.enable) {
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.hactive);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.htotal);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.chunk_size);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[0]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[1]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[0]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[1]);
+> +	}
+
+[Severity: Low]
+Should this condition check both current_config->dp_symbol_tg.enable and
+pipe_config->dp_symbol_tg.enable?
+
+When intel_crtc_check_fastset() transitions from a non-symbol-TG mode to
+a symbol-TG mode, gating only on pipe_config runs all seven subfield
+checks against zeroed current_config fields and logs redundant mismatch
+messages, whereas the reverse transition only logs the enable mismatch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-vlk-64036-=
+dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D3
