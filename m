@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334B4606A320
-	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E631D606A689
+	for <intel-xe@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5HjBWyQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4YX2Iv6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF70D10FC83;
-	Thu, 24 Dec 2026 09:02:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A5A6B10FD68;
+	Thu, 24 Dec 2026 09:02:33 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44C7610FC0A;
- Thu, 24 Dec 2026 09:02:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E86D410FDC5;
+ Thu, 24 Dec 2026 09:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798102939; x=1829638939;
+ t=1798102946; x=1829638946;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=8UhEdlQBc4lHISrMJnp0Q6pCbs1OkntkrjyZ0uxjoZc=;
- b=K5HjBWyQ9JruEEjiTvQmzTNzkXfPl/cCmcT1zobmgiqQRK1DZbv8tVs6
- ALHQzlbepR2WfbC2oq5qFJWo3t9eF7onXOoALmUSuGZ5h5S/8tvaVluq9
- l157Cge7m7cU/ouGRAEAiE9SqpPXBi36SbcQG9EqdwtVSiCwpuQgg+9vL
- mm9GN4VpcE/22I4TbAXiMQ0nfZBrD7iKyw1zXVmZErbivpyavDOnGXVAa
- z826NVNmNSBAz/n4vj2Mm72Vrf/XI40j4dgBVGgnuuK/g/GOpD0n50VIg
- aUKkBRdpCisXydHIkKh/isRXuXrGt3W2gthTtQYtzp4M7mfM89gTF2xP+ Q==;
-X-CSE-ConnectionGUID: ibDN2L2oT32YErtuqvRpHg==
-X-CSE-MsgGUID: XHcm8UqRST+whJGh0gchwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354295"
+ bh=A7H09xCPGNZT+DfH5aO2DbyEZxdAT9lc/GymWxtUFQ0=;
+ b=d4YX2Iv6IshC4ezluhgQT5Bvfqr/qyuUoKtjOJWc+6IF0a+AcRGTBL8H
+ XAcUdbjbA2QuTSx8+JJZP7J14TZ9QGSIzHXh8DxIk5NDZuABc4bILbFNc
+ 2HIyHreNwjJGvpv/ILYkXyPDAFSayPQhGIsSQFZfI6c7JR2rr4xOmcEGt
+ EatWv9oGIdzLQVp8mi6MGHyzfokG1OFnXJD3SF5syoNWfJp9qGWNsfTqB
+ uGHwWZ3FzmhxMGhSb3KqhNuxKWCGsaqS0wzWAEvu3MRzJ7WyujNKJfnAC
+ iyil3CZZcwDfo5cRdgxAie2WvZMtzwz0Hh8/gRhKaH6YRb0ecmXzPt/q/ A==;
+X-CSE-ConnectionGUID: 3KeBIaT7QFigIBm9PbfmpQ==
+X-CSE-MsgGUID: n2fPZTyER5m104jP9MYcXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354314"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7354295"
+   d="scan'208";a="7354314"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 24 Dec 2026 01:02:19 -0800
-X-CSE-ConnectionGUID: UJaRnBAKRgubmwIvmDKR/Q==
-X-CSE-MsgGUID: 1+nc7FupTQajV2dziwhBTA==
+ 24 Dec 2026 01:02:26 -0800
+X-CSE-ConnectionGUID: ET78F7wRRKm2L59StTeGFA==
+X-CSE-MsgGUID: AjCxvPMJTJyD34NeRlkeFQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274765"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274815"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:17 -0800
+ by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:24 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 24 Dec 2026 14:26:54 +0530
-Subject: [PATCH v8 09/19] drm/i915/dp: Account for the symbol TG in the MST
- BW calculations
+Date: Thu, 24 Dec 2026 14:26:57 +0530
+Subject: [PATCH v8 12/19] drm/i915/dpll: Add a hook to query if a DPLL
+ state has SSC enabled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-9-c193173c6215@intel.com>
+Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-12-c193173c6215@intel.com>
 References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -73,194 +73,91 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With the symbol based timing generator the BW of an MST stream is also
-calculated from the effective bpp of the LL symbol timings, for the TU
-of the local link and for the PBN of the payload. Do this in the MST TU
-computation, rejecting the bpp candidates whose LL symbol timings don't
-fit the timing generator, and in the MST mode validation.
+Add an is_ssc_enabled() DPLL manager hook and
+intel_dpll_hw_state_ssc_enabled() to query if a DPLL state has SSC
+enabled, implemented for the xe3plpd DPLLs. This is needed to select the
+Data M/N of the DP symbol based timing generator matching the PLL used.
 
-Use the same SSC margin for the local link as for the payload, as the
-Data M/N has to fit with the SSC spread too.
+v8: Split from the Data M/N selection patch (Chaitanya)
 
-Use the crtc_clock and crtc_hdisplay for the DSC slice count of the link
-config search, to match the slice config the stream is finally computed
-with. Calculate the PBN in 64 bit, as the effective bpp can be large.
-
-v8: Use the crtc_clock/crtc_hdisplay for the DSC slice count of the
-    MST/UHBR link config search, matching the final slice config
-    (Sashiko)
-    Do the PBN multiplication in 64 bit (Sashiko)
-    Split from the SST BW calculation patch (Chaitanya)
-
-Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp_mst.c | 89 +++++++++++++++++++++++------
- 1 file changed, 72 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dpll_mgr.c | 27 +++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_dpll_mgr.h |  2 ++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-index c85b060a1dad767320974161c08a5f80737b4447..f40e2f3d1f6dd5061ef295c57cf40b0179ed73da 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-@@ -176,22 +176,61 @@ static int intel_dp_mst_max_dpt_bpp(const struct intel_crtc_state *crtc_state,
- 			 mul_u32_u32(adjusted_mode->crtc_clock, 1030000));
+diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+index b28fa4785c60a7b0edc38a2fce54653ee92080bd..91df89a321327a0c94d98f37d0ba32a88b92296d 100644
+--- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
++++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+@@ -120,6 +120,7 @@ struct intel_dpll_mgr {
+ 			      const struct intel_dpll_hw_state *dpll_hw_state);
+ 	bool (*compare_hw_state)(const struct intel_dpll_hw_state *a,
+ 				 const struct intel_dpll_hw_state *b);
++	bool (*is_ssc_enabled)(const struct intel_dpll_hw_state *dpll_hw_state);
+ };
+ 
+ static void
+@@ -4726,6 +4727,11 @@ static bool xe3plpd_compare_hw_state(const struct intel_dpll_hw_state *_a,
+ 	return intel_lt_phy_pll_compare_hw_state(a, b);
  }
  
--static int intel_dp_mst_bw_overhead(const struct intel_crtc_state *crtc_state,
--				    bool ssc, int dsc_slice_count, int bpp_x16)
-+static unsigned long intel_dp_mst_bw_overhead_flags(const struct intel_crtc_state *crtc_state,
-+						    bool ssc)
- {
--	const struct drm_display_mode *adjusted_mode =
--		&crtc_state->hw.adjusted_mode;
- 	unsigned long flags = DRM_DP_BW_OVERHEAD_MST;
- 
- 	flags |= ssc ? DRM_DP_BW_OVERHEAD_SSC_REF_CLK : 0;
- 	flags |= crtc_state->fec_enable ? DRM_DP_BW_OVERHEAD_FEC : 0;
- 
-+	return flags;
-+}
-+
-+static int intel_dp_mst_bw_overhead(const struct intel_crtc_state *crtc_state,
-+				    bool ssc, int dsc_slice_count, int bpp_x16)
++static bool xe3plpd_is_ssc_enabled(const struct intel_dpll_hw_state *dpll_hw_state)
 +{
-+	const struct drm_display_mode *adjusted_mode =
-+		&crtc_state->hw.adjusted_mode;
-+
- 	return intel_dp_link_bw_overhead(crtc_state->port_clock,
- 					 crtc_state->lane_count,
- 					 adjusted_mode->hdisplay,
- 					 dsc_slice_count,
- 					 bpp_x16,
--					 flags);
-+					 intel_dp_mst_bw_overhead_flags(crtc_state, ssc));
++	return dpll_hw_state->ltpll.ssc_enabled;
 +}
 +
-+/*
-+ * Get the bpp and the BW overhead to use for the BW calculations of a stream,
-+ * accounting for the symbol based timing generator, if that is used. Returns
-+ * -EINVAL if the stream doesn't fit the symbol based timing generator.
+ static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
+ 	.dpll_info = xe3plpd_plls,
+ 	.compute_dplls = xe3plpd_compute_dplls,
+@@ -4735,6 +4741,7 @@ static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
+ 	.update_ref_clks = icl_update_dpll_ref_clks,
+ 	.dump_hw_state = xe3plpd_dump_hw_state,
+ 	.compare_hw_state = xe3plpd_compare_hw_state,
++	.is_ssc_enabled = xe3plpd_is_ssc_enabled,
+ };
+ 
+ enum intel_dpll_id dg2_port_to_pll_id(enum port port)
+@@ -5107,6 +5114,26 @@ void intel_dpll_release(struct intel_atomic_state *state,
+ 	dpll_mgr->put_dplls(state, crtc);
+ }
+ 
++/**
++ * intel_dpll_hw_state_ssc_enabled - check if a DPLL state has SSC enabled
++ * @display: intel_display device
++ * @dpll_hw_state: the DPLL state to check
++ *
++ * Returns:
++ * True if the DPLL state is for a DPLL with spread spectrum clocking enabled,
++ * false otherwise, or if this isn't tracked for the platform's DPLLs.
 + */
-+static int intel_dp_mst_bw_params(struct intel_dp *intel_dp,
-+				  const struct intel_connector *connector,
-+				  const struct intel_crtc_state *crtc_state,
-+				  bool ssc, int dsc_slice_count, int link_bpp_x16,
-+				  int *bw_bpp_x16, int *bw_overhead)
++bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
++				     const struct intel_dpll_hw_state *dpll_hw_state)
 +{
-+	const struct drm_display_mode *adjusted_mode =
-+		&crtc_state->hw.adjusted_mode;
-+	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
++	const struct intel_dpll_mgr *dpll_mgr = display->dpll.mgr;
 +
-+	if (intel_dp_use_symbol_tg(connector, is_mst, intel_dp_is_uhbr(crtc_state)))
-+		return intel_dp_symbol_tg_bw_params(intel_dp,
-+						    adjusted_mode->crtc_hdisplay,
-+						    adjusted_mode->crtc_htotal,
-+						    link_bpp_x16, dsc_slice_count,
-+						    crtc_state->output_format,
-+						    intel_dp_is_uhbr(crtc_state),
-+						    intel_dp_mst_bw_overhead_flags(crtc_state, ssc),
-+						    bw_bpp_x16, bw_overhead);
++	if (drm_WARN_ON_ONCE(display->drm, !dpll_mgr || !dpll_mgr->is_ssc_enabled))
++		return false;
 +
-+	*bw_bpp_x16 = link_bpp_x16;
-+	*bw_overhead = intel_dp_mst_bw_overhead(crtc_state, ssc, dsc_slice_count,
-+						link_bpp_x16);
++	return dpll_mgr->is_ssc_enabled(dpll_hw_state);
++}
 +
-+	return 0;
- }
+ /**
+  * intel_dpll_update_active - update the active DPLL for a CRTC/encoder
+  * @state: atomic state
+diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
+index f4b84733a58c420491e29313cc1265a9ceaea2f8..6a1d7786f07ef41bdd9bd70f554632e6ceafb7ec 100644
+--- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
++++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
+@@ -463,6 +463,8 @@ void intel_dpll_update_ref_clks(struct intel_display *display);
+ void intel_dpll_readout_hw_state(struct intel_display *display);
+ void intel_dpll_sanitize_state(struct intel_display *display);
  
- static void intel_dp_mst_compute_m_n(const struct intel_crtc_state *crtc_state,
-@@ -221,7 +260,7 @@ static int intel_dp_mst_calc_pbn(int pixel_clock, int bpp_x16, int bw_overhead)
- 	 * TODO: Use drm_dp_calc_pbn_mode() instead, once it's converted
- 	 * to calculate PBN with the BW overhead passed to it.
- 	 */
--	return DIV_ROUND_UP(effective_data_rate * 64, 54 * 1000);
-+	return DIV_ROUND_UP_ULL(mul_u32_u32(effective_data_rate, 64), 54 * 1000);
- }
- 
- static int intel_dp_mst_dsc_get_slice_count(const struct intel_connector *connector,
-@@ -232,8 +271,8 @@ static int intel_dp_mst_dsc_get_slice_count(const struct intel_connector *connec
- 	int num_joined_pipes = intel_crtc_num_joined_pipes(crtc_state);
- 
- 	return intel_dp_dsc_get_slice_count(connector,
--					    adjusted_mode->clock,
--					    adjusted_mode->hdisplay,
-+					    adjusted_mode->crtc_clock,
-+					    adjusted_mode->crtc_hdisplay,
- 					    num_joined_pipes);
- }
- 
-@@ -325,8 +364,9 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 	drm_WARN_ON(display->drm, min_bpp_x16 % bpp_step_x16 || max_bpp_x16 % bpp_step_x16);
- 
- 	for (bpp_x16 = max_bpp_x16; bpp_x16 >= min_bpp_x16; bpp_x16 -= bpp_step_x16) {
--		int local_bw_overhead;
-+		int local_bw_overhead, local_bw_bpp_x16;
- 		int link_bpp_x16;
-+		int ret;
- 
- 		drm_dbg_kms(display->drm, "Trying bpp " FXP_Q4_FMT "\n", FXP_Q4_ARGS(bpp_x16));
- 
-@@ -340,21 +380,36 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 			intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
- 							    fxp_q4_to_int(bpp_x16));
- 
--		local_bw_overhead = intel_dp_mst_bw_overhead(crtc_state,
--							     false, dsc_slice_count, link_bpp_x16);
-+		/*
-+		 * With the symbol based timing generator the BW is calculated
-+		 * from the effective bpp of the LL symbol timings, and the
-+		 * candidate is rejected if these don't fit the timing generator.
-+		 */
-+		ret = intel_dp_mst_bw_params(intel_dp, connector, crtc_state, false,
-+					     dsc_slice_count, link_bpp_x16,
-+					     &local_bw_bpp_x16, &local_bw_overhead);
-+		if (ret) {
-+			drm_dbg_kms(display->drm,
-+				    "LL symbol timings don't fit with bpp " FXP_Q4_FMT "\n",
-+				    FXP_Q4_ARGS(bpp_x16));
-+			continue;
-+		}
- 
- 		intel_dp_mst_compute_m_n(crtc_state,
- 					 local_bw_overhead,
--					 link_bpp_x16,
-+					 local_bw_bpp_x16,
- 					 &crtc_state->dp_m_n);
- 
- 		if (is_mst) {
--			int remote_bw_overhead;
-+			int remote_bw_overhead, remote_bw_bpp_x16;
- 			int remote_tu;
- 			fixed20_12 pbn;
- 
--			remote_bw_overhead = intel_dp_mst_bw_overhead(crtc_state,
--								      true, dsc_slice_count, link_bpp_x16);
-+			ret = intel_dp_mst_bw_params(intel_dp, connector, crtc_state, true,
-+						     dsc_slice_count, link_bpp_x16,
-+						     &remote_bw_bpp_x16, &remote_bw_overhead);
-+			if (drm_WARN_ON(display->drm, ret))
-+				continue;
- 
- 			/*
- 			 * The TU size programmed to the HW determines which slots in
-@@ -371,7 +426,7 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 			 * enable SSC on the corresponding link.
- 			 */
- 			pbn.full = dfixed_const(intel_dp_mst_calc_pbn(adjusted_mode->crtc_clock,
--								      link_bpp_x16,
-+								      remote_bw_bpp_x16,
- 								      remote_bw_overhead));
- 			remote_tu = DIV_ROUND_UP(pbn.full, mst_state->pbn_div.full);
- 
-@@ -1617,7 +1672,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	if (ret)
- 		return ret;
- 
--	if (mode_rate > max_rate ||
-+	if (mode_rate < 0 || mode_rate > max_rate ||
- 	    drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
- 		*status = MODE_CLOCK_HIGH;
- 		return 0;
++bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
++				     const struct intel_dpll_hw_state *dpll_hw_state);
+ void intel_dpll_dump_hw_state(struct intel_display *display,
+ 			      struct drm_printer *p,
+ 			      const struct intel_dpll_hw_state *dpll_hw_state);
 
 -- 
 2.25.1
