@@ -2,53 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B86606A31A
-	for <intel-xe@archiver.kernel.org>; Sat, 26 Dec 2026 06:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F2E606A31A
+	for <intel-xe@archiver.kernel.org>; Sat, 26 Dec 2026 06:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IkSz7mBf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZhE7yAR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C4DE10E029;
-	Sat, 26 Dec 2026 06:25:31 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 05B2110E029
- for <intel-xe@lists.freedesktop.org>; Sat, 26 Dec 2026 06:25:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798266324; x=1829802324;
- h=from:to:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=1GDLtQ71rTy20uaLQm/9JsKwa6vDUXAkpyP4VzOcRvI=;
- b=IkSz7mBf4XDNh1v/ZPopqcnFa5rHcV8dZ+e/3epesL5bzwnYhM61Cdvc
- 7elOR67QFRPPujnaWsLvY/6/dbmJrusWXcxTkqZtouwdF1BDsbitFt4wO
- K2eD8+dsMXSBfYEUjzBw0eg+Zk+kdb2/4nrsDKLHrZMYqYCWr1FRPdhzk
- 0t8foj0SpEkZnPeRAQ1EsvBTgtz4VzULV3gQtgDVANyQy63GGKiDFNALa
- 7XZpLP/7wo0LqJtqr7aQWY6gKtOhPDURVPB5rYyxnFzxMwl17BAAMAWzq
- WFmDQX0W/esAFd1MexqO2vKLsN86zoiaRuOm2wnkxyZisoPBBJoazRTq8 w==;
-X-CSE-ConnectionGUID: 7B5z91wzTdSBGnCQ7rlgOA==
-X-CSE-MsgGUID: vcbfoNmwRM+FRjW+Sr8TBQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7322142"
-X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="7322142"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 25 Dec 2026 22:25:23 -0800
-X-CSE-ConnectionGUID: 4Z7huNajQsKLkOs0o8kirw==
-X-CSE-MsgGUID: 0yAyziJjStGTi1FM9x1IvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; d="scan'208";a="19702600"
-Received: from mpatelcz-desk2.igk.intel.com ([172.28.180.182])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 25 Dec 2026 22:25:21 -0800
-From: Arvind Yadav <arvind.yadav@intel.com>
-To: intel-xe@lists.freedesktop.org
-Subject: [PATCH v4] CI_ONLY: wedge support
-Date: Sat, 26 Dec 2026 07:24:53 +0100
-Message-ID: <20261226062501.963474-1-arvind.yadav@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8042D10E00A;
+	Sat, 26 Dec 2026 06:53:18 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6781910E00A
+ for <intel-xe@lists.freedesktop.org>; Sat, 26 Dec 2026 06:53:11 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id EDF1C43CBD;
+ Sat, 26 Dec 2026 06:53:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FD51F000DA;
+ Sat, 26 Dec 2026 06:53:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798267990;
+ bh=UQCbGv/BpuHqtOmzSvZVa0pw/N3pQjqEGX4qSIbPnSc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=UZhE7yARxQDuWz/LsEQfjB4FcezkYgVOqxyDV93IrR6FN0LS9kq3urkHoKl2w0/r6
+ rC1hngMsspAKHMUoCyCVipocfqnnQi5GIVN+ohHyPZ3AceGj1zUmc+wKpV+zaajzru
+ qaD2pAlkRx/qsIK2mqFuE3TWtNkeBLdK6NvIiwfuJ5QX3Y9wpw2pHHKN25hKXyleTn
+ V2WLymQmYibef4tbAm7ToPDNXenbA0MO6oVtv8XOgcPROCuuSchgTfi+wTy+HtVtyg
+ rpL1r7Mgc9efyRjscEz6618COb3Xza1okpLwyl7VsXM8nK1QWxjc2xsD5OXefUxqLn
+ FhqTwQqat6I6w==
+Message-ID: <sashiko-outbox-288706@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] CI_ONLY: wedge support
+To: "Arvind Yadav" <arvind.yadav@intel.com>, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261226062501.963474-1-arvind.yadav@intel.com>
+References: <20261226062501.963474-1-arvind.yadav@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=yes
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 06:53:10 +0000
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,1680 +47,602 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A permanently wedged device may still be accessed by pending work,
-background workers and existing VRAM CPU mappings. This can leave DMA,
-interrupt or MMIO activity running after userspace has been asked to
-recover the device.
+Thank you for your contribution! Sashiko AI review found 14 potential
+issues to consider:
+- [High] drm/xe: workers and PT/migration/inval paths bypass
+  xe_device_io_get()
+- [High] drm/xe: xe_svm_copy() blocks removal eviction and hangs
+  memunmap_pages()
+- [Medium] drm/xe: xe_ttm_access_memory() holds io_srcu across migration
+  fence waits
+- [Medium] drm/xe: full-barrier io_srcu and drm_dev_is_unplugged() add
+  hot-path smp_mb()
+- [Medium] drm/xe: io_srcu and hardirq-dirtied ufence_wq share a
+  cacheline in xe_device
+- [Medium] drm/xe: xe_bo_vm_dummy_page() drops VMA prefaulting under FLR
+  lock
+- [Medium] drm/xe: ggtt_node_remove() resumes suspended device during
+  wedge/AER
+- [Medium] drm/xe: io_srcu and drm_unplug_srcu held across PM resume and
+  fence wait
+- [Medium] drm/xe: forcewake MMIO leaks after permanent wedge and
+  non-fatal AER reset
+- [Medium] drm/xe: wedge_work() and xe_device_io_blocked() break
+  wedged_mode=3D2 debug
+- [Medium] drm/xe: system suspend/resume never pauses or flushes
+  xe->wedged.work
+- [Low] drm/xe: commit retains CI_ONLY subject and omits
+  userspace-visible changes
+- [Low] drm/xe: redundant drm_dev_is_unplugged() SRCU barriers on
+  pagefault path
+- [Low] drm/xe: do_compare() runs drm_dev_is_unplugged() SRCU barriers
+  per wakeup
+--
 
-Add a common device I/O gate based on the DRM SRCU domain. Hardware
-users enter the gate before checking the device state and leave it after
-their hardware access has finished. PCI error recovery and permanent
-wedge handling first publish the blocked state, signal pending GT fences
-and then drain existing readers. This closes the race between checking
-the device state and accessing hardware.
+commit 616a667ecfb97763fbd7e7501d612284d438e0d5
+Author: Arvind Yadav <arvind.yadav@intel.com>
 
-Keep recoverable PCI error handling separate from permanent wedging.
-AER uses a temporary reset state and returns -ECANCELED for cancelled
-GuC requests. A permanent wedge remains terminal and returns
--ENOTRECOVERABLE.
+> CI_ONLY: wedge support
+>
+> A permanently wedged device may still be accessed by pending work,
+> background workers and existing VRAM CPU mappings. This can leave DMA,
+> interrupt or MMIO activity running after userspace has been asked to
+> recover the device.
+>
+> Add a common device I/O gate based on the DRM SRCU domain. Hardware
+> users enter the gate before checking the device state and leave it after
+> their hardware access has finished. PCI error recovery and permanent
+> wedge handling first publish the blocked state, signal pending GT fences
+> and then drain existing readers. This closes the race between checking
+> the device state and accessing hardware.
+>
+> Keep recoverable PCI error handling separate from permanent wedging.
+> AER uses a temporary reset state and returns -ECANCELED for cancelled
+> GuC requests. A permanent wedge remains terminal and returns
+> -ENOTRECOVERABLE.
+>
+> AER recovery recreates the Xe device. Existing DRM file descriptors
+> remain attached to the unplugged instance and are not recovered.
+> Userspace must close them and reopen the recovered device. This series
+> does not add transparent reset recovery.
+>
+> Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
 
-AER recovery recreates the Xe device. Existing DRM file descriptors
-remain attached to the unplugged instance and are not recovered.
-Userspace must close them and reopen the recovered device. This series
-does not add transparent reset recovery.
+[Severity: Low]
+The subject still has the CI_ONLY placeholder instead of the drm/xe: prefix.
+The commit message also omits several userspace-visible behavioral changes:
+waking xe_wait_user_fence_ioctl() via ufence_wq so do_compare() returns
+-ECANCELED or -ENODEV immediately on wedge, AER, or unplug; returning -EIO
+or -ECANCELED from xe_bo_vm_access() and xe_ttm_access_memory() when I/O is
+blocked; and replacing ttm_bo_vm_dummy_page() with a per-BO wedged_dummy_pa=
+ge
+serialized by filemap_invalidate_lock() across FLR.
 
-Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
----
- drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c |  2 +-
- drivers/gpu/drm/xe/xe_bo.c               | 86 +++++++++++++++++++++---
- drivers/gpu/drm/xe/xe_bo.h               |  2 +-
- drivers/gpu/drm/xe/xe_bo_types.h         |  4 ++
- drivers/gpu/drm/xe/xe_cpu_bind.c         | 12 +++-
- drivers/gpu/drm/xe/xe_cpu_bind.h         |  3 +
- drivers/gpu/drm/xe/xe_device.c           | 30 ++++++++-
- drivers/gpu/drm/xe/xe_device.h           | 60 +++++++++++++++++
- drivers/gpu/drm/xe/xe_device_types.h     |  6 ++
- drivers/gpu/drm/xe/xe_force_wake.c       | 11 +++
- drivers/gpu/drm/xe/xe_ggtt.c             | 49 +++++++++-----
- drivers/gpu/drm/xe/xe_gt.c               | 18 ++++-
- drivers/gpu/drm/xe/xe_guc_ct.c           | 17 +++--
- drivers/gpu/drm/xe/xe_guc_submit.c       | 28 +++++---
- drivers/gpu/drm/xe/xe_guc_tlb_inval.c    | 30 ++++++---
- drivers/gpu/drm/xe/xe_hw_fence.c         |  3 +
- drivers/gpu/drm/xe/xe_pagefault.c        | 34 ++++++++++
- drivers/gpu/drm/xe/xe_pci.c              | 18 +++--
- drivers/gpu/drm/xe/xe_pci_error.c        | 44 +++++++-----
- drivers/gpu/drm/xe/xe_pm.c               | 11 +--
- drivers/gpu/drm/xe/xe_pt.c               |  1 +
- drivers/gpu/drm/xe/xe_svm.c              | 46 +++++++++++--
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c     |  5 ++
- drivers/gpu/drm/xe/xe_vm.c               | 17 +++--
- drivers/gpu/drm/xe/xe_wait_user_fence.c  | 11 ++-
- drivers/gpu/drm/xe/xe_wedge.c            | 78 +++++++++++++++++++--
- drivers/gpu/drm/xe/xe_wedge.h            | 10 ++-
- drivers/gpu/drm/xe/xe_wedge_types.h      | 23 +++++--
- 28 files changed, 543 insertions(+), 116 deletions(-)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c b/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c
-index 090b7dd88888..1733f06c132e 100644
---- a/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c
-+++ b/drivers/gpu/drm/xe/tests/xe_ggtt_kunit.c
-@@ -48,7 +48,7 @@ static struct xe_ggtt *ggtt_test_create(struct kunit *test, u64 full_size,
- 
- static void ggtt_test_remove_node(void *data)
- {
--	ggtt_node_remove(data);
-+	__ggtt_node_remove(data, false);
- }
- 
- /*
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index ac5dacdd51b2..3057d667cc9b 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -6,6 +6,7 @@
- #include "xe_bo.h"
- 
- #include <linux/dma-buf.h>
-+#include <linux/fs.h>
- #include <linux/nodemask.h>
- #include <linux/nospec.h>
- 
-@@ -2030,6 +2031,7 @@ static int xe_ttm_access_memory(struct ttm_buffer_object *ttm_bo,
- {
- 	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
- 	struct xe_device *xe = ttm_to_xe_device(ttm_bo->bdev);
-+	struct xe_device_io io;
- 	struct iosys_map vmap;
- 	struct xe_res_cursor cursor;
- 	struct xe_vram_region *vram;
-@@ -2042,6 +2044,10 @@ static int xe_ttm_access_memory(struct ttm_buffer_object *ttm_bo,
- 	if (!mem_type_is_vram(ttm_bo->resource->mem_type))
- 		return -EIO;
- 
-+	err = xe_device_io_get(xe, &io);
-+	if (err)
-+		return err == -ECANCELED && xe_wedged_permanent(xe) ? -EIO : err;
-+
- 	if (!xe_bo_is_visible_vram(bo) || len >= SZ_16K) {
- 		struct xe_migrate *migrate =
- 			mem_type_to_migrate(xe, ttm_bo->resource->mem_type);
-@@ -2074,6 +2080,7 @@ static int xe_ttm_access_memory(struct ttm_buffer_object *ttm_bo,
- 	} while (bytes_left);
- 
- out:
-+	xe_device_io_put(&io);
- 	return err ?: len;
- }
- 
-@@ -2128,6 +2135,9 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
- 		list_del(&bo->vram_userfault_link);
- 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
- 
-+	if (bo->wedged_dummy_page)
-+		__free_page(bo->wedged_dummy_page);
-+
- 	kfree(bo);
- }
- 
-@@ -2201,6 +2211,10 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
- 	struct ttm_buffer_object *tbo = &bo->ttm;
- 	int err = 0;
- 
-+	/* The fault may have slept on the BO reservation. */
-+	if (xe_wedged(xe_bo_device(bo)))
-+		return -EAGAIN;
-+
- 	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
- 		err = xe_bo_wait_usage_kernel(bo, ctx);
- 		if (!err)
-@@ -2216,8 +2230,13 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
- /* Call into TTM to populate PTEs, and register bo for PTE removal on runtime suspend. */
- static vm_fault_t __xe_bo_cpu_fault(struct vm_fault *vmf, struct xe_device *xe, struct xe_bo *bo)
- {
-+	struct xe_device_io io;
- 	vm_fault_t ret;
- 
-+	/* xe_bo_cpu_fault() holds the DRM reader across the wait. */
-+	if (xe_wedged(xe) || xe_device_io_lock(xe, &io))
-+		return VM_FAULT_NOPAGE;
-+
- 	trace_xe_bo_cpu_fault(bo);
- 
- 	ret = ttm_bo_vm_fault_reserved(vmf, vmf->vma->vm_page_prot,
-@@ -2237,6 +2256,7 @@ static vm_fault_t __xe_bo_cpu_fault(struct vm_fault *vmf, struct xe_device *xe,
- 		mutex_unlock(&xe->mem_access.vram_userfault.lock);
- 	}
- 
-+	xe_device_io_unlock(&io);
- 	return ret;
- }
- 
-@@ -2323,6 +2343,26 @@ static vm_fault_t xe_bo_cpu_fault_fastpath(struct vm_fault *vmf, struct xe_devic
- 	return ret;
- }
- 
-+static vm_fault_t xe_bo_vm_dummy_page(struct vm_fault *vmf, struct xe_bo *bo)
-+{
-+	struct page *page = READ_ONCE(bo->wedged_dummy_page);
-+
-+	if (!page) {
-+		struct page *new = alloc_page(GFP_KERNEL | __GFP_ZERO);
-+
-+		if (new && cmpxchg(&bo->wedged_dummy_page, NULL, new))
-+			__free_page(new);
-+
-+		/* Another fault may have installed the page even if allocation failed. */
-+		page = READ_ONCE(bo->wedged_dummy_page);
-+		if (!page)
-+			return VM_FAULT_OOM;
-+	}
-+
-+	/* All offsets of this BO alias the same page until the PTEs are zapped. */
-+	return vmf_insert_pfn(vmf->vma, vmf->address, page_to_pfn(page));
-+}
-+
- static vm_fault_t xe_bo_cpu_fault(struct vm_fault *vmf)
- {
- 	struct ttm_buffer_object *tbo = vmf->vma->vm_private_data;
-@@ -2337,8 +2377,25 @@ static vm_fault_t xe_bo_cpu_fault(struct vm_fault *vmf)
- 	int err = 0;
- 	int idx;
- 
--	if (xe_wedged(xe) || !drm_dev_enter(&xe->drm, &idx))
--		return ttm_bo_vm_dummy_page(vmf, vmf->vma->vm_page_prot);
-+	if (xe_wedged(xe)) {
-+		struct address_space *mapping = ddev->anon_inode->i_mapping;
-+
-+		/* Only FLR brings the same device back. */
-+		if (xe_device_io_blocked(xe))
-+			return xe_bo_vm_dummy_page(vmf, bo);
-+
-+		/* Serialize temporary dummy PTEs with xe_pci_reset_done(). */
-+		filemap_invalidate_lock_shared(mapping);
-+		if (xe_wedged(xe)) {
-+			ret = xe_bo_vm_dummy_page(vmf, bo);
-+			filemap_invalidate_unlock_shared(mapping);
-+			return ret;
-+		}
-+		filemap_invalidate_unlock_shared(mapping);
-+	}
-+
-+	if (!drm_dev_enter(&xe->drm, &idx))
-+		return xe_bo_vm_dummy_page(vmf, bo);
- 
- 	ret = xe_bo_cpu_fault_fastpath(vmf, xe, bo, needs_rpm);
- 	if (ret != VM_FAULT_RETRY)
-@@ -2444,8 +2501,15 @@ static int xe_bo_vm_access(struct vm_area_struct *vma, unsigned long addr,
- 	if (!drm_dev_enter(&xe->drm, &idx))
- 		return -ENODEV;
- 
--	scoped_guard(xe_pm_runtime, xe)
-+	/* TTM may sleep on the BO reservation before xe_ttm_access_memory(). */
-+	if (xe_device_io_blocked(xe)) {
-+		ret = xe_wedged_permanent(xe) ? -EIO : -ECANCELED;
-+	} else if (xe_pm_runtime_resume_and_get(xe)) {
- 		ret = ttm_bo_vm_access(vma, addr, buf, len, write);
-+		xe_pm_runtime_put(xe);
-+	} else {
-+		ret = -EIO;
-+	}
- 
- 	drm_dev_exit(idx);
- 	return ret;
-@@ -2639,6 +2703,7 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
- 			return bo;
- 	}
- 
-+	bo->wedged_dummy_page = NULL;
- 	bo->ccs_cleared = false;
- 	bo->tile = tile;
- 	bo->flags = flags;
-@@ -4452,14 +4517,17 @@ int xe_bo_dumb_create(struct drm_file *file_priv,
- 	return err;
- }
- 
--void xe_bo_runtime_pm_release_mmap_offset(struct xe_bo *bo)
-+void xe_bo_revoke_vram_mmaps(struct xe_device *xe)
- {
--	struct ttm_buffer_object *tbo = &bo->ttm;
--	struct ttm_device *bdev = tbo->bdev;
--
--	drm_vma_node_unmap(&tbo->base.vma_node, bdev->dev_mapping);
-+	struct xe_bo *bo, *next;
- 
--	list_del_init(&bo->vram_userfault_link);
-+	/* BO moves and destruction remove entries under the same lock. */
-+	guard(mutex)(&xe->mem_access.vram_userfault.lock);
-+	list_for_each_entry_safe(bo, next, &xe->mem_access.vram_userfault.list,
-+				 vram_userfault_link) {
-+		drm_vma_node_unmap(&bo->ttm.base.vma_node, bo->ttm.bdev->dev_mapping);
-+		list_del_init(&bo->vram_userfault_link);
-+	}
- }
- 
- #if IS_ENABLED(CONFIG_DEBUG_FS)
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 05144fa9d8b3..a7eab673cdc5 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -460,7 +460,7 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
- 			struct drm_file *file);
- int xe_gem_mmap_offset_ioctl(struct drm_device *dev, void *data,
- 			     struct drm_file *file);
--void xe_bo_runtime_pm_release_mmap_offset(struct xe_bo *bo);
-+void xe_bo_revoke_vram_mmaps(struct xe_device *xe);
- 
- int xe_bo_dumb_create(struct drm_file *file_priv,
- 		      struct drm_device *dev,
-diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
-index be0ff038d446..0323d1878a2a 100644
---- a/drivers/gpu/drm/xe/xe_bo_types.h
-+++ b/drivers/gpu/drm/xe/xe_bo_types.h
-@@ -21,6 +21,7 @@ struct xe_device;
- struct xe_mem_pool_node;
- struct xe_vm;
- struct xe_exec_queue;
-+struct page;
- 
- #define XE_BO_MAX_PLACEMENTS	3
- 
-@@ -133,6 +134,9 @@ struct xe_bo {
- 	/** @vram_userfault_link: Link into @mem_access.vram_userfault.list */
- 	struct list_head vram_userfault_link;
- 
-+	/** @wedged_dummy_page: Zeroed page used for faults after device wedge */
-+	struct page *wedged_dummy_page;
-+
- 	/**
- 	 * @min_align: minimum alignment needed for this BO if different
- 	 * from default
-diff --git a/drivers/gpu/drm/xe/xe_cpu_bind.c b/drivers/gpu/drm/xe/xe_cpu_bind.c
-index d8b526751156..45e682b79e7c 100644
---- a/drivers/gpu/drm/xe/xe_cpu_bind.c
-+++ b/drivers/gpu/drm/xe/xe_cpu_bind.c
-@@ -7,7 +7,7 @@
- #include <linux/mutex.h>
- 
- #include "xe_cpu_bind.h"
--#include "xe_device_types.h"
-+#include "xe_device.h"
- #include "xe_exec_queue.h"
- #include "xe_pt.h"
- #include "xe_sched_job.h"
-@@ -143,6 +143,7 @@ xe_cpu_bind_update_pgtables_no_job(struct xe_cpu_bind *cpu_bind,
- {
- 	const struct xe_cpu_bind_pt_update_ops *ops = pt_update->ops;
- 	struct xe_vm *vm = pt_update->vops->vm;
-+	struct xe_device_io io;
- 	struct xe_tile *tile;
- 	int err, id;
- 
-@@ -153,6 +154,14 @@ xe_cpu_bind_update_pgtables_no_job(struct xe_cpu_bind *cpu_bind,
- 			return ERR_PTR(err);
- 	}
- 
-+	/* Keep the notifier lock wait outside the I/O reader. */
-+	err = xe_device_io_get(vm->xe, &io);
-+	if (err) {
-+		if (ops->abort_commit)
-+			ops->abort_commit(vm);
-+		return ERR_PTR(err);
-+	}
-+
- 	for_each_tile(tile, vm->xe, id) {
- 		struct xe_vm_pgtable_update_ops *pt_update_ops =
- 			&pt_update->vops->pt_update_ops[tile->id];
-@@ -165,6 +174,7 @@ xe_cpu_bind_update_pgtables_no_job(struct xe_cpu_bind *cpu_bind,
- 						    pt_update_ops->pt_job_ops->current_op,
- 						    false);
- 	}
-+	xe_device_io_put(&io);
- 
- 	return dma_fence_get_stub();
- }
-diff --git a/drivers/gpu/drm/xe/xe_cpu_bind.h b/drivers/gpu/drm/xe/xe_cpu_bind.h
-index 4652935d213d..6dbb0046a5f3 100644
---- a/drivers/gpu/drm/xe/xe_cpu_bind.h
-+++ b/drivers/gpu/drm/xe/xe_cpu_bind.h
-@@ -58,6 +58,9 @@ struct xe_cpu_bind_pt_update_ops {
- 	 * Return: 0 on success, negative error code on error.
- 	 */
- 	int (*pre_commit)(struct xe_cpu_bind_pt_update *pt_update);
-+
-+	/** @abort_commit: Undo a successful pre_commit if I/O is blocked. */
-+	void (*abort_commit)(struct xe_vm *vm);
- };
- 
- /**
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index d1a6ed2d1500..4ce9da2ba4e1 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -238,13 +238,18 @@ static const struct drm_ioctl_desc xe_ioctls[] = {
- 			  DRM_RENDER_ALLOW),
- };
- 
-+void xe_device_io_drain(struct xe_device *xe)
-+{
-+	synchronize_srcu(&xe->io_srcu);
-+}
-+
- static long xe_drm_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- {
- 	struct drm_file *file_priv = file->private_data;
- 	struct xe_device *xe = to_xe_device(file_priv->minor->dev);
- 	long ret;
- 
--	if (xe_wedged(xe))
-+	if (xe_wedged(xe) || xe_device_io_blocked(xe))
- 		return -ECANCELED;
- 
- 	ACQUIRE(xe_pm_runtime_ioctl, pm)(xe);
-@@ -262,7 +267,7 @@ static long xe_drm_compat_ioctl(struct file *file, unsigned int cmd, unsigned lo
- 	struct xe_device *xe = to_xe_device(file_priv->minor->dev);
- 	long ret;
- 
--	if (xe_wedged(xe))
-+	if (xe_wedged(xe) || xe_device_io_blocked(xe))
- 		return -ECANCELED;
- 
- 	ACQUIRE(xe_pm_runtime_ioctl, pm)(xe);
-@@ -463,6 +468,11 @@ static void xe_device_parse_modparam(struct xe_device *xe)
- 		xe->info.num_pf_work = XE_PAGEFAULT_WORK_MAX;
- }
- 
-+static void xe_device_io_fini(struct drm_device *drm, void *arg)
-+{
-+	cleanup_srcu_struct(&to_xe_device(drm)->io_srcu);
-+}
-+
- /**
-  * xe_device_init_early() - Initialize a new &xe_device instance
-  * @xe: the &xe_device to initialize
-@@ -473,6 +483,15 @@ int xe_device_init_early(struct xe_device *xe)
- {
- 	int err;
- 
-+	/* Keep the I/O domain alive through workqueue and TTM teardown. */
-+	err = init_srcu_struct(&xe->io_srcu);
-+	if (err)
-+		return err;
-+
-+	err = drmm_add_action_or_reset(&xe->drm, xe_device_io_fini, NULL);
-+	if (err)
-+		return err;
-+
- 	err = ttm_device_init(&xe->ttm, &xe_ttm_funcs, xe->drm.dev,
- 			      xe->drm.anon_inode->i_mapping,
- 			      xe->drm.vma_offset_manager,
-@@ -1139,6 +1158,7 @@ int xe_device_probe(struct xe_device *xe)
- 	xe_vsec_remove(xe);
- err_unregister_drm:
- 	drm_dev_unplug(&xe->drm);
-+	wake_up_all(&xe->ufence_wq);
- 	xe_device_force_wake_stop(xe);
- 
- 	return err;
-@@ -1152,9 +1172,12 @@ void xe_device_remove(struct xe_device *xe)
- 	xe_vsec_remove(xe);
- 
- 	drm_dev_unplug(&xe->drm);
-+	wake_up_all(&xe->ufence_wq);
- 	xe_device_force_wake_stop(xe);
- 
-+	WRITE_ONCE(xe->usm.evict_task, current);
- 	xe_bo_pci_dev_remove_all(xe);
-+	WRITE_ONCE(xe->usm.evict_task, NULL);
- }
- 
- void xe_device_shutdown(struct xe_device *xe)
-@@ -1164,6 +1187,9 @@ void xe_device_shutdown(struct xe_device *xe)
- 
- 	drm_dbg(&xe->drm, "Shutting down device\n");
- 
-+	if (!xe_survivability_mode_is_boot_enabled(xe))
-+		xe_wedge_stop(xe);
-+
- 	xe_hwmon_unregister(xe);
- 
- 	xe_display_shutdown(xe);
-diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
-index 6b1e48369bdd..4fc3305120bd 100644
---- a/drivers/gpu/drm/xe/xe_device.h
-+++ b/drivers/gpu/drm/xe/xe_device.h
-@@ -6,11 +6,13 @@
- #ifndef _XE_DEVICE_H_
- #define _XE_DEVICE_H_
- 
-+#include <drm/drm_drv.h>
- #include <drm/drm_util.h>
- 
- #include "xe_device_types.h"
- #include "xe_gt_types.h"
- #include "xe_sriov.h"
-+#include "xe_wedge.h"
- 
- struct xe_vm;
- 
-@@ -205,6 +207,64 @@ static inline void xe_device_clear_in_reset(struct xe_device *xe)
- 	atomic_set(&xe->in_reset, 0);
- }
- 
-+struct xe_device_io {
-+	struct srcu_struct *srcu;
-+	int drm_idx;
-+	int xe_idx;
-+};
-+
-+static inline void xe_device_io_unlock(struct xe_device_io *io)
-+{
-+	srcu_read_unlock(io->srcu, io->xe_idx);
-+}
-+
-+/* The caller must hold a DRM reader or own device removal. */
-+static inline int xe_device_io_lock(struct xe_device *xe, struct xe_device_io *io)
-+{
-+	io->srcu = &xe->io_srcu;
-+	io->xe_idx = srcu_read_lock(io->srcu);
-+	if (xe_device_io_blocked(xe)) {
-+		xe_device_io_unlock(io);
-+		return -ECANCELED;
-+	}
-+
-+	return 0;
-+}
-+
-+static inline void xe_device_io_put(struct xe_device_io *io)
-+{
-+	xe_device_io_unlock(io);
-+	drm_dev_exit(io->drm_idx);
-+}
-+
-+/**
-+ * xe_device_io_get - Enter a device access critical section
-+ * @xe: Xe device
-+ * @io: Reader state to pass to xe_device_io_put() on success
-+ *
-+ * DRM protects against unplug. AER and permanent wedge isolation only
-+ * wait for this device's I/O readers. Check the state after entering both.
-+ * Keep userspace copies and waits for external fences outside this scope.
-+ *
-+ * Return: 0 on success, -ENODEV after unplug, or -ECANCELED when
-+ * device I/O is blocked.
-+ */
-+static inline int xe_device_io_get(struct xe_device *xe, struct xe_device_io *io)
-+{
-+	int err;
-+
-+	if (!drm_dev_enter(&xe->drm, &io->drm_idx))
-+		return -ENODEV;
-+
-+	err = xe_device_io_lock(xe, io);
-+	if (err)
-+		drm_dev_exit(io->drm_idx);
-+
-+	return err;
-+}
-+
-+void xe_device_io_drain(struct xe_device *xe);
-+
- u32 xe_device_ccs_bytes(struct xe_device *xe, u64 size);
- 
- void xe_device_snapshot_print(struct xe_device *xe, struct drm_printer *p);
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 774bca3e6889..57a325740482 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -7,6 +7,7 @@
- #define _XE_DEVICE_TYPES_H_
- 
- #include <linux/pci.h>
-+#include <linux/srcu.h>
- #include <linux/workqueue.h>
- 
- #include <drm/drm_device.h>
-@@ -349,6 +350,8 @@ struct xe_device {
- 		struct xe_pagefault_work pf_workers[XE_PAGEFAULT_WORK_MAX];
- 		/** @usm.pf_queue: Page fault queue */
- 		struct xe_pagefault_queue pf_queue;
-+		/** @usm.evict_task: Task returning SVM pages to RAM during removal */
-+		struct task_struct *evict_task;
- #if IS_ENABLED(CONFIG_DRM_XE_PAGEMAP)
- 		/** @usm.dpagemap_shrinker: Shrinker for unused pagemaps */
- 		struct drm_pagemap_shrinker *dpagemap_shrinker;
-@@ -377,6 +380,9 @@ struct xe_device {
- 		} late;
- 	} pinned;
- 
-+	/** @io_srcu: I/O readers drained by AER and permanent wedge isolation. */
-+	struct srcu_struct io_srcu;
-+
- 	/** @ufence_wq: user fence wait queue */
- 	wait_queue_head_t ufence_wq;
- 
-diff --git a/drivers/gpu/drm/xe/xe_force_wake.c b/drivers/gpu/drm/xe/xe_force_wake.c
-index 893d73ba834d..b4655e57fc85 100644
---- a/drivers/gpu/drm/xe/xe_force_wake.c
-+++ b/drivers/gpu/drm/xe/xe_force_wake.c
-@@ -7,6 +7,7 @@
- 
- #include <drm/drm_util.h>
- #include <linux/device.h>
-+#include <linux/pci.h>
- #include <linux/pm_runtime.h>
- #include <linux/workqueue.h>
- 
-@@ -262,11 +263,21 @@ static unsigned int xe_force_wake_sleep_locked(struct xe_force_wake *fw,
- 					       unsigned int mask)
- {
- 	struct xe_gt *gt = fw->gt;
-+	struct device *dev = gt_to_xe(gt)->drm.dev;
- 	struct xe_force_wake_domain *domain;
- 	unsigned int tmp, ack_fail = 0;
- 
- 	lockdep_assert_held(&fw->lock);
- 
-+	/*
-+	 * A frozen PCI channel cannot acknowledge sleep requests. Drop
-+	 * the unreferenced domains without touching the registers.
-+	 */
-+	if (dev_is_pci(dev) && pci_channel_offline(to_pci_dev(dev))) {
-+		fw->awake_domains &= ~mask;
-+		return 0;
-+	}
-+
- 	for_each_fw_domain_masked(domain, mask, fw, tmp)
- 		domain_sleep(gt, domain);
- 
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-index 065247ed358b..3f5ce3b0e5da 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.c
-+++ b/drivers/gpu/drm/xe/xe_ggtt.c
-@@ -21,6 +21,7 @@
- #include "regs/xe_regs.h"
- #include "xe_assert.h"
- #include "xe_bo.h"
-+#include "xe_device.h"
- #include "xe_gt.h"
- #include "xe_gt_printk.h"
- #include "xe_gt_types.h"
-@@ -648,11 +649,11 @@ static u64 ggtt_get_low_4m_pte(struct xe_ggtt *ggtt, u64 addr)
- }
- 
- /*
-- * Return the low-4MB PTEs of the VF chunks in [start, start + size) to the PF
-- * dummy page. Chunks not assigned to a VF are left alone, so releasing a PF
-- * node does not touch the low 4MB.
-+ * Drop VF ownership even if the hardware is unavailable. GGTT resume
-+ * uses vf_chunks to decide which PF dummy PTEs to restore.
-  */
--static void ggtt_release_low_4m_locked(struct xe_ggtt *ggtt, u64 start, u64 size)
-+static void ggtt_release_low_4m_locked(struct xe_ggtt *ggtt, u64 start, u64 size,
-+				       bool clear_hw)
- {
- 	u64 va;
- 
-@@ -660,7 +661,7 @@ static void ggtt_release_low_4m_locked(struct xe_ggtt *ggtt, u64 start, u64 size
- 	xe_tile_assert(ggtt->tile, ggtt->low_4m_pte);
- 
- 	for (va = ALIGN_DOWN(start, SZ_4M); va < start + size; va += SZ_4M)
--		if (__test_and_clear_bit(va / SZ_4M, ggtt->vf_chunks))
-+		if (__test_and_clear_bit(va / SZ_4M, ggtt->vf_chunks) && clear_hw)
- 			ggtt_set_low_4m_pte(ggtt, va >> 10, ggtt->low_4m_pte);
- }
- 
-@@ -881,20 +882,18 @@ static void ggtt_node_fini(struct xe_ggtt_node *node)
- 	kfree(node);
- }
- 
--static void ggtt_node_remove(struct xe_ggtt_node *node)
-+static void __ggtt_node_remove(struct xe_ggtt_node *node, bool clear_hw)
- {
- 	struct xe_ggtt *ggtt = node->ggtt;
- 	bool bound;
- 
- 	mutex_lock(&ggtt->lock);
--	bound = ggtt->flags & XE_GGTT_FLAGS_ONLINE;
--	if (bound) {
-+	bound = clear_hw && (ggtt->flags & XE_GGTT_FLAGS_ONLINE);
-+	if (bound)
- 		xe_ggtt_clear(ggtt, xe_ggtt_node_addr(node), xe_ggtt_node_size(node));
--		/* Return a released VF range's low-4MB PTEs to the PF dummy page */
--		if (IS_SRIOV_PF(tile_to_xe(ggtt->tile)) && ggtt->low_4m_pte)
--			ggtt_release_low_4m_locked(ggtt, xe_ggtt_node_addr(node),
--						   xe_ggtt_node_size(node));
--	}
-+	if (IS_SRIOV_PF(tile_to_xe(ggtt->tile)) && ggtt->low_4m_pte)
-+		ggtt_release_low_4m_locked(ggtt, xe_ggtt_node_addr(node),
-+					   xe_ggtt_node_size(node), bound);
- 	drm_mm_remove_node(&node->base);
- 	node->base.size = 0;
- 	if (bound && node->invalidate_on_remove) {
-@@ -907,14 +906,30 @@ static void ggtt_node_remove(struct xe_ggtt_node *node)
- 	ggtt_node_fini(node);
- }
- 
-+static void ggtt_node_remove(struct xe_ggtt_node *node, bool resume)
-+{
-+	struct xe_device *xe = tile_to_xe(node->ggtt->tile);
-+	struct xe_device_io io;
-+	bool active;
-+
-+	if (xe_device_io_get(xe, &io)) {
-+		__ggtt_node_remove(node, false);
-+		return;
-+	}
-+
-+	active = !resume || xe_pm_runtime_resume_and_get(xe);
-+	__ggtt_node_remove(node, active);
-+	if (resume && active)
-+		xe_pm_runtime_put(xe);
-+	xe_device_io_put(&io);
-+}
-+
- static void ggtt_node_remove_work_func(struct work_struct *work)
- {
- 	struct xe_ggtt_node *node = container_of(work, typeof(*node),
- 						 delayed_removal_work);
--	struct xe_device *xe = tile_to_xe(node->ggtt->tile);
- 
--	guard(xe_pm_runtime)(xe);
--	ggtt_node_remove(node);
-+	ggtt_node_remove(node, true);
- }
- 
- /**
-@@ -936,7 +951,7 @@ void xe_ggtt_node_remove(struct xe_ggtt_node *node, bool invalidate)
- 	node->invalidate_on_remove = invalidate;
- 
- 	if (xe_pm_runtime_get_if_active(xe)) {
--		ggtt_node_remove(node);
-+		ggtt_node_remove(node, false);
- 		xe_pm_runtime_put(xe);
- 	} else {
- 		queue_work(ggtt->wq, &node->delayed_removal_work);
-diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
-index d52a4a330661..4e11923b5155 100644
---- a/drivers/gpu/drm/xe/xe_gt.c
-+++ b/drivers/gpu/drm/xe/xe_gt.c
-@@ -706,14 +706,18 @@ static int gt_init_with_all_forcewake(struct xe_gt *gt)
- static void xe_gt_fini(void *arg)
- {
- 	struct xe_gt *gt = arg;
--	int i;
- 
- 	gt_worker_disable(gt);
-+	xe_gt_disable_host_l2_vram(gt);
-+}
-+
-+static void xe_gt_fence_fini(struct drm_device *drm, void *arg)
-+{
-+	struct xe_gt *gt = arg;
-+	int i;
- 
- 	for (i = 0; i < XE_ENGINE_CLASS_MAX; ++i)
- 		xe_hw_fence_irq_finish(&gt->fence_irq[i]);
--
--	xe_gt_disable_host_l2_vram(gt);
- }
- 
- int xe_gt_init(struct xe_gt *gt)
-@@ -730,6 +734,14 @@ int xe_gt_init(struct xe_gt *gt)
- 	if (err)
- 		return err;
- 
-+	/*
-+	 * A GuC queue can still signal fences after unbind. It holds a
-+	 * DRM device reference until its scheduler has been torn down.
-+	 */
-+	err = drmm_add_action_or_reset(&gt_to_xe(gt)->drm, xe_gt_fence_fini, gt);
-+	if (err)
-+		return err;
-+
- 	err = xe_gt_sysfs_init(gt);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_ct.c
-index 121955ac4abf..c8ad5fb96bdc 100644
---- a/drivers/gpu/drm/xe/xe_guc_ct.c
-+++ b/drivers/gpu/drm/xe/xe_guc_ct.c
-@@ -1162,8 +1162,8 @@ static int __guc_ct_send_locked(struct xe_guc_ct *ct, const u32 *action,
- 	xe_gt_assert(gt, g2h_len || !num_g2h);
- 	lockdep_assert_held(&ct->lock);
- 
--	if (xe_wedged_permanent(ct_to_xe(ct))) {
--		ret = -ENOTRECOVERABLE;
-+	if (xe_device_io_blocked(ct_to_xe(ct))) {
-+		ret = xe_wedged_permanent(ct_to_xe(ct)) ? -ENOTRECOVERABLE : -ECANCELED;
- 		goto out;
- 	}
- 
-@@ -1283,7 +1283,7 @@ static bool guc_ct_send_wait_for_retry(struct xe_guc_ct *ct, u32 len,
- 
- 		ret = dequeue_one_g2h(ct);
- 		if (ret < 0) {
--			if (ret != -ECANCELED)
-+			if (ret != -ECANCELED && ret != -ENOTRECOVERABLE)
- 				xe_gt_err(ct_to_gt(ct), "CTB receive failed (%pe)\n",
- 					  ERR_PTR(ret));
- 			return false;
-@@ -1320,6 +1320,10 @@ static int guc_ct_send_locked(struct xe_guc_ct *ct, const u32 *action, u32 len,
- 	return ret;
- 
- broken:
-+	/* A stopped device cannot return credits. */
-+	if (xe_device_io_blocked(ct_to_xe(ct)))
-+		return xe_wedged_permanent(ct_to_xe(ct)) ? -ENOTRECOVERABLE : -ECANCELED;
-+
- 	xe_log_err(gt, GUC, -EDEADLK, "CT: No forward progress on H2G\n");
- 	CT_DEAD(ct, &ct->ctbs.h2g, DEADLOCK);
- 
-@@ -1457,6 +1461,9 @@ void xe_guc_ct_send_flush(struct xe_guc_ct *ct)
- 
- 	lockdep_assert_held(&ct->lock);
- 
-+	if (xe_device_io_blocked(xe) || !xe_guc_ct_enabled(ct))
-+		return;
-+
- 	xe_device_wmb(xe);
- 	desc_write(xe, h2g, tail, h2g->info.tail);
- 	xe_guc_notify(ct_to_guc(ct));
-@@ -1940,8 +1947,8 @@ static int g2h_read(struct xe_guc_ct *ct, u32 *msg, bool fast_path)
- 	lockdep_assert_held(&ct->fast_lock);
- 
- 	/* Keep in sync with g2h_err_is_fatal() */
--	if (xe_wedged_permanent(xe))
--		return -ENOTRECOVERABLE;
-+	if (xe_device_io_blocked(xe))
-+		return xe_wedged_permanent(xe) ? -ENOTRECOVERABLE : -ECANCELED;
- 
- 	if (ct->state == XE_GUC_CT_STATE_DISABLED)
- 		return -ENODEV;
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 7ffeb9a5f1d9..e177402474b1 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -1317,14 +1317,22 @@ guc_exec_queue_run_job(struct drm_sched_job *drm_job)
- 	trace_xe_sched_job_run(job);
- 
- 	if (is_pt_job(job)) {
-+		struct xe_device *xe = guc_to_xe(guc);
-+		struct xe_device_io io;
-+		int err;
-+
- 		xe_gt_assert(guc_to_gt(guc), !exec_queue_registered(q));
- 
--		run_pt_job(guc_to_xe(guc), job,
--			   killed_or_banned_or_wedged_or_error);
--		put_pt_job(guc_to_xe(guc), job);
-+		/* The caller may have stopped waiting for this bind. */
-+		err = xe_device_io_get(xe, &io);
-+		if (!err) {
-+			run_pt_job(xe, job, killed_or_banned_or_wedged_or_error);
-+			xe_device_io_put(&io);
-+		}
-+		put_pt_job(xe, job);
- 		dma_fence_put(job->fence);	/* Drop ref from xe_sched_job_arm */
- 
--		return NULL;
-+		return err ? ERR_PTR(err) : NULL;
- 	} else if (!killed_or_banned_or_wedged_or_error) {
- 		if (xe_exec_queue_is_multi_queue_secondary(q)) {
- 			struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
-@@ -1627,15 +1635,18 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
- 	 * list so job can be freed and kick scheduler ensuring free job is not
- 	 * lost.
- 	 */
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &job->fence->flags) ||
--	    vf_recovery(guc))
-+	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &job->fence->flags))
- 		return DRM_GPU_SCHED_STAT_NO_HANG;
- 
-+	/* Unplug can cancel VF recovery before it clears the pending flag. */
- 	if (!drm_dev_enter(&xe->drm, &idx)) {
- 		xe_sched_job_set_error(job, -ENODEV);
- 		return DRM_GPU_SCHED_STAT_NO_HANG;
- 	}
- 
-+	if (vf_recovery(guc))
-+		goto handle_vf_resume;
-+
- 	/* Kill the run_job entry point */
- 	if (xe_exec_queue_is_multi_queue(q))
- 		xe_guc_exec_queue_group_stop(q);
-@@ -1769,7 +1780,7 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
- 			       xe_sched_job_seqno(job), xe_sched_job_lrc_seqno(job),
- 			       q->guc->id, q->flags);
- 
--	if (!wedged) {
-+	if (!wedged && !xe_device_io_blocked(xe)) {
- 		if (timeout_needs_gt_reset(q, job, skip_timeout_check)) {
- 			if (!xe_sched_invalidate_job(job, 2)) {
- 				clear_exec_queue_banned(q);
-@@ -2229,7 +2240,7 @@ static int guc_exec_queue_init(struct xe_exec_queue *q)
- 
- 	mutex_lock(&guc->submission_state.lock);
- 	/* Wedging sets this before it walks the queues, so it may miss this one */
--	if (xe_wedged_permanent(guc_to_xe(guc))) {
-+	if (xe_device_io_blocked(guc_to_xe(guc))) {
- 		mutex_unlock(&guc->submission_state.lock);
- 		err = -ECANCELED;
- 		goto err_entity;
-@@ -2262,6 +2273,7 @@ static int guc_exec_queue_init(struct xe_exec_queue *q)
- 	return 0;
- 
- err_entity:
-+	q->entity = NULL;
- 	xe_sched_entity_fini(&ge->entity);
- err_sched:
- 	xe_sched_fini(&ge->sched);
-diff --git a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-index 7460e6b53193..6f9aa358acf3 100644
---- a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-+++ b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-@@ -44,7 +44,7 @@ static int send_tlb_inval(struct xe_guc *guc, const u32 *action, int len)
- 	 * with all TLBs invalid before the CT is enabled again, so there is
- 	 * nothing left to invalidate. Report it as cancelled, like a stopped CT.
- 	 */
--	if (ret == -ENODEV)
-+	if (ret == -ENODEV || ret == -ENOTRECOVERABLE)
- 		return -ECANCELED;
- 
- 	return ret;
-@@ -90,20 +90,30 @@ static int send_tlb_inval_ggtt(struct xe_tlb_inval *tlb_inval, u32 seqno)
- 		return send_tlb_inval(guc, action, ARRAY_SIZE(action));
- 	} else if (xe_device_uc_enabled(xe) && !xe_wedged(xe)) {
- 		struct xe_mmio *mmio = &gt->mmio;
-+		struct xe_device_io io;
- 
- 		if (IS_SRIOV_VF(xe))
- 			return -ECANCELED;
- 
--		CLASS(xe_force_wake, fw_ref)(gt_to_fw(gt), XE_FW_GT);
--		if (xe->info.platform == XE_PVC || GRAPHICS_VER(xe) >= 20) {
--			xe_mmio_write32(mmio, PVC_GUC_TLB_INV_DESC1,
--					PVC_GUC_TLB_INV_DESC1_INVALIDATE);
--			xe_mmio_write32(mmio, PVC_GUC_TLB_INV_DESC0,
--					PVC_GUC_TLB_INV_DESC0_VALID);
--		} else {
--			xe_mmio_write32(mmio, GUC_TLB_INV_CR,
--					GUC_TLB_INV_CR_INVALIDATE);
-+		if (xe_device_io_get(xe, &io))
-+			return -ECANCELED;
-+
-+		xe_with_force_wake(fw_ref, gt_to_fw(gt), XE_FW_GT) {
-+			if (!fw_ref.domains)
-+				break;
-+
-+			if (xe->info.platform == XE_PVC || GRAPHICS_VER(xe) >= 20) {
-+				xe_mmio_write32(mmio, PVC_GUC_TLB_INV_DESC1,
-+						PVC_GUC_TLB_INV_DESC1_INVALIDATE);
-+				xe_mmio_write32(mmio, PVC_GUC_TLB_INV_DESC0,
-+						PVC_GUC_TLB_INV_DESC0_VALID);
-+			} else {
-+				xe_mmio_write32(mmio, GUC_TLB_INV_CR,
-+						GUC_TLB_INV_CR_INVALIDATE);
-+			}
- 		}
-+
-+		xe_device_io_put(&io);
- 	}
- 
- 	return -ECANCELED;
-diff --git a/drivers/gpu/drm/xe/xe_hw_fence.c b/drivers/gpu/drm/xe/xe_hw_fence.c
-index 30bfc42972e0..d8bcb4491302 100644
---- a/drivers/gpu/drm/xe/xe_hw_fence.c
-+++ b/drivers/gpu/drm/xe/xe_hw_fence.c
-@@ -85,6 +85,9 @@ void xe_hw_fence_irq_finish(struct xe_hw_fence_irq *irq)
- 	unsigned long flags;
- 	bool tmp;
- 
-+	/* Finish removing signaled fences from the pending list. */
-+	irq_work_sync(&irq->work);
-+
- 	if (XE_WARN_ON(!list_empty(&irq->pending))) {
- 		tmp = dma_fence_begin_signalling();
- 		spin_lock_irqsave(&irq->lock, flags);
-diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
-index fdc20ddfac27..371153922433 100644
---- a/drivers/gpu/drm/xe/xe_pagefault.c
-+++ b/drivers/gpu/drm/xe/xe_pagefault.c
-@@ -515,8 +515,15 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 	size_t align = SZ_2M;
- 	int i;
- 
-+	if (drm_dev_is_unplugged(&xe->drm))
-+		return false;
-+
- 	guard(spinlock_irq)(&pf_queue->lock);
- 
-+	/* AER and permanent wedge retire this queue. FLR keeps it live. */
-+	if (xe_device_io_blocked(xe))
-+		return false;
-+
- 	for (*pf = NULL; !*pf;) {
- 		if (xe_pagefault_queue_empty(pf_queue))
- 			return false;
-@@ -665,6 +672,23 @@ static void xe_pagefault_save_to_vm(struct xe_device *xe, struct xe_pagefault *p
- 	xe_vm_put(vm);
- }
- 
-+static void xe_pagefault_drop_chain(struct xe_pagefault_work *pf_work,
-+				    struct xe_pagefault *pf)
-+{
-+	struct xe_pagefault_queue *pf_queue = &pf_work->xe->usm.pf_queue;
-+
-+	guard(spinlock_irq)(&pf_queue->lock);
-+
-+	xe_pagefault_cache_invalidate(pf_queue, pf_work);
-+	while (pf) {
-+		struct xe_pagefault *next = pf->consumer.next;
-+
-+		pf->consumer.next = NULL;
-+		pf->consumer.alloc_state = XE_PAGEFAULT_ALLOC_STATE_FREE;
-+		pf = next;
-+	}
-+}
-+
- static void xe_pagefault_queue_work(struct work_struct *w)
- {
- 	struct xe_pagefault_work *pf_work =
-@@ -677,6 +701,9 @@ static void xe_pagefault_queue_work(struct work_struct *w)
- 	u64 cache_start = XE_PAGEFAULT_CACHE_START_INVALID, cache_end = 0;
- 	u32 cache_asid = 0;
- 
-+	if (xe_device_io_blocked(xe) || drm_dev_is_unplugged(&xe->drm))
-+		return;
-+
- 	/*
- 	 * A live VM holds a PM reference, but a torn-down VM does not.
- 	 * Guard the entire worker loop to safely drain stale faults and
-@@ -702,6 +729,10 @@ static void xe_pagefault_queue_work(struct work_struct *w)
- 		}
- 
- 		err = xe_pagefault_service(pf);
-+		if (xe_device_io_blocked(xe) || drm_dev_is_unplugged(&xe->drm)) {
-+			xe_pagefault_drop_chain(pf_work, pf);
-+			break;
-+		}
- 
- 		if (err) {
- 			if (!(pf->consumer.access_type & XE_PAGEFAULT_ACCESS_PREFETCH)) {
-@@ -951,6 +982,9 @@ int xe_pagefault_handler(struct xe_device *xe, struct xe_pagefault *pf)
- 
- 	guard(spinlock_irqsave)(&pf_queue->lock);
- 
-+	if (xe_device_io_blocked(xe))
-+		return 0;
-+
- 	empty = xe_pagefault_queue_empty(pf_queue);
- 	lpf = xe_pagefault_queue_add(pf_queue, pf);
- 	if (!lpf)
-diff --git a/drivers/gpu/drm/xe/xe_pci.c b/drivers/gpu/drm/xe/xe_pci.c
-index 74295da1537d..08f156222efb 100644
---- a/drivers/gpu/drm/xe/xe_pci.c
-+++ b/drivers/gpu/drm/xe/xe_pci.c
-@@ -1161,6 +1161,9 @@ static void xe_pci_remove(struct pci_dev *pdev)
- {
- 	struct xe_device *xe = pdev_to_xe_device(pdev);
- 
-+	if (!xe_survivability_mode_is_boot_enabled(xe))
-+		xe_wedge_stop(xe);
-+
- 	if (IS_SRIOV_PF(xe))
- 		xe_pci_sriov_configure(pdev, 0);
- 
-@@ -1293,15 +1296,15 @@ static int __xe_pci_probe(struct pci_dev *pdev, const struct xe_device_desc *des
- 
- 	err = xe_probe_info(xe, &probed_info);
- 	if (err)
--		return err;
-+		goto err_stop_wedge;
- 
- 	err = xe_info_init(xe, &probed_info);
- 	if (err)
--		return err;
-+		goto err_stop_wedge;
- 
- 	err = xe_display_probe(xe);
- 	if (err)
--		return err;
-+		goto err_stop_wedge;
- 
- 	drm_dbg(&xe->drm, "%s %s %04x:%04x dgfx:%d gfx:%s (%d.%02d) media:%s (%d.%02d) display:%s dma_m_s:%d tc:%d gscfi:%d cscfi:%d",
- 		desc->platform_name,
-@@ -1329,18 +1332,23 @@ static int __xe_pci_probe(struct pci_dev *pdev, const struct xe_device_desc *des
- 
- 	err = xe_pm_probe(xe);
- 	if (err)
--		return err;
-+		goto err_stop_wedge;
- 
- 	err = xe_device_probe(xe);
- 	if (err)
--		return err;
-+		goto err_stop_wedge;
- 
- 	err = xe_pm_init(xe);
- 	if (err)
- 		goto err_driver_cleanup;
- 
-+	xe_wedge_start(xe);
- 	return 0;
- 
-+err_stop_wedge:
-+	xe_wedge_stop(xe);
-+	return err;
-+
- err_driver_cleanup:
- 	xe_pci_remove(pdev);
- 	return err;
-diff --git a/drivers/gpu/drm/xe/xe_pci_error.c b/drivers/gpu/drm/xe/xe_pci_error.c
-index 9b54ae2d392f..86d5da6e8d89 100644
---- a/drivers/gpu/drm/xe/xe_pci_error.c
-+++ b/drivers/gpu/drm/xe/xe_pci_error.c
-@@ -3,11 +3,15 @@
-  * Copyright © 2026 Intel Corporation
-  */
- 
-+#include <linux/fs.h>
-+#include <linux/mm.h>
- #include <linux/pci.h>
- 
- #include <generated/xe_device_wa_oob.h>
- 
-+#include "xe_bo.h"
- #include "xe_device.h"
-+#include "xe_force_wake.h"
- #include "xe_gt.h"
- #include "xe_hw_error.h"
- #include "xe_log.h"
-@@ -67,39 +71,42 @@
-  * - Display
-  */
- 
--static void prepare_device_for_reset(struct pci_dev *pdev)
-+static pci_ers_result_t prepare_device_for_reset(struct pci_dev *pdev)
- {
- 	struct xe_device *xe = pdev_to_xe_device(pdev);
- 	struct xe_gt *gt;
- 	u8 id;
- 
--	/* Wedge the device to prevent userspace access but do not send the uevent. */
-+	/* Claim the retiring device before closing down its GTs. */
-+	if (atomic_cmpxchg(&xe->wedged.state, XE_WEDGE_ACTIVE, XE_WEDGE_AER))
-+		return PCI_ERS_RESULT_DISCONNECT;
-+
- 	xe_wedge_get(xe);
- 
- 	xe_device_set_in_reset(xe);
-+	wake_up_all(&xe->ufence_wq);
- 
- 	for_each_gt(gt, xe, id) {
- 		xe_gt_wedge_declare(gt);
- 		flush_work(&gt->wedge.worker);
- 	}
- 
-+	xe_device_io_drain(xe);
-+	for_each_initialized_gt(gt, xe, id)
-+		xe_force_wake_stop(gt_to_fw(gt));
-+	xe_bo_revoke_vram_mmaps(xe);
- 	pci_disable_device(pdev);
-+
-+	return PCI_ERS_RESULT_NEED_RESET;
- }
- 
- static pci_ers_result_t ras_action_to_pci_result(struct pci_dev *pdev, u8 action)
- {
--	struct xe_device *xe = xe_any_to_xe(pdev);
--
- 	switch (action) {
- 	case XE_RAS_RECOVERY_ACTION_RECOVERED:
- 		return PCI_ERS_RESULT_RECOVERED;
- 	case XE_RAS_RECOVERY_ACTION_RESET:
--		/* We should not be doing such ugly hacks, reuse FLR callbacks and drop this. */
--		if (atomic_xchg(&xe->wedged.perm, 1))
--			return PCI_ERS_RESULT_DISCONNECT;
--
--		prepare_device_for_reset(pdev);
--		return PCI_ERS_RESULT_NEED_RESET;
-+		return prepare_device_for_reset(pdev);
- 	case XE_RAS_RECOVERY_ACTION_DISCONNECT:
- 		return PCI_ERS_RESULT_DISCONNECT;
- 	default:
-@@ -159,12 +166,7 @@ static pci_ers_result_t xe_pci_error_detected(struct pci_dev *pdev, pci_channel_
- 	case pci_channel_io_normal:
- 		return PCI_ERS_RESULT_CAN_RECOVER;
- 	case pci_channel_io_frozen:
--		/* We should not be doing such ugly hacks, reuse FLR callbacks and drop this. */
--		if (atomic_xchg(&xe->wedged.perm, 1))
--			return PCI_ERS_RESULT_DISCONNECT;
--
--		prepare_device_for_reset(pdev);
--		return PCI_ERS_RESULT_NEED_RESET;
-+		return prepare_device_for_reset(pdev);
- 	default:
- 		xe_info(xe, "PCI error: unknown state %d\n", state);
- 		return PCI_ERS_RESULT_DISCONNECT;
-@@ -282,6 +284,7 @@ static void xe_pci_reset_prepare(struct pci_dev *pdev)
- static void xe_pci_reset_done(struct pci_dev *pdev)
- {
- 	struct xe_device *xe = pdev_to_xe_device(pdev);
-+	struct address_space *mapping;
- 	int err;
- 
- 	err = xe_survivability_mode_is_boot_enabled(xe);
-@@ -311,8 +314,15 @@ static void xe_pci_reset_done(struct pci_dev *pdev)
- 		goto out;
- 	}
- 
--	/* Unwedge to allow userspace access */
-+	/*
-+	 * Faults during FLR can install dummy PTEs after the suspend unmap.
-+	 * Exclude those faults until the temporary wedge is lifted.
-+	 */
-+	mapping = xe->drm.anon_inode->i_mapping;
-+	filemap_invalidate_lock(mapping);
-+	unmap_mapping_range(mapping, 0, 0, 1);
- 	xe_wedge_put(xe);
-+	filemap_invalidate_unlock(mapping);
- 	xe_info(xe, "PCI reset: done\n");
- 
- 	return;
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index 8bac2d3301b2..62fe7d315957 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -535,7 +535,6 @@ bool xe_pm_runtime_suspended(struct xe_device *xe)
-  */
- int xe_pm_runtime_suspend(struct xe_device *xe)
- {
--	struct xe_bo *bo, *on;
- 	struct xe_gt *gt;
- 	u8 id;
- 	int err = 0;
-@@ -573,15 +572,7 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
- 
- 	xe_hwmon_suspend(xe, true);
- 
--	/*
--	 * Applying lock for entire list op as xe_ttm_bo_destroy and xe_bo_move_notify
--	 * also checks and deletes bo entry from user fault list.
--	 */
--	mutex_lock(&xe->mem_access.vram_userfault.lock);
--	list_for_each_entry_safe(bo, on,
--				 &xe->mem_access.vram_userfault.list, vram_userfault_link)
--		xe_bo_runtime_pm_release_mmap_offset(bo);
--	mutex_unlock(&xe->mem_access.vram_userfault.lock);
-+	xe_bo_revoke_vram_mmaps(xe);
- 
- 	xe_display_pm_runtime_suspend(xe);
- 
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index 76066cb22fc8..e35aabe5cd39 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -2755,6 +2755,7 @@ static const struct xe_cpu_bind_pt_update_ops svm_userptr_cpu_bind_ops = {
- 	.populate = xe_vm_populate_pgtable,
- 	.clear = xe_pt_clear_pgtable_callback,
- 	.pre_commit = xe_pt_svm_userptr_pre_commit,
-+	.abort_commit = xe_pt_svm_userptr_notifier_unlock,
- };
- #else
- static const struct xe_cpu_bind_pt_update_ops svm_userptr_cpu_bind_ops;
-diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-index 0a2e2f847f16..ddf8bd3bffe9 100644
---- a/drivers/gpu/drm/xe/xe_svm.c
-+++ b/drivers/gpu/drm/xe/xe_svm.c
-@@ -12,6 +12,7 @@
- #include <drm/ttm/ttm_bo.h>
- 
- #include "xe_bo.h"
-+#include "xe_device.h"
- #include "xe_exec_queue_types.h"
- #include "xe_gt_stats.h"
- #include "xe_log.h"
-@@ -460,7 +461,8 @@ static void xe_svm_garbage_collector_work_func(struct work_struct *w)
- 					svm.garbage_collector.work);
- 
- 	guard(rwsem_read)(&vm->lock);
--	xe_svm_garbage_collector(vm);
-+	if (!xe_device_io_blocked(vm->xe))
-+		xe_svm_garbage_collector(vm);
- }
- 
- #if IS_ENABLED(CONFIG_DRM_XE_PAGEMAP)
-@@ -595,13 +597,15 @@ static int xe_svm_copy(struct page **pages,
- {
- 	struct xe_vram_region *vr = NULL;
- 	struct xe_gt *gt = NULL;
--	struct xe_device *xe;
-+	struct xe_device *xe = NULL;
- 	struct dma_fence *fence = NULL;
- 	unsigned long i;
- #define XE_VRAM_ADDR_INVALID	~0x0ull
- 	u64 vram_addr = XE_VRAM_ADDR_INVALID;
- 	int err = 0, pos = 0;
-+	struct xe_device_io io;
- 	bool sram = dir == XE_SVM_COPY_TO_SRAM;
-+	bool removing = false;
- 	ktime_t start = xe_gt_stats_ktime_get();
- 
- 	/*
-@@ -629,8 +633,23 @@ static int xe_svm_copy(struct page **pages,
- 
- 		if (!vr && spage) {
- 			vr = xe_page_to_vr(spage);
--			gt = xe_migrate_exec_queue(vr->migrate)->gt;
- 			xe = vr->xe;
-+
-+			/*
-+			 * Removal evicts SVM pages after drm_dev_unplug().
-+			 * Only the removing task can still copy them to RAM.
-+			 * CPU faults use this callback too.
-+			 */
-+			removing = sram && READ_ONCE(xe->usm.evict_task) == current &&
-+				   !pci_channel_offline(to_pci_dev(xe->drm.dev));
-+			if (removing)
-+				err = xe_device_io_lock(xe, &io);
-+			else
-+				err = xe_device_io_get(xe, &io);
-+			if (err)
-+				goto err_out;
-+
-+			gt = xe_migrate_exec_queue(vr->migrate)->gt;
- 		}
- 		XE_WARN_ON(spage && xe_page_to_vr(spage) != vr);
- 
-@@ -743,12 +762,27 @@ static int xe_svm_copy(struct page **pages,
- 	}
- 
- err_out:
--	/* Wait for all copies to complete */
-+	/* The device pages keep the pagemap and its DRM device alive. */
-+	if (gt) {
-+		if (removing)
-+			xe_device_io_unlock(&io);
-+		else
-+			xe_device_io_put(&io);
-+	}
-+
-+	/* DRM unmaps the DMA addresses as soon as this callback returns. */
- 	if (fence) {
-+		int status;
-+
- 		dma_fence_wait(fence, false);
-+		status = dma_fence_get_status(fence);
-+		if (!err && status < 0)
-+			err = status;
- 		dma_fence_put(fence);
- 	}
--	if (pre_migrate_fence)
-+
-+	/* A peer can still supply a dependency for its destination BO. */
-+	if (!err && pre_migrate_fence)
- 		dma_fence_wait(pre_migrate_fence, false);
- 
- 	/*
-@@ -1125,6 +1159,8 @@ static int xe_drm_pagemap_populate_mm(struct drm_pagemap *dpagemap,
- 	struct xe_bo *bo;
- 	int err = 0, idx;
- 
-+	if (xe_device_io_blocked(xe))
-+		return -ECANCELED;
- 	if (!drm_dev_enter(&xe->drm, &idx))
- 		return -ENODEV;
- 
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index fb552c60be9b..723f56a75690 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -30,6 +30,7 @@
- #include "xe_ttm_stolen_mgr.h"
- #include "xe_ttm_vram_mgr.h"
- #include "xe_vram_types.h"
-+#include "xe_wedge.h"
- 
- static inline struct gpu_buddy_block *
- xe_ttm_vram_mgr_first_block(struct list_head *list)
-@@ -107,6 +108,7 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
- 			       const struct ttm_place *place,
- 			       struct ttm_resource **res)
- {
-+	struct xe_device *xe = ttm_to_xe_device(tbo->bdev);
- 	struct xe_ttm_vram_mgr *mgr = to_xe_ttm_vram_mgr(man);
- 	struct xe_ttm_vram_mgr_resource *vres;
- 	struct gpu_buddy *mm = &mgr->mm;
-@@ -114,6 +116,9 @@ static int xe_ttm_vram_mgr_new(struct ttm_resource_manager *man,
- 	unsigned long lpfn;
- 	int err;
- 
-+	if (xe_device_io_blocked(xe))
-+		return -ENODEV;
-+
- 	lpfn = place->lpfn;
- 	if (!lpfn || lpfn > man->size >> PAGE_SHIFT)
- 		lpfn = man->size >> PAGE_SHIFT;
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index 489fc951a81a..5be1731e0a13 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -587,7 +587,7 @@ static void preempt_rebind_work_func(struct work_struct *w)
- 
- 	down_write(&vm->lock);
- 
--	if (xe_vm_is_closed_or_banned(vm)) {
-+	if (xe_vm_is_closed_or_banned(vm) || xe_device_io_blocked(vm->xe)) {
- 		up_write(&vm->lock);
- 		trace_xe_vm_rebind_worker_exit(vm);
- 		return;
-@@ -623,6 +623,9 @@ static void preempt_rebind_work_func(struct work_struct *w)
- 		}
- 	}
- 
-+	if (xe_device_io_blocked(vm->xe))
-+		goto out_unlock;
-+
- 	err = alloc_preempt_fences(vm, &preempt_fences, &fence_count);
- 	if (err)
- 		goto out_unlock;
-@@ -1956,10 +1959,7 @@ struct xe_vm *xe_vm_create(struct xe_device *xe, u32 flags, struct xe_file *xef)
- static void xe_vm_close(struct xe_vm *vm)
- {
- 	struct xe_device *xe = vm->xe;
--	bool bound;
--	int idx;
--
--	bound = drm_dev_enter(&xe->drm, &idx);
-+	struct xe_device_io io;
- 
- 	down_write(&vm->lock);
- 	xe_vm_lock(vm, false);
-@@ -1979,13 +1979,15 @@ static void xe_vm_close(struct xe_vm *vm)
- 				      DMA_RESV_USAGE_BOOKKEEP,
- 				      false, MAX_SCHEDULE_TIMEOUT);
- 
--		if (bound) {
-+		if (!xe_device_io_get(xe, &io)) {
- 			for_each_tile(tile, xe, id)
- 				if (vm->pt_root[id])
- 					xe_pt_clear(xe, vm->pt_root[id]);
- 
- 			for_each_gt(gt, xe, id)
- 				xe_tlb_inval_vm(&gt->tlb_inval, vm);
-+
-+			xe_device_io_put(&io);
- 		}
- 	}
- 
-@@ -1994,9 +1996,6 @@ static void xe_vm_close(struct xe_vm *vm)
- 
- 	xe_vm_unlock(vm);
- 	up_write(&vm->lock);
--
--	if (bound)
--		drm_dev_exit(idx);
- }
- 
- void xe_vm_close_and_put(struct xe_vm *vm)
-diff --git a/drivers/gpu/drm/xe/xe_wait_user_fence.c b/drivers/gpu/drm/xe/xe_wait_user_fence.c
-index e241f3ec3547..5b429a49694f 100644
---- a/drivers/gpu/drm/xe/xe_wait_user_fence.c
-+++ b/drivers/gpu/drm/xe/xe_wait_user_fence.c
-@@ -14,12 +14,17 @@
- #include "xe_macros.h"
- #include "xe_exec_queue.h"
- 
--static int do_compare(u64 addr, u64 value, u64 mask, u16 op)
-+static int do_compare(struct xe_device *xe, u64 addr, u64 value, u64 mask, u16 op)
- {
- 	u64 rvalue;
- 	int err;
- 	bool passed;
- 
-+	if (drm_dev_is_unplugged(&xe->drm))
-+		return -ENODEV;
-+	if (xe_device_io_blocked(xe))
-+		return -ECANCELED;
-+
- 	err = copy_from_user(&rvalue, u64_to_user_ptr(addr), sizeof(rvalue));
- 	if (err)
- 		return -EFAULT;
-@@ -136,7 +141,7 @@ int xe_wait_user_fence_ioctl(struct drm_device *dev, void *data,
- 
- 	add_wait_queue(&xe->ufence_wq, &w_wait);
- 	for (;;) {
--		err = do_compare(addr, args->value, args->mask, args->op);
-+		err = do_compare(xe, addr, args->value, args->mask, args->op);
- 		if (err <= 0)
- 			break;
- 
-@@ -155,7 +160,7 @@ int xe_wait_user_fence_ioctl(struct drm_device *dev, void *data,
- 
- 		if (!timeout) {
- 			LNL_FLUSH_WORKQUEUE(xe->ordered_wq);
--			err = do_compare(addr, args->value, args->mask,
-+			err = do_compare(xe, addr, args->value, args->mask,
- 					 args->op);
- 			if (err <= 0) {
- 				drm_dbg(&xe->drm, "LNL_FLUSH_WORKQUEUE resolved ufence timeout\n");
-diff --git a/drivers/gpu/drm/xe/xe_wedge.c b/drivers/gpu/drm/xe/xe_wedge.c
-index 7d58ca3b2f4b..828321bcc647 100644
---- a/drivers/gpu/drm/xe/xe_wedge.c
-+++ b/drivers/gpu/drm/xe/xe_wedge.c
-@@ -7,6 +7,7 @@
- #include <drm/drm_managed.h>
- 
- #include "xe_assert.h"
-+#include "xe_bo.h"
- #include "xe_defaults.h"
- #include "xe_device.h"
- #include "xe_gt.h"
-@@ -115,6 +116,16 @@ void xe_wedge_put(struct xe_device *xe)
- static void wedge_work(struct work_struct *work)
- {
- 	struct xe_device *xe = container_of(work, struct xe_device, wedged.work);
-+	struct xe_gt *gt;
-+	u8 id;
-+
-+	/* Run GT recovery before draining readers that may be waiting on it. */
-+	for_each_initialized_gt(gt, xe, id)
-+		flush_work(&gt->wedge.worker);
-+
-+	xe_device_io_drain(xe);
-+
-+	xe_bo_revoke_vram_mmaps(xe);
- 
- 	/* Notify userspace of wedged device */
- 	drm_dev_wedged_event(&xe->drm, xe->wedged.method, NULL);
-@@ -154,10 +165,14 @@ void xe_wedge_declare(struct xe_device *xe, unsigned long method)
- 		return;
- 	}
- 
--	if (atomic_xchg(&xe->wedged.perm, 1))
--		return;
-+	scoped_guard(spinlock_irqsave, &xe->wedged.lock) {
-+		if (xe->wedged.stopping ||
-+		    atomic_cmpxchg(&xe->wedged.state, XE_WEDGE_ACTIVE, XE_WEDGE_PERMANENT))
-+			return;
-+	}
- 
- 	xe_wedge_get(xe);
-+	wake_up_all(&xe->ufence_wq);
- 	xe->needs_flr_on_fini = true;
- 
- 	xe_log_err_fatal(xe, WEDGED, -EIO, "Device declared wedged!\n");
-@@ -181,7 +196,60 @@ void xe_wedge_declare(struct xe_device *xe, unsigned long method)
- 	else
- 		xe->wedged.method = method;
- 
--	schedule_work(&xe->wedged.work);
-+	scoped_guard(spinlock_irqsave, &xe->wedged.lock) {
-+		if (xe->wedged.ready)
-+			schedule_work(&xe->wedged.work);
-+		complete_all(&xe->wedged.prepared);
-+	}
-+}
-+
-+static void wedge_start_locked(struct xe_device *xe)
-+{
-+	lockdep_assert_held(&xe->wedged.lock);
-+
-+	if (xe->wedged.ready)
-+		return;
-+
-+	xe->wedged.ready = true;
-+	if (completion_done(&xe->wedged.prepared))
-+		schedule_work(&xe->wedged.work);
-+}
-+
-+void xe_wedge_start(struct xe_device *xe)
-+{
-+	guard(spinlock_irqsave)(&xe->wedged.lock);
-+
-+	wedge_start_locked(xe);
-+}
-+
-+/* No device I/O reader may be held while waiting for isolation. */
-+static void xe_wedge_wait(struct xe_device *xe)
-+{
-+	wait_for_completion(&xe->wedged.prepared);
-+	flush_work(&xe->wedged.work);
-+}
-+
-+void xe_wedge_stop(struct xe_device *xe)
-+{
-+	struct xe_gt *gt;
-+	bool ready;
-+	u8 id;
-+
-+	scoped_guard(spinlock_irqsave, &xe->wedged.lock) {
-+		xe->wedged.stopping = true;
-+		ready = xe->wedged.ready;
-+	}
-+
-+	if (!xe_wedged_permanent(xe))
-+		return;
-+
-+	xe_wedge_wait(xe);
-+	if (ready)
-+		return;
-+
-+	/* Probe failed before the isolation worker was enabled. */
-+	for_each_initialized_gt(gt, xe, id)
-+		flush_work(&gt->wedge.worker);
- }
- 
- static const char *wedge_mode_to_string(enum xe_wedged_mode mode)
-@@ -297,7 +365,7 @@ static void xe_wedge_fini(struct drm_device *drm, void *arg)
- 
- 	disable_work_sync(&xe->wedged.work);
- 
--	if (xe_wedged_permanent(xe))
-+	if (xe_device_io_blocked(xe))
- 		xe_wedge_put(xe);
- 
- 	xe_assert(xe, !xe_wedged(xe));
-@@ -311,6 +379,8 @@ static void xe_wedge_fini(struct drm_device *drm, void *arg)
-  */
- int xe_wedge_init(struct xe_device *xe)
- {
-+	spin_lock_init(&xe->wedged.lock);
-+	init_completion(&xe->wedged.prepared);
- 	INIT_WORK(&xe->wedged.work, wedge_work);
- 
- 	xe->wedged.mode = wedge_validate_mode(xe, xe_modparam.wedged_mode) ?
-diff --git a/drivers/gpu/drm/xe/xe_wedge.h b/drivers/gpu/drm/xe/xe_wedge.h
-index edb5174c5a75..8c90a1e96485 100644
---- a/drivers/gpu/drm/xe/xe_wedge.h
-+++ b/drivers/gpu/drm/xe/xe_wedge.h
-@@ -23,7 +23,13 @@ static inline bool xe_wedged(struct xe_device *xe)
-  */
- static inline bool xe_wedged_permanent(struct xe_device *xe)
- {
--	return atomic_read(&xe->wedged.perm);
-+	return atomic_read(&xe->wedged.state) == XE_WEDGE_PERMANENT;
-+}
-+
-+/* The old AER instance cannot resume I/O. FLR reuses the instance. */
-+static inline bool xe_device_io_blocked(struct xe_device *xe)
-+{
-+	return atomic_read(&xe->wedged.state) != XE_WEDGE_ACTIVE;
- }
- 
- static inline bool xe_wedge_mode_is_no_reset(struct xe_device *xe)
-@@ -33,6 +39,8 @@ static inline bool xe_wedge_mode_is_no_reset(struct xe_device *xe)
- 
- void xe_wedge_declare(struct xe_device *xe, unsigned long method);
- int xe_wedge_init(struct xe_device *xe);
-+void xe_wedge_start(struct xe_device *xe);
-+void xe_wedge_stop(struct xe_device *xe);
- int xe_wedge_set_mode(struct xe_device *xe, enum xe_wedged_mode mode);
- void xe_wedge_get(struct xe_device *xe);
- void xe_wedge_put(struct xe_device *xe);
-diff --git a/drivers/gpu/drm/xe/xe_wedge_types.h b/drivers/gpu/drm/xe/xe_wedge_types.h
-index 0ca9f30dbda0..b715140fcdc4 100644
---- a/drivers/gpu/drm/xe/xe_wedge_types.h
-+++ b/drivers/gpu/drm/xe/xe_wedge_types.h
-@@ -6,6 +6,8 @@
- #ifndef _XE_WEDGE_TYPES_H_
- #define _XE_WEDGE_TYPES_H_
- 
-+#include <linux/completion.h>
-+#include <linux/spinlock_types.h>
- #include <linux/types.h>
- #include <linux/workqueue_types.h>
- 
-@@ -25,6 +27,12 @@ enum xe_wedged_mode {
- 	XE_WEDGED_MODE_UPON_ANY_HANG_NO_RESET = 2,
- };
- 
-+enum xe_wedge_state {
-+	XE_WEDGE_ACTIVE,
-+	XE_WEDGE_AER,
-+	XE_WEDGE_PERMANENT,
-+};
-+
- /**
-  * struct xe_wedge - Struct to control Wedged States and mode
-  */
-@@ -35,17 +43,22 @@ struct xe_wedge {
- 	 * to the device during autonomous recovery, like PCIe FLR and bus reset.
- 	 */
- 	atomic_t ref;
--	/**
--	 * @perm: Permanently wedged device, not recoverable. Only to be set when
--	 * notifying userspace of wedged device through drm wedged uevent.
--	 */
--	atomic_t perm;
-+	/** @state: Owner of the wedge reference held until device release. */
-+	atomic_t state;
- 	/** @mode: Mode controlled by kernel parameter and debugfs */
- 	enum xe_wedged_mode mode;
- 	/** @method: Recovery method to be sent in the drm device wedged uevent */
- 	unsigned long method;
- 	/** @inconsistent_reset: Inconsistent reset policy state between GTs */
- 	bool inconsistent_reset;
-+	/** @lock: Serializes declaration admission, activation and teardown. */
-+	spinlock_t lock;
-+	/** @ready: Isolation work can be queued after probe or system sleep. */
-+	bool ready;
-+	/** @prepared: The first declaration has published its recovery method. */
-+	struct completion prepared;
-+	/** @stopping: Teardown has closed admission. */
-+	bool stopping;
- 	/** @work: Worker to defer non-atomic calls */
- 	struct work_struct work;
- };
--- 
-2.43.0
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index ac5dacdd51b23..3057d667cc9be 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
 
+[ ... ]
+
+> @@ -2042,6 +2044,10 @@ static int xe_ttm_access_memory(struct ttm_buffer_=
+object *ttm_bo,
+>  	if (!mem_type_is_vram(ttm_bo->resource->mem_type))
+>  		return -EIO;
+> =20
+> +	err =3D xe_device_io_get(xe, &io);
+> +	if (err)
+> +		return err =3D=3D -ECANCELED && xe_wedged_permanent(xe) ? -EIO : err;
+> +
+>  	if (!xe_bo_is_visible_vram(bo) || len >=3D SZ_16K) {
+>  		struct xe_migrate *migrate =3D
+>  			mem_type_to_migrate(xe, ttm_bo->resource->mem_type);
+
+[ ... ]
+
+> @@ -2074,6 +2080,7 @@ static int xe_ttm_access_memory(struct ttm_buffer_o=
+bject *ttm_bo,
+>  	} while (bytes_left);
+> =20
+>  out:
+> +	xe_device_io_put(&io);
+>  	return err ?: len;
+>  }
+
+[Severity: Medium]
+Can xe_ttm_access_memory() stall xe_device_io_drain() for minutes by holding
+io_srcu across xe_migrate_access_memory()'s uninterruptible dma_fence_wait(=
+)?
+
+If AER prepare_device_for_reset() or permanent wedge wedge_work() runs while
+a thread is inside xe_ttm_access_memory(), the migration queue is wedged and
+each job waits out the 5-second TDR timeout before signaling.  On platforms
+without has_mem_copy_instr, an unaligned access enters the 64-byte
+bounce-buffer loop in xe_migrate_access_memory(), which never checks
+dma_fence_get_status() and keeps submitting sequential 5-second timeouts
+while holding io_srcu and drm_unplug_srcu.
+
+Similarly, xe_svm_copy() holds io_srcu across xe_migrate_vram(), whose
+drm_sched_job_add_dependency() error fallback waits uninterruptibly on an
+external peer pre_migrate_fence, violating xe_device_io_get()'s contract to
+keep external fence waits outside the reader scope.
+
+[ ... ]
+
+> @@ -2323,6 +2343,26 @@ static vm_fault_t xe_bo_cpu_fault_fastpath(struct =
+vm_fault *vmf, struct xe_devic
+>  	return ret;
+>  }
+> =20
+> +static vm_fault_t xe_bo_vm_dummy_page(struct vm_fault *vmf, struct xe_bo=
+ *bo)
+> +{
+> +	struct page *page =3D READ_ONCE(bo->wedged_dummy_page);
+> +
+> +	if (!page) {
+> +		struct page *new =3D alloc_page(GFP_KERNEL | __GFP_ZERO);
+> +
+> +		if (new && cmpxchg(&bo->wedged_dummy_page, NULL, new))
+> +			__free_page(new);
+> +
+> +		/* Another fault may have installed the page even if allocation failed=
+. */
+> +		page =3D READ_ONCE(bo->wedged_dummy_page);
+> +		if (!page)
+> +			return VM_FAULT_OOM;
+> +	}
+> +
+> +	/* All offsets of this BO alias the same page until the PTEs are zapped=
+. */
+> +	return vmf_insert_pfn(vmf->vma, vmf->address, page_to_pfn(page));
+> +}
+> +
+>  static vm_fault_t xe_bo_cpu_fault(struct vm_fault *vmf)
+>  {
+>  	struct ttm_buffer_object *tbo =3D vmf->vma->vm_private_data;
+> @@ -2337,8 +2377,25 @@ static vm_fault_t xe_bo_cpu_fault(struct vm_fault =
+*vmf)
+>  	int err =3D 0;
+>  	int idx;
+> =20
+> -	if (xe_wedged(xe) || !drm_dev_enter(&xe->drm, &idx))
+> -		return ttm_bo_vm_dummy_page(vmf, vmf->vma->vm_page_prot);
+> +	if (xe_wedged(xe)) {
+> +		struct address_space *mapping =3D ddev->anon_inode->i_mapping;
+> +
+> +		/* Only FLR brings the same device back. */
+> +		if (xe_device_io_blocked(xe))
+> +			return xe_bo_vm_dummy_page(vmf, bo);
+> +
+> +		/* Serialize temporary dummy PTEs with xe_pci_reset_done(). */
+> +		filemap_invalidate_lock_shared(mapping);
+> +		if (xe_wedged(xe)) {
+> +			ret =3D xe_bo_vm_dummy_page(vmf, bo);
+> +			filemap_invalidate_unlock_shared(mapping);
+> +			return ret;
+> +		}
+> +		filemap_invalidate_unlock_shared(mapping);
+> +	}
+
+[Severity: Medium]
+Does replacing ttm_bo_vm_dummy_page() with single-page vmf_insert_pfn() in
+xe_bo_vm_dummy_page() regress dummy-fault handling for large BOs?
+
+Previously, ttm_bo_vm_dummy_page() prefaulted the entire VMA in one trap.
+Now a scan over a large mapping takes one fault per 4 KiB page, and during
+temporary PCIe FLR each fault acquires the device-global
+ddev->anon_inode->i_mapping->invalidate_lock rwsem, contending with other
+faulting threads and xe_pci_reset_done().
+
+Also, bo->wedged_dummy_page allocated during a temporary FLR is never freed
+after xe_pci_reset_done() zaps the dummy PTEs, remaining allocated until
+xe_ttm_bo_destroy().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_devic=
+e.c
+> index d1a6ed2d1500c..4ce9da2ba4e13 100644
+> --- a/drivers/gpu/drm/xe/xe_device.c
+> +++ b/drivers/gpu/drm/xe/xe_device.c
+
+[ ... ]
+
+> @@ -473,6 +483,15 @@ int xe_device_init_early(struct xe_device *xe)
+>  {
+>  	int err;
+> =20
+> +	/* Keep the I/O domain alive through workqueue and TTM teardown. */
+> +	err =3D init_srcu_struct(&xe->io_srcu);
+> +	if (err)
+> +		return err;
+
+[Severity: Medium]
+Could xe->io_srcu use init_srcu_struct_fast() instead of standard
+full-barrier SRCU?
+
+xe_device_io_drain() only runs during terminal AER or permanent wedge
+isolation, yet __srcu_read_lock() and __srcu_read_unlock() execute
+out-of-line full smp_mb() barriers on every reader.  Because
+xe_device_io_get() also nests inside drm_dev_enter(), hot paths like BO CPU
+faults, CPU page-table binds, async PT jobs, and GPU SVM page faults
+(combined with drm_dev_is_unplugged() in xe_pagefault.c and
+xe_wait_user_fence.c) now pay multiple extra smp_mb() barriers per operatio=
+n.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe=
+_device_types.h
+> index 774bca3e68898..57a325740482b 100644
+> --- a/drivers/gpu/drm/xe/xe_device_types.h
+> +++ b/drivers/gpu/drm/xe/xe_device_types.h
+
+[ ... ]
+
+> @@ -377,6 +380,9 @@ struct xe_device {
+>  		} late;
+>  	} pinned;
+> =20
+> +	/** @io_srcu: I/O readers drained by AER and permanent wedge isolation.=
+ */
+> +	struct srcu_struct io_srcu;
+> +
+>  	/** @ufence_wq: user fence wait queue */
+>  	wait_queue_head_t ufence_wq;
+
+[Severity: Medium]
+Can placing io_srcu directly before ufence_wq cause cacheline false sharing
+on SMP systems?
+
+Without CONFIG_DEBUG_LOCK_ALLOC, struct srcu_struct is 32 bytes and
+wait_queue_head_t is 24 bytes, so they can share a 64-byte cacheline.
+xe_hw_engine_handle_irq() unconditionally calls wake_up_all() on ufence_wq =
+in
+hardirq context on every GPU engine interrupt, dirtying ufence_wq.lock while
+concurrent hot-path readers access io_srcu.  Separating them with
+____cacheline_aligned_in_smp avoids the cacheline bouncing.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
+> index 065247ed358b6..3f5ce3b0e5da8 100644
+> --- a/drivers/gpu/drm/xe/xe_ggtt.c
+> +++ b/drivers/gpu/drm/xe/xe_ggtt.c
+
+[ ... ]
+
+> @@ -907,14 +906,30 @@ static void ggtt_node_remove(struct xe_ggtt_node *n=
+ode)
+>  	ggtt_node_fini(node);
+>  }
+> =20
+> +static void ggtt_node_remove(struct xe_ggtt_node *node, bool resume)
+> +{
+> +	struct xe_device *xe =3D tile_to_xe(node->ggtt->tile);
+> +	struct xe_device_io io;
+> +	bool active;
+> +
+> +	if (xe_device_io_get(xe, &io)) {
+> +		__ggtt_node_remove(node, false);
+> +		return;
+> +	}
+> +
+> +	active =3D !resume || xe_pm_runtime_resume_and_get(xe);
+> +	__ggtt_node_remove(node, active);
+> +	if (resume && active)
+> +		xe_pm_runtime_put(xe);
+> +	xe_device_io_put(&io);
+> +}
+
+[Severity: Medium]
+Can ggtt_node_remove() runtime-resume a suspended device after
+gt->wedge.worker has already stopped it during AER or permanent wedge?
+
+CPU0 (ggtt_node_remove_work_func)    CPU1 (prepare_device_for_reset)
+xe_device_io_get(xe, &io)
+                                     state =3D XE_WEDGE_AER
+                                     xe_wedge_get(xe)  (noresume)
+                                     flush_work(&gt->wedge.worker)
+                                     xe_device_io_drain(xe)  (waits)
+xe_pm_runtime_resume_and_get(xe)
+  xe_pm_runtime_resume()
+    xe_guc_runtime_resume()  <-- re-enables IRQs, CT, submission
+__ggtt_node_remove(node, true)
+
+Because xe_wedge_get() only takes a noresume PM reference and
+xe_pm_runtime_resume() does not check xe_device_io_blocked(), an in-flight
+ggtt_node_remove() reader can wake a runtime-suspended device, re-enable GuC
+IRQs, CT, and submission (or hit multi-second D3cold PCODE timeouts on a
+frozen PCI channel), and issue GGTT clears right before pci_disable_device(=
+).
+A similar check-then-resume window exists in xe_bo_vm_access(),
+xe_pagefault_queue_work(), and xe_drm_pagemap_populate_mm().
+
+[Severity: Medium]
+Does holding xe_device_io_get() across xe_pm_runtime_resume_and_get() here
+(and across xe_migrate_access_memory() in xe_ttm_access_memory()) stall
+global drm_unplug_srcu grace periods?
+
+xe_device_io_get() holds both xe->io_srcu and the global drm_unplug_srcu
+shared across all DRM devices.  A D3cold runtime resume in ggtt_node_remove=
+()
+or a multi-pass synchronous dma_fence_wait() in xe_ttm_access_memory()
+(including devcoredump xe_bo_read() callers) can block
+synchronize_srcu(&drm_unplug_srcu) during unplug of any unrelated DRM device
+as well as xe_device_io_drain().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pa=
+gefault.c
+> index fdc20ddfac27f..3711539224338 100644
+> --- a/drivers/gpu/drm/xe/xe_pagefault.c
+> +++ b/drivers/gpu/drm/xe/xe_pagefault.c
+> @@ -515,8 +515,15 @@ static bool xe_pagefault_queue_pop(struct xe_pagefau=
+lt_queue *pf_queue,
+>  	size_t align =3D SZ_2M;
+>  	int i;
+> =20
+> +	if (drm_dev_is_unplugged(&xe->drm))
+> +		return false;
+> +
+>  	guard(spinlock_irq)(&pf_queue->lock);
+
+[Severity: Low]
+Are the repeated drm_dev_is_unplugged() calls in xe_pagefault_queue_pop() a=
+nd
+xe_pagefault_queue_work() redundant?
+
+Each drm_dev_is_unplugged() runs a full drm_dev_enter() and drm_dev_exit()
+SRCU cycle (two smp_mb() barriers) and immediately drops it before
+ops->ack_fault().  Scoping a single drm_dev_enter() or xe_device_io_get()
+around the hardware access would avoid paying 2 to 6 barriers per fault whi=
+le
+actually serializing against unplug.
+
+[ ... ]
+
+> @@ -677,6 +701,9 @@ static void xe_pagefault_queue_work(struct work_struc=
+t *w)
+>  	u64 cache_start =3D XE_PAGEFAULT_CACHE_START_INVALID, cache_end =3D 0;
+>  	u32 cache_asid =3D 0;
+> =20
+> +	if (xe_device_io_blocked(xe) || drm_dev_is_unplugged(&xe->drm))
+> +		return;
+> +
+>  	/*
+>  	 * A live VM holds a PM reference, but a torn-down VM does not.
+>  	 * Guard the entire worker loop to safely drain stale faults and
+
+[Severity: High]
+Do background workers and page-table/invalidation paths bypass
+xe_device_io_get(), allowing VRAM and MMIO writes after xe_device_io_drain()
+and pci_disable_device()?
+
+CPU0 (xe_pagefault_queue_work)       CPU1 (prepare_device_for_reset)
+xe_device_io_blocked(xe) =3D=3D false
+                                     state =3D XE_WEDGE_AER
+                                     xe_device_io_drain(xe)  (returns)
+                                     pci_disable_device(pdev)
+xe_pagefault_service()
+  xe_pt_stage_bind_entry()
+    xe_pt_populate_empty()  <-- VRAM iomem write after isolation
+
+xe_pagefault_queue_work(), preempt_rebind_work_func(),
+xe_svm_garbage_collector_work_func(), and xe_drm_pagemap_populate_mm() only
+perform unlocked xe_device_io_blocked() or racy drm_dev_is_unplugged()
+pre-checks without holding io_srcu or drm_dev_enter() across their hardware
+writes.  As a result, xe_pt_populate_empty() and xe_pt_write() during bind
+preparation, xe_pt_zap_ptes() and xe_device_wmb() in
+xe_vm_invalidate_vma_submit(), and xe_sa_bo_flush_write() during
+xe_migrate_clear() can all touch VRAM or MMIO after pci_disable_device() or
+BAR unmapping.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
+> index 0a2e2f847f16b..ddf8bd3bffe96 100644
+> --- a/drivers/gpu/drm/xe/xe_svm.c
+> +++ b/drivers/gpu/drm/xe/xe_svm.c
+
+[ ... ]
+
+> @@ -629,8 +633,23 @@ static int xe_svm_copy(struct page **pages,
+> =20
+>  		if (!vr && spage) {
+>  			vr =3D xe_page_to_vr(spage);
+> -			gt =3D xe_migrate_exec_queue(vr->migrate)->gt;
+>  			xe =3D vr->xe;
+> +
+> +			/*
+> +			 * Removal evicts SVM pages after drm_dev_unplug().
+> +			 * Only the removing task can still copy them to RAM.
+> +			 * CPU faults use this callback too.
+> +			 */
+> +			removing =3D sram && READ_ONCE(xe->usm.evict_task) =3D=3D current &&
+> +				   !pci_channel_offline(to_pci_dev(xe->drm.dev));
+> +			if (removing)
+> +				err =3D xe_device_io_lock(xe, &io);
+> +			else
+> +				err =3D xe_device_io_get(xe, &io);
+> +			if (err)
+> +				goto err_out;
+> +
+> +			gt =3D xe_migrate_exec_queue(vr->migrate)->gt;
+>  		}
+
+[Severity: High]
+Does returning -ECANCELED or -ENODEV from xe_svm_copy() during removal
+eviction hang memunmap_pages() indefinitely?
+
+During AER slot reset (where state is XE_WEDGE_AER), unbind of a permanently
+wedged device (XE_WEDGE_PERMANENT), or surprise hot-unplug (where
+pci_channel_offline() makes removing false after drm_dev_unplug()),
+xe_device_remove() calls xe_bo_pci_dev_remove_all() to evict resident SVM
+VRAM BOs via drm_pagemap_evict_to_ram() -> xe_svm_copy().  Here
+xe_device_io_lock() returns -ECANCELED (and xe_device_io_get() returns
+-ENODEV), and even otherwise negative dma_fence_get_status() is now
+propagated as an error.
+
+On any copy_to_ram() error, drm_pagemap_evict_to_ram() drops the destination
+RAM pages and leaves ZONE_DEVICE pages mapped in user page tables, aborting
+ttm_resource_manager_evict_all().  devres_release_group() or PCI unbind then
+calls devm_memremap_pages_release() -> memunmap_pages() and blocks
+uninterruptibly in wait_for_completion(&pgmap->done) while holding the PCI
+device lock; any unevicted BO also causes xe_ttm_vram_mgr_fini() to return
+early and leak gpu_buddy state.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wait_user_fence.c b/drivers/gpu/drm/xe=
+/xe_wait_user_fence.c
+> index e241f3ec35475..5b429a49694f7 100644
+> --- a/drivers/gpu/drm/xe/xe_wait_user_fence.c
+> +++ b/drivers/gpu/drm/xe/xe_wait_user_fence.c
+> @@ -14,12 +14,17 @@
+>  #include "xe_macros.h"
+>  #include "xe_exec_queue.h"
+> =20
+> -static int do_compare(u64 addr, u64 value, u64 mask, u16 op)
+> +static int do_compare(struct xe_device *xe, u64 addr, u64 value, u64 mas=
+k, u16 op)
+>  {
+>  	u64 rvalue;
+>  	int err;
+>  	bool passed;
+> =20
+> +	if (drm_dev_is_unplugged(&xe->drm))
+> +		return -ENODEV;
+> +	if (xe_device_io_blocked(xe))
+> +		return -ECANCELED;
+
+[Severity: Low]
+Does calling drm_dev_is_unplugged() inside do_compare() add unnecessary SRCU
+barriers to every user-fence poll and wakeup?
+
+drm_ioctl() already checks drm_dev_is_unplugged() on entry, and
+xe_hw_engine_handle_irq() broadcasts wake_up_all(&xe->ufence_wq) on every G=
+PU
+engine interrupt.  Each wakeup forces every waiting thread through two
+out-of-line SRCU calls and two smp_mb() barriers in do_compare() even though
+it accesses no device hardware.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wedge.c b/drivers/gpu/drm/xe/xe_wedge.c
+> index 7d58ca3b2f4b4..828321bcc6477 100644
+> --- a/drivers/gpu/drm/xe/xe_wedge.c
+> +++ b/drivers/gpu/drm/xe/xe_wedge.c
+
+[ ... ]
+
+> @@ -115,6 +116,16 @@ void xe_wedge_put(struct xe_device *xe)
+>  static void wedge_work(struct work_struct *work)
+>  {
+>  	struct xe_device *xe =3D container_of(work, struct xe_device, wedged.wo=
+rk);
+> +	struct xe_gt *gt;
+> +	u8 id;
+> +
+> +	/* Run GT recovery before draining readers that may be waiting on it. */
+> +	for_each_initialized_gt(gt, xe, id)
+> +		flush_work(&gt->wedge.worker);
+> +
+> +	xe_device_io_drain(xe);
+> +
+> +	xe_bo_revoke_vram_mmaps(xe);
+> =20
+>  	/* Notify userspace of wedged device */
+>  	drm_dev_wedged_event(&xe->drm, xe->wedged.method, NULL);
+
+[Severity: Medium]
+Can delayed forcewake release still issue MMIO after wedge_work() notifies
+userspace, or during a non-fatal AER RAS reset?
+
+Unlike prepare_device_for_reset(), wedge_work() does not call
+xe_force_wake_stop(gt_to_fw(gt)), so an armed fw->delayed_release_work (for
+example from query_engine_cycles()) can fire after drm_dev_wedged_event() a=
+nd
+run domain_sleep() MMIO without checking xe_device_io_blocked().
+
+Independently, the new guard in xe_force_wake_sleep_locked() only checks
+pci_channel_offline(), which remains false during permanent wedge and
+non-fatal AER RAS resets after pci_disable_device(), allowing
+non-io_srcu-gated forcewake holders to spin for 50 ms per domain with IRQs
+disabled and trigger xe_gt_WARN().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wedge.h b/drivers/gpu/drm/xe/xe_wedge.h
+> index edb5174c5a75e..8c90a1e964855 100644
+> --- a/drivers/gpu/drm/xe/xe_wedge.h
+> +++ b/drivers/gpu/drm/xe/xe_wedge.h
+> @@ -23,7 +23,13 @@ static inline bool xe_wedged(struct xe_device *xe)
+>   */
+>  static inline bool xe_wedged_permanent(struct xe_device *xe)
+>  {
+> -	return atomic_read(&xe->wedged.perm);
+> +	return atomic_read(&xe->wedged.state) =3D=3D XE_WEDGE_PERMANENT;
+> +}
+> +
+> +/* The old AER instance cannot resume I/O. FLR reuses the instance. */
+> +static inline bool xe_device_io_blocked(struct xe_device *xe)
+> +{
+> +	return atomic_read(&xe->wedged.state) !=3D XE_WEDGE_ACTIVE;
+>  }
+
+[Severity: Medium]
+Does treating XE_WEDGE_PERMANENT as I/O-blocked regardless of
+xe_wedge_mode_is_no_reset(xe) break wedged_mode=3D2 hang debugging?
+
+On a hang in XE_WEDGED_MODE_UPON_ANY_HANG_NO_RESET,
+guc_exec_queue_timedout_job() declares XE_WEDGE_PERMANENT before
+xe_devcoredump(), so xe_devcoredump_deferred_snap_work() -> xe_bo_read() ->
+xe_ttm_access_memory() fails every VRAM BO snapshot with -EIO.  wedge_work()
+also revokes VRAM CPU mappings unconditionally, and xe_bo_vm_access() rejec=
+ts
+debugger ptrace reads with -EIO even for system-memory BOs.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/xe_wedge_types.h b/drivers/gpu/drm/xe/xe_=
+wedge_types.h
+> index 0ca9f30dbda0e..b715140fcdc48 100644
+> --- a/drivers/gpu/drm/xe/xe_wedge_types.h
+> +++ b/drivers/gpu/drm/xe/xe_wedge_types.h
+
+[ ... ]
+
+> +	/** @lock: Serializes declaration admission, activation and teardown. */
+> +	spinlock_t lock;
+> +	/** @ready: Isolation work can be queued after probe or system sleep. */
+> +	bool ready;
+
+[Severity: Medium]
+Does system suspend/resume ever clear wedged.ready or flush xe->wedged.work
+and gt->wedge.worker?
+
+The comment on @ready describes gating isolation work across system sleep,
+but xe_wedge_start() is only called from __xe_pci_probe() and nothing pauses
+or flushes the wedge workers in __xe_pci_suspend() or xe_pci_resume().
+Because xe->wedged.work runs on the non-freezable system_wq, a wedge declar=
+ed
+during suspend can run gt->wedge.worker and wedge_work() concurrently with
+pci_disable_device() and transitioning to PCI_D3cold.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226062501.9634=
+74-1-arvind.yadav@intel.com?part=3D1
