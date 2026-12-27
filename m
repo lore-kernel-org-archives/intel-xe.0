@@ -2,43 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0062606A326
-	for <intel-xe@archiver.kernel.org>; Sat, 26 Dec 2026 09:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B67B606A31A
+	for <intel-xe@archiver.kernel.org>; Sun, 27 Dec 2026 02:18:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtjBueke
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FAEtZoYc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56EF910E061;
-	Sat, 26 Dec 2026 09:49:46 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44CC010E061
- for <intel-xe@lists.freedesktop.org>; Sat, 26 Dec 2026 09:49:40 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E196143625;
- Sat, 26 Dec 2026 09:49:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE271F000D9;
- Sat, 26 Dec 2026 09:49:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798278579;
- bh=SyR8lCnqRS3tsIUu6t07/0SpHiPznTIAQL7j/KTpZY0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=VtjBuekeaOEfhgff5X4vccdxtpbsQhDLcp6cod78uMQLaYg3KShiopxWCC8pdVujr
- JA4j3e4EBKq0LI9DK56IxxK11FfzSaAK4Wxl8hKlJwgdDeOL6b2UU7Bd0fqSi9LSpR
- mffRJeyUnhbgtMwtA6PQhIBy16QfQTwjRWvc4Zz9KWV/psUXcebca9xuvSIMEzHAjI
- XsqJa18dYrskXUgsLt+7lZr6NGXyylk/bGhWNaEyZ8MmVh2sXKP5EHI8IdmO2tTCxd
- oOpQZYmfI2fDL2YRKgPR8wKMzxW2NOOc3tJlETCh4BzBpEoE4HtY5p/vw+Duq8yLOP
- dbE+oF1gWZJ5Q==
-Message-ID: <sashiko-outbox-288787@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] CI_ONLY: Protect SVM and userptr invalidation during
- device removal
-To: "Arvind Yadav" <arvind.yadav@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261226093304.1016270-1-arvind.yadav@intel.com>
-References: <20261226093304.1016270-1-arvind.yadav@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 09:49:39 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id CC04C10E988;
+	Sun, 27 Dec 2026 02:18:41 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B1B610E988
+ for <intel-xe@lists.freedesktop.org>; Sun, 27 Dec 2026 02:18:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798337916; x=1829873916;
+ h=date:from:to:cc:subject:message-id;
+ bh=/+UwgS/kBVJSTevKWLfOdxdxFD1QLkhNEfM3GC+z4UM=;
+ b=FAEtZoYcNWsgWSbbVBFw5ULWLrqiynnFdS2EF3M6ARZdwrf2FIU2FRiK
+ bsyQ88lD8OyDQI7exA6W0ZIT0TUrOqLOBpX7W6/dSy4OqPtCr4ziQ5hx/
+ mTkPlzIH39egIb98F1w9dJRkiepT4li4igwazF/mICndDrpZNnzI+xLO7
+ qyFMhbbXNsy6rJ32B+CfGKhvScD3AuWSoEB+7vCuRuZIwMq8rvKAyqMLA
+ pDyKwE4Y4wclb0fUs5SPmw0BX7SApderYOaJOhKeUBvKjbEsHV7MaTX6H
+ cMsQCmgHbidkc+JFoGe9xcFkk7h15wCy+Q6XvBXj0hn3rcBilsqFU1w+b Q==;
+X-CSE-ConnectionGUID: F0mvjE4XRoKchl4lSMfqoA==
+X-CSE-MsgGUID: tT1CAjfHQSaE7xMKirupew==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7263539"
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="7263539"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 26 Dec 2026 18:18:34 -0800
+X-CSE-ConnectionGUID: bRkm+ayTQLyoFSVZ6IezxA==
+X-CSE-MsgGUID: ajI4lvqtQJ2felOE7gSQuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; d="scan'208";a="16789065"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+ by fmviesa003.fm.intel.com with ESMTP; 26 Dec 2026 18:18:32 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xhdqA-00000000Coj-1hRB;
+ Sun, 27 Dec 2026 02:18:30 +0000
+Date: Sun, 27 Dec 2026 10:17:47 +0800
+From: kernel test robot <lkp@intel.com>
+To: Shuicheng Lin <shuicheng.lin@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Subject: [drm-xe:drm-xe-next] BUILD SUCCESS WITH WARNING
+ 18907c2ba1448a2c6862e91d77be86843d2f4f5a
+Message-ID: <20261227101747.fowYgvIC-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,194 +57,282 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/xe: TLB invalidation runs unprotected after unplug and on
-  non-DGFX
-- [Medium] drm/xe: unsynchronized late slot_reset handling in
-  xe_vm_notifier_begin()
-- [Medium] drm/xe: xe_svm_invalidate() skips range->tile_invalidated on
-  early exit
---
+tree/branch: https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
+branch HEAD: 18907c2ba1448a2c6862e91d77be86843d2f4f5a  drm/xe: Let the CPU bind queue hold every TLB invalidation
 
-commit 1b3c68ecc1b1ac64e17004287a68c443f4dcb5e6
-Author: Arvind Yadav <arvind.yadav@intel.com>
+Warning (recently discovered and may have been fixed):
 
-CI_ONLY: Protect SVM and userptr invalidation during device removal
+    https://lore.kernel.org/oe-kbuild-all/20261203103339.QKWQS3oC-lkp@intel.com
 
-This patch guards SVM and userptr MMU notifier page-table invalidations
-against device removal and PCI slot reset using drm_dev_enter(),
-xe->usm.lock, and a new xe->slot_reset flag.
+    drivers/gpu/drm/xe/xe_configfs.c:1223:10: warning: result of comparison of constant 15372286728091293 with expression of type 'u32' (aka 'unsigned int') is always false [-Wtautological-constant-out-of-range-compare]
+    drivers/gpu/drm/xe/xe_configfs.c:1223:10: warning: result of comparison of constant 18446744073709551 with expression of type 'u32' (aka 'unsigned int') is always false [-Wtautological-constant-out-of-range-compare]
+    drivers/gpu/drm/xe/xe_configfs.c:1223:10: warning: result of comparison of constant 4611686018427387 with expression of type 'u32' (aka 'unsigned int') is always false [-Wtautological-constant-out-of-range-compare]
+    drivers/gpu/drm/xe/xe_configfs.c:1223:10: warning: result of comparison of constant 46116860184273879 with expression of type 'u32' (aka 'unsigned int') is always false [-Wtautological-constant-out-of-range-compare]
 
-> diff --git a/drivers/gpu/drm/xe/xe_pci_error.c b/drivers/gpu/drm/xe/xe_pc=
-i_error.c
-> index 9b54ae2d392f1..3f4af17f94a98 100644
-> --- a/drivers/gpu/drm/xe/xe_pci_error.c
-> +++ b/drivers/gpu/drm/xe/xe_pci_error.c
-> @@ -196,6 +196,10 @@ static pci_ers_result_t xe_pci_error_slot_reset(stru=
-ct pci_dev *pdev)
-> =20
->  	xe_info(xe, "PCI error: slot reset\n");
-> =20
-> +	/* Late MMU notifiers check this under usm.lock. */
-> +	scoped_guard(rwsem_write, &xe->usm.lock)
-> +		WRITE_ONCE(xe->slot_reset, true);
-> +
->  	pci_restore_state(pdev);
-> =20
->  	err =3D pci_enable_device(pdev);
+Warning ids grouped by kconfigs:
 
-[Severity: Medium]
-Can concurrent MMU notifiers still write VRAM and MMIO during PCI slot
-reset recovery?
+recent_errors
+|-- loongarch-allyesconfig
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- loongarch-randconfig-2003-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- powerpc64-randconfig-2000-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- s390-randconfig-r2308-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- um-randconfig-r2110-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- x86_64-randconfig-2009-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- x86_64-randconfig-2010-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+|-- x86_64-randconfig-2011-20261225
+|   `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
+`-- x86_64-randconfig-2104-20261225
+    `-- drivers-gpu-drm-xe-xe_configfs.c:warning:result-of-comparison-of-constant-with-expression-of-type-u32-(aka-unsigned-int-)-is-always-false
 
-At this point in xe_pci_error_slot_reset(), pdev->driver->remove() has not
-run yet, so drm_dev_unplug() has not been called.  In-flight notifiers take
-the bound =3D=3D true branch of xe_vm_notifier_begin(), which reads
-xe->slot_reset without acquiring xe->usm.lock, so the rwsem_write guard
-cannot drain them before pci_restore_state() and pci_enable_device():
+elapsed time: 2907m
 
-CPU0                              CPU1
-xe_svm_invalidate()
-  bound =3D drm_dev_enter() =3D=3D true
-  xe_vm_notifier_begin(xe, true)
-    !READ_ONCE(xe->slot_reset)
-                                  xe_pci_error_slot_reset()
-                                    down_write(&xe->usm.lock)
-                                    xe->slot_reset =3D true
-                                    up_write(&xe->usm.lock)
-                                    pci_restore_state()
-  xe_pt_zap_ptes_range()  <-- VRAM write during PCI restore
-  xe_device_wmb()         <-- BAR0 MMIO write
+configs tested: 226
+configs skipped: 2
 
-Setting xe->slot_reset here is also too late for the reset itself, because
-prepare_device_for_reset() already calls pci_disable_device() before
-Secondary Bus Reset while drm_dev_enter() is still true.
+tested configs:
+alpha                       defconfig    gcc-16.2.0
+alpha        randconfig-2000-20261225    gcc-8.5.0
+alpha        randconfig-2001-20261225    gcc-11.5.0
+alpha        randconfig-2200-20261225    gcc-11.5.0 smatch
+alpha       randconfig-r2304-20261225    gcc-11.5.0 sparse
+arc                         defconfig    gcc-16.2.0
+arc          randconfig-2000-20261225    gcc-8.5.0
+arc          randconfig-2001-20261225    gcc-11.5.0
+arc          randconfig-2002-20261225    gcc-9.5.0
+arc          randconfig-2003-20261225    gcc-15.3.0
+arc          randconfig-2004-20261225    gcc-9.5.0
+arc          randconfig-2005-20261225    gcc-8.5.0
+arc          randconfig-2006-20261225    gcc-9.5.0
+arc          randconfig-2007-20261225    gcc-11.5.0
+arc          randconfig-2200-20261225    gcc-15.3.0 smatch
+arm                         defconfig    clang-20
+arm          randconfig-2000-20261225    gcc-11.5.0
+arm          randconfig-2001-20261225    gcc-8.5.0
+arm          randconfig-2002-20261225    gcc-11.5.0
+arm          randconfig-2003-20261225    clang-24
+arm          randconfig-2004-20261225    gcc-11.5.0
+arm          randconfig-2005-20261225    gcc-13.5.0
+arm          randconfig-2006-20261225    clang-17
+arm          randconfig-2200-20261225    gcc-10.5.0 smatch
+arm                shmobile_defconfig    gcc-16.2.0
+arm64                       defconfig    gcc-16.2.0
+arm64        randconfig-2000-20261225    gcc-14.4.0
+arm64        randconfig-2001-20261225    clang-24
+arm64        randconfig-2002-20261225    gcc-14.4.0
+arm64        randconfig-2003-20261225    clang-24
+arm64        randconfig-2004-20261225    clang-24
+arm64        randconfig-2005-20261225    gcc-8.5.0
+arm64        randconfig-2006-20261225    gcc-14.4.0
+arm64        randconfig-2200-20261225    clang-24   smatch
+arm64       randconfig-r2102-20261225    clang-24   cocci
+arm64       randconfig-r2311-20261225    gcc-13.5.0 sparse
+csky                        defconfig    gcc-16.2.0
+csky         randconfig-2000-20261225    gcc-16.2.0
+csky         randconfig-2001-20261225    gcc-11.5.0
+csky         randconfig-2002-20261225    gcc-9.5.0
+csky         randconfig-2003-20261225    gcc-15.3.0
+csky         randconfig-2200-20261225    gcc-11.5.0 smatch
+csky        randconfig-r2106-20261225    gcc-12.5.0 cocci
+csky        randconfig-r2300-20261225    gcc-10.5.0 sparse
+hexagon                     defconfig    clang-22
+hexagon      randconfig-2000-20261225    clang-17
+hexagon      randconfig-2001-20261225    clang-24
+hexagon      randconfig-2002-20261225    clang-24
+hexagon      randconfig-2003-20261225    clang-21
+hexagon      randconfig-2200-20261225    clang-21   smatch
+hexagon     randconfig-r2100-20261225    clang-17   cocci
+hexagon     randconfig-r2303-20261225    clang-23   sparse
+i386                        defconfig    clang-23
+i386         randconfig-2000-20261225    gcc-14
+i386         randconfig-2001-20261225    clang-23
+i386         randconfig-2002-20261225    clang-23
+i386         randconfig-2003-20261225    gcc-14
+i386         randconfig-2004-20261225    gcc-14
+i386         randconfig-2005-20261225    gcc-14
+i386         randconfig-2006-20261225    clang-23
+i386         randconfig-2007-20261225    clang-23
+i386         randconfig-2008-20261225    clang-23
+i386         randconfig-2009-20261225    gcc-13
+i386         randconfig-2010-20261225    gcc-14
+i386         randconfig-2011-20261225    gcc-14
+i386         randconfig-2012-20261225    gcc-14
+i386         randconfig-2100-20261225    gcc-14     cocci
+i386         randconfig-2101-20261225    clang-23   cocci
+i386         randconfig-2102-20261225    gcc-14     cocci
+i386         randconfig-2103-20261225    gcc-14     cocci
+i386         randconfig-2104-20261225    gcc-14     cocci
+i386         randconfig-2105-20261225    gcc-14     cocci
+i386         randconfig-2200-20261225    gcc-13     smatch
+i386         randconfig-2300-20261225    clang-23   sparse
+i386         randconfig-2301-20261225    clang-23   sparse
+i386         randconfig-2302-20261225    gcc-14     sparse
+loongarch                   defconfig    clang-22
+loongarch    randconfig-2000-20261225    clang-24
+loongarch    randconfig-2001-20261225    gcc-16.2.0
+loongarch    randconfig-2002-20261225    gcc-16.2.0
+loongarch    randconfig-2003-20261225    clang-24
+loongarch    randconfig-2200-20261225    gcc-16.2.0 smatch
+loongarch   randconfig-r2103-20261225    clang-24   cocci
+loongarch   randconfig-r2301-20261225    gcc-16.2.0 sparse
+m68k                        defconfig    gcc-16.2.0
+m68k         randconfig-2000-20261225    gcc-12.5.0
+m68k         randconfig-2001-20261225    gcc-10.5.0
+m68k         randconfig-2200-20261225    gcc-8.5.0  smatch
+m68k        randconfig-r2307-20261225    gcc-9.5.0  sparse
+m68k                  sun3x_defconfig    gcc-16.2.0
+microblaze                  defconfig    gcc-16.2.0
+microblaze   randconfig-2000-20261225    gcc-8.5.0
+microblaze   randconfig-2001-20261225    gcc-15.3.0
+microblaze   randconfig-2200-20261225    gcc-8.5.0  smatch
+microblaze  randconfig-r2101-20261225    gcc-8.5.0  cocci
+microblaze  randconfig-r2108-20261225    gcc-9.5.0  cocci
+microblaze  randconfig-r2310-20261225    gcc-12.5.0 sparse
+mips         randconfig-2000-20261225    gcc-8.5.0
+mips         randconfig-2001-20261225    clang-20
+mips         randconfig-2002-20261225    gcc-8.5.0
+mips         randconfig-2200-20261225    gcc-13.5.0 smatch
+mips        randconfig-r2105-20261225    clang-17   cocci
+nios2                       defconfig    gcc-11.5.0
+nios2        randconfig-2000-20261225    gcc-11.5.0
+nios2        randconfig-2001-20261225    gcc-11.5.0
+nios2        randconfig-2002-20261225    gcc-9.5.0
+nios2        randconfig-2003-20261225    gcc-8.5.0
+nios2        randconfig-2200-20261225    gcc-11.5.0 smatch
+openrisc                    defconfig    gcc-16.2.0
+openrisc     randconfig-2000-20261225    gcc-9.5.0
+openrisc     randconfig-2001-20261225    gcc-11.5.0
+openrisc     randconfig-2002-20261225    gcc-16.2.0
+openrisc     randconfig-2200-20261225    gcc-15.3.0 smatch
+parisc                      defconfig    gcc-16.2.0
+parisc       randconfig-2000-20261225    gcc-8.5.0
+parisc       randconfig-2001-20261225    gcc-13.5.0
+parisc       randconfig-2002-20261225    gcc-8.5.0
+parisc       randconfig-2003-20261225    gcc-8.5.0
+parisc       randconfig-2200-20261225    gcc-8.5.0  smatch
+parisc      randconfig-r2302-20261225    gcc-8.5.0  sparse
+parisc      randconfig-r2309-20261225    gcc-16.2.0 sparse
+parisc64                    defconfig    gcc-16.2.0
+powerpc              bamboo_defconfig    clang-17
+powerpc              mgcoge_defconfig    clang-24
+powerpc      randconfig-2000-20261225    clang-17
+powerpc      randconfig-2001-20261225    clang-24
+powerpc      randconfig-2002-20261225    clang-19
+powerpc      randconfig-2003-20261225    gcc-8.5.0
+powerpc      randconfig-2004-20261225    clang-24
+powerpc      randconfig-2200-20261225    gcc-8.5.0  smatch
+powerpc            socrates_defconfig    gcc-16.2.0
+powerpc64    randconfig-2000-20261225    clang-24
+powerpc64    randconfig-2001-20261225    gcc-8.5.0
+powerpc64    randconfig-2002-20261225    clang-24
+powerpc64    randconfig-2003-20261225    clang-17
+powerpc64    randconfig-2004-20261225    gcc-10.5.0
+powerpc64    randconfig-2200-20261225    gcc-16.2.0 smatch
+riscv                       defconfig    clang-19
+riscv        randconfig-2000-20261225    clang-24
+riscv        randconfig-2001-20261225    gcc-14.4.0
+riscv        randconfig-2002-20261225    gcc-12.5.0
+riscv        randconfig-2003-20261225    clang-17
+riscv        randconfig-2004-20261225    gcc-12.5.0
+riscv        randconfig-2005-20261225    clang-17
+riscv        randconfig-2006-20261225    gcc-8.5.0
+riscv        randconfig-2007-20261225    clang-24
+riscv        randconfig-2200-20261225    clang-17   smatch
+s390                        defconfig    clang-23
+s390         randconfig-2000-20261225    clang-23
+s390         randconfig-2001-20261225    clang-24
+s390         randconfig-2002-20261225    gcc-12.5.0
+s390         randconfig-2003-20261225    clang-24
+s390         randconfig-2004-20261225    clang-23
+s390         randconfig-2005-20261225    gcc-10.5.0
+s390         randconfig-2006-20261225    clang-24
+s390         randconfig-2007-20261225    gcc-8.5.0
+s390         randconfig-2200-20261225    clang-21   smatch
+s390        randconfig-r2308-20261225    clang-17   sparse
+sh                          defconfig    gcc-16.2.0
+sh                  kfr2r09_defconfig    gcc-16.2.0
+sh                  r7780mp_defconfig    gcc-16.2.0
+sh           randconfig-2000-20261225    gcc-13.5.0
+sh           randconfig-2001-20261225    gcc-15.3.0
+sh           randconfig-2002-20261225    gcc-13.5.0
+sh           randconfig-2003-20261225    gcc-11.5.0
+sh           randconfig-2004-20261225    gcc-9.5.0
+sh           randconfig-2005-20261225    gcc-11.5.0
+sh           randconfig-2006-20261225    gcc-16.2.0
+sh           randconfig-2007-20261225    gcc-16.2.0
+sh           randconfig-2200-20261225    gcc-16.2.0 smatch
+sh                   se7721_defconfig    gcc-16.2.0
+sparc                       defconfig    gcc-16.2.0
+sparc        randconfig-2000-20261225    gcc-16.2.0
+sparc        randconfig-2001-20261225    gcc-15.3.0
+sparc        randconfig-2002-20261225    gcc-13.5.0
+sparc        randconfig-2003-20261225    gcc-8.5.0
+sparc        randconfig-2200-20261225    gcc-15.3.0 smatch
+sparc64                     defconfig    clang-24
+sparc64      randconfig-2000-20261225    gcc-16.2.0
+sparc64      randconfig-2001-20261225    clang-21
+sparc64      randconfig-2002-20261225    clang-20
+sparc64      randconfig-2003-20261225    clang-20
+sparc64      randconfig-2200-20261225    clang-24   smatch
+sparc64     randconfig-r2104-20261225    clang-24   cocci
+sparc64     randconfig-r2111-20261225    gcc-9.5.0  cocci
+um                          defconfig    clang-24
+um                     i386_defconfig    gcc-14
+um           randconfig-2000-20261225    clang-24
+um           randconfig-2001-20261225    gcc-14
+um           randconfig-2002-20261225    gcc-14
+um           randconfig-2003-20261225    gcc-14
+um           randconfig-2200-20261225    clang-24   smatch
+um          randconfig-r2110-20261225    clang-18   cocci
+um          randconfig-r2305-20261225    clang-24   sparse
+um                   x86_64_defconfig    clang-24
+x86_64                      defconfig    gcc-14
+x86_64       randconfig-2000-20261225    gcc-14
+x86_64       randconfig-2001-20261225    clang-23
+x86_64       randconfig-2002-20261225    clang-23
+x86_64       randconfig-2003-20261225    gcc-13
+x86_64       randconfig-2004-20261225    clang-23
+x86_64       randconfig-2005-20261225    clang-23
+x86_64       randconfig-2006-20261225    gcc-14
+x86_64       randconfig-2007-20261225    gcc-14
+x86_64       randconfig-2008-20261225    gcc-13
+x86_64       randconfig-2009-20261225    clang-23
+x86_64       randconfig-2010-20261225    clang-23
+x86_64       randconfig-2011-20261225    clang-23
+x86_64       randconfig-2100-20261225    clang-23   cocci
+x86_64       randconfig-2101-20261225    clang-23   cocci
+x86_64       randconfig-2102-20261225    gcc-14     cocci
+x86_64       randconfig-2103-20261225    clang-23   cocci
+x86_64       randconfig-2104-20261225    clang-23   cocci
+x86_64       randconfig-2105-20261225    clang-23   cocci
+x86_64       randconfig-2200-20261225    clang-23   smatch
+x86_64       randconfig-2300-20261225    clang-23   sparse
+x86_64       randconfig-2301-20261225    gcc-14     sparse
+x86_64       randconfig-2302-20261225    gcc-14     sparse
+xtensa       randconfig-2000-20261225    gcc-15.3.0
+xtensa       randconfig-2001-20261225    gcc-8.5.0
+xtensa       randconfig-2002-20261225    gcc-8.5.0
+xtensa       randconfig-2003-20261225    gcc-9.5.0
+xtensa       randconfig-2200-20261225    gcc-8.5.0  smatch
+xtensa      randconfig-r2107-20261225    gcc-8.5.0  cocci
+xtensa      randconfig-r2109-20261225    gcc-12.5.0 cocci
+xtensa      randconfig-r2306-20261225    gcc-8.5.0  sparse
 
-In addition, xe_pci_error_detected() on pci_channel_io_perm_failure and
-xe_pci_reset_prepare() for FLR never set xe->slot_reset at all, leaving
-VRAM and MMIO writes unprotected on those paths as well.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_svm.c b/drivers/gpu/drm/xe/xe_svm.c
-> index 0a2e2f847f16b..d3fa247bb8fe8 100644
-> --- a/drivers/gpu/drm/xe/xe_svm.c
-> +++ b/drivers/gpu/drm/xe/xe_svm.c
-> @@ -278,20 +280,29 @@ static void xe_svm_invalidate(struct drm_gpusvm *gp=
-usvm,
->  				    false, MAX_SCHEDULE_TIMEOUT);
->  	XE_WARN_ON(err <=3D 0);
-> =20
-> +	bound =3D drm_dev_enter(&xe->drm, &idx);
-> +	if (!xe_vm_notifier_begin(xe, bound))
-> +		goto out;
-> +
->  	r =3D first;
->  	drm_gpusvm_for_each_range(r, notifier, adj_start, adj_end)
->  		tile_mask |=3D xe_svm_range_notifier_event_begin(vm, r, mmu_range,
->  							       &adj_start,
->  							       &adj_end);
-
-[Severity: Medium]
-Does jumping to out leave range->tile_invalidated stale after the DMA
-pages are unmapped?
-
-When xe_vm_notifier_begin() returns false, goto out skips
-xe_svm_range_notifier_event_begin() (the only place that updates
-range->tile_invalidated) while still falling through to
-range_notifier_event_end to unmap the DMA pages.  By contrast,
-xe_vm_invalidate_vma_submit() still updates vma->tile_invalidated on its
-out path.
-
-If xe_pci_error_slot_reset() fails in pci_enable_device() or
-xe_pcode_ready() and returns PCI_ERS_RESULT_DISCONNECT without calling
-remove() or drm_dev_unplug(), the VM stays open with range->tile_present
-still set and range->tile_invalidated clear.  Subsequent callers such as
-xe_svm_range_validate() then treat the range as valid despite unmapped DMA
-pages, tripping xe_assert(vm->xe, valid_pages) in
-vm_bind_ioctl_ops_create().
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-> index 489fc951a81a9..4183b1ee86f1a 100644
-> --- a/drivers/gpu/drm/xe/xe_vm.c
-> +++ b/drivers/gpu/drm/xe/xe_vm.c
-> @@ -4619,6 +4620,32 @@ void xe_vm_unlock(struct xe_vm *vm)
->  	dma_resv_unlock(xe_vm_resv(vm));
->  }
-> =20
-> +/*
-> + * Fault-mode jobs can still run after drm_dev_unplug(). Protect late
-> + * PTE writes until vram_fini() clears the tile mappings together.
-> + * Pair each successful begin with end before submitting a TLB invalidat=
-ion.
-> + */
-> +bool xe_vm_notifier_begin(struct xe_device *xe, bool bound)
-> +{
-> +	if (bound)
-> +		return !READ_ONCE(xe->slot_reset);
-> +
-> +	down_read(&xe->usm.lock);
-> +	if (!xe->slot_reset &&
-> +	    (!IS_DGFX(xe) || xe_device_get_root_tile(xe)->mem.vram->mapping))
-> +		return true;
-> +	up_read(&xe->usm.lock);
-> +
-> +	return false;
-> +}
-> +
-> +void xe_vm_notifier_end(struct xe_device *xe, bool bound)
-> +{
-> +	/* The ASID lookup during TLB submission can take usm.lock again. */
-> +	if (!bound)
-> +		up_read(&xe->usm.lock);
-> +}
-
-[Severity: High]
-Can late TLB invalidations still access MMIO and runtime PM after
-drm_dev_unplug() and devres teardown?
-
-Because xe_vm_notifier_end() has to drop xe->usm.lock before
-xe_tlb_inval_range_tilemask_submit(), both xe_svm_invalidate() and
-xe_vm_invalidate_vma_submit() submit and wait for TLB invalidations on the
-!bound path with neither drm_dev_enter() nor xe->usm.lock held:
-
-CPU0                              CPU1
-xe_svm_invalidate()
-  bound =3D drm_dev_enter() =3D=3D false
-  xe_vm_notifier_begin(xe, false)
-  ...
-  xe_vm_notifier_end(xe, false)
-    up_read(&xe->usm.lock)
-                                  xe_pci_remove()
-                                    ...
-                                    mmio_fini()
-                                      xe->mmio.regs =3D NULL
-                                    pcim_iomap BAR0 unmap
-  xe_tlb_inval_range_tilemask_submit()
-    xe_tlb_inval_fence_init()
-      xe_pm_runtime_get_noresume()  <-- PM warning without drm_dev_enter()
-    send_tlb_inval_ctx_ppgtt()
-      send_tlb_inval_ggtt()
-        xe_mmio_write32()         <-- warning or unmapped BAR0 fault
-
-On integrated GPUs (!IS_DGFX(xe)), xe_vm_notifier_begin() also
-short-circuits the vram->mapping check to true, and xe_vram_probe() never
-registers vram_fini().  Any late notifier after normal device removal on
-non-DGFX therefore hits this path deterministically even after devres
-teardown has finished.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226093304.1016=
-270-1-arvind.yadav@intel.com?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
