@@ -2,55 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60105606A31F
-	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 04:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5D7606A31F
+	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 09:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IjUbrc5P
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RGUztEYT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C71B10E374;
-	Mon, 28 Dec 2026 04:58:05 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B279C10E374
- for <intel-xe@lists.freedesktop.org>; Mon, 28 Dec 2026 04:57:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8B97810E289;
+	Mon, 28 Dec 2026 09:19:20 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2BA1110E289
+ for <intel-xe@lists.freedesktop.org>; Mon, 28 Dec 2026 09:19:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798433879; x=1829969879;
- h=date:from:to:cc:subject:message-id:mime-version;
- bh=mI7X2R6/2iA6n6sci+JltLFPtBDiSNUaeByomxvRjCE=;
- b=IjUbrc5P2AgrWa9yrwMBYsJpxcvA8r1M0p/w4Fa8kaZi0ofjqqOz4TK5
- hHxBG2ZqZ+DZwT5d+QyaW820NtbrMKN0xX1n3cAn322y3lRsmMQExza51
- Kp7xpNNcJ2sbDkw0Oz1k+lTM5SPkgpNcfhuOc9iyUsCCLrxa303rsST0V
- +GeZwrlar5tSw9hQAd0rRnHzhOdUd4dfcB49CnH8MWbUcEFeC+dtigdpL
- /cTHUfhrQPSg/qhX6KCz98iZffsVswnwpL7VijtVJstfuHjhVQRXsxe9R
- 4sOY1pEllsM1HvwpRIqAUSOcooI63TsjkLviOALnjwHrgLIIzKwT2KUSU g==;
-X-CSE-ConnectionGUID: adMak0vCRZisS5JTgcxdkA==
-X-CSE-MsgGUID: y5STFg9KR+eICQyTdOhFjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="6976548"
+ t=1798449556; x=1829985556;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=zPYrXB4eRMpZHM34O1lkQ2qzOHJ60p+x3lkgLdHgpzo=;
+ b=RGUztEYTXNLAmQ1PPAf/diKb0X9TBcc45CTEOvKD1ihRCvQPIltSztPW
+ thU9pf3P/RB7tKf6WIkjP7tYa7vud3yr4iMdj8aSzxtfyW3i40BJ5HC6I
+ 9ySil86uuQk5GExSn09uvklVAODR96Pp0lU8Fe/LGEVH11zZ9eFY/eN4K
+ 3jh9JJ8uH46EZ8xa6re/lhRChxAA/KXlw/LmS+kvXmAd4tlAuS3rEjFDx
+ qMWA0ALueFa64xAKkB/wOclkDL8kLpN6DP+f7PuvEITsp6NdS+e3Lrkn/
+ F75rzat+4pvu/7KR4XQ5kKO3RzepHpXPv5xKAk34gGiWKMR1zz1wHFBWq g==;
+X-CSE-ConnectionGUID: lI2vYkoWRCKaipUfV6mH+Q==
+X-CSE-MsgGUID: LOXHr7MPTGu7kHWlzMnpTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7412027"
 X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="6976548"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 27 Dec 2026 20:57:49 -0800
-X-CSE-ConnectionGUID: aHE9+h6iTkanTlTW47J6jg==
-X-CSE-MsgGUID: y2g6+A/UQaOY23ed7syFFg==
+   d="scan'208";a="7412027"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 01:12:35 -0800
+X-CSE-ConnectionGUID: agqc5wf6Rh6XH4ca4aDahA==
+X-CSE-MsgGUID: 1Mj9lbMvTIiUIsyt/eiQ9Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; d="scan'208";a="20232856"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
- by orviesa002.jf.intel.com with ESMTP; 27 Dec 2026 20:57:48 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xi2np-00000000ELO-0x9G;
- Mon, 28 Dec 2026 04:57:45 +0000
-Date: Mon, 28 Dec 2026 12:57:43 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Thomas =?utf-8?Q?Hellstr=C3=B6m"?= <thomas.hellstrom@linux.intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Subject: [drm-xe:drm-xe-next-fixes] BUILD SUCCESS
- f0ad060d268cc7d3df10baea4a0ea6d2241e7a15
-Message-ID: <20261228125743.DrS8NM5f-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; d="scan'208";a="20259724"
+Received: from jraag-z790m-itx-wifi.iind.intel.com ([10.190.239.23])
+ by fmviesa005.fm.intel.com with ESMTP; 28 Dec 2026 01:12:32 -0800
+From: Raag Jadav <raag.jadav@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: riana.tauro@intel.com, ravi.kishore.koppuravuri@intel.com,
+ Raag Jadav <raag.jadav@intel.com>, stable@vger.kernel.org
+Subject: [PATCH v1] drm/xe/debugfs: Prevent forcewake UAF on driver unbind
+Date: Mon, 28 Dec 2026 14:42:12 +0530
+Message-ID: <20261228091212.15091-1-raag.jadav@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,145 +59,98 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tree/branch: https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next-fixes
-branch HEAD: f0ad060d268cc7d3df10baea4a0ea6d2241e7a15  drm/xe/guc_pc: Clamp the minimum frequency to RP0
+Userspace application holding an open file descriptor of forcewake debugfs
+entry beyond device lifetime causes a kernel panic when trying to access
+forcewake MMIO registers on file closure.
 
-elapsed time: 8303m
+Maintain a device reference across open()/release() calls and fix this.
 
-configs tested: 119
-configs skipped: 5
+ BUG: kernel NULL pointer dereference, address: 0000000000000068
+ #PF: supervisor read access in kernel mode
+ #PF: error_code(0x0000) - not-present page
+ Call Trace:
+  <TASK>
+  ? mmio_available+0x42/0xa0 [xe]
+  xe_mmio_write32+0x3f/0x2c0 [xe]
+  ? __lock_acquire+0x763/0x2920
+  xe_force_wake_put+0x111/0x700 [xe]
+  forcewake_release+0x4f/0x90 [xe]
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+Cc: stable@vger.kernel.org
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Signed-off-by: Raag Jadav <raag.jadav@intel.com>
+---
+ drivers/gpu/drm/xe/xe_debugfs.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-tested configs:
-alpha                     allnoconfig    gcc-16.2.0
-alpha                       defconfig    gcc-16.2.0
-alpha        randconfig-2000-20261222    gcc-10.5.0
-alpha        randconfig-2001-20261222    gcc-8.5.0
-alpha        randconfig-2200-20261222    gcc-12.5.0 smatch
-alpha       randconfig-r2306-20261224    gcc-10.5.0 sparse
-arc                       allnoconfig    gcc-16.2.0
-arc                         defconfig    gcc-16.2.0
-arc          randconfig-2200-20261222    gcc-16.2.0 smatch
-arc         randconfig-r2311-20261222    gcc-10.5.0 sparse
-arm                       allnoconfig    clang-21
-arm                         defconfig    clang-20
-arm          randconfig-2200-20261222    gcc-10.5.0 smatch
-arm64                     allnoconfig    gcc-16.2.0
-arm64                       defconfig    gcc-16.2.0
-arm64        randconfig-2200-20261222    gcc-8.5.0  smatch
-arm64       randconfig-r2302-20261222    gcc-15.3.0 sparse
-arm64       randconfig-r2304-20261222    clang-18   sparse
-arm64       randconfig-r2306-20261222    clang-17   sparse
-arm64       randconfig-r2309-20261224    gcc-15.3.0 sparse
-csky                      allnoconfig    gcc-16.2.0
-csky                        defconfig    gcc-16.2.0
-csky         randconfig-2200-20261222    gcc-12.5.0 smatch
-hexagon                   allnoconfig    clang-19
-hexagon                     defconfig    clang-22
-hexagon      randconfig-2002-20261222    clang-22
-hexagon      randconfig-2003-20261222    clang-24
-hexagon      randconfig-2200-20261222    clang-17   smatch
-hexagon     randconfig-r2308-20261222    clang-17   sparse
-i386                      allnoconfig    gcc-14
-i386                        defconfig    clang-23
-i386         randconfig-2006-20261222    clang-23
-i386         randconfig-2007-20261222    clang-23
-i386         randconfig-2008-20261222    gcc-14
-i386         randconfig-2009-20261222    clang-23
-i386         randconfig-2010-20261222    gcc-14
-i386         randconfig-2011-20261222    clang-23
-i386         randconfig-2012-20261222    clang-23
-i386         randconfig-2200-20261222    clang-23   smatch
-loongarch                 allnoconfig    clang-24
-loongarch                   defconfig    clang-22
-loongarch    randconfig-2002-20261222    clang-20
-loongarch    randconfig-2003-20261222    gcc-16.2.0
-loongarch    randconfig-2200-20261222    gcc-16.2.0 smatch
-loongarch   randconfig-r2109-20261222    clang-24   cocci
-loongarch   randconfig-r2306-20261222    gcc-13.5.0 sparse
-m68k                      allnoconfig    gcc-16.2.0
-m68k                        defconfig    gcc-16.2.0
-m68k         randconfig-2000-20261222    gcc-11.5.0
-m68k         randconfig-2001-20261222    gcc-8.5.0
-m68k         randconfig-2200-20261222    gcc-13.5.0 smatch
-m68k        randconfig-r2303-20261222    gcc-8.5.0  sparse
-m68k        randconfig-r2310-20261222    gcc-8.5.0  sparse
-microblaze                allnoconfig    gcc-16.2.0
-microblaze                  defconfig    gcc-16.2.0
-microblaze  randconfig-r2301-20261222    gcc-14.4.0 sparse
-mips                      allnoconfig    gcc-16.2.0
-mips        randconfig-r2300-20261222    clang-17   sparse
-mips        randconfig-r2308-20261224    clang-24   sparse
-nios2                    allmodconfig    gcc-11.5.0
-nios2                       defconfig    gcc-11.5.0
-nios2        randconfig-2002-20261222    gcc-10.5.0
-nios2        randconfig-2003-20261222    gcc-8.5.0
-nios2        randconfig-2200-20261222    gcc-11.5.0 smatch
-nios2       randconfig-r2106-20261222    gcc-8.5.0  cocci
-openrisc                 allmodconfig    gcc-16.2.0
-openrisc    randconfig-r2307-20261222    gcc-13.5.0 sparse
-openrisc    randconfig-r2311-20261224    gcc-12.5.0 sparse
-parisc       randconfig-2002-20261222    gcc-8.5.0
-parisc       randconfig-2003-20261222    gcc-8.5.0
-parisc      randconfig-r2309-20261222    gcc-11.5.0 sparse
-parisc64                    defconfig    gcc-16.2.0
-powerpc      randconfig-2000-20261222    gcc-11.5.0
-powerpc      randconfig-2001-20261222    gcc-9.5.0
-powerpc      randconfig-2002-20261222    gcc-11.5.0
-powerpc      randconfig-2003-20261222    gcc-13.5.0
-powerpc      randconfig-2004-20261222    gcc-8.5.0
-powerpc     randconfig-r2107-20261222    clang-24   cocci
-powerpc64    randconfig-2000-20261222    gcc-8.5.0
-powerpc64    randconfig-2001-20261222    gcc-8.5.0
-powerpc64    randconfig-2002-20261222    gcc-10.5.0
-powerpc64    randconfig-2003-20261222    gcc-8.5.0
-powerpc64    randconfig-2004-20261222    gcc-10.5.0
-powerpc64    randconfig-2200-20261222    clang-24   smatch
-powerpc64   randconfig-r2108-20261222    clang-24   cocci
-powerpc64   randconfig-r2310-20261224    clang-19   sparse
-riscv        randconfig-2006-20261222    clang-22
-riscv        randconfig-2007-20261222    gcc-13.5.0
-riscv       randconfig-r2109-20261222    gcc-11.5.0 cocci
-riscv       randconfig-r2307-20261224    gcc-11.5.0 sparse
-s390         randconfig-2006-20261222    gcc-11.5.0
-s390         randconfig-2007-20261222    clang-17
-s390         randconfig-2200-20261222    clang-24   smatch
-s390        randconfig-r2110-20261222    gcc-12.5.0 cocci
-s390        randconfig-r2111-20261222    gcc-10.5.0 cocci
-sh           randconfig-2000-20261222    gcc-10.5.0
-sh           randconfig-2001-20261222    gcc-16.2.0
-sh           randconfig-2002-20261222    gcc-14.4.0
-sh           randconfig-2003-20261222    gcc-16.2.0
-sh           randconfig-2004-20261222    gcc-16.2.0
-sh           randconfig-2005-20261222    gcc-16.2.0
-sh           randconfig-2006-20261222    gcc-10.5.0
-sh           randconfig-2007-20261222    gcc-12.5.0
-sh          randconfig-r2110-20261222    gcc-9.5.0  cocci
-sh          randconfig-r2307-20261222    gcc-10.5.0 sparse
-sparc       randconfig-r2107-20261222    gcc-12.5.0 cocci
-sparc       randconfig-r2308-20261222    gcc-16.2.0 sparse
-sparc64                  allmodconfig    clang-24
-sparc64      randconfig-2200-20261222    clang-20   smatch
-sparc64     randconfig-r2305-20261222    gcc-11.5.0 sparse
-um           randconfig-2200-20261222    gcc-14     smatch
-um          randconfig-r2111-20261222    clang-24   cocci
-um          randconfig-r2301-20261222    gcc-12     sparse
-um          randconfig-r2304-20261222    clang-17   sparse
-x86_64      randconfig-r2108-20261222    gcc-14     cocci
-xtensa                   allyesconfig    gcc-16.2.0
-xtensa       randconfig-2200-20261222    gcc-14.4.0 smatch
-xtensa      randconfig-r2106-20261222    gcc-8.5.0  cocci
-xtensa      randconfig-r2311-20261222    gcc-14.4.0 sparse
-
+diff --git a/drivers/gpu/drm/xe/xe_debugfs.c b/drivers/gpu/drm/xe/xe_debugfs.c
+index 036f7ad20183..0fc602a54da9 100644
+--- a/drivers/gpu/drm/xe/xe_debugfs.c
++++ b/drivers/gpu/drm/xe/xe_debugfs.c
+@@ -12,6 +12,7 @@
+ #include <linux/string_helpers.h>
+ 
+ #include <drm/drm_debugfs.h>
++#include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
+ #include <drm/drm_print.h>
+ 
+@@ -367,6 +368,10 @@ static int forcewake_open(struct inode *inode, struct file *file)
+ 	struct xe_gt *gt;
+ 	u8 id, last_gt;
+ 	unsigned int fw_ref;
++	int idx;
++
++	if (!drm_dev_enter(&xe->drm, &idx))
++		return -ENODEV;
+ 
+ 	xe_pm_runtime_get(xe);
+ 	for_each_gt(gt, xe, id) {
+@@ -377,6 +382,9 @@ static int forcewake_open(struct inode *inode, struct file *file)
+ 			goto err_fw_get;
+ 	}
+ 
++	drm_dev_get(&xe->drm);
++	drm_dev_exit(idx);
++
+ 	return 0;
+ 
+ err_fw_get:
+@@ -390,6 +398,7 @@ static int forcewake_open(struct inode *inode, struct file *file)
+ 	}
+ 
+ 	xe_pm_runtime_put(xe);
++	drm_dev_exit(idx);
+ 	return -ETIMEDOUT;
+ }
+ 
+@@ -398,10 +407,16 @@ static int forcewake_release(struct inode *inode, struct file *file)
+ 	struct xe_device *xe = inode->i_private;
+ 	struct xe_gt *gt;
+ 	u8 id;
++	int idx;
++
++	if (drm_dev_enter(&xe->drm, &idx)) {
++		for_each_gt(gt, xe, id)
++			xe_force_wake_put(gt_to_fw(gt), XE_FORCEWAKE_ALL);
++		drm_dev_exit(idx);
++	}
+ 
+-	for_each_gt(gt, xe, id)
+-		xe_force_wake_put(gt_to_fw(gt), XE_FORCEWAKE_ALL);
+ 	xe_pm_runtime_put(xe);
++	drm_dev_put(&xe->drm);
+ 
+ 	return 0;
+ }
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
