@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13768606A31F
-	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 16:06:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FA8606A31F
+	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 16:06:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VXdKEWPq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=adUa+Bfe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CBA5010EF7B;
-	Mon, 28 Dec 2026 16:05:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 299BD10EF7B
- for <intel-xe@lists.freedesktop.org>; Mon, 28 Dec 2026 16:05:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 47AC310EF84;
+	Mon, 28 Dec 2026 16:06:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7BEB010EF86
+ for <intel-xe@lists.freedesktop.org>; Mon, 28 Dec 2026 16:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798473952; x=1830009952;
+ t=1798474006; x=1830010006;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=ivqWIr8aS+EnsFy+a3mpSBNtc/+otMMmg3K+1EUay6k=;
- b=VXdKEWPqI9LaYydZPTmT4anEpgV4mhW1DE2LBrjbrh2+5YeNR7Ggg+eH
- TJ7kNbSVajVdrGVjgjtd9b/rx0OrThlsXUmqJNSi2qjDCek0A3WMXOcLl
- xSNVs1Y9u4WCtunb+IYRFN9axnWRCv1nxzfevJMEsvoOVNY0ymEPufFcm
- b5tALhU5rIg5PVXPEKE1bVl4C+lSDwF/hGd+qHfv7+scCrwyPv1CCSBcT
- Ln+5giXPinJkiiuxVcnPXlE1HuzVZZ3RmkMGNGQN1s3rSqGecMQGygqHG
- Wn221FvV7bQxW8IVcIv+gMSKu7Yr6qsKXorUH1qLGrirk+CwkFM1lDfI9 g==;
-X-CSE-ConnectionGUID: o4otXUGZTYa775EOF3Wxcw==
-X-CSE-MsgGUID: CGRCDR75Sh2r68JdNppmyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="1146766"
+ bh=xbSNoqQ6rPejCZhDXL/gBQfh9IXh5u18p2BnKYURJtI=;
+ b=adUa+Bfe00uW2S4p2EbX8D/qZqG45t/GBeo8ARRw5yMD5GWgmdV3w8yC
+ HXjTgDjh7vfrU6OHhNPhuMXddvTNki2QYivP0+j172nRSwrsouNdjxcEU
+ 5ZDPRCW3Qi6tC81fWORDAu6E9JhrK0kHakFOdKzS4D9go/mKn64cZD0ct
+ Rd31AyOlcgKxA2qATVGY9Dxavu0B7n8wQmW+U5ChSZkND35SDtfSDo0Uc
+ uRlttuhqZWDjawrpgGr1+Dh8p8epK2AvDl+xQ9wNqfjI0ITzyNQPRSssx
+ h7QxNia6ORoJp4axsVe3dQk+qExD5ZJ5vMGP/UhhUgaX5hEpnPpkhySbR w==;
+X-CSE-ConnectionGUID: qn1yqT5WQNyCvXhMCjvn4A==
+X-CSE-MsgGUID: DKR5k9i8Rcaotmvby5K6/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7372231"
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="1146766"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 08:05:52 -0800
-X-CSE-ConnectionGUID: igbC+a9mT4OdcKY4saaYOg==
-X-CSE-MsgGUID: nHTxIIH4Qc6eR9daW6NQug==
+   d="scan'208";a="7372231"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 08:06:45 -0800
+X-CSE-ConnectionGUID: fvQaMlDLS+CY2LcErKyRmA==
+X-CSE-MsgGUID: kjKLTMNtSdyStwzCSee/GA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; d="scan'208";a="20329779"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 08:05:52 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; d="scan'208";a="20132346"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 08:06:46 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 08:05:51 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.58; Mon, 28 Dec 2026 08:06:44 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 08:05:51 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.32) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 08:06:44 -0800
+Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.66) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 08:05:51 -0800
+ 15.2.2562.58; Mon, 28 Dec 2026 08:06:43 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B/VobDFFpRsoVmc9A0ILe2JBk+WZK+/uwUzb9z5mNMwdzr1pj5fOQFHpF6nqDksasF1g///wn4v0VD4Ma+D2PWLuA9D3Xht+PDm/R+dk6CeOMvjXOIquwMu6M5xpLqq+oY1ybtRSYkeGmj5If2DetMW8GUro0DjL4NQk7/ylwGGYKZ4Q/Lx6mhn2HraXGxqyUg1txvnzf7Mg6yB+1917IDxRn6H8o1NwgfQfBXmfC/XQKpWkQu5pje//sGDaLTqzAM4moSJSXE2fL8Nxy1IhkKVZPyPP4YVWPn5z/vmqduKsHIS/daEwCyBVtAifpuQDi2nzVzEYoWQLXJCC8hUbig==
+ b=Gh/V4zZP4GaQ68qkx2IGV6nd/ZH9qpjv8OZbKp1M4zrNRBmOuIr/upQFV65tAlQXRIzLqBtKrE3x7FKeuBjXT6Ue5wxqO6tD2Q4WGKkjVyYN5PE8OTtzscQ8Ar+qb1z2k1XDw3XM0IosbbInuRny2g71Q1+EtZAV+lnFknbiIL2HFBhh58EtDK7R7oRiSyrIxR2i9Ww5e+YuHytp+tTgIHjf8qZfiDX3Hreliz7hxwsY/u2AI63bZ5uEdtCK4ZHs7UefSuFog03HA1/nMc+mAEmjP33ld3FA0wVigE+9VHlv2GhldiTDfPSMIO1nGcD2tZuKXsY4aYjHV9c7ju+iXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kfCytyyD+Xre3nAC4s+EMe+qostQbQWxCQHPmjYymmY=;
- b=nOEEgVZf0YpbG2oKP6P+J3hCkZMOcVdNdwrZlsCNEeErVy4E7l6Ld5zr8GR9i6/674cvEsyx/z1RZ0+qpksJCmNDSSXXQ+Eya0kartOmfsIYpfjq2KcXEHo1teEIKPXz4jVYUrhVfQqM8lL0McvKw3INQkc2tIPZ9gQDoRKFyW6++zQexNVedL6L0vbkSwAW1TkOvhls5zNoGK4TEWSpopy2JLtq7oNhrUpOQ8mWkSfDF3uwY/DyUGBR0XqqPHLd63zLrqCH2RwB8aHGFbQzeBTiF11P72nIQe7sG4wGaHJV+XurnJ/iCmDkZKNeYryMFM/Il4Wo2A5rIbLim1MMbQ==
+ bh=xbSNoqQ6rPejCZhDXL/gBQfh9IXh5u18p2BnKYURJtI=;
+ b=NJM09OoC3VLbp5mCHEcY0N61qvlcBAyRVZ17X0uAYNhe3D7iPXVDjBZnmMlb/bJ57gsJvpCY2kz//ubGRfKJzJuJDRsWHO5GgnCIIWfeH+ZcWKSocbskoTmXtLmToPzTOB6L4b7jpdac4Hj8LsTmhF5Z6adT2R8dLfIke7yVQZW02xBxJyTeyTCdzUmiu4WK4XKSD8DDjU8w8box+hn5htR5xOEQaNFkR0pS4fwUtRCnQ2HghxBu4kn+qpKM/Gv7Iuhe7aQxvL//fEnn1ugYCmPLJHE2DwKQpO2dsQfXgNE1vUvlxu5jPJwwmtquhMXWEPGh2tDG2bCvZ8pV6OqFwA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,91 +67,91 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by MW4PR11MB7161.namprd11.prod.outlook.com (2603:10b6:303:212::9)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 16:05:49 +0000
+ 2026 16:06:22 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%7]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 16:05:48 +0000
-Date: Mon, 28 Dec 2026 17:05:45 +0100
+ 16:06:22 +0000
+Date: Mon, 28 Dec 2026 17:06:18 +0100
 From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 To: Lukasz Laguna <lukasz.laguna@intel.com>
 CC: <intel-xe@lists.freedesktop.org>, <tejas.upadhyay@intel.com>
-Subject: Re: [PATCH v5 04/13] drm/xe/guc: Add VF2PF_QUERY_BAD_PAGES relay
- action definitions
-Message-ID: <20261228160545.zs2az2nv5b3752li@intel.com>
+Subject: Re: [PATCH v5 07/13] drm/xe/guc: Stop the relay worker on device
+ teardown
+Message-ID: <20261228160618.jucz6itgvxfstskh@intel.com>
 References: <20261222175933.888879-1-lukasz.laguna@intel.com>
- <20261222175933.888879-5-lukasz.laguna@intel.com>
+ <20261222175933.888879-8-lukasz.laguna@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261222175933.888879-5-lukasz.laguna@intel.com>
-X-ClientProxiedBy: LO4P123CA0525.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:2c5::8) To PH8PR11MB8039.namprd11.prod.outlook.com
+In-Reply-To: <20261222175933.888879-8-lukasz.laguna@intel.com>
+X-ClientProxiedBy: LO2P123CA0078.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:138::11) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|MW4PR11MB7161:EE_
-X-MS-Office365-Filtering-Correlation-Id: 606a78b8-e590-48ac-aa8a-08df64fc7044
+X-MS-Office365-Filtering-Correlation-Id: 8e4fa7fd-92a9-4162-28c2-08df64fc8436
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|261223233116899003|23010399003|376014|22082099003|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261022105027099003|261009223027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|6133799003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: 0f3YcayHokRmXgACQC7LTWERafaS6eY8eJLGsJwBoO3gucvo8q20zPFZ9tPsuM3elHsaA99JpiY72xzNyd7UEOR8B/LjxxTsOs/GqvqZ2RXa65uk+BBBpuNnpGja7VbfCOzpW8NB1eODFBC0Cmpu0ygMOtwrM2EKArFQLuaa5Jaap2otaSpQLwSwit4xRfWLOCHn+YPByq8zNlcTEWBi+vcM16+A5RxV48DoPzKfqxZgMHGcx2ODbHlg60dtDzQgT7fO+aWZ3d/uCTjRroot9gVvrL6ODVGukxScbI9M0DyfGQUgeN1C7k+mi2TMMzNdfieJ9q8aLvirOw3jjfMzs+H2/xa6Bow52VdwBdjdAdyvgHdkQIXTIXoW6PKmAU1lKEbRXa4ubqnwbVS6z9yJVDkke1VlqlOYffaJHFiL+fx5cCKJondrhvWLxJVbnSb+pBs9lxJJyOre+0rKFn3fZ7WJ7nc2GZHU6A4mjc2I4b60Aw8CAKcfnhfa+0vKVZ4bthql7G0/+KAjtrcP/GJGVGa7Wo16Vm66fpvnk8KfLG0lWPLeoKfo1+DTjtsMvf3oWhGH8ttbrJaG41bmrX+1yqFBcgH8+v5T7VoikgAP9ToRr/Wu9hjrFmq+tsNys4SiliK4rt8ZvbzHYPJwQgdjtChoXGM1m76vBXGJG3/J3Ak=
+ ARA:13230040|1800799024|366016|261223233116899003|23010399003|376014|22082099003|18002099003|10067099003|261022105027099003|261022075727099003|261009223027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261021123027099003|6133799003|56012099006|11063799006|4143699003|5023799004;
+X-Microsoft-Antispam-Message-Info: AObrX4+M7QM0nMJR9z08PsSnHVsIEDopzqUtB27c+i8ZNQmXvlwzgmYYnYrBV5MYGDAapTQKVRvo+4bhbT/SSWsMgglzVO7kNSFH30e02Q70scuPLsoc+ZvykPBaUaYFRkUhYHKVjHs9h0vUyXkrU0ox0Y4uVJeRYoEg39vXJ3XvPeUwYWvjYHcecbe0LtEWXA97QsmtnJEisfgCVvfr7f3fZU9QDRhjn08q0TVWKNV4b3yy/B0KYoWqzw/jnuY4ZQfbAn7rnw6m/LGsaJJbkB0+0y7QHEEkdYcUdnj4bYkGMvr66OAOiSfPp0hxKgXlyR6I5EvF+XZdypUpqqkbNMemNwPp9F+08wlOCBqJ2c3cV+LexDSsucEHwF0gyM34w6zUGOVZduxr8eDk/zvqociJPozI3b7eAmBa4ie2SVIAjmewZ5Nq7G7/lDgSDRNp3hxdgTSCrliV1ICszNELGPDkMi7K6t/UeKh/gJBe7WLZlgVqjMHKs2d7ppMQrQs/tLJD0UR+rKP+xOVEdfmfdAz+qmCTqiFOcXaiIOE+h31GROxCXZMJJf/IrSVVfvRoRRl+u23lN2q5cy4ftsZ1s/6/SP3v9bha1M0t0o+cD8PtlqSu0iujdb/P1j0x/ZJWu90nAiQ89KUPv8ACkoMaq73MGYgZYhrSIM+8kELe5H0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(261223233116899003)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261022105027099003)(261009223027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(4143699003);
+ SFS:(13230040)(1800799024)(366016)(261223233116899003)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261022075727099003)(261009223027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021123027099003)(6133799003)(56012099006)(11063799006)(4143699003)(5023799004);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZFNxRXhnWFUydHM0VytyamFsbzRZby9XdldDcVpwbExnZzNpYjFWMjFwT3R5?=
- =?utf-8?B?WFBnK0xwMEZpdFc3RUozVzlzU2tyOGZuSXczZWRiVGIyYXp5eWJSUDIvWUMv?=
- =?utf-8?B?UnU1QTZSSE5hQWo3bE1saG13RUdISTJJN0V0UnJyWkl1TC9XNGhPcjJZWHl6?=
- =?utf-8?B?OHYraGFmNnR6MHNkWlR5dVVtTmFxNVV2ck8xOTJLOVFCc3N3QTcwbEZvWXhj?=
- =?utf-8?B?N0s5bkRVUWdybWtnVkRtaDBoUlZ4UWEzSDdtOUowQ1kvZC95T29kOCtYZS9u?=
- =?utf-8?B?dTB2UmJvcldoT2pQTG10QlpLcGkyc0xyUEV0NVg3ZDFkaTdBdi9MUXpIaVBM?=
- =?utf-8?B?WEx1OXlidU8rNXRsdzhYVG9GVjZ5ejQ4aGNOZzZGOWRBbWluanMyUDY2YWYy?=
- =?utf-8?B?UlNhRDloWERpaEt0RktQL1hGTkZzd2JkM1ozN25FYkoycGQvTHNUL1IxbVRt?=
- =?utf-8?B?cDduajR1TDQvK1pNQzY0VXpVTFRJME52YmtjNHpjbXBYSHM1N3pnSkFBVklN?=
- =?utf-8?B?STdEZktISURxWTkzVlRLUlYyMWlUSWE5Zm5BOUdORjFlS2dzRFVwRHpETW95?=
- =?utf-8?B?cFRmQklNaVdQNkQzQ2YrQ0JPbFNDcUVBaUZuclROUUxRYmFWRUF0eVV1bHhK?=
- =?utf-8?B?bHhQWlI0U01sVWY4VDE1VHJuRWV2RDBwZ0lRanNjaC9GSGIzUFJocS9FVlMv?=
- =?utf-8?B?Q25YMC9GdXN1TFhyU3p1dlZZTWRYSDlWUGszYkhuR1AvYjN3MFlvOWhzZ0dM?=
- =?utf-8?B?R2hzUkF1aWRDOGVySFJoUGp0K2hHWlBZZDJDZU1tbDg0RU55bFlLMlpoZlhR?=
- =?utf-8?B?YkltNmVlR3ZYek1aRERwajFIMGR3UitnVnk4aTB3QUt6YlpQN0ZOaEMzRjFI?=
- =?utf-8?B?T3RNZEVVL3ZSZ2dWSGpYaGx5TGtXVjljclVsRHVHNnllWGJIL2JGcW9hZlJE?=
- =?utf-8?B?R2hDT1JWcE9CUGlwRHNXL1pCM05PZmV5QWRFVllqNTBhU3ZFQ3pXWXlHeS9u?=
- =?utf-8?B?blIvVGZjQzYwOHRjNmI4eWFlMHJzZlNVM05wekQ5cDhwU0pDajRMOC9pOUVH?=
- =?utf-8?B?VlJWL3gxa3l5clhIaFhXSWdjQlp5U0FDL0xKakJlOG1pbHR5M0V5ZGYwS2gz?=
- =?utf-8?B?MCtYMkcwcVRpQWNXazZXMzYzeHNiUCtzOC82N1dlaHlXZUxyZmFweXFNOFJO?=
- =?utf-8?B?QzBFcWZ6ZUlqbDlvbFpXeWNCcUNFRW9vZW1wYkNHTmxSMFczNGkxUjBjMi9O?=
- =?utf-8?B?NHhyOWtJREZtaTdKWEZLbktiL2ZISktYeTUyTVNtc1NWeTN0ejhDbWJnd0J4?=
- =?utf-8?B?OWlQcXZkZUQrOURzZGZPVmdJOEhiUjBVRFNsLzBOQ3RLQ2tKLzBZcFR6eUtR?=
- =?utf-8?B?MXZ6TzRWTkdLeWxOMldjRjd5UDVLQlMySzNPdStvOHZUSWc4dm9MY1E1SEhX?=
- =?utf-8?B?ZmRkRTh2eVpRWmFIRFVYenBUbHdKTm9mMHFFWE4yZ0QrMGlsamtnWmw4M0RF?=
- =?utf-8?B?aEhMT3dNS3VkY0lyQ1RxNWludDIydXhJbTlpdkd3OXVESTEvY3FYYzM0bnI1?=
- =?utf-8?B?cDluRE9nZVlEQkUvMC9XQlJsTldFckhLTlQ3akorWThsWkdEQTdIZ3BrWTBz?=
- =?utf-8?B?SzRCNml1S3J5T05zY1JIT3BkNlBPUEJsQW5YaXlEZzZ6WE16THJic0lXSWlF?=
- =?utf-8?B?aElERjMxbjFYZmh6NkFRR0tWc21mNEN1dlNZUCt5WXo2Y1ZURDFGMHhiV21C?=
- =?utf-8?B?T2E3OUFhaXVuTVZQZHJma0plWkhwamN3Y254ZFM5ZGl4TVRRdVhxZFk4UlUx?=
- =?utf-8?B?Z0FwVFYxd0xQaDFidlFQSDBGQUdFOUpPR3ovTENkMjNqeExBSE9MekFJNUx3?=
- =?utf-8?B?N0U1bUNZSFk5dGViSlJDbW5rK08vYzcvRU5EM3BwZ1FxY0U5SEthNVRnT2pL?=
- =?utf-8?B?Y281d3dkbW5MS0lMbU5aQnMrcDRQNnV4Nlo4b2ZQdjVLMlhsMG9SUzBvbldZ?=
- =?utf-8?B?Z0krb2Z1OExyUUh6R1ZUNGVxaitMZUxtZm0yaVpNSHlYZkpXK0swM2l2dHU1?=
- =?utf-8?B?QkJOT0ZYaXdEWFpYMVdySHNBY1VHam9jUnlCbnR4NDEvV1BkRWZISFVYdnpI?=
- =?utf-8?B?aWI5eHF2STZWU0x5aTVwZHN3Q2JYNWw1SGlLc1Y1M2R4dC9kdlZtMWczS3JL?=
- =?utf-8?B?dGtDNU43VVBwWmszVE1JanBvWjVleFZjNG45Y3lWbmtZaU12b1FBSGtOalo1?=
- =?utf-8?B?N3Q2UWN2bHJBY0xrZnlaOStxZStDVEl5TTJkb0orNU5CQ1NiRHhsNEczRXla?=
- =?utf-8?B?dGk2elg1RThwcEdqZWFTRjc5OVR3RVFwd0dHckozT1JjSS9UdDVJanpBSUFD?=
- =?utf-8?Q?E9aerIYxPGYfs7qY=3D?=
-X-Exchange-RoutingPolicyChecked: FeedE5+gkmchRwJ0+X4A5r+N+Z5UWrFebJ8NLXlwIWWTSb7LCExsJsUil98hi3brpf0aHJ/NN9uGvtyAQP3OL/768NJBjvHco4T8qNxsL1lhsOX5rtH88luTQRNNXPzEYDTgifI0dTylUdf+SLAacauP6fH/y64rcFTPAdP+RVmFPBKtwC9hO+BPgX25g/BY3gN6DQTuXCCep1pP9Oo2w2FeMMa+aRq3bQiF4QrDq//WDod0jaE7JF5iP9EmORkMRKtMxW8qb1QNX4c/dDuctn2jbxV2kT2Sa7zJNADxvXdI3OtyXZo/2vC+PX95UQPTWV72x47eCcSUmh6xG/eFMQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 606a78b8-e590-48ac-aa8a-08df64fc7044
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UW12QVd3L3hTUTl5RksrWjZPaW1oV3l5VUNTR2NISk85enBLZndUQUhiTUZt?=
+ =?utf-8?B?d000VXVzVUFicUxvM1gvQUovYmUrR0dnQS9JS0tjbURES3orZmJjSy9SdkJX?=
+ =?utf-8?B?R1pOOXFKaEhuK292NVBtdnlaaFRMNmVxcE1oZmtNUVc0d3l5UytyYm0xVXZp?=
+ =?utf-8?B?Q0FwRFRMNlgwQWNpYzRIRjRjZ3pBcE1GOFdSeU8xczBVSUs1NS9zVTdPVmlH?=
+ =?utf-8?B?RjRFVUJROHlpT2NHZitpM2RlbzNJMm5BRUEzV0dLMnFFRm1XNWtvdkVJTWxF?=
+ =?utf-8?B?UVNYSlFGL0EzQWV5d2N4R3NnbWxGZUpUcXZ5QUJZdjl6S0dBamNUUitLL3dI?=
+ =?utf-8?B?cnAyeWdxLzRIZnN1cUtjaENlTWJEYnVuQVh0L0pMSUVIdjFnWWEyOTdLVDJT?=
+ =?utf-8?B?QVdJYTVMSWF1M2p3VmcwVFg3YmpyMnNtR2pQWVN1T1cvYzJocWcrYkk1VU0w?=
+ =?utf-8?B?dE4zTzFYZ0lYQXJPcGxhRVlxRmRXbG9mNWtRRDNkQ3hjVTdENU1XdDI4bk9O?=
+ =?utf-8?B?OFJTYmlsVkRZcU9GVmRZRnMyaE8zSkhZUW12b1dMdkZLei9TQ1JlektSWXhn?=
+ =?utf-8?B?SGpvMjRSeEtXNHpzRjhhNzQyRjgzSm1YZGxhd09UeEZvbVJnRENYRlV5QVRJ?=
+ =?utf-8?B?N2p4cHcvOXMyR0ZKT2R0dnJGOVRmblhUbE90eWQxSGl2WjQ2Q3ltc2wyK3pG?=
+ =?utf-8?B?cDVZT0pmWVRBU2pIRFhYUzBLem10c1pUV3FPK2hKNW51eFFkM04rMkdzZ0Fu?=
+ =?utf-8?B?dTFBeGJzUUp5ZnRNNWpILzdBbG5YRGhIZytURGdLSmg5Vm5GVXFob2hLZWd6?=
+ =?utf-8?B?ZWdlUjJTVGZBZElrRVUzRFBVTDVpd1h2c0xiNXd3WksvZVdGU0piU1pSK3Mx?=
+ =?utf-8?B?Uk1ISlppNUFTeTFIRXlxODVqanVMSGpkbzBZcWNxYXFZVGd3Y3JkNGtlOFV2?=
+ =?utf-8?B?eTYyT05qSFl6MEpzc3czT2MvaGl4YWNnM1UvYkZMWEM5bWgzczhrdlRwVVdq?=
+ =?utf-8?B?emxaanNRQi9hRzVTNWdyNytQS0tUK05EL2VlWDFmQnQ5RmVDL1hISXdYZ2ZI?=
+ =?utf-8?B?dWtmemljSFpHR0wvZit4UFRMRWRvYVU2ZGxVaHlUeER5cEh6QXFGKzFrZU5x?=
+ =?utf-8?B?VjJ6SG5YTmxzSmVYTkdwdzlXVEE0WEdncGxHbHRnRzlTSVNBVEVlbWpzd0li?=
+ =?utf-8?B?OVd5K2FuMFpVKzVVRG52NXdDTkhaaTJWdkFCWHFrT2FYelYvUmN5YlNSdkx2?=
+ =?utf-8?B?QXY2MjMxZTJaeXZWS2M2SUxCb3RETjZQODBKSDA4VGI5QkxUOFNyeDhwQ3F1?=
+ =?utf-8?B?TGZiM2d1eTNQY3J5NWZIdmRNYWtpdXAzQmpqZjRkMmpmRiswNTBaNjQ4L1kv?=
+ =?utf-8?B?cmlYR3hLQU8vSHJSancrRlpJZVpQK1BDaXpMNG9WQ05FdjAzbGxPZUdPMWJB?=
+ =?utf-8?B?amxMNVAyMlFFZmtpb00veHdNM1BSRWxNeUR1VUNZZ0JsZk5IU1hsWHRzVkFz?=
+ =?utf-8?B?MW1pRVQ3QmJaWWMxM0gvNWEvV0Rpc3J2TWJ5dzFaM1FRdkplUnNGaUo3dmx4?=
+ =?utf-8?B?TlNEOEcwTG5aY0RWUGNPNm9OeXlkUnhvdXVSZkdZZTFmcFlnOVVraktrdmhG?=
+ =?utf-8?B?YlRuUmprMytMNWhDZml6V2QwODZURnBsUDlQYkM2NDR3RnorRC8xR1NRNnky?=
+ =?utf-8?B?RkV2ZUdlRVRjc0NhNWY1Z0VWV0xHVEIwOUNrbGt6VGs3NHZWbmlDdUoyZWVp?=
+ =?utf-8?B?RU5xNk1jVGtURmFtYVlabmlueExxb3Z2cTFIN3ZXcVUzNm5FT2xIVFExWEpi?=
+ =?utf-8?B?UjJlWk1iY0pIMGE1bGFPVDlTV3hIajFCdDNMQTBpTE4rZ2FNSU1WR3l6Smpk?=
+ =?utf-8?B?SFJUWmxkOCtYRHNPMEwyaG1EWjlUbnVIMGIvckhQR09VQ3ZhTzUvenF3Y0FT?=
+ =?utf-8?B?UnlzWmNpNGxWL09kRlQ4cld3Y25HR1pQdHd4TlEzNWcyRExPSGFSQ2lxWE9j?=
+ =?utf-8?B?T2lYc2N5YUlvMDR1RTdoc0VlaGpHQ05LZzNQQnQ4K0F2U3JZRnE0NlpNbWM3?=
+ =?utf-8?B?T0JDM3h6STZpb0pOellRejAxRWlIcmtVd3BMdUNEUEJzamlzVGplYVpObnN4?=
+ =?utf-8?B?ZEpXQVNNWGMwWWFGYlNsamI1OHM4TTFxd0pFNHpBdGV1YmVFMVpiTXpUNmZt?=
+ =?utf-8?B?RC9PdEhOYVdSTEY5VVI5R3k4a3U5cVcyOHdmN0xMaFBCYXlEcFNNZVkvSVNh?=
+ =?utf-8?B?K3RsOVF5Q2cwbTNBTFpzc1ViTFZlZUFpV3RJc2QxVnBucW9PVXFOZ212N0VU?=
+ =?utf-8?B?VEVLaE1GaDlpTDg3R29KVFFuYXBTL0RhZlNlNGJ1Mk1rVEJzOXBBOThWRExC?=
+ =?utf-8?Q?2jBL3f518AnGr3eA=3D?=
+X-Exchange-RoutingPolicyChecked: kaA7LJ56yV+45O0ybW1mP1e8AEnTqPZJqq22dCyaQXwJPqWXBB1rjWAwkeu9T75EI+/+bXzztVR0LLM4E2pY+7IVa0nw3yvNEaFIv5o8X+Rg8ZDn8iLcxFL5+V6wVPz319dzlRFTSuDKVpmmjgyxfZkR5L9pY9OpKc9o1W9+N+NDrUL9+S3sORusURtXyW4yIHr/7yYuEZHusn5srcMQWYEEJoJGx6nQwBGNVG6IX67659/vziqj8pLtLcecNcIrBBUzRGK0mKWDU4mMoFiL3TEDjs3iVlfdK4jjbdsamqee5rVZbkf9M0KMZiEHFx80mX43llAtK62vPspA0/EwKg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8e4fa7fd-92a9-4162-28c2-08df64fc8436
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 16:05:48.9150 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 16:06:22.4032 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +d5wcVI83ZvzV6ueLQ+Ugf12kgNP9Acx4epRDlZ08P9XIJEaEGIhLCoTQeTwD+xh1qiZHXz9VJ12ny/jijLBPXxuYmBKsuQxpFf8EXhT5TU=
+X-MS-Exchange-CrossTenant-UserPrincipalName: iOy93s/w9CMRyZzpSYS4+kMT0cwd/xCgQwExafLu3AcqTj3/YAWXJUjR+IZBx3nU0hvrJLqjhVfITpA7zMEWplm+F28r0wZ5eSxU8wMduWU=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB7161
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -171,133 +171,89 @@ X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Lukasz Laguna <lukasz.laguna@intel.com> wrote on wto [2026-gru-22 18:59:21 +0100]:
-> Add the VF2PF_QUERY_BAD_PAGES relay request, available from VF/PF ABI
-> version 1.1, which allows the VF to query the PF for bad pages within
-> its provisioned LMEM range.
+Lukasz Laguna <lukasz.laguna@intel.com> wrote on wto [2026-gru-22 18:59:24 +0100]:
+> Incoming relay actions are handled by the relay worker, but nothing
+> stops it during the device teardown. The worker runs on the SR-IOV
+> workqueue, which is drained in fini_sriov(), one of the last drmm
+> actions. A queued action may therefore be handled after the drmm cleanup
+> already released the relay itself or resources used by the action
+> handlers.
+> 
+> So far this was not a problem in practice. On the PF, all VFs are
+> disabled before the device teardown, so no new requests can arrive from
+> them. On the VF, no requests were sent by the PF. This changes with the
+> upcoming support for handling PF2VF_OFFLINE_PAGE on the VF, which
+> reserves pages in the VRAM manager.
+> 
+> Register a devm action in xe_guc_relay_init() that disables the worker
+> and releases all pending incoming transactions. It's registered before
+> the CT's, so it runs after the CT is stopped, when no new incoming
+> actions can be queued, and before any drmm cleanup.
+> 
+> The devm actions registered in between may still run while an action is
+> handled, so handlers touching device resources must use drm_dev_enter().
 > 
 > Signed-off-by: Lukasz Laguna <lukasz.laguna@intel.com>
 > ---
-> v2: Change subject prefix from drm/xe/abi to drm/xe/guc (Piotr)
->     Drop TILE field (Piotr)
-> v3: Clarify that the message shall be relayed by the primary GuC (Piotr)
->     Document the reply when PF doesn't track bad pages
-> v5: Make START the lowest VF_PFN to be reported instead of an index into
->     the list maintained by the PF, and require ascending PFNs in the reply
+> v4: Handle also the devm-managed window (Piotr)
+>     Explain in the commit message why it wasn't a problem so far
+> v5: Go back to the v3 approach and require handlers to use drm_dev_enter()
+>     to cover the devm-managed window
 > ---
->  .../gpu/drm/xe/abi/guc_relay_actions_abi.h    | 87 +++++++++++++++++++
->  1 file changed, 87 insertions(+)
+>  drivers/gpu/drm/xe/xe_guc_relay.c | 22 +++++++++++++++++++++-
+>  1 file changed, 21 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-> index 6c2834613081..b8d53da9683e 100644
-> --- a/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-> +++ b/drivers/gpu/drm/xe/abi/guc_relay_actions_abi.h
-> @@ -34,6 +34,10 @@
->   *
->   *  * `VF2PF_HANDSHAKE`_
->   *  * `VF2PF_QUERY_RUNTIME`_
-> + *
-> + * The following actions are supported from VF/PF ABI version 1.1:
-> + *
-> + *  * `VF2PF_QUERY_BAD_PAGES`_
->   */
+> diff --git a/drivers/gpu/drm/xe/xe_guc_relay.c b/drivers/gpu/drm/xe/xe_guc_relay.c
+> index e528d95ba7fe..18165f5ce26c 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_relay.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_relay.c
+> @@ -34,6 +34,7 @@
+>  #define RELAY_TIMEOUT_MSEC	(2500)
 >  
->  /**
-> @@ -174,6 +178,89 @@
->  #define VF2PF_QUERY_RUNTIME_RESPONSE_DATAn_REG_OFFSETx	GUC_HXG_RESPONSE_MSG_n_DATAn
->  #define VF2PF_QUERY_RUNTIME_RESPONSE_DATAn_REG_VALUEx	GUC_HXG_RESPONSE_MSG_n_DATAn
+>  static void relays_worker_fn(struct work_struct *w);
+> +static void __fini_relay_worker(void *arg);
 >  
-> +/**
-> + * DOC: VF2PF_QUERY_BAD_PAGES
-> + *
-> + * This `Relay Message`_ is used by the VF to query bad pages within its
-> + * assigned LMEM range.
-> + *
-> + * Bad pages are LMEM pages that were found to be faulty and shall not be used.
-> + * The PF driver owns the information about all bad pages and, for the LMEM
-> + * range provisioned to the VF, reports them as 0-based page offsets @VF_PFN
-> + * within that range, so the VF driver can avoid allocating those pages.
-> + * The @VF_PFN is always in 4K page units.
-> + *
-> + * The bad pages are reported for the LMEM of the tile associated with the GuC
-> + * that relays this message, which shall be the primary GuC of that tile.
-> + *
-> + * The VF driver may only initiate the query sequence and indicate in the @START
-> + * field the lowest @VF_PFN to be reported.
-> + *
-> + * In the response, the PF driver will return @COUNT bad page PFNs, one per
-> + * dword, in ascending order and not lower than @START, along with the number
-> + * of bad pages above the last returned one that were not included
-> + * (@REMAINING). If @REMAINING is non-zero, the VF driver shall send another
-> + * request with @START set to the last received @VF_PFN plus one.
-> + *
-> + * If the PF driver doesn't track bad pages, it shall reply with @COUNT and
-> + * @REMAINING set to 0.
-> + *
-> + * The VF driver can use @LIMIT field to limit number of returned entries.
-> + * If @LIMIT is unset then PF decides about number of returned entries.
-> + *
-> + * This message definition is supported from ABI version 1.1.
-> + *
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  |   | Bits  | Description                                                  |
-> + *  +===+=======+==============================================================+
-> + *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
-> + *  |   +-------+--------------------------------------------------------------+
-> + *  |   | 30:28 | TYPE = GUC_HXG_TYPE_REQUEST_                                 |
-> + *  |   +-------+--------------------------------------------------------------+
-> + *  |   | 27:16 | DATA0 = **LIMIT** - limit number of returned entries         |
-> + *  |   |       | (use zero to not enforce any limits on the response)         |
-> + *  |   +-------+--------------------------------------------------------------+
-> + *  |   |  15:0 | ACTION = _`GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES` = 0x0200  |
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  | 1 |  31:0 | DATA1 = **START** - lowest VF_PFN to be reported             |
-> + *  +---+-------+--------------------------------------------------------------+
-> + *
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  |   | Bits  | Description                                                  |
-> + *  +===+=======+==============================================================+
-> + *  | 0 |    31 | ORIGIN = GUC_HXG_ORIGIN_HOST_                                |
-> + *  |   +-------+--------------------------------------------------------------+
-> + *  |   | 30:28 | TYPE = GUC_HXG_TYPE_RESPONSE_SUCCESS_                        |
-> + *  |   +-------+--------------------------------------------------------------+
-> + *  |   |  27:0 | DATA0 = **COUNT** - number of entries included in response   |
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  | 1 |  31:0 | DATA1 = **REMAINING** - number of remaining entries          |
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  | 2 |  31:0 | DATA2 = **VF_PFN** - PFN of the first bad page (0-based      |
-> + *  |   |       | offset within the LMEM range assigned to the VF)             |
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  |   |       |                                                              |
-> + *  +---+-------+--------------------------------------------------------------+
-> + *  | n |  31:0 | DATAn = **VF_PFN** - PFN of the next bad page                |
-> + *  +---+-------+--------------------------------------------------------------+
-> + */
-> +#define GUC_RELAY_ACTION_VF2PF_QUERY_BAD_PAGES		0x0200u
+>  static struct xe_guc *relay_to_guc(struct xe_guc_relay *relay)
+>  {
+> @@ -366,7 +367,11 @@ int xe_guc_relay_init(struct xe_guc_relay *relay)
+>  
+>  	relay_debug(relay, "using mempool with %d elements\n", relay->pool.min_nr);
+>  
+> -	return drmm_add_action_or_reset(&xe->drm, __fini_relay, relay);
+> +	err = drmm_add_action_or_reset(&xe->drm, __fini_relay, relay);
+> +	if (err)
+> +		return err;
 > +
-> +#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_LEN		2u
-> +#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_0_LIMIT	GUC_HXG_REQUEST_MSG_0_DATA0
-> +#define   VF2PF_QUERY_BAD_PAGES_NO_LIMIT		0u
-> +#define VF2PF_QUERY_BAD_PAGES_REQUEST_MSG_1_START	GUC_HXG_REQUEST_MSG_n_DATAn
+> +	return devm_add_action_or_reset(xe->drm.dev, __fini_relay_worker, relay);
+>  }
+>  ALLOW_ERROR_INJECTION(xe_guc_relay_init, ERRNO); /* See xe_pci_probe() */
+>  
+> @@ -806,6 +811,21 @@ static void relays_worker_fn(struct work_struct *w)
+>  		relay_kick_worker(relay);
+>  }
+>  
+> +static void __fini_relay_worker(void *arg)
+> +{
+> +	struct xe_guc_relay *relay = arg;
+> +	struct relay_transaction *txn;
 > +
-> +#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN	(GUC_HXG_MSG_MIN_LEN + 1u)
-> +#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MAX_LEN	\
-> +		(VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN + VF2PF_QUERY_BAD_PAGES_MAX_COUNT)
-> +#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_0_COUNT	GUC_HXG_RESPONSE_MSG_0_DATA0
-> +#define   VF2PF_QUERY_BAD_PAGES_MIN_COUNT		0
-> +#define   VF2PF_QUERY_BAD_PAGES_MAX_COUNT		\
-> +		(GUC_RELAY_MSG_MAX_LEN - VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_MIN_LEN)
-> +#define VF2PF_QUERY_BAD_PAGES_RESPONSE_MSG_1_REMAINING	GUC_HXG_RESPONSE_MSG_n_DATAn
-> +#define VF2PF_QUERY_BAD_PAGES_RESPONSE_DATAn_VF_PFNx	GUC_HXG_RESPONSE_MSG_n_DATAn
+> +	/*
+> +	 * The CT's devm action is registered later and thus runs earlier, so the
+> +	 * CT is already stopped and no new incoming actions can be queued.
+> +	 */
+> +	disable_work_sync(&relay->worker);
 > +
->  /**
->   * DOC: GuC Relay Debug Actions
->   *
-
+> +	while ((txn = relay_dequeue_transaction(relay)))
+> +		relay_release_transaction(relay, txn);
+> +}
+> +
+>  static int relay_queue_action_msg(struct xe_guc_relay *relay, u32 origin, u32 rid,
+>  				  const u32 *msg, u32 len)
+>  {
+> -- 
 
 Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-> -- 
 > 2.43.0
 > 
 
