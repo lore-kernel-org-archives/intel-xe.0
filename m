@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425D0606A682
-	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA5606A31F
+	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhGzHPeh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYQ6BL7U
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E489C10F05A;
-	Mon, 28 Dec 2026 17:16:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9C18310F069;
+	Mon, 28 Dec 2026 17:16:44 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C00610F03F;
- Mon, 28 Dec 2026 17:16:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 528EB10F002;
+ Mon, 28 Dec 2026 17:16:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7E28461385;
- Mon, 28 Dec 2026 17:16:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A847F1F00AE7;
- Mon, 28 Dec 2026 17:16:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B7D8F61403;
+ Mon, 28 Dec 2026 17:16:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0980F1F000DE;
+ Mon, 28 Dec 2026 17:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478186;
- bh=BQpd/HTgTpEVrluQhTnaz977XWkDUxZKy1X0JXMwq2w=;
+ s=k20260515; t=1798478191;
+ bh=0gG/9G5PZHaGF98hzXb2V4N5hMO8hTqZgH+yCVsiOPY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=QhGzHPehzIOaNJvDQyiy9QOCrJDiBus2q9f7J6baYWms6Of4gsT4cQz9z2pV1Aubq
- wgsmKQrg6hVk9n5fIZMVuwTCSmcfxkXBBHVZ/+14pqakwkg9bQkDLkPI7ogM9e19NZ
- ygwZUBApwdkq7m5CrJpy5dlWoSvyB6rBGKdhOlcGY6Ua5F2kamhEB/lYhGMbaAQCJW
- 9mdhfdIAtsFT2rKrRRPItgDys7a8oih5eZ9WNwO+ErPBe/XWyev82l76WRz9lPLJ2q
- +R1yY75obw5W3J2PWTdJ29tqJbNUKGJd/dKSOweLA9Uww3qhI6GK3h8ZL9I/mqgvHZ
- rt4AGhWgxWipw==
+ b=LYQ6BL7UYX4EYOXHNBXJvpuQ35+3T295zhFd390+6+gC0/kngQsbJeGMVTLjlG/uV
+ SmQpsy4ajp3X+PDIzfxsOADUCA523/im7Wzv475i7/PEP8dpBhyFMiClp6VLgUPjxC
+ LQdtJvqF4Ms7qi1VcZMeQAomDWWfiXw0Qj4RDmDRIl4cpy2lm3SDNM+WJY5ZDKRikg
+ kE/iG8eZWhQ9XeuF3DiVGmjeABaP3Atbr7HcnF4Ee1dN4uF4ac63LdTdZuw2rbtxf2
+ RuncrJVf/hCuQrCrOFzD3IcDMwwBeF2X47JY+uQCqndCb9WQ4rE+cnMS3lxlKNIV0f
+ /hl3Jc9ip2lTA==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:16:04 -0600
-Subject: [PATCH v13 09/13] drm/bridge_connector: add luminance support
+Date: Mon, 28 Dec 2026 11:16:07 -0600
+Subject: [PATCH v13 12/13] drm/bridge: add PS8622 connector luminance support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-superm1-backlight-property-v13-9-ad85c77ae277@kernel.org>
+Message-Id: <20261228-superm1-backlight-property-v13-12-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -72,116 +72,154 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mario Limonciello <mario.limonciello@amd.com>
 
-Discover the last bridge in a chain that owns brightness control, attach
-its relative luminance range to the connector, and forward atomic
-luminance updates to it.
-
-Do not infer panel luminance support from a terminal panel bridge. Panels
-still have direct consumers, so their connector integration must remain
-explicit.
+Expose PS8622 brightness through bridge luminance operations when
+DRM_LUMINANCE is enabled. Keep registering the backlight class device
+otherwise.
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 
 ---
 v12:
+ * Keep restoring the backlight class device brightness from its
+   properties, a blanked backlight clobbered the cached level while the
+   bridge was disabled (Sashiko)
  * Add tag
 v11:
- * Drop .disable_luminance, it clobbered the bridge's saved level; the
-   bridge disable path already turns the panel off
- * Fix checkpatch line length
-v10:
- * Split bridge connector integration into a separate patch
- * Do not special-case panels in the generic bridge connector
+ * Track internal PWM mode explicitly so it is still configured with
+   LUMINANCE (Sashiko)
+ * Don't access I2C while the bridge is powered down (Sashiko)
+ * Keep selecting BACKLIGHT_CLASS_DEVICE (Sashiko)
+ * Program the committed luminance in pre_enable
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 39 ++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ drivers/gpu/drm/bridge/parade-ps8622.c | 66 +++++++++++++++++++++++++++-------
+ 1 file changed, 53 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e60444449..18927fed83732 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -125,6 +125,13 @@ struct drm_bridge_connector {
- 	 */
- 	struct drm_bridge *bridge_hdmi_cec;
+diff --git a/drivers/gpu/drm/bridge/parade-ps8622.c b/drivers/gpu/drm/bridge/parade-ps8622.c
+index 3a2ec482037df..02ef66c9044f6 100644
+--- a/drivers/gpu/drm/bridge/parade-ps8622.c
++++ b/drivers/gpu/drm/bridge/parade-ps8622.c
+@@ -45,6 +45,9 @@ struct ps8622_bridge {
+ 	struct drm_bridge *panel_bridge;
+ 	struct regulator *v12;
+ 	struct backlight_device *bl;
++	/* Committed luminance, only used without a backlight class device */
++	u8 brightness;
++	bool internal_pwm;
  
-+	/**
-+	 * @bridge_luminance:
-+	 *
-+	 * The last bridge in the chain that controls panel luminance.
-+	 */
-+	struct drm_bridge *bridge_luminance;
-+
- 	/**
- 	 * @hdmi_funcs:
- 	 *
-@@ -421,6 +428,17 @@ static int drm_bridge_connector_atomic_check(struct drm_connector *connector,
- 	return 0;
+ 	struct gpio_desc *gpio_slp;
+ 	struct gpio_desc *gpio_rst;
+@@ -268,7 +271,7 @@ static int ps8622_send_config(struct ps8622_bridge *ps8622)
+ 		goto error;
+ 
+ 
+-	if (ps8622->bl) {
++	if (ps8622->internal_pwm) {
+ 		/* DPCD720, internal PWM */
+ 		err = ps8622_set(cl, 0x01, 0xa5, 0xa0);
+ 		if (err)
+@@ -276,7 +279,8 @@ static int ps8622_send_config(struct ps8622_bridge *ps8622)
+ 
+ 		/* FFh for 100% brightness, 0h for 0% brightness */
+ 		err = ps8622_set(cl, 0x01, 0xa7,
+-				ps8622->bl->props.brightness);
++				ps8622->bl ? ps8622->bl->props.brightness :
++					     ps8622->brightness);
+ 		if (err)
+ 			goto error;
+ 	} else {
+@@ -332,6 +336,20 @@ static int ps8622_backlight_update(struct backlight_device *bl)
+ 	return ret;
  }
  
-+static void
-+drm_bridge_connector_set_luminance(const struct drm_connector_state *conn_state)
++static void ps8622_set_luminance(struct drm_bridge *bridge,
++				 unsigned int luminance)
 +{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(conn_state->connector);
-+	struct drm_bridge *bridge = bridge_connector->bridge_luminance;
++	struct ps8622_bridge *ps8622 = bridge_to_ps8622(bridge);
 +
-+	if (bridge)
-+		bridge->funcs->set_luminance(bridge, conn_state->luminance);
++	ps8622->brightness = luminance;
++
++	/* Applied by ps8622_send_config() on the next pre_enable */
++	if (!ps8622->enabled)
++		return;
++
++	ps8622_set(ps8622->client, 0x01, 0xa7, luminance);
 +}
 +
- static const struct drm_connector_helper_funcs drm_bridge_connector_helper_funcs = {
- 	.get_modes = drm_bridge_connector_get_modes,
- 	.detect_ctx = drm_bridge_connector_detect_ctx,
-@@ -429,6 +447,7 @@ static const struct drm_connector_helper_funcs drm_bridge_connector_helper_funcs
- 	.enable_hpd = drm_bridge_connector_enable_hpd,
- 	.disable_hpd = drm_bridge_connector_disable_hpd,
- 	.atomic_check = drm_bridge_connector_atomic_check,
-+	.set_luminance = drm_bridge_connector_set_luminance,
+ static const struct backlight_ops ps8622_backlight_ops = {
+ 	.update_status	= ps8622_backlight_update,
  };
+@@ -340,11 +358,22 @@ static void ps8622_pre_enable(struct drm_bridge *bridge,
+ 			      struct drm_atomic_commit *commit)
+ {
+ 	struct ps8622_bridge *ps8622 = bridge_to_ps8622(bridge);
++	struct drm_connector *connector;
+ 	int ret;
  
- static enum drm_mode_status
-@@ -835,6 +854,7 @@ static void drm_bridge_connector_put_bridges(struct drm_device *dev, void *data)
- 	drm_bridge_put(bridge_connector->bridge_hdmi_audio);
- 	drm_bridge_put(bridge_connector->bridge_dp_audio);
- 	drm_bridge_put(bridge_connector->bridge_hdmi_cec);
-+	drm_bridge_put(bridge_connector->bridge_luminance);
- }
+ 	if (ps8622->enabled)
+ 		return;
  
- /**
-@@ -918,6 +938,13 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 			drm_bridge_put(bridge_connector->bridge_detect);
- 			bridge_connector->bridge_detect = drm_bridge_get(bridge);
- 		}
-+		if (bridge->ops & DRM_BRIDGE_OP_LUMINANCE) {
-+			if (!bridge->funcs->set_luminance)
-+				return ERR_PTR(-EINVAL);
++	/* Program the committed luminance from ps8622_send_config() */
++	connector = drm_atomic_get_new_connector_for_encoder(commit, bridge->encoder);
++	if (connector && connector->luminance_property) {
++		const struct drm_connector_state *conn_state =
++			drm_atomic_get_new_connector_state(commit, connector);
 +
-+			drm_bridge_put(bridge_connector->bridge_luminance);
-+			bridge_connector->bridge_luminance = drm_bridge_get(bridge);
-+		}
- 		if (bridge->ops & DRM_BRIDGE_OP_HDMI) {
- 			if (bridge_connector->bridge_hdmi)
- 				return ERR_PTR(-EBUSY);
-@@ -1144,6 +1171,18 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 	if (panel_bridge)
- 		drm_panel_bridge_set_orientation(connector, panel_bridge);
- 
-+	if (IS_ENABLED(CONFIG_DRM_LUMINANCE) &&
-+	    bridge_connector->bridge_luminance &&
-+	    !connector->luminance_property) {
-+		struct drm_bridge *bridge = bridge_connector->bridge_luminance;
-+
-+		ret = drm_connector_attach_luminance_property(connector, 0,
-+							      bridge->luminance_max,
-+							      bridge->luminance);
-+		if (ret)
-+			return ERR_PTR(ret);
++		if (conn_state)
++			ps8622->brightness = conn_state->luminance;
 +	}
 +
- 	if (support_hdcp && IS_REACHABLE(CONFIG_DRM_DISPLAY_HELPER) &&
- 	    IS_ENABLED(CONFIG_DRM_DISPLAY_HDCP_HELPER))
- 		drm_connector_attach_content_protection_property(connector, true);
+ 	gpiod_set_value(ps8622->gpio_rst, 0);
+ 
+ 	if (ps8622->v12) {
+@@ -438,6 +467,7 @@ static const struct drm_bridge_funcs ps8622_bridge_funcs = {
+ 	.atomic_disable = ps8622_disable,
+ 	.atomic_post_disable = ps8622_post_disable,
+ 	.attach = ps8622_attach,
++	.set_luminance = ps8622_set_luminance,
+ };
+ 
+ static const struct of_device_id ps8622_devices[] = {
+@@ -502,18 +532,28 @@ static int ps8622_probe(struct i2c_client *client)
+ 		ps8622->lane_count = ps8622->max_lane_count;
+ 	}
+ 
+-	if (!of_property_read_bool(dev->of_node, "use-external-pwm")) {
+-		ps8622->bl = backlight_device_register("ps8622-backlight",
+-				dev, ps8622, &ps8622_backlight_ops,
+-				NULL);
+-		if (IS_ERR(ps8622->bl)) {
+-			DRM_ERROR("failed to register backlight\n");
+-			ret = PTR_ERR(ps8622->bl);
+-			ps8622->bl = NULL;
+-			return ret;
++	ps8622->brightness = PS8622_MAX_BRIGHTNESS;
++	ps8622->internal_pwm = !of_property_read_bool(dev->of_node,
++						      "use-external-pwm");
++	if (ps8622->internal_pwm) {
++		if (IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
++			ps8622->bridge.ops |= DRM_BRIDGE_OP_LUMINANCE;
++			ps8622->bridge.luminance_max = PS8622_MAX_BRIGHTNESS;
++			ps8622->bridge.luminance = ps8622->brightness;
++		} else {
++			ps8622->bl = backlight_device_register("ps8622-backlight",
++							       dev, ps8622,
++							       &ps8622_backlight_ops,
++							       NULL);
++			if (IS_ERR(ps8622->bl)) {
++				DRM_ERROR("failed to register backlight\n");
++				ret = PTR_ERR(ps8622->bl);
++				ps8622->bl = NULL;
++				return ret;
++			}
++			ps8622->bl->props.max_brightness = PS8622_MAX_BRIGHTNESS;
++			ps8622->bl->props.brightness = ps8622->brightness;
+ 		}
+-		ps8622->bl->props.max_brightness = PS8622_MAX_BRIGHTNESS;
+-		ps8622->bl->props.brightness = PS8622_MAX_BRIGHTNESS;
+ 	}
+ 
+ 	ps8622->bridge.type = DRM_MODE_CONNECTOR_LVDS;
 
 -- 
 2.53.0
