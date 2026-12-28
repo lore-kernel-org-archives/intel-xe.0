@@ -2,45 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DAB606A31F
-	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 17:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4928606A685
+	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 18:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bok02L+e
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMYQCaXL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD45910F0AD;
-	Mon, 28 Dec 2026 17:39:11 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90D2010F0C0;
- Mon, 28 Dec 2026 17:38:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 78F9344146;
- Mon, 28 Dec 2026 17:38:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0DF1F000D9;
- Mon, 28 Dec 2026 17:38:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798479536;
- bh=cvoZK1XPqOFnkrYv6Hh5jA7fxo+RZK4Wd4p62Bz5pKY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=bok02L+ekzP8go3Qj71i5PE2imXnDg0ufsk2iSqP58Vssl48p+wnZGPHuk4u+W/lw
- +vrHETHWSgicoUGnLRDICp/L9bbRdtL8oV8FPpr7UZNonCrjmSmMnjo63LWcV8LknY
- FmEtrX6pFUELhH3LtN5LqtO6inY3oL1MiqOTIwA0aUhBNs1BMhwLTcMRA5tRIQOzhb
- GczXeFxWQGz6Bs23BK6kVAMKnxdC4VZcqsbpNy3jUslenPPODKVdCNaeBmgqOcCeds
- ElIiCpoqKWfe5nyA8oAkQwarq4dsNyJy1Sr8QtAtob6BlLziO+6iMcihUf0FAym/lN
- ZpYBof6CSRgXA==
-Message-ID: <sashiko-outbox-290680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 05/13] drm/amd: add luminance property support
-To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261228-superm1-backlight-property-v13-5-ad85c77ae277@kernel.org>
-References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
- <20261228-superm1-backlight-property-v13-5-ad85c77ae277@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9013910E70F;
+	Mon, 28 Dec 2026 18:40:52 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F234810E70F;
+ Mon, 28 Dec 2026 18:40:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798483247; x=1830019247;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
+ b=GMYQCaXLGcffPY0JF3RQkuP0Xpe3TWIUVFTYO5x4KZrbO41KTCMx1y9x
+ /7UvGni2sL8GruhyKQYFHoA2JR4+W1bwozzUw6cmEUAocFUqNm4L5VEht
+ DirFpynSZZQG7JkP81VacWltskV3OsiH4XX0m5R7X4EGteIy86MX3KTKK
+ 82DRH9tRV8vsB2UBPu/J26ADlbHZ1yN4A/VGzDct3SOz+CVb8EOf5a/aG
+ pXA1pdyMcya21vhG4vVxiQJlXxCzO+xA6DNPA75M0svPaif0lQ/X7dHh4
+ XLCzW4F9acGGuu3t0QRXLKsTgG1is/nxrUVNw9mdsqZGili25QO7ZR+bg Q==;
+X-CSE-ConnectionGUID: NCPw/TGxROG3B8hohAWq7A==
+X-CSE-MsgGUID: Ej2NX7clSE2fwE4veyMGVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7308177"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7308177"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 10:40:46 -0800
+X-CSE-ConnectionGUID: pbIpo7fNSYmsgBqan/+1Cg==
+X-CSE-MsgGUID: aFN039dWSFC5ArFmARqRqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; d="scan'208";a="20287005"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 10:40:46 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 10:40:45 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 10:40:45 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.29) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 10:40:45 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MXT/1f+2UADCvy60ibD2pU2U7Rmzi5oMCBDQ+Eyy2KYNr8psfyIdhX0Aeom+qtKbxBIL0a/MAYf4OjHHWFF8OAbDFcMO2YyyMiWM/GGlwx0Vd05N3uWo4u6OUM83Ln5xtZ9BuBGbHdoVbSQaWN/V6jwPO3AVkgxGgvgA4F6ay+cvse3asGDEWmSiyHgRLXQf8dFXD7/zYu1ml3R705MgRUEOG0YlO5gT70yhq2aDgLKM+s3o2bI0Qg82XMSygdbSgjtBTXR9Ua9WK1ofMGDZWKsZ/ndSVrWyNVuIfi7Z/Gk0XmXQVNwhEde0BN8QvHLvJoe7YPfdmd3noKZtvu5pmQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
+ b=epbnFceHxzsA75exizEfebFSBpGf+9c/lgbohrHDczx3N63+1zuWSWzsbxeue3MZUSR2Wlj63xC4Fh7TAO1ldAHIAYeY5nMloRRnwMJ5Imhbr3zC2CYbwkOyrY1J89Q4R8jWAjPMtttX11w590uMHbld5POxe+F2ve+z8VVgRI+yhbUKD6D38PAENoaj8pPe/78nvIOjZENkfof2HKA6M3qiHXvagnfTEdXpRe9kwluiUOy+RxM97nE0C9Li9jROeXRB87wk9O7l924l1dyO1VTpcY71TX2EJ8WRt5F4nUnjJTXaPw96TKn9RuTm+LWWrfHGJEkOmbwfcQou4OIvgQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4979.namprd11.prod.outlook.com (2603:10b6:303:99::16)
+ by CH2PR11MB8833.namprd11.prod.outlook.com (2603:10b6:610:282::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 18:40:42 +0000
+Received: from CO1PR11MB4979.namprd11.prod.outlook.com
+ ([fe80::ed0a:e4ab:fde6:edcc]) by CO1PR11MB4979.namprd11.prod.outlook.com
+ ([fe80::ed0a:e4ab:fde6:edcc%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 18:40:42 +0000
+Message-ID: <f01a26a8-d3fc-4eb8-971c-529845341edf@intel.com>
+Date: Mon, 28 Dec 2026 10:40:42 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] drm/xe/gsc: reload GSC FW after S3 when proxy init
+ failed
+To: <sashiko-reviews@lists.linux.dev>, Ward Vandewege <ward@jhvc.com>,
+ <intel-xe@lists.freedesktop.org>
+CC: <dri-devel@lists.freedesktop.org>
+References: <20261227163217.7624-1-ward@jhvc.com>
+ <sashiko-outbox-289674@kernel.org>
+Content-Language: en-US
+From: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
+In-Reply-To: <sashiko-outbox-289674@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0272.namprd03.prod.outlook.com
+ (2603:10b6:a03:39e::7) To CO1PR11MB4979.namprd11.prod.outlook.com
+ (2603:10b6:303:99::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:38:55 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|CH2PR11MB8833:EE_
+X-MS-Office365-Filtering-Correlation-Id: 87300ac9-bd99-4ae1-3dbe-08df651213b2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|366016|261223233116899003|23010399003|1800799024|22082099003|18002099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261022113327099003|261022075727099003|261026130827099003|261021121427099003|261021130227099003|261021133027099003|261022105027099003|261026135527099003|261021135927099003|261026140227099003|261021123027099003|261026121527099003|261028144727099003|261022115727099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: OXPv8RlrEN5Hg/T7d89lFSZ08GECz7ZUK6wv7HPebVsJfs7rzHzEBOywlg+jQKUSIvsWPs47vJzFNRM31N4UD+STmuyln9634xd+W/WBEmqhSqUNYPkZw6H6HyewTzV8H5puXEyCJ+xuZlA6Ti74Z9FyUcIrbbXa4dOmERB8Nnn6KimPNB08e88UnOhPRj9DYl6JyvxuT3QbnvjgZWuUW97zJpWClKh7y7iGrEiuEUk4NdaWoLJYxIzl16pTp6A2DbP9GPRN/Errg6YmrHA2p2JJzEQnEb5kavhnZRft3abKDVOcHAGKhlWe2w/G/SrOFrSkiVyxrot0xlLPItTb2DjWC7nX8ircb/XAj1zqGLCWIDRH3cXve+I35N2jW1mL+H/tRuQHm28XYHiZkVum3yghTupCIZdPCe1hu9FjC0TBeig5evSr0zYyaM7XZQlcFFHosF0x1Okb6GC/yBRJJPDPJAtnlW8bXEMWG9sQefYmjodBzriK4pQESd+Rrog8HSVrh8f/KeIcUPJj/SMxJ3CNcJ5jEDxqoSU1KdYpQU4WPFcXOk3sVduop+lDhO1Qqbhbc4cQtDRNZtLbIGvAc4dMesR5IvVel+RTdUuXEio5iA4RT+mDESmkfgBvwGrqAJCANLEeWfgDFuX1l3cNLFArydH70FKFo2rcPK1Bd8Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR11MB4979.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(261223233116899003)(23010399003)(1800799024)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261022113327099003)(261022075727099003)(261026130827099003)(261021121427099003)(261021130227099003)(261021133027099003)(261022105027099003)(261026135527099003)(261021135927099003)(261026140227099003)(261021123027099003)(261026121527099003)(261028144727099003)(261022115727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NzVWLzh1Q3g0Y0ZwazBGQ0RacFZQOE1pWW5tQTczQ2tMOWhpeU9tS3ByaTZV?=
+ =?utf-8?B?VVFkaW1tcndsRFVUWndrSFFxWW1vbWErZGlJS2NxaFVwcXh4UmhoOEtBckl4?=
+ =?utf-8?B?NE5mUlZqbkJxQzlBdDU4QU1XV3NyckRTY2NXdXcvaUQrM2ZQaVNiUENHUmpI?=
+ =?utf-8?B?NHJZTEdOYU9xTzJBWElLdll3aUpUOWdNOEkya2Rndm5rSjNXeFBmRG5nYmpx?=
+ =?utf-8?B?bWxRWDIxODZnMGVQYkxXVEhvdnhiNHdJQ05ieWk3N294ZzhQTSswZTlMMmRW?=
+ =?utf-8?B?YjNiQW9RKzRwNnczRUVtZ21xNEdWMmgyeHBHOTA4RE1mYUhPamdQeHU2UWFD?=
+ =?utf-8?B?cFdoMEpwaWgyYjBIUFJYeUpHVEM3WWpVUDUzeVZQY0E3MjhHYWtVNzVYNVVn?=
+ =?utf-8?B?QXgxT3Y4bnhLYml6ejhvRHE3cWwzUSt6UGhRV3lPT1JlS3JRU0xnRkZWYjFk?=
+ =?utf-8?B?WEpuQlgrTDh4RnpoNlZPN0FDM0FYR3k3MnpiaWkxeHVYWVhmTTRSVjFBWTZz?=
+ =?utf-8?B?em0rQ0tpUnlETFNST1lKc3BjQW9LaFR2RlN2SER0RE5KS2M5azR3aldCL3BJ?=
+ =?utf-8?B?Y2JYbmUvd3p1SlB5VFYxeG16NjFCdHBxeXBrNUJxa0xmbUxBWnM4c2RqdW5G?=
+ =?utf-8?B?MW1ZdTJZSTg5S1JISi90UzhPS0d0a1dvL21vRndUTjAxWWQzUFBQaTJRMXFI?=
+ =?utf-8?B?Q0Vaa1UxVE9YNmk4UnZmNGtpcUJpTitlSXBDS2h6eDB3ejhhMm4vSUpIaFBs?=
+ =?utf-8?B?RlU0VlFDT0xFSzNqSUU0aWdIZTRvTlpib01jQlpQR1NWQTFKWTRxM3RNZkFL?=
+ =?utf-8?B?ZE10M3UrcnlHZ0V1TzZYM3NyUWp5UTMwbnB6Vk9vK3BrSzBXQ3NKM1VCcXNJ?=
+ =?utf-8?B?QmFiOWQ5U3lDM2hIWmg2MTlOSDl2WlEvMG5TbkpISEVEWDNnNEhqTmw2L1JF?=
+ =?utf-8?B?UHJ6QTN0enowL3M3MEVkWTBPdW1qVk5lT2xRMERhenlhci9kRFVoYWdxU1RE?=
+ =?utf-8?B?VjRiRGxJdlVEeUV2eTZBR2FpMFptWTFqemIweTl0TGxRQ0tyL1N4SS9TRjZP?=
+ =?utf-8?B?NzNjZXdvejJOZUdhcENJSitqZDJrNEhOamp5bnh5RlFCbFpvemtBOTFJMDZI?=
+ =?utf-8?B?TzRkUzcxdjVVcE4zU2tCVU1uWURiejFhMnBFRjZhSWpQMnlDNVNsOVVhMXAr?=
+ =?utf-8?B?eTMxQWNIK0szYlhGM3JoNlFwcVF5cGExaHVycTZkUi90M3FMQlIzSlNKMk1Z?=
+ =?utf-8?B?Z0xOMmp5N0UzbW9yenIwaXhqU1ZQdDZsRmtSd3AxUG5CeVhEZXZjL1piRGkw?=
+ =?utf-8?B?WjhCQmxsSWcrQ3JzaHZHQjRMRXJ0WHNUL3JUREJvSU9CcjNGVk13dHJIRkVK?=
+ =?utf-8?B?R3dEUFpXbTdPRlNXTFhxdFFJNjNoNVdtUllQdnJwQ0h0N0FKQkF4YUp2MkYy?=
+ =?utf-8?B?Z0NBUDFSSTU4MGppbFZudmZybE1sR3VONSt3NzJpeHJzdzRIVWZ2Y0RRTTJj?=
+ =?utf-8?B?NzZvRHU3VGIzQURYa0ZueFFwV3ZoMzVYUnBweFpETWUxUXYxS0ZCUFNwZmRr?=
+ =?utf-8?B?TERIcjJIVFM1VFBYVUt2YlJQeWRybUN2RHNoMDdXYmI5N3FwSTJGVnhMSWx1?=
+ =?utf-8?B?MWJsZGU1RUo4bDZYNTNtMlVuWkdZck5kMndYODgzUFBySnlZaE85dEloOEI1?=
+ =?utf-8?B?dHM4ZzNxaHhtMWdmRjUrd3pEQ3FjOENsenZyVFNLOWdjeEIwZnZkdWNqQy9o?=
+ =?utf-8?B?d0Q2R3p4dUJNdkxCSXRSQ2VsSVNEZzJ3Q2EwZXZUWmF6Vnh3eEdieVRZS1JS?=
+ =?utf-8?B?K2owVElNeWNpczF6ZFAyajNsS2FnbTdtSmxldWJkV0loSm5kQzRWckJzaDlY?=
+ =?utf-8?B?WkZxdGw4enRVa0FtQXFyL2tXUzBkcjA0aStEVU0yV1VqMmwyU0REQUVNcHV0?=
+ =?utf-8?B?L3lqVW04VWo0allzSnFzRmF0SWlSYjl6RlNVc3BKREhyQzJxbG53bVFsM2g4?=
+ =?utf-8?B?UFhWMCt0VUNmMFUyekw5VjFEVWh1RjdMc1lRenF3aGkxcENrNUROWFFjaDhv?=
+ =?utf-8?B?NzRJR3IyVnFPWEVMalBWNHNWM1ptVkJZaDE1QlZ3TEVTendFcEFnMy9tNWJl?=
+ =?utf-8?B?aitFTDZ1WjgxaFI1V0VFa0hVOXYzZldxaHZOUjNMd1FaSWV3cGNXcGFCS2w2?=
+ =?utf-8?B?WXdhNmVRWThWeng2SzVuU04zVWhIRDJzRDd5aTNZdDV5T0dUOGhHalRrTGtC?=
+ =?utf-8?B?ZWs1cUVlYW9FOW84MnhpKzdULzUvUXFOYWgyQTE4N05VVU9SbVVFRklSZ2JQ?=
+ =?utf-8?B?MDQzQUN2c1pURGs5OU1YOGplQXNpOTQ4bXJFUk5jWFd6aEVqWEd5bFdUYkNK?=
+ =?utf-8?Q?uj1TmsMYzeqSorvU=3D?=
+X-Exchange-RoutingPolicyChecked: eniL7DismEOVvQAO7DnLuCE+Y2xroeljjl9xzeckFOoNoq7lg7w8tzFyha5tJ3LDUavB/0XRjm9aOJTZEFiaVlSK330LHHSqOOz4nvoMN1Jrlg/m742DhuiFqKY4yj+jXZ4P+sn3e5lQxDzBP483PJ0P40dD54QrqSULKdSnQwxsYoLmVYckVpNCgbbRt3/+c/kJosVTES0QqXpq2VR5HuAOfuaHaOl5m59ZSkubP+U7YXdWwjFADlpteWYIBYtWj2P0eg+/WYfFv8hqHFYdECJ2TaQeWJQKDyEktkGsxy92XSWlYko4Bh+37OgfKXm0TQpIzAoVgzQ39pYR4WHLxA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87300ac9-bd99-4ae1-3dbe-08df651213b2
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4979.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 18:40:42.5458 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Rm7A+Z0owa674kUM1Jdhl3eYEMoA+oppfj340XJmTQzJCBUSaTF+V3ZsNShmEHWKJVTUsZAP8NMVEAQ3Tmu0XlKZDT+Z/HsFO89wumSXUNE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR11MB8833
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,268 +165,153 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/amd: race between dm_resume() backlight restore and
-  set_luminance
-- [Medium] drm/amd/display: unclamped ATIF brightness fails LUMINANCE
-  attach
-- [Medium] drm/amd/display: commit luminance before
-  amdgpu_dm_mod_power_setup_streams()
-- [Low] drm/amd: commit message contradicts diff on modeset LUMINANCE
-  restore
-- [Low] drm/amd/display: KUnit test ignores
-  acpi_video_backlight_use_native() gate
---
 
-commit aab8324856080f0d5ac9ea88028d40582cb67eb4
-Author: Mario Limonciello <mario.limonciello@amd.com>
 
-drm/amd: add luminance property support
+On 12/27/2026 8:47 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] drm/xe/gsc: xe_gsc_stop_prepare() flushes !WQ_MEM_RECLAIM
+>    gsc->wq on reset
+> - [Low] drm/xe/gsc: unsynchronized proxy.init_failed clear races
+>    xe_gsc_is_in_error()
+> --
+>
+> commit a3893e305395d8889876e930e4e901802d51a5ea
+> Author: Ward Vandewege <ward@jhvc.com>
+>
+> drm/xe/gsc: reload GSC FW after S3 when proxy init failed
+>
+> This commit tracks GSC proxy initialization failure separately so that GSC
+> firmware can be reloaded without re-attempting proxy init after S3 resume,
+> updates PXP readiness checks to reflect proxy failure during reload, and
+> replaces the MMIO poll in xe_gsc_stop_prepare() with a GSC worker flush.
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
+>> index 8edb8cee3cbd8..00cbda60e0ae3 100644
+>> --- a/drivers/gpu/drm/xe/xe_gsc.c
+>> +++ b/drivers/gpu/drm/xe/xe_gsc.c
+> [ ... ]
+>
+>> @@ -285,8 +293,17 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
+>>   	if (tile->primary_gt && XE_GT_WA(tile->primary_gt, 14018094691))
+>>   		xe_force_wake_put(gt_to_fw(tile->primary_gt), fw_ref);
+>>   
+>> -	if (ret)
+>> +	if (ret) {
+>> +		if (ret == -EEXIST)
+>> +			return gsc->proxy.init_failed ? -ENODEV : -EEXIST;
+>> +
+>> +		/*
+>> +		 * Clear proxy.init_failed on an upload failure so the error is not
+>> +		 * misclassified as proxy-only and retried on subsequent resumes.
+>> +		 */
+>> +		gsc->proxy.init_failed = false;
+>>   		return ret;
+>> +	}
+> [Severity: Low]
+> Can clearing gsc->proxy.init_failed here race with xe_gsc_is_in_error()?
+>
+> After S3 resume, xe_gsc_load_start() sanitizes gsc->fw to
+> XE_UC_FIRMWARE_LOADABLE while relying on gsc->proxy.init_failed to keep
+> xe_gsc_is_in_error() true. If gsc_upload() fails with a non-EEXIST error,
+> gsc->proxy.init_failed is cleared before gsc_work() restores
+> XE_UC_FIRMWARE_LOAD_FAIL:
+>
+> CPU0 (gsc_work)                       CPU1 (ioctl)
+> gsc_upload_and_init()
+>    gsc->proxy.init_failed = false
+>                                        xe_pxp_get_readiness_status()
+>                                          xe_gsc_is_in_error()
+>                                            fw.status == LOADABLE
+>                                            proxy.init_failed == false
+>                                            <-- returns false
+> xe_uc_fw_change_status(LOAD_FAIL)
+>
+> In that window, xe_pxp_get_readiness_status() returns 0 instead of -EIO,
+> so userspace PXP queries see initialization in progress instead of a
+> permanent error. Even if XE_UC_FIRMWARE_LOAD_FAIL were set first,
+> xe_gsc_is_in_error() reads gsc->fw.status before gsc->proxy.init_failed
+> with plain unlocked loads and no barriers, which is also a data race.
+>
+> Setting XE_UC_FIRMWARE_LOAD_FAIL before clearing gsc->proxy.init_failed
+> and synchronizing both fields (or using paired WRITE_ONCE/READ_ONCE with
+> memory barriers and checking proxy.init_failed first) would close this
+> window.
+>
+> [ ... ]
 
-This commit exposes the DRM LUMINANCE connector property for internal panels
-on the Display Core path when CONFIG_DRM_LUMINANCE is enabled and ACPI video
-selects native backlight control, falling back to the existing backlight
-class device otherwise.
+I think this isn't actually a bug because the API allows us to return 
+"pending" and then transition to an error, so given that this is an 
+extremely tight race I believe that we can skip fixing it if the 
+solution isn't simple. If you decide to go that way just add a comment 
+to highlight that this is known and accepted.
 
-> Reapply the cached level after modesets and GPU resets for both
-> interfaces.
+>
+>>   void xe_gsc_stop_prepare(struct xe_gsc *gsc)
+>>   {
+>> -	struct xe_gt *gt = gsc_to_gt(gsc);
+>> -	int ret;
+>> -
+>> -	if (!xe_uc_fw_is_loadable(&gsc->fw) || xe_uc_fw_is_in_error_state(&gsc->fw))
+>> +	if (!xe_uc_fw_is_loadable(&gsc->fw))
+>>   		return;
+>>   
+>> -	xe_force_wake_assert_held(gt_to_fw(gt), XE_FW_GSC);
+>> -
+>>   	/*
+>>   	 * If the GSC FW load or the proxy init are interrupted, the only way
+>>   	 * to recover it is to do an FLR and reload the GSC from scratch.
+>> -	 * Therefore, let's wait for the init to complete before stopping
+>> -	 * operations. The proxy init is the last step, so we can just wait on
+>> -	 * that
+>> +	 * Flush the GSC worker so any in-flight load, proxy init, or post-S3
+>> +	 * reload without proxy completes before stopping operations.
+>>   	 */
+>> -	ret = xe_gsc_wait_for_proxy_init_done(gsc);
+>> -	if (ret)
+>> -		xe_gt_err(gt, "failed to wait for GSC init completion before uc stop\n");
+>> +	xe_gsc_wait_for_worker_completion(gsc);
+>>   }
+> [Severity: High]
+> Does flushing gsc->work here reintroduce a WQ_MEM_RECLAIM violation on the
+> GT reset path?
+>
+> gt_reset_worker() runs on gt->ordered_wq, which is allocated with
+> WQ_MEM_RECLAIM, and calls xe_uc_stop_prepare() -> xe_gsc_stop_prepare().
+> gsc->wq is allocated without WQ_MEM_RECLAIM because gsc_work() performs
+> GFP_KERNEL allocations such as kmalloc() in memcpy_fw(). This reverts
+> 12370bfcc4f0 ("drm/xe/gsc: do not flush the GSC worker from the reset
+> path").
+>
+> Whenever a media GT reset overlaps with queued or running GSC work,
+> flush_work(&gsc->work) triggers check_flush_dependency() WARN_ONCE and
+> risks a memory-reclaim deadlock because gt->ordered_wq also runs scheduler
+> TDRs and TLB invalidation timeouts needed to signal GPU fences.
+>
+> Flushing gsc->work here also stalls GT reset while holding
+> XE_FORCEWAKE_ALL for up to 20 seconds (GSC_PROXY_INIT_TIMEOUT_MS) in
+> xe_gsc_proxy_request_handler() on unbound-MEI systems. In addition, if a
+> concurrent reset causes gsc_upload() to time out during a post-S3 reload,
+> gsc_upload_and_init() clears gsc->proxy.init_failed, permanently disabling
+> future post-S3 reloads.
 
-[Severity: Low]
-Does the commit message still match the modeset path?
+This is my bad, I completely forgot about the reclaim dependency around 
+GT reset and gave a bad suggestion. I'm ok if you want to go back to the 
+completion approach, but since we're now resetting back to LOADABLE when 
+we do a reload it might also be possible to just wait for the state to 
+transition away from that (although I'm not sure if there are other 
+tricky dependencies with that).
 
-amdgpu_dm_backlight_restore() reapplies the cached dm->brightness[] level f=
-or
-both interfaces only after GPU resets in dm_resume().  On modesets, LUMINAN=
-CE
-panels are reprogrammed from the committed connector state by
-drm_atomic_helper_commit_luminance_enables(), not from dm->brightness[].
+Daniele
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index db626c08edf42..f3bfdb4d2ef4e 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -1979,10 +1979,7 @@ static int dm_resume(struct amdgpu_ip_block *ip_bl=
-ock)
->  		mutex_unlock(&dm->dc_lock);
-> =20
->  		/* set the backlight after a reset */
-> -		for (i =3D 0; i < dm->num_of_edps; i++) {
-> -			if (dm->backlight_dev[i])
-> -				amdgpu_dm_backlight_set_level(dm, i, dm->brightness[i]);
-> -		}
-> +		amdgpu_dm_backlight_restore(dm);
-> =20
->  		return 0;
->  	}
+>
 
-[Severity: Medium]
-Can amdgpu_dm_backlight_restore() race with a concurrent LUMINANCE atomic
-commit and revert the panel to a stale brightness?
-
-GPU reset recovery in dm_resume() does not hold DRM modeset locks, and it
-releases dm->dc_lock before calling amdgpu_dm_backlight_restore().  Because
-amdgpu_dm_backlight_restore() reads dm->brightness[i] without a lock and
-passes it by value, a concurrent commit can be overwritten:
-
-CPU0 (dm_resume)                  CPU1 (atomic commit)
-mutex_unlock(&dm->dc_lock)
-amdgpu_dm_backlight_restore()
-  val =3D dm->brightness[i] (OLD)
-                                  amdgpu_dm_set_luminance()
-                                    amdgpu_dm_backlight_set_level(..., NEW)
-                                      dm->brightness[i] =3D NEW
-                                      mutex_lock(&dm->dc_lock)
-                                      /* programs panel to NEW */
-                                      mutex_unlock(&dm->dc_lock)
-  amdgpu_dm_backlight_set_level(..., OLD)
-    dm->brightness[i] =3D OLD       <-- overwrites NEW
-    mutex_lock(&dm->dc_lock)
-    /* programs panel to OLD */   <-- reverts hardware to OLD
-    mutex_unlock(&dm->dc_lock)
-
-After this, hardware and dm->brightness[i] are stuck at OLD while
-connector->state->luminance stays at NEW.  Subsequent attempts to set NEW a=
-re
-treated as no-ops by drm_atomic_helper_commit_luminance_enables() until a
-different value or a modeset is committed.
-
-[ ... ]
-
-> @@ -5171,6 +5172,13 @@ static void amdgpu_dm_atomic_commit_tail(struct dr=
-m_atomic_commit *state)
->  		amdgpu_dm_commit_streams(state, dc_state);
->  	}
-> =20
-> +	/*
-> +	 * Apply connector luminance now that the streams are committed. Display
-> +	 * Core resets the panel brightness when it enables a stream, and the
-> +	 * helper reprograms LUMINANCE panels after a modeset.
-> +	 */
-> +	drm_atomic_helper_commit_luminance_enables(state);
-> +
->  	amdgpu_dm_update_hdcp(state);
-> =20
->  	/* Handle connector state changes */
-
-[Severity: Medium]
-Is drm_atomic_helper_commit_luminance_enables() called too early here, befo=
-re
-amdgpu_dm_mod_power_setup_streams()?
-
-mod_power_update_backlight_on_mode_change() (called from
-amdgpu_dm_mod_power_setup_streams()) is the only place that caches
-link->backlight_control_type.  On the first modeset of a VESA AUX panel,
-amdgpu_dm_set_luminance() runs while it is still BACKLIGHT_CONTROL_PWM.
-
-As a result, backlight_millinit_to_pwm() falls back to legacy scaling inste=
-ad
-of VESA ABC interpolation, and amdgpu_dm_mod_power_setup_streams() then
-re-programs the already mis-scaled backlight_pwm, leaving the wrong brightn=
-ess
-active until the next LUMINANCE commit.
-
-On non-OLED panels using BACKLIGHT_CONTROL_AMD_AUX (such as with
-amdgpu.backlight=3D1), amdgpu_dm_mod_power_setup_streams() also runs with
-is_hdr=3Dfalse on every modeset, causing fill_backlight_level_params() to
-override control_type back to BACKLIGHT_CONTROL_PWM.
-
-Moving drm_atomic_helper_commit_luminance_enables(state) immediately after
-amdgpu_dm_mod_power_setup_streams(state, dm) and before
-amdgpu_dm_commit_planes() avoids both issues.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c =
-b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-> index 0f664c658a127..ba8bdf0db0494 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-
-[ ... ]
-
-> @@ -675,6 +684,30 @@ void amdgpu_dm_setup_backlight_device(struct amdgpu_=
-display_manager *dm,
-> =20
->  	amdgpu_dm_update_connector_ext_caps(aconnector);
-> =20
-> +	/*
-> +	 * The property must exist before the device is registered. If ACPI
-> +	 * video should handle the backlight, leave it to
-> +	 * amdgpu_dm_register_backlight_device() to register the fallback.
-> +	 */
-> +	if (IS_ENABLED(CONFIG_DRM_LUMINANCE) && acpi_video_backlight_use_native=
-()) {
-> +		caps =3D &dm->backlight_caps[bl_idx];
-> +		amdgpu_dm_backlight_fill_props(caps, power_supply_is_system_supplied()=
- > 0,
-> +					       !(amdgpu_dc_debug_mask &
-> +						 DC_DISABLE_CUSTOM_BRIGHTNESS_CURVE),
-> +					       &props);
-> +		/* Start from the level the hardware is actually at */
-> +		ret =3D amdgpu_dm_backlight_get_level(dm, bl_idx);
-> +		if (ret >=3D 0 && ret <=3D props.max_brightness)
-> +			props.brightness =3D ret;
-> +		ret =3D drm_connector_attach_luminance_property(connector, 0,
-> +							      props.max_brightness,
-> +							      props.brightness);
-> +		if (!drm_WARN_ON(adev_to_drm(dm->adev), ret)) {
-> +			dm->brightness[bl_idx] =3D props.brightness;
-> +			dm->luminance[bl_idx] =3D true;
-> +		}
-> +	}
-
-[Severity: Medium]
-Can props.brightness exceed props.max_brightness here and fail
-drm_connector_attach_luminance_property()?
-
-amdgpu_atif_query_backlight_caps() copies raw u8 ac_level and dc_level from
-ACPI ATIF without clamping to 100, so amdgpu_dm_backlight_fill_props() can =
-set
-props.brightness above props.max_brightness.  On DCN2.1+ PWM panels at probe
-time, amdgpu_dm_backlight_get_level() returns -EINVAL, leaving it unclamped.
-
-If firmware reports ac_level or dc_level over 100,
-drm_connector_attach_luminance_property() warns and returns -EINVAL,
-triggering a second drm_WARN_ON() and falling back to legacy backlight
-registration.  Clamping props.brightness to props.max_brightness avoids thi=
-s.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backli=
-ght_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backligh=
-t_test.c
-> index 913e4ec1ca972..dc0b80a0efa10 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_tes=
-t.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_tes=
-t.c
-
-[ ... ]
-
-> @@ -1890,25 +1916,45 @@ static void dm_test_setup_backlight_device_attach=
-es_abm_property(struct kunit *t
-
-[ ... ]
-
->  	dm->ddev =3D &adev->ddev;
->  	old_count =3D aconnector->base.base.properties->count;
-> +	abm_index =3D old_count + IS_ENABLED(CONFIG_DRM_LUMINANCE);
-> =20
->  	amdgpu_dm_setup_backlight_device(dm, aconnector);
-> =20
->  	KUNIT_EXPECT_EQ(test, dm->num_of_edps, 1);
->  	KUNIT_EXPECT_EQ(test, aconnector->bl_idx, 0);
-> -	KUNIT_EXPECT_EQ(test, aconnector->base.base.properties->count, old_coun=
-t + 1);
-> -	KUNIT_EXPECT_PTR_EQ(test, aconnector->base.base.properties->properties[=
-old_count], prop);
-> -	KUNIT_EXPECT_EQ(test, aconnector->base.base.properties->values[old_coun=
-t],
-> -			 (uint64_t)ABM_SYSFS_CONTROL);
-> +	KUNIT_EXPECT_EQ(test, aconnector->base.base.properties->count,
-> +			old_count + 1 + IS_ENABLED(CONFIG_DRM_LUMINANCE));
-> +	if (IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
-> +		KUNIT_EXPECT_NOT_NULL(test,
-> +				      aconnector->base.luminance_property);
-> +		KUNIT_EXPECT_LE(test,
-> +				aconnector->base.state->luminance,
-> +				(uint64_t)MAX_BACKLIGHT_LEVEL);
-> +		/* Restores after reset/modeset must use the initial value */
-> +		KUNIT_EXPECT_EQ(test, dm->brightness[0],
-> +				aconnector->base.state->luminance);
-> +	}
-> +	KUNIT_EXPECT_EQ(test, dm->luminance[0],
-> +			IS_ENABLED(CONFIG_DRM_LUMINANCE));
-> +	KUNIT_EXPECT_PTR_EQ(test,
-> +			    aconnector->base.base.properties->properties[abm_index],
-> +			    prop);
-> +	KUNIT_EXPECT_EQ(test, aconnector->base.base.properties->values[abm_inde=
-x],
-> +			(uint64_t)ABM_SYSFS_CONTROL);
-
-[Severity: Low]
-Will this test fail when CONFIG_DRM_LUMINANCE is enabled but
-acpi_video_backlight_use_native() returns false?
-
-amdgpu_dm_setup_backlight_device() gates LUMINANCE attachment on both
-IS_ENABLED(CONFIG_DRM_LUMINANCE) and acpi_video_backlight_use_native().  Wi=
-th
-CONFIG_ACPI_VIDEO enabled and acpi_backlight=3Dvideo, LUMINANCE is skipped =
-and
-the ABM property lands at old_count, failing both sets of expectations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-superm1-ba=
-cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D5
