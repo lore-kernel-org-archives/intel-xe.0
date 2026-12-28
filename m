@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEBD606A31F
-	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 19:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA310606A31F
+	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 20:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mrFqzM6n
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EvTxiFs4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9334610E064;
-	Mon, 28 Dec 2026 19:54:08 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7C59E10E064
- for <intel-xe@lists.freedesktop.org>; Mon, 28 Dec 2026 19:54:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 873E010E642;
+	Mon, 28 Dec 2026 20:36:15 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3BF710E0A6;
+ Mon, 28 Dec 2026 20:36:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798487642; x=1830023642;
+ t=1798490169; x=1830026169;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=UwBm6Xj+pcHk8OLZeFD3kw/fUoMz3Ak170gH+d+VgfM=;
- b=mrFqzM6nd0CvqAgtWDQXMkI3Rv3uWSn8e3Wrg8nVzjp36aQ2J9Fur6UM
- HGzmvzdeho8sttS2rGry9UEJbyyAKXmdo2i/kS4JyyApQ5kVF3I1/jEKe
- qFC0NfiURZZ4prWlzVtZB7ZTYiNd8MXkZVCKGYnn5R9Nw6W2T7wsnVlVY
- NevzVOCsL0V52OJpFgEIs7TBd2cT6zQ6qAVHKhSabBu8AluZWM/0hzu2t
- Hf8f1mPttpuNCfCf65+laEt9du43zHhoqw8KUefr/7RYa/2QBXah+rWgH
- XFQfxrgQTm5ft/z7NnxC5xOtZR1JnRDJ3QZaoo+hxZN50dGdppTRGrDZ1 w==;
-X-CSE-ConnectionGUID: dS70mt/5SrSAS/JLFeBr/g==
-X-CSE-MsgGUID: R9ZzwP1EQt+tyhthXJscMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="1148473"
+ bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
+ b=EvTxiFs4YpkUic/nm+ETjyzB4xhRUWmcqZECCt1e5cprrDA65mOuEnzH
+ R1coRzu2vRCep4cYZfkxWAO75Ml9u9NaGtEO2YVJ/ql2uW8ub7UjAAatI
+ X0S311HTUge4zvjOf0xfsfsRdTyS8EAA/gIWjEANhIOZHGFmfDVF5N7MK
+ xDksOgUQyUOgxtuQdGF+uScisMMi466eGN//y6XN2ZWYBh+ehrPUZ96o6
+ 74Egv+0ITNU+0idmtH59Nu3aU6T1gVg+9vil21Xe1GbuysW7W2RFHWG4x
+ vlc6c1mGXUA+JObT80ZH4RnjpApSYLEf+Q9hPyqmsIrd1k9Nm6qWdFDWx A==;
+X-CSE-ConnectionGUID: t3NTKG62QG+K+TJO8fF0ZA==
+X-CSE-MsgGUID: 0PRsNJXETNWgj1NEAWI7Yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7450203"
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="1148473"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 11:54:02 -0800
-X-CSE-ConnectionGUID: YBSjf7iIRX+DP0PMVqMiJg==
-X-CSE-MsgGUID: bHQopxIRRhO4G+mu8nDsZA==
+   d="scan'208";a="7450203"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 12:06:50 -0800
+X-CSE-ConnectionGUID: sQh0MekMQUGy80brcbXwog==
+X-CSE-MsgGUID: Kn9lt74DRdant4s+7pD4UA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; d="scan'208";a="22252655"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 11:54:02 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; d="scan'208";a="20300848"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 12:06:50 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 11:54:01 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.58; Mon, 28 Dec 2026 12:06:48 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 11:54:01 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.13)
- by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 12:06:48 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.25) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 11:54:01 -0800
+ 15.2.2562.58; Mon, 28 Dec 2026 12:06:48 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fka0le+78i7LNZxnRgnieS/qGjGaCF/KGJtCetZ0LlFTpKEqioEydNr5A/xLCrT1Knqr0yfnp82yzeJ6/3zIfPbOkais+334rLFLAe4T042wOPCzEJdfS+2002C22cD/UKJCgFaa8su4mpzp8kuG+Y9zRul/TNFcMb98F5NL5iou/EVp+ROnQAMhp6rH00PQ1zRBIVXm3VX9ysiPHwM3Olh9N42D9WG5JNLKQm4e222ZDXy7HFEYU/lOY/7mI7quHyj51h4BT59AflCkcIpUfmzPvN5mVoUN9BfOENJElstslYcN2JpNI5nd58JVLhTD3an3VUgPM/yazJMJloYRRw==
+ b=eNCJnnK0DpisZ5prF4X1f+JAbHzuKYSZtZlYNlzS84qFAvG+SBJBO0Y4+U8FFZBbH750bcXogwtRNAyURsA+nvkNMJIkaoiNtHKU6fhSIC6UbzTa0jmBoRr0sexzCY6xqvIn39mRF4HlgUcUqau9NYN/XUq/DAKzAMBt1WnOZimHVPak9dccsNTX+1eo8HVJKe3cNvG/hBkc3ezwhbcTPo72ZwxYVZ0KFvDIB/GJcKOKWJzpPvrpApEBW5vSftttfckwz1C/+iJgs1mPRSBKcVi/qC3ZdCnTEnz0UXW7V6Ui2GaJN6rX+yPXuNLHWjQ6XGGgMUT9qVQmuVObdDp8aw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mCOLhulUriSFf65VZhTZy4UblAqtMukPtXO5y/N6vVE=;
- b=OLB0yofF4ydilRojViKRFW1iOnDsipzYjyntMmOhUrssOvu9lhVyEwm3THX6AkOhyBIFbi8zQWkINYEW+PGWRKDeuxHHAhNDGjacMjX4YshNQm831dOADn5xrt843QAPuDl2qavAaMYFioHUxM50rbzXc8QfXS78hgA6hbHiVVwECOvkmAzdxbAYv4hOanjbYBqQR6ASTBao0xN9uHMddB3DOAcKYaBTm6ktuZ2pUl0k37Q7jFR8eq89HOf/DU6nlkVVRMCElnZ+SaU83sGnBSyOcP42lg4XVOOOvbkdLDdibpPO1FjQLL6XPQbTEVllhFindaB9Z2FnuP7fpBn7OA==
+ bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
+ b=fvmNunPq43i6Urg9MgmAfxVvgdcMU0WRwkvw2kxX3mma0kEDCaESCxKo2JrVy8+Gynw/PDVLqVG04o0K2JCFktFMi+IIYHl9+Xuy/d3kyEiPWlo88ivfxJ4WSuw14dMf1aQbpBHdeCus4vuf/iKYcrlPRo0bL9NWVZU6iq0zAjziI+cFqDzbp7PSFjSQN+470ZSl0qvgDxtHDpQdkWADx623ZxPr4pK0xUQPuSWMzKksR4g3Nil7q1jsq6bVlcZvdmDI1GHFGWygFehhDFlGQua0pofYSAfw+WvgDY1Nvd3jDQzJOGKfQoimwVC2GqrQokAQgZhWyE2F+5vUfVVCRA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,79 +67,82 @@ Received: from CYYPR11MB8406.namprd11.prod.outlook.com (2603:10b6:930:ba::13)
  by PH7PR11MB6030.namprd11.prod.outlook.com (2603:10b6:510:1d1::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 19:53:53 +0000
+ 2026 20:06:46 +0000
 Received: from CYYPR11MB8406.namprd11.prod.outlook.com
  ([fe80::f294:e510:f043:a245]) by CYYPR11MB8406.namprd11.prod.outlook.com
  ([fe80::f294:e510:f043:a245%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
- 19:53:53 +0000
-Date: Mon, 28 Dec 2026 11:53:50 -0800
+ 20:06:46 +0000
+Date: Mon, 28 Dec 2026 12:06:44 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-CC: <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH] drm/xe: Don't escalate stalled jobs of low priority exec
- queues
-Message-ID: <azK+ToORZnZJ8HiS@gsse-cloud1.jf.intel.com>
-References: <20261228100123.34103-2-himal.prasad.ghimiray@intel.com>
+To: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, <intel-xe@lists.freedesktop.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] drm/xe/userptr: Wait for the deferred TLB invalidation
+ before unmapping
+Message-ID: <azLBVLRrt9vsInEe@gsse-cloud1.jf.intel.com>
+References: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228100123.34103-2-himal.prasad.ghimiray@intel.com>
-X-ClientProxiedBy: MW4PR03CA0244.namprd03.prod.outlook.com
- (2603:10b6:303:b4::9) To CYYPR11MB8406.namprd11.prod.outlook.com
+In-Reply-To: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
+X-ClientProxiedBy: MW3PR06CA0003.namprd06.prod.outlook.com
+ (2603:10b6:303:2a::8) To CYYPR11MB8406.namprd11.prod.outlook.com
  (2603:10b6:930:ba::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CYYPR11MB8406:EE_|PH7PR11MB6030:EE_
-X-MS-Office365-Filtering-Correlation-Id: 40db3529-51a4-4c67-7ef4-08df651c4c88
+X-MS-Office365-Filtering-Correlation-Id: 8317682c-2efa-4ac9-f662-08df651e1980
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|10067099003|261028144727099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: 7XHxQqXWl8bTBZmu1F+SQQ/CDU3c5xa53zznbweKFVyljRwyptQ8u1tipoLIHU6v3LRsbkqA5snC+k/9ssbt/aW4AJksilHHK8PGhJUe9iZoPuBXfYm77gER7RZUsl7mq11Fp7y2FpTap2prH5EuX1aTzUmxkhGiG0nGq1cHMBtUDKhtphKBV1CLv6ubDE98G6nPjyLegaEt0vAV3o7SYI9j93ly+9mb3Oa614bdYM6VRwx4MRWCjjtSoJyRHUyLoJ08RfxicAr0zZyFOOWrvWOgdMp4nk5wlUAid2q7gdQ+Xnu3+r6NKFTRlp7XvCo8yJLxQ+Bu6RyIQFRGH5BQxwi0FUgx3zJ9JNRfet0kN8I8ja8/tdEQeEV/qp9Cbsaq/hdVdS8o/QO0W5UARHQinciki6MYx0GzVCd49Shgj5OYGt3VEgUeiKUQqGtie6b1I00KRLmyn8lRwJezsyQx6XsBCDUHAF2qLWdaj9BaownwucHVoJnoKfm9dq4GqiWroawa5zIk58DFlHzNhSXfi5TEaNZ1BxTw8S6g+WryfDecudrC7CP2uNGqn+M6Da6wUacCAp22G9CHIBdjbsTM5nAXWvSs5RHDGL3yBkB5dFch1HDzWG8D0VPO9bkmwnXw7U7ZJ9kjWMqEo8aAiNS0IVMQmI91bF5Ws9m3xqFJ97I=
+ ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|10067099003|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|5023799004|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: VFVk4aWOFjYkgo2WkYpZ74icOIo8TBU1lbDyjACLQ41ljnYvH7HknViS14Au25SVLlNnzBFZzhyTY/e3VZgSWuur8X/bKoFe8kP0gebXWIa3mIsSxmWgjGSBKVfHdSgv3GKC2SbUU8P8lnzcNn3CZob7zTvbQ4OUyfy2fmnhpmknTQORK7u/Gu6VL3cStdPNoQ/ydifoZNFWcEPmwX+mxg6/DmS0QelRofJtm4k4tACivbLVTY6WBt2Age6M+ehdfLJ81M6Jwo+cXbjut5wWmrfTitvkM945GBs+cBJ8rm/Kr16mOwQ+I00we/z8ZyewQfT97L+vGB5SAqyfBL8fraw4eZNsHWLntYyA22CQeVlMrCSfNXYGnuL8o/8V6RhUecJmTbb7D0A5hhG2DLmYMTMDdDPJ+uGyodN2u3oEeYbZtF0BgcASiReFk6JsXwWOEo1pYWiyxY7HfViOn4AtXadrHzbG7cIv0XlAQZkJIusbSi6hvkGzJn50NJJEle8S5beiODAC32+jC4vax1ScWg9cPa/O0C/V/eITPaUbPAOyqOKfQlcdvTX0tT9TXt1fmuKroYGnd9ooBBNL3whvPFndS+yrn3QVpDGbHICSHLmbyX3Q6AfDL09OJIal2mdGhGuEFScygwusKmWgjbgCrsdPj9tTTvCQzJiAKMPQPTQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CYYPR11MB8406.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?hBn2fJOAtd8AAXhT97BxqiTByrLe/tkwAY5f7/BPmJW1w4rlzpui7BVsUZsi?=
- =?us-ascii?Q?IKPaWti1e6yfq6QtGlgO0/lBOmC5eD2HptdeFlS4sdLuVpHicUDIITu/yDsX?=
- =?us-ascii?Q?gfQa4+iLYmv5LXHA61kVzQi7B/P43EgTZI8P+AvgI0MyKF6TKCnikPySuG9r?=
- =?us-ascii?Q?pvr1bMjU5Qx0+ctodnqz3kD+ILyIThUKvGW60m4IHB+3ywMMj7ZIDPvGnxO6?=
- =?us-ascii?Q?L8q0FgT1y73XMDj7lsBuFIefqjHos/HLivGNaJQnxz6dcqV/8vXcXLbVunX6?=
- =?us-ascii?Q?IJ4hkmsslUB7jrmvSdsp3SVgcBs6/UKX04933QAsHmvWdy9fBd8A8Edk/zDH?=
- =?us-ascii?Q?4lL4ZBUFCE4HaIZPDHAmPk2F3oDSyX6WpP/A2b4o7IueDAZP8Fcyd7AUzpAf?=
- =?us-ascii?Q?h/2k59kyKNmt5IvN/suprdLs0MQuMuiGyq9JLV8I38cJJgcWVwnLJAaUxv0K?=
- =?us-ascii?Q?EF//133Gt4kePfIlElL2ooBKH+xM681fuOX24QNl00/7uFbz7P7jlsmqwwb7?=
- =?us-ascii?Q?6JSuqucZ8hKzdt4XYsVnrqiXPscjkaunmN2MHOjm4HfljnGDF0Ms4+h67Eza?=
- =?us-ascii?Q?Qxs88OQy+5n2ejs/nPabJe5Yht9iLMtdb8qfE+lgZV/yZq+TYpxIh70tGPH1?=
- =?us-ascii?Q?jqcYdepVu0JCf2TTTTeDdMfMQwiIWmo48VFNS42MA9HZJGZcVVpgq58P6ovN?=
- =?us-ascii?Q?Qe+m7kWRm2pUaPUkf0mEixghBp7etF7zQEgFpuNBXM7xY5C5AI+NtGUN1fGh?=
- =?us-ascii?Q?9ovGhnW9Hx6TayWJh0boHd8ip2GCeDaN19K4/bhHLhQOwYW04pF0QtN8ovOl?=
- =?us-ascii?Q?vjmM7u3Qp+sMeNlZ5a8zBCqku+G/6YND7ZHGwttqsQopU6w9peceIE0MTbwz?=
- =?us-ascii?Q?UGBvypHZa2XBg9OCiCsKI6sA7wthj+3+zXn6wMpJpXJXWX36yqZE5t/6xdpb?=
- =?us-ascii?Q?fwGcrsBesXoq94RwpxcboLMncSiBcma1SRykWIPaM/WS1BcZynesMFlSXtTA?=
- =?us-ascii?Q?nYqDA7tAeDkTHVXb0fII3Pc9DXpJYJ/W6LGGFBuX6r9g1tlSfbohNaNXlchm?=
- =?us-ascii?Q?wY7AKFJX2arB4/z8h/zLqDGRpE/ZYnvSCABTw9Xur+1Y/oEuMDlTeXgkvt+L?=
- =?us-ascii?Q?fdqoMLj71xFqWuxbhU4ZKcc/nrFBv8LNrzEQl27i+KDkPKDIjFpUBJK3zZUY?=
- =?us-ascii?Q?hdq8nkZDGEx7lx2sFi94mdI9122MgB5BnPb7Z6uJ1SKZiHR5CJVYR7amkQmA?=
- =?us-ascii?Q?0TfKnKdxtEicTrx/TEYtMpVbXoQTqYb3qdfkx/N5qpdFwzvnrMSJPCNaNICZ?=
- =?us-ascii?Q?XIrNHU1bhoTALQGg9p+t05/YdTwk11XZtNauiGmEkBNIl3nsYNEAQPNz8vsq?=
- =?us-ascii?Q?NsiApxZi6PI9NVwdpGtqu3jc4Z2FWSssCT4nEDr5cyzEdvdP40h0Hx8YTwCf?=
- =?us-ascii?Q?v4pnLSdXA/vYvUOzgFOnMYdR93vjzva7Gg2QCxEEwOWKeW5Z2jTXe+BEGlsy?=
- =?us-ascii?Q?xK/tKylRoAWLn89MXEx4/R95EpQmqQ6qXfXfVl67X5p76kJPcyk1e88d9Mfw?=
- =?us-ascii?Q?Mkd5AGvFccJfFbSU2kAfHLHltCvECdV60ZAqsugg1aFQHtnfiWSc1yf9o+Ui?=
- =?us-ascii?Q?PhZcsvNHRgdZ9nhitm3+Y3yRPvO2YUGp3H58tpCDTnc/2oNLwDJB1U8ZBuon?=
- =?us-ascii?Q?VDYuupYbRhU754NemRmQa0vB/LI6Q+zAb+/sUgz468x6zcoFrif/vzicDyD1?=
- =?us-ascii?Q?+nF06pH8mg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: YvXQv2qGV6T9sy3tmLmQC6pZESxdG5EnnKr95MMdGpKMWO2oiWmYjNzBL4kTviwgv+CnddRcdHbwKyw1OuxGHZ9YOHT/9M9OIW0xb5/cLy34Jhc+QtCXdP8JOned6zns/OVBlNrEVGod/VbuZs9mlvXY5awS7pWpQtp+/UA8ibteHb8CvYJPlMVvhlx0bZCQEnq1BxdlepFsl5xtA/KAdW/aU7+wFhz7D11vIbm7bJGSeqCt6jNEcftogO8q8JgbgJ6BNUahQKPaibOPuLkx4/7ij2sfN6GhlZs92goA3L0euERCdX2wz3mXKY9nUfD1iLAGoAAaFzrzpVpLQOVa1g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 40db3529-51a4-4c67-7ef4-08df651c4c88
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?G30KI6lC21gRy+/8vly4LBdZ0F7uSAjiGJUjygikfeYjjqBufbXQ3tq0rVA5?=
+ =?us-ascii?Q?J/kgC7U+M++9HOsVyTMGZxOTcsxbxZZ91B632QVu0/wX1NIZS0n9pw9Wz9Zm?=
+ =?us-ascii?Q?oYWztDzTwRtKnvJAEriJ5pQtCDsenAbmrvrMh/jREhoTywaKAWhVymqqjRMY?=
+ =?us-ascii?Q?MO+387BW5k6Ms/+UZLVUBz9oHQnuKqdSryKBio2mUXDhzvLldCXuW3ujL6N0?=
+ =?us-ascii?Q?8H6Rdwh2UJaK9y7tET+bZw39YHUo8ErLt5V6Q/qpOfE3OjaPcTe7XrnU0bQD?=
+ =?us-ascii?Q?teRKuzib2jXWH7LtedQs7UDUuG63r3q+UNLHZl6ENoTC3tkBIahcdgiG/mbD?=
+ =?us-ascii?Q?STDvHikm/x8cR2FTnSMdH0ePxgLli6F6omahq1nxEVnk8G4tYCeJg37gVsl1?=
+ =?us-ascii?Q?ovyVfRL8+ltEMKoo3b1aN9q9FA9iAuF5Dz+srg2txQJMGwtLpanXWynkVphz?=
+ =?us-ascii?Q?KMv1lLWkZonennmZghQBbeOoV+2jvt4NMn5gOvoXx2BfWsbJTMyBfsYd90Iz?=
+ =?us-ascii?Q?d3UYJmhLvmMgPfef4DLiMftM9bm7E1vGlAZTcxN8Vd4vb8bvdZkgfWSHcs74?=
+ =?us-ascii?Q?2c3etMCQ9cAEf+5uhlxFVl5BFlgQxEQh9XFNX1GsLQRIX0AKqxQUJdqaJmLK?=
+ =?us-ascii?Q?1t4Z6lHSVcxEuhmXetsTnprWY24OmXZedR5tIbsVG4fiMflr/78SUhySdOte?=
+ =?us-ascii?Q?ZNAD5MpHz69lo8qhMRlq1P0D2mskKqPdSywKI/KaNP1/LlTHOYcu6R58iCtO?=
+ =?us-ascii?Q?ldRQTkOlwTmCaSoP2eI+ckIKzyMO1NPtijBmsqEnGZ6S/Haq/U3iGtOgi+r1?=
+ =?us-ascii?Q?VtidBhCLPQztNU9fHkj3iGsZImNwimrv2341xaOA8ao2tqIfEmL9Fl3vic7q?=
+ =?us-ascii?Q?hVzZ24bPcEk3YmF4keLlfh21fWe4cz7FcXRIUrPFbaEtDbuBwxMIE0tBsN2A?=
+ =?us-ascii?Q?eDVutpg0+xdmS0XbeNiLXaT5yFmudJEGo+vOAz/MReyElK63IaXVVK4wcI58?=
+ =?us-ascii?Q?tNC+m8wjWrkpdSHSx2933XbHmsrGTWaOXIrB0vUMd+qEeh/VnyJF40i4q2Md?=
+ =?us-ascii?Q?2af3Duc/AbqimEjtBu3j770sQP9eOKaki04szSjN3F7DVyXdYg4g5DNLgJ4w?=
+ =?us-ascii?Q?1Zd3Sqo0m41GNd9dnww4JfVevunxxMphjf33BlRAzPeYZZvkFV7xKtsZ+tlm?=
+ =?us-ascii?Q?GoYoPWMUNV7W4pJKg1dp6aWFy672mQmw3ouwfgKe4qSsHFZ+JIfxj/d7JEnz?=
+ =?us-ascii?Q?wNQMqj82I00ErGypCV5enaKdGzY0RHLL8AHWPqXASwRlYePNRExBCZfDzKUy?=
+ =?us-ascii?Q?gn4xMBMMphSoXOcQ50VF7a2+Vix+Opt+91/8PCx5U4eW87sWRaH2Cah2rcrM?=
+ =?us-ascii?Q?crjQcc/AOVGwHtckIBH1+kTr7XNuO6YLks9Pe4+nhDqLRw7HGYTMXhVUyyt+?=
+ =?us-ascii?Q?2x9FWG/nlZ0uX1R7K+nBX/tIbVpF55lCR47m8YE+xgxZ0eneM2o8WNbRX47h?=
+ =?us-ascii?Q?BHTR9BPZtLIQ0qUFvzW349DpUuTYSSFXBHUbZ60u8e7Jzbi4Njcp16PqIlmA?=
+ =?us-ascii?Q?HiBpMZbMmBGQe9/exOpdXDfe8BKz394b3mptlYTVnJTcqQCxNs/Tw5CnGsoW?=
+ =?us-ascii?Q?XnEr0x4DW1F6mlm06r50coeL2SjuEwtpTM69KeaDYJRG2RH6FSjmhvZC6M1/?=
+ =?us-ascii?Q?kJXyuKn5UrCE8VJ+txIpYLazt4G4aXnzIRXda/o2M0Rlyg1r9B/TroR6xmAl?=
+ =?us-ascii?Q?tuVclZJoAA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: SLw8VQqMy1KVpfMQjN0UelABwY423ty/g/wCg/8+lIHnKMUIo7+v3/WGF7/RAOit0HlnGA8CJ1GbqcL+W67yAIOQYkRU6CoWxXMyC32vtLbx307EjToZ8sV0gbFy0n/wfZ3GNncvpsJ8O6SHnGoqn6uOEvLajfjygaz9WaoWcc2nDQ99MYYLVJGQWB6qmXXnQ1XndBWTvVEpbBE3HpWd76TBG9cIhglouxB3w/CAa6w4NUGtXTlpHwwhoMHz7HgiUx0x8oScJI/IEkNKike0913ksRV7ymyZJ077D2FJH6MuA3wTbEuWjPz8L723EMyiJJlLXpgBrh7YRc1n+E8Amg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8317682c-2efa-4ac9-f662-08df651e1980
 X-MS-Exchange-CrossTenant-AuthSource: CYYPR11MB8406.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 19:53:52.9706 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 20:06:46.3426 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1W2Zg2C/V3OMyiXW5Z/inegFIs9V23FdEmfxyjmnkK7EwbEZJ61jyclGDdSI553lTPOJx9QlMYbeA+sj7+BLDQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9qhiGlyw09NvxUNNxL0eRvszhBGEobgOA4DRNTWO4sCjuZYccl2QoBrOHd55yju11Borwgj13x+Dc9DmTE61hA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6030
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -155,71 +158,114 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 03:31:24PM +0530, Himal Prasad Ghimiray wrote:
-> XE_EXEC_QUEUE_PRIORITY_LOW maps to GUC_CLIENT_PRIORITY_NORMAL, below the
-> KMD_NORMAL priority of default exec queues. GuC schedules by strict
-> priority, so normal or high priority queues, e.g. compositors, fully
-> using the engines may legitimately keep a low priority job off the
-> engine for an unbounded time, well past the preempt timeout based
-> hold-off bound. Its TDR then sees the job as not started or its
-> timestamp stuck and escalates to a GT reset, killing healthy queues.
+On Wed, Dec 23, 2026 at 11:56:42AM +0530, Rahul Kumar Rai wrote:
+> In fault mode, xe_vma_userptr_do_inval() lets an invalidation that finds
+> userptr->finish free defer its TLB wait: it zaps the PTEs, submits the
+> TLB invalidation into userptr->inval_batch, marks the finish in use and
+> returns it, and xe_vma_userptr_invalidate_finish() waits for the batch
+> before unmapping the pages. A concurrent invalidation of the same
+> userptr that finds the finish in use falls back to
+> xe_vm_invalidate_vma(), which is meant to be the synchronous path.
 > 
-> As an interim workaround, keep rearming the TDR of a low priority queue
-> while its job makes no progress. A job that runs is still bounded by the
-> job timeout, and a dead GuC is still caught by the TDR of other queues
-> and the H2G/G2H response timeouts.
+> That fallback waits for nothing when the finish owner deferred its TLB
+> wait. xe_vm_invalidate_vma_submit() already set vma->tile_invalidated
+> for the owner, so xe_pt_zap_ptes() returns false for every tile,
+> tile_mask stays 0, no TLB invalidation is submitted and the batch wait
+> returns at once. The fallback then unmaps the pages and invalidate_start
+> returns without a finish pass, so the notifier core lets its caller free
+> or migrate the pages while the owner's TLB invalidation may still be in
+> flight and the GPU may still reach the pages through stale TLB entries:
 > 
-> A robust replacement requires GuC to report whether a waiting context is
-> legitimately blocked, tracked separately.
+>   invalidation A                    invalidation B, same userptr
+>   invalidate_start
+>     finish free: zap PTEs,
+>     submit TLB inval into
+>     inval_batch, return &finish
+>                                     invalidate_start
+>                                       finish in use: fallback,
+>                                       xe_vm_invalidate_vma():
+>                                       nothing to zap, no wait
+>                                       unmap pages, return NULL
+>                                     caller frees the pages
+>   (TLB invalidation in flight)
+>   invalidate_finish
+>     wait inval_batch, unmap pages
 > 
+> The interval notifier covers the whole userptr VMA, so two threads
+> unmapping or discarding different pages of one userptr at the same time
+> are enough for both invalidations to reach it.
+> 
+> In the fallback, wait for userptr->inval_batch when tlb_inval_submitted
+> is set, before invalidating and unmapping. The fallback,
+> xe_vma_userptr_invalidate_finish() and
+> xe_vma_userptr_complete_tlb_inval() all run with the notifier lock held
+> for write, so the batch cannot change under the waiter.
+> xe_tlb_inval_batch_wait() leaves the batch empty, so the owner's later
+> wait returns at once, and the owner still clears tlb_inval_submitted and
+> finish_inuse in its finish pass.
+> 
+> The problem was found by reading the code. It has not been reproduced:
+> no hardware running fault mode VMs was available. A TLA+ model of the
+> notifier passes for one userptr hit by concurrent invalidations, checked
+> with the TLC model checker, reaches a state where an invalidation has
+> returned while the TLB invalidation covering the pages is still in
+> flight. With this change no such state is reachable for two or three
+> concurrent invalidations, every invalidation returns, and the
+> xe_assert()s on finish_inuse and tlb_inval_submitted hold. The change
+> was built with W=1 and DRM_XE_DEBUG=y on x86_64 and passes
+> checkpatch.pl --strict. It has not been run.
+> 
+> The issue was found, and the model, this change and this message were
+> drafted, with the help of AI coding assistants (including Claude Code,
+> Anthropic).
+> 
+> Fixes: f7093ebf612f ("drm/xe/userptr: Defer Waiting for TLB invalidation to the second pass if possible")
+> Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> ---
+>  drivers/gpu/drm/xe/xe_userptr.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
+> index 39806ca9f54a..f99e90a98578 100644
+> --- a/drivers/gpu/drm/xe/xe_userptr.c
+> +++ b/drivers/gpu/drm/xe/xe_userptr.c
+> @@ -166,6 +166,16 @@ xe_vma_userptr_do_inval(struct xe_vm *vm, struct xe_userptr_vma *uvma, bool is_d
+>  			XE_WARN_ON(err);
+>  			return &userptr->finish;
+>  		}
+> +		/*
+> +		 * A concurrent invalidation owns userptr->finish. If it
+> +		 * deferred its TLB wait, its PTE zap already marked the
+> +		 * tiles invalidated, so xe_vm_invalidate_vma() below zaps
+> +		 * nothing and submits no TLB invalidation. Wait for the
+> +		 * deferred one here, or the pages would be unmapped while
+> +		 * the GPU may still reach them through stale TLB entries.
+> +		 */
+> +		if (userptr->tlb_inval_submitted)
+> +			xe_tlb_inval_batch_wait(&userptr->inval_batch);
 
-I thought of a another interim W/A that makes all of this work better.
+I think 'err = xe_vm_invalidate_vma(vma);' is actually dead code, right?
 
-It can built on top your other series and we can drop this one.
+e.g., We could write this like:
 
-- Anytime job hasn't start or timestamp is wedged at a value, toggle the
-  scheduling on the context via a H2G.
-
-I think it responds (i.e., we a G2H), we can infer that GuC scheduling
-is healthy and we allow the job to keep on running without escalating to
-a GT reset.
-
-What do you think?
+xe_assert(xe, userptr->tlb_inval_submitted);
+xe_tlb_inval_batch_wait(&userptr->inval_batch);
 
 Matt
 
-> Suggested-by: Matthew Brost <matthew.brost@intel.com>
-> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-> ---
->  drivers/gpu/drm/xe/xe_guc_submit.c | 5 +++++
->  1 file changed, 5 insertions(+)
+>  		err = xe_vm_invalidate_vma(vma);
+>  		XE_WARN_ON(err);
+>  	}
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-> index 2d4134a2c4e0..13edad9ff28d 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-> @@ -1489,12 +1489,17 @@ static bool guc_submit_hint_wedged(struct xe_guc *guc)
->  static bool job_held_off_by_preemption(struct xe_exec_queue *q,
->  				       struct xe_sched_job *job, u32 timeout_ms)
->  {
-> +	struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
->  	ktime_t now = ktime_get();
->  
->  	/* A zero job timeout would rearm the TDR back to back */
->  	if (!timeout_ms)
->  		return false;
->  
-> +	/* FIXME: Higher priority queues may starve a low priority one indefinitely */
-> +	if (READ_ONCE(primary->sched_props.priority) == XE_EXEC_QUEUE_PRIORITY_LOW)
-> +		return true;
-> +
->  	/* The job had already waited timeout_ms when its TDR first fired */
->  	if (!job->held_off_since)
->  		job->held_off_since = ktime_sub(now, ms_to_ktime(timeout_ms));
-> -- 
-> 2.43.0
+> ---
+> base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
+> change-id: 20261223-userptr-tlb-wait-06b50064a16f
+> 
+> Best regards,
+> --  
+> Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 > 
