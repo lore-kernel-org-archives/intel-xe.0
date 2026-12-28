@@ -2,52 +2,146 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E1A606A31F
-	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 19:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEBD606A31F
+	for <intel-xe@archiver.kernel.org>; Mon, 28 Dec 2026 19:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxNaKUkD
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mrFqzM6n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5812D10E74D;
-	Mon, 28 Dec 2026 19:19:00 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 367DC10E74D;
- Mon, 28 Dec 2026 19:18:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2B500600F0;
- Mon, 28 Dec 2026 19:18:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DCEC1F000DB;
- Mon, 28 Dec 2026 19:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798485532;
- bh=7fzHHYAZ4sJLv8/9IyIf9RgrkKsgO6YS7cRKZ8ZkmrA=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=UxNaKUkDC37KKseXgrmGVBfI9v54eL0uA2njuT1hCSpbaYBiajOgFf7pXGpoLnsP0
- 9r1MJf0c6xW07tVuukcr8sQlfNlJ57l0KHiu/WrS8pc2kefLLaPACKl9hrxHIhbmWZ
- DBIYy4XVAmyIlbjHqdjPv6RTst6SiHkqa6g8cbAe716Wf7idrq84SgrCOSW33DlGNJ
- aKbKup16zZbL04C46WeBNyeqlzVSghTZFK/ERcFYkdJtmaa064laTvE7ZKMDrE4Zq1
- qgKqftwVquAJwF2rH7qPLS6KV0nIgqYyTuhUKjnGH+F8ylxDKEFYXK14pr0873nAhG
- u+0SRkhhhpg4A==
-Message-ID: <4cc37530-e50d-43d1-91b1-6f14212fca34@kernel.org>
-Date: Mon, 28 Dec 2026 20:18:49 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9334610E064;
+	Mon, 28 Dec 2026 19:54:08 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7C59E10E064
+ for <intel-xe@lists.freedesktop.org>; Mon, 28 Dec 2026 19:54:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798487642; x=1830023642;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=UwBm6Xj+pcHk8OLZeFD3kw/fUoMz3Ak170gH+d+VgfM=;
+ b=mrFqzM6nd0CvqAgtWDQXMkI3Rv3uWSn8e3Wrg8nVzjp36aQ2J9Fur6UM
+ HGzmvzdeho8sttS2rGry9UEJbyyAKXmdo2i/kS4JyyApQ5kVF3I1/jEKe
+ qFC0NfiURZZ4prWlzVtZB7ZTYiNd8MXkZVCKGYnn5R9Nw6W2T7wsnVlVY
+ NevzVOCsL0V52OJpFgEIs7TBd2cT6zQ6qAVHKhSabBu8AluZWM/0hzu2t
+ Hf8f1mPttpuNCfCf65+laEt9du43zHhoqw8KUefr/7RYa/2QBXah+rWgH
+ XFQfxrgQTm5ft/z7NnxC5xOtZR1JnRDJ3QZaoo+hxZN50dGdppTRGrDZ1 w==;
+X-CSE-ConnectionGUID: dS70mt/5SrSAS/JLFeBr/g==
+X-CSE-MsgGUID: R9ZzwP1EQt+tyhthXJscMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="1148473"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="1148473"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 11:54:02 -0800
+X-CSE-ConnectionGUID: YBSjf7iIRX+DP0PMVqMiJg==
+X-CSE-MsgGUID: bHQopxIRRhO4G+mu8nDsZA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; d="scan'208";a="22252655"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 28 Dec 2026 11:54:02 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 11:54:01 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 11:54:01 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.13)
+ by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 11:54:01 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fka0le+78i7LNZxnRgnieS/qGjGaCF/KGJtCetZ0LlFTpKEqioEydNr5A/xLCrT1Knqr0yfnp82yzeJ6/3zIfPbOkais+334rLFLAe4T042wOPCzEJdfS+2002C22cD/UKJCgFaa8su4mpzp8kuG+Y9zRul/TNFcMb98F5NL5iou/EVp+ROnQAMhp6rH00PQ1zRBIVXm3VX9ysiPHwM3Olh9N42D9WG5JNLKQm4e222ZDXy7HFEYU/lOY/7mI7quHyj51h4BT59AflCkcIpUfmzPvN5mVoUN9BfOENJElstslYcN2JpNI5nd58JVLhTD3an3VUgPM/yazJMJloYRRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mCOLhulUriSFf65VZhTZy4UblAqtMukPtXO5y/N6vVE=;
+ b=OLB0yofF4ydilRojViKRFW1iOnDsipzYjyntMmOhUrssOvu9lhVyEwm3THX6AkOhyBIFbi8zQWkINYEW+PGWRKDeuxHHAhNDGjacMjX4YshNQm831dOADn5xrt843QAPuDl2qavAaMYFioHUxM50rbzXc8QfXS78hgA6hbHiVVwECOvkmAzdxbAYv4hOanjbYBqQR6ASTBao0xN9uHMddB3DOAcKYaBTm6ktuZ2pUl0k37Q7jFR8eq89HOf/DU6nlkVVRMCElnZ+SaU83sGnBSyOcP42lg4XVOOOvbkdLDdibpPO1FjQLL6XPQbTEVllhFindaB9Z2FnuP7fpBn7OA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CYYPR11MB8406.namprd11.prod.outlook.com (2603:10b6:930:ba::13)
+ by PH7PR11MB6030.namprd11.prod.outlook.com (2603:10b6:510:1d1::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 19:53:53 +0000
+Received: from CYYPR11MB8406.namprd11.prod.outlook.com
+ ([fe80::f294:e510:f043:a245]) by CYYPR11MB8406.namprd11.prod.outlook.com
+ ([fe80::f294:e510:f043:a245%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
+ 19:53:53 +0000
+Date: Mon, 28 Dec 2026 11:53:50 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+CC: <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH] drm/xe: Don't escalate stalled jobs of low priority exec
+ queues
+Message-ID: <azK+ToORZnZJ8HiS@gsse-cloud1.jf.intel.com>
+References: <20261228100123.34103-2-himal.prasad.ghimiray@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228100123.34103-2-himal.prasad.ghimiray@intel.com>
+X-ClientProxiedBy: MW4PR03CA0244.namprd03.prod.outlook.com
+ (2603:10b6:303:b4::9) To CYYPR11MB8406.namprd11.prod.outlook.com
+ (2603:10b6:930:ba::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/i915/chv: Keep an unused PHY out of the INIT power
- domain
-To: Mateus Seiboth <mateusseiboth@gmail.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
- Tsuchiya Yuto <kitakar@gmail.com>, Jani Nikula
- <jani.nikula@linux.intel.com>, Imre Deak <imre.deak@intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>
-References: <20261228131158.2860944-1-mateusseiboth@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261228131158.2860944-1-mateusseiboth@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CYYPR11MB8406:EE_|PH7PR11MB6030:EE_
+X-MS-Office365-Filtering-Correlation-Id: 40db3529-51a4-4c67-7ef4-08df651c4c88
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|10067099003|261028144727099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: 7XHxQqXWl8bTBZmu1F+SQQ/CDU3c5xa53zznbweKFVyljRwyptQ8u1tipoLIHU6v3LRsbkqA5snC+k/9ssbt/aW4AJksilHHK8PGhJUe9iZoPuBXfYm77gER7RZUsl7mq11Fp7y2FpTap2prH5EuX1aTzUmxkhGiG0nGq1cHMBtUDKhtphKBV1CLv6ubDE98G6nPjyLegaEt0vAV3o7SYI9j93ly+9mb3Oa614bdYM6VRwx4MRWCjjtSoJyRHUyLoJ08RfxicAr0zZyFOOWrvWOgdMp4nk5wlUAid2q7gdQ+Xnu3+r6NKFTRlp7XvCo8yJLxQ+Bu6RyIQFRGH5BQxwi0FUgx3zJ9JNRfet0kN8I8ja8/tdEQeEV/qp9Cbsaq/hdVdS8o/QO0W5UARHQinciki6MYx0GzVCd49Shgj5OYGt3VEgUeiKUQqGtie6b1I00KRLmyn8lRwJezsyQx6XsBCDUHAF2qLWdaj9BaownwucHVoJnoKfm9dq4GqiWroawa5zIk58DFlHzNhSXfi5TEaNZ1BxTw8S6g+WryfDecudrC7CP2uNGqn+M6Da6wUacCAp22G9CHIBdjbsTM5nAXWvSs5RHDGL3yBkB5dFch1HDzWG8D0VPO9bkmwnXw7U7ZJ9kjWMqEo8aAiNS0IVMQmI91bF5Ws9m3xqFJ97I=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CYYPR11MB8406.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?hBn2fJOAtd8AAXhT97BxqiTByrLe/tkwAY5f7/BPmJW1w4rlzpui7BVsUZsi?=
+ =?us-ascii?Q?IKPaWti1e6yfq6QtGlgO0/lBOmC5eD2HptdeFlS4sdLuVpHicUDIITu/yDsX?=
+ =?us-ascii?Q?gfQa4+iLYmv5LXHA61kVzQi7B/P43EgTZI8P+AvgI0MyKF6TKCnikPySuG9r?=
+ =?us-ascii?Q?pvr1bMjU5Qx0+ctodnqz3kD+ILyIThUKvGW60m4IHB+3ywMMj7ZIDPvGnxO6?=
+ =?us-ascii?Q?L8q0FgT1y73XMDj7lsBuFIefqjHos/HLivGNaJQnxz6dcqV/8vXcXLbVunX6?=
+ =?us-ascii?Q?IJ4hkmsslUB7jrmvSdsp3SVgcBs6/UKX04933QAsHmvWdy9fBd8A8Edk/zDH?=
+ =?us-ascii?Q?4lL4ZBUFCE4HaIZPDHAmPk2F3oDSyX6WpP/A2b4o7IueDAZP8Fcyd7AUzpAf?=
+ =?us-ascii?Q?h/2k59kyKNmt5IvN/suprdLs0MQuMuiGyq9JLV8I38cJJgcWVwnLJAaUxv0K?=
+ =?us-ascii?Q?EF//133Gt4kePfIlElL2ooBKH+xM681fuOX24QNl00/7uFbz7P7jlsmqwwb7?=
+ =?us-ascii?Q?6JSuqucZ8hKzdt4XYsVnrqiXPscjkaunmN2MHOjm4HfljnGDF0Ms4+h67Eza?=
+ =?us-ascii?Q?Qxs88OQy+5n2ejs/nPabJe5Yht9iLMtdb8qfE+lgZV/yZq+TYpxIh70tGPH1?=
+ =?us-ascii?Q?jqcYdepVu0JCf2TTTTeDdMfMQwiIWmo48VFNS42MA9HZJGZcVVpgq58P6ovN?=
+ =?us-ascii?Q?Qe+m7kWRm2pUaPUkf0mEixghBp7etF7zQEgFpuNBXM7xY5C5AI+NtGUN1fGh?=
+ =?us-ascii?Q?9ovGhnW9Hx6TayWJh0boHd8ip2GCeDaN19K4/bhHLhQOwYW04pF0QtN8ovOl?=
+ =?us-ascii?Q?vjmM7u3Qp+sMeNlZ5a8zBCqku+G/6YND7ZHGwttqsQopU6w9peceIE0MTbwz?=
+ =?us-ascii?Q?UGBvypHZa2XBg9OCiCsKI6sA7wthj+3+zXn6wMpJpXJXWX36yqZE5t/6xdpb?=
+ =?us-ascii?Q?fwGcrsBesXoq94RwpxcboLMncSiBcma1SRykWIPaM/WS1BcZynesMFlSXtTA?=
+ =?us-ascii?Q?nYqDA7tAeDkTHVXb0fII3Pc9DXpJYJ/W6LGGFBuX6r9g1tlSfbohNaNXlchm?=
+ =?us-ascii?Q?wY7AKFJX2arB4/z8h/zLqDGRpE/ZYnvSCABTw9Xur+1Y/oEuMDlTeXgkvt+L?=
+ =?us-ascii?Q?fdqoMLj71xFqWuxbhU4ZKcc/nrFBv8LNrzEQl27i+KDkPKDIjFpUBJK3zZUY?=
+ =?us-ascii?Q?hdq8nkZDGEx7lx2sFi94mdI9122MgB5BnPb7Z6uJ1SKZiHR5CJVYR7amkQmA?=
+ =?us-ascii?Q?0TfKnKdxtEicTrx/TEYtMpVbXoQTqYb3qdfkx/N5qpdFwzvnrMSJPCNaNICZ?=
+ =?us-ascii?Q?XIrNHU1bhoTALQGg9p+t05/YdTwk11XZtNauiGmEkBNIl3nsYNEAQPNz8vsq?=
+ =?us-ascii?Q?NsiApxZi6PI9NVwdpGtqu3jc4Z2FWSssCT4nEDr5cyzEdvdP40h0Hx8YTwCf?=
+ =?us-ascii?Q?v4pnLSdXA/vYvUOzgFOnMYdR93vjzva7Gg2QCxEEwOWKeW5Z2jTXe+BEGlsy?=
+ =?us-ascii?Q?xK/tKylRoAWLn89MXEx4/R95EpQmqQ6qXfXfVl67X5p76kJPcyk1e88d9Mfw?=
+ =?us-ascii?Q?Mkd5AGvFccJfFbSU2kAfHLHltCvECdV60ZAqsugg1aFQHtnfiWSc1yf9o+Ui?=
+ =?us-ascii?Q?PhZcsvNHRgdZ9nhitm3+Y3yRPvO2YUGp3H58tpCDTnc/2oNLwDJB1U8ZBuon?=
+ =?us-ascii?Q?VDYuupYbRhU754NemRmQa0vB/LI6Q+zAb+/sUgz468x6zcoFrif/vzicDyD1?=
+ =?us-ascii?Q?+nF06pH8mg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: YvXQv2qGV6T9sy3tmLmQC6pZESxdG5EnnKr95MMdGpKMWO2oiWmYjNzBL4kTviwgv+CnddRcdHbwKyw1OuxGHZ9YOHT/9M9OIW0xb5/cLy34Jhc+QtCXdP8JOned6zns/OVBlNrEVGod/VbuZs9mlvXY5awS7pWpQtp+/UA8ibteHb8CvYJPlMVvhlx0bZCQEnq1BxdlepFsl5xtA/KAdW/aU7+wFhz7D11vIbm7bJGSeqCt6jNEcftogO8q8JgbgJ6BNUahQKPaibOPuLkx4/7ij2sfN6GhlZs92goA3L0euERCdX2wz3mXKY9nUfD1iLAGoAAaFzrzpVpLQOVa1g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40db3529-51a4-4c67-7ef4-08df651c4c88
+X-MS-Exchange-CrossTenant-AuthSource: CYYPR11MB8406.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 19:53:52.9706 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1W2Zg2C/V3OMyiXW5Z/inegFIs9V23FdEmfxyjmnkK7EwbEZJ61jyclGDdSI553lTPOJx9QlMYbeA+sj7+BLDQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6030
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,239 +152,74 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 28-Dec-26 14:11, Mateus Seiboth wrote:
-> On a Cherry Trail tablet whose only output is a DSI panel (Xiaomi Mi Pad
-> 2, x5-Z8500, VBT with one MIPI child device and no DP/HDMI on ports B
-> and C) the system freezes while i915 loads:
+On Mon, Dec 28, 2026 at 03:31:24PM +0530, Himal Prasad Ghimiray wrote:
+> XE_EXEC_QUEUE_PRIORITY_LOW maps to GUC_CLIENT_PRIORITY_NORMAL, below the
+> KMD_NORMAL priority of default exec queues. GuC schedules by strict
+> priority, so normal or high priority queues, e.g. compositors, fully
+> using the engines may legitimately keep a low priority job off the
+> engine for an unbounded time, well past the preempt timeout based
+> hold-off bound. Its TDR then sees the job as not started or its
+> timestamp stuck and escalates to a GT reset, killing healthy queues.
 > 
->   i915 0000:00:02.0: [drm] *ERROR* timeout setting power well state 00000000 (fffff3ff)
->   i915 0000:00:02.0: [drm] *ERROR* Display PHY 0 is not power up
->   i915 0000:00:02.0: DPIO read pipe A reg 0x8170 == 0xffffffff
+> As an interim workaround, keep rearming the TDR of a low priority queue
+> while its job makes no progress. A job that runs is still bounded by the
+> job timeout, and a dead GuC is still caught by the TDR of other queues
+> and the H2G/G2H response timeouts.
 > 
-> followed by the same timeout for PHY1. The board has nothing behind
-> PHY0, which drives ports B and C, and asking the P-Unit to power its
-> common lane hangs the P-Unit; every later P-Unit request times out
-> until the system freezes.
+> A robust replacement requires GuC to report whether a waiting context is
+> legitimately blocked, tracked separately.
 > 
-> Nothing needs that PHY at init. The INIT domain takes every power well
-> during probe and resume so that whatever the firmware left on stays on
-> until its state is read out. A PHY common lane well that the firmware
-> left off has no state to read out, and when no port of the VBT is on
-> it, a port found later still gets it through its own power domain.
-> 
-> At the first init, before INIT is taken, mark a CHV PHY common lane well
-> (dpio-common-bc for ports B and C, dpio-common-d for port D) that is off
-> in the hardware and has no port in the VBT, and skip it in the INIT
-> domain's get, put and in the power well state check. A board whose VBT
-> lists a DP, HDMI or eDP port on the PHY, or whose firmware powered the
-> PHY, keeps the old behaviour. Without a VBT the default child devices
-> cover every port, so nothing changes there either. dmesg says
-> "dpio-common-bc: no port uses PHY0, not powered for init" when the rule
-> applies.
-> 
-> This replaces the DMI quirk approach of
-> https://lore.kernel.org/intel-gfx/20211024155010.126275-1-hdegoede@redhat.com/
-> with a rule based on the VBT.
-> 
-> Reported-by: Tsuchiya Yuto <kitakar@gmail.com>
-> Link: https://lore.kernel.org/intel-gfx/20211024155010.126275-1-hdegoede@redhat.com/
-> Reported-by: Hans de Goede <hansg@kernel.org>
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4385
-> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
 
-Nice, thank you for working on this.
+I thought of a another interim W/A that makes all of this work better.
 
-Patch looks good to me:
+It can built on top your other series and we can drop this one.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+- Anytime job hasn't start or timestamp is wedged at a value, toggle the
+  scheduling on the context via a H2G.
 
-Regards,
+I think it responds (i.e., we a G2H), we can infer that GuC scheduling
+is healthy and we allow the job to keep on running without escalating to
+a GT reset.
 
-Hans
+What do you think?
 
+Matt
 
-
+> Suggested-by: Matthew Brost <matthew.brost@intel.com>
+> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 > ---
+>  drivers/gpu/drm/xe/xe_guc_submit.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
-> Notes:
->     Tested on the Xiaomi Mi Pad 2 by a user of a downstream 7.2.15 based
->     kernel that carries this change: the default boot reaches the desktop
->     with i915 loaded, and dmesg shows
->     
->       i915 0000:00:02.0: [drm] dpio-common-bc: no port uses PHY0, not powered for init
->       i915 0000:00:02.0: [drm] dpio-common-d: no port uses PHY1, not powered for init
->     
->     On drm-tip itself the change was only compile checked.
->     
->     Ville's DPLL SSC reference clock experiment from the 2021 thread was not
->     tried; it can be tested on the Mi Pad 2 if it would help.
-> 
->  .../drm/i915/display/intel_display_power.c    | 81 ++++++++++++++++++-
->  .../drm/i915/display/intel_display_power.h    |  6 ++
->  2 files changed, 84 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_power.c b/drivers/gpu/drm/i915/display/intel_display_power.c
-> index 4d6ceba..a5c9824 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_power.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display_power.c
-> @@ -13,6 +13,7 @@
->  
->  #include "intel_alpm.h"
->  #include "intel_backlight_regs.h"
-> +#include "intel_bios.h"
->  #include "intel_cdclk.h"
->  #include "intel_combo_phy.h"
->  #include "intel_crtc.h"
-> @@ -696,6 +697,18 @@ out_verify:
->  	return ret;
->  }
->  
-> +/* The INIT domain's get, put and state check all skip the same wells. */
-> +static bool skip_init_power_well(struct intel_display *display,
-> +				 enum intel_display_power_domain domain,
-> +				 struct i915_power_well *power_well)
-> +{
-> +	struct i915_power_domains *power_domains = &display->power.domains;
-> +
-> +	return domain == POWER_DOMAIN_INIT &&
-> +	       test_bit(power_well - power_domains->power_wells,
-> +			&power_domains->init_unused_wells);
-> +}
-> +
->  static void
->  __intel_display_power_get_domain(struct intel_display *display,
->  				 enum intel_display_power_domain domain)
-> @@ -706,8 +719,11 @@ __intel_display_power_get_domain(struct intel_display *display,
->  	if (intel_display_power_grab_async_put_ref(display, domain))
->  		return;
->  
-> -	for_each_power_domain_well(display, power_well, domain)
-> +	for_each_power_domain_well(display, power_well, domain) {
-> +		if (skip_init_power_well(display, domain, power_well))
-> +			continue;
->  		intel_power_well_get(display, power_well);
-> +	}
->  
->  	power_domains->domain_use_count[domain]++;
->  }
-> @@ -802,8 +818,11 @@ __intel_display_power_put_domain(struct intel_display *display,
->  
->  	power_domains->domain_use_count[domain]--;
->  
-> -	for_each_power_domain_well_reverse(display, power_well, domain)
-> +	for_each_power_domain_well_reverse(display, power_well, domain) {
-> +		if (skip_init_power_well(display, domain, power_well))
-> +			continue;
->  		intel_power_well_put(display, power_well);
-> +	}
->  }
->  
->  static void __intel_display_power_put(struct intel_display *display,
-> @@ -2042,6 +2061,56 @@ static void chv_phy_control_init(struct intel_display *display)
->  	/* Defer application of initial phy_control to enabling the powerwell */
->  }
->  
-> +static bool chv_phy_has_port(struct intel_display *display, enum dpio_phy phy)
-> +{
-> +	if (phy == DPIO_PHY0)
-> +		return intel_bios_is_port_present(display, PORT_B) ||
-> +		       intel_bios_is_port_present(display, PORT_C);
-> +
-> +	return intel_bios_is_port_present(display, PORT_D);
-> +}
-> +
-> +/*
-> + * The INIT domain holds every power well, so that the hardware the firmware
-> + * left on stays on until its state is read out. A PHY's common lane that the
-> + * firmware left off and that no port of the VBT uses (PHY0 drives ports B and
-> + * C, PHY1 port D) has nothing to read out: it is powered when a port asks for
-> + * it, as any other time. Powering it here anyway hangs the P-Unit when the
-> + * board has no supply for that PHY: "timeout setting power well state",
-> + * "Display PHY 0 is not power up", DPIO reads of 0xffffffff, and every later
-> + * P-Unit request times out until the system freezes (a DSI only tablet with
-> + * no DP or HDMI port, drm/intel#4385). A VBT that lists a port on the PHY, or
-> + * a PHY the firmware powered, keeps it in INIT as before.
-> + */
-> +static void chv_init_unused_phy_wells(struct intel_display *display)
-> +{
-> +	static const struct {
-> +		enum i915_power_well_id id;
-> +		enum dpio_phy phy;
-> +	} phys[] = {
-> +		{ VLV_DISP_PW_DPIO_CMN_BC, DPIO_PHY0 },
-> +		{ CHV_DISP_PW_DPIO_CMN_D, DPIO_PHY1 },
-> +	};
-> +	struct i915_power_domains *power_domains = &display->power.domains;
-> +	int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(phys); i++) {
-> +		struct i915_power_well *power_well =
-> +			lookup_power_well(display, phys[i].id);
-> +		long idx = power_well - power_domains->power_wells;
-> +
-> +		if (chv_phy_has_port(display, phys[i].phy) ||
-> +		    intel_power_well_is_enabled(display, power_well) ||
-> +		    drm_WARN_ON(display->drm, idx >= BITS_PER_LONG))
-> +			continue;
-> +
-> +		__set_bit(idx, &power_domains->init_unused_wells);
-> +		drm_info(display->drm,
-> +			 "%s: no port uses PHY%d, not powered for init\n",
-> +			 intel_power_well_name(power_well), phys[i].phy);
-> +	}
-> +}
-> +
->  static void vlv_cmnlane_wa(struct intel_display *display)
+> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+> index 2d4134a2c4e0..13edad9ff28d 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> @@ -1489,12 +1489,17 @@ static bool guc_submit_hint_wedged(struct xe_guc *guc)
+>  static bool job_held_off_by_preemption(struct xe_exec_queue *q,
+>  				       struct xe_sched_job *job, u32 timeout_ms)
 >  {
->  	struct i915_power_well *cmn =
-> @@ -2118,6 +2187,9 @@ static void __intel_display_power_init_hw(struct intel_display *display, bool re
->  	} else if (display->platform.cherryview) {
->  		mutex_lock(&power_domains->lock);
->  		chv_phy_control_init(display);
-> +		/* once: INIT must get and put the same wells */
-> +		if (!resume)
-> +			chv_init_unused_phy_wells(display);
->  		mutex_unlock(&power_domains->lock);
->  		assert_isp_power_gated(display);
->  	} else if (display->platform.valleyview) {
-> @@ -2407,8 +2479,11 @@ static void intel_power_domains_verify_state(struct intel_display *display)
->  				intel_power_well_refcount(power_well), enabled);
+> +	struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
+>  	ktime_t now = ktime_get();
 >  
->  		domains_count = 0;
-> -		for_each_power_domain(domain, intel_power_well_domains(power_well))
-> +		for_each_power_domain(domain, intel_power_well_domains(power_well)) {
-> +			if (skip_init_power_well(display, domain, power_well))
-> +				continue;
->  			domains_count += power_domains->domain_use_count[domain];
-> +		}
+>  	/* A zero job timeout would rearm the TDR back to back */
+>  	if (!timeout_ms)
+>  		return false;
 >  
->  		if (intel_power_well_refcount(power_well) != domains_count) {
->  			drm_err(display->drm,
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_power.h b/drivers/gpu/drm/i915/display/intel_display_power.h
-> index 546af67..0074995 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_power.h
-> +++ b/drivers/gpu/drm/i915/display/intel_display_power.h
-> @@ -190,6 +190,12 @@ struct i915_power_domains {
->  	int async_put_next_delay;
->  
->  	struct i915_power_well *power_wells;
+> +	/* FIXME: Higher priority queues may starve a low priority one indefinitely */
+> +	if (READ_ONCE(primary->sched_props.priority) == XE_EXEC_QUEUE_PRIORITY_LOW)
+> +		return true;
 > +
-> +	/*
-> +	 * Wells the INIT domain leaves alone, by index in power_wells: a PHY
-> +	 * common lane no port uses (chv_init_unused_phy_wells()).
-> +	 */
-> +	unsigned long init_unused_wells;
->  };
->  
->  struct intel_display_power_domain_set {
-
+>  	/* The job had already waited timeout_ms when its TDR first fired */
+>  	if (!job->held_off_since)
+>  		job->held_off_since = ktime_sub(now, ms_to_ktime(timeout_ms));
+> -- 
+> 2.43.0
+> 
