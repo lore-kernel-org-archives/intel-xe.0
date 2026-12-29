@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C8C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D97606A682
 	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 14:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J/2rPslU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SwEs205o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC90710F5F1;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE0C810F674;
 	Tue, 29 Dec 2026 14:54:25 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 718F010F669;
- Tue, 29 Dec 2026 14:54:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 02A3710F657;
+ Tue, 29 Dec 2026 14:54:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798556059; x=1830092059;
+ t=1798556050; x=1830092050;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=NXFi1RdqhsIGPNOAWXqv8hMQVQ9s9C0/UP4aysRnQfM=;
- b=J/2rPslUEk4P5/lAmLbDsxJ4q4ZzAnYtoQcQt25Oe2mwmlJTKBVFglxq
- TKdDwXYYC4Ytfo2mm+jea7FsL+2XoFMwXEDUDuPUfV5Oke56O1dbg9+zy
- CTzWlUM34WQ4u1yHkn+9uLsU/R9kgantGu8PsyInc6QVuQym30a3aTNgz
- yaoClGcwi9sN67PZVkt/l4TXmhzOz/Dp+7w41gwQ7rK5lazJmRA7pIWmI
- 6jlGK8kgSOG8R3s2D2eZZOQ00mbLOTSs1eMypbXoaLxSRGqcrApQyjC0H
- uBTbq4LGHgQMQlZjS16AmhAllDrzEqrG95rLq6qMGxPEflNNhl+g9ttGK Q==;
-X-CSE-ConnectionGUID: 9M36i5zzThKr7puNNGB7BA==
-X-CSE-MsgGUID: yjFOrg10Qri0/CfsvDXnGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7359296"
+ bh=wX0FrRlscuMqF94LVvdQRVoTlcDBJ9Y5SNew6+OZDzA=;
+ b=SwEs205orY2ug67wGE1jy4mspWJQmpI18hQ4tYKS9mow/3w21h3uYS75
+ 4n39PVXqbJ3qpp58wwQoIdl1Yvj30lrFuuaO6ko5UZNLaPgSvvQCNA5nM
+ Tf4V2zWYIaQTuJEyHXLrz8yVJulhenKItKEM+h2nmMq1RBolquXUQ2nor
+ zvgj/O852jT2rYF7ETP7wADr2PeurGWNejU72uqPaPmwaVdAA0v8K4wIG
+ BHg5mPp8HuD2Rd1KBEuSW1IrnaVxSOO1INQaR3ZACohQSK2zZPfm5jtL5
+ jtirf8mChUcyLx7FOYZbDJ+DmERJHL28YYgTHeBhxDusjVal0pPGgiJbA w==;
+X-CSE-ConnectionGUID: 6cDfXOS0Tn2xSVHyCYXQ4g==
+X-CSE-MsgGUID: +31IJFebSUKZMV7ujpfzlQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7359284"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7359296"
+   d="scan'208";a="7359284"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 06:54:19 -0800
-X-CSE-ConnectionGUID: 9GZLdja0ThyU1ck0ZrBC2g==
-X-CSE-MsgGUID: OVn+7WVRSUmQFjupugynvw==
+ 29 Dec 2026 06:54:10 -0800
+X-CSE-ConnectionGUID: Ryx+8TFtQaCAHBjXZ0DCzw==
+X-CSE-MsgGUID: UW8O33HdQe6FV8Oek2497g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20528418"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20528402"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 06:54:18 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 06:54:08 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 20:18:07 +0530
-Subject: [PATCH v10 09/19] drm/i915/dp: Account for the symbol TG in the
- MST BW calculations
+Date: Tue, 29 Dec 2026 20:18:03 +0530
+Subject: [PATCH v10 05/19] drm/dp: Add a helper for the DP BW margin overhead
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v10-9-cdaa1f51f953@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v10-5-cdaa1f51f953@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -68,227 +67,154 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With the symbol based timing generator the BW of an MST stream is also
-calculated from the effective bpp of the LL symbol timings, for the TU
-of the local link and for the PBN of the payload. Do this in the MST TU
-computation, rejecting the bpp candidates whose LL symbol timings don't
-fit the timing generator.
+Split out the SSC/REF_CLK and FEC margin part of the BW overhead from
+drm_dp_bw_overhead(), as it doesn't depend on the timings of the stream.
+This allows calculating the BW of a stream whose symbol alignment padding
+is accounted for by other means, for instance by an effective bpp.
 
-Reserve the SSC margin also for the local link when SSC may be used, as
-the Data M/N has to fit with the SSC spread too.
+v8: Fix the flag names in the kernel-doc, DRM_DP_OVERHEAD_x ->
+    DRM_DP_BW_OVERHEAD_x (Sashiko)
 
-Use the crtc_clock and crtc_hdisplay for the DSC slice count of the link
-config search, to match the slice config the stream is finally computed
-with. Calculate the PBN in 64 bit, as the effective bpp can be large.
-
-v8: Use the crtc_clock/crtc_hdisplay for the DSC slice count of the
-    MST/UHBR link config search, matching the final slice config
-    (Sashiko)
-    Do the PBN multiplication in 64 bit (Sashiko)
-    Split from the SST BW calculation patch (Chaitanya)
-v9: Reword the SSC margin description, the local link gets the margin
-    only if the symbol TG allows SSC (Sashiko)
-    Reject the bpp candidates whose effective data rate doesn't fit the
-    local link before computing the Data M/N, to avoid truncating it
-    (Sashiko)
-    Calculate the remote TU from the PBN in 64 bit, to avoid overflowing
-    the 20.12 fixed point PBN (Sashiko)
-
-Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp_mst.c | 112 +++++++++++++++++++++++-----
- 1 file changed, 92 insertions(+), 20 deletions(-)
+ drivers/gpu/drm/display/drm_dp_helper.c | 94 +++++++++++++++++++++------------
+ include/drm/display/drm_dp_helper.h     |  1 +
+ 2 files changed, 61 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-index b7f3d25bd1a182aae55e2ba9a89ffd226ac36cd6..a5b9e4ab7ff505bd74f6345dce24272e3b65fef7 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-@@ -176,22 +176,61 @@ static int intel_dp_mst_max_dpt_bpp(const struct intel_crtc_state *crtc_state,
- 			 mul_u32_u32(adjusted_mode->crtc_clock, 1030000));
- }
+diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
+index 2b6ce05556b0dcc07bb1fd91436b56097ab339b6..102af93402d3292ee70a13d34191c66d977600b3 100644
+--- a/drivers/gpu/drm/display/drm_dp_helper.c
++++ b/drivers/gpu/drm/display/drm_dp_helper.c
+@@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int pixels, int dsc_slice_count,
+ EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
  
--static int intel_dp_mst_bw_overhead(const struct intel_crtc_state *crtc_state,
--				    bool ssc, int dsc_slice_count, int bpp_x16)
-+static unsigned long intel_dp_mst_bw_overhead_flags(const struct intel_crtc_state *crtc_state,
-+						    bool ssc)
+ /**
+- * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
+- * @lane_count: DP link lane count
+- * @hactive: pixel count of the active period in one scanline of the stream
+- * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
+- * @bpp_x16: bits per pixel in .4 binary fixed point
+- * @flags: DRM_DP_OVERHEAD_x flags
+- *
+- * Calculate the BW allocation overhead of a DP link stream, depending
+- * on the link's
+- * - @lane_count
+- * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
+- * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
+- * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
+- * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
+- * as well as the stream's
+- * - @hactive timing
+- * - @bpp_x16 color depth
+- * - compression mode (@dsc_slice_count != 0)
+- * Note that this overhead doesn't account for the 8b/10b, 128b/132b
+- * channel coding efficiency, for that see
+- * @drm_dp_link_bw_channel_coding_efficiency().
++ * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP link stream
++ * @flags: DRM_DP_BW_OVERHEAD_x flags
++ *
++ * Calculate the part of the BW allocation overhead of a DP link stream which
++ * only depends on the link's
++ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
++ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
++ * and not on the stream's timings, that is the overhead excluding the one
++ * from the symbol alignment padding calculated by drm_dp_bw_overhead(). This
++ * is useful if the symbol alignment is accounted for in another way, for
++ * instance by the stream's effective bpp.
+  *
+  * Returns the overhead as 100% + overhead% in 1ppm units.
+  */
+-int drm_dp_bw_overhead(int lane_count, int hactive,
+-		       int dsc_slice_count,
+-		       int bpp_x16, unsigned long flags)
++int drm_dp_bw_margin_overhead(unsigned long flags)
  {
--	const struct drm_display_mode *adjusted_mode =
--		&crtc_state->hw.adjusted_mode;
- 	unsigned long flags = DRM_DP_BW_OVERHEAD_MST;
+-	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
+-	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
+ 	u32 overhead = 1000000;
+-	int symbol_cycles;
+-
+-	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
+-		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 " FXP_Q4_FMT "\n",
+-			      lane_count, hactive,
+-			      FXP_Q4_ARGS(bpp_x16));
+-		return 0;
+-	}
  
- 	flags |= ssc ? DRM_DP_BW_OVERHEAD_SSC_REF_CLK : 0;
- 	flags |= crtc_state->fec_enable ? DRM_DP_BW_OVERHEAD_FEC : 0;
+ 	/*
+ 	 * DP Standard v2.1 2.6.4.1
+@@ -4845,6 +4823,54 @@ int drm_dp_bw_overhead(int lane_count, int hactive,
+ 	WARN_ON((flags & DRM_DP_BW_OVERHEAD_UHBR) &&
+ 		(flags & DRM_DP_BW_OVERHEAD_FEC));
  
-+	return flags;
++	return overhead;
 +}
++EXPORT_SYMBOL(drm_dp_bw_margin_overhead);
 +
-+static int intel_dp_mst_bw_overhead(const struct intel_crtc_state *crtc_state,
-+				    bool ssc, int dsc_slice_count, int bpp_x16)
-+{
-+	const struct drm_display_mode *adjusted_mode =
-+		&crtc_state->hw.adjusted_mode;
-+
- 	return intel_dp_link_bw_overhead(crtc_state->port_clock,
- 					 crtc_state->lane_count,
- 					 adjusted_mode->hdisplay,
- 					 dsc_slice_count,
- 					 bpp_x16,
--					 flags);
-+					 intel_dp_mst_bw_overhead_flags(crtc_state, ssc));
-+}
-+
-+/*
-+ * Get the bpp and the BW overhead to use for the BW calculations of a stream,
-+ * accounting for the symbol based timing generator, if that is used. Returns
-+ * -EINVAL if the stream doesn't fit the symbol based timing generator.
++/**
++ * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
++ * @lane_count: DP link lane count
++ * @hactive: pixel count of the active period in one scanline of the stream
++ * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
++ * @bpp_x16: bits per pixel in .4 binary fixed point
++ * @flags: DRM_DP_BW_OVERHEAD_x flags
++ *
++ * Calculate the BW allocation overhead of a DP link stream, depending
++ * on the link's
++ * - @lane_count
++ * - SST/MST mode (@flags / %DRM_DP_BW_OVERHEAD_MST)
++ * - symbol size (@flags / %DRM_DP_BW_OVERHEAD_UHBR)
++ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
++ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
++ * as well as the stream's
++ * - @hactive timing
++ * - @bpp_x16 color depth
++ * - compression mode (@dsc_slice_count != 0)
++ * Note that this overhead doesn't account for the 8b/10b, 128b/132b
++ * channel coding efficiency, for that see
++ * @drm_dp_link_bw_channel_coding_efficiency().
++ *
++ * Returns the overhead as 100% + overhead% in 1ppm units.
 + */
-+static int intel_dp_mst_bw_params(struct intel_dp *intel_dp,
-+				  const struct intel_connector *connector,
-+				  const struct intel_crtc_state *crtc_state,
-+				  bool ssc, int dsc_slice_count, int link_bpp_x16,
-+				  int *bw_bpp_x16, int *bw_overhead)
++int drm_dp_bw_overhead(int lane_count, int hactive,
++		       int dsc_slice_count,
++		       int bpp_x16, unsigned long flags)
 +{
-+	const struct drm_display_mode *adjusted_mode =
-+		&crtc_state->hw.adjusted_mode;
-+	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
++	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
++	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
++	u32 overhead;
++	int symbol_cycles;
 +
-+	if (intel_dp_use_symbol_tg(connector, is_mst, intel_dp_is_uhbr(crtc_state)))
-+		return intel_dp_symbol_tg_bw_params(intel_dp,
-+						    adjusted_mode->crtc_hdisplay,
-+						    adjusted_mode->crtc_htotal,
-+						    link_bpp_x16, dsc_slice_count,
-+						    crtc_state->output_format,
-+						    intel_dp_is_uhbr(crtc_state),
-+						    intel_dp_mst_bw_overhead_flags(crtc_state, ssc),
-+						    bw_bpp_x16, bw_overhead);
++	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
++		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 "
++			      FXP_Q4_FMT "\n",
++			      lane_count, hactive,
++			      FXP_Q4_ARGS(bpp_x16));
++		return 0;
++	}
 +
-+	*bw_bpp_x16 = link_bpp_x16;
-+	*bw_overhead = intel_dp_mst_bw_overhead(crtc_state, ssc, dsc_slice_count,
-+						link_bpp_x16);
++	overhead = drm_dp_bw_margin_overhead(flags);
 +
-+	return 0;
- }
+ 	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive,
+ 						  dsc_slice_count,
+ 						  bpp_x16, symbol_size,
+diff --git a/include/drm/display/drm_dp_helper.h b/include/drm/display/drm_dp_helper.h
+index f497c9f3a55040aa86eaaa48a1c9e28edf496ef2..d1d34f01b7ede0c71fea7fd8e404d7c7ad7055ca 100644
+--- a/include/drm/display/drm_dp_helper.h
++++ b/include/drm/display/drm_dp_helper.h
+@@ -1029,6 +1029,7 @@ int drm_dp_pcon_convert_rgb_to_ycbcr(struct drm_dp_aux *aux, u8 color_spc);
+ #define DRM_DP_BW_OVERHEAD_FEC		BIT(3)
+ #define DRM_DP_BW_OVERHEAD_DSC		BIT(4)
  
- static void intel_dp_mst_compute_m_n(const struct intel_crtc_state *crtc_state,
-@@ -221,7 +260,7 @@ static int intel_dp_mst_calc_pbn(int pixel_clock, int bpp_x16, int bw_overhead)
- 	 * TODO: Use drm_dp_calc_pbn_mode() instead, once it's converted
- 	 * to calculate PBN with the BW overhead passed to it.
- 	 */
--	return DIV_ROUND_UP(effective_data_rate * 64, 54 * 1000);
-+	return DIV_ROUND_UP_ULL(mul_u32_u32(effective_data_rate, 64), 54 * 1000);
- }
- 
- static int intel_dp_mst_dsc_get_slice_count(const struct intel_connector *connector,
-@@ -232,8 +271,8 @@ static int intel_dp_mst_dsc_get_slice_count(const struct intel_connector *connec
- 	int num_joined_pipes = intel_crtc_num_joined_pipes(crtc_state);
- 
- 	return intel_dp_dsc_get_slice_count(connector,
--					    adjusted_mode->clock,
--					    adjusted_mode->hdisplay,
-+					    adjusted_mode->crtc_clock,
-+					    adjusted_mode->crtc_hdisplay,
- 					    num_joined_pipes);
- }
- 
-@@ -325,8 +364,9 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 	drm_WARN_ON(display->drm, min_bpp_x16 % bpp_step_x16 || max_bpp_x16 % bpp_step_x16);
- 
- 	for (bpp_x16 = max_bpp_x16; bpp_x16 >= min_bpp_x16; bpp_x16 -= bpp_step_x16) {
--		int local_bw_overhead;
-+		int local_bw_overhead, local_bw_bpp_x16;
- 		int link_bpp_x16;
-+		int ret;
- 
- 		drm_dbg_kms(display->drm, "Trying bpp " FXP_Q4_FMT "\n", FXP_Q4_ARGS(bpp_x16));
- 
-@@ -340,21 +380,47 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 			intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
- 							    fxp_q4_to_int(bpp_x16));
- 
--		local_bw_overhead = intel_dp_mst_bw_overhead(crtc_state,
--							     false, dsc_slice_count, link_bpp_x16);
-+		/*
-+		 * With the symbol based timing generator the BW is calculated
-+		 * from the effective bpp of the LL symbol timings, and the
-+		 * candidate is rejected if these don't fit the timing generator.
-+		 */
-+		ret = intel_dp_mst_bw_params(intel_dp, connector, crtc_state, false,
-+					     dsc_slice_count, link_bpp_x16,
-+					     &local_bw_bpp_x16, &local_bw_overhead);
-+		if (ret) {
-+			drm_dbg_kms(display->drm,
-+				    "LL symbol timings don't fit with bpp " FXP_Q4_FMT "\n",
-+				    FXP_Q4_ARGS(bpp_x16));
-+			continue;
-+		}
-+
-+		/*
-+		 * Reject the candidate if the stream doesn't fit the local link,
-+		 * which also keeps the Data M/N computation from truncating.
-+		 */
-+		if (intel_dp_effective_data_rate(adjusted_mode->crtc_clock,
-+						 local_bw_bpp_x16,
-+						 local_bw_overhead) >
-+		    intel_dp_max_link_data_rate(intel_dp, crtc_state->port_clock,
-+						crtc_state->lane_count))
-+			continue;
- 
- 		intel_dp_mst_compute_m_n(crtc_state,
- 					 local_bw_overhead,
--					 link_bpp_x16,
-+					 local_bw_bpp_x16,
- 					 &crtc_state->dp_m_n);
- 
- 		if (is_mst) {
--			int remote_bw_overhead;
--			int remote_tu;
-+			int remote_bw_overhead, remote_bw_bpp_x16;
-+			int remote_tu, remote_pbn;
- 			fixed20_12 pbn;
- 
--			remote_bw_overhead = intel_dp_mst_bw_overhead(crtc_state,
--								      true, dsc_slice_count, link_bpp_x16);
-+			ret = intel_dp_mst_bw_params(intel_dp, connector, crtc_state, true,
-+						     dsc_slice_count, link_bpp_x16,
-+						     &remote_bw_bpp_x16, &remote_bw_overhead);
-+			if (drm_WARN_ON(display->drm, ret))
-+				continue;
- 
- 			/*
- 			 * The TU size programmed to the HW determines which slots in
-@@ -370,10 +436,12 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 			 * crtc_state->dp_m_n.tu), provided that the driver doesn't
- 			 * enable SSC on the corresponding link.
- 			 */
--			pbn.full = dfixed_const(intel_dp_mst_calc_pbn(adjusted_mode->crtc_clock,
--								      link_bpp_x16,
--								      remote_bw_overhead));
--			remote_tu = DIV_ROUND_UP(pbn.full, mst_state->pbn_div.full);
-+			remote_pbn = intel_dp_mst_calc_pbn(adjusted_mode->crtc_clock,
-+							   remote_bw_bpp_x16,
-+							   remote_bw_overhead);
-+			/* The 20.12 fixed point PBN could overflow, so do the division in 64 bit */
-+			remote_tu = DIV_ROUND_UP_ULL((u64)remote_pbn << 12,
-+						     mst_state->pbn_div.full);
- 
- 			/*
- 			 * Aligning the TUs ensures that symbols consisting of multiple
-@@ -384,6 +452,10 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
- 			 */
- 			remote_tu = ALIGN(remote_tu, 4 / crtc_state->lane_count);
- 
-+			/* Doesn't fit the link, avoid overflowing the PBN below */
-+			if (remote_tu > mst_state->total_avail_slots)
-+				continue;
-+
- 			/*
- 			 * Also align PBNs accordingly, since MST core will derive its
- 			 * own copy of TU from the PBN in drm_dp_atomic_find_time_slots().
++int drm_dp_bw_margin_overhead(unsigned long flags);
+ int drm_dp_bw_overhead(int lane_count, int hactive,
+ 		       int dsc_slice_count,
+ 		       int bpp_x16, unsigned long flags);
 
 -- 
 2.25.1
