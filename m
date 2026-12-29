@@ -2,43 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10E4606A31F
-	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 17:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D60606A31F
+	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 17:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lankhorst.se header.i=@lankhorst.se header.a=rsa-sha256 header.s=default header.b=exH6ndgL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F2DVBDDk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B1A0110E117;
-	Tue, 29 Dec 2026 17:12:31 +0000 (UTC)
-Received: from lankhorst.se (unknown [141.105.120.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 69D5610E117;
- Tue, 29 Dec 2026 17:12:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lankhorst.se;
- s=default; t=1798564343;
- bh=tiCTXJJ7YJQPwhOti865zVxt6cXs0OwveoQlorHrCYs=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=exH6ndgL0ZlGOFn9Z3KEDaiMqYwgM5prxm725fSlc1yBFKaZ3qHexfC/xqOokEaJn
- L/j83SklgSwuEBTpQfEaZv37sX1B5vJW0rQ8ovzmu34s9Acs+DBrbHnSe3PYfS+Ujw
- a1BhucC0sHs1tdNdxR5U8VvFNWfAOMEQCVJGYnyGXt4s2q1ZW45zoConnr0HPzTAp1
- lDvLdq1ifj1qM7nA/6eQa5lXc4YK8tKw2lAJqRpnC4cxYalbF9+e2Fvu2dk4evN+46
- pyIj+vAJsAkMeAP7tY4QSrR2AA3RVVrxgRdHcIZR9eCAgJQ5rAYdabRQDUcGciFNJc
- hYI6R/dh+9TMg==
-Message-ID: <fd2b0ec0-12cb-4387-8e83-a255e4357af1@lankhorst.se>
-Date: Tue, 29 Dec 2026 18:12:30 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 982E810E596;
+	Tue, 29 Dec 2026 17:44:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C11F10E596
+ for <intel-xe@lists.freedesktop.org>; Tue, 29 Dec 2026 17:43:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798566238; x=1830102238;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=a7e0GObSekEO+pMbAlpyyHSgEwWw4S+CrshReT1TmMs=;
+ b=F2DVBDDkG9UYwW8yztK1NCkTBEeHcYM7HlLStHtXY5PmZKJ0PpmkU9a6
+ duEMGSNA3lKFbHXntHp9XjNOsigTmg0kNVM2NTkxeJTMidxosAQW3kkVD
+ c0FBKsKRxNkzbIcSdikkbK5PmvdvEaHxPnCVNoTw8Vo029Qo6P2Wp1lGk
+ gCYSl/OhXhbYvdeKGQwgiCal9GGXJ1S2w10wdw5fIBQOP9GT4a94sK2P1
+ 0D18sk3xXy/RwVZQVx/tgiKeG3kAzla+W5z51SX34w09mszIojm/ljOmc
+ +aA+N3J5OzZseMgVfyLIQXZdxfCxlBca1+N8iaA97fd3no4+L0e5Ev2Fx g==;
+X-CSE-ConnectionGUID: DK4Edn18QiaPXQlXjyfUrQ==
+X-CSE-MsgGUID: 1F+eoQMOTn28w0xZKbvFVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7408350"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
+   d="scan'208";a="7408350"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 09:43:58 -0800
+X-CSE-ConnectionGUID: 79bIhEgiQDWwGBnnP4aJeA==
+X-CSE-MsgGUID: exRsU+WwQ4OyNdRgIBgN+w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20271693"
+Received: from cyp05.fm.intel.com ([10.36.55.41])
+ by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 09:43:57 -0800
+From: Shuicheng Lin <shuicheng.lin@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Shuicheng Lin <shuicheng.lin@intel.com>,
+ Tejas Upadhyay <tejas.upadhyay@intel.com>,
+ kernel test robot <lkp@intel.com>
+Subject: [PATCH] drm/xe/configfs: Fix clang out-of-range compare warning
+Date: Tue, 29 Dec 2026 09:41:32 -0800
+Message-ID: <20261229174139.3847760-2-shuicheng.lin@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] drm/xe/display: Don't bind the initial FB over the
- firmware's GGTT range
-To: Suraj Kandpal <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com, chaitanya.kumar.borah@intel.com,
- =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
-References: <20261224035412.3035032-1-suraj.kandpal@intel.com>
- <20261224035412.3035032-5-suraj.kandpal@intel.com>
-Content-Language: en-US
-From: Maarten Lankhorst <dev@lankhorst.se>
-In-Reply-To: <20261224035412.3035032-5-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -50,64 +60,47 @@ List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://patchwork.freedesktop.org/series/170430/
+clang warns that comparing the u32 bad_page_decay_secs value against
+MAX_JIFFY_OFFSET / HZ is always false on 64-bit:
 
-On 12/24/26 04:54, Suraj Kandpal wrote:
-> Now that the initial FB isn't assumed to be mapped 1:1 anymore, its new
-> GGTT binding can end up overlapping the range the plane still scans out
-> from, and overwrite live PTEs before the plane gets moved.
-> 
-> Keep the binding clear of that range instead, and low in the GGTT if it
-> fits below it, like i915 does. The plane then gets moved to the new
-> binding as before.
-> 
-> Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> Cc: Maarten Lankhorst <dev@lankhorst.se>
-> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-> ---
-> v1 -> v2:
-> - Bind the FB below or above the firmware's range instead of at it, so
->   a high firmware FB ends up low in the GGTT, and freeing the BO on an
->   error can't clear the PTEs the plane still uses (Sashiko)
-> - Correct what the commit message says about i915 (Sashiko)
-> - Rename from "drm/xe/display: Bind the initial FB at the firmware's
->   GGTT address"
-> 
->  drivers/gpu/drm/xe/display/xe_initial_plane.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/display/xe_initial_plane.c b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-> index 64993c7c0248..8b2d7406b840 100644
-> --- a/drivers/gpu/drm/xe/display/xe_initial_plane.c
-> +++ b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-> @@ -121,8 +121,9 @@ initial_plane_bo(struct xe_device *xe,
->  			    dma_addr, &phys_base);
->  	}
->  
-> -	bo = xe_bo_create_pin_map_at_novm(xe, tile0, size, phys_base,
-> -					  ttm_bo_type_kernel, flags, 0, false);
-> +	bo = xe_bo_create_pin_map_at_novm_avoid_ggtt(xe, tile0, size, phys_base,
-> +						     base, ttm_bo_type_kernel,
-> +						     flags, 0, false);
->  	if (IS_ERR(bo)) {
->  		drm_dbg_kms(&xe->drm,
->  			    "Failed to create bo phys_base=%pa size %u with flags %x: %li\n",
-> @@ -130,6 +131,9 @@ initial_plane_bo(struct xe_device *xe,
->  		return NULL;
->  	}
->  
-> +	drm_dbg_kms(&xe->drm, "Initial plane bound at GGTT 0x%x (firmware 0x%x)\n",
-> +		    xe_bo_ggtt_addr(bo), base);
-> +
->  	return bo;
->  }
->  
+  xe_configfs.c:1223:10: warning: result of comparison of constant
+  4611686018427387 with expression of type 'u32' is always false
+  [-Wtautological-constant-out-of-range-compare]
+
+The check is still needed on 32-bit to keep decay_secs * HZ within
+MAX_JIFFY_OFFSET, so cast the value to unsigned long instead of
+dropping the check.
+
+Fixes: 13c06626da71 ("drm/xe/vram: add decay-based reinstatement of soft-offlined VRAM pages")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261203103339.QKWQS3oC-lkp@intel.com
+Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
+---
+ drivers/gpu/drm/xe/xe_configfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
+index 3a05e1cd9dda..3d7180e419d4 100644
+--- a/drivers/gpu/drm/xe/xe_configfs.c
++++ b/drivers/gpu/drm/xe/xe_configfs.c
+@@ -1220,7 +1220,7 @@ static ssize_t bad_page_decay_secs_store(struct config_item *item,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (val > MAX_JIFFY_OFFSET / HZ)
++	if ((unsigned long)val > MAX_JIFFY_OFFSET / HZ)
+ 		return -EINVAL;
+ 
+ 	guard(mutex)(&dev->lock);
+
+base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
+-- 
+2.43.0
 
