@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8032D606A31F
-	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 15:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31585606A31F
+	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 15:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ql6lumHf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtRDMLl8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C36F10F720;
-	Tue, 29 Dec 2026 15:44:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B37BE10F730;
+	Tue, 29 Dec 2026 15:44:07 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B46D10F720;
- Tue, 29 Dec 2026 15:43:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 821EC10F72F;
+ Tue, 29 Dec 2026 15:43:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798559037; x=1830095037;
+ t=1798559039; x=1830095039;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=IJYmqTLyJLW72auvxxMdnKOBfNRVipKFGCxVGi+Azsw=;
- b=Ql6lumHfI3olh9I0bWi9L23SVK0dS0MCFFPE999Lwukm4sJ2HJriQyzX
- AXv0GLe312djvr6406umPn2I/ruqJ42DDQvJYhqmsBWc6XEUz7rIwGAv7
- qt3hHJI4bEqo8P+9BuB6XWnic5FWFR7zFqLfpZt/+aP2vZMrMJkDVtgEY
- 36AzUYA78cFywnXLQEOzZZkOaPRslMCupjVsHoAlxka2+mtbHhOKotami
- qBZhOn4Nv+bC+ymbWrNfnH3Wjs+jjEl7UcmAP5iHFFSvq66QK3i56cGEf
- CPIQFvxXKcxTpY2f3AcK6COh4GLkYXoK/VUZC2NePMph1sEocCYXi2JeJ g==;
-X-CSE-ConnectionGUID: xzOo2RNsSDWsK3rTd5mkoA==
-X-CSE-MsgGUID: A8sn7g/7SaizxYoB0gviCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429188"
+ bh=nbI7TTmzm0FfJ9ACccnv8o9iuHYMS/no167VF+YwuTc=;
+ b=VtRDMLl83k9cnjGWRIrcU1BIZX3Ja3OJIwouT0PF7y60h2sD3eazi4nn
+ g6DGxUqGPf6fbH09j/18jwNYF5v60R7CBr6E46I7MmGqFx8C3D8F+kLwq
+ B+Xyzyz/6E4PvIAKm4T0X+FAFgI3lc4TyHu2oCAWOB3hBPjBUIgy3DBn1
+ cF+RGFi6ikcX8ecpiH89TJZtp5d47baar664WwcZmxd31tkoHmDDbHsJY
+ whSBWSnEjR4tqJgxreQOw0CVzmNcGBwLy645hrUDIRKYLyWw7P7/UUq8E
+ rPjS+hYqzscJ/qJm4R/wZL4kyyhw39Y1SFboCQ+ZSrVZlGD65LkdQqU+n Q==;
+X-CSE-ConnectionGUID: 46gzrQArTdGOPTnhcfDulA==
+X-CSE-MsgGUID: sqTUxTWUQQOtP2ElfqUQ/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429190"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7429188"
+   d="scan'208";a="7429190"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 07:43:57 -0800
-X-CSE-ConnectionGUID: OtGhIrrgRNGUDWl6d6UwZw==
-X-CSE-MsgGUID: Qv8u/2qwTEWhvwq8Q3Lp3g==
+ 29 Dec 2026 07:43:59 -0800
+X-CSE-ConnectionGUID: scQZbTjjRvSfM2LHWqeM+A==
+X-CSE-MsgGUID: h/UDq1y9TGyjlZ9FLH3kzA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249485"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249490"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:55 -0800
+ by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:57 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 21:07:42 +0530
-Subject: [PATCH v11 08/19] drm/i915/dp: Check the symbol TG fit in the
- remaining SST BW paths
+Date: Tue, 29 Dec 2026 21:07:43 +0530
+Subject: [PATCH v11 09/19] drm/i915/dp: Account for the symbol TG in the
+ MST BW calculations
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-8-e306d093b529@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-9-e306d093b529@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -72,195 +72,225 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some SST paths don't go through the mode validation and the link config
-search which take the symbol based timing generator into account, so a
-stream that doesn't fit the timing generator could get past them:
+With the symbol based timing generator the BW of an MST stream is also
+calculated from the effective bpp of the LL symbol timings, for the TU
+of the local link and for the PBN of the payload. Do this in the MST TU
+computation, rejecting the bpp candidates whose LL symbol timings don't
+fit the timing generator.
 
-- The eDP DSC shortcut picks the max link config without the link config
-  search, so check there that the stream fits if it uses the symbol TG.
-- The eDP link training fallback check uses the symbol TG aware BW of the
-  fixed mode, and doesn't fall back to a link config the stream doesn't
-  fit.
-- The initial DP tunnel BW is computed from the read out crtc state, with
-  the DSC slice count taken from the read out PPS if the slice config
-  isn't fully read out.
+Reserve the SSC margin also for the local link when SSC may be used, as
+the Data M/N has to fit with the SSC spread too.
 
-v8: Get the DSC slice count from the read out PPS when the slice config
-    isn't fully read out, for the initial tunnel BW (Sashiko)
-    Use the symbol TG aware BW calculation also for the eDP link training
-    fallback check (Sashiko)
-    Check the symbol TG fit also for UHBR eDP with DSC, where the link
-    config search is bypassed (Sashiko)
-    Split from the SST BW model patch (Chaitanya)
-v9: Check the symbol TG fit also in the eDP DSC mode validation shortcut
-    Use the output format link bpp for an uncompressed stream in
-    intel_dp_config_required_rate(), as the symbol TG cycle calculation
-    expects the YCbCr 4:2:0 bpp to be halved (Sashiko)
-    Step down the eDP DSC bpp until the stream fits the symbol TG, in the
-    compute config and in the mode validation (Sashiko)
-v10: Skip the DSC bpp candidates not valid for the fractional bpp setting when
-    stepping down the eDP DSC bpp (Sashiko)
+Use the crtc_clock and crtc_hdisplay for the DSC slice count of the link
+config search, to match the slice config the stream is finally computed
+with. Calculate the PBN in 64 bit, as the effective bpp can be large.
+
+v8: Use the crtc_clock/crtc_hdisplay for the DSC slice count of the
+    MST/UHBR link config search, matching the final slice config
+    (Sashiko)
+    Do the PBN multiplication in 64 bit (Sashiko)
+    Split from the SST BW calculation patch (Chaitanya)
+v9: Reword the SSC margin description, the local link gets the margin
+    only if the symbol TG allows SSC (Sashiko)
+    Reject the bpp candidates whose effective data rate doesn't fit the
+    local link before computing the Data M/N, to avoid truncating it
+    (Sashiko)
+    Calculate the remote TU from the PBN in 64 bit, to avoid overflowing
+    the 20.12 fixed point PBN (Sashiko)
+v10: Drop the MST mode validation from the commit message, it is not changed
+    by the patch (Sashiko)
 
 Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c            | 108 ++++++++++++++++++++-
- .../gpu/drm/i915/display/intel_dp_link_training.c  |   2 +-
- 2 files changed, 108 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp_mst.c | 112 +++++++++++++++++++++++-----
+ 1 file changed, 92 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index e58763224d08248acb9fe965c05a6d208b8d176b..0a01dc693a4ae66be80843ce0d4e3bcb3e2ed7e5 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1462,6 +1462,34 @@ static bool intel_dp_mode_valid_m_n(struct intel_dp *intel_dp, int pixel_clock)
- 	return found;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+index 3ad105799684a9a6bd647bf305c9839c5d034933..a6f6186d0cd085e000400ea37cc4ec25b1e59b0a 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+@@ -176,22 +176,61 @@ static int intel_dp_mst_max_dpt_bpp(const struct intel_crtc_state *crtc_state,
+ 			 mul_u32_u32(adjusted_mode->crtc_clock, 1030000));
  }
  
-+/* Check if an eDP DSC stream fits the symbol TG, if that is used, with the max link config */
-+static bool edp_dsc_fits_symbol_tg(struct intel_connector *connector,
-+				   const struct drm_display_mode *mode, int target_clock,
-+				   enum intel_output_format output_format, int dsc_slice_count)
-+{
-+	struct intel_dp *intel_dp = intel_attached_dp(connector);
-+	struct intel_dp_link_config max_bw_config;
-+	int max_rate, min_bpp_x16, mode_rate;
-+
-+	intel_dp_link_caps_get_max_bw_config(intel_dp->link.caps, &max_bw_config);
-+
-+	if (!intel_dp_use_symbol_tg(connector, false, drm_dp_is_uhbr_rate(max_bw_config.rate)))
-+		return true;
-+
-+	max_rate = intel_dp_max_link_data_rate(intel_dp, max_bw_config.rate,
-+					       max_bw_config.lane_count);
-+
-+	/* The compute config steps down the bpp to fit */
-+	min_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector, output_format);
-+	mode_rate = intel_dp_stream_link_required(connector, false, max_bw_config.rate,
-+						  max_bw_config.lane_count, target_clock,
-+						  mode->hdisplay, mode->htotal,
-+						  dsc_slice_count, output_format,
-+						  min_bpp_x16, 0);
-+
-+	return mode_rate >= 0 && mode_rate <= max_rate;
+-static int intel_dp_mst_bw_overhead(const struct intel_crtc_state *crtc_state,
+-				    bool ssc, int dsc_slice_count, int bpp_x16)
++static unsigned long intel_dp_mst_bw_overhead_flags(const struct intel_crtc_state *crtc_state,
++						    bool ssc)
+ {
+-	const struct drm_display_mode *adjusted_mode =
+-		&crtc_state->hw.adjusted_mode;
+ 	unsigned long flags = DRM_DP_BW_OVERHEAD_MST;
+ 
+ 	flags |= ssc ? DRM_DP_BW_OVERHEAD_SSC_REF_CLK : 0;
+ 	flags |= crtc_state->fec_enable ? DRM_DP_BW_OVERHEAD_FEC : 0;
+ 
++	return flags;
 +}
 +
- static enum drm_mode_status
- intel_dp_mode_valid_format(struct intel_connector *connector,
- 			   const struct drm_display_mode *mode,
-@@ -1537,6 +1565,16 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 					drm_edp_dsc_sink_output_bpp(connector->dp.dsc_dpcd) >> 4;
- 
- 				dsc = dsc_max_compressed_bpp && dsc_slice_count;
++static int intel_dp_mst_bw_overhead(const struct intel_crtc_state *crtc_state,
++				    bool ssc, int dsc_slice_count, int bpp_x16)
++{
++	const struct drm_display_mode *adjusted_mode =
++		&crtc_state->hw.adjusted_mode;
 +
-+				/*
-+				 * The eDP DSC compute config bypasses the link
-+				 * config search, so check here that the stream
-+				 * fits the symbol TG with the max link config.
-+				 */
-+				if (dsc)
-+					dsc = edp_dsc_fits_symbol_tg(connector, mode,
-+								     target_clock, output_format,
-+								     dsc_slice_count);
- 			} else if (drm_dp_sink_supports_fec(connector->dp.fec_capability)) {
- 				unsigned long bw_overhead_flags = 0;
+ 	return intel_dp_link_bw_overhead(crtc_state->port_clock,
+ 					 crtc_state->lane_count,
+ 					 adjusted_mode->hdisplay,
+ 					 dsc_slice_count,
+ 					 bpp_x16,
+-					 flags);
++					 intel_dp_mst_bw_overhead_flags(crtc_state, ssc));
++}
++
++/*
++ * Get the bpp and the BW overhead to use for the BW calculations of a stream,
++ * accounting for the symbol based timing generator, if that is used. Returns
++ * -EINVAL if the stream doesn't fit the symbol based timing generator.
++ */
++static int intel_dp_mst_bw_params(struct intel_dp *intel_dp,
++				  const struct intel_connector *connector,
++				  const struct intel_crtc_state *crtc_state,
++				  bool ssc, int dsc_slice_count, int link_bpp_x16,
++				  int *bw_bpp_x16, int *bw_overhead)
++{
++	const struct drm_display_mode *adjusted_mode =
++		&crtc_state->hw.adjusted_mode;
++	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
++
++	if (intel_dp_use_symbol_tg(connector, is_mst, intel_dp_is_uhbr(crtc_state)))
++		return intel_dp_symbol_tg_bw_params(intel_dp,
++						    adjusted_mode->crtc_hdisplay,
++						    adjusted_mode->crtc_htotal,
++						    link_bpp_x16, dsc_slice_count,
++						    crtc_state->output_format,
++						    intel_dp_is_uhbr(crtc_state),
++						    intel_dp_mst_bw_overhead_flags(crtc_state, ssc),
++						    bw_bpp_x16, bw_overhead);
++
++	*bw_bpp_x16 = link_bpp_x16;
++	*bw_overhead = intel_dp_mst_bw_overhead(crtc_state, ssc, dsc_slice_count,
++						link_bpp_x16);
++
++	return 0;
+ }
  
-@@ -2413,6 +2451,45 @@ static int dsc_compute_compressed_bpp(struct intel_atomic_state *state,
- 		if (!intel_dp_get_connector_max_link_config(connector, limits, &max_link_config))
- 			return -EINVAL;
+ static void intel_dp_mst_compute_m_n(const struct intel_crtc_state *crtc_state,
+@@ -221,7 +260,7 @@ static int intel_dp_mst_calc_pbn(int pixel_clock, int bpp_x16, int bw_overhead)
+ 	 * TODO: Use drm_dp_calc_pbn_mode() instead, once it's converted
+ 	 * to calculate PBN with the BW overhead passed to it.
+ 	 */
+-	return DIV_ROUND_UP(effective_data_rate * 64, 54 * 1000);
++	return DIV_ROUND_UP_ULL(mul_u32_u32(effective_data_rate, 64), 54 * 1000);
+ }
  
+ static int intel_dp_mst_dsc_get_slice_count(const struct intel_connector *connector,
+@@ -232,8 +271,8 @@ static int intel_dp_mst_dsc_get_slice_count(const struct intel_connector *connec
+ 	int num_joined_pipes = intel_crtc_num_joined_pipes(crtc_state);
+ 
+ 	return intel_dp_dsc_get_slice_count(connector,
+-					    adjusted_mode->clock,
+-					    adjusted_mode->hdisplay,
++					    adjusted_mode->crtc_clock,
++					    adjusted_mode->crtc_hdisplay,
+ 					    num_joined_pipes);
+ }
+ 
+@@ -325,8 +364,9 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
+ 	drm_WARN_ON(display->drm, min_bpp_x16 % bpp_step_x16 || max_bpp_x16 % bpp_step_x16);
+ 
+ 	for (bpp_x16 = max_bpp_x16; bpp_x16 >= min_bpp_x16; bpp_x16 -= bpp_step_x16) {
+-		int local_bw_overhead;
++		int local_bw_overhead, local_bw_bpp_x16;
+ 		int link_bpp_x16;
++		int ret;
+ 
+ 		drm_dbg_kms(display->drm, "Trying bpp " FXP_Q4_FMT "\n", FXP_Q4_ARGS(bpp_x16));
+ 
+@@ -340,21 +380,47 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
+ 			intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
+ 							    fxp_q4_to_int(bpp_x16));
+ 
+-		local_bw_overhead = intel_dp_mst_bw_overhead(crtc_state,
+-							     false, dsc_slice_count, link_bpp_x16);
 +		/*
-+		 * The link config search is bypassed, so check here that the
-+		 * stream fits the symbol TG, if it is used with the max link
-+		 * config, stepping down the bpp until it does.
++		 * With the symbol based timing generator the BW is calculated
++		 * from the effective bpp of the LL symbol timings, and the
++		 * candidate is rejected if these don't fit the timing generator.
 +		 */
-+		if (intel_dp_use_symbol_tg(connector, false,
-+					   drm_dp_is_uhbr_rate(max_link_config.rate))) {
-+			const struct drm_display_mode *adjusted_mode =
-+				&pipe_config->hw.adjusted_mode;
-+			int num_joined_pipes = intel_crtc_num_joined_pipes(pipe_config);
-+			int dsc_slice_count =
-+				intel_dp_dsc_get_slice_count(connector,
-+							     adjusted_mode->crtc_clock,
-+							     adjusted_mode->crtc_hdisplay,
-+							     num_joined_pipes);
-+
-+			if (!dsc_slice_count)
-+				return -EINVAL;
-+
-+			for (; max_bpp_x16 >= min_bpp_x16; max_bpp_x16 -= bpp_step_x16) {
-+				if (!intel_dp_dsc_valid_compressed_bpp(intel_dp, max_bpp_x16))
-+					continue;
-+
-+				if (is_bw_sufficient_for_dsc_config(connector, false,
-+								    max_link_config.rate,
-+								    max_link_config.lane_count,
-+								    adjusted_mode->crtc_clock,
-+								    adjusted_mode->hdisplay,
-+								    adjusted_mode->htotal,
-+								    dsc_slice_count,
-+								    pipe_config->output_format,
-+								    max_bpp_x16, 0))
-+					break;
-+			}
-+
-+			if (max_bpp_x16 < min_bpp_x16)
-+				return -EINVAL;
++		ret = intel_dp_mst_bw_params(intel_dp, connector, crtc_state, false,
++					     dsc_slice_count, link_bpp_x16,
++					     &local_bw_bpp_x16, &local_bw_overhead);
++		if (ret) {
++			drm_dbg_kms(display->drm,
++				    "LL symbol timings don't fit with bpp " FXP_Q4_FMT "\n",
++				    FXP_Q4_ARGS(bpp_x16));
++			continue;
 +		}
 +
- 		pipe_config->port_clock = max_link_config.rate;
- 		pipe_config->lane_count = max_link_config.lane_count;
- 
-@@ -3021,7 +3098,36 @@ int intel_dp_config_required_rate(struct intel_connector *connector,
- 		&crtc_state->hw.adjusted_mode;
- 	int link_bpp_x16 = crtc_state->dsc.compression_enable ?
- 		crtc_state->dsc.compressed_bpp_x16 :
--		fxp_q4_from_int(crtc_state->pipe_bpp);
-+		intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
-+						    crtc_state->pipe_bpp);
-+	int dsc_slice_count = 0;
-+	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
-+	int required_rate;
-+
-+	if (crtc_state->dsc.compression_enable) {
-+		const struct drm_dsc_config *vdsc_cfg = &crtc_state->dsc.config;
-+
-+		dsc_slice_count = intel_dsc_line_slice_count(&crtc_state->dsc.slice_config);
 +		/*
-+		 * The slice config isn't fully read out from the HW, in that
-+		 * case get the slice count from the read out PPS.
++		 * Reject the candidate if the stream doesn't fit the local link,
++		 * which also keeps the Data M/N computation from truncating.
 +		 */
-+		if (!dsc_slice_count && vdsc_cfg->slice_width)
-+			dsc_slice_count = DIV_ROUND_UP(vdsc_cfg->pic_width,
-+						       vdsc_cfg->slice_width);
-+	}
++		if (intel_dp_effective_data_rate(adjusted_mode->crtc_clock,
++						 local_bw_bpp_x16,
++						 local_bw_overhead) >
++		    intel_dp_max_link_data_rate(intel_dp, crtc_state->port_clock,
++						crtc_state->lane_count))
++			continue;
+ 
+ 		intel_dp_mst_compute_m_n(crtc_state,
+ 					 local_bw_overhead,
+-					 link_bpp_x16,
++					 local_bw_bpp_x16,
+ 					 &crtc_state->dp_m_n);
+ 
+ 		if (is_mst) {
+-			int remote_bw_overhead;
+-			int remote_tu;
++			int remote_bw_overhead, remote_bw_bpp_x16;
++			int remote_tu, remote_pbn;
+ 			fixed20_12 pbn;
+ 
+-			remote_bw_overhead = intel_dp_mst_bw_overhead(crtc_state,
+-								      true, dsc_slice_count, link_bpp_x16);
++			ret = intel_dp_mst_bw_params(intel_dp, connector, crtc_state, true,
++						     dsc_slice_count, link_bpp_x16,
++						     &remote_bw_bpp_x16, &remote_bw_overhead);
++			if (drm_WARN_ON(display->drm, ret))
++				continue;
+ 
+ 			/*
+ 			 * The TU size programmed to the HW determines which slots in
+@@ -370,10 +436,12 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
+ 			 * crtc_state->dp_m_n.tu), provided that the driver doesn't
+ 			 * enable SSC on the corresponding link.
+ 			 */
+-			pbn.full = dfixed_const(intel_dp_mst_calc_pbn(adjusted_mode->crtc_clock,
+-								      link_bpp_x16,
+-								      remote_bw_overhead));
+-			remote_tu = DIV_ROUND_UP(pbn.full, mst_state->pbn_div.full);
++			remote_pbn = intel_dp_mst_calc_pbn(adjusted_mode->crtc_clock,
++							   remote_bw_bpp_x16,
++							   remote_bw_overhead);
++			/* The 20.12 fixed point PBN could overflow, so do the division in 64 bit */
++			remote_tu = DIV_ROUND_UP_ULL((u64)remote_pbn << 12,
++						     mst_state->pbn_div.full);
+ 
+ 			/*
+ 			 * Aligning the TUs ensures that symbols consisting of multiple
+@@ -384,6 +452,10 @@ int intel_dp_mtp_tu_compute_config(struct intel_atomic_state *state,
+ 			 */
+ 			remote_tu = ALIGN(remote_tu, 4 / crtc_state->lane_count);
+ 
++			/* Doesn't fit the link, avoid overflowing the PBN below */
++			if (remote_tu > mst_state->total_avail_slots)
++				continue;
 +
-+	required_rate = intel_dp_stream_link_required(connector, is_mst,
-+						      crtc_state->port_clock,
-+						      crtc_state->lane_count,
-+						      adjusted_mode->crtc_clock,
-+						      adjusted_mode->hdisplay,
-+						      adjusted_mode->htotal,
-+						      dsc_slice_count,
-+						      crtc_state->output_format,
-+						      link_bpp_x16, 0);
-+	if (required_rate >= 0)
-+		return required_rate;
- 
- 	return intel_dp_link_required(crtc_state->port_clock, crtc_state->lane_count,
- 				      adjusted_mode->crtc_clock, adjusted_mode->hdisplay,
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index e4a4a9d4b958bacd3fbc6003c72b4460ae555ca4..75a9afea4a63f50b04b8499f6270f762217ebe13 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -1856,7 +1856,7 @@ static bool intel_dp_can_link_train_fallback_for_edp(struct intel_dp *intel_dp,
- 						  INTEL_OUTPUT_FORMAT_RGB,
- 						  fxp_q4_from_int(18), 0);
- 	max_rate = intel_dp_max_link_data_rate(intel_dp, link_rate, lane_count);
--	if (mode_rate > max_rate)
-+	if (mode_rate < 0 || mode_rate > max_rate)
- 		return false;
- 
- 	return true;
+ 			/*
+ 			 * Also align PBNs accordingly, since MST core will derive its
+ 			 * own copy of TU from the PBN in drm_dp_atomic_find_time_slots().
 
 -- 
 2.25.1
