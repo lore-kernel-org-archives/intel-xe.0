@@ -2,60 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6101F606A683
-	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 11:28:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CsylXb2X
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D546E606A31F
+	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 11:35:25 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 246F410F0D4;
-	Tue, 29 Dec 2026 11:28:43 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B65E310E236
- for <intel-xe@lists.freedesktop.org>; Tue, 29 Dec 2026 11:28:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798543699; x=1830079699;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=tzkEGQRb+mF6tUeLwGeaGAQp4SD9EA3/UImlKdUMBFc=;
- b=CsylXb2XsZgB6TVqUuIS1daONb9F2cwtVdmkr4cVWjfwWvF51jZ0EdC4
- muc6PJS0r6jsSJvDQIb/VM+vGqrl56FYfMy/4H0nF4CKaL8Xn3TIia5nM
- 8+qbfgjwmm5s3yJzLXYhYMGKOJAWN1E1NRMZDc+Cuziv4RIi0CQjA5X0k
- QUwW44Raa1lx08SODOeoZ4uqDOH+8ug/f/UeWBFTpapJwgUiKHX3LRbHX
- riKelxilFsQ70iirz2EC7me8nj1riJu84d80GeiSPN9YA9x9Br0LpR8ZL
- Lw0USS7sr5vn6/4AL1SBsnJr5N4DojGgi4nKPKsZC1bEvJODerjXESp1o A==;
-X-CSE-ConnectionGUID: Zz9IdJOoSeKojYGDlS/FEw==
-X-CSE-MsgGUID: cssUCFXiQoC4jQQpfdrkpw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7476602"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7476602"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 03:28:17 -0800
-X-CSE-ConnectionGUID: vaTZnbCUS/yxso8mVId9WA==
-X-CSE-MsgGUID: jvR9GgsoSLC6OIBenzDufA==
-X-Ironport-Invalid-End-Of-Message: True
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="22392444"
-Received: from ksatya-dev.iind.intel.com ([10.190.229.72])
- by fmviesa013.fm.intel.com with ESMTP; 29 Dec 2026 03:28:16 -0800
-From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
- Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
- =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>
-Subject: [RFC v3 11/11] drm/xe/pf: Enable GuC error state capture for
- auto-provisioned VFs
-Date: Tue, 29 Dec 2026 16:57:57 +0530
-Message-ID: <20261229112745.3342836-24-satyanarayana.k.v.p@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229112745.3342836-13-satyanarayana.k.v.p@intel.com>
-References: <20261229112745.3342836-13-satyanarayana.k.v.p@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F4A810F564;
+	Tue, 29 Dec 2026 11:35:25 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A77A510F564;
+ Tue, 29 Dec 2026 11:35:24 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_CI=2Echeckpatch=3A_warning_for_Enable_GuC_log_and_debug_?=
+ =?utf-8?q?error_state_capture_for_VF_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Satyanarayana K V P" <satyanarayana.k.v.p@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Tue, 29 Dec 2026 11:35:24 -0000
+Message-ID: <179854412467.68166.12402062940300197772@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261229112745.3342836-13-satyanarayana.k.v.p@intel.com>
+In-Reply-To: <20261229112745.3342836-13-satyanarayana.k.v.p@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,119 +33,84 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During initialization, a VF queries the GuC for the size of its error
-state capture buffer. If the PF has not enabled capture, the GuC returns
-zero and the VF skips buffer allocation and registration.
+== Series Details ==
 
-Enable error state capture for auto-provisioned VFs if supported so that
-VFs can collect error state capture.
+Series: Enable GuC log and debug error state capture for VF (rev3)
+URL   : https://patchwork.freedesktop.org/series/180547/
+State : warning
 
-Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
-Cc: Michał Winiarski <michal.winiarski@intel.com>
----
-V2 -> V3:
-- Fixed review comments (Sashiko).
+== Summary ==
 
-V1 -> V2:
-- New commit.
----
- drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c |  9 +++++++
- drivers/gpu/drm/xe/xe_sriov_pf_provision.c | 30 ++++++++++++++++++++++
- 2 files changed, 39 insertions(+)
++ KERNEL=/kernel
++ git clone https://gitlab.freedesktop.org/drm/maintainer-tools mt
+Cloning into 'mt'...
+warning: redirecting to https://gitlab.freedesktop.org/drm/maintainer-tools.git/
++ git -C mt rev-list -n1 origin/master
+f56d643d727e9ff0d3bb67916b2e0ac33290c04c
++ cd /kernel
++ git config --global --add safe.directory /kernel
++ git log -n1
+commit 677f53e8673594a99ab3ef7a5a3a6cc926cbcb0e
+Author: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Date:   Tue Dec 29 16:57:57 2026 +0530
 
-diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-index e85677c36ca6..8901f8da2755 100644
---- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-+++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-@@ -3551,6 +3551,14 @@ static void pf_prepare_self_config(struct xe_gt *gt)
- 	config->num_dbs = GUC_NUM_DOORBELLS;
- }
- 
-+static void pf_prepare_vf_default_config(struct xe_gt *gt)
-+{
-+	unsigned int n, total_vfs = xe_sriov_pf_get_totalvfs(gt_to_xe(gt));
-+
-+	for (n = 1; n <= total_vfs; n++)
-+		gt->sriov.pf.vfs[n].config.engine_error_capture = true;
-+}
-+
- static int pf_push_self_config(struct xe_gt *gt)
- {
- 	int err;
-@@ -3595,6 +3603,7 @@ int xe_gt_sriov_pf_config_init(struct xe_gt *gt)
- 
- 	mutex_lock(xe_gt_sriov_pf_master_mutex(gt));
- 	pf_prepare_self_config(gt);
-+	pf_prepare_vf_default_config(gt);
- 	err = pf_push_self_config(gt);
- 	mutex_unlock(xe_gt_sriov_pf_master_mutex(gt));
- 
-diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-index 43ac5fce3b3d..2f72f03709a6 100644
---- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-@@ -8,7 +8,9 @@
- #include "xe_assert.h"
- #include "xe_device.h"
- #include "xe_gt_sriov_pf_config.h"
-+#include "xe_gt_sriov_pf_helpers.h"
- #include "xe_gt_sriov_pf_policy.h"
-+#include "xe_gt_sriov_printk.h"
- #include "xe_lmtt.h"
- #include "xe_sriov.h"
- #include "xe_sriov_pf.h"
-@@ -54,6 +56,32 @@ static bool pf_profile_provisioning_mode(struct xe_device *xe)
- 	return xe->sriov.pf.provision.mode == XE_SRIOV_PROVISIONING_MODE_PROFILE;
- }
- 
-+static int pf_set_error_capture_locked(struct xe_gt *gt, unsigned int num_vfs)
-+{
-+	unsigned int n;
-+	int err = 0;
-+
-+	if (!xe_gt_sriov_pf_debug_log_supported(gt))
-+		return 0;
-+
-+	for (n = 1; n <= num_vfs; n++) {
-+		/*
-+		 * If the error capture is disabled by admin do not enable it.
-+		 */
-+		if (!gt->sriov.pf.vfs[n].config.engine_error_capture)
-+			continue;
-+
-+		err = xe_gt_sriov_pf_config_set_error_capture_locked(gt, n, true);
-+
-+		if (err) {
-+			xe_gt_sriov_err(gt, "Error enabling error state capture to VF%d\n", n);
-+			break;
-+		}
-+	}
-+
-+	return err;
-+}
-+
- static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
- {
- 	struct xe_gt *gt;
-@@ -64,6 +92,8 @@ static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
- 	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
- 
- 	for_each_gt(gt, xe, id) {
-+		err = pf_set_error_capture_locked(gt, num_vfs);
-+		result = result ?: err;
- 		err = xe_gt_sriov_pf_config_set_fair_sched_locked(gt, num_vfs);
- 		result = result ?: err;
- 		err = xe_gt_sriov_pf_config_set_fair_locked(gt, VFID(1), num_vfs);
--- 
-2.53.0
+    drm/xe/pf: Enable GuC error state capture for auto-provisioned VFs
+    
+    During initialization, a VF queries the GuC for the size of its error
+    state capture buffer. If the PF has not enabled capture, the GuC returns
+    zero and the VF skips buffer allocation and registration.
+    
+    Enable error state capture for auto-provisioned VFs if supported so that
+    VFs can collect error state capture.
+    
+    Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+    Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+    Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
+    Cc: Michał Winiarski <michal.winiarski@intel.com>
++ /mt/dim checkpatch 78c966a2e7f0bd843a462099370be13a308bee17 drm-intel
+9935d6d4d202 drm/xe/guc: Skip GuC timestamp reads on VFs for unsupported GFX families
+2f65ad4752bc drm/xe/guc: Add GuC actions and KLV definitions for VF debug logs
+33d0eb93b9b8 drm/xe/pf: Add sysfs controls for VF GuC log access
+0dfccb334896 drm/xe/vf: Query and register VF GuC log buffer
+9f8c99d92fe6 drm/xe/guc: Request GuC log snapshots from VFs
+fbc993c778c2 drm/xe/pf: Add sysfs controls for VF debug error
+0295764d3919 drm/xe/guc: Register VF-accessible registers for error capture
+-:40: ERROR:COMPLEX_MACRO: Macros with complex values should be enclosed in parentheses
+#40: FILE: drivers/gpu/drm/xe/xe_guc_capture.c:139:
++#define COMMON_BASE_ENGINE_INSTANCE_PF_ONLY \
++	{ RING_HWSTAM(0),               REG_32BIT,      0,      0,      0,      "HWSTAM"}, \
++	{ GFX_MODE(0),                  REG_32BIT,      0,      0,      0,      "GFX_MODE"}
+
+BUT SEE:
+
+   do {} while (0) advice is over-stated in a few situations:
+
+   The more obvious case is macros, like MODULE_PARM_DESC, invoked at
+   file-scope, where C disallows code (it must be in functions).  See
+   $exceptions if you have one to add by name.
+
+   More troublesome is declarative macros used at top of new scope,
+   like DECLARE_PER_CPU.  These might just compile with a do-while-0
+   wrapper, but would be incorrect.  Most of these are handled by
+   detecting struct,union,etc declaration primitives in $exceptions.
+
+   Theres also macros called inside an if (block), which "return" an
+   expression.  These cannot do-while, and need a ({}) wrapper.
+
+   Enjoy this qualification while we work to improve our heuristics.
+
+total: 1 errors, 0 warnings, 0 checks, 141 lines checked
+43e1378ab527 drm/xe/vf: Query and register debug state capture buffer
+1d3508922100 drm/xe/guc: Handle debug state capture notifications for VFs
+5a88e2491ba5 drm/xe/guc: Allow VF to process error state from captured list
+677f53e86735 drm/xe/pf: Enable GuC error state capture for auto-provisioned VFs
+
 
