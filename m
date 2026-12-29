@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB4F606A31F
-	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468CE606A31F
+	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+4uOTUK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a2HoMGVE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC19510F4D2;
-	Tue, 29 Dec 2026 10:25:16 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D727110F4EC;
+	Tue, 29 Dec 2026 10:25:20 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2E73D10F4CE;
- Tue, 29 Dec 2026 10:24:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6C58910F4CD;
+ Tue, 29 Dec 2026 10:24:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539881; x=1830075881;
+ t=1798539895; x=1830075895;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=wX0FrRlscuMqF94LVvdQRVoTlcDBJ9Y5SNew6+OZDzA=;
- b=A+4uOTUKVRyoglwPT5aziY4qW9Ii+u61uyRiCFLSUCrRciup7WL/crd9
- Sr7ici3QcB/tB+tCCqqv6jNMS21YYaFClqi3TphdoY6DOlN7aO50NugNO
- T8uCdfisni49V4ZGhJi1VFprmimudvV5q2/34aWpyKduYLIkougYQg2MG
- XYWNZ4i3WCYdiTYG/+sjC2RSapryPlMxikubdDBb4vQUjMoH09doIbe0X
- /cezo/WerqVX+5BkjnRmYar5zAquJSQhWy7sqYNVIpcidGDDqR9xjK5vf
- HTdQ/mwEz/rPvFOLZLLBAXpgWLEJ8/xtxf5ApySb98W4T6hI8e9dgIl99 w==;
-X-CSE-ConnectionGUID: oDi+3ybcSnOE0WGybPE6aA==
-X-CSE-MsgGUID: KQvYalKHTtqFnfsiupABbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366930"
+ bh=/ojWV2UPORKUmb/ELlU/WBzvfug/5QdJQqhFuAc0x60=;
+ b=a2HoMGVEvAaHF7Sd55McK2Fo49lnHHuAU6dm/MGJpWER/p0hjRFPIpkM
+ fHNUa7MJTC4fgYnEPXqv0gpgGrOcrEYP64CJ5VN+rxBhz5PnFWaTDMA/+
+ eGbdHMsofgc3OvP/MBZ2gDdexNnt/VzaPqwQYkQKeG8lmVRHbrEzDWNYQ
+ LDAzNiScVwLyanWaBqRoeHykM1qFEY6Hm8WLCt6Vk3QLNv+YWywhduxj2
+ g92oArhKl4RWzooQkUlS+HFfUD8OKyslXc2E0xnGG42SQ/PcplKKGVnKQ
+ ehNSoX7EiHFNNSgTp4AI4vs+TMRn/WFrlryHH1828+kfo43Y/eUXnYl7j Q==;
+X-CSE-ConnectionGUID: R1m4CY7DQVuGk3kdCJldNg==
+X-CSE-MsgGUID: 5AkjtNp4SBKXiM1zUdbYgw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366981"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7366930"
+   d="scan'208";a="7366981"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:24:40 -0800
-X-CSE-ConnectionGUID: JEFtOoJAQKO6KXDEcE1oDA==
-X-CSE-MsgGUID: raFpIq/rRy6pFJurssV8GQ==
+ 29 Dec 2026 02:24:54 -0800
+X-CSE-ConnectionGUID: 9s02FG0oRoGNVMBBgcyd9Q==
+X-CSE-MsgGUID: odmlz9/JSAatE7gg+6DAOg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488503"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488537"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:37 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:51 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:30 +0530
-Subject: [PATCH v9 05/19] drm/dp: Add a helper for the DP BW margin
- overhead
+Date: Tue, 29 Dec 2026 15:48:36 +0530
+Subject: [PATCH v9 11/19] drm/i915/dp: Don't compute the Min Hblank with
+ the symbol TG
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-5-b7226080d648@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-11-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -68,154 +68,39 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split out the SSC/REF_CLK and FEC margin part of the BW overhead from
-drm_dp_bw_overhead(), as it doesn't depend on the timings of the stream.
-This allows calculating the BW of a stream whose symbol alignment padding
-is accounted for by other means, for instance by an effective bpp.
+The Min Hblank mechanism must not be used together with the symbol based
+timing generator, which has its own Hblank handling. Skip computing the
+Min Hblank for a stream using the symbol timing generator, leaving it 0.
 
-v8: Fix the flag names in the kernel-doc, DRM_DP_OVERHEAD_x ->
-    DRM_DP_BW_OVERHEAD_x (Sashiko)
+v5: Skip computing min_hblank if the symbol TG is used, instead of
+    clearing it (Chaitanya)
+v8: Split from the symbol TG parameter computation patch (Chaitanya)
 
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/display/drm_dp_helper.c | 94 +++++++++++++++++++++------------
- include/drm/display/drm_dp_helper.h     |  1 +
- 2 files changed, 61 insertions(+), 34 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
-index 2b6ce05556b0dcc07bb1fd91436b56097ab339b6..102af93402d3292ee70a13d34191c66d977600b3 100644
---- a/drivers/gpu/drm/display/drm_dp_helper.c
-+++ b/drivers/gpu/drm/display/drm_dp_helper.c
-@@ -4773,45 +4773,23 @@ int drm_dp_link_symbol_cycles(int lane_count, int pixels, int dsc_slice_count,
- EXPORT_SYMBOL(drm_dp_link_symbol_cycles);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 1c2774bb1826b6706e8eac5d5ef1d3b52bdbae60..893629a810bbef8feac204f62f8319ee52e9008f 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -3862,6 +3862,10 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
+ 	if (DISPLAY_VER(display) < 30)
+ 		return;
  
- /**
-- * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-- * @lane_count: DP link lane count
-- * @hactive: pixel count of the active period in one scanline of the stream
-- * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-- * @bpp_x16: bits per pixel in .4 binary fixed point
-- * @flags: DRM_DP_OVERHEAD_x flags
-- *
-- * Calculate the BW allocation overhead of a DP link stream, depending
-- * on the link's
-- * - @lane_count
-- * - SST/MST mode (@flags / %DRM_DP_OVERHEAD_MST)
-- * - symbol size (@flags / %DRM_DP_OVERHEAD_UHBR)
-- * - FEC mode (@flags / %DRM_DP_OVERHEAD_FEC)
-- * - SSC/REF_CLK mode (@flags / %DRM_DP_OVERHEAD_SSC_REF_CLK)
-- * as well as the stream's
-- * - @hactive timing
-- * - @bpp_x16 color depth
-- * - compression mode (@dsc_slice_count != 0)
-- * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-- * channel coding efficiency, for that see
-- * @drm_dp_link_bw_channel_coding_efficiency().
-+ * drm_dp_bw_margin_overhead - Calculate the margin BW overhead of a DP link stream
-+ * @flags: DRM_DP_BW_OVERHEAD_x flags
-+ *
-+ * Calculate the part of the BW allocation overhead of a DP link stream which
-+ * only depends on the link's
-+ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
-+ * and not on the stream's timings, that is the overhead excluding the one
-+ * from the symbol alignment padding calculated by drm_dp_bw_overhead(). This
-+ * is useful if the symbol alignment is accounted for in another way, for
-+ * instance by the stream's effective bpp.
-  *
-  * Returns the overhead as 100% + overhead% in 1ppm units.
-  */
--int drm_dp_bw_overhead(int lane_count, int hactive,
--		       int dsc_slice_count,
--		       int bpp_x16, unsigned long flags)
-+int drm_dp_bw_margin_overhead(unsigned long flags)
- {
--	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
--	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
- 	u32 overhead = 1000000;
--	int symbol_cycles;
--
--	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
--		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 " FXP_Q4_FMT "\n",
--			      lane_count, hactive,
--			      FXP_Q4_ARGS(bpp_x16));
--		return 0;
--	}
- 
- 	/*
- 	 * DP Standard v2.1 2.6.4.1
-@@ -4845,6 +4823,54 @@ int drm_dp_bw_overhead(int lane_count, int hactive,
- 	WARN_ON((flags & DRM_DP_BW_OVERHEAD_UHBR) &&
- 		(flags & DRM_DP_BW_OVERHEAD_FEC));
- 
-+	return overhead;
-+}
-+EXPORT_SYMBOL(drm_dp_bw_margin_overhead);
++	/* The Min Hblank mechanism must not be used with the symbol based timing generator */
++	if (crtc_state->dp_symbol_tg.enable)
++		return;
 +
-+/**
-+ * drm_dp_bw_overhead - Calculate the BW overhead of a DP link stream
-+ * @lane_count: DP link lane count
-+ * @hactive: pixel count of the active period in one scanline of the stream
-+ * @dsc_slice_count: number of slices for DSC or '0' for non-DSC
-+ * @bpp_x16: bits per pixel in .4 binary fixed point
-+ * @flags: DRM_DP_BW_OVERHEAD_x flags
-+ *
-+ * Calculate the BW allocation overhead of a DP link stream, depending
-+ * on the link's
-+ * - @lane_count
-+ * - SST/MST mode (@flags / %DRM_DP_BW_OVERHEAD_MST)
-+ * - symbol size (@flags / %DRM_DP_BW_OVERHEAD_UHBR)
-+ * - FEC mode (@flags / %DRM_DP_BW_OVERHEAD_FEC)
-+ * - SSC/REF_CLK mode (@flags / %DRM_DP_BW_OVERHEAD_SSC_REF_CLK)
-+ * as well as the stream's
-+ * - @hactive timing
-+ * - @bpp_x16 color depth
-+ * - compression mode (@dsc_slice_count != 0)
-+ * Note that this overhead doesn't account for the 8b/10b, 128b/132b
-+ * channel coding efficiency, for that see
-+ * @drm_dp_link_bw_channel_coding_efficiency().
-+ *
-+ * Returns the overhead as 100% + overhead% in 1ppm units.
-+ */
-+int drm_dp_bw_overhead(int lane_count, int hactive,
-+		       int dsc_slice_count,
-+		       int bpp_x16, unsigned long flags)
-+{
-+	int symbol_size = flags & DRM_DP_BW_OVERHEAD_UHBR ? 32 : 8;
-+	bool is_mst = flags & DRM_DP_BW_OVERHEAD_MST;
-+	u32 overhead;
-+	int symbol_cycles;
-+
-+	if (lane_count == 0 || hactive == 0 || bpp_x16 == 0) {
-+		DRM_DEBUG_KMS("Invalid BW overhead params: lane_count %d, hactive %d, bpp_x16 "
-+			      FXP_Q4_FMT "\n",
-+			      lane_count, hactive,
-+			      FXP_Q4_ARGS(bpp_x16));
-+		return 0;
-+	}
-+
-+	overhead = drm_dp_bw_margin_overhead(flags);
-+
- 	symbol_cycles = drm_dp_link_symbol_cycles(lane_count, hactive,
- 						  dsc_slice_count,
- 						  bpp_x16, symbol_size,
-diff --git a/include/drm/display/drm_dp_helper.h b/include/drm/display/drm_dp_helper.h
-index f497c9f3a55040aa86eaaa48a1c9e28edf496ef2..d1d34f01b7ede0c71fea7fd8e404d7c7ad7055ca 100644
---- a/include/drm/display/drm_dp_helper.h
-+++ b/include/drm/display/drm_dp_helper.h
-@@ -1029,6 +1029,7 @@ int drm_dp_pcon_convert_rgb_to_ycbcr(struct drm_dp_aux *aux, u8 color_spc);
- #define DRM_DP_BW_OVERHEAD_FEC		BIT(3)
- #define DRM_DP_BW_OVERHEAD_DSC		BIT(4)
- 
-+int drm_dp_bw_margin_overhead(unsigned long flags);
- int drm_dp_bw_overhead(int lane_count, int hactive,
- 		       int dsc_slice_count,
- 		       int bpp_x16, unsigned long flags);
+ 	/* MIN_HBLANK should be set only for 8b/10b MST or for 128b/132b SST/MST */
+ 	if (!is_mst && !intel_dp_is_uhbr(crtc_state))
+ 		return;
 
 -- 
 2.25.1
