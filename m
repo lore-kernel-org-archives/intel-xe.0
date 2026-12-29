@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4001D606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DC2606A335
 	for <intel-xe@archiver.kernel.org>; Tue, 29 Dec 2026 15:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gm3xq7/N
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z7BOpqIL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC25D10F733;
-	Tue, 29 Dec 2026 15:44:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 74EA310F6C2;
+	Tue, 29 Dec 2026 15:44:02 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D70E510F6AF;
- Tue, 29 Dec 2026 15:43:52 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1263D10F708;
+ Tue, 29 Dec 2026 15:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798559033; x=1830095033;
+ t=1798559035; x=1830095035;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=ST+vEGUSAy8Ho2bivXCK/Mv32y2d5Uz6MlFwFWLNLUE=;
- b=gm3xq7/NgORzQXTHrFpIokkRLjboXRjj0T4k4o1sD44xAwhyZDl6PAlu
- BjvN2rwvzULr9fhi/sTaXfCE/OVN5CV+oRCFpVm7Ol2BOOP2ybUi4DGf8
- JXnniadApy5WfTtjf6Byv8xtOsLhPlMm0yVRxbEtLbBNe9+XgXmkMjnbW
- sYSXineywBvGnSFIKVf2pJtltxDfobS8c1pX/mtotHGRMAouihDROKMjP
- Wqc/mQyuw7wlCQ1vEuhRIX4JANm+c9PqvHuaZcHCsgP7Dc4BYmy8kDxHZ
- xXChZvzPTLVroaj+pisIOMyKZ1ydleczhDhinpNTRM9D2JEUJVuI1D1kJ w==;
-X-CSE-ConnectionGUID: V/BjjZJuSKeqnBzHYINSng==
-X-CSE-MsgGUID: 8+ax92MBTZ+fLoEVYf+5HA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429185"
+ bh=Al7wpEB9G2B1MD3sHXgeLmS6nzB0eli4yPGQNOk5Gro=;
+ b=Z7BOpqILFIZXpxUaP4s8De2NZ2ynylf6TJOcX72cqEXMjP5TSpHHvZIF
+ M6jdLnp1g8ESH+/t45zNWcX6wkjgsItCttmKQCBjn/nnz9CkcW/wiLaOf
+ GsJv7IhZlruzAhLenwxoYTocGB7xZ+Q1t3Q/zSn9IbQyoS/pClGFB4/n0
+ XfcFW0TEXuRJ7EMQQep9epTNhIOdPXLHweV4ELeNnJe7K9xW6IhnBSJhc
+ Vlnw6TlSrEqOCjJWuWSSsqIBHbWeyr+DCEHwdbmLtvJAmOmGyUjCwk84L
+ GuMfWqlgGx0ogOqooCXAD7nZbB+M0Rp9RSKZFNgnh/CaX7HNTQkjkGLGU g==;
+X-CSE-ConnectionGUID: WpFBolWWRLWSL7RcS4bmGg==
+X-CSE-MsgGUID: 6mJpOgKtTQy569wo0C2Npg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429186"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7429185"
+   d="scan'208";a="7429186"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 07:43:52 -0800
-X-CSE-ConnectionGUID: VkWBQPTSSCmtKFsglaN7JQ==
-X-CSE-MsgGUID: SjyHIKIWRDWPVv0AC2X3Kg==
+ 29 Dec 2026 07:43:55 -0800
+X-CSE-ConnectionGUID: s0e9EeSTTTimh3+ctYQNmw==
+X-CSE-MsgGUID: GEk6wf3JS0OXQea8zOLPQA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249470"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249480"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:50 -0800
+ by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:53 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 21:07:40 +0530
-Subject: [PATCH v11 06/19] drm/i915/dp: Pass the stream timings to the BW
- calculations
+Date: Tue, 29 Dec 2026 21:07:41 +0530
+Subject: [PATCH v11 07/19] drm/i915/dp: Account for the symbol TG in the
+ SST BW calculations
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-6-e306d093b529@intel.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-7-e306d093b529@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -73,469 +73,285 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The BW required by a stream can depend on more than the pixel clock and
-the bpp: with the DP symbol based timing generator it depends also on
-the Htotal, the output format, the DSC slice count and on whether the
-stream is MST.
+With the symbol based timing generator the stream is padded per line with
+the LL symbol cycle granularity, which the pixel based timing generator
+based BW model doesn't account for. As the link config and the TU are
+sized from that model, nothing guaranteed that the Data M/N of the symbol
+based timing generator fits the link.
 
-Add intel_dp_stream_link_required() taking these along with the
-connector, and use it instead of intel_dp_link_required() in the mode
-validation, the link config search, the DSC BW check, the eDP link
-training fallback check and the DP tunnel BW computation. Pass the
-Htotal and is_mst also to intel_dp_mode_valid_with_dsc().
+Compute the LL symbol cycle counts of a stream, and from them the
+effective bpp (EFF_PIX_BPP_LL_SYM), and use that with the SSC and FEC
+margin of drm_dp_bw_margin_overhead() for the BW of the stream. A stream
+whose LL symbol timings don't fit the timing generator registers has no
+valid BW, so it is pruned already in the mode validation and the link
+config search, there is no fallback to the pixel based timing generator.
+The remaining SST paths and MST follow in separate patches.
 
-The new function still returns the same BW as intel_dp_link_required(),
-taking into account the symbol based timing generator is added by the
-following patches. The only functional change is in the MST mode
-validation, which now calculates the BW of the stream as it will be
-computed: compressed only if the DSC check passed, uncompressed (18 bpp)
-otherwise, instead of the compressed BW for any sink with passthrough.
+The SSC margin is reserved whenever SSC may be used, as the Data M/N has
+to fit with the spread of the PLL too.
 
-v8: Split from the symbol TG BW calculation patch (Chaitanya)
-v9: Calculate the MST mode validation BW for each joiner candidate with
-    its own DSC slice count instead of a single pipe estimate (Sashiko)
-    Use the connector driving the stream, not the root one, for the
-    initial DP tunnel BW of active MST streams, and get the intel_dp via
-    intel_attached_dp() (Sashiko)
-v10: Use the compressed BW in the MST mode validation only if the DSC check
-     passed, and keep the FEC overhead out of the uncompressed BW (Sashiko)
+The timing generator is not used yet, intel_dp_use_symbol_tg() still
+returns false.
 
+v8: Reserve the SSC BW margin also for SST when SSC may be used, as the
+    Data M/N has to fit with the SSC spread too (Sashiko, Chaitanya)
+    Do the effective data rate multiplication in 64 bit, as the effective
+    bpp of a tiny Htotal mode can be large (Sashiko)
+    Reject streams whose effective bpp doesn't fit the u16 of the Link M/N
+    computation (Sashiko)
+    Split from the MST BW calculation, the remaining SST paths and the
+    pruning patches (Chaitanya)
+v9: Drop the unused struct drm_display_mode forward declaration from
+    intel_dp.h (Sashiko)
+
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c            | 75 ++++++++++++++++------
- drivers/gpu/drm/i915/display/intel_dp.h            | 13 +++-
- .../gpu/drm/i915/display/intel_dp_link_training.c  |  9 ++-
- drivers/gpu/drm/i915/display/intel_dp_mst.c        | 46 +++++++++----
- drivers/gpu/drm/i915/display/intel_dp_tunnel.c     | 39 ++++++++++-
- drivers/gpu/drm/i915/display/intel_dp_tunnel.h     |  4 +-
- 6 files changed, 143 insertions(+), 43 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 161 ++++++++++++++++++++++++++++++--
+ drivers/gpu/drm/i915/display/intel_dp.h |   8 ++
+ 2 files changed, 159 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 92e3c3c12b91b9bbd2d6f58b4f72296ea9761828..9b3e35777f9b93a8759deaa5ef018c7d26da509b 100644
+index 9b3e35777f9b93a8759deaa5ef018c7d26da509b..e58763224d08248acb9fe965c05a6d208b8d176b 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1482,9 +1482,11 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 
- 	link_bpp_x16 = intel_dp_mode_min_link_bpp_x16(connector, mode,
- 						      output_format);
--	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
--					   target_clock, mode->hdisplay,
--					   link_bpp_x16, 0);
-+	mode_rate = intel_dp_stream_link_required(connector, false,
-+						  max_link_clock, max_lanes,
-+						  target_clock, mode->hdisplay,
-+						  mode->htotal, 0, output_format,
-+						  link_bpp_x16, 0);
- 
- 	/*
- 	 * We cannot determine the required pipe‑join count before knowing whether
-@@ -1530,9 +1532,10 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
- 				if (!drm_dp_is_uhbr_rate(max_link_clock))
- 					bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
- 
--				dsc = intel_dp_mode_valid_with_dsc(connector,
-+				dsc = intel_dp_mode_valid_with_dsc(connector, false,
- 								   max_link_clock, max_lanes,
- 								   target_clock, mode->hdisplay,
-+								   mode->htotal,
- 								   num_joined_pipes,
- 								   output_format, pipe_bpp,
- 								   bw_overhead_flags);
-@@ -1878,10 +1881,14 @@ intel_dp_compute_link_config_wide(struct intel_dp *intel_dp,
- 					&pipe_config->hw.adjusted_mode;
- 			int mode_rate;
- 
--			mode_rate = intel_dp_link_required(link_config.rate,
--							   link_config.lane_count,
--							   clock, adjusted_mode->hdisplay,
--							   link_bpp_x16, 0);
-+			mode_rate = intel_dp_stream_link_required(connector, false,
-+								  link_config.rate,
-+								  link_config.lane_count,
-+								  clock,
-+								  adjusted_mode->hdisplay,
-+								  adjusted_mode->htotal, 0,
-+								  pipe_config->output_format,
-+								  link_bpp_x16, 0);
- 
- 			link_avail = intel_dp_max_link_data_rate(intel_dp,
- 								 link_config.rate,
-@@ -2074,19 +2081,25 @@ static bool intel_dp_dsc_supports_format(const struct intel_connector *connector
- 	return drm_dp_dsc_sink_supports_format(connector->dp.dsc_dpcd, sink_dsc_format);
- }
- 
--static bool is_bw_sufficient_for_dsc_config(struct intel_dp *intel_dp,
-+static bool is_bw_sufficient_for_dsc_config(struct intel_connector *connector, bool is_mst,
- 					    int link_clock, int lane_count,
- 					    int mode_clock, int mode_hdisplay,
--					    int dsc_slice_count, int link_bpp_x16,
-+					    int mode_htotal, int dsc_slice_count,
-+					    enum intel_output_format output_format,
-+					    int link_bpp_x16,
- 					    unsigned long bw_overhead_flags)
+@@ -439,7 +439,7 @@ int intel_dp_link_required(int link_clock, int lane_count,
+ int intel_dp_effective_data_rate(int pixel_clock, int bpp_x16,
+ 				 int bw_overhead)
  {
-+	struct intel_dp *intel_dp = intel_attached_dp(connector);
- 	int available_bw;
- 	int required_bw;
- 
- 	available_bw = intel_dp_max_link_data_rate(intel_dp, link_clock, lane_count);
--	required_bw = intel_dp_link_required(link_clock, lane_count,
--					     mode_clock, mode_hdisplay,
--					     link_bpp_x16, bw_overhead_flags);
-+	required_bw = intel_dp_stream_link_required(connector, is_mst,
-+						    link_clock, lane_count,
-+						    mode_clock, mode_hdisplay,
-+						    mode_htotal, dsc_slice_count,
-+						    output_format, link_bpp_x16,
-+						    bw_overhead_flags);
- 
- 	return available_bw >= required_bw;
- }
-@@ -2138,12 +2151,14 @@ static int dsc_compute_link_config(struct intel_atomic_state *state,
- 			int line_slice_count =
- 				intel_dsc_line_slice_count(&pipe_config->dsc.slice_config);
- 
--			if (!is_bw_sufficient_for_dsc_config(intel_dp,
-+			if (!is_bw_sufficient_for_dsc_config(connector, false,
- 							     link_config.rate,
- 							     link_config.lane_count,
- 							     adjusted_mode->crtc_clock,
- 							     adjusted_mode->hdisplay,
-+							     adjusted_mode->htotal,
- 							     line_slice_count,
-+							     pipe_config->output_format,
- 							     dsc_bpp_x16,
- 							     bw_overhead_flags))
- 				continue;
-@@ -2670,14 +2685,13 @@ static int compute_max_compressed_bpp_x16(struct intel_connector *connector,
- 	return max_link_bpp_x16;
+-	return DIV_ROUND_UP_ULL(mul_u32_u32(pixel_clock * bpp_x16, bw_overhead),
++	return DIV_ROUND_UP_ULL(mul_u32_u32(pixel_clock, bpp_x16) * bw_overhead,
+ 				1000000 * 16 * 8);
  }
  
--bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
-+bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector, bool is_mst,
- 				  int link_clock, int lane_count,
--				  int mode_clock, int mode_hdisplay,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
- 				  int num_joined_pipes,
- 				  enum intel_output_format output_format,
- 				  int pipe_bpp, unsigned long bw_overhead_flags)
- {
--	struct intel_dp *intel_dp = intel_attached_dp(connector);
- 	int min_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
- 								  output_format);
- 	int max_bpp_x16 = compute_max_compressed_bpp_x16(connector,
-@@ -2696,10 +2710,11 @@ bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
- 	if (dsc_slice_count == 0)
- 		return false;
- 
--	return is_bw_sufficient_for_dsc_config(intel_dp,
-+	return is_bw_sufficient_for_dsc_config(connector, is_mst,
- 					       link_clock, lane_count,
- 					       mode_clock, mode_hdisplay,
--					       dsc_slice_count, min_bpp_x16,
-+					       mode_htotal, dsc_slice_count,
-+					       output_format, min_bpp_x16,
- 					       bw_overhead_flags);
- }
- 
-@@ -2988,7 +3003,8 @@ intel_dp_compute_config_limits(struct intel_atomic_state *state,
- 						       limits);
- }
- 
--int intel_dp_config_required_rate(const struct intel_crtc_state *crtc_state)
-+int intel_dp_config_required_rate(struct intel_connector *connector,
-+				  const struct intel_crtc_state *crtc_state)
- {
- 	const struct drm_display_mode *adjusted_mode =
- 		&crtc_state->hw.adjusted_mode;
-@@ -3106,7 +3122,7 @@ intel_dp_compute_link_for_joined_pipes(struct intel_atomic_state *state,
- 		    pipe_config->pipe_bpp,
- 		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
- 		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
--		    intel_dp_config_required_rate(pipe_config),
-+		    intel_dp_config_required_rate(connector, pipe_config),
- 		    intel_dp_max_link_data_rate(intel_dp,
- 						pipe_config->port_clock,
- 						pipe_config->lane_count));
-@@ -3770,6 +3786,23 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
- 	crtc_state->min_hblank = min_hblank;
+@@ -1302,6 +1302,17 @@ bool intel_dp_has_dsc(const struct intel_connector *connector)
+ 	return true;
  }
  
 +/*
-+ * The required data bandwidth of a stream. The timings, the output format and
-+ * the DSC slice count are needed for taking the symbol based timing generator
-+ * into account.
++ * The symbol based timing generator is to be used for 8b/10b MST and 128b/132b
++ * SST/MST, but only once all the pieces needed for that are in place, which is
++ * done by a later patch.
 + */
-+int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
-+				  int link_clock, int lane_count,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
-+				  int dsc_slice_count,
-+				  enum intel_output_format output_format,
-+				  int link_bpp_x16, unsigned long bw_overhead_flags)
++bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
++			    bool is_mst, bool is_uhbr)
 +{
-+	return intel_dp_link_required(link_clock, lane_count,
-+				      mode_clock, mode_hdisplay,
-+				      link_bpp_x16, bw_overhead_flags);
++	return false;
 +}
 +
- int
- intel_dp_compute_config(struct intel_atomic_state *state,
- 			struct intel_encoder *encoder,
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
-index 20b4217460a18cc42894aba580154643cc3f7f3b..b244134ec4e401faf533ee3b07fafff495a44ed5 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp.h
-@@ -108,7 +108,8 @@ void intel_dp_mst_suspend(struct intel_display *display);
- void intel_dp_mst_resume(struct intel_display *display);
- int intel_dp_rate_limit_len(const int *rates, int len, int max_rate);
- int intel_dp_max_source_lane_count(struct intel_digital_port *dig_port);
--int intel_dp_config_required_rate(const struct intel_crtc_state *crtc_state);
-+int intel_dp_config_required_rate(struct intel_connector *connector,
-+				  const struct intel_crtc_state *crtc_state);
- int intel_dp_rate_select(struct intel_dp *intel_dp, int rate);
- int intel_dp_rate_index(const int *rates, int len, int rate);
- void intel_dp_update_sink_caps(struct intel_dp *intel_dp);
-@@ -150,9 +151,9 @@ int intel_dp_compute_min_compressed_bpp_x16(struct intel_connector *connector,
- bool intel_dp_get_connector_max_link_config(struct intel_connector *connector,
- 					    const struct link_config_limits *limits,
- 					    struct intel_dp_link_config *max_link_config);
--bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
-+bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector, bool is_mst,
- 				  int link_clock, int lane_count,
--				  int mode_clock, int mode_hdisplay,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
- 				  int num_joined_pipes,
- 				  enum intel_output_format output_format,
- 				  int pipe_bpp, unsigned long bw_overhead_flags);
-@@ -217,6 +218,12 @@ int intel_dp_dsc_max_src_input_bpc(struct intel_display *display);
- int intel_dp_dsc_min_src_input_bpc(void);
- int intel_dp_dsc_min_src_compressed_bpp(void);
- void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state);
-+int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
-+				  int link_clock, int lane_count,
-+				  int mode_clock, int mode_hdisplay, int mode_htotal,
-+				  int dsc_slice_count,
-+				  enum intel_output_format output_format,
-+				  int link_bpp_x16, unsigned long bw_overhead_flags);
- 
- int intel_dp_dsc_bpp_step_x16(const struct intel_connector *connector);
- void intel_dp_dpcd_set_probe(struct intel_dp *intel_dp, bool force_on_external);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index 094aeec4328f0eb118793935b598cda7df18840c..e4a4a9d4b958bacd3fbc6003c72b4460ae555ca4 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -1849,9 +1849,12 @@ static bool intel_dp_can_link_train_fallback_for_edp(struct intel_dp *intel_dp,
- 		intel_panel_preferred_fixed_mode(intel_dp->attached_connector);
- 	int mode_rate, max_rate;
- 
--	mode_rate = intel_dp_link_required(link_rate, lane_count,
--					   fixed_mode->clock, fixed_mode->hdisplay,
--					   fxp_q4_from_int(18), 0);
-+	mode_rate = intel_dp_stream_link_required(intel_dp->attached_connector, false,
-+						  link_rate, lane_count,
-+						  fixed_mode->clock, fixed_mode->hdisplay,
-+						  fixed_mode->htotal, 0,
-+						  INTEL_OUTPUT_FORMAT_RGB,
-+						  fxp_q4_from_int(18), 0);
- 	max_rate = intel_dp_max_link_data_rate(intel_dp, link_rate, lane_count);
- 	if (mode_rate > max_rate)
- 		return false;
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-index d9e2de24907e3f5aa208716466f90139f075a315..3ad105799684a9a6bd647bf305c9839c5d034933 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-@@ -1531,6 +1531,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	int min_link_bpp_x16 = fxp_q4_from_int(18);
- 	struct intel_dp_link_config max_bw_config;
- 	static bool supports_dsc;
-+	bool min_link_bpp_is_compressed;
- 	int ret;
- 	bool dsc = false;
- 	int target_clock = mode->clock;
-@@ -1558,7 +1559,8 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	supports_dsc = intel_dp_has_dsc(connector) &&
- 		       drm_dp_sink_supports_fec(connector->dp.fec_capability);
- 
--	if (supports_dsc && connector->mst.port->passthrough_aux)
-+	min_link_bpp_is_compressed = supports_dsc && connector->mst.port->passthrough_aux;
-+	if (min_link_bpp_is_compressed)
- 		min_link_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
- 									   INTEL_OUTPUT_FORMAT_RGB);
- 
-@@ -1568,10 +1570,6 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 
- 	max_rate = intel_dp_max_link_data_rate(intel_dp,
- 					       max_link_clock, max_lanes);
--	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
--					   mode->clock, mode->hdisplay,
--					   min_link_bpp_x16,
--					   bw_overhead_flags);
- 
- 	if (!intel_dp_can_support_m_n(display, NULL, mode->clock, max_link_clock)) {
- 		*status = MODE_CLOCK_HIGH;
-@@ -1601,8 +1599,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	if (ret)
- 		return ret;
- 
--	if (mode_rate > max_rate ||
--	    drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
-+	if (drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
- 		*status = MODE_CLOCK_HIGH;
- 		return 0;
- 	}
-@@ -1610,6 +1607,8 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 	*status = MODE_CLOCK_HIGH;
- 	for_each_joiner_candidate(connector, mode, num_joined_pipes) {
- 		int dsc_slice_count = 0;
-+		int rate_slice_count, rate_bpp_x16;
-+		unsigned long dsc_bw_overhead_flags;
- 
- 		if (supports_dsc) {
- 			/*
-@@ -1623,15 +1622,18 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
- 								       mode->hdisplay,
- 								       num_joined_pipes);
- 
-+			/* FEC is used only for the compressed streams */
-+			dsc_bw_overhead_flags = bw_overhead_flags;
- 			if (!drm_dp_is_uhbr_rate(max_link_clock))
--				bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
-+				dsc_bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
- 
--			dsc = intel_dp_mode_valid_with_dsc(connector,
-+			dsc = intel_dp_mode_valid_with_dsc(connector, true,
- 							   max_link_clock, max_lanes,
- 							   target_clock, mode->hdisplay,
-+							   mode->htotal,
- 							   num_joined_pipes,
- 							   INTEL_OUTPUT_FORMAT_RGB, pipe_bpp,
--							   bw_overhead_flags);
-+							   dsc_bw_overhead_flags);
- 		}
- 
- 		if (intel_dp_joiner_needs_dsc(display, num_joined_pipes) && !dsc) {
-@@ -1639,7 +1641,29 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+ static int
+ intel_dp_get_max_m_n_ratio(struct intel_display *display)
+ {
+@@ -1547,7 +1558,7 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
  			continue;
  		}
  
 -		if (mode_rate > max_rate && !dsc) {
-+		/*
-+		 * The compressed stream's slice count depends on the joiner
-+		 * candidate, so calculate the required BW for each of them.
-+		 * If the stream can't be compressed (no usable slice count or
-+		 * it doesn't fit with DSC) it is uncompressed, check that then.
-+		 */
-+		if (min_link_bpp_is_compressed && dsc) {
-+			rate_slice_count = dsc_slice_count;
-+			rate_bpp_x16 = min_link_bpp_x16;
-+		} else {
-+			rate_slice_count = 0;
-+			rate_bpp_x16 = fxp_q4_from_int(18);
-+		}
-+
-+		mode_rate = intel_dp_stream_link_required(connector, true,
-+							  max_link_clock, max_lanes,
-+							  mode->clock, mode->hdisplay,
-+							  mode->htotal,
-+							  rate_slice_count,
-+							  INTEL_OUTPUT_FORMAT_RGB,
-+							  rate_bpp_x16,
-+							  bw_overhead_flags);
-+		if (mode_rate < 0 || mode_rate > max_rate) {
- 			*status = MODE_CLOCK_HIGH;
++		if ((mode_rate < 0 || mode_rate > max_rate) && !dsc) {
+ 			status = MODE_CLOCK_HIGH;
  			continue;
  		}
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_tunnel.c b/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
-index 2199396345646a0c2cd7c8ec7ed07a38688ec94e..48a79766580d4200fc07e6a47831b319d80560ad 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
-@@ -135,6 +135,39 @@ static int update_tunnel_state(struct intel_dp *intel_dp)
- 	return has_tunnel_bw_changed(intel_dp, old_bw) ? 1 : 0;
+@@ -1894,7 +1905,7 @@ intel_dp_compute_link_config_wide(struct intel_dp *intel_dp,
+ 								 link_config.rate,
+ 								 link_config.lane_count);
+ 
+-			if (mode_rate <= link_avail) {
++			if (mode_rate >= 0 && mode_rate <= link_avail) {
+ 				pipe_config->lane_count = link_config.lane_count;
+ 				pipe_config->pipe_bpp = bpp;
+ 				pipe_config->port_clock = link_config.rate;
+@@ -2101,7 +2112,7 @@ static bool is_bw_sufficient_for_dsc_config(struct intel_connector *connector, b
+ 						    output_format, link_bpp_x16,
+ 						    bw_overhead_flags);
+ 
+-	return available_bw >= required_bw;
++	return required_bw >= 0 && available_bw >= required_bw;
  }
  
-+/*
-+ * Get the BW required by an already active stream. The stream may be an MST
-+ * one, in which case the BW depends on the MST connector driving the stream,
-+ * not the root connector of @intel_dp.
-+ */
-+static int get_initial_stream_bw(struct intel_dp *intel_dp,
-+				 const struct intel_crtc_state *crtc_state)
+ static int dsc_compute_link_config(struct intel_atomic_state *state,
+@@ -3704,6 +3715,15 @@ intel_dp_queue_modeset_retry_for_link(struct intel_atomic_state *state,
+ 	}
+ }
+ 
++/* Whether the link may use SSC, i.e. the Data M/N must fit with the SSC spread too */
++static bool intel_dp_symbol_tg_ssc_allowed(struct intel_dp *intel_dp)
 +{
 +	struct intel_display *display = to_intel_display(intel_dp);
-+	struct drm_connector_list_iter connector_list_iter;
-+	struct intel_connector *connector;
-+	int stream_bw = -ENOENT;
 +
-+	drm_connector_list_iter_begin(display->drm, &connector_list_iter);
-+	for_each_intel_connector_iter(connector, &connector_list_iter) {
-+		if (!(crtc_state->uapi.connector_mask & drm_connector_mask(&connector->base)))
-+			continue;
++	return intel_panel_use_ssc(display) &&
++	       intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5;
++}
 +
-+		if (intel_attached_dp(connector) != intel_dp)
-+			continue;
+ static void intel_dp_compute_dsc_slices_and_link_bpp(const struct intel_crtc_state *crtc_state,
+ 						     int *dsc_slices, int *link_bpp_x16)
+ {
+@@ -3786,10 +3806,117 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
+ 	crtc_state->min_hblank = min_hblank;
+ }
+ 
++/* Number of symbols the transcoder link layer processes in a symbol cycle */
++#define LL_SYMBOLS_PER_CYCLE	4
 +
-+		stream_bw = intel_dp_config_required_rate(connector, crtc_state);
-+		break;
++struct intel_dp_symbol_tg_cycles {
++	int hactive;
++	int hblank;
++	int chunk;
++};
++
++/* dsc_slices is 0 for an uncompressed stream */
++static void intel_dp_symbol_tg_calc_cycles(int hdisplay, int htotal,
++					   int link_bpp_x16, int dsc_slices,
++					   enum intel_output_format output_format,
++					   bool is_uhbr,
++					   struct intel_dp_symbol_tg_cycles *cycles)
++{
++	int symbol_size = is_uhbr ? 32 : 8;
++	int hblank_pixels;
++
++	cycles->chunk = 0;
++
++	if (dsc_slices) {
++		int slice_width = DIV_ROUND_UP(hdisplay, dsc_slices);
++		int chunk_bytes = DIV_ROUND_UP(slice_width * link_bpp_x16, 16 * 8);
++
++		cycles->chunk = DIV_ROUND_UP(chunk_bytes * 8,
++					     LL_SYMBOLS_PER_CYCLE * symbol_size);
++		cycles->hactive = dsc_slices * (cycles->chunk + 1);
++	} else {
++		int hact_width = hdisplay;
++		int pix_bpp_x16 = link_bpp_x16;
++
++		/* YUV 4:2:0 without DSC: half the Hactive at twice the bpp */
++		if (output_format == INTEL_OUTPUT_FORMAT_YCBCR420) {
++			hact_width /= 2;
++			pix_bpp_x16 *= 2;
++		}
++
++		cycles->hactive = DIV_ROUND_UP(DIV_ROUND_UP(hact_width, LL_SYMBOLS_PER_CYCLE) *
++					       pix_bpp_x16, 16 * symbol_size);
 +	}
-+	drm_connector_list_iter_end(&connector_list_iter);
 +
-+	if (stream_bw < 0)
-+		stream_bw = intel_dp_config_required_rate(intel_dp->attached_connector,
-+							  crtc_state);
++	hblank_pixels = htotal - hdisplay;
++	cycles->hblank = DIV_ROUND_UP(DIV_ROUND_UP(hblank_pixels, LL_SYMBOLS_PER_CYCLE) *
++				      link_bpp_x16, 16 * symbol_size);
 +
-+	return stream_bw;
++	/* DP 2.1: the minimum Hblank is 5 LL symbol cycles for 8b/10b, 3 for 128b/132b */
++	cycles->hblank = max(cycles->hblank, is_uhbr ? 3 : 5);
++}
++
++static bool intel_dp_symbol_tg_cycles_in_range(const struct intel_dp_symbol_tg_cycles *cycles)
++{
++	return cycles->hactive + cycles->hblank <= TRANS_LLSYM_HTOTAL_MASK + 1 &&
++		cycles->chunk <= TRANS_LLSYM_CHUNK_SIZE_MASK;
++}
++
++/*
++ * Get the bpp and the BW overhead to use for the BW calculations of a stream
++ * using the symbol based timing generator. The symbol based timing generator
++ * pads the stream per line with the LL symbol cycle (4 symbols) granularity,
++ * which is accounted for by the effective bpp (EFF_PIX_BPP_LL_SYM), so only the
++ * SSC and FEC margin applies on top of it.
++ *
++ * Returns -EINVAL if the stream's LL symbol timings don't fit the symbol based
++ * timing generator.
++ */
++int intel_dp_symbol_tg_bw_params(struct intel_dp *intel_dp,
++				 int hdisplay, int htotal,
++				 int link_bpp_x16, int dsc_slice_count,
++				 enum intel_output_format output_format,
++				 bool is_uhbr, unsigned long bw_overhead_flags,
++				 int *bw_bpp_x16, int *bw_overhead)
++{
++	struct intel_dp_symbol_tg_cycles cycles;
++	int symbol_size = is_uhbr ? 32 : 8;
++
++	intel_dp_symbol_tg_calc_cycles(hdisplay, htotal, link_bpp_x16,
++				       dsc_slice_count, output_format, is_uhbr,
++				       &cycles);
++
++	if (!intel_dp_symbol_tg_cycles_in_range(&cycles))
++		return -EINVAL;
++
++	if (is_uhbr)
++		bw_overhead_flags |= DRM_DP_BW_OVERHEAD_UHBR;
++
++	/*
++	 * The Data M/N must fit with the SSC spread as well, see
++	 * intel_dp_compute_symbol_tg(), so reserve the SSC margin also for SST.
++	 */
++	if (intel_dp_symbol_tg_ssc_allowed(intel_dp))
++		bw_overhead_flags |= DRM_DP_BW_OVERHEAD_SSC_REF_CLK;
++
++	/* EFF_PIX_BPP_LL_SYM = EFF_HTOTAL_LL_SYM_CYC_CNT * SYMBOL_SIZE * 4 / Htotal */
++	*bw_bpp_x16 = DIV_ROUND_UP((cycles.hactive + cycles.hblank) *
++				   LL_SYMBOLS_PER_CYCLE * symbol_size * 16, htotal);
++
++	/* The effective bpp is passed on to the Link M/N computation as a u16 */
++	if (*bw_bpp_x16 > U16_MAX)
++		return -EINVAL;
++
++	*bw_overhead = max(drm_dp_bw_margin_overhead(bw_overhead_flags),
++			   intel_dp_bw_fec_overhead(bw_overhead_flags & DRM_DP_BW_OVERHEAD_FEC));
++
++	return 0;
 +}
 +
  /*
-  * Allocate the BW for a tunnel on a DP connector/port if the connector/port
-  * was already active when detecting the tunnel. The allocated BW must be
-@@ -153,7 +186,7 @@ static int allocate_initial_tunnel_bw_for_pipes(struct intel_dp *intel_dp, u8 pi
- 	for_each_intel_crtc_in_pipe_mask(display, crtc, pipe_mask) {
- 		const struct intel_crtc_state *crtc_state =
- 			to_intel_crtc_state(crtc->base.state);
--		int stream_bw = intel_dp_config_required_rate(crtc_state);
-+		int stream_bw = get_initial_stream_bw(intel_dp, crtc_state);
- 
- 		tunnel_bw += stream_bw;
- 
-@@ -642,13 +675,13 @@ int intel_dp_tunnel_atomic_check_state(struct intel_atomic_state *state,
+- * The required data bandwidth of a stream. The timings, the output format and
+- * the DSC slice count are needed for taking the symbol based timing generator
+- * into account.
++ * The required data bandwidth of a stream, taking into account the symbol
++ * based timing generator, if that is used. Returns -EINVAL if the stream
++ * doesn't fit the symbol based timing generator.
   */
- int intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
- 					     struct intel_dp *intel_dp,
--					     const struct intel_connector *connector,
-+					     struct intel_connector *connector,
- 					     struct intel_crtc_state *crtc_state)
+ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+ 				  int link_clock, int lane_count,
+@@ -3798,9 +3925,23 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
+ 				  enum intel_output_format output_format,
+ 				  int link_bpp_x16, unsigned long bw_overhead_flags)
  {
- 	struct intel_display *display = to_intel_display(state);
- 	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
- 	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
--	int required_rate = intel_dp_config_required_rate(crtc_state);
-+	int required_rate = intel_dp_config_required_rate(connector, crtc_state);
- 	int ret;
+-	return intel_dp_link_required(link_clock, lane_count,
+-				      mode_clock, mode_hdisplay,
+-				      link_bpp_x16, bw_overhead_flags);
++	struct intel_dp *intel_dp = intel_attached_dp(connector);
++	bool is_uhbr = drm_dp_is_uhbr_rate(link_clock);
++	int bw_bpp_x16, bw_overhead, ret;
++
++	if (!intel_dp_use_symbol_tg(connector, is_mst, is_uhbr))
++		return intel_dp_link_required(link_clock, lane_count,
++					      mode_clock, mode_hdisplay,
++					      link_bpp_x16, bw_overhead_flags);
++
++	ret = intel_dp_symbol_tg_bw_params(intel_dp, mode_hdisplay, mode_htotal,
++					   link_bpp_x16, dsc_slice_count,
++					   output_format, is_uhbr, bw_overhead_flags,
++					   &bw_bpp_x16, &bw_overhead);
++	if (ret)
++		return ret;
++
++	return intel_dp_effective_data_rate(mode_clock, bw_bpp_x16, bw_overhead);
+ }
  
- 	if (!intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_tunnel.h b/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
-index 13fc8fbb6e30646c6fdc54c5a714a4799ac2683b..f687457e17e68d52518820b726bb2842da54a162 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
-+++ b/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
-@@ -39,7 +39,7 @@ intel_dp_tunnel_atomic_cleanup_inherited_state(struct intel_atomic_state *state)
- 
- int intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
- 					     struct intel_dp *intel_dp,
--					     const struct intel_connector *connector,
-+					     struct intel_connector *connector,
- 					     struct intel_crtc_state *crtc_state);
- int intel_dp_tunnel_atomic_clear_stream_bw(struct intel_atomic_state *state,
- 					   struct intel_crtc_state *crtc_state);
-@@ -92,7 +92,7 @@ intel_dp_tunnel_atomic_cleanup_inherited_state(struct intel_atomic_state *state)
- static inline int
- intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
- 					 struct intel_dp *intel_dp,
--					 const struct intel_connector *connector,
-+					 struct intel_connector *connector,
- 					 struct intel_crtc_state *crtc_state)
- {
- 	return 0;
+ int
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+index b244134ec4e401faf533ee3b07fafff495a44ed5..bd508393886906567e9605e87007aff0941635cf 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.h
++++ b/drivers/gpu/drm/i915/display/intel_dp.h
+@@ -218,6 +218,14 @@ int intel_dp_dsc_max_src_input_bpc(struct intel_display *display);
+ int intel_dp_dsc_min_src_input_bpc(void);
+ int intel_dp_dsc_min_src_compressed_bpp(void);
+ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state);
++bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
++			    bool is_mst, bool is_uhbr);
++int intel_dp_symbol_tg_bw_params(struct intel_dp *intel_dp,
++				 int hdisplay, int htotal,
++				 int link_bpp_x16, int dsc_slice_count,
++				 enum intel_output_format output_format,
++				 bool is_uhbr, unsigned long bw_overhead_flags,
++				 int *bw_bpp_x16, int *bw_overhead);
+ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+ 				  int link_clock, int lane_count,
+ 				  int mode_clock, int mode_hdisplay, int mode_htotal,
 
 -- 
 2.25.1
