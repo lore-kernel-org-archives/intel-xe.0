@@ -2,161 +2,163 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11FB606A684
-	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 15:58:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81048606A31F
+	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 16:38:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H3ucGtjz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kKi0cDkI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B8AC10E6A5;
-	Wed, 30 Dec 2026 15:58:10 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E7CD10EC6E
- for <intel-xe@lists.freedesktop.org>; Wed, 30 Dec 2026 15:58:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4645510E048;
+	Wed, 30 Dec 2026 16:38:41 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFDA110E03F;
+ Wed, 30 Dec 2026 16:38:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798646284; x=1830182284;
+ t=1798648715; x=1830184715;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=stht8b/UB2R7pft0VdluRGdjYvxJ58I+vagtEHHxisM=;
- b=H3ucGtjziQ3ADaKqKGhEZOnaQy/quVbIrQQ4dJIrgGsyopNtQ//JDMsF
- E+S+ou34vpLreCUTwrFB/jJolPVamjKQvNfLE5lcsFYCBeV9rBaQYq2A4
- 48x4unVcZY1GOefPs5JQFmZP7q47p/y73Kbe+CwUnkKdh3TluIA7djryY
- 2GXKYoFD3pzFWI+eA40vioucwd31gmp4cZJUW63EnsbS1I11zN0PMKau/
- mdxvGCzBNWU16hdlbSNr/KEuvtslWWABeZVW5K2g5KuowUuuM/k/jB0vw
- cUQjMI2Aht+TY2UPcEMgGItzb0olZ1FmHknzOgNq4oGPqBzvlmXkpN+YV g==;
-X-CSE-ConnectionGUID: FQjO58vYRSiFJxkaiUG9cw==
-X-CSE-MsgGUID: QSSU897nT6WA1Ae1tL8b2Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7592972"
+ bh=3cNBA90wSX8Wt5RmmsIvUxa0WXNsRvZr1s0j5Zua62g=;
+ b=kKi0cDkI8/WK7kMfMH3YQzD+30jjzgIpzVXsc0Trvocf7kvLdIOsx14S
+ MSRUZpMPacDCYKShjSARQQq1ymw8HjchwqU8bnSchCtF6LLLgn5hnOHyy
+ kdy2YMKB2Z4JOZOMQuL/b87A+IwjHXzMmK0hIpFNUe+QUYLN251e0Dw15
+ NjmCFJOguGlamflDEjuYpKJIS91tQudw+sGJpdnP07C3VHoFKGoXiXivD
+ SyBZ+TrBBVlDBcZgE9fQR0u9KKbcdTycrnjJtDF9aNpkFiBB6I3sODXIH
+ lqG3eepiEjDJ5wyFvtjIE+kJgX3oI5/c83BZfHIkYB7kIHhKHW8cdhIEF g==;
+X-CSE-ConnectionGUID: /UlvI2a5T9OCpA/04Rbang==
+X-CSE-MsgGUID: ee7YYhQkTbCxwFtei317ug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7511148"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7592972"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 07:58:03 -0800
-X-CSE-ConnectionGUID: YVL+nfJ/TUySJQ5UjExYPA==
-X-CSE-MsgGUID: un/AthZoTtaZ+868cA5cWQ==
+   d="scan'208";a="7511148"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 08:38:35 -0800
+X-CSE-ConnectionGUID: 4pZM1O22SnWFF6f9ADD1cQ==
+X-CSE-MsgGUID: s50VEC8/Qwen2bRdRimkOQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="21041158"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 07:58:03 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20773015"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 08:38:34 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 07:58:02 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 30 Dec 2026 08:38:33 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 07:58:02 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.58) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 08:38:33 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.39) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 07:58:02 -0800
+ 15.2.2562.58; Wed, 30 Dec 2026 08:38:33 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c5T1Up5CLCPUYtQJyOatHXHAukr/Ck0rC+l+Auw7lM0+jlFSdukIsguIkxDd8HuOg83QA0t6Y0LoadLKdHs+p0BIm4vJGh6mGqEw8k+Wz5Y4+UL+sTVsHfSwk2EXp3sqPfW0vgsPnBBTeyaB4pF8VBDk4r7hWxId4OwLEkHWWEyGz+DSsr4BseOCP2S7qIFq9HMSoKj3JlkzhLH/dEn5MwNyUlbe4FvCgaCjchoOg9Ta4B9yYloTzZi5wkrYJ45qdSi+S5RfHlPkD8ZAmrM5Unu6jI7rwn4CoevUqwNP55hqNa8teYzDQ92V25lge1mDqgykJ6yjjyXvAVKWsRvraQ==
+ b=AkdBxrphOLxmEJuPWKk7mvs1n9pg9dUPvb9+sC2z0CHgibakm/8CIwn1bJCsJv0ZsG64qLzxZ90yFYia1fOSOoVe4iWeJXNckmAyIa1Uommz4eQNDEWUvxCMWAmOMTGrRRmz1hz8EO0qUA9F5Dwqtxfr8nGxJqSzwx5bFe2pHDLg4p5DvJvTR2wCV+YQ2pBxkLcMW3HWAhCu2P9Sq6mYttMaUpSnO9J+y6wNLBu4JMvA+LdFVYOS/MUr9deCCNJLjenOiZdPIDA1b6lIaGv9TGP49y5AW4Ua+baceneZQL8HJDcaFeDIUMGhbngoqR398YMj7e+By8dqpcBI3ZWFQA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=stht8b/UB2R7pft0VdluRGdjYvxJ58I+vagtEHHxisM=;
- b=KO4qJ+XT+tunIpro/oqY/WfH9Lvqyr/nIg4zJ1ak1IFKRsr6VC4sHCFsZngkSiEFiPEo/2VvT+E6XayrSxY4P0HL0FUao3dW8wdnq+uRebU240a7sTWAAgjjXV8bQ82TXui62U2vqU1uuZ42bz0TwIs1jp9xY5SlWoelhsPKXSoAMyL8x18jtAcqeJ1j8c9SCfJttrUvFzyX54O1VfkjCLumrBQiAeBZ/HUlSCpEL0jqMMiuWe/pQU+VLKfi2EsDZvCxQdb/aLA1A/t/FIMbF+5QctXoG1Q53ui5gc3KMepwSE9Jd1xb+F5laUAnTD3eCXPFm0mZ75aHv7eiW7U4aA==
+ bh=3cNBA90wSX8Wt5RmmsIvUxa0WXNsRvZr1s0j5Zua62g=;
+ b=WkOlxa+s8E3P/sCETeDgd1I/lMX80a8R50vPCGiwkz/fkBZcldlfJIAdcOKt7fzATlvPCrz22CzqTwkPkzwk8IpQ0T3FDgreFilFAqb2UYqDj6pod6QFia/cgk2Ub2HCVZ29oyYZBOvSlfJ0sCrPE7joPXpaIRZ31zm1CyCTiMaYVIpt5C49h9xLpE+weUTLTuOqPILoDWFglgqdgFvkrL7XzPbxYBLAHN5TZaPcAq/mxJ6yRUbIQpKEfvq0Wkfl2Cgsw2tyBeznyewqDHOypDFh3jO8IPIf9sn/7Ewm6StT+5y2i9w8XN8SIW4dyXZh4HTHtgUZ4OY5KoVTOLJW9g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a) by PH0PR11MB5143.namprd11.prod.outlook.com
- (2603:10b6:510:3f::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
- 2026 15:57:57 +0000
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962]) by DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962%8]) with mapi id 15.21.0779.008; Wed, 30 Dec 2026
- 15:57:57 +0000
-Message-ID: <a5827d9d-7a0b-4fe6-93fc-190633e29454@intel.com>
-Date: Wed, 30 Dec 2026 21:27:50 +0530
+Received: from CY5PR11MB6440.namprd11.prod.outlook.com (2603:10b6:930:33::9)
+ by SJ0PR11MB6623.namprd11.prod.outlook.com (2603:10b6:a03:479::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 16:38:28 +0000
+Received: from CY5PR11MB6440.namprd11.prod.outlook.com
+ ([fe80::90ea:c216:8cc7:3757]) by CY5PR11MB6440.namprd11.prod.outlook.com
+ ([fe80::90ea:c216:8cc7:3757%6]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
+ 16:38:28 +0000
+Message-ID: <7e61b711-c95d-41b6-bb18-ce4f8ac16907@intel.com>
+Date: Wed, 30 Dec 2026 22:08:17 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/xe: Don't escalate stalled jobs of low priority exec
- queues
-To: Matthew Brost <matthew.brost@intel.com>,
- <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>
-References: <20261228100123.34103-2-himal.prasad.ghimiray@intel.com>
- <azK+ToORZnZJ8HiS@gsse-cloud1.jf.intel.com>
- <bc5a1911-817c-4ff6-b051-a2101dc564ec@intel.com>
- <azQdrUyxaZyAb8hN@gsse-cloud1.jf.intel.com>
+Subject: Re: [PATCH v11 06/19] drm/i915/dp: Pass the stream timings to the BW
+ calculations
+To: Arun R Murthy <arun.r.murthy@intel.com>,
+ <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+ <dri-devel@lists.freedesktop.org>
+CC: Jani Nikula <jani.nikula@linux.intel.com>,
+ <chaitanya.kumar.borah@intel.com>, <uma.shankar@intel.com>,
+ <suraj.kandpal@intel.com>
+References: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
+ <20261229-vlk-64036-dp-symbol-tg-v11-6-e306d093b529@intel.com>
 Content-Language: en-US
-From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-In-Reply-To: <azQdrUyxaZyAb8hN@gsse-cloud1.jf.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0090.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d4::14) To DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a)
+From: Dibin Moolakadan Subrahmanian <dibin.moolakadan.subrahmanian@intel.com>
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v11-6-e306d093b529@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0207.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1ab::15) To CY5PR11MB6440.namprd11.prod.outlook.com
+ (2603:10b6:930:33::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF691668CDD:EE_|PH0PR11MB5143:EE_
-X-MS-Office365-Filtering-Correlation-Id: b79b759d-7e5d-4e7b-8d40-08df668dabea
+X-MS-TrafficTypeDiagnostic: CY5PR11MB6440:EE_|SJ0PR11MB6623:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7340f12f-f06c-4ca8-dce1-08df66935501
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: YrCYgEMiZVcQn4xlSomjcdtFwK7NUPa2Q0Vq/dy+wMX0DbUJtssHqFE4dh/kBbz/6CfSwTI2d7+03gp1psEDXjMoIN/ap4EkeZzAXq62uY9QYX5xHC8q3DBmMTJZGptEACr2ZOqJetNVll5CxFZ1qWqmrR+d+s5cPurh6Uq14ySOhBcZ80nD11qayNG9oIkgHQbz3Cnff3SuXqu8ujSjX+1m2ZXhwpyB6k7ejeO78p8FV7D/BBmykckDKn4s1SiLfwYS2noP59Qiv3p5Vu8ZJJWDaCb6NyT2psbMQh9ZChBhxca3xccxolOKnL3JcFy4mX4IzcsmU77Nzm+aB6whoHK9dCqSOpvGj81KCrm+T2sh6+3QUHsz8KBnw04IqGpilr2SGZ0R5sEJGpcIFVoIpUAvoSy+bBZh1NHhtrvpJhQ1vRaySK4CUIYRHwcYoFt12MGXw8h37Zzd9ncsMCAqoFIU1/Umpmupo60fS8HAW8ogiaz56MVOWf8TbcGY4G0cm3o4H+47akZPEiV1yFSfpj3s4TBIJ+deQKYTI11klwL5W84OWP8g6dDiqtTdrhGOah1uZx7cfNf+JQkmWcOwP/AacLnAGfGrB1BLQnsvuxs2eD7sDCRIAtVBbdMAaDaQwn+lJClTihlPKLT3A9KV2GQtsy/YBngvdBYPZIpqr2Q=
+ ARA:13230040|376014|261223233116899003|1800799024|366016|23010399003|11063799006|56012099006|4143699003|3023799007|22082099003|18002099003|261028144727099003|261026121527099003|261022075727099003|261022113327099003|261022105027099003|261026140227099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: ieqGa4bZsA6YLKOtL1kR12CHEW83sEL5wo1dLx6AxFVC1l/wq5myK5ezdiVPU0I3/EsW4vl824WKcfWmyvNocoKOM7xfxoqbY9K6tsvj3nPUHt1N+zvwuA7fmAZ52btsmqhMqpiRKQTy1FanXZeHXALlqC4Vauekm3bFVSFYqweI/H/8iA6lEZOHXUb4Y1uUQGR0r8WGt7u71KqF8m7Vp69UsujrYv+daODXrLhul0U5aAh9d7mRSFG7EYow466UYRP02YxWq870LajywNfKIeRAKzexW/ApQmBlwatxwujHnpL7WkNkBYkbGsyCQPOmCDCtrA8jBVXcYxH0wgp0SEsIQMmwm3/FIG1kwkwRBQu1kYFGgBmkLS5TGSnDykI7altSkhHG6sAdKq+m6Ede0Lmv2wERJTElNDvJjy/4C6R1wUaeBz/jZbNxqvzoi1DnhYDDanoRCscuXa0Pl7MChWDZkKTSXZ3g46lJktow/A4AByJ/7c8yLv0pb2gdQzixitA7haxzR5JMAJPZdLyDMlx3L06TMIlgLeQf/0gN1UlF9R83kmz6KDKKJkWhtPsJPFAOlhMdhn4BbyDkumWY8eRBDKleMyfyem3Q9teY14fDMCH6RQbODiWYlxEn/QSXqRhAb5md52y14l4AnQMHJOjnH9xQtfedsMHxH5HXfL0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS4PPF691668CDD.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(4143699003)(56012099006)(11063799006);
+ IPV:NLI; SFV:NSPM; H:CY5PR11MB6440.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(261223233116899003)(1800799024)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261022075727099003)(261022113327099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RGdrWWROQXNiQzNBUWZvSlBRTndvbzQzWU56SFZoTGNta1hFdk1IOU5uV2ln?=
- =?utf-8?B?b0lkTzZqdmZHYmFrODV5NlpaR2YrbTh4eGpCdjd2UGE2Q085d0kvUEpvcEd2?=
- =?utf-8?B?TVBENHFvalMwN1EreW5HTHhqV3dmcWg3YjBIQnBYSDI5VG1sUUZqZHdDakJi?=
- =?utf-8?B?SkVxUGl1Vy84RzFEU2d4Z0tGSnc5dkxEaTJ3MlZubXlvMThJdWFyZHZxSm42?=
- =?utf-8?B?T3RpNDZzWEJyd3haVnZMRUFQRGRzVnF0WVIvRktBNThRL25sckxONkl5bG5I?=
- =?utf-8?B?bEU1bmcvUEM4c3oycG96VlhjV0g2YkFUN3FjZzZBNXpFOTdRaGkyLzFtbDIx?=
- =?utf-8?B?eitsQmNmbysrWUJSbC9vdU9udjZKeDJjOHZRWlY2aUM1a3lDMGhrM01oTGpJ?=
- =?utf-8?B?cmh5Y0x4L0JaYTVqdUVSSXhaUzlleEx0V2pqeFREWmxHQmZCWkZjbXJoVUJT?=
- =?utf-8?B?OEwvSHkxY1hQWUJxMUpVTDdNM3VzVkh1QlRvTGhVaVNuSEl1VytJUlZlOGo3?=
- =?utf-8?B?M0VXVGVUV2ZrNDFKdTduaEpxVktMU1BnTDNFVm9zL1RMME9yUHZGbUR5bFNJ?=
- =?utf-8?B?NG5rdXR4V24vY1YzL1RhU0JKOWhkRWx2K2QrRXNwQVpKaVo3V1BtM3lEV0M5?=
- =?utf-8?B?YVU5cURRSU1JNG8vRngzeWxsNlRYcE1XUWFwTkJVbUJiSUpVa0JidXdnQTV0?=
- =?utf-8?B?T3ZsRHpGMDEveDZQVmxKb3hLMlc0RHYrYkxoUDJGUmVPbExodTltT0pBSXc5?=
- =?utf-8?B?R2FTUlJEUVhyN1JhVkx6cjNiNXNpT3Y3RGV0bkxlRWF2R2hkNERUMXU4SmJu?=
- =?utf-8?B?WWpxZ2d4eDdoU25xQm1OK1ZaWnVqUlpnMWVwRUcvY2NSMDlXeG5ScGJibHBs?=
- =?utf-8?B?cXpvdVN0TEQ1aTBvcVUzWEtoTEVzbUQxZVRZYzBPQ3V2WU5QeCtaNWI0M05l?=
- =?utf-8?B?NVNrY1c1dkhJdGx0ODdBWEhEY1ROL1FNTmRqQUFiYmE5THMrOW16WVJuQkJN?=
- =?utf-8?B?VkdOc29ObjVqRmU1RFVVME41cy9RblFRYnlKL3cxOFp2cXM2enF3MFVYTW13?=
- =?utf-8?B?ZWoyNzFNcll3S2dCTitWUXRCKzdLWm8zZ050N21QelBLT3QvTFhVZnExeUlo?=
- =?utf-8?B?OEZYVm1yLys4RW5CMGYrSGsrTHA4NnRTa0pLMG9FOVh5YTZXaFpXcm5kbktP?=
- =?utf-8?B?cm5lSUNWalJDalNvb3c4ckgvN3VRM1FvNG1TZDlocmNmejhnME1kSDlsSUM0?=
- =?utf-8?B?Z3pJazVKNUc3OXFZYXNSeHNsYXB0SUVReExsNUxzSFo2Wk5jRzYxWW5DMVlI?=
- =?utf-8?B?K3VXdTJreEVPVTZYWnZhZyt3MVlxdCtUVGZ1WjhvV3R1S0tQeXAxNUdQU1pN?=
- =?utf-8?B?V3UzMjNaZmdERE5TNUFxVUpZaXZCNWhGaHl4MXVwWmpHWFZVVitETXhHRzQz?=
- =?utf-8?B?dWx4YnJiNVR1SlR3QW84UHNZTDZFclF2M1NFVWVzaGdSbi9LVGNlUXNrU1Iw?=
- =?utf-8?B?MXZJOVZHVVZZQ3kwQjZoZDFHK29SV0lMMVYvbk03NDM1cHJqeXUxSEN3ZmRQ?=
- =?utf-8?B?MkoxR1BrS0ZtNXNrd0pTczF6OTR5WTY0OSsvUzBGWG9zZEd4cDh6VUVyVGZ1?=
- =?utf-8?B?QTNNVitINGd5MXJ0N3N4NVhLdW91dDVqMWd4SUFEbnNIV0R0bFEwUUxPR2Rn?=
- =?utf-8?B?L3BkanVaREx0VlV3K01rSVp3QWdudnRWck5xUVMxc1BUQjBGVkgzQ0lUK2xs?=
- =?utf-8?B?a0NBeDJrQ2tYVG9Wei9WQ3JDeVJzRnpNcnoxalVuRTZIdDhhUWxYazMvRjF6?=
- =?utf-8?B?UHNmVXJkZnA2K2FacWpaNldtelJxVTJHNWc3S0NVQmFhS1RGSDJkZDVDMndJ?=
- =?utf-8?B?R1loNzg4akt0MFRIN3BkRzJUMGkwVFBaV1ZRR2NEWlRqZWpPaUU0a3BoRzBo?=
- =?utf-8?B?c1FtNDdYWnp6Z1NQN3NqQlhOVDhBQ3NEQTYwdnNOZFpOVEZWemRuQ096SmdR?=
- =?utf-8?B?c1VDQXhnVDY3OTBNR0VmTHFCQS81VnN1YXIvVk5NTzJ1T2VBemxnWG0yOXMw?=
- =?utf-8?B?djVydTFBdFFKMGRRaSt2cjZWaGllakpCMVJ0U2Faem9UOFNNc0IwYWppOUR3?=
- =?utf-8?B?dERhajRQdnZXM1VHTzdUWG1EUG0ySVh4Z0kxS1YrR056UVpBb2xyL1QrTEJM?=
- =?utf-8?B?SDkrMEpVK3JtcFFyQlI2NGNRWjFVbWlmcTFrbmpIY1RDY2haRll5Z0xBK3VC?=
- =?utf-8?B?LzFlcEdvL0VWYm5GMXNoaTRqcmlDUjhPNkhlM05UQk1CM3pWWGJ6WkorazlH?=
- =?utf-8?B?cWtQcGJzQkszMWpDMmJxdDE4emFmd1JDaTNMUGE5Z2c3RUw3bUxpa3hoa3pX?=
- =?utf-8?Q?5ssTz8l064fjSkdA=3D?=
-X-Exchange-RoutingPolicyChecked: ncZLrKTqvlP1zvsP/LBlmosNlql7EPnuEhxMPGWksEHLU0lnIU2MGpguvrqNXstU1Tnng60tHBOEkmNtGwFJPydwjBcgsuK5wx/C+U9010L2nC+f/HMhZt2VrJ/FibRTHhapzuZeoy3fASasmD3kR/vgAcpcy4NqgMwFktPKmwvcjaM4VIsxR2x3pjjAf5wwIlnUwIuNZ7DYqENxnV6wAJiJ18J4cQ+BajnjXKkWCGSoAK83mMHYi8xl73Hq/3QKUZ1WPBUkiuGrK6zDPdl2vEBNzyTsnwBUF5cGw/DfIrygSzxqGBqO17KGTqDcHg0XHUgO2tNpzuNFFgCEnWEFdw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b79b759d-7e5d-4e7b-8d40-08df668dabea
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF691668CDD.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0FhWWNJTWsxSkoxeHhXNm9WVGtVWTFMWWZaN0hVVFhoRkdyYkYzRU1oTFJP?=
+ =?utf-8?B?bzREMlpaT0lsQ1djWFl1RFdwU1M0ckdTWUJvS1JaUmI2bDQ2WkZLWEIzUTBm?=
+ =?utf-8?B?TS8rWWVhYXZhd25Xem5yTllGckl4c1NGd2hYNEdqYmFoYmVMMElRMjFEZzMz?=
+ =?utf-8?B?ZGZBN1Y0blVGWWJ0WW9JdkRIVE9JYS9NUjNVcVpXcHFVUENkZmo5V0kxeW9j?=
+ =?utf-8?B?NmpkNU5acVhIZE9vWGxTUTZFWUZPTDNFQ2l1d3lMb0FIajVRWitHSk56ZXJw?=
+ =?utf-8?B?NjA1eVg4VDdwKzlQenJQN21HakticS9EVjJrM1hmRlp5YSt5eWM2ZTZxVXlu?=
+ =?utf-8?B?Q0Z1YmF3THZ4alhjNnprcVNwYkJjbWZUSzJMVGlDUlc4TkplcElNVTBISXUz?=
+ =?utf-8?B?SFUwc2JmRG8vQXhmTFVCSDlEdmg1SUdKTWpWVjRON2RyTmI1QkFQc1lRbjNT?=
+ =?utf-8?B?Q3EyTVNkYndmMVhsbTdCZzQ3eVkwRFh3ZWRKZExncHlkSE9qVFNYWXkrczRE?=
+ =?utf-8?B?OUJvK0hOSnkzeUoyMmZLMGtaQ0t4VHRGeVVxU1drQU1WVDZQd3p6WWJzQ3py?=
+ =?utf-8?B?REZuWkZKQ3JpMUpoSDZ2am1leWFtblVOK0xWV0xVTGZaeWdTVnBzNTNuRjNG?=
+ =?utf-8?B?QlNzb1lFeHpUK1NrVTQ0WUFqc3RzUEpYRWdlTm9YUzVPRXJCWWw4SHcrZXV0?=
+ =?utf-8?B?bWEwUjZ3L0NkaWFHZFBnQmxxR2gzc3Q3U0x6RytYVS9ZaHhVeVhya1M1WU1r?=
+ =?utf-8?B?Tk5zNjdhRktXL3BreG5aREZDWHczSU5KRlV0WmY0d3k0UitXd0dqbnNodnVP?=
+ =?utf-8?B?ZXVpSllEVFI4UzZyZVhsaTV4VThKMHNCSUtpeHdTeit2cTZ6QmtiTjBnOTlL?=
+ =?utf-8?B?dWtBRDkzWENSM3BPS3ZpY3d1anc1MExpcGlZSi9kUVArMnM2cTFMR3VWVlZs?=
+ =?utf-8?B?MUdrT2J2MWNYa2c5SVBDeXhKNk9wT3ZxMGgzdGdyR0dNaUxLblVTVmlCVjVh?=
+ =?utf-8?B?Ry95d0ZnTGdxRmdEY1hjUzZyWWVSYStWdk9RV1hSdlRzYlpuamJpQ29pTHRD?=
+ =?utf-8?B?UXdGVS91QTJPTW1FajduMy9TZzBBM3RGSWh6Sm81Q2pHS2tCTzNvaUZIY2p2?=
+ =?utf-8?B?cVpYSXdjbXE0VjgrcTh5dG5UL2ZrbC9qMytwdTRsV1BobTJOVDRxdWhHbGY4?=
+ =?utf-8?B?UWlwT1Mvdys2NFRPZkNRaXJXMG9VTEQ3dmMxSER6QUhUWTl1U0hiN1AwTXpI?=
+ =?utf-8?B?M0VZeS9TV0dUK2FqL0pRTGVaTEJBWkJxM2pZT1JoSC9xUXd1Rk11WVBtMml3?=
+ =?utf-8?B?TVp3RWRqZDNJVWpPd3dYejgzRFVHYTEzdHNjeTdYdU85cUFiQjBIMjkxYjh2?=
+ =?utf-8?B?N2c5c2MxaU9XQTVtL1VDYjAzcXpJOFhFajM1RGdkYngxYW9zZ3lTdS9hWVpW?=
+ =?utf-8?B?U2hVOVZXeGszYlBVWDI0ZW41SFAxR2ltNzlzUG95cGxEYUZNVktYbm1UTng4?=
+ =?utf-8?B?V0x3alBURVFNMWtFcFJRd25oN3M1a3BlZkhnWEJUcktyTE1CNXVzTDA4MGhL?=
+ =?utf-8?B?ZU9Hcy9taC90cW9YMEt2cXNCVCs2TDN2aDRhcG9UVElDYVRtL1ZBcVNvcWFn?=
+ =?utf-8?B?MnJGdStoMTdFdm01Vlp3WlZoaFVFMXlXYmM1UVJjaW1FbTVyT2QwR016MkZR?=
+ =?utf-8?B?VVk2eXR1Z2lsUERGUDcycDJhcnpPMWxnSEowQUlKT1g4T1BUWHo0RGl3alI0?=
+ =?utf-8?B?TzVvbmlYcjVtTTZ2cUlVMXkzbUNzMXVvUGY2YjU1L0VTaExiN0JucnpmZ1p3?=
+ =?utf-8?B?UlJLdUk0Zlo4cVBwK3QyS2xaSG4wMUM0dmg3amliM3NMa2xlOEljSjBCSE1U?=
+ =?utf-8?B?elVxZXBTSXpRVFd5QVpPRjJ6VUwvRjBpSEltTkxtWUdZK2FydVo5Vy9uc3dL?=
+ =?utf-8?B?NjQ3YTNHcUdETm42Z0dIdkV4YUFlVjBNeEFMUGRmVEphVWhZdDBKdUViR1Q5?=
+ =?utf-8?B?aS9scmxTZStCSXNnNTlDTit1blRjd3B5Q1FkU0dTbndNME5xNjdlcnJ0YVNm?=
+ =?utf-8?B?eElKQWw4UnNIY0oyZ0V3YlcxQXFPWnFZdGhYM2VrNjhmWm5NRG50OWdTZG8w?=
+ =?utf-8?B?dkZWaXowQ01LbHJUaTVrUDcxR2dCbkczM3dYSTlnVlNJZU1uRG1UOWxNcjkx?=
+ =?utf-8?B?SktKckFaNHBNWnZoOUh6cWJ2d0pSYzNWc3cxbHE1QzhWbG1yc0lGSXNpakli?=
+ =?utf-8?B?RjByUHhwOSsrSEJVdkZRTDFuT2crRVVXbXRlWWdrWkMrd0ZTeEN2ZUQ0YVZq?=
+ =?utf-8?B?TEVSOStUTEZURlg3OUd2cEgwVUJIdmNQSmx2ZmxPcTFHaExsM0xvZjkwNXlh?=
+ =?utf-8?Q?cKzHAQ2XHSXcjjCltCj+5CHPDcZKd5IT9Fx09fR45MsCj?=
+X-MS-Exchange-AntiSpam-MessageData-1: u+s2laHnY7pL5A==
+X-Exchange-RoutingPolicyChecked: ogeZsj6irQu08NSqibLKdtskqaDcBJk+Ef2wOs8ov2WRLtWptLIIHJKspa3x4zTKc1UQcWPSbr/Jfcwvv34Cc/ejQ7Jf9vgb+7OUzu8LGMB7SFlc+4sUB13SbTm507lR6Wtp1o2LUSVRCyvlx6MsFHbalBs2nd/Bfz9NnixiWczerOrunFSw9aZMBsUxRR7CzcWolxZ/JQmR+VafpNgkcRLeH2WvNpmyb9YVxwAdnakQXIns1nYndhvel7V1uviPC206FY1nLumsjgDshcr1kHKhiqSwKsibyfLT/NsdL/rf5KHHoG8glYFP29DTl9N9jfalx8T9VpL85Hv0/2f3JQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7340f12f-f06c-4ca8-dce1-08df66935501
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR11MB6440.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 15:57:57.2020 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 16:38:28.3606 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qUx0nPOSuNDZ4YR3Fz2dwbvXf806xxHOuO/XBWaJuluYnZZedh1q/5p+2P9pE8g9WjjNf2nC1zI2JtLcICHHoHORrZO1TD4c6PjxIBejJDw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5143
+X-MS-Exchange-CrossTenant-UserPrincipalName: +vJDBj6Fez8BalDKEGWSs1VGFPxUmAztxUHLyYc9CCNLmo2hzxuIHI3bU+775berH/Ad34uqrPOz9kW6/vWhMIZLeJ34e378l6qWirMxqsEQ7sdnCAoRq4rWqgevGT3P
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB6623
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -176,114 +178,475 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 30-12-2026 02:23, Matthew Brost wrote:
-> On Tue, Dec 29, 2026 at 03:41:32PM +0530, Himal prasad Ghimiray wrote:
->>
->> On 29-12-2026 01:23, Matthew Brost wrote:
->>> On Mon, Dec 28, 2026 at 03:31:24PM +0530, Himal Prasad Ghimiray wrote:
->>>> XE_EXEC_QUEUE_PRIORITY_LOW maps to GUC_CLIENT_PRIORITY_NORMAL, below the
->>>> KMD_NORMAL priority of default exec queues. GuC schedules by strict
->>>> priority, so normal or high priority queues, e.g. compositors, fully
->>>> using the engines may legitimately keep a low priority job off the
->>>> engine for an unbounded time, well past the preempt timeout based
->>>> hold-off bound. Its TDR then sees the job as not started or its
->>>> timestamp stuck and escalates to a GT reset, killing healthy queues.
->>>>
->>>> As an interim workaround, keep rearming the TDR of a low priority queue
->>>> while its job makes no progress. A job that runs is still bounded by the
->>>> job timeout, and a dead GuC is still caught by the TDR of other queues
->>>> and the H2G/G2H response timeouts.
->>>>
->>>> A robust replacement requires GuC to report whether a waiting context is
->>>> legitimately blocked, tracked separately.
->>>>
->>> I thought of a another interim W/A that makes all of this work better.
->>>
->>> It can built on top your other series and we can drop this one.
->>>
->>> - Anytime job hasn't start or timestamp is wedged at a value, toggle the
->>>   scheduling on the context via a H2G.
->>>
->>> I think it responds (i.e., we a G2H), we can infer that GuC scheduling
->>> is healthy and we allow the job to keep on running without escalating to
->>> a GT reset.
->>>
->>> What do you think?
->>>
->>> Matt
->> Sounds good, I'll drop this patch. I'll keep the preemption hold-off first,
->> then on
->> each TDR toggle scheduling and rearm if GuC acks. A missing ack already ends
->> in a GT reset.
->>
-> Yes, exactly if schedule toggle doesn't respond we'd then do a GT reset
-> as likely means the GuC / HW is toast. 
+On 12/29/2026 9:07 PM, Arun R Murthy wrote:
+> The BW required by a stream can depend on more than the pixel clock and
+> the bpp: with the DP symbol based timing generator it depends also on
+> the Htotal, the output format, the DSC slice count and on whether the
+> stream is MST.
 >
->> Not sure about multi-queue though. Toggling a secondary never reaches GuC,
->> and toggling the primary kicks the whole group off the engine. A job can
->> also just be waiting on other queues inside a running group. Maybe rearm
->> while the group timestamp moves and only toggle when the group is off the
->> engine? Or use a no-op CGP_SYNC as the probe? Any preference here ?
->>
-> I'm not sure about multi-queue either. Niranjana would be the expert
-> here, but yes, I think the entire group will be removed from the
-> hardware, which isn't ideal, though I do think it's functional. If we
-> had some global timestamp (unsure if we do), we could sample it and
-> elide the toggle if it's making forward progress.
+> Add intel_dp_stream_link_required() taking these along with the
+> connector, and use it instead of intel_dp_link_required() in the mode
+> validation, the link config search, the DSC BW check, the eDP link
+> training fallback check and the DP tunnel BW computation. Pass the
+> Htotal and is_mst also to intel_dp_mode_valid_with_dsc().
 >
->> Also, does the toggle push the context to the back of GuC's runlist?
->>
-> Yes, by default, with a value of 0x1 in DW2 of H2G (see
-> MAKE_SCHED_CONTEXT_ACTION), but a value of 0x2 will put it at the front
-> of the runlist (see GUC_CTX_RUNNABLE_STATE_RUNNABLE_TRY_RUN_NEXT in the
-> GuC spec). So maybe we should use a value of 0x2 on re-enable?
+> The new function still returns the same BW as intel_dp_link_required(),
+> taking into account the symbol based timing generator is added by the
+> following patches. The only functional change is in the MST mode
+> validation, which now calculates the BW of the stream as it will be
+> computed: compressed only if the DSC check passed, uncompressed (18 bpp)
+> otherwise, instead of the compressed BW for any sink with passthrough.
 >
-> Matt
-
-Thanks, it makes sense. I'll use 0x2 on the re-enable, and handle a 0x2
-echoed back in
-SCHED_DONE just in case.
-
-For multi-queue, the group context timestamp in the primary LRC ticks
-whenever any queue of the group is on the engine. I sample that and skip the
-toggle while it's moving, so the primary only gets toggled when the group is
-off the engine. Will CC Niranjana for the multi-queue patch.
-
-
+> v8: Split from the symbol TG BW calculation patch (Chaitanya)
+> v9: Calculate the MST mode validation BW for each joiner candidate with
+>      its own DSC slice count instead of a single pipe estimate (Sashiko)
+>      Use the connector driving the stream, not the root one, for the
+>      initial DP tunnel BW of active MST streams, and get the intel_dp via
+>      intel_attached_dp() (Sashiko)
+> v10: Use the compressed BW in the MST mode validation only if the DSC check
+>       passed, and keep the FEC overhead out of the uncompressed BW (Sashiko)
 >
->> Himal
->>
->>>> Suggested-by: Matthew Brost <matthew.brost@intel.com>
->>>> Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->>>> ---
->>>>  drivers/gpu/drm/xe/xe_guc_submit.c | 5 +++++
->>>>  1 file changed, 5 insertions(+)
->>>>
->>>> diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
->>>> index 2d4134a2c4e0..13edad9ff28d 100644
->>>> --- a/drivers/gpu/drm/xe/xe_guc_submit.c
->>>> +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
->>>> @@ -1489,12 +1489,17 @@ static bool guc_submit_hint_wedged(struct xe_guc *guc)
->>>>  static bool job_held_off_by_preemption(struct xe_exec_queue *q,
->>>>  				       struct xe_sched_job *job, u32 timeout_ms)
->>>>  {
->>>> +	struct xe_exec_queue *primary = xe_exec_queue_multi_queue_primary(q);
->>>>  	ktime_t now = ktime_get();
->>>>  
->>>>  	/* A zero job timeout would rearm the TDR back to back */
->>>>  	if (!timeout_ms)
->>>>  		return false;
->>>>  
->>>> +	/* FIXME: Higher priority queues may starve a low priority one indefinitely */
->>>> +	if (READ_ONCE(primary->sched_props.priority) == XE_EXEC_QUEUE_PRIORITY_LOW)
->>>> +		return true;
->>>> +
->>>>  	/* The job had already waited timeout_ms when its TDR first fired */
->>>>  	if (!job->held_off_since)
->>>>  		job->held_off_since = ktime_sub(now, ms_to_ktime(timeout_ms));
->>>> -- 
->>>> 2.43.0
->>>>
+> Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+> ---
+>   drivers/gpu/drm/i915/display/intel_dp.c            | 75 ++++++++++++++++------
+>   drivers/gpu/drm/i915/display/intel_dp.h            | 13 +++-
+>   .../gpu/drm/i915/display/intel_dp_link_training.c  |  9 ++-
+>   drivers/gpu/drm/i915/display/intel_dp_mst.c        | 46 +++++++++----
+>   drivers/gpu/drm/i915/display/intel_dp_tunnel.c     | 39 ++++++++++-
+>   drivers/gpu/drm/i915/display/intel_dp_tunnel.h     |  4 +-
+>   6 files changed, 143 insertions(+), 43 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+> index 92e3c3c12b91b9bbd2d6f58b4f72296ea9761828..9b3e35777f9b93a8759deaa5ef018c7d26da509b 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -1482,9 +1482,11 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+>   
+>   	link_bpp_x16 = intel_dp_mode_min_link_bpp_x16(connector, mode,
+>   						      output_format);
+> -	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
+> -					   target_clock, mode->hdisplay,
+> -					   link_bpp_x16, 0);
+> +	mode_rate = intel_dp_stream_link_required(connector, false,
+> +						  max_link_clock, max_lanes,
+> +						  target_clock, mode->hdisplay,
+> +						  mode->htotal, 0, output_format,
+> +						  link_bpp_x16, 0);
+>   
+>   	/*
+>   	 * We cannot determine the required pipe‑join count before knowing whether
+> @@ -1530,9 +1532,10 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+>   				if (!drm_dp_is_uhbr_rate(max_link_clock))
+>   					bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
+>   
+> -				dsc = intel_dp_mode_valid_with_dsc(connector,
+> +				dsc = intel_dp_mode_valid_with_dsc(connector, false,
+>   								   max_link_clock, max_lanes,
+>   								   target_clock, mode->hdisplay,
+> +								   mode->htotal,
+>   								   num_joined_pipes,
+>   								   output_format, pipe_bpp,
+>   								   bw_overhead_flags);
+> @@ -1878,10 +1881,14 @@ intel_dp_compute_link_config_wide(struct intel_dp *intel_dp,
+>   					&pipe_config->hw.adjusted_mode;
+>   			int mode_rate;
+>   
+> -			mode_rate = intel_dp_link_required(link_config.rate,
+> -							   link_config.lane_count,
+> -							   clock, adjusted_mode->hdisplay,
+> -							   link_bpp_x16, 0);
+> +			mode_rate = intel_dp_stream_link_required(connector, false,
+> +								  link_config.rate,
+> +								  link_config.lane_count,
+> +								  clock,
+> +								  adjusted_mode->hdisplay,
+> +								  adjusted_mode->htotal, 0,
+> +								  pipe_config->output_format,
+> +								  link_bpp_x16, 0);
+>   
+>   			link_avail = intel_dp_max_link_data_rate(intel_dp,
+>   								 link_config.rate,
+> @@ -2074,19 +2081,25 @@ static bool intel_dp_dsc_supports_format(const struct intel_connector *connector
+>   	return drm_dp_dsc_sink_supports_format(connector->dp.dsc_dpcd, sink_dsc_format);
+>   }
+>   
+> -static bool is_bw_sufficient_for_dsc_config(struct intel_dp *intel_dp,
+> +static bool is_bw_sufficient_for_dsc_config(struct intel_connector *connector, bool is_mst,
+>   					    int link_clock, int lane_count,
+>   					    int mode_clock, int mode_hdisplay,
+> -					    int dsc_slice_count, int link_bpp_x16,
+> +					    int mode_htotal, int dsc_slice_count,
+> +					    enum intel_output_format output_format,
+> +					    int link_bpp_x16,
+>   					    unsigned long bw_overhead_flags)
+>   {
+> +	struct intel_dp *intel_dp = intel_attached_dp(connector);
+>   	int available_bw;
+>   	int required_bw;
+>   
+>   	available_bw = intel_dp_max_link_data_rate(intel_dp, link_clock, lane_count);
+> -	required_bw = intel_dp_link_required(link_clock, lane_count,
+> -					     mode_clock, mode_hdisplay,
+> -					     link_bpp_x16, bw_overhead_flags);
+> +	required_bw = intel_dp_stream_link_required(connector, is_mst,
+> +						    link_clock, lane_count,
+> +						    mode_clock, mode_hdisplay,
+> +						    mode_htotal, dsc_slice_count,
+> +						    output_format, link_bpp_x16,
+> +						    bw_overhead_flags);
+>   
+>   	return available_bw >= required_bw;
+>   }
+> @@ -2138,12 +2151,14 @@ static int dsc_compute_link_config(struct intel_atomic_state *state,
+>   			int line_slice_count =
+>   				intel_dsc_line_slice_count(&pipe_config->dsc.slice_config);
+>   
+> -			if (!is_bw_sufficient_for_dsc_config(intel_dp,
+> +			if (!is_bw_sufficient_for_dsc_config(connector, false,
+>   							     link_config.rate,
+>   							     link_config.lane_count,
+>   							     adjusted_mode->crtc_clock,
+>   							     adjusted_mode->hdisplay,
+> +							     adjusted_mode->htotal,
+>   							     line_slice_count,
+> +							     pipe_config->output_format,
+>   							     dsc_bpp_x16,
+>   							     bw_overhead_flags))
+>   				continue;
+> @@ -2670,14 +2685,13 @@ static int compute_max_compressed_bpp_x16(struct intel_connector *connector,
+>   	return max_link_bpp_x16;
+>   }
+>   
+> -bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
+> +bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector, bool is_mst,
+>   				  int link_clock, int lane_count,
+> -				  int mode_clock, int mode_hdisplay,
+> +				  int mode_clock, int mode_hdisplay, int mode_htotal,
+>   				  int num_joined_pipes,
+>   				  enum intel_output_format output_format,
+>   				  int pipe_bpp, unsigned long bw_overhead_flags)
+>   {
+> -	struct intel_dp *intel_dp = intel_attached_dp(connector);
+>   	int min_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
+>   								  output_format);
+>   	int max_bpp_x16 = compute_max_compressed_bpp_x16(connector,
+> @@ -2696,10 +2710,11 @@ bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
+>   	if (dsc_slice_count == 0)
+>   		return false;
+>   
+> -	return is_bw_sufficient_for_dsc_config(intel_dp,
+> +	return is_bw_sufficient_for_dsc_config(connector, is_mst,
+>   					       link_clock, lane_count,
+>   					       mode_clock, mode_hdisplay,
+> -					       dsc_slice_count, min_bpp_x16,
+> +					       mode_htotal, dsc_slice_count,
+> +					       output_format, min_bpp_x16,
+>   					       bw_overhead_flags);
+>   }
+>   
+> @@ -2988,7 +3003,8 @@ intel_dp_compute_config_limits(struct intel_atomic_state *state,
+>   						       limits);
+>   }
+>   
+> -int intel_dp_config_required_rate(const struct intel_crtc_state *crtc_state)
+> +int intel_dp_config_required_rate(struct intel_connector *connector,
+> +				  const struct intel_crtc_state *crtc_state)
+>   {
+>   	const struct drm_display_mode *adjusted_mode =
+>   		&crtc_state->hw.adjusted_mode;
+> @@ -3106,7 +3122,7 @@ intel_dp_compute_link_for_joined_pipes(struct intel_atomic_state *state,
+>   		    pipe_config->pipe_bpp,
+>   		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
+>   		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
+> -		    intel_dp_config_required_rate(pipe_config),
+> +		    intel_dp_config_required_rate(connector, pipe_config),
+>   		    intel_dp_max_link_data_rate(intel_dp,
+>   						pipe_config->port_clock,
+>   						pipe_config->lane_count));
+> @@ -3770,6 +3786,23 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
+>   	crtc_state->min_hblank = min_hblank;
+>   }
+>   
+> +/*
+> + * The required data bandwidth of a stream. The timings, the output format and
+> + * the DSC slice count are needed for taking the symbol based timing generator
+> + * into account.
+> + */
+> +int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+> +				  int link_clock, int lane_count,
+> +				  int mode_clock, int mode_hdisplay, int mode_htotal,
+> +				  int dsc_slice_count,
+> +				  enum intel_output_format output_format,
+> +				  int link_bpp_x16, unsigned long bw_overhead_flags)
+> +{
+> +	return intel_dp_link_required(link_clock, lane_count,
+> +				      mode_clock, mode_hdisplay,
+> +				      link_bpp_x16, bw_overhead_flags);
+> +}
+> +
+>   int
+>   intel_dp_compute_config(struct intel_atomic_state *state,
+>   			struct intel_encoder *encoder,
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
+> index 20b4217460a18cc42894aba580154643cc3f7f3b..b244134ec4e401faf533ee3b07fafff495a44ed5 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.h
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.h
+> @@ -108,7 +108,8 @@ void intel_dp_mst_suspend(struct intel_display *display);
+>   void intel_dp_mst_resume(struct intel_display *display);
+>   int intel_dp_rate_limit_len(const int *rates, int len, int max_rate);
+>   int intel_dp_max_source_lane_count(struct intel_digital_port *dig_port);
+> -int intel_dp_config_required_rate(const struct intel_crtc_state *crtc_state);
+> +int intel_dp_config_required_rate(struct intel_connector *connector,
+> +				  const struct intel_crtc_state *crtc_state);
+>   int intel_dp_rate_select(struct intel_dp *intel_dp, int rate);
+>   int intel_dp_rate_index(const int *rates, int len, int rate);
+>   void intel_dp_update_sink_caps(struct intel_dp *intel_dp);
+> @@ -150,9 +151,9 @@ int intel_dp_compute_min_compressed_bpp_x16(struct intel_connector *connector,
+>   bool intel_dp_get_connector_max_link_config(struct intel_connector *connector,
+>   					    const struct link_config_limits *limits,
+>   					    struct intel_dp_link_config *max_link_config);
+> -bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
+> +bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector, bool is_mst,
+>   				  int link_clock, int lane_count,
+> -				  int mode_clock, int mode_hdisplay,
+> +				  int mode_clock, int mode_hdisplay, int mode_htotal,
+>   				  int num_joined_pipes,
+>   				  enum intel_output_format output_format,
+>   				  int pipe_bpp, unsigned long bw_overhead_flags);
+> @@ -217,6 +218,12 @@ int intel_dp_dsc_max_src_input_bpc(struct intel_display *display);
+>   int intel_dp_dsc_min_src_input_bpc(void);
+>   int intel_dp_dsc_min_src_compressed_bpp(void);
+>   void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state);
+> +int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+> +				  int link_clock, int lane_count,
+> +				  int mode_clock, int mode_hdisplay, int mode_htotal,
+> +				  int dsc_slice_count,
+> +				  enum intel_output_format output_format,
+> +				  int link_bpp_x16, unsigned long bw_overhead_flags);
+>   
+>   int intel_dp_dsc_bpp_step_x16(const struct intel_connector *connector);
+>   void intel_dp_dpcd_set_probe(struct intel_dp *intel_dp, bool force_on_external);
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> index 094aeec4328f0eb118793935b598cda7df18840c..e4a4a9d4b958bacd3fbc6003c72b4460ae555ca4 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> @@ -1849,9 +1849,12 @@ static bool intel_dp_can_link_train_fallback_for_edp(struct intel_dp *intel_dp,
+>   		intel_panel_preferred_fixed_mode(intel_dp->attached_connector);
+>   	int mode_rate, max_rate;
+>   
+> -	mode_rate = intel_dp_link_required(link_rate, lane_count,
+> -					   fixed_mode->clock, fixed_mode->hdisplay,
+> -					   fxp_q4_from_int(18), 0);
+> +	mode_rate = intel_dp_stream_link_required(intel_dp->attached_connector, false,
+> +						  link_rate, lane_count,
+> +						  fixed_mode->clock, fixed_mode->hdisplay,
+> +						  fixed_mode->htotal, 0,
+> +						  INTEL_OUTPUT_FORMAT_RGB,
+> +						  fxp_q4_from_int(18), 0);
+>   	max_rate = intel_dp_max_link_data_rate(intel_dp, link_rate, lane_count);
+>   	if (mode_rate > max_rate)
+>   		return false;
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> index d9e2de24907e3f5aa208716466f90139f075a315..3ad105799684a9a6bd647bf305c9839c5d034933 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> @@ -1531,6 +1531,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   	int min_link_bpp_x16 = fxp_q4_from_int(18);
+>   	struct intel_dp_link_config max_bw_config;
+>   	static bool supports_dsc;
+> +	bool min_link_bpp_is_compressed;
+>   	int ret;
+>   	bool dsc = false;
+>   	int target_clock = mode->clock;
+> @@ -1558,7 +1559,8 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   	supports_dsc = intel_dp_has_dsc(connector) &&
+>   		       drm_dp_sink_supports_fec(connector->dp.fec_capability);
+>   
+> -	if (supports_dsc && connector->mst.port->passthrough_aux)
+> +	min_link_bpp_is_compressed = supports_dsc && connector->mst.port->passthrough_aux;
+> +	if (min_link_bpp_is_compressed)
+>   		min_link_bpp_x16 = intel_dp_compute_min_compressed_bpp_x16(connector,
+>   									   INTEL_OUTPUT_FORMAT_RGB);
+>   
+> @@ -1568,10 +1570,6 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   
+>   	max_rate = intel_dp_max_link_data_rate(intel_dp,
+>   					       max_link_clock, max_lanes);
+> -	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
+> -					   mode->clock, mode->hdisplay,
+> -					   min_link_bpp_x16,
+> -					   bw_overhead_flags);
+>   
+>   	if (!intel_dp_can_support_m_n(display, NULL, mode->clock, max_link_clock)) {
+>   		*status = MODE_CLOCK_HIGH;
+> @@ -1601,8 +1599,7 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   	if (ret)
+>   		return ret;
+>   
+> -	if (mode_rate > max_rate ||
+> -	    drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
+> +	if (drm_dp_calc_pbn_mode(mode->clock, min_link_bpp_x16) > port->full_pbn) {
+>   		*status = MODE_CLOCK_HIGH;
+>   		return 0;
+>   	}
+> @@ -1610,6 +1607,8 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   	*status = MODE_CLOCK_HIGH;
+>   	for_each_joiner_candidate(connector, mode, num_joined_pipes) {
+>   		int dsc_slice_count = 0;
+> +		int rate_slice_count, rate_bpp_x16;
+> +		unsigned long dsc_bw_overhead_flags;
+>   
+>   		if (supports_dsc) {
+>   			/*
+> @@ -1623,15 +1622,18 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   								       mode->hdisplay,
+>   								       num_joined_pipes);
+>   
+> +			/* FEC is used only for the compressed streams */
+> +			dsc_bw_overhead_flags = bw_overhead_flags;
+>   			if (!drm_dp_is_uhbr_rate(max_link_clock))
+> -				bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
+> +				dsc_bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
+>   
+> -			dsc = intel_dp_mode_valid_with_dsc(connector,
+> +			dsc = intel_dp_mode_valid_with_dsc(connector, true,
+>   							   max_link_clock, max_lanes,
+>   							   target_clock, mode->hdisplay,
+> +							   mode->htotal,
+>   							   num_joined_pipes,
+>   							   INTEL_OUTPUT_FORMAT_RGB, pipe_bpp,
+> -							   bw_overhead_flags);
+> +							   dsc_bw_overhead_flags);
+>   		}
+>   
+>   		if (intel_dp_joiner_needs_dsc(display, num_joined_pipes) && !dsc) {
+> @@ -1639,7 +1641,29 @@ mst_connector_mode_valid_ctx(struct drm_connector *_connector,
+>   			continue;
+>   		}
+>   
+> -		if (mode_rate > max_rate && !dsc) {
+> +		/*
+> +		 * The compressed stream's slice count depends on the joiner
+> +		 * candidate, so calculate the required BW for each of them.
+> +		 * If the stream can't be compressed (no usable slice count or
+> +		 * it doesn't fit with DSC) it is uncompressed, check that then.
+> +		 */
+> +		if (min_link_bpp_is_compressed && dsc) {
+> +			rate_slice_count = dsc_slice_count;
+> +			rate_bpp_x16 = min_link_bpp_x16;
+> +		} else {
+> +			rate_slice_count = 0;
+> +			rate_bpp_x16 = fxp_q4_from_int(18);
+> +		}
+
+This change doesn't seem to depend on the new function, so I think it
+would be better as a separate fix before this patch, using
+intel_dp_link_required(). That keeps this patch limited to passing the
+stream timings, and the fix can be backported on its own.
+
+> +
+> +		mode_rate = intel_dp_stream_link_required(connector, true,
+> +							  max_link_clock, max_lanes,
+> +							  mode->clock, mode->hdisplay,
+> +							  mode->htotal,
+> +							  rate_slice_count,
+> +							  INTEL_OUTPUT_FORMAT_RGB,
+> +							  rate_bpp_x16,
+> +							  bw_overhead_flags);
+> +		if (mode_rate < 0 || mode_rate > max_rate) {
+>   			*status = MODE_CLOCK_HIGH;
+>   			continue;
+>   		}
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_tunnel.c b/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
+> index 2199396345646a0c2cd7c8ec7ed07a38688ec94e..48a79766580d4200fc07e6a47831b319d80560ad 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_tunnel.c
+> @@ -135,6 +135,39 @@ static int update_tunnel_state(struct intel_dp *intel_dp)
+>   	return has_tunnel_bw_changed(intel_dp, old_bw) ? 1 : 0;
+>   }
+>   
+> +/*
+> + * Get the BW required by an already active stream. The stream may be an MST
+> + * one, in which case the BW depends on the MST connector driving the stream,
+> + * not the root connector of @intel_dp.
+> + */
+> +static int get_initial_stream_bw(struct intel_dp *intel_dp,
+> +				 const struct intel_crtc_state *crtc_state)
+> +{
+> +	struct intel_display *display = to_intel_display(intel_dp);
+> +	struct drm_connector_list_iter connector_list_iter;
+> +	struct intel_connector *connector;
+> +	int stream_bw = -ENOENT;
+> +
+> +	drm_connector_list_iter_begin(display->drm, &connector_list_iter);
+> +	for_each_intel_connector_iter(connector, &connector_list_iter) {
+> +		if (!(crtc_state->uapi.connector_mask & drm_connector_mask(&connector->base)))
+> +			continue;
+> +
+> +		if (intel_attached_dp(connector) != intel_dp)
+> +			continue;
+> +
+> +		stream_bw = intel_dp_config_required_rate(connector, crtc_state);
+> +		break;
+> +	}
+> +	drm_connector_list_iter_end(&connector_list_iter);
+> +
+> +	if (stream_bw < 0)
+> +		stream_bw = intel_dp_config_required_rate(intel_dp->attached_connector,
+> +							  crtc_state);
+> +
+> +	return stream_bw;
+> +}
+> +
+>   /*
+>    * Allocate the BW for a tunnel on a DP connector/port if the connector/port
+>    * was already active when detecting the tunnel. The allocated BW must be
+> @@ -153,7 +186,7 @@ static int allocate_initial_tunnel_bw_for_pipes(struct intel_dp *intel_dp, u8 pi
+>   	for_each_intel_crtc_in_pipe_mask(display, crtc, pipe_mask) {
+>   		const struct intel_crtc_state *crtc_state =
+>   			to_intel_crtc_state(crtc->base.state);
+> -		int stream_bw = intel_dp_config_required_rate(crtc_state);
+> +		int stream_bw = get_initial_stream_bw(intel_dp, crtc_state);
+>   
+>   		tunnel_bw += stream_bw;
+>   
+> @@ -642,13 +675,13 @@ int intel_dp_tunnel_atomic_check_state(struct intel_atomic_state *state,
+>    */
+>   int intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
+>   					     struct intel_dp *intel_dp,
+> -					     const struct intel_connector *connector,
+> +					     struct intel_connector *connector,
+>   					     struct intel_crtc_state *crtc_state)
+>   {
+>   	struct intel_display *display = to_intel_display(state);
+>   	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
+>   	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
+> -	int required_rate = intel_dp_config_required_rate(crtc_state);
+> +	int required_rate = intel_dp_config_required_rate(connector, crtc_state);
+>   	int ret;
+>   
+>   	if (!intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_tunnel.h b/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
+> index 13fc8fbb6e30646c6fdc54c5a714a4799ac2683b..f687457e17e68d52518820b726bb2842da54a162 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_tunnel.h
+> @@ -39,7 +39,7 @@ intel_dp_tunnel_atomic_cleanup_inherited_state(struct intel_atomic_state *state)
+>   
+>   int intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
+>   					     struct intel_dp *intel_dp,
+> -					     const struct intel_connector *connector,
+> +					     struct intel_connector *connector,
+>   					     struct intel_crtc_state *crtc_state);
+>   int intel_dp_tunnel_atomic_clear_stream_bw(struct intel_atomic_state *state,
+>   					   struct intel_crtc_state *crtc_state);
+> @@ -92,7 +92,7 @@ intel_dp_tunnel_atomic_cleanup_inherited_state(struct intel_atomic_state *state)
+>   static inline int
+>   intel_dp_tunnel_atomic_compute_stream_bw(struct intel_atomic_state *state,
+>   					 struct intel_dp *intel_dp,
+> -					 const struct intel_connector *connector,
+> +					 struct intel_connector *connector,
+>   					 struct intel_crtc_state *crtc_state)
+>   {
+>   	return 0;
+>
 
