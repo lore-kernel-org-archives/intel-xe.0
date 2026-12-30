@@ -2,28 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D774606A31F
-	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 11:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3B5606A31F
+	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 11:53:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WV1CxH/G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 424FE10E430;
-	Wed, 30 Dec 2026 11:04:36 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B3ACC10E430;
- Wed, 30 Dec 2026 11:04:34 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5726867162642269356=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1607910E07C;
+	Wed, 30 Dec 2026 11:53:39 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C86C10E07C
+ for <intel-xe@lists.freedesktop.org>; Wed, 30 Dec 2026 11:53:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798631613; x=1830167613;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=PiHjbW0Jifjvi6yqnpjSukS6tg56earxkbS/8mMD48M=;
+ b=WV1CxH/GQr7SYz7JikkPS0nEf8x2Z+zslvk1pw8kI22c86kzzLLHCAgn
+ vIDZpcUecfgq6mrT7tJRs1nAtXRS83tFm1KAymjDHHdbscsyGBr0vcvE0
+ rWQ9d3K+gMMa0olZxFvLY/Zzntwldhl6qPiVsgewwhUr/OXZGT7lIFj7X
+ SF5YSG73RckkoGrJeC7IaEOfcVjKaBgHEHOg5o0N+2Mdlk4pWSn562ghZ
+ W/qzdFdPD1KLihambhsqDVYR/L128maYF1x0ewqwCvYQZ1UB4f4PKwIK4
+ c6RaVCgLWjgqQmGejw/4vxxsWOBj9OUKasydw//8WlS8322/8JxjKQ9Po w==;
+X-CSE-ConnectionGUID: Yz5JB14HQu+9IVW/sYBFXw==
+X-CSE-MsgGUID: M27gA20oSEaIkC7/UDQh5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7472601"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7472601"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 03:53:33 -0800
+X-CSE-ConnectionGUID: JpvQlXq9S5+Nxu3c1ZITDQ==
+X-CSE-MsgGUID: nh8uT2FpR/SjGjYCMffaTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20591872"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 03:53:32 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 30 Dec 2026 03:53:31 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 03:53:31 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.56) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 30 Dec 2026 03:53:31 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qq1arfuSV8OamZJVX1/D7H6QHk7XtYY1SsJFVQYpRFPLN1I9Nij9lVVRdh+KhxG1IX+CXkPom+jaFcxVayV4mamP4uC3/tq+6qNLNvtJsJaRS6D+lL/Q5EsBJFtisPaH58XTaIdqRGW7FBiRymDYAFz5BrCdHgfqcIsGL2mB0IoYeWOZ/FlKgWgupvt98/Hc5biDQdy8gbD0tBlgsPeVEs61t6YKanTeZRf6oaeUnoGXUxcipvGU+nqS5DjrdloWmKE+mVWVEYpEZoHja9gi+yWx6bKdxKm6pKz+Yb1kxhm8gAyUxyXyds0XOPmQ1ba7ypL7CP2mKaWFCKf1WMlfDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PiHjbW0Jifjvi6yqnpjSukS6tg56earxkbS/8mMD48M=;
+ b=rP6/+lF2xbXvKrFespz/H/5MJSWfQVMry5JFIDD7u1Q1ZWwdqzO8ZGmS5GM7OxQt+RPGcXItWN7b2jzkd1YZT3JepRaYnAtbP4d3mi9HXN/Ik976xbZa/zSjyT7mN6yFHLJNXD3ifu0GsIiNgm4umU7M4T3YEOIOJu5ZSwutKT7u1/vW4cTVQt+pnOQwjrDCi+2S5oGFZU9LzGo9uzcpGnH58X8hKwxTWVskURzJzTTM+l56Md2EpgYY9DhlwYNo/r3NiBpt91c36EIm/jNYkmV1blfS/Mo8NDTO+ChPNBRslRjxYzPmy6R86qnHjAaKGhEB8a7B1PaaqZ526ecHFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by MW4PR11MB6715.namprd11.prod.outlook.com
+ (2603:10b6:303:20e::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Wed, 30 Dec
+ 2026 11:53:28 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%4]) with mapi id 15.21.0779.008; Wed, 30 Dec 2026
+ 11:53:28 +0000
+Message-ID: <73bf0719-7651-4fa1-929a-868a2ec258c4@intel.com>
+Date: Wed, 30 Dec 2026 17:23:19 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/2] drm/xe/hwmon: Expose platform VR and composite
+ temperature
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261230102313.1730533-1-karthik.poosa@intel.com>
+ <20261230102313.1730533-2-karthik.poosa@intel.com>
+ <sashiko-outbox-292694@kernel.org>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <sashiko-outbox-292694@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0138.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d5::10) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/hwmon=3A_Expose_addi?=
- =?utf-8?q?tional_CRI_telemetry_=28rev6=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Karthik Poosa" <karthik.poosa@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Date: Wed, 30 Dec 2026 11:04:34 -0000
-Message-ID: <179862867473.73167.16848184977239807302@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261230102313.1730533-1-karthik.poosa@intel.com>
-In-Reply-To: <20261230102313.1730533-1-karthik.poosa@intel.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|MW4PR11MB6715:EE_
+X-MS-Office365-Filtering-Correlation-Id: 64f6491c-68a7-4edb-b734-08df666b8448
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|261223233116899003|366016|376014|23010399003|1800799024|22082099003|18002099003|10067099003|261026121527099003|261021121427099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|6133799003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: kK9YG6FIZr6MrnUTUY+DmIENozS/b1FHtnyiPumKGLozaplXkwo5gdWLsJWCnQikdBXCZfzZvBoIDsfQRlfDvkoGRGNJECRpehA8ZAHYXEyPvX2qI9aSQVX26eAhazCnDKO4vAoxY1PGeCR7+259yHK61ByZNKI5Bw34PJxv06Wzbfx0M+EJFt1xCv0q3p7sQNzlGQYznAj2cGmJbw3zu4fqzWiXvcpjCzxJewSN+1Dvsizqf6rc1DzH7Q2fJbjURKTArQzJz5m4Vc8UBDhw0tQm8Qc4GG8EWGD6LYk5tnloyvaQ5eTxhL6p+9SJf++cYV16dpbHfb33hvzR2e8t+SCbGwAaayME08nYxC0s0yWkqpZAqP126Xk/Hs7+rn6186HIhE6aEWpGVZsWOI2B86Qdi5AWSXU15EnkDYlClYYK7+ni/x/+Zjb2O1VoMEaSlBKz0b4eBKVbx31CBTAl1/HJQPxXZS8wDpwCQTJG9+IOOqnkpxIJ15rr+p63Sr0PKpB51WfOo4MBkrP0unGhkz/JzMpiNqFGLnOz9sVaJnfUQnN+SysI49Dg3DTb8KefKZZHfuE8/kJI62nQKlzTpg1Fm+e3r2zt3yGK0DoKap/8Q5k2IueydIV+RtecGs8oytM9/hmtHk577Ihw47Dkaqfr1bOmTSwnfR2A/bsm2xo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:FT1PR11MB960200.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(261223233116899003)(366016)(376014)(23010399003)(1800799024)(22082099003)(18002099003)(10067099003)(261026121527099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(4143699003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bHpaZ3JwYjVQeU9sU2R4Nk9VUjNyUUsyQnB6b0gzWktKSGlheTNQeHArUlVJ?=
+ =?utf-8?B?YnJXTENBeVQ2dnU4QVhFMWpzTTE2ZTZPY1VrSktyMjJKZVo2QkF1NVBMcGky?=
+ =?utf-8?B?VzROZ3hvSlNUdlBLR1V2aVljdGhOWnQ5U1NnRkpXYkwzcHdEaEFSbW43REY3?=
+ =?utf-8?B?aDJxMVFLSit0N2hLbWtjbUlvQWpvMGJ5ZGt6NnNwWmRZRVlmSm5jd0ZESzZC?=
+ =?utf-8?B?ajVDM2xJd0FIdEpacVlxOE14UksyM3NsWjhDQUllay96N1NpMWlkUU5VZXhv?=
+ =?utf-8?B?V3lINXpwQmJjeENYcThScEVERk1Ga0FKTFl0dmloZ2FreDdKTHZWQTZjcHJI?=
+ =?utf-8?B?UEVlaXFjSkUwbXpqS3pzVUc2dmRVK1UwdjVvVDhOcFZOUEhMOVFiZlFmR01P?=
+ =?utf-8?B?c2xPMzA5dVJMbDV6RFR3eHdPcmNLdHVwdXpEUXQ4azlxNXlrdEk4NGY3SEFa?=
+ =?utf-8?B?eGNjdEt1UUtpdnFZcjdLVEVadEg2N2ZWY1orWWs1R1YzMnN1YnRPQTlkdENk?=
+ =?utf-8?B?ckVrdDJQNTFLTXBINzhheUhhRnBTTFJvM1VaaXNoM0o2YTZjeFh5UGR6aHJX?=
+ =?utf-8?B?SloyYTMxa2RyVGp5TDdLUHNLaTQrdktJb05EL2RkVUlRT0pzeUIwYWFJdXhy?=
+ =?utf-8?B?d0hKMHUxOGE5M2k0NGVZaktBSDZ0T0FOckl6UU5Pck9aaEd0ZXJzMjEwbUl3?=
+ =?utf-8?B?ODREZHJneTdBZCtTamNXeFlvb3VIWklqbVJPR241OWZBYmJUZk1GcFhwS2Y4?=
+ =?utf-8?B?RHZvZThKZ1FqNDQxTnphbUVCazRCVHk4aTBCNjJRc05LTDAyb2I5VnBQcmNK?=
+ =?utf-8?B?a1ZRT3lCRGVBTG1rK2RXU1VNTXZkelZoZUZhQTltODkrcTU5cFB3U2FvUE1o?=
+ =?utf-8?B?MDlnR1FCMElCbHRpOGhxSEpTRWdyS3R1SnkvWnlyVDh2Z3dDZ2FrQlVlMnFZ?=
+ =?utf-8?B?MHlybUNlOG4xc3M4UHFHREhUZjQycG1JR0FYd0xSNnN4N2cvSTJYWGl6UXMy?=
+ =?utf-8?B?WlBuOUhIdUE5aWc4Q3kxbFZ6NzlNZnc3bVQ0SjN4YnZ3eWVPdDM0RjBNWWVT?=
+ =?utf-8?B?MVdJaXZOelNEQ09PdUtiLzJnaU81TUNpZUpibW5qeFc4aTNpQlZEY1UrS2Rt?=
+ =?utf-8?B?VWh3YjR3enVERnViRm9wSnNrMDA2MEVqcGdSQlJncm1PS003Y0hsbDVLN2NT?=
+ =?utf-8?B?S2d0MytndjUxZVhTMTMwbHNuaWU4WVZHUktmSlpWREdWb0hYc2xYUk05am8v?=
+ =?utf-8?B?UU9ycWk1cWVOVGJMbFZuOEVzWTh6MTMrZWpldjU4Q3pWUzJURmVsSDlXeE9E?=
+ =?utf-8?B?SDRweTZqL0t1UG9LaDB1MFZ0a01UQXhyMWNSUmZBbit0N2ZITElWakFEYWo4?=
+ =?utf-8?B?MXh4L3JJQkFqN1VxaDQydTVUWmNNZk5OUUJiWE1DaHFaYWhvbUJLRU1RcGg5?=
+ =?utf-8?B?TmdYSTRTUTVEWXk2eFY5dnB4UE1QeTJPNWE0QnZaaFBMRHNyV3FETWlsUkdO?=
+ =?utf-8?B?eW03ajQzWVVaWWR2QUVlYzc2WmlxZHFrN0FjVkdUakRmRStDOHNMODQvSWFl?=
+ =?utf-8?B?U1BGeG5oNHZHa1pqS2QrSWxGRnZkczFuWXVHVElwdEY3Tng0U0ZpQUlzNTN6?=
+ =?utf-8?B?dlMzNnpKQVhwZHFvWXg3SURac1JSOUVDMDJqamI3VkErYlBtd3dzVmZYVWwy?=
+ =?utf-8?B?dDNFSmRXelpkSEpVL0pPbXdBZU9vZEc2MHFkSWxUYXZFMlU0YVRXOHFzbTkv?=
+ =?utf-8?B?dXRNT3VMcTRHaXNYZi9ZQ3hFQWhhaDRTUEZhL09kZysxRHVEWWo4c3I2ZUtk?=
+ =?utf-8?B?MlNRdWRrSCtIUnNrUlFoSUdKdTNnOFR5RzAwS2FKaklIT09HUlI5b3ZkcFhr?=
+ =?utf-8?B?eWtUeVU4WVZ4Y2RGRy93emR4VGQweFNvRzBaai9HZk1TSTFZOFVpeS9yaFYr?=
+ =?utf-8?B?SFV2Mk9RWjM2K0NwYnpkSldmTmxOVGN5emlCY0poYVpVUm1aMW54SVg2eGRy?=
+ =?utf-8?B?TlZFVkFwa1BVY3JsUEg2RzJxYXJlbzRQeTJsL1FObjNBdGQwazVJZ2dFM2JU?=
+ =?utf-8?B?bWF5bUtrQzFlUFBUbE1hblpDYXpaMlpqMU52dTdiNFUvRDV5Vm8wOERUQmk1?=
+ =?utf-8?B?QWtSSDJ0YloxeUpQYlZCaE1XeHYyUkpJTTZKWEdNeThteTFJNER2dmJrakVF?=
+ =?utf-8?B?NXhGK1pyV2hIRUdjcnJ6Ny9naDZyREhLV2dUdWlPZHd4NVZHYllTUFpvVUF2?=
+ =?utf-8?B?aXI1bWZJWTlMTDFGQTFTY2owVTJpdElJN0dHYUhuNU1Ed0hLdVdkcVdHMVo0?=
+ =?utf-8?B?U0NsbjNObDZaVENFK042ak85RGRkeTlnWVkvamgxY3ZwQ0RhaE04Ukd0WG5R?=
+ =?utf-8?Q?NKpZyoWe1F4Qce+I=3D?=
+X-Exchange-RoutingPolicyChecked: IfWwyHOE/dvnBtgr/XV2T3mQ4/Yj2NZeHEV+500fIC4t4XOOQjVHDiM8gVR0W3o/HAEL1sBkDtpFCuvPemKfq0YRB1H45ku8yJztrugr/Yxe3A4C9WEMxXN809wAsvnRZMiaaEtqtqQY+Qw2ZbET2Q2Tf223gAFJRjjfwYAhI6aShFYm0tyHIw5grUWxEHnH/GoaVNufjJ8jfbvsU/kALFPVL8H1TWVCDCJh8lcN06GJhAN33lj7922WZtqEbWHsCv0EMaTZ3tm2FQakUjl80ehWt0ThBH3Ua0tiMi+iMLMVOXVkImnrxR09zb4SjZIHJjR8k5f5k71uLUPmBUtm9g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 64f6491c-68a7-4edb-b734-08df666b8448
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 11:53:27.9907 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hjFDZVw+cRUrOEN6G7C9XCdfTJ7kftlw1GIaLVy0XWAM2xh6ktqBneZ3N8LoQu5t8fGUayZAsYM9YiO08Fq8+Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6715
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -33,110 +164,89 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5726867162642269356==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
 
-== Series Details ==
+On 30-12-2026 15:59, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/xe/hwmon: get_pmt_temp() duplicates synchronous sysctrl FW
+>    readiness IPC
+> --
+>
+> commit 9e3b45c77989345888f9e83ce8be3c3a22964354
+> Author: Karthik Poosa <karthik.poosa@intel.com>
+>
+> drm/xe/hwmon: Expose platform VR and composite temperature
+>
+> This patch exposes platform voltage regulator (VR 0-3) and composite
+> temperatures on Crescent Island via PMT telemetry as temp86_input through
+> temp90_input with corresponding labels.
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+>> index 30b2cbe9ec7a8..07c9fd7e5e7b6 100644
+>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> [ ... ]
+>
+>> @@ -410,6 +416,14 @@ struct xe_hwmon {
+>>   	const struct attribute_group *groups[3];
+>>   };
+>>   
+>> +static int xe_hwmon_pmt_check_fw(struct xe_hwmon *hwmon)
+>> +{
+>> +	if (hwmon->xe->info.platform == XE_CRESCENTISLAND &&
+>> +	    !xe_sysctrl_is_oobmsm_fw_ready(hwmon->xe))
+>> +		return -ENODATA;
+>> +	return 0;
+>> +}
+> [ ... ]
+>
+>> @@ -1171,6 +1188,61 @@ static u8 xe_hwmon_pcie_temp_index(const struct xe_hwmon *hwmon)
+>>   	return TEMP_INDEX_PCIE;
+>>   }
+>>   
+>> +/* Platform VR temperature from PMT in IEEE 754 format. */
+>> +static int get_pmt_temp(struct xe_hwmon *hwmon, int channel, long *val)
+>> +{
+>> +	enum xe_pmt_sample sample;
+>> +	u64 pmt_val;
+>> +	long temperature;
+>> +	int ret;
+>> +
+>> +	if (IS_SRIOV_VF(hwmon->xe) || hwmon->xe->info.platform != XE_CRESCENTISLAND)
+>> +		return -EOPNOTSUPP;
+>> +
+>> +	ret = xe_hwmon_pmt_check_fw(hwmon);
+>> +	if (ret)
+>> +		return ret;
+> [ ... ]
+>
+>> +	ret = xe_pmt_read_sample(hwmon->xe, sample, &pmt_val);
+> [Severity: Low]
+> Does calling xe_hwmon_pmt_check_fw() here duplicate the firmware readiness
+> IPC that xe_pmt_read_sample() already performs?
+>
+> xe_pmt_read_sample() already calls xe_pmt_telem_read() -> wait_for_fw() ->
+> xe_sysctrl_is_oobmsm_fw_ready() on every Crescent Island read (and
+> xe_pmt_get_telem_guid() -> wait_for_fw() before the GUID is cached).
+>
+> Each xe_sysctrl_is_oobmsm_fw_ready() call sends a synchronous sysctrl
+> mailbox command under the device-wide sc->cmd_lock mutex in
+> xe_sysctrl_send_command(), doubling steady-state mailbox round-trips and
+> sc->cmd_lock contention on every temp86_input through temp90_input read.
 
-Series: drm/xe/hwmon: Expose additional CRI telemetry (rev6)
-URL   : https://patchwork.freedesktop.org/series/181556/
-State : success
+This is intentional. We need to avoid entering PMT/wait_for_fw() before 
+oCode is ready, because wait_for_fw() is a blocking call which can wait 
+up to 20 seconds when firmware is not loaded.
 
-== Summary ==
+Returning -ENODATA immediately through the hwmon precheck prevents sysfs 
+reads from causing that stall.
 
-CI Bug Log - changes from xe-6457-90841c6bc9b0260eee0219c45bf3aa69cad15209_BAT -> xe-pw-181556v6_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (15 -> 14)
-------------------------------
-
-  Missing    (1): bat-wcl-2 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: xe-6457-90841c6bc9b0260eee0219c45bf3aa69cad15209 -> xe-pw-181556v6
-
-  IGT_9266: 9266
-  xe-6457-90841c6bc9b0260eee0219c45bf3aa69cad15209: 90841c6bc9b0260eee0219c45bf3aa69cad15209
-  xe-pw-181556v6: 181556v6
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181556v6/index.html
-
---===============5726867162642269356==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/hwmon: Expose additional CRI telemetry (rev6)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181556/">https://patchwork.freedesktop.org/series/181556/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181556v6/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-181556v6/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from xe-6457-90841c6bc9b0260eee0219c45bf3aa69cad15209_BAT -&gt; xe-pw-181556v6_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 14)</h2>
-<p>Missing    (1): bat-wcl-2 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: xe-6457-90841c6bc9b0260eee0219c45bf3aa69cad15209 -&gt; xe-pw-181556v6</li>
-</ul>
-<p>IGT_9266: 9266<br />
-  xe-6457-90841c6bc9b0260eee0219c45bf3aa69cad15209: 90841c6bc9b0260eee0219c45bf3aa69cad15209<br />
-  xe-pw-181556v6: 181556v6</p>
-
-</body>
-</html>
-
---===============5726867162642269356==--
