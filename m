@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 462D2606A31F
-	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 09:11:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC563606A684
+	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 09:19:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ab6UnhRf
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cO72MYDD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0272F10E0BC;
-	Wed, 30 Dec 2026 09:11:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 14CBF10E44F
- for <intel-xe@lists.freedesktop.org>; Wed, 30 Dec 2026 09:11:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A6C2510E139;
+	Wed, 30 Dec 2026 09:19:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E4DDE10E139
+ for <intel-xe@lists.freedesktop.org>; Wed, 30 Dec 2026 09:19:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798621883; x=1830157883;
+ t=1798622363; x=1830158363;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=lV4XDQLQ4q7YvdFClgu/7X+fKffNywWCkeo0OwnZaQg=;
- b=Ab6UnhRfA2XKfwXqTuTyrEn1y4/hSSJ6mSaJkTlcZF1kfmnWvLCp7iDX
- 2LTyPfV878MrNy/zEu6JwIpPjba6tkM5asShOFbxQrZY4Aej06Lerjiow
- V6XO+5knlgGRfdqntbPJmjIjQYsq4pR7a2P/alJEFQs9+bfZuWvveJEM0
- yL/FPWA/dWNWsuZu6T45gHX6QpFWJmyIP0rswm1SBwuhOpJU75LYlJyuT
- MZD5xhU23oCZXn0DrHgIXqujLRoMVSlYcrF1qbl0Oe2Bn4c1ZIIs5oOA0
- LIOXyEbM6yPgUxeCyGdY8Mmvkd0LGn8wBtpD5QiVUcLZyNN4hcPWWs85C A==;
-X-CSE-ConnectionGUID: /eb1V1UpSSeTfo5VLEKL7Q==
-X-CSE-MsgGUID: 6IzuHeodRbeBJ3Cb3lXqrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7508609"
+ bh=1Sp3X26k753DQO2YcLTUREHgrzpcR8sNKJ2XDLr3X4g=;
+ b=cO72MYDDE1JP3+sGMVnOT32sPYMSvIQHTjhcYy2qq2FMEQziq4vU+ZSE
+ Lo7pkzdZxKLUdLukHPdjjrycA4b8kU5NIGLg/Ms4xXkq5fIrFGz4z6RC5
+ xxDUrSMx+aI2vWSVnGy1gXiPIuPdU5SY5dXWZyUnh/ymV2hB4X73dQqD2
+ 9oSsiY3jHu+nnB3gSbebjMazY/P1Qxh+8ktVE99I7GqtGw2RgeI7HTPby
+ ifKsPIqWFH3nyaJuZ4L+gUtiaVRrn9YWDpukPiIODf7W7JNIavn82tz5m
+ QsQoyKOMaBoqPfGEcHofBwhipzTp1B8QkwNRRfFKgQ+sPmw+rYnlFQMU5 g==;
+X-CSE-ConnectionGUID: ssdnW6+uRzC17wZWHqS0sg==
+X-CSE-MsgGUID: nzxIDBTtRcyxs0c9piSnqw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7464076"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7508609"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 01:09:34 -0800
-X-CSE-ConnectionGUID: 4qqFEMMBTgavtBgOGHDRVg==
-X-CSE-MsgGUID: tIzXOcM0QimJciiXfWg49A==
+   d="scan'208";a="7464076"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 01:19:22 -0800
+X-CSE-ConnectionGUID: y0Q0Bu/QT4GH3qIPSjutfQ==
+X-CSE-MsgGUID: TGNiOkhFSwGzrgr9N6viPQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="17313218"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 01:09:33 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="21354828"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 01:19:23 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 01:09:32 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 30 Dec 2026 01:19:21 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 01:09:32 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.19) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 01:19:21 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.19) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 01:09:32 -0800
+ 15.2.2562.58; Wed, 30 Dec 2026 01:19:21 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wpdz5Spqx0bM4aBzsC9zljYG+S8MUxu2xAzBpVvzzTo7wxlNxkyOVNyBRSI+6v6zbjju0RnWtbrzxUA6AOoi5MPRv+FEmKUojdpLMhzxUOe/GyDAWyOWvf2cPKzYPrxqAbt9w9Yk2XF8Kz2hTz2QRvEuQumLtl3pItUhNjzCc8xsIrSIAYXfzgJSpWxSGlQHJo7kUSLdwBRBWqngM45htwZZHyyJYUPTsNTKEshDoYgOC4jqMnsg/yU3oKcNbjWcxqr4q1fY/0wo3TqqQpvzdW13jSKp4Th3qsT6ekQ62DpzS+2D7ac3Pm0CxUaGn2tltOUMrzdsqhsvJadSy5qs1Q==
+ b=u+Xnm5UB2OPFbbZyOstFiO+GYiTs7qzj1jkB416RPRy5OuXIWM9MzOLSsIWxmRc9TvYWPdMNlk3nzTSL/DugP0RTdAarPIl5gWX2Pjz+g1HBxk+prCkVbk1neGTVpzI8orJEfX+3br2Gkcs5pFjoPM8b4OOsKJYEcDrXwslVOs/eRO2Pu6fr4XEx2VJEd8v22ckJq2rzfG2rs4IsFqOuZ50MaaUpRNjSCS16BxL8RWDmT2V+JuCO8JKzXaVmagHS6aULN7NfP2Ob4YRQMBGW86SIc+EgmuhvcBkluRmp171t3fM0eQLm+63qkoNP/ERbQw0F2FmiCz1hH2uo7v4f9g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lV4XDQLQ4q7YvdFClgu/7X+fKffNywWCkeo0OwnZaQg=;
- b=RSRB1QKqY6D8PYbS0j2ShebYwyc2IdBzO4OOXOet+N+VoUzRGoTW7o7fccp34DYV2muSHVY9k6zzoMhszLId96tmQeNoMGfCzB+LanWHXkXICZr5oGdev8/Dbg3kjbv7Qp2tT/39O//cUzyt1xbUh6EqdOr283ibMJAv17SYIkaqMs+z8kdGmznb1J6ccsg3DJnXIdPMRC2fla78GlEKnQ5DoDCmA4wCGeddTyWy1zXoplQAjCyj5m/bBeGbmwfBEDiK2chE10na/I1Dv76bI8eRCQifer3A2/MI7GUuP6G6vrz8XK828ggthrrb0FcXxBMawz1S1cXE5U0HAAXiEQ==
+ bh=1Sp3X26k753DQO2YcLTUREHgrzpcR8sNKJ2XDLr3X4g=;
+ b=WCvAbRaxSpaDto0mtv5fM5h36IDExs1rk3U+XBktSQzDQPnkWeBZ+l9aKog/jHQsMT/Q2UFqI0PChUWykgQdhqaVq+UF1PKLe3X+dB4Vkp3mwnoqptREGubXWk707KV7KtkwnWL9oOYCsnq/gwzWJuZg2NjBa+SqtPIK64btBqwMnGpHRCJiTZEWtxFvCCZCH+61NmK8oAt//idBX2PHC2BFu5szwQncfvOlM7AcdzwyadtCy0CsijoW6cZfX9JAjgxk8aGv8kqdhlggIIj2IX6deUIj/+UmaUeDXNvOp1p8qaVUri7rn5VUKOuiBVbpKB8GJh6B3hGRjpJ6snesMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,92 +67,93 @@ Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
  by SN7PR11MB7603.namprd11.prod.outlook.com (2603:10b6:806:32b::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
- 2026 09:09:22 +0000
+ 2026 09:19:17 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%7]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
- 09:09:22 +0000
-Date: Wed, 30 Dec 2026 10:09:18 +0100
+ 09:19:17 +0000
+Date: Wed, 30 Dec 2026 10:19:13 +0100
 From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 To: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 CC: <intel-xe@lists.freedesktop.org>, =?utf-8?Q?Micha=C5=82?= Winiarski
  <michal.winiarski@intel.com>, Daniele Ceraolo Spurio
  <daniele.ceraolospurio@intel.com>
-Subject: Re: [RFC v3 06/11] drm/xe/pf: Add sysfs controls for VF debug error
-Message-ID: <20261230090918.dfvo6tfiwa5jbucq@intel.com>
+Subject: Re: [RFC v3 07/11] drm/xe/guc: Register VF-accessible registers for
+ error capture
+Message-ID: <20261230091913.suikdbiedj6qmcbw@intel.com>
 References: <20261229112745.3342836-13-satyanarayana.k.v.p@intel.com>
- <20261229112745.3342836-19-satyanarayana.k.v.p@intel.com>
+ <20261229112745.3342836-20-satyanarayana.k.v.p@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229112745.3342836-19-satyanarayana.k.v.p@intel.com>
-X-ClientProxiedBy: DUZPR01CA0134.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bc::9) To PH8PR11MB8039.namprd11.prod.outlook.com
+In-Reply-To: <20261229112745.3342836-20-satyanarayana.k.v.p@intel.com>
+X-ClientProxiedBy: DB9PR05CA0008.eurprd05.prod.outlook.com
+ (2603:10a6:10:1da::13) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|SN7PR11MB7603:EE_
-X-MS-Office365-Filtering-Correlation-Id: ef67544e-f306-4333-2217-08df665497d8
+X-MS-Office365-Filtering-Correlation-Id: 31e7b404-e1ed-43c6-0482-08df6655fa89
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|23010399003|366016|376014|1800799024|4143699003|11063799006|56012099006|261009223027099003|6133799003|18002099003|22082099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: EsYg33z/UX1QnDfHs4wYO9KeDBMXOgYTe6I7ZFQ5fMfiVycQf6dHFm6P7cvTRNC1MTm4nkpwXggBW/QMYsYlXIHFgHu+FWbgeOcgLXMGXDz9Ci50HuscG9L8uEAkgTw8RcWswKeS8pwNzWeEhCcGd6op/ZySume6YjJgx1lDc8aWaQv1nOZIIT26/GzrwoBVWr+AqNRflkaCu6SUlB6XiXanTA1/LpAiotAltyrbVCpaXQ66pfpdcjqU/0mIrO/+XZ/OJ3cBoDiV/JZsHFVYw533md777W2DVGJVAz1hS8wogGbnSs9r8SwSrtkVX9RRvxtrro3K2gDLT81Gnvm6ErD0+l1a//qtZnTYuxuaGQIKGAZL646t5ve4v6kU6B08hQSJBTBntLQi+g+n0vexG2DSFc2e1sxGUiGwOnt6+K11fd4rzK8m2zFSPlN4Fr8oIr7pNAjwMo/GPZwBJXumTHxYNI+MAyTRX/UQd3sbkq3HjswvinW6xlder+qxGTx2sgHZx78YDBe+pE2VYRiselOxgce9/2/RSYWtsmHpultR1ld+T1uyULqONaOvoRTPeDoghC9V+xVzLkVMSvTIdiThh+moKpfoddz1EXLoipvP2lgstv44COnGSLl3B8ps+liCOBWGURojW6DOW8RESAV/dENAlchuGo90n/w9/zc=
+ ARA:13230040|261223233116899003|23010399003|366016|376014|1800799024|4143699003|11063799006|56012099006|261009223027099003|3023799007|18002099003|22082099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: r+mm7NkcPN2DWwaxkhMaQYvAXBguxOblVswZX0vtpomyVze0diQfU0u9Oin1BuYzYtfkHHhRbRWeHxzB5CaSi3t9W+k3K+HOmU+dnZ1NZSGdbYcbmImRfY9azPWzK+4cclIRtOVmOYBcj+A8ZVxTKmpVSOFnsHkc3w9udvjhBVPPGihppYlct1kW12zV39p4NVZWt7yVhk7MsnUlwbIadVHezDSmGgcAp12SvEHtnFbLszMzPeqRTMSK4WjB2yAH47842p8gvtLemH+cTO16eBKLV9LIl+Op5l7Fg41AR74f5RkX8qksMQmuv9AeHiFFHoQzdchVoa+ZhuJpEM5VlghaYk+etrz3wbhSOcR9hhQakvm+lMVNo+lsmpN2v4b6vZdeQVov/jpbuvD+tzAuCglaRN0Z7O7r7ECo0a+fWYyE+uGVn5UREtcrMOLsXivoQyJmIm65YrFu8BdGbO6Rp3ML2LMv9D0hGiV3FR8TbZ2hwrpPtAA5fCMawNrxfXC6uX98reFN5gpdzOJbB8wrpa4q/0tYq7wht5QsUYOAkwTKfCY+vaDHr6DhZsQy5rkUpdOJYqAxm+IgDXdBwdKB9QgMclKOwvDYr/6zIY5X8I5FtkLZLSPBilQe30Vsb74iepDYehpNp801XI/s+z7TG6TEXOIFYcSDZbbMIpY61g0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(23010399003)(366016)(376014)(1800799024)(4143699003)(11063799006)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022075727099003)(10067099003);
+ SFS:(13230040)(261223233116899003)(23010399003)(366016)(376014)(1800799024)(4143699003)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?U2hFdUVoZ0NFMW1BZUdzYi9uNHFkYytoM0lNOGlaMEJZSVlJakZCK082SDZS?=
- =?utf-8?B?cjBwWFpFN0VjeVBzNExkZHRWU3ZhY2QvVFRwZGZ1NnlRQWxWMERZN0ZHRDRy?=
- =?utf-8?B?a2xOYmgzMVc0QlpLVU9tOUQrd0g4ZE1KUWQ5MjRjcllVSk0renVDRGJXeTBT?=
- =?utf-8?B?NHBLQThTaUVrNlZOSVA4Q0JJdGFOTjFmMjRGaDk0Q0NoQUVjS2tnbWZLTjYz?=
- =?utf-8?B?OEJYZzBqaUhtaXFwVGUwb0RFNFNqcmxrcmFNNW9xY0k4N21ycTdvZjFiOTI5?=
- =?utf-8?B?ZS9rMWp2bHRNWklHd0ozbkVGYlV4ZGJPL2hqZFdNYy81K2haK2hzMnF0eUxW?=
- =?utf-8?B?eGFGNlBxUGxLblV6aVBYaHNhUXg1cDZVWWxJaEhMejg0QkdCaDZkdlRFSkUr?=
- =?utf-8?B?UnpGeDAxdkphaWVHeEFSNTgzbUpjTXBpL2crU0tGRUxIenJwcEltaVYvN0Mz?=
- =?utf-8?B?dytZdjJDcEV0ZHhJMkhUYzlTcUYrSi82eUNvM0RpazlqRHdtQng3MW9qVkt6?=
- =?utf-8?B?L240d0d2NUJnanBndVAyNGJvSnh3UnZuT0hBT0gyUmtYNVdlM0xSZ2pRM09P?=
- =?utf-8?B?MTBqR2w4clB3QVRXWWloaURoMjE5U0hNTE44Wld4L2cvZkE0WUlrRFdtaHIy?=
- =?utf-8?B?L3pkZkN6SFdma3hydytpTXgxYWhpZGtyb0lxQVc4alQ5NkZDaHpmTjJqVC9G?=
- =?utf-8?B?ZUFBclRvSFhKMXhDM3A3YXVBekZ3MDVqNVhSSjU5Rkc4N0h3Sk43S1JSdGhu?=
- =?utf-8?B?TG9PRndwSjJTb2RuTkNDRk45N3pMSGl6c3hkdHRUcVFqaEpKR0hLeHEwWERG?=
- =?utf-8?B?V2dKZmw0ZFFydGNmSElJYmxmTlAwdVZqdENrbjJ5MjNRbnZKNndwTmNIM3Fs?=
- =?utf-8?B?bDVDVFNVc3FsSGlYVEZjQzk5TXBoaUNkV0IrREVtSnhqWW9IeWpFcjhSOVZ2?=
- =?utf-8?B?eDY0NVROdldaTWF3dE1CZW9LOWtISEl2cTllWXRJUW11NGRnWG5idzhORGRW?=
- =?utf-8?B?Uk1tbEhGU0RmaGw4UG1QbHdJMEkrUkVSTWZ2QjUwOENkRlJ6NVhvdklMZVNE?=
- =?utf-8?B?OWVGVTRMeWd6bHM0K1VGbTc0cUFTZUNFQ1Z6cUQ1THA0R3FDNFNNamVXTito?=
- =?utf-8?B?OHJCUTErYk9GU2FITnVoRG1meU5FTXZ6Vk9mVzBTMXlkSlZQT3o1ekNFNHpq?=
- =?utf-8?B?WmNwUjVEZDNJVjhEUTFGdGdabUdpYWp5cHFmejNXd29IdzNucEptS1ZkTEtG?=
- =?utf-8?B?aFVLUFgrc05sSmZtK1h3V0dvcUltRURTdzVLaVFURENpbUlkNk9mNmFSODdn?=
- =?utf-8?B?U085TVJnZkE3Y1h3VG5yS0pDZlRvQmlsNlRrZDlIYlpSQUxLRCtzWlpRTXU0?=
- =?utf-8?B?bmo3MnBGMjV6MUNMQS9ZbC82ZVJKNUFVSW5ZVGY2Y0pvYjQ0L2VDUW8vdXk5?=
- =?utf-8?B?THVkdW9EWlJ4OE5qTHhmeXBPREh2ZExtZjlvbXlvYU1JdFNvUGJzZFRqTlZR?=
- =?utf-8?B?RTRIWWFlUHJZdElxVTQweGRWZGpqbUxQcjRpYnhjaFRhNnhMMCtFVHovSEZm?=
- =?utf-8?B?WWl2ZTVKMlR4MXJZeFlVSFdRbXFTK04wU3AySlVNVWlmTkVuY284ek1Namda?=
- =?utf-8?B?dUtOUVExVzFUKyt5cldGSFV2NVFCajRzOFBVSk9RSllKVzFHZm85WXF5aWlO?=
- =?utf-8?B?RVFYdHEvUkdPR3l5UFV5LzVzWHQrdzMzRUNrVzhldlI4NFJHbDJTTmp2ZzZ6?=
- =?utf-8?B?OGlBRFNVWHV4QkhmSVpOOTBGZVFQSHpXR3RQQkNCbFdJNS9HUDRQNTk3KzVE?=
- =?utf-8?B?Wk0vOWxOamtTN20yeGVoUTlQYWhycXl5ODgxb3JMZGpNeEVKd2gyQkJJVTBu?=
- =?utf-8?B?dXlYOXlMVUhkN2Z1bGtXZTFwQThENll4dDlFMGdTMjhoS2ZKK1kyWllIWlRB?=
- =?utf-8?B?Z1B2U3lLeG5xNWNCdWI1S3lDMGtIY0Q1L0Z0d3p0RHZHcThhczVVRHFHNDBw?=
- =?utf-8?B?SVRqRFpxTFA4a0xObk5nU3dwQko4RUpVZ3RjWGtOaWdDL2FGUUhIQmJSbHFS?=
- =?utf-8?B?dGNXcS9NazdpZ3pSRGVkMUpLTUhQZnBnRndPY0FIdndHUVBFeUFGTzFVZTRE?=
- =?utf-8?B?TFJtbE11and2N1lobHgxV2dDUi93TmVvYm5PblBNd2VaeisxS2dSQU1zQ3Fm?=
- =?utf-8?B?TWFVZWhCclVCcHFmVnY1Zi9STkxaRVczQ0JrbnNiaUE2bTlRQWk0YVV1aHRS?=
- =?utf-8?B?S2M4U1I4d0Izc0QzZUhIU1poUlRRbEZyUmtQT3ZJSWVDNnZvS1l1bzJDYkxU?=
- =?utf-8?B?WlFDRHR4R1R5eFlpR09hekpkM0d2bWJjb3JWNU9yalB0TVNDZnB1Mkp6Y1FU?=
- =?utf-8?Q?3wXDPEFpm/CnH0fA=3D?=
-X-Exchange-RoutingPolicyChecked: nm8ppeiIucCjnttf5GwTsuQIX7cy8zBIOZG4SI312o1FNxRiJ/ERWv4RFd+AR6IKq68O1ChTXNAwnPKybNoR8ajVcUqTjmPNg7vqQZYeXWJKQU9RwEgWUXTWNjQ9wFKXLZ6OZ4QoxG9sUv3V0n8TpwF8qWAIKxXycodhJ6IAr7LSH13inMnNK4cl80pU1iNB8M3TWs7THYZMuitOs4EbquzjwjaC29MgGf15o2TmAE2xciz7j9MEopVKQHWVfbQj8SkwRj6NFkjseRY3BNbvViXLu/K3r2d4FvhNvrwufrqDBPfS54ln4e7aMynQhVL8FVKvtj5GlxHFjZbeV0rwAQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef67544e-f306-4333-2217-08df665497d8
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0FubDV3TVhkZkRwUmFNNUZOaDluaFlLQlNIQXpqdXVlVGMrWXNGWnFnL2ZI?=
+ =?utf-8?B?eGMrZ0J0Z3FlQXVLdXFNTld2aE5OTFZHVGRia1ZLWko3Z2lUZGhPSUk2LzRG?=
+ =?utf-8?B?aE1ZeHF5TjdVbUtwUmZ3VlVEdTVwUGNjUDc2N2JTTW93c2FKM21UeUdoU1RI?=
+ =?utf-8?B?Z3M2YnFJSXJpRVIvRDFmT3YrVHp3TUUzN2xKUFAxWGVTNklHRkFVaG9PR2tZ?=
+ =?utf-8?B?U2tTTU1QM1JHeUc4OUNkaXhVSFUzNDRpYkJSdStUVVZsaEdCWmRFNFBMcytr?=
+ =?utf-8?B?QU5iM2E0VUtENm1uWEhpM29KUFU0TXZacDA3M0tkZ0FRMHFuZXltNVZIbXhQ?=
+ =?utf-8?B?NEdWK0lIUXNyei9ILzlCNTJYVHZyTTljMWlmWXZCUU9nRFFNWmNQbDkzZ0tS?=
+ =?utf-8?B?eVFBRC9FdHNacjJWeEJWZ3V6OVhrdWxLSTBxc1ltTGU0emdsam1jM05jVkVn?=
+ =?utf-8?B?R0FLNmI2MlBGU3Y1c0grQXZteGFYQWhXcEw3SVlBTTJ3YjE0UjAxM05JanM1?=
+ =?utf-8?B?T2R6Z0lBMW5DSGdzMFZUZUxoL25MWkNmVjhmaUtFQTYvWU1oSllMRTRUT0RE?=
+ =?utf-8?B?b2NvN2g5MllENDFaTGE2d1BKN1JJZUFjbGlHcUpUK2hsNFZJdDJtUGs1ayts?=
+ =?utf-8?B?MVl1OE8rdEVhZk5HUHYxT3ZwaFgvN3Q0d2x1WC94NkxBY1ZibWY3ZXZGUG9x?=
+ =?utf-8?B?MmYvMEM5Q04ydjRaQUhUemdmTVZnaU5CQUtIcHkvREVtNDBSempqeS9nSzFT?=
+ =?utf-8?B?NExBbjBnditzTXZCMXhMcEdqbFlTUmlRTVR2QnJsUDYzeUs5TW56UjI5S2tL?=
+ =?utf-8?B?NmxTWU1Ua3BoZUVDUXVhWEpTZkdDNGVSeEZVMG5kTXVieFB6MDhjajdoU2NN?=
+ =?utf-8?B?dTBuOUthWWkzZllNeHdRVjhlTHlMQUUwK2lFaUQwRVRHN05QWTJZUjJrbEFQ?=
+ =?utf-8?B?MmVXaFlES1JMbW9IT0tEd0JlWTh6aVZXK0toY1J6WCtpcTd1ektIaHFRb29D?=
+ =?utf-8?B?dGs2SERrRHJsdTFrejAxWk1JV0N4aUhsc0QxcGhxcG9LdnBUVGRvMnZZd2lK?=
+ =?utf-8?B?c2hRWlI4K2RsL3lZVU90OHg4Uk1PNHVLK2FyUTVqdXFEd1NzWTFtM0U1dFky?=
+ =?utf-8?B?bERIVGhRYVI4UG82TGhYcCtGem8rZitPcGRXeVJnODR5Y3pkVXJjZnJ5RG1p?=
+ =?utf-8?B?ckJWNWJrSGcwS2JxVlpZeWlkby9idnJneGMvZVcrekpWL0E1K0xoZW9FdUhW?=
+ =?utf-8?B?NlB3UW5YdERCcGxYWHllaS85MEt6ZkNnWUFzL1pUVFl5Qk5kNEJ3TmZDemxS?=
+ =?utf-8?B?b0JvZVpqZkVRbEtaYXM3R21lcVRkcEFzWXczdDRnWVhSN09wVW1sdHcwTXJJ?=
+ =?utf-8?B?bTlrVWFId3E2Qm9EYzZNakhaVUNGMUVBVEFFT0RhRkdscDRqRS9uNXBRL1cy?=
+ =?utf-8?B?ZnFuRVM4Q1BkSzE0aWJ1bUluYnFBNU5SZHptbGROSU9ZaXhYUUdnQzNibTRF?=
+ =?utf-8?B?Snk4ZlZCRFFZdmZENC8xbkkwcjRNbmJObWc5aStteVNxUUtaM2EwcUNTWVJ5?=
+ =?utf-8?B?Mk1LK2N5K0U0cmNsNVV6MUZBQUNRRDhkNzBObko1NmlISDZMUlNMR1QyQ2VC?=
+ =?utf-8?B?NU52TlhIUTRKOWtoK3ZIdEg0c2UzWnl3ZzFWMStTaTB6dnVXWTcyVUVuWnE0?=
+ =?utf-8?B?OG1kTWZtazUvc094eGRESEtKd2Ruc3ZLaG9SS1UxL2VqZDduNWYySGxScUla?=
+ =?utf-8?B?MkU3NmZRWXpTd3VVOHNVT21xT0lTUU9pcWM4Sms1cnozV2ExMU41d3BvU2Iy?=
+ =?utf-8?B?TkhpQlFvQndXd1V4dC93NDlYVWR1YVpGOXFMM0hTOUFxalQzWFF4SU5LdDRJ?=
+ =?utf-8?B?aW82OFdOdkFFRXFFWGp6QnZLL2hNMEd0M2pObk94eHBJT3F0TWo5blBoekpy?=
+ =?utf-8?B?Ui93VWlQYmlrbFB0Q2o4ZFdqNTFxc2M0QkZDVkUyL1YxcEk3azBOdnhNcW5n?=
+ =?utf-8?B?NHdNcitRbVBvTU8xbXJ4SWtiT0xMNThuOGY1MCtmTWhKN2ZzM2UwYSs4QU4y?=
+ =?utf-8?B?Vnd3VDZJL0RDQ0huVndpT0dySThrUkE4WndXMkY3ZjN5N2tiY0VyY0lRUTUz?=
+ =?utf-8?B?TXlYSERwOURQSGlxNEY5dDZSWElNRlpMY2U0OFZRUWJwbjZFK1JDTjJoZk4r?=
+ =?utf-8?B?Vi9veGRxeVN4V05peWFJN3BmUTRkeWRoMGNBRUVXS21KZ2tsSUpLbUV1cThk?=
+ =?utf-8?B?VnFkOEczcWl5LytEYzQwMXpqK25RM0h3QW5GSStMakRKSnVEVHZnRlIyL2E0?=
+ =?utf-8?B?cXR1bVAvbmdoK0xkZmtmNHkrWFFDT0ZoWFpzWjVDTXJxWmlTWEV5RkZiSUVp?=
+ =?utf-8?Q?5JQfBUT1zj+acTkQ=3D?=
+X-Exchange-RoutingPolicyChecked: BWSCU51mpFomKycHQjShtobuImmCVIacnjZH4OOazlhVEWCVYbxUyf9LR6YqmpY/8WgPHU9Sia2FyzhZv0b58yjneEB5T6vIzipcavjkKEBZZVj1uHjhytVy4zer7ljDq84f/YJFM3ss4K3vmZ5k7XoMtpImYXJTV5h2i+xV4ny97S+y8Y6p33cq8jynxhZ1qGCVeDydzFNIgizZ//d4N0v9rXpQoyVetn1ubhmPU/+ZJQ64aLsPuFEJNd03t8oUdBcWHIAxQJ74ckH1YVUqoBZImLXUq9ZZd3GFRD3fKtTfII2pDgTn2dnGWpTTsIeE5ld29tERcXdsTHQ5X65pvQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 31e7b404-e1ed-43c6-0482-08df6655fa89
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:09:22.2734 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:19:17.2755 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tT8khbEURSqUgeMxqG6TyY274SgdZYMp+pxuBENxQ5+eCoxkxscP27Cx7HUGYmJo5cNiWc4PM3MkKRFCtnIrgZ2LVSfMQxiQDQz4goG1aRs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: m4Ko9itgDY/K/ht4xgHXtiNo8fQp03jjEOv/cdC2BvoFBZ4kjvNKH4tGumzu5GRDhUfc/rIZys7DDXPgMfDHYkaojWnHKa55dZv2SsvwYQs=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7603
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-xe@lists.freedesktop.org
@@ -168,424 +169,193 @@ Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UPPERCASE_50_75 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Satyanarayana K V P <satyanarayana.k.v.p@intel.com> wrote on wto [2026-gru-29 16:57:52 +0530]:
-> Allow PF administrators to enable or disable debug error state capture
-> for individual VFs or all VFs through sriov_admin sysfs.
-> 
-> The VF debug error state capture can be configured with
-> echo <0/1> | sudo tee
-> /sys/class/drm/<card>/device/sriov_admin/<vf>/profile/error_capture
+Satyanarayana K V P <satyanarayana.k.v.p@intel.com> wrote on wto [2026-gru-29 16:57:53 +0530]:
+> Separate the capture register set into common and PF only register sets
+> and register common register sets for both PF and VF.
 > 
 > Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 > Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 > Cc: Michał Winiarski <michal.winiarski@intel.com>
 > Cc: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 > ---
-> V2 -> V3:
-> - Fixed review comments (Daniele, Sashiko).
-> - Squashed 2 commits.
+>  drivers/gpu/drm/xe/xe_guc_capture.c | 61 +++++++++++++++++++++++++----
+>  1 file changed, 54 insertions(+), 7 deletions(-)
 > 
-> V1 -> V2:
-> - New commit (Daniele).
-> ---
->  .../ABI/testing/sysfs-driver-intel-xe-sriov   | 29 ++++++
->  drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c    | 77 ++++++++++++++-
->  drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h    |  3 +
->  .../gpu/drm/xe/xe_gt_sriov_pf_config_types.h  |  5 +
->  drivers/gpu/drm/xe/xe_sriov_pf_provision.c    | 93 +++++++++++++++++++
->  drivers/gpu/drm/xe/xe_sriov_pf_provision.h    |  6 ++
->  drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c        | 14 +++
->  7 files changed, 226 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov b/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
-> index 6a5430d411d0..43568d68f2cc 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
-> +++ b/Documentation/ABI/testing/sysfs-driver-intel-xe-sriov
-> @@ -194,6 +194,35 @@ Description:
->  		log access.
+> diff --git a/drivers/gpu/drm/xe/xe_guc_capture.c b/drivers/gpu/drm/xe/xe_guc_capture.c
+> index e528b3e9d158..08871f0fe451 100644
+> --- a/drivers/gpu/drm/xe/xe_guc_capture.c
+> +++ b/drivers/gpu/drm/xe/xe_guc_capture.c
+> @@ -106,13 +106,11 @@ struct __guc_capture_parsed_output {
+>  	{ FORCEWAKE_GT,			REG_32BIT,	0,	0,	0,	"FORCEWAKE_GT"}
 >  
+>  #define COMMON_BASE_ENGINE_INSTANCE \
+> -	{ RING_HWSTAM(0),		REG_32BIT,	0,	0,	0,	"HWSTAM"}, \
+>  	{ RING_HWS_PGA(0),		REG_32BIT,	0,	0,	0,	"RING_HWS_PGA"}, \
+>  	{ RING_HEAD(0),			REG_32BIT,	0,	0,	0,	"RING_HEAD"}, \
+>  	{ RING_TAIL(0),			REG_32BIT,	0,	0,	0,	"RING_TAIL"}, \
+>  	{ RING_CTL(0),			REG_32BIT,	0,	0,	0,	"RING_CTL"}, \
+>  	{ RING_MI_MODE(0),		REG_32BIT,	0,	0,	0,	"RING_MI_MODE"}, \
+> -	{ GFX_MODE(0),			REG_32BIT,	0,	0,	0,	"GFX_MODE"}, \
+>  	{ RING_ESR(0),			REG_32BIT,	0,	0,	0,	"RING_ESR"}, \
+>  	{ RING_EMR(0),			REG_32BIT,	0,	0,	0,	"RING_EMR"}, \
+>  	{ RING_EIR(0),			REG_32BIT,	0,	0,	0,	"RING_EIR"}, \
+> @@ -138,6 +136,10 @@ struct __guc_capture_parsed_output {
+>  	{ RING_BUFFER_HEAD_PREEMPT_REG(0),		REG_32BIT, 0,	0,	0,	"RING_BUFFER_HEAD_PREEMPT_REG"}, \
+>  	{ RING_BB_ADDR_DIFF(0),		REG_32BIT, 0,	0,	0,	"RING_BB_ADDR_DIFF"} \
 >  
-> +What:		/sys/bus/pci/drivers/xe/.../sriov_admin/.bulk_profile/error_capture
-> +What:		/sys/bus/pci/drivers/xe/.../sriov_admin/vf<n>/profile/error_capture
-> +Date:		January 2027
-> +KernelVersion:	7.5
-> +Contact:	intel-xe@lists.freedesktop.org
-> +Description:
-> +		These attributes control whether a VF can access its own GuC debug
-> +		state capture. They are visible only when all GTs support VF engine
-> +		error capture.
+> +#define COMMON_BASE_ENGINE_INSTANCE_PF_ONLY \
+> +	{ RING_HWSTAM(0),               REG_32BIT,      0,      0,      0,      "HWSTAM"}, \
+> +	{ GFX_MODE(0),                  REG_32BIT,      0,      0,      0,      "GFX_MODE"}
 > +
-> +		profile/error_capture: (RW) unsigned integer
-> +			Enable or disable capture for this VF. Reads return 0 or 1,
-> +			or fail with -EUCLEAN if the GTs disagree. Non-zero inputs are
-> +			treated as enable. This attribute is not available for the PF.
-> +
-> +		.bulk_profile/error_capture: (WO) unsigned integer
-> +			Enable or disable capture for all VFs. Non-zero inputs are
-> +			treated as enable.
-> +
-> +		Writes accept unsigned integer values and may fail with:
-> +			-EACCES if VFs are already running,
-> +			-EINVAL if the value is malformed,
-> +			-EIO if FW refuses the change.
-> +
-> +		If a write fails, changes already applied to other GTs or VFs
-> +		are not rolled back. Releasing the VF configuration disables
-> +		engine error capture.
-> +
-> +
->  What:		/sys/bus/pci/drivers/xe/.../sriov_admin/vf<n>/stop
->  Date:		October 2025
->  KernelVersion:	6.19
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> index bf9273bde93c..e85677c36ca6 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-> @@ -375,6 +375,11 @@ static u32 encode_config(struct xe_gt *gt, u32 *cfg, const struct xe_gt_sriov_co
->  			cfg[n++] = PREP_GUC_KLV_TAG(VF_CFG_GUC_LOG_ENABLE);
->  			cfg[n++] = 1;
->  		}
-> +
-> +		if (config->engine_error_capture) {
-> +			cfg[n++] = PREP_GUC_KLV_TAG(VF_CFG_DEBUG_STATE_CAPTURE_ENABLE);
-> +			cfg[n++] = 1;
-> +		}
->  	}
+
+Please use tabs instead of spaces.
+
+>  #define COMMON_XELP_RC_CLASS \
+>  	{ RCU_MODE,			REG_32BIT,	0,	0,	0,	"RCU_MODE"}
 >  
->  	return n;
-> @@ -2950,6 +2955,67 @@ static void pf_reset_debug_log(struct xe_gt *gt, unsigned int vfid)
->  	pf_pick_vf_config(gt, vfid)->debug_log = false;
->  }
+> @@ -168,10 +170,12 @@ struct __guc_capture_parsed_output {
+>  	{ RING_CSPWRFSM(0),		REG_32BIT,	0,	0,	0,	"RING_CSPWRFSM"}, \
+>  	{ RING_CSBEFSM(0),		REG_32BIT,	0,	0,	0,	"RING_CSBEFSM"}, \
+>  	{ RING_CSFE_GLB_CHICKEN3(0),	REG_32BIT,	0,	0,	0,	"RING_CSFE_GLB_CHICKEN3"}, \
+> -	{ RING_PSMI_CTL(0),		REG_32BIT,	0,	0,	0,	"RING_PSMI_CTL"}, \
+>  	{ RING_INSTPS(0),		REG_32BIT,	0,	0,	0,	"RING_INSTPS"}, \
+>  	{ RING_BB_STATE(0),		REG_32BIT,	0,	0,	0,	"RING_BB_STATE"}
 >  
-> +/**
-> + * xe_gt_sriov_pf_config_set_error_capture_locked - Set GuC debug state
-> + * capture for a VF.
-> + * @gt: the PF GT, with the master mutex held
-> + * @vfid: the VF identifier (not PFID)
-> + * @enable: whether to enable capture
-> + *
-> + * Return: 0 on success or a negative error code on failure.
-> + */
-> +int xe_gt_sriov_pf_config_set_error_capture_locked(struct xe_gt *gt,
-> +						   unsigned int vfid, bool enable)
-> +{
-> +	struct xe_gt_sriov_config *config = pf_pick_vf_config(gt, vfid);
-> +	struct xe_device *xe = gt_to_xe(gt);
-> +	int err;
+> +#define XE3P_CS_DEBUG_INSTANCE_PF_ONLY \
+> +	{ RING_PSMI_CTL(0),		REG_32BIT,	0,	0,	0,	"RING_PSMI_CTL"}
 > +
-> +	xe_gt_assert(gt, IS_SRIOV_PF(xe));
-> +
-> +	if (!xe_gt_sriov_pf_debug_log_supported(gt))
-> +		return -EOPNOTSUPP;
-> +
-> +	if (xe_sriov_pf_num_vfs(xe)) {
-> +		xe_gt_sriov_err(gt,
-> +				"VFs are already running. So, error capture can't be %s\n",
-> +				str_enabled_disabled(enable));
-> +		return -EACCES;
-> +	}
-> +
-> +	err = pf_push_vf_cfg_u32(gt, vfid,
-> +				 GUC_KLV_VF_CFG_DEBUG_STATE_CAPTURE_ENABLE_KEY,
-> +				 enable);
-> +	if (!err) {
-> +		config->engine_error_capture = enable;
-> +		xe_gt_sriov_notice(gt, "VF%u: engine error state capture %s\n", vfid,
-> +				   str_enabled_disabled(enable));
-> +	} else {
-> +		xe_gt_sriov_err(gt, "VF%u: Failed to %s engine error state capture\n", vfid,
-> +				str_enable_disable(enable));
-> +	}
-> +
-> +	return err;
-> +}
-> +
-> +/**
-> + * xe_gt_sriov_pf_config_get_error_capture_locked - Get provisioned GuC
-> + * debug state capture.
-> + * @gt: the PF GT, with the master mutex held
-> + * @vfid: the VF identifier (not PFID)
-> + *
-> + * Return: true if capture is enabled for this VF on this GT.
-> + */
-> +bool xe_gt_sriov_pf_config_get_error_capture_locked(struct xe_gt *gt, unsigned int vfid)
-> +{
-> +	return pf_pick_vf_config(gt, vfid)->engine_error_capture;
-> +}
-> +
-> +static void pf_reset_engine_error_capture(struct xe_gt *gt, unsigned int vfid)
-> +{
-> +	pf_pick_vf_config(gt, vfid)->engine_error_capture = false;
-> +}
-> +
->  static int pf_provision_threshold(struct xe_gt *gt, unsigned int vfid,
->  				  enum xe_guc_klv_threshold_index index, u32 value)
->  {
-> @@ -3058,6 +3124,7 @@ static void pf_release_vf_config(struct xe_gt *gt, unsigned int vfid)
->  	pf_reset_config_sched(gt, config);
->  	pf_reset_config_thresholds(gt, config);
->  	pf_reset_debug_log(gt, vfid);
-> +	pf_reset_engine_error_capture(gt, vfid);
->  }
->  
->  /**
-> @@ -3247,7 +3314,8 @@ static int pf_validate_vf_config(struct xe_gt *gt, unsigned int vfid)
->  
->  	/* also check optional EQ/PT/PRIO */
->  	valid_any = valid_any || pf_non_default_sched(gt, vfid) ||
-> -		xe_gt_sriov_pf_config_get_debug_log_locked(gt, vfid);
-> +		xe_gt_sriov_pf_config_get_debug_log_locked(gt, vfid) ||
-> +		xe_gt_sriov_pf_config_get_error_capture_locked(gt, vfid);
->  
->  	return valid_all ? 0 : valid_any ? -ENOKEY : -ENODATA;
->  }
-> @@ -3354,6 +3422,13 @@ static int pf_restore_vf_config_klv(struct xe_gt *gt, unsigned int vfid,
->  			return -EKEYREJECTED;
->  		return xe_gt_sriov_pf_config_set_debug_log_locked(gt, vfid, value[0]);
->  
-> +	case GUC_KLV_VF_CFG_DEBUG_STATE_CAPTURE_ENABLE_KEY:
-> +		if (len != GUC_KLV_VF_CFG_DEBUG_STATE_CAPTURE_ENABLE_LEN || value[0] > 1)
-> +			return -EBADMSG;
-> +		if (!xe_gt_sriov_pf_debug_log_supported(gt))
-> +			return -EKEYREJECTED;
-> +		return xe_gt_sriov_pf_config_set_error_capture_locked(gt, vfid, value[0]);
-> +
->  	/* auto-generate case statements */
->  #define define_threshold_key_to_provision_case(TAG, NAME, VER...)			\
->  	case MAKE_GUC_KLV_VF_CFG_THRESHOLD_KEY(TAG):					\
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-> index c037aaf79531..4aec86bdfd5c 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config.h
-> @@ -90,6 +90,9 @@ int xe_gt_sriov_pf_config_set_sched_priority_locked(struct xe_gt *gt, unsigned i
->  
->  int xe_gt_sriov_pf_config_set_debug_log_locked(struct xe_gt *gt, unsigned int vfid, bool enable);
->  bool xe_gt_sriov_pf_config_get_debug_log_locked(struct xe_gt *gt, unsigned int vfid);
-> +int xe_gt_sriov_pf_config_set_error_capture_locked(struct xe_gt *gt,
-> +						   unsigned int vfid, bool enable);
-> +bool xe_gt_sriov_pf_config_get_error_capture_locked(struct xe_gt *gt, unsigned int vfid);
->  
->  void xe_gt_sriov_pf_config_force_sched_priority_locked(struct xe_gt *gt, u32 priority);
->  
-> diff --git a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
-> index 642a37d52084..383eaea99654 100644
-> --- a/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
-> +++ b/drivers/gpu/drm/xe/xe_gt_sriov_pf_config_types.h
-> @@ -40,6 +40,11 @@ struct xe_gt_sriov_config {
->  	u32 thresholds[XE_GUC_KLV_NUM_THRESHOLDS];
->  	/** @debug_log: Whether GuC log access is enabled for this VF. */
->  	bool debug_log;
-> +	/**
-> +	 * @engine_error_capture: Whether GuC debug state capture
-> +	 * is enabled for this VF.
-> +	 */
-> +	bool engine_error_capture;
+>  /*
+>   * CS_CHICKEN1 has GPGPU/3D preempt bits; keep with RCS/CCS only.
+>   * RCS+CCS share GUC_CAPTURE_LIST_CLASS_RENDER_COMPUTE, so these cannot
+> @@ -193,6 +197,7 @@ static const struct __guc_mmio_reg_descr xe_lp_global_regs[] = {
+>  /* Render / Compute Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe_rc_inst_regs[] = {
+>  	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
 >  };
 >  
->  /**
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> index 90c38f8a2615..43ac5fce3b3d 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.c
-> @@ -978,3 +978,96 @@ int xe_sriov_pf_provision_query_vf_debug_log(struct xe_device *xe,
+>  /* Render / Compute Engine-Class */
+> @@ -209,6 +214,11 @@ static const struct __guc_mmio_reg_descr xe_hpg_rc_class_regs[] = {
+>  /* Media Decode/Encode Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe_vd_inst_regs[] = {
+>  	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
+> +};
+> +
+> +static const struct __guc_mmio_reg_descr xe_vd_inst_regs_vf[] = {
+> +	COMMON_BASE_ENGINE_INSTANCE,
+>  };
 >  
->  	return count ? 0 : -ENODATA;
->  }
+>  /* Video Enhancement Engine-Class */
+> @@ -219,23 +229,41 @@ static const struct __guc_mmio_reg_descr xe_vec_class_regs[] = {
+>  /* Video Enhancement Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe_vec_inst_regs[] = {
+>  	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
+>  };
+>  
+> -#define XE_BLT_INST_REGS \
+> -	COMMON_BASE_ENGINE_INSTANCE
+> +static const struct __guc_mmio_reg_descr xe_vec_inst_regs_vf[] = {
+> +	COMMON_BASE_ENGINE_INSTANCE,
+> +};
+>  
+>  /* Blitter Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe_blt_inst_regs[] = {
+> -	XE_BLT_INST_REGS,
+> +	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
+> +};
 > +
-> +static int pf_apply_vf_error_capture(struct xe_device *xe,
-> +				     unsigned int vfid, bool enable)
-> +{
-> +	struct xe_gt *gt;
-> +	unsigned int id;
-> +	int result = 0;
+> +static const struct __guc_mmio_reg_descr xe_blt_inst_regs_vf[] = {
+> +	COMMON_BASE_ENGINE_INSTANCE,
+>  };
+>  
+>  /* XE_LP - GSC Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe_lp_gsc_inst_regs[] = {
+>  	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY
+>  };
+>  
+>  /* Render / Compute Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe3p_rc_inst_regs[] = {
+> +	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY,
+> +	XE3P_BASE_ENGINE_INSTANCE,
+> +	XE3P_CS_DEBUG_INSTANCE,
+> +	XE3P_CS_DEBUG_INSTANCE_PF_ONLY,
+> +	XE3P_RC_CS_PREEMPT_INSTANCE,
+> +	XE3P_RC_SLICE_INSTANCE,
+> +};
 > +
-> +	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+> +static const struct __guc_mmio_reg_descr xe3p_rc_inst_regs_vf[] = {
+>  	COMMON_BASE_ENGINE_INSTANCE,
+>  	XE3P_BASE_ENGINE_INSTANCE,
+>  	XE3P_CS_DEBUG_INSTANCE,
+> @@ -245,7 +273,15 @@ static const struct __guc_mmio_reg_descr xe3p_rc_inst_regs[] = {
+>  
+>  /* Xe3p Blitter Per-Engine-Instance */
+>  static const struct __guc_mmio_reg_descr xe3p_blt_inst_regs[] = {
+> -	XE_BLT_INST_REGS,
+> +	COMMON_BASE_ENGINE_INSTANCE,
+> +	COMMON_BASE_ENGINE_INSTANCE_PF_ONLY,
+> +	XE3P_CS_DEBUG_INSTANCE,
+> +	XE3P_CS_DEBUG_INSTANCE_PF_ONLY,
+> +	XE3P_BCS_ONLY_INSTANCE,
+> +};
 > +
-> +	for_each_gt(gt, xe, id) {
-> +		int err = xe_gt_sriov_pf_config_set_error_capture_locked(gt, vfid, enable);
-> +
-> +		result = result ?: err;
-> +	}
-> +
-> +	return result;
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_provision_bulk_apply_error_capture() - Set GuC debug state
-> + * capture for all VFs.
-> + * @xe: the PF device
-> + * @enable: whether to enable capture
-> + *
-> + * Return: 0 on success or the first error, without rolling back earlier
-> + * changes.
-> + */
-> +int xe_sriov_pf_provision_bulk_apply_error_capture(struct xe_device *xe,
-> +						   u32 enable)
-> +{
-> +	unsigned int totalvfs = xe_sriov_pf_get_totalvfs(xe);
-> +	unsigned int n;
-> +	int err;
-> +
-> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> +
-> +	for (n = 1; n <= totalvfs; n++) {
-> +		err = pf_apply_vf_error_capture(xe, VFID(n), !!enable);
-> +		if (err)
-> +			return err;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_provision_apply_vf_error_capture() - Set a VF's debug state
-> + * capture on all GTs.
-> + * @xe: the PF device
-> + * @vfid: the VF identifier (not PFID)
-> + * @enable: whether to enable capture
-> + *
-> + * Return: 0 on success or the first GT error.
-> + */
-> +int xe_sriov_pf_provision_apply_vf_error_capture(struct xe_device *xe,
-> +						 unsigned int vfid, u32 enable)
-> +{
+> +static const struct __guc_mmio_reg_descr xe3p_blt_inst_regs_vf[] = {
+> +	COMMON_BASE_ENGINE_INSTANCE,
+>  	XE3P_CS_DEBUG_INSTANCE,
+>  	XE3P_BCS_ONLY_INSTANCE,
+>  };
+> @@ -307,16 +343,27 @@ static const struct __guc_mmio_reg_descr_group xe3p_lists[] = {
+>  	MAKE_REGLIST(xe_lp_global_regs, PF, GLOBAL, 0),
+>  	MAKE_REGLIST(xe_hpg_rc_class_regs, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_RENDER_COMPUTE),
+>  	MAKE_REGLIST(xe3p_rc_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_RENDER_COMPUTE),
+> +	MAKE_REGLIST(xe3p_rc_inst_regs_vf, VF, ENGINE_INSTANCE,
+> +		     GUC_CAPTURE_LIST_CLASS_RENDER_COMPUTE),
+>  	MAKE_REGLIST(empty_regs_list, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_VIDEO),
+> +	MAKE_REGLIST(empty_regs_list, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_VIDEO),
+>  	MAKE_REGLIST(xe_vd_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_VIDEO),
+> +	MAKE_REGLIST(xe_vd_inst_regs_vf, VF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_VIDEO),
+>  	MAKE_REGLIST(xe_vec_class_regs, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_VIDEOENHANCE),
+> +	MAKE_REGLIST(xe_vec_class_regs, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_VIDEOENHANCE),
 
-nit: missing xe_assert(xe, IS_SRIOV_PF(xe)), same in the query function,
-also missing info about PF only in doc.
+Why do we need an ENGINE_CLASS list with regs for VF? Class regs are
+shared by all engines of that class, so also by all VFs. Here this is
+SFC_DONE[0..3], so a VF could see in its capture what another VF was
+doing. All other VF ENGINE_CLASS lists are empty, maybe this one should
+be empty too?
+
+And on VF, xe_engine_guc_capture_print() still uses
+GUC_CAPTURE_LIST_INDEX_PF. It works since the VF list is a subset, but
+the VF index would be cleaner.
+
 
 Thanks,
 Piotr
 
-> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> +
-> +	return pf_apply_vf_error_capture(xe, vfid, !!enable);
-> +}
-> +
-> +/**
-> + * xe_sriov_pf_provision_query_vf_error_capture() - Query a VF's provisioned
-> + * debug state capture.
-> + * @xe: the PF device
-> + * @vfid: the VF identifier (not PFID)
-> + * @enable: returns the setting shared by all GTs
-> + *
-> + * Return: 0 on success, -EUCLEAN if GTs disagree, or -ENODATA if there are
-> + * no GTs.
-> + */
-> +int xe_sriov_pf_provision_query_vf_error_capture(struct xe_device *xe,
-> +						 unsigned int vfid, u32 *enable)
-> +{
-> +	struct xe_gt *gt;
-> +	unsigned int id;
-> +	int count = 0;
-> +
-> +	guard(mutex)(xe_sriov_pf_master_mutex(xe));
-> +
-> +	for_each_gt(gt, xe, id) {
-> +		bool value = xe_gt_sriov_pf_config_get_error_capture_locked(gt, vfid);
-> +
-> +		if (!count++)
-> +			*enable = value;
-> +		else if (value != *enable)
-> +			return pf_report_unclean(gt, vfid, "debug error capture", value, *enable);
-> +	}
-> +
-> +	return count ? 0 : -ENODATA;
-> +}
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-> index 8e08c02caba3..36b0c6a12f8b 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_provision.h
-> @@ -40,6 +40,12 @@ int xe_sriov_pf_provision_bulk_apply_debug_log(struct xe_device *xe, u32 enable)
->  int xe_sriov_pf_provision_apply_vf_debug_log(struct xe_device *xe, unsigned int vfid, u32 enable);
->  int xe_sriov_pf_provision_query_vf_debug_log(struct xe_device *xe, unsigned int vfid, u32 *enable);
->  
-> +int xe_sriov_pf_provision_bulk_apply_error_capture(struct xe_device *xe, u32 enable);
-> +int xe_sriov_pf_provision_apply_vf_error_capture(struct xe_device *xe, unsigned int vfid,
-> +						 u32 enable);
-> +int xe_sriov_pf_provision_query_vf_error_capture(struct xe_device *xe, unsigned int vfid,
-> +						 u32 *enable);
-> +
->  /**
->   * xe_sriov_pf_provision_set_custom_mode() - Change VFs provision mode to custom.
->   * @xe: the PF &xe_device
-> diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c b/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
-> index 9494a5547907..65652f839962 100644
-> --- a/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
-> +++ b/drivers/gpu/drm/xe/xe_sriov_pf_sysfs.c
-> @@ -44,6 +44,7 @@ static int emit_choice(char *buf, int choice, const char * const *array, size_t
->   * ├── sriov_admin/
->   *     ├── ...
->   *     ├── .bulk_profile
-> + *     │   ├── error_capture
->   *     │   ├── exec_quantum_ms
->   *     │   ├── preempt_timeout_us
->   *     │   ├── sched_priority
-> @@ -61,6 +62,7 @@ static int emit_choice(char *buf, int choice, const char * const *array, size_t
->   *     │   ├── device -> ../../../BDF.1
->   *     │   ├── stop
->   *     │   └── profile
-> + *     │       ├── error_capture
->   *     │       ├── exec_quantum_ms
->   *     │       ├── preempt_timeout_us
->   *     │       ├── sched_priority
-> @@ -140,6 +142,7 @@ DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(exec_quantum_ms, eq, u32);
->  DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(preempt_timeout_us, pt, u32);
->  DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(vram_quota, vram, u64);
->  DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(vf_debug_log, debug_log, u32);
-> +DEFINE_SIMPLE_BULK_PROVISIONING_SRIOV_DEV_ATTR_WO(error_capture, error_capture, u32);
->  
->  static const char * const sched_priority_names[] = {
->  	[GUC_SCHED_PRIORITY_LOW] = "low",
-> @@ -206,6 +209,7 @@ static struct attribute *bulk_profile_dev_attrs[] = {
->  	&xe_sriov_dev_attr_sched_priority.attr,
->  	&xe_sriov_dev_attr_vram_quota.attr,
->  	&xe_sriov_dev_attr_vf_debug_log.attr,
-> +	&xe_sriov_dev_attr_error_capture.attr,
->  	NULL
+>  	MAKE_REGLIST(xe_vec_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_VIDEOENHANCE),
+> +	MAKE_REGLIST(xe_vec_inst_regs_vf, VF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_VIDEOENHANCE),
+>  	MAKE_REGLIST(empty_regs_list, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_BLITTER),
+> +	MAKE_REGLIST(empty_regs_list, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_BLITTER),
+>  	MAKE_REGLIST(xe3p_blt_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_BLITTER),
+> +	MAKE_REGLIST(xe3p_blt_inst_regs_vf, VF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_BLITTER),
+>  	MAKE_REGLIST(empty_regs_list, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_GSC_OTHER),
+> +	MAKE_REGLIST(empty_regs_list, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_GSC_OTHER),
+>  	MAKE_REGLIST(xe_lp_gsc_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_GSC_OTHER),
+>  	MAKE_REGLIST(empty_regs_list, PF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_PAGING),
+> +	MAKE_REGLIST(empty_regs_list, VF, ENGINE_CLASS, GUC_CAPTURE_LIST_CLASS_PAGING),
+>  	MAKE_REGLIST(xe_blt_inst_regs, PF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_PAGING),
+> +	MAKE_REGLIST(xe_blt_inst_regs_vf, VF, ENGINE_INSTANCE, GUC_CAPTURE_LIST_CLASS_PAGING),
+>  	{}
 >  };
->  
-> @@ -222,6 +226,10 @@ static umode_t profile_dev_attr_is_visible(struct kobject *kobj,
->  	    !vf_debug_log_supported(vkobj->xe))
->  		return 0;
->  
-> +	if (attr == &xe_sriov_dev_attr_error_capture.attr &&
-> +	    !vf_debug_log_supported(vkobj->xe))
-> +		return 0;
-> +
->  	return attr->mode;
->  }
->  
-> @@ -272,6 +280,7 @@ DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(exec_quantum_ms, eq, u32, "%u\n");
->  DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(preempt_timeout_us, pt, u32, "%u\n");
->  DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(vram_quota, vram, u64, "%llu\n");
->  DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(vf_debug_log, debug_log, u32, "%u\n");
-> +DEFINE_SIMPLE_PROVISIONING_SRIOV_VF_ATTR(error_capture, error_capture, u32, "%u\n");
->  
->  static ssize_t xe_sriov_vf_attr_sched_priority_show(struct xe_device *xe, unsigned int vfid,
->  						    char *buf)
-> @@ -320,6 +329,7 @@ static struct attribute *profile_vf_attrs[] = {
->  	&xe_sriov_vf_attr_sched_priority.attr,
->  	&xe_sriov_vf_attr_vram_quota.attr,
->  	&xe_sriov_vf_attr_vf_debug_log.attr,
-> +	&xe_sriov_vf_attr_error_capture.attr,
->  	NULL
->  };
->  
-> @@ -343,6 +353,10 @@ static umode_t profile_vf_attr_is_visible(struct kobject *kobj,
->  	    (vkobj->vfid == PFID || !vf_debug_log_supported(vkobj->xe)))
->  		return 0;
->  
-> +	if (attr == &xe_sriov_vf_attr_error_capture.attr &&
-> +	    (vkobj->vfid == PFID || !vf_debug_log_supported(vkobj->xe)))
-> +		return 0;
-> +
->  	return attr->mode;
->  }
->  
+>  static const char * const capture_list_type_names[] = {
 > -- 
 > 2.53.0
 > 
