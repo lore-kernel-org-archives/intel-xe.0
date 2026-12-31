@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8366F606A31F
-	for <intel-xe@archiver.kernel.org>; Wed, 30 Dec 2026 23:36:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxOpIrVt
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8687D606A31F
+	for <intel-xe@archiver.kernel.org>; Thu, 31 Dec 2026 00:06:23 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2EFBB10E021;
-	Wed, 30 Dec 2026 23:36:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8F2D10E021
- for <intel-xe@lists.freedesktop.org>; Wed, 30 Dec 2026 23:36:09 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BDD8E601BF;
- Wed, 30 Dec 2026 23:36:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61AD61F000DA;
- Wed, 30 Dec 2026 23:36:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798673768;
- bh=rY44Vo2vHSIH315PATfiJWhsGFuRKcltqAeRbH9nzt4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=TxOpIrVtBtHZai2ungHGhHvf66UMUJOu+NMi6TFZkV6DVnuP+baXiSWEvbCw0Uzhi
- pbH+wiLpVSukgwEOqpKeCf+mthjAVE/Uq0QpCVwz41CMZ5xrLuyxs5cmudTDqAtAKE
- ZIUyaRwkVmkxBy8nHqxZj/aasSXq0xyFzhNUOiPHq5wL87TBVscOoCgP+k77BSaR0p
- r2gobBAQDDx/XmoK4svRbpSDpPY4jpiVMLRInfIcSDzafC6W77hp3qzqw0S+vvkh9m
- Wc//XaOQFjsXHNqUUimxi2QjJQiRk1dabkOBPEkKrZ9Ep08A1+i2evbO5PAyooRJYx
- g+KdVJJxDYotQ==
-Message-ID: <sashiko-outbox-293412@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe/guc: Complete pending TLB invalidations when
- stopping CT
-To: "Zongyao Bai" <zongyao.bai@intel.com>, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261230232123.784125-1-zongyao.bai@intel.com>
-References: <20261230232123.784125-1-zongyao.bai@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C0BD10E2A6;
+	Thu, 31 Dec 2026 00:06:23 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0FF1210E2A6;
+ Thu, 31 Dec 2026 00:06:22 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4952281592103243292=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 23:36:07 +0000
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_drm/xe/guc=3A_Complete_pend?=
+ =?utf-8?q?ing_TLB_invalidations_when_stopping_CT?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Zongyao Bai" <zongyao.bai@intel.com>
+Cc: intel-xe@lists.freedesktop.org
+Date: Thu, 31 Dec 2026 00:06:22 -0000
+Message-ID: <179867558204.74664.2869102513446935863@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261230232123.784125-1-zongyao.bai@intel.com>
+In-Reply-To: <20261230232123.784125-1-zongyao.bai@intel.com>
 X-BeenThere: intel-xe@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,97 +33,110 @@ List-Post: <mailto:intel-xe@lists.freedesktop.org>
 List-Help: <mailto:intel-xe-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-xe>,
  <mailto:intel-xe-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-xe@lists.freedesktop.org
 Sender: "Intel-xe" <intel-xe-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/xe: xe_guc_ct_stop() resets TLB fences before stopping
-  submission or GuC
-- [Low] drm/xe: Fixes trailer points to c20678d43df7 instead of
-  introducing commit
---
+--===============4952281592103243292==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit cef768e2c9716f1658c27f256438254c37cb71fa
-Author: Zongyao Bai <zongyao.bai@intel.com>
+== Series Details ==
 
-> drm/xe/guc: Complete pending TLB invalidations when stopping CT
->
-> Commit c20678d43df7 ("drm/xe/guc: Reset TLB invalidation state in submit
-> fini") resets the TLB invalidation state after stopping CT in
-> guc_submit_fini(), but the suspend path, xe_uc_suspend() -> xe_uc_stop(),
-> still stops CT without doing so. Done messages for invalidations still in
-> flight are then lost, and the fences only complete when the TDR fires,
-> which reports a timeout and captures a devcoredump of a healthy device.
->
-> Call xe_tlb_inval_reset() from xe_guc_ct_stop() so every CT stop
-> completes pending invalidations, and drop the now redundant calls in
-> its callers.
->
-> Fixes: c20678d43df7 ("drm/xe/guc: Reset TLB invalidation state in submit =
-fini")
-> Cc: Piotr Pi=C3=B3rkowski <piotr.piorkowski@intel.com>
-> Cc: Fei Yang <fei.yang@intel.com>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
+Series: drm/xe/guc: Complete pending TLB invalidations when stopping CT
+URL   : https://patchwork.freedesktop.org/series/183032/
+State : success
 
-[Severity: Low]
-Does the Fixes: tag point to the right commit?
+== Summary ==
 
-Commit c20678d43df7 ("drm/xe/guc: Reset TLB invalidation state in submit
-fini") only touched guc_submit_fini() and did not introduce the suspend-path
-bug.  xe_uc_suspend() has stopped GuC without resetting TLB invalidations
-since dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs").
+CI Bug Log - changes from xe-6461-3c336ae08e5baf77d66b2618f075de823bae3384_BAT -> xe-pw-183032v1_BAT
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> diff --git a/drivers/gpu/drm/xe/xe_guc_ct.c b/drivers/gpu/drm/xe/xe_guc_c=
-t.c
-> index 121955ac4abf9..120f333d62e03 100644
-> --- a/drivers/gpu/drm/xe/xe_guc_ct.c
-> +++ b/drivers/gpu/drm/xe/xe_guc_ct.c
+  **SUCCESS**
 
-[ ... ]
+  No regressions found.
 
-> @@ -839,6 +842,7 @@ void xe_guc_ct_stop(struct xe_guc_ct *ct)
-> =20
->  	guc_ct_change_state(ct, XE_GUC_CT_STATE_STOPPED);
->  	stop_g2h_handler(ct);
-> +	xe_tlb_inval_reset(&ct_to_gt(ct)->tlb_inval);
->  }
+  
 
-[Severity: High]
-Can calling xe_tlb_inval_reset() in xe_guc_ct_stop() signal pending TLB
-invalidation fences while the GPU or submission is still active?
+Participating hosts (15 -> 15)
+------------------------------
 
-xe_guc_ct_stop() only marks CT stopped and cancels ct->g2h_worker; it does
-not stop submission or reset GuC or GT hardware.  In xe_uc_suspend() ->
-xe_uc_stop(), pending fences now signal before xe_guc_submit_stop() and
-xe_guc_softreset() (which can also fail and abort suspend).
+  No changes in participating hosts
 
-Waiters such as xe_svm_invalidate() can then return physical pages to Linux
-MM while the GPU still holds stale TLB entries, causing GPU DMA
-use-after-free.
 
-In vf_post_migration_shutdown(), moving the reset into
-xe_guc_ct_flush_and_stop() puts it ahead of xe_guc_submit_pause_vf(),
-reverting 24687730cdc7 ("drm/xe/vf: Reset TLB invalidations during VF post
-migration recovery").
+Changes
+-------
 
-Likewise in gt_reset_worker(), xe_gt_flr_prepare(), and gt_wedge_worker(),
-signaling fences before submission is stopped or wedged lets dependent jobs
-enter guc_exec_queue_run_job() and advance ring tails before queues stop.
+  No changes found
 
-Resetting TLB invalidations only after submission is stopped and GuC/GT is
-reset (or after xe_guc_suspend() succeeds) would avoid completing them earl=
-y.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230232123.7841=
-25-1-zongyao.bai@intel.com?part=3D1
+Build changes
+-------------
+
+  * Linux: xe-6461-3c336ae08e5baf77d66b2618f075de823bae3384 -> xe-pw-183032v1
+
+  IGT_9266: 9266
+  xe-6461-3c336ae08e5baf77d66b2618f075de823bae3384: 3c336ae08e5baf77d66b2618f075de823bae3384
+  xe-pw-183032v1: 183032v1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-183032v1/index.html
+
+--===============4952281592103243292==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe/guc: Complete pending TLB invalidations when stopping CT</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/183032/">https://patchwork.freedesktop.org/series/183032/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-183032v1/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/xe-pw-183032v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from xe-6461-3c336ae08e5baf77d66b2618f075de823bae3384_BAT -&gt; xe-pw-183032v1_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: xe-6461-3c336ae08e5baf77d66b2618f075de823bae3384 -&gt; xe-pw-183032v1</li>
+</ul>
+<p>IGT_9266: 9266<br />
+  xe-6461-3c336ae08e5baf77d66b2618f075de823bae3384: 3c336ae08e5baf77d66b2618f075de823bae3384<br />
+  xe-pw-183032v1: 183032v1</p>
+
+</body>
+</html>
+
+--===============4952281592103243292==--
